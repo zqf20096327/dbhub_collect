@@ -81,10 +81,11 @@ Download the latest build from the [releases page](https://github.com/Neruvik/Ne
 
 ## Features
 
-- Edit UTF-8 files with syntax highlighting, multiple cursors, search and replace, tabs, and project navigation. Language-server integrations provide completion, diagnostics, symbol navigation, and call hierarchies where supported.
+- Edit files in UTF-8, UTF-16, Windows-1250 and ISO-8859-2 with syntax highlighting, multiple cursors, search and replace, tabs, and project navigation. Language-server integrations provide completion, diagnostics, symbol navigation, and call hierarchies where supported.
 - Work with Git status, diffs, history, branches, and GitHub pull requests or GitLab merge requests through the corresponding CLI.
 - Run projects and Make targets, use an integrated terminal, manage shelves and scratch files, and configure environments per project.
 - Connect to PostgreSQL, MySQL/MariaDB, SQLite, Elasticsearch, and HTTP endpoints using the built-in tools and the relevant external clients.
+- Right-click in a `.sql`, `.http` or `.es` editor and choose **Save a copy as…** to open the current text in a new file. The original tab keeps its edits. Use **Open query file…** to reopen a file, even outside the project. In Elasticsearch, use **Save as…** in REST or **Save → Save as…** in Queries. Choose a new filename to avoid overwriting existing files. The picker remembers the last directory for each file type and project during the session.
 - Optionally use an installed and authenticated Claude Code or Codex CLI for questions, plans, proposed edits, and controlled execution. Agent changes can be reviewed and reverted; execution requires a Git repository and saved tabs.
 
 Features and language-server support vary by tool and platform; the project is under active development.
@@ -149,7 +150,7 @@ The script exits with a non-zero status when a group fails to install, and `--ch
 | Vue | `npm install -g @vue/language-server` |
 | Svelte | `npm install -g svelte-language-server` |
 
-Server capabilities differ. Vue projects may need additional TypeScript configuration. The editor supports UTF-8 text files up to 512 KiB. PR/MR integration requires an authenticated `gh` or `glab` CLI. Databases are reached through built-in Rust drivers for PostgreSQL, MySQL/MariaDB, and SQLite; no database client is needed.
+Server capabilities differ. Vue projects may need additional TypeScript configuration. The editor supports text files in UTF-8, UTF-16, Windows-1250 and ISO-8859-2, and saves each in its own encoding. Files over 512 KiB, up to 512 MiB, open for reading only, without syntax colors, folding and language servers; project search covers files up to 10 MiB. PR/MR integration requires an authenticated `gh` or `glab` CLI. Databases are reached through built-in Rust drivers for PostgreSQL, MySQL/MariaDB, and SQLite; no database client is needed.
 
 For a fuller overview of shortcuts, project configuration, agent modes, and integrations, see the [user guide](docs/user-guide.md).
 

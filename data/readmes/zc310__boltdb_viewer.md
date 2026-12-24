@@ -19,13 +19,21 @@ go run . /path/to/database.db
 ```
 
 Use **Open** to choose a file, or **Sample** to create a temporary example.
-The toolbar scrolls horizontally on narrow screens.
+On narrow screens, toolbar actions that do not fit move into the overflow menu
+at the end of the toolbar.
 
 ## Browse
 
 - Expand a bucket to load its children and select a key to inspect it.
-- Values can be viewed as Base64, raw text, or hex. Previews are limited to
-  4 KiB to keep rendering responsive; **Export value** saves the complete value.
+- **Copy** copies the value, the key, or the full path; right-click a tree row
+  to copy its key or path.
+- Values open in **Auto** mode: JSON objects and arrays use a read-only code
+  editor with syntax highlighting and line numbers, and PNG, JPEG and GIF
+  values show a thumbnail preview. Base64, raw text, hex and explicit JSON
+  modes are also available, and **Pretty** pretty-prints JSON; invalid JSON
+  falls back to the raw bytes. Text previews are limited to 4 KiB to keep
+  rendering responsive; images are read whole up to 32 MiB and scaled to
+  2048 px. **Export value** saves the complete value.
 - Search finds key names by prefix across nested buckets. Results are limited
   to 500. Bucket listings are limited to 2,000 entries.
 - **All keys** displays keys across buckets, 200 per page.

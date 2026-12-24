@@ -6,14 +6,14 @@ A standalone, deterministic Multi-Version Concurrency Control (MVCC) core librar
 
 ## Key Features
 
-- **Strict Separation of Concerns**: Core logic runs deterministically in memory. All disk/durable state is managed through a clean `Backend` trait.
+- **Storage-Agnostic Core**: The engine is deterministic and owns no storage. All state is read and written through the `Backend` trait, which the consuming application implements over its own storage engine.
 - **Timestamp-Based Ordering**: Native support for caller-supplied, opaque `u128` logical timestamps (`start_ts`, `commit_ts`, `read_ts`).
 - **Two-Phase Intent Transactions**: First-class support for single-key and multi-key intent transactions via `prewrite`, `commit`, `abort`, `prewrite_batch`, `commit_batch`, and `abort_batch`.
 - **Atomic Batches**: Support for multi-key `prewrite_batch`, `commit_batch`, and `abort_batch` ensures all-or-nothing transactional guarantees.
 - **Direct & Guarded Fast Paths**: `apply_direct_batch` and `apply_guarded_batch` bypass the intent system for high-performance single-roundtrip writes, complete with Compare-And-Swap (CAS) guard validation.
 - **Incremental GC**: Deterministic history retention with `gc_incremental`, cursor resumption, and caller-supplied work budgets.
 - **Per-Key GC Planning**: Read-only, bounded plans with explicit obsolete timestamps for adapters that own their own work discovery and atomic persistence.
-- **Backend Conformance Suite**: Built-in test macros via the `conformance` feature to easily verify that your custom storage layer meets the logical backend contract (note: adapters must still provide their own crash atomicity tests).
+- **Backend Conformance Suite**: Built-in test macros, available without any Cargo feature, to easily verify that your custom storage layer meets the logical backend contract (note: adapters must still provide their own crash atomicity tests).
 
 ## Scope and Integration
 
@@ -41,12 +41,22 @@ queues, and the atomic storage batch that applies a plan.
 
 ## Quick Start
 
+`nexir-mvcc` ships no storage implementation. Your application supplies one by
+implementing `Backend` for its storage engine. The trait's API documentation
+lists the required methods; the [adapter contract](docs/ADAPTER_CONTRACT.md)
+describes the timestamp, ordering and atomicity rules an implementation must
+uphold. The intent-transaction methods have
+default implementations that reject intents, so an adapter that only stores
+committed versions implements just the committed-version methods.
+
+The examples below use `MyBackend` to stand for your implementation.
+
 ### Direct Batch (Single Roundtrip)
 
 ```rust
-use nexir_mvcc::{InMemoryBackend, MvccEngine, PhysicalWrite, Timestamp};
+use nexir_mvcc::{MvccEngine, PhysicalWrite, Timestamp};
 
-let mut engine = MvccEngine::new(InMemoryBackend::new());
+let mut engine = MvccEngine::new(MyBackend::open()?);
 
 let writes = vec![PhysicalWrite {
     key: b"config_version".to_vec(),
@@ -63,9 +73,10 @@ assert_eq!(value.unwrap(), b"1.0");
 ### Multi-Key Intent Transaction
 
 ```rust
-use nexir_mvcc::{InMemoryBackend, MvccEngine, PhysicalWrite, Timestamp, TxnId};
+use nexir_mvcc::{MvccEngine, PhysicalWrite, Timestamp, TxnId};
 
-let mut engine = MvccEngine::new(InMemoryBackend::new());
+// Intent transactions need an adapter that implements the intent methods.
+let mut engine = MvccEngine::new(MyBackend::open()?);
 let txn_id = TxnId(1);
 let start_ts = Timestamp(10);
 
@@ -81,7 +92,8 @@ engine.prewrite_batch(txn_id, start_ts, writes).unwrap();
 engine.commit_batch(txn_id, start_ts, Timestamp(20), vec![b"account_a".to_vec()]).unwrap();
 ```
 
-For more advanced use cases, including Read-Modify-Write and Abort idempotency, check the `examples/` directory.
+Guarded batches (`apply_guarded_batch`) cover read-modify-write without intents; see the
+[batch/write-set design](docs/BATCH_WRITE_SET_DESIGN.md).
 
 ## Documentation
 
@@ -92,23 +104,16 @@ For more advanced use cases, including Read-Modify-Write and Abort idempotency, 
 - [Conflict semantics](docs/CONFLICT_SEMANTICS.md)
 - [History retention and GC](docs/HISTORY_RETENTION_AND_GC.md)
 - [Testing strategy](docs/TESTING.md)
-- [Benchmarking](docs/BENCHMARKING.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [Changelog](CHANGELOG.md)
 
 ## Testing and Conformance
 
-The crate includes an in-memory backend and an extensive suite of property and failure tests.
+The crate ships no storage implementation. Its own unit, property, model and failure tests run against a test-only fixture under `tests/support/`, which is not part of the library or its API.
 
-To verify your own backend implementation, enable the `conformance` feature in your `Cargo.toml`:
-
-```toml
-[dependencies]
-nexir-mvcc = { version = "0.3", features = ["conformance"] }
-```
-
-And run the macro in your tests:
+To verify your own backend implementation, run a conformance macro in your tests. The
+macros are always exported, so no Cargo feature is needed:
 
 ```rust
 #[cfg(test)]
@@ -120,6 +125,9 @@ mod tests {
 }
 ```
 
+An adapter that stores only committed versions uses
+`test_committed_backend_conformance!` instead, which leaves out the intent checks.
+
 ## Release Checks
 
 Before publishing or cutting a release, run:
@@ -130,13 +138,6 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
 cargo doc --no-deps --all-features
 cargo package
-```
-
-Performance runs are intentionally separate from correctness gates:
-
-```bash
-cargo bench --bench perf_truth -- --sample-size 10 --warm-up-time 0.1 --measurement-time 0.1
-cargo run --example command_load_sim --release
 ```
 
 ## License

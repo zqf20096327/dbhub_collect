@@ -9,13 +9,13 @@
 Holgura calcula cuánto dinero se puede gastar realmente cada mes.<br>
 Funciona sin conexión, sin cuentas y sin servidores. La aplicación no dispone de permiso de internet.
 
-[![Última versión](https://img.shields.io/github/v/release/Glinbor10/holgura?include_prereleases&label=versi%C3%B3n)](https://github.com/Glinbor10/holgura/releases/latest)
+[![Última versión](https://img.shields.io/github/v/release/glinbor-studio/holgura?include_prereleases&label=versi%C3%B3n)](https://github.com/glinbor-studio/holgura/releases/latest)
 ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)
 ![Sin internet](https://img.shields.io/badge/internet-sin%20permiso-brightgreen)
 ![Datos](https://img.shields.io/badge/datos-solo%20en%20el%20dispositivo-brightgreen)
 [![Licencia](https://img.shields.io/badge/licencia-PolyForm%20Noncommercial-blue)](LICENSE.md)
 
-[**Descargar la aplicación (APK)**](https://github.com/Glinbor10/holgura/releases/latest)
+[**Descargar la aplicación (APK)**](https://github.com/glinbor-studio/holgura/releases/latest)
 
 <br>
 
@@ -89,7 +89,7 @@ Las copias de seguridad son responsabilidad del usuario, que las exporta cuando 
 
 ## Instalación en Android
 
-1. Desde el dispositivo, abrir la [última versión](https://github.com/Glinbor10/holgura/releases/latest) y descargar el fichero `.apk` de la sección *Assets*.
+1. Desde el dispositivo, abrir la [última versión](https://github.com/glinbor-studio/holgura/releases/latest) y descargar el fichero `.apk` de la sección *Assets*.
 2. Abrir el fichero e instalarlo. Android solicitará autorización para instalar aplicaciones de orígenes desconocidos.
 
 > [!IMPORTANT]
@@ -110,7 +110,7 @@ Puede comprobarse con `apksigner verify --print-certs holgura-vX.Y.Z.apk`. La hu
 
 ## Estado del proyecto
 
-Versión 0.1, en fase de pruebas. Pueden existir errores. Los fallos detectados pueden comunicarse mediante las [incidencias](https://github.com/Glinbor10/holgura/issues/new/choose), sin adjuntar datos personales ni copias de seguridad reales.
+Versión v0.2.1, en progreso y en fase de pruebas. Pueden existir errores. Los fallos detectados pueden comunicarse mediante las [incidencias](https://github.com/glinbor-studio/holgura/issues/new/choose), sin adjuntar datos personales ni copias de seguridad reales.
 
 ## Hoja de ruta
 

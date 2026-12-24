@@ -1,8 +1,8 @@
-# Chuanban Antigravity Theme (`v6.3.21` · Global Lightweight Edition)
+# Chuanban Antigravity Theme (`v6.4.0` · Global Lightweight Edition)
 
 > **Language Editions**: **English Lightweight Edition (Current)** · [简体中文完整汉化版 (`chuanban-antigravity-theme-patch`)](https://github.com/Anarcadia/chuanban-antigravity-theme-patch)
 
-A non-invasive, warm-paper editorial & flat botanical theme, typography suite, compact context menu replacement, live context window capsule, and zero-CDP native Sidecar SQLite Token Analytics dashboard for **Google Antigravity Desktop (`2.34.0` – `2.42.0+`)** across **macOS, Windows, and Linux**.
+A non-invasive, warm-paper editorial & flat botanical theme, typography suite, compact context menu replacement, live context window capsule, and zero-CDP native Sidecar SQLite Token Analytics dashboard for **Google Antigravity Desktop (`2.34.0` – `2.43.0+`)** across **macOS, Windows, and Linux**.
 
 Built specifically as a **pure-English, ultra-lightweight parallel edition**:
 - **Zero `.asar` Modification & Zero `npm` Dependencies**: Pure loopback CDP runtime injection — never touches `app.asar` and never breaks OS code signing.

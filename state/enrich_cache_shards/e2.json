@@ -4,7 +4,7 @@
   "commit_90d": 0,
   "rel_ver": "1.34.12",
   "rel_pub": "2021-01-12",
-  "rel_days": 2171,
+  "rel_days": 2172,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -34,8 +34,8 @@
   "commit_7d": 10,
   "rel_ver": "v0.7.27",
   "rel_pub": "2026-12-04",
-  "rel_days": 19,
-  "rel_n90": 18,
+  "rel_days": 20,
+  "rel_n90": 17,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -136,8 +136,8 @@
  "libredb/libredb-studio": {
   "commit_90d": 2222,
   "commit_7d": 199,
-  "rel_ver": "libredb-studio-0.1.140",
-  "rel_pub": "2026-12-23",
+  "rel_ver": "2.6.0",
+  "rel_pub": "2026-12-24",
   "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
@@ -163,13 +163,23 @@
    "Rust": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261224",
   "dim_ts": {
    "commit": "20261223",
-   "release": "20261223",
+   "release": "20261224",
    "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "2.6.0",
+    "d": "2026-12-24",
+    "n": "- On SQLite and libSQL, take a new snapshot: an older one shows the index of each `UNIQUE` constraint as a change.\nLibreDB Studio 2.6.0 turns the agent into one conversation: you ask, read the answer while it is written, and ask on in the same box. Schema Diff can apply the migration it wrote, and files can be downloaded from and uploaded to S3 buckets and etcd. Some settings that 2.5.0 accepted now stop the start, so read the next lines before you upgrade.\n- When the transaction ends before Studio commits "
+   },
+   {
+    "t": "libredb-studio-0.1.141",
+    "d": "2026-12-24",
+    "n": "helm repo add libredb https://libredb.org/libredb-studio/\nLibreDB Studio Helm chart `0.1.141`, deploying application version `2.6.0` by default.\nhelm install libredb libredb/libredb-studio --version 0.1.141\nhelm install libredb oci://ghcr.io/libredb/charts/libredb-studio --version 0.1.141\nBoth commands work with default values: the chart bootstraps its own JWT secret and admin credentials on first boot. Every value is documented in [charts/libredb-studio/README.md](https://github.com/libredb/libredb-studio/"
+   },
    {
     "t": "libredb-studio-0.1.140",
     "d": "2026-12-23",
@@ -209,23 +219,15 @@
     "t": "2.4.0",
     "d": "2026-12-18",
     "n": "LibreDB Studio 2.4.0 moves the container images to Node.js 26.15.1, a security release of the runtime, and files the saved work of users who sign in with OIDC under their identity provider's subject instead of an email address or a username.\nAction required (OIDC sign-in with `STORAGE_PROVIDER=sqlite` or `postgres`):\n- Where a DBA creates the PostgreSQL tables, create `storage_owner_claims` first (`docs/STORAGE.md`, \"Manual Table Creation (Optional)\").\n- When the database refuses a COMMIT or a ROLLBACK that"
-   },
-   {
-    "t": "libredb-studio-0.1.134",
-    "d": "2026-12-18",
-    "n": "helm repo add libredb https://libredb.org/libredb-studio/\nLibreDB Studio Helm chart `0.1.134`, deploying application version `2.4.0` by default.\nhelm install libredb libredb/libredb-studio --version 0.1.134\nhelm install libredb oci://ghcr.io/libredb/charts/libredb-studio --version 0.1.134\nBoth commands work with default values: the chart bootstraps its own JWT secret and admin credentials on first boot. Every value is documented in [charts/libredb-studio/README.md](https://github.com/libredb/libredb-studio/"
-   },
-   {
-    "t": "2.3.0",
-    "d": "2026-12-16",
-    "n": "Action required (upgrade from 1.x with PostgreSQL storage on Kubernetes): back up the database and stop Studio before `helm upgrade`, with one replica too. A 1.x pod cannot read a password that 2.x saved, and its next save drops it. The chart README's \"Upgrading\" section has the steps.\nLibreDB Studio 2.3.0 fixes two changes that an upgrade from 1.3.0 ran into: governed connections that disappeared without a message, and the operator's own private databases refused under `DB_HTTP_BLOCK_PRIVATE_HOSTS`.\nAction"
    }
   ],
   "etag": {
-   "release": "W/\"8530b2d45bd0095694bc4673fbed35278d0a85c1aa34c78fd2d727be5b8beef6\"",
+   "release": "W/\"691fefe2516709334cbffe4ea593fb2d6a9493f9f0291929f7c639a4a503d727\"",
    "security": "W/\"87f7d2d685d1d4b9770650887cdf77d03c9ba9797938e7e1d64db947938cad1d\""
   },
   "rel_dates": [
+   "2026-12-24",
+   "2026-12-24",
    "2026-12-23",
    "2026-12-21",
    "2026-12-20",
@@ -253,9 +255,7 @@
    "2026-12-09",
    "2026-12-08",
    "2026-11-10",
-   "2026-11-10",
-   "2026-10-31",
-   "2026-10-31"
+   "2026-11-10"
   ]
  },
  "mrts/docker-postgresql-multiple-databases": {
@@ -307,7 +307,7 @@
   "commit_7d": 13,
   "rel_ver": "v4.11.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 33,
+  "rel_days": 34,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -373,7 +373,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.1",
   "rel_pub": "2019-12-28",
-  "rel_days": 2552,
+  "rel_days": 2553,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -418,7 +418,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 100,
+  "rel_days": 101,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -445,7 +445,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.0",
   "rel_pub": "2020-08-22",
-  "rel_days": 2314,
+  "rel_days": 2315,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -481,7 +481,7 @@
   "commit_7d": 8,
   "rel_ver": "v2.0.13",
   "rel_pub": "2026-12-15",
-  "rel_days": 8,
+  "rel_days": 9,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -574,7 +574,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-10-20",
-  "rel_days": 64,
+  "rel_days": 65,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -601,7 +601,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-07-09",
-  "rel_days": 167,
+  "rel_days": 168,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -618,7 +618,7 @@
   "commit_7d": 2,
   "rel_ver": "v0.0.2",
   "rel_pub": "2020-12-29",
-  "rel_days": 2185,
+  "rel_days": 2186,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -689,7 +689,7 @@
  "dwgebler/doclite": {
   "rel_ver": "2.0.0",
   "rel_pub": "2026-05-28",
-  "rel_days": 209,
+  "rel_days": 210,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -760,7 +760,7 @@
  "liaogx/imooc": {
   "rel_ver": "V1.0.0",
   "rel_pub": "2019-12-18",
-  "rel_days": 2562,
+  "rel_days": 2563,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -778,7 +778,7 @@
  "DGKSK8LIFE/redisql": {
   "rel_ver": "v1.0.3",
   "rel_pub": "2021-11-28",
-  "rel_days": 1851,
+  "rel_days": 1852,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -795,7 +795,7 @@
  "amanhij/Zikkaron": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-04-01",
-  "rel_days": 266,
+  "rel_days": 267,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -879,7 +879,7 @@
  "asg017/sqlite-path": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2023-08-05",
-  "rel_days": 1236,
+  "rel_days": 1237,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -900,7 +900,7 @@
  "ericmccarthy7/clickhouse-pool": {
   "rel_ver": "v0.6.1",
   "rel_pub": "2025-08-19",
-  "rel_days": 491,
+  "rel_days": 492,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -917,7 +917,7 @@
  "dbrest-io/dbREST": {
   "rel_ver": "v0.0.80",
   "rel_pub": "2025-04-26",
-  "rel_days": 606,
+  "rel_days": 607,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -936,7 +936,7 @@
  "adform/stream-loader": {
   "rel_ver": "v0.3.12",
   "rel_pub": "2026-07-27",
-  "rel_days": 149,
+  "rel_days": 150,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -954,7 +954,7 @@
  "vitrivr/cottontaildb": {
   "rel_ver": "0.16.9",
   "rel_pub": "2024-12-20",
-  "rel_days": 733,
+  "rel_days": 734,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1015,7 +1015,7 @@
  "kmgowda/SBK": {
   "rel_ver": "v10.7",
   "rel_pub": "2026-09-09",
-  "rel_days": 105,
+  "rel_days": 106,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1036,7 +1036,7 @@
  "campvanilla/casualdb": {
   "rel_ver": "v0.1.4",
   "rel_pub": "2021-03-01",
-  "rel_days": 2123,
+  "rel_days": 2124,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1069,7 +1069,7 @@
  "covrom/goerd": {
   "rel_ver": "v1.1.1",
   "rel_pub": "2023-10-18",
-  "rel_days": 1162,
+  "rel_days": 1163,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1088,7 +1088,7 @@
  "pgsql-tw/portable-pgsql": {
   "rel_ver": "v13.0",
   "rel_pub": "2020-09-28",
-  "rel_days": 2277,
+  "rel_days": 2278,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1151,7 +1151,7 @@
  "alex-bochkov/ssms-addin": {
   "rel_ver": "2.0.0.0",
   "rel_pub": "2019-12-01",
-  "rel_days": 2579,
+  "rel_days": 2580,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1169,7 +1169,7 @@
  "3liz/formation-postgis": {
   "rel_ver": "1.0",
   "rel_pub": "2022-12-19",
-  "rel_days": 1465,
+  "rel_days": 1466,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1234,7 +1234,7 @@
  "simonw/sqlite-fts4": {
   "rel_ver": "1.0.3",
   "rel_pub": "2022-07-30",
-  "rel_days": 1607,
+  "rel_days": 1608,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1251,7 +1251,7 @@
  "macbre/data-flow-graph": {
   "rel_ver": "v0.4.1",
   "rel_pub": "2019-01-06",
-  "rel_days": 2908,
+  "rel_days": 2909,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1282,7 +1282,7 @@
  "square/password-rotation-lambda": {
   "rel_ver": "v2.0.7",
   "rel_pub": "2024-02-13",
-  "rel_days": 1044,
+  "rel_days": 1045,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1300,7 +1300,7 @@
  "Echoer009/Nion": {
   "rel_ver": "v0.8.4",
   "rel_pub": "2026-07-27",
-  "rel_days": 149,
+  "rel_days": 150,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1364,7 +1364,7 @@
  "turbot/steampipe-plugin-stripe": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2025-10-13",
-  "rel_days": 436,
+  "rel_days": 437,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1410,7 +1410,7 @@
  "redsift/rkdb": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2018-09-12",
-  "rel_days": 3024,
+  "rel_days": 3025,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1427,7 +1427,7 @@
  "Roo7K1d/RP-Police-Database": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2021-03-10",
-  "rel_days": 2114,
+  "rel_days": 2115,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1472,7 +1472,7 @@
  "mupezzuol/spring-microservice-loja": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2020-04-28",
-  "rel_days": 2430,
+  "rel_days": 2431,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1489,7 +1489,7 @@
  "k1LoW/setup-tbls": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2025-08-26",
-  "rel_days": 484,
+  "rel_days": 485,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1537,7 +1537,7 @@
  "chrisllontop/keyv-rust": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2025-12-01",
-  "rel_days": 387,
+  "rel_days": 388,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1620,7 +1620,7 @@
  "LinuxDevon/dbc_parser_cpp": {
   "rel_ver": "v0.5.0",
   "rel_pub": "2024-06-27",
-  "rel_days": 909,
+  "rel_days": 910,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1695,7 +1695,7 @@
  "hasghari/table_saw": {
   "rel_ver": "v3.4.0",
   "rel_pub": "2026-03-17",
-  "rel_days": 281,
+  "rel_days": 282,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1728,7 +1728,7 @@
  "ipdb/website": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2018-09-28",
-  "rel_days": 3008,
+  "rel_days": 3009,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1823,7 +1823,7 @@
  "brianpursley/pg_smtp_client": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2024-10-31",
-  "rel_days": 783,
+  "rel_days": 784,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1861,7 +1861,7 @@
  "junkyard22/Orca": {
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-08-07",
-  "rel_days": 138,
+  "rel_days": 139,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1948,7 +1948,7 @@
  "datasette/datasette-build": {
   "rel_ver": "0.1a0",
   "rel_pub": "2024-01-15",
-  "rel_days": 1073,
+  "rel_days": 1074,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2053,7 +2053,7 @@
  "jossuealcacao-exe/madre": {
   "rel_ver": "v1.1.5",
   "rel_pub": "2026-11-20",
-  "rel_days": 33,
+  "rel_days": 34,
   "rel_n90": 21,
   "rel_pre": false,
   "rel_none": false,
@@ -2159,7 +2159,7 @@
  "pandich93/youtube-niche-finder": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-09-05",
-  "rel_days": 109,
+  "rel_days": 110,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2663,7 +2663,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-09-10",
-  "rel_days": 104,
+  "rel_days": 105,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2773,7 +2773,7 @@
  "xiaomoBoy/pi-durable-assistant": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-11",
-  "rel_days": 73,
+  "rel_days": 74,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2800,7 +2800,7 @@
  "gmr/pglifecycle": {
   "rel_ver": "2.0.0-beta.2",
   "rel_pub": "2026-10-09",
-  "rel_days": 75,
+  "rel_days": 76,
   "rel_n90": 5,
   "rel_pre": true,
   "rel_none": false,
@@ -2932,7 +2932,7 @@
  "lszyk26/wb2api": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-31",
-  "rel_days": 53,
+  "rel_days": 54,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3110,7 +3110,7 @@
   },
   "rel_ver": "v0.16.0",
   "rel_pub": "2026-11-03",
-  "rel_days": 50,
+  "rel_days": 51,
   "rel_n90": 14,
   "rel_pre": false,
   "rel_none": false,
@@ -3214,7 +3214,7 @@
   },
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-11-22",
-  "rel_days": 31,
+  "rel_days": 32,
   "rel_n90": 23,
   "rel_pre": false,
   "rel_none": false,
@@ -3318,7 +3318,7 @@
   },
   "rel_ver": "v2.0.0.dev2",
   "rel_pub": "2026-11-28",
-  "rel_days": 25,
+  "rel_days": 26,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -3620,7 +3620,7 @@
   },
   "rel_ver": "v0.1.0-rc4",
   "rel_pub": "2026-12-20",
-  "rel_days": 3,
+  "rel_days": 4,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,

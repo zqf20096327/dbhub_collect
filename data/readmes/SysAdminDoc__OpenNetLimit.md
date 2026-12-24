@@ -66,9 +66,17 @@ Most people want the installer, the file that ends in `-setup-win-x64.exe`. It s
 
 [Download the latest release](https://github.com/SysAdminDoc/OpenNetLimit/releases/latest)
 
-Every download has a SHA-256 checksum file beside it. Check the file against it if you got it anywhere other than this repository.
+Every download has a SHA-256 checksum file beside it. `Get-FileHash` in PowerShell shows the checksum of the file you have.
 
 Once a day the app asks GitHub whether there's a newer release. When there is, a button in the status bar takes you to it. Nothing gets downloaded. The **Updates** button in the status bar turns the check off, and setting `OPENNETLIMIT_NO_UPDATE_CHECK=1` turns it off for every user on a managed PC.
+
+### Before you install
+
+**Can it get me banned from a game?** Nobody has reported a ban to this project, and I haven't found one that was traced to WinDivert, the driver it uses. Game makers don't publish what their anti-cheat looks for, so I can't promise anything. Some anti-cheats do refuse to run while a packet driver is loaded. [Pause for games](#pause-for-games) takes the driver out of memory before you play, and it can do that on its own for the games you list.
+
+**Why does Windows warn me about the setup?** It isn't signed, so SmartScreen says "Windows protected your PC". Compare the file's checksum with the one beside the download first. If they match, select **More info**, then **Run anyway**. Smart App Control, which is on for some Windows 11 PCs, has no such button and blocks the setup. The only way around it is to turn it off for the whole PC, and I wouldn't do that for one app.
+
+**Where's the official download?** Only at [github.com/SysAdminDoc/OpenNetLimit/releases](https://github.com/SysAdminDoc/OpenNetLimit/releases). There are copies of this repository under other names. I don't make those and can't tell you what's in them.
 
 ## Quick start
 
@@ -78,28 +86,36 @@ Once a day the app asks GitHub whether there's a newer release. When there is, a
 
 Changing limits and rules takes administrator rights. If the status bar says Read-only, select **Restart as administrator** next to it or at the top of the right-click menu.
 
-The service starts with Windows. Uninstall it from Settings > Apps like any other program. Your rules and traffic history in `%ProgramData%\OpenNetLimit` stay where they are.
+The service runs with full control of the PC, so only administrators may change its files. Setup sees to that: a new or empty folder you pick, like `D:\Apps\OpenNetLimit`, is locked before anything is copied into it. If the folder already has files in it that other accounts can change, setup says so and you pick another one.
 
-From the ZIP instead: extract it to a permanent folder, run `./Install-Service.ps1` from an Administrator PowerShell window in that folder, then launch `OpenNetLimit.UI.exe`. The script copies the service to `C:\Program Files\OpenNetLimit Service`, where only administrators can change it. `./Uninstall-Service.ps1` removes the service and that copy.
+The service starts with Windows. Uninstall it from Settings > Apps like any other program. Once you confirm, the uninstaller shows a box, **Also remove my rules, history and saved keys**. Leave that unchecked and your rules and traffic history stay in `%ProgramData%\OpenNetLimit`, ready for the next time you install.
+
+From the ZIP instead: extract it to a permanent folder that no other account can change, run `./Install-Service.ps1` from an Administrator PowerShell window in that folder, then launch `OpenNetLimit.UI.exe`. A folder under `C:\Program Files` works, and so does one in your own user folder if you're an administrator. Windows lets everyone change a new folder straight under `C:\` or on a data drive, and the script refuses to install from there and names the account that could swap a file. It copies the service to `C:\Program Files\OpenNetLimit Service`, where only administrators can change it. `./Uninstall-Service.ps1` removes the service and that copy, and keeps your rules and history. To remove those and a saved API key as well, run `./onl.exe data remove` from an Administrator prompt first. It stops the service and deletes them without asking.
 
 ### Driver trust note
 
-OpenNetLimit loads the signed WinDivert kernel driver, so Windows requires administrator rights for the service. Some security products flag WinDivert because it is a dual-use network driver. Review the [driver trust and enterprise deployment notes](docs/enterprise-driver-deployment.md) before approving it on a managed PC. If antivirus quarantines `WinDivert64.sys`, the service won't start and its error names the folder the file belongs in. Restore it from quarantine, allow it, and restart the service.
+OpenNetLimit loads the signed WinDivert kernel driver, so Windows requires administrator rights for the service. Microsoft Defender, Malwarebytes and Bitdefender have all flagged WinDivert. That's about what such a driver can do in any app, not about this one. [Security tools that flag the driver](docs/enterprise-driver-deployment.md#security-tools-that-flag-the-driver) has the names they show and the SHA-256 of the file to allow. Read the rest of those notes before approving the driver on a managed PC. If Windows is getting ready to block the driver, the app and `onl status` tell you while your limits still work, and [the same notes](docs/enterprise-driver-deployment.md#windows-plans-to-block-the-driver) say what to do. If antivirus quarantines `WinDivert64.sys`, the service won't start and its error names the folder the file belongs in. Restore it from quarantine, allow it, and restart the service.
 
 ## Everyday use
 
 ### Limit an application
 
 1. Find the app in the **Applications** list on the **Real-time** tab.
-2. Type a download or upload limit in KB/s into its row and press Enter. Leave a box empty for no limit in that direction.
+2. Type a download or upload limit into its row and press Enter. A plain number is in KB/s, and `20 Mbps` or `2.5 MB/s` works too. Leave a box empty for no limit in that direction.
 
-The rule applies right away and keeps applying after the app restarts. Clearing both boxes takes the limit off. **Block** in the same row cuts the app off the network, and its limit is kept for when you unblock it. The arrow at the start of a row shows the connections the app has open right now, with where each one goes, its protocol and how fast it's moving. Right-click a row for a preset limit from 128 KB/s to 5 MB/s, Block, **Set limit** and everything else. Select several rows first to change them all at once. The tray icon's tooltip counts the limits in force, and the tray lets you know when the engine stops or a data cap runs out. OpenNetLimit won't block or limit system-critical Windows processes.
+The rule applies right away and keeps applying after the app restarts. Clearing both boxes takes the limit off.
+
+An app's processes share its limit, so a browser held to 1 MB/s gets 1 MB/s however many it runs. Its connections take turns, so a page still opens quickly while a big download fills the limit. If you want every process to get the full speed instead, open the rule on the **Rules** tab and turn on **Give each process the whole limit**.
+
+Some programs only run other people's apps: .NET (`dotnet`), Java (`java`, `javaw`), Node.js (`node`), Python (`python`, `pythonw`), PowerShell (`powershell`, `pwsh`) and Edge WebView2 (`msedgewebview2`). Two of their processes are usually two apps that have nothing to do with each other, so each one always gets the limit to itself, a data cap's slowdown to itself, and its own share of the whole-PC limit. A 1 MB/s limit on `javaw` holds every Java app to 1 MB/s, not all of them together.
+
+**Block** in the same row cuts the app off the network, and its limit is kept for when you unblock it. The arrow at the start of a row shows the connections the app has open right now, with where each one goes, its protocol and how fast it's moving. Right-click a row for a preset limit from 128 KB/s to 5 MB/s, Block, **Set limit** and everything else. Select several rows first to change them all at once. The tray icon's tooltip counts the limits in force, and the tray lets you know when the engine stops or a data cap runs out. OpenNetLimit won't block or limit system-critical Windows processes.
 
 Windows Update, Delivery Optimization and other Windows services run inside `svchost.exe`, so the list shows each svchost with the services in it, like `svchost (BITS)`. A limit on one of those goes on the service, so you set it from the right-click menu instead of the row, and it follows the service if Windows restarts it in another svchost. When several services share one svchost, the dialog asks which one and names the others the limit will slow too. A svchost running DNS, DHCP, RPC, the firewall, the connection sharing behind Mobile Hotspot and WSL, or another service Windows needs to stay online is never limited, and its row says why.
 
 ### Limit the whole PC
 
-The **Whole-PC limit** card on the **Real-time** tab caps every app's traffic added together. Select **Change**, enter the download and upload speeds in KB/s, and select **OK**. A 0 leaves that direction uncapped, and 0 in both turns the limit off.
+The **Whole-PC limit** card on the **Real-time** tab caps every app's traffic added together. Select **Change**, enter the download and upload speeds, and select **OK**. The dialog shows each speed in megabits and megabytes, so you can compare it with what your provider sells you. A 0 leaves that direction uncapped, and 0 in both turns the limit off.
 
 It only counts internet traffic by default, so copying files to a NAS or another PC at home still runs at full speed. Check **Count local network traffic too** if you want that capped as well. Traffic between programs on the PC itself is never counted, and traffic through a VPN counts once, not again inside the tunnel. Windows Update and other Windows services count toward it too, even the ones that have no limit of their own. Apps and services with their own limit stay under both. Changing it needs the app running as administrator.
 
@@ -113,13 +129,15 @@ Windows' own programs, svchost, OpenNetLimit itself and traffic that stays on th
 
 ### Manage rules and alerts
 
-The **Rules** tab lists every rule the service applies. **Add rule** opens a form where you pick the app by name or full path, or a Windows service by its short name (`BITS`, `DoSvc`, `wuauserv`), then limit or block it. You can keep a rule to certain hours and days (Friday from 22:00 to 06:00 runs until Saturday morning), or give it a daily, weekly or monthly data cap that blocks or slows the app once it's used up. The cap keeps counting through restarts and reboots. Turning a rule off keeps it for later, and turning it back on starts its data cap over. **Undo** brings back one you deleted, with the data it had already used. The form's **Networks** section keeps a rule to a metered connection, to networks you name, or both, and **Add current network** fills in the one you're on. The rule turns on a few seconds after the PC joins one of them and off a few seconds after it leaves.
+The **Rules** tab lists every rule the service applies. **Add rule** opens a form where you pick the app by name or full path, or a Windows service by its short name (`BITS`, `DoSvc`, `wuauserv`), then limit or block it. You can keep a rule to certain hours and days (Friday from 22:00 to 06:00 runs until Saturday morning), or give it a daily, weekly or monthly data cap that blocks or slows the app once it's used up. A monthly cap can start over on your plan's billing day instead of the 1st: pick it under **Resets on day**. The cap keeps counting through restarts and reboots. Turning a rule off keeps it for later, and turning it back on starts its data cap over. **Undo** brings back one you deleted, with the data it had already used. A rule on a program's full path shows **Program not found** once that file is gone, and **Remove missing** deletes all of those at once, with one **Undo** for the lot. A path with a wildcard, on a network folder or on a drive that isn't plugged in never counts as gone. The **Connections** section narrows a rule to some of the app's traffic, such as one address range, a protocol, or remote ports written like `443`, `27015-27050` or `80, 443, 8000-8100`. The form's **Networks** section keeps a rule to a metered connection, to networks you name, or both, and **Add current network** fills in the one you're on. The rule turns on a few seconds after the PC joins one of them and off a few seconds after it leaves.
 
 **Export** saves your rules to a JSON file and **Import** loads one, on this PC or another. Import also reads the `rules.json` the service keeps in `%ProgramData%\OpenNetLimit`, which it saves every time a rule changes. The alerts list under the rules tells you when an app, or every app, goes over a speed you pick. Changing rules or alerts needs the app running as administrator.
 
 ### Check traffic history
 
-Open **History**, pick an app or keep **All apps**, then switch between the last 24 hours, 7 days and 30 days. **Export** saves what the chart shows as a CSV file with times in your time zone. Data stays in `%ProgramData%\OpenNetLimit\traffic.db`.
+Open **History**, pick an app or keep **All apps**, then switch between the last 24 hours, 7, 30 and 90 days, and 12 months. **Export** saves what the chart shows as a CSV file with times in your time zone. Data stays in `%ProgramData%\OpenNetLimit\traffic.db`.
+
+History is kept for 90 days unless you change that in **Settings**. The hour-by-hour detail can stay from 30 to 365 days. Daily totals take far less room and can stay from 90 days to always, and once they're kept longer than 90 days, **12 months** can be picked. If you choose to keep less, a line in the app says what will be removed and when, and **Undo** puts it back until then.
 
 ### Pause for games
 
@@ -152,7 +170,7 @@ To skip the clicking, open **Settings** and list your games under **Pause while 
 ./onl.exe api-key set --generate
 ```
 
-`selftest` limits the CLI itself for a few seconds and tells you whether the limit held. `pause` exits with code 2 when another program keeps the driver loaded, and says which one. Over REST they're `POST /api/v1/engine/pause?stay=true` and `POST /api/v1/engine/resume`. `pc-limit set` takes KB/s like `rules add`, `--include-lan` counts the local network too, and `pc-limit off` turns it off. Plain `ask` lists the apps waiting in Ask mode, and `ask answer <id> allow` (or `once`, `block`, `limit --download 512`) answers one. `--csv` prints hourly or daily stats as CSV for a spreadsheet. `diagnose` saves a zip to attach to a bug report, with keys, secrets, user names, email addresses and remote addresses taken out. `--metered-only` and `--network "Home WiFi"` (repeat it for more) keep a rule to a metered connection or to the networks you name. In a prompt run as administrator, changes work without setting up an API key. `api-key set` keeps a key for your scripts where only the service can read it. Add `--generate` and it makes one and shows it once. `api-key clear` removes it.
+`selftest` limits the CLI itself for a few seconds and tells you whether the limit held. `pause` exits with code 2 when another program keeps the driver loaded, and says which one. A change that's in force but couldn't be saved exits with code 2 too, and says why. Over REST they're `POST /api/v1/engine/pause?stay=true` and `POST /api/v1/engine/resume`. `--download` and `--upload` take KB/s, or a speed with its unit like `20Mbps` or `2.5MB/s`. With `pc-limit set`, `--include-lan` counts the local network too, and `pc-limit off` turns it off. Plain `ask` lists the apps waiting in Ask mode, and `ask answer <id> allow` (or `once`, `block`, `limit --download 512`) answers one. `--csv` prints hourly or daily stats as CSV for a spreadsheet. `diagnose` saves a zip to attach to a bug report, with keys, secrets, user names, email addresses and remote addresses taken out. `--metered-only` and `--network "Home WiFi"` (repeat it for more) keep a rule to a metered connection or to the networks you name. In a prompt run as administrator, changes work without setting up an API key. `api-key set` keeps a key for your scripts where only the service can read it. Add `--generate` and it makes one and shows it once. `api-key clear` removes it. `virustotal-key set` and `virustotal-key clear` do the same for the key OpenNetLimit looks programs up on VirusTotal with. `data remove` stops the service and deletes your rules, history, settings and saved keys.
 
 See the [CLI and REST API guide](docs/automation-api.md) for authentication, remote access, and the complete endpoint list.
 
@@ -167,7 +185,7 @@ dotnet test OpenNetLimit.sln -c Release
 ./scripts/build-release.ps1
 ```
 
-`build-release.ps1` also builds the installer, which needs [Inno Setup](https://jrsoftware.org/isinfo.php) 6.3 or newer. Pass `-SkipSetup` to build only the ZIP.
+`build-release.ps1` also builds the installer, which needs [Inno Setup](https://jrsoftware.org/isinfo.php) 7.1.1 or newer. Pass `-SkipSetup` to build only the ZIP.
 
 To see what the engine costs on your PC, run the loopback benchmark once with the service stopped and once with it running.
 
@@ -181,17 +199,41 @@ The screenshot script works on separate Windows desktops and never switches away
 ./scripts/capture-marketing.ps1
 ```
 
-## Add a language
+## Translating
 
-The app ships in English, Spanish and Simplified Chinese, and a new language is a single file plus one line of code.
+The app ships in English, Spanish and Simplified Chinese. A new language is one file with the app's text, one line of code, and the setup's own few sentences. French (`fr`) stands in for yours here.
 
-1. Copy `src/OpenNetLimit.UI/Resources/Strings.resx` to `Strings.<code>.resx` in the same folder, where `<code>` is the language's culture name (`fr`, `pt-BR`, `zh-Hant`).
+1. Copy `src/OpenNetLimit.UI/Resources/Strings.resx` to `Strings.fr.resx` in the same folder. The middle part is the language's culture name, like `fr`, `pt-BR` or `zh-Hant`.
 2. Translate every `<value>`. Keep placeholders like `{0}` and `{1:N0}` exactly as they are, and leave the `name` attributes alone.
-3. Add the code to `CultureOrder` in `src/OpenNetLimit.UI/Services/LocalizationManager.cs`.
-4. Run `dotnet test OpenNetLimit.sln -c Release --filter FullyQualifiedName~LocalizationManagerTests`. It fails on any missing string or changed placeholder.
-5. Start the app and press the Language button until your language comes up.
+3. Add the same code to `CultureOrder` in `src/OpenNetLimit.UI/Services/LocalizationManager.cs`.
+4. In `installer/OpenNetLimit.iss`, add a line under `[Languages]`, like `Name: "french"; MessagesFile: "compiler:Languages\French.isl"`. Then copy each `english.` line under `[CustomMessages]` and `[Messages]`, start the copy with `french.` and translate it. Keep `%1`, `%n` and `%%ProgramData%%`. Inno Setup comes with the rest of the setup's text in many languages. If yours isn't one of them, put its `.isl` file in `installer/Languages`, where Simplified Chinese has one.
+5. Check it:
 
-Pull requests for new languages are welcome.
+   ```powershell
+   dotnet test OpenNetLimit.sln -c Release --filter "FullyQualifiedName~LocalizationManagerTests|FullyQualifiedName~InstallerTextTests"
+   ```
+
+   `EveryString_HasATranslationWithTheSamePlaceholders` fails when the app has a missing string or a changed placeholder, and `EveryText_IsThereInEveryLanguage_WithTheSamePlaceholders` does the same for the setup. Both name the file and the string.
+6. Close OpenNetLimit if it's running, then start your build in that language:
+
+   ```powershell
+   $env:OPENNETLIMIT_UI_CULTURE = 'fr'
+   dotnet run --project src/OpenNetLimit.UI -c Release
+   ```
+
+   The variable counts for that window only and doesn't change the language you use day to day. Without it, press the Language button in the status bar until yours comes up.
+
+Pick one word for each thing the app does and use it everywhere, in the app and in the setup. Simplified Chinese does it like this, and puts the name of a button or a tab in 「」:
+
+| English | Simplified Chinese |
+|---|---|
+| limit | 限速 |
+| block | 封禁 |
+| allow (the rule) | 放行 |
+| whole-PC limit | 全机限速 |
+| data cap | 流量上限 |
+
+Pull requests for new languages, and for better wording in the ones there are, are welcome.
 
 ## How it is put together
 
@@ -202,12 +244,13 @@ Pull requests for new languages are welcome.
 | `OpenNetLimit.Engine` | WinDivert interception, flow tracking, and packet scheduling |
 | `OpenNetLimit.CLI` | Scriptable access to status, rules, history, groups, and quotas |
 
-Persistent state lives in `%ProgramData%\OpenNetLimit`. The service locks that folder when it starts, so any user of the PC can read what's in it but only administrators can change it. A file another account put there gets renamed to end in `.untrusted` and isn't used, apart from a GeoIP database or a webhook manifest, which stay. The UI talks to the service over a local named pipe. Any local user can read from it, and changing rules takes administrator rights. Connections to it from other PCs are closed.
+Persistent state lives in `%ProgramData%\OpenNetLimit`. The service locks that folder when it starts, so any user of the PC can read what's in it but only administrators can change it. The `plugins` folder in it is the exception. Only administrators and the system can read that one, because a webhook's address works like a password. A file another account put there gets renamed to end in `.untrusted` and isn't used, apart from a GeoIP database or a webhook manifest, which stay. The UI talks to the service over a local named pipe. Any local user can read from it, and changing rules takes administrator rights. Connections to it from other PCs are closed. The UI and `onl` check that the pipe belongs to Windows or an administrator before they send anything, so a program that takes the pipe's name while the service is stopped gets nothing, and they say which program it is. A service you run from source has to run as administrator for them to talk to it.
 
 ## Documentation
 
 - [CLI and REST API](docs/automation-api.md)
 - [Driver trust and enterprise deployment](docs/enterprise-driver-deployment.md)
+- [Translating the app](#translating)
 - [Third-party notices](THIRD-PARTY-NOTICES.txt)
 - [Changelog](CHANGELOG.md)
 

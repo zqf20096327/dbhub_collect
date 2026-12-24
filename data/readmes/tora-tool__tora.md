@@ -7,8 +7,25 @@ source.
 
 **Testers wanted:** see [Help test TOra 4.0](https://github.com/tora-tool/tora/issues/172).
 
+![TOra's Flow workspace in Dark: a query, its rows and its join graph](docs/images/flow-dark.png)
+
+**The new Flow workspace is the default**: a new installation opens in it,
+in Dark. To change it, open **Preferences → Global Settings → Theme and
+style**: choose **Flow**, **Modern** or **System** (TOra's classic look) in
+the first box, and **Light**, **Dark** or **System** in the second. An
+upgrade from an earlier TOra keeps the look you had.
+
 ## What's new in 4.0
 
+- **The Flow workspace.** A new arrangement of the window: your
+  connections with their objects as one tree at the left, the tools as
+  tabs, the assistant at the right, in Light or Dark. A right-click on an
+  object in the tree describes it, gives its DDL, counts its rows, opens,
+  compiles, tests or debugs code, and changes tables. A new profile starts
+  with it; the classic look stays one choice away (Preferences, Global
+  Settings, Theme).
+- **Test a routine.** The Test tab runs one procedure or function with
+  its parameters in a grid, with or without the debugger.
 - **Qt 6.** Rebuilt on Qt 6 and C++20, with sharp icons at any size and
   light and dark editor schemes.
 - **New PL/SQL parser and formatter.** SQL and PL/SQL are parsed by an
@@ -82,6 +99,10 @@ If you do turn it on, you stay in control. The assistant works through
 the same screens and checks you do, it shows every step it takes, and it
 never commits a change to your database. Committing is always yours to
 do.
+
+TOra gives the agent its tools over MCP (Model Context Protocol), so any
+agent that supports MCP can use them: schema lookups, queries, compiling,
+the editor. The tools are there while an Assistant session runs in TOra.
 
 Use it, ignore it, or try it later. TOra is yours either way.
 
@@ -162,6 +183,35 @@ Known limits: MySQL and MariaDB show a DATETIME(6) to the millisecond;
 after a CALL on MySQL TOra cannot tell whether the procedure committed.
 Import Table Data is under Database > Import, and on a table's page in
 the Schema Browser.
+
+### Large PostgreSQL results: designed around how PostgreSQL works
+
+TOra's handling of large results starts from how PostgreSQL runs a
+statement. A statement keeps running until the server has sent its last
+row. If a client reads only the first rows and leaves the rest waiting,
+the statement and its transaction stay open on the server. Other
+sessions' ALTER TABLE, DROP, TRUNCATE and VACUUM FULL on the tables it
+reads must wait, and vacuum cannot clean up rows changed since the
+statement began.
+
+TOra therefore reads every result to its end in the background, through
+libpq's single-row mode, while you look at the first rows. Up to 16 MiB
+of rows stay in memory; the rest go to a temporary file that only your
+user account can read, deleted when you close the result. When the last
+row has arrived, TOra ends the transaction it opened for the statement,
+unless the statement changed data or you began the transaction yourself.
+Locks are held for as long as the server takes to send the result, not
+for as long as you spend looking at it.
+
+One result may use up to 1 GiB of disk; the limit is in Preferences,
+Database. A query that only reads is stopped at that limit and keeps the
+rows it received, marked as incomplete. A statement that may have changed
+data is never canceled without asking. TOra pauses it and offers to read
+the remaining rows (at the limit for one result), keep the changes and
+skip the rest, or cancel the statement and undo what it did.
+
+The design and the reasons for it are in
+[docs/RESULT-STORE.md](docs/RESULT-STORE.md).
 
 ## Saved passwords
 
@@ -352,13 +402,20 @@ connect it to Oracle.
 
 ## Screenshots
 
-The SQL editor:
+The Flow workspace in Dark, with a query, its rows and the join graph of
+the query at the left:
 
-![The SQL editor with a query and its results](src/help/images/sql-editor.png)
+![The Flow workspace in Dark with a query and its results](docs/images/flow-dark.png)
 
-The schema browser with the assistant dock:
+The Flow workspace in Light, with the Schema Browser showing a table's
+rows:
 
-![The schema browser with the assistant dock open](src/help/images/assistant-dock.png)
+![The Flow workspace in Light with the Schema Browser](docs/images/flow-light-browser.png)
+
+The classic look (Preferences, Global Settings, Theme: System), as TOra
+looked before 4.0; a profile from an earlier release keeps the look it had:
+
+![The classic look with a query and its results](docs/images/classic.png)
 
 ## Credits and history
 

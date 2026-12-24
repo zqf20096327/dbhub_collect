@@ -1,0 +1,213 @@
+# z0
+
+[![release](https://img.shields.io/github/v/release/agentum-cloud/z0)](https://github.com/agentum-cloud/z0/releases)
+[![Go reference](https://pkg.go.dev/badge/github.com/agentum-cloud/z0.svg)](https://pkg.go.dev/github.com/agentum-cloud/z0)
+[![npm](https://img.shields.io/npm/v/@agentum-cloud/z0-sdk)](https://www.npmjs.com/package/@agentum-cloud/z0-sdk)
+[![license](https://img.shields.io/github/license/agentum-cloud/z0)](LICENSE)
+
+**Let AI build your business app, in code you can still read.**
+
+You describe your business: what an order is, who may pay it, what happens next. z0 runs the rest: the web API, sign-in, permissions,
+workflows, and a door for AI agents that obeys the same rules as people.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/declare-once-dark.svg">
+  <img src="docs/diagrams/declare-once-light.svg" width="830" alt="Declare once. On the left you declare an order: its number, status, total and contact, and what can be done to it, pay and ship. From that z0 serves an API with OpenAPI 3.1, links and actions in answers (HATEOAS), and tools for AI agents through an MCP server. Also included: a policy engine that takes your rules as data, a workflow engine that takes your steps as data, and sign-in with OIDC for people and AI. Rules and workflows are changed through the same API and MCP.">
+</picture>
+
+z0 is an open-source web framework in Go, on PostgreSQL. It is not 1.0, and [some things are missing](#what-is-missing).
+Much of it was written with AI, so [it is checked hard](#why-trust-it).
+
+**[Try it](#try-it)** · [See it stop a mistake](#a-mistake-it-stops) · [How much code](#how-much-code-is-that) · [Roadmap](docs/roadmap.md)
+
+## Why z0 exists
+
+AI can build an app in an afternoon. Who checks it?
+
+In a general framework, your AI writes every endpoint, every permission check and every test. It spends tokens to write them, and again
+each time it reads them. One forgotten check is a hole. A few months later the code is spaghetti that nobody controls, the AI included.
+
+Most of that code is the same in every app. So z0 holds it once, where it can be checked properly. Your AI writes only what
+is special about your business, and you work on that, not on technical debt.
+
+## Declare once, get all of this
+
+| You get | What it does for you |
+|---|---|
+| **A web API** with OpenAPI 3.1 | Any website, phone app or program can use your app. Its documentation is made from your types |
+| **Answers that show the next step** (HATEOAS) | Each record says what this caller may do with it now, so a screen need not guess |
+| **An MCP server** | AI agents work in your app with two tools, `open` and `run` |
+| **Sign-in for people and AI** | A module you add: passwords, passkeys, second factors, API keys, OAuth and OpenID Connect. An AI gets in with its person's consent, and only the scopes granted |
+| **A policy engine** | Who may do what is data. Everything is closed until a rule opens it |
+| **A workflow engine** | Steps that wait for days, survive a restart, undo, and run on a schedule |
+| **What bigger companies ask for** | Approval by a second person, a history of changes (a module), encrypted secrets |
+
+Rules and workflows are data, so a person or an AI you allow changes them through the API or MCP while the app runs. In
+[this shop](examples/pos-mcp/README.md) an MCP client sets up all.
+
+## One data model for everything
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/one-model-dark.svg">
+  <img src="docs/diagrams/one-model-light.svg" width="830" alt="One data model. A refund request holds an amount of 150, asked by Ann, status new. The same record feeds a rule and a workflow. The rule: a manager approves, never the one who asked. The workflow has four steps, each with an operation the API already has: Ann asks for a refund; over 100, it waits for a manager; the refund is paid; the customer gets mail. Rules are checked at every step.">
+</picture>
+
+Often data, permissions and automation live in three systems, and someone must glue them together. In z0 they are one model:
+
+- **Your data is ready for rules.** A rule can read the fields you declare, except secrets, files and free-form JSON.
+- **Your operations are ready for workflows.** Create, read, list, change, delete, or an action of your own such as `approve`: each can
+  be a step. Uploads, downloads and batches cannot.
+
+A person or an AI only connects them. z0 checks each rule and each workflow against your app when it is saved, and every step of a
+workflow must pass the rules too. [examples/refund](examples/refund/README.md) runs this approval and payment.
+
+## A mistake it stops
+
+Alice writes an order. Somebody else must pay it. You hide her button, but the API still takes the request, from her or from her AI agent.
+
+In z0, you or your AI declare what can happen to an order:
+
+```go
+func (Order) Actions() []z0.Action {
+	return []z0.Action{
+		z0.Act("pay").Sets("status", "paid").From("new"),
+		z0.Act("ship").Sets("status", "shipped").From("paid"),
+	}
+}
+
+func (Order) Writers() bool { return true }
+```
+
+`Writers` remembers who wrote the order. Then one rule refuses `pay` to whoever wrote it, or had an agent write it:
+
+```json
+{"key": "four-eyes", "then": {"effect": "deny"}, "when": {"all": [
+  {"field": "$request.action", "eq": "pay"},
+  {"field": "$request.writers", "intersects": {"set": [
+    {"ref": "$actor.id"}, {"ref": "$actor.via"}]}}]}}
+```
+
+Alice tries to pay, or sends her agent. Both get this:
+
+```text
+403 {
+  "code": "forbidden",
+  "decision": "orders",
+  "detail": "a policy refused the request",
+  "row": "four-eyes",
+  "status": 403,
+  "title": "Forbidden"
+}
+```
+
+Bob pays. Your AI wrote no check in any endpoint, so it forgot none. Whoever may change the rules can remove this one, unless
+[a second person must approve](docs/policy.md#approvals). [Run it](examples/orders/README.md).
+
+## How much code is that?
+
+Our [example ERP](examples/erp/README.md) runs twenty business cases, from quotes to payroll, on **1,147 lines of Go, 138 of SQL and
+128 KB of rules and workflows written as JSON**. It stands on more than 50,000 lines of z0 that you neither write nor maintain.
+
+The big codebase still exists, but every app shares it, and it is not yours to carry. The ERP's tests are not counted, it has no screens,
+and its bank and other outside services are stand-ins. We have not built it in another framework to compare.
+
+## Who it is for
+
+- **You run a business** and build with AI, or with a developer. You can read and change the rules without touching the code.
+- **You are a developer who codes with AI.** You review business logic, not the hundredth permission check.
+
+## Try it
+
+With Go 1.27, PostgreSQL 18 and its `psql`, in an empty directory:
+
+```sh
+mkdir shop && cd shop
+go mod init example.com/shop
+go get -tool github.com/agentum-cloud/z0/cmd/z0
+go tool z0 init
+go mod tidy
+go generate ./...
+createdb shop  # PostgreSQL 18 or later
+export DATABASE_URL=postgres://localhost/shop
+go run . ddl | psql "$DATABASE_URL"
+go run . init --owner ann  # puts the first tables in force; ann may change them
+DEV_LOGIN=1 go run .  # open http://localhost:8080/_explorer and give the token ann
+```
+
+Open `/invoices` and create an invoice. Then give the token `bob`: he does not see it. That rule is a row of `policy/seed.json`.
+
+Now ask your coding agent, in that folder:
+
+> Read AGENTS.md. Add payments to invoices. Everyone signed in may read invoices and record a payment, but whoever wrote an invoice may
+> not record its payment. Apply it to my trial app as ann, and show me ann refused and bob accepted.
+
+**The trial login has no password.** It is for your own machine, off unless `DEV_LOGIN=1`. Never put a proxy or a tunnel in front of
+it, and delete it before you serve anyone.
+
+## Why trust it?
+
+A hole in z0 is a hole in every app on it. It is also fixed once, and your app gets the fix by updating. So:
+
+1. **Automated tests check the code.** [Every promise](docs/stability.md) names its test (TestStabilityIsComplete).
+2. **Math checks the core rules.** [z0-laws](https://github.com/agentum-cloud/z0-laws) holds the proofs, in Lean, a language where the
+   computer checks each step.
+3. **We audit the proofs.** A proof can be valid and say nothing useful. [notqed](https://github.com/agentum-cloud/notqed) looks for that.
+
+> Like Cedar, z0 models its core rules in Lean 4 and proves them with machine-checked proofs, using only Lean's standard axioms. The
+> proofs are about the model; tests check the Go code. Cedar's second step, checking the real code against the model on random inputs, is
+> on our roadmap.
+
+## What is missing
+
+- No outside security audit yet, and no 1.0: [stability](docs/stability.md) says what may change.
+- No admin UI: a page to explore the API, not an admin panel, and [a TypeScript client](contrib/ui/web/packages/sdk/README.md)
+  to build your own screens.
+- z0 enforces the rules you write. It cannot know that you wrote the right ones, or tell a person from an AI that holds that person's
+  own token.
+
+[What z0 does not protect](docs/threat-model.md).
+
+## What works today
+
+All but the admin UI is built and tested. The API and agent tools are **Stable**: changed only with a warning. The
+rest, and how a rule is written, **works, but may change** before 1.0 ("Experimental" in [stability](docs/stability.md)).
+
+<details><summary>Every feature, its status and the test that holds it</summary>
+
+| What you get | Status | Test |
+|---|---|---|
+| [An API from your types](docs/schema.md): filters, pages, batches, OpenAPI | Stable | TestListFiltersAndSort, TestBatchDoesEveryOperationInOrder, TestTheOpenAPINamesOfOneResource |
+| [One rule on every path](docs/policy.md), read in the write's transaction | Stable | TestAPolicyIsNotBypassedByBatchOrMCP, TestAWriteRacingAnActivationIsJudgedByTheTableItReads |
+| [Closed until a table opens it](docs/policy.md#closed-by-default) | Stable | TestAnAppWithNoRuleOpensNothing |
+| [Tools for AI agents (MCP)](docs/mcp.md) | Stable | TestTheToolsAndWhatTheyTellAHost |
+| [A browser explorer](docs/hypermedia.md), not an admin panel; its page may change | Stable | TestTheRootLinksTheExplorerAndOpenAPIAndSendsABrowserToTheExplorer |
+| [An old copy never overwrites; a request sent twice counts once](docs/lifecycle.md) | Stable | TestETagAndIfMatch, TestIdempotentCreateReplays |
+| [Who made and last changed a record](docs/hypermedia.md#4-system-fields) | Stable | TestSystemFields |
+| [Secrets in no answer](docs/schema.md#secret) | Stable | TestSecretNeverLeaves |
+| [Secrets encrypted in the database](docs/schema.md#secret) | Works, may change | TestSecretIsSealedAtRest |
+| [Migrations planned from your types](docs/operating.md#migrations) | Stable | TestMigrateDiffThenCheckThenLint |
+| [Answers list the actions you may take](docs/hypermedia.md) | Works, may change | TestARuleThatDeniesAMoveRefusesItAndHidesItsControl |
+| [A status changes by named steps](docs/lifecycle.md) | Works, may change | TestAStrictFieldOverREST, TestTwoRacingMovesHaveOneWinner |
+| [An agent's write counts as its person's](docs/policy-reference.md#separation-of-duties-the-writers-of-a-record) | Works, may change | TestNobodyPaysTheirOwnOrder, TestTheAgentOfTheCreatorIsRefusedToo |
+| [Approval by a second person](docs/policy.md#approvals) | Works, may change | TestFourEyesActivation, TestSecondUseRefused |
+| [High-impact actions are marked](docs/mcp.md) | Works, may change | TestAHighImpactRowIsMarkedOnEverySurface |
+| [Your code after a save, again if it fails](docs/outbox.md) | Works, may change | TestAHandlerGetsOneEventPerWriteAndNoActor, TestAFailingHandlerIsCalledAgainAndItsSiblingIsNot |
+| [Flows that wait, undo and run on schedule](docs/flow.md) | Works, may change | TestWaitSurvivesRestart, TestCompensateReverseOrder, TestMissedWindowRunsOnce |
+| [A history of changes](docs/audit.md) | Works, may change | TestEveryOperationLeavesOneRow |
+| [Settings within limits](docs/settings.md) | Works, may change | TestAWriteIsHeldToTheBoundsAndInForceAtOnce |
+| [A list of every operation](docs/schema.md#the-catalogue) | Works, may change | TestTheCatalogueRouteServesTheOperationsInOrder |
+| [Files in PostgreSQL or S3](docs/schema.md#files) | Works, may change | TestFilesContract, TestAppFilesInTheBucket |
+| [Sign-in by your identity provider](docs/auth.md) | Works, may change | TestAuthTheVerifierCannotLetARequestThroughByFailing, TestDiscovery |
+| [Or by z0](docs/identity.md): passwords, passkeys, codes, API keys, OAuth provider | Works, may change | TestLoginRequiresAVerifiedEmail, TestEveryPasskeyCeremonyRequiresUserVerification, TestMFAStepOnce, TestAKeyIsNeverWiderThanItsMinterAndNeverHoldsTheOldKeysScope, TestACodeIsIssuedOnceADenialConsumesAndAnExpiredOrSignedOutRequestIsGone |
+| [Admin UI](docs/roadmap.md) | Not built yet | none |
+
+</details>
+
+## More
+
+- [Declaring data](docs/schema.md), [rules](docs/policy.md), [workflows](docs/flow.md), [AI agents](docs/mcp.md),
+  [sign-in](docs/identity.md), [operating](docs/operating.md), [plugins](docs/plugins.md), [relations](docs/relations.md),
+  [who is who](docs/who-is-who.md), [evaluating](docs/evaluating.md), [ui](docs/ui.md),
+  [front ends](docs/frontend.md), [third party](THIRD_PARTY.md).
+- [Report a security problem](SECURITY.md), [contribute](CONTRIBUTING.md), [how a change is checked](docs/contributing.md).
+- License: [Apache-2.0](LICENSE).

@@ -2,13 +2,12 @@
 
 **Give your AI agent memory that lasts — and see the cloud tokens it never had to spend.** Persistent sessions, knowledge graphs, local tool-routing, and an auditable savings meter. Memory is fully local and free.
 
-> **Current release: v20.24.1 — a session keeps its memory after a compaction**
-> When Claude Code or Codex compacts a long conversation, Prism gives the session
-> back its project and conversation id, so the next save lands in the same place.
-> After updating, run `prism connect --refresh --no-models` once and restart your
-> agents. In Codex, also trust the three Prism entries under `/hooks`. The plugin
-> alone does not include this; it needs `prism connect`.
-> [What's new](#whats-new-in-v20241)
+> **Current release: v20.24.2 — saved means saved, and your provider settings work again**
+> When two windows wrote to the memory on your computer at the same moment, entries could be called saved and be
+> missing later. That is repaired. The default models for your own Claude, OpenAI or Gemini key are current again, and
+> the dashboard saves your provider settings. A Factory job now follows only the computer that started it: finish or
+> stop running jobs before you update, then restart your agents.
+> [What's new](#whats-new-in-v20242)
 
 [![npm](https://img.shields.io/npm/v/prism-mcp-server?color=cb0000&label=npm)](https://www.npmjs.com/package/prism-mcp-server)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-00ADD8)](https://github.com/modelcontextprotocol/servers)
@@ -63,13 +62,13 @@ Then, in the dashboard:
    coder and reviewer, then **Save coding preference**.
 3. **3. Test** → Backend **Ollama**, Purpose **Coder** → **Test saved model**.
 
-![Dashboard Ollama models box: the same 35B Ollama model saved for coder and reviewer, stored at 32.6 GiB, with a host RAM estimate of 19.1 GiB](docs/screenshots/local-ai-ollama-models.png)
-
-![Dashboar
+![Dashboard Ollama models box: the same 35B Ollama model saved for coder and reviewer, stored at 32.6 GiB, with a host RAM estimate of 19.1 GiB](docs/screenshots
 
 [...截断...]
 
-d Test panel: a coder test on Ollama passed and the model replied LOCAL_READY](docs/screenshots/local-ai-ollama-test-coder.png)
+/local-ai-ollama-models.png)
+
+![Dashboard Test panel: a coder test on Ollama passed and the model replied LOCAL_READY](docs/screenshots/local-ai-ollama-test-coder.png)
 
 ## How Prism compares
 
@@ -107,4 +106,4 @@ Cloud sync, cloud answers and team features come with a Synalux account that inc
 
 ## What Prism gives you
 
-- **Session memory that survives restarts** — resume projects with ha
+- **Session memory that survi

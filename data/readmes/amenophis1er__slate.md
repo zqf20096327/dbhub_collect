@@ -82,6 +82,9 @@ is installed; if slate was added before it, undo that with `claude mcp remove --
 - Optional git-driven moves: a first commit moves an item to active, landing on the default branch moves it to review.
 - `slate shipped` after a release moves the items its commits name to done; `slate hooks install --require`
   refuses a commit that names no item.
+- Issues: an inbox in front of each board. An agent or a script reports a problem to any project (`file_issue`,
+  `slate issue`, or a POST); repeats add to its count, and nothing reaches the board until you accept it as a card,
+  close it as a duplicate or dismiss it.
 - Artifacts: documents, sheets, drawings, design boards and small web pages an agent writes into the project (a plan,
   a comparison table, a diagram, logo ideas, a dashboard), shown on their own page and updated there as the agent rewrites them. You can edit
   them too, and every revision is kept. Artifacts that belong to no repository go in your personal space (`ME-A1`),
@@ -208,8 +211,7 @@ keeps it up to date again. The format is specified in [docs/SPEC.md](docs/SPEC.m
 (`docs/architecture/facts.json`: packages, modules, imports, entry points, external surfaces, each with its
 `file:line`) and Mermaid views drawn only from it. `slate arch check` exits 1 when any of them is stale, so it works
 as a CI step. The `/slate:arch` skill adds agent-proposed components on top, and keeps only the edges the fact graph
-supports. `generate` uses TypeScript 7, which slate installs with itself (the repository's own is used when it is 7
-or later).
+supports. `generate` uses the TypeScript 7 that slate installs with itself, whatever version the repository has.
 
 The project's Architecture tab shows the views with their diagrams, for every TypeScript or JavaScript project: the
 first time you open the project, the server generates them into its own copy (`~/.slate/arch`), outside the repository, and
@@ -243,8 +245,11 @@ slate upgrade             # stop, back up the database, install, migrate, start 
 
 Backups go to `$SLATE_HOME/backups/` (the last five are kept). If a migration fails on the first boot of the new
 version, the server restores that backup and exits with the migration's name. `upgrade` handles global npm and pnpm
-installs and prints manual steps otherwise. The server also checks for a newer version once a day, and `status`
-shows it.
+installs and prints manual steps otherwise.
+
+The server checks for a newer version once a day. The page then says so in its sidebar, with an Update button that does
+the same as `slate upgrade`, and tabs that were open offer to reload. In a terminal, `status` shows it and other
+commands mention it once a day. Agents are not told: an update restarts Slate, so it is yours to start.
 
 ## Configuration
 
@@ -253,7 +258,8 @@ shows it.
 - `SLATE_BROWSER`: the Chromium browser that draws HTML frames, so agents see the pages they make, and makes PDFs. Not needed when
   Chrome, Edge, Chromium or Brave is in its usual place (Settings › About shows which is used). For the login service,
   which does not see your shell's variables, put `{"browser": "/path/to/it"}` in `$SLATE_HOME/config.json` instead.
-- `SLATE_NO_UPDATE_CHECK=1`: no daily check for a newer version.
+- `SLATE_NO_UPDATE_CHECK=1`: no daily check for a newer version, and no word of one. For the login service, which does not
+  see your shell's variables, put `{"updateCheck": false}` in `$SLATE_HOME/config.json` instead.
 - `SLATE_NO_START=1`: commands fail instead of starting a server when none is running.
 
 ## Commands
@@ -274,12 +280,26 @@ slate project add <name> [--path <folder>] [--workspace <workspace>]
                                    create a project; without --path it has no repository
 slate project path <project> [<folder>]
                                    its repository moved, or it has one now: point it at <folder>
+slate project pin [<project>] [--at <n>] | unpin [<project>] | pins
+                                   the projects kept at hand in the sidebar, in your order
 slate ws scan <name> [--register]  find git repositories; --register adds them as projects
 slate add "title" [--details <text> | --details-file <file>|-] [--status <key>] [--milestone <name>]
           [--priority 0-3] [--tags a,b] [--blocked-by <item>]... [--project <project>]
+slate issue "title" [--details <text> | --details-file <file>|-] [--project <project or path>] [--by <who>] [--fingerprint <id>]
+                                   report a problem to a project's Issues tab; the same one again only counts
+slate issues [--closed | --all] [--project <project or path>]
+                                   the project's inbox
+slate issues show <issue>          a report in full
+slate issues accept <issue> [--status <col>] [--top | --after <item> | --before <item>]
+                                   make it an item
+slate issues duplicate <issue> <item>
+slate issues dismiss|reopen <issue>
 slate edit [item] [--title <t>] [--details <text> | --details-file <file>|-] [--milestone <m>|none]
            [--priority 0-3] [--tags a,b] [--expect <revision>]
                                    change only the fields given
+slate tick [item] [<point>] [--under <heading>]
+                                   tick one point of the item's checklist; without one, list them
+slate untick [item] <point> [--under <heading>]
 slate search <text> [--all] [--all-projects | --project <project>] [--status <col>] [--milestone <m>] [--tag <t>] [--limit <n>]
                                    items of this project with the text; --all includes done ones
 slate next [--milestone <name>|none] [--project <project>]

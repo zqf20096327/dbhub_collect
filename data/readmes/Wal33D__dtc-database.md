@@ -20,15 +20,15 @@ Values below are from `data/dtc_codes.db` (`locale='en'`):
 
 | Category | Count |
 |----------|-------|
-| Total code definitions (rows) | 18,805 |
-| Unique DTC codes | 12,128 |
-| Generic OBD-II definitions | 9,415 |
-| Manufacturer-specific definitions | 9,390 |
-| Manufacturers (excluding `GENERIC`) | 33 |
-| Powertrain (`P`) | 14,821 |
-| Body (`B`) | 1,465 |
-| Chassis (`C`) | 985 |
-| Network (`U`) | 1,534 |
+| Total code definitions (rows) | 18,655 |
+| Unique DTC codes | 12,122 |
+| Generic OBD-II definitions | 9,341 |
+| Manufacturer-specific definitions | 9,314 |
+| Manufacturers (excluding `GENERIC`) | 32 |
+| Powertrain (`P`) | 14,719 |
+| Body (`B`) | 1,445 |
+| Chassis (`C`) | 964 |
+| Network (`U`) | 1,527 |
 
 ## Sister Projects
 
@@ -131,12 +131,11 @@ Use the library module under `android/dtc-database-android/`.
 dtc-database/
 ├── data/
 │   ├── dtc_codes.db                  # SQLite database (~3.1 MB)
-│   └── source-data/                  # 37 source text files
+│   └── source-data/                  # 36 source text files
 ├── python/
 │   └── dtc_database.py               # Python wrapper
 ├── java/
-│   ├── DTCDatabaseCore.java          # JVM core wrapper
-│   └── DTCDatabaseAndroid.java       # Legacy Android wrapper (kept for reference)
+│   └── DTCDatabaseCore.java          # JVM core wrapper
 ├── android/
 │   └── dtc-database-android/         # Android library module
 ├── typescript/

@@ -314,12 +314,12 @@ Region configuration lives in both spellings: the region `Charts configJSON` (`d
 
 #### Chart — targets
 
-Reference values drawn as an overlay on the plot — not a billboard series, so they add no legend and no tooltip entry. `target` takes both shapes: a single number draws ONE horizontal line across the plot area; an array draws one tick mark per x category (index-aligned to the categories). Targets are also data-borne — individual rows may carry `target`/`targetColor`, and the data wins per category while the config channel fills the gaps. Scope: a category x axis (`x.type: category`) and a supported chart type (bar, line, spline, step, the area family, scatter, candlestick, boxplot); anything else logs ONE console warning and is ignored. A configured target forces SVG rendering for that chart.
+Reference values drawn as an overlay on the plot — not a billboard series, so they add no legend and no tooltip entry. `target` takes both shapes: a single number draws ONE horizontal line across the plot area; an array draws one tick mark per x category (index-aligned to the categories). Targets are also data-borne — individual rows may carry `target`/`targetColor`, and the data wins per category while the config channel fills the gaps. Scope: a category x axis (`x.type: category`) and a supported chart type (bar, line, spline, step, the area family, scatter, candlestick, boxplot); anything else logs ONE console warning and is ignored. A configured target forces SVG rendering for that chart. While a target is active on a chart, its data labels (the value labels on the marks) are hidden — the marker sits right on the bar tops, where the value labels would collide with it; the marker alone carries the statement.
 
 | Setting (region `d3JSchart`) | Per-item name | Type | Possible values / example | What it does |
 |------------------------------|---------------|------|---------------------------|--------------|
 | `target` | `target` | number or number[] | `150`, `[120, 140, 160]` | A number draws one horizontal line; an array draws one tick per x category |
-| `targetColor` | `targetColor` | text | `"#d9534f"`, `null` | Marker colour; `null`/empty resolves the theme's palette primary (`--ut-palette-primary`) at draw time |
+| `targetColor` | `targetColor` | text | `"#d9534f"`, `null` | Marker colour; `null`/empty resolves the theme's status danger colour (`--ut-status-danger`) at draw time |
 | `targetLabel` | `targetLabel` | text | `"Target"` | Label at the right end of the line (single-number shape only) |
 
 Target configuration lives in both spellings: the region `Charts configJSON` (`d3JSchart.target`) and the per-item `itemConfig.target` (per-item wins). The data-borne targets ride the rows themselves (`target`/`targetColor` fields — see "What each item type expects as data" below).

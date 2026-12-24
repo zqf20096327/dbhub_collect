@@ -7,21 +7,34 @@
 **The CRM that fills itself. Just ask your AI.**
 
 supacrm is an open-source CRM that your AI assistant reads and writes over MCP: one Postgres, one row per person, two
-tools. Ask who somebody is and what you promised them. Every line of the answer says when it was said, and where.
+tools. It is for founders, freelancers and small teams who already work in an AI assistant. Ask who somebody is and what
+you promised them. Every line of the answer says when it was said, and where.
 
 ![An assistant is told about a call; the person moves on the board and gets a reminder](docs/img/demo.gif)
 
 *You say "I just called Sara, she wants a proposal, remind me today". One `supacrm_log` call, and Sara moves on the board.
 Invented people.*
 
-**Start, hosted and free.** Paste this in a new chat with your assistant:
+**Start, hosted and free,** with Claude, Claude Code, Codex or Cursor (ChatGPT: some plans only). The hosted CRM keeps
+names, contact details and one dated line per exchange; it never sends a message; you can have it all deleted
+([privacy](https://supacrm.ai/privacy)). Or [keep everything on your machine](docs/self-host.md).
+
+Paste this in a new chat with your assistant. The link is a plain-text setup guide, so you can read it first:
 
 ```
 set up supacrm - https://supacrm.ai/llms.txt
 ```
 
 A coding agent (Claude Code, Codex, Cursor) adds it by itself. Claude and ChatGPT tell you the clicks only you can make.
-Then you sign in with Google or an email link. Fair use: one workspace per team, up to 25 members.
+
+Which ChatGPT plans can add it: OpenAI’s help page says Business, Enterprise and Edu only; its pricing page shows “Developer mode (beta)” on Plus and Pro, not on Free or Go (both read on 24 December 2026). We have not tried it on a Plus account.
+Sources: [OpenAI help](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [ChatGPT plans](https://chatgpt.com/pricing/).
+
+Then you sign in with Google or an email link (reading it on your phone? type the six digits it carries where you asked). Fair use: one workspace per team, up to 25 members.
+
+<a href="apps/site/public/demo/first-sign-in.mp4"><img src="apps/site/public/demo/first-sign-in.jpg" width="300" alt="Forty seconds, no sound: from the sign-in page to an assistant that knows one person"></a>
+
+*[Watch the first sign-in, 40 seconds, no sound](apps/site/public/demo/first-sign-in.mp4). Our own screens and the real tool answer; an invented person.*
 
 **Or on your machine, with 37 invented people.** It needs Docker and nothing else, no account:
 
@@ -46,7 +59,11 @@ Type `/mcp`, pick supacrm, then Authenticate, and give the same key. Now say thr
 [Your own workspace instead of the demo](docs/self-host.md) · [Every assistant](docs/connect.md) ·
 [The docs](https://supacrm.ai/docs)
 
-## Who makes it
+## Who makes it, and why
+
+I already had a CRM for my own company, and it only knew what it had access to. My AI assistant knew much more about the
+people I deal with. So I turned it around: the assistant does the work, and the CRM is what it reads and writes, whatever
+tools you use.
 
 I'm [Alexandre Sarfati](https://github.com/alexandre-sarfati). I build supacrm alone, and most of the code is written with AI
 assistants. What I chose and what I refused is in [docs/decisions.md](docs/decisions.md), with the reasons.
@@ -54,7 +71,7 @@ assistants. What I chose and what I refused is in [docs/decisions.md](docs/decis
 If something breaks or confuses you, [open an issue](https://github.com/alexandre-sarfati/supacrm/issues): that is
 what I fix first. Whoever reports or fixes something is thanked by name in the release notes. Two places to start:
 [connect Chatwoot](https://github.com/alexandre-sarfati/supacrm/issues/3) and
-[the local kit on Linux](https://github.com/alexandre-sarfati/supacrm/issues/4).
+[the local kit on Linux, with real accounts](https://github.com/alexandre-sarfati/supacrm/issues/4).
 
 ## What you can ask
 
@@ -95,20 +112,23 @@ claude plugin install supacrm@supacrm
   answered 33 questions of 33, supacrm 24 ([the test, every answer, and what we fixed](bench/namesake/README.md)).
 - **Not proven.** It is weeks old, and one person builds it.
 - **Not finished.** The code still says `gtmsync` in places (package names, some settings: `docs/rename.md`). The
-  local kit that reads your mailbox and WhatsApp runs on a Mac only. The hosted app is one deployment in one
+  local kit that reads your mailbox and WhatsApp is used on a Mac: on Linux its
+  scripts and tests run, no account was connected, and mail cannot be sent from it ([what differs](kit/INSTALL.md#on-linux)). The hosted app is one deployment in one
   region, run by one person. The demo above replays a real tool call on the demo workspace beside the real board.
 
 ## Roadmap
 
 - A brand-new team gets its first brief on the hosted app with no help.
-- The local mail and WhatsApp helper on Linux ([#4](https://github.com/alexandre-sarfati/supacrm/issues/4)).
+- The local mail and WhatsApp helper, tried with real accounts on Linux ([#4](https://github.com/alexandre-sarfati/supacrm/issues/4)).
 - Chatwoot messages land on the right person ([#3](https://github.com/alexandre-sarfati/supacrm/issues/3)).
 - Rename the old code name `gtmsync` to supacrm.
 
 ## More
 
-- Run it yourself: [Docker, from source, Render, Railway, Vercel](docs/self-host.md). How it works:
+- Run it yourself: [Docker, from source, Render, Railway, Vercel](docs/self-host.md), with
+  [backup, restore and upgrade](docs/self-host.md#back-up-restore-upgrade). How it works:
   [architecture](docs/architecture.md).
+- Two records of one person: [what a merge keeps, which side wins, whether it can be undone](docs/merge.md).
 - Questions and ideas: [Discussions](https://github.com/alexandre-sarfati/supacrm/discussions). By mail:
   alexandre@docduo.com. By voice: [book a call](https://cal.com/alexandre-sarfati/supacrm).
 - [Contributing](CONTRIBUTING.md) · [Conduct](CODE_OF_CONDUCT.md) · [Security, and how outside text is treated](SECURITY.md) ·

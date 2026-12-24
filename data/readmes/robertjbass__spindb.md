@@ -63,14 +63,16 @@ SpinDB supports **22 database engines** across **5 platform architectures**, all
 | 🧭 **Qdrant** | Vector Search | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 🔍 **Meilisearch** | Full-Text Search | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 🛋️ **CouchDB** | Document Store | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 🪳 **CockroachDB** | Distributed SQL | ✅ | ✅ | ✅ | ✅ | ✅ |
-| 🌀 **SurrealDB** | Multi-Model | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 🪳 **CockroachDB** ¹ | Distributed SQL | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 🌀 **SurrealDB** ¹ | Multi-Model | ✅ | ✅ | ✅ | ✅ | ✅ |
 | ⏱️ **QuestDB** | Time-Series | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 🤖 **TypeDB** | Knowledge Graph | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 📈 **InfluxDB** | Time-Series | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 🔮 **Weaviate** | Vector Database | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 🐯 **TigerBeetle** | Financial Ledger | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 📚 **LibSQL** | Embedded SQL Server | ✅ | ✅ | ✅ | ✅ | ❌ |
+
+> ¹ No longer actively tested. CockroachDB and SurrealDB still work, but new SpinDB releases are not tested against them and no new versions are planned. Existing versions stay available.
 
 > DocumentDB supports Linux x64/ARM64 and macOS 14+ ARM64, with an authenticated loopback listener by default. Explicit external binding is available for trusted networks behind a TLS terminator. See [its engine notes](engines/documentdb/README.md) for connection and platform details.
 
@@ -214,6 +216,7 @@ spindb start mydb
 spindb connect mydb
 spindb backup mydb
 spindb restore mydb backup.dump
+spindb restore mydb backup.dump --force          # Replace a database (keeps a copy)
 spindb restore mydb backup.dump --into-existing  # In-place restore (no DROP DATABASE)
 spindb clone mydb mydb-copy
 spindb delete mydb -f

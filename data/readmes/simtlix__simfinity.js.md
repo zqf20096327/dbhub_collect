@@ -2,6 +2,8 @@
 
 # Simfinity.js
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-simtlix-simfinity-js-446e516d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-simtlix-simfinity-js-446e516d)
+
 A Node.js framework that turns GraphQL object types into generated queries, mutations, relationships, and database storage. Use the established MongoDB/Mongoose facade or the PostgreSQL 15+ facade with real tables and foreign keys.
 
 Read the [documentation website](https://simtlix.github.io/simfinity.js/): start with the [quick start](https://simtlix.github.io/simfinity.js/guide/getting-started.html), explore the [guides](https://simtlix.github.io/simfinity.js/guide/schema.html), or consult the [API reference](https://simtlix.github.io/simfinity.js/reference/api.html). The website source is in [`docs/`](docs/).
@@ -50,17 +52,17 @@ For builds and hosting, see the [website maintainer guide](docs/.vitepress/READM
   - [Custom Error Classes](#custom-error-classes)
 - [Optimistic concurrency](#optimistic-concurrency)
 - [State Machines](#-state-machines)
-- [Controllers & Lifecycle Hooks](#️-controllers--lifecycle-hooks)
+- [Controllers & Lifecycle Hooks](#️-controllers--lif
+
+[...截断...]
+
+ecycle-hooks)
   - [Hook Parameters](#hook-parameters)
   - [After-commit callbacks](#after-commit-callbacks)
 - [Query Scope](#-query-scope)
   - [Overview](#overview)
   - [Defining Scope](#defining-scope)
-  - [
-
-[...截断...]
-
-Scope for Find Operations](#scope-for-find-operations)
+  - [Scope for Find Operations](#scope-for-find-operations)
   - [Scope for Aggregate Operations](#scope-for-aggregate-operations)
   - [Scope for Get By ID Operations](#scope-for-get-by-id-operations)
   - [Scope Function Parameters](#scope-function-parameters)
@@ -122,4 +124,4 @@ Scope for Find Operations](#scope-for-find-operations)
 npm install @simtlix/simfinity-js graphql@^16.11.0 mongoose@^9.13.4
 ```
 
-**Prerequisites**: Simfinity.js requires `mongoose` and `graphql` as peer dependencies. Keep them within the ranges above so your application and Simfinity share a single Mongoose and GraphQL instance; npm reports an out-of-range version as a peer conflict. The MCP transports need the optional peer `@modelcontextprotocol/sdk@^1.31.0`, which is not installed automatically, and `graphql-middleware` is not
+**Prerequisites**: Simfinity.js requires `mongoose` and `graphql` as peer dependencies. Keep them within the ranges above so your application and Simfinity share a single Mongoose and GraphQL instan

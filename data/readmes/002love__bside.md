@@ -87,7 +87,14 @@ bside ui
 
 It opens at <http://127.0.0.1:8787>. To collect songs all the time, also when the dashboard is closed, run `bside service install` once and open the dashboard with `bside ui --no-log`.
 
-**Desktop app**: download it for macOS, Windows or Linux from the [latest release](https://github.com/002love/bside/releases/latest). On a Mac, [one more step](docs/install.md#desktop-app) is needed the first time.
+**Desktop app**: download it for macOS, Windows or Linux from the [latest release](https://github.com/002love/bside/releases/latest). On a Mac, [one more step](docs/install.md#desktop-app) is needed the first time. If bside runs on your server already, the app can [show that one](docs/docker.md#one-history-for-the-server-and-the-app).
+
+**Desktop app on Arch Linux**, as a package:
+
+```bash
+curl -LO https://github.com/002love/bside/releases/latest/download/bside-x86_64-linux.pkg.tar.zst
+sudo pacman -U bside-x86_64-linux.pkg.tar.zst
+```
 
 **Docker and home servers**: `ghcr.io/002love/bside`, for amd64 and arm64. The [Docker guide](docs/docker.md) has a compose file to copy.
 
@@ -103,16 +110,17 @@ It opens at <http://127.0.0.1:8787>. To collect songs all the time, also when th
 
 | Guide | What is in it |
 | --- | --- |
-| [Installing and updating](docs/install.md) | Every system, building from source, servers without a screen |
+| [Installing and updating](docs/install.md) | Every system, building from source, servers without a screen, uninstalling |
 | [Docker](docs/docker.md) | Compose files, home server, signing in, backups |
 | [What bside does](docs/features.md) | Every feature in detail, and its limits |
 | [Commands](docs/commands.md) | The whole command line, with examples |
-| [Access from other devices](docs/access.md) | Password, Tailscale, reverse proxies |
+| [Access from other devices](docs/access.md) | Password, Tailscale, bside as an app on your phone, reverse proxies |
 | [Jam](docs/jam.md) | Listening together, who can do what, phones |
 | [Party queue](docs/party.md) | Rooms, rules for guests, the relay |
 | [README cards and OBS](docs/cards.md) | Cards for GitHub, overlay for streams |
 | [Running your own relay](docs/relay.md) | For cards, parties and Jams without our server |
 | [Data and privacy](docs/privacy.md) | What is stored, what is sent and to whom |
+| [Code signing policy](docs/code-signing.md) | Why Windows warns, who approves releases, how to check a file |
 | [How it works](docs/how-it-works.md) | Architecture and the HTTP API |
 
 ## Contributing

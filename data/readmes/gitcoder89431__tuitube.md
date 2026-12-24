@@ -164,11 +164,14 @@ The curated channels chase the same hits, so one recording often appears as seve
 ```bash
 tuitube dedupe                    # report only (default)
 tuitube dedupe --prune            # keep one copy per song
+tuitube dedupe --same-length      # only drop copies whose length matches (via yt-dlp)
 tuitube dedupe --keep-versions    # treat remixes/slowed/feat. cuts as distinct
 tuitube dedupe --json             # machine-readable
 ```
 
-Matching is version-blind by default: a track and its slowed, sped-up, remixed and guest-featuring cuts collapse into one group. `--keep-versions` is the conservative alternative.
+Matching is version-blind by default: a track and its slowed, sped-up, remixed and guest-featuring cuts collapse into one group. `--same-length` is the safer way to run it: it looks up each candidate's length with yt-dlp and only drops a copy within `--length-tolerance` seconds (default 2) of the keeper, so remixes, live cuts and slowed edits survive. `--keep-versions` is the other conservative option.
+
+The full refresh routine (sync, check-links, dedupe, export) is in [MAINTENANCE.md](MAINTENANCE.md).
 
 The surviving copy is the plain recording where one exists, then the earliest upload, then lowest `youtube_id` so the choice is deterministic. Playlist entries pointing at a dropped copy are remapped onto the keeper, so curated playlists keep their songs.
 

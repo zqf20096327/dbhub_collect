@@ -4,8 +4,6 @@
 
 Facet is a local photo-analysis and culling engine. It scores each image across 9 dimensions — from aesthetic quality to face sharpness — then lets you browse, cull, and organize through a web gallery. Everything runs on your machine; no cloud, accounts, or API keys.
 
-Facet switches off the usage statistics of the Hugging Face libraries, of ONNX Runtime, of OpenVINO and of the Angular CLI (used to build the web client). A value you set yourself is kept only if it allows the statistics: `0`, `false`, `no` or `off` for `HF_HUB_DISABLE_TELEMETRY` and `ORT_DISABLE_TELEMETRY`, only `0` for `OPENVINO_TELEMETRY_OPTOUT`. On Windows, ONNX Runtime only lets Facet suppress its non-essential events: a start-up event may still be written, and your Windows diagnostic data setting decides whether it is sent. Facet still connects to Hugging Face, GitHub, Google and other hosts to download models, and may contact Hugging Face again when loading one.
-
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
 ![Angular](https://img.shields.io/badge/Angular-22-dd0031)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688)
@@ -149,7 +147,7 @@ Hover over any photo to see its score breakdown and EXIF data in the gallery's s
 - **Installable PWA** — web app manifest + service worker: install to home screen, offline app shell
 - **Virtualized gallery** — renders a handful of DOM nodes regardless of library size, so scrolling stays fast at 100k+ photos
 - **Resumable scans** — interrupted scans resume (`--resume`), failed files are tracked and retryable (`--retry-failed`), progress streams to the web UI
-- **7 UI languages** — the viewer ships in English, French, German, Spanish, Italian, Brazilian Portuguese, and Simplified Chinese (简体中文); documentation is available in all seven
+- **9 UI languages** — the viewer ships in English, French, German, Spanish, Italian, Brazilian Portuguese, Simplified Chinese (简体中文), Japanese (日本語) and Korean (한국어); documentation is available in the first seven
 - **Multi-user** — per-user directories, ratings, and role-based access
 - **Plugins & webhooks** — custom actions triggered on scoring events
 - **Scan from web UI** — trigger scans from the browser (superadmin in multi-user mode; edition access on a single-user install with an edition password)
@@ -197,7 +195,7 @@ The aesthetic score is model-based and approximate; expect to tune the weights t
 
 ## Quick Start
 
-### Docker (recommended)
+### Docker (recommended on Linux, Windows and Intel Macs)
 
 ```bash
 git clone https://github.com/ncoevoet/facet.git && cd facet

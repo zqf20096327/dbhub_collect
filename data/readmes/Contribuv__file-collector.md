@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.7.9-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-2.7.11-blue" alt="version">
   <img src="https://img.shields.io/badge/python-3.11-green" alt="python">
   <img src="https://img.shields.io/badge/flask-3.0.0-red" alt="flask">
   <img src="https://img.shields.io/badge/platform-fnOS_|_x86_|_ARM-orange" alt="platform">
@@ -108,11 +108,11 @@
 正式上架的 `.fpk` 必须使用飞牛开发者证书签名（需要支持 `--key/--cert` 的 `fnpack` 1.3.4+）。
 
 1. 准备签名材料，默认放在 `D:\fnos-signing\`（`developer.key` / `developer.crt`）。
-2. 交叉编译内
+2. 交叉编译
 
 [...截断...]
 
-置反代二进制（Linux amd64 / arm64）：
+内置反代二进制（Linux amd64 / arm64）：
    ````powershell
    cd app\rproxy\src
    $env:CGO_ENABLED="0"; $env:GOOS="linux"
@@ -242,4 +242,4 @@ file-collector/
 开启「上传者」功能后：
 
 - 访问者需先填写昵称（中文 2-8 字 / 英文数字 3-20 字符）才能上传
-- 文件按上传者分文件夹存储
+- 文件按上传者分文件夹存

@@ -15,7 +15,7 @@ the container, open a browser, and work on your databases.
   <img alt="Rustgres: the schema tree on the left, a query with its result on the right" src="docs/images/query-light.png">
 </picture>
 
-| 4.1 MB | 0.16 s | 278 KB | 7 MB |
+| 4.3 MB | 0.17 s | 277 KB | 7 MB |
 |:---:|:---:|:---:|:---:|
 | compressed image | from start to ready | first page load, with fonts | memory while reading 1,000,000 rows |
 
@@ -118,6 +118,20 @@ it. Nothing changes before you choose **Apply**.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.png">
   <img alt="The DELETE and UPDATE statements for these changes, with an Apply button" src="docs/images/review-light.png">
+</picture>
+
+### Import a file
+
+**Import a file** in the menu of a table or schema adds the rows of a CSV, JSON
+or JSONL file to a table. You can also drop a file on an open table. Match the
+columns, and choose what happens to rows that are there already: keep them,
+update or keep those with the same key, or delete them all first. Values that do
+not fit are marked before you import. You see the SQL first, and if anything
+fails, nothing changes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/import-dark.png">
+  <img alt="A CSV file matched with the columns of a table, and a note that one value would be changed" src="docs/images/import-light.png">
 </picture>
 
 ### Explorer and menus
@@ -277,6 +291,9 @@ other sites.
   open transactions. The text of your tabs is kept.
 - **Editing needs a primary key**, and is off while a tab has a transaction that
   you opened.
+- **Replacing the rows of a table can change other tables**, when their foreign
+  keys delete or clear the rows that refer to it. Rustgres names those tables
+  before you confirm.
 - **"Explain analyze" runs the statement** and rolls it back. Some effects, such
   as used sequence numbers, are not undone.
 - Statements that return rows but are not queries, such as `INSERT … RETURNING`,
@@ -284,16 +301,17 @@ other sites.
 
 ## Size and speed
 
-Measured with `node scripts/budgets.mjs` on 2026-12-22, on an amd64 PC with
+Measured with `node scripts/budgets.mjs` on 2026-12-24, on an amd64 PC with
 Docker Desktop. CI fails when a limit is exceeded.
 
 | | Measured | Limit |
 |---|---|---|
-| Image, compressed | 4.1 MB | 20 MB |
+| Image, compressed | 4.3 MB | 20 MB |
 | Start until ready | 0.16 s | 1 s |
 | First page load, compressed | 278 KB | 300 KB |
 | Memory when idle | 3 MB | 30 MB |
 | Memory while reading 1,000,000 rows | 7 MB | 60 MB |
+| Memory while importing 1,000,000 rows | 16 MB | 60 MB |
 
 ## Development
 

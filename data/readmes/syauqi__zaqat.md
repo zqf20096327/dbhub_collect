@@ -1,48 +1,48 @@
 # Zaqat
 
-Zaqat is a web app for mosque committees (DKM) to record zakat fitrah, built with Laravel 10. It keeps the people who pay, the people who receive, and the rice and money that come in and go out. The interface is in Indonesian.
+Zaqat adalah aplikasi web untuk membantu DKM masjid mencatat zakat fitrah, dibuat dengan Laravel 10. Isinya data orang yang membayar zakat, data orang yang menerima, serta beras dan uang yang masuk dan keluar. Tampilannya berbahasa Indonesia.
 
 ## Status
 
-December 2026: this repo is kept online as a reference. It is not actively developed, and it may be reworked later. Most of the code was written in 2023. The last change was a sidebar fix from a contributor in November 2025.
+Desember 2026: repo ini disimpan online sebagai referensi, tidak dikembangkan secara aktif, dan mungkin dikerjakan ulang nanti. Sebagian besar kodenya ditulis pada 2023. Perubahan terakhir adalah perbaikan sidebar dari seorang kontributor pada November 2025.
 
-**Do not put this app online as it is, and do not use it with real data.** It has no user roles, it checks very little of what people type in, and Laravel 10 stopped getting security updates in February 2025. The app stores names, addresses, phone numbers and family card numbers, so this matters.
+**Jangan pasang aplikasi ini online apa adanya, dan jangan pakai dengan data asli.** Aplikasi ini belum punya pembagian role pengguna, pengecekan data yang diketik pengguna masih sangat minim, dan Laravel 10 sudah tidak mendapat update keamanan sejak Februari 2025. Ini penting, karena aplikasi ini menyimpan nama, alamat, nomor telepon dan nomor Kartu Keluarga.
 
-## What it does
+## Fitur
 
-For the committee, after login:
+Untuk pengurus DKM, setelah login:
 
-- Payers (muzakki): add, edit and delete, with the number of dependants
-- Recipients (mustahik): add, edit and delete, with a category
-- Recipient categories: add and delete, with the share for each category
-- Collection: record, edit and delete zakat paid in rice or money
-- Distribution: record, edit and delete zakat given out. The app refuses a new record when there is not enough rice or money left
-- Collection and distribution reports, with export to Excel, CSV and PDF
-- Articles and a photo gallery for the public site
+- Data Muzakki (pembayar zakat): tambah, edit dan hapus, lengkap dengan jumlah tanggungan
+- Data Mustahik (penerima zakat): tambah, edit dan hapus, lengkap dengan kategorinya
+- Kategori Mustahik: tambah dan hapus, dengan jumlah hak untuk setiap kategori
+- Pengumpulan Zakat: catat, edit dan hapus zakat yang dibayar dengan beras atau uang
+- Distribusi Zakat: catat, edit dan hapus zakat yang disalurkan. Aplikasi menolak data baru kalau sisa beras atau uangnya tidak cukup
+- Laporan Pengumpulan dan Laporan Distribusi, bisa di-export ke Excel, CSV dan PDF
+- Artikel dan galeri foto untuk halaman publik
 
-For visitors:
+Untuk pengunjung:
 
-- Home, about, article, gallery and contact pages
-- A counter of the rice and money collected
+- Halaman beranda, tentang, artikel, galeri dan kontak
+- Penghitung jumlah beras dan uang yang terkumpul
 
-Zaqat does not take payments online. The committee types in each payment by hand, and the public button opens a WhatsApp chat.
+Zaqat tidak menerima pembayaran online. Pengurus DKM memasukkan setiap pembayaran secara manual, dan tombol di halaman publik membuka chat WhatsApp.
 
-## Built with
+## Dibuat dengan
 
-- PHP and Laravel 10.6.2, with Laravel Breeze 1.20.1 for login
+- PHP dan Laravel 10.6.2, dengan Laravel Breeze 1.20.1 untuk login
 - MySQL
-- Bootstrap 4.5 and DataTables, from the Cuba and Solatec templates in `public/`
+- Bootstrap 4.5 dan DataTables, dari template Cuba dan Solatec di `public/`
 
-## Run it locally
+## Cara install dan menjalankan di local
 
-You need:
+Yang kamu butuhkan:
 
-- PHP 8.1 or 8.2. The locked packages do not install on PHP 8.3 or newer
-- The PHP extensions `fileinfo`, `gd`, `pdo_mysql` and `zip`. In XAMPP you may have to turn on `gd` and `zip` in `php.ini`
-- Composer 2 and MySQL (XAMPP or Laragon is fine)
-- An internet connection, because some scripts and pictures load from other sites
+- PHP 8.1 atau 8.2. Versi package yang dikunci di project ini tidak bisa di-install di PHP 8.3 atau yang lebih baru
+- Ekstensi PHP `fileinfo`, `gd`, `pdo_mysql` dan `zip`. Di XAMPP, mungkin kamu perlu mengaktifkan `gd` dan `zip` di `php.ini`
+- Composer 2 dan MySQL (boleh pakai XAMPP atau Laragon)
+- Koneksi internet, karena beberapa script dan gambar dimuat dari website lain
 
-1. Get the code and install the packages.
+1. Clone kodenya dan install package-nya.
 
 ```bash
 git clone https://github.com/syauqi/zaqat.git
@@ -50,14 +50,14 @@ cd zaqat
 composer install
 ```
 
-2. Create the settings file and the app key. In Windows CMD, type `copy` in place of `cp`.
+2. Buat file pengaturan dan app key. Di CMD Windows, ketik `copy` sebagai pengganti `cp`.
 
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-3. Create an empty MySQL database named `zaqat`. Then open `.env` and change these lines.
+3. Buat database MySQL kosong bernama `zaqat`. Lalu buka `.env` dan ubah baris berikut.
 
 ```ini
 DB_DATABASE=zaqat
@@ -65,72 +65,54 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-4. Open `database/seeders/DatabaseSeeder.php`. It holds the sample admin account. Change its password before the next step, because the dashboard has no page to change it later.
+4. Buka `database/seeders/DatabaseSeeder.php`. Di dalamnya ada akun admin contoh. Ganti password-nya sebelum lanjut ke langkah berikutnya, karena dashboard tidak punya halaman untuk menggantinya nanti.
 
-5. Create the tables, add the starting data and link the upload folder. Do not skip `--seed`. The home page and the totals need that data.
+5. Buat tabelnya, isi data awal dan hubungkan folder upload. Jangan lewatkan `--seed`, karena halaman beranda dan perhitungan totalnya membutuhkan data itu.
 
 ```bash
 php artisan migrate --seed
 php artisan storage:link
 ```
 
-6. Start the app.
+6. Jalankan aplikasinya.
 
 ```bash
 php artisan serve
 ```
 
-Open http://127.0.0.1:8000 for the public site and http://127.0.0.1:8000/login for the dashboard. Sign in with the account from the seeder.
+Buka http://127.0.0.1:8000 untuk halaman publik dan http://127.0.0.1:8000/login untuk dashboard. Login dengan akun dari seeder.
 
-You need Node.js only for the password reset pages. For those, run `npm install` and `npm run build`, and set up a mail server in `.env`.
+Node.js hanya diperlukan untuk halaman reset password. Untuk halaman itu, jalankan `npm install` dan `npm run build`, lalu atur mail server di `.env`.
 
-The contact details, the WhatsApp button and the map are fixed text, not settings. Put in your own before you show the site to anyone. The public pages are in `resources/views/pages/frontend` and `resources/views/includes/frontend`.
+Info kontak, tombol WhatsApp dan peta ditulis langsung di kode, bukan lewat pengaturan. Ganti dengan punyamu sendiri sebelum menunjukkan website ini ke siapa pun. Halaman publiknya ada di `resources/views/pages/frontend` dan `resources/views/includes/frontend`.
 
-## Known limits
+## Keterbatasan
 
-- The totals only change when you add a record. They stay the same when you edit or delete one, so they can become wrong.
-- Rice is saved in whole kilograms. An amount like 2.5 kg does not fit.
-- The home page calls its numbers "distributed", but the rice and money shown are the collected totals. The distribution counter also goes up with each collection.
-- There is no year or season. All records stay in one list.
-- Recipient categories cannot be edited. The edit page is missing.
-- The tables load profile pictures from an outside service, which receives the names of payers and recipients.
-- The contact form does not send anything, and the video button is a placeholder.
-- The picture of the sample article does not show.
-- The only tests are the default ones from Laravel Breeze.
+- Total zakat hanya berubah saat kamu menambah data. Totalnya tidak ikut berubah saat data diedit atau dihapus, jadi angkanya bisa salah.
+- Beras disimpan dalam kilogram bulat. Jumlah seperti 2,5 kg tidak bisa disimpan dengan tepat.
+- Halaman beranda menyebut angkanya "telah di distribusikan", padahal beras dan uang yang tampil adalah total yang terkumpul. Hitungan distribusinya juga ikut naik setiap ada pengumpulan zakat.
+- Tidak ada pembagian per tahun atau per musim zakat. Semua data ada di satu daftar.
+- Kategori mustahik tidak bisa diedit. Halaman edit-nya tidak ada.
+- Tabel datanya memuat foto profil dari layanan luar, dan layanan itu menerima nama muzakki dan mustahik.
+- Form kontak tidak mengirim apa pun, dan tombol videonya hanya placeholder.
+- Gambar di artikel contoh tidak muncul.
+- Test yang ada hanya test bawaan dari Laravel Breeze.
 
-## Credits
+## Kredit
 
-- Cuba Admin template by Pixelstrap, for the dashboard
-- Solatec template by 7oroof, for the public pages
-- [kadarisman](https://github.com/kadarisman), for the sidebar fix in 2025
-- Made by Syauqizaidan Khairan Khalaf
+- Template Cuba Admin oleh Pixelstrap, untuk dashboard
+- Template Solatec oleh 7oroof, untuk halaman publik
+- [kadarisman](https://github.com/kadarisman), untuk perbaikan sidebar pada 2025
+- Dibuat oleh Syauqizaidan Khairan Khalaf
 
-## Support
+## Dukungan
 
-If this project helped you, you can support the author on Trakteer.
+Kalau project ini membantu kamu, kamu bisa mendukung saya di Trakteer.
 
-<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Support on Trakteer"></a>
+<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Trakteer Saya"></a>
 
-## License
+## Lisensi
 
-The author's own code is under the [MIT licence](LICENSE).
+Kode buatan saya sendiri memakai [lisensi MIT](LICENSE).
 
-The MIT licence does not cover the Cuba and Solatec templates, or the images, fonts and libraries that come with them. They keep their own licences. If you want to reuse this project, get your own licence for the templates or replace them.
-
-## Ringkasan (Bahasa Indonesia)
-
-Zaqat adalah aplikasi pencatatan zakat fitrah untuk DKM masjid, dibuat dengan Laravel 10. Isinya data muzakki dan mustahik, pengumpulan dan distribusi beras atau uang, serta laporan. Aplikasi ini tidak menerima pembayaran online.
-
-**Status (Desember 2026):** repo ini tetap online sebagai referensi. Repo ini tidak dikembangkan secara aktif dan mungkin akan dikerjakan ulang nanti. Jangan dipasang di server publik atau dipakai dengan data asli, karena belum ada pembagian hak akses dan versi Laravel-nya sudah lama.
-
-**Cara menjalankan:**
-
-1. Siapkan PHP 8.1 atau 8.2 (ekstensi `fileinfo`, `gd`, `pdo_mysql`, `zip`), Composer 2 dan MySQL.
-2. Clone repo ini, lalu jalankan `composer install`.
-3. Salin `.env.example` menjadi `.env`, lalu jalankan `php artisan key:generate`.
-4. Buat database `zaqat`, lalu isi `DB_DATABASE`, `DB_USERNAME` dan `DB_PASSWORD` di `.env`.
-5. Ganti password akun contoh di `database/seeders/DatabaseSeeder.php`.
-6. Jalankan `php artisan migrate --seed`, `php artisan storage:link`, lalu `php artisan serve`.
-7. Buka http://127.0.0.1:8000/login dan masuk dengan akun dari seeder.
-
-**Catatan:** total zakat tidak ikut berubah kalau data diedit atau dihapus. Template Cuba dan Solatec tidak termasuk lisensi MIT.
+Lisensi MIT tidak mencakup template Cuba dan Solatec, termasuk gambar, font dan library bawaannya. Semuanya tetap mengikuti lisensinya masing-masing. Kalau kamu ingin memakai ulang project ini, urus sendiri lisensi template-nya atau ganti dengan template lain.

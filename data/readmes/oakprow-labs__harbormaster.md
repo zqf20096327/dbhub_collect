@@ -1,0 +1,122 @@
+<div align="center">
+
+# harbormaster
+
+A local coordination board for agent swarms: agents on one machine share notes and claim tasks through one small binary and one file, so they don't step on each other or redo work. It is a developer tool, not long-term agent memory or recall.
+
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
+![Rust 2024](https://img.shields.io/badge/rust-2024_edition-orange.svg)
+
+[Spec](docs/SPEC.md) · [Release notes](docs/release-0.2.0-alpha.1.md) · [Roadmap](docs/roadmap.md) · [Progress](docs/PROGRESS.md) · [Releasing](docs/RELEASING.md) · [Decisions (ADRs)](docs/adr/)
+
+</div>
+
+> [!WARNING]
+> **Alpha: not ready for production.** The API and wire format may change without notice. While it depends on the pre-release turso `0.9.0-pre.10`, the database file format is not guaranteed across turso releases, so a file written today may not open after an upgrade. The crates on crates.io are alphas; try them on your own machine, not with data you cannot lose. Before upgrading harbormaster or turso, stop the server cleanly and back up: copy the database with its `-wal` file and its `.db-log` file (the database path with its extension replaced, so `crew.db` gives `crew.db-log`), those that exist. From `0.2.0-alpha.1` the server checkpoints when stopped with Ctrl-C or `kill` and exits 0; `0.1.0-alpha.1` does not, so always copy all of them with it.
+
+## What it is
+
+Built on turso 0.9.x (pre-release `0.9.0-pre.10` today). The line is kept current whenever the pin moves; harbormaster and crewlog keep their own version numbers, not turso's ([ADR 0017](docs/adr/0017-turso-0-9-policy.md)).
+
+- **`crewlog`** (library): for framework builders who embed shared notes and safe task claims in their own Rust code. A `Store` trait with two backends, `TursoStore` (embedded Turso) and `PgStore` (Postgres, through `sqlx`). Two tables: append-only `notes` and `tasks` that one owner claims by version. SQL is written once with `?` markers and rewritten to `$n` for Postgres.
+- **`harbormaster`** (binary): the ready-to-run daemon; any agent, in any language, can talk to it. A minimal server that sends every write through one writer queue and answers newline-delimited JSON on a loopback TCP port.
+
+## Install
+
+harbormaster is an early alpha for people to try; see the warning above. It needs Rust 1.95 or newer. Pre-release versions are only picked when you name them, so give the version:
+
+```
+cargo install harbormaster --version 0.2.0-alpha.1       # the server (binary: harbormaster)
+cargo install harbormaster-mcp --version 0.2.0-alpha.1   # the MCP server for agents (binary: harbormaster-mcp)
+cargo add crewlog@0.2.0-alpha.1                          # the storage library, in your own Rust code
+cargo add harbormaster-client@0.2.0-alpha.1              # a small async client for the server
+```
+
+Coming from `0.1.0-alpha.1`, read the [release notes](docs/release-0.2.0-alpha.1.md) first: things break, and every program that uses a database must be upgraded together.
+
+Start the server on loopback and point an MCP client (Claude Code, for example) at it:
+
+```
+harbormaster turso://./crew.db 127.0.0.1:7878
+{"mcpServers": {"harbormaster": {"command": "harbormaster-mcp", "args": ["127.0.0.1:7878"]}}}
+```
+
+The second line is the MCP client's configuration, not a shell command. [docs/USAGE.md](docs/USAGE.md) has the database URLs, the wire protocol and the Claude Code skill.
+
+## Status
+
+Early alpha (`0.2.0-alpha.1`, [release notes](docs/release-0.2.0-alpha.1.md)). Turso is pinned to the pre-release `0.9.0-pre.10`, because 0.8.4 does not build on current stable Rust ([ADR 0003](docs/adr/0003-turso-version-pin.md)). Next is `0.2.0-alpha.2`, with no date yet ([ADR 0054](docs/adr/0054-release-order.md)); how to run the current release is in [docs/USAGE.md](docs/USAGE.md).
+
+<p align="center">
+  <a href="docs/PROGRESS.md"><img src="https://raw.githubusercontent.com/oakprow-labs/harbormaster/main/docs/progress/score.svg" alt="Progress score, from docs/PROGRESS.md"></a>
+</p>
+
+**Next release**, as declared on `docs/PROGRESS.md`: only the rows tagged with it. The 0.2.0 milestone covers both alphas; its missing tiles are the features of `0.2.0-alpha.2`.
+
+<p align="center">
+  <a href="docs/PROGRESS.md">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/oakprow-labs/harbormaster/main/docs/progress/map-release-light.svg">
+      <img src="https://raw.githubusercontent.com/oakprow-labs/harbormaster/main/docs/progress/map-release-dark.svg" alt="Progress map for the next release: one tile per feature of docs/PROGRESS.md in that release, coloured by state" width="900">
+    </picture>
+  </a>
+</p>
+
+**The whole path (every planned release, through 1.0.0)**: every row of the table. Rows after 0.4.0 are tentative.
+
+<p align="center">
+  <a href="docs/PROGRESS.md">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/oakprow-labs/harbormaster/main/docs/progress/map-light.svg">
+      <img src="https://raw.githubusercontent.com/oakprow-labs/harbormaster/main/docs/progress/map-dark.svg" alt="Progress map: one tile per feature of docs/PROGRESS.md, coloured by state" width="900">
+    </picture>
+  </a>
+</p>
+
+States, as in rcad-kernel: verified (a test checks it against a reference independent of the code: a closed-form value, exact arithmetic, or values worked by hand), unchecked (the code exists, but its tests only check it against itself), partial, broken, missing. Each row of [docs/PROGRESS.md](docs/PROGRESS.md) cites its tests, and the map and the score are generated from it by `scripts/progress_map.py`.
+
+## Roadmap
+
+The order is `0.2.0-alpha.1`, `0.2.0-alpha.2`, a second machine running the same build locally, `0.3.0`, and later `1.0.0-alpha` when the formats are ready to be locked ([ADR 0054](docs/adr/0054-release-order.md)). The checklist for `0.2.0-alpha.1` is [docs/plan-0.2.0-alpha.1.md](docs/plan-0.2.0-alpha.1.md) and the milestones are in [docs/roadmap.md](docs/roadmap.md): ✅ done, 🚧 in progress, 🔜 planned.
+
+```mermaid
+flowchart LR
+    subgraph crewlog["crewlog (storage library)"]
+        c1["0.2.0 (alphas)<br/>Store, Turso, Postgres, MVCC, claim leases with a default end ✅<br/>alpha.1 release ✅"] --> c5["0.5.0 (tentative)<br/>indexes 🔜"]
+        c5 --> c6["0.6.0 (tentative)<br/>vectors 🔜"]
+        c6 --> c7["0.7.0 (tentative)<br/>C ABI, bindings 🔜"]
+        c7 --> c9["0.9.0 (tentative)<br/>API freeze, release candidate 🔜"]
+        c9 --> c10["1.0.0 🔜"]
+    end
+    subgraph harbormaster["harbormaster (server)"]
+        h1["0.2.0 (alphas)<br/>writer queue, JSON lines, checkpoints, lease operations, client library, MCP server, Claude Code skill ✅<br/>alpha.1 release ✅<br/>alpha.2: backup command ✅<br/>alpha.2: worker limit, task briefs, task links, Windows check 🔜"] --> h3["0.3.0<br/>one server, a second machine, a token per machine 🔜"]
+        h3 --> h4["0.4.0<br/>rest of authentication 🔜"]
+        h4 --> h8["0.8.0 (tentative)<br/>public-network listening 🔜"]
+        h8 --> h9["0.9.0 (tentative)<br/>API freeze, release candidate 🔜"]
+        h9 --> h10["1.0.0 🔜"]
+    end
+    c1 --> h1
+    classDef current fill:#1f8a3b,stroke:#145c27,stroke-width:3px,color:#fff
+    class c1,h1 current
+```
+
+What `0.2.0-alpha.1` adds to `0.1.0-alpha.1` is in its [release notes](docs/release-0.2.0-alpha.1.md). The milestones marked tentative are guesses. The 0.2.0 boxes are highlighted.
+
+## Working on it
+
+Decisions are numbered files in [docs/adr/](docs/adr/). The spec is [docs/SPEC.md](docs/SPEC.md); the rules for the data model, the Store contract and the backends are there. Tests are written first, and every PR passes `cargo fmt`, `cargo clippy -- -D warnings` and the tests, with the Postgres tests run against a real server in CI. Once a week the OpenSSF Scorecard checks how the repository is set up ([ADR 0074](docs/adr/0074-openssf-scorecard.md)); no merge waits for it.
+
+## Licence
+
+harbormaster is source available; neither of its licences is an OSI-approved licence. All crates here are offered under your choice of one of two [PolyForm Project](https://polyformproject.org/) licences, unmodified (`PolyForm-Small-Business-1.0.0 OR PolyForm-Noncommercial-1.0.0`):
+
+- [PolyForm Small Business 1.0.0](LICENSE-SMALL-BUSINESS.md): use for the benefit of your company is permitted if your company has, in the licence's words, "fewer than 100 total individuals working as employees and independent contractors, and less than 1,000,000 USD (2019) total revenue in the prior tax year". The licence adjusts the revenue figure for inflation and defines "your company" to include related organizations.
+- [PolyForm Noncommercial 1.0.0](LICENSE-NONCOMMERCIAL.md): any noncommercial purpose is permitted. The text also names personal uses and noncommercial organizations.
+
+If neither covers your use, you need separate terms from the copyright owner; companies can get in touch at team@oakprow.com. The licence texts decide; this summary does not change them. [NOTICE](NOTICE) holds the notice line to pass on with copies.
+
+`0.1.0-alpha.1`, and every commit before this licence change that carried the Apache License 2.0 with Anti-Hypocrite Exclusion, stay under [that licence](https://github.com/oakprow-labs/harbormaster/blob/v0.1.0-alpha.1/LICENSE).
+
+---
+
+Oakprow™ is the software arm of [Tiphys Labs™](https://github.com/tiphyslabs).

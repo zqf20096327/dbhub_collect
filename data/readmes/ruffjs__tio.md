@@ -40,7 +40,7 @@
 ## 主要组件
 
 - Thing：用于设备的基本管理，例如：CRUD、授权认证
-- Connector：设备连接层（目前主要是 MQTT broker），有内置 MQTT Broker 和 EMQX 的集成
+- Connector：设备连接层，基于内置 NATS Server，支持 MQTT 协议接入，支持集群部署
 - Shadow：设备影子，类似于 [AWS IoT Shadow](https://docs.aws.amazon.com/iot/latest/developerguide/device-shadow-document.html)、[Azure Device Twin](https://learn.microsoft.com/zh-cn/azure/iot-hub/iot-hub-devguide-device-twins)、[阿里云设备影子](https://help.aliyun.com/document_detail/53930.html)，各大公有云厂商都有设备影子（名称各有不同）的抽象，且其内涵都高度一致，在我们实际的项目开发中确实是非常有用的工具，极大地减少上层业务系统和设备交互的复杂度和心智负担
 - 设备直接方法（Direct Method）：服务端对设备的方法调用，采用“请求-响应”模式，类似于 HTTP 请求。参考了 [Azure Direct method](https://learn.microsoft.com/zh-cn/azure/iot-hub/iot-hub-devguide-direct-methods) 的设计
 - Job: 任务管理。通过批量、定时地将任务发送给设备执行，并管理任务的状态和生命周期，任务操作可以是设备直接方法调用、 Shadow 更新、自定义操作等 —— 一方面，加强了设备直接方法调用、 Shadow 更新的功能性和易用性，批量定时异步执行这些操作、并且有操作记录（即 Job 和 Task 的记录）；另一方面，自定义 Job 提供了一个通用的机制方便在设备上执行各类远程操作。
@@ -73,34 +73,79 @@ Shadow Query:
 Shadow 查询接口采用类 SQL 的方式查询，配合上灵活可扩展的 Shadow 属性，给到上层使用方很大自由，按需要的视图和查询条件让 Shadow 的数据获取有了很大的适应性。参考 [Azure](https://learn.microsoft.com/zh-cn/azure/iot-hub/iot-hub-devguide-query-language)。
 
 
-## 支持的连接层（connector）
+## 连接层（Connector）
 
+基于 [NATS](https://nats.io/) 实现，内置 NATS Server，无需额外部署消息中间件。
 
-### 内置 MQTT Broker
-
-默认运行一个内置的 MQTT Broker，采用 [github.com/mochi-mqtt/server](https://github.com/mochi-mqtt/server)。对于测试、开发和对轻量环境有需求的场景非常有用。  
-
-- 支持 MQTT v3.1.1 和 v5.0
-- 支持 MQTT over Websocket
-- 支持 SSL/TLS （包括 TCP 和 Websocket）
-
-
-### EMQX MQTT Broker
-
-[EMQX](https://github.com/emqx/emqx)  是一个易于使用的优秀的 MQTT broker。  
-tio 集成了其 `v5` 版本，以提供更强的功能性和性能（水平扩展）。
+- 支持 MQTT v3.1.1 协议接入
+- 支持 MQTT over WebSocket
+- 支持 SSL/TLS
+- 支持集群部署（NATS 原生集群）
+- 设备协议可在启动时选择 `legacy` 或 [Simple 协议](docs/simple-protocol.md)，并全局选择 JSON/CBOR 编码
 
 ## 支持的数据库
 
 - MySQL：用于生产环境
 - sqlite3：用于测试、开发或轻量使用场景。当配置为 `":memory:"` 时，sqlite3 甚至支持内存模式，方便测试。请查看 `config.yaml` 进行相应配置
 
+SQLite 只有一条连接，所有读写串行执行：设备数或写入频率上去后，Shadow、Job、Presence 会互相排队。生产环境请使用 MySQL；SQLite 仅用于开发和小规模部署。
+
 ## 运行
 
-- 检查 `config.yaml` 文件中的配置是否符合你的需求
+- 单机直接使用内嵌默认配置：MQTT `1883`、WebSocket `8083`、API `9000`；应用设置可通过 `config.yaml` 修改。
 - 运行 `cd web && yarn && yarn build && cd - && go run cmd/tio/main.go`
 - 访问 [http://127.0.0.1:9000](http://127.0.0.1:9000) 打开调试管理后台
 - 访问 [http://127.0.0.1:9000/docs](http://127.0.0.1:9000/docs) 查看 API 文档
+
+### 生产部署检查
+
+默认配置面向本机开发，上线前至少确认：
+
+- 替换默认凭证：API `basicAuth`、MySQL、NATS `appClient`/`systemClient`/`mqttPublisher`/`superUsers`（见 `config-nats.default.yaml`）。NATS 内部账号密码为空时启动直接报错。
+- 关闭调试：`log.level: info`，SQLite/MySQL 的 `showSql: false`，`pprof.enabled: false`。
+- 不要把 `/docs`、`/metrics`、pprof 暴露到公网。
+- NATS 凭证必须显式改成非空值；省略字段会沿用内置默认值（`public`），不会清除。不需要超级用户时写 `superUsers: []`。
+- 请求体上限：普通接口 1 MiB，批量导入与规则配置 8 MiB；方法调用的 `data` 也受 1 MiB 限制。
+
+**升级说明**：`auth.allowPasswordBootstrap` 默认关闭。之前依赖“设备首次连接时用上报密码写入 authValue”的部署，升级后空 authValue 的设备会认证失败。升级前请批量设置 authValue；或临时把 `auth.allowPasswordBootstrap` 设为 `true` 完成一轮接入，再改回 `false`。
+
+### NATS 配置
+
+单机部署直接使用默认 NATS 配置；需要修改端口、存储、TLS 或集群设置时，再创建独立配置文件。完整默认值及选项注释见 [config-nats.default.yaml](config-nats.default.yaml)，该文件在构建时嵌入程序。实际端口、TLS、数据目录和集群状态可查看 Info 日志 `NATS ready`。
+
+需要定制时，复制默认文件：
+
+```bash
+cp config-nats.default.yaml nats.yaml
+```
+
+在 `config.yaml` 中引用：
+
+```yaml
+connector:
+  type: nats
+  natsConfigFile: ./nats.yaml
+```
+
+`nats.yaml` 只需保留要覆盖的字段，列表整体替换。文件引用路径相对于主配置；存储和证书路径相对于进程工作目录。修改源码中的默认文件需重新构建；日常定制使用 `nats.yaml` 后重启即可。
+
+已有内联 `connector.nats` 配置需移到独立文件，去掉外层 `connector.nats`，再填写上述引用路径。
+
+### 设备协议与编码
+
+```yaml
+protocol:
+  mode: legacy              # legacy、simple 或 dual
+  defaultEncoding: json     # 设备未设置 payloadEncoding 时使用 json 或 cbor
+```
+
+所有模式下，Shadow、Method、NTP 控制消息优先使用 Thing 的 `payloadEncoding`。单协议模式由 `mode` 决定协议；`dual` 按 Thing 的 `messageProtocol` 选择，空值使用 Legacy。Presence 通知统一使用部署默认编码，Data/Event 原字节透传。
+
+已有 `protocol.encoding` 配置需改为 `protocol.defaultEncoding`；单协议部署中已有的 Thing 编码字段也会生效，升级前应与设备实际编码核对。
+
+### 设备交互测试
+
+运行 `./demos/simple/test-device.sh test`，脚本按 thingId 从本地 `tio.sqlite` 只读获取密码，测试服务端 Method、Shadow 设置、NTP 和多 Topic 收发。环境变量、测试范围及清理说明见 [脚本说明](demos/simple/README.md)。
 
 ## 构建
 
@@ -134,6 +179,15 @@ bash build/deb/build.sh
 
 ## 开发
 
+使用 Go 1.27.4。日常开发命令：
+
+```bash
+make fix-diff # 预览 go fix 建议
+make fix      # 应用建议，更新源码
+make fmt      # 格式化
+make check    # 静态检查和测试
+```
+
 ### 启用 Git 钩子
 
 ```bash
@@ -151,10 +205,7 @@ git config core.hooksPath githooks
 ├── thing         # thing 基本的 CRUD
 ├── job           # 任务管理。任务操作含设备直接方法调用、更新Shadow、自定义操作等
 ├── ntp           # 设备 ntp 服务
-├── connector     # connector 实现
-│   └── mqtt
-│       ├── embed # 内置的 MQTT Broker
-│       └── emqx  # 集成 EMQX MQTT Broker
+├── connector     # connector 实现（基于 NATS）
 ├── cmd           # main 入口代码
 │   └── tio
 ├── web           # 调试管理后台
@@ -181,7 +232,7 @@ git config core.hooksPath githooks
 
 ### 技术栈
 
-golang + sqlite/mysql +  内置MQTT服务/emqx
+golang + sqlite/mysql + NATS
 
 前端（调试管理后台）：vue3 + element-plus
 

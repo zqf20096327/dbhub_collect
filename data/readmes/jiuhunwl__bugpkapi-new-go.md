@@ -671,7 +671,9 @@ node scripts/generate-universal-upgrade.mjs <版本>                    # 升级
 
 ## 许可协议
 
-[MIT](LICENSE)
+本项目采用 [GNU Affero General Public License v3.0](./LICENSE)（AGPL-3.0）。
+
+AGPL 第 13 条要求：如果你修改本程序并通过网络向用户提供服务，必须向这些用户提供对应源码的获取方式。配套前端以 MIT 协议发布，详见前端仓库 LICENSE。
 
 ### 全局水印与用户 MCP（1.2.122）
 

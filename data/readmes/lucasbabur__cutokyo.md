@@ -193,6 +193,7 @@ contract, `69` unavailable, `70` internal, `78` unhealthy).
 ```bash
 cutokyo sessions search "migration" --project my-project
 cutokyo sessions show SESSION_ID
+cutokyo sessions export SESSION_ID > session.md
 cutokyo sessions resume SESSION_ID --execute
 
 cutokyo inventory list
@@ -209,6 +210,7 @@ cutokyo doctor --json
 ```bash
 cutokyo sessions search "migration" --project my-project --json
 cutokyo sessions show SESSION_ID
+cutokyo sessions export SESSION_ID            # Markdown, secrets filtered out
 cutokyo sessions resume SESSION_ID            # exact command preview
 cutokyo sessions resume SESSION_ID --execute  # acknowledged visible-terminal startup
 
@@ -260,7 +262,9 @@ health and data controls. See [desktop workflows](docs/desktop-workflows.md).
 
 ## Let your agents use it
 
-Add the MCP server to an agent. It needs Node.js and nothing else installed:
+The desktop app and `cutokyo setup` add the MCP server to every agent you have, and an
+update adds it to new ones. `cutokyo mcp disable` turns it off and takes back what adding
+it created. To add it to one agent without installing Cutokyo, you only need Node.js:
 
 ```bash
 claude mcp add --scope user cutokyo-search -- npx -y cutokyo mcp serve   # Claude Code

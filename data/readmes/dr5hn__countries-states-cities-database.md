@@ -18,11 +18,11 @@ Total Regions : 6 <br>
 Total Sub Regions : 22 <br>
 Total Countries : 250 <br>
 Total States/Regions/Municipalities : 5,327 <br>
-Total Counties : 14,120 <br>
-Total Cities/Towns/Districts : 172,355 <br>
+Total Counties : 14,280 <br>
+Total Cities/Towns/Districts : 178,507 <br>
 Total Postcodes : 728,556 (117 countries) <br>
 Total Timezones : 427 (100% IANA coverage) <br>
-Last Updated On: December 07, 2026
+Last Updated On: December 24, 2026
 
 ---
 
@@ -128,6 +128,8 @@ gunzip json-counties.json.gz
 
 Smaller reference files (countries, states, counties, schema) live in the repo. Use `git clone --depth 1` for a fast clone.
 
+ZIP and source archive downloads leave out the per-record evidence. Read it on GitHub in [.github/fixes-docs](https://github.com/dr5hn/countries-states-cities-database/tree/master/.github/fixes-docs).
+
 </details>
 
 <details>
@@ -145,7 +147,7 @@ Smaller reference files (countries, states, counties, schema) live in the repo. 
 
 ## What's in the data
 
-- **250** countries · **5,327** states / regions · **14,120** counties · **172,355** cities · **728,556** postcodes across 117 countries
+- **250** countries · **5,327** states / regions · **14,280** counties · **178,507** cities · **728,556** postcodes across 117 countries
 - **19 languages** of country and state names plus native script
 - **100% IANA timezone coverage** for cities
 - **Validated foreign keys** on every contribution

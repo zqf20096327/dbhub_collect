@@ -3,7 +3,7 @@
 <div align="right">
 
 [![CI](https://img.shields.io/github/actions/workflow/status/SagarBiswas-MultiHAT/SharpLink-URL-Allies/ci.yml?branch=main)](https://github.com/SagarBiswas-MultiHAT/SharpLink-URL-Allies/actions)
-[![Python](https://img.shields.io/badge/python-3.8%2B-blue)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/tests-pytest-orange)](https://github.com/SagarBiswas-MultiHAT/SharpLink-URL-Allies)
 [![License](https://img.shields.io/github/license/SagarBiswas-MultiHAT/SharpLink-URL-Allies)](https://github.com/SagarBiswas-MultiHAT/SharpLink-URL-Allies/blob/main/LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/SagarBiswas-MultiHAT/SharpLink-URL-Allies)](https://github.com/SagarBiswas-MultiHAT/SharpLink-URL-Allies/commits)

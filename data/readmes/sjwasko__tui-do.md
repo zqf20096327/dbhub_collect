@@ -19,7 +19,7 @@ queues it through the same offline-safe outbox the interface uses. Give your age
 [`skills/tui-do/SKILL.md`](skills/tui-do/SKILL.md) and it knows how; see
 [For agents](#for-agents).
 
-> **Status: 1.2.** `v1.2.2` is published and is what the commands below install. Everything
+> **Status: 1.2.** `v1.2.3` is published and is what the commands below install. Everything
 > documented here works and is used daily against a real Vikunja;
 > [what's planned](#whats-planned--coming) is set out rather than left to be discovered.
 
@@ -65,6 +65,12 @@ Regenerate it with [`docs/demo/tui-do-agent.tape`](docs/demo/tui-do-agent.tape).
   queued. See [For agents](#for-agents).
 - **Task descriptions rendered**: Markdown, plain text, or the HTML Vikunja's web editor
   stores, in your own colours, in process, with no external tools.
+- **Light and dark modes in three color sets**, remembered on each machine, or your
+  terminal's own background.
+- **Tasks grouped by when they are due**: overdue, today, this week, later and no date.
+- **Due soon**, above your projects in the sidebar: every open task that is overdue or due
+  within seven days, soonest first.
+- **Comments**, read and written in the terminal, offline too.
 - **Labels, priorities, due dates, projects**, with fuzzy pickers for each. Labels can be
   created, renamed and recoloured from inside tui-do.
 - **Undo and redo**, riding on the same optimistic-write mechanism rather than a parallel
@@ -87,7 +93,7 @@ Raspberry Pi 5), Ubuntu 24.04 (Raspberry Pi 4 Model B). Your results may vary on
 releases and distributions.
 
 ```sh
-tag=v1.2.2
+tag=v1.2.3
 arch=$(uname -m)          # x86_64 or aarch64
 base=https://github.com/sjwasko/tui-do/releases/download/$tag
 
@@ -302,6 +308,7 @@ still fail. Grant these groups:
 | `other` → **`user`** | Identifies who you are at startup. **Without it tui-do does not start.** |
 | `tasks` | Read, create, edit, complete and delete tasks |
 | `tasks_labels` | Attach and detach labels, a *separate* group from `labels` |
+| `tasks_comments` | Read and add comments. Without it everything else still works |
 | `labels` | Create, rename and recolour labels |
 | `projects` | List projects, and move tasks between them |
 | `projects_views` | Read a project's views, which is how the list view is resolved |
@@ -347,10 +354,11 @@ launch after upgrading lists what moved; `d` on that screen stops it appearing a
 | | |
 |---|---|
 | `n` | Add a task, in quick-add syntax |
-| `e` | Edit the selected task |
+| `e` | Edit the selected task. In the form, `C-s` saves and `C-e` opens the title and description in `$VISUAL` or `$EDITOR` |
 | `t` | Mark done, or not done |
 | `p` / `d` | Set priority / due date |
 | `l` | Add or remove labels |
+| `c` | Read comments, or add one |
 | `m` | Move to another project |
 | `u` | Open the task's project, keeping the task selected |
 | `o` | Open a link in the selected task |
@@ -364,11 +372,16 @@ launch after upgrading lists what moved; `d` on that screen stops it appearing a
 |---|---|
 | `z s` / `z p` | Show or hide the sidebar / preview pane |
 | `z d` | Show or hide completed tasks |
+| `z t` | Light mode, dark mode, then your terminal's own colors |
+| `z c` | Color set: Vikunja blue, soft green or calm blue |
 | `L` / `H` | Next / previous column layout |
 | `r`, `F5` | Sync: push, then fetch what changed |
 | `R` | Sync everything, so deletions made elsewhere are noticed |
 | `:` / `?` | Run a command by name / show the keys |
 | `q`, `C-c` | Quit |
+
+**The version is at the top left**, or on a narrow terminal in the title of the `?` screen. A
+build made between releases can name its commit there: set `TUI_DO_VERSION` when compiling.
 
 **`o` copies rather than opens when there is nothing to open onto.** Over SSH the opener
 would launch a browser on the machine at the far end of the connection instead of the one you
@@ -624,7 +637,7 @@ For Claude Code, install it as a personal skill, available in every project:
 
 ```sh
 mkdir -p ~/.claude/skills/tui-do
-curl -fsSL https://raw.githubusercontent.com/sjwasko/tui-do/v1.2.2/skills/tui-do/SKILL.md -o ~/.claude/skills/tui-do/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/sjwasko/tui-do/v1.2.3/skills/tui-do/SKILL.md -o ~/.claude/skills/tui-do/SKILL.md
 ```
 
 For an agent that reads `AGENTS.md` instead, save the file anywhere and add one line to the
@@ -637,27 +650,16 @@ To record a task or a follow-up, use `tui-do add`; read /path/to/tui-do/SKILL.md
 The skill describes `add` as of the release it is fetched from, so fetch it from the tag you
 installed.
 
-### What verbs/actions to add for agents next?
+### For everything else, use Vikunja's MCP server
 
-**Today `add` is the whole agent surface.** Reading, completing and moving tasks from the
-command line are planned and not in this release, and which verbs get built is a democratic
-process. If you are driving tui-do from an agent,
-[open an issue](https://github.com/sjwasko/tui-do/issues) and say what you were trying to
-automate. That is worth more to me than a feature request in the abstract. Let's make this
-agentic together!
+`add` is the whole of tui-do's command line for agents, and it is going to stay that way.
+From version 2.7.0, Vikunja has [its own MCP server](https://vikunja.io/help/mcp/), which lets an agent read,
+complete, move and search tasks on your server directly. That is a better way to do it than a
+second set of commands here, so the ones this README used to plan are dropped.
 
-**Kanban is the open design question.** The list view is the only view today, and boards are
-planned. What an agent should *say* to move a task across a board — name a bucket, set a
-status, ask for "the next column" — is genuinely undecided, and it is the kind of thing that
-is easy to get wrong in a way you only notice after people depend on it. If you work in
-Vikunja's board views, I would like your opinion before it is built rather than after.
-
-My vision on Kanban: scope an agent using a project or a label, dump a series of tasks into
-that project, arrange them in order, then have your agent start with that label or project
-and move tasks as they complete through the board. The project or label can become a very
-quick visual board for long-running, multi-step agentic tasks, instead of parsing through log
-files that differ by agent type in multiple terminal windows. How would you envision this
-being used?
+The two work well together. Use Vikunja's MCP server for an agent that manages tasks, and
+`tui-do add` for a script or an agent that only needs to file one, including while the server
+is unreachable. Either way the tasks turn up in tui-do on its next sync.
 
 **Contributors and testers are welcome and needed.** This project is small enough to be a
 reasonable first contribution and is not yet load-bearing for anyone, which makes it the
@@ -668,15 +670,15 @@ what doesn't, and what you need to be productive. Open an issue, not a PR (as me
 ## What's Planned & Coming
 
 1.0 is deliberately small: the foundation is the part I tried to get right. What follows is
-where tui-do goes next, and the *order is not settled*, which is exactly where I can use your
-help!
+where tui-do goes next. The *order is not settled*, which is
+exactly where I can use your help!
 
 **Coming**
 
-- **A real agent surface.** `add` is the only action right now. Reading, completing, moving
-  and searching from the command line turn tui-do into something an agent can actually
-  operate rather than only write to. See [For agents](#for-agents); this is the one I most
-  want to talk to people about.
+- **Editing and deleting comments.** Reading and adding them works from 1.3, on Vikunja 2.3 or
+  newer.
+- **Subtasks and task relations.** Vikunja's relation kinds are parsed and preserved on every
+  write today, so the data survives; it is just not shown or editable. Future effort.
 - **Disconnected mode.** tui-do with no Vikunja behind it at all: a fast local task list that
   happens to speak Vikunja when there is a server to speak to. This is closer than it sounds,
   because the local store already answers every read and the server is already optional at
@@ -685,12 +687,7 @@ help!
   app is pretty kick ass and you shouldn't need Vikunja if you want to use it standalone for
   your workflow.
 - **Kanban, table and Gantt views, and saved filters.** The list view is the only view
-  currently. Boards are the most-asked-for and the least-designed; how an agent should
-  express a move across one is an open question.
-- **Comments.** The API client can already do it; nothing in the interface reaches it yet.
-  Future effort.
-- **Subtasks and task relations.** Vikunja's relation kinds are parsed and preserved on every
-  write today, so the data survives; it is just not shown or editable. Future effort.
+  currently. Boards are the most-asked-for and the least-designed.
 - **Windows, honestly.** The answer is WSL and will stay WSL, but "use WSL" is a claim nobody
   has verified on a schedule. Making that a tested priority rather than an assumption is
   on the long list.
@@ -699,6 +696,8 @@ help!
 
 - **Attachments.** Out of scope. Existing attachments survive edits untouched; tui-do
   neither displays them nor uploads them.
+- **More commands for agents.** Vikunja's own [MCP server](https://vikunja.io/help/mcp/)
+  does this better. See [For agents](#for-agents).
 - **Deleting a label.** It cannot be undone honestly, because the label would come back with
   a new id detached from every task it was on. If it is ever built it gets a confirmation and
   a plain "this cannot be undone", not a broken undo.
@@ -826,8 +825,7 @@ So:
   I will tell you how to get it to me. Small fixes are easy; anything touching the
   architecture is worth a conversation before you write it.
 
-Your feedback is wanted first and foremost. See
-[What verbs/actions to add for agents next?](#what-verbsactions-to-add-for-agents-next).
+Your feedback is wanted first and foremost.
 
 ## Relationship to cria
 

@@ -1,4 +1,4 @@
-# repass
+<h1 align="center"><img src="web/public/favicon.svg" width="40" alt="" align="top"> repass</h1>
 
 repass is a self-hosted service for sharing secrets and files. The browser or the CLI encrypts everything (AES-256-GCM) before upload, and the key travels only in the link's `#fragment`, so the server stores ciphertext it can't decrypt.
 
@@ -12,6 +12,7 @@ Demo: <https://pass.jarvis.lt>
 - A status page for the creator, with a burn button.
 - Secret requests: you send someone a link, they encrypt the answer to your key.
 - Optional OIDC login and API tokens, email notifications, a signed webhook, a JSON audit log, Prometheus metrics, rate limits, built-in TLS.
+- Web UI in English and German, following the browser's language.
 - A single binary with no external services: SQLite and local disk.
 
 ## Why repass
@@ -156,6 +157,12 @@ repass get LINK --key KEY -o out.pdf
 Links made by the CLI open in the browser and the other way round.
 
 On Windows, password prompts need a console: Command Prompt, PowerShell, or Windows Terminal. In Git Bash's mintty, run the CLI through `winpty` (`winpty repass get …`).
+
+## Contributing
+
+Bug reports and pull requests are welcome. Small fixes can go straight to a pull request; for a new feature, a new dependency or a change to the cryptography or API, please open an issue first. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to build, test and submit changes.
+
+Found a vulnerability? Please report it privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

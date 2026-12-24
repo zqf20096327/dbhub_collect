@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/YZXBiz/copytrading/releases/download/v0.1.0-beta.17/CopyTrading-0.1.0-beta.17.dmg"><img src="https://img.shields.io/badge/Download_for_macOS-0.1.0--beta.17-1d1d1f?style=for-the-badge&logo=apple&logoColor=white" alt="Download CopyTrading for macOS" height="36"></a>
+  <a href="https://github.com/YZXBiz/copytrading/releases/download/v0.1.0-beta.22/CopyTrading-0.1.0-beta.22.dmg"><img src="https://img.shields.io/badge/Download_for_macOS-0.1.0--beta.22-1d1d1f?style=for-the-badge&logo=apple&logoColor=white" alt="Download CopyTrading for macOS" height="36"></a>
 </p>
 
 <p align="center">
@@ -40,7 +40,13 @@ CopyTrading is a macOS app that reads the stock calls traders post on Discord, t
 <br>
 <table>
   <tr>
-    <td width="50%"><a href="docs/assets/guru.png"><img src="docs/assets/guru.png" alt="A guru's page: what sales on their calls made, by day against break-even, their best and worst call, and every call by day"></a></td>
+    <td colspan="2" align="center"><a href="docs/assets/phone.png"><img src="docs/assets/phone.png" width="720" alt="CopyTrading on an iPhone: the balance with a waiting call, each guru with what their sales made, and a slide to sell a stock"></a></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub><b>On your iPhone</b>: your balance, your gurus, and a slide to sell</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/assets/guru.png"><img src="docs/assets/guru.png" alt="A guru's page: what sales on their calls made, a bar for each day, their best and worst call, and every call by day"></a></td>
     <td width="50%"><a href="docs/assets/calls.png"><img src="docs/assets/calls.png" alt="Calls: the ones waiting for you, then each day's, with what every account did; the open call is told as a conversation beside the list"></a></td>
   </tr>
   <tr>
@@ -48,8 +54,8 @@ CopyTrading is a macOS app that reads the stock calls traders post on Discord, t
     <td align="center"><sub><b>Calls</b>: every post and what came of it</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="docs/assets/gurus.png"><img src="docs/assets/gurus.png" alt="Gurus compared side by side: posts today, winning sales, what they made so far and what is held now"></a></td>
-    <td width="50%"><a href="docs/assets/connections.png"><img src="docs/assets/connections.png" alt="Connections: Discord, the model that reads posts, a paper broker account and a guru, all saved"></a></td>
+    <td width="50%"><a href="docs/assets/gurus.png"><img src="docs/assets/gurus.png" alt="Gurus side by side: what their sales made and how it went, how many won and what is held now, above the latest calls"></a></td>
+    <td width="50%"><a href="docs/assets/connections.png"><img src="docs/assets/connections.png" alt="Connections: Discord, the model that reads posts, a paper broker account and two gurus, with changes ready to apply"></a></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Gurus</b>: compared side by side</sub></td>
@@ -71,6 +77,7 @@ CopyTrading is a macOS app that reads the stock calls traders post on Discord, t
 - **Calls that need you, in one place.** A call the app should not place on its own (a suggestion, a conditional order, a sell of a buy it never made) waits at the top of **Calls** until its trading day ends. One button says exactly what it does ("Sell 0.94 shares at $41.20") and asks you to confirm; **Skip** passes on it.
 - **Fast to get around.** ⌘K finds any page, account, guru, post, or action; ⌘1 to ⌘4 open Accounts, Calls, Gurus, and Connections; J and K walk the calls; ⌘, opens Settings. Dark and light themes, one consistent icon set, and motion that settles quickly: a copied call glides to its day, selections slide, and charts draw in once.
 - **An assistant that cannot trade on its own.** ⌘J answers from your real posts and accounts. Anything that could place an order waits for your approval in the app.
+- **On your iPhone too.** Turn on **Settings > Phone**, scan the code, and add CopyTrading to your Home Screen: your balance, the calls that wait, your stocks, and a slide to buy or sell. It reaches your Mac over your own [Tailscale](https://tailscale.com) network, only for the one phone you pair. There is no server of ours in between, and your keys stay on the Mac. CopyTrading keeps the Mac awake for it, with a closed lid too while plugged in.
 - **Private by design.** Keys are encrypted on your Mac with a key kept in your login Keychain and never shown on screen. The app talks to Discord, your model provider, your broker, GitHub when it checks for updates, and a logo service that is sent only the tickers you hold.
 
 Works with a dozen hosted model services, local models through Ollama, or any OpenAI-compatible address.
@@ -79,7 +86,7 @@ Works with a dozen hosted model services, local models through Ollama, or any Op
 
 You need an Apple silicon Mac running macOS 26 or later.
 
-1. **[Download CopyTrading for macOS](https://github.com/YZXBiz/copytrading/releases/download/v0.1.0-beta.17/CopyTrading-0.1.0-beta.17.dmg)**.
+1. **[Download CopyTrading for macOS](https://github.com/YZXBiz/copytrading/releases/download/v0.1.0-beta.22/CopyTrading-0.1.0-beta.22.dmg)**.
 2. Open the DMG and drag **CopyTrading** into **Applications**.
 3. Open CopyTrading. Preview builds are not yet notarized by Apple, so the first time macOS blocks it: go to **System Settings → Privacy & Security** and choose **Open Anyway**. You only do this once.
 

@@ -2,10 +2,21 @@
   <img src="docs/assets/logo.svg" alt="Mote" width="96">
 </p>
 
-# Mote
+<h1 align="center">Mote</h1>
 
 <!-- no-claude-badge:start -->
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-dc2626.svg)](./LICENSE) [![Anthropic Claude: Prohibited](https://img.shields.io/badge/Anthropic_Claude-Prohibited-111827.svg)](./CLAUDE.md)
+<p align="center">
+  <a href="https://github.com/usxs/mote/releases/latest"><img src="https://img.shields.io/github/v/release/usxs/mote?label=release&color=9B3520" alt="Latest release"></a>
+  <img src="https://img.shields.io/github/go-mod/go-version/usxs/mote?label=go&color=00ADD8" alt="Go version">
+  <a href="https://github.com/usxs/mote/pkgs/container/mote"><img src="https://img.shields.io/badge/ghcr.io-usxs%2Fmote-2496ED?logo=docker&logoColor=white" alt="Docker image"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-dc2626.svg" alt="License: MITNC-1.0"></a>
+  <a href="./CLAUDE.md"><img src="https://img.shields.io/badge/Anthropic_Claude-Prohibited-111827.svg" alt="Anthropic Claude: Prohibited"></a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-4B5563" alt="Platforms">
+  <a href="https://www.mote.blog"><img src="https://img.shields.io/badge/website-mote.blog-9B3520" alt="Website"></a>
+  <a href="https://www.mote.blog/docs/"><img src="https://img.shields.io/badge/docs-mote.blog%2Fdocs-4B5563" alt="Docs"></a>
+</p>
 <!-- no-claude-badge:end -->
 
 > 一个可以认真写博客、随手发瞬间、顺手收藏链接的轻量自托管站点。
@@ -14,7 +25,7 @@ Mote 是一个单二进制、零构建前端的内容系统。后端使用 Go，
 
 它适合想要长期写作、又不想维护一套复杂前端工具链的人：下载一个文件，或者启动一个容器，完成网页向导，就可以开始写。
 
-[English README](README.en.md) · [文档](docs/) · [API 契约](api/openapi.yaml) · [Releases](https://github.com/usxs/mote/releases)
+<p align="center"><a href="README.en.md">English README</a> · <a href="https://www.mote.blog/docs/">文档</a> · <a href="api/openapi.yaml">API 契约</a> · <a href="https://github.com/usxs/mote/releases">Releases</a></p>
 
 ## 目录
 
@@ -148,6 +159,8 @@ docker run -d --name mote \
 docker compose up -d
 ```
 
+镜像默认以非 root 用户 `mote`（uid/gid `10001`）运行。如果绑定挂载宿主机目录，可在 Compose 中设置 `user: "<uid>:<gid>"` 并将目录归属改为同一用户，详见 [绑定挂载与目录权限](docs/deployment.md#绑定挂载与目录权限)。
+
 ### 一键安装（Linux）
 
 Linux 服务器可以执行一条命令，自动识别 `amd64` / `arm64`、下载对应 Release 二进制并配置 systemd。GitHub 直连失败时会自动切换加速节点：
@@ -222,6 +235,7 @@ make run          # 开发模式运行，数据写入 ./data
 | `MOTE_SETUP_TOKEN` | 空 | 可选的初始化向导访问令牌 |
 | `MOTE_DEMO` | `0` | 设为 `1` 开启演示模式：限制站点结构、菜单/主题、账号安全等高风险写操作，上传上限 10MB；内容编辑和评论仍可用，详见 [演示站](docs/demo.md) |
 | `MOTE_THEMES_DIR` | 见下文 | 外部主题目录；未设置时优先使用程序同级的 `themes/`，不可写则回退到数据目录下的 `themes/` |
+| `MOTE_TRUSTED_PROXIES` | 空 | 可信反代 IP / CIDR（逗号或空格分隔）；仅这些来源的 `X-Forwarded-For` / `X-Real-IP` 会被采信，默认不信任转发头 |
 | `TZ` | 系统时区 | 站点时区，影响发布时间和瞬间日期分组 |
 
 也可以使用命令行参数 `-data-dir` 和 `-listen`，或直接编辑 `data/config.json`。配置写入采用临时文件 + rename，权限为 `0600`。
@@ -470,7 +484,7 @@ data/
 
 ### Nginx 反向代理
 
-将站点根路径 `/` 交给 Mote，保留 `Host`、`X-Forwarded-For` 和 `X-Forwarded-Proto` 头。具体示例见 [部署文档](docs/deployment.md)。
+将站点根路径 `/` 交给 Mote，保留 `Host`、`X-Forwarded-For` 和 `X-Forwarded-Proto` 头，并把 Nginx 地址加入 `MOTE_TRUSTED_PROXIES`（如 `127.0.0.1/32`）。具体示例见 [部署文档](docs/deployment.md)。
 
 ## 发布流程（维护者）
 
@@ -538,8 +552,8 @@ scripts/                部署、发布与 Release Notes 工具
 
 - 提交 Issue：<https://github.com/usxs/mote/issues>
 - 提交 Pull Request 前请先运行 `go vet ./...` 和 `go test ./...`，并保持改动聚焦。
-- 安全问题请不要公开提交可利用细节，先通过仓库维护者私下联系。
+- 安全问题请不要公开提交可利用细节，请按 [SECURITY.md](SECURITY.md) 通过 GitHub 私密漏洞报告提交。
 
 ## 许可证
 
-[MIT](LICENSE) © 2026 usxs
+[MITNC-1.0](LICENSE) © 2026 usxs

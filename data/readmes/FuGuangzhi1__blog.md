@@ -1,5 +1,7 @@
 # Blog.Fu 全栈博客
 
+简体中文 | [English](README.en.md)
+
 [![CI](https://github.com/FuGuangzhi1/blog/actions/workflows/ci.yml/badge.svg)](https://github.com/FuGuangzhi1/blog/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/FuGuangzhi1/blog/actions/workflows/codeql.yml/badge.svg)](https://github.com/FuGuangzhi1/blog/actions/workflows/codeql.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
@@ -23,6 +25,9 @@
 - 互动与运营：评论审核（敏感词）、邮件通知、新文章邮件订阅、友情链接、RSS/Sitemap。
 - 数据：文章/评论趋势、PV/UV 访问趋势、热门页面、来源站点与设备分布。
 - 体验：四语言（中/英/德/日）、浅色/深色主题、PWA 离线外壳与 SEO 结构化数据。
+- 面试准备：题库/题目管理、随机/错题本/到期复习、掌握度与连续打卡统计、AI 模拟面试。
+- 生活助手：个人待办清单与习惯每日打卡（连续天数、近 7 天记录）。
+- 系统监控：运行时长、内存/GC、数据库延迟、内容规模、AI/邮件配置与定时发布任务状态。
 
 ## 界面预览
 
@@ -74,7 +79,7 @@ blog/
 ├─ scripts/                 安装 / 启动 / 测试 / 迁移 / 备份 / 打包脚本
 ├─ docs/                    架构、开发规范、运维与界面预览
 ├─ .github/workflows/       CI、CodeQL、Dependency Review、Release
-├─ README.md
+├─ README.md / README.en.md
 └─ CHANGELOG.md
 ```
 

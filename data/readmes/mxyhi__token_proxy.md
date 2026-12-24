@@ -1,11 +1,11 @@
-# Token Proxy · Magpie 基座正式版
+# TPX · Token Proxy
 
 `main` 基于 [yetone/magpie](https://github.com/yetone/magpie)，逐步移植旧版 Token Proxy 的功能。
 下载：[Token Proxy 正式版](https://github.com/mxyhi/token_proxy/releases/latest)；源码与反馈：[mxyhi/token_proxy](https://github.com/mxyhi/token_proxy)。
 
 每次推送 `main` 自动测试并构建 macOS、Windows、Linux 安装包，全部成功后发布 GitHub 正式版。
 支持应用内自动下载、校验构建证明和重启更新；旧的仅手动更新版本需先运行安装脚本或下载安装一次。当前包未做 Apple 开发者签名/公证；配置保存在 `~/.config/token-proxy-magpie`，不自动导入旧版 Tauri 数据。
-内部 Go 模块路径、可执行文件名和协议暂时保留；Unix 安装脚本提供 `token-proxy` 命令，Windows 包内仍为 `magpie.exe`，详见 [迁移说明](docs/token-proxy-migration.md)。
+应用名为 TPX，命令为 `tpx`，Unix 安装脚本同时保留 `token-proxy`。Windows 请打开 `tpx.exe`。旧版内置更新器需要的包内路径、Go 模块名与协议保持不变，详见 [迁移说明](docs/token-proxy-migration.md)。
 
 以下保留上游功能文档，其中官方安装命令与官网链接属于上游 Magpie。本分支 macOS/Linux 安装 `curl` 和 `jq` 后可运行下面的 Token Proxy 安装命令；Windows 请从上面的 Releases 手动下载。
 
@@ -17,9 +17,9 @@ curl -fsSL https://raw.githubusercontent.com/mxyhi/token_proxy/main/install.sh |
 
 <div align="center">
 
-<a href="https://github.com/mxyhi/token_proxy/releases/latest"><img src="site/public/img/icon-256.png" width="112" alt="magpie"></a>
+<a href="https://github.com/mxyhi/token_proxy/releases/latest"><img src="internal/gui/icon-256.png" width="112" alt="TPX"></a>
 
-# magpie
+# TPX
 
 ### All your plans, one pool. Any agent.
 
@@ -34,8 +34,7 @@ Thanks to [Kimi](https://usemagpie.ai/go/kimi/readme) for supporting magpie and 
 
 <sub>Sponsors</sub>
 
-<a href="https://usemagpie.ai/go/wandapi/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-wandapi-dark.svg"><img src="site/public/img/sponsor-wandapi.svg" width="200" height="50" alt="WandAPI"></picture></a>&emsp;&emsp;<a href="https://usemagpie.ai/go/aigocode/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-aigocode-readme-dark.png"><img src="site/public/img/sponsor-aigocode-readme.png" width="200" height="50" alt="AIGoCode"></picture></a><br>
-<a href="https://usemagpie.ai/go/modelgo/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-modelgo-dark.svg"><img src="site/public/img/sponsor-modelgo.svg" width="200" height="50" alt="ModelGo"></picture></a>&emsp;&emsp;<a href="https://usemagpie.ai/go/ccodes/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-ccodes-dark.png"><img src="site/public/img/sponsor-ccodes.png" width="200" height="50" alt="Ccode-AI"></picture></a><br>
+<a href="https://usemagpie.ai/go/aigocode/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-aigocode-readme-dark.png"><img src="site/public/img/sponsor-aigocode-readme.png" width="200" height="50" alt="AIGoCode"></picture></a>&emsp;&emsp;<a href="https://usemagpie.ai/go/modelgo/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-modelgo-dark.svg"><img src="site/public/img/sponsor-modelgo.svg" width="200" height="50" alt="ModelGo"></picture></a><br>
 <a href="https://usemagpie.ai/go/packyapi/readme"><picture><source media="(prefers-color-scheme: dark)" srcset="site/public/img/sponsor-packyapi-dark.svg"><img src="site/public/img/sponsor-packyapi.svg" width="200" height="50" alt="PackyCode"></picture></a>
 
 **[Download Token Proxy stable release](https://github.com/mxyhi/token_proxy/releases/latest)** &nbsp;·&nbsp; **[Upstream docs](https://usemagpie.ai/docs/start)** &nbsp;·&nbsp; **[Reference](docs/reference.md)** &nbsp;·&nbsp; **[Plugins](https://github.com/magpie-community/plugins)** &nbsp;·&nbsp; **[Discord](https://discord.gg/vGSnD3ZKQF)** &nbsp;·&nbsp; **English** · [简体中文](README.zh-CN.md)
@@ -72,7 +71,7 @@ This release ships macOS, Windows and Linux packages. Docker, Nix and Termux ins
 curl -fsSL https://raw.githubusercontent.com/mxyhi/token_proxy/main/install.sh | sh
 ```
 
-<sub>应用可检查正式版并打开下载页，安装包须手动安装。macOS 包未做 Apple 开发者签名或公证；安装脚本会按 GitHub Release 的 SHA-256 校验文件。macOS 安装到 /Applications（不可写时使用 ~/Applications）；若有同名旧版应用，请设置 TOKEN_PROXY_APP_DIR 指向其他目录。Unix 命令为 ~/.local/bin/token-proxy。Linux 安装桌面程序；Linux 运行需要 GTK 3 和 WebKitGTK 4.1。配置目录为 ~/.config/token-proxy-magpie，不会自动迁移旧版 Tauri 或官方 Magpie 数据。</sub>
+<sub>应用内更新会校验 GitHub 构建证明和 SHA-256；安装脚本会校验 GitHub Release 的 SHA-256。macOS 包未做 Apple 开发者签名或公证。Linux 运行需要 GTK 3 和 WebKitGTK 4.1。配置目录为 ~/.config/token-proxy-magpie，不会自动迁移旧版 Tauri 或官方 Magpie 数据。</sub>
 
 **2 · Add a provider.** Open Token Proxy and go to **Providers → Add provider**. Pick a preset and paste a key, or sign in with a subscription.
 
@@ -315,7 +314,7 @@ Find them under Plugins › Discover › Gateway middleware. See [Gateway middle
 
 ## Privacy
 
-Your prompts, replies, keys and accounts go only to the providers you use, and with [privacy masking](#privacy-masking) on, the secrets in them don't go even there. A page `web_fetch` reads is read by magpie itself, unless you pick a plugin's search API under **Settings → Models → Web search → Read pages with**: then the page's URL goes to that API's vendor (only a URL at a public address; one on this computer or your network never does). Once a day a released magpie tells us it is in use: a random id, its version and system, and which agents, providers and models it is used with, by magpie's own ids (a provider you added yourself is only `custom`), which of the plugins Discover lists are installed and which of the Library market’s MCP servers you use, by their market ids, and which routing groups, rules and instructions shared on usemagpie.ai you imported, by their share ids, so they can show how many use each one, and for each partner listed first in the add sheet or the Plugins page, how many times a day it was shown, opened and added, and how many times the Plugins page was opened (counts only). No names, URLs, accounts, keys, prompts or usage. Turn part or all of it off in **Settings → Privacy & Security**, or with `DO_NOT_TRACK=1`. The MCP servers magpie starts, or writes into an agent's config, are asked not to send telemetry of their own: `DO_NOT_TRACK=1`, and the variable a known server reads (chrome-devtools-mcp, codegraph and others); a value you set on a server is kept, and **Library → MCP → Advanced** turns this off. A partner's website and key links go through `usemagpie.ai/go/…`, which counts the click, and usemagpie.ai counts fetches of the partner list; the server sees these whatever the settings, and keeps no id or address. Icons named by a plugin, an import link or the library are fetched through `usemagpie.ai/api/icon`, so their hosts see Cloudflare's address, not yours; the server only passes the picture on, and counts and keeps nothing. An artifact, routing group, rule or set of instructions you share goes to usemagpie.ai, with each version after, until you stop sharing it; a shared group names a provider you added yourself only `custom`, and carries no key. A visitor who signs in on a shared page by email gets a code through Cloudflare Email Service; the site keeps a hash of the address, never the address. The [Privacy page](https://usemagpie.ai/docs/privacy) lists everything magpie sends by itself, with an example and every switch; the [reference](docs/reference.md#counting-users) has the rules.
+Your prompts, replies, keys and accounts go only to the providers you use, and with [privacy masking](#privacy-masking) on, the secrets in them don't go even there. If you say yes when magpie asks, the descriptions in the markets, and those of your installed skills (asked about apart, and again before they would go to another provider), are translated by a model of yours: only the descriptions go to its provider, and Off in **Settings → Models → Advanced → Translation** stops both. A page `web_fetch` reads is read by magpie itself, unless you pick a plugin's search API under **Settings → Models → Web search → Read pages with**: then the page's URL goes to that API's vendor (only a URL at a public address; one on this computer or your network never does). Once a day a released magpie tells us it is in use: a random id, its version and system, and which agents, providers and models it is used with, by magpie's own ids (a provider you added yourself is only `custom`), which of the plugins Discover lists are installed and which of the Library market’s MCP servers you use, by their market ids, and which routing groups, rules and instructions shared on usemagpie.ai you imported, by their share ids, so they can show how many use each one, and for each partner listed first in the add sheet or the Plugins page, how many times a day it was shown, opened and added, and how many times the Plugins page was opened (counts only). No names, URLs, accounts, keys, prompts or usage. Turn part or all of it off in **Settings → Privacy & Security**, or with `DO_NOT_TRACK=1`. The MCP servers magpie starts, or writes into an agent's config, are asked not to send telemetry of their own: `DO_NOT_TRACK=1`, and the variable a known server reads (chrome-devtools-mcp, codegraph and others); a value you set on a server is kept, and **Library → MCP → Advanced** turns this off. A partner's website and key links go through `usemagpie.ai/go/…`, which counts the click, and usemagpie.ai counts fetches of the partner list; the server sees these whatever the settings, and keeps no id or address. Icons named by a plugin, an import link or the library are fetched through `usemagpie.ai/api/icon`, so their hosts see Cloudflare's address, not yours; the server only passes the picture on, and counts and keeps nothing. An artifact, routing group, rule or set of instructions you share goes to usemagpie.ai, with each version after, until you stop sharing it; a shared group names a provider you added yourself only `custom`, and carries no key. A visitor who signs in on a shared page by email gets a code through Cloudflare Email Service; the site keeps a hash of the address, never the address. The [Privacy page](https://usemagpie.ai/docs/privacy) lists everything magpie sends by itself, with an example and every switch; the [reference](docs/reference.md#counting-users) has the rules.
 
 ## Community
 

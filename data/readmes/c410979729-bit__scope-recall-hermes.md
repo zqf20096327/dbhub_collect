@@ -1,16 +1,20 @@
+> [!IMPORTANT]
+> **This temporary repository is archived and no longer updated.**
+> Official development, releases (`v4.2.3+` / `v4.3.0+`), issues, and pull requests live in the canonical organization repository: **[`https://github.com/scope-recall/scope-recall-hermes`](https://github.com/scope-recall/scope-recall-hermes)** (PyPI: [`hermes-scope-recall`](https://pypi.org/project/hermes-scope-recall/)).
+
 # Scope Recall
 
 English | [简体中文](README.zh-CN.md)
 
 [![PyPI version](https://img.shields.io/pypi/v/hermes-scope-recall)](https://pypi.org/project/hermes-scope-recall/)
 [![Python versions](https://img.shields.io/pypi/pyversions/hermes-scope-recall)](https://pypi.org/project/hermes-scope-recall/)
-[![Latest release](https://img.shields.io/github/v/release/c410979729-bit/scope-recall-hermes)](https://github.com/c410979729-bit/scope-recall-hermes/releases/latest)
-[![License: MIT](https://img.shields.io/github/license/c410979729-bit/scope-recall-hermes)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/scope-recall/scope-recall-hermes)](https://github.com/scope-recall/scope-recall-hermes/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/scope-recall/scope-recall-hermes)](LICENSE)
 
 **Local-first, source-backed long-term memory for AI coding and desktop assistants.**  
 Keep memory on one machine or share one SQLite truth store across your own agents, with verifiable source references, explicit scope boundaries, and optional local ONNX reranking.
 
-*Development branch: `4.2.3.dev1` · Latest release: `4.2.2` · [PyPI](https://pypi.org/project/hermes-scope-recall/) · [GitHub Releases](https://github.com/c410979729-bit/scope-recall-hermes/releases/latest) · [Changelog](CHANGELOG.md).*
+*Historical development snapshot (`4.2.2`–`4.2.3.dev1`) · Official releases & active tree: **[`scope-recall/scope-recall-hermes`](https://github.com/scope-recall/scope-recall-hermes)** · [PyPI](https://pypi.org/project/hermes-scope-recall/) · [GitHub Releases](https://github.com/scope-recall/scope-recall-hermes/releases/latest) · [Changelog](https://github.com/scope-recall/scope-recall-hermes/blob/main/CHANGELOG.md).*
 
 ---
 

@@ -1,4 +1,3 @@
-
 # Dataflare
 
 Dataflare is a simple, easy-to-use database manager. It is easy to connect to your databases, manage Table, view Data, write SQL and run Query.
@@ -77,7 +76,6 @@ If you find Dataflare useful, consider purchasing a license to support continued
 
 If you have any other questions or need further assistance, please contact us at:
 
-- X: [@DataflareApp](https://x.com/DataflareApp)
 - Email: [team@dataflare.app](mailto:team@dataflare.app)
 
 ## License

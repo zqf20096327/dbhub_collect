@@ -5,10 +5,10 @@ CPU	| X86
 操作系统	| CentOS Linux release 8.5.2111
 内存	| 5G
 逻辑核数	| 6
-HappySunshine版本|V1.10
+HappySunshine版本|V1.11
 Kettle版本|pdi-ce-9.5.0.1-261
 Gbase8a版本|8.6.2-R43.34.27468a27
-Pg版本|PostgreSQL 14.5、14.24
+Pg版本|PostgreSQL 14.5、14.24、14.25
 DM版本|V8、V9
 
 # 二、简述
@@ -86,33 +86,30 @@ HappySunshine数据库迁移工具由一个管理者进程和N个执行者进程
 # 四、升级点
 序号|名称|备注
 -- | ----- | ------ 
-1	|支持表数据非易失默认值。	                            |PG数据离线抽取功能。
-2	|支持pg_attrdef字典表解析。	                            |PG数据离线抽取功能。
-3	|单库、模式级别，部分场景下表漏扫BUG修复。	            |PG数据离线抽取功能。
-4	|支持pg_sequence字典表解析。	                        |PG数据离线抽取功能。
-5	|支持序列定义的语句生成。	                            |PG数据离线抽取功能。
-6	|字符串数据包含字段分隔符时，数据加载报错BUG修复。	    |PG数据离线抽取功能。
-7	|支持 glibc 2.22 及以上版本的 x86_64 Linux 操作系统。	|PG数据离线抽取功能。
-8	|支持序列当前值设置语句生成。	                        |PG数据离线抽取功能。
-9	|插入大字段到达梦时，内存泄漏BUG修复。	                |在线迁移功能。
-10	|PG主键切分字段名解析错误BUG修复	                    |在线迁移功能。
-11	|PG->DM映射类型添加。	                                |在线迁移功能。
+1 | 支持不可见数据抽取，对应误删、误改恢复场景。	        | PG数据离线抽取功能。
+2 | 支持range + multirange 全 12 种类型数据抽取。	        | PG数据离线抽取功能。
+3 | 修复时间戳、日期类型正负无穷解析错误BUG。	            | PG数据离线抽取功能。
+4 | 修复大文件解析场景下主线程自旋锁空转导致性能下滑BUG。	| PG数据离线抽取功能。 
+5 | 修复某些场景下解析pg_attribute字典表失败BUG。	        | PG数据离线抽取功能。
+6 | 部分数据类型解析逻辑优化。	                            | PG数据离线抽取功能。
+7 | 用户体验大幅度优化。	                                | PG数据离线抽取功能。
 
 # 五、支持功能
 ## 1、支持功能
 | 序号 | 类别 | 功能模块 | 说明/备注 |
 |------|------|----------|-----------|
-| 1 | 在线迁移 | Gbase8a 到 8a 数据迁移 | INSERT、LOAD 方式迁移，表定义及其他暂不支持。 |
-| 2 |          | PG 到 Gbase8a 数据迁移 | INSERT 方式迁移，表定义及其他暂不支持。 |
-| 3 |          | PG 到 DM 数据迁移 | INSERT 方式迁移，表定义及其他暂不支持。 |
-| 4 |          | 多线程并发加载单表数据 | |
-| 5 |          | 多进程并发加载单表数据 | 源端库为 PG，迁移表包含单一整型主键，进程数设置大于 1 时，支持此项。 |
-| 6 | 离线抽取 | PG 数据离线抽取支持表、模式、单库级 | 抽取底层数据文件数据落地为 COPY 文本。 |
-| 7  |         | PG 47种数据类型离线抽取             | 47种数据类型、非易失默认值。具体类型见下文的支持列表。             |
-| 8  |         | PG 普通表定义抽取                   | 47种数据类型、非空、非易失默认值。     |
-| 9  |         | PG 普通表单表并行解析               |                                        |
-| 10 |         | PG COPY 语句自动生成                |                                        |
-| 11 |         | PG 支持版本 14                      | 验证版本为14.5、14.24，PG大版本一致情况下，小版本间底层存储无改动。 |
+1	|在线迁移| Gbase8a到8a数据迁移	                                        | INSERT、LOAD方式迁移，表定义及其他暂不支持。                              |
+2	|        | PG到Gbase8a数据迁移	                                        | INSERT方式迁移，表定义及其他暂不支持。                                    |
+3	|        | PG到DM数据迁移	                                            | INSERT方式迁移，表定义及其他暂不支持。                                    |
+4	|        | 多线程并发加载单表数据	                                    |                                                                           |
+5	|        | 多进程并发加载单表数据	                                    | 源端库为PG，迁移表包含单一整型主键，进程数设置大于1时，支持此项。         |
+6	|离线抽取| PG 数据离线抽取支持表、模式、单库级	                        | 抽取底层数据文件数据落地为COPY文本。                                      |
+7	|        | PG 59种数据类型离线抽取	                                    | 59种数据类型、非易失默认值。具体类型见下文的支持列表。                    |
+8	|        | PG 普通表定义抽取59种数据类型、非空、非易失默认值。          | PG 序列定义、当前值抽取	序列定义、序列当前值。                          |
+9	|        | PG 普通表单表并行解析	                                    |                                                                           |
+10	|        | PG COPY语句生成	                                            |                                                                           |
+11	|        | PG 支持版本14	                                            | 验证版本为14.5、14.24、14.25，PG大版本一致情况下，小版本间底层存储无改动。|
+12	|        | PG 误DELETE、UPDATE数据抽取。	                            | 不可见数据抽取。                                                          |
 
 ## 2、离线抽取支持类型
 ### （1）数字类型
@@ -220,7 +217,19 @@ VARCHAR[]	| √
 ### （18）范围类型
 名字|是否支持
 ------------------------------------------ | -----
-|
+int4range	    |√
+int8range	    |√
+numrange	    |√
+tsrange	        |√
+tstzrange	    |√
+daterange	    |√
+int4multirange	|√
+int8multirange	|√
+nummultirange	|√
+tsmultirange	|√
+tstzmultirange	|√
+datemultirange	|√
+自定义范围类型	|×
 ### （19） 域类型
 名字|是否支持
 ------------------------------------------ | -----
@@ -254,13 +263,14 @@ pg_lsn
 ## 1、离线抽取
 序号|参数|备注
 -- | ----- | ------ 
-1	|PG数据库目录	|/opt/Pg14-5/Data/base/13892/
-2	|数据落地目录	|/home/czg/TestPgData/
-3	|PG数据块大小	|8192
-4	|模式名	        |指定模式名，'*'代表所有模式。
-5	|表名	        |指定表名，'*'代表所有表。
-6	|线程数	        |例如3，支持1 - N。
-7	|日志级别	    |例如2，建议为2，支持0 - 4。
+1	| PG数据库目录	|/opt/Pg14-5/Data/base/13892/
+2	| 数据落地目录	|/home/czg/TestPgData/
+3	| PG数据块大小	|例如8，支持1, 2, 4, 8, 16, 32。
+4	| 模式名	    |指定模式名，'*'代表所有模式。
+5	| 表名	        |指定表名，'*'代表所有表。
+6	| 线程数	    |例如3，支持1 - N。
+7	| 可见性标记	|支持值如下：1：可见数据。2：不可见数据。
+8	| 日志级别	    |建议为2，支持值如下：<br>0 : Error<br>1 : Warning<br>2 : Info<br>3 : Extra<br>4 : Trace
 
 ## 2、在线迁移
 序号|参数|备注
@@ -304,30 +314,54 @@ export LD_LIBRARY_PATH=$HAPPY_SUNSHINE_HOME/Libs:$LD_LIBRARY_PATH
 ```
 [lzl@czg0 ~]$ source /home/lzl/.bashrc 
 ```
-## 5、动态库链接检验
+## 5、glic版本确认
+### （1）HsPgUnload glibc版本
+至少需要2.22。
+```
+[root@localhost Exec]# objdump -T HsPgUnload | grep GLIBC_ | sed 's/.*GLIBC_\([.0-9]*\).*/\1/g' | sort -Vu
+2.2.5
+2.3.2
+2.3.3
+2.7
+2.12
+2.14
+2.17
+2.22
+```
+### （2）操作系统 glibc版本
+2.28大于2.22，在支持范围内。
+```
+[root@localhost Exec]# ldd --version
+ldd (GNU libc) 2.28
+Copyright (C) 2018 自由软件基金会。
+这是一个自由软件；请见源代码的授权条款。本软件不含任何没有担保；甚至不保证适销性
+或者适合某些特殊目的。
+由 Roland McGrath 和 Ulrich Drepper 编写。
+```
+## 6、动态库链接检验
+​如果有动态库没有找到，就要看看环境变量是否配置正确或是否生效。
+
+如果是安装包中缺少动态库，可以留言告知。
 ### （1）HsManager 
 ```
-[lzl@czg0 ~]$ ldd HappySunshine/Exec/HsManager 
+ldd HappySunshine/Exec/HsManager 
 ```
 ### （2）G8aExecutor 
 ```
-[lzl@czg0 ~]$ ldd HappySunshine/Exec/G8aExecutor 
+ldd HappySunshine/Exec/G8aExecutor 
 ```
 ### （3）Pg2G8aExecutor
 ```
-[lzl@czg0 ~]$ ldd HappySunshine/Exec/Pg2G8aExecutor 
+ldd HappySunshine/Exec/Pg2G8aExecutor 
 ```
 ### （4）Pg2DmExecutor 
 ```
-[lzl@czg0 ~]$ ldd HappySunshine/Exec/Pg2DmExecutor 
+ldd HappySunshine/Exec/Pg2DmExecutor 
 ```
 ### （5）HsPgUnload
 ```
 [lzl@czg0 ~]$ ldd HappySunshine/Exec/HsPgUnload 
 ```
-如果有动态库没有找到，就要看看环境变量是否配置正确或是否生效。
-
-如果是安装包中缺少动态库，可以留言告知。
 
 ## 6、操作系统限制修改
 ### （1）/etc/security/limits.conf

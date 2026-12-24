@@ -22,7 +22,7 @@
 
 **The Solution:** FrankenSQLite reimplements SQLite from scratch in Rust, with a safe engine core and two architectural innovations:
 
-1. **MVCC Concurrent Writers.** The single-writer lock is replaced with page-level Multi-Version Concurrency Control. Writers that touch different pages can overlap their page work, while commit validation and publication still contain coordinated sections. Serializable Snapshot Isolation (SSI) tracks write-skew dependencies by default. A safe write-merge ladder (intent replay + structured page patches) is present as dormant/tested implementation work but is not yet wired into the live commit path; current same-page base drift aborts and retries.
+1. **MVCC Concurrent Writers.** The single-writer lock is replaced with page-level Multi-Version Concurrency Control. Writers that touch different pages can overlap their page work, while commit validation and publication still contain coordinated sections. Serializable Snapshot Isolation (SSI) tracks write-skew dependencies by default. Under `BEGIN CONCURRENT`, a safe write-merge ladder (intent replay + structured page patches) merges cell-disjoint writes to the same table leaf page at commit (`PRAGMA fsqlite.write_merge = SAFE`, the default); any other same-page conflict aborts with `SQLITE_BUSY_SNAPSHOT` and retries.
 
 2. **RaptorQ Durability Research.** The workspace contains RaptorQ/ECS building blocks and partial native-mode integration. The live compatibility runtime does not yet justify a blanket self-healing or numeric durability claim; the native-mode sections below are design plus partial implementation and are gated on end-to-end recovery evidence.
 
@@ -51,12 +51,12 @@ post-install verification controls are documented by `install.sh --help` and
 `Get-Help ./install.ps1 -Detailed`. Rust users can instead install the CLI with
 `cargo +nightly install fsqlite-cli --locked` (the workspace builds on the
 dated nightly toolchain pinned in `rust-toolchain.toml`). Prebuilt installer support covers
-v0.1.16-v0.1.17 and resumes with v0.2.0; v0.1.18-v0.1.19 did not publish native
-signed
+v0.1.16-v0.
 
 [...截断...]
 
- artifact sets. When `minisign` is present, a missing or invalid
+1.17 and resumes with v0.2.0; v0.1.18-v0.1.19 did not publish native
+signed artifact sets. When `minisign` is present, a missing or invalid
 signature fails closed rather than silently downgrading authenticity.
 
 ### Why FrankenSQLite?
@@ -100,4 +100,4 @@ Page-level versioning sits at the right point in the complexity/concurrency trad
 
 ### 3. Safe Rust Engine Core
 
-Most of the workspace inherits `unsafe_code = "forbid"` from the root Cargo workspace lints, so the engine, pager, parser, VDBE, and surrounding Rust crates stay in safe Rust. Two crates override this locally: `fsqlite-vfs` (mmap and shared-memory regions require raw pointers) and the optional `fsqlite-c-api` (FFI boundary for a SQLite-compatible C ABI). If you use FrankenSQLite through the Rust crates or the CLI, you never need the C ABI shim at all. The design goal is to keep unsafe surface minimal and the engine itself in safe Rus
+Most of the workspace inherits `unsafe_code = "forbid"` from the root Cargo workspace lints, so the engine, pager, parser, VDBE, and surrounding Rust crates stay in safe Rust. Two crates override this locally: `fsqlite-vfs` (mmap and shared-memory regions require raw pointers) and the optional `fsqlite-c-api` (FFI boundary for a SQLite-compatible C ABI). If you use FrankenSQLite through the Rust crates or the CLI, you never need the C ABI shim at all. The desi

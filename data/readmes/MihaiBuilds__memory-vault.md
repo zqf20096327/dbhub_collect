@@ -195,7 +195,7 @@ Three things are deliberate about this stack:
 
 ## MCP Integration (Claude Desktop & Claude Code)
 
-Memory Vault exposes six tools via the [Model Context Protocol](https://modelcontextprotocol.io/) so Claude can read and write memories during any conversation.
+Memory Vault exposes seven tools via the [Model Context Protocol](https://modelcontextprotocol.io/) so Claude can read and write memories during any conversation.
 
 ### Tools
 
@@ -206,6 +206,7 @@ Memory Vault exposes six tools via the [Model Context Protocol](https://modelcon
 | `forget` | Soft-delete a memory by chunk ID |
 | `purge_forgotten` | Count the forgotten memories a purge would delete, and give the command. **Deletes nothing** |
 | `move_memory` | Move a memory to another space, rebuilding its graph entries |
+| `list_memories` | List the memories in a space, newest or most important first, with paging and short previews (read-only) |
 | `memory_status` | Database health, chunk counts, embedding model info |
 
 **`purge_forgotten` deletes nothing.** An agent can be steered by text inside a
@@ -221,7 +222,7 @@ docker compose exec app memory-vault purge-forgotten --older-than <days>
 ```
 
 A purge is permanent, and there is no command to restore a forgotten memory
-today: un-forgetting a memory means editing the database by hand; its text can still be read over REST with `include_forgotten=true`.
+today: un-forgetting a memory means editing the database by hand; its text can still be read over REST, and over MCP with `list_memories` (up to 1,000 characters of each), with `include_forgotten=true`.
 
 The tool's reply tells the agent not to run the command and to show it to you.
 That is guidance, not a control: nothing stops an agent that has a shell. If
@@ -303,7 +304,7 @@ If you're running Memory Vault via Docker, use `DB_HOST: "127.0.0.1"`. The bundl
 **The `memory-vault-mcp` image.** Run the image on the compose project's network and point it at the database service by name. Replace `memory-vault` in `memory-vault_default` with your compose project name (by default, the folder's name; `docker compose ls` shows it):
 
 ```bash
-docker run --rm -i --network memory-vault_default -e DB_HOST=db -e DB_PORT=5432 -e DB_NAME=memory_vault -e DB_USER=memory_vault -e DB_PASSWORD=memory_vault ghcr.io/mihaibuilds/memory-vault-mcp:1.8.1
+docker run --rm -i --network memory-vault_default -e DB_HOST=db -e DB_PORT=5432 -e DB_NAME=memory_vault -e DB_USER=memory_vault -e DB_PASSWORD=memory_vault ghcr.io/mihaibuilds/memory-vault-mcp:1.8.2
 ```
 
 As an MCP client setting, the same command is `"command": "docker"` with those words after `docker` as `"args"`. This form does not use the published port, so it does not depend on how your Docker handles `host.docker.internal`. The registry listing mentions that name for a database on the host. It reaches the loopback port above on Docker Desktop (checked on macOS); on Linux it does not reach the database, with or without `--add-host=host.docker.internal:host-gateway`: without it the name does not resolve, and with it the name points at an address the published port does not listen on, so the connection is refused. Use the compose-network form there.
@@ -321,7 +322,7 @@ Once configured, Claude will have access to the memory tools. Try:
 ### Troubleshooting
 
 - **`ModuleNotFoundError` on startup** — the virtual environment isn't installed; re-run `uv sync` (or `pip install -e .`) in the repo directory.
-- **`OSError: [E050]` on startup** — the spaCy language model isn't installed; re-run `python -m spacy download en_core_web_sm`.
+- **`spaCy model 'en_core_web_sm' not installed` in the logs** — memories are still saved, but without graph entities. Re-run `python -m spacy download en_core_web_sm`.
 - **Server shows `failed` in Claude Code** — run `claude --debug mcp` to see the server's error output.
 - **Tools not available in Claude Code despite server connecting** — confirm `memory-vault` is listed in `enabledMcpjsonServers` in `~/.claude/settings.json`.
 - **Connection refused with Docker running** — use `DB_HOST: "127.0.0.1"` instead of `"localhost"`.
@@ -495,6 +496,8 @@ Memory Vault uses **LM Studio** as the local LLM provider in v1.0.
 3. Start the local server (LM Studio → Developer tab → Start Server). Default address: `http://localhost:1234`.
 4. Open the Memory Vault dashboard → **Chat** page → **Settings** → confirm the Local LLM URL points at your LM Studio instance. The model is auto-detected. **New chat** clears the conversation.
 
+**With Docker:** inside the container, `localhost` is the container itself, so the default `http://localhost:1234` gives "Cannot connect to local LLM". In **Settings**, enter `http://host.docker.internal:1234` instead. LM Studio's "Serve on Local Network" can stay off. This was tested with Docker Desktop on macOS only; on other systems the address or the LM Studio setting may differ.
+
 That's it. Ask a question; the dashboard retrieves relevant chunks, sends them with your question to LM Studio, and streams the answer back.
 
 ### How it works
@@ -654,7 +657,7 @@ Six pages:
 
 ### Forgetting a memory
 
-On the Browse page, **Forget** asks once more ("Forget? It is hidden, not erased."). A forgotten memory is hidden from search, chat and the lists, but its text stays in the database (and in any backup made earlier, even after a purge), and over the REST API it can still be read with `include_forgotten=true`. To remove forgotten memories for good, run the purge command:
+On the Browse page, **Forget** asks once more ("Forget? It is hidden, not erased."). A forgotten memory is hidden from search, chat and the lists, but its text stays in the database (and in any backup made earlier, even after a purge), and it can still be read over the REST API, and over MCP with `list_memories` (up to 1,000 characters of each), with `include_forgotten=true`. To remove forgotten memories for good, run the purge command:
 
 ```bash
 docker compose exec app memory-vault purge-forgotten

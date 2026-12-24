@@ -29,7 +29,7 @@ ClawMem turns your markdown notes, project docs, and research dumps into persist
 - **Infers causal relationships** between facts extracted from session observations
 - **Detects contradictions** between new and prior decisions, auto-decaying superseded ones — when a contradiction **judge** is configured (`CLAWMEM_JUDGE_*`, v0.29.0; disabled otherwise) (with an additional merge-time contradiction gate in the consolidation worker that blocks cross-observation contradictions before they land, v0.7.1)
 - **Guards against cross-entity merges** during consolidation — name-aware dual-threshold merge safety compares entity anchors before merging similar observations, preventing "Alice decided X" from merging into "Bob decided X" (v0.7.1)
-- **Prevents context bleed in derived insights** — the Phase 3 deductive synthesis pipeline validates every draft against an anti-contamination wrapper (deterministic entity contamination check + LLM validator + dedupe) before writing cross-session deductive observations (v0.7.1)
+- **Prevents context bleed in derived insights** — the Phase 3 deductive synthesis pipeline validates every draft against an anti-contamination wrapper (deterministic entity contamination check + LLM validator, or a stronger [writer model](docs/guides/inference-services.md#deduction-writer) + dedupe) before writing cross-session deductive observations (v0.7.1)
 - **Frames surfaced facts as background knowledge** — `context-surfacing` wraps injected content in `<instruction>` + `<facts>` + `<relationships>` blocks, telling the model to treat facts as already-known and exposing memory-graph edges between surfaced docs directly in-prompt (v0.7.1)
 - **Injects knowledge-graph facts as structured triples** — when the user's prompt mentions entities already known to the vault, `context-surfacing` resolves them via a three-path prompt-only extractor (canonical IDs, proper nouns, lowercased n-grams), queries the SPO graph for current-state triples, and appends a `<vault-facts>` block of raw `subject predicate object` lines to `<vault-context>` — off for `speed`, 200 tokens on `balanced`, 250 on `deep`, token-truncated at the triple boundary (v0.9.0)
 - **Session-scoped focus topic** — `clawmem focus set "<topic>" --session-id <id>` writes a per-session focus file used as a snippet-selection intent: surfaced docs prefer sentences matching the topic. Presentation only since v0.38.0 — a focus never changes expansion, reranking, scoring, ordering, or the surfaced set — session-isolated, fail-open, never writes to SQLite or lifecycle columns (v0.9.0, narrowed v0.38.0)
@@ -166,7 +166,7 @@ clawmem reindex --enrich  # Full enrichment: entity extraction (backfill) + link
 clawmem embed             # Re-embed if upgrading embedding models (not needed for most updates)
 ```
 
-`--enrich` runs the complete A-MEM pipeline (entity extraction, link generation, memory evolution) on all documents, not just new ones; entity extraction inside it skips a document unchanged since its last extraction ([enrichment lifecycle](docs/internals/entity-resolution.md#enrichment-lifecycle)). Without it, reindex only refreshes metadata for existing docs.
+`--enrich` runs the complete A-MEM pipeline (entity extraction, link generation, with `CLAWMEM_AMEM_LLM=true` also memory evolution) on all documents, not just new ones; entity extraction inside it skips a document unchanged since its last extraction ([enrichment lifecycle](docs/internals/entity-resolution.md#enrichment-lifecycle)). Without it, reindex only refreshes metadata for existing docs.
 
 Routine patch updates (e.g. 0.2.0 → 0.2.1) do not require reindexing.
 
@@ -691,7 +691,7 @@ For WHY and ENTITY queries, the search pipeline expands results through the memo
 | Type | Half-life | Baseline | Notes |
 |---|---|---|---|
 | `decision` | 180d | 0.85 | Very slow ranking decay (§36.11) — silently-abandoned decisions stop winning ranking; attention-decay-exempt; lifecycle policy separate |
-| `deductive` | ∞ | 0.85 | Never decays — cross-session derived insights with source provenance |
+| `deductive` | 90 days | 0.85 | Cross-session derived insights with source provenance; finite since v0.44.0, because what held for one week's notes can stop being true |
 | `preference` | ∞ | 0.80 | Never decays — user preferences are durable facts |
 | `hub` | ∞ | 0.80 | Never decays |
 | `antipattern` | ∞ | 0.75 | Never decays — accumulated negative patterns persist |
@@ -722,12 +722,9 @@ Content types are inferred from frontmatter or file path patterns. Half-lives ex
 
 ### A-MEM (Adaptive Memory Evolution)
 
-Documents are automatically enriched with structured metadata when indexed:
-- **Keywords** (3-7 specific terms)
-- **Tags** (3-5 broad categories)
-- **Context** (1-2 sentence description)
+Each indexed document gets a note, and links to its nearest neighbours when its embedding exists. By default no model is involved: the note's **context** is the first prose of the document, and a link is a similarity.
 
-When new documents create links, neighboring documents' metadata evolves — keywords merge, context updates, and the evolution history is tracked with version numbers and reasoning.
+With `CLAWMEM_AMEM_LLM=true` and a model clearly stronger than the stock 1.7B one, the LLM writes the note — **keywords** (3-7 terms), **tags** (2-5 labels), **context** (1-2 sentences) — types the links, and rewrites the notes of linked documents when new evidence arrives, with a history of versions and reasons. See [A-MEM notes and links](docs/guides/inference-services.md#a-mem-notes-and-links).
 
 ### Causal Inference
 
@@ -739,7 +736,7 @@ Projects using [Beads](https://github.com/steveyegge/beads) (v0.58.0+, Dolt back
 
 - **Auto-sync**: Watcher detects `.beads/` directory changes → `syncBeadsIssues()` queries `bd` CLI for live Dolt data → creates markdown docs in `beads` collection
 - **Dependency bridging**: All Beads dependency types map to `memory_relations` edges — `blocks`/`conditional-blocks`/`waits-for`/`caused-by`→causal, `discovered-from`/`supersedes`/`duplicates`→supporting, `relates-to`/`related`/`parent-child`→semantic. Tagged `{origin: "beads"}` for traceability.
-- **A-MEM enrichment**: New beads docs get full `postIndexEnrich()` — memory note construction, semantic/entity link generation, memory evolution
+- **A-MEM enrichment**: New beads docs get full `postIndexEnrich()` — memory note construction, semantic/entity link generation, and memory evolution with `CLAWMEM_AMEM_LLM=true`
 - **Graph traversal**: `intent_search` and `find_causal_links` traverse beads dependency edges alongside observation-inferred causal chains
 - **Requirement**: `bd` binary on PATH or at `~/go/bin/bd`
 
@@ -797,6 +794,7 @@ A surfaced note gets `access_count + 1` when a turn it was injected into names i
 | Variable | Default | Effect |
 |---|---|---|
 | `CLAWMEM_ENABLE_AMEM` | enabled | A-MEM note construction + link generation during indexing |
+| `CLAWMEM_AMEM_LLM` | off | `true`: the LLM writes notes, types links and rewrites notes; needs a stronger model than the stock one |
 | `CLAWMEM_ENABLE_CONSOLIDATION` | disabled | Background worker for backlog A-MEM enrichment |
 | `CLAWMEM_CONSOLIDATION_INTERVAL` | 300000 | Worker interval in ms (min 15000) |
 | `CLAWMEM_EMBED_URL` | `http://localhost:8088` | Embedding server URL. Uses llama-server (GPU or CPU) or cloud API. Falls back to in-process `node-llama-cpp` if unset. |
@@ -815,11 +813,12 @@ A surfaced note gets `access_count + 1` when a turn it was injected into names i
 | `CLAWMEM_LLM_CONTEXT_TOKENS` | (none) | **v0.41.2.** The LLM server's context per request, in tokens, for a server without llama.cpp's `/props` (cloud gateways, vLLM, Ollama). The Stop hooks' observer and summary fit their prompts to it. With `/props` the server's own number wins; with neither, 4096 is assumed. |
 | `CLAWMEM_OBSERVER_GRAMMAR` | `auto` | **v0.41.4.** `auto`: the Stop hooks' observer sends a GBNF grammar that admits only well-formed observation blocks or `<none/>` to llama-server (a `/props` naming the model, template and build) and to the in-process model; `off`: never. A server that refuses one (HTTP 400, or in process a grammar that does not compile) gets none for 24 hours and until a grammarless request reaches it. Enforcement is not verified in advance: `clawmem doctor` counts completed replies that break the grammar. |
 | `CLAWMEM_JUDGE_URL` | (none) | **v0.29.0.** OpenAI-compatible endpoint for the **contradiction judge** — a task-scoped override, independent of `CLAWMEM_LLM_*` (query expansion stays on the stock model). Setting it activates contradiction analysis. Data-egress note: the judge receives new decisions + retrieved candidate snippets. [Guide](docs/guides/inference-services.md#contradiction-judge). |
-| `CLAWMEM_JUDGE_PROVIDER` | `openai` when `_URL` set | **v0.29.0.** `openai` \| `anthropic` \| `claude-cli`. `anthropic` calls the Messages API directly (default model `claude-haiku-4-5`); `claude-cli` runs a sandboxed headless `claude -p` on your Claude Code subscription — no API key. |
-| `CLAWMEM_JUDGE_MODEL` | provider-specific | **v0.29.0.** Wire model id. **Required** on `openai` (no universal default); defaults to `claude-haiku-4-5` on `anthropic`/`claude-cli` (the suite-verified recommended default; `claude-sonnet-5` is an unverified upgrade candidate — see the [judge guide](docs/guides/inference-services.md#contradiction-judge) for its honest evaluation status). |
+| `CLAWMEM_JUDGE_PROVIDER` | `openai` when `_URL` set | **v0.29.0.** `openai` \| `anthropic` \| `claude-cli`. `anthropic` calls the Messages API directly (default model `claude-sonnet-5-6`); `claude-cli` runs a sandboxed headless `claude -p` on your Claude Code subscription — no API key. |
+| `CLAWMEM_JUDGE_MODEL` | provider-specific | **v0.29.0.** Wire model id. **Required** on `openai` (no universal default); defaults to `claude-sonnet-5-6` on `anthropic`/`claude-cli` since v0.43.9. Remove a setting of `claude-haiku-4-5`, the earlier default: most of its `claude-cli` calls time out ([judge guide](docs/guides/inference-services.md#contradiction-judge)). |
 | `CLAWMEM_JUDGE_API_KEY` | (none) | **v0.29.0.** Bearer / `x-api-key` for the judge endpoint. On `anthropic`, falls back to `ANTHROPIC_API_KEY`. |
 | `CLAWMEM_JUDGE_NO_THINK` | `false` | **v0.29.0.** Append `/no_think` on the judge lane (only useful for a local Qwen-family judge on the `openai` lane). |
 | `CLAWMEM_JUDGE_STRUCTURED` | lane-specific | **v0.29.0.** Schema-constrained judge output. Default `false` on `openai` (endpoint support varies), `true` on `anthropic`/`claude-cli`. Set explicitly to override. |
+| `CLAWMEM_DEDUCTION_PROVIDER` | `default` | **v0.44.0.** The model that writes the background workers' deductions: `default` (the LLM behind `CLAWMEM_LLM_URL`; the stock model mostly copies single notes), `claude-cli`, `anthropic`, `openai`, or `off`. With `_MODEL` (default `claude-haiku-5-5` on the two Claude routes), `_URL` and `_API_KEY`. Data-egress note: the writer receives the notes. [Guide](docs/guides/inference-services.md#deduction-writer). |
 | `CLAWMEM_RERANK_URL` | `http://localhost:8090` | Reranker server URL. Without it, falls to `node-llama-cpp` (if allowed). |
 | `CLAWMEM_RERANK_API_KEY` | (none) | Bearer token for an authenticated remote reranker endpoint. Independent of the embed and LLM keys. |
 | `CLAWMEM_NO_LOCAL_MODELS` | `false` | Block `node-llama-cpp` from auto-downloading GGUF models. Set `true` for remote-only setups where you want fail-fast on unreachable endpoints. Since v0.43.5 `clawmem embed` first waits for a self-hosted embedding server under this setting (`CLAWMEM_EMBED_WAIT_SEC`). |

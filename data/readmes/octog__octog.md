@@ -2,6 +2,10 @@
 
 # octog
 
+### YAML is all your agents need.
+
+**Configuration over code. Skills over hardcoding. Agents over frameworks.**
+
 ### A native Rust Personal Agent Runtime
 
 octog is an **Agent Runtime** written in Rust: it owns the execution lifecycle, permissions, resource locks, human approval, state persistence and crash recovery of agent runs, while agent capabilities come from pluggable Engines — an ACP Engine (external agent processes such as Claude Code and Codex CLI) or a ModelProviderEngine that calls a model directly. It is not a model SDK, and not a wrapper around a coding agent.
@@ -16,6 +20,10 @@ octog is an **Agent Runtime** written in Rust: it owns the execution lifecycle, 
 </div>
 
 ---
+
+## How octog runs your agents
+![octog agent architecture](docs/assets/pic/octog-agent-arch.png)
+
 
 ## Why octog?
 
@@ -221,24 +229,23 @@ the Windows rebuild output-directory practice.
 ### 4. Ingest external signals (optional)
 
 With `OCTOG_SIGNAL_SOURCES_FILE` set, octog reads signal sources, the Notification Policy and the evolution
-config from one UTF-8 TOML file. The file is parsed strictly: unknown keys, missing keys and type
+config from one UTF-8 YAML file. The file is parsed strictly: unknown keys, missing keys and type
 errors are rejected before startup.
 
-```toml
-[[signal_sources]]
-id = "inbox-dir"
-kind = "directory"
-root = "/var/lib/octog/inbox"
+```yaml
+signal_sources:
+  - id: inbox-dir
+    kind: directory
+    root: /var/lib/octog/inbox
 
-[[signal_sources]]
-id = "upstream-feed"
-kind = "feed"
-feed_url = "https://example.com/updates.xml"
-urgency = "urgent"
+  - id: upstream-feed
+    kind: feed
+    feed_url: https://example.com/updates.xml
+    urgency: urgent
 
-[notification_policy]
-threshold = 60
-cooldown_secs = 300
+notification_policy:
+  threshold: 60
+  cooldown_secs: 300
 ```
 
 > [!NOTE]
@@ -280,7 +287,7 @@ bootstrap/      config loading, composition root (the only wiring point)
   on a violation.
 - **Controlled evolution (RFC 0268)**: Skill Tier writes, Tool offline tool validation in Docker and
   Core core changes (a Runtime-owned worktree, four cargo gates, then human approval) are assembled
-  only when `[evolution]` is configured. The Runtime contains no `git merge` / `git push` path;
+  only when `evolution` is configured. The Runtime contains no `git merge` / `git push` path;
   a human merges after approval.
 
 ---

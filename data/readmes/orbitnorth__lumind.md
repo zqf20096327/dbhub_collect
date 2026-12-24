@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/lumind"><img alt="npm" src="https://img.shields.io/npm/v/lumind?color=7c6cf0" /></a>
-  <a href="#tests"><img alt="tests" src="https://img.shields.io/badge/tests-42%20passing-brightgreen" /></a>
+  <a href="#tests"><img alt="tests" src="https://img.shields.io/badge/tests-65%20passing-brightgreen" /></a>
   <a href="#license-and-open-core"><img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue" /></a>
   <a href="#quickstart"><img alt="node" src="https://img.shields.io/badge/node-%3E%3D24-informational" /></a>
   <a href="#mcp-server"><img alt="MCP" src="https://img.shields.io/badge/MCP-stdio-7c6cf0" /></a>
@@ -34,7 +34,7 @@ top of it; nothing destructive happens without an explicit call.
 ```bash
 pnpm install          # once: tokenizer + embedding deps
 pnpm model:fetch      # optional: cache the local MiniLM embedder (~24 MB)
-pnpm test             # 42 tests
+pnpm test             # 66 tests (1 pgvector suite skipped without a test DB)
 pnpm inspector        # memory inspector at http://localhost:3001
 pnpm example:support  # a support agent end to end
 ```
@@ -50,14 +50,14 @@ import { createLumind } from "lumind";
 import { createSqliteAdapter } from "lumind/adapters/sqlite";
 ```
 
-Published on npm as [`lumind`](https://www.npmjs.com/package/lumind) (0.1.0). You can still run it
+Published on npm as [`lumind`](https://www.npmjs.com/package/lumind) (0.2.1). You can still run it
 from source: `pnpm install`, then `pnpm test` / `pnpm inspector`.
 
 | Package | Status | What it is |
 | ------- | ------ | ---------- |
 | `lumind` | published on npm | Public package: SDK + core + adapters + the `lumind-mcp` bin |
 | `@lumind/core` | workspace-internal | Ledger, policy, scorers, packer, manifest, embeddings, tokenizer |
-| `@lumind/adapters` | workspace-internal | Adapter contract, in-memory and SQLite adapters |
+| `@lumind/adapters` | workspace-internal | Adapter contract + suite, in-memory, SQLite and pgvector adapters |
 | `@lumind/mcp` | workspace-internal | MCP server source; shipped inside `lumind` as `lumind-mcp` |
 | `@lumind/inspector` | local app | The vanilla memory inspector (`pnpm inspector`) |
 
@@ -69,7 +69,7 @@ from source: `pnpm install`, then `pnpm test` / `pnpm inspector`.
 | Context compiler | Quota-first, placement-aware packer with a manifest on every read: tokens, cost, why each item is in or out |
 | Memory quality | Exact-hash, MinHash and embedding dedupe; contradiction review with read-time suppression; PII masking |
 | Policy | Scopes, TTL, redaction, legal hold and size caps - simulated before applied |
-| Interfaces | TypeScript SDK, MCP server over stdio (5 tools), local web inspector |
+| Interfaces | TypeScript SDK (`get`, `history`, `redact`, `health`, ledger `export`), MCP server over stdio (10 tools, prompts, resources), local web inspector |
 | Runtime | Node 24+, SQLite via `node:sqlite`, local ONNX MiniLM embeddings, exact o200k tokenizer |
 
 ## Why Lumind
@@ -162,9 +162,10 @@ override the defaults, and `LUMIND_MODEL_CACHE` moves the cache.
 | ---- | ---------- |
 | `apps/inspector/` | Local memory inspector: `node:http` JSON API + one static page with hash-routed screens (`pnpm inspector`) |
 | `packages/core/` | Types, SQLite ledger, policy engine, scorers, contradiction check, quota packer, manifest, retention simulation, embedding providers and tokenizer |
-| `packages/sdk/` | `createLumind({ dbPath, adapter?, clock?, policy?, cost?, embedding?, tokenizer? })` with `remember`, `recall`, `pack`, `inspect`, `forget`, `review`, `resolveReview`, `simulateRetention`, `reembed`, `embeddingStatus`, `list`, `ledger` |
-| `packages/adapters/` | Adapter contract, in-memory reference adapter, SQLite adapter |
-| `packages/mcp/` | MCP server over stdio exposing `memory_remember`, `memory_recall`, `memory_pack`, `memory_forget`, `memory_inspect` |
+| `packages/sdk/` | `createLumind({ dbPath, adapter?, clock?, policy?, cost?, embedding?, tokenizer?, contradictionJudge?, judgeLimits? })` with `remember`, `recall`, `pack`, `inspect`, `forget`, `review`, `resolveReview`, `simulateRetention`, `reembed`, `embeddingStatus`, `list`, `ledger`, `get`, `history`, `redact`, `health`, `export` |
+| `packages/adapters/` | Adapter contract + reusable contract suite, in-memory reference adapter, SQLite adapter, pgvector adapter (`lumind/adapters/pgvector`, `pg` optional peer) |
+| `packages/mcp/` | MCP server over stdio exposing `memory_remember`, `memory_recall`, `memory_pack`, `memory_forget`, `memory_inspect`, `memory_review_list`, `memory_review_resolve`, `memory_health`, `memory_simulate_retention`, `memory_ledger`, plus `memory_pack`/`memory_review` prompts and `lumind://ledger` / `lumind://health` resources |
+| `evals/` | Eval harness (`pnpm eval`): fixture smoke suite plus a file-based suite with a full-context baseline, per-question files and a labelled offline answerer stand-in |
 | `packages/cli/`, `packages/config/` | Placeholders (README only) for later |
 | `docs/overview.html` | Self-contained visual overview of Lumind (inline CSS/SVG, opens by double-click) |
 | `examples/` | Three runnable agents using the SDK end-to-end |
@@ -284,7 +285,10 @@ Client configuration:
 }
 ```
 
-Tools: `memory_remember`, `memory_recall`, `memory_pack`, `memory_forget`, `memory_inspect`.
+Tools: `memory_remember`, `memory_recall`, `memory_pack`, `memory_forget`, `memory_inspect`,
+`memory_review_list`, `memory_review_resolve`, `memory_health`, `memory_simulate_retention`,
+`memory_ledger`. Prompts: `memory_pack`, `memory_review`. Resources: `lumind://ledger`,
+`lumind://health`.
 `tests/mcp.test.ts` drives the real server over stdio. The server logs the active embedding and
 tokenizer on stderr; `LUMIND_EMBEDDING`, `LUMIND_TOKENIZER` and `LUMIND_MODEL_CACHE` configure them
 (see above).
@@ -347,9 +351,11 @@ still override it for the session.
 | Token counts | **Real tokenizer** (`gpt-tokenizer`, o200k BPE) recorded in the manifest; the ~4 chars/token estimate is an explicit fallback only |
 | Cost in the manifest | **Explicit cost model** ($3/M in, $0.30/M cached, $15/M out), not a measured bill |
 | Retention utility + simulation | **Real** ranking/simulation; the weights are disclosed heuristics |
+| Retention enforcement | **Real**: `enforceRetention()` defaults to dry-run (writes nothing); a real run forgets via `forget()` semantics, refuses wholesale on legal hold (`policy_denied`), and appends one `retention.enforced` ledger event |
 | MCP transport and tools | **Real** minimal protocol subset over stdio |
 | Web inspector | **Real** `node:http` server + vanilla UI rendering actual SDK responses; no mocked data |
-| pgvector/Mem0 adapters, hosted API, dashboard, eval harness | **Not in this MVP** (adapter contract + in-memory reference adapter only) |
+| pgvector adapter | **Real** optional projection (`lumind/adapters/pgvector`, `pg` peer dep): SQL scope/kind filters, HNSW cosine index; contract suite runs when `LUMIND_TEST_PGVECTOR_URL` is set (see `docker-compose.pgvector.yml`), skipped otherwise |
+| Mem0 adapters, hosted API, dashboard | **Not in this MVP** |
 
 ## Tests
 
@@ -360,12 +366,12 @@ pnpm test        # node --test "tests/**/*.test.ts"
 Measured result on Node 26.5.0:
 
 ```text
-ℹ tests 42
+ℹ tests 66
 ℹ suites 0
-ℹ pass 42
+ℹ pass 65
 ℹ fail 0
 ℹ cancelled 0
-ℹ skipped 0
+ℹ skipped 1
 ℹ todo 0
 ```
 
@@ -397,11 +403,23 @@ is cached.
   economics can invert per configuration.
 - `hybrid: "auto"` uses a score floor to decide between BM25, vector and RRF - a heuristic, not a
   per-corpus quality evaluation.
-- SQLite is single-process and scope filters run in JS; the adapter contract is the seam where a
-  pgvector/Mem0 adapter would push filters down. The adapters still use the hashed n-gram
-  embedding for their own search.
-- The MCP server implements only the protocol subset it needs (initialize, ping, tools) and has no
-  auth; it is a local stdio server.
+- The SQLite ledger is single-process (`busy_timeout` set; one writer). Scope filters push down to
+  SQL on normalized columns with per-scope indexes, but ranking still scans the active set in JS
+  (no ANN index in the ledger): `pnpm bench` measures warm pack medians of ~0.2s at 1k memories,
+  ~1.1s at 10k, and ~13s at 100k on this machine (hash embedder, synthetic contents). Writes
+  compare at most `limits.peerCandidates` same-scope peers (default 200; a hit is reported on the
+  result and in the ledger, never silent). The pgvector adapter pushes search-side scope/kind
+  filters and cosine ANN into SQL. Adapters search with an injected embedder when one is
+  supplied, otherwise the labelled hashed n-gram stand-in.
+- The MCP server implements only the protocol subset it needs (initialize, ping, tools, prompts,
+  resources) and has no auth; it is a local stdio server.
+- The contradiction judge is opt-in and injected by the caller (`contradictionJudge` in
+  `createLumind`, per-write `contradiction: "judge"`); Lumind ships no model call for it. It only
+  ever clears or confirms a rules-flagged candidate for review - precision against a real model
+  has not been measured yet, so the rules default is unchanged.
+- Ledger schema migrations are versioned (`PRAGMA user_version`): opening a 0.1.0 database stamps
+  v1 then v2 (normalized scope columns + indexes), records one `schema.migrated` event per applied
+  migration, and leaves a `*.pre-v0-schema-v2.bak` copy beside it.
 - The web inspector is a local single-user tool: no auth, no multi-tenant isolation beyond scopes,
   no review-resolution buttons outside the scenarios, and its demo SQLite file persists between
   runs (delete `apps/inspector/.data/demo.db` to reseed). Routing is client-side hash routing on one

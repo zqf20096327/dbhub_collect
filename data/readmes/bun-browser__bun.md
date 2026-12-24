@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bun-browser/bun/releases/download/v2.0.5/Bun-2.0.5.exe"><img src="docs/assets/btn-windows.svg" alt="Download portable Bun for Windows x64" height="60"></a>
+  <a href="https://github.com/bun-browser/bun/releases/download/v2.1.6/Bun-2.1.6.exe"><img src="docs/assets/btn-windows.svg" alt="Download portable Bun for Windows x64" height="60"></a>
   &nbsp;&nbsp;
   <a href="#linux"><img src="docs/assets/btn-linux.svg" alt="Install Bun on Linux x64" height="60"></a>
 </p>
@@ -29,7 +29,8 @@
   <a href="#get-bun"><b>All downloads</b></a> ·
   <a href="https://bun-browser.bun-browser.workers.dev/"><b>Bun Browser website</b></a> ·
   <a href="docs/INSTALL.ru.md"><b>Установка на русском</b></a> ·
-  <a href="https://github.com/bun-browser/bun/releases/tag/v2.0.5">Release notes</a> ·
+  <a href="#performance">Benchmarks</a> ·
+  <a href="https://github.com/bun-browser/bun/releases/tag/v2.1.6">Release notes</a> ·
   <a href="#support-bun">Support Bun</a>
 </p>
 
@@ -44,7 +45,7 @@
 <td width="33%" align="center" valign="top">
   <img src="docs/assets/icons/shield.svg" width="48" alt=""><br>
   <b>Built-in Shield</b><br><br>
-  <sub>Block ads and trackers with six filter lists or pick individual elements to hide.</sub>
+  <sub>Block ads and trackers with seven filter lists or pick individual elements to hide.</sub>
 </td>
 <td width="33%" align="center" valign="top">
   <img src="docs/assets/icons/tor.svg" width="48" alt=""><br>
@@ -99,26 +100,43 @@ or right. In **Widgets**, pin Shield to see how many requests it blocked.
   <img src="docs/assets/personalize.png" alt="Appearance settings for color, finish and tab layout alongside the Shield widget settings" width="100%">
 </div>
 
+## Performance
+
+<div align="center">
+  <img src="docs/assets/bench/memory-ten-sites.svg" alt="Memory with ten sites after 1 and 4 minutes: Bun 1,377 and 522 MB, Chrome 1,441 and 1,432 MB, Firefox 2,261 and 2,195 MB, Zen 3,127 and 3,019 MB" width="100%">
+</div>
+
+Bun unloads background tabs that have been idle for two minutes. Selecting
+such a tab reloads the page.
+
+| Windows 10, one laptop | Bun | Chrome | Firefox | Zen |
+| --- | --- | --- | --- | --- |
+| Memory with one tab | 162 MB | 154 MB | 513 MB | 599 MB |
+| Memory with ten sites after 4 minutes | 522 MB | 1,432 MB | 2,195 MB | 3,019 MB |
+| Speedometer 3.1 score | 15.6 | 15.1 | 11.5 | 11.6 |
+
+See [benchmarks](docs/BENCHMARKS.md) for the method, startup times and limits.
+
 ## Get Bun
 
-**[Bun 2.0.5](https://github.com/bun-browser/bun/releases/tag/v2.0.5)** ·
+**[Bun 2.1.6](https://github.com/bun-browser/bun/releases/tag/v2.1.6)** ·
 [Установка и обновление на русском](docs/INSTALL.ru.md)
 
 ### Windows
 
-On Windows 10 or 11 x64, save [portable Bun](https://github.com/bun-browser/bun/releases/download/v2.0.5/Bun-2.0.5.exe)
+On Windows 10 or 11 x64, save [portable Bun](https://github.com/bun-browser/bun/releases/download/v2.1.6/Bun-2.1.6.exe)
 in a writable folder and run it. The browser includes its own WebView2 engine.
-The [per-user installer](https://github.com/bun-browser/bun/releases/download/v2.0.5/BunSetup-2.0.5.exe)
+The [per-user installer](https://github.com/bun-browser/bun/releases/download/v2.1.6/BunSetup-2.1.6.exe)
 adds a Start menu entry and requires the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
-Both downloads are listed in [SHA256SUMS](https://github.com/bun-browser/bun/releases/download/v2.0.5/SHA256SUMS).
+Both downloads are listed in [SHA256SUMS](https://github.com/bun-browser/bun/releases/download/v2.1.6/SHA256SUMS).
 
 ### Linux
 
 | Platform | Download and install |
 | --- | --- |
-| Debian 12 / compatible x64 desktops | Download the [Debian package](https://github.com/bun-browser/bun/releases/download/v2.0.5/bun_2.0.5_amd64.deb) and run `sudo apt install ./bun_2.0.5_amd64.deb` in the download folder. |
-| RPM-based Linux x64 | Download the [RPM package](https://github.com/bun-browser/bun/releases/download/v2.0.5/bun-2.0.5-1.x86_64.rpm) and run `sudo dnf install ./bun-2.0.5-1.x86_64.rpm`. |
-| Linux x64, per user | Download the [native installer](https://github.com/bun-browser/bun/releases/download/v2.0.5/BunSetup-2.0.5-linux-x86_64.run) or [AppImage](https://github.com/bun-browser/bun/releases/download/v2.0.5/Bun-2.0.5-x86_64.AppImage). |
+| Debian 12 / compatible x64 desktops | Download the [Debian package](https://github.com/bun-browser/bun/releases/download/v2.1.6/bun_2.1.6_amd64.deb) and run `sudo apt install ./bun_2.1.6_amd64.deb` in the download folder. |
+| RPM-based Linux x64 | Download the [RPM package](https://github.com/bun-browser/bun/releases/download/v2.1.6/bun-2.1.6-1.x86_64.rpm) and run `sudo dnf install ./bun-2.1.6-1.x86_64.rpm`. |
+| Linux x64, per user | Download the [native installer](https://github.com/bun-browser/bun/releases/download/v2.1.6/BunSetup-2.1.6-linux-x86_64.run) or [AppImage](https://github.com/bun-browser/bun/releases/download/v2.1.6/Bun-2.1.6-x86_64.AppImage). |
 
 All Linux packages use the **system WebKitGTK 4.1** runtime. See
 [runtime packages](docs/DEVELOPMENT.md#prerequisites) before using the per-user
@@ -126,13 +144,13 @@ installer or AppImage. For an installation without root, run these commands
 in the download folder:
 
 ```text
-chmod +x BunSetup-2.0.5-linux-x86_64.run
-./BunSetup-2.0.5-linux-x86_64.run
+chmod +x BunSetup-2.1.6-linux-x86_64.run
+./BunSetup-2.1.6-linux-x86_64.run
 ```
 
 Open Bun from the applications menu. The installer writes to `~/.local/opt/bun`
 and adds `~/.local/bin/bun-browser` if available. To run without installing,
-make `Bun-2.0.5-x86_64.AppImage` executable and open it instead.
+make `Bun-2.1.6-x86_64.AppImage` executable and open it instead.
 
 ## Updates
 
@@ -204,9 +222,11 @@ read pages and execute JavaScript.** Prefer stdio on shared machines.
 - `Ctrl+,` opens settings. Choose the search engine, language, accent, surface,
   top tabs or a left/right sidebar. Search across sections by setting, hint or
   keyword. Escape clears a search before closing the panel.
-- Shield includes six filter lists built into the browser. In **Privacy &
+- Shield includes seven filter lists built into the browser. In **Privacy &
   Security**, you can add HTTPS lists. Refresh updates only the lists you
   added and enabled. `Ctrl+Shift+E` selects an element to hide.
+  On Windows, Shield also blocks automatic pop-ups. If a site needs one,
+  pause Shield for that site and try again.
   Pin Shield in **Widgets** to move the blocked request count from the menu
   to the tab bar or sidebar.
 - **Help & Guide** opens a single page with links to all 15 topics, including
@@ -303,5 +323,5 @@ bc1qa3m59rqdjmp9h9tqs0x9xvllm496qlmmkdqf6q
 
 </details>
 
-[Development](docs/DEVELOPMENT.md) · [Release build](docs/RELEASING.md) ·
+[Development](docs/DEVELOPMENT.md) · [Benchmarks](docs/BENCHMARKS.md) · [Release build](docs/RELEASING.md) ·
 [Third-party notices](LICENSES.txt) · [Report a security issue](SECURITY.md)

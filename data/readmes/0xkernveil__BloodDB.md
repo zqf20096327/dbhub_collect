@@ -8,9 +8,9 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-dc1d34?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/version-v0.4.1%20experimental-18181b?style=flat-square" alt="v0.4.1 experimental" />
-  <img src="https://img.shields.io/badge/written%20in-Blood%200.0.19-dc1d34?style=flat-square" alt="Written in Blood 0.0.19" />
-  <img src="https://img.shields.io/badge/runtime-CLI%20%7C%20C%20%7C%20Python%20%7C%20WASM-18181b?style=flat-square" alt="CLI C Python WASM" />
+  <img src="https://img.shields.io/badge/version-v0.6.0%20experimental-18181b?style=flat-square" alt="v0.6.0 experimental" />
+  <img src="https://img.shields.io/badge/written%20in-Blood%200.0.22-dc1d34?style=flat-square" alt="Written in Blood 0.0.22" />
+  <img src="https://img.shields.io/badge/runtime-CLI%20%7C%20C%20%7C%20Python%20%7C%20WASM%20%7C%20Node%20%7C%20MCP-18181b?style=flat-square" alt="CLI C Python WASM Node MCP" />
 </p>
 
 ---
@@ -20,7 +20,15 @@
 Every edit is versioned automatically. You can pin a **4.5 KiB snapshot** of a 1 GiB database, fork an isolated **writable branch** for an AI agent, inspect a field-level **diff**, run a guarded **3-way merge**, and query **exact SIMD vector embeddings and knowledge-graph edges** across any branch or point in history — all inside one `.bdb` file with zero servers, zero daemons, and zero hidden engines.
 
 > [!NOTE]
-> **Independent project:** BloodDB is an independent open-source project built in Blood (`0.0.19`, pre-alpha) and is not officially affiliated with Anomaly or the Blood language team. Tested on Apple Silicon (macOS arm64 / APFS).
+> **Independent project:** BloodDB is an independent open-source project built in Blood (`0.0.22`, pre-alpha) and is not officially affiliated with Anomaly or the Blood language team. Tested on Apple Silicon (macOS arm64 / APFS).
+
+## Try BloodDB v0.6.0
+
+- **Run the [offline playground](docs/embedding.md#offline-playground).** After bootstrap, run `make wasm` and open `site/index.html`. Discard a rogue agent's changes, restore a past revision or compare vector search across branches. Each demo uses the real Blood engine and disposable data.
+- **[Connect an agent over MCP](mcp/README.md).** Copy the local stdio configuration for OpenCode, Claude Code, Codex or Cursor. Start with one private database and ask your agent to preview a merge.
+- **[Use Node.js or TypeScript](bindings/node/README.md).** Import the local ES module and choose a file-backed CLI or a WASM volume. No npm dependencies.
+
+See the [changelog](CHANGELOG.md) for new features and the [verification record](docs/validation.md) for results by platform.
 
 ---
 
@@ -36,7 +44,7 @@ With SQLite, you have to hand-roll history tables, triggers, diffing, branching,
 - **Review & merge safely:** Inspect changes (`diff --values`), preview conflicts (`merge --dry-run`), merge non-overlapping JSON fields (`--json-fields`), and enforce optimistic concurrency (`--if-head` / `--if-source`).
 - **Time-travel everything:** Restore any key to any prior revision without destroying history, or pin instant O(1) snapshots (`4.5 KiB` overhead on a `1 GiB` file).
 - **Documents + Vectors + Graph in one atomic commit:** Store JSON, UTF-8 text, raw bytes, `f32` embeddings, and directed edges together in `batch --atomic` — and run exact cosine search on `main`, a draft branch, or a historical snapshot.
-- **Built for agents, not manual DBA work:** Ships with a drop-in [**Agent Skill (`skills/blooddb/SKILL.md`)**](skills/blooddb/SKILL.md), structured JSON CLI output, deterministic exit codes, native C ABI, Python bindings, and an offline WebAssembly playground.
+- **Agent integrations** include a [drop-in skill](skills/blooddb/SKILL.md), scoped MCP tools, a structured CLI, native C and Python bindings, a Node SDK and an offline WebAssembly playground.
 
 <p align="center">
   <img src="docs/assets/blooddb-workflow.jpg" alt="BloodDB branching, diff, merge and verify workflow" width="100%" />
@@ -58,7 +66,7 @@ Every number below is measured on an Apple M4 (16 GiB RAM, macOS arm64, APFS) wi
 | **Exact `10,000 × 768d` vector search** *(CLI)* | **14.08 ms** p95 (`3.11 MiB` RAM) | Zero approximations; `2.39 × 10⁻⁸` max delta vs Python `f64` |
 | **Isolated SIMD cosine kernel** | **1.61 ms** p95 | Pure Blood `f32×4` SIMD + `f64` reduction, zero C vector deps |
 | **Snapshot on 1 GiB DB** | **4.5 KiB** overhead | O(1) reference pin — zero row copies |
-| **Versioned history stream** *(100k edits)* | **248k rows/s** *(v0.1 append)* / **0.88 s** *(v0.4.1 durable 10k-row batches)* | Beats Python SQLite JSONB (`1.17 s` buffered) & matches C SQLite (`0.43 s`) with built-in full history |
+| **Versioned history stream** *(100k edits)* | **248k rows/s** *(v0.1 append)* / **0.88 s** *(v0.4.1 durable 10k-row batches)* | [BloodDB with built-in history](benchmarks/results/v041.md) took about twice as long as [C SQLite with an indexed history table](benchmarks/results/native_summary.md) (`0.43 s`). Python SQLite JSONB took `1.17 s`. Both SQLite runs used `synchronous=OFF`. |
 | **Compaction** *(100k single-row commits)* | **192 MiB → 89 MiB** *(full history)* / **18 MiB** *(`--keep-last 10000`)* | Rebuilds packed 4 KiB CoW pages cleanly in `1.3–2.1 s` |
 | **External runtime dependencies** | **0** *(only `libSystem`)* | Single native binary — no JVM, Node, .NET, Python, or daemon |
 
@@ -85,7 +93,7 @@ No database wins everything. Here is the honest, plain-language breakdown (see t
 
 Humans rarely want to hand-manage branches, optimistic locks, and versioned embeddings via CLI. **AI agents do.**
 
-Point Claude Code, Codex, OpenCode, Cursor, or any Agent Skills-compatible client directly at [**`skills/blooddb/SKILL.md`**](skills/blooddb/SKILL.md) — it gives agents the complete verified command reference, the safe `snapshot → branch → atomic batch → diff → guarded merge` workflow, Python bindings usage, and all safety invariants.
+Give a compatible client the [BloodDB skill](skills/blooddb/SKILL.md) for a `snapshot → branch → atomic batch → diff → guarded merge` workflow. The skill describes the CLI, MCP tools, Python bindings and Node SDK. Configure [MCP](mcp/README.md) separately to provide tool access.
 
 ```sh
 # Copy or link the skill into your agent's skills folder
@@ -96,13 +104,13 @@ ln -s "$(pwd)/skills/blooddb" ~/.agents/skills/blooddb
 
 ## Quick Start
 
-Requires macOS arm64 (Apple Silicon) with Xcode Command Line Tools and Python 3.
+Install Python 3, Make and curl. On macOS arm64, install the Xcode Command Line Tools. Linux native CLI builds require Clang 16+ and glibc 2.27+. Linux WASM builds require Clang and LLD 19+ with `wasm-ld`. Use Node 22 for JavaScript tests. See [platform prerequisites](docs/platforms.md) for CPU requirements, LLVM paths and Linux arm64 setup.
 
 ```sh
 git clone https://github.com/0xkernveil/BloodDB.git
 cd BloodDB
 
-make bootstrap    # downloads pinned Blood 0.0.19 compiler into build/toolchain (SHA-256 verified)
+make bootstrap    # downloads pinned Blood 0.0.22 compiler into build/toolchain (SHA-256 verified)
 make build        # compiles standalone native ./build/blooddb
 make demo-memory  # runs end-to-end versioned agent memory walkthrough
 ```
@@ -134,6 +142,15 @@ db=notes.bdb
 "$b" verify "$db"
 ```
 
+### Search a version of your data
+
+```sh
+"$b" search "$db" --text done
+"$b" search "$db" --text open --snapshot original
+```
+
+[BM25 search](docs/query-engine.md#text-and-hybrid-search) reads UTF-8 text and nested JSON string values on any format 2 file. Add a query embedding in a memory-enabled file to combine lexical and exact cosine ranks. Both scans use the same view and key prefix. Search builds no persistent index.
+
 ### Versioned Agent Memory (Docs + Vectors + Graph in One Atomic Write)
 
 ```sh
@@ -150,6 +167,10 @@ JSONL
 "$b" branch memory.bdb create experiment
 "$b" vector memory.bdb put faq '[0,1,0]' --branch experiment
 
+# Fuse the BM25 and cosine rankings, or inspect a revision with BM25 alone
+"$b" search memory.bdb --text installation --vector '[1,0,0]' --branch experiment
+"$b" search memory.bdb --text questions --at 3
+
 # Compare semantic search on the draft branch vs. the pinned baseline
 "$b" vector memory.bdb search '[1,0,0]' --branch experiment --limit 2
 "$b" vector memory.bdb search --id guide --snapshot baseline
@@ -158,21 +179,24 @@ JSONL
 
 ---
 
-## Embed Anywhere: CLI · C ABI · Python · WebAssembly
+## Build targets
 
 | Target | Build Command | Output |
 | :--- | :--- | :--- |
-| **Native CLI** | `make build` | Standalone `./build/blooddb` linked only to `libSystem` |
-| **C & Python** | `make bindings` | C header, `libblooddb.a` / `.dylib`, zero-subprocess [Python client](bindings/python/blooddb.py) |
-| **Browser / Node WASM** | `make wasm` | `build/blooddb.wasm` + self-contained offline `build/playground.html` |
+| **Native CLI** | `make build` | Standalone `./build/blooddb` |
+| **C & Python** | `make bindings` | C header, `libblooddb.a`, `.dylib` on macOS or `.so` on Linux, [Python client](bindings/python/blooddb.py) |
+| **Browser / Node WASM** | `make wasm` | `build/blooddb.wasm` and identical offline `build/playground.html` and `site/index.html` |
+| **[Agent tools](mcp/README.md)** | `make build bindings` | `python3 mcp/blooddb_mcp.py --db /absolute/data/agent.bdb` |
+| **[Node ESM + types](bindings/node/README.md)** | `make build` or `make wasm` | `openCli(path)` or `await openWasm()` from `./bindings/node/blooddb.mjs` |
 
 ---
 
-## Honest Limitations (Experimental `v0.4.1`)
+## Experimental limits
 
 We publish limits upfront so you never hit surprises:
 
-- **Pre-alpha compiler:** Built on Blood `0.0.19`. Tested on macOS arm64 (APFS); Linux/Windows builds are not yet verified.
+- **File links:** Opening an existing file for mutation fails with `ERR_IO` if the locked descriptor reports zero or multiple hard links. Keep the directory trusted against concurrent link changes.
+- **Platforms:** Blood `0.0.22` is pre-alpha. The full v0.6.0 suite ran on macOS arm64. The [platform matrix](docs/platforms.md) covers earlier Linux tests. Hosted v0.6.0 checks on Linux x86-64 and arm64 are pending. Windows is unverified.
 - **Single writer per file:** Cooperative shared read locks + exclusive write lock (fails immediately on contention; use branches + `--if-head` for multi-agent workflows).
 - **Plaintext local storage:** Files, histories, dumps, and backups are unencrypted. Do not store secrets; deletion appends a tombstone and preserves prior revisions until `compact --keep-last`.
 - **Exhaustive vector search:** Exact cosine scan over selected branch/prefix (`14.08 ms` p95 on `10k × 768d`), no ANN index yet; your app supplies embeddings.
@@ -183,8 +207,11 @@ We publish limits upfront so you never hit surprises:
 ## Verify Everything Yourself
 
 ```sh
-make test             # 17 native Blood tests + 73 Python oracle/CLI/DAG/merge tests + 3,000 diff ops
-make test-all         # adds 8,192-key indexed branch/merge/compact test, C ABI, Python, Node WASM
+make test             # Blood checks, Python discovery and 3,000 differential operations
+make test-all         # adds C ABI, Python bindings, WASM, Node SDK and indexed history
+make test-mcp         # real stdio client/server tests with the C ABI and CLI
+make test-wasm        # native interchange and three guided demos in Node
+make test-node        # shared CLI and WASM SDK tests
 make test-playground  # Chrome + Playwright offline playground suite
 make sanitize         # AddressSanitizer (LLVM 22) + UBSan verification
 make benchmark        # reproduces M4 storage, history, compaction & SIMD search measurements
@@ -192,6 +219,7 @@ make benchmark        # reproduces M4 storage, history, compaction & SIMD search
 
 ## Documentation Map
 
+- [**MCP clients**](mcp/README.md) · [**Node SDK**](bindings/node/README.md) · [**macOS and Linux**](docs/platforms.md) · [**Changelog**](CHANGELOG.md)
 - [**Agent Skill (`skills/blooddb/SKILL.md`)**](skills/blooddb/SKILL.md) — drop-in guide for AI agents
 - [**Why BloodDB (`docs/why-blooddb.md`)**](docs/why-blooddb.md) — plain-language comparison vs SQLite, Dolt, DuckDB, TerminusDB & vector DBs
 - [**Branches, Merge & Retention**](docs/branches.md) · [**Versioned Agent Memory**](docs/memory.md) · [**Embedding (C / Python / WASM)**](docs/embedding.md)

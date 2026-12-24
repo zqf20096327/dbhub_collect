@@ -69,7 +69,7 @@ The examples below assume an open `conn` with this `users` table.
 
 ## Features
 
-`Xqlite` is the everyday API. `XqliteNIF` holds the raw NIF calls, among them the row, commit, rollback, WAL and log hooks, the sessions and the blob handles, which `Xqlite` does not wrap. [Hexdocs](https://hexdocs.pm/xqlite) has the full API.
+`Xqlite` is the everyday API. `XqliteNIF` holds the raw NIF calls, among them the sessions and the blob handles, which `Xqlite` does not wrap. [Hexdocs](https://hexdocs.pm/xqlite) has the full API.
 
 - **Connections**: `open/2` with checked options, `open_in_memory/1`, `open_readonly/1`, `open_in_memory_readonly/1`, `open_temporary/0` and `close/1`. Closing a connection finalizes its statements, streams and blobs.
 - **Queries**: `query/4`, `execute/4` and `execute_batch/3`. All three take `:cancel_tokens`. `query/4` and `execute/4` take `:type_extensions` and return `%Xqlite.Result{}` with `num_rows` and `changes`.
@@ -82,8 +82,8 @@ The examples below assume an open `conn` with this `users` table.
 - **Limits**: `get_limit/2` and `put_limit/3` read and set SQLite's sixteen per-connection limits, such as the longest value and the longest SQL text.
 - **Schema introspection**: `schema_databases/1`, `schema_list_objects/2`, `schema_columns/2`, `schema_foreign_keys/2`, `schema_indexes/2`, `schema_index_columns/2` and `get_create_sql/2` return structs that include generated columns, STRICT and WITHOUT ROWID markers, the collation of each index column and the MATCH clause of each foreign key. Column defaults come back classified, such as `{:literal, 42}`, `{:blob, bytes}`, `{:current, :timestamp}` or `{:expr, "datetime('now')"}`.
 - **STRICT tables**: `check_strict_violations/2` lists the stored values and declared types that stop a table from becoming STRICT. `enable_strict_table/2` rebuilds the table as STRICT in one transaction and keeps its rows, indexes and triggers.
-- **Hooks**: row changes (`{:xqlite_update, action, db_name, table, rowid}`), commits, rollbacks, WAL writes (`{:xqlite_wal, db_name, pages}`), progress ticks and SQLite's global log, each with any number of subscribers. Lock waits get a retry policy, one per connection (`set_busy_policy/2`), and any number of observers that receive `{:xqlite_busy, retries_so_far, elapsed_ms}`.
-- **Authorizer**: `set_authorizer/2` denies chosen kinds of action (`:insert`, `:delete`, `:pragma`, `:attach`, ...) while a statement is prepared, before it touches a row, and `remove_authorizer/1` clears the list. A denied action answers `{:error, {:authorization_denied, code, message}}`, except a denied `:function`, which SQLite reports as an error in the statement, with code 1 (see `Xqlite.set_authorizer/2`). `PRAGMA busy_timeout = N` sent as SQL, unless `:pragma` is denied, sets the busy timeout as `put_busy_timeout/2` does; `PRAGMA busy_timeout` read as SQL answers 0, and `get_busy_timeout/1` reads the timeout.
+- **Hooks**: row changes (`register_update_hook/3`), commits (`register_commit_hook/3`), rollbacks (`register_rollback_hook/3`), WAL writes (`register_wal_hook/3`), progress messages (`register_progress_hook/3`) and SQLite's global log (`register_log_hook/2`), each with any number of subscribers. Lock waits get a retry policy, one per connection (`set_busy_policy/2`), and any number of observers (`register_busy_observer/3`). Every message is `{kind, map}`, such as `{:xqlite_wal, %{db_name: "main", wal_pages: 3, tag: nil}}`, and the map always holds `:tag`, the atom you gave at the registration, or `nil`. The type `Xqlite.hook_message` lists them all.
+- **Authorizer**: `set_authorizer/2` denies chosen kinds of action (`:insert`, `:delete`, `:pragma`, `:attach`, ...) while a statement is prepared, before it touches a row, and `remove_authorizer/1` clears the list; both answer `{:error, :statement_mid_run}` while a statement or stream of the connection is between two of its rows (`remove_authorizer/1` only when there is a list to clear). A denied action answers `{:error, {:authorization_denied, %{code: 23, message: message}}}`, except a denied `:function`, which SQLite reports as an error in the statement, with code 1 (see `Xqlite.set_authorizer/2`). `PRAGMA busy_timeout = N` sent as SQL, unless `:pragma` is denied, sets the busy timeout as `put_busy_timeout/2` does; `PRAGMA busy_timeout` read as SQL answers 0, and `get_busy_timeout/1` reads the timeout.
 - **Telemetry**: opt-in at compile time. Spans and events cover opening and closing, queries, executes, batches, streams, transactions, savepoints, backups, restores, snapshots, checkpoints, extensions and cancellation, timed in nanoseconds. `Xqlite.Telemetry.bridge/2` turns hook messages into `[:xqlite, :hook, :*]` events.
 - **Backup and restore**: `backup/3` and `restore/3` copy in one step. `backup_with_progress/4` copies in steps, with progress messages and cancel tokens.
 - **Snapshots**: `serialize/2` and `deserialize/4` move a whole database into a binary and back.
@@ -93,7 +93,7 @@ The examples below assume an open `conn` with this `users` table.
 - **Diagnostics**: `explain_analyze/4`, `connection_stats/1` (SQLite's `sqlite3_db_status` counters), `compile_options/1`, `sqlite_version/0`, `autocommit/1`, `txn_state/2`, `changes/1`, `total_changes/1` and `last_insert_rowid/1`.
 - **Results**: `Xqlite.Result` implements the `Table.Reader` protocol of the [table](https://hex.pm/packages/table) package, so [Explorer](https://hexdocs.pm/explorer/Explorer.DataFrame.html#new/2) and [Kino](https://hexdocs.pm/kino/Kino.DataTable.html#new/2) take a result as it is.
 
-Errors are `{:error, reason}` tuples whose `reason` is an atom or a tagged tuple with structured fields, such as `{:constraint_violation, :constraint_unique, %{table: ..., columns: [...], ...}}` or `{:read_only_database, code, message}`. The `Xqlite.error_reason` type lists 92 typed reason variants, including twelve SQLite constraint subtypes plus a generic fallback. Match on the tags and fields, not on message text.
+Errors are `{:error, reason}` tuples whose `reason` is an atom or a pair `{tag, payload}`. A payload with several facts is a map whose keys name them, such as `{:constraint_violation, %{kind: :constraint_unique, table: ..., columns: [...], ...}}` or `{:read_only_database, %{code: 8, message: ...}}`. `:code` is SQLite's result code, in its extended form where SQLite has one; `:sqlite_failure`, an error xqlite does not classify, has the primary code in `:code` and the extended one in `:extended_code`. `:message` is SQLite's own text, at times with xqlite's words around it, or xqlite's where SQLite gave none. The `Xqlite.error_reason` type lists 98 typed reason variants, including twelve SQLite constraint subtypes plus a generic fallback. Match on the tags and keys, not on message text.
 
 ## Guides
 
@@ -154,34 +154,34 @@ The query never ends on its own, so the token is what stops it. `stream/4`, `exe
 ### Row change notifications
 
 ```elixir
-{:ok, handle} = XqliteNIF.register_update_hook(conn, self())
+{:ok, handle} = Xqlite.register_update_hook(conn, self(), tag: :accounts)
 
 {:ok, _} = Xqlite.execute(conn, "INSERT INTO users (name) VALUES ('Bob')")
 
 receive do
-  {:xqlite_update, :insert, "main", "users", rowid} -> rowid
+  {:xqlite_update, %{action: :insert, table: "users", rowid: rowid, tag: :accounts}} -> rowid
 end
 
-:ok = XqliteNIF.unregister_update_hook(conn, handle)
+:ok = Xqlite.unregister_update_hook(conn, handle)
 ```
 
-Each subscriber gets its own handle, and removing one leaves the others in place. The message is sent before the commit, so a subscriber also hears of a change whose transaction later rolls back.
+Each subscriber gets its own handle, and removing one leaves the others in place. The tag is optional: with it, a process that listens to several connections tells their messages apart. The message is sent before the commit, so a subscriber also hears of a change whose transaction later rolls back.
 
 ### Transaction lifecycle hooks
 
 ```elixir
-{:ok, commit_handle} = XqliteNIF.register_commit_hook(conn, self())
-{:ok, rollback_handle} = XqliteNIF.register_rollback_hook(conn, self())
-{:ok, wal_handle} = XqliteNIF.register_wal_hook(conn, self())
+{:ok, commit_handle} = Xqlite.register_commit_hook(conn, self())
+{:ok, rollback_handle} = Xqlite.register_rollback_hook(conn, self())
+{:ok, wal_handle} = Xqlite.register_wal_hook(conn, self())
 
-# This process now receives:
-#   {:xqlite_commit}                 just before each commit
-#   {:xqlite_rollback}               after each rollback
-#   {:xqlite_wal, db_name, pages}    after each commit in WAL mode
+# This process now receives, with a nil tag because none was given:
+#   just before each commit:         {:xqlite_commit, %{tag: nil}}
+#   after each rollback:             {:xqlite_rollback, %{tag: nil}}
+#   after each commit in WAL mode:   {:xqlite_wal, %{db_name: "main", wal_pages: 3, tag: nil}}
 
-:ok = XqliteNIF.unregister_commit_hook(conn, commit_handle)
-:ok = XqliteNIF.unregister_rollback_hook(conn, rollback_handle)
-:ok = XqliteNIF.unregister_wal_hook(conn, wal_handle)
+:ok = Xqlite.unregister_commit_hook(conn, commit_handle)
+:ok = Xqlite.unregister_rollback_hook(conn, rollback_handle)
+:ok = Xqlite.unregister_wal_hook(conn, wal_handle)
 ```
 
 Every hook takes any number of subscribers. The commit hook only watches: it never stops a commit. A connection that closes inside a transaction sends the rollback message too. None comes for `ROLLBACK TO` a savepoint or for a failed commit that leaves its transaction open.
@@ -194,7 +194,8 @@ SQLite gives each connection one WAL callback, and its automatic checkpoint uses
 :ok = Xqlite.set_busy_policy(conn, max_retries: 50, max_elapsed_ms: 5_000, sleep_ms: 10)
 
 {:ok, handle} = Xqlite.register_busy_observer(conn, self())
-# Each retry of a call waiting for a lock sends {:xqlite_busy, retries_so_far, elapsed_ms}.
+# Each retry of a call waiting for a lock sends
+#   {:xqlite_busy, %{retries: retries_so_far, elapsed_ms: elapsed_ms, tag: nil}}
 
 :ok = Xqlite.unregister_busy_observer(conn, handle)
 :ok = Xqlite.remove_busy_policy(conn)
@@ -213,11 +214,12 @@ A call that meets a lock waits in the process that made it, sleeping between att
 :ok =
   Xqlite.backup_with_progress(conn, "/path/to/backup.db", self(),
     pages_per_step: 10,
-    cancel_tokens: token
+    cancel_tokens: token,
+    tag: :nightly
   )
 ```
 
-After each step, the given process receives `{:xqlite_backup_progress, %{remaining: r, total: t, status: :copied | :busy}}`. The call returns when the copy ends, so another process stops it between two steps with `Xqlite.cancel_operation(token)`. `Xqlite.backup/3` copies in a single step, and `Xqlite.restore/3` copies a backup file over a schema of an open connection.
+After each step, the given process receives `{:xqlite_backup_progress, %{db_name: "main", remaining: r, total: t, status: status, tag: :nightly}}`, where `status` is `:copied` or `:busy`. By `:db_name` and `:tag`, one process tells the messages of several backups apart. The call returns when the copy ends, so another process stops it between two steps with `Xqlite.cancel_operation(token)`. `Xqlite.backup/3` copies in a single step, and `Xqlite.restore/3` copies a backup file over a database of an open connection.
 
 ### Prepared statements
 
@@ -278,7 +280,7 @@ A read returns up to the length asked for, fewer bytes when the blob ends first,
 
 `Xqlite.serialize/2` copies a whole database into one binary, inside one read transaction, with what a WAL database still holds in its WAL file. For an ordinary database file, that binary is a copy of the file ([sqlite3_serialize](https://www.sqlite.org/c3ref/serialize.html)), so `File.write/2` turns it into a database file. `Xqlite.deserialize/4` loads such a binary into a connection, which then works on it in memory. The bytes of a database file load the same way, but only while no connection has that database open and no `-wal` or `-journal` file lies beside it.
 
-Use snapshots to copy a database between processes or nodes, or to clone an in-memory database. A backup copies into a file instead, and a session holds changes, not the whole database. Both calls check first. `serialize/2` answers `{:error, :transaction_in_progress}` while the connection holds a write transaction on that schema, so the image never holds that transaction's uncommitted pages. `deserialize/4` answers an error and replaces nothing while a statement, stream or blob of the connection is running, or when the bytes are not a database it can read.
+Use snapshots to copy a database between processes or nodes, or to clone an in-memory database. A backup copies into a file instead, and a session holds changes, not the whole database. Both calls check first. `serialize/2` answers `{:error, :transaction_in_progress}` while the connection holds a write transaction on that database, so the image never holds that transaction's uncommitted pages. `deserialize/4` answers an error and replaces nothing while a statement, stream or blob of the connection is running, or when the bytes are not a database it can read.
 
 ## Connections and concurrency
 

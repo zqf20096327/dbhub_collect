@@ -8,6 +8,8 @@ Foi desenvolvido com foco em **facilidade de uso**, **instalação rápida** e *
 
 O sistema funciona de forma **local (offline)**, em um único computador, sem necessidade de servidores ou configurações complexas, por padrão, **mas pode ser configurado com banco de dados PostgreSQL para compartilhar os dados pela rede**.
 
+Acesse o [site](https://qestoqueloja.mentolog.top)
+
 ---
 
 ## Funcionalidades
@@ -43,11 +45,14 @@ com situação fiscal com pouca mudança entre as vendas, sem representantes e s
 
 ## Instalação
 
-Instaladores para **Windows** e **Linux (Debian)** estão disponíveis na página de releases:
+Instaladores para **Windows** e **Linux (Debian)** estão disponíveis na página de releases. Há também
+receitas comunitárias de pacote para **Arch Linux**, **Fedora** e **NixOS** em [`packaging/`](packaging/):
 
 https://github.com/GabR36/QEstoqueLoja/releases
 
 Basta baixar e executar — não é necessário configurar servidor ou dependências adicionais.
+Para compilar os pacotes comunitários, consulte [`packaging/README.md`](packaging/README.md);
+eles requerem QtRPT compatível com Qt 6.
 
 ---
 ## PostgreSQL
@@ -111,6 +116,11 @@ https://invent.kde.org/frameworks/breeze-icons
 # Contato
 
 - Gabriel <gabrielchuede.publico@gmail.com>
+
+## Documentação
+
+Acesse a documentação em
+[/recursos/ajuda/help.html](/recursos/ajuda/help.html) ou no site.
 
 ## Capturas de Tela
 

@@ -14,14 +14,14 @@
 2. **"query"** what you need, and get it **"out"** to the pipeline.
 
 <div align="center">
-  <img src="doc/demo/demo.gif" width="640" alt="qo demo: Querying JSON data with SQL in the TUI">
+  <img src="doc/demo/demo.gif" width="640" alt="qo demo: Querying CSV and JSON files with SQL in the TUI">
 </div>
 
 ## Why qo?
 
 * **Muscle Memory**: Use the SQL syntax you've known for years.
 * **Pipeline Native**: Reads from `stdin`, writes to `stdout`.
-* **Interactive**: Don't guess the query. See the result, then hit Enter.
+* **Interactive**: Don't guess the query. Edit it across lines, then press Enter to preview the results.
 
 ## Install
 
@@ -124,8 +124,11 @@ qo --no-header raw.csv -q "SELECT col1, col2 FROM raw"  # Headerless CSV
 | `Esc` | ALL | Output & Quit |
 | `Ctrl+C` | ALL | Quit (Output nothing) |
 | `Enter` | QUERY | Execute query |
+| `Alt+Enter` | QUERY | Insert a new line |
 | `↑` `↓` / `j` `k` | TABLE | Scroll rows |
 | `←` `→` / `h` `l` | TABLE | Scroll columns |
+
+On macOS, configure Option as Meta in your terminal if Option+Enter is sent as plain Enter.
 
 ## SQL Dialect
 

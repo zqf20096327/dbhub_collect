@@ -8,7 +8,7 @@
 ![MuseAi Group Relay promo](assets/relay-promo-coffee.png)
 
 # MuseAi-Group-Relay
-![Group Relay hero banner](assets/hero.svg)
+
 
 > Relay Room — a Cloudflare Worker + D1 shared, moderated chat room with channels, threads, attachments, and push.
 ![Muse AI](https://img.shields.io/badge/Muse%20AI-7c5cfc?style=for-the-badge)

@@ -5,7 +5,7 @@
 <h1 align="center">ai-memory</h1>
 <p align="center"><em>universal AI memory</em></p>
 
-[![Release](https://img.shields.io/badge/release-v1.0.2-2ea043?logo=github)](https://github.com/alphaonedev/ai-memory-mcp/releases/tag/v1.0.2)
+[![Release](https://img.shields.io/badge/release-v1.0.4-2ea043?logo=github)](https://github.com/alphaonedev/ai-memory-mcp/releases/tag/v1.0.4)
 [![CI](https://github.com/alphaonedev/ai-memory-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/alphaonedev/ai-memory-mcp/actions/workflows/ci.yml)
 [![Bench](https://github.com/alphaonedev/ai-memory-mcp/actions/workflows/bench.yml/badge.svg)](https://github.com/alphaonedev/ai-memory-mcp/actions/workflows/bench.yml)
 [![Session-boot lifetime](https://github.com/alphaonedev/ai-memory-mcp/actions/workflows/session-boot-lifetime.yml/badge.svg)](https://github.com/alphaonedev/ai-memory-mcp/actions/workflows/session-boot-lifetime.yml)
@@ -51,13 +51,13 @@ and more -- and ships two first-class deployment topologies from one Rust codeba
 1. **Singleton Local-First MCP (SQLite):** a single native binary for laptops, servers, edge/IoT, and air-gapped endpoints — local SQLite + FTS5 + HNSW + optional SQLCipher/at-rest envelope sealing (`0x02`–`0x05`, per-record crypto-erase on `0x03` and `0x05`), zero-config local HTTPS CA, and `7` default Core MCP tools (`106` at `--profile full`, `8` advertised at `--profile core` with `memory_capabilities`).
 2. **Enterprise Federation Full-Security (PostgreSQL `19.0` + Apache AGE `1.7.0` + pgvector `1.0.0`):** certified multi-node / multi-region data tier with 3-leg TLS (`sslmode=verify-full` + P-256 `SCRAM-SHA-256-PLUS`, TLS-only daemon HTTPS, mTLS fingerprint allowlists & peer pins), Ed25519 write & transport attestation with anti-replay nonces, quarantine-at-the-door, Batman Mode active defense (Forms 1–7, `R001`–`R004`), **`32` pinned `asi-hard` knobs**, and **`25` machine-verified `ai-memory doctor --posture enterprise-federation` checks**.
 
-### Verified `v1.0.2` Engineering Rigor (Self-Assessed, Reproducible in CI)
+### Verified `v1.0.4` Engineering Rigor (Self-Assessed, Reproducible in CI)
 
 | Global Line Coverage | Test Suite & Codebase | Fail-Closed CI Gates | GA Trust Standards | 3-Continent Cloud V&V |
 |---|---|---|---|---|
 | **`92.72%`** (`708/708` module floors PASS; ratchet >=90%) | **`22,578`** passing tests across **`1.50M`** lines of Rust (`1.100.1` toolchain, `1.98` MSRV) | **`43 / 43`** required CI, security & supply-chain checks GREEN | **`5 / 5`** GA Standards PASS + **AI NHI Certified YES** (`#10684`) | **`1,000` NHIs** (`#10687`, `0` server errs) + **`17/17`** Boid (`#10646`) |
 
-> **High-assurance infrastructure grade — published and signed:** Annotated SSH-signed tag [`v1.0.2`](https://github.com/alphaonedev/ai-memory-mcp/releases/tag/v1.0.2) (Patch 2 on the `v1.0.0` GA schema `v109` baseline) is live across GitHub Releases (23 signed/attested assets + CycloneDX SBOM), `crates.io`, Homebrew (`alphaonedev/tap/ai-memory`), Fedora/EPEL COPR, GHCR Docker (`ghcr.io/alphaonedev/ai-memory:1.0.2`), PyPI (`ai-memory-mcp`), and npm (`@alphaone/ai-memory`). Every metric above is self-assessed and reproducible from source in CI.
+> **High-assurance infrastructure grade — published and signed:** Annotated SSH-signed tag [`v1.0.4`](https://github.com/alphaonedev/ai-memory-mcp/releases/tag/v1.0.4) (Patch 4 on the `v1.0.0` GA schema `v109` baseline) is live across GitHub Releases (23 signed/attested assets + CycloneDX SBOM), `crates.io`, Homebrew (`alphaonedev/tap/ai-memory`), Fedora/EPEL COPR, GHCR Docker (`ghcr.io/alphaonedev/ai-memory:1.0.4`), PyPI (`ai-memory-mcp`), and npm (`@alphaone/ai-memory`). Every metric above is self-assessed and reproducible from source in CI.
 
 ---
 
@@ -65,8 +65,8 @@ and more -- and ships two first-class deployment topologies from one Rust codeba
 
 | You are… | Your deployment is… | Start here |
 |---|---|---|
+| **Learning `ai-memory` internals, architecture & all 106 tools** | Interactive engineering exhibition (3-continent quorum/chaos simulator, `#10646` Boid red-team playground, live RRF+MMR recall math, 10-stage memory trace, orbital 30-field molecule, 14-crate DAG, 106-tool + 111-route explorer) | [**Atomic-to-Molecular Interactive Atlas (HTML)**](https://alphaonedev.github.io/ai-memory-mcp/ai-memory-atomic-to-molecular.html) · [Epoch-Based Unbounded Continuity](https://alphaonedev.github.io/ai-memory-mcp/unbounded-continuity.html) |
 | **An autonomous AI agent / NHI** self-installing ai-memory | Machine-readable setup (`llms.txt`, single-fetch `llms-full.txt`, Track 1 Singleton MCP + Track 2 Enterprise Federation Full Security + Batman Mode) & AI Agent User Guide | [`llms.txt`](llms.txt) · [`llms-full.txt`](https://alphaonedev.github.io/ai-memory-mcp/llms-full.txt) · [Agent-First Setup Guide](https://alphaonedev.github.io/ai-memory-mcp/agent-first-setup.html) · [AI Agent User Guide](https://alphaonedev.github.io/ai-memory-mcp/ai-agent-user-guide.html) |
 | **A single developer** trying ai-memory | Singleton local-first MCP SQLite on a laptop | [`docs/install-quickstart.md`](docs/install-quickstart.md) · [Singleton MCP SQLite Guide](https://alphaonedev.github.io/ai-memory-mcp/singleton-mcp-sqlite.html) |
 | **An engineer / architect** | Complete `config.toml` reference (all 31 sections, 194 accepted leaf keys, env overrides) | [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) · [`docs/CONFIG_SCHEMA.md`](docs/CONFIG_SCHEMA.md) · [Complete Configuration Reference](https://alphaonedev.github.io/ai-memory-mcp/configuration.html) |
-| **An engineer / architect** | Single-node production, or multiple agents on one node | [`docs/INSTALL.md`](docs/INSTALL.md) → [`docs/production-deployment.md`](docs/production-deployment.md) |
-| **An engineer / architect** | Enterprise Federation full-security (`PostgreSQL 19.0 + Apache AGE 1.7.0 + pgvector 1.0.0`) | [Enterprise Federation PG 19 Guide](https://alphaonedev.github.io/ai-memory-mcp/enterprise-federation-pg19.html) · [`docs/enterprise-deployment.md`](docs/enterprise-deployment.md) · [`docs/postgres-age-guide.md`](docs/postgr
+| **A

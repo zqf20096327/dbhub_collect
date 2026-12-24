@@ -57,8 +57,10 @@ Terraform, read only); then `oxid plan` and `oxid apply` as usual. See
 only on Homebrew versions that ask for it), or binaries on the
 [releases page](https://github.com/ops0-ai/oxid/releases) (signed: see
 [verifying a release](docs/verifying-a-release.md)). The script needs `bash` and `curl` (minimal
-images such as Alpine or `debian:slim` lack them); on Linux with a glibc older than 2.31 it installs
-the static musl build.
+images such as Alpine or `debian:slim` lack them); on Linux with a glibc older than 2.28 it installs
+the static musl build. On Windows, in PowerShell:
+`irm https://raw.githubusercontent.com/ops0-ai/oxid/main/install.ps1 | iex` (see
+[Windows](docs/windows.md)).
 
 ## Status
 
@@ -70,8 +72,8 @@ where the database checks each login's scope.
 Provisioners run the commands your configuration names, for agents too: apply only
 configurations you trust ([state and safety](docs/state-and-safety.md#provisioners-run-what-the-configuration-names)).
 
-Not supported yet: `remote-exec` and `file` provisioners, ephemeral resources and override files,
-among others. Run `oxid plan` on your configuration first; see
+Not supported yet: WinRM provisioner connections and variables in module sources,
+among others. Run `oxid init` and `oxid plan` on a copy of your project first; see
 [compatibility](docs/compatibility.md). macOS and Linux. Upgrading from 0.10:
 [read this first](docs/migrating.md#upgrading-from-oxid-010).
 

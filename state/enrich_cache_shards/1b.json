@@ -2,8 +2,8 @@
  "thedotmack/claude-mem": {
   "commit_7d": 383,
   "commit_90d": 3385,
-  "rel_ver": "v17.20.0",
-  "rel_pub": "2026-12-23",
+  "rel_ver": "v17.20.4",
+  "rel_pub": "2026-12-24",
   "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 143,
-  "enriched_at": "20261223",
+  "enriched_at": "20261224",
   "lang": {
    "TypeScript": 46,
    "JavaScript": 40,
@@ -24,10 +24,25 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261223",
-   "release": "20261223",
+   "release": "20261224",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v17.20.4",
+    "d": "2026-12-24",
+    "n": "### Pi saves your work again behind an HTTP proxy\n\n- **Pi reaches the local worker directly when a proxy is set.** With `HTTP_PROXY` or Pi's own `httpProxy` setting, the Pi extension asked the proxy for the worker on your own machine. If the proxy could not reach it, no prompt, tool call or summary was saved and no memory was added. Requests to this machine now skip the proxy; everything else still uses it. This is the Pi side of the fix in 17.20.3. (#8037 by @socaseinpoint)\n\n### More secrets are redacted b"
+   },
+   {
+    "t": "v17.20.3",
+    "d": "2026-12-24",
+    "n": "- My Work keeps its derived projects separate for each database. (#7951 by @xqnode)"
+   },
+   {
+    "t": "v17.20.2",
+    "d": "2026-12-24",
+    "n": "- My Work's background sync no longer pegs a CPU core at 100% on large databases. (#7815 by @ajsai47)\n- New token and key types: all GitLab tokens (#7838), all Doppler tokens (#7841), Supabase secret keys (#7843), Telegram bot tokens (#7845), Cloudflare API keys and tokens (#7847), PlanetScale tokens and database passwords (#7868), New Relic user API keys (#7870), Docker organization access tokens (#7900), Google OAuth client secrets (#7909), Figma personal access tokens (#7911) and Tailscale keys (#7913). "
+   },
    {
     "t": "v17.20.0",
     "d": "2026-12-23",
@@ -37,6 +52,11 @@
     "t": "v17.19.0",
     "d": "2026-12-23",
     "n": "### Your secrets stay out of memory\n\n- **Recognized secrets are now redacted by default.** API keys, tokens and private keys that claude-mem recognizes are removed before notes and logs are written. To go back, set `CLAUDE_MEM_REDACT_ENABLED` to `false`. (#7650 by @DeryFerd)\n- Commands that print a bare credential, such as reading a Kubernetes secret, have their output left out of memory. (#7698 by @vinirib)\n- Pages from other local sites can no longer read My Work, setup or TeamBrain data from the worker. "
+   },
+   {
+    "t": "v17.20.1",
+    "d": "2026-12-23",
+    "n": "### Search Claude-Mem before looking elsewhere\n\n- **Start with past work, even for an ordinary lookup.** Claude-Mem now asks connected agents to check memory before searching code, files, apps, the web or another memory system. Agents review the index, check the timeline around relevant hits and read only selected records. They can continue if memory is unavailable or has no relevant hits, and should verify current facts against live sources. (#7805)\n- **Carry the rule across agents.** Shared MCP instructio"
    },
    {
     "t": "v17.18.1",
@@ -57,33 +77,17 @@
     "t": "v17.16.0",
     "d": "2026-12-20",
     "n": "## A Cloud Sync status line at the top of every session\n\n- **Every session now opens with one line about Cloud Sync** (#7516 by @thedotmack), where the free-trial pitch used to be. It shows whether sync is on, how many memories and computers you have, and when this computer last synced.\n  - **On a Cloud Sync trial**, the line shows the days left. Without a saved card it links to https://cmem.ai/add-card, where you can add one for $0 today.\n  - **When sync is behind or stuck**, the line says how many records"
-   },
-   {
-    "t": "v17.15.2",
-    "d": "2026-12-20",
-    "n": "## Fixes search by meaning on many Intel and AMD computers\n\n- **Search by meaning finds the right memories again on x86 processors without VNNI** (#7543 by @thedotmack, reported by @Sceletor in #7537). Since 17.5.0, these computers gave nearly every memory the same fingerprint, so the right one often did not come up. This affects AMD Ryzen up to the 5000 series and most Intel desktop processors before the 12th generation. Apple Silicon and other ARM computers were not affected.\n  - **Your search index is re"
-   },
-   {
-    "t": "v17.15.1",
-    "d": "2026-12-20",
-    "n": "## Fixes temp folders that could fill a Windows drive\n\n- **Claude-mem no longer fills the Windows temp folder** (#7533 by @thedotmack, reported by @DamienLaw in #7531). Since 17.14.0, in a large Git repository with unmerged branches, reads could leave `claude-mem-merge-tree-*` folders behind. One computer collected 96 GB in 22 hours. A Git check that ran over its 5-second limit was never fully stopped, so its folder couldn't be deleted, and the next read started another one.\n  - **The leftover folders are d"
-   },
-   {
-    "t": "v17.17.0",
-    "d": "2026-12-20",
-    "n": "### Your year in review, at your pace\n\n- **Come back to Wrapped when you are ready.** The native invitation in supported Claude and Codex windows stays open without a countdown. Switch windows to hide it and return to the same window to bring it back. Press Esc or click × to dismiss reminders for this profile. The recap command remains available. If startup could not show a panel, a later startup or compaction can try again. Text-only hosts keep the scheduled message. (#7559, #7561, #7592)\n- **Open your pr"
-   },
-   {
-    "t": "v17.15.0",
-    "d": "2026-12-19",
-    "n": "## Cloud Sync starts the moment you connect, plus better search and about 40 fixes\n\n- **Cloud Sync starts as soon as your computer is connected** (#7514 by @thedotmack). Setup said \"connected\", but the worker only picked up the connection once every remaining setup screen was finished. If you closed the page or the terminal first, nothing synced until the worker next restarted. Now it starts within seconds.\n  - **Already connected and seeing nothing sync?** Updating restarts the worker, which picks up your "
    }
   ],
   "etag": {
-   "release": "W/\"b2003ce654efb912350605f26f362709be24dd3d4362f244a123e7d6b0b86411\"",
+   "release": "W/\"4230b81e7803862873b839d09c86232aec7568e453f6d7d8617ece7c861e33e1\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-24",
+   "2026-12-24",
+   "2026-12-24",
+   "2026-12-23",
    "2026-12-23",
    "2026-12-23",
    "2026-12-21",
@@ -109,11 +113,7 @@
    "2026-12-12",
    "2026-12-12",
    "2026-12-11",
-   "2026-12-11",
-   "2026-12-11",
-   "2026-12-10",
-   "2026-12-10",
-   "2026-12-09"
+   "2026-12-11"
   ]
  },
  "porsager/postgres": {
@@ -121,7 +121,7 @@
   "commit_90d": 177,
   "rel_ver": "v4.3.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 15,
+  "rel_days": 16,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -227,7 +227,7 @@
   "commit_90d": 6334,
   "rel_ver": "26.2.1.16",
   "rel_pub": "2026-11-20",
-  "rel_days": 33,
+  "rel_days": 34,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -236,7 +236,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 233,
-  "enriched_at": "20261223",
+  "enriched_at": "20261224",
   "lang": {
    "C++": 53,
    "C": 25,
@@ -247,7 +247,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261223",
-   "release": "20261223",
+   "release": "20261224",
    "security": "20261126"
   },
   "rel_notes": [
@@ -273,7 +273,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"7d3e12bc479995fa6df1979bbfa03aa5ec0de48547aef05a3914b2ee43677fcc\"",
+   "release": "W/\"4a41587f89d66a4b8a120f2be872c78267836d25819f8b76fa89b3682cbc3ba8\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -285,7 +285,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.5.41",
   "rel_pub": "2025-07-11",
-  "rel_days": 530,
+  "rel_days": 531,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -391,7 +391,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.0",
   "rel_pub": "2023-09-06",
-  "rel_days": 1204,
+  "rel_days": 1205,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -440,7 +440,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.2.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 49,
+  "rel_days": 50,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -587,7 +587,7 @@
   ],
   "rel_n90": 1,
   "rel_pub": "2026-11-16",
-  "rel_days": 37,
+  "rel_days": 38,
   "rel_pre": true,
   "rel_notes": [
    {
@@ -664,7 +664,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.9",
   "rel_pub": "2025-03-19",
-  "rel_days": 644,
+  "rel_days": 645,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -683,7 +683,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.2",
   "rel_pub": "2017-08-05",
-  "rel_days": 3427,
+  "rel_days": 3428,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -750,7 +750,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-04-02",
-  "rel_days": 265,
+  "rel_days": 266,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -771,7 +771,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-10-18",
-  "rel_days": 1162,
+  "rel_days": 1163,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -806,7 +806,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.9",
   "rel_pub": "2023-11-08",
-  "rel_days": 1141,
+  "rel_days": 1142,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -849,7 +849,7 @@
  "simonw/markdown-to-sqlite": {
   "rel_ver": "1.0",
   "rel_pub": "2021-06-13",
-  "rel_days": 2019,
+  "rel_days": 2020,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -897,7 +897,7 @@
  "kkrisz1/staruml-reverse-db": {
   "rel_ver": "v2.1.8",
   "rel_pub": "2023-08-27",
-  "rel_days": 1214,
+  "rel_days": 1215,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -915,7 +915,7 @@
  "dan-kimani/mysql-mongo-etl": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2020-03-29",
-  "rel_days": 2460,
+  "rel_days": 2461,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -948,7 +948,7 @@
  "truenormis/savvy": {
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 106,
+  "rel_days": 107,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -982,7 +982,7 @@
  "daobab-projects/daobab-core": {
   "rel_ver": "Daobab",
   "rel_pub": "2023-11-29",
-  "rel_days": 1120,
+  "rel_days": 1121,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1090,7 +1090,7 @@
  "tikv/migration": {
   "rel_ver": "br-v1.0.2",
   "rel_pub": "2025-04-17",
-  "rel_days": 615,
+  "rel_days": 616,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1159,7 +1159,7 @@
  "epost/purescript-node-postgres": {
   "rel_ver": "v4.1.0",
   "rel_pub": "2017-12-16",
-  "rel_days": 3294,
+  "rel_days": 3295,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1178,7 +1178,7 @@
  "go-fries/fries": {
   "rel_ver": "v4.2.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 100,
+  "rel_days": 101,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1225,7 +1225,7 @@
  "majiayu000/remem": {
   "rel_ver": "v0.6.98",
   "rel_pub": "2026-09-27",
-  "rel_days": 87,
+  "rel_days": 88,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1246,7 +1246,7 @@
  "datreant/MDSynthesis": {
   "rel_ver": "0.6.1",
   "rel_pub": "2016-05-17",
-  "rel_days": 3872,
+  "rel_days": 3873,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1450,7 +1450,7 @@
  "kowala-tech/kcoin": {
   "rel_ver": "3.0.0",
   "rel_pub": "2018-10-04",
-  "rel_days": 3002,
+  "rel_days": 3003,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1561,7 +1561,7 @@
  "elky84/light": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-01-02",
-  "rel_days": 1816,
+  "rel_days": 1817,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1594,7 +1594,7 @@
  "oracle-quickstart/oci-elastic": {
   "rel_ver": "v2.0",
   "rel_pub": "2022-02-01",
-  "rel_days": 1786,
+  "rel_days": 1787,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1612,7 +1612,7 @@
  "nativeapptemplate/nativeapptemplateapi": {
   "rel_ver": "v1.0.0-with-nfc",
   "rel_pub": "2026-04-23",
-  "rel_days": 244,
+  "rel_days": 245,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1633,7 +1633,7 @@
  "ozankasikci/global-agent-memory": {
   "rel_ver": "v0.1.7",
   "rel_pub": "2026-08-31",
-  "rel_days": 114,
+  "rel_days": 115,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1667,7 +1667,7 @@
  "Dani3lSun/apex-plugin-videoplayer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2016-02-24",
-  "rel_days": 3955,
+  "rel_days": 3956,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1710,7 +1710,7 @@
  "claranet/ansible-role-patroni": {
   "rel_ver": "1.1.0",
   "rel_pub": "2026-07-24",
-  "rel_days": 152,
+  "rel_days": 153,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1729,7 +1729,7 @@
  "HenryJi529/OpenMorningstar": {
   "rel_ver": "v0.2.14",
   "rel_pub": "2024-03-04",
-  "rel_days": 1024,
+  "rel_days": 1025,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1794,7 +1794,7 @@
  "oceanbase/spark-connector-oceanbase": {
   "rel_ver": "v1.5",
   "rel_pub": "2026-07-22",
-  "rel_days": 154,
+  "rel_days": 155,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1818,7 +1818,7 @@
  "gz08/database": {
   "rel_ver": "v1.0-final",
   "rel_pub": "2026-06-20",
-  "rel_days": 186,
+  "rel_days": 187,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1841,7 +1841,7 @@
  "huaweicloud-samples/database-dify-gaussdb": {
   "rel_ver": "v1.16.1-gaussdb",
   "rel_pub": "2026-08-15",
-  "rel_days": 130,
+  "rel_days": 131,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1912,7 +1912,7 @@
  "Linuxndroid/WhatsApp-Viewer": {
   "rel_ver": "v.1.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 426,
+  "rel_days": 427,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1963,7 +1963,7 @@
   "commit_7d": 0,
   "rel_ver": "flink-connector-jdbc-dameng_20250331_(适用于v3.3及以上版本)",
   "rel_pub": "2025-03-31",
-  "rel_days": 632,
+  "rel_days": 633,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2880,7 +2880,7 @@
    "release": "W/\"de54dc0cc6d3b27c3ccf64f8d1f05ecb2a3df52a84adecab9b63f9029696e153\""
   },
   "rel_pub": "2026-12-15",
-  "rel_days": 8,
+  "rel_days": 9,
   "rel_n90": 24,
   "rel_pre": false,
   "rel_dates": [
@@ -3152,7 +3152,7 @@
   },
   "rel_ver": "v2.12.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 43,
+  "rel_days": 44,
   "rel_n90": 17,
   "rel_pre": false,
   "rel_none": false,
@@ -3273,15 +3273,15 @@
   "rel_n90": 0
  },
  "mem9-ai/tidblink-sdk": {
-  "commit_90d": 67,
-  "commit_7d": 3,
+  "commit_90d": 75,
+  "commit_7d": 4,
   "etag": {
-   "release": "W/\"cf69fed6b7df9fcb6da0eace4d16e9b4fad724c8dbeea2ef93bed298ea059e53\"",
+   "release": "W/\"48bb3c21ed1a39f763407d15fe97b9152c53244303e652445e21a3346bc99731\"",
    "security": "\"2442c31fe7795c6d824092b579433fa02653c665513670d2c7de6f4769564a23\""
   },
   "rel_ver": "@tidblink/server@0.6.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 20,
+  "rel_days": 21,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3360,10 +3360,10 @@
    "JavaScript": 59,
    "TypeScript": 41
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112"
@@ -3595,7 +3595,7 @@
   },
   "rel_ver": "v0.0.1-alpha.9",
   "rel_pub": "2026-11-19",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -3678,7 +3678,7 @@
   },
   "rel_ver": "v0.9.37",
   "rel_pub": "2026-11-19",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3744,7 +3744,7 @@
   },
   "rel_ver": "v1.6.0",
   "rel_pub": "2025-07-06",
-  "rel_days": 535,
+  "rel_days": 536,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4011,7 +4011,7 @@
   },
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-12-06",
-  "rel_days": 17,
+  "rel_days": 18,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4058,7 +4058,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 15,
+  "rel_days": 16,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4154,7 +4154,7 @@
   },
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-12-20",
-  "rel_days": 3,
+  "rel_days": 4,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -4212,6 +4212,37 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "LAKSHAYNE/shelfprice": {
+  "commit_90d": 11,
+  "commit_7d": 1,
+  "etag": {
+   "release": "\"c0a31b7faf6f8d78b92f5cf79d101b233669f27a1c15efd5f66e1fcf8136a3c1\"",
+   "security": "\"c0a31b7faf6f8d78b92f5cf79d101b233669f27a1c15efd5f66e1fcf8136a3c1\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 50,
+   "Python": 49,
+   "Dockerfile": 1,
+   "HTML": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

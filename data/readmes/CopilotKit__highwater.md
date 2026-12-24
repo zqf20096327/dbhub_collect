@@ -67,6 +67,13 @@ Every connector is read-only. The credentials each one needs and their minimum s
 
 Each member's Claude Code can push its own usage (cost and tokens, by person and model) to highwater over OpenTelemetry. The Claude Team service page then shows it by person and model (per-person rows for admins only), next to the billed Team extra usage. It is reported usage and never adds to spend totals. You need a hosted install that members can reach, an ingest key, a push database login, and five Claude Code env vars on each machine (or in managed settings). Setup for the server and each client: [docs/claude-code.md](docs/claude-code.md).
 
+## Use highwater from your agent
+
+With `web.mcp.enabled`, highwater serves an MCP server at `<public_url>/mcp` (OAuth 2.1, [docs/reference.md](docs/reference.md#mcp)). The skill in [skills/highwater/SKILL.md](skills/highwater/SKILL.md) tells an agent how to connect to it, which tool answers what, and how to read the dollars. It works with any deployment: set `HIGHWATER_MCP_URL` to your server's `/mcp` URL.
+
+- Claude Code: `/plugin marketplace add CopilotKit/highwater`, then `/plugin install highwater@highwater`.
+- Codex or another agent that reads `SKILL.md` skills: copy `skills/highwater/` into its skills folder.
+
 ## Adding a source: Connector and SpendSource
 
 Every source is one `Connector` (`src/connectors/types.ts`), registered in `src/connectors/registry.ts`. A connector supplies:
@@ -162,7 +169,7 @@ The dashboard runs in **local mode**: no sign-in, for you on this machine only. 
 
 - Not included: the AI key runway monitor. Run it once with `docker compose run --rm --no-deps web runway`, and schedule that line with cron if you use it.
 - Compose points `DATABASE_URL` at its own Postgres; the `DATABASE_URL` in `.env` is not used. To change the local database password, set `POSTGRES_PASSWORD` in `.env` before the first start. It goes into a URL, so use only letters, digits and `- . _ ~` (`openssl rand -hex 24`).
-- The image is `ghcr.io/copilotkit/highwater:0.11.17`, the release this checkout belongs to (`HIGHWATER_VERSION` picks another tag; local mode needs 0.9.2 or later). To build it from your checkout: `docker compose -f compose.yaml -f compose.build.yaml up -d --build`.
+- The image is `ghcr.io/copilotkit/highwater:0.12.0`, the release this checkout belongs to (`HIGHWATER_VERSION` picks another tag; local mode needs 0.9.2 or later). To build it from your checkout: `docker compose -f compose.yaml -f compose.build.yaml up -d --build`.
 - `/healthz` answers 503 until each enabled source has had a good read. The container health check uses `/livez`.
 - Logs: `docker compose logs -f collector web`. Run any other command in the image: `docker compose run --rm --no-deps web config check`.
 - Stop: `docker compose down`. Stop and delete the database: `docker compose down -v`.
@@ -199,7 +206,20 @@ npm run highwater -- collect        # one run: read due sources, check, alert, d
 npm run highwater -- web            # the dashboard
 ```
 
-From a clone, run the CLI with `npm run highwater -- <command>` (or `node src/cli.ts <command>`; after `npm run build`, `node dist/highwater.mjs <command>`). Do not use `npx highwater`: the package is not published, so `npx` can fetch an unrelated package with the same name from the npm registry.
+From a clone, run the CLI with `npm run highwater -- <command>` (or `node src/cli.ts <command>`; after `npm run build`, `node dist/highwater.mjs <command>`). Do not use a bare `npx highwater`: it can fetch an unrelated package with the same name. Use the scoped name below.
+
+### Install from npm
+
+The package `@copilotkit/highwater` holds the same CLI as the Docker image, the migrations, the agent skill (`skills/highwater/SKILL.md`) and the docs it links to. You need Node.js 22.18 or later.
+
+```sh
+npx @copilotkit/highwater help
+npx @copilotkit/highwater config check   # with HIGHWATER_CONFIG pointing at your highwater.yaml
+npx @copilotkit/highwater collect
+npx @copilotkit/highwater web
+```
+
+Or install it once with `npm install -g @copilotkit/highwater` and run `highwater <command>`. An example config is in the package at `dist/highwater.example.yaml`.
 
 Run `collect` once an hour (cron, a Kubernetes CronJob, a scheduled container). It applies pending migrations first.
 

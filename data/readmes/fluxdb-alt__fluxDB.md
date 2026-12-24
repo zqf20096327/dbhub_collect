@@ -117,6 +117,16 @@ After installation, choose "Add connection", select a database type, enter the c
 
 ## Latest changes
 
+### v0.1.25
+
+- **Personal knowledge base**: a built-in knowledge base module (can be toggled off) with Markdown notes, SQL Notebooks, folders, favorites, import/export and local SAG2 retrieval with optional decision-model reranking; the built-in manual ships offline and is synced by version as a read-only knowledge document for AI retrieval.
+- **Knowledge MCP and AI tool governance**: external MCP clients can search, read documents and list folders, with optional separate authorization to write Markdown documents; knowledge page bodies and search snippets are not pre-filled into the first message and are read through snapshot tools on demand.
+- **Cell View as and display time zone**: timestamp, JSON/XML, Base64, URL and radix conversions plus global and per-column display time zones, affecting display and copy only.
+- **OceanBase compatibility mode**: MySQL connections can enable OceanBase compatibility mode, skipping the default merged `sql_mode` setup and setting session character set and time zone individually.
+- **Editor, query and AI**: paired symbols wrap selected text; `SELECT *` expands into explicit columns; deleting a model is no longer blocked by conversation history; improved AI chat scroll-follow and lazy table page opening; fixed MySQL default-database visibility.
+
+[Full release notes](./release-notes/v0.1.25/en.md) · [All releases](https://github.com/fluxdb-alt/fluxDB/releases)
+
 ### v0.1.24
 
 - **HTTP / WebSocket workbench**: the API request workbench is now part of the stable release, with collections and folders, environments and variables, request building, multiple auth schemes, response timing breakdown, Cookie Jar, JavaScript scripts and WebSocket debugging, plus OpenAPI / Swagger / Postman / HAR / cURL / YApi / custom-script import and export and code snippets.

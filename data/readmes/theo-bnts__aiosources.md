@@ -6,7 +6,7 @@
 
 AIOSources imports catalogs from your own authorized online sources into a local PostgreSQL database and matches records locally against offline metadata mirrors. It **stores index records and metadata references only — never media files or artwork**. Because searches run strictly against your local database, results are instant, send no queries to upstream sources or metadata APIs, and stay available even when an upstream site goes offline.
 
-> **Open source & authorized use:** Distributed under the [MIT license](LICENSE), AIOSources is self-hosted and ships with no configured sources, media files, credentials, or private announce URLs. It is designed strictly for content, accounts, and sources you are authorized to access—such as open-source software distributions, OS ISOs, public-domain or Creative Commons catalogs, and authorized private archives or indexers. Instance operators are solely responsible for the sources, credentials, and data they configure or share. See [Usage and service terms](docs/LEGAL.md).
+> **Open source & authorized use:** Distributed under the [MIT license](LICENSE), AIOSources is self-hosted and ships with no configured sources, trackers, media files, credentials, or announce URLs. It is designed strictly for content, accounts, and sources you are authorized to access—such as open-source software distributions, OS ISOs, public-domain or Creative Commons catalogs, and authorized private archives or indexers. Instance operators are solely responsible for the sources, credentials, and data they configure or share. See [Usage and service terms](docs/LEGAL.md).
 
 [Install](#install) · [Image tags](#image-tags) · [Environment variables](#environment-variables) · [Documentation](#documentation) · [Help and support](#help-and-support)
 
@@ -94,11 +94,11 @@ See [Quick start](docs/QUICK_START.md) for the post-install workflow and [Deploy
 ## Image tags
 
 - **`ghcr.io/theo-bnts/aiosources:stable`** — recommended production channel following promoted releases.
-- **`:<version>`** — a fixed stable release, such as `:2.7.0`. `:latest` is the same image as `:stable`.
+- **`:<version>`** — a fixed stable release, such as `:2.8.0`. `:latest` is the same image as `:stable`.
 - **`:preview`** — the test image published by CI on `main`. Preview builds have no GitHub release or Git tag.
 - **`:<full-commit-sha>`** — use the full 40-character commit SHA as the tag to pin any published build.
 
-Always back up both persistent volumes before updating or switching channels (an older image may refuse a schema upgraded by a newer release). Upgrading to 2.7 requires running 2.6 or later first; migrating from V1 requires starting with fresh volumes.
+Always back up both persistent volumes before updating or switching channels (an older image may refuse a schema upgraded by a newer release). Upgrading to 2.8 requires running 2.6 or later first; migrating from V1 requires starting with fresh volumes.
 
 ## Environment variables
 

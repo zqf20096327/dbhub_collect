@@ -699,7 +699,7 @@ The response also has:
 | `dedupe` | Drop results whose text repeats a better one (default on) |
 | `return_parents` | Return the parent chunk of each match, for documents chunked with `parent_chunk_size` (default on) |
 | `candidates` | How many records to fetch from each list (vector DB, keyword index) before filtering (default: derived from the other options, at most 500) |
-| `rerank`, `rerank_candidates`, `rerank_threshold` | Rescore the best candidates with the reranker; see [Reranking](#reranking) |
+| `rerank`, `rerank_candidates`, `rerank_threshold`, `rerank_neighbors` | Rescore the best candidates with the reranker; see [Reranking](#reranking) |
 | `query_transform` | Have the LLM write better queries first (`rewrite`, `multi_query`, `hyde`, `decompose`, `step_back`, `expand`); see [Query transformations](#query-transformations) |
 | `graph` | Fuse in a knowledge graph ranking (`{}` for the defaults); see [Knowledge graph](#knowledge-graph) |
 | `user` | Search only what this user may see: `{"id": ..., "groups": [...]}`; see [Document permissions](#document-permissions) |
@@ -776,7 +776,9 @@ curl -X POST localhost:8000/api/v1/projects/1/retrieve -H 'Content-Type: applica
   less. Postgres' own `ts_rank` has no document frequency, so Pagelore
   computes BM25 in SQL from the matching chunks' vectors. Words are stemmed
   and stop words dropped according to the project's language.
-  `stats.keyword_terms` shows what was searched.
+  `stats.keyword_terms` shows what was searched. Large projects are scored
+  from a compact index, also in Postgres and kept up to date in the
+  background: about 0.1 s with 2.1 million chunks.
 - **`keyword_match`** chooses how words match:
   - `any` (the default) matches chunks with any query word, best first.
   - `all` uses web search syntax: every word must appear,
@@ -860,11 +862,20 @@ Retrieve options:
 - **`rerank_threshold`**: drop results that the reranker scores below this
   value. The scale is the model's: 0-1 for the hosted APIs, raw logits for
   some local cross-encoders.
+- **`rerank_neighbors`**: the reranker reads each candidate with this many
+  chunks before and after it (0-10, default 0). This is more accurate on long
+  documents, and slower. The results keep their own text.
+
+The default model is small. On a GPU, `Alibaba-NLP/gte-reranker-modernbert-base`
+(English) finds clearly more: see [Choosing a
+model](docs/retrieval/reranking.md#choosing-a-model) for the setup, quality and
+time.
 
 Reranked results carry the reranker's `score`, plus the `retrieval_score`
 and `retrieval_rank` they had before reranking. The response names the
-`reranker`, and `stats` reports `reranked` and `rerank_ms`. `diversity`
-still works: MMR then uses the reranker's scores for relevance. A request
+`reranker`, and `stats` reports `reranked` and `rerank_ms`. The reranker
+reads each text under its document's title (the file name without its
+extension). `diversity` still works: MMR then uses the reranker's scores for relevance. A request
 with only a `vector` has no text to rerank against, so it is not reranked.
 That is an error if `rerank` was `true`, and a warning if reranking came
 from `RERANK_BY_DEFAULT`.
@@ -1123,7 +1134,7 @@ them. These are the main groups:
 |---|---|
 | Authentication | `AUTH_ENABLED`, `ADMIN_API_KEY` |
 | MCP server | `MCP_ENABLED`, `MCP_ALLOWED_HOSTS` |
-| Vector DB | `VECTOR_DB_BACKEND`, `VECTOR_DB_URL`, `VECTOR_DB_API_KEY`, `VECTOR_DB_PATH`, `VECTOR_DB_DISTANCE_METHOD` |
+| Vector DB | `VECTOR_DB_BACKEND`, `VECTOR_DB_URL`, `VECTOR_DB_API_KEY`, `VECTOR_DB_PATH`, `VECTOR_DB_DISTANCE_METHOD`, `QDRANT_HNSW_EF` |
 | Embeddings | `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL`, `EMBEDDING_API_KEY`, `EMBEDDING_URL`, `EMBEDDING_DIMENSIONS`, `EMBEDDING_QUERY_PREFIX` / `EMBEDDING_DOCUMENT_PREFIX` |
 | Reranker | `RERANKER_PROVIDER`, `RERANKER_MODEL`, `RERANKER_API_KEY`, `RERANKER_URL`, `RERANK_BY_DEFAULT` |
 | LLM | `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_URL`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS`, `LLM_STRUCTURED_OUTPUT`, `LLM_CONCURRENCY`, `LLM_CONTEXT_MAX_DOCUMENT_CHARS` |
@@ -1133,7 +1144,7 @@ them. These are the main groups:
 | Web pages | `URL_MAX_PAGES`, `URL_CRAWL_DELAY_MS`, `URL_FETCH_TIMEOUT_SECONDS`, `URL_ALLOW_PRIVATE_NETWORKS`, `URL_USER_AGENT` |
 | S3 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_REGION`, `S3_ENDPOINT_URL`, `S3_BUCKETS`, `S3_MAX_OBJECTS` |
 | Background jobs | `JOB_WORKERS`, `JOB_POLL_SECONDS`, `JOB_STALE_SECONDS`, `JOB_MAX_ATTEMPTS`, `JOB_RETENTION_DAYS` |
-| Retrieval | `TEXT_SEARCH_LANGUAGE` |
+| Retrieval | `TEXT_SEARCH_LANGUAGE`, `KEYWORD_INDEX_MERGE_CHUNKS` |
 | Optional file types | `OCR_LANGUAGES`, `TRANSCRIPTION_PROVIDER`, `TRANSCRIPTION_MODEL` |
 | Observability | `LOG_LEVEL`, `LOG_FORMAT`, `LOG_SLOW_REQUEST_SECONDS`, `LOG_QUERY_TEXT`, `METRICS_ENABLED`, `METRICS_TOKEN`, `TRACING_ENABLED`, `TRACING_OTLP_ENDPOINT`, `TRACING_SAMPLE_RATIO` |
 | Docling | `DOCUMENT_EXTRACTOR`, `DOCLING_EXTENSIONS`, `DOCLING_FALLBACK`, `DOCLING_OCR`, `DOCLING_TABLE_STRUCTURE`, `DOCLING_TIMEOUT`, `DOCLING_DEVICE`, `DOCLING_ARTIFACTS_PATH` |

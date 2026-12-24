@@ -79,7 +79,7 @@ A dedicated "Insights" view (תובנות) surfaces things that would otherwise 
 Get your daily financial summary delivered right to WhatsApp — no Twilio, no third-party services.
 
 - **Daily Summaries** — Wake up to yesterday's spending overview, with insight alerts at the top when something fired
-- **Restart Notification** — Optional one-shot ping when the app comes back up and the vault is locked, so you know to go unlock it (great for catching unexpected NAS reboots or deploys)
+- **Restart Notification** — Optional one-shot ping when the app comes back up and the vault is locked, so you know to go unlock it (great for catching unexpected NAS reboots or deploys). When `WEBAUTHN_ORIGIN` is an `https` address, the Telegram message gets **Unlock** and **Open Nudlers** buttons (WhatsApp gets the unlock link as a line of text); otherwise it is plain text. If the passkey does not work inside Telegram's browser, use the passphrase or open the page in your phone's browser
 - **Resilient Send Path** — Connection is verified before each send and reconnected automatically if the WhatsApp Web session drifted into a stale state
 - **Group Support** — Share summaries with family or partners
 - **QR Code Setup** — Connect in seconds, session persists across restarts
@@ -98,19 +98,19 @@ Ask questions about your finances in plain language. Bring your own AI provider 
 
 Connect Nudlers directly to **Claude**, **Cursor**, or **Gemini** using the Model Context Protocol.
 
-**Quick Setup (localhost):**
+**Quick Setup (localhost, Docker install):**
 ```json
 {
   "mcpServers": {
     "nudlers": {
       "command": "npx",
-      "args": ["-y", "supergateway@latest", "--streamableHttp", "http://localhost:6969/api/mcp"]
+      "args": ["-y", "supergateway@latest", "--streamableHttp", "http://localhost:3000/api/mcp"]
     }
   }
 }
 ```
 
-**For remote/hosted instances**, replace `localhost:6969` with your server URL (see [MCP Setup](#mcp-for-claude--cursor--gemini) for details).
+Running the development server (`npm run dev`)? Use port `6969` instead of `3000`. **For remote/hosted instances**, replace `localhost:3000` with your server URL (see [MCP Setup](#mcp-for-claude--cursor--gemini) for details).
 
 Now your AI assistant can query your finances, search transactions, and add manual expenses.
 
@@ -220,7 +220,7 @@ Nudlers uses a **Memory-Locked Vault** for all credential encryption. Your maste
 |----------|:--------:|-------------|
 | `PASSKEY_ENCRYPTION_SECRET` | Production | **Required if using passkeys in production.** A stable secret used to encrypt the vault passphrase stored in the database. Generate with `openssl rand -base64 32`. **Must never change** — rotating it invalidates all registered passkeys. |
 | `WEBAUTHN_RP_ID` | Production | WebAuthn Relying Party ID. Defaults to `localhost`. **Must be set to your domain** (e.g. `nudlers.example.com`) when running behind a reverse proxy or over HTTPS. |
-| `WEBAUTHN_ORIGIN` | Production | WebAuthn expected origin. Defaults to `http://localhost:6969`. **Must be set to your full app URL** (e.g. `https://nudlers.example.com`) when running behind a reverse proxy or over HTTPS. Without this, passkey registration/login will fail with an origin mismatch error. |
+| `WEBAUTHN_ORIGIN` | Production | WebAuthn expected origin. Defaults to the address of the incoming request (e.g. `http://localhost:3000` with Docker, `http://localhost:6969` with `npm run dev`). **Must be set to your full app URL** (e.g. `https://nudlers.example.com`) when running behind a reverse proxy or over HTTPS. Without this, passkey registration/login will fail with an origin mismatch error. An `https` value also adds Unlock / Open buttons to the Telegram vault-locked message (WhatsApp gets the unlock link as a line); without it the message is plain text. |
 
 ### 🍓 Runs Anywhere
 
@@ -256,7 +256,7 @@ From powerful servers to a Raspberry Pi — Nudlers adapts to your hardware.
 
 ### Prerequisites
 
-- **Docker** (recommended) OR Node.js 22+ with PostgreSQL 16+
+- **Docker** (recommended) OR Node.js 26+ with PostgreSQL 16+
 - **Google Chrome** (for scraping, included in Docker)
 
 ### Option 1: Docker (Recommended)
@@ -306,7 +306,7 @@ Supports both `linux/amd64` and `linux/arm64` architectures.
 # Clone and install
 git clone https://github.com/enudler/nudlers.git
 cd nudlers/app
-npm install
+npm ci
 
 # Configure PostgreSQL and .env file
 # See Environment Variables section below
@@ -386,6 +386,8 @@ Or via env vars: `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`.
 
 Nudlers exposes a Model Context Protocol (MCP) endpoint that AI assistants can use directly to query and manage your finances.
 
+The examples below use port `3000`, the Docker install. With the development server (`npm run dev`), use `6969`.
+
 #### Setup for Claude Desktop
 
 Add to `~/.config/claude/claude_desktop_config.json` (macOS/Linux) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
@@ -395,7 +397,7 @@ Add to `~/.config/claude/claude_desktop_config.json` (macOS/Linux) or `%APPDATA%
   "mcpServers": {
     "nudlers": {
       "command": "npx",
-      "args": ["-y", "supergateway@latest", "--streamableHttp", "http://localhost:6969/api/mcp"]
+      "args": ["-y", "supergateway@latest", "--streamableHttp", "http://localhost:3000/api/mcp"]
     }
   }
 }
@@ -410,7 +412,7 @@ Add to `~/.cursor/mcp.json`:
   "mcpServers": {
     "nudlers": {
       "command": "npx",
-      "args": ["-y", "supergateway@latest", "--streamableHttp", "http://localhost:6969/api/mcp"]
+      "args": ["-y", "supergateway@latest", "--streamableHttp", "http://localhost:3000/api/mcp"]
     }
   }
 }
@@ -425,7 +427,7 @@ Add to your project's `.mcp.json` or global `~/.claude/mcp.json`:
   "mcpServers": {
     "nudlers": {
       "command": "npx",
-      "args": ["-y", "supergateway@latest", "--streamableHttp", "http://localhost:6969/api/mcp"]
+      "args": ["-y", "supergateway@latest", "--streamableHttp", "http://localhost:3000/api/mcp"]
     }
   }
 }
@@ -460,11 +462,12 @@ Both need `NUDLERS_BIND=0.0.0.0`.
 The endpoint speaks stateless Streamable HTTP, so these clients can use the URL directly, without `supergateway`:
 
 ```bash
+# Port 3000 is the Docker install; with "npm run dev" use 6969
 # Claude Code
-claude mcp add --transport http nudlers http://localhost:6969/api/mcp
+claude mcp add --transport http nudlers http://localhost:3000/api/mcp
 
 # Gemini CLI
-gemini mcp add -t http nudlers http://localhost:6969/api/mcp
+gemini mcp add -t http nudlers http://localhost:3000/api/mcp
 ```
 
 #### Hosted clients (Claude.ai, Gemini web) through Cloudflare Access
@@ -515,15 +518,17 @@ Once connected, you can ask your AI assistant:
 
 **Connection refused:**
 ```bash
+# Port 3000 is the Docker install; with "npm run dev" use 6969
 # Verify Nudlers is running
-curl http://localhost:6969/api/ping
+curl http://localhost:3000/api/ping
 # Should return: {"status":"ok"}
 ```
 
 **Test the MCP endpoint:**
 ```bash
+# Port 3000 is the Docker install; with "npm run dev" use 6969
 # This should return a JSON list of tools
-curl -X POST http://localhost:6969/api/mcp \
+curl -X POST http://localhost:3000/api/mcp \
   -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```

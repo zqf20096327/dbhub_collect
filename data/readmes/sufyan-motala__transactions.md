@@ -85,6 +85,9 @@ A reverse proxy must pass the original `Host` header through (the default for ng
 `proxy_set_header Host $host`, Caddy and Cloudflare Tunnel; Traefik does so too); if
 it rewrites `Host`, sign-in and other forms fail with 403.
 
+Request bodies over 64 KB are refused with `413`. The app's own forms are far
+smaller.
+
 Registration attempts are limited to 10 per hour per client IP (accepted or
 rejected alike), using the same client IP handling as logins. Failed logins are throttled for 15 minutes, counted three ways: 10 for one
 username from one client IP, 50 from one client IP across all usernames, and
@@ -127,11 +130,21 @@ The first sync fetches 90 days of history. Later syncs re-fetch from two weeks
 before the last successful sync, so late-posting and amended transactions are
 picked up. History older than that is kept. If a pending transaction is older
 than that, the re-fetch reaches back to it (up to 90 days, as far as the first
-sync). Pending transactions that the provider stops returning are removed,
-unless the provider reported a problem that may cover them. A malformed
-transaction (or transaction list) only holds back pending transactions of its
-own account, not the whole bank connection, and a malformed connection record
-only those of that connection's accounts.
+sync). If the last successful sync reported a problem with a bank or account,
+such as having to sign in again, the next one makes a second request for 90 days,
+so transactions from the last 90 days that were missed during the problem are
+recovered. That is repeated at most once a day until it succeeds with no such
+problem left, so they can take up to about a day to appear after the bank is
+fixed. If only that request fails, the rest is still stored. Malformed records don't count as such a problem. Pending transactions
+that the provider stops returning are removed, unless the provider reported a
+problem that may cover them. A malformed transaction (or transaction list) only
+holds back pending transactions of its own account, not the whole bank
+connection, and a malformed connection record only those of that connection's
+accounts.
+
+An account that appears later, such as one of a bank you add at the provider, gets
+its first 90 days too: the sync that first sees it makes a second request. If that
+request fails, the account is added by a later sync instead.
 
 If a sync fails, the previous data stays visible and the problem is shown on the
 **Settings** page.
@@ -162,10 +175,12 @@ setting to allow private addresses, so a SimpleFIN bridge on your own network
 isn't supported.
 
 SimpleFIN responses are size-capped, since the server is whoever the setup token
-names: the claim response at 64 KiB and the accounts response at 64 MiB. A larger
-body is refused as a provider error, as is any response that declares a
+names: the claim response at 64 KiB and the accounts response at 16 MiB and
+500,000 JSON values, room for tens of thousands of transactions per 90 days. A
+larger body is refused as a provider error, as is any response that declares a
 compressed `Content-Encoding` (requests send `Accept-Encoding: identity`), so a
-compression bomb can't fill the app's memory.
+compression bomb can't fill the app's memory. Responses are parsed one at a time in
+a separate thread, so a large one pauses the app only briefly while it is parsed.
 
 ### Spending totals and preferences
 

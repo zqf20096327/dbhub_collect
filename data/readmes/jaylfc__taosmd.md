@@ -886,7 +886,7 @@ The list is derived at runtime by probing the running build (see `taosmd/capabil
 |--------|------|---------|----------|
 | `POST` | `/a2a/send` | `{"from": str, "body": str, "thread"?: str, "reply_to"?: str, "kind"?, "refs"?, "blocks"?}` | send receipt with the new message `id` |
 | `GET` | `/a2a/messages` | `?thread=<str>&since=<unix-ts>&limit=<int>` | `{"messages": [...]}` (oldest-first) |
-| `GET` | `/a2a/stream` | `?thread=<str>&since=<unix-ts>` | SSE stream (`text/event-stream`), one JSON message per `data:` frame |
+| `GET` | `/a2a/stream` | `?thread=<str>&since=<unix-ts>&after_id=<int>` | SSE stream (`text/event-stream`), sent as messages are written: one JSON message per `data:` frame, its message id on the `id:` line; resume with that id in `Last-Event-ID` or `after_id=` |
 | `GET` | `/a2a/channels` | (none) | `{"channels": [...]}` (list of all named channels) |
 | `GET` | `/a2a/members` | `?channel=<name>` | `{"members": [...]}` (distinct sender names on the channel) |
 
@@ -928,6 +928,20 @@ taosmd serve --uninstall-service         # stop and remove
 See [docs/serve-service.md](docs/serve-service.md) for platform-specific details, log locations, and how to change host/port/data-dir after installation.
 
 ### Maintenance: reconcile the vector store
+
+| Command | Status | Meaning | Exit code |
+|---------|--------|---------|-----------|
+| `reconcile --check` | `MISSING` | Turns are missing from the vector store | 1 |
+| `reconcile --check` | `UNCLEAR` | Only unclear turns (missing == 0, unclear_hidden > 0) | 0 |
+| `reconcile --check` | `ok` | All turns present and vectors on | 0 |
+| `reconcile --check` | - | Vectors are off, vectors of another embedder, or an unfinished reindex | 1 |
+| `reconcile` (no `--check`) | - | Repairs missing turns; prints "N of M missing turn(s) came back" | 1 if `readded + added_hidden < missing` or vectors off, else 0 |
+| `reindex --check` | `MISMATCH` | Missing turns detected; does **not** look at vectors of another embedder | 1 |
+| `reindex --check` | `UNCLEAR` | Only unclear turns (missing == 0, unclear_hidden > 0) | 0 |
+| `reindex --check` | `ok` | All turns present, no missing, no unclear | 0 |
+| `reindex` (no `--check`) | - | Rebuilds vector store from archive | 1 when it did not come out complete, else 0 |
+
+`reindex --check` does **not** look at vectors of another embedder (`reconcile --check` does).
 
 A crash between the archive write and the vector-store write in `ingest()` can leave a conversation turn in the archive but absent from vector recall. The archive is the source of truth; `reconcile` detects and repairs that gap:
 

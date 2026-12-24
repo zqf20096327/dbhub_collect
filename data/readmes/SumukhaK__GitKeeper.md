@@ -12,7 +12,7 @@
   <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-blue">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue">
   <img alt="platform: Windows" src="https://img.shields.io/badge/platform-Windows-0078D6">
-  <img alt="release: v0.1.7" src="https://img.shields.io/badge/release-v0.1.7-orange">
+  <img alt="release: v0.1.9" src="https://img.shields.io/badge/release-v0.1.9-orange">
   <img alt="status: pre-alpha" src="https://img.shields.io/badge/status-pre--alpha-yellow">
 </p>
 
@@ -33,59 +33,71 @@ that defines the rules, prompts and verdict format this relay depends on.
 > Telegram remote control, is in the [tracker](docs/TRACKER.md). Download the Windows build from
 > [Releases](https://github.com/SumukhaK/GitKeeper/releases/latest), or run the source with `py -m gitkeeper`.
 
-[![Watch the walkthrough](docs/demo-video/thumbnail.png)](https://cdn.jsdelivr.net/gh/SumukhaK/GitKeeper@8d7299e8ec3da8e922d5acd7ebb7542c1e0d553b/docs/demo-video/demo.mp4)
+[![Watch the walkthrough](docs/demo-video/thumbnail.png)](https://cdn.jsdelivr.net/gh/SumukhaK/GitKeeper@87000bc627cc2a401c73701b7b305c76f363a27b/docs/demo-video/demo.mp4)
 
-**▶ [Watch the 106-second walkthrough](https://cdn.jsdelivr.net/gh/SumukhaK/GitKeeper@8d7299e8ec3da8e922d5acd7ebb7542c1e0d553b/docs/demo-video/demo.mp4)** (v0.1.7, December 2026), narrated
-and captioned. The real app with sample data, showing the two-card Home:
-- first-run setup, and the fox that opens Home;
-- the Builder and Reviewer cards at work, with the model, its latest step and the time;
-- Stop ending the running models, and Start picking the work up again;
-- Reviews with a build on its way, and a second review after a fix;
-- the approved PR waiting for your click on Merge.
+**▶ [Watch the 124-second walkthrough](https://cdn.jsdelivr.net/gh/SumukhaK/GitKeeper@87000bc627cc2a401c73701b7b305c76f363a27b/docs/demo-video/demo.mp4)** (v0.1.9, December 2026), narrated
+and captioned. The real app with sample data, showing what is new:
+- first-run setup, and the new look of Home;
+- a task dragged to the top of the Queue, and what you agree to before a build;
+- Reviews in four groups, with the step of every pull request;
+- a notification that a pull request is ready, and the merge that only you click;
+- **Details** on a stopped build, Settings in five sections, and one window however often you start GitKeeper.
 
 Scenes and how it was made: [docs/demo-video](docs/demo-video/README.md).
 
-## What's new in v0.1.7
+## What's new in v0.1.9
 
-**Home shows who is doing what**
-- **Two cards, Builder and Reviewer.** Each names the model, the task or PR, its latest step and how long it
-  has been running. When something waits for you, its button is on the card.
-- **Reviews cards say who has each PR right now:** a model, GitKeeper, or you.
-- **Reviews lists a build that is on its way**, and the line at the bottom of every page names what is running.
-- New warm colours on Home, Reviews, Settings and the setup screen.
+**GitKeeper tells you when it needs you**
+- **Windows notifications:** a pull request is ready to merge or blocked, a build stopped, or every model is at
+  its limit. A click opens the page it is about. Nothing pops up for the page you are looking at.
+- **Settings → Notifications** turns them off, with a separate switch for the limits.
 
-**Stop means stop**
-- **Stop ends the running model at once.** It doesn't count as a failed try, and Start picks the work up again.
-- **A build that was cut off is not lost.** GitKeeper says so when it starts again, and **Start builder**
-  carries on from the files it left.
+**Reviews show whose turn it is**
+- **Four groups:** Needs you, On its way, In progress and Finished today, with one row for each pull request.
+- **Every row shows its step**, from Build and CI to Review and Merge, and says in a few words what it waits for.
+- The buttons for working by hand are under **More**.
 
-**Second reviews that finish**
-- **A second review checks the earlier points, the fix, and anything serious.** Smaller points become
-  follow-ups and don't cost another round.
-- A fix that can't fit the PR size limit stops at once and says why, instead of using up the rounds.
+**A calmer look**
+- **The top of Home is one line:** what is happening, and one button. The title, tabs, account and Autopilot
+  switch share one quiet row above it.
+- **Red, amber and green mean something:** a card gets a colour only when it works, waits or needs you.
+- **Before a build or a merge you see what you agree to:** the task, models, branch and result, or the target
+  branch, approval and checks.
+- **The kitsune is the app icon** in the taskbar, the tray and the window.
 
-**Building the right thing, safely**
-- **The next task is the oldest one that isn't blocked, in any of your repositories.** One blocked task no
-  longer holds up the rest.
-- **An agent's `pip install` can't replace the GitKeeper on your computer.** It only works inside a virtual
-  environment.
-- When checks fail, the fixing model gets the lines that name the failure, without the runner's own notices.
+**Settings in five sections**
+- Models, Repositories, Notifications, General and Diagnostics. Both model lists stand side by side, and a bar
+  names the changes you haven't saved. Each repository has one row.
+- A check name with a comma in it, such as a matrix job, stays in one piece when you put it in double quotes.
 
-**Easier to find out what happened**
-- GitKeeper keeps a log file and each model run, with its reply, on your computer only. Tokens and keys are
-  removed first. Runs are deleted after 14 days or beyond 200 MB.
+**Fixes**
+- Starting GitKeeper again shows the open window instead of a second copy.
+- The Queue page shows its tasks sooner, and scrolls when you drag a task near an edge.
+- Details names only the models of the try that failed, and says in words why a pull request is blocked.
+- A build that ends without a change says so on Home.
+- A missing model is no longer called "limit reached", and Home doesn't offer a build when no build model is set.
+- Home's headline follows the language you chose, and switches that are off look off.
+- If cgrep is installed, GitKeeper prepares its index before a worker starts.
 
-**For screen readers**
-- The labels a screen reader speaks are translated in all five languages.
+> **Updating from v0.1.8:** close GitKeeper, copy `%LOCALAPPDATA%\GitKeeper` as a backup, then replace the app
+> folder. The database format didn't change.
 
-> **Updating from v0.1.6:** the first start upgrades the local database, and v0.1.6 can't open it afterwards.
-> Close GitKeeper and copy `%LOCALAPPDATA%\GitKeeper` first if you may want to go back.
+## Release plan
+
+| Version | Planned features |
+| --- | --- |
+| **v0.2.0** | Other AI tools beside OpenCode, starting with Sarvam Code, with a choice of tool for each model. GitKeeper can then run without OpenCode. |
+| **v0.2.1** | A new kitsune that walks around Home, climbs the text and has a few surprises. |
+| **v0.3.0** | Telegram remote control from your phone. GitKeeper asks for your OK before each review or fix, which replaces autopilot. |
+
+The plan can change. The issues behind each version are in the
+[roadmap](https://github.com/SumukhaK/GitKeeper/issues/762).
 
 ## Home, first run and connections
 
 The first launch opens a setup screen for your GitHub owner, first repository and required
 checks. It writes `config.toml`; restart GitKeeper after saving. Settings → **Repositories**
-adds or removes watched projects, and Settings → **Connections** shows GitHub CLI and OpenCode
+adds or removes watched projects, and Settings → **Models** shows GitHub CLI and OpenCode
 sign-in status with a **Sign in** action for Windows Terminal.
 
 **Home** is the landing tab. The nine-tailed kitsune follows the current stage, the Builder and Reviewer
@@ -96,14 +108,14 @@ model and starts nothing new. The Reviews tab keeps the per-PR detail.
 ## Languages
 
 The interface ships in English, Español, Français, Deutsch and 简体中文. Pick one in
-**Settings → Language**: it applies as soon as you choose it, and the choice is kept in the local
+**Settings → General**: it applies as soon as you choose it, and the choice is kept in the local
 store (`relay.sqlite3` under `%LOCALAPPDATA%\GitKeeper`), so the next start opens in the same
 language. It is a display setting — nothing in your repos, PRs or prompts is translated.
 
 The strings live in one catalogue per language in `src/gitkeeper/ui/i18n.py`, keyed from the
 English one: the panel, Home, Reviews and Settings pages read their labels, buttons and
 headings from it, and so does the first-run setup screen. A key a translation leaves out falls back to
-English. Not translated yet: the Home headline, the live step on the cards, the activity log, and some error and notice lines, which
+English. Not translated yet: the live step on the cards, the activity log, and some error and notice lines, which
 come from the Python view models.
 
 ## How a review round works
@@ -191,7 +203,7 @@ py tools/codemap.py
 Run `py -m pip install -e ".[test,ui]"` again after every pull, not only after a fresh clone.
 The editable install picks up changed source files, but it does not install a dependency that
 `pyproject.toml` gained since, so the next start can fail with `ModuleNotFoundError`. Settings →
-Updates says so when an update changes `pyproject.toml`.
+General says so when an update changes `pyproject.toml`.
 
 Contributing a task: pick the next issue from the [tracker](docs/TRACKER.md), branch
 exactly as the issue says, write the failing tests first, open one PR with verification,
@@ -202,7 +214,7 @@ Packaged Windows builds are produced by the release workflow; see
 
 ## Updates
 
-Settings → Updates checks for updates. A source checkout compares its branch with its upstream
+Settings → General checks for updates. A source checkout compares its branch with its upstream
 and can fast-forward a clean tree; it never forces and never restarts itself. A packaged build
 without `.git` checks the latest GitHub Release and opens its release page instead. No path
 installs or restarts an update without the user.

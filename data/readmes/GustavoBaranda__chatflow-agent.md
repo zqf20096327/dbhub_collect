@@ -26,7 +26,7 @@ pip install chatflow-agent
 `chatflow-agent` is an async-first Python framework for orchestrating multi-agent conversational workflows across real-world messaging channels. Inspired by lightweight agent handoff patterns, it combines provider-agnostic LLM engines with built-in concurrency locks, transactional turn rollbacks, SQLite persistence, and turnkey channel adapters for **WhatsApp (Meta Cloud API)**, **Telegram**, and **CLI**, plus a custom webhook example application.
 
 > [!NOTE]
-> **What's New in `0.5.0` (Beta, 2026-12-21):** The first Beta release. Breaking changes: exhausting `max_tool_iterations` raises `MaxIterationsError` and rolls the turn back; `SQLiteSessionStore` rejects `NaN` and `Infinity` in the session metadata it writes; a custom session store used with `WhatsAppChannel` must implement message deduplication. New: turn-level logging with a `turn_id` on the `chatflow_agent.runner` logger; optional provider token usage (`TurnUsage`) on `EngineTurnResult`; the public `chatflow_agent.testing.ScriptedEngine` test double; an optional `turn_timeout` on `CLIChannel`. The `webhook` extra is deprecated and will be removed in `0.6.0`. `0.4.1` (2026-12-07) remains the last release of the `0.4` line. Read the [0.5 migration guide](docs/MIGRATION_0.5.md) before upgrading from `0.4.x`, and see the [0.5.0 changelog](CHANGELOG.md#050---2026-12-21).
+> **What's New in `0.5.1` (Beta, 2026-12-24):** Fixes for the `0.5` Beta. An `Agent` with a non-Gemini `provider` or a `base_url` must now set `model`: omitting it raises `ConfigurationError` when the agent is created, instead of sending a Gemini model to that provider. Gemini tool calls and handoffs keep the `thoughtSignature` Gemini requires, the default Gemini model is now `gemini-3.5-flash-lite`, the examples use current model IDs, `WhatsAppChannel` defaults to Graph API `v26.0`, and a new note explains the current limits of tools with reasoning models. See the [0.5.1 changelog](CHANGELOG.md#051---2026-12-24). Upgrading from `0.4.x` still requires the [0.5 migration guide](docs/MIGRATION_0.5.md).
 
 ![chatflow-agent Architecture: Input Channels (WhatsApp, Telegram, Webhook, CLI) connected to Runner and Session Memory, orchestrating a Triage Agent and a Specialist Agent with autonomous peer handoff and @agent.tool actions](https://raw.githubusercontent.com/GustavoBaranda/chatflow-agent/main/docs/images/architecture-en.png)
 
@@ -65,13 +65,13 @@ pip install chatflow-agent
 
 ## Scope and limits
 
-`chatflow-agent` 0.5.0 runs one complete turn inside one process. The list below is that contract. It is not a schedule of later features. Mechanisms are in [Scope and limits](docs/ARCHITECTURE.md#scope-and-limits). What you see when a limit is hit is in [Troubleshooting](docs/TROUBLESHOOTING.md).
+`chatflow-agent` 0.5.1 runs one complete turn inside one process. The list below is that contract. It is not a schedule of later features. Mechanisms are in [Scope and limits](docs/ARCHITECTURE.md#scope-and-limits). What you see when a limit is hit is in [Troubleshooting](docs/TROUBLESHOOTING.md).
 
 * **Complete turns.** `Runner.run_async()` finishes a turn and returns one `AgentResponse`, or restores the checkpoint and raises. `BaseEngine.generate_turn_async()` returns one `EngineTurnResult` (`text`, `tool_calls`, `raw_response`, and optional `usage`) after the provider response is complete. There is no token-streaming method.
 * **Concurrency.** Turns of one session take an `asyncio.Lock` for one store instance and one running event loop. Other sessions can proceed. `SessionStore` raises `CrossLoopTurnError` when that session is already in use on another loop. `SQLiteSessionStore` does not raise that error, and turns from different loops can interleave. Separate processes and store instances are not coordinated.
 * **SQLite.** A `Runner` turn on `SQLiteSessionStore` keeps history, the active agent, and metadata in memory and writes them once, at the end, in `commit_turn()`. A crash before that commit leaves the previous committed turn. Writes made outside a turn still commit immediately. A file-backed store persists with that file. `SQLiteSessionStore(":memory:")` is lost when the store is closed or the process exits. `busy_timeout` is 10 seconds per operation. This is not a distributed lock.
 * **Synchronous tools.** A `def` tool runs on a worker thread. A turn timeout or cancellation does not stop it after it has started. That session stays fenced until the callable returns or raises. Other sessions continue.
-* **WhatsApp admission.** With an attached `Runner`, the channel records the `wamid`, queues the background turn, and returns HTTP 200. If the process stops after that record and before the turn finishes, the id stays stored and a later delivery of the same `wamid` is skipped. That is at-most-once, not exactly-once. A provider failure during the background turn does not change that HTTP 200; the user receives `fallback_message`. A store that does not implement deduplication, and a deduplication write that stays locked past `busy_timeout`, are different: those requests return HTTP 500 and do not record the id.
+* **WhatsApp admission.** With an attached `Runner`, the channel records the `wamid`, queues the background turn, and returns HTTP 200. If the process stops after that record and before the turn finishes, the id stays stored and a later delivery of the same `wamid` is skipped. That is at-most-once, not exactly-once. A provider failure during the background turn does not change that HTTP 200; the user receives `fallback_message`. A store that does not implement deduplication, and a deduplication write that fails (for example, one that stays locked past `busy_timeout`), are different: the request returns HTTP 500, and the failing id and the later ones of the same delivery are not recorded. Messages of that delivery recorded before the failure still run once, and Meta's retry processes only the missing ones.
 * **Custom stores.** `BaseSessionStore.supports_message_dedup` is `False`. The inherited `is_message_processed()` and `record_processed_message()` raise `MessageDedupNotSupportedError` and do not store the id. A store that records ids overrides both methods and sets `supports_message_dedup = True`. Setting the flag without those overrides still raises. `SessionStore` and `SQLiteSessionStore` already record ids. A store that never calls the methods can leave the flag `False`.
 * **Speech and audio.** There is no speech-to-text, text-to-speech, or audio API. A WhatsApp message whose type is not text, including a voice note, is not transcribed. When outbound credentials are set, the channel sends `unsupported_media_message`. Speech is not planned for the core install: convert audio to text before `Runner.run_async()` and the reply back to audio after it, in application code or a separate package ([#269](https://github.com/GustavoBaranda/chatflow-agent/issues/269)).
 
@@ -114,19 +114,19 @@ from chatflow_agent import Agent, Runner
 # 1. Define specialist agents
 tech_agent = Agent(
     name="TechSupport",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instructions="Help customers troubleshoot technical issues.",
 )
 billing_agent = Agent(
     name="Billing",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instructions="Help customers with invoices, subscriptions, and payments.",
 )
 
 # 2. Frontline agent with autonomous peer handoffs
 receptionist = Agent(
     name="Receptionist",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instructions="Greet the customer and transfer them to TechSupport or Billing.",
     handoffs=[tech_agent, billing_agent],
 )
@@ -154,7 +154,7 @@ from chatflow_agent import Agent, Runner
 
 agent = Agent(
     name="Assistant",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instructions="Answer concisely.",
 )
 
@@ -401,7 +401,7 @@ runner = Runner(starting_agent=my_agent, api_key="AIzaSyYourGeminiKey")
 grok_agent = Agent(
     name="GrokSpecialist",
     provider="grok",
-    model="grok-2-latest",
+    model="grok-4.7",
     api_key="xai-your-key-here",
     instructions="You are a research specialist.",
 )
@@ -441,14 +441,21 @@ load_dotenv()
 
 | Provider | Engine | Environment Variable | `Agent` Configuration |
 | :--- | :--- | :--- | :--- |
-| **Google Gemini** | `GeminiEngine` | `GEMINI_API_KEY` | `model="gemini-2.5-flash"` |
-| **OpenAI** | `OpenAIEngine` | `OPENAI_API_KEY` | `provider="openai"`, `model="gpt-4o-mini"` |
-| **Anthropic Claude** | `AnthropicEngine` | `ANTHROPIC_API_KEY` | `provider="anthropic"`, `model="claude-3-5-sonnet-latest"` |
-| **xAI Grok** | `OpenAIEngine` | `XAI_API_KEY` | `provider="grok"`, `model="grok-2-latest"` |
+| **Google Gemini** | `GeminiEngine` | `GEMINI_API_KEY` | `model="gemini-3.5-flash-lite"` |
+| **OpenAI** | `OpenAIEngine` | `OPENAI_API_KEY` | `provider="openai"`, `model="gpt-5.4-mini"` |
+| **Anthropic Claude** | `AnthropicEngine` | `ANTHROPIC_API_KEY` | `provider="anthropic"`, `model="claude-sonnet-4-6"` |
+| **xAI Grok** | `OpenAIEngine` | `XAI_API_KEY` | `provider="grok"`, `model="grok-4.7"` |
 | **DeepSeek** | `OpenAIEngine` | `DEEPSEEK_API_KEY` | `provider="deepseek"`, `model="deepseek-chat"` |
 | **Groq** | `OpenAIEngine` | `GROQ_API_KEY` | `provider="groq"`, `model="llama-3.3-70b-versatile"` |
 | **Ollama (Local)** | `OpenAIEngine` | *None required* | `provider="ollama"`, `model="gemma2:9b"` |
 | **vLLM / Local Server** | `OpenAIEngine` | *None on `localhost`* | `base_url="http://localhost:8000/v1"`, `model="..."` |
+
+> [!NOTE]
+> **Tools with reasoning models.** According to each provider's documentation, the models in the table above are the ones recommended for tool calls, including handoffs. Two current limitations affect models that reason by default:
+> * `OpenAIEngine` uses Chat Completions and cannot send `reasoning_effort` yet. GPT-5.6 and GPT-6 models reason by default, and Chat Completions rejects their tools unless `reasoning_effort="none"` ([#302](https://github.com/GustavoBaranda/chatflow-agent/issues/302)). According to OpenAI's documentation, `gpt-5.4-mini` does not reason by default.
+> * `AnthropicEngine` does not keep Claude's thinking blocks between tool calls ([#303](https://github.com/GustavoBaranda/chatflow-agent/issues/303)). With models that think by default, such as Claude Sonnet 5.5 and 5.6, the reasoning is lost between calls, and the API can answer HTTP 400. According to Anthropic's documentation, `claude-sonnet-4-6` runs without thinking unless a request enables it.
+>
+> Recommended today for tools, according to each provider's documentation: `gemini-3.5-flash-lite`, `gpt-5.4-mini`, `claude-sonnet-4-6`, and `grok-4.7`.
 
 * **Built-in HTTPX Engines:** All engines (`GeminiEngine`, `OpenAIEngine`, and `AnthropicEngine`) are included out of the box with `pip install chatflow-agent`—no extra provider SDKs required.
 * **Additional Environment Variables:** `GeminiEngine` also accepts `GOOGLE_API_KEY` as a fallback and `GOOGLE_GEMINI_BASE_URL` for custom endpoints. `Ollama` optionally reads `OLLAMA_API_KEY`, and any `OpenAIEngine` preset honors `<PROVIDER>_BASE_URL` (e.g., `OPENAI_BASE_URL`, `OLLAMA_BASE_URL`).
@@ -474,6 +481,16 @@ These limits apply to one HTTP attempt. They are separate from a turn limit. The
 
 In short: `timeout` is `httpx`'s per-operation limit, `attempt_timeout_seconds` bounds a single HTTP attempt in total (without including backoff or retries), and `Runner.run_async(..., turn_timeout=...)` / `Runner.run(..., *, turn_timeout=...)` bounds the turn's async work across attempts, backoff, tools, and handoffs.
 
+### Truncated and refused responses
+
+The engines read why a response ended before it becomes a turn. Errors and logs name the provider and the reason, never conversation content.
+
+* **`AnthropicEngine` reads `stop_reason`.** `max_tokens` and `model_context_window_exceeded` mean the response was cut off. If it contains tool calls, the engine raises `ProviderError` and no tool runs. If it has no text, it raises `ProviderError` instead of returning an empty reply. Truncated text without tool calls is kept and logged at `WARNING`. `refusal` and `schema_enforcement_failed` raise `ProviderError` and the response is discarded; for `refusal` the message includes `stop_details.category` when it is a short identifier such as `cyber`, never the explanation. `end_turn`, `stop_sequence`, `tool_use`, and a missing `stop_reason` are unchanged. Any other value, such as `pause_turn`, is logged at `WARNING` and the response is used as returned.
+* **`OpenAIEngine` reads `choices[0].finish_reason`.** `length` means the response was cut off; DeepSeek's `insufficient_system_resource` and `aborted` mean the generation was interrupted, and are handled the same way. If such a response contains tool calls, the engine raises `ProviderError` and no tool runs. If it has no text, it raises `ProviderError` instead of returning an empty reply. Truncated text without tool calls is kept and logged at `WARNING`. `content_filter` raises `ProviderError` and the response is discarded. `stop`, `tool_calls`, and a missing `finish_reason` are unchanged, as is a response with no `choices`. Any other value is logged at `WARNING` and the response is used as returned. Errors name the configured provider, for example `DEEPSEEK`.
+* **`GeminiEngine` reads `candidates[0].finishReason`.** `MAX_TOKENS` and `CONTINUATION` mean the response was cut off. If such a response contains function calls, the engine raises `ProviderError` and no tool runs. If it has no text, it raises `ProviderError` instead of returning an empty reply. Truncated text without function calls is kept and logged at `WARNING`. Blocked output (`SAFETY`, `RECITATION`, `LANGUAGE`, `BLOCKLIST`, `PROHIBITED_CONTENT`, `SPII`, `ESCALATION`, `PUP_LIMITED_DISABLED`, and the `IMAGE_*` equivalents) and malformed output (`MALFORMED_FUNCTION_CALL`, `UNEXPECTED_TOOL_CALL`, `TOO_MANY_TOOL_CALLS`, `MISSING_THOUGHT_SIGNATURE`, `MALFORMED_RESPONSE`) raise `ProviderError` and the response is discarded; `finishMessage` is not included. `STOP`, `FINISH_REASON_UNSPECIFIED`, and a missing `finishReason` are unchanged, as is a response with no candidates. Any other value, such as `OTHER`, is logged at `WARNING` and the response is used as returned. A blocked prompt (`promptFeedback.blockReason`) already raised `ProviderError` before this change.
+
+A `ProviderError` raised during a turn rolls the turn back. `TelegramChannel` and `WhatsAppChannel` then send `fallback_message`; `CLIChannel` prints the error.
+
 ### Engine Resolution Precedence (`resolve_engine`)
 
 When executing a turn for an `Agent`, the `Runner` resolves the LLM engine in this exact order:
@@ -486,7 +503,7 @@ When executing a turn for an `Agent`, the `Runner` resolves the LLM engine in th
 6. **Default Runner engine / Gemini fallback:** Uses the runner's default `GeminiEngine` (configured with `Runner(api_key=...)`) or falls back to `GeminiEngine(api_key=agent.api_key)`. If the agent sets its own `api_key`, the runner's default `GeminiEngine` is used with that key instead of the runner's key; the provider stays Gemini. An engine passed explicitly to `Agent(engine=...)` or `Runner(engine=...)` is never changed.
 
 > [!IMPORTANT]
-> **Host-Scoped Environment Credentials:** For security, environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`) are only sent when connecting to their official HTTPS provider endpoints (`api.openai.com`, `api.anthropic.com`, `api.x.ai`, `api.deepseek.com`, `api.groq.com`). They are never forwarded to custom `base_url` endpoints or local Ollama/vLLM servers. To authenticate against a custom OpenAI-compatible proxy, pass `api_key="..."` explicitly on the `Agent` or `OpenAIEngine` (or `api_key=""` if no authentication is required).
+> **Host-Scoped Environment Credentials:** For security, environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`) are only sent when connecting to their official HTTPS provider endpoints (`api.openai.com`, `api.anthropic.com`, `api.x.ai`, `api.deepseek.com`, `api.groq.com`). They are never forwarded to custom `base_url` endpoints or local Ollama/vLLM servers. To authenticate against a custom OpenAI-compatible proxy, pass `api_key="..."` explicitly on the `Agent` or `OpenAIEngine` (or `api_key=""` if no authentication is required). On an official endpoint, an `OpenAIEngine` with no `api_key` and no environment variable raises `ProviderError` naming the variable before sending anything; `api_key=""` still sends no credential.
 
 > [!WARNING]
 > **Vertex AI is not supported.** `GeminiEngine` calls only the Gemini Developer API (Google AI Studio) with an API key. Application Default Credentials (ADC) and the `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT`, and `GOOGLE_CLOUD_LOCATION` variables are not used, so setups that relied on them fail with `ProviderError("Gemini API client is not configured. ...")`. Use a Gemini API key, or provide your own engine through `Runner(engine=...)`.
@@ -509,7 +526,7 @@ from chatflow_agent import Agent, Runner
 
 support_agent = Agent(
     name="SupportBot",
-    model="gemini-2.5-flash",  # Or provider="openai", model="gpt-4o-mini"
+    model="gemini-3.5-flash-lite",  # Or provider="openai", model="gpt-5.4-mini"
     instructions="You are a helpful customer support agent for a retail store.",
 )
 
@@ -583,7 +600,7 @@ from chatflow_agent import Agent, Handoff, Runner
 
 tech_agent = Agent(
     name="TechSupport",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instructions="You diagnose hardware and software issues.",
 )
 
@@ -594,13 +611,13 @@ def run_diagnostics(device_id: str) -> str:
 
 billing_agent = Agent(
     name="Billing",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instructions="You handle invoices, subscriptions, and refund requests.",
 )
 
 concierge = Agent(
     name="Reception",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instructions="Greet customers and transfer to TechSupport or Billing as required.",
     handoffs=[tech_agent, billing_agent],
 )
@@ -760,6 +777,8 @@ logging.getLogger("chatflow_agent.runner").setLevel(logging.INFO)  # DEBUG adds 
 ```
 
 These records never include user messages, model replies, tool arguments, API keys, raw exception messages, or tracebacks. Session IDs that look like phone numbers (7 to 15 digits, with an optional leading `+`) are masked, for example `5491***432`; other session IDs are logged as given. `turn_id` is not returned in `AgentResponse` and is not stored in the session.
+
+The same masking applies to the `SQLiteSessionStore` warnings. `WhatsAppChannel` logs a background turn's error with its class and its traceback, chained causes included, with the sender's number masked. Errors raised to your code, such as `SessionDeletedError`, keep the full session ID in their message.
 
 **Token usage:** `EngineTurnResult.usage` is a `TurnUsage` (exported from `chatflow_agent`) with `input_tokens`, `output_tokens`, `total_tokens`, `reasoning_tokens`, and `raw` (a read-only copy of the provider's usage payload), or `None` when the provider reports nothing. A field the provider omits, or reports with an invalid value, stays `None`: nothing is estimated or added up. For example, `AnthropicEngine` leaves `total_tokens` and `reasoning_tokens` as `None`. `AgentResponse` and the stored history do not include usage. Read it from `turn.llm_call` at `DEBUG` level, or from `EngineTurnResult.usage` in a `BaseEngine` subclass that wraps another engine.
 
@@ -921,6 +940,7 @@ if __name__ == "__main__":
 
 * **Fail-Closed HMAC Verification (`verify_signature=True` by default):** Validates `X-Hub-Signature-256` using `app_secret` on every `POST /webhook` request before parsing JSON.
 * **Payload Guards:** Enforces `max_body_size` (default 1 MB, returning HTTP 413 when exceeded or HTTP 411 when `Content-Length` is missing) and returns HTTP 400 for malformed or non-object JSON payloads.
+* **Graph API Version (`api_version="v26.0"` by default):** Outbound replies go to `https://graph.facebook.com/{api_version}/{phone_number_id}/messages`. Meta retires each Graph API version on a fixed schedule, and calls made with an expired version are served by the oldest version still available, which can change behavior without an error. Pin the version you have tested, for example `WhatsAppChannel(..., api_version="v27.0")`, and check [Meta's version schedule](https://developers.facebook.com/docs/graph-api/changelog/versions) before it expires. The default changed from `v21.0` (expires January 21, 2027) to `v26.0` in 0.5.1 ([#297](https://github.com/GustavoBaranda/chatflow-agent/issues/297)).
 * **Automatic Message Chunking & Outbound Retries:** Outbound replies exceeding 4,096 characters are split cleanly with `split_message()`, and transient network/rate-limit delivery errors are retried with exponential backoff (`max_outbound_retries=3`).
 
 > **Testing locally?** Use a tunnel like [ngrok](https://ngrok.com) (`ngrok http 8000`) or Cloudflare Tunnels to provide Meta with a public HTTPS URL (`https://your-domain.ngrok-free.app/webhook`).
@@ -972,6 +992,8 @@ if __name__ == "__main__":
 
 > [!NOTE]
 > **Telegram `RetryAfter` wait limit (`max_retry_after_seconds`):** `max_retry_after_seconds` is a keyword-only option (default `60.0` seconds) that caps **each individual `RetryAfter` event** — it is not a global turn or delivery timeout. Each reply chunk allows up to 3 retries, so with the default `60.0` a single chunk can accumulate up to 180 seconds of sleep (excluding HTTP request times), and multi-chunk replies can accumulate additional wait across chunks. If Telegram requests a delay above `max_retry_after_seconds`, delivery aborts immediately without sleeping or retrying, without duplicating already-delivered chunks, and without appending `fallback_message` after partial delivery. Passing `max_retry_after_seconds=0.0` allows zero-second delays while rejecting any positive wait. Compared to earlier `0.4.0` prereleases, delays above 60 seconds now abort instead of sleeping for the full requested duration unless you raise `max_retry_after_seconds`.
+
+> **Telegram reply delivery errors:** when the turn succeeded but sending a reply chunk fails, the error class decides what happens. `TimedOut` and any other `NetworkError` leave delivery uncertain (the chunk may have reached the chat), so `fallback_message` is not sent and the chunk is not retried. `BadRequest` is a clear rejection: `fallback_message` is sent if no chunk was delivered yet. `Forbidden` usually means the user blocked the bot, so it is only logged. `RetryAfter` follows the limit above, and any other error sends `fallback_message` if no chunk was delivered yet. Logs name the error class only. A turn that fails or times out still sends `fallback_message`.
 >
 > **HTTP Logging with `TelegramChannel`:** Telegram's Bot API embeds the bot token in the request URL path, and `python-telegram-bot` uses `httpx` internally. If your application enables `INFO` or `DEBUG` logging (for example `logging.basicConfig(level=logging.INFO)`), set `logging.getLogger("httpx").setLevel(logging.WARNING)` and `logging.getLogger("httpcore").setLevel(logging.WARNING)` so request URLs and low-level HTTP transport traces are not logged. See [SECURITY.md](SECURITY.md#operational-security-http-dependency-logging) and [Troubleshooting](docs/TROUBLESHOOTING.md#http-dependency-logs-httpx-and-httpcore).
 

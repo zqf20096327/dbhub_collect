@@ -192,6 +192,7 @@ fn apply_tax(amount: u32) -> u32 {
 | Read exactly one function | `tokenix read src/billing.rs --symbol apply_tax` |
 | Find who calls something, and what it calls | `tokenix callers apply_tax` · `tokenix callees main` |
 | Follow what an entry point runs | `tokenix flow main` |
+| Find circular imports or call cycles | `tokenix cycles` · `tokenix cycles --kind all --format mermaid` |
 | Hand a budgeted bundle to a tool without hooks | `tokenix pack --budget 8000 > context.md` |
 
 ### 3. Review a change before you push
@@ -262,6 +263,7 @@ tokenix discover                     # which commands in your history cost the m
 tokenix filter record "npm test"     # capture real output (redacted, git-ignored)
 tokenix filter generate npm          # draft a filter with an AI CLI you have installed
 tokenix filter verify                # run its golden tests through the real pipeline
+tokenix filter explain "npm test" --preview  # why it matches, and the sample savings
 ```
 
 User filters go in `~/.tokenix/filters/`. Filters committed to a repo in
@@ -398,9 +400,10 @@ has the full evidence review.
 |---|---|
 | `tokenix read FILE` | Smart reader: outline for large files, full text for small ones (`--symbol`, `--lines`, `--mode full\|outline\|signatures\|diff\|density:X`) |
 | `tokenix symbols QUERY` | Find indexed symbols by name or path (`--kind` filters by symbol type) |
-| `tokenix callers SYMBOL` | Symbols that call or reference a symbol (`--format text\|json\|mermaid\|dot\|html`) |
+| `tokenix callers SYMBOL` | Symbols that call or reference a symbol; `--depth N` follows transitive callers breadth-first (`--format text\|json\|mermaid\|dot\|html`) |
 | `tokenix callees SYMBOL` | Symbols a symbol calls or references |
 | `tokenix deps FILE` | File-level import dependencies (`--reverse`, `--transitive`, `--format text\|json\|mermaid\|dot`) |
+| `tokenix cycles` | Circular file imports or symbol call/reference cycles (`--kind imports\|calls\|all`, `--limit`, `--check`, `--format text\|json\|mermaid\|dot`) |
 | `tokenix flow SYMBOL` | Forward call-flow trace (`--depth`, `--format text\|json\|mermaid\|dot\|html`) |
 | `tokenix modules` | Functional modules found by community detection over the symbol graph (`--top`, `--format text\|json\|mermaid\|dot`) |
 | `tokenix blast` | Blast radius of the current diff: changed symbols and everything that calls them (`--since REF`, `--depth`, `--json`) |
@@ -425,7 +428,7 @@ has the full evidence review.
 | `tokenix stats` | Index statistics (files, chunks, tokens, age) |
 | `tokenix tokenmap` | Directory tree weighted by token count, heaviest paths first (`--format html`) |
 | `tokenix benchmark` | Reproducible token-reduction benchmark, vanilla vs tokenix (`--json`) |
-| `tokenix filter list\|active\|generate\|record\|verify` | Browse, generate, record and golden-test output filters |
+| `tokenix filter list\|active\|generate\|record\|verify\|explain` | Browse, generate, record, golden-test, and explain (filter resolution + optional sample preview) output filters |
 
 | `tokenix prompt-audit` | Audit MCP/tool token weight across agents (`--agent`, `--recommend`, `--profile-impact`, `--json`) |
 | `tokenix session-audit` | Health check: index, hook events, MCP/tool weight, cache hygiene |
@@ -486,13 +489,22 @@ default).
 
 **`tokenix deps`:** `--reverse`, `--transitive`, `--json`, `--path/-p`
 
-**Graph output:** `callers`, `callees`, `flow`, `deps`, `blast`
+**`tokenix cycles`:** `--kind <imports|calls|all>` (default `imports`),
+`--limit/-l` (20 cycles per graph), `--check` (exit 1 when a cycle exists, for
+CI), `--json`, `--path/-p`. A cycle is a strongly connected component of at
+least two files/symbols; self-loops and external imports are ignored. Each
+result shows its members and one concrete closed walk.
+
+**Graph output:** `callers`, `callees`, `flow`, `deps`, `cycles`, `blast`
 and `modules` share `--format` and `--output/-o` (write to a file). `text` is the
 default, `--json` is the old shorthand for `--format json`, and a format a command
 cannot draw is an error listing the ones it can. `mermaid` prints a fenced block
 ready for Markdown; `dot` is Graphviz; `html` is a standalone page for call
 graphs. `modules --format mermaid` draws the modules with the number of calls
-between them, and `blast --format mermaid` draws the hop layers of a diff.
+between them, `cycles --format mermaid` draws the cyclic edges, and
+`blast --format mermaid` draws the hop layers of a diff.
+
+**`tokenix callers`:** `--depth/-d` (1 = direct callers), `--limit/-l` (20)
 
 **`tokenix flow`:** `--depth/-d` (3), `--limit/-l` (50)
 

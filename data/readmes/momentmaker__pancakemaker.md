@@ -6,7 +6,7 @@ Pancakemaker is an open-source expense tracker for personal and business spendin
 
 [Open Pancakemaker](https://pancakemaker.com/) · [Try the demo](https://demo.pancakemaker.com/) · [Read the changelog](CHANGELOG.md)
 
-The demo has seven sample personas. Choose **Chaos Goblin** or **Gym Bro** and select **Explore purchase reviews** to try the category breakdown and cost per use with sample expenses.
+The demo has seven sample personas with two years of expenses each. Choose **See … in pancakes** for a look back at a persona's year, or open **Yearly review** to compare two years. **Chaos Goblin** and **Gym Bro** also have purchase reviews and cost per use to explore. Receipts, sync, the Tax Pack and connecting an AI are only in the app.
 
 ## Features
 
@@ -17,19 +17,23 @@ The demo has seven sample personas. Choose **Chaos Goblin** or **Gym Bro** and s
 - **Expense details and Undo.** Open an expense from a ledger, the dashboard, a Lens, or Monthly Review. Edit or move it, duplicate it for today, or remove it with Undo.
 - **Recurring expenses and renewals.** Set up monthly or annual charges. **Upcoming** shows renewal dates and price changes. Remove a single charge or stop the series from that charge forward.
 - **Receipts.** Add a photo, image or PDF of a receipt, then save it as an expense or attach it to one you already have. No expense is added until you confirm it. Receipts need cloud sync. Automatic reading, which fills in the form for you to check, is off until you turn it on, because it sends receipt files to Anthropic.
+- **Receipts by email.** Forward a receipt to `receipts@pancakemaker.com` from the address you sign in with, or share a photo or file through your phone's Mail app. It waits in **Receipts to review** until you confirm it. Self-hosted copies don't have this.
 - **Connect your own AI.** Let an AI app such as Claude answer questions about your expenses and, if you allow it, add or change them and attach receipts. You can see and undo what it did in **AI activity**, and disconnect it at any time. It needs cloud sync, and the company that runs the AI can see what it reads. [How to connect an AI app](apps/web/public/ai-guide.md#connect-an-ai-app).
 
 ### Understand what you spent
 
 - **Pancake Stack and spending pace.** Tap a layer to see its share of spending, compare it with the previous month, or open the expenses behind it. Spending pace compares the current month with your usual month.
-- **Monthly and yearly reviews.** See which categories changed, open the transactions behind those changes, and compare recurring and one-off spending. Yearly Review includes a daily activity calendar and links back to each month.
+- **Monthly and yearly reviews.** See which categories changed, open the transactions behind those changes, and compare recurring and one-off spending. Yearly Review compares any two years and shows why each category changed, which recurring charges cost more, and what the next year already costs. It includes a daily activity calendar and links back to each month.
+- **Year in pancakes.** Look back at a year in a few playful cards, and share one as a picture. It leaves out amounts and the names of expenses unless you switch them on.
 - **Purchase satisfaction and cost per use.** Open an expense and answer **Would you buy it again?** with **Yes**, **Maybe**, or **No**. Category views show how much spending you reviewed and let you filter by answer. You can also enter planned and actual use counts or tap **+1** to update the cost per use.
 - **Lenses and trip recaps.** Add a tag like `+japan-trip` to track related expenses across categories and months. Share a Lens recap as text or download it as a PNG.
 
 ### Import, export, and back up your ledger
 
 - **Import with your own AI.** Preview transactions, check possible duplicates, and choose which expenses to import. Save CSV mappings for later and undo an import as a batch.
-- **Export records.** Download CSV or JSON for a date range, or export a Tax Envelope containing business expenses and personal expenses tagged `+deductible`.
+- **Export records.** Download CSV or JSON for a date range.
+- **Close the year.** See what is left before your taxes, such as missing receipts and possible duplicates, and settle it on one page.
+- **Tax Pack.** Get one ZIP for your accountant or an AI, for any date range: your Business expenses, Personal ones tagged `+deductible`, every receipt file, and totals in your home currency with the exchange rates used. It names what's missing.
 - **Back up and restore.** Download a full `.pancake` backup, including recurring history and purchase reviews. Backups include receipt details, not the receipt files. Restore it on another device or merge it into an existing ledger.
 
 ## Run your own Pancakemaker
@@ -45,7 +49,7 @@ read SELF_HOSTING.md, and follow its "For AI agents" section.
 Ask me before installing anything or creating anything that costs money.
 ```
 
-**Or run three commands.** You need git, Node 22 and a free Cloudflare account.
+**Or run three commands.** You need git, Node 22.12 or later and a free Cloudflare account.
 
 ```bash
 git clone https://github.com/momentmaker/pancakemaker.git
@@ -70,7 +74,7 @@ Setup logs you in to Cloudflare in your browser, creates everything and prints a
 
 ### Prerequisites
 
-- Node.js 22, the version used in CI
+- Node.js 22.12 or later. CI uses Node 22
 - npm 10 or later
 
 ### Get started

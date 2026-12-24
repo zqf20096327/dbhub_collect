@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Vobase is no longer maintained.** This repository is archived and read-only. The published npm packages still install, but they get no updates and no security fixes.
+
 <p align="center">
   English / <a href="README_CN.md">中文</a>
 </p>

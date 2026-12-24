@@ -55,11 +55,11 @@ brew install --cask deltascope
 Pin a specific release:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Fanduzi/DeltaScope/v1.1.0/install.sh | \
-  DELTASCOPE_VERSION=v1.1.0 sh
+curl -fsSL https://raw.githubusercontent.com/Fanduzi/DeltaScope/v1.2.0/install.sh | \
+  DELTASCOPE_VERSION=v1.2.0 sh
 ```
 
-For manual downloads on Linux amd64, use the [v1.1.0 archive](https://github.com/Fanduzi/DeltaScope/releases/download/v1.1.0/deltascope_1.1.0_linux_amd64.tar.gz) and its [`deltascope_1.1.0_linux_amd64_checksums.txt`](https://github.com/Fanduzi/DeltaScope/releases/download/v1.1.0/deltascope_1.1.0_linux_amd64_checksums.txt). All platforms are listed on the [v1.1.0 release page](https://github.com/Fanduzi/DeltaScope/releases/tag/v1.1.0).
+For manual downloads on Linux amd64, use the [v1.2.0 archive](https://github.com/Fanduzi/DeltaScope/releases/download/v1.2.0/deltascope_1.2.0_linux_amd64.tar.gz) and its [`deltascope_1.2.0_linux_amd64_checksums.txt`](https://github.com/Fanduzi/DeltaScope/releases/download/v1.2.0/deltascope_1.2.0_linux_amd64_checksums.txt). All platforms are listed on the [v1.2.0 release page](https://github.com/Fanduzi/DeltaScope/releases/tag/v1.2.0).
 
 ### Stability & Maintenance
 
@@ -133,10 +133,17 @@ Statement 1: CREATE TABLE
 - [warning] ddl.column.default.require: column "email" should define a default value
 ```
 
-Audit a file:
+Audit a file (single-file Goose `-- +goose Up`/`Down` and dbmate `-- migrate:up`/`down` directives are framed automatically with exact 1-based physical line numbers):
 
 ```bash
 deltascope audit --file ./migrations/20260328_add_column.sql
+```
+
+Audit an ordered migration directory with mixed-width numeric prefixes (`0001_` .. `00061_`), or audit only PR-changed migrations while replaying earlier baseline files for schema context:
+
+```bash
+deltascope audit --dir ./migrations --sort numeric --order ordered
+deltascope audit --dir ./migrations --sort numeric --order ordered --git-diff origin/main...HEAD
 ```
 
 Use JSON output for CI or agents:
@@ -256,12 +263,17 @@ Audit formats are `markdown` (default), `json`, `github-actions`, `github-summar
 Use the composite action for a one-step audit with inline annotations and a job summary. Starting with v1.0.1, its install step verifies the release archive's SHA-256 checksum before extraction.
 
 ```yaml
-- uses: Fanduzi/deltascope@v1.1.0
+- uses: Fanduzi/deltascope@v1.2.0
   with:
     dialect: postgresql
     preset: safety
     files: migrations/**/*.sql
+    order: ordered
+    sort: numeric
+    git-diff: ${{ github.event.pull_request.base.sha }}...${{ github.sha }}
 ```
+
+Set `fetch-depth: 0` on `actions/checkout` when using `git-diff` so the base revision is available locally. The action also accepts `migration-format` (`auto` | `none` | `goose` | `dbmate`, default `auto`), `order` (`independent` | `ordered`), and `sort` (`lexical` | `numeric`). When `git-diff` matches zero changed `.sql` files, the step reports a clean pass and exits `0`.
 
 For a read-only CLI workflow with `config lint --strict`, inline annotations, and a job summary without PR comments, see [docs/examples/github-actions.yml](docs/examples/github-actions.yml).
 
@@ -369,6 +381,7 @@ SQL mistakes are cheap to catch before they run and expensive after. DeltaScope 
 - Alter-table governance for destructive actions, compatibility checks, existence validation, and merge guidance.
 - Object-lifecycle checks for MySQL/TiDB views, `DROP TABLE`, `TRUNCATE TABLE`, and database/schema DDL; TiDB `ALTER VIEW` remains a vendor boundary. PostgreSQL retains its separate view rules.
 - DML protections for `WHERE`, `LIMIT`, `ORDER BY`, subqueries, join conditions, bulk insert patterns, denylisted objects, and conservative affected-row impact estimation.
+- Native line-preserving Goose (`-- +goose Up`/`Down`, `StatementBegin..StatementEnd`) and dbmate (`-- migrate:up`/`down`) migration framing across CLI, Go SDK, HTTP, and MCP, plus `--sort numeric` and `--git-diff` baseline-aware incremental PR auditing on the CLI and GitHub Action.
 - Stable product surfaces: `deltascope` CLI, `deltascope-server`, `deltascope-mcp`, and `pkg/deltascope`.
 - `deltascope-mcp` is the official MCP stdio server and exposes `audit_sql`, `describe_rule`, `list_rules`, and `get_capabilities`.
 - CI outputs preserve source file path and statement-start line numbers for GitHub Actions, SARIF, and GitLab Code Quality formats.

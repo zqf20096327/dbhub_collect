@@ -83,10 +83,10 @@ and 24.04, RPMs for Enterprise Linux 8 and 9, on amd64 and arm64.
 
 ```bash
 # Enterprise Linux (RHEL, Rocky, AlmaLinux)
-sudo dnf install ./pgraft_18-2.0-1.el9.x86_64.rpm
+sudo dnf install ./pgraft_18-2.1-1.el9.x86_64.rpm
 
 # Ubuntu
-sudo apt install ./postgresql-18-pgraft_2.0-1~noble_amd64.deb
+sudo apt install ./postgresql-18-pgraft_2.1-1.noble_amd64.deb
 ```
 
 See [packaging/README.md](packaging/README.md) for how they are built.
@@ -132,7 +132,7 @@ pgraft.name = 'node1'
 # Cluster membership — identical on all nodes
 pgraft.initial_cluster = 'node1=http://10.0.1.11:7001,node2=http://10.0.1.12:7001,node3=http://10.0.1.13:7001'
 pgraft.initial_cluster_state = 'new'
-pgraft.initial_cluster_token = 'pgraft-cluster-1'
+pgraft.initial_cluster_token = 'REPLACE-WITH-RANDOM-TOKEN'  # openssl rand -hex 32; the same on every node
 
 # Local Raft transport endpoint: this node's own address.  The peer port
 # carries raft traffic; keep it on a trusted network (see Security below).
@@ -149,7 +149,9 @@ pgraft.heartbeat_interval = 100    # milliseconds
 > [!IMPORTANT]
 > - `pgraft.name` must be unique and match a member name in `pgraft.initial_cluster`.
 > - `pgraft.initial_cluster` and `pgraft.initial_cluster_token` must be **identical** on all nodes.
-> - Node IDs are assigned automatically from each member's position in `initial_cluster`.
+> - `pgraft.initial_cluster_token` is a secret and has no default. Generate it
+>   once with `openssl rand -hex 32`; raft does not start without one.
+> - Node IDs are taken from the member names, so the order of `initial_cluster` does not matter; `name:id=URL` gives a member an explicit ID.
 > - `shared_preload_libraries = 'pgraft'` is mandatory: raft runs only in the
 >   background worker, and pgraft refuses to load any other way. Changing it
 >   requires a PostgreSQL restart.
@@ -191,7 +193,7 @@ Install the new files, then update the extension in each database and restart
 the server so the C and Go libraries are reloaded together:
 
 ```sql
-ALTER EXTENSION pgraft UPDATE TO '2.0';
+ALTER EXTENSION pgraft UPDATE;
 ```
 
 Two things change, and both need attention before you upgrade.
@@ -212,6 +214,21 @@ need them.
 
 The [changelog](CHANGELOG.md) lists every change in 2.0.
 
+### Upgrading from 2.x
+
+**Stop every node, install 3.0 on all of them, then start them again.** Nodes
+of 2.x and 3.0 refuse to talk to each other. The first 3.0 leader takes over
+the keys and values that 2.x stored, and all of them get a new, common
+revision. There is no way back to 2.x on the same `pgraft.data_dir`. When the
+cluster has a leader, run `ALTER EXTENSION pgraft UPDATE` in each database; it
+works from 2.0 and from 2.1.
+
+A cluster that uses the default `pgraft.initial_cluster_token`,
+`etcd-cluster`, has to change it first: raft does not start with it in 3.0.
+Each node also needs `pgraft.data_dir` outside the PostgreSQL data directory.
+The [best-practices guide](docs/operations/best-practices.md#upgrading) has the
+whole procedure.
+
 ---
 
 ## Usage
@@ -224,8 +241,8 @@ SELECT pgraft.get_leader();                        -- current leader id
 SELECT * FROM pgraft.get_cluster_status();         -- full status
 SELECT * FROM pgraft.get_nodes();                  -- all members
 
-SELECT * FROM pgraft.log_get_replication_status(); -- replication progress
-SELECT * FROM pgraft.log_get_stats();              -- log statistics
+SELECT * FROM pgraft.peer_stats;                   -- on the leader: how far each member is
+SELECT pgraft.get_applied_index();                 -- raft index this node has applied
 ```
 
 ### Key/value store (etcd-compatible)
@@ -233,8 +250,25 @@ SELECT * FROM pgraft.log_get_stats();              -- log statistics
 ```sql
 SELECT pgraft.kv_put('app/config', '{"timeout":30,"retries":3}');  -- leader only
 SELECT pgraft.kv_get('app/config');                                -- any node
+SELECT pgraft.kv_get('app/config', consistent => true);            -- any node, latest committed value
 SELECT pgraft.kv_list_keys();
 SELECT pgraft.kv_delete('app/config');                             -- leader only
+
+-- Every key under a prefix, in order, from one state of the store
+SELECT key, value FROM pgraft.kv_get_prefix('app/');               -- any node
+SELECT * FROM pgraft.kv_delete_prefix('app/tmp/');                 -- leader only
+
+-- What has changed since a revision, to follow the store
+SELECT * FROM pgraft.kv_watch_prefix('app/', 42);                  -- any node
+
+-- Write only if the key is unchanged since it was read (0: must not exist)
+SELECT * FROM pgraft.kv_get_entry('app/config');                   -- any node
+SELECT * FROM pgraft.kv_put_if('app/lock', 'me', 0);               -- leader only
+
+-- Keys that go away when their client stops keeping the lease alive
+SELECT pgraft.lease_grant(30, 1234);                               -- leader only
+SELECT pgraft.kv_put('app/owner', 'me', 1234);                     -- leader only
+SELECT pgraft.lease_keepalive(1234);                               -- leader only
 ```
 
 ### Dynamic membership
@@ -245,8 +279,8 @@ to a running cluster, start it with `pgraft.initial_cluster_state =
 followed by itself), then run on the leader:
 
 ```sql
-SELECT pgraft.add_node(4, '10.0.1.14', 7001);   -- raft ID, host, raft peer port; leader only
-SELECT pgraft.remove_node(4);                     -- leader only
+SELECT pgraft.add_node(pgraft.member_id('node4'), '10.0.1.14', 7001);   -- raft ID, host, raft peer port; leader only
+SELECT pgraft.remove_node(pgraft.member_id('node4'));                     -- leader only
 ```
 
 Both wait until the membership change is committed. Make one change at a time.
@@ -324,7 +358,7 @@ See the [cluster script guide](https://pgelephant.github.io/pgraft/user-guide/pg
 
 | Metric | Typical value | Notes |
 |---|---|---|
-| Tick interval | 100 ms | Raft tick; timing settings are rounded down to whole ticks |
+| Tick interval | 100 ms | Raft tick, `pgraft.tick_interval`; the timing settings are multiples of it |
 | Election timeout | 1000 ms | Configurable (500 – 3000 ms recommended) |
 | Heartbeat interval | 100 ms | Configurable (100 – 500 ms recommended) |
 | Failover time | 1 – 3 s | Election timeout plus detection |
@@ -360,15 +394,18 @@ See the [best-practices guide](https://pgelephant.github.io/pgraft/operations/be
 
 ## Security and limitations
 
-- **Peer port.** Raft traffic between nodes is not encrypted. Peers prove
-  membership with a handshake keyed by `pgraft.initial_cluster_token`, so set a
-  long, secret token and keep it identical on every node. The TLS settings are
-  accepted but not yet used: keep the peer port on a trusted network and
-  firewall it from everything else.
+- **Peer port.** Peers prove membership with a handshake keyed by
+  `pgraft.initial_cluster_token`, so set a long, secret token and keep it
+  identical on every node. Raft traffic between nodes is not encrypted unless
+  TLS is configured with `pgraft.cert_file` and `pgraft.key_file`;
+  `pgraft.client_cert_auth` adds mutual certificate authentication. Without
+  TLS, keep the peer port on a trusted network and firewall it from everything
+  else.
 - **Key/value writes.** `pgraft.kv_put` and `pgraft.kv_delete` return
   `true` after the write is committed and applied on the leader. A
-  `NULL` result means the operation was not confirmed before the wait timed
-  out; it can still be applied later. Follower reads may lag the leader.
+  `NULL` result means the operation was not confirmed within
+  `pgraft.write_timeout`; it can still be applied later. Follower reads may lag
+  the leader, unless they are made with `consistent => true`.
 - **Membership.** Node IDs come from each member's position in
   `pgraft.initial_cluster`; only append to it. Add or remove one member at a
   time.

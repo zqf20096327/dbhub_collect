@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/AraneaDev/Nekyia?label=release)](https://github.com/AraneaDev/Nekyia/releases)
 [![Tool page](https://img.shields.io/badge/tool%20page-aranea.dev-0b7285)](https://aranea.dev/tools/nekyia)
 [![CI](https://img.shields.io/github/actions/workflow/status/AraneaDev/Nekyia/ci.yml?label=CI)](https://github.com/AraneaDev/Nekyia/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-1097%20passing-2b8a3e)](test/)
+[![Tests](https://img.shields.io/badge/tests-1395%20passing-2b8a3e)](test/)
 [![License](https://img.shields.io/github/license/AraneaDev/Nekyia?label=license&color=yellow)](./LICENSE)
 [![Language](https://img.shields.io/github/languages/top/AraneaDev/Nekyia)](https://github.com/AraneaDev/Nekyia)
 [![Last commit](https://img.shields.io/github/last-commit/AraneaDev/Nekyia?label=last%20commit)](https://github.com/AraneaDev/Nekyia/commits/main)
@@ -42,7 +42,7 @@ nek
 
 <!-- x-release-please-start-version -->
 ```bash
-bun install -g github:AraneaDev/Nekyia#v1.6.0
+bun install -g github:AraneaDev/Nekyia#v1.7.1
 ```
 <!-- x-release-please-end -->
 
@@ -51,6 +51,25 @@ bun install -g github:AraneaDev/Nekyia#v1.6.0
 Type a phrase you remember. Read the transcript before launching a client. Search-tier clients always start fresh briefed sessions. For a shared Codebuff and Freebuff store, press ctrl+l to switch clients.
 
 [Search and filters](https://nekyia.aranea.dev/search) · [Client support](https://nekyia.aranea.dev/clients)
+
+## Use it from the shell, or let your agent
+
+`nek list` shows your latest sessions, `nek search` finds them and `nek stats` adds them up, each with `--json` for scripts. `nek <command> --help` explains one command, and `nek completion` completes them in bash, zsh and fish.
+
+A skill teaches coding agents to search your earlier sessions with `nek`. For Claude Code it is a plugin:
+
+<!-- aranea-install:start -->
+Install from the Aranea marketplace:
+
+```sh
+claude plugin marketplace add https://github.com/AraneaDev/aranea-marketplace
+claude plugin install nekyia@aranea
+```
+<!-- aranea-install:end -->
+
+For Codex and other agents, `nek skill` prints the same skill to save where they look for skills.
+
+[Commands](https://nekyia.aranea.dev/commands) · [Agent integration](https://nekyia.aranea.dev/agent-integration)
 
 <details>
 <summary>Launch commands and screenshots</summary>
