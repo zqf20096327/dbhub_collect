@@ -3734,20 +3734,21 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T04:05:32Z",
+  "collected_at": "2026-12-24T04:07:14Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 0,
   "tree": {
-   "sha": "cd3ca2675a096f81b4b5f87a6b88484633d6a23f",
-   "etag": "W/\"eed800742e54ec007830897103a9d3a39a01d59357fd037563b8fc41fbdb22d3\"",
+   "sha": "3581967e88a314719ab6b34a1454a13c9b95cc0c",
+   "etag": "W/\"9623e9207a54fcd9d710d78de28752a21cb9145699f317513dd1ed881a08c1c2\"",
    "truncated": false,
-   "path_count": 3075,
+   "path_count": 3121,
    "matched": [
     "Cargo.toml",
     "crates/base/Cargo.toml",
     "crates/chunk/Cargo.toml",
     "crates/codec/Cargo.toml",
+    "crates/cpu-profiler/Cargo.toml",
     "crates/distsql/Cargo.toml",
     "crates/domain/Cargo.toml",
     "crates/execdetails/Cargo.toml",
@@ -3803,7 +3804,6 @@
     "third_party/tikv/tidb_query_aggr/Cargo.toml",
     "third_party/tikv/tidb_query_codegen/Cargo.toml",
     "third_party/tikv/tidb_query_common/Cargo.toml",
-    "third_party/tikv/tidb_query_datatype/Cargo.toml",
     ".github/workflows/ci.yml",
     ".github/workflows/eval-gate.yml",
     ".github/workflows/hashagg-bench.yml",
@@ -3814,9 +3814,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "5b4909de7c1f771d3958743de1ae8ef592c27276",
+    "blob_sha": "3ea6f00987f8fce13170caca6b35c9e2bc818dd8",
     "ecosystem": "cargo",
-    "bytes": 17515
+    "bytes": 18174
    },
    {
     "path": "crates/base/Cargo.toml",
@@ -3894,6 +3894,13 @@
     ]
    },
    {
+    "path": "crates/cpu-profiler/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "7461391add064670ddef3c6ea32052309ac34ce7",
+    "ecosystem": "cargo",
+    "bytes": 383
+   },
+   {
     "path": "crates/distsql/Cargo.toml",
     "kind": "dep",
     "blob_sha": "f6b72ea0e1e5ed963bd49c1d4812f089389052f7",
@@ -3922,9 +3929,9 @@
    {
     "path": "crates/domain/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "affbae335536e4f937ad8f271a022fb86d1900ca",
+    "blob_sha": "cc610e7d71942c0f0288aebfd59d9546d9a81685",
     "ecosystem": "cargo",
-    "bytes": 4536,
+    "bytes": 4762,
     "names": [
      "tidb-base",
      "tidb-log",
@@ -3941,6 +3948,8 @@
      "tidb-systable",
      "tidb-privilege",
      "tidb-store",
+     "tikv-client",
+     "tidb-execdetails",
      "tokio",
      "tokio-util",
      "tidb-metrics",
@@ -3961,6 +3970,7 @@
      "tokio-rustls"
     ],
     "dev": [
+     "flate2",
      "hyper",
      "hyper-util",
      "prost",
@@ -3968,7 +3978,6 @@
      "rcgen",
      "tidb-memory",
      "tidb-runtime",
-     "tikv-client",
      "tipb",
      "tokio"
     ]
@@ -4165,9 +4174,9 @@
    {
     "path": "crates/kv/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "fe569dc5b61697c987851a3b24a378d419429337",
+    "blob_sha": "efaadec0581ec248367b195cc04f9a9645d0b5e6",
     "ecosystem": "cargo",
-    "bytes": 1830,
+    "bytes": 1944,
     "names": [
      "tidb-base",
      "tidb-types",
@@ -4182,7 +4191,8 @@
      "rand",
      "parking_lot",
      "hashbrown",
-     "allocator-api2"
+     "allocator-api2",
+     "http"
     ],
     "dev": [
      "flate2",
@@ -4489,9 +4499,9 @@
    {
     "path": "crates/server/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "f482f7034d14326d2382f0711515de2b7e648af2",
+    "blob_sha": "804a1562d6ac0aee52a676448d83b3d7f266a800",
     "ecosystem": "cargo",
-    "bytes": 3865,
+    "bytes": 3975,
     "names": [
      "tidb-base",
      "tidb-parser",
@@ -4499,6 +4509,7 @@
      "tidb-types",
      "tidb-execdetails",
      "tidb-kv",
+     "tidb-store",
      "tidb-codec",
      "tidb-tablecodec",
      "tidb-expression",
@@ -4666,9 +4677,9 @@
    {
     "path": "crates/statistics/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "15493100bbf0075915b42932665717543a475d9f",
+    "blob_sha": "c001ec85a404bcc1b4d30ae1f8a8d57200695d7f",
     "ecosystem": "cargo",
-    "bytes": 3058,
+    "bytes": 3132,
     "names": [
      "tidb-base",
      "tidb-metrics",
@@ -4688,6 +4699,7 @@
      "arc-swap",
      "async-trait",
      "futures",
+     "flate2",
      "serde_json",
      "tokio"
     ],
@@ -5205,58 +5217,10 @@
     ]
    },
    {
-    "path": "third_party/tikv/tidb_query_datatype/Cargo.toml",
-    "kind": "dep",
-    "blob_sha": "e8614d6f944b066f3b5012649406baa21c5097a3",
-    "ecosystem": "cargo",
-    "bytes": 1676,
-    "names": [
-     "api_version",
-     "base64",
-     "bitfield",
-     "bitflags",
-     "boolinator",
-     "bstr",
-     "bytemuck",
-     "chrono",
-     "chrono-tz",
-     "codec",
-     "collections",
-     "crc32fast",
-     "encoding_rs",
-     "error_code",
-     "hex",
-     "kvproto",
-     "lazy_static",
-     "log_wrappers",
-     "match-template",
-     "nom",
-     "num",
-     "num-derive",
-     "num-traits",
-     "ordered-float",
-     "protobuf",
-     "regex",
-     "serde",
-     "serde_json",
-     "slog",
-     "slog-global",
-     "static_assertions",
-     "thiserror",
-     "tidb_query_common",
-     "tikv_alloc",
-     "tikv_util",
-     "tipb"
-    ],
-    "dev": [
-     "criterion"
-    ]
-   },
-   {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "e5c8db713081117c97d04dc5875728274764d944",
-    "bytes": 19977
+    "blob_sha": "789e53b4382938e11cdf2b2bb62865e723bb4a3b",
+    "bytes": 23505
    },
    {
     "path": ".github/workflows/eval-gate.yml",
@@ -9107,15 +9071,16 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T05:11:54Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-24T03:32:22Z",
   "default_branch": "main",
-  "pushed_at": "2026-08-28",
+  "pushed_at": "2026-12-23",
   "stars": 86,
   "tree": {
-   "sha": "74d9313580539c9be6ffb9a2e81ec78aa4fc7265",
-   "etag": "W/\"be6b2616fc2d359163811fe8d7f87044b2fdf1019dfea92885d36809fb20e4c7\"",
+   "sha": "a20b219a1553b6862c0ffd6bac2b3b6ce4aa4ef1",
+   "etag": "W/\"09cace40010f30323f39acb20832ad87efc8006e3d384c5f5663b22ee56b8af8\"",
    "truncated": false,
-   "path_count": 374,
+   "path_count": 376,
    "matched": [
     "package.json"
    ]
@@ -9124,16 +9089,20 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "437995271ddd37ccd17aa2873f341ee8688a2981",
+    "blob_sha": "49de5bccd3f82e96796a72c7d185754633bcc8ce",
     "ecosystem": "npm",
-    "bytes": 682,
+    "bytes": 853,
     "names": [
      "csv-parse",
      "dotenv",
      "ejs",
      "express",
      "mysql2",
-     "sequelize"
+     "sequelize",
+     "pg"
+    ],
+    "dev": [
+     "pg"
     ]
    }
   ],
@@ -11005,15 +10974,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:27:33Z",
+  "collected_at": "2026-12-24T03:29:47Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
-  "stars": 107,
+  "pushed_at": "2026-12-23",
+  "stars": 118,
   "tree": {
-   "sha": "c434c5daf4a92166ff1185ee49f8c9313e25e8e5",
-   "etag": "W/\"cec1aba8fcc788f68bb7ff04f0a9d2d05bf7cb32291cdb80073ef5c48308e922\"",
+   "sha": "a7dace53d978fe954064ebc6df259faa3b9c01bf",
+   "etag": "W/\"4f664ea09d53a01e0978348afd069dd928ac830acf138c31a6e4de5ccb58891c\"",
    "truncated": false,
-   "path_count": 5677,
+   "path_count": 5754,
    "matched": [
     "package.json",
     "adapters/mcp/package.json",
@@ -11034,6 +11003,7 @@
     ".github/workflows/core-next.yml",
     ".github/workflows/core-shard.yml",
     ".github/workflows/local-embedder-qualification.yml",
+    ".github/workflows/local-qualifications.yml",
     ".github/workflows/mcp-registry.yml",
     ".github/workflows/npx-setup.yml"
    ]
@@ -11042,7 +11012,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "d56f9090c3d943e7065d1323de8da9a29cba9ff1",
+    "blob_sha": "c45c1bc933dbedf225e0fd28aeb04dbcacf03566",
     "ecosystem": "npm",
     "bytes": 9904
    },
@@ -11161,7 +11131,7 @@
    {
     "path": "packages/setup/package.json",
     "kind": "dep",
-    "blob_sha": "611c8b9509b36295714fe56f5f30507f1fdc8327",
+    "blob_sha": "268c19216dfd1bf1f79b355759851b252731eaf9",
     "ecosystem": "npm",
     "bytes": 817
    },
@@ -11203,14 +11173,14 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "1463c7a66c2cbdc2d3311370fd4a2dce03258273",
-    "bytes": 15956
+    "blob_sha": "c175107957f8fa601c5b5bdb77f71d8c8786f87b",
+    "bytes": 16105
    },
    {
     "path": ".github/workflows/core-next.yml",
     "kind": "ci",
-    "blob_sha": "c2e5e70133e7603d8e911b3f3d4ab92c0fccb917",
-    "bytes": 11580,
+    "blob_sha": "3234bbb69c95f34ae0328d0b99ab45bb1ed91e81",
+    "bytes": 12788,
     "images": [
      "ghcr.io/supabase/postgres:17.12.0.002@sha256:0b64586fb84124b9070525a6528616594a1aa84a75d84cd4c3d43acc8de3ba92"
     ]
@@ -11228,6 +11198,12 @@
     "bytes": 3998
    },
    {
+    "path": ".github/workflows/local-qualifications.yml",
+    "kind": "ci",
+    "blob_sha": "38c1ba3eeeb51c67b573c61cb1618e98e9c1a531",
+    "bytes": 2652
+   },
+   {
     "path": ".github/workflows/mcp-registry.yml",
     "kind": "ci",
     "blob_sha": "661c4e402488f3b265a643f5456e87ec5fab53bd",
@@ -11236,8 +11212,8 @@
    {
     "path": ".github/workflows/npx-setup.yml",
     "kind": "ci",
-    "blob_sha": "aa0b13ec39a55914fa096bf8bd41bc485cda3062",
-    "bytes": 2817
+    "blob_sha": "383f41b0dde1b51db9011e93d5c480442549ff4c",
+    "bytes": 2910
    }
   ],
   "clues": {
@@ -12100,13 +12076,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-21T02:03:51Z",
+  "collected_at": "2026-12-24T03:48:20Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-10",
+  "pushed_at": "2026-12-23",
   "stars": 22,
   "tree": {
    "sha": "a44ec1b069f8baa1e98c45730eeedcc9332d70f7",
-   "etag": "W/\"191ab7c50dd29a6533bc76a6fc75687b9304b8bb1ca823ffce83ac177dd7cf98\"",
+   "etag": "W/\"bef2ff2789df31d212daea5c2243fce886fbc4065ccfe4b878dc59b10ba79ab5\"",
    "truncated": false,
    "path_count": 133,
    "matched": []
@@ -17018,13 +16994,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:53:20Z",
+  "collected_at": "2026-12-24T03:55:57Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 13,
   "tree": {
    "sha": "a32b85753192b1fa7c5edd581f687b328a185db6",
-   "etag": "W/\"4dad18a79365c00416a03e593e8aff8a884887676f30378e10dc22869af8887a\"",
+   "etag": "W/\"a2706a181e598abfac8552e83a45d6f5f17f0ea4c235924a3c2131e7abec5019\"",
    "truncated": false,
    "path_count": 1689,
    "matched": [
@@ -18297,15 +18273,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:59:57Z",
+  "collected_at": "2026-12-24T04:02:05Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 8,
   "tree": {
-   "sha": "824f72d460218ec0f5e30b3df8d29c1f9f3aa7c5",
-   "etag": "W/\"82c14869e4b29d1ca373dfa58011e1f140f1456e9a0ba8afe1916988b98cb0a0\"",
+   "sha": "3ba89dfef5a737e41da8325e87d2dd8c57a41fec",
+   "etag": "W/\"49449ade1f16be11032656ae3ae98e71c86a6be6937d87fe1e6736712aa64e28\"",
    "truncated": false,
-   "path_count": 2926,
+   "path_count": 2935,
    "matched": [
     "go.mod",
     "acceptance/go.mod",
@@ -18320,7 +18296,7 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "88b8be37409e0a6560b222b7882efa356c87da95",
+    "blob_sha": "9334a231ac04bd153188b71d9df45e6c26e38f93",
     "ecosystem": "go",
     "bytes": 10813,
     "names": [
@@ -19086,6 +19062,32 @@
     "src/db/drivers/postgresDriver.ts",
     "src/db/drivers/sqliteDriver.ts"
    ]
+  },
+  "fail_count": 0
+ },
+ "TidBits16/tidbits.space": {
+  "fn": "TidBits16/tidbits.space",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-24T02:54:49Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-23",
+  "stars": 0,
+  "tree": {
+   "sha": "3345bc3e5d55bb0fb0e4675491f7f58f93833993",
+   "etag": "W/\"ceaa4fb292274c2f3039f4e42399bc0613e06fbf9955f72e32bc46a7f357abda\"",
+   "truncated": false,
+   "path_count": 30,
+   "matched": []
+  },
+  "files": [],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
   },
   "fail_count": 0
  }

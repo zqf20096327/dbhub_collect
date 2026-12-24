@@ -3016,20 +3016,30 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:35:33Z",
+  "collected_at": "2026-12-24T03:37:55Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 50,
   "tree": {
-   "sha": "91d6a1d05111353d3f45161d844808d18e247030",
-   "etag": "W/\"20e0b977063f01b5a9af7e443d9416310289f2e03b0d9d2562522f8af15e40d7\"",
+   "sha": "92b50c8107f36b668b2cac3cf6387e4cdca1da13",
+   "etag": "W/\"04189868209cbf0b03f57841ac7731f53ea52da9ac9c130342eff52923d45883\"",
    "truncated": false,
-   "path_count": 1181,
+   "path_count": 1218,
    "matched": [
-    "pyproject.toml",
+    "Cargo.toml",
     "docs/package.json",
     "frontend/package.json",
-    "app/logger/setup.py",
+    "crates/api/Cargo.toml",
+    "crates/app/Cargo.toml",
+    "crates/bot/Cargo.toml",
+    "crates/core/Cargo.toml",
+    "crates/domain/Cargo.toml",
+    "crates/migrate/Cargo.toml",
+    "crates/panel/Cargo.toml",
+    "crates/services/Cargo.toml",
+    "crates/telegram/Cargo.toml",
+    "crates/worker/Cargo.toml",
+    "crates/api/macros/Cargo.toml",
     "Dockerfile",
     "docker-compose.yml",
     ".github/workflows/ci.yml",
@@ -3037,55 +3047,27 @@
     ".github/workflows/docs.yml",
     ".github/workflows/release.yml",
     ".github/workflows/reusable-docker-image.yml",
+    ".github/workflows/reusable-docs-build.yml",
     ".github/workflows/reusable-frontend-build.yml",
-    ".github/workflows/reusable-python-lint.yml",
-    ".github/workflows/reusable-python-tests.yml"
+    ".github/workflows/reusable-rust-lint.yml",
+    ".github/workflows/reusable-rust-tests.yml"
    ]
   },
   "files": [
    {
-    "path": "pyproject.toml",
+    "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "1cd2c8e8fc418d6c734f09c54a41d67e4c1827a0",
-    "ecosystem": "pyproject",
-    "bytes": 2833,
-    "names": [
-     "aiofasttelethonhelper",
-     "aiohttp",
-     "alembic",
-     "apscheduler",
-     "asyncmy",
-     "fastapi",
-     "httpx",
-     "imagehash",
-     "jdatetime",
-     "pasarguard",
-     "persiantools",
-     "pillow",
-     "python-decouple",
-     "python-multipart",
-     "pytz",
-     "qrcode",
-     "redis",
-     "psutil",
-     "rich",
-     "colorama",
-     "sqlalchemy",
-     "uvicorn",
-     "uvloop",
-     "cryptography",
-     "cryptg",
-     "telethon"
-    ]
+    "blob_sha": "26ac63973113d3c42ededcd26e36bee7673eb177",
+    "ecosystem": "cargo",
+    "bytes": 1978
    },
    {
     "path": "docs/package.json",
     "kind": "dep",
-    "blob_sha": "fad09512af9136c96d094c60983da1d6e92d96e6",
+    "blob_sha": "7c339dd67188611fed528b188150951813d77377",
     "ecosystem": "npm",
-    "bytes": 1021,
+    "bytes": 914,
     "names": [
-     "@orama/orama",
      "cnfast",
      "fumadocs-core",
      "fumadocs-mdx",
@@ -3112,7 +3094,7 @@
    {
     "path": "frontend/package.json",
     "kind": "dep",
-    "blob_sha": "fc591f24b31e3b0a0236ba9e79cdfa4f077ac770",
+    "blob_sha": "428510e2326d605a7e20937654a8373b321da487",
     "ecosystem": "npm",
     "bytes": 997,
     "names": [
@@ -3145,27 +3127,320 @@
     ]
    },
    {
-    "path": "app/logger/setup.py",
+    "path": "crates/api/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "d5e2a63057b38163850b33e2e91df81bb274fb0e",
-    "ecosystem": "setup_py",
-    "bytes": 7196
+    "blob_sha": "240339295cfcb894a997d0d302a0d43bd67daac3",
+    "ecosystem": "cargo",
+    "bytes": 1633,
+    "names": [
+     "pgb-api-macros",
+     "pgb-core.workspace",
+     "pgb-domain.workspace",
+     "pgb-panel.workspace",
+     "pgb-services.workspace",
+     "pgb-telegram.workspace",
+     "anyhow.workspace",
+     "axum.workspace",
+     "axum-server",
+     "base64.workspace",
+     "bytes",
+     "chrono",
+     "futures-util",
+     "grammers-client",
+     "grammers-tl-types",
+     "hex.workspace",
+     "hmac",
+     "httpdate",
+     "indexmap",
+     "md-5",
+     "parking_lot",
+     "percent-encoding",
+     "rand.workspace",
+     "regex",
+     "redis.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "sha2.workspace",
+     "sqlx.workspace",
+     "subtle",
+     "tokio",
+     "tokio-util",
+     "tower",
+     "tracing.workspace"
+    ],
+    "dev": [
+     "pgb-telegram",
+     "tempfile.workspace"
+    ]
+   },
+   {
+    "path": "crates/app/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "4fb2a7e10736890a8e70b7b39ffe7b9b29e8e820",
+    "ecosystem": "cargo",
+    "bytes": 764,
+    "names": [
+     "pgb-core.workspace",
+     "pgb-domain.workspace",
+     "pgb-worker.workspace",
+     "pgb-api.workspace",
+     "pgb-migrate.workspace",
+     "pgb-services.workspace",
+     "pgb-bot.workspace",
+     "pgb-telegram.workspace",
+     "anyhow.workspace",
+     "tokio.workspace",
+     "tracing.workspace",
+     "mimalloc.workspace",
+     "rustls"
+    ]
+   },
+   {
+    "path": "crates/bot/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "5690e3e72587e6b259f2eb2f7c8e552f2b15c3bc",
+    "ecosystem": "cargo",
+    "bytes": 901,
+    "names": [
+     "pgb-core.workspace",
+     "pgb-domain.workspace",
+     "pgb-panel.workspace",
+     "pgb-telegram.workspace",
+     "pgb-services.workspace",
+     "anyhow.workspace",
+     "thiserror.workspace",
+     "async-trait.workspace",
+     "tokio.workspace",
+     "tokio-util.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "tracing.workspace",
+     "redis.workspace",
+     "rand.workspace",
+     "grammers-client",
+     "grammers-tl-types",
+     "regex",
+     "chrono",
+     "chrono-tz",
+     "reqwest.workspace"
+    ]
+   },
+   {
+    "path": "crates/core/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "1ad3aa32b395ed39031aefeb492aca60c774b879",
+    "ecosystem": "cargo",
+    "bytes": 856,
+    "names": [
+     "anyhow.workspace",
+     "thiserror.workspace",
+     "tokio.workspace",
+     "tokio-util.workspace",
+     "base64.workspace",
+     "sqlx.workspace",
+     "redis",
+     "serde.workspace",
+     "serde_json.workspace",
+     "sha2.workspace",
+     "hex.workspace",
+     "tracing.workspace",
+     "tracing-subscriber",
+     "chrono"
+    ],
+    "dev": [
+     "tempfile.workspace"
+    ]
+   },
+   {
+    "path": "crates/domain/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "1c43760388f3f56baf7b1c794723224041682538",
+    "ecosystem": "cargo",
+    "bytes": 823,
+    "names": [
+     "pgb-core.workspace",
+     "anyhow.workspace",
+     "thiserror.workspace",
+     "tokio.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "tracing.workspace",
+     "sqlx.workspace",
+     "sha2.workspace",
+     "hex.workspace",
+     "base64.workspace",
+     "rand.workspace",
+     "aes",
+     "hmac",
+     "chrono",
+     "chrono-tz"
+    ],
+    "dev": [
+     "tokio"
+    ]
+   },
+   {
+    "path": "crates/migrate/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "4f4f6299509a3c0e862dc4ff14297d696789a4b6",
+    "ecosystem": "cargo",
+    "bytes": 666,
+    "names": [
+     "anyhow.workspace",
+     "hex.workspace",
+     "rand.workspace",
+     "serde_json",
+     "sqlx",
+     "tokio",
+     "tracing.workspace"
+    ],
+    "dev": [
+     "tempfile.workspace",
+     "tokio"
+    ]
+   },
+   {
+    "path": "crates/panel/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "e52665b72294a380c7db72f1da57e17551b56535",
+    "ecosystem": "cargo",
+    "bytes": 787,
+    "names": [
+     "pasarguard-api.workspace",
+     "nx-panel-api.workspace",
+     "pgb-core.workspace",
+     "anyhow.workspace",
+     "async-trait.workspace",
+     "base64.workspace",
+     "chrono",
+     "futures-util",
+     "hex.workspace",
+     "rand.workspace",
+     "serde_json.workspace",
+     "tokio.workspace",
+     "tracing.workspace"
+    ]
+   },
+   {
+    "path": "crates/services/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "cb3126443ab22fc69e4ed15c83bf1ee6e6fd6502",
+    "ecosystem": "cargo",
+    "bytes": 1471,
+    "names": [
+     "pgb-core.workspace",
+     "pgb-domain.workspace",
+     "pgb-panel.workspace",
+     "pgb-telegram.workspace",
+     "anyhow.workspace",
+     "thiserror.workspace",
+     "async-trait.workspace",
+     "tokio.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "tracing.workspace",
+     "sqlx.workspace",
+     "redis.workspace",
+     "reqwest",
+     "rand.workspace",
+     "base64.workspace",
+     "sha2.workspace",
+     "hex.workspace",
+     "chrono",
+     "rust_decimal",
+     "qrcode",
+     "image",
+     "grammers-tl-types",
+     "hmac",
+     "subtle",
+     "futures-util",
+     "regex",
+     "chrono-tz",
+     "indexmap",
+     "zip",
+     "tempfile.workspace"
+    ],
+    "dev": [
+     "pgb-telegram"
+    ]
+   },
+   {
+    "path": "crates/telegram/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "d4bf8cd122d62b1b0c67ea3233aa6c99ad7a421b",
+    "ecosystem": "cargo",
+    "bytes": 1008,
+    "names": [
+     "pgb-core.workspace",
+     "anyhow.workspace",
+     "thiserror.workspace",
+     "async-trait.workspace",
+     "tokio.workspace",
+     "tokio-util.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "tracing.workspace",
+     "sqlx.workspace",
+     "redis.workspace",
+     "rand.workspace",
+     "base64.workspace",
+     "grammers-client",
+     "grammers-session",
+     "grammers-mtsender",
+     "grammers-tl-types",
+     "md5",
+     "mime_guess"
+    ],
+    "dev": [
+     "tempfile.workspace"
+    ]
+   },
+   {
+    "path": "crates/worker/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "b878f619f3c055153e260ea6e2cf4181ea4bd133",
+    "ecosystem": "cargo",
+    "bytes": 489,
+    "names": [
+     "pgb-core.workspace",
+     "pgb-services.workspace",
+     "anyhow.workspace",
+     "tokio.workspace",
+     "sqlx.workspace",
+     "redis.workspace",
+     "serde_json.workspace",
+     "rand.workspace",
+     "tracing.workspace"
+    ]
+   },
+   {
+    "path": "crates/api/macros/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "dce0c239810b8b99c00ed1719285b3f73584eb92",
+    "ecosystem": "cargo",
+    "bytes": 407,
+    "names": [
+     "proc-macro2",
+     "quote",
+     "syn"
+    ]
    },
    {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "dd6fd74626605b7825c5624f90d95c26c199a0ba",
-    "bytes": 1947,
+    "blob_sha": "36ecdb5b37775946a18f87112bb13b0783b0b6d4",
+    "bytes": 2501,
     "images": [
      "oven/bun:1-slim",
-     "python:3.15-slim-bookworm"
+     "rust:1.99-slim-bookworm",
+     "debian:bookworm-slim"
     ]
    },
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "1e09de90cad646a396db965f75606330af6cf152",
-    "bytes": 2397,
+    "blob_sha": "1500572bd601a76a9792233eda14c1e5dfcfd99e",
+    "bytes": 2416,
     "images": [
      "redis:8-alpine",
      "mariadb:12",
@@ -3176,10 +3451,11 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "942a2beb9698296c31a7920e5af7daa2a820d360",
-    "bytes": 1431,
+    "blob_sha": "b9337e731aeb95ca495d71955c5a004651d72ad9",
+    "bytes": 2365,
     "images": [
-     "needs:"
+     "needs:",
+     "ghcr.io/amirkenzo/pasarguardbot@${{"
     ]
    },
    {
@@ -3197,10 +3473,11 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "e97d1f40fa0f000f69518877399cd5bd3dbc56da",
-    "bytes": 3678,
+    "blob_sha": "629aa57690a0564ca7df19893cb4cb0dc3b3fede",
+    "bytes": 4761,
     "images": [
-     "ghcr.io/amirkenzo/pasarguardbot"
+     "ghcr.io/amirkenzo/pasarguardbot",
+     "${{"
     ]
    },
    {
@@ -3213,22 +3490,32 @@
     ]
    },
    {
+    "path": ".github/workflows/reusable-docs-build.yml",
+    "kind": "ci",
+    "blob_sha": "8357dff0a4351fd556212186189d132e98cedece",
+    "bytes": 655
+   },
+   {
     "path": ".github/workflows/reusable-frontend-build.yml",
     "kind": "ci",
     "blob_sha": "628cf3b84bfd7444d53e34d1769c96c65de992bd",
     "bytes": 605
    },
    {
-    "path": ".github/workflows/reusable-python-lint.yml",
+    "path": ".github/workflows/reusable-rust-lint.yml",
     "kind": "ci",
-    "blob_sha": "b2f3ca2d51f641e07ee1a9889580fc28b65895eb",
-    "bytes": 1017
+    "blob_sha": "81550f4bc85123af91ffe35de67b7021541847aa",
+    "bytes": 748
    },
    {
-    "path": ".github/workflows/reusable-python-tests.yml",
+    "path": ".github/workflows/reusable-rust-tests.yml",
     "kind": "ci",
-    "blob_sha": "ae480a0c90ccf7571e9cb6de1206f111f2aeec4e",
-    "bytes": 1034
+    "blob_sha": "4e56e9681b80e5f3ae46c63c09853ca78d9fb93e",
+    "bytes": 1367,
+    "images": [
+     "mariadb:12",
+     "redis:8-alpine"
+    ]
    }
   ],
   "clues": {
@@ -3238,11 +3525,182 @@
    ],
    "docs_matrix": [],
    "paths": [
-    "app/telegram/plugins/__init__.py",
-    "app/telegram/plugins/context.py",
-    "app/telegram/plugins/manager.py",
-    "tests/unit/telegram/test_plugins.py",
-    "tests/unit/services/migration/test_ddbot_adapter.py"
+    "crates/bot/src/plugins/context.rs",
+    "crates/bot/src/plugins/mod.rs",
+    "crates/bot/src/plugins/registry.rs",
+    "crates/bot/src/plugins/admin/mod.rs",
+    "crates/bot/src/plugins/business/mod.rs",
+    "crates/bot/src/plugins/user/games.rs",
+    "crates/bot/src/plugins/user/gift_codes.rs",
+    "crates/bot/src/plugins/user/help.rs",
+    "crates/bot/src/plugins/user/language.rs",
+    "crates/bot/src/plugins/user/miniapp.rs",
+    "crates/bot/src/plugins/user/mod.rs",
+    "crates/bot/src/plugins/user/navigation.rs",
+    "crates/bot/src/plugins/user/payment.rs",
+    "crates/bot/src/plugins/user/referral_earnings.rs",
+    "crates/bot/src/plugins/user/settings.rs",
+    "crates/bot/src/plugins/user/support.rs",
+    "crates/bot/src/plugins/user/trial.rs",
+    "crates/bot/src/plugins/admin/admin_home/mod.rs",
+    "crates/bot/src/plugins/admin/backup/callbacks.rs",
+    "crates/bot/src/plugins/admin/backup/messages.rs",
+    "crates/bot/src/plugins/admin/backup/mod.rs",
+    "crates/bot/src/plugins/admin/backup/service.rs",
+    "crates/bot/src/plugins/admin/backup/states.rs",
+    "crates/bot/src/plugins/admin/bulk_increase/callbacks.rs",
+    "crates/bot/src/plugins/admin/bulk_increase/keyboards.rs",
+    "crates/bot/src/plugins/admin/bulk_increase/messages.rs",
+    "crates/bot/src/plugins/admin/bulk_increase/mod.rs",
+    "crates/bot/src/plugins/admin/bulk_increase/states.rs",
+    "crates/bot/src/plugins/admin/bulk_increase/texts.rs",
+    "crates/bot/src/plugins/admin/channel_lock/callbacks.rs",
+    "crates/bot/src/plugins/admin/channel_lock/keyboards.rs",
+    "crates/bot/src/plugins/admin/channel_lock/messages.rs",
+    "crates/bot/src/plugins/admin/channel_lock/mod.rs",
+    "crates/bot/src/plugins/admin/channel_lock/states.rs",
+    "crates/bot/src/plugins/admin/channel_lock/texts.rs",
+    "crates/bot/src/plugins/admin/discounts/callbacks.rs",
+    "crates/bot/src/plugins/admin/discounts/keyboards.rs",
+    "crates/bot/src/plugins/admin/discounts/messages.rs",
+    "crates/bot/src/plugins/admin/discounts/mod.rs",
+    "crates/bot/src/plugins/admin/discounts/service.rs",
+    "crates/bot/src/plugins/admin/discounts/states.rs",
+    "crates/bot/src/plugins/admin/info_bot/callbacks.rs",
+    "crates/bot/src/plugins/admin/info_bot/keyboards.rs",
+    "crates/bot/src/plugins/admin/info_bot/messages.rs",
+    "crates/bot/src/plugins/admin/info_bot/mod.rs",
+    "crates/bot/src/plugins/admin/info_bot/rich.rs",
+    "crates/bot/src/plugins/admin/info_bot/service.rs",
+    "crates/bot/src/plugins/admin/info_bot/states.rs",
+    "crates/bot/src/plugins/admin/info_bot/system_metrics.rs",
+    "crates/bot/src/plugins/admin/info_bot/top_customers.rs",
+    "crates/bot/src/plugins/admin/ir_gateways/callbacks.rs",
+    "crates/bot/src/plugins/admin/ir_gateways/messages.rs",
+    "crates/bot/src/plugins/admin/ir_gateways/mod.rs",
+    "crates/bot/src/plugins/admin/ir_gateways/views.rs",
+    "crates/bot/src/plugins/admin/logs/callbacks.rs",
+    "crates/bot/src/plugins/admin/logs/keyboards.rs",
+    "crates/bot/src/plugins/admin/logs/messages.rs",
+    "crates/bot/src/plugins/admin/logs/mod.rs",
+    "crates/bot/src/plugins/admin/logs/service.rs",
+    "crates/bot/src/plugins/admin/logs/states.rs",
+    "crates/bot/src/plugins/admin/logs/texts.rs",
+    "crates/bot/src/plugins/admin/manage_user/messages.rs",
+    "crates/bot/src/plugins/admin/manage_user/mod.rs",
+    "crates/bot/src/plugins/admin/manage_user/service.rs",
+    "crates/bot/src/plugins/admin/manage_user/states.rs",
+    "crates/bot/src/plugins/admin/manage_user/texts.rs",
+    "crates/bot/src/plugins/admin/migration/callbacks.rs",
+    "crates/bot/src/plugins/admin/migration/keyboards.rs",
+    "crates/bot/src/plugins/admin/migration/messages.rs",
+    "crates/bot/src/plugins/admin/migration/mod.rs",
+    "crates/bot/src/plugins/admin/migration/service.rs",
+    "crates/bot/src/plugins/admin/migration/states.rs",
+    "crates/bot/src/plugins/admin/migration/texts.rs",
+    "crates/bot/src/plugins/admin/panels/callbacks.rs",
+    "crates/bot/src/plugins/admin/panels/config_import_view.rs",
+    "crates/bot/src/plugins/admin/panels/locations_view.rs",
+    "crates/bot/src/plugins/admin/panels/messages.rs",
+    "crates/bot/src/plugins/admin/panels/mod.rs",
+    "crates/bot/src/plugins/admin/panels/service.rs",
+    "crates/bot/src/plugins/admin/panels/states.rs",
+    "crates/bot/src/plugins/admin/panels/webhook_view.rs",
+    "crates/bot/src/plugins/admin/ping/mod.rs",
+    "crates/bot/src/plugins/admin/plans/callbacks.rs",
+    "crates/bot/src/plugins/admin/plans/keyboards.rs",
+    "crates/bot/src/plugins/admin/plans/messages.rs",
+    "crates/bot/src/plugins/admin/plans/mod.rs",
+    "crates/bot/src/plugins/admin/plans/service.rs",
+    "crates/bot/src/plugins/admin/plans/states.rs",
+    "crates/bot/src/plugins/admin/plans/texts.rs",
+    "crates/bot/src/plugins/admin/referral/mod.rs",
+    "crates/bot/src/plugins/admin/reseller_plans/callbacks.rs",
+    "crates/bot/src/plugins/admin/reseller_plans/messages.rs",
+    "crates/bot/src/plugins/admin/reseller_plans/mod.rs",
+    "crates/bot/src/plugins/admin/reseller_plans/service.rs",
+    "crates/bot/src/plugins/admin/reseller_plans/states.rs",
+    "crates/bot/src/plugins/admin/send2all/callbacks.rs",
+    "crates/bot/src/plugins/admin/send2all/keyboards.rs",
+    "crates/bot/src/plugins/admin/send2all/messages.rs",
+    "crates/bot/src/plugins/admin/send2all/mod.rs",
+    "crates/bot/src/plugins/admin/send2all/states.rs",
+    "crates/bot/src/plugins/admin/send2all/texts.rs",
+    "crates/bot/src/plugins/admin/settings/callbacks.rs",
+    "crates/bot/src/plugins/admin/settings/messages.rs",
+    "crates/bot/src/plugins/admin/settings/mod.rs",
+    "crates/bot/src/plugins/admin/settings/service.rs",
+    "crates/bot/src/plugins/admin/settings/states.rs",
+    "crates/bot/src/plugins/admin/settings/texts.rs",
+    "crates/bot/src/plugins/admin/settings_payment/callbacks.rs",
+    "crates/bot/src/plugins/admin/settings_payment/keyboards.rs",
+    "crates/bot/src/plugins/admin/settings_payment/messages.rs",
+    "crates/bot/src/plugins/admin/settings_payment/mod.rs",
+    "crates/bot/src/plugins/admin/settings_payment/service.rs",
+    "crates/bot/src/plugins/admin/settings_payment/states.rs",
+    "crates/bot/src/plugins/admin/settings_payment/texts.rs",
+    "crates/bot/src/plugins/admin/support/mod.rs",
+    "crates/bot/src/plugins/admin/tonpays/mod.rs",
+    "crates/bot/src/plugins/admin/wallets/callbacks.rs",
+    "crates/bot/src/plugins/admin/wallets/keyboards.rs",
+    "crates/bot/src/plugins/admin/wallets/messages.rs",
+    "crates/bot/src/plugins/admin/wallets/mod.rs",
+    "crates/bot/src/plugins/admin/wallets/states.rs",
+    "crates/bot/src/plugins/admin/wallets/texts.rs",
+    "crates/bot/src/plugins/admin/webapp/mod.rs",
+    "crates/bot/src/plugins/business/bot/mod.rs",
+    "crates/bot/src/plugins/business/connection/mod.rs",
+    "crates/bot/src/plugins/business/message/messages.rs",
+    "crates/bot/src/plugins/business/message/mod.rs",
+    "crates/bot/src/plugins/business/message/service.rs",
+    "crates/bot/src/plugins/business/message/texts.rs",
+    "crates/bot/src/plugins/user/balance/callbacks.rs",
+    "crates/bot/src/plugins/user/balance/direct_pay.rs",
+    "crates/bot/src/plugins/user/balance/ir_gateways.rs",
+    "crates/bot/src/plugins/user/balance/keyboards.rs",
+    "crates/bot/src/plugins/user/balance/messages.rs",
+    "crates/bot/src/plugins/user/balance/mod.rs",
+    "crates/bot/src/plugins/user/balance/receipt.rs",
+    "crates/bot/src/plugins/user/balance/states.rs",
+    "crates/bot/src/plugins/user/balance/texts.rs",
+    "crates/bot/src/plugins/user/balance/tonpays.rs",
+    "crates/bot/src/plugins/user/profile/callbacks.rs",
+    "crates/bot/src/plugins/user/profile/messages.rs",
+    "crates/bot/src/plugins/user/profile/mod.rs",
+    "crates/bot/src/plugins/user/profile/states.rs",
+    "crates/bot/src/plugins/user/profile/texts.rs",
+    "crates/bot/src/plugins/user/reseller/bot_reseller.rs",
+    "crates/bot/src/plugins/user/reseller/callbacks.rs",
+    "crates/bot/src/plugins/user/reseller/helpers.rs",
+    "crates/bot/src/plugins/user/reseller/keyboards.rs",
+    "crates/bot/src/plugins/user/reseller/messages.rs",
+    "crates/bot/src/plugins/user/reseller/mod.rs",
+    "crates/bot/src/plugins/user/reseller/states.rs",
+    "crates/bot/src/plugins/user/services/guards.rs",
+    "crates/bot/src/plugins/user/services/helpers.rs",
+    "crates/bot/src/plugins/user/services/messages.rs",
+    "crates/bot/src/plugins/user/services/mod.rs",
+    "crates/bot/src/plugins/user/services/rich.rs",
+    "crates/bot/src/plugins/user/services/search.rs",
+    "crates/bot/src/plugins/user/services/states.rs",
+    "crates/bot/src/plugins/user/services/subscription_views.rs",
+    "crates/bot/src/plugins/user/shop/callbacks.rs",
+    "crates/bot/src/plugins/user/shop/helpers.rs",
+    "crates/bot/src/plugins/user/shop/messages.rs",
+    "crates/bot/src/plugins/user/shop/mod.rs",
+    "crates/bot/src/plugins/user/shop/states.rs",
+    "crates/bot/src/plugins/user/start/callbacks.rs",
+    "crates/bot/src/plugins/user/start/helpers.rs",
+    "crates/bot/src/plugins/user/start/home_inline.rs",
+    "crates/bot/src/plugins/user/start/messages.rs",
+    "crates/bot/src/plugins/user/start/mod.rs",
+    "crates/bot/src/plugins/admin/manage_user/callbacks/mod.rs",
+    "crates/bot/src/plugins/admin/manage_user/callbacks/reseller.rs",
+    "crates/bot/src/plugins/admin/manage_user/callbacks/service.rs",
+    "crates/bot/src/plugins/user/services/callbacks/actions.rs",
+    "crates/bot/src/plugins/user/services/callbacks/mod.rs",
+    "crates/bot/src/plugins/user/services/callbacks/renew.rs",
+    "crates/bot/src/plugins/user/services/callbacks/upgrades.rs"
    ]
   },
   "fail_count": 0
@@ -4661,13 +5119,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:47:03Z",
+  "collected_at": "2026-12-24T03:49:18Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 21,
   "tree": {
    "sha": "85ac5d7b32a8f47a2f446f081dafebd9b68970d6",
-   "etag": "W/\"36abef6d8779d9c1977e3ed2c79e735499bea2e33dca8fcaf6e61f3013c8d369\"",
+   "etag": "W/\"49c7c83c86912c7de699d40df568df83d812ac9d1670860f1a5bf650faa83ebe\"",
    "truncated": false,
    "path_count": 1370,
    "matched": [
@@ -4966,15 +5424,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:54:08Z",
+  "collected_at": "2026-12-24T03:56:49Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 12,
   "tree": {
-   "sha": "1675b21b4e4cc04b9a23bfbf4f4accd96e3d2dfa",
-   "etag": "W/\"38895f2f881ada279f8e44b58a4669248d87b2abfeaf82b701ecffb8736bae36\"",
+   "sha": "446ea062de60e0891250f6e9f72411da4d86b29a",
+   "etag": "W/\"acbd47b80c1c7bd8c9bfc7c405664646134fff6e12339976a54073e4d643c06e\"",
    "truncated": false,
-   "path_count": 12337,
+   "path_count": 12118,
    "matched": [
     "package.json",
     "apps/admin/package.json",
@@ -5285,9 +5743,9 @@
    {
     "path": "apps/marketing/package.json",
     "kind": "dep",
-    "blob_sha": "5b9538dcadb9ac81c1e6022cb67ff0bd8d1df7c1",
+    "blob_sha": "f49693a1490013e4ddf16c5a13d1387d40c1b290",
     "ecosystem": "npm",
-    "bytes": 1736,
+    "bytes": 1818,
     "names": [
      "@radix-ui/react-dialog",
      "@radix-ui/react-label",
@@ -5604,9 +6062,9 @@
    {
     "path": "packages/lib/package.json",
     "kind": "dep",
-    "blob_sha": "4343c84fecb81f6b5739aa0d0049fd23cbcca370",
+    "blob_sha": "20a26ddafdeb7ccf210c1c15a3d3d1d610b4cb04",
     "ecosystem": "npm",
-    "bytes": 204420,
+    "bytes": 205400,
     "names": [
      "@apple/app-store-server-library",
      "@aws-sdk/client-s3",
@@ -5903,8 +6361,8 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "a8fc1e4b51d21d2ee6a2086d1e36ade3a5725977",
-    "bytes": 12970,
+    "blob_sha": "5229ab3ff92eadea43fba77badd86369d9c5ae4b",
+    "bytes": 12608,
     "images": [
      "postgres:17.5-alpine",
      "clickhouse/clickhouse-server:25.3-alpine"
@@ -5949,8 +6407,8 @@
    {
     "path": "apps/web/Dockerfile",
     "kind": "image",
-    "blob_sha": "451ecee4856c7e2164229cf7940a20948d88e897",
-    "bytes": 5792,
+    "blob_sha": "9d20933d8e8a2ddc6dacfabc521bb2479b1dbdee",
+    "bytes": 5753,
     "images": [
      "node:24.16.0-alpine"
     ]
@@ -6022,8 +6480,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "841a0a272bc39edd20793454ff50c60f7bbcb621",
-    "bytes": 51995,
+    "blob_sha": "22c3de465759a60cf63b708025071b7714342d41",
+    "bytes": 53726,
     "images": [
      "mirror.gcr.io/library/postgres:17-alpine"
     ]
@@ -6037,8 +6495,8 @@
    {
     "path": ".github/workflows/docker-images.yml",
     "kind": "ci",
-    "blob_sha": "f8c60be8fab7db6661b09f3400607826c020f3e0",
-    "bytes": 29954
+    "blob_sha": "dd8abc8a918e12005df4cb2f5ddb87976d9bcd06",
+    "bytes": 29747
    },
    {
     "path": ".github/workflows/fix-migrations.yml",
@@ -6058,7 +6516,7 @@
    {
     "path": ".github/workflows/security.yml",
     "kind": "ci",
-    "blob_sha": "7ef26e2277c0a31a74e97c228a42d558d5e61cef",
+    "blob_sha": "ec9b352b1d910b73460dfeeef1dde4a9f9fefd2c",
     "bytes": 27698,
     "images": [
      "mirror.gcr.io/library/postgres:17-alpine"
@@ -6073,8 +6531,8 @@
    {
     "path": ".github/workflows/web-image.yml",
     "kind": "ci",
-    "blob_sha": "f6016d24c66e04c3d67d363322ab4c5e34b28926",
-    "bytes": 3727
+    "blob_sha": "932524007e0428145383f8d03fc0d1305fecd63b",
+    "bytes": 3482
    }
   ],
   "clues": {
@@ -6116,6 +6574,7 @@
     "apps/web/src/imago/retained-adapters/link.tsx",
     "apps/web/src/imago/retained-adapters/navigation.test.ts",
     "apps/web/src/imago/retained-adapters/navigation.ts",
+    "apps/web/src/imago/retained-adapters/open-in-imago-chat.ts",
     "apps/web/src/imago/retained-adapters/page-history.tsx",
     "apps/web/src/imago/retained-adapters/page-resolver.test.tsx",
     "apps/web/src/imago/retained-adapters/page-resolver.tsx",
@@ -6131,6 +6590,7 @@
     "apps/web/src/imago/retained-adapters/retained.source.css",
     "apps/web/src/imago/retained-adapters/session-selection.ts",
     "apps/web/src/imago/retained-adapters/socket-store.test.ts",
+    "apps/web/src/imago/retained-adapters/still-here.ts",
     "apps/web/src/imago/retained-adapters/streaming-bridge.tsx",
     "apps/web/src/imago/retained-adapters/test-matchers.d.ts",
     "apps/web/src/imago/retained-adapters/theme.ts",
@@ -6152,8 +6612,6 @@
     "packages/lib/src/services/broadcast/record-adapter.ts",
     "apps/ios/ios/App/App/Plugins/PageSpaceKeychainPlugin.swift",
     "apps/ios/ios/App/App/Plugins/PageSpaceStorePlugin.swift",
-    "apps/web/src/imago/retained/lib/keychain-plugin.ts",
-    "apps/web/src/imago/retained/types/capacitor-plugins.d.ts",
     "apps/web/src/imago/ui/chat/chat-plugin.test.ts",
     "apps/web/src/imago/ui/chat/chat-plugin.ts",
     "apps/web/src/imago/ui/palette/palette-plugin.test.ts",
@@ -6167,7 +6625,6 @@
     "packages/lib/src/agent-accounts/store/__tests__/store-adapter-infisical.integration.test.ts",
     "packages/lib/src/services/broadcast/__tests__/record-adapter.test.ts",
     "packages/lib/src/services/sandbox/sandbox-client/sandbox-host-adapter.ts",
-    "apps/web/src/imago/retained/lib/editor/find-plugin.ts",
     "apps/web/src/imago/ui/files/files-plugin/files-plugin.test.ts",
     "apps/web/src/imago/ui/files/files-plugin/files-plugin.ts",
     "apps/web/src/imago/ui/frame/stage/stage-plugin.test.ts",
@@ -6217,21 +6674,22 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-21T02:40:25Z",
+  "collected_at": "2026-12-24T04:01:04Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-13",
+  "pushed_at": "2026-12-23",
   "stars": 10,
   "tree": {
-   "sha": "cd2ebf19993727c2512e728f5e2287f316eff32c",
-   "etag": "W/\"a4465e50ab9e9ba99382aee59c6456ff000bf4050624177f42920b7e8c0be3c3\"",
+   "sha": "c3ff437c120891063dbbee2f09c3ac2539a1aae6",
+   "etag": "W/\"a4fd0a6481252b8a734c725b253cfdf4e024a4e2bd60a5b5d97b4f28d5414eed\"",
    "truncated": false,
-   "path_count": 74,
+   "path_count": 78,
    "matched": [
     "databases/nodejs-crud-mongodb/package.json",
     "databases/nodejs-crud-mysql-driver/package.json",
     "databases/nodejs-crud-mysql-sequelize/package.json",
     "distributed-systems/load-balancer/nodejs/package.json",
     "distributed-systems/redis/redis-cache/package.json",
+    "distributed-systems/distributed-file-store/distributedfilestore/common/pom.xml",
     "distributed-systems/keepalived-high-availability/Dockerfile"
    ]
   },
@@ -6303,6 +6761,16 @@
     "names": [
      "express",
      "redis"
+    ]
+   },
+   {
+    "path": "distributed-systems/distributed-file-store/distributedfilestore/common/pom.xml",
+    "kind": "dep",
+    "blob_sha": "17afed14515930dd1113309d0bcd36d70e67b51d",
+    "ecosystem": "maven",
+    "bytes": 821,
+    "names": [
+     "org.junit.jupiter:junit-jupiter"
     ]
    },
    {
@@ -9082,15 +9550,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:03:46Z",
+  "collected_at": "2026-12-24T03:07:41Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 3993,
   "tree": {
-   "sha": "daeed7860bff95188f0d665f23f774efd50b70f8",
-   "etag": "W/\"64e987adbedc4475fa961a178278d8a2adc8c6aa98e45089ae6f0c75c4ec36e2\"",
+   "sha": "e642ee5729ad2cd0c30efd1884525d95712a0592",
+   "etag": "W/\"7e9e1a463915c298bc899a5999f861a76751aa4a3d317ef5d5eb04ad6d439255\"",
    "truncated": false,
-   "path_count": 7072,
+   "path_count": 7074,
    "matched": [
     "go.mod",
     "docs/requirements.txt",
@@ -9437,11 +9905,12 @@
    {
     "path": "containers/ddev-webserver/Dockerfile",
     "kind": "image",
-    "blob_sha": "ea18eaf4910d03222fd1ef43e0e16292241a5ab4",
-    "bytes": 29670,
+    "blob_sha": "0ff2179f6da437d8d70a70340413bbaa025c1d80",
+    "bytes": 27139,
     "images": [
-     "debian:trixie-slim",
+     "${BASE_IMAGE}",
      "base",
+     "downloader",
      "ddev-php-base",
      "ddev-webserver-base"
     ]
@@ -9573,8 +10042,8 @@
    {
     "path": ".github/workflows/docs-check.yml",
     "kind": "ci",
-    "blob_sha": "488a9d52bee854949c79dee99673f8fc08830da3",
-    "bytes": 2334
+    "blob_sha": "555c020717e7ade2768ad2206bfe5be46331b974",
+    "bytes": 2352
    },
    {
     "path": ".github/workflows/docs-publish.yml",
@@ -9701,79 +10170,79 @@
    {
     "path": ".github/workflows/test-all-project-types.yml",
     "kind": "ci",
-    "blob_sha": "dabdf4626df9bd6ebab80f3a0847e151b5deb1d9",
+    "blob_sha": "4b2d30f431f9f4a4b49b27804cc4e61edc4b4dfb",
     "bytes": 3785
    },
    {
     "path": ".github/workflows/test-apache-fpm.yml",
     "kind": "ci",
-    "blob_sha": "a5a46c05730b33b65b3d44c8a8ed5b404a6ff129",
+    "blob_sha": "83e17e1dbfb58233cf28cd45ec961983758ac51f",
     "bytes": 2454
    },
    {
     "path": ".github/workflows/test-docker-rootless.yml",
     "kind": "ci",
-    "blob_sha": "57daedd73bc5b5b19edbf767ba4970a8d863dd3f",
+    "blob_sha": "20755596ac214a026562f607c8acd111982f3cd3",
     "bytes": 2393
    },
    {
     "path": ".github/workflows/test-nginx-fpm.yml",
     "kind": "ci",
-    "blob_sha": "f69ff8e0c5af08eda982f849ef2e976f0ebf64e5",
+    "blob_sha": "f063fea59c45f42c6a46515bdc1bd555268a3e37",
     "bytes": 2732
    },
    {
     "path": ".github/workflows/test-no-bind-mounts.yml",
     "kind": "ci",
-    "blob_sha": "bc7b31ecc50c6ba0c8808d751eb43ba47073d484",
+    "blob_sha": "47457dfcf1cef4454e32dc5e8a53114d4c4ca65b",
     "bytes": 2388
    },
    {
     "path": ".github/workflows/test-podman-rootless-mutagen.yml",
     "kind": "ci",
-    "blob_sha": "209d573674efb5e9e762228254a8aae823fc0836",
+    "blob_sha": "e0df7855d9d32b8e1b7733338e4eee41a40ae566",
     "bytes": 2966
    },
    {
     "path": ".github/workflows/test-podman-rootless.yml",
     "kind": "ci",
-    "blob_sha": "8c5c31b5c8fc03e8d0e80a13a81e254ee5f325ed",
+    "blob_sha": "cfd45cbe39f4bfd26dc3adcf636ce9da8a8ebdac",
     "bytes": 2817
    },
    {
     "path": ".github/workflows/test-pull-push-providers.yml",
     "kind": "ci",
-    "blob_sha": "67f60a957c24ee590394ab4b8d2c4058e5f0fa59",
+    "blob_sha": "8b181e37998a32250af13e91f066c97fa6a3f71c",
     "bytes": 2930
    },
    {
     "path": ".github/workflows/test-race-detection.yml",
     "kind": "ci",
-    "blob_sha": "7a79a4d83472f33e3d0fe8ccdba43b1cd302b6ae",
+    "blob_sha": "ed3156cb124c9f2dcd455857fa91313e295c178b",
     "bytes": 2502
    },
    {
     "path": ".github/workflows/test-reusable.yml",
     "kind": "ci",
-    "blob_sha": "3604ee1bd796a0b85dce538eca2811b5bea4108c",
+    "blob_sha": "7382073fa279d694c5ccca07cb1a196ec29a90ca",
     "bytes": 10032
    },
    {
     "path": ".github/workflows/test-skip-check.yml",
     "kind": "ci",
-    "blob_sha": "94551a988b5c88287c2d3679df5ccdd535dc73c8",
-    "bytes": 1032
+    "blob_sha": "491ea3134280814de71154d7343ff3657ec65eb1",
+    "bytes": 1627
    },
    {
     "path": ".github/workflows/test-wsl2-nat.yml",
     "kind": "ci",
-    "blob_sha": "180aaf29fb20ac3205ce4ecb3b48f6fcd248c4df",
+    "blob_sha": "4d77054c0a60f9f00c8d84fda287991e638ad59f",
     "bytes": 2812
    },
    {
     "path": ".github/workflows/test-wsl2-reusable.yml",
     "kind": "ci",
-    "blob_sha": "ef1ce6d3d656d9765619abc2a748acc6a4cd6366",
+    "blob_sha": "fb29a3a11ce416a0fb48351d6b525d8ecb34b2b0",
     "bytes": 11028
    },
    {
@@ -10698,15 +11167,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T03:55:03Z",
+  "collected_at": "2026-12-24T03:13:54Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-20",
+  "pushed_at": "2026-12-23",
   "stars": 1361,
   "tree": {
-   "sha": "6bb43393759449866cf92a39c2bfa45a7fb955d1",
-   "etag": "W/\"d07779b7245dff50afcb8077e2276a221cd04e3d10a9ef169d98c675e10a3520\"",
+   "sha": "fa4599555c162d584f1217fc5c5d247d175e8f22",
+   "etag": "W/\"4b9f5b9cf44f6642ef094e9c7347a49806e610918fd6a669f4afc8ee0c90beb8\"",
    "truncated": false,
-   "path_count": 1875,
+   "path_count": 1864,
    "matched": [
     "go.mod",
     "web/package.json",
@@ -12887,13 +13356,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T04:04:47Z",
+  "collected_at": "2026-12-24T03:20:36Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-23",
   "stars": 384,
   "tree": {
    "sha": "d55826db84e102b1b0edeb9d3294d4df0f5ce430",
-   "etag": "W/\"af6a088d07377c02c2a8789e2ba5dda2718aa6685bfd7672aa928885af163a21\"",
+   "etag": "W/\"702329cdc61736d1a8c673cd9548fe0ff0593339f48e515038e72856ca7e9fee\"",
    "truncated": false,
    "path_count": 537,
    "matched": [
@@ -14726,15 +15195,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:25:47Z",
+  "collected_at": "2026-12-24T03:28:56Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 128,
   "tree": {
-   "sha": "28be0db6cecd33b50b701dc6c7b03c65cae9b6fa",
-   "etag": "W/\"33378968125b59b4ed16188e829c43d84ea0183322b57f3e27869ff49676bff2\"",
+   "sha": "9caa29cabbd659fb06744470da2a3bd415d49578",
+   "etag": "W/\"0a5977f2655d72297dcdc9dfe4aae6e16347ee7bc688a9905d2a51ea5b202597\"",
    "truncated": false,
-   "path_count": 618,
+   "path_count": 619,
    "matched": [
     "go.mod",
     "sdk/go/go.mod",
@@ -15921,15 +16390,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:31:32Z",
+  "collected_at": "2026-12-24T03:33:52Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 72,
   "tree": {
-   "sha": "69af2ab144bfdd6dc1cc4f41bf051550586b58f2",
-   "etag": "W/\"bc36949db23c1a5c4bc39ffeaa69aa434e0b3fe77da21f0e1ac903466292a5de\"",
+   "sha": "80f2a19a91020f37bdcdaa78e1136781d425ecff",
+   "etag": "W/\"8fdd732b2a20ece62a3f43afe0b666bfdbdf4dac8d6fae9baf1a731a2afc4b19\"",
    "truncated": false,
-   "path_count": 95,
+   "path_count": 99,
    "matched": [
     "package.json",
     "prisma/secondary/generated/client/package.json",
@@ -15947,7 +16416,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "a2e2973d354bee9f29f41a22e1a321cff9150563",
+    "blob_sha": "43160aaa42d38c1a5cffb34bd3359cf83d97e00a",
     "ecosystem": "npm",
     "bytes": 2279,
     "names": [
@@ -15981,7 +16450,7 @@
    {
     "path": "prisma/secondary/generated/client/package.json",
     "kind": "dep",
-    "blob_sha": "512bf8627986e602293b619fc8cd6243a22cc568",
+    "blob_sha": "02a8cadbf7e369be2f1e53081d7a3c22901eef14",
     "ecosystem": "npm",
     "bytes": 4011,
     "names": [
@@ -18240,13 +18709,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:42:58Z",
+  "collected_at": "2026-12-24T03:45:08Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 29,
   "tree": {
    "sha": "f6da026d074a8dd655795cefce79c0ae4bde80fe",
-   "etag": "W/\"9675205097f86d9a627c581f910c9dbc045fe33a4d9db16f1a0438e9c8ed55e7\"",
+   "etag": "W/\"91d1dca3b1b68331b03f627cd5064c6e3c6518d533fff99f474bd37597244185\"",
    "truncated": false,
    "path_count": 486,
    "matched": [
@@ -20096,15 +20565,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T04:50:21Z",
+  "collected_at": "2026-12-24T03:53:17Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-20",
+  "pushed_at": "2026-12-23",
   "stars": 16,
   "tree": {
-   "sha": "f4409701b3115a1ee6e27ecd73080c94e4cead13",
-   "etag": "W/\"6f0a4a34e3f50df956face59f39a3b6d14e7afdb10cb6abfa4298ff1b829e92e\"",
+   "sha": "ecf7787fb92bc28fc8bbc4c3dc0de3c5851180bc",
+   "etag": "W/\"367cb8c4c1f346b42ef3b486fe15b42589febf031c39799dc3a269179e075800\"",
    "truncated": false,
-   "path_count": 623,
+   "path_count": 693,
    "matched": [
     "package.json",
     "Dockerfile",
@@ -20118,14 +20587,13 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "90a6a693a6055e2feafd2f7318aa62c63c2ff735",
+    "blob_sha": "94a35081c4a68fe1e0cd90bf63a665cb2cbf62cc",
     "ecosystem": "npm",
-    "bytes": 5158,
+    "bytes": 5161,
     "names": [
      "@asteasolutions/zod-to-openapi",
      "@auth/prisma-adapter",
      "@aws-sdk/client-s3",
-     "@ducanh2912/next-pwa",
      "@monaco-editor/react",
      "@prisma/client",
      "@radix-ui/react-alert-dialog",
@@ -20138,7 +20606,6 @@
      "@tanstack/react-query",
      "@tanstack/react-query-devtools",
      "@tanstack/react-virtual",
-     "@types/qrcode",
      "@vidstack/react",
      "bcryptjs",
      "clsx",
@@ -20188,6 +20655,7 @@
      "@testing-library/jest-dom",
      "@testing-library/react",
      "@types/node",
+     "@types/qrcode",
      "@types/react",
      "@types/react-dom",
      "@vitest/coverage-v8",
@@ -20209,8 +20677,8 @@
    {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "0de12863ae1a88b0fc4caae61c8a7ac4aebacc6a",
-    "bytes": 2635,
+    "blob_sha": "eeb7bf6bebc642cc90ab04cc6d489560d522c27a",
+    "bytes": 2614,
     "images": [
      "node:22-alpine",
      "base"
@@ -20219,8 +20687,8 @@
    {
     "path": "docker-compose.dev.yml",
     "kind": "image",
-    "blob_sha": "2ef689c495aa12a9ef883b4976508aa4e32412ef",
-    "bytes": 1662,
+    "blob_sha": "1bd5bdfae10eaf05b219ec463725bcebd35c0486",
+    "bytes": 1689,
     "images": [
      "postgres:16-alpine",
      "redis:7-alpine",
@@ -20230,21 +20698,21 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "08a2d31a72d6861cc8fe2d1c3eb49519f17e698f",
-    "bytes": 7150,
+    "blob_sha": "63108497449eaa029db613ab2fe0a015b8e973e2",
+    "bytes": 7731,
     "images": [
      "postgres:16-alpine",
      "redis:7-alpine",
      "curlimages/curl:8.10.1",
-     "lscr.io/linuxserver/duckdns:latest",
-     "caddy:alpine"
+     "lscr.io/linuxserver/duckdns:5347c8b7-ls103",
+     "caddy:2.11.9-alpine"
     ]
    },
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "ddb73f03fb7120550dc085f6bc9099be97b9cc07",
-    "bytes": 3966,
+    "blob_sha": "9ef8de7efc3628245d8fc39a9c2679419b12a38c",
+    "bytes": 3943,
     "images": [
      "postgres:16-alpine",
      "redis:7-alpine"
@@ -20253,8 +20721,8 @@
    {
     "path": ".github/workflows/docker-publish.yml",
     "kind": "ci",
-    "blob_sha": "40337929c11483c9624e66ffd783f99d2e68b400",
-    "bytes": 2062
+    "blob_sha": "1889a2c6bbf2dc90bb9b721144c7ef7ce1680182",
+    "bytes": 1742
    }
   ],
   "clues": {
@@ -20273,15 +20741,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:42:23Z",
+  "collected_at": "2026-12-24T03:44:32Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 30,
   "tree": {
-   "sha": "6e3dbfd270d734dd3ed05c4cb6abf3a6207f2e36",
-   "etag": "W/\"66be98bf51ab4b12b50761b8febbf73be7add88e417b9a7a009b612ab10f603b\"",
+   "sha": "e716090a2894a21a3b4d716071a201cb3175fe0b",
+   "etag": "W/\"63fb39d44b13a353be4b656cf9087742c106c5a810e803bef516f38a57c10eb0\"",
    "truncated": false,
-   "path_count": 3212,
+   "path_count": 3255,
    "matched": [
     "go.mod",
     "web/package.json",
@@ -20669,20 +21137,20 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "59b51f0274bae323a0ecfafe868185696c148c2c",
-    "bytes": 21960
+    "blob_sha": "8d549385828e453cc73dac35c3019f457dfc816c",
+    "bytes": 22061
    },
    {
     "path": ".github/workflows/gitee-release.yml",
     "kind": "ci",
-    "blob_sha": "8f65200c2ad05acb2ef880973e10f3bf4b567b1a",
-    "bytes": 1340
+    "blob_sha": "b86161bb241e644419b4ba1720456f9127e6dc69",
+    "bytes": 2641
    },
    {
     "path": ".github/workflows/ios-simulator.yml",
     "kind": "ci",
-    "blob_sha": "18abc6a2b90fbe0068cc5ccaf4ee61cf85a66619",
-    "bytes": 3001
+    "blob_sha": "15951232b837f488b9938b2cb73d57bf2ca7aaca",
+    "bytes": 3079
    }
   ],
   "clues": {
@@ -21252,13 +21720,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T04:51:26Z",
+  "collected_at": "2026-12-24T03:54:12Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-20",
+  "pushed_at": "2026-12-23",
   "stars": 15,
   "tree": {
    "sha": "e8981974cf6ff31f490c716022f509a8abf3228f",
-   "etag": "W/\"d178dfdcf3e566427005911a58f1be5beceb1fe948361d9c0d8f207c4841d733\"",
+   "etag": "W/\"c8d0039ebd8bc9f5d6c2d5db8ac9ea7d765c58ca975e7edd12bad18da9a41fe6\"",
    "truncated": false,
    "path_count": 450,
    "matched": [
@@ -22317,13 +22785,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:55:55Z",
+  "collected_at": "2026-12-24T03:58:26Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 11,
   "tree": {
    "sha": "7c8379aa5a5db46146a35b48b5f2e9721e5a11e1",
-   "etag": "W/\"76ee937c8984c143c69369bc7954670546e348987baa55a85d70da60802873d2\"",
+   "etag": "W/\"e1986f1eff97abf7539d345b98d6e4a6bc47864e13db3d23605c41f396dd096d\"",
    "truncated": false,
    "path_count": 1609,
    "matched": [
@@ -26525,15 +26993,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:46:26Z",
+  "collected_at": "2026-12-24T03:48:44Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 22,
   "tree": {
-   "sha": "56c019bf8bc9e925c72ed75de1e1e5df2cc788e4",
-   "etag": "W/\"65338870107a2ae51d543eb0208d8c7d7d533ce4800b570fb5e5a3c63749e2ca\"",
+   "sha": "91d3d1bc0b331cd0a1ca8dd757a2a2c68c859f3f",
+   "etag": "W/\"ce3abc8eba993837554ce23562d283bc0498bed5cd062095982548ac4e10ba88\"",
    "truncated": false,
-   "path_count": 2642,
+   "path_count": 2648,
    "matched": [
     "clients/web/package.json",
     "microservices/Analytics/go.mod",
@@ -27857,13 +28325,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:58:19Z",
+  "collected_at": "2026-12-24T04:00:39Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 10,
   "tree": {
-   "sha": "7630792accf0c1081f13e96c4c9ecf1421245103",
-   "etag": "W/\"61be969078cb1c93bca819b7423833a99274b8f7726e77160915b003938b21fd\"",
+   "sha": "5c2027be292f9ff650db270f610b0f6a1c51a992",
+   "etag": "W/\"722378cc727b12539a9f15b1692f642ad88308d2cafcdc194fc44638da8c77e6\"",
    "truncated": false,
    "path_count": 1841,
    "matched": [
@@ -27888,7 +28356,7 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "48122f668b0290f6f6929cc25bf7985d00d45a72",
+    "blob_sha": "a10f7fd7b829ee4765b02144299f39e4563dd2ef",
     "ecosystem": "go",
     "bytes": 11615,
     "names": [
@@ -28137,8 +28605,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "2289d68811fa2db9ef331185cb911887dda2710f",
-    "bytes": 13692
+    "blob_sha": "a43fc9d945c0f38af73194f4c4de00b281c861db",
+    "bytes": 13693
    },
    {
     "path": ".github/workflows/image.yml",
@@ -28349,15 +28817,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T04:04:29Z",
+  "collected_at": "2026-12-24T04:06:25Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-23",
   "stars": 3,
   "tree": {
-   "sha": "d74c7d0c1dd10f7053a9d03fee05a3f5dbd2af55",
-   "etag": "W/\"fe96c9f449c34382dc011c4d4dbbf66aa1fc7ea145e7ab0771e2de128980e610\"",
+   "sha": "e6fb0ce1af1f067622512f2fcb9793962df1d143",
+   "etag": "W/\"09767445dbfb231eaa993617de959cc290f17d3b8856a997a72156f7a69ae606\"",
    "truncated": false,
-   "path_count": 1165,
+   "path_count": 1168,
    "matched": [
     "backend/Cargo.toml",
     "frontend/package.json",
@@ -28376,7 +28844,7 @@
    {
     "path": "backend/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "e11b09a16c2d5f3daa30592b8b3eb03c7b35e4da",
+    "blob_sha": "60f162251d46b7db1fd5f05ddbc6f5cdbb423330",
     "ecosystem": "cargo",
     "bytes": 5320,
     "names": [
@@ -28433,7 +28901,7 @@
    {
     "path": "frontend/package.json",
     "kind": "dep",
-    "blob_sha": "3ae9533b12a68a2a467e64f14b57b5d47deb7824",
+    "blob_sha": "b0c85bb55a298603e2d08f9c04cc21f217a17a10",
     "ecosystem": "npm",
     "bytes": 1769,
     "names": [
