@@ -3870,5 +3870,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "30426208098c": {
+  "identity": {
+   "one_liner": "驱动 dreamseed.online 的生产级 IaC，Terraform+Ansible 多云部署与灾备",
+   "review": "该仓库包含 dreamseed.online 网站背后全部基础设施代码，面向需跨 AWS 与 Hetzner Cloud 部署、备份与监控的运维者。机制上由 deploy.sh 编排 Terraform 供应云资源、9 个 Ansible playbook（17 个角色）配置系统；真实部署与销毁仅通过 GitHub Actions 执行，prod 目标需人工审批，销毁需输入确认短语。平台栈为 MODX CMS/Nginx/PHP 8.3/MariaDB/Redis。",
+   "highlights": [
+    "同一部署命令可在 AWS EC2 或 Hetzner Cloud 上供应基础设施，两个云各对应独立的 Terraform 模块和统一的 Ansible 层",
+    "通过 rclone crypt 实现每小时 AES-256 加密备份至 Google Drive，提供 RESTORE_ALL.sh 一键恢复脚本，含 5/15 项目与数据库、3 份地图瓦片的版本轮换",
+    "CI 包含 13 个 GitHub Actions 任务（PR 上 11 个，合并需 11 项通过），覆盖 ShellCheck、ansible-lint、Terraform 校验、Checkov、Trivy、gitleaks 等"
+   ],
+   "use_cases": [
+    "需要以代码方式在 AWS 或 Hetzner 上部署并配置 Linux 服务器（Web、数据库、SSL、监控）的场景",
+    "需要定时加密备份与可演练的恢复流程（DR 演练、恢复测试工作流）的运维场景",
+    "需要多层监控（Grafana/VictoriaMetrics、Better Stack 外部探针、心跳死信开关）并推送 Telegram 告警的站点运维场景"
+   ]
+  },
+  "sha": "30426208098c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

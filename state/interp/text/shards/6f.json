@@ -3950,5 +3950,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "67442b3780b7": {
+  "identity": {
+   "one_liner": "自托管 VPN 管理面板，通过 SSH 从浏览器添加节点并分发订阅链接。",
+   "review": "Mistgate 是一个自托管的 VPN 管理面板，处于 beta 阶段，使用 AGPL-3.0 许可证。面向拥有少量自有服务器、与家人朋友或小团队共享 VPN 的使用者。面板安装在一台服务器上，通过 SSH 登录并安装 agent 来配置其他 VPN 节点；每位用户获得一个订阅链接，客户端应用据此获取全部服务器配置。由两个 Go 二进制程序组成，使用 SQLite 和 systemd，无需 Docker 或数据库服务器。VPN 流量不经过面板，面板宕机时节点继续按最后配置运行。",
+   "highlights": [
+    "支持 Hysteria2、VLESS REALITY、AmneziaWG 协议，以及 TrustTunnel、MTProto、Mist、DNS 隧道等实验性协议，可在同一 TCP 443 端口上共存多种协议（agent 按 SNI 分流且不解密）",
+    "每 5 分钟以客户端方式建立真实隧道进行健康检查，连续两次失败触发告警；每个节点另运行 26 项自检",
+    "提供模板生成的诱饵站点、加密备份（Cloudflare R2 或文件）、灰度更新（金丝雀节点先行、失败自动回滚）、Cloudflare WARP 出口，以及 MCP 接口供外部 AI 代理提交待批准的变更"
+   ],
+   "use_cases": [
+    "为家人、朋友或小团队共享少量自有 VPN 服务器，按人分发一个订阅链接（含二维码、用量与设备管理页面）",
+    "在仅放行 TCP 443 的网络环境中运行多种代理协议，或需要以客户端视角持续监测节点可用性的场景",
+    "让能执行 ssh 命令的 AI 代理按提示完成安装，或通过 MCP 让代理准备节点与配置变更、由管理员批准后生效"
+   ]
+  },
+  "sha": "67442b3780b7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cfef24b888be": {
+  "identity": {
+   "one_liner": "自托管的 Excalidraw 白板应用，含协作、账户、文件夹、搜索与 Postgres 存储。",
+   "review": "Excaliself 将 Excalidraw 画布封装为可自托管的应用，提供实时协作、团队空间、文件夹、全文搜索与邀请制账户，绘图数据存储在自有的 Postgres 中。部署基于 Docker Compose、Coolify、Railway 等方式，镜像由 ghcr.io 提供（amd64/arm64）。支持 OIDC 单点登录，内置 MCP 服务器供 AI 客户端读写绘图；单画布默认 25 个协作席位，镜像粘贴上限默认 4MB。",
+   "highlights": [
+    "提供完整 Excalidraw 编辑器、实时协作（实时光标与 follow mode）与自动保存，绘图及粘贴图片存入自有 Postgres",
+    "内置 MCP 服务器（/api/mcp），Claude、ChatGPT 等 MCP 客户端可通过 OAuth 或访问令牌查找、读取、创建、导出并提议修改绘图，实例无需 LLM API 密钥",
+    "支持 Google Workspace、Microsoft Entra ID 或任意 OIDC 提供商的单点登录，以及成员管理、密码重置、回收站（30 天自动清除）等管理功能"
+   ],
+   "use_cases": [
+    "团队在自有服务器上运行带共享空间、文件夹和搜索的协作白板",
+    "企业需要 OIDC 单点登录并邀请域内成员加入的绘图部署",
+    "通过 MCP 客户端由 AI 读取、创建或修改绘图的场景"
+   ]
+  },
+  "sha": "cfef24b888be",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4282,5 +4282,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "865afce2222e": {
+  "identity": {
+   "one_liner": "基于 Rails 的家庭酒吧库存追踪器，Docker 部署，SQLite 存储",
+   "review": "BarKeep 用于记录家中酒吧的瓶装酒、配料和耗材，支持分类、数量增减、缺货提醒与多用户角色（管理员/普通/只读访客）。数据（SQLite、图片）集中在 ./storage 卷内，启动时自动建库迁移，并内置每日定时 ZIP 备份与网页端恢复流程。通过 Docker 镜像部署，需设置 SECRET_KEY_BASE 环境变量。",
+   "highlights": [
+    "追踪瓶、配料、耗材的数量与图片，支持分类、搜索与缺货过滤",
+    "多用户角色：管理员、普通用户、只读访客",
+    "自动每日生成 ZIP 备份（保留 7 份日备、7 份手动、3 份恢复前快照），支持从备份恢复"
+   ],
+   "use_cases": [
+    "个人家庭酒吧的酒水与调酒原料库存记录",
+    "多成员家庭按角色共享查看或管理库存",
+    "用 Docker 自托管并需要自动备份/迁移数据的场景"
+   ]
+  },
+  "sha": "865afce2222e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1ac6455d17c": {
+  "identity": {
+   "one_liner": "Go 编写的清单驱动无头 CMS，通过 REST 与 MCP 接口提供内容服务",
+   "review": "Micro 用 YAML 定义每种内容类型的字段，发布内容以 JSON 通过公共 API 供前端读取。草稿编辑与发布分离，编辑与管理使用不同令牌，发布请求通过 If-Match 校验修订版本。AI 助手可通过 22 个 MCP 工具读写内容与处理图片，Micro 本身不依赖任何 AI 服务商。默认使用 SQLite，也可切换 PostgreSQL、MySQL、MariaDB。",
+   "highlights": [
+    "提供三个监听器：匿名读取已发布内容的公共 API、需令牌的管理 REST、需令牌的 MCP 端点，可分别启停",
+    "v1.3.0 包含 22 个 MCP 工具，覆盖内容读写、翻译、媒体上传/渲染/发布（JPEG/PNG 输入，JPEG/WebP 输出，上限 10 MiB）",
+    "内置修订版本机制与预览链接（30 分钟有效令牌），支持 i18n 翻译与嵌入式图片处理"
+   ],
+   "use_cases": [
+    "为已有前端网站提供 JSON 内容接口，由编辑或 AI 助手维护草稿、管理员审核发布",
+    "在本机或服务器上通过 MCP 客户端让 AI 代理直接创建、修改、翻译内容与处理媒体",
+    "需要草稿预览、多语言内容和多数据库（SQLite/PostgreSQL/MySQL/MariaDB）的内容管理部署"
+   ]
+  },
+  "sha": "c1ac6455d17c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -56747,5 +56747,4814 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "2b1d4b930e28+2": {
+  "fn": "yannicschuller/flowplan",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "<a href=\"https://flowplan.org\">"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    3,
+    [
+     " Flowplan"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    3,
+    4
+   ],
+   [
+    "replace",
+    11,
+    12,
+    4,
+    7,
+    [
+     " </a>",
+     "",
+     "🇩🇪 Deutsch · 🇬🇧 **English**"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    7,
+    10
+   ],
+   [
+    "replace",
+    15,
+    16,
+    10,
+    11,
+    [
+     "### Demo · Docs · Install"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    11,
+    12
+   ],
+   [
+    "replace",
+    17,
+    26,
+    12,
+    17,
+    [
+     "CI",
+     "Docker image",
+     "Release",
+     "Status",
+     "License: AGPL-3.0"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    17,
+    18
+   ],
+   [
+    "replace",
+    27,
+    28,
+    18,
+    21,
+    [
+     "Stars",
+     "Discord",
+     "Sponsor"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    21,
+    22
+   ],
+   [
+    "replace",
+    29,
+    30,
+    22,
+    23,
+    [
+     "Writing in a page with the slash menu – a heading and a checklist – while a colleague edits along; switching a database from table to board to calendar; a whiteboard with sticky notes and connectors"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    23,
+    24
+   ],
+   [
+    "replace",
+    31,
+    34,
+    24,
+    25,
+    [
+     "Website · Hosted version · Discord · Changelog"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    36,
+    25,
+    27
+   ],
+   [
+    "replace",
+    36,
+    47,
+    27,
+    28,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    51,
+    28,
+    32
+   ],
+   [
+    "replace",
+    51,
+    53,
+    32,
+    34,
+    [
+     "- **One container with SQLite** – nothing else to run, no external search service. For larger teams optionally PostgreSQL and a cluster of several instances. Or hosted in Germany at app.flowplan.org.",
+     "- **Optional AI** – off by default; admins switch it on per feature and per person, completely local with Ollama or with a key for OpenAI, Anthropic, Gemini or any OpenAI-compatible service. You decide which pages it may read."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    34,
+    37
+   ],
+   [
+    "replace",
+    56,
+    57,
+    37,
+    38,
+    [
+     "The interface is available in German, English, Spanish, French, Hindi, Polish, Portuguese, Russian, Simplified and Traditional Chinese – further languages can be added as JSON catalogues (help translate); the documentation is in English and German."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    68,
+    38,
+    49
+   ],
+   [
+    "replace",
+    68,
+    70,
+    49,
+    50,
+    [
+     " Docker Compose for a server – volume, <code>APP_URL</code> and optional S3 "
+    ]
+   ],
+   [
+    "equal",
+    70,
+    75,
+    50,
+    55
+   ],
+   [
+    "replace",
+    75,
+    96,
+    55,
+    56,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    56,
+    58
+   ],
+   [
+    "replace",
+    98,
+    99,
+    58,
+    59,
+    [
+     "`docker compose up -d`, then open your domain. Single sign-on, e-mail and every other setting are environment variables too – see Configuration."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    59,
+    60
+   ],
+   [
+    "replace",
+    100,
+    103,
+    60,
+    61,
+    [
+     "The repository also has a ready-made `compose.yaml` with an example configuration:"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    111,
+    61,
+    69
+   ],
+   [
+    "replace",
+    111,
+    116,
+    69,
+    74,
+    [
+     "- **Local AI (optional):** `docker compose --profile ai up -d` starts Ollama next to Flowplan; set `OLLAMA_URL=http://ollama:11434` and choose a model under **Settings → Instance → AI** (AI).",
+     "- **TURN for calls (optional):** `docker compose --profile calls up -d` starts coturn; set `TURN_SECRET` and `TURN_URLS` so calls also connect behind strict firewalls (Calls).",
+     "- **Media server for calls (optional):** the same profile starts LiveKit and a local Whisper; with `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` set, calls take up to 100 people (`CALLS_MAX_PARTICIPANTS`), webinars and breakout rooms, and – with `--profile recording` (LiveKit Egress) – recordings with transcript and AI summary (Media server).",
+     "- **Kubernetes:** the Helm chart, published with every release (from 0.15.0) as `oci://ghcr.io/yannicschuller/charts/flowplan`: `helm upgrade --install flowplan oci://ghcr.io/yannicschuller/charts/flowplan --version <version>`. Sources and values in `deploy/helm/flowplan` (one pod with a volume, as SQLite needs; several pods in cluster mode).",
+     "- **Single sign-on:** register a confidential web client at your OIDC provider with the redirect URI `https://<your-domain>/api/auth/callback` (Sign-in)."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    74,
+    75
+   ],
+   [
+    "replace",
+    117,
+    118,
+    75,
+    76,
+    [
+     "- **Larger teams:** instead of SQLite, Flowplan can use PostgreSQL (with `pgvector` for semantic search) – and with PostgreSQL, Redis and S3, several instances behind a load balancer in cluster mode. An existing instance switches between SQLite and PostgreSQL in both directions; Sizing says which setup fits how many people. For **high availability**, run two servers active/passive or several instances in cluster mode behind a load balancer – High availability explains both, with a complete Hetzner example in `deploy/compose/hetzner`."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    121,
+    76,
+    79
+   ],
+   [
+    "replace",
+    121,
+    123,
+    79,
+    80,
+    [
+     " Images and automatic deployment "
+    ]
+   ],
+   [
+    "equal",
+    123,
+    132,
+    80,
+    89
+   ],
+   [
+    "replace",
+    132,
+    133,
+    89,
+    90,
+    [
+     "Images are built for a release, and `:beta` up to three times a day (08:00, 13:00 and 21:00 Berlin time) when `main` has changed and its checks are green. By hand: **Actions → Docker image → Run workflow** builds `:beta` from the chosen branch (with a version, it rebuilds that release instead). Two Coolify resources can follow the images automatically, with the secrets of the environment `production` and `COOLIFY_TOKEN` (an API token with deploy permission): a beta instance on the `:beta` image (`COOLIFY_BETA_WEBHOOK`, its deploy webhook) is rolled out with every beta build, a production instance on `:latest` (`COOLIFY_WEBHOOK`) with every release. A release that is newer than the current `:beta` (its commit not yet contained in it) is tagged `:beta` as well, so the beta instance runs it from its next rollout on; an older release leaves `:beta` alone. See Coolify and reverse proxies."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    90,
+    91
+   ],
+   [
+    "replace",
+    134,
+    137,
+    91,
+    92,
+    [
+     "More in the documentation: Installation · Configuration · Storage, S3 and backups · Operations"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    142,
+    92,
+    97
+   ],
+   [
+    "replace",
+    142,
+    144,
+    97,
+    99,
+    [
+     "Deploy to Render",
+     "Deploy to DigitalOcean"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    149,
+    99,
+    104
+   ],
+   [
+    "replace",
+    149,
+    152,
+    104,
+    107,
+    [
+     "- **Render** (`render.yaml`): the image with a persistent disk on `/app/data` – disks need a paid instance (Starter or larger); the address is the `onrender.com` one until you set `APP_URL` to your domain.",
+     "- **DigitalOcean App Platform** (`.do/deploy.template.yaml`): no volumes there, so the data goes to a PostgreSQL database and uploads need a Spaces bucket (`S3_*`) – without it, files are lost on every deploy; the dev database has no backups.",
+     "- **Any server** with Ubuntu 24.04 or Debian 12 (Hetzner, Netcup, IONOS …): paste `deploy/cloud-init.yaml` as \"user data\" when creating the server (set `FLOWPLAN_DOMAIN=` in it), or run the command above on an existing one – Docker, Caddy with HTTPS, generated secrets, firewall; the data stays in a Docker volume on the server."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    107,
+    108
+   ],
+   [
+    "replace",
+    153,
+    154,
+    108,
+    109,
+    [
+     "Step by step: Deploy in one click."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    157,
+    109,
+    112
+   ],
+   [
+    "replace",
+    157,
+    200,
+    112,
+    143,
+    [
+     " 📝 Documents A block editor with the <code>/</code> menu, Markdown shortcuts, formulas, Mermaid, footnotes and version history. ",
+     " 🗂️ Databases and views 27 property types with relations and formulas – as table, board, calendar, timeline, gallery, chart and more. ",
+     " 🧩 Whiteboards Sticky notes, connectors, mind maps and shape libraries – and server racks with cabling. ",
+     "",
+     " 📔 Journal One page per day with templates, trackers, monthly reviews and an optional PIN lock. ",
+     " 🎯 Projects and sprints Tickets like <code>WEB-123</code>, epics, sprints with burndown, SLA deadlines, automations and a Git connection. ",
+     " 📋 Forms and surveys Forms on any database and surveys with 19 question types – every answer is a record. ",
+     "",
+     " 🔎 Collections and search Full-text search with OCR for PDFs and Office files; keep searches and filters as collections. ",
+     " ✨ AI, optional Off until an admin turns it on – locally with Ollama or with your own OpenAI, Anthropic or Gemini key. ",
+     " 🔄 Import and export In from Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote and more; out as Markdown, CSV, Word or a real PDF with your own templates. ",
+     "",
+     " 📱 Apps An installable web app that works offline, desktop apps, and apps for iPhone, iPad and Android. ",
+     " 🔐 Security SSO with OIDC, LDAP and SCIM, two-factor sign-in, passkeys and end-to-end encrypted spaces. ",
+     " 💾 Self-hosting and backups One container with SQLite or PostgreSQL and a cluster, continuous backup to S3 with Litestream, scheduled encrypted backups, a Helm chart. ",
+     "",
+     " 🧱 Flowlets Blocks of your own as small apps in a sandbox: write them in the built-in editor with a live preview, approve what they may do, or take signed ones from the marketplace. ",
+     " 🤝 CRM A template with contacts, companies and deals, a pipeline, the history of every contact, serial mail and a team inbox. ",
+     " 📺 Displays and rooms Pair TVs and tablets with a code, present on them, and book meeting rooms with a display at the door. ",
+     "",
+     " 📬 Mail client Your own mailboxes over IMAP and SMTP, encrypted between your browser and the mail server; an admin switches it on. ",
+     " 🎨 Themes Colours, fonts, corners and layout for light and dark, with an editor and a live preview. ",
+     " 🌐 Publishing Put a page or a whole space on the web, with a sidebar and search. ",
+     "",
+     " 💬 Chat and calls Channels, direct messages and threads, audio and video calls with screen sharing and captions – with a media server also large meetings, webinars and recordings. ",
+     " 📅 Meetings and calendars Invitations with an agenda and minutes, a grid to find a time, guest links, and your own calendars from Google, Microsoft 365, CalDAV or the device. ",
+     " 📊 Dashboards Metrics, charts, database views and Flowlets as tiles – arranged by hand or proposed by the AI from a description. ",
+     "",
+     " 🔀 Workflows Flows of nodes on a canvas, without code: a trigger – a record, page, form, schedule, mention, webhook or e-mail – then conditions, loops, waits and approvals, and actions on records and pages, PDFs, notifications, AI and HTTP. Test runs, run history, versions, templates and an AI builder; a workflow never does more than the person who activated it. ",
+     "",
+     " 🧠 Flashcards Any database becomes a deck, scheduled with FSRS: front and back, cloze, typed answers, multiple choice and image occlusion, a focus mode with keys and swipes, statistics, import from Anki, Quizlet and CSV, optional AI-made cards with a review step, a widget, push reminders, studying offline and a public link to practise without an account. "
+    ]
+   ],
+   [
+    "equal",
+    200,
+    203,
+    143,
+    146
+   ],
+   [
+    "replace",
+    203,
+    241,
+    146,
+    147,
+    [
+     " A project kickoff page with a callout, mentions of four attendees and headings, the page tree on the left"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    147,
+    148
+   ],
+   [
+    "replace",
+    242,
+    243,
+    148,
+    161,
+    [
+     " A roadmap database as a board with the columns Backlog, Planned, In progress and Done",
+     "",
+     " Documents – a project kickoff with a callout, mentions, a decision table and links to the roadmap. ",
+     " Databases – the same roadmap as table, board, calendar and timeline. ",
+     "",
+     " A brainstorming whiteboard: two frames with sticky notes and shapes joined by connectors",
+     "",
+     " Flowplan on two phones: the roadmap board and the team wiki",
+     "",
+     " Whiteboards – sticky notes, frames and connectors, edited together live. ",
+     " On the phone – the same workspace in the browser or the apps. ",
+     "",
+     " GitHub shows the screenshots in light or dark, matching your theme. "
+    ]
+   ],
+   [
+    "equal",
+    243,
+    248,
+    161,
+    166
+   ],
+   [
+    "replace",
+    248,
+    261,
+    166,
+    179,
+    [
+     "||Flowplan|Notion|Confluence|AFFiNE|AppFlowy|Outline|",
+     "|---|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|**Self-hostable**|✅|❌|⚠️ Data Center only, being retired¹|✅|✅|✅|",
+     "|**Open source**|✅|❌|❌|✅|✅|⚠️ source-available|",
+     "|**Licence**|AGPL-3.0|proprietary|proprietary|MIT (Community Edition)²|AGPL-3.0|BSL 1.1|",
+     "|**Works offline**|✅³|⚠️ pages saved for offline|❌|✅ local-first|✅ local-first|❌|",
+     "|**Databases**|✅ 13 views|✅|⚠️ newer, Cloud only|⚠️ database blocks|✅|❌|",
+     "|**Whiteboards**|✅|❌ embeds only|✅ Cloud|✅ edgeless mode|⚠️ not built in, as far as we know|❌|",
+     "|**Journal**|✅|⚠️ templates|⚠️ templates|✅|⚠️ templates|⚠️ templates|",
+     "|**End-to-end encryption**|⚠️ encrypted spaces, documents only⁴|❌|❌|⚠️ local data only, as far as we know|⚠️ status unclear|❌|",
+     "|**Import from others**|✅ Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote, Google Docs, Microsoft Word, GoodNotes (PDF), Jira, Trello|✅|⚠️ a few formats|✅ Notion, Markdown, HTML|✅ Notion, Markdown, CSV|✅ Notion, Confluence, Markdown|",
+     "|**Apps (iOS / Android / desktop)**|⚠️ desktop and iOS; Android as APK|✅|⚠️ mobile only|⚠️ desktop; mobile apps newer|✅|⚠️ desktop; mobile via the web|",
+     "|**Real-time collaboration**|✅|✅|✅|✅|✅ with AppFlowy Cloud|✅|"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    262,
+    179,
+    180
+   ],
+   [
+    "replace",
+    262,
+    264,
+    180,
+    182,
+    [
+     " ✅ yes · ⚠️ partly · ❌ no. As of November 2026, corrections welcome – please open an issue. ",
+     "¹ Atlassian sells no new Server licences and has announced the end of Data Center. ² Enterprise features under a separate licence. ³ Documents and records; encrypted pages and changes to a database's properties and views need a connection (details). ⁴ Content and files are encrypted in the browser; page structure and member lists are not (details). "
+    ]
+   ],
+   [
+    "equal",
+    264,
+    267,
+    182,
+    185
+   ],
+   [
+    "replace",
+    267,
+    270,
+    185,
+    188,
+    [
+     "- **No tracking** – no analytics or advertising cookies, no profiles. The statistics in the administration are counts only (no IP addresses, paths or names) and stay on your instance (Operations).",
+     "- **Hosted in Germany** – the hosted version at app.flowplan.org runs on servers in Germany. Or run it on your own server: it sends no usage data anywhere, and its check for new releases on GitHub can be turned off in the administration or with `FLOWPLAN_UPDATE_CHECK=off`.",
+     "- **Everything exportable** – Markdown with YAML frontmatter, ZIP with all files, CSV, HTML/JSON, Word, PDF and EPUB; scheduled exports to S3 or Git (Import, export and versions)."
+    ]
+   ],
+   [
+    "equal",
+    270,
+    276,
+    188,
+    194
+   ],
+   [
+    "replace",
+    276,
+    277,
+    194,
+    195,
+    [
+     " Typing a calculation, accepting the result with Tab, factoring a term and drawing two vectors and their sum in a 3D graph that is turned with the mouse "
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    195,
+    196
+   ],
+   [
+    "replace",
+    278,
+    279,
+    196,
+    197,
+    [
+     "**Calculate right in your notes** – type a calculation and `=`, press Tab for the result; expand, factor or solve a term, draw function graphs and vectors in 2D and 3D."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    197,
+    198
+   ],
+   [
+    "replace",
+    280,
+    282,
+    198,
+    199,
+    [
+     " Everything in the editor "
+    ]
+   ],
+   [
+    "equal",
+    282,
+    293,
+    199,
+    210
+   ],
+   [
+    "delete",
+    293,
+    295,
+    210,
+    210
+   ],
+   [
+    "equal",
+    295,
+    299,
+    210,
+    214
+   ],
+   [
+    "replace",
+    299,
+    300,
+    214,
+    215,
+    [
+     " Dragging a card on a board from the Idea column into In progress; the other cards glide into place "
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    215,
+    216
+   ],
+   [
+    "replace",
+    301,
+    311,
+    216,
+    218,
+    [
+     " Timeline with dependency arrows: a bar is moved and the records waiting for it move along ",
+     " Calendar view of the Projects database "
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    218,
+    219
+   ],
+   [
+    "replace",
+    312,
+    314,
+    219,
+    223,
+    [
+     " Timeline – Gantt with dependencies, the critical path and successors that move along. ",
+     " Calendar – subscribe from Apple, Google or Outlook, or sync both ways via CalDAV. ",
+     "",
+     " Everything in databases "
+    ]
+   ],
+   [
+    "equal",
+    314,
+    323,
+    223,
+    232
+   ],
+   [
+    "delete",
+    323,
+    325,
+    232,
+    232
+   ],
+   [
+    "equal",
+    325,
+    327,
+    232,
+    234
+   ],
+   [
+    "replace",
+    327,
+    328,
+    234,
+    235,
+    [
+     "Turn any database into a deck: Flowplan plans the reviews with FSRS, the algorithm Anki uses, and every person keeps their own learning state."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    329,
+    235,
+    236
+   ],
+   [
+    "replace",
+    329,
+    330,
+    236,
+    237,
+    [
+     " Focus mode of the deck Cell biology: a cloze card – “[…] break down waste with digestive enzymes.” – with the counts of new, learning and due cards and a Show answer button "
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    237,
+    238
+   ],
+   [
+    "replace",
+    331,
+    341,
+    238,
+    243,
+    [
+     " The study overview: a 22-day streak, today ",
+     " Image occlusion: four planets covered by masks, the asked one uncovered as Earth after showing the answer, with the rating buttons below ",
+     "",
+     " Every deck at a glance – what is due today, your streak and true retention. ",
+     " Image occlusion – cover parts of a picture and learn them one by one. "
+    ]
+   ],
+   [
+    "equal",
+    341,
+    350,
+    243,
+    252
+   ],
+   [
+    "replace",
+    350,
+    351,
+    252,
+    253,
+    [
+     "Flashcards in the docs →"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    356,
+    253,
+    258
+   ],
+   [
+    "replace",
+    356,
+    357,
+    258,
+    259,
+    [
+     " Selecting a paragraph, choosing Shorten from the AI menu; the answer streams into a preview and replaces the text, briefly highlighted "
+    ]
+   ],
+   [
+    "equal",
+    357,
+    358,
+    259,
+    260
+   ],
+   [
+    "replace",
+    358,
+    368,
+    260,
+    262,
+    [
+     " Ask AI: a question about the workspace answered with numbered source links ",
+     " Settings → Instance → AI: provider Ollama, who may use AI, and a switch per feature "
+    ]
+   ],
+   [
+    "equal",
+    368,
+    369,
+    262,
+    263
+   ],
+   [
+    "replace",
+    369,
+    370,
+    263,
+    267,
+    [
+     " Ask your workspace – answers with links to their sources, never more than you may read. ",
+     " Under your control – provider, people and every feature switched on separately. ",
+     "",
+     "- **Writing assistant** – improve, rephrase, shorten, expand, translate, change the tone, or write from a prompt ( ⌘ J , `/ai`)."
+    ]
+   ],
+   [
+    "equal",
+    370,
+    379,
+    267,
+    276
+   ],
+   [
+    "replace",
+    379,
+    380,
+    276,
+    277,
+    [
+     "See AI in the documentation."
+    ]
+   ],
+   [
+    "equal",
+    380,
+    383,
+    277,
+    280
+   ],
+   [
+    "replace",
+    383,
+    393,
+    280,
+    285,
+    [
+     " A whiteboard with sticky notes, a flowchart, a mind map and a linked project card ",
+     " The journal with today ",
+     "",
+     " Whiteboards – sticky notes, shapes, connectors, frames, mind maps, voting, timer, presentation mode, import from Excalidraw and draw.io. ",
+     " Journal – one page per day with templates, trackers, review, memories and an optional PIN lock. "
+    ]
+   ],
+   [
+    "equal",
+    393,
+    398,
+    285,
+    290
+   ],
+   [
+    "replace",
+    398,
+    399,
+    290,
+    291,
+    [
+     " Writing lecture notes with the pen on lined paper: a title in blue, two sentences, a formula boxed in with a rectangle that snaps into shape, a red note with an arrow and a highlighted word "
+    ]
+   ],
+   [
+    "equal",
+    399,
+    402,
+    291,
+    294
+   ],
+   [
+    "replace",
+    402,
+    406,
+    294,
+    295,
+    [
+     " A notebook in iPad size: the page overview with two sheets on the left, a sheet of lined paper with handwritten notes, a formula, highlights and a sketch of the forces on a slope"
+    ]
+   ],
+   [
+    "equal",
+    406,
+    407,
+    295,
+    296
+   ],
+   [
+    "replace",
+    407,
+    417,
+    296,
+    301,
+    [
+     " A research paper in the PDF viewer with highlighted sentences, a circled number in a table and handwritten notes in blue ",
+     " A drawing block on grid paper in a document: three sketched app screens with arrows between them and a red note ",
+     "",
+     " Write on PDFs – highlighter and pen right in the viewer; every save is a version, and the PDF downloads with the annotations. ",
+     " Drawing blocks – <code>/draw</code> puts a sketch between the paragraphs of a document; strokes drawn at the same time are merged, not overwritten. "
+    ]
+   ],
+   [
+    "equal",
+    417,
+    423,
+    301,
+    307
+   ],
+   [
+    "replace",
+    423,
+    424,
+    307,
+    308,
+    [
+     "See Notebooks and handwriting."
+    ]
+   ],
+   [
+    "equal",
+    424,
+    427,
+    308,
+    311
+   ],
+   [
+    "replace",
+    427,
+    428,
+    311,
+    312,
+    [
+     " Customizing the home page: a forest gradient is chosen for the header, the scratchpad is dragged in front of the tasks and the agenda is set to full width "
+    ]
+   ],
+   [
+    "equal",
+    428,
+    429,
+    312,
+    313
+   ],
+   [
+    "replace",
+    429,
+    430,
+    313,
+    314,
+    [
+     "Arrange the home page from more than 20 widgets – tasks to tick off, agenda, journal today, focus timer, habits, counters, a scratchpad, a database view, links, Flowlets and more. Drag, resize and set them up per workspace, give the page a header colour, gradient or cover, an emoji, spacing and a background; workspace owners set the default for their members. See Customize your home page."
+    ]
+   ],
+   [
+    "equal",
+    430,
+    433,
+    314,
+    317
+   ],
+   [
+    "replace",
+    433,
+    434,
+    317,
+    318,
+    [
+     "Live editing with cursors (Yjs/CRDT), comments and inline threads, mentions, reactions, suggested changes, an inbox, e-mail digests and Web Push. Chat channels and direct messages with calls, and **Slack-compatible incoming webhooks** for monitoring, CI and backup tools. Share a page with one person, with guests through links (optionally with **password and expiry date**), publish it or a whole space on the web, or turn it into a form; **Settings → Sharing** lists everything you shared in one place. Flowplan installs as an app and works offline; desktop apps for macOS, Windows and Linux are at flowplan.org/download – with quick capture from any app (shorthand like `morgen 15 Uhr #kunde @anna !hoch`, links, files, screen regions and voice notes, an offline queue; docs). For **iPhone and iPad the app is on the App Store**, for **Android an app to download** without the Play Store (it updates itself) – with widgets, notification buttons, Siri and Shortcuts, sharing from other apps, the Apple Pencil and windows on the iPad (Apps). Their notifications travel through the open-source Flowplan push relay, end-to-end encrypted: they show their text, while the relay, Apple and Google only handle ciphertext."
+    ]
+   ],
+   [
+    "equal",
+    434,
+    435,
+    318,
+    319
+   ],
+   [
+    "replace",
+    435,
+    440,
+    319,
+    322,
+    [
+     " The board on a phone",
+     " &nbsp;",
+     " The journal on a phone"
+    ]
+   ],
+   [
+    "equal",
+    440,
+    445,
+    322,
+    327
+   ],
+   [
+    "replace",
+    445,
+    449,
+    327,
+    328,
+    [
+     " Architecture: clients reach the Flowplan container through a reverse proxy; SQLite and uploads, optionally backed up to S3; optional OIDC/LDAP, SMTP, AI provider and push relay"
+    ]
+   ],
+   [
+    "equal",
+    449,
+    450,
+    328,
+    329
+   ],
+   [
+    "replace",
+    450,
+    451,
+    329,
+    330,
+    [
+     "Dashed lines are optional. Everything Flowplan stores lives in one data directory (`/app/data`): the SQLite database, uploads and keys. With PostgreSQL the database moves there; in cluster mode several instances share PostgreSQL, Redis and S3. The push relay only carries notifications to the mobile apps; it sees ciphertext."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    454,
+    330,
+    333
+   ],
+   [
+    "replace",
+    454,
+    464,
+    333,
+    343,
+    [
+     "|||",
+     "|---|---|",
+     "|**Memory and CPU**|The Helm chart's defaults are a good guide for a small team: 256 MB of RAM requested, up to 1 GB, a fraction of one CPU. Text recognition for scanned PDFs and large imports briefly need more CPU.|",
+     "|**Platforms**|Docker images for `linux/amd64` and `linux/arm64`; Kubernetes with the Helm chart|",
+     "|**Storage**|A persistent volume (block or local storage, not NFS – SQLite), optionally S3-compatible storage|",
+     "|**Database**|SQLite in the container; optionally PostgreSQL 16 or newer (PostgreSQL)|",
+     "|**People**|One container with SQLite carries about 20 people working at the same time, about 30 with PostgreSQL; beyond that, add instances in cluster mode (Sizing)|",
+     "|**Network**|A domain with HTTPS through a reverse proxy; `http://` works for a test in your own network (without HTTPS)|",
+     "|**Browsers**|Current Chrome, Edge and Firefox (111 or newer) and Safari 16.4 or newer|",
+     "|**Without Docker**|Node.js 24 or newer (the image uses Node 26)|"
+    ]
+   ],
+   [
+    "equal",
+    464,
+    465,
+    343,
+    344
+   ],
+   [
+    "replace",
+    465,
+    466,
+    344,
+    345,
+    [
+     "With SQLite, run **exactly one** container per data directory – SQLite is not shared between replicas. Several instances need cluster mode with PostgreSQL, Redis and S3."
+    ]
+   ],
+   [
+    "equal",
+    466,
+    469,
+    345,
+    348
+   ],
+   [
+    "replace",
+    469,
+    470,
+    348,
+    349,
+    [
+     "Calls work peer to peer without anything else (up to 12 people, video up to 6). The optional media server LiveKit carries larger meetings and webinars; it needs its own CPU and above all bandwidth (rough values for one call at a time, video on; audio-only calls need a fraction):"
+    ]
+   ],
+   [
+    "equal",
+    470,
+    471,
+    349,
+    350
+   ],
+   [
+    "replace",
+    471,
+    478,
+    350,
+    357,
+    [
+     "|Meeting|CPU|RAM|Bandwidth||Webinar (few presenters)|CPU|Bandwidth|",
+     "|---|---|---|---|---|---|---|---|",
+     "|10 people|2 cores|2 GB|~20 Mbit/s||100 viewers|2–4 cores|150–250 Mbit/s|",
+     "|25 people|2–4 cores|4 GB|50–75 Mbit/s||500 viewers|8 cores|0.8–1.2 Gbit/s|",
+     "|50 people|4 cores|8 GB|100–150 Mbit/s||1,000 viewers|16 cores|1.5–2.5 Gbit/s|",
+     "|100 people|8 cores|16 GB|250–300 Mbit/s||3,000+ viewers|several LiveKit nodes||",
+     "|150+ people|16 cores|16+ GB|400+ Mbit/s|||||"
+    ]
+   ],
+   [
+    "equal",
+    478,
+    483,
+    357,
+    362
+   ],
+   [
+    "replace",
+    483,
+    484,
+    362,
+    363,
+    [
+     "Please report vulnerabilities privately – see SECURITY.md for how, what is in scope and which versions get fixes."
+    ]
+   ],
+   [
+    "equal",
+    484,
+    487,
+    363,
+    366
+   ],
+   [
+    "replace",
+    487,
+    489,
+    366,
+    367,
+    [
+     " Sign-in and security "
+    ]
+   ],
+   [
+    "equal",
+    489,
+    495,
+    367,
+    373
+   ],
+   [
+    "replace",
+    495,
+    499,
+    373,
+    374,
+    [
+     " Operations "
+    ]
+   ],
+   [
+    "equal",
+    499,
+    503,
+    374,
+    378
+   ],
+   [
+    "replace",
+    503,
+    504,
+    378,
+    379,
+    [
+     "- Optionally PostgreSQL instead of SQLite, switching in both directions, and cluster mode with several instances, Redis and S3 – updates without downtime"
+    ]
+   ],
+   [
+    "equal",
+    504,
+    505,
+    379,
+    380
+   ],
+   [
+    "replace",
+    505,
+    506,
+    380,
+    381,
+    [
+     "- **Warnings before something fails**: administrators hear when memory, disk space or CPU run low, a queue is stuck or the storage or database fails (Monitoring)"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    511,
+    381,
+    386
+   ],
+   [
+    "replace",
+    511,
+    515,
+    386,
+    387,
+    [
+     " Integrations "
+    ]
+   ],
+   [
+    "equal",
+    515,
+    517,
+    387,
+    389
+   ],
+   [
+    "replace",
+    517,
+    518,
+    389,
+    390,
+    [
+     "- **OpenAPI** description of every instance (`/api/openapi.json`, readable at `/api/docs`; for signed-in people and API tokens, public with `FLOWPLAN_PUBLIC_API_DOCS=true`) with generated TypeScript and Python clients"
+    ]
+   ],
+   [
+    "equal",
+    518,
+    519,
+    390,
+    391
+   ],
+   [
+    "replace",
+    519,
+    525,
+    391,
+    395,
+    [
+     "- MCP server for Claude, ChatGPT and other assistants – with the person's own permissions only",
+     "- Calendar subscriptions and two-way CalDAV, Git connection, web clipper (Chrome Web Store)",
+     "- Marketplace for templates, themes, workflows and Flowlets – take them over or publish your own straight from Flowplan",
+     "- Import from Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote, Markdown, HTML, CSV, Jira and Trello (moving guide)"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    528,
+    395,
+    398
+   ],
+   [
+    "replace",
+    528,
+    530,
+    398,
+    399,
+    [
+     " Does it work offline? "
+    ]
+   ],
+   [
+    "equal",
+    530,
+    531,
+    399,
+    400
+   ],
+   [
+    "replace",
+    531,
+    532,
+    400,
+    401,
+    [
+     "Yes. Documents are always saved in the browser first and synced when the server is reachable. With **Settings → Offline & devices** the device keeps the whole app, all readable pages and records, so you can read and edit without a connection; changes to records are merged field by field afterwards. Encrypted pages and changes to a database's properties and views need a connection. See Work without a connection."
+    ]
+   ],
+   [
+    "equal",
+    532,
+    533,
+    401,
+    402
+   ],
+   [
+    "replace",
+    533,
+    534,
+    402,
+    403,
+    [
+     " How do I move from Notion, Confluence, AFFiNE or Obsidian? "
+    ]
+   ],
+   [
+    "equal",
+    534,
+    535,
+    403,
+    404
+   ],
+   [
+    "replace",
+    535,
+    537,
+    404,
+    405,
+    [
+     "Under **Settings → Import & export → Import**: Notion and Confluence exports, the AFFiNE workspace file, Obsidian vaults (as pages or as a database), plus AppFlowy, Evernote, Google Docs, Microsoft Word (.docx), GoodNotes notebooks (as PDF), Markdown, HTML and CSV. A preview shows what will be imported before anything is created. See Moving to Flowplan."
+    ]
+   ],
+   [
+    "equal",
+    537,
+    538,
+    405,
+    406
+   ],
+   [
+    "replace",
+    538,
+    539,
+    406,
+    407,
+    [
+     " Are there apps? "
+    ]
+   ],
+   [
+    "equal",
+    539,
+    540,
+    407,
+    408
+   ],
+   [
+    "replace",
+    540,
+    541,
+    408,
+    409,
+    [
+     "Flowplan installs from the browser as an app on any device. Desktop apps for macOS, Windows and Linux and the Android app are at flowplan.org/download; the iPhone and iPad app is on the App Store. They connect to any instance, self-hosted ones included. See Apps."
+    ]
+   ],
+   [
+    "equal",
+    541,
+    542,
+    409,
+    410
+   ],
+   [
+    "replace",
+    542,
+    544,
+    410,
+    411,
+    [
+     " How do I back up? "
+    ]
+   ],
+   [
+    "equal",
+    544,
+    545,
+    411,
+    412
+   ],
+   [
+    "replace",
+    545,
+    546,
+    412,
+    413,
+    [
+     "Back up the `/app/data` volume, or let Flowplan do it: scheduled backups and Markdown exports to S3 or Git, and with S3 configured, continuous replication of the database with Litestream – all optionally encrypted with your own key. With PostgreSQL, scheduled backups are `pg_dump` archives. See Storage, S3 and backups."
+    ]
+   ],
+   [
+    "equal",
+    546,
+    547,
+    413,
+    414
+   ],
+   [
+    "replace",
+    547,
+    548,
+    414,
+    415,
+    [
+     " How do I move to another server? "
+    ]
+   ],
+   [
+    "equal",
+    548,
+    549,
+    415,
+    416
+   ],
+   [
+    "replace",
+    549,
+    551,
+    416,
+    417,
+    [
+     "Start a fresh installation on the new server and use **Settings → Instance → Storage & backup → Move instance**: the old instance hands out a one-time move token, the new one pulls the database, uploads and key files server to server, and the downtime is only the final sync, usually minutes. Without that, copy the data volume to the new host and start the same image there, or – with S3 – start with the same `S3_*` variables and an empty volume; Litestream restores the database. See Moving an instance and Restore."
+    ]
+   ],
+   [
+    "equal",
+    551,
+    552,
+    417,
+    418
+   ],
+   [
+    "replace",
+    552,
+    553,
+    418,
+    419,
+    [
+     " Is there AI, and where does my data go? "
+    ]
+   ],
+   [
+    "equal",
+    553,
+    554,
+    419,
+    420
+   ],
+   [
+    "replace",
+    554,
+    555,
+    420,
+    421,
+    [
+     "Only if an admin switches it on, and then per feature and per person. With Ollama on your own server nothing leaves it; with OpenAI, Anthropic, Gemini or another OpenAI-compatible service, the selected text and – where you ask for it – the page go to that provider. Every AI panel names the provider, and the AI never reads more than you may see. See AI."
+    ]
+   ],
+   [
+    "equal",
+    555,
+    556,
+    421,
+    422
+   ],
+   [
+    "replace",
+    556,
+    558,
+    422,
+    423,
+    [
+     " Can I use single sign-on? "
+    ]
+   ],
+   [
+    "equal",
+    558,
+    559,
+    423,
+    424
+   ],
+   [
+    "replace",
+    559,
+    576,
+    424,
+    425,
+    [
+     "Yes: OpenID Connect (Keycloak, Authentik, Zitadel, Entra ID …) with groups mapped to roles and workspaces, sign-in against LDAP or Active Directory, and SCIM provisioning. Passkeys and two-factor sign-in work with or without SSO. See Sign-in."
+    ]
+   ],
+   [
+    "equal",
+    576,
+    589,
+    425,
+    438
+   ],
+   [
+    "replace",
+    589,
+    601,
+    438,
+    450,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`npm run dev`|Development server|",
+     "|`npm run build` / `npm start`|Production build and server|",
+     "|`npm run typecheck`|TypeScript|",
+     "|`npm test`|Core tests (Node test runner, temporary data directories that are removed afterwards)|",
+     "|`npm run test:e2e`|Browser tests (Playwright, desktop and mobile); start a server with its own `FLOWPLAN_DATA_DIR` and set `TEST_BASE_URL`|",
+     "|`npm run build:e2e`|Production build for the browser tests in `.next-e2e` (its server takes the demo sign-in; never in an image). Then `TEST_SERVERS=3 FLOWPLAN_DATA_DIR=/tmp/flowplan-inline-e2e.local npm run test:e2e` starts 3 servers of it, one per worker|",
+     "|`npm run check:standalone`|Runs the standalone build like the container and checks health, persistence and restore|",
+     "|`npm run quality`|Accessibility and performance budgets on the production build: sign-in and a seeded workspace at 1280 and 390 px – no serious axe findings, nothing focusable inside `aria-hidden`, no horizontal scrolling, JavaScript (gzip) and LCP within budget|",
+     "|`npm run test:visual`|Screenshots of key screens against the baselines in `tests/visual/__screenshots__` (`npm run test:visual:update` writes new ones); not part of `npm test`|",
+     "|`npm run gallery`|The UI gallery: every page, dialog, menu and popover as screenshots on one page (desktop and phone, light and dark). Rebuilt every night from main at gallery.flowplan.org, with what changed since the night before; see CONTRIBUTING.md|"
+    ]
+   ],
+   [
+    "equal",
+    601,
+    602,
+    450,
+    451
+   ],
+   [
+    "replace",
+    602,
+    603,
+    451,
+    452,
+    [
+     "Stack: Next.js 16 (App Router), React 19, TypeScript, SQLite (`node:sqlite`) or PostgreSQL (`pg`), TipTap/ProseMirror with Yjs, Zod and Playwright. The documentation's content lives in `docs/` of this repository and changes together with the code; its site is flowplan-docs (docs.flowplan.org), the website in flowplan-website (flowplan.org), the desktop apps in flowplan-desktop; this repository contains the app, the Helm chart (`deploy/helm`) and the n8n node (`integrations/n8n`)."
+    ]
+   ],
+   [
+    "equal",
+    603,
+    605,
+    452,
+    454
+   ],
+   [
+    "replace",
+    605,
+    608,
+    454,
+    455,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    608,
+    612,
+    455,
+    459
+   ],
+   [
+    "replace",
+    612,
+    617,
+    459,
+    462,
+    [
+     " Flowplan on Product Hunt ",
+     " Flowplan on AlternativeTo ",
+     " As seen on Open Source Alternatives"
+    ]
+   ],
+   [
+    "equal",
+    617,
+    620,
+    462,
+    465
+   ],
+   [
+    "replace",
+    620,
+    621,
+    465,
+    466,
+    [
+     "Flowplan speaks German and English natively; every other language is a JSON catalogue in `locales/` that maps the English text to its translation – a missing entry simply shows English, so a language can grow step by step. Pick up an existing catalogue or start a new one: Adding a language explains it in a few steps, and any translation tool that understands JSON works."
+    ]
+   ],
+   [
+    "equal",
+    621,
+    622,
+    466,
+    467
+   ],
+   [
+    "replace",
+    622,
+    636,
+    467,
+    480,
+    [
+     "|Language|Code|Translated|Coverage|",
+     "|---|---|---:|---|",
+     "|🇩🇪 Deutsch (in the code)|`de`|22,020 / 22,020|100 %|",
+     "|🇬🇧 English (in the code)|`en`|22,020 / 22,020|100 %|",
+     "|🇺🇸 English (US) (in the code)|`en-US`|22,020 / 22,020|100 %|",
+     "|🇪🇸 Español|`es`|22,020 / 22,020|Español|",
+     "|🇫🇷 Français|`fr`|22,020 / 22,020|Français|",
+     "|🇮🇳 हिन्दी|`hi`|22,020 / 22,020|हिन्दी|",
+     "|🇵🇱 Polski|`pl`|22,020 / 22,020|Polski|",
+     "|🇵🇹 Português|`pt`|22,020 / 22,020|Português|",
+     "|🇨🇳 简体中文|`zh`|22,020 / 22,020|简体中文|",
+     "|🇷🇺 Русский|`ru`|22,020 / 22,020|Русский|",
+     "|🇹🇼 繁體中文|`zh-Hant`|22,020 / 22,020|繁體中文|"
+    ]
+   ],
+   [
+    "equal",
+    636,
+    637,
+    480,
+    481
+   ],
+   [
+    "replace",
+    637,
+    638,
+    481,
+    482,
+    [
+     "Help translate on translate.flowplan.org – sign in with GitHub; every change arrives as a pull request."
+    ]
+   ],
+   [
+    "equal",
+    638,
+    639,
+    482,
+    483
+   ],
+   [
+    "replace",
+    639,
+    641,
+    483,
+    484,
+    [
+     " Generated from `locales/` with `npm run i18n:readme`; the badges show the current state on translate.flowplan.org. "
+    ]
+   ],
+   [
+    "equal",
+    641,
+    643,
+    484,
+    486
+   ],
+   [
+    "replace",
+    643,
+    659,
+    486,
+    487,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    659,
+    660,
+    487,
+    488
+   ],
+   [
+    "replace",
+    660,
+    669,
+    488,
+    489,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    669,
+    671,
+    489,
+    491
+   ],
+   [
+    "replace",
+    671,
+    672,
+    491,
+    492,
+    [
+     "Flowplan is built in spare time. If it is useful to you, sponsoring on GitHub helps pay for servers and the Apple developer account – and buys time for new features. Not the sponsoring kind? Starring the repository, reporting bugs, translating and telling others about Flowplan help just as much. Thank you!"
+    ]
+   ],
+   [
+    "equal",
+    672,
+    675,
+    492,
+    495
+   ],
+   [
+    "replace",
+    675,
+    676,
+    495,
+    496,
+    [
+     "Contributions are welcome – see CONTRIBUTING.md. Please report security issues privately as described in SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    676,
+    677,
+    496,
+    497
+   ],
+   [
+    "replace",
+    677,
+    678,
+    497,
+    498,
+    [
+     "Flowplan is free software under the GNU Affero General Public License v3.0. If you run a modified version as a network service, you must make its source code available to its users. The n8n node in `integrations/n8n` is MIT-licensed, as n8n requires for community nodes."
+    ]
+   ],
+   [
+    "equal",
+    678,
+    679,
+    498,
+    499
+   ],
+   [
+    "replace",
+    679,
+    684,
+    499,
+    500,
+    [
+     " Free software under the GNU AGPL-3.0 · made with ♥ in Germany by Yannic Schuller · ♥ Sponsor"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "7da3f079df8a+2": {
+  "fn": "userisaziz/google-maps-leads-scraper",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "Download · Website · Watch the video · Buy me a coffee"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    11,
+    6,
+    9,
+    [
+     "Stars",
+     "Release",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    9,
+    12
+   ],
+   [
+    "replace",
+    14,
+    15,
+    12,
+    13,
+    [
+     "Kasaro — residential proxies"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    13,
+    14
+   ],
+   [
+    "replace",
+    16,
+    19,
+    14,
+    15,
+    [
+     "Launch video: find every business, tile by tile"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    33,
+    15,
+    29
+   ],
+   [
+    "replace",
+    33,
+    34,
+    29,
+    30,
+    [
+     "Tile-by-tile scan: tiles light up, leads stream in"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    45,
+    30,
+    41
+   ],
+   [
+    "replace",
+    45,
+    46,
+    41,
+    42,
+    [
+     "- **A health check for every job.** See how complete a run is: missing phones and websites, duplicates, unfinished leads and a completeness score. Run Health Summary."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    42,
+    43
+   ],
+   [
+    "replace",
+    47,
+    48,
+    43,
+    44,
+    [
+     "- **Optional MCP server.** Agents such as Claude Code can drive it through Model Context Protocol. Off by default."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    44,
+    47
+   ],
+   [
+    "replace",
+    51,
+    52,
+    47,
+    48,
+    [
+     "Get the latest build from the Releases page:"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    48,
+    49
+   ],
+   [
+    "replace",
+    53,
+    54,
+    49,
+    50,
+    [
+     "|Your system|File|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    50,
+    51
+   ],
+   [
+    "replace",
+    55,
+    59,
+    51,
+    55,
+    [
+     "|Windows|the `.exe` installer|",
+     "|macOS, Apple Silicon (M1 and later)|the `.dmg` with `arm64` in the name|",
+     "|macOS, Intel|the other `.dmg`|",
+     "|Linux|the `.AppImage`|"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    66,
+    55,
+    62
+   ],
+   [
+    "replace",
+    66,
+    67,
+    62,
+    63,
+    [
+     "**The first launch shows a security warning.** The builds are not code-signed, so macOS and Windows warn you. This is normal for open-source apps and takes one extra click to get past: see Installation troubleshooting. On a Mac that says the app is *damaged*, drag it to Applications and double-click `Fix Damaged App.command` in the disk image."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    72,
+    63,
+    68
+   ],
+   [
+    "replace",
+    72,
+    73,
+    68,
+    69,
+    [
+     "|Your system|What you see|Fix|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    69,
+    70
+   ],
+   [
+    "replace",
+    74,
+    77,
+    70,
+    73,
+    [
+     "|macOS|\"Google Maps Leads Scraper is damaged and can't be opened\"|In the `.dmg`, double-click **`Fix Damaged App.command`** after you drag the app to Applications. Or run `xattr -cr \"/Applications/Google Maps Leads Scraper.app\"` in Terminal.|",
+     "|Windows|\"Windows protected your PC\" (SmartScreen)|Click **More info**, then **Run anyway**.|",
+     "|Linux|The AppImage does not open|Run `chmod +x GoogleMapsLeadsScraper-*.AppImage`, then open it.|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    73,
+    74
+   ],
+   [
+    "replace",
+    78,
+    79,
+    74,
+    75,
+    [
+     "Still stuck? See the full installation troubleshooting guide."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    90,
+    75,
+    86
+   ],
+   [
+    "replace",
+    90,
+    91,
+    86,
+    87,
+    [
+     "Completed scan: 224 leads from 36 base tiles"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    96,
+    87,
+    92
+   ],
+   [
+    "replace",
+    96,
+    97,
+    92,
+    93,
+    [
+     "|Strategy|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    93,
+    94
+   ],
+   [
+    "replace",
+    98,
+    102,
+    94,
+    98,
+    [
+     "|**Quick**|Fastest. Basic fields.|",
+     "|**Standard**|Balanced coverage and speed. Start here.|",
+     "|**Detailed**|Denser grid and deeper scrolling.|",
+     "|**Deep**|Maximum coverage. Slowest.|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    107,
+    98,
+    103
+   ],
+   [
+    "replace",
+    107,
+    108,
+    103,
+    104,
+    [
+     "Name, category, phone, website, **emails found on the business's own site**, full address and coordinates, rating and review count, opening hours, social links, and a link back to Google Maps: 30+ fields in all. The full list is in Features."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    113,
+    104,
+    109
+   ],
+   [
+    "replace",
+    113,
+    114,
+    109,
+    110,
+    [
+     "Campaigns view: plan a city, follow its chunks on one map"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    117,
+    110,
+    113
+   ],
+   [
+    "replace",
+    117,
+    118,
+    113,
+    114,
+    [
+     "A campaign in progress: chunks on the map, coverage and export"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    128,
+    114,
+    124
+   ],
+   [
+    "replace",
+    128,
+    129,
+    124,
+    125,
+    [
+     "A whole province is far too many searches: the app refuses an area that needs more than 200 chunks. Start with a city, check the results, then add the larger towns. How campaigns work, and their limits."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    134,
+    125,
+    130
+   ],
+   [
+    "replace",
+    134,
+    135,
+    130,
+    131,
+    [
+     "|Kind|Plugins|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    131,
+    132
+   ],
+   [
+    "replace",
+    136,
+    141,
+    132,
+    137,
+    [
+     "|**Browser engine**|Chrome via Patchright (default) · Camoufox (Firefox, downloaded in-app with a progress bar)|",
+     "|**HTTP client**|Node fetch (default) · impit (Chrome TLS and HTTP/2 fingerprint, bundled)|",
+     "|**Exporters**|CSV (43 columns, Excel-friendly UTF-8) · JSON · NDJSON · GeoJSON (RFC 7946, WGS 84) · Webhook (HMAC-signed) · HubSpot · Google Sheets|",
+     "|**Automation**|Any exporter can run automatically when a job completes|",
+     "|**AI agents**|MCP server on `127.0.0.1` with a bearer token · stdio server for Claude Desktop and Cursor (read and export only)|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    146,
+    137,
+    142
+   ],
+   [
+    "replace",
+    146,
+    147,
+    142,
+    143,
+    [
+     "An exported campaign opened in QGIS: 614 leads as points"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    143,
+    144
+   ],
+   [
+    "replace",
+    148,
+    149,
+    144,
+    145,
+    [
+     "The file is a standard RFC 7946 `FeatureCollection` in WGS 84 (`EPSG:4326`), with the place ID as the feature ID and the lead's fields as properties, so QGIS, Kepler.gl, PostGIS, GeoPandas and Leaflet all read it as-is. A campaign export keeps the chunk name in `campaign_chunk`. Leads with no usable coordinates are left out, so no stray points land at `0, 0` in the Atlantic."
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    145,
+    146
+   ],
+   [
+    "replace",
+    150,
+    151,
+    146,
+    147,
+    [
+     "Nothing is uploaded and no new dependency was added: the exporter ships with the app. This feature was contributed by Jessé Burlamaque in PR #47."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    156,
+    147,
+    152
+   ],
+   [
+    "replace",
+    156,
+    157,
+    152,
+    153,
+    [
+     "If you want an agent to do the leads work for you, the app serves MCP on your own computer. An agent such as Claude Code can list and filter leads, export them, and start, pause, resume or cancel scans and campaigns. It is off until you turn it on in **Settings → Plugins → AI agents**, which also copies the connection command with your token:"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    163,
+    153,
+    159
+   ],
+   [
+    "replace",
+    163,
+    164,
+    159,
+    160,
+    [
+     "Tools include `list_jobs`, `get_job`, `start_scan`, `pause_job`, `resume_job`, `cancel_job`, `query_leads`, `export_leads`, `plan_campaign` (size and time for a place, starts nothing), `start_campaign`, `campaign_coverage`, `export_campaign`, and `list_plugins`. The agent can only act through these tools, and the scan decisions stay in the app. Campaign tools in detail."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    167,
+    160,
+    163
+   ],
+   [
+    "replace",
+    167,
+    168,
+    163,
+    164,
+    [
+     "Everything is stored in `~/.gmaps-scraper` on your computer. The app sends requests only to the destinations listed in docs/PRIVACY.md, which also explains the data it keeps."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    171,
+    164,
+    167
+   ],
+   [
+    "replace",
+    171,
+    172,
+    167,
+    168,
+    [
+     "- **Unsigned builds.** macOS and Windows show a first-launch warning. See Installation troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    175,
+    168,
+    171
+   ],
+   [
+    "replace",
+    175,
+    176,
+    171,
+    172,
+    [
+     "- **No benchmark yet.** Coverage and speed numbers will be published after the benchmark runs (see benchmarks/README.md). Until then, treat any comparison as unverified."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    179,
+    172,
+    175
+   ],
+   [
+    "replace",
+    179,
+    180,
+    175,
+    176,
+    [
+     "|Layer|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    181,
+    176,
+    177
+   ],
+   [
+    "replace",
+    181,
+    189,
+    177,
+    185,
+    [
+     "|**Desktop shell**|Electron 33, electron-builder, electron-updater|",
+     "|**Language**|TypeScript throughout (main, preload and renderer)|",
+     "|**UI**|React 18, Vite 6, Tailwind CSS 4, Radix UI, TanStack Query, Leaflet and react-leaflet, Sonner, lucide-react|",
+     "|**Scraping**|Patchright and Camoufox for browsers, impit and Node fetch for HTTP, Cheerio for HTML|",
+     "|**Validation**|Zod|",
+     "|**Storage**|better-sqlite3 (WAL): jobs, checkpoint, reviews, telemetry|",
+     "|**Agents**|`@modelcontextprotocol/sdk`|",
+     "|**Testing and lint**|Vitest, ESLint, Prettier, `tsc` typecheck|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    185,
+    186
+   ],
+   [
+    "replace",
+    190,
+    191,
+    186,
+    187,
+    [
+     "There is also a browserless Rust version of the engine in `rust/mapreach`: the same tile planner, checkpoint and block handling, with Google searched over plain HTTP using a Chrome TLS fingerprint. It is a library and command-line tool, not a desktop app. See the rewrite plan."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    194,
+    187,
+    190
+   ],
+   [
+    "replace",
+    194,
+    196,
+    190,
+    192,
+    [
+     "- **Docker.** `rust/mapreach/Dockerfile` builds a small non-root image. Keep the API on your own machine by publishing it to loopback only: `docker run -p 127.0.0.1:8080:8080 -v mapreach-data:/data mapreach serve --bind 0.0.0.0:8080 --token <token>`.",
+     "- **Agent skill.** `skills/google-maps-leads-scraper/SKILL.md` tells an agent how to use the MCP tools and the CLI safely."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    201,
+    192,
+    197
+   ],
+   [
+    "replace",
+    201,
+    202,
+    197,
+    198,
+    [
+     "|Feature|This project|gosom/google-maps-scraper|omkarcloud/google-maps-scraper|Mahanaicoach/google-maps-scraper-kit|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    203,
+    198,
+    199
+   ],
+   [
+    "replace",
+    203,
+    226,
+    199,
+    222,
+    [
+     "|License|MIT|MIT|MIT|AGPL-3.0|",
+     "|GitHub stars (8 Dec 2026)|153|8,672|4,028|2,760|",
+     "|Latest release|v2.4.1|v1.30.1|none|v2.3.2|",
+     "|Desktop app|Yes (Electron)|—|Yes (free download)|—|",
+     "|Web UI|—|Yes|—|Yes|",
+     "|Command line|Yes (`mapreach`)|Yes|Yes|Yes|",
+     "|REST API|Yes (`mapreach serve`, on `main`)|Yes|—|—|",
+     "|MCP server for agents|Yes|Yes|—|—|",
+     "|Agent skill|Yes|Yes|—|—|",
+     "|Docker|Yes (on `main`)|Yes|—|Yes|",
+     "|Export CSV / JSON|Yes / Yes|Yes / Yes|CSV, Excel|Yes / Yes|",
+     "|Export NDJSON, GeoJSON, webhook, HubSpot, Google Sheets|Yes|—|—|—|",
+     "|Emails from business websites|Yes|Yes|Yes|Yes|",
+     "|Reviews|Yes|Yes|Mentioned|Yes|",
+     "|Proxy support|Yes|Yes|—|Yes|",
+     "|Resume after interruption|Yes, from the last finished tile|Yes|—|—|",
+     "|Block classification|Yes (each search is labelled, e.g. CAPTCHA or 429)|—|—|Rate-limit pages mentioned|",
+     "|Multi-chunk campaigns|Yes|Mentioned|—|—|",
+     "|Solves CAPTCHAs|No, by design|—|Mentioned|—|",
+     "|Signed installers|No|n/a (binaries)|—|n/a|",
+     "|API key needed|No|No|—|No|",
+     "|Cost|Free|Free|Free tier: 200 searches a month|Free; sponsored by proxy and data vendors|",
+     "|Windows / macOS / Linux|Yes / Yes / Yes|Yes / Yes / Yes|Windows / macOS|Yes / Yes / Yes|"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    242,
+    222,
+    238
+   ],
+   [
+    "replace",
+    242,
+    243,
+    238,
+    239,
+    [
+     "Run the tests with `npm test`, and typecheck, lint or package with the scripts in Building and testing. The Rust crate runs its own tests with `cargo test` from `rust/mapreach`."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    239,
+    240
+   ],
+   [
+    "replace",
+    244,
+    245,
+    240,
+    241,
+    [
+     "**Want to contribute?** Read Contributing and the Architecture notes first. The engine is split into small modules (grid, cell search, enrichment, resilience, browser, proxy), and the repo has `*.test.ts` files beside the code they test."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    241,
+    244
+   ],
+   [
+    "replace",
+    248,
+    258,
+    244,
+    254,
+    [
+     "- Features: everything the app does, in detail",
+     "- Architecture: how it is built, where your data lives, the project layout",
+     "- Plugins and MCP plan: the design, and measured results",
+     "- Campaigns: how city-wide scans work and their limits",
+     "- Run Health Summary: the per-job data-quality report",
+     "- Installation troubleshooting: the macOS, Windows and Linux first-launch warnings",
+     "- Building and testing",
+     "- Website and releases",
+     "- Changelog",
+     "- Contributing"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    260,
+    254,
+    256
+   ],
+   [
+    "replace",
+    260,
+    263,
+    256,
+    257,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    265,
+    257,
+    259
+   ],
+   [
+    "replace",
+    265,
+    266,
+    259,
+    260,
+    [
+     "**Kasaro** sells residential proxy IPs in 150+ countries, billed by the gigabyte. A long grid does hit Google's rate limits: whatever you paste into **New Scrape → Proxies** is health-checked one by one before the job starts, and rotating them is what keeps a wide scan running."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    260,
+    261
+   ],
+   [
+    "replace",
+    267,
+    268,
+    261,
+    262,
+    [
+     "The banner at the top of this README and the plate on the website are sponsored placements, and every link to them carries the referral code `?ref=abdul`. Kasaro's figures are their own claims from kasaro.com. They have no say in the app, its code, or what it scans."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    271,
+    262,
+    265
+   ],
+   [
+    "replace",
+    271,
+    272,
+    265,
+    266,
+    [
+     "- Jessé Burlamaque — the GeoJSON export for jobs and campaigns, contributed in PR #47."
+    ]
+   ],
+   [
+    "equal",
+    272,
+    274,
+    266,
+    268
+   ],
+   [
+    "replace",
+    274,
+    278,
+    268,
+    269,
+    [
+     "MIT © 2026 Abdul Aziz."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "622886435204+2": {
+  "fn": "jaylfc/taosmd",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "taOSmd"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    12,
+    1,
+    10
+   ],
+   [
+    "replace",
+    12,
+    15,
+    10,
+    11,
+    [
+     "Recall@5 means the correct evidence session lands in the top-5 retrieved, the same retrieval metric other local memory systems publish (96.6% and 95.2% for the two closest published results), measured the same way for a like-for-like comparison. Recall@5 counts a question as found when at least one of its evidence sessions is in the top 5. The LongMemEval-S retrieval headline is 97.0%. The stricter end-to-end Judge measurement on LongMemEval oracle (retrieve, generate, then grade the answer against the reference with an LLM) is a separate, lower number. An earlier 74.6% figure for it was inflated by a verdict-scoring bug (the judge parser counted INCORRECT verdicts as passes), found and fixed on 2026-06-23 (PR #176); corrected, the end-to-end Judge on LongMemEval oracle is in the 43 to 51 percent range on the shipped config (judge-dependent), and the shipped `factual-recall` generator profile (granite4.1:8b at the 12 and 8 GB tiers) lifts it to 54.8 / 60.4 on LongMemEval oracle, parity with the strongest lossless baseline we compared head-to-head (54.0 / 61.2), see docs/benchmarks.md and the research report (N-017, F-016). It is a separate, stricter metric and is never conflated with the Recall@5 retrieval number. Runs offline on anything with 8 GB+ RAM and Python 3.10+: a Pi 4B, an old laptop, an Intel mini PC, a Mac mini, or a 16 GB Orange Pi 5 Plus (our reference low-end). Zero cloud dependencies. Part of the taOS ecosystem. Methodology and comparison notes in docs/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    25,
+    11,
+    21
+   ],
+   [
+    "replace",
+    25,
+    26,
+    21,
+    22,
+    [
+     "The 97.0% on LongMemEval-S was measured on our reference low-end stack (Orange Pi 5 Plus, 16 GB RAM). The same code runs on a Pi 4B, an Intel mini PC, a Mac mini, an old laptop, or a workstation with a GPU, see Hardware Tested. No hidden hosted model doing the heavy lifting off-camera."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    22,
+    24
+   ],
+   [
+    "delete",
+    28,
+    30,
+    24,
+    24
+   ],
+   [
+    "equal",
+    30,
+    40,
+    24,
+    34
+   ],
+   [
+    "replace",
+    40,
+    41,
+    34,
+    35,
+    [
+     "use the static prompt in docs/INSTALL-AGENT-PROMPT.md."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    56,
+    35,
+    50
+   ],
+   [
+    "replace",
+    56,
+    57,
+    50,
+    51,
+    [
+     "The agent will pull the repo, run the install, register itself, append the per-turn rules block to its own instruction file, and verify everything works. After that, every turn it runs it'll check the librarian when it's uncertain, see taosmd/docs/agent-rules.md for the rules block it installs (also available via `taosmd.agent_rules()`)."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    51,
+    54
+   ],
+   [
+    "replace",
+    60,
+    61,
+    54,
+    55,
+    [
+     "**Multiple agents in one framework?** Same install message works. The agent will ask you to name it before registering, so each agent gets its own shelf. The taOSmd service stays one process with one shared set of stores; per-agent isolation is enforced by an `agent` tag on every row, not by separate files. See docs/multi-agent.md for the full naming convention, project-scoped and cross-agent memory, migration scenarios, and a five-agent worked example."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    85,
+    55,
+    79
+   ],
+   [
+    "replace",
+    85,
+    101,
+    79,
+    80,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    109,
+    80,
+    88
+   ],
+   [
+    "replace",
+    109,
+    117,
+    88,
+    89,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    196,
+    89,
+    168
+   ],
+   [
+    "replace",
+    196,
+    199,
+    168,
+    169,
+    [
+     "> **Production leader recipe** for LoCoMo-class workloads: `qwen3.5:9b` generator + `--retrieval-top-k 20 --adjacent-turns 2 --llm-query-expansion --fusion mem0_additive --gen-temp 0.2`. Reproduces 0.68 Overall / 0.55 Single-hop on full 1540 QAs under `gemma4:e2b` judge, see docs/benchmarks.md. All flags available on master as of PR #69."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    202,
+    169,
+    172
+   ],
+   [
+    "replace",
+    202,
+    203,
+    172,
+    173,
+    [
+     "**97.0% Recall@5 on LongMemEval-S** (500 questions, standard test set). Recall@5 is a retrieval metric: did the correct evidence session land in the top-5 retrieved. Harness: `benchmarks/longmemeval_recall.py`. This is the same metric other local memory systems publish (the two closest published results are 96.6% and 95.2%), so it is a like-for-like comparison. The end-to-end Judge number on LongMemEval oracle (retrieve, generate, grade the answer) is reported separately and is a lower, stricter metric; an earlier 74.6% figure was inflated by a judge-parser bug, fixed 2026-06-23 (PR #176), and the corrected range is 43 to 51 percent on LongMemEval oracle with the shipped config; the shipped `factual-recall` generator profile (granite4.1:8b at 12/8 GB) reaches 54.8 / 60.4 on LongMemEval oracle, parity with the strongest lossless baseline we compared head-to-head. See End-to-end Judge."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    173,
+    174
+   ],
+   [
+    "replace",
+    204,
+    205,
+    174,
+    175,
+    [
+     "> These are our own reproducible measurements, not a third-party-audited landscape ranking. Every number pins its metric, models, dataset, and commit so you can re-run it on your own hardware. The LongMemEval-S 97.0% above is Recall@5 (retrieval only, no generation or grading step). The LoCoMo numbers below are judged end-to-end, and there we deliberately report under a strict local judge (`qwen3:4b`) alongside the lenient frontier-judge number other systems publish, so the comparison is honest about what is being measured. See the judge-sensitivity analysis."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    175,
+    176
+   ],
+   [
+    "replace",
+    206,
+    207,
+    176,
+    177,
+    [
+     "See docs/benchmarks.md for the full LongMemEval-S breakdown, the LoCoMo (1540-QA multi-session) measurements with retrieval-architecture ablations, methodology, and per-hardware-tier configuration recommendations (12 / 8 / 4 GB GPU, Orange Pi NPU, RPi 4). The full living research report, methodology and negative results included, lives in docs/research-report.md."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    210,
+    177,
+    180
+   ],
+   [
+    "replace",
+    210,
+    211,
+    180,
+    181,
+    [
+     "|Category|hybrid + expand|raw semantic|"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    212,
+    181,
+    182
+   ],
+   [
+    "replace",
+    212,
+    219,
+    182,
+    189,
+    [
+     "|knowledge-update|**100.0%** (78/78)|100.0%|",
+     "|multi-session|**98.5%** (131/133)|95.5%|",
+     "|single-session-user|**97.1%** (68/70)|90.0%|",
+     "|single-session-assistant|**96.4%** (54/56)|96.4%|",
+     "|temporal-reasoning|**95.5%** (127/133)|94.0%|",
+     "|single-session-preference|90.0% (27/30)|93.3%|",
+     "|**Overall**|**97.0%** (485/500)|95.0% (475/500)|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    222,
+    189,
+    192
+   ],
+   [
+    "replace",
+    222,
+    223,
+    192,
+    193,
+    [
+     "|Strategy|Recall@5|Delta|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    224,
+    193,
+    194
+   ],
+   [
+    "replace",
+    224,
+    228,
+    194,
+    198,
+    [
+     "|Raw cosine|95.0%|baseline|",
+     "|Additive keyword boost|96.6%|+1.6|",
+     "|**Hybrid + query expansion (the 97.0% headline recipe)**|**97.0%**|**+2.0**|",
+     "|All-turns hybrid (harder test)|93.2%|-1.8|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    235,
+    198,
+    205
+   ],
+   [
+    "replace",
+    235,
+    236,
+    205,
+    206,
+    [
+     "|Config|Composite|recall@lag25|recall@lag50|"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    206,
+    207
+   ],
+   [
+    "replace",
+    237,
+    240,
+    207,
+    210,
+    [
+     "|Vector-only|0.752|30%|30%|",
+     "|Full pipeline (+ cross-encoder)|0.752|30%|30%|",
+     "|**Full + Librarian**|**0.810**|**45%**|**55%**|"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    249,
+    210,
+    219
+   ],
+   [
+    "replace",
+    249,
+    250,
+    219,
+    220,
+    [
+     "|Recipe (qwen3.5:9b, full 1540)|Lenient `gemma4:e2b`|Strict `llama3.1:8b`|Strict `qwen3:4b-instruct`|"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    251,
+    220,
+    221
+   ],
+   [
+    "replace",
+    251,
+    254,
+    221,
+    224,
+    [
+     "|**MaxSim + rerank** (`--retrieval-top-k 50 --adjacent-turns 2 --reranker bge-v2-m3 --fusion mem0_additive`)|**0.748**|**0.394**|**0.659**|",
+     "|RRF (`--retrieval-top-k 20 --adjacent-turns 2 --llm-query-expansion --fusion rrf`)|0.723|0.390|0.634|",
+     "|mem0_additive (`--retrieval-top-k 20 --adjacent-turns 2 --llm-query-expansion --fusion mem0_additive`)|0.684|0.387|0.624|"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    257,
+    224,
+    227
+   ],
+   [
+    "replace",
+    257,
+    258,
+    227,
+    228,
+    [
+     "**Judge note.** Our earlier strict judge (`qwen3:4b`) is a thinking model whose current build no longer emits clean YES/NO verdicts, so the strict column now uses two non-thinking judges: `llama3.1:8b` and `qwen3:4b-instruct-2507`. Legacy strict figures from earlier tables (RRF 0.557, mem0_additive 0.540) came from an older `qwen3:4b` build and are not directly comparable to the new judges. See docs/benchmarks.md for the full multi-judge analysis."
+    ]
+   ],
+   [
+    "equal",
+    258,
+    265,
+    228,
+    235
+   ],
+   [
+    "replace",
+    265,
+    266,
+    235,
+    236,
+    [
+     "|Workload|Generator|Fusion + ingest|Temp|Overall (q3:4b / g4:e2b)|Single-hop (g4:e2b)|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    236,
+    237
+   ],
+   [
+    "replace",
+    267,
+    271,
+    237,
+    241,
+    [
+     "|**Best generator**|`qwen3.5:9b` Q4_K_M (5.3 GB)|`mem0_additive`|**0.2**|0.54 / **0.68**|**0.55**|**Validated at full 1540.** Best generator at this tier; pair with the MaxSim+rerank recipe above where the reranker is affordable.|",
+     "|**Best Single-hop** (SH-heavy workloads)|`qwen3.5:9b` Q4_K_M (5.3 GB)|`mem0_additive` + `--emem-edu --emem-edu-no-filter` (extractor: `llama3.1:8b`)|**0.2**|0.52 / 0.67|**0.60**|**Validated at full 1540.** EDU (elementary discourse unit) ingest (one extra LLM call per session) trades −0.02 Overall for +0.07 SH vs the default. q3:4b SH lifts +0.10 (0.25 → 0.35).|",
+     "|Best mem0_additive Single-hop†|`llama3.1:8b` (4.9 GB)|`mem0_additive`|**0.0**|0.51 / 0.65|0.60|Subset 200. Greedy decoding lifted llama Single-hop +0.13 vs temp 0.2 in the temp sweep. Full-1540 validation pending.|",
+     "|**Best temporal reasoning**†|`mistral-small3.2` (~5 GB)|`rrf`|0.2|0.56 / 0.70|0.53|Subset 200. Wins Temporal (0.71). 2.8× slower than qwen, specialty pick only. Full-1540 validation pending.|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    280,
+    241,
+    250
+   ],
+   [
+    "replace",
+    280,
+    281,
+    250,
+    251,
+    [
+     "Full table, the 9B quant cliff (8 quants from Q2 through Q6, including the 8 GB-tier IQ4_XS at 0.55), the answer-prompt-variants and typed-retrieval negative results, judge-sensitivity analysis, and per-hardware-tier configurations in docs/benchmarks.md. Tier breakouts for 4 GB / 8 GB / 16 GB Pi NPU tiers will land as those benches dual-rescore."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    288,
+    251,
+    258
+   ],
+   [
+    "replace",
+    288,
+    315,
+    258,
+    259,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    319,
+    259,
+    263
+   ],
+   [
+    "replace",
+    319,
+    320,
+    263,
+    264,
+    [
+     "taOSmd is a standalone library. Platform features like job scheduling, worker management, gaming detection, and mesh sync live in the host platform (e.g., taOS)."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    327,
+    264,
+    271
+   ],
+   [
+    "replace",
+    327,
+    343,
+    271,
+    272,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    347,
+    272,
+    276
+   ],
+   [
+    "replace",
+    347,
+    348,
+    276,
+    277,
+    [
+     "For multi-turn data where surrounding turns add context, populate an integer position field at ingest and ask `retrieve()` for ±N positional neighbours. Worth +0.089 on LoCoMo same-tier, see docs/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    348,
+    353,
+    277,
+    282
+   ],
+   [
+    "replace",
+    353,
+    369,
+    282,
+    283,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    369,
+    373,
+    283,
+    287
+   ],
+   [
+    "replace",
+    373,
+    374,
+    287,
+    288,
+    [
+     "Score retrieval by sign-bit Hamming similarity instead of full-precision cosine. Each vector collapses to **1 bit per dimension (32× smaller)** with integer-friendly distance, a footprint and CPU-speed win for memory-constrained or SBC deployments. It's **recall-neutral**: −0.001 / +0.005 across both judges on the full 1540-QA LoCoMo set (see docs/benchmarks.md). Off by default; standalone behaviour is unchanged unless you enable it."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    379,
+    288,
+    293
+   ],
+   [
+    "replace",
+    379,
+    384,
+    293,
+    294,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    384,
+    394,
+    294,
+    304
+   ],
+   [
+    "replace",
+    394,
+    395,
+    304,
+    305,
+    [
+     "This makes the extraction-hallucination rate a standing metric rather than a one-off: on LoCoMo, **18.8% of regex-extracted facts were not fully supported by their source** (cross-family verified, `taosmd claims status` prints the live rate). A growing number of tools now measure memory quality; taOSmd measures it and then acts on it. In a pre-registered 200-question sweep the `prefer_verified` gate eliminated served-hallucination outright (a 0.04 served-unsupported rate dropped to 0.00) at no measured cost to answer accuracy or recall. A full tri-judge confirm at n=250 (E-018) then reproduced that under all three judges (strict llama3.1:8b, strict qwen3-4b-instruct, lenient gemma4:e2b): served-hallucination dropped to 0.000 every time, judged accuracy stayed within the 0.02 noise bound (a slight improvement under two of the three), and recall held within bound. With that evidence the gate is now **on by default**, the same pre-registered discipline as every other lever (research report); it is a safe no-op until you populate and verify claims, and `prefer_verified=\"off\"` opts out per call."
+    ]
+   ],
+   [
+    "equal",
+    395,
+    409,
+    305,
+    319
+   ],
+   [
+    "replace",
+    409,
+    419,
+    319,
+    320,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    421,
+    320,
+    322
+   ],
+   [
+    "replace",
+    421,
+    422,
+    322,
+    323,
+    [
+     "`taosmd.recipe_schema()` returns the recipe bundle as a JSON Schema, so a host UI can render any recipe generically. The default is tier-gated: the reranking leader where the cross-encoder is affordable, a lighter recipe (RRF, or the lite profile) on constrained tiers. See docs/benchmarks.md for the per-recipe scores."
+    ]
+   ],
+   [
+    "equal",
+    422,
+    425,
+    323,
+    326
+   ],
+   [
+    "replace",
+    425,
+    426,
+    326,
+    327,
+    [
+     "A recipe sets the baseline; controls are the individual levers you can change on top of it. Every control is defined once in `taosmd/controls.py`, and the standalone dashboard, the `/controls` API, the taOSmd app inside taOS, and this section all read that one registry, so they cannot drift. Each control falls into one of three scopes, and the scope is the honest answer to \"does changing this take effect right away?\":"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    435,
+    327,
+    336
+   ],
+   [
+    "replace",
+    435,
+    442,
+    336,
+    343,
+    [
+     "|Control|Default|What it does|When to turn it on, and the trade-off|Resource cost|",
+     "|---|---|---|---|---|",
+     "|`prefer_verified`|`prefer_verified` (on)|Demotes claims verified as unsupported out of default recall, while keeping them queryable and in the archive.|Eliminates served-hallucination (0.040 to 0.000) at no measured accuracy cost, tri-judge confirmed (E-018). `strict` additionally drops unverified claims and over-trades recall, so it stays opt-in.|No query-time cost; a safe no-op until the verify-pass is populated.|",
+     "|`reranker`|`off`|Re-scores the candidate pool with a cross-encoder (`bge-v2-m3`) before serving.|The F-013 accuracy win where the hardware affords it (a GPU box, or any tier with headroom). Drop it on a Pi-class CPU tier.|A one-time ONNX export of `bge-reranker-v2-m3` (`scripts/export_reranker_onnx.sh`, about 2.2 GB) plus a cross-encoder pass per query.|",
+     "|`fusion`|`rrf`|How dense and lexical hits are combined into one ranking (`rrf`, `mem0_additive`, or `boost`).|`rrf` and `mem0_additive` both beat the older single-recipe guidance at full scale; `boost` suits the smallest tiers.|None; it is a ranking-strategy choice.|",
+     "|`adjacent_turns`|`2` (range 0 to 4)|Includes N positional neighbours around each retrieved hit.|Worth about +0.089 on LoCoMo at 2; surrounding turns add context. Use 1 on a Pi-class tier.|A wider context window per hit (more tokens to the generator).|",
+     "|`graph_expansion`|`0` (off; range 0 to 2000)|Bi-temporal fact readback (Phase 1): appends a derived block of currently-valid knowledge-graph facts connected to the served hits. The int value is the block's token budget; `0` is off. Valid-time only, no `as-of` query surface yet (that is Phase 2).|Reads the already-populated fact store back into the answer context, aimed at the LoCoMo temporal and open-domain weak spot (E-024). Ships default-off: EventQA validation (E-025) is still pending, and it injects derived (not verbatim-turn) facts.|One KG read over the served hits' entities plus the added context tokens (up to the budget).|"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    445,
+    343,
+    346
+   ],
+   [
+    "replace",
+    445,
+    450,
+    346,
+    351,
+    [
+     "|Control|Default|What it does|When to turn it on, and the trade-off|Resource cost|",
+     "|---|---|---|---|---|",
+     "|`embedder`|`arctic-embed-s`|Which ONNX dense embedder backs retrieval, set at setup (`arctic-embed-s`, `minilm-onnx` or `mdbr-leaf-ir`).|`arctic-embed-s` scores +0.057 judged retrieval over MiniLM at the same 384 dims and latency. MiniLM is the model the 97.0% Recall@5 headline was measured on; on that same LongMemEval-S Recall@5 run arctic-embed-s scores 95.6% (478/500 vs 485/500, research report N-031).|A one-time model fetch; changing it re-embeds the whole store.|",
+     "|`binary_quant`|`off`|Stores 1 bit per dimension instead of full-precision floats.|32x smaller vector footprint, recall-neutral; for SBC and low-memory tiers.|Re-embed to apply; then 32x smaller vectors and cheaper CPU distance.|",
+     "|`late_interaction`|`off`|Token-level MaxSim scoring; the store is built with per-token vectors.|Lifts evidence recall from 0.64 to 0.85 on LoCoMo, CPU-only, with no GPU or reranker.|Re-index to apply; then about 110 ms per query on a 16-core CPU.|"
+    ]
+   ],
+   [
+    "equal",
+    450,
+    453,
+    351,
+    354
+   ],
+   [
+    "replace",
+    453,
+    457,
+    354,
+    358,
+    [
+     "|Control|Default|What it does|When to turn it on, and the trade-off|Resource cost|",
+     "|---|---|---|---|---|",
+     "|`self_verify`|`off`|A CoVe-style check of the draft answer against the retrieved evidence, run in your answer-generation.|The dominant answer-quality lever on LongMemEval oracle (the F-013 end-to-end Judge figures it was measured against were inflated by a since-fixed judge-parser bug, research report N-017; self-verify remains the strongest answer-prompt lever). taOSmd serves memory and does not generate answers, so this belongs in your answer-gen, paired with `reranker` for the verified-answer config.|A second LLM pass per answer; roughly doubles answer latency.|",
+     "|`generator_profile`|`balanced`|Selects the answer generator by workload. `balanced` (qwen3.5:9b on 12/8 GB, llama3.1:8b on 4 GB) is the multi-session and long-context leader and reproduces the previous behaviour.|Switch to `factual-recall` (granite4.1:8b on 12/8 GB, llama3.1:8b on 4 GB) for single-fact retrieval QA. It wins single-fact QA (LongMemEval oracle, 54.8 Qwen / 60.4 llama full-500) but loses LoCoMo (0.475 vs 0.515 external judge), so it is opt-in. Set with `taosmd generator-profile set <id>` or from the dashboard Settings view (global, or per agent via the scope selector). On devices too small for a local generator the profile resolves to retrieval-only.|Loads a different generator model; `factual-recall` at the 12 and 8 GB tiers requires granite4.1:8b (4.9 GB q4).|"
+    ]
+   ],
+   [
+    "equal",
+    457,
+    466,
+    358,
+    367
+   ],
+   [
+    "replace",
+    466,
+    471,
+    367,
+    372,
+    [
+     "|Preset|`reranker`|`prefer_verified`|`fusion`|`adjacent_turns`|For|",
+     "|---|---|---|---|---|---|",
+     "|Minimal|`off`|`off`|`rrf`|1|Fastest and lightest: plain retrieval, weak hardware or speed-first.|",
+     "|Quality|`bge-v2-m3`|`prefer_verified`|`rrf`|2|Best accuracy with the verified gate on (pair with `self_verify` in your answer-gen).|",
+     "|Integrity|`bge-v2-m3`|`strict`|`rrf`|2|Maximum purity: the strict gate drops unverified claims for auditable, zero-served-hallucination recall.|"
+    ]
+   ],
+   [
+    "equal",
+    471,
+    472,
+    372,
+    373
+   ],
+   [
+    "replace",
+    472,
+    473,
+    373,
+    374,
+    [
+     "The numbers above are cross-linked to their measurements in docs/benchmarks.md, and the full method and provenance for each lever are in the research report (F-010 embedder, F-011 recall gate, F-013 reranking and self-verification, E-018 the tri-judge gate confirm)."
+    ]
+   ],
+   [
+    "equal",
+    473,
+    486,
+    374,
+    387
+   ],
+   [
+    "replace",
+    486,
+    495,
+    387,
+    396,
+    [
+     "|Setting (`config.json` key)|Environment variable|Default|What it does|",
+     "|---|---|---|---|",
+     "|`llm_endpoint.url`|`TAOSMD_LLM_URL`|`http://localhost:11434`|Base URL for the librarian LLM stages when a caller passes no `llm_url` (CatalogPipeline, the nightly cron, crystallize, reflect, query expansion, `taosmd verify`). Setting it explicitly also marks it as a gateway (see `llm.band`).|",
+     "|`llm_endpoint.backend`|`TAOSMD_LLM_BACKEND`|`ollama`|`ollama` or `openai` (OpenAI-compatible `/v1/chat/completions`).|",
+     "|`llm.band`|`TAOSMD_LLM_BAND`|`background`|Sent as the `X-Taos-Band` header on router calls, only when `llm_endpoint.url` or `TAOSMD_LLM_URL` is set explicitly; the job id the gateway returns is logged.|",
+     "|`embed_device`|`TAOSMD_EMBED_DEVICE`|`auto`|Device for the local sentence-transformers embedder (MiniLM / arctic-embed-s, and ColBERT when routed through local mode) and the cross-encoder reranker's ONNX execution provider: `auto`, `cpu` or `cuda:N` (any GPU index from 0). For the reranker, any `cuda` value only turns on CUDA: it does not pick that GPU, `auto` means CPU, and a configured `cross_encoder_provider` role wins. An invalid value logs one warning and falls back to `auto`.|",
+     "|`embed_route.url`|`TAOSMD_EMBED_ROUTE_URL`|`http://localhost:7832`|Base URL of the QMD embed server for `embed_mode=\"qmd\"`.|",
+     "|`gpu.require_lease`|`TAOSMD_GPU_REQUIRE_LEASE`|`false`|When true, `VectorMemory`'s local GPU models (the sentence-transformers and ColBERT embedders) run on CPU unless a GPU lease is held. Standalone installs leave this off.|",
+     "|`gpu.lease_url`|`TAOSMD_GPU_LEASE_URL`|unset|Lease service URL used with `gpu.require_lease`. With the lease required and no URL configured, `VectorMemory` refuses to start with an error naming this setting; there is no localhost fallback.|"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    498,
+    396,
+    399
+   ],
+   [
+    "replace",
+    498,
+    499,
+    399,
+    400,
+    [
+     "taOSmd can expose its memory over the Model Context Protocol so any MCP-capable agent (Claude Desktop, Cursor, Codex, OpenWebUI, …) can read and write memory directly, no custom integration. The server is local-first and offline: it speaks the **stdio** transport (the standard for desktop MCP clients), with no network listener and no cloud dependency."
+    ]
+   ],
+   [
+    "equal",
+    499,
+    519,
+    400,
+    420
+   ],
+   [
+    "replace",
+    519,
+    524,
+    420,
+    421,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    524,
+    528,
+    421,
+    425
+   ],
+   [
+    "replace",
+    528,
+    549,
+    425,
+    446,
+    [
+     "|Tool|Purpose|",
+     "|---|---|",
+     "|`memory_ingest(text, agent, project=None, role=None, timestamp=None, session_id=None, turn_index=None, session_date=None)`|Store a transcript/note in an agent's memory (optionally tagged with a project and session position)|",
+     "|`memory_search(query, agent, limit=5, project=None, also_include=None, collection=None)`|Retrieve passages relevant to a query; scope to a project, optionally read other agents' memories within it, or add a granted collection|",
+     "|`memory_answer_context(query, agent, budget_tokens, project=None, also_include=None, collection=None, limit=None, neighbors=2, now=None, include_facts=False, grow=True)`|The dated, token-budgeted context to answer from, plus the reader guidance (same as `answer_context()` and `POST /answer-context`)|",
+     "|`memory_list_projects()`|List projects that have stored memories|",
+     "|`memory_list_collections(project=None)`|List collections, optionally only those linked to a project|",
+     "|`memory_list_shelves(project)`|List the agent shelves within a project|",
+     "|`memory_pending_list(agent)`|List KG-update decisions awaiting review|",
+     "|`memory_pending_resolve(decision_id, decision, note=\"\")`|Resolve a pending decision (`accept`/`reject`/`modify`)|",
+     "|`memory_stats(agent)`|Lightweight per-agent stats|",
+     "|`a2a_channels()`|List all named channels on the A2A bus|",
+     "|`a2a_members(channel)`|List distinct sender names observed on a channel|",
+     "|`a2a_send(channel, sender, body, reply_to=None, refs=None, blocks=None)`|Post a message to a channel|",
+     "|`a2a_read(channel, since=None, limit=50)`|Read messages from a channel, oldest-first|",
+     "|`a2a_join(channel, agent)`|Announce an agent's presence on a channel with a join marker|",
+     "|`task_add(title, created_by, body=None, project=None, assignee=None, priority=0, depends_on=None)`|Add a task to the dependency-aware task graph|",
+     "|`task_ready(project=None, assignee=None, limit=20)`|The ready queue: open tasks with no open blockers|",
+     "|`task_prime(project=None, assignee=None)`|The session-handoff briefing for the task graph|",
+     "|`task_update(task_id, status=None, assignee=None, priority=None, body=None)`|Update a task|",
+     "|`task_edge(from_id, to_id, edge_type, created_by, remove=False)`|Add or remove an edge between two tasks|"
+    ]
+   ],
+   [
+    "equal",
+    549,
+    550,
+    446,
+    447
+   ],
+   [
+    "replace",
+    550,
+    551,
+    447,
+    448,
+    [
+     "It reuses the same shared service layer as the local HTTP/REST server, so behaviour matches the Python API and CLI exactly. The MCP server is additive and opt-in, it only runs when you start it; standalone use is untouched, and `import taosmd` works whether or not the `mcp` SDK is installed."
+    ]
+   ],
+   [
+    "equal",
+    551,
+    612,
+    448,
+    509
+   ],
+   [
+    "replace",
+    612,
+    619,
+    509,
+    510,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    619,
+    629,
+    510,
+    520
+   ],
+   [
+    "replace",
+    629,
+    631,
+    520,
+    522,
+    [
+     "- **97.0% Recall@5** on LongMemEval-S (retrieval metric, like-for-like with the 96.6% and 95.2% other local memory systems publish), measured on our low-end reference stack; plus a separate end-to-end Judge number on LongMemEval oracle (retrieve, generate, grade); an earlier 74.6% figure for it was inflated by a since-fixed judge-parser bug and corrected to the 43 to 51 percent range on LongMemEval oracle with the shipped config; the shipped `factual-recall` profile (granite4.1:8b at 12/8 GB) reaches 54.8 / 60.4 on LongMemEval oracle, parity with the strongest lossless baseline we compared head-to-head (methodology, research report N-017, F-016)",
+     "- **BEAM long-context benchmark**, an early, fully-provenanced local-tier number on the BEAM suite (ICLR 2026; conversations to 1M+ tokens, graded by the benchmark authors' own nugget judge): BEAM-100K 47.0% (n=100) and BEAM-1M 37.5% (75/200) as measured (F-014), confirmed at 40.0% (80/200) by the hardened re-run (E-017) with the empty-answer-equals-FAIL guard, both with the local 9B. The published frontier-class number at 1M is a 70.1% pass rate (see the benchmark docs for its source), so this is an honest local-tier result on a hard benchmark, not a leaderboard win, published with its methodology and negative results; the BEAM runner is not on master yet, it lives on branch `feat/beam-runner` (numbers)"
+    ]
+   ],
+   [
+    "equal",
+    631,
+    632,
+    522,
+    523
+   ],
+   [
+    "replace",
+    632,
+    633,
+    523,
+    524,
+    [
+     "- **Framework-agnostic**, Python API, CLI, MCP server, and local HTTP/REST API work with any agent framework"
+    ]
+   ],
+   [
+    "equal",
+    633,
+    634,
+    524,
+    525
+   ],
+   [
+    "replace",
+    634,
+    636,
+    525,
+    527,
+    [
+     "- **Late-interaction retrieval (opt-in)**, token-level MaxSim scoring lifts evidence recall from 0.64 to 0.85 on LoCoMo and runs in about 110ms per query on a 16-core CPU, no GPU or reranker needed (numbers)",
+     "- **Upgraded low-tier embedding default**, fresh low-end installs now use `snowflake-arctic-embed-s` for dense retrieval: +0.057 judged retrieval quality on the full 1540-QA LoCoMo set (0.730 vs 0.674 for MiniLM) at the same 384 dimensions and the same latency, about 13ms per embed on an Orange Pi. MiniLM is still supported and is the model the 97.0% headline was measured on; on LongMemEval-S Recall@5 arctic-embed-s scores 95.6% to MiniLM's 97.0% (research report N-031) (numbers)"
+    ]
+   ],
+   [
+    "equal",
+    636,
+    638,
+    527,
+    529
+   ],
+   [
+    "replace",
+    638,
+    639,
+    529,
+    530,
+    [
+     "- **Dependency-aware task graph**, `taosmd tasks` gives multi-agent teams a ready queue (open tasks with no open blockers) and a `prime` briefing endpoint for session handoffs; every mutation is an append-only archive event, so the task tables are replayable history (concept credit: beads)"
+    ]
+   ],
+   [
+    "equal",
+    639,
+    642,
+    530,
+    533
+   ],
+   [
+    "replace",
+    642,
+    643,
+    533,
+    534,
+    [
+     "- **Provable Memory (recall gate on by default)**, because the archive keeps every source span, taOSmd can verify each extracted fact against the spans it came from, mark it supported or unsupported, and demote (never delete) the unsupported ones at recall. The `prefer_verified` gate ships on by default (a full tri-judge confirm eliminated served-hallucination at no accuracy cost) and is a safe no-op until you run the verify-pass. That makes the extraction-hallucination rate a measurable, standing number: 18.8% of regex-extracted facts on LoCoMo were not fully supported by their source, cross-family verified. Extraction-based systems that discard the source cannot measure this; we can (methodology)"
+    ]
+   ],
+   [
+    "equal",
+    643,
+    669,
+    534,
+    560
+   ],
+   [
+    "replace",
+    669,
+    670,
+    560,
+    561,
+    [
+     "Or download directly from HuggingFace."
+    ]
+   ],
+   [
+    "equal",
+    670,
+    704,
+    561,
+    595
+   ],
+   [
+    "replace",
+    704,
+    705,
+    595,
+    596,
+    [
+     "|Backend|Speed|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    705,
+    706,
+    596,
+    597
+   ],
+   [
+    "replace",
+    706,
+    709,
+    597,
+    600,
+    [
+     "|ONNX Runtime (CPU)|not published|Recommended|",
+     "|RKNN (NPU)|16.7ms|Works on RK3588|",
+     "|PyTorch (CPU)|64ms|Heaviest, most compatible|"
+    ]
+   ],
+   [
+    "equal",
+    709,
+    712,
+    600,
+    603
+   ],
+   [
+    "replace",
+    712,
+    713,
+    603,
+    604,
+    [
+     "|Tier|Example|RAM|LLM runtime|"
+    ]
+   ],
+   [
+    "equal",
+    713,
+    714,
+    604,
+    605
+   ],
+   [
+    "replace",
+    714,
+    718,
+    605,
+    609,
+    [
+     "|**Reference low-end (primary author target)**|Orange Pi 5 Plus|16 GB|rkllama on RK3588 NPU|",
+     "|SBC|Raspberry Pi 4B / 5|8 GB|Ollama on CPU|",
+     "|Mini PC / old laptop|Intel NUC, Mac mini, Lenovo Tiny|8 to 16 GB|Ollama on CPU|",
+     "|Desktop / workstation|Any Linux/macOS box with NVIDIA GPU|16 GB+|Ollama on GPU|"
+    ]
+   ],
+   [
+    "equal",
+    718,
+    725,
+    609,
+    616
+   ],
+   [
+    "replace",
+    725,
+    726,
+    616,
+    617,
+    [
+     "|Component|Model|Purpose|Runtime|"
+    ]
+   ],
+   [
+    "equal",
+    726,
+    727,
+    617,
+    618
+   ],
+   [
+    "replace",
+    727,
+    735,
+    618,
+    626,
+    [
+     "|**Embedding**|all-MiniLM-L6-v2 (22M params)|Semantic vector search|ONNX Runtime on ARM CPU|",
+     "|**Embedding (alt)**|embeddinggemma-300M|Higher-quality 768-dim embeddings (vs MiniLM 384-dim)|qmd serve (llama.cpp, CPU)|",
+     "|**Reranker**|Qwen3-Reranker-0.6B|Result reranking|qmd serve (llama.cpp, CPU); rkllama NPU build installed but not used by default|",
+     "|**Query Expansion**|qmd-query-expansion 1.7B|Search query enrichment|qmd serve (llama.cpp, CPU)|",
+     "|**LLM (extraction + answering)**|Qwen3-4B|Fact extraction + QA from context|rkllama on RK3588 NPU|",
+     "|**Vector Store**|SQLite + numpy|Cosine similarity search|CPU|",
+     "|**Full-Text Search**|SQLite FTS5|Keyword search over archive|CPU|",
+     "|**Knowledge Graph**|SQLite|Temporal entity-relationship triples|CPU|"
+    ]
+   ],
+   [
+    "equal",
+    735,
+    740,
+    626,
+    631
+   ],
+   [
+    "replace",
+    740,
+    741,
+    631,
+    632,
+    [
+     "|Model|Size|Source|"
+    ]
+   ],
+   [
+    "equal",
+    741,
+    742,
+    632,
+    633
+   ],
+   [
+    "replace",
+    742,
+    747,
+    633,
+    638,
+    [
+     "|all-MiniLM-L6-v2 ONNX|90MB|onnx-models/all-MiniLM-L6-v2-onnx|",
+     "|embeddinggemma-300M GGUF|~320MB|Auto-fetched by `qmd` (CPU embedding backend)|",
+     "|Qwen3-Reranker-0.6B|639MB|GGUF Q8_0, auto-fetched by `qmd` (an RKLLM build ships with rkllama but is optional)|",
+     "|qmd-query-expansion 1.7B|1.28GB|GGUF q4_k_m, auto-fetched by `qmd`|",
+     "|Qwen3-4B RKLLM|4.6GB|dulimov/Qwen3-4B-rk3588-1.2.1-base|"
+    ]
+   ],
+   [
+    "equal",
+    747,
+    765,
+    638,
+    656
+   ],
+   [
+    "replace",
+    765,
+    766,
+    656,
+    657,
+    [
+     "Backups). Anyone with a copy of both the archive"
+    ]
+   ],
+   [
+    "equal",
+    766,
+    774,
+    657,
+    665
+   ],
+   [
+    "replace",
+    774,
+    778,
+    665,
+    666,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    778,
+    788,
+    666,
+    676
+   ],
+   [
+    "replace",
+    788,
+    794,
+    676,
+    677,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    794,
+    802,
+    677,
+    685
+   ],
+   [
+    "replace",
+    802,
+    803,
+    685,
+    686,
+    [
+     "**Security note:** the server binds `127.0.0.1` by default and has no authentication unless you configure a token, which is fine on localhost because any local process already has the Python API. If you pass `--host 0.0.0.0` to expose it on a LAN, set a bearer token first (see Optional bearer token auth) and keep the port behind your own network controls. Admin routes take a separate token (`taosmd config set-admin-token` or `TAOSMD_ADMIN_TOKEN`, falling back to the server token), and A2A bus reads and history imports have their own registry-token rules, documented in taosmd/docs/a2a-comms.md."
+    ]
+   ],
+   [
+    "equal",
+    803,
+    806,
+    686,
+    689
+   ],
+   [
+    "replace",
+    806,
+    807,
+    689,
+    690,
+    [
+     "|Method|Path|Request|Response|"
+    ]
+   ],
+   [
+    "equal",
+    807,
+    808,
+    690,
+    691
+   ],
+   [
+    "replace",
+    808,
+    832,
+    691,
+    715,
+    [
+     "|`GET`|`/health`|(none)|`{\"status\": \"ok\", \"version\": <str>, \"capabilities\": [<str>], \"sealing\": <str>, \"sealing_redacted\": <bool>, \"vectors\": <str>}`; `vectors` is `on`, `hidden_unclear` (turns were left out of vector search because they have the words of a memory hidden by an early version, see `GET /stats`), `reindex_needed`, `rebuild_unfinished`, `off` (vectors are disabled, or the last one could not be made or was refused) or `unknown` (no store open yet, or a remote embedder that was not asked yet)|",
+     "|`GET`|`/version`|(none)|`{\"version\", \"commit\", \"commit_source\", \"built_at\", \"built_at_source\", \"capabilities\"}`|",
+     "|`POST`|`/ingest`|`{\"text\": str, \"agent\": str, \"project\"?: str, \"timestamp\"?: number\\|str, \"role\"?: str, \"source_id\"?: str, \"session_id\"?: str, \"turn_index\"?: int, \"session_date\"?: str}`|`{\"archived\": int, \"agent\": str, \"project\": str\\|null, \"data_dir\": str, ...}` (adds `\"vector_failures\": int` and `\"degraded\": true` when the embedder fails, and `\"claim_failures\": int` when the claims of a turn could not be written). A `timestamp` that is not a number or an offset-aware ISO-8601 string is a `400`. A `session_id` over 200 characters or with control characters is left out of the stored turn, so session expansion cannot find it. A retried `source_id` on the same shelf reports a duplicate and archives nothing new; an archived turn that never got its vector gets its claims and vector then (not while vectors are off).|",
+     "|`POST`|`/ingest/batch`|`{\"items\": [{\"text\": str, \"id\"?: str, \"metadata\"?: obj}], \"agent\": str, \"project\"?: str}`|`{\"ingested\": int, \"skipped\": int, ...}` (adds the same failure fields as `/ingest`)|",
+     "|`POST`|`/search`|`{\"query\": str, \"agent\": str, \"limit\"?: int, \"project\"?: str, \"also_include\"?: [str], \"mode\"?: \"bm25\", \"collection\"?: str, \"collections\"?: [str], \"collections_only\"?: bool}`|`{\"hits\": [...]}`|",
+     "|`GET`|`/search`|`?q=<query>&agent=<agent>&limit=<int>&project=<id>&also_include=a,b&mode=bm25&collections=a,b&collections_only=true`|`{\"hits\": [...]}`|",
+     "|`POST`|`/answer-context`|`{\"query\": str, \"agent\": str, \"budget_tokens\": int, \"limit\"?, \"project\"?, \"also_include\"?, \"mode\"?, \"collections\"?, \"now\"?, \"neighbors\"?, \"include_facts\"?}`|`{\"context\", \"guidance\", \"sessions_included\", \"sessions_trimmed\", \"sessions_dropped\", \"hits_total\", \"tokens_used\", \"budget_available\", \"expanded\"}`|",
+     "|`GET`|`/projects`|(none)|`{\"projects\": [{\"project_id\", \"agents\", \"last_ingest\"}]}`|",
+     "|`GET`|`/shelves`|`?project=<id>`|`{\"shelves\": [{\"agent\", \"facts\", \"last_ingest\"}]}`|",
+     "|`GET`|`/pending`|`?agent=<agent>&limit=<int>`|`{\"pending\": [...]}`|",
+     "|`POST`|`/pending/resolve`|`{\"id\": str, \"decision\": \"accept\"\\|\"reject\"\\|\"modify\", \"note\"?: str}`|`{\"ok\": bool, \"applied_kg\": bool, \"resolution\": str}`|",
+     "|`GET` / `POST`|`/controls`|GET: (none); POST `{\"preset\": id}` or `{\"values\": {control: value}}`|GET `{\"settings\", \"schema\"}`; POST `{\"settings\", \"errors\"}`. Any rejected value makes the POST a `400` with the same body, and the valid values in it are still saved; an unknown preset or empty body is a `400` with `{\"error\"}`|",
+     "|`GET` / `POST`|`/generator-profile`|`GET ?agent=`; `POST {\"profile_id\": str, \"agent\"?: str}`|`{\"profiles\", \"active\", \"scope\"}`|",
+     "|`GET`|`/stats`|`?scope=`|dashboard overview counts plus a `stores` block with per-store counts (`kg`, `vector`, `archive`, `catalog`, `crystals`), and `sealing`: secrets blanked for good, when last, keys waiting for a re-wrap, and `vectors`: `{\"state\", \"unclear_hidden\", \"agents\": {name: count}, \"message\"}`, the turns left out of vector search because they cannot be told from a memory hidden by an early version (number and agents follow `?scope=`; `message` says what to do and is empty at 0), and `claims_pending`: the number of archived turns still waiting for their claims after a failed claims write (follows `?scope=`; they come back by themselves)|",
+     "|`GET`|`/memories`|`?scope=&limit=`|`{\"memories\": [...]}` (recent memories)|",
+     "|`GET`|`/graph`|`?limit=&as_of=`|knowledge-graph nodes and edges, optionally as of a past time|",
+     "|`GET`|`/graph/activations`|`?since=&window=&limit=`|recently touched graph entities|",
+     "|`POST`|`/tasks`|`{\"title\": str, \"body\"?, \"project\"?, \"assignee\"?, \"priority\"?, \"depends_on\"?: [id]}`|task object|",
+     "|`GET`|`/tasks`|`?status=&project=&assignee=&limit=`|`{\"tasks\": [...]}`|",
+     "|`GET`|`/tasks/ready`|`?project=&assignee=&limit=`|unblocked tasks, priority order|",
+     "|`GET`|`/tasks/prime`|`?project=&assignee=`|`{\"text\": <briefing>, \"tasks\": [...]}`|",
+     "|`GET`|`/tasks/edges`|`?from_id=&to_id=&type=&project=&limit=`|`{\"edges\": [...]}`|",
+     "|`POST`|`/tasks/{id}`|`{\"status\"?, \"assignee\"?, \"priority\"?, \"body\"?}`|updated task|",
+     "|`POST`|`/tasks/{id}/edges` (+ `/edges/remove`)|`{\"to_id\": str, \"type\": \"blocks\"\\|\"parent\"\\|\"relates\"\\|\"duplicates\"}`|edge receipt|"
+    ]
+   ],
+   [
+    "equal",
+    832,
+    835,
+    715,
+    718
+   ],
+   [
+    "replace",
+    835,
+    836,
+    718,
+    719,
+    [
+     "Collections (`/collections`, `/collections/{id}`, link, grants, index) are documented in docs/collections.md, and the shelf lifecycle routes (`POST /shelves`, `/shelves/{id}/archive`, `/shelves/{id}/unarchive`) in docs/multi-agent.md."
+    ]
+   ],
+   [
+    "equal",
+    836,
+    851,
+    719,
+    734
+   ],
+   [
+    "replace",
+    851,
+    859,
+    734,
+    735,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    859,
+    873,
+    735,
+    749
+   ],
+   [
+    "replace",
+    873,
+    874,
+    749,
+    750,
+    [
+     "|Field|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    874,
+    875,
+    750,
+    751
+   ],
+   [
+    "replace",
+    875,
+    879,
+    751,
+    755,
+    [
+     "|`commit`|40-char sha of the build, or `null`|",
+     "|`commit_source`|`\"git\"` (resolved from the checkout), `\"build-stamp\"` (packaged `taosmd/_build_info.py`), or `null`|",
+     "|`built_at`|ISO 8601 UTC build or install time, or `null`|",
+     "|`built_at_source`|`\"build-stamp\"`, `\"install\"` (dist-info mtime), or `null`|"
+    ]
+   ],
+   [
+    "equal",
+    879,
+    884,
+    755,
+    760
+   ],
+   [
+    "replace",
+    884,
+    885,
+    760,
+    761,
+    [
+     "|Method|Path|Request|Response|"
+    ]
+   ],
+   [
+    "equal",
+    885,
+    886,
+    761,
+    762
+   ],
+   [
+    "replace",
+    886,
+    891,
+    762,
+    767,
+    [
+     "|`POST`|`/a2a/send`|`{\"from\": str, \"body\": str, \"thread\"?: str, \"reply_to\"?: str, \"kind\"?, \"refs\"?, \"blocks\"?}`|send receipt with the new message `id`|",
+     "|`GET`|`/a2a/messages`|`?thread=<str>&since=<unix-ts>&limit=<int>`|`{\"messages\": [...]}` (oldest-first)|",
+     "|`GET`|`/a2a/stream`|`?thread=<str>&since=<unix-ts>`|SSE stream (`text/event-stream`), one JSON message per `data:` frame|",
+     "|`GET`|`/a2a/channels`|(none)|`{\"channels\": [...]}` (list of all named channels)|",
+     "|`GET`|`/a2a/members`|`?channel=<name>`|`{\"members\": [...]}` (distinct sender names on the channel)|"
+    ]
+   ],
+   [
+    "equal",
+    891,
+    892,
+    767,
+    768
+   ],
+   [
+    "replace",
+    892,
+    893,
+    768,
+    769,
+    [
+     "The bus also has mentions, a per-consumer inbox with cursors and acks, read receipts, threads with membership, history import, per-channel ACLs and admin routes (rename, delete, supersede a message). Those routes, their auth rules (the read gate on bus `GET` routes, registry tokens, the admin token) and the strict query-parameter checks are documented in taosmd/docs/a2a-comms.md."
+    ]
+   ],
+   [
+    "equal",
+    893,
+    904,
+    769,
+    780
+   ],
+   [
+    "replace",
+    904,
+    913,
+    780,
+    789,
+    [
+     "|Tab|What it does|Keyboard path|API / CLI path|",
+     "|---|---|---|---|",
+     "|**Home**|Overview: stat cards (total memories, agents, projects, verified facts), a memory-growth chart, the verification-coverage donut (verified, unverified, flagged, with the live hallucination rate), top categories, agents and projects, and a recent-memories list. The scope selector switches between all memory, the reserved `user` namespace and one agent.|Tab to the scope select|`GET /stats?scope=`, `GET /memories?scope=&limit=`; `taosmd claims status` for the live rate|",
+     "|**Memory**|Searches what an agent remembers.|Type in the query and agent fields, Enter runs the search|`POST /search`, `taosmd.search()`, MCP `memory_search`|",
+     "|**Explorer**|The temporal knowledge graph as a force-directed galaxy: entities sized by connectivity, relations as edges, superseded facts faded, a time scrubber for \"as of\" views, and click-to-detail on a node. The layout (`d3-force`) is bundled, so the view stays offline.|Time scrubber: Left/Down and Right/Up step a day, Page Down/Page Up a week, Home/End jump to the oldest and newest; the \"current / all facts\" toggle and \"return to now\" are buttons. Panning, zooming and selecting a node are pointer-only today (a screen-reader list names the top 30 entities).|`GET /graph?limit=&as_of=`, `GET /graph/activations`|",
+     "|**Projects**|Lists projects, then the agent shelves in the chosen project.|Tab to a project button, Enter|`GET /projects`, `GET /shelves?project=`; `taosmd projects`, `taosmd shelves`|",
+     "|**Pending**|Lists knowledge-graph updates waiting for review (read-only here).|Enter in the agent field reloads|`GET /pending?agent=`; resolve with `POST /pending/resolve` or `taosmd review`|",
+     "|**A2A channels**|Live channel monitor: history backfill plus live SSE updates, and the member list.|Tab to a channel button, Enter|`GET /a2a/channels`, `GET /a2a/messages?thread=`, `GET /a2a/stream`, `GET /a2a/members`; `taosmd a2a-watch`|",
+     "|**Settings**|Reads and writes the memory controls (presets plus an Advanced expander), and sets the generator profile globally or for one agent.|Tab to a preset or control button, Enter or Space|`GET`/`POST /controls`; `GET`/`POST /generator-profile` or `taosmd generator-profile set <id> [--agent NAME]`|"
+    ]
+   ],
+   [
+    "equal",
+    913,
+    927,
+    789,
+    803
+   ],
+   [
+    "replace",
+    927,
+    928,
+    803,
+    804,
+    [
+     "See docs/serve-service.md for platform-specific details, log locations, and how to change host/port/data-dir after installation."
+    ]
+   ],
+   [
+    "equal",
+    928,
+    961,
+    804,
+    837
+   ],
+   [
+    "replace",
+    961,
+    962,
+    837,
+    838,
+    [
+     "Stores migrate their own schema when they open. `taosmd migrate --status` or `--check` (exit non-zero when anything is pending) is the deploy pre-flight; `--probe` is a read-only format check; `--convert-vectors` converts an older vector store to float32 after a verified backup; and `--import-legacy SRC [--apply]` copies a legacy `./data` tree into the data dir (a dry run unless `--apply` is given). `taosmd reindex [--agent NAME] [--check]` re-embeds an agent's vectors from the archive under the currently configured embedder. Details, exit codes and the upgrade order are in docs/migrations.md."
+    ]
+   ],
+   [
+    "equal",
+    962,
+    981,
+    838,
+    857
+   ],
+   [
+    "replace",
+    981,
+    993,
+    857,
+    858,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    993,
+    998,
+    858,
+    863
+   ],
+   [
+    "replace",
+    998,
+    1006,
+    863,
+    864,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1006,
+    1007,
+    864,
+    865
+   ],
+   [
+    "replace",
+    1007,
+    1014,
+    865,
+    866,
+    [
+     "taOSmd is open source under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later), copyright jaylfc."
+    ]
+   ],
+   [
+    "equal",
+    1014,
+    1020,
+    866,
+    872
+   ],
+   [
+    "replace",
+    1020,
+    1021,
+    872,
+    873,
+    [
+     "|Component|Source|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    1021,
+    1022,
+    873,
+    874
+   ],
+   [
+    "replace",
+    1022,
+    1026,
+    874,
+    878,
+    [
+     "|QMD (embedding / reranking / query expansion)|jaylfc/qmd (fork, on npm as `@jaylfc/qmd`)|Forked from tobi/qmd, published as `@jaylfc/qmd` (currently 2.6.1). Adds a pluggable model backend: `qmd serve` (HTTP model server) plus remote / Ollama-compatible backends (`--server`, `--backend ollama`) so embeddings, reranking and expansion can be served by an Ollama or NPU host.|",
+     "|rkllama (NPU model serving)|NotPunchnox/rkllama|Upstream with minor patches for rerank endpoint|",
+     "|ONNX MiniLM|onnx-models/all-MiniLM-L6-v2-onnx|Standard pre-exported model|",
+     "|Qwen3-4B RKLLM|dulimov/Qwen3-4B-rk3588-1.2.1-base|Community RK3588 conversion|"
+    ]
+   ],
+   [
+    "equal",
+    1026,
+    1029,
+    878,
+    881
+   ],
+   [
+    "replace",
+    1029,
+    1030,
+    881,
+    882,
+    [
+     "Built by the taOS project."
+    ]
+   ],
+   [
+    "equal",
+    1030,
+    1031,
+    882,
+    883
+   ],
+   [
+    "replace",
+    1031,
+    1033,
+    883,
+    885,
+    [
+     "Benchmark dataset: LongMemEval (ICLR 2025)",
+     "Embedding model: all-MiniLM-L6-v2"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "4d0e00e64166+2": {
+  "fn": "assettrackhq/routly",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Routly: a van with a dash camera beside the console, its unit list and a map of vans in Warsaw: self-hosted GPS tracking and live dash-cam video for your fleet"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    11,
+    2,
+    7,
+    [
+     " CI",
+     " Licence AGPL-3.0-or-later",
+     " Node 26 or newer",
+     " Self-hosted, single tenant",
+     " MCP, fifty-two tools"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    22,
+    8,
+    14,
+    [
+     " Website ·",
+     " Deploying ·",
+     " Docs ·",
+     " Architecture ·",
+     " Agents ·",
+     " Security"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    34,
+    14,
+    26
+   ],
+   [
+    "replace",
+    34,
+    35,
+    26,
+    27,
+    [
+     "routly.app/open-source."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    27,
+    28
+   ],
+   [
+    "replace",
+    36,
+    39,
+    28,
+    29,
+    [
+     " The Monitoring screen: twelve demo units across Poland on the map, with the unit list beside it showing where each one is"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    51,
+    29,
+    41
+   ],
+   [
+    "replace",
+    51,
+    52,
+    41,
+    42,
+    [
+     "`gateway/docs/limitations.md` lists what is known not to work yet."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    58,
+    42,
+    48
+   ],
+   [
+    "replace",
+    58,
+    59,
+    48,
+    49,
+    [
+     "on one map and in one report. docs/devices.md lists every IO it maps."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    72,
+    49,
+    62
+   ],
+   [
+    "replace",
+    72,
+    73,
+    62,
+    63,
+    [
+     "is given that address once, at fitting. docs/04-deploy.md has the numbers and"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    80,
+    63,
+    70
+   ],
+   [
+    "replace",
+    80,
+    81,
+    70,
+    71,
+    [
+     "build from source."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    92,
+    71,
+    82
+   ],
+   [
+    "replace",
+    92,
+    93,
+    82,
+    83,
+    [
+     "secret per account, and a passkey signs in instead of a password. docs/03-console.md has the details."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    110,
+    83,
+    100
+   ],
+   [
+    "replace",
+    110,
+    117,
+    100,
+    107,
+    [
+     "|||",
+     "|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|An alarm open on the task board: a forward collision with its track on the map, the speed trace around the moment and the buttons to resolve or assign it|One unit|",
+     "|A unit|Playback on Monitoring: the day|",
+     "|A dashboard built from a template: distance, trips and driving time for the week, per day and per unit|Dashboard templates grouped into driving, safety and cameras, each ready to use|",
+     "|The trips report for the last seven days: every trip per unit with its start, end, distance, driving time and top speed|The units in settings: each camera|",
+     "|The audit log: who viewed which clip, opened which event and changed which report||"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    107,
+    110
+   ],
+   [
+    "replace",
+    120,
+    123,
+    110,
+    113,
+    [
+     "docs/ holds the scope, the architecture, the console and its roles, deployment,",
+     "building from source and agent access. CONTRIBUTING.md says what belongs here;",
+     "security problems go to the private report described in SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    125,
+    113,
+    115
+   ],
+   [
+    "replace",
+    125,
+    127,
+    115,
+    116,
+    [
+     "AGPL-3.0-or-later — see LICENSE, which is the FSF's text unchanged."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "90b523d1d0ce+2": {
+  "fn": "oieduardorabelo/bloodgraph",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     "Example · Compared to LangGraph · Guide · Design · Roadmap"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    14,
+    5,
+    10
+   ],
+   [
+    "replace",
+    14,
+    16,
+    10,
+    12,
+    [
+     "BloodGraph is a low-level workflow runtime for Blood. It takes the ideas of",
+     "LangGraph and builds them for a typed, native language: you connect plain"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    19,
+    12,
+    15
+   ],
+   [
+    "replace",
+    19,
+    20,
+    15,
+    16,
+    [
+     " resume the run: it continues."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    16,
+    17
+   ],
+   [
+    "replace",
+    21,
+    23,
+    17,
+    19,
+    [
+     " supports idempotency keys, and a repeat after a crash does nothing. For other services, a step can save a claim first, and",
+     " learns after a crash that it must check."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    19,
+    21
+   ],
+   [
+    "replace",
+    25,
+    26,
+    21,
+    22,
+    [
+     " saved does not run again after a crash."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    22,
+    25
+   ],
+   [
+    "replace",
+    29,
+    30,
+    25,
+    26,
+    [
+     " first step."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    34,
+    26,
+    30
+   ],
+   [
+    "replace",
+    34,
+    35,
+    30,
+    31,
+    [
+     "A refund that needs a manager from 50.00. This is the core of examples/refund:"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    40,
+    31,
+    36
+   ],
+   [
+    "replace",
+    40,
+    47,
+    36,
+    37,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    51,
+    37,
+    41
+   ],
+   [
+    "replace",
+    51,
+    52,
+    41,
+    42,
+    [
+     "Check amount, then ask a manager or pay"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    59,
+    42,
+    49
+   ],
+   [
+    "replace",
+    59,
+    69,
+    49,
+    50,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    77,
+    50,
+    58
+   ],
+   [
+    "replace",
+    77,
+    81,
+    58,
+    59,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    87,
+    59,
+    65
+   ],
+   [
+    "replace",
+    87,
+    88,
+    65,
+    66,
+    [
+     "Install Blood 0.0.19, then in a clone of"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    98,
+    66,
+    76
+   ],
+   [
+    "replace",
+    98,
+    102,
+    76,
+    80,
+    [
+     "- agent is a chat with a fake model. It streams text, asks before it sends a mail, and continues after a",
+     " kill. No key and no network.",
+     "- wordcount works in parallel. Ctrl-C stops it cleanly, and the same command continues.",
+     "- refund also lists open refunds and deletes old ones."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    80,
+    81
+   ],
+   [
+    "replace",
+    103,
+    104,
+    81,
+    82,
+    [
+     "The guide explains the rest."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    119,
+    82,
+    97
+   ],
+   [
+    "replace",
+    119,
+    123,
+    97,
+    98,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    129,
+    98,
+    104
+   ],
+   [
+    "replace",
+    129,
+    130,
+    104,
+    105,
+    [
+     "||BloodGraph|LangGraph|"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    131,
+    105,
+    106
+   ],
+   [
+    "replace",
+    131,
+    141,
+    106,
+    116,
+    [
+     "|When a step is saved|Always before the next step starts|You choose `sync`, `async` or `exit`. In JavaScript even `sync` can lose recent steps in a crash.|",
+     "|Key for safe retries|Every step has one|You create it and save it before the effect|",
+     "|Types|Steps, state and errors are checked by the compiler. Route names are checked when the graph is built and when a step returns.|Python or JavaScript, with optional type checks|",
+     "|Program|One native file|Python or Node.js|",
+     "|Savers|Memory, files, SQLite|Memory, SQLite, Postgres and more|",
+     "|Data for all threads|`Store`, by path and value|`Store`, also by meaning|",
+     "|Token streaming|As a recipe|Yes|",
+     "|Model, tool and agent packages|No, other packages do that|Yes|",
+     "|Hosting and tracing products|No|Yes, LangSmith|",
+     "|Used in production|No|Yes, by many companies|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    149,
+    116,
+    124
+   ],
+   [
+    "replace",
+    149,
+    150,
+    124,
+    125,
+    [
+     " over, and end with the same result and the same effect keys as a run without kills."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    125,
+    126
+   ],
+   [
+    "replace",
+    151,
+    152,
+    126,
+    127,
+    [
+     " processes report the same save."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    154,
+    127,
+    129
+   ],
+   [
+    "replace",
+    154,
+    155,
+    129,
+    130,
+    [
+     " must end."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    161,
+    130,
+    136
+   ],
+   [
+    "replace",
+    161,
+    162,
+    136,
+    137,
+    [
+     "|Package|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    163,
+    137,
+    138
+   ],
+   [
+    "replace",
+    163,
+    169,
+    138,
+    144,
+    [
+     "|`bloodgraph`|Graph, checks, step limit, SVG and Mermaid. Pure, no host access.|",
+     "|`bloodgraph_runner`|Runs handlers and saves every step|",
+     "|`bloodgraph_checkpoint`|Saver contract and memory layers|",
+     "|`bloodgraph_checkpoint.file`|Saves in files|",
+     "|`bloodgraph_checkpoint.sqlite`|Saves in one SQLite file|",
+     "|`bloodgraph_checkpoint.contract`|Tests that every saver must pass|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    171,
+    144,
+    146
+   ],
+   [
+    "replace",
+    171,
+    173,
+    146,
+    147,
+    [
+     "MIT. BloodGraph is not made by the Blood or LangChain teams."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

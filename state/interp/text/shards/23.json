@@ -4186,5 +4186,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0308a37a3513": {
+  "identity": {
+   "one_liner": "Rust 编写的开源分析型 SQL 引擎，支持 Parquet、Iceberg 及分布式 Flock 执行。",
+   "review": "GooseDB 是用 Rust 实现的开源分析 SQL 引擎，可直接查询 Parquet、Apache Iceberg（v2/v3）、JSONL、CSV，支持单二进制 CLI、嵌入式 Python/C11/Rust，以及由协调器加静态 worker 组成的 Flock 集群执行。提供 Goosefile 工作区配置、RBAC/OIDC、内存与扫描预算限制。原生 .goose 列式格式仍为实验性，生产部署前 README 建议先阅读 Operations Runbook。",
+   "highlights": [
+    "以单个二进制或嵌入式方式（pygoose、C11 ABI、Rust）查询 Parquet、Iceberg、JSONL、CSV，支持 s3://、gs://、az:// 等对象存储",
+    "提供无状态协调器加静态 worker 池的分布式执行（Flock），客户端通过 CLI、HTTP /api/v1 或 pygoose 提交交互式与后台作业",
+    "内置 Web Console（goose serve）、EXPLAIN/EXPLAIN ANALYZE、goose perf 离线 HTML 性能分析，以及基于 Goosefile 的凭据与 RBAC/OIDC 认证"
+   ],
+   "use_cases": [
+    "对本地 NVMe 或对象存储上的 Parquet/Iceberg 表进行无服务器配置的 SQL 分析查询",
+    "在多机静态 worker 池上以同一套 SQL 和 API 运行大规模批量分析作业",
+    "在 Python、C 或 Rust 应用中嵌入分析 SQL 能力，并通过 Arrow 零拷贝导出到 PyArrow/Polars"
+   ]
+  },
+  "sha": "0308a37a3513",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eea0b1ed5a5e": {
+  "identity": {
+   "one_liner": "基于 Zig 与 SQLite 的自托管实时后端服务器，集成存储、Presence、RPC 与 CRDT。",
+   "review": "ZyncBase 将数据库、WebSocket 中继、Presence 与 Yjs CRDT 服务合并为单个约 7 MB 的 Zig 原生二进制和 SQLite WAL 文件。它通过 schema.json 编译为带 16 字节主键的 SQLite STRICT 表，提供实时查询、Presence、Actions RPC 与 Yjs 协作文档，面向构建协作类 Web 应用的开发者。服务端采用 FSL-1.1-ALv2 许可，SDK 为 Apache-2.0；Windows 上服务端需经 WSL 2 或 Docker 运行。",
+   "highlights": [
+    "将 schema 声明编译为类型化 SQLite STRICT 表，含外键、唯一约束和事务化 migrate 及迁移前 VACUUM INTO 快照",
+    "提供实时查询订阅、两层级 Presence（约 60fps 节流）、12 字节 Actions RPC，以及基于 SQLite 的分块 Yjs CRDT 快照存储",
+    "认证支持 Google OIDC 与 JWT/JWKS 校验，授权使用 fail-closed JSON 规则；通过 MessagePack over uWebSockets 传输，内置 backup/verify/restore 与 Litestream WAL 复制"
+   ],
+   "use_cases": [
+    "构建多人协作编辑器或 Notion 风格 B2B 工作台（含 Yjs 文档与在线光标）",
+    "开发实时团队投票、决策看板等无自建 HTTP 服务器的在线工具",
+    "搭建人机协作（human+AI）应用，使用类型化 RPC 与实时查询前后端"
+   ]
+  },
+  "sha": "eea0b1ed5a5e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b720776fcfa": {
+  "identity": {
+   "one_liner": "本地 Node.js MCP 服务器，通过 Git worktree 隔离并行委托编码任务给 OpenCode。",
+   "review": "Agent MCP Bridge 是一个本地运行的 Node.js MCP 服务器，供 Codex、Claude Code 等客户端将编码任务委托给 OpenCode。任务在独立 Git worktree 中隔离执行，作业状态存于 SQLite，变更范围受文件清单约束，集成前生成补丁与一次性凭证供审查。README 明确说明 worktree 不提供操作系统级隔离，需使用可信仓库。",
+   "highlights": [
+    "任务在独立 Git worktree 中执行，按允许编辑的文件清单校验变更，支持受保护路径",
+    "队列记录作业状态，支持重试、备用模型、提供商暂停，SQLite 存储进度",
+    "补丁经 dry run 生成并附带一次性凭证，审查者可在集成前查看 diff，凭证过期则拒绝应用"
+   ],
+   "use_cases": [
+    "多个编码代理并行处理同一项目的不同子任务（如一个改解析器、另一个写测试）",
+    "需要在集成前人工审查代理生成补丁的工作流",
+    "通过 Codex CLI、Claude Code 等客户端在后台批量委托长时任务"
+   ]
+  },
+  "sha": "4b720776fcfa",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72d5e78f9bf7": {
+  "identity": {
+   "one_liner": "本地运行的离线词典查询 Web 应用，读取 Anki Card Generator 生成的 SQLite 词典库",
+   "review": "Dictionary 是一个在本地运行的 Python Web 应用，用于查询电脑上已保存的词典数据库。它读取 Anki Card Generator 生成的 SQLite 文件（Lexin、Oxford、Cambridge、Fastdic 等），以卡片形式展示词条，包含音频、屈折变化表和全文检索。需 Python 3.11+，数据库以只读模式打开，仅查询已保存的词，不发起联网请求。",
+   "highlights": [
+    "全文检索词条、习语、短语、例句和释义，可通过翻译语言反查单词",
+    "提供屈折变化表、复合词拆分、拼写变体查找和带音频播放的词条卡片",
+    "支持单词清单导出为 xlsx/csv/txt、查询历史记录及 14 套明暗主题"
+   ],
+   "use_cases": [
+    "在本地浏览 Anki Card Generator 生成的词典数据库，包括打包音频的库",
+    "为制作闪卡（Anki）整理生词清单并导出为表格或文本文件",
+    "在无网络环境下查词，或需要英文/波斯语界面及从右到左排版的场景"
+   ]
+  },
+  "sha": "72d5e78f9bf7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

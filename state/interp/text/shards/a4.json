@@ -3582,5 +3582,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6d3ec17dfc18": {
+  "identity": {
+   "one_liner": "自托管家庭实验室网络发现工具，绘制到交换机端口的实时拓扑图",
+   "review": "Rackward 是一个自托管的家庭实验室网络发现与监控工具，通过只读 API 读取路由器、交换机、AP、虚拟化管理程序和 NAS，绘制到交换机端口的物理拓扑，记录变更，检查服务、磁盘、备份，并按根因合并告警。适用于自托管实验室的维护者。以单个 Go 二进制分发，内置 Web UI，安装于 systemd Linux 或 Proxmox LXC，暂无容器镜像发布。默认不改动设备，动作类功能需在配置中显式开启。",
+   "highlights": [
+    "通过只读 API 和 SNMP（v1/v2c/v3）发现并合并 LLDP、LACP、MAC 表数据，生成含证据与置信度的拓扑图，精确到交换机端口并绘制真实前面板",
+    "首页聚合发现的 Web 应用，支持 169 个应用的只读 widget、拖拽布局、多布局版本管理及 Homepage 配置导入导出",
+    "按根因合并告警并经 shoutrrr（ntfy、Telegram、Discord、Slack 等）推送；提供 Prometheus /metrics、API token 与只读 MCP server"
+   ],
+   "use_cases": [
+    "自托管实验室的网络拓扑可视化、设备/线缆清点、机架与平面图管理",
+    "变更追踪、服务可用性检查、磁盘/备份/UPS 健康监控与告警",
+    "构建起始页仪表板（widgets、书签、布局）并接入 Prometheus、Home Assistant 或 AI 助手查询数据"
+   ]
+  },
+  "sha": "6d3ec17dfc18",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "961ecb666fd5": {
+  "identity": {
+   "one_liner": "基于 discord.js v14 的开源 JavaScript 机器人项目模板",
+   "review": "这是一个基于 discord.js 官方指南构建的开源机器人模板（非框架），使用 JavaScript 编写，依赖 Sequelize、Redis 与 i18next，面向想快速启动 Discord 机器人项目的开发者。它内置事件、命令、按钮、菜单、模态框、自动补全等动态处理器，以及欢迎消息、_reaction role、临时语音频道等功能；命令默认注册到单个 guild 以便即时更新。要求 Node.js 22+，数据库未配置时回退 SQLite，Redis 不可用时冷却回退内存存储。",
+   "highlights": [
+    "提供事件、斜杠/上下文菜单命令、按钮、选择菜单、模态框、自动补全的动态文件式处理器",
+    "内置多语言（i18next，文本存于 locales，含 en/uk）、欢迎消息、反应角色、临时语音频道、消息搜索等功能",
+    "支持分片运行、基于 Redis 的冷却与命令注册去重、umzug 数据库迁移、pino 结构化日志与 zod 校验的环境变量"
+   ],
+   "use_cases": [
+    "基于 discord.js 从模板起步开发个人或跨多个服务器使用的机器人",
+    "需要用户/服务器级语言切换等 i18n 能力的机器人项目",
+    "需要开发期快速注册命令（guild-only）并支持 /reload 热重载的开发流程"
+   ]
+  },
+  "sha": "961ecb666fd5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d5f4d0150ef": {
+  "identity": {
+   "one_liner": "自托管 AI 机器人平台，以 Docker 隔离沙箱运行提供商 CLI 并以策略管控工具调用。",
+   "review": "OwnBot 是一个自托管的机器人 Web 应用：用户为每个机器人配置指令和运行时，通过三种方式运行——容器内隔离的提供商 CLI、外部 AG-UI 流式代理端点、或调用模型 API 的代理。会话、记忆、运行事件与审计存储于 Postgres。所有工具调用先经 govern() 策略与审计检查；Docker 计算机提供浏览器、Shell 与桌面视图，支持人工接管。当前处于 Alpha 阶段。",
+   "highlights": [
+    "支持三种机器人运行方式：隔离 Docker 沙箱中的提供商 CLI、外部 AG-UI 流式代理、调用模型 API 的代理",
+    "每次工具调用经 govern() 策略检查与审计，支持审批规则、主机级边界与效果去重账本",
+    "内置记忆、技能修订固定、群组协作、定时例程与 MCP/Composio 工具集成"
+   ],
+   "use_cases": [
+    "在隔离 Docker 沙箱中运行 Claude Code、Codex 等编码代理 CLI，可观看或接管其桌面操作",
+    "团队内部部署多人共用的机器人主机，按成员/管理员/所有者角色分配访问权限",
+    "通过 MCP 服务器或 Composio 为机器人接入外部工具，并以审批策略约束其行为"
+   ]
+  },
+  "sha": "7d5f4d0150ef",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dfabc0c80341": {
+  "identity": {
+   "one_liner": "基于单个 SQLite 文件的本地看板与路线图工具，通过 MCP 与编码代理共享同一块看板",
+   "review": "slate 是一个运行在本地的看板与路线图工具，为开发者及其编码代理（Claude Code、Codex 等 MCP 客户端）提供同一份看板数据。单个服务进程在同一 SQLite 数据库上提供 Web UI、REST API 和 MCP server。支持工作区/项目/条目的工作流管理，包含条目阻塞关系、提交关联发现、git 驱动的状态迁移等功能。数据存储于 ~/.slate，服务仅绑定 127.0.0.1。安装需 Node 22.13+，服务安装仅支持 macOS/Linux，Windows 需前台运行。",
+   "highlights": [
+    "一个服务同时提供 Web UI（http://127.0.0.1:4848）、REST API、MCP server（stdio 桥接与 streamable HTTP）和 CLI",
+    "slate connect 可识别本机的 Claude Code、Codex、Gemini CLI、Cursor 等代理并提示后添加配置；另有 Claude Code 插件提供 /slate:work、/slate:arch 及分支条目上下文",
+    "支持条目键（SLT-42）、代理认领（claim 过期 2 小时）、commit 消息关联条目、git hooks、markdown 看板文件的导入导出，以及由代理写入的 Artifacts（文档、表格、Excalidraw 图、沙箱网页，保留所有修订）"
+   ],
+   "use_cases": [
+    "开发者在本地用看板管理多个仓库的任务与路线图，并让编码代理读写同一份看板",
+    "多个代理协作时通过认领机制避免重复领取同一任务，用 get_next 分配下一项工作",
+    "将看板导出为 markdown 清单存入仓库（docs/ROADMAP.md），可编辑后再导入回看板"
+   ]
+  },
+  "sha": "dfabc0c80341",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f336b1c4008f": {
+  "identity": {
+   "one_liner": "基于 tree-sitter 和内置 SQLite FTS5 的 Rust 本地代码与文档搜索 CLI",
+   "review": "codefind 是一个面向编码代理和开发者的本地代码/文档搜索命令行工具，用 Rust 编写为单一二进制文件。它通过 tree-sitter 解析、双 FTS5 表加自研 BM25F 重排序对 git 仓库的源码和 markdown 进行排序检索，每次查询时自动增量更新索引，无后台守护进程，仅覆盖 git 跟踪的文件。",
+   "highlights": [
+    "按域名词、符号、路径和代码体对 git 跟踪文件及 markdown 文档排序搜索，精确符号查询直接输出定义位置",
+    "--near 追踪导入邻域（barrel 再导出、tsconfig 路径别名、Rust mod/crate、Python 相对导入、Ruby 常量引用），--tree 一次输出目录大纲",
+    "每次调用经 git ls-files 列文件、rayon 并行 stat 对比 (mtime, size) 实现增量索引，缓存写入 .cache 或系统临时目录以保持外部仓库干净"
+   ],
+   "use_cases": [
+    "让 LLM 编码代理在仓库中定位功能或概念所在文件，减少探索性工具调用的上下文消耗",
+    "查询符号定义及其调用者，或查看某文件的导入与被依赖关系",
+    "一次性了解目录中各文件职责，或在代码旁检索 markdown 中的架构规则与设计笔记"
+   ]
+  },
+  "sha": "f336b1c4008f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1603094c197": {
+  "identity": {
+   "one_liner": "基于 React、Spring Boot 与 MySQL 的医院信息系统，含实时队列与视频问诊",
+   "review": "CarePulse 是一个面向患者、医生、前台和管理员四类角色的医院信息系统。技术栈为 React JS 前端、Spring Boot 后端、MySQL（TiDB Cloud）数据库。核心机制包括基于 SSE 的实时 OPD 队列推送、WebRTC 视频问诊、处方与账单二维码校验、六语言界面（含语音输入）以及按角色隔离的 Gemini AI 助手。演示登录账号见 CREDENTIALS.md。",
+   "highlights": [
+    "支持 SSE 实时推送 OPD 队列状态（准点、延迟、急诊等）与前台叫号信号",
+    "提供 WebRTC 视频问诊，线上与线下门诊时段分开管理",
+    "处方与发票包含唯一 QR 校验码；界面支持英语、泰卢固语、印地语等 6 种语言及语音输入"
+   ],
+   "use_cases": [
+    "医院门诊排队叫号与预约挂号管理",
+    "远程视频问诊与线上线下混合就诊",
+    "处方/账单防伪核验与多语言患者服务"
+   ]
+  },
+  "sha": "b1603094c197",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

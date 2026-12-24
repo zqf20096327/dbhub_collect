@@ -4163,5 +4163,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b1d4b930e28": {
+  "identity": {
+   "one_liner": "开源团队协作工作区，单容器自托管，集文档、数据库、白板、聊天通话于一体",
+   "review": "Flowplan 是面向团队的开源协作工作区，以 AGPL-3.0 许可发布，将文档、多视图数据库、白板、日志、项目票据、聊天与音视频通话整合在一个页面树中。支持单容器加 SQLite 快速启动，也可切换 PostgreSQL 并以集群模式横向扩展；提供从 Notion、Confluence 等导入数据的迁移路径。",
+   "highlights": [
+    "提供文档块编辑器、27 种属性类型的数据库视图、白板、项目冲刺、表单等模块，均在同一页面树内",
+    "支持 Docker 单容器部署（默认 SQLite），可切换 PostgreSQL 并以多实例集群模式运行，附带 Helm Chart",
+    "数据可导出为 Markdown/CSV/ZIP 并定时备份到 S3 或 Git，支持从 Notion、Confluence、Obsidian 等导入"
+   ],
+   "use_cases": [
+    "团队自托管的知识库与文档协作空间",
+    "带票据、冲刺和看板的轻量项目管理",
+    "从 Notion 或 Confluence 迁移数据的组织"
+   ]
+  },
+  "sha": "2b1d4b930e28",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c19470c22dae": {
+  "identity": {
+   "one_liner": "为多智能体提供本地加密共享记忆库，含读取凭证与污染记忆处置机制",
+   "review": "AtMem 是一个面向编码智能体的共享记忆存储，以 Python 包发布（Apache-2.0，支持 Python 3.10+，覆盖 macOS/Linux/Windows），通过 MCP 服务器、CLI 和 Python API 提供读写。数据以加密形式存于本机，内置 nomic-embed-text v1.5 模型做语义检索，无需 API 密钥；每次读取生成签名的 Context Receipt。适合同时使用多个编码智能体、需要跨会话共享与审计记忆的团队。",
+   "highlights": [
+    "支持 Claude Code、Codex、Gemini CLI、Copilot、Cursor 等智能体共享同一记忆存储，数据在本地加密",
+    "通过 incident 命令按 Context Receipts 追溯某条记忆的全部读取会话并持有、冻结，release 可恢复",
+    "以只读方式解析各智能体的历史会话文件供检索，--restore 可撤销所做的接入更改"
+   ],
+   "use_cases": [
+    "多个编码智能体之间共享项目知识与偏好记忆",
+    "需要追溯并隔离被污染记忆、查看每个智能体读取记录的审计场景",
+    "在本地无 API 密钥条件下为自研 Python 应用添加语义记忆检索"
+   ]
+  },
+  "sha": "c19470c22dae",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ee03814e2509": {
+  "identity": {
+   "one_liner": "基于 Supabase 认证与 Drizzle ORM 的多租户 Express TypeScript API 模板",
+   "review": "这是一个用于构建多租户后端 API 的起步模板：一个应用服务多个独立工作区。认证由 Supabase 完成，数据存于 Postgres 并通过 Drizzle ORM 访问。它面向需要工作区隔离、角色权限和审计记录的 Node.js 后端项目，通过 pnpm 运行，依赖 Docker 中的 Postgres 与一个 Supabase 项目，部署走 DigitalOcean 容器镜像仓库。注意：邀请邮件需项目自行发送，API 本身不含邮件功能。",
+   "highlights": [
+    "提供工作区（multi-tenant）模型，包含 admin、user 角色及更高一级的 SuperAdmin 层级，邀请制加入工作区",
+    "每个请求依次经过限流、身份认证、账户状态检查、角色授权与输入校验中间件，启动时校验所有路由的中间件注册是否符合规则",
+    "内置审计日志记录管理员、工作区与成员变更，提供 /docs 浏览器 OpenAPI 文档（生产环境不开放）"
+   ],
+   "use_cases": [
+    "需要一后端服务多个独立工作区/团队并做权限隔离的 SaaS 项目起点",
+    "以 Supabase 处理登录注册、Postgres 存业务数据的 Node.js API 开发",
+    "需要 Docker 部署流程与真实数据库集成测试的 Express/TypeScript 工程模板"
+   ]
+  },
+  "sha": "ee03814e2509",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

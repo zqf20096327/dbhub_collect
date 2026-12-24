@@ -45677,5 +45677,1036 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "c0886e63c170+2": {
+  "fn": "knewstimek/agent-tool",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "한국어"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    5,
+    3,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     " agent-tool MCP server"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    47,
+    6,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "|Tool|Description|Status|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    48,
+    49
+   ],
+   [
+    "replace",
+    49,
+    95,
+    49,
+    95,
+    [
+     "|**Toolbox**|Discover, describe and call tools outside the current profile. Track jobs and retrieve saved output.|✅|",
+     "|**Calc**|Exact integer arithmetic for addresses and offsets with hexadecimal and decimal results. See `agent_tool_help(topic=\"tools/calc\")`.|✅|",
+     "|**Edit**|String replacement with smart indentation and encoding preservation (supports dry_run)|✅|",
+     "|**MultiEdit**|Apply ordered edits to one file. A failed edit leaves the file unchanged.|✅|",
+     "|**Read**|Encoding-aware, line-numbered reading. Defaults to 400 lines/32K chars, reports truncation and exact `next_offset`, safely handles very long lines, optional SHA-256. Flexible offset and MCP ImageContent support|✅|",
+     "|**Write**|Encoding-aware file creation/overwrite|✅|",
+     "|**Grep**|Encoding-aware regex search with 32K output budget, compact file-grouped output, relative paths, `.gitignore`/`.ignore`/generated-directory filtering, binary detection, output modes/context, and deterministic `next_cursor` paging without repeated matches|✅|",
+     "|**Glob**|Sorted, bounded file matching with `**`, relative paths, `.gitignore`/`.ignore`/generated-directory filtering, explicit `has_more`, and deterministic cursor paging|✅|",
+     "|**ListDir**|Bounded/pageable directory listing. max_entries + continuation cursor, directory/file filters, entry-name glob filters, counts-only mode, flat/tree output|✅|",
+     "|**DirectoryAlias**|Set session shortcuts for local directories and SSH/SFTP paths.|✅|",
+     "|**Diff**|Compare two files with unified diff output (encoding-aware). Files differing only in line endings or a trailing newline say so instead of returning an empty diff|✅|",
+     "|**Patch**|Apply unified diff patch to a file (supports dry_run). Each line keeps its own ending, so a mixed CRLF/LF file is not rewritten|✅|",
+     "|**Checksum**|Compute file hash (md5, sha1, sha256)|✅|",
+     "|**FileInfo**|File metadata (size, encoding, mixed line-ending counts, indentation, line count)|✅|",
+     "|**ConvertEncoding**|Convert file encoding (EUC-KR ↔ UTF-8, add/remove BOM, etc.)|✅|",
+     "|**Delete**|Safe file/directory deletion, including compact batches of up to 100 `file_paths`. Directories require `recursive=true`; protected roots, symlink blocking, bounded errors, and dry_run preview|✅|",
+     "|**Rename**|Atomic file/directory rename or move (dry_run)|✅|",
+     "|**ProcList**|List running processes — PID, name, command line, memory. Sensitive args auto-masked. Filter by name or port|✅|",
+     "|**ProcKill**|Kill, suspend, or resume processes by PID or port. Tree kill, signal selection (kill/term/hup/int/stop/cont), zombie handling (Linux), dry_run|✅|",
+     "|**ProcExec**|Execute commands as new processes without blocking the agent: runs still going after `yield_after_sec` return a `job_id` (wait/status/tail/cancel/list, process-tree kill), background jobs keep capturing output, suspended start, lifetime timeout/env vars, and safe repeated-diagnostic compaction with expiring raw-output retrieval|✅|",
+     "|**ProfileSearch**|Find connection profiles by name, alias, description or tag without returning credentials.|✅|",
+     "|**SSH**|SSH execution with 32K head+tail capture, original byte counts, proper non-zero-exit errors, and background jobs (`start/wait/status/tail/cancel`, also visible via `toolbox operation=job`), UTF-8 `powershell_script` output on non-English Windows. Auth-aware pooling, host-key verification, ProxyJump, IPv6. Manage local, reverse and destination-limited SOCKS5 tunnels.|✅|",
+     "|**SSHKey**|Generate Ed25519 or RSA keys and convert local private keys between PuTTY PPK v3, traditional PEM, modern OpenSSH, and PKCS#8. Auto-detects input, supports encrypted PPK/OpenSSH output, writes mode 0600, returns the public key, and never returns the private key|✅|",
+     "|**SFTP**|Transfer files and manage remote filesystems over SSH. Upload, download, ls, stat, mkdir, rm, chmod, rename. Reuses SSH session pool. Max 2 GB per transfer|✅|",
+     "|**SMB**|List share directories and read or write UTF-8 files up to 32 KiB with an SMB profile.|✅|",
+     "|**Bash**|Persistent shell sessions with working directory/environment retention, safe repeated-diagnostic compaction, and expiring raw-output retrieval. Session pooling (max 5, idle timeout 30 min). Unix: bash/sh, Windows: PowerShell/git-bash/cmd|✅|",
+     "|**Download**|Download files from URLs to disk. ECH + DoH by default. SSRF protection. HTTP/SOCKS5 proxy. Atomic write. Max 2 GB|✅|",
+     "|**HTTPReq**|Send HTTP and WebDAV requests, receive authenticated webhooks, read SSE, exchange WebSocket messages and search OpenAPI 3 or Swagger 2 specs.|✅|",
+     "|**Query**|Read one value from a JSON, YAML or TOML file by dot-notation path (e.g. `dependencies.react`, `services.web.ports[0]`, `users[*].email`); format from the extension or `format`. Saves tokens on large configs|✅|",
+     "|**Copy**|Copy files/directories with atomic write and permission preservation. Recursive directory copy. Windows locked-file fallback (renames running exe/DLL aside). dry_run preview|✅|",
+     "|**Mkdir**|Create directories with optional permission mode (octal, e.g. 0755). Recursive by default (mkdir -p). dry_run preview|✅|",
+     "|**MultiRead**|Read up to 50 files with a call-wide 32K budget, 200-line per-file default, long-line safety, and per-file/overall continuation metadata. Hashes are opt-in|✅|",
+     "|**RegexReplace**|Regex find-and-replace across files/directories. Encoding and line-ending preserving, capture groups ($1, $2). Skips binary files. dry_run preview|✅|",
+     "|**NetCheck**|Network diagnostics: `external_ip` (public IPv4/IPv6 with provider fallback), `dns` (A/AAAA/MX/CNAME/TXT/NS/SOA over DoH or the system resolver), `tls` (certificate subject, issuer, expiry, SANs, TLS version, cipher), `port` (TCP OPEN/CLOSED with response time)|✅|",
+     "|**SQL**|Use a saved profile to run PostgreSQL, SQL Server or Oracle SQL and MongoDB Extended JSON commands.|✅|",
+     "|**MySQL**|Execute SQL queries on MySQL/MariaDB. Table-formatted SELECT results with configurable row/column/cell/total-output limits; affected rows for DML. Use SQL LIMIT/OFFSET for paging|✅|",
+     "|**Broker**|Read or publish MQTT 5, RabbitMQ (AMQP 0-9-1) and Kafka messages. Inspect queues or check partition offsets.|✅|",
+     "|**Redis**|Run one command using a Redis profile or direct connection. Supports ACL usernames and TLS. Commands such as FLUSHALL and SHUTDOWN are blocked.|✅|",
+     "|**SLOC**|Count source lines of code per language. 70+ language detection, per-file/language breakdown, blank line stats, max_depth control|✅|",
+     "|**Debug**|Interactive debugger via DAP (Debug Adapter Protocol). Full DAP coverage with bounded values/output and paging for variables, completions, modules, and loaded sources. Tested with dlv (Go), debugpy (Python), codelldb (C/C++/Rust). Works with any DAP-compatible adapter. Stdio and TCP modes. Note: vsdbg (Microsoft) requires VS Code licensing and is not usable standalone — use codelldb or netcoredbg as open-source alternatives|✅|",
+     "|**Analyze**|Static binary analysis and reverse engineering of PE/ELF/Mach-O files. Decompiles x86/x64 PE/ELF functions to C with names and types from a matching PDB, embedded DWARF or IL2CPP metadata (details); x86/x64/ARM/ARM64 disassembly with filtered x86 ranges (see help topic `analyze/disassemble`); instruction search that traces constants or lists selected instructions in matching functions (help topic `analyze/instruction_search`); dataflow search showing where each function's arguments and the fields read through them are written, called, passed or returned, and where a register's value came from at a crash address; search for instruction sequences ending in ret, an indirect jmp/call or a system call (including ones starting inside other instructions) with their register, memory and stack effects, and decoding of address lists such as captured return-address chains, also at a module's live load address; xrefs to addresses, strings and struct fields; function bounds and call graphs; RTTI, vtable, pointer and struct-layout inspection; header parsing, imphash, Rich header, DWARF, regex-filtered strings, versioned analysis projects with global or folder-local storage (help `analyze/project`), multilingual strings and PE resource translations, typed PE reads, metadata and CLR comparisons, bounded byte regex and row calculations, statistics, joins and optional local persistence with CSV/JSONL export (help `analyze/calculations,result_options,result_store`), hexdump, pattern search, entropy, overlay detection and binary diff; persistent user annotations. Only `strings`, `entropy` and `bin_diff` are bound by `max_file_size_mb`|✅|",
+     "|**Memtool**|CheatEngine-style process memory tool — search/filter/read/write memory values, read_chain (resolve base+offset pointer chains, batched in one call), live disassembly (x86/x64/ARM/ARM64), undo, struct pattern search, pointer scan, memory diff. Disk-backed snapshots for large scans. Session management with idle timeout. Windows and Linux. Windows auto-enables SeDebugPrivilege when elevated; opt-in `force_dacl` bypasses a same-user process's self-hardened DACL (original restored after). Long scans yield a `job_id` and stop promptly on cancel (a cancelled filter is rolled back)|✅|",
+     "|**Wintool**|Windows GUI automation — find/enumerate windows and child controls, capture screenshots (ImageContent PNG), read clipboard images, read/set text, click, type, send raw messages, show/hide/minimize/maximize, move/resize, close, focus. screenshot/clipboard return ImageContent by default (save_path option for file output). Enables AI agents to \"see\" and interact with GUI applications. Windows only|✅|",
+     "|**CodeGraph**|Semantic code graph for C/C++, Python, Go, C#, Rust and Java: symbol definitions, callers/callees, call trees, class methods and inheritance, importers and unused symbols, across single projects or multi-root workspaces. Resolves overloads, virtual/interface dispatch, aliases and transitive includes. Fully embedded: no compiler, language server or external binary|✅|",
+     "|**SetConfig**|Change runtime settings (encoding, file size limit, symlinks, workspace, etc.)|✅|",
+     "|**agent_tool_help**|Built-in usage guide for agents. The large `tools` and `analyze` references return an index and are read one section at a time (`analyze/decompile`)|✅|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    117,
+    95,
+    117
+   ],
+   [
+    "replace",
+    117,
+    118,
+    117,
+    118,
+    [
+     "Details: native extraction, discovery rules and the TSV format, class and virtual-slot type export."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    191,
+    118,
+    191
+   ],
+   [
+    "replace",
+    191,
+    192,
+    191,
+    192,
+    [
+     "1. Download the binary for your OS from Releases"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    215,
+    192,
+    215
+   ],
+   [
+    "replace",
+    215,
+    216,
+    215,
+    216,
+    [
+     "|Mode|When to use|Instruction|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    216,
+    217
+   ],
+   [
+    "replace",
+    217,
+    219,
+    217,
+    219,
+    [
+     "|**Strict**|Projects with non-UTF-8 files or mixed indentation|`ALWAYS use agent-tool MCP tools (mcp__agent-tool__*) instead of built-in file tools. agent-tool preserves file encoding and respects .editorconfig indentation settings.`|",
+     "|**Soft**|General projects|`Prefer agent-tool MCP tools (mcp__agent-tool__*) over built-in file tools when available.`|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    222,
+    219,
+    222
+   ],
+   [
+    "replace",
+    222,
+    224,
+    222,
+    223,
+    [
+     " Claude Code — CLAUDE.md (per-project) or global instructions "
+    ]
+   ],
+   [
+    "equal",
+    224,
+    244,
+    223,
+    243
+   ],
+   [
+    "delete",
+    244,
+    245,
+    243,
+    243
+   ],
+   [
+    "equal",
+    245,
+    246,
+    243,
+    244
+   ],
+   [
+    "replace",
+    246,
+    248,
+    244,
+    245,
+    [
+     " Codex CLI — model_instructions.md (global) "
+    ]
+   ],
+   [
+    "equal",
+    248,
+    262,
+    245,
+    259
+   ],
+   [
+    "delete",
+    262,
+    263,
+    259,
+    259
+   ],
+   [
+    "equal",
+    263,
+    264,
+    259,
+    260
+   ],
+   [
+    "replace",
+    264,
+    266,
+    260,
+    261,
+    [
+     " Cursor / Windsurf / Cline — .cursorrules or AGENTS.md "
+    ]
+   ],
+   [
+    "equal",
+    266,
+    271,
+    261,
+    266
+   ],
+   [
+    "delete",
+    271,
+    272,
+    266,
+    266
+   ],
+   [
+    "equal",
+    272,
+    281,
+    266,
+    275
+   ],
+   [
+    "replace",
+    281,
+    299,
+    275,
+    276,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    305,
+    276,
+    282
+   ],
+   [
+    "replace",
+    305,
+    306,
+    282,
+    283,
+    [
+     "|Level|Flag|Auto-approved tools|"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    307,
+    283,
+    284
+   ],
+   [
+    "replace",
+    307,
+    310,
+    284,
+    287,
+    [
+     "|Full (default)|_(none)_|All tools (`mcp__agent-tool__*` wildcard)|",
+     "|Safe|`--safe-approve`|24 local tools (read, edit, write, grep, glob, etc.) — no SSH, HTTP, DB, bash, process control|",
+     "|None|`--no-auto-approve`|No tools — every call requires manual approval|"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    320,
+    287,
+    297
+   ],
+   [
+    "replace",
+    320,
+    321,
+    297,
+    298,
+    [
+     "The `skills/` folder ships workflow skills that tell an agent *how to work* with the tools, while the built-in help stays the parameter reference:"
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    298,
+    299
+   ],
+   [
+    "replace",
+    322,
+    323,
+    299,
+    300,
+    [
+     "|Skill|Use|"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    300,
+    301
+   ],
+   [
+    "replace",
+    324,
+    325,
+    301,
+    302,
+    [
+     "|`agent-tool-reversing`|Reverse engineering with `analyze`, `memtool` and `debug`: where to start in a binary, when to decompile or disassemble, handling obfuscated functions, confirming at runtime, saving findings as annotations|"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    335,
+    302,
+    312
+   ],
+   [
+    "replace",
+    335,
+    339,
+    312,
+    313,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    339,
+    353,
+    313,
+    327
+   ],
+   [
+    "replace",
+    353,
+    358,
+    327,
+    328,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    395,
+    328,
+    365
+   ],
+   [
+    "replace",
+    395,
+    399,
+    365,
+    366,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    466,
+    366,
+    433
+   ],
+   [
+    "replace",
+    466,
+    474,
+    433,
+    434,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    553,
+    434,
+    513
+   ],
+   [
+    "replace",
+    553,
+    559,
+    513,
+    514,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    559,
+    580,
+    514,
+    535
+   ],
+   [
+    "replace",
+    580,
+    581,
+    535,
+    536,
+    [
+     "|Parameter|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    581,
+    582,
+    536,
+    537
+   ],
+   [
+    "replace",
+    582,
+    593,
+    537,
+    548,
+    [
+     "|`fallback_encoding`|Fallback encoding when auto-detection fails|`UTF-8`|",
+     "|`encoding_warnings`|Show encoding detection warnings|`true`|",
+     "|`max_file_size_mb`|Max file size for read/edit/grep (MB)|`100`|",
+     "|`allow_symlinks`|Allow symlink extraction from tar archives|`false`|",
+     "|`workspace`|Explicit local workspace root. Otherwise the first MCP client root is used, then cwd|_(MCP root/cwd)_|",
+     "|`allow_http_private`|Allow webfetch/download/httpreq to access private IPs|`false`|",
+     "|`allow_mysql_private`|Allow mysql and sql to access private IPs|`true`|",
+     "|`allow_redis_private`|Allow redis and broker to access private IPs|`true`|",
+     "|`allow_ssh_private`|Allow ssh, sftp and smb to access private IPs|`true`|",
+     "|`enable_doh`|Enable DNS over HTTPS globally (webfetch/download/httpreq/dnslookup)|`true`|",
+     "|`enable_ech`|Enable Encrypted Client Hello globally (webfetch/download/httpreq)|`true`|"
+    ]
+   ],
+   [
+    "equal",
+    593,
+    687,
+    548,
+    642
+   ],
+   [
+    "replace",
+    687,
+    688,
+    642,
+    643,
+    [
+     "- **MCP SDK**: github.com/modelcontextprotocol/go-sdk"
+    ]
+   ],
+   [
+    "equal",
+    688,
+    690,
+    643,
+    645
+   ],
+   [
+    "replace",
+    690,
+    692,
+    645,
+    647,
+    [
+     "- **Decompiler**: Gosleigh with embedded Ghidra x86/x64 language specs",
+     "- **PDB**: gopdb (PDB 7.0 reader and MSVC demangler)"
+    ]
+   ],
+   [
+    "equal",
+    692,
+    694,
+    647,
+    649
+   ],
+   [
+    "replace",
+    694,
+    698,
+    649,
+    650,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "9a88e7948683+2": {
+  "fn": "0xkernveil/BloodDB",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "BloodDB — Git for Local Data & Agent Memory, built in Blood"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " SQLite's simplicity. Git's safety. Built for AI agents that touch real local state. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    14,
+    4,
+    8,
+    [
+     " MIT License",
+     " v0.4.1 experimental",
+     " Written in Blood 0.0.19",
+     " CLI C Python WASM"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    8,
+    9
+   ],
+   [
+    "replace",
+    15,
+    18,
+    9,
+    10,
+    [
+     "**BloodDB** is an embedded, single-file, versioned database written from scratch in **Blood**."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    23,
+    10,
+    15
+   ],
+   [
+    "delete",
+    23,
+    25,
+    15,
+    15
+   ],
+   [
+    "equal",
+    25,
+    38,
+    15,
+    28
+   ],
+   [
+    "replace",
+    38,
+    39,
+    28,
+    29,
+    [
+     "- **Built for agents, not manual DBA work:** Ships with a drop-in **Agent Skill (`skills/blooddb/SKILL.md`)**, structured JSON CLI output, deterministic exit codes, native C ABI, Python bindings, and an offline WebAssembly playground."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    29,
+    30
+   ],
+   [
+    "replace",
+    40,
+    45,
+    30,
+    31,
+    [
+     " BloodDB branching, diff, merge and verify workflow"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    31,
+    34
+   ],
+   [
+    "replace",
+    48,
+    49,
+    34,
+    35,
+    [
+     "Every number below is measured on an Apple M4 (16 GiB RAM, macOS arm64, APFS) with SHA-256 parity checks against independent baselines. No cherry-picked warm-cache-only benchmarks — full raw JSON and unfavorable cases are published in `benchmarks/results/v041.md` and `benchmarks/results/native_summary.md`."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    35,
+    36
+   ],
+   [
+    "replace",
+    50,
+    53,
+    36,
+    37,
+    [
+     " BloodDB v0.4.1 Apple M4 benchmark highlights"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    37,
+    38
+   ],
+   [
+    "replace",
+    54,
+    65,
+    38,
+    47,
+    [
+     "|Metric|BloodDB v0.4.1|Context & Comparison|",
+     "|:---|:---:|:---|",
+     "|**Point `get` on 1 GiB DB** *(fresh CLI process)*|**2.01 ms** p95 (`2.11 MiB` RAM)|Down **160×** from v0.1 (`321.70 ms` p95); warm paged CoW path|",
+     "|**Exact `10,000 × 768d` vector search** *(CLI)*|**14.08 ms** p95 (`3.11 MiB` RAM)|Zero approximations; `2.39 × 10⁻⁸` max delta vs Python `f64`|",
+     "|**Isolated SIMD cosine kernel**|**1.61 ms** p95|Pure Blood `f32×4` SIMD + `f64` reduction, zero C vector deps|",
+     "|**Snapshot on 1 GiB DB**|**4.5 KiB** overhead|O(1) reference pin — zero row copies|",
+     "|**Versioned history stream** *(100k edits)*|**248k rows/s** *(v0.1 append)* / **0.88 s** *(v0.4.1 durable 10k-row batches)*|Beats Python SQLite JSONB (`1.17 s` buffered) & matches C SQLite (`0.43 s`) with built-in full history|",
+     "|**Compaction** *(100k single-row commits)*|**192 MiB → 89 MiB** *(full history)* / **18 MiB** *(`--keep-last 10000`)*|Rebuilds packed 4 KiB CoW pages cleanly in `1.3–2.1 s`|",
+     "|**External runtime dependencies**|**0** *(only `libSystem`)*|Single native binary — no JVM, Node, .NET, Python, or daemon|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    68,
+    47,
+    50
+   ],
+   [
+    "replace",
+    68,
+    69,
+    50,
+    51,
+    [
+     "No database wins everything. Here is the honest, plain-language breakdown (see the full analysis in **Why BloodDB (`docs/why-blooddb.md`)**):"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    51,
+    52
+   ],
+   [
+    "replace",
+    70,
+    78,
+    52,
+    60,
+    [
+     "|Capability|**BloodDB**|**SQLite**|**Dolt**|**TerminusDB / SirixDB**|**Chroma / LanceDB**|",
+     "|:---|:---:|:---:|:---:|:---:|:---:|",
+     "|Single local file, zero server|**Yes (`.bdb`)**|Yes|No (dir/server)|No (server/JVM/Prolog)|Dir-based|",
+     "|Built-in revision history & `restore`|**Native**|DIY tables/triggers|Native (SQL)|Native|No / limited|",
+     "|Writable branches, `diff` & 3-way `merge`|**Native**|No|Native (SQL)|Native|No|",
+     "|JSON + Text + Bytes + Vectors + Graph in 1 tx|**Native**|Extensions / DIY|No|Graph/JSON only|Vectors/tables|",
+     "|Zero-dependency native binary + WASM|**Yes**|Yes (C lib)|Heavy Go binary|Heavy runtime|Python/Rust stack|",
+     "|Complex ad-hoc SQL & multi-writer OLTP|**No** *(by design)*|**SQLite wins**|**Dolt wins**|Query DSL|Analytical|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    80,
+    60,
+    62
+   ],
+   [
+    "delete",
+    80,
+    82,
+    62,
+    62
+   ],
+   [
+    "equal",
+    82,
+    87,
+    62,
+    67
+   ],
+   [
+    "replace",
+    87,
+    88,
+    67,
+    68,
+    [
+     "Point Claude Code, Codex, OpenCode, Cursor, or any Agent Skills-compatible client directly at **`skills/blooddb/SKILL.md`** — it gives agents the complete verified command reference, the safe `snapshot → branch → atomic batch → diff → guarded merge` workflow, Python bindings usage, and all safety invariants."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    93,
+    68,
+    73
+   ],
+   [
+    "delete",
+    93,
+    95,
+    73,
+    73
+   ],
+   [
+    "equal",
+    95,
+    115,
+    73,
+    93
+   ],
+   [
+    "replace",
+    115,
+    134,
+    93,
+    94,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    142,
+    94,
+    102
+   ],
+   [
+    "replace",
+    142,
+    156,
+    102,
+    103,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    103,
+    104
+   ],
+   [
+    "delete",
+    157,
+    159,
+    104,
+    104
+   ],
+   [
+    "equal",
+    159,
+    162,
+    104,
+    107
+   ],
+   [
+    "replace",
+    162,
+    169,
+    107,
+    112,
+    [
+     "|Target|Build Command|Output|",
+     "|:---|:---|:---|",
+     "|**Native CLI**|`make build`|Standalone `./build/blooddb` linked only to `libSystem`|",
+     "|**C & Python**|`make bindings`|C header, `libblooddb.a` / `.dylib`, zero-subprocess Python client|",
+     "|**Browser / Node WASM**|`make wasm`|`build/blooddb.wasm` + self-contained offline `build/playground.html`|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    179,
+    112,
+    122
+   ],
+   [
+    "delete",
+    179,
+    181,
+    122,
+    122
+   ],
+   [
+    "equal",
+    181,
+    194,
+    122,
+    135
+   ],
+   [
+    "replace",
+    194,
+    199,
+    135,
+    140,
+    [
+     "- **Agent Skill (`skills/blooddb/SKILL.md`)** — drop-in guide for AI agents",
+     "- **Why BloodDB (`docs/why-blooddb.md`)** — plain-language comparison vs SQLite, Dolt, DuckDB, TerminusDB & vector DBs",
+     "- **Branches, Merge & Retention** · **Versioned Agent Memory** · **Embedding (C / Python / WASM)**",
+     "- **Format 2 Specification** · **Architecture** · **Path C Decision (ADR-006)**",
+     "- **Validation Record** · **M4 Benchmarks (`v0.4.1`)** · **Security Model**"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    201,
+    140,
+    142
+   ],
+   [
+    "replace",
+    201,
+    203,
+    142,
+    143,
+    [
+     "MIT — see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "6d74c9d7dc2e+2": {
+  "fn": "Fab2bprog/Rust-Radinus",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "- **Stack:** Tauri v2 + Rust, web-based UI"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    31,
+    9,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     " pixel-close; no business logic."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    32,
+    34
+   ],
+   [
+    "replace",
+    34,
+    36,
+    34,
+    36,
+    [
+     " rules, SQLite access, import/export, backup, and repair logic. Compiles and",
+     " is tested standalone, with no framework dependency."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    64,
+    36,
+    64
+   ],
+   [
+    "replace",
+    64,
+    69,
+    64,
+    65,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

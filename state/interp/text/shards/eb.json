@@ -3988,5 +3988,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cc59fc201fa7": {
+  "identity": {
+   "one_liner": "PostgreSQL 内模糊全文搜索层，旁路索引表实现，无需外部搜索服务",
+   "review": "Fuzzphony 是面向 PHP 8.4+ 与 Symfony 的 PostgreSQL 原生搜索组件，基于 pg_trgm 与 unaccent 扩展实现容错、去重音、词干化和相关性排序的全文搜索。索引存放在旁路表，不修改原表；支持 trigger 同步或队列模式。提供查询语法、过滤器、多租户隔离，另含实验性的记录链接去重功能。仅支持 PostgreSQL。",
+   "highlights": [
+    "基于 pg_trgm 与 unaccent 扩展，支持容错、去重音、28 种语言的词干化搜索",
+    "索引存于旁路表，不改动原表；trigger 模式下数据与索引在同一事务内变更",
+    "提供含短语、排除、前缀、字段限定、分组的查询语法，并支持多租户作用域与字段级权限控制"
+   ],
+   "use_cases": [
+    "为后台管理面板、CRM、客服工具中基于 LIKE 的搜索增加容错与排序能力",
+    "共享 schema 的多租户 SaaS 中需要强制租户过滤的搜索场景",
+    "数据库表不可更改（遗留系统、ERP）但需在现有 PostgreSQL 内实现搜索"
+   ]
+  },
+  "sha": "cc59fc201fa7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "911fad81f172": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Durable Objects 的同步引擎，浏览器内保持 SQLite 副本",
+   "review": "Rowtide 是一个面向 Cloudflare Workers 应用的同步引擎：每个设备保存本地 SQLite 副本，读取不走网络请求，写入先本地执行再发送到作为权威的 Durable Object。服务器按角色过滤增量下发。仅支持 Cloudflare（依赖 DO 的 SQLite 存储），无合并语义，采用服务器顺序的最后写入为准。目前为 Beta，API 与线协议在 0.x 版本内可能变动。",
+   "highlights": [
+    "浏览器端通过 WASM SQLite 保存行级副本，读取不发起网络请求；支持 SharedWorker 时多标签页共享一个副本与 socket",
+    "支持乐观写入：写入在 savepoint 中执行并记录回滚方式，断线后的等待写入保存在副本文件中，下次访问重发",
+    "可见性按表配置规则（行、列、scope 列），默认不发送任何数据；服务器自行推导调用者角色，设备不提供身份信息"
+   ],
+   "use_cases": [
+    "部署在 Cloudflare Workers 上、需要本地优先读取与离线写入的 Web 应用",
+    "需要按角色限制各设备可见行与列的多用户应用",
+    "需要每个客户端持有 SQLite 副本并从 Durable Objects 接收增量更新的场景"
+   ]
+  },
+  "sha": "911fad81f172",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

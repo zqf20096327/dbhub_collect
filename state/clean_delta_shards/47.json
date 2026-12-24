@@ -56846,5 +56846,1554 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "711b830ba5ba+2": {
+  "fn": "LibreChat-AI/rag-api",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "Files are organized into embeddings by `file_id`. The primary use case is for integration with LibreChat, but this simple API can be used for any ID-based use case."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    29,
+    6,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     " `GET /ids` disclosed the content of every file to any authenticated caller."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    33,
+    31,
+    33,
+    [
+     " behind the first was never checked. A `file_id` is chosen by whoever uploads,",
+     " so an attacker's own row ranking first authorized the rows behind it."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    33,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     " deleted the chunks of any file id the caller could name."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    35,
+    37
+   ],
+   [
+    "replace",
+    37,
+    39,
+    37,
+    39,
+    [
+     " alone, so an upload under someone else's file id destroyed their chunks. The",
+     " async pgvector pipeline already scopes its rollback to the ingestion attempt."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    68,
+    39,
+    68
+   ],
+   [
+    "replace",
+    68,
+    69,
+    68,
+    69,
+    [
+     "see Turning on `RAG_JWT_SECRET`."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    71,
+    69,
+    71
+   ],
+   [
+    "replace",
+    71,
+    72,
+    71,
+    72,
+    [
+     "see Use Atlas MongoDB as Vector Database."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    85,
+    72,
+    85
+   ],
+   [
+    "replace",
+    85,
+    86,
+    85,
+    86,
+    [
+     " parameter is simply undeclared there, so the request behaves exactly as before."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    86,
+    87
+   ],
+   [
+    "replace",
+    87,
+    88,
+    87,
+    88,
+    [
+     " tries to delete."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    101,
+    88,
+    101
+   ],
+   [
+    "replace",
+    101,
+    107,
+    101,
+    107,
+    [
+     "|Token|`RAG_JWT_SECRET` unset (default)|`RAG_JWT_SECRET` set|",
+     "|---|---|---|",
+     "|`entities` names the id|accepted|accepted|",
+     "|`entities` does not name it|403|403|",
+     "|`entities` is not a list of strings|403|403|",
+     "|no `entities` claim|accepted|403|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    121,
+    107,
+    121
+   ],
+   [
+    "replace",
+    121,
+    122,
+    121,
+    122,
+    [
+     " files owned by `public` first."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    123,
+    122,
+    123
+   ],
+   [
+    "replace",
+    123,
+    124,
+    123,
+    124,
+    [
+     " `JWT_SECRET`: tokens signed for other purposes would still be accepted."
+    ]
+   ],
+   [
+    "equal",
+    124,
+    125,
+    124,
+    125
+   ],
+   [
+    "replace",
+    125,
+    129,
+    125,
+    129,
+    [
+     " `docker compose up -d --force-recreate`. `docker compose restart` keeps the old",
+     " environment, and a plain `docker compose up -d` skips a container that only",
+     " mounts its `.env` file, as the `api` service in LibreChat's",
+     " `docker-compose.yml` does."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    158,
+    129,
+    158
+   ],
+   [
+    "replace",
+    158,
+    160,
+    158,
+    160,
+    [
+     " the `user` for each `file_id`. Run this for every file, then set the key straight",
+     " away: until it is set, the files you changed are not found."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    180,
+    160,
+    180
+   ],
+   [
+    "replace",
+    180,
+    181,
+    180,
+    181,
+    [
+     "- **Configure `.env` file based on section below**"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    181,
+    182
+   ],
+   [
+    "replace",
+    182,
+    185,
+    182,
+    185,
+    [
+     " - Run an existing PSQL/PGVector setup, or,",
+     " - Docker: `docker compose up` (also starts RAG API)",
+     " - or, use docker just for DB: `docker compose -f ./db-compose.yaml up`"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    185,
+    186
+   ],
+   [
+    "replace",
+    186,
+    191,
+    186,
+    191,
+    [
+     " - Docker: `docker compose up` (also starts PSQL/pgvector)",
+     " - or, use docker just for RAG API: `docker compose -f ./api-compose.yaml up`",
+     " - Local:",
+     " - Make sure to setup `DB_HOST` to the correct database hostname",
+     " - Run the following commands (preferably in a virtual environment)"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    228,
+    191,
+    228
+   ],
+   [
+    "replace",
+    228,
+    229,
+    228,
+    229,
+    [
+     " - Note: `OPENAI_API_KEY` will work but `RAG_OPENAI_API_KEY` will override it in order to not conflict with LibreChat setting."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    231,
+    229,
+    231
+   ],
+   [
+    "replace",
+    231,
+    232,
+    231,
+    232,
+    [
+     " - Note: When using with LibreChat, you can also set `HTTP_PROXY` and `HTTPS_PROXY` environment variables in the `docker-compose.override.yml` file (see Proxy Configuration section below)"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    249,
+    232,
+    249
+   ],
+   [
+    "replace",
+    249,
+    251,
+    249,
+    251,
+    [
+     " - The secret is only used for verification. This basic approach assumes a signed JWT from elsewhere.",
+     " - Omit this and `RAG_JWT_SECRET` to run API without requiring authentication"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    267,
+    251,
+    267
+   ],
+   [
+    "replace",
+    267,
+    276,
+    267,
+    276,
+    [
+     " - **Defaults**",
+     " - openai: \"text-embedding-3-small\"",
+     " - azure: \"text-embedding-3-small\" (will be used as your Azure Deployment)",
+     " - huggingface: \"sentence-transformers/all-MiniLM-L6-v2\"",
+     " - huggingfacetei: \"http://huggingfacetei:3000\". Hugging Face TEI uses model defined on TEI service launch.",
+     " - vertexai: \"gemini-embedding-001\"",
+     " - ollama: \"nomic-embed-text\"",
+     " - bedrock: \"amazon.titan-embed-text-v1\"",
+     " - google_genai: \"gemini-embedding-001\""
+    ]
+   ],
+   [
+    "equal",
+    276,
+    280,
+    276,
+    280
+   ],
+   [
+    "replace",
+    280,
+    281,
+    280,
+    281,
+    [
+     " - Note: `AZURE_OPENAI_API_KEY` will work but `RAG_AZURE_OPENAI_API_KEY` will override it in order to not conflict with LibreChat setting."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    282,
+    281,
+    282
+   ],
+   [
+    "replace",
+    282,
+    284,
+    282,
+    284,
+    [
+     " - Example: `https://YOUR_RESOURCE_NAME.openai.azure.com`.",
+     " - Note: `AZURE_OPENAI_ENDPOINT` will work but `RAG_AZURE_OPENAI_ENDPOINT` will override it in order to not conflict with LibreChat setting."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    306,
+    284,
+    306
+   ],
+   [
+    "replace",
+    306,
+    307,
+    306,
+    307,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    307,
+    308
+   ],
+   [
+    "replace",
+    308,
+    311,
+    308,
+    311,
+    [
+     "|`EMBEDDING_BATCH_SIZE`|`500`|Number of document chunks to process per batch. `0` disables batching (original behavior).|",
+     "|`EMBEDDING_MAX_QUEUE_SIZE`|`3`|Maximum number of batches to buffer in memory during async processing.|",
+     "|`PARALLEL_EXECUTION`|`2`|Maximum number of async embedding/database insertion consumers per file when batching is enabled.|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    341,
+    311,
+    341
+   ],
+   [
+    "replace",
+    341,
+    342,
+    341,
+    342,
+    [
+     "Instead of using the default pgvector, we could use Atlas MongoDB as the vector database. To do so, set the following environment variables"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    350,
+    342,
+    350
+   ],
+   [
+    "replace",
+    350,
+    351,
+    350,
+    351,
+    [
+     "The `ATLAS_MONGO_DB_URI` could be the same or different from what is used by LibreChat. Even if it is the same, the `$COLLECTION_NAME` collection needs to be a completely new one, separate from all collections used by LibreChat. In addition, create a vector search index for collection above (remember to assign `$ATLAS_SEARCH_INDEX`) with the following json:"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    356,
+    351,
+    356
+   ],
+   [
+    "replace",
+    356,
+    371,
+    356,
+    357,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    373,
+    357,
+    359
+   ],
+   [
+    "replace",
+    373,
+    374,
+    359,
+    360,
+    [
+     "Follow one of the four documented methods to create the vector index."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    376,
+    360,
+    362
+   ],
+   [
+    "replace",
+    376,
+    377,
+    362,
+    363,
+    [
+     "> as of the release described under Retrieval scope. Retrieval"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    391,
+    363,
+    377
+   ],
+   [
+    "delete",
+    391,
+    392,
+    377,
+    377
+   ],
+   [
+    "equal",
+    392,
+    394,
+    377,
+    379
+   ],
+   [
+    "replace",
+    394,
+    395,
+    379,
+    380,
+    [
+     "When using the RAG API with LibreChat and you need to configure proxy settings, you can set the `HTTP_PROXY` and `HTTPS_PROXY` environment variables in the `docker-compose.override.yml` file (from the LibreChat repository):"
+    ]
+   ],
+   [
+    "equal",
+    395,
+    405,
+    380,
+    390
+   ],
+   [
+    "delete",
+    405,
+    406,
+    390,
+    390
+   ],
+   [
+    "equal",
+    406,
+    415,
+    390,
+    399
+   ],
+   [
+    "replace",
+    415,
+    416,
+    399,
+    400,
+    [
+     "* Create a RDS Instance/Cluster using the provided AWS Documentation."
+    ]
+   ],
+   [
+    "equal",
+    416,
+    428,
+    400,
+    412
+   ],
+   [
+    "replace",
+    428,
+    430,
+    412,
+    414,
+    [
+     " * Even though you're logging with a Master user, it doesn't have all the super user privileges, that's why we cannot use the command: ```create role x with superuser;```",
+     " * If you do not enable the extension, rag_api service will throw an error that it cannot create the extension due to the note above."
+    ]
+   ],
+   [
+    "equal",
+    430,
+    449,
+    414,
+    433
+   ],
+   [
+    "replace",
+    449,
+    454,
+    433,
+    434,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    454,
+    462,
+    434,
+    442
+   ],
+   [
+    "replace",
+    462,
+    467,
+    442,
+    443,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    467,
+    475,
+    443,
+    451
+   ],
+   [
+    "replace",
+    475,
+    480,
+    451,
+    452,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    480,
+    484,
+    452,
+    456
+   ],
+   [
+    "replace",
+    484,
+    485,
+    456,
+    457,
+    [
+     "|Test File|Description|"
+    ]
+   ],
+   [
+    "equal",
+    485,
+    486,
+    457,
+    458
+   ],
+   [
+    "replace",
+    486,
+    492,
+    458,
+    464,
+    [
+     "|`test_batch_processing.py`|Unit tests for batch processing functions|",
+     "|`test_batch_processing_integration.py`|Memory optimization and integration tests|",
+     "|`test_main.py`|API endpoint tests|",
+     "|`test_config.py`|Configuration tests|",
+     "|`test_middleware.py`|Middleware tests|",
+     "|`test_models.py`|Model tests|"
+    ]
+   ],
+   [
+    "equal",
+    492,
+    510,
+    464,
+    482
+   ],
+   [
+    "replace",
+    510,
+    511,
+    482,
+    483,
+    [
+     "Run the following commands to install pre-commit formatter, which uses black code formatter:"
+    ]
+   ],
+   [
+    "equal",
+    511,
+    516,
+    483,
+    488
+   ],
+   [
+    "delete",
+    516,
+    517,
+    488,
+    488
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "dc6df6d0bea8+2": {
+  "fn": "SEGARK-oficial/segark-edr",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "SEGARK EDR"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    11,
+    2,
+    7,
+    [
+     " Release",
+     " CI",
+     " License: Elastic License 2.0",
+     " Docs",
+     " Website"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    24,
+    8,
+    16,
+    [
+     " Website ·",
+     " Documentation ·",
+     " Comparison ·",
+     " Quick start ·",
+     " Architecture ·",
+     " Security ·",
+     " License ·",
+     " Português"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    30,
+    16,
+    22
+   ],
+   [
+    "replace",
+    30,
+    32,
+    22,
+    24,
+    [
+     "Product overview, plans and sign-up: segark.com/edr",
+     "(Português, Español)."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    35,
+    24,
+    27
+   ],
+   [
+    "replace",
+    35,
+    36,
+    27,
+    28,
+    [
+     "**Administrators: start at docs.segark.com/edr** (English, Português,"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    41,
+    28,
+    33
+   ],
+   [
+    "replace",
+    41,
+    42,
+    33,
+    34,
+    [
+     "|Topic|Where|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    34,
+    35
+   ],
+   [
+    "replace",
+    43,
+    52,
+    35,
+    44,
+    [
+     "|Install, secrets, TLS, backup and restore, upgrades|`docs/OPERATIONS.md`|",
+     "|PostgreSQL and ClickHouse on your own servers (Portuguese)|`docs/BANCO-EXTERNO.md`|",
+     "|Components, trust boundaries, data flow|`docs/ARCHITECTURE.md`|",
+     "|Security model and how each control is tested|`docs/SECURITY.md`|",
+     "|Console API and API v1 for SOAR/SIEM|`docs/API_CONSOLE.md`, `docs/features/api-v1.md`|",
+     "|Telemetry the platform ingests from the agent|`docs/AGENT_FEEDS.md`|",
+     "|Platform and agent versions tested together|`docs/COMPATIBILITY.md`|",
+     "|One page per feature|`docs/features/`|",
+     "|Release notes|`CHANGELOG.md`|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    56,
+    44,
+    48
+   ],
+   [
+    "replace",
+    56,
+    57,
+    48,
+    49,
+    [
+     " ransomware protection with file rollback, file reputation and hash blocklists."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    49,
+    50
+   ],
+   [
+    "replace",
+    58,
+    59,
+    50,
+    51,
+    [
+     " it is allowed to alert."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    51,
+    52
+   ],
+   [
+    "replace",
+    60,
+    61,
+    52,
+    53,
+    [
+     " hosts, data lake searches, SQL hunting over stable views, and live queries on online endpoints."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    53,
+    54
+   ],
+   [
+    "replace",
+    62,
+    63,
+    54,
+    55,
+    [
+     " container network isolation, optional approval by a second administrator."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    55,
+    56
+   ],
+   [
+    "replace",
+    64,
+    65,
+    56,
+    57,
+    [
+     " content rings that pause and ask an administrator to roll back a rule that misbehaves."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    57,
+    58
+   ],
+   [
+    "replace",
+    66,
+    67,
+    58,
+    59,
+    [
+     " host."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    59,
+    60
+   ],
+   [
+    "replace",
+    68,
+    69,
+    60,
+    61,
+    [
+     " with clone detection."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    71,
+    61,
+    63
+   ],
+   [
+    "delete",
+    71,
+    72,
+    63,
+    63
+   ],
+   [
+    "equal",
+    72,
+    78,
+    63,
+    69
+   ],
+   [
+    "replace",
+    78,
+    79,
+    69,
+    70,
+    [
+     "||SEGARK EDR|Sophos|CrowdStrike|Microsoft Defender|Kaspersky|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    70,
+    71
+   ],
+   [
+    "replace",
+    80,
+    94,
+    71,
+    85,
+    [
+     "|Behavioural detection|✅|✅|✅|✅|✅|",
+     "|Dedicated ransomware protection (blocks file-encryption behaviour)|✅|❌|—|❌|◐|",
+     "|Rollback of encrypted files|✅|—|—|—|—|",
+     "|Self-protection that blocks tampering|✅|❌|✅|❌|—|",
+     "|Token or password to uninstall the agent|✅|❌|✅|—|—|",
+     "|Host network isolation|✅|✅|✅|✅|✅|",
+     "|Network isolation of a single container (Docker, LXC)|✅|—|—|◐|◐|",
+     "|Quarantine and restore files|✅|◐|◐|◐|✅|",
+     "|Kill process, delete and collect files|✅|◐|✅|✅|✅|",
+     "|Remote shell|✅|✅|✅|✅|✅|",
+     "|Live queries on endpoints|✅|✅|✅|—|—|",
+     "|Incident tree with files and network per process|✅|◐|✅|◐|◐|",
+     "|Container and image inventory|✅|—|✅|✅|✅|",
+     "|Alert when an agent goes silent|✅|—|—|—|✅|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    97,
+    85,
+    88
+   ],
+   [
+    "replace",
+    97,
+    98,
+    88,
+    89,
+    [
+     "||SEGARK EDR|Sophos|CrowdStrike|Microsoft Defender|Kaspersky|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    89,
+    90
+   ],
+   [
+    "replace",
+    99,
+    104,
+    90,
+    95,
+    [
+     "|Console and data on your own infrastructure|✅|❌|❌|❌|✅|",
+     "|Platform source code public|✅|—|❌|—|—|",
+     "|Free plan for businesses with no time limit (up to 50 endpoints)|✅|❌|❌|❌|❌|",
+     "|Every feature in every plan, no higher edition|✅|❌|❌|❌|❌|",
+     "|Threat hunting in SQL|✅|✅|❌|❌|❌|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    109,
+    95,
+    100
+   ],
+   [
+    "replace",
+    109,
+    110,
+    100,
+    101,
+    [
+     "binary. Prices: segark.com/edr."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    101,
+    102
+   ],
+   [
+    "replace",
+    111,
+    113,
+    102,
+    103,
+    [
+     " Sources (read 2026-12-04) "
+    ]
+   ],
+   [
+    "equal",
+    113,
+    115,
+    103,
+    105
+   ],
+   [
+    "replace",
+    115,
+    122,
+    105,
+    112,
+    [
+     "- Behavioural detection, dedicated ransomware protection (\"Protect document files from ransomware (CryptoGuard)… available for Windows servers only\"), quarantine restore: Server Threat Protection Policy",
+     "- Self-protection and uninstall protection (\"Tamper protection is not available for Linux devices\"): Tamper protection",
+     "- Host isolation, quarantine, remote shell and live queries on Linux: Sophos Protection for Linux release notes",
+     "- Kill and delete through the shell; \"Live Response can't copy files from a device\": Live Response",
+     "- Incident tree: process lineage only (Threat lineage, Windows and Linux detections)",
+     "- Cloud console; the on-premises Sophos Enterprise Console was retired: product lifecycle",
+     "- Trials only, price on quote: how to buy; EDR and XDR editions keep different data: data lake storage; SQL in Live Discover: Live Discover"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    124,
+    112,
+    114
+   ],
+   [
+    "replace",
+    124,
+    131,
+    114,
+    121,
+    [
+     "- Behavioural detection, quarantine, file and network telemetry on Linux: Linux prevention policy",
+     "- Tamper protection on Linux: default Linux prevention policy; uninstall token: falcon-uninstall",
+     "- Host containment (whole host): host_contain; quarantine actions: quarantine API",
+     "- Kill, delete, remote shell: Real Time Response; file collection: response policy",
+     "- Live queries (separate Falcon for IT module): Falcon for IT; Linux process tree: Falcon Linux sensor; container inventory: cloud module",
+     "- \"There is no on-premises equipment\": FAQ; terms forbid deriving the source code: software terms of use",
+     "- 15-day trial without EDR, EDR only in Falcon Enterprise: pricing; CrowdStrike Query Language: CQL course"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    133,
+    121,
+    123
+   ],
+   [
+    "replace",
+    133,
+    140,
+    123,
+    130,
+    [
+     "- Behavioural monitoring on Linux, device timeline: Defender for Endpoint on Linux",
+     "- Controlled Folder Access, the dedicated ransomware protection, \"isn't available on Linux or macOS devices\": Controlled Folder Access",
+     "- Tamper protection on Linux \"available only in Audit mode\": tamper protection",
+     "- Device isolation on Linux, Plan 2 response actions: respond to device alerts; pod isolation in Kubernetes (preview): container threats",
+     "- Quarantine from the portal on Windows only: respond to file alerts; restore with the local CLI on Linux: Linux resources",
+     "- Kill, delete, collect files and remote shell on Linux (Plan 2): Live Response; container inventory: Defender for Containers",
+     "- Internet required, data in Microsoft Azure: requirements, data storage; 1-month trial: Defender for Business; advanced hunting in KQL, Plan 2: advanced hunting, Defender for Business overview"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    142,
+    130,
+    132
+   ],
+   [
+    "replace",
+    142,
+    148,
+    132,
+    138,
+    [
+     "- Behavioural detection on Linux: Behavior Detection; ransomware protection for SMB/NFS shared folders only: Anti-Cryptor",
+     "- Host isolation: network isolation; container inbound restriction by policy: Kaspersky Container Security",
+     "- Quarantine restore: Quarantine; kill, delete, collect: terminate process, delete file, get file",
+     "- Remote shell (EDR Expert): remote terminal; incident graph with processes and network on Linux: EDR Optimum, graph contents",
+     "- Container inventory: clusters, images; silent device event: Kaspersky Security Center",
+     "- On-premises Kaspersky Security Center: EDR Optimum management; source reviewable only in Transparency Centers: Global Transparency Initiative; 30-day trial, Optimum and Expert editions: Kaspersky Next; own query syntax: EDR Expert search"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    150,
+    138,
+    140
+   ],
+   [
+    "delete",
+    150,
+    152,
+    140,
+    140
+   ],
+   [
+    "equal",
+    152,
+    156,
+    140,
+    144
+   ],
+   [
+    "replace",
+    156,
+    157,
+    144,
+    145,
+    [
+     "gateway, and a SEGARK license (the free tier covers up to 50 endpoints)."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    145,
+    146
+   ],
+   [
+    "replace",
+    158,
+    159,
+    146,
+    147,
+    [
+     "docs.segark.com/en/edr/instalacao/plataforma."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    164,
+    147,
+    152
+   ],
+   [
+    "replace",
+    164,
+    188,
+    152,
+    153,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    191,
+    153,
+    156
+   ],
+   [
+    "replace",
+    191,
+    192,
+    156,
+    157,
+    [
+     "ports and firewall). Sign in as `<admin>@<slug>` with the"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    198,
+    157,
+    163
+   ],
+   [
+    "replace",
+    198,
+    199,
+    163,
+    164,
+    [
+     "`docs/OPERATIONS.md`."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    201,
+    164,
+    166
+   ],
+   [
+    "replace",
+    201,
+    202,
+    166,
+    167,
+    [
+     "port before installing agents; see `docs/OPERATIONS.md`."
+    ]
+   ],
+   [
+    "equal",
+    202,
+    209,
+    167,
+    174
+   ],
+   [
+    "replace",
+    209,
+    230,
+    174,
+    175,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    232,
+    175,
+    177
+   ],
+   [
+    "replace",
+    232,
+    233,
+    177,
+    178,
+    [
+     "|Component|Path|Role|"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    178,
+    179
+   ],
+   [
+    "replace",
+    234,
+    242,
+    179,
+    187,
+    [
+     "|agent-gateway|`backend/openedr/gateway`|The only service agents reach: enrollment, sessions, status, telemetry, commands and acknowledgements. Holds no signing key.|",
+     "|management API|`backend/openedr/api`|Console API under `/api`: authentication, roles, tenant isolation, audit trail. Never talks to agents.|",
+     "|signer|prebuilt image (`SIGNER_IMAGE`)|Holds the private keys and signs action envelopes, policy manifests and update catalogs. Distributed as a signed container image.|",
+     "|data lake|`backend/datalake`|ClickHouse, the telemetry store. A batch is acknowledged only after it is written.|",
+     "|database|`backend/migrations`|PostgreSQL (Alembic): tenants, users, devices, sessions, actions, audit.|",
+     "|console|`web/`|React and TypeScript.|",
+     "|deploy|`deploy/`|Docker Compose, nginx, PKI, backup and restore, rollout, observability and HA overlays.|",
+     "|e2e|`e2e/`|End-to-end tests of the whole stack, including disaster recovery.|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    187,
+    188
+   ],
+   [
+    "replace",
+    243,
+    244,
+    188,
+    189,
+    [
+     "Trust boundaries and data flow: `docs/ARCHITECTURE.md`."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    251,
+    189,
+    196
+   ],
+   [
+    "replace",
+    251,
+    256,
+    196,
+    197,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    264,
+    197,
+    205
+   ],
+   [
+    "replace",
+    264,
+    266,
+    205,
+    207,
+    [
+     "private vulnerability reporting or",
+     "write to **support@segark.com** with the subject `SECURITY`. See `SECURITY.md`."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    268,
+    207,
+    209
+   ],
+   [
+    "replace",
+    268,
+    276,
+    209,
+    210,
+    [
+     "The platform is licensed under the Elastic License 2.0. You may run it on your own infrastructure"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    210,
+    211
+   ],
+   [
+    "replace",
+    277,
+    284,
+    211,
+    212,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    290,
+    212,
+    218
+   ],
+   [
+    "replace",
+    290,
+    296,
+    218,
+    224,
+    [
+     "- Página do produto, planos e cadastro: **segark.com/pt-br/edr**.",
+     "- Comparação com outros EDRs de mercado: tabela, com as fontes de cada informação.",
+     "- Documentação para administradores: **docs.segark.com/edr** (instalação, primeiro",
+     " acesso, portas, agentes, operação e solução de problemas).",
+     "- Referência técnica de operação: `docs/OPERATIONS.md`; bancos em servidores próprios:",
+     " `docs/BANCO-EXTERNO.md`."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    224,
+    225
+   ],
+   [
+    "replace",
+    297,
+    300,
+    225,
+    228,
+    [
+     " cadastro. Resumo dos termos: `LICENSING.md`.",
+     "- Vulnerabilidades: reporte privado ou",
+     " **support@segark.com** (assunto `SECURITY`)."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    228,
+    229
+   ],
+   [
+    "replace",
+    301,
+    302,
+    229,
+    230,
+    [
+     " © 2026 Segark Consulting LTDA · segark.com"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

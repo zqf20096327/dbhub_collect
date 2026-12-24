@@ -55266,5 +55266,1383 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "01b80221f5a8+2": {
+  "fn": "VladDBA/PSBlitz",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    11,
+    2,
+    11,
+    [
+     "PowerShell",
+     "Windows PowerShell",
+     "Linux",
+     "SQL Server",
+     "Azure SQL DB",
+     "Azure SQL MI",
+     "Google Cloud SQL",
+     "Code Signing",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    11,
+    14
+   ],
+   [
+    "delete",
+    14,
+    16,
+    14,
+    14
+   ],
+   [
+    "equal",
+    16,
+    18,
+    14,
+    16
+   ],
+   [
+    "replace",
+    18,
+    33,
+    16,
+    18,
+    [
+     "（目录 14 行略）",
+     "- License"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    18,
+    21
+   ],
+   [
+    "replace",
+    36,
+    37,
+    21,
+    22,
+    [
+     "Since I'm a big fan of Brent Ozar's SQL Server First Responder Kit and I've found myself in many situations where I would have liked a quick way to easily export the output of sp_Blitz, sp_BlitzCache, sp_BlitzFirst, sp_BlitzIndex, sp_BlitzLock, and sp_BlitzWho to Excel, as well as saving to disk the execution plans identified by sp_BlitzCache and deadlock graphs from sp_BlitzLock, I've decided to put together a PowerShell script that does just that.\\"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    61,
+    22,
+    46
+   ],
+   [
+    "replace",
+    61,
+    62,
+    46,
+    47,
+    [
+     "- Windows PowerShell 5.1"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    73,
+    47,
+    58
+   ],
+   [
+    "replace",
+    73,
+    76,
+    58,
+    61,
+    [
+     "2. If you want the report to be in Excel format, then you'll need eithr the MS Office suite or the ImportExcel PowerShell module installed on the machine where you're running PSBlitz from, otherwise use the HTML format.",
+     "3. Sufficient permissions to query DMVs, server state, and get database objects' definitions. See PERMISSIONS.md for the minimum permissions required to run PSBlitz without `sysadmin`.",
+     "4. If you want to authenticate with Microsoft Entra MFA (`-AADAuth`), you'll need the Az PowerShell module installed:"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    85,
+    61,
+    70
+   ],
+   [
+    "replace",
+    85,
+    86,
+    70,
+    71,
+    [
+     "Download the latest zip file from the Releases section of the repository and extract its contents."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    97,
+    71,
+    82
+   ],
+   [
+    "replace",
+    97,
+    98,
+    82,
+    83,
+    [
+     "*Back to top*"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    102,
+    83,
+    87
+   ],
+   [
+    "replace",
+    102,
+    104,
+    87,
+    89,
+    [
+     "from Brent Ozar's SQL Server First Responder Kit, as well as Erik Darling's sp_QuickieStore.\\",
+     "You can find the all the scripts in the repository's Resources directory.\\"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    114,
+    89,
+    99
+   ],
+   [
+    "replace",
+    114,
+    115,
+    99,
+    100,
+    [
+     "- Instance security-related findings"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    139,
+    100,
+    124
+   ],
+   [
+    "replace",
+    139,
+    142,
+    124,
+    127,
+    [
+     " - Index Summary",
+     " - Index Usage Details",
+     " - (Detailed) Index Diagnosis"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    127,
+    128
+   ],
+   [
+    "replace",
+    143,
+    144,
+    128,
+    129,
+    [
+     " The behavior can be controlled via the `-MaxUsrDBs` parameter, but only change the value if most of those databases don't have too many tables, or you've opted to output to HTML and have enough RAM for PS to handle the data (PSBlitz will limit the output to 10k records if more rows are returned)"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    150,
+    129,
+    135
+   ],
+   [
+    "replace",
+    150,
+    152,
+    135,
+    137,
+    [
+     " - Stats Info - Limited to 10k records ordered by modified percent descending.",
+     " - Index Fragmentation Info - Limited to 20k records ordered by avg fragmentation percent descending, size descending."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    176,
+    137,
+    161
+   ],
+   [
+    "replace",
+    176,
+    177,
+    161,
+    162,
+    [
+     "*Back to top*"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    180,
+    162,
+    165
+   ],
+   [
+    "replace",
+    180,
+    181,
+    165,
+    166,
+    [
+     "|Parameter|Description|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    166,
+    167
+   ],
+   [
+    "replace",
+    182,
+    183,
+    167,
+    168,
+    [
+     "|`-ServerName`|The name of your SQL Server instance or Azure SQL DB connection info. Accepted input format: `HostName\\InstanceID` for named instances. `HostName,Port` when using a port number instead of an instance ID. `HostName` for default instances. For Azure SQL DB the format is: `YourServer.database.windows.net,PortNumber:YourDatabase` if you want to specify the port number. `YourServer.database.windows.net:YourDatabase` if you don't want to specify the port number. If your Azure SQL DB instance doesn't use the `database.windows.net` portion (e.g.: it's configured to use an IP instead) then you should provide the database name via the `-CheckDB` parameter. Other options: If you provide `?` or `Help` as a value for `-ServerName`, the script will return a brief help menu. If no value is provided, the script will go into interactive mode and prompt for the appropriate input|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    168,
+    169
+   ],
+   [
+    "replace",
+    184,
+    189,
+    169,
+    174,
+    [
+     "|`-SQLPass`|The password for the SQL login provided via the `-SQLLogin` parameter. If `-SQLLogin` is provided without `-SQLPass`, you'll be prompted for the password securely. The password is passed to SQL Server via a `SqlCredential` and is never embedded in the connection string. Use single quotes if the password contains `$` or backticks. Avoid passing passwords on the command line when possible, as they may end up in the shell history or process arguments.|",
+     "|`-Encrypt`|Switch used to encrypt the connection to SQL Server using TLS when using SQL login or integrated security. The server must present a certificate trusted by the client machine (`TrustServerCertificate` is not enabled). Connections made with `-AADAuth` are always encrypted.|",
+     "|`-AADAuth`|Switch used to authenticate with Microsoft Entra ID (Azure AD) instead of SQL login or integrated security. Supports MFA. Requires the Az PowerShell module. If `-SQLLogin` is also provided, `-AADAuth` takes precedence.|",
+     "|`-AADLogin`|The UPN of the Entra ID account to use (e.g.: `user@domain.com`). If omitted, the current Az module context is used, or you'll be prompted to sign in. Only used with `-AADAuth`.|",
+     "|`-TenantId`|The Entra ID tenant ID (GUID) or domain (e.g.: `contoso.com`) to authenticate against. Use it when the account has access to multiple tenants or the default context is the wrong one. If not provided, you'll be prompted to select a tenant from a list of available tenants. Only used with `-AADAuth`.|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    174,
+    175
+   ],
+   [
+    "replace",
+    190,
+    195,
+    175,
+    180,
+    [
+     "|`-Now`|Switch used to get a quick snapshot of what's happening now, without having to wait for index and the bulk of cache-related info to be returned. Similar to a default check, but skips instance health, waits since startup, Query Store, anything index-related, backup, and security checks, and limits the plan cache analysis to the past 30 minutes. Statistics info is only retrieved if `-CheckDB` is specified. `-InDepth` and `-CacheMinutesBack` are ignored when `-Now` is used. Only available from the command line and the GUI, not from interactive mode. See The snapshot check.|",
+     "|`-CheckDB`|Used to provide the name of a specific database against which sp_BlitzIndex, sp_BlitzCache, and sp_BlitzLock will be ran. Omit to run against the whole instance. __For Azure SQL DB__ Can also be used to provide the name of the Azure SQL DB database if you haven't provided it as part of the `-ServerName` paramter. If the database name is not provided here, nor as part of the `-ServerName`, and the environment is detected as Azure SQL DB, then you'll be prompted to provide the database name.|",
+     "|`-CacheTop`|Used to specify if more/less than the default top 10 queries should be returned for the sp_BlitzCache step. Only works for HTML output (`-ToHTM Y`). Has no effect on the `recent compilations` sort order. Setting this parameter to 0 will skip the plan cache analysis step altogether. Defaults to 10.|",
+     "|`-QueryStoreTop`|Used to specify if more/less than the default top 20 queries should be returned for the Query Store step. Setting this parameter to 0 will skip the Query Store analysis step altogether. Defaults to 20.|",
+     "|`-CacheMinutesBack`|Used to specify how many minutes back to begin plan cache analysis. Defaults to entire contents of the plan cache since instance startup. In order to avoid missing the desired timeframe, the value is dynamically adjusted based on the runtime of PSBlitz up until the plan cache analysis point.|"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    180,
+    181
+   ],
+   [
+    "replace",
+    196,
+    198,
+    181,
+    183,
+    [
+     "|`-QueryStoreIntervalEnd`|The end date and time (format __yyyy-mm-dd HH:mm__) for the Query Store interval. If `-QueryStoreIntervalStart` is provided and `-QueryStoreIntervalEnd` is not provided, it defaults to the current date and time. If provided, the script will validate the format and use it as the upper bound for the queries retrieved from the Query Store.|",
+     "|`-OutputDir`|Used to provide a path where the output directory should be saved to. Defaults to PSBlitz.ps1's directory if not specified or a non-existent path is provided.|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    201,
+    183,
+    186
+   ],
+   [
+    "replace",
+    201,
+    205,
+    186,
+    190,
+    [
+     "|`-ZipOutput`|Switch which will tell PSBlitz.ps1 to also create a zip archive of the output files.|",
+     "|`-BlitzWhoDelay`|Used to sepcify the number of seconds between each active session data capture. Defaults to 10 if not specified, meaning that active session data will be captured every 10 seconds.|",
+     "|`-ConnTimeout`|Can be used to increased the timeout limit in seconds for connecting to SQL Server. Defaults to 45 seconds if not specified.|",
+     "|`-MaxTimeout`|Can be used to set a higher timeout for sp_BlitzIndex and Stats and Index info retrieval. Defaults to 1000 (16.6 minutes).|"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    190,
+    191
+   ],
+   [
+    "replace",
+    206,
+    208,
+    191,
+    193,
+    [
+     "|`-MaxUsrDBs`|Can be used to tell PSBlitz to raise the limit of user databases based on which index-related info is limited to only the \"loudest\" database in the cache results. Defaults to 50. Only change it if you're using using HTML output and have enough RAM to handle the increased data that PS will have to process.|",
+     "|`-SkipChecks`|Used to specify one or more (comma-separated) checks to skip. Currently supports `IndexFrag` - skip the index fragmentation check. `StatsInfo` - skip the statistics information check. `Deadlock` - skip the deadlock information cehck. `PlanCache` - skips plan cache check. `QueryStore` - skip query store check. `Security` - skip security check.|"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    210,
+    193,
+    195
+   ],
+   [
+    "replace",
+    210,
+    211,
+    195,
+    196,
+    [
+     "*Back to top*"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    223,
+    196,
+    208
+   ],
+   [
+    "replace",
+    223,
+    224,
+    208,
+    209,
+    [
+     "*Back to top*"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    233,
+    209,
+    218
+   ],
+   [
+    "replace",
+    233,
+    234,
+    218,
+    219,
+    [
+     " - also outputs database scoped configuration in case of a database-specific check"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    247,
+    219,
+    232
+   ],
+   [
+    "replace",
+    247,
+    248,
+    232,
+    233,
+    [
+     " - also outputs database scoped configuration in case of a database-specific check"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    255,
+    233,
+    240
+   ],
+   [
+    "replace",
+    255,
+    263,
+    240,
+    248,
+    [
+     " - CPU",
+     " - Duration",
+     " - Reads",
+     " - Writes",
+     " - Executions",
+     " - Memory Grant",
+     " - Spills to tempdb",
+     " - Duplicate Plans"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    278,
+    248,
+    263
+   ],
+   [
+    "replace",
+    278,
+    279,
+    263,
+    264,
+    [
+     " - also outputs database scoped configuration in case of a database-specific check"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    321,
+    264,
+    306
+   ],
+   [
+    "replace",
+    321,
+    322,
+    306,
+    307,
+    [
+     "*Back to top*"
+    ]
+   ],
+   [
+    "equal",
+    322,
+    344,
+    307,
+    329
+   ],
+   [
+    "replace",
+    344,
+    345,
+    329,
+    330,
+    [
+     "*Back to top*"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    367,
+    330,
+    352
+   ],
+   [
+    "replace",
+    367,
+    368,
+    352,
+    353,
+    [
+     " or"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    373,
+    353,
+    358
+   ],
+   [
+    "replace",
+    373,
+    374,
+    358,
+    359,
+    [
+     " or (recommended for detailed and well-structured help info)"
+    ]
+   ],
+   [
+    "equal",
+    374,
+    489,
+    359,
+    474
+   ],
+   [
+    "replace",
+    489,
+    490,
+    474,
+    475,
+    [
+     "*Back to top*"
+    ]
+   ],
+   [
+    "equal",
+    490,
+    492,
+    475,
+    477
+   ],
+   [
+    "replace",
+    492,
+    499,
+    477,
+    478,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    499,
+    500,
+    478,
+    479
+   ],
+   [
+    "replace",
+    500,
+    507,
+    479,
+    480,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    507,
+    508,
+    480,
+    481
+   ],
+   [
+    "replace",
+    508,
+    509,
+    481,
+    482,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    509,
+    511,
+    482,
+    484
+   ],
+   [
+    "replace",
+    511,
+    512,
+    484,
+    485,
+    [
+     "If you've ran into an error while running PSBlitz, please read this before opening an issue."
+    ]
+   ],
+   [
+    "equal",
+    512,
+    517,
+    485,
+    490
+   ],
+   [
+    "replace",
+    517,
+    518,
+    490,
+    491,
+    [
+     "*Back to top*"
+    ]
+   ],
+   [
+    "equal",
+    518,
+    521,
+    491,
+    494
+   ],
+   [
+    "replace",
+    521,
+    525,
+    494,
+    498,
+    [
+     "GIF",
+     "Screenshot1",
+     "Screenshot2",
+     "Screenshot4"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    528,
+    498,
+    501
+   ],
+   [
+    "replace",
+    528,
+    529,
+    501,
+    502,
+    [
+     "Screenshot6"
+    ]
+   ],
+   [
+    "equal",
+    529,
+    532,
+    502,
+    505
+   ],
+   [
+    "replace",
+    532,
+    533,
+    505,
+    506,
+    [
+     "Screenshot5"
+    ]
+   ],
+   [
+    "equal",
+    533,
+    534,
+    506,
+    507
+   ],
+   [
+    "replace",
+    534,
+    535,
+    507,
+    508,
+    [
+     "*Back to top*"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "6a441b954765+2": {
+  "fn": "nwnuyhs/flatbb",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    8,
+    6,
+    7,
+    [
+     "A flat, lightweight, AI-friendly forum. Plain PHP 8.1+, SQLite or MySQL 5.7+, no framework, no Composer, no build step. Three-column layout in the spirit of Discourse and Flarum, a plugin system that AI assistants can work with, and one-command publishing to the plugin marketplace at www.flatbb.com."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    32,
+    7,
+    31
+   ],
+   [
+    "replace",
+    32,
+    33,
+    31,
+    32,
+    [
+     "Docker (optional): inside the unzipped folder run `docker compose up -d` and open http://localhost:8080. The scheduler runs by itself; MySQL, upgrades and backups are in docs/DOCKER.md."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    42,
+    32,
+    41
+   ],
+   [
+    "replace",
+    42,
+    52,
+    41,
+    42,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    70,
+    42,
+    60
+   ],
+   [
+    "replace",
+    70,
+    74,
+    60,
+    61,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    77,
+    61,
+    64
+   ],
+   [
+    "delete",
+    77,
+    78,
+    64,
+    64
+   ],
+   [
+    "equal",
+    78,
+    79,
+    64,
+    65
+   ],
+   [
+    "delete",
+    79,
+    82,
+    65,
+    65
+   ],
+   [
+    "equal",
+    82,
+    90,
+    65,
+    73
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "f03c078dc111+2": {
+  "fn": "GiulioDER/RE-call",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    1,
+    [
+     "RE-call official site"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    10,
+    1,
+    6
+   ],
+   [
+    "replace",
+    10,
+    11,
+    6,
+    7,
+    [
+     "Memory for AI agents · Local SQLite quickstart · Latest release"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    34,
+    7,
+    30
+   ],
+   [
+    "replace",
+    34,
+    35,
+    30,
+    31,
+    [
+     "Try Lite across two sessions with an"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    31,
+    32
+   ],
+   [
+    "replace",
+    36,
+    37,
+    32,
+    33,
+    [
+     "Getting started covers the other integrations."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    33,
+    34
+   ],
+   [
+    "replace",
+    38,
+    48,
+    34,
+    42,
+    [
+     " CI",
+     " PyPI version",
+     " License: AGPL-3.0",
+     " Python 3.11+",
+     " Lite: SQLite, no server",
+     " PostgreSQL + pgvector",
+     " RE-call MCP server",
+     " RE-call MCP Memory Server on mcprush"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    52,
+    42,
+    46
+   ],
+   [
+    "replace",
+    52,
+    53,
+    46,
+    47,
+    [
+     "- **Its memory gets cut off.** Claude Code loads only the first 200 lines or 25KB of its memory index."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    64,
+    47,
+    58
+   ],
+   [
+    "replace",
+    64,
+    68,
+    58,
+    62,
+    [
+     "- Claude Code setup · Restart checklist · MEMORY.md limit and how to fix it",
+     "- Codex memory",
+     "- OpenCode memory",
+     "- Hermes Agent memory"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    74,
+    62,
+    68
+   ],
+   [
+    "replace",
+    74,
+    75,
+    68,
+    69,
+    [
+     "commercial license."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    79,
+    69,
+    73
+   ],
+   [
+    "replace",
+    79,
+    85,
+    73,
+    79,
+    [
+     " 94.05 , ahead of Memexa at 92.32 , on the",
+     " official board as of 2026-12-23. Hindsight scores",
+     " 93.06 in the Agent Memory Benchmark's (AMB) own published run of the same test. The setup used hosted models and was",
+     " tuned on 300 of the 1,013 questions; on the other 713 it scores",
+     " 93.92 against Hindsight's 92.82 . On answer quality it scores 70.85 ;",
+     " the board's best is 81.71 ."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    79,
+    80
+   ],
+   [
+    "replace",
+    86,
+    89,
+    80,
+    83,
+    [
+     " Character recall@5 89.50 against 87.22 , with neutral file names. RE-call's",
+     " run has an LLM pick the final passages. Hindsight leads on three of the four document sets, and",
+     " scores 94.97 with the original file names, a setting RE-call has not run."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    83,
+    84
+   ],
+   [
+    "replace",
+    90,
+    100,
+    84,
+    94,
+    [
+     " project mistakes in 0.000 of runs with RE-call and 0.525 without, over",
+     " 40 pairs. The author ran this small test: four mistakes, recommendations rather than",
+     " working code (details and limits).",
+     "- **Agent Memory Leaderboard, Cycle 2** (289 entries across all tracks)**:** 4th of 10 in closed-source Multimodal,",
+     " joint 5th of 20 in open-source Coding, and 22nd of 89 in open-source Textual",
+     " (59.11 ; first place 61.22 )",
+     " (results, PostgreSQL service build).",
+     "- **Submitted to AMB, not yet added:** both AMB harness results are in hindsightai/agent-memory-benchmark#98,",
+     " open since November with no reply. Result files and a rescoring script: ATM-Bench,",
+     " LegalBench-RAG."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    101,
+    94,
+    95
+   ],
+   [
+    "replace",
+    101,
+    102,
+    95,
+    96,
+    [
+     "Benchmarks and limits · Security policy · For agents"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    112,
+    96,
+    106
+   ],
+   [
+    "replace",
+    112,
+    113,
+    106,
+    107,
+    [
+     "Claude Code loads the first 200 lines or 25KB of its own memory index, whichever comes first. RE-call searches every memo."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    117,
+    107,
+    111
+   ],
+   [
+    "replace",
+    117,
+    118,
+    111,
+    112,
+    [
+     " memory index; RE-call searches every memo and returns the one that answers."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    112,
+    113
+   ],
+   [
+    "replace",
+    119,
+    120,
+    113,
+    114,
+    [
+     " the same store, so a decision one agent records is there for the others."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    114,
+    115
+   ],
+   [
+    "replace",
+    121,
+    122,
+    115,
+    116,
+    [
+     " machine, installs with pip and needs no account or API key."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    123,
+    116,
+    117
+   ],
+   [
+    "replace",
+    123,
+    124,
+    117,
+    118,
+    [
+     " access token per teammate."
+    ]
+   ],
+   [
+    "equal",
+    124,
+    137,
+    118,
+    131
+   ],
+   [
+    "replace",
+    137,
+    148,
+    131,
+    132,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    159,
+    132,
+    143
+   ],
+   [
+    "replace",
+    159,
+    168,
+    143,
+    144,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    179,
+    144,
+    155
+   ],
+   [
+    "replace",
+    179,
+    193,
+    155,
+    156,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    205,
+    156,
+    168
+   ],
+   [
+    "replace",
+    205,
+    218,
+    168,
+    169,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    239,
+    169,
+    190
+   ],
+   [
+    "replace",
+    239,
+    240,
+    190,
+    191,
+    [
+     "On a private memory corpus it rejected 208 of 221 such near misses and wrongly rejected 18 of 358 answerable questions."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    191,
+    192
+   ],
+   [
+    "replace",
+    241,
+    242,
+    192,
+    193,
+    [
+     "(settings, evidence)."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    245,
+    193,
+    196
+   ],
+   [
+    "replace",
+    245,
+    246,
+    196,
+    197,
+    [
+     "|Choose|Best fit|"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    197,
+    198
+   ],
+   [
+    "replace",
+    247,
+    249,
+    198,
+    200,
+    [
+     "|**Lite**|One project on one machine, in a local SQLite file.|",
+     "|**PostgreSQL**|Shared serving, immutable generations, several tenants, or authentication.|"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    252,
+    200,
+    203
+   ],
+   [
+    "replace",
+    252,
+    253,
+    203,
+    204,
+    [
+     "|Need|Document|"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    254,
+    204,
+    205
+   ],
+   [
+    "replace",
+    254,
+    261,
+    205,
+    212,
+    [
+     "|Install, integrations, the PostgreSQL demo|docs/GETTING_STARTED.md|",
+     "|Architecture and optional modules|docs/HOW_IT_WORKS.md|",
+     "|Lite in depth|docs/LITE.md|",
+     "|Python, CLI and MCP reference|docs/API.md|",
+     "|Measurements and limits|docs/EVIDENCE.md|",
+     "|Why an agent needs trusted memory|docs/FOR_AGENTS.md|",
+     "|Everything else|docs/README.md|"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    266,
+    212,
+    217
+   ],
+   [
+    "replace",
+    266,
+    267,
+    217,
+    218,
+    [
+     "Cite the project and credit Giulio D'Erme. CITATION.cff is the canonical source."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    269,
+    218,
+    220
+   ],
+   [
+    "replace",
+    269,
+    282,
+    220,
+    221,
+    [
+     "Open source under the GNU Affero General Public License v3.0 (AGPL-3.0). For a closed"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

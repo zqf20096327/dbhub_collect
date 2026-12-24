@@ -4642,5 +4642,135 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "24cb1f49c542": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 + Vue 3 的本地优先桌面效率工作台，集成时钟、便签、待办、速记与 AI 助手。",
+   "review": "x-hub 是一个面向个人用户的 Windows/macOS 桌面效率工具，将时钟、倒计时、便签、待办、速记、应用启动、剪贴板历史与 AI 对话整合为 Bento 网格工作台，数据存本地 SQLite 并支持端到端加密的手机同步。README 未标注 License 之外的开源协作信息；数据默认不上云，AI Key 存系统钥匙串。",
+   "highlights": [
+    "基于 Tauri 2 + Vue 3 + TypeScript + Rust + SQLite（WAL 模式），所有数据默认本地存储，支持标准版/便携版数据目录切换与备份打包",
+    "包含工作台布局编辑器、倒计时（四种模式 + 浮窗）、速达启动器、Markdown 速记（双链与图片落盘）、待办日历、剪贴板历史、扩展系统与 AI 助手（34 个内置工具、三档权限、BYOK 直连）",
+    "提供应用自更新链路（Ed25519 验签、sha256 校验、自替换回滚）、全局快捷键、系统托盘、桌面悬浮球，Windows 与 macOS 功能对齐"
+   ],
+   "use_cases": [
+    "个人桌面信息管理：便签、待办、速记、剪贴板历史等日常事务的本地化集中处理",
+    "应用与网页快捷启动：速达模块支持拖拽导入、扫描已安装应用批量导入与两级分类管理",
+    "带本地数据的 AI 辅助工作流：通过 OpenAI 兼容接口进行对话，并授权 AI 读写笔记、待办、速达等本地数据"
+   ]
+  },
+  "sha": "24cb1f49c542",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "883f8f3fad2e": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 .NET 事件存储与文档数据库，Marten/Polecat 同源 API",
+   "review": "Fisher 是 Critter Stack 中面向 SQLite 的事件溯源与文档存储库，提供与 Marten/Polecat 相同的 API，数据库为进程内的单个文件，无需安装服务器。1.0 版支持四类身份的文档存储、LINQ（含连接与分组）、五种投影形态、异步投影守护进程、订阅、双租户模式等。限制包括：每库文件仅一个写入者，独占追加锁整库，编译查询缺失，且与 Marten 仅保证 API 可移植而非行为等价。",
+   "highlights": [
+    "通过 AddFisher 依赖注入注册，连接 SQLite 文件即可存储文档与事件流，含用户声明索引、补丁、批量插入与自然键",
+    "支持 DCB 标签、五种投影形态、异步投影守护进程、事件重写（数据掩码与流压缩）及运行时出现的租户",
+    "通过 JasperFx.Events.ComplianceTests 全部 132 套件 2465 项测试，另有约 5,956 项自有测试"
+   ],
+   "use_cases": [
+    "需要事件溯源与文档存储且希望数据库以文件形式随进程部署、备份仅需复制文件的 .NET 应用",
+    "使用 Marten 或 Polecat API 编写、希望针对 SQLite 存储运行的项目（需接受并发与时间戳等行为差异）",
+    "每个租户一个文件实现 database-per-tenant 隔离的多租户场景"
+   ]
+  },
+  "sha": "883f8f3fad2e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f03c078dc111": {
+  "identity": {
+   "one_liner": "AI 编码代理的持久化记忆 MCP 服务器，基于混合检索与校准置信阈值",
+   "review": "RE-call 是一个为 Claude Code、Codex 等代理提供持久化记忆的 MCP 服务器，数据可存于本地 SQLite 文件或自托管 PostgreSQL（pgvector）。它对 Markdown 笔记建立索引，用 RRF 融合稠密向量与全文检索，每次搜索返回带置信度与判定（supported/abstained）的结果，无匹配时拒绝作答。pip 安装，Lite 模式无需 Docker、账号或 API key；采用 AGPL-3.0 许可，闭源商用需商业授权。",
+   "highlights": [
+    "混合检索：结合稠密向量与全文搜索，以倒数排名融合（RRF）合并结果，支持 SQLite（Lite）与 PostgreSQL+pgvector 两种后端",
+    "信任层机制：每条命中携带校准置信度与判定结果，无结果越过阈值时 abstain；支持 supersedes 声明使新笔记替代旧笔记，并按 valid_from/valid_until 标记过期",
+    "多代理共享存储：Claude Code、Codex、OpenCode、Hermes 读写同一存储；Lite 版 forget 操作会将删除字节置零，存储记忆时不调用 LLM"
+   ],
+   "use_cases": [
+    "为 Claude Code 等代理提供跨会话持久记忆，弥补其内置记忆索引只加载前 200 行或 25KB 的限制",
+    "多个代理（Claude Code、Codex、OpenCode、Hermes）共享同一份项目决策与笔记记忆",
+    "团队自托管代理记忆服务：PostgreSQL + pgvector，通过 HTTPS 与按人 access token 提供访问"
+   ]
+  },
+  "sha": "f03c078dc111",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05ff74858166": {
+  "identity": {
+   "one_liner": "Rust 编写的原生桌面 IDE，单窗口集成编辑器、Git、终端、语言服务器与 AI 代理。",
+   "review": "Neruvik 是用 Rust 和 egui 构建的原生桌面 IDE，不依赖 Electron/Chromium，提供编辑器、Git 图、终端、SQL/HTTP/Elasticsearch 客户端，以及可选的 Claude Code 或 Codex CLI 代理流程，代理改动以 diff 形式呈现并可回滚。目前处于早期开发阶段，官方提供 macOS 和 Windows 下载，Linux 需 AppImage 或源码构建；语言服务器等需自行安装到 PATH。",
+   "highlights": [
+    "单个 Rust 二进制，GPU 渲染的 egui 窗口，支持 macOS（Apple Silicon 与 Intel）、Windows x64 和 Linux AppImage",
+    "通过 PATH 中已有的语言服务器、git、gh/glab 提供补全、诊断、符号导航、Git 历史图和 PR/MR 审查；数据库经内置驱动连接 PostgreSQL、MySQL/MariaDB、SQLite、Elasticsearch 与 HTTP 端点",
+    "可选接入已安装并认证的 Claude Code 或 Codex CLI，改动以 diff 呈现、可回退，执行需 Git 仓库与已保存标签页"
+   ],
+   "use_cases": [
+    "需要在单一原生应用中完成编辑、Git 操作、终端运行与数据库查询的本地开发",
+    "希望以受控方式（diff 审查、可回滚、测试验证）使用 Claude Code/Codex CLI 的 AI 辅助编码流程",
+    "偏好从源码构建或轻量本地部署，并自行安装语言服务器定制工具链的开发者"
+   ]
+  },
+  "sha": "05ff74858166",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6dc5df2b5f4": {
+  "identity": {
+   "one_liner": "将 CVE-2026-145459 MobileBackup 恶意 SQLite 数据库修复向后移植到旧版 iOS 的补丁",
+   "review": "该项目将官方在 iOS 27.3.1 中发布的 CVE-2026-145459 修复补丁移植到旧版本 iOS，针对 MobileBackup 组件处理恶意 SQLite 数据库的漏洞。README 内容简短，未说明具体支持的 iOS 版本范围、安装方法及 jailbreak 依赖等细节，使用前需自行确认兼容性。",
+   "highlights": [
+    "将 iOS 27.3.1 官方修复补丁移植到旧版 iOS",
+    "修复 MobileBackup 组件中恶意 SQLite 数据库相关漏洞（CVE-2026-145459）"
+   ],
+   "use_cases": [
+    "无法升级到 iOS 27.3.1 的旧设备需要该漏洞修复",
+    "研究 CVE-2026-145459 修复机制的场景"
+   ]
+  },
+  "sha": "a6dc5df2b5f4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f78e05ebffdf": {
+  "identity": {
+   "one_liner": "即梦 Seedance 视频生成与动漫短剧制作的教程及提示词合集",
+   "review": "该仓库内容为一篇教程文档，介绍使用字节跳动即梦（Dreamina）平台的 Seedance 视频生成模型制作动漫短剧的流程，涵盖剧本分镜、角色设定图生成、镜头素材生成、配音配乐与剪辑合成五个步骤，并提供可套用的角色图与镜头视频提示词模板。适合个人短视频创作者阅读。注意其核心是课程引流链接（itazs.fun），README 本身非开源软件项目。",
+   "highlights": [
+    "提供从剧本分镜到剪辑合成的动漫短剧制作五步流程说明",
+    "提供角色设定图与镜头视频两类提示词模板及示例",
+    "包含角色一致性、动作畸变、风格漂移等常见问题的应对方法"
+   ],
+   "use_cases": [
+    "学习使用即梦 Seedance 生成动漫风格短镜头素材",
+    "套用提示词模板生成角色设定图与视频片段",
+    "规划个人动漫短剧的分镜与制作流程"
+   ]
+  },
+  "sha": "f78e05ebffdf",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

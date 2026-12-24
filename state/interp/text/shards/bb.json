@@ -4080,5 +4080,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f4ed05742522": {
+  "identity": {
+   "one_liner": "自托管跑步训练教练服务器，内置 MCP 端点连接 AI 助手管理训练",
+   "review": "该项目是与 Loopback iOS 应用配套的服务端，基于 FastAPI、PostgreSQL、SQLAlchemy 和 React 构建，需 Docker Compose 部署。它提供训练计划、训练动作队列（经 iOS 应用通过 WorkoutKit 安装到 Apple Watch）、HealthKit 健康指标存储、训练负荷与最佳成绩分析、MCP 端点及 Web 仪表盘。若无 iOS 应用，服务器可运行但无数据写入与手表下发通道。面向家庭级自托管用户，无开放注册。",
+   "highlights": [
+    "内置 /mcp MCP 端点，AI 助手可经 OAuth 或令牌连接，查询训练数据、创建计划与结构化间歇/热身/放松训练",
+    "提供健康指标批量写入（睡眠、HR、HRV、体重、VO2Max 等）、训练负荷统计、最佳成绩与营养汇总 API，并含计划校验（仅警告不阻止）与计划-训练关联",
+    "含多用户账号（按用户隔离数据、管理员邀请制）、React 仪表盘、管理监控（令牌吊销、同步新鲜度、审计日志、数据库备份状态），并支持导出全部个人数据为 JSON/CSV/GPX 压缩包"
+   ],
+   "use_cases": [
+    "配合 Loopback iOS 应用，把 Claude/ChatGPT 生成的结构化训练下发到 Apple Watch，并将完成记录与计划关联做计划对照分析",
+    "自托管家庭多用户健康与训练数据平台，集中存储 HealthKit 指标并经 Web 仪表盘查看趋势与日历",
+    "通过 MCP 端点让自有 AI 助手读取训练负荷、睡眠、营养等数据并生成训练计划"
+   ]
+  },
+  "sha": "f4ed05742522",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e57b922ea3a": {
+  "identity": {
+   "one_liner": "面向 Docker 环境的自托管数据库备份调度管理 Web UI",
+   "review": "Backup Manager 是一个自托管的 Web 应用，用于在 Docker 环境中调度和管理 PostgreSQL、MySQL、MariaDB 备份。它通过 Docker exec API 在数据库容器内运行 pg_dump/mysqldump，自动发现运行中的数据库容器，无需配置文件和存储凭据。技术栈为 Java 21 + Spring Boot 3 + React，通过 docker compose 部署，仅支持 Linux（socket 路径硬编码），自带 session 认证。",
+   "highlights": [
+    "自动发现运行容器中的 PostgreSQL/MySQL/MariaDB，备份通过 Docker exec 在容器内执行，凭据在运行时从容器环境变量解析，不写入配置文件",
+    "支持 cron 表达式或固定间隔调度、保留最近 N 份的留存策略、gzip 压缩、备份前磁盘空间预检，以及备份后可选上传至 S3 兼容存储",
+    "支持本地 Docker socket 或 SSH 隧道连接远程主机，容器重建后按名称重新解析容器 ID，并提供 SMTP 邮件通知与备份历史记录"
+   ],
+   "use_cases": [
+    "在自托管服务器上为多个 Docker 化数据库容器设置定时备份与自动清理",
+    "通过 SSH 隧道管理远程 Docker 主机上的数据库备份任务",
+    "需要将备份文件上传至 S3 兼容存储并接收成功/失败邮件通知的运维流程"
+   ]
+  },
+  "sha": "1e57b922ea3a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ca9a9b28465": {
+  "identity": {
+   "one_liner": "用 Rust 编写的开源图数据库，支持 Cypher 查询、MCP 接入与向量搜索。",
+   "review": "GraphBuff 是一个用 Rust 实现的图数据库（当前 v0.7.1，pre-1.0，单人开发），面向 AI 智能体场景。它支持 Cypher 查询、Bolt 协议、HTTP/JSON API、MCP 端点、本地模型的文本嵌入与向量搜索、全文检索、时序值及 GPU 算法（wgpu，非 CUDA）。Docker 镜像仅运行 CPU 版本，GPU 内核需专用发布包。许可证为 AGPL-3.0。",
+   "highlights": [
+    "提供 Cypher 查询、Bolt 协议、HTTP/JSON API 与 MCP 端点，兼容现有 Neo4j 驱动",
+    "内置 vector.embed 在数据库内运行本地嵌入模型，提供向量搜索与全文检索，无需外部 API key",
+    "通过 wgpu 在 Vulkan、Metal、Direct3D 12 上运行 GPU 图算法，支持持久化存储、事务、CSV 批量导入与时序值"
+   ],
+   "use_cases": [
+    "让 Claude Code、Cursor 等 AI 智能体通过 MCP 以按 agent 的 API token 访问和操作知识图谱",
+    "在单一数据库内结合图查询、语义搜索与时序计算",
+    "通过浏览器中的 WebAssembly 版本进行免安装试用"
+   ]
+  },
+  "sha": "9ca9a9b28465",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

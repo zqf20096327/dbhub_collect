@@ -4247,5 +4247,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "92e501fb7cfd": {
+  "identity": {
+   "one_liner": "基于 Zend Observer 的本地 PHP 运行时检查器，C++20 扩展 + epoll/SQLite 守护进程 + Web UI。",
+   "review": "inspector-php 是一个本地优先的 PHP 运行时检查器，由 C++20 Zend 扩展、epoll/SQLite 守护进程 inspectord、CLI 工具 inspector-dump 和零依赖 Web UI 组成。它通过 Zend Observer 钩子记录函数调用、PDO 查询与出站 HTTP，输出 .itrace 二进制文件并在浏览器中展示 Timeline、火焰图、N+1 告警与请求对比。要求 Linux + PHP 8.4 NTS，通过 make 构建，以 INI 指令启用。",
+   "highlights": [
+    "通过 Zend Observer 提供两种追踪模式：always_on（跳过内部函数与 /vendor/ 文件）与 deep（完整调用栈）",
+    "零配置钩住 PDO::prepare/query/exec 与 PDOStatement::execute，并对 curl_exec 与 curl_multi_* 同步/异步 HTTP 调用进行采样，含 DNS/TCP/TLS/TTFB 阶段计时",
+    "SQL 字面量归一化与指纹化，用于标记重复查询与 N+1 模式；支持 .itrace 的 before/after 请求对比与 Perfetto JSON 导出"
+   ],
+   "use_cases": [
+    "本地开发时持续开启的函数调用与调用树追踪",
+    "PDO 查询分析，包括 N+1 检测与热点定位",
+    "出站 HTTP 请求（同步及 Guzzle/Laravel 并发池）的计时与瀑布图分析"
+   ]
+  },
+  "sha": "92e501fb7cfd",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

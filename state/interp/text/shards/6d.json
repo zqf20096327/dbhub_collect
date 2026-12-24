@@ -4016,5 +4016,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "486b6c25213d": {
+  "identity": {
+   "one_liner": "自托管开源备份软件，通过单一 Web 控制台管理服务器、虚拟机、数据库与 Microsoft 365 备份",
+   "review": "BackupZit 是一个基于 Go 编写的自托管备份平台，采用 AGPL v3 协议，备份 Windows/Linux/macOS 主机、Proxmox VE、VMware ESXi、Hyper-V 虚拟机、SQL Server、PostgreSQL、MySQL 数据库、NAS 共享和 Microsoft 365，并支持去重、压缩和 AES-256 加密。控制台以虚拟机镜像、安装脚本或 Docker 部署，无需云服务，通过 REST API 集成并提供 15 种语言界面。",
+   "highlights": [
+    "通过一个控制台对物理机、三种 Hypervisor 虚拟机（免代理）、数据库、NAS 和 Microsoft 365 进行增量备份，使用 VSS/变更块跟踪，并存储至 SFTP、S3 兼容存储或本地强化仓库",
+    "支持跨 Hypervisor 恢复（Hyper-V/Proxmox/VMware 之间转换 CPU、固件、磁盘、网络适配器）、通过恢复 ISO 进行裸机恢复、即时恢复以及从 VM 备份直接浏览文件（NTFS、ext、XFS、btrfs）",
+    "包含勒索软件防护功能：AES-256 加密和恢复密钥、通过 S3 Object Lock 或强化仓库实现的不可变备份、异常大规模删除检测、自动恢复测试和防篡改审计日志"
+   ],
+   "use_cases": [
+    "运行 Proxmox VE、ESXi 或 Hyper-V（包括故障转移集群）的组织，希望在不使用商业许可的情况下，备份 VM 并支持即时恢复、副本复制和自动启动测试",
+    "需要定时日志备份和 SQL Server、PostgreSQL、MySQL/MariaDB 的时点恢复，同时将所有数据存储在自有基础设施上的环境",
+    "使用 Microsoft 365 且需要备份 Exchange Online 邮件、日历、联系人、OneDrive 和 SharePoint（具有只读 Graph 权限）并恢复到新文件夹的团队"
+   ]
+  },
+  "sha": "486b6c25213d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44e4368d7c5e": {
+  "identity": {
+   "one_liner": "基于 Remnawave 的 VPN 订阅销售面板，含 Telegram 机器人、客户端后台与管理系统",
+   "review": "该系统是面向已有 Remnawave 节点的运营者的 VPN 订阅销售面板，包含 Telegram 机器人、网站客户端后台、Telegram 小应用、落地页和管理后台，以 Rust 编写并使用 PostgreSQL 存储。客户端支付后系统自动在 Remnawave 中发放或续期订阅并推送链接；数据保存在运营者自有数据库中。安装需 Linux 服务器与 Docker，通过一条脚本命令完成部署并自动签发 HTTPS 证书。",
+   "highlights": [
+    "支持 Crypto Pay、ЮKassa、Robokassa 等 20 余种支付系统，以及 Telegram 星星和 TON 直付，可用美元或卢布单币种结算",
+    "提供订阅自动发放与续期、与 Remnawave 双向同步、节点状态监控通知，以及从 STEALTHNET 7.x、Remnawave Telegram Shop 等多个机器人的数据迁移",
+    "支持在管理后台以 zip 包安装外部模块（以容器运行并限制资源访问），内置促销码、推荐、邮件群发、AI 客服等模块，界面支持俄语和英语"
+   ],
+   "use_cases": [
+    "已部署 Remnawave 节点并需要通过 Telegram 机器人或网页销售 VPN 订阅的运营者",
+    "需要从其他 Remnawave 销售机器人迁移客户、订阅和余额数据的场景",
+    "需要自托管部署、数据留存于自有数据库并支持备份与外部模块扩展的运维场景"
+   ]
+  },
+  "sha": "44e4368d7c5e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55db82a78435": {
+  "identity": {
+   "one_liner": "本地优先的 AI 管家系统，Python 编排 C++/Go/Rust 混合链路与多级降级记忆。",
+   "review": "Butler 是一个 MIT 协议的本地优先智能管家系统，以 Python 为核心编排器，通过 JSON-RPC 行协议调用 C/C++/Go/Rust 模块（BHL 链路）。面向希望在本地设备运行 AI 助手的用户，支持技能热加载、Redis→Zvec→SQLite 多级降级记忆、做梦引擎、自愈系统、定时任务与子代理。部分模块标注 Experimental，依赖 DeepSeek API Key 运行核心流程。",
+   "highlights": [
+    "技能系统采用一个目录即一个插件的方式，包含 SKILL.md 与代码即可在运行时被自动扫描和热加载",
+    "记忆库按 Redis、Zvec 嵌入式向量库、SQLite（FTS5）三级降级，可在完全离线环境运行",
+    "便携模式将依赖隔离安装到项目内 lib_external/ 目录，提供 install.sh/ps1 一键部署与 butler upgrade 带校验回滚的升级流程"
+   ],
+   "use_cases": [
+    "管理本地 Office/PDF 文档与本地 RAG 语义搜索",
+    "配置带域名白名单与执行策略的定时 Agent 任务（如网页领取、查单、填表）",
+    "开发个人技能插件或接入子代理、MCP server 扩展 Agent 能力"
+   ]
+  },
+  "sha": "55db82a78435",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

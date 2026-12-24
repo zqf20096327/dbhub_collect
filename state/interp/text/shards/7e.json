@@ -4899,5 +4899,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f0b4490f1429": {
+  "identity": {
+   "one_liner": "面向清真寺管委会的开斋捐记录 Web 应用，基于 Laravel 10 与 MySQL",
+   "review": "Zaqat 是为清真寺管委会（DKM）记录开斋捐的 Web 应用，管理缴纳者（muzakki）、受领者（mustahik）及米和现金的收支，并支持导出报告；界面为印尼语，不提供在线支付。README 明确说明该项目已停止活跃开发，无用户角色与输入校验，且 Laravel 10 已于 2025 年 2 月停止安全更新，作者建议勿用于公网和真实数据。限制包括总量统计不随编辑/删除更新、米只支持整公斤、无年份区分等。",
+   "highlights": [
+    "支持缴纳者、受领者及其分类的增删改，可记录米或现金形式的收缴与分发；余量不足时拒绝新的分发记录",
+    "收缴与分发报告支持导出为 Excel、CSV 和 PDF",
+    "提供面向访客的首页、文章、图库和联系方式页面，首页显示米和现金统计"
+   ],
+   "use_cases": [
+    "清真寺管委会在开斋节期间登记开斋捐的缴纳与发放明细",
+    "本地部署供管委会内部记录和生成收缴/分发报告",
+    "作为 Laravel 10 完整 CRUD 应用的参考代码"
+   ]
+  },
+  "sha": "f0b4490f1429",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fad4d1061ced": {
+  "identity": {
+   "one_liner": "基于 Django 与 MapLibre 的社区地图 Web 应用，用于绘制社区边界地图。",
+   "review": "Representable 是一个用于绘制社区地图的 Web 应用，后端为 Django 加 Postgres/PostGIS 数据库，前端地图页面使用 Vue 和 MapLibre（Vite 构建），地图样式与瓦片托管在 Mapbox。README 提供基于 Docker Compose 的本地运行流程，包含 app、db、frontend 三个服务，并支持虚拟数据填充；部署需配置 SendGrid 邮件服务。",
+   "highlights": [
+    "后端使用 Django 与 Postgres/PostGIS，前端地图由 Vue + MapLibre 实现，Vite 构建，地图样式与瓦片由 Mapbox 托管",
+    "提供 Docker Compose 一键启动 app、db（PostGIS，端口 5433）、frontend 三个服务，无需本机安装 Python 或 Node",
+    "内置 seed_dummy_data 命令可生成约 4000 条（可缩放）虚拟组织与社区数据，开发环境邮件打印到控制台而非实际发送"
+   ],
+   "use_cases": [
+    "为社区绘制并提交边界地图以参与选区划分相关用途的组织或个人",
+    "需要本地部署或二次开发该地图平台的开发者（文档站提供安装与贡献指南）",
+    "需要演示环境时使用虚拟数据快速搭建带地图页面的 Django/PostGIS 站点"
+   ]
+  },
+  "sha": "fad4d1061ced",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfd3f15ed5e9": {
+  "identity": {
+   "one_liner": "只读分布式键值存储，通过 SST 文件批量摄取数据并提供 Valkey 兼容接口",
+   "review": "brr 是一个只读分布式键值存储，用于提供离线批量计算的大规模数据集。它仅支持 GET/MGET/EXISTS 命令与 Valkey 集群路由，数据通过 SST 文件从离线进程批量摄取，更新采用原子快照切换实现零停机。数据可超出内存容量，从 NVMe 读取。适合已有离线批处理管道、需以 KV 接口提供只读数据的团队。项目主要由 AI 编码代理辅助开发，Apache 2.0 许可。",
+   "highlights": [
+    "只读 API 支持 GET、MGET、EXISTS 及 Valkey 集群路由，兼容现有 Valkey 集群客户端",
+    "数据仅通过离线进程生成的 SST 文件批量摄取，更新采用原子快照切换",
+    "在基准测试环境中，数据驻留内存时 p99.9 延迟 0.75 ms；O_DIRECT 模式下每读一次 NVMe 可达 310K+ QPS"
+   ],
+   "use_cases": [
+    "以 KV 接口向在线服务提供离线批量计算生成的大型数据集",
+    "数据集规模超出内存容量、需从 NVMe 提供只读读服务的场景",
+    "已使用 Valkey 集群客户端、只需读取批处理产出数据的环境"
+   ]
+  },
+  "sha": "bfd3f15ed5e9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

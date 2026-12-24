@@ -4376,5 +4376,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "147114c0c2b4": {
+  "identity": {
+   "one_liner": "一套用于 SQL Server 健康检查与性能调优的开源存储过程集合",
+   "review": "该项目为 Microsoft SQL Server 提供一组以 sp_ 前缀命名的存储过程脚本：sp_Blitz 输出按优先级排列的服务器健康检查结果，sp_BlitzCache 查询资源消耗最高的语句，sp_BlitzIndex 分析索引情况，sp_BlitzFirst 用于查看当前实时性能状态，另含备份恢复类脚本。目标用户是管理 SQL Server 的 DBA、系统管理员和开发者。脚本通过 SSMS 或 Azure Data Studio 运行 Install-All-Scripts.sql 安装；支持 Windows 与 Linux 版 SQL Server、Amazon RDS，不支持 Azure SQL DB，旧版本可参考 Deprecated 目录。",
+   "highlights": [
+    "包含 sp_Blitz、sp_BlitzCache、sp_BlitzIndex、sp_BlitzFirst、sp_DatabaseRestore 等多个存储过程，覆盖健康检查、查询缓存分析、索引分析与实时排查",
+    "sp_Blitz 输出包含 Priority、Findings、DatabaseName、URL、Details 等列的结果，并提供 @CheckUserDatabaseObjects、@BringThePain、@IgnorePrioritiesAbove 等参数",
+    "支持 SQL Server Windows 与 Linux 版本及 Amazon RDS；提供专用权限脚本，通过 GRANT VIEW SERVER STATE 等授权使非 sysadmin 账号可运行大部分检查"
+   ],
+   "use_cases": [
+    "DBA 定期对 SQL Server 实例做整体健康检查，获取按优先级排列的问题列表",
+    "排查服务器当前变慢的原因，或找出消耗资源最多的查询",
+    "在非 sysadmin 的专用登录（例如供 AI 工具使用的账号）上运行诊断脚本"
+   ]
+  },
+  "sha": "147114c0c2b4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e5aa61157d3": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理记忆 MCP 服务器，单二进制存储多源交叉验证记忆",
+   "review": "rein 是一个用 Rust 编写的单一二进制程序，可作为 MCP 服务器（40 个工具）、CLI、REST API、Web GUI、代理钩子和只记录代理运行，读写本机同一个 SQLite 文件。它为 AI 代理会话存储事实、决策、偏好与会话结果，供任意连接的 MCP 客户端后续读取。写入前做准入评分与去重（中日韩文本用 jieba-rs 分词），召回经规则分类器从六种策略中选择，融合全文、向量与知识图谱三路检索。升级到 v1.7.0 会将数据库迁移至 schema 15，旧版本无法再打开，需先备份 ~/.rein。",
+   "highlights": [
+    "以单一 SQLite 文件为共享存储，支持 stdio、Streamable HTTP 端点与只记录代理三种接入方式，rein init 可检测并配置十种 MCP 客户端",
+    "召回管线包含规则分类器（零 LLM 调用）、Tantivy BM25 全文检索、HNSW 向量索引与知识图谱扩展，结果以 RRF 或凸组合融合并按记忆强度加权",
+    "后台慢通道从事件日志学习融合权重、Kaplan-Meier 衰减曲线、分层边界与去重阈值，学习中的召回参数以影子模式运行并在通过发布门控前保持 fail-closed"
+   ],
+   "use_cases": [
+    "多个 MCP 客户端（Claude Code、Codex、Cursor 等）需要读写同一份本地记忆存储的场景",
+    "需要按时间范围查询、追踪概念修订与链接有效期（如\"上周改了什么\"）的知识图谱检索",
+    "在自建服务器上用 hub 同步多台机器的长期记忆，forget 会从数据库文件、全文索引、WAL 和 Tantivy 段中移除文本"
+   ]
+  },
+  "sha": "7e5aa61157d3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75bb6fd9e6f9": {
+  "identity": {
+   "one_liner": "面向加拿大人的个人理财软件，支持Questrade同步与注册账户额度规划",
+   "review": "CanadianPersonalFinance 是一款面向加拿大用户的个人理财应用，用于追踪投资、规划 TFSA/FHSA/RRSP 供款、按类别编制预算以及记录贷款与净值。技术栈为 Rust 计算引擎与 API（PostgreSQL 后端）加 React/TypeScript 前端，MIT 许可。Questrade 同步用于读取持仓与分红；债务记录仅用于估算，不会发起实际付款或生成支出条目。",
+   "highlights": [
+    "支持同步 Questrade 账户，追踪持仓、收益、股息及投资回报中存款与增值的构成",
+    "提供 TFSA、FHSA 和 RRSP 供款拆分规划、剩余额度查看与预计退税估算",
+    "支持导入银行对账单、识别周期性账单、按类别对比月度预算，并记录贷款/按揭/信用额度与净值估算"
+   ],
+   "use_cases": [
+    "持有 Questrade 账户并希望追踪持仓、股息与投资回报的加拿大投资者",
+    "需要规划 TFSA/FHSA/RRSP 供款额度与退税估算的用户",
+    "希望导入银行对账单做类别预算，并记录按揭、车贷、信用额度以估算还款进度与净值的个人用户"
+   ]
+  },
+  "sha": "75bb6fd9e6f9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de2e51a2950c": {
+  "identity": {
+   "one_liner": "巴勒迪是一款基于真实酒吧签到的多人游戏应用，采用React Native + Expo构建PWA，Node/Supabase提供后端。",
+   "review": "面向巴西库里蒂巴（Curitiba）酒吧顾客设计的PWA游戏应用。玩家通过GPS签到真实酒吧参与夜间对局，以台球、飞镖等活动获取积分，进入酒吧、城市及好友排行榜。后端API部署于Vercel，数据库采用Supabase Postgres；游戏规则（积分、签到、限制）通过SQL函数在单一事务中执行。代码以单一代码库同时支持Android、iOS及网页。",
+   "highlights": [
+    "单一Expo + React Native代码库，同时生成 Android、iOS 和 Web（PWA）三个端的应用",
+    "游戏规则（积分、签到、健康限制）以 SQL 函数形式在数据库端、单个事务内执行，并通过每分钟运行的服务器定时任务开关对局和投票",
+    "全表启用 Row Level Security，包含登录尝试限制、隐身模式和限制请求速率的 API 网关"
+   ],
+   "use_cases": [
+    "在真实的酒吧中组织有积分、排行榜和夜晚 MVP 评选的夜间比赛",
+    "为生日或家庭聚会创建可自定义规则的私人房间，支持通过邀请码、链接或二维码邀请参与者",
+    "组织集体出行：用户最多选择 5 家酒吧，团队成员投票，投票在出行开始前自动结束"
+   ]
+  },
+  "sha": "de2e51a2950c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

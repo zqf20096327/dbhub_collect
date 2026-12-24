@@ -46365,5 +46365,702 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "a13b6ac4df70+2": {
+  "fn": "CraazzzyyFoxx/overwatch-tournaments",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    8,
+    [
+     "Backend lint",
+     "Backend tests",
+     "Gateway CI",
+     "Frontend CI",
+     "Coverage",
+     "License: AGPL v3"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    13,
+    8,
+    13
+   ],
+   [
+    "replace",
+    13,
+    17,
+    13,
+    17,
+    [
+     "- **Documentation map:** docs/README.md",
+     "- **System architecture:** docs/architecture.md",
+     "- **Database model:** docs/database_erd.md",
+     "- **Contributing:** CONTRIBUTING.md"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    47,
+    17,
+    47
+   ],
+   [
+    "replace",
+    47,
+    56,
+    47,
+    48,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    60,
+    48,
+    52
+   ],
+   [
+    "replace",
+    60,
+    61,
+    52,
+    53,
+    [
+     "See docs/architecture.md for request flow, messaging guarantees, multitenancy, realtime replay, and deployment topology."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    64,
+    53,
+    56
+   ],
+   [
+    "replace",
+    64,
+    75,
+    56,
+    67,
+    [
+     "|Directory|Runtime|Responsibility|",
+     "|----------------------------------------------------------------------|-----------------------------------|------------------------------------------------------------------------------------------------------------------|",
+     "|`backend/app-service`|`app-svc`|Game catalog, player identity, workspace administration, notifications, and binary assets|",
+     "|`backend/identity-service`|`identity-svc`|JWT sessions, OAuth, RBAC, memberships, API keys, custom domains, and player linking|",
+     "|`backend/tournament-service`|`tournament-svc`|Tournament lifecycle, registration, brackets, standings, Challonge/Sheets sync, map veto, organizer dashboard, and transactional outbox|",
+     "|`backend/stats-service`|`stats-svc`, `stats-worker`|Match-log ingestion, parsing, rank synchronization, achievements, backfills, and the public statistics and player-statistics reads|",
+     "|`backend/balancer-service`|`balancer-svc`|Genetic team balancing, native Rust `tournament_balancer`, and live captain drafts|",
+     "|`backend/analytics-service`|`analytics-svc`, `analytics-worker`|Analytics RPC plus long-running ML training and inference jobs|",
+     "|`backend/stream-service`|`stream-svc`|Twitch live-status polling and public tournament stream state|",
+     "|`backend/discord-service`|`discord-worker`|Discord bot, match-log upload, notifications, and commands|",
+     "|`backend/shared`|library|Shared ORM models, schemas, tenancy, RBAC, messaging, and observability|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    67,
+    68
+   ],
+   [
+    "replace",
+    76,
+    77,
+    68,
+    69,
+    [
+     "The edge implementation is documented separately in `gateway/README.md`. Frontend conventions and scripts live in `frontend/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    69,
+    72
+   ],
+   [
+    "replace",
+    80,
+    88,
+    72,
+    80,
+    [
+     "|Layer|Technologies|",
+     "|-----------------------|-------------------------------------------------------------------------------------------------------------|",
+     "|Frontend|Next.js 16.4, React 19.3, TypeScript 6.0, Tailwind CSS 4, Radix/Shadcn, TanStack Query/Table, Zustand, Vitest|",
+     "|Gateway|Go 1.26, `net/http`, RabbitMQ, Redis, PostgreSQL/pgx, OpenTelemetry|",
+     "|Backend|Python 3.15, FastStream, SQLAlchemy 2, Pydantic 2, Alembic, pytest|",
+     "|Balancing and analytics|Rust `tournament_balancer`, OpenSkill, LightGBM/XGBoost, Bayesian and Monte Carlo workflows|",
+     "|Data and messaging|PostgreSQL 18 (the dev and e2e Compose stacks run 16), Valkey 9, RabbitMQ 3.13, S3-compatible object storage|",
+     "|Operations|Docker Compose, nginx, Prometheus, Grafana, Loki, Tempo, OpenTelemetry Collector, Sentry|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    95,
+    80,
+    87
+   ],
+   [
+    "replace",
+    95,
+    108,
+    87,
+    88,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    118,
+    88,
+    98
+   ],
+   [
+    "replace",
+    118,
+    119,
+    98,
+    99,
+    [
+     "Host toolchains are optional when using Docker. Direct development requires Python 3.15 with uv, Bun, and Go 1.26."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    142,
+    99,
+    122
+   ],
+   [
+    "replace",
+    142,
+    149,
+    122,
+    123,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    224,
+    123,
+    198
+   ],
+   [
+    "replace",
+    224,
+    225,
+    198,
+    199,
+    [
+     "Gateway configuration is documented in `backend/env/gateway.env.example` and `gateway/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    228,
+    199,
+    202
+   ],
+   [
+    "replace",
+    228,
+    242,
+    202,
+    216,
+    [
+     "|Command|Purpose|",
+     "|--------------------|-----------------------------------------------------------|",
+     "|`make dev-build`|Build development images|",
+     "|`make dev-up`|Start the core development stack|",
+     "|`make dev-up-full`|Start the core stack plus `workers` profile|",
+     "|`make dev-rebuild`|Rebuild and restart the core stack|",
+     "|`make dev-health`|Show container state and health|",
+     "|`make dev-logs`|Follow development logs|",
+     "|`make migrate`|Apply Alembic migrations in `app-svc`|",
+     "|`make test`|Run backend pytest suite in `app-svc`|",
+     "|`make loadtest`|Run headless Locust load tests|",
+     "|`make monitoring-up`|Start the separate monitoring stack|",
+     "|`make backup-run`|Create and verify a database backup|",
+     "|`make prod-up`|Start production (`PROD_SIZE=small\\|medium\\|large`)|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    216,
+    217
+   ],
+   [
+    "replace",
+    243,
+    244,
+    217,
+    218,
+    [
+     "Run `make help` for the complete command list. Component-specific log and restart targets are defined in the root `Makefile`."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    256,
+    218,
+    230
+   ],
+   [
+    "replace",
+    256,
+    257,
+    230,
+    231,
+    [
+     "`CONTRIBUTING.md`. GitHub Actions runs independent"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    231,
+    232
+   ],
+   [
+    "replace",
+    258,
+    259,
+    232,
+    233,
+    [
+     "`.github/workflows`."
+    ]
+   ],
+   [
+    "equal",
+    259,
+    262,
+    233,
+    236
+   ],
+   [
+    "replace",
+    262,
+    266,
+    236,
+    240,
+    [
+     "- **Production:** `docker-compose.production.yml` and `make prod-*`. Production scaling requires pgBouncer; the limits and non-replicable workers are documented in the `Makefile`. Host sizing (minimum 4 vCPU / 8 GB RAM / 80 GB SSD) and the bundled Postgres + pgBouncer (`db` profile): `docs/production-host.md`.",
+     "- **Monitoring:** `monitoring/README.md` covers Prometheus, Alertmanager, Grafana, Loki, Tempo, Promtail, exporters, and OpenTelemetry.",
+     "- **Backups:** `docs/backup-rustfs.md` covers PostgreSQL dumps to S3, verification, and restore.",
+     "- **Load testing:** `loadtests/README.md` documents Locust configuration, seeding, and reports."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    240,
+    241
+   ],
+   [
+    "replace",
+    267,
+    268,
+    241,
+    242,
+    [
+     "Do not reuse development credentials in production. Keep secrets in untracked environment files, restrict the admin API documentation endpoint, and configure allowed WebSocket origins. Security policy and vulnerability reporting: `SECURITY.md`."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    271,
+    242,
+    245
+   ],
+   [
+    "replace",
+    271,
+    273,
+    245,
+    247,
+    [
+     "- OverFast API for Overwatch data.",
+     "- Special thanks to Demogram, creator of the mix balancer and the inspiration behind OWT's tournament balancer."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    275,
+    247,
+    249
+   ],
+   [
+    "replace",
+    275,
+    279,
+    249,
+    250,
+    [
+     "Copyright © 2024-2026 CraazzzyyFoxx."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "8d5311048b09+2": {
+  "fn": "AlexMollard/Ironvellum",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Ironvellum app icon"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Ironvellum "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    11,
+    4,
+    7,
+    [
+     " Train hard. Log every set. Watch the work add up. ",
+     " A free strength training app for Android that plans your week, scores what you actually lift and shows what is working. ",
+     " Pull-ups to deadlifts, bodyweight to barbell. No account, signal or subscription needed."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    16,
+    8,
+    10,
+    [
+     " Get it on F-Droid",
+     " Get it on Obtainium"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    10,
+    11
+   ],
+   [
+    "replace",
+    17,
+    20,
+    11,
+    12,
+    [
+     " Android 10 or newer · All features · Web dashboard · Releases · GPL-3.0-or-later"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    12,
+    13
+   ],
+   [
+    "replace",
+    21,
+    24,
+    13,
+    14,
+    [
+     " Three Ironvellum screens: today"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    34,
+    14,
+    24
+   ],
+   [
+    "replace",
+    34,
+    40,
+    24,
+    28,
+    [
+     " Plan the week: a proposed three-day full-body plan with sets, reps and loads",
+     " Build every set: a back squat set up as one heavy top set and three lighter back-offs",
+     " Watch strength climb: a back squat PR and its estimated 1RM chart",
+     " See the week add up: the weekly recap with volume, time and nine new personal records"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    43,
+    28,
+    31
+   ],
+   [
+    "replace",
+    43,
+    46,
+    31,
+    32,
+    [
+     " Line drawings of a pull-up, push-up, back squat, weighted dip and deadlift"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    51,
+    32,
+    37
+   ],
+   [
+    "replace",
+    51,
+    52,
+    37,
+    38,
+    [
+     "Get it from F-Droid, or add this repository to Obtainium for the signed GitHub releases. To build it yourself, see Development."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    59,
+    38,
+    45
+   ],
+   [
+    "replace",
+    59,
+    60,
+    45,
+    46,
+    [
+     "Signing in is optional. It syncs your training record and adds friends, groups and the web dashboard. Raw body measurements, Health Connect data and progress photos are never uploaded; your private web pages carry only strength estimates derived from your measurements. The privacy policy has the details."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    46,
+    47
+   ],
+   [
+    "replace",
+    61,
+    62,
+    47,
+    48,
+    [
+     "You can also host the backend yourself with one command, or build the app with no backend at all."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    48,
+    51
+   ],
+   [
+    "replace",
+    65,
+    71,
+    51,
+    52,
+    [
+     " The web dashboard"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    52,
+    53
+   ],
+   [
+    "replace",
+    72,
+    73,
+    53,
+    57,
+    [
+     " The web friends feed with example lifters: workout cards, PRs, muscles worked, reactions and comments",
+     " The web routines page with example data: the week",
+     "",
+     "Sign in at **app.ironvellum.org** to read your synced workouts, lifts, trends and routines on a bigger screen, and to keep up with friends and your group. Only you can see your private training pages, and you choose who sees the workouts you share. Logging and editing stay in the app."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    78,
+    57,
+    62
+   ],
+   [
+    "replace",
+    78,
+    79,
+    62,
+    63,
+    [
+     "For a live connection, you can run your own copy of the optional MCP server; there is no public one yet. It reads only the synced training you allow and can suggest workouts, never save them."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    63,
+    66
+   ],
+   [
+    "replace",
+    82,
+    83,
+    66,
+    67,
+    [
+     "|Guide|Covers|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    67,
+    68
+   ],
+   [
+    "replace",
+    84,
+    93,
+    68,
+    77,
+    [
+     "|Features|Everything the app does, by area|",
+     "|Glossary|Every word the app shows, plain and themed|",
+     "|Development|Building from source, the stack and the local test gate|",
+     "|Self-hosting|Running your own backend, HTTPS and backups|",
+     "|Web dashboard|How the dashboard works and how to deploy it|",
+     "|Training file format|The files shared with AI apps and other tools|",
+     "|Design|The look, themes and components|",
+     "|Roadmap|What is planned next|",
+     "|Costs|What the shared cloud costs and how it is funded|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    95,
+    77,
+    79
+   ],
+   [
+    "replace",
+    95,
+    100,
+    79,
+    80,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    101,
+    80,
+    81
+   ],
+   [
+    "replace",
+    101,
+    103,
+    81,
+    82,
+    [
+     "Free software under the GPL-3.0-or-later. Exercise art comes from Open Exercise Art (CC BY-SA 4.0). Other credits are in ART_ATTRIBUTION.md and THIRD_PARTY_NOTICES.md."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

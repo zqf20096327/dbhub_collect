@@ -4075,5 +4075,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b4d216b1ad0b": {
+  "identity": {
+   "one_liner": "PostgreSQL 迁移静态检查工具，模拟 schema 变更并报告锁与风险",
+   "review": "safe-migrate 是一个 Rust 编写的 CLI 工具，用于在 PostgreSQL 迁移进入生产前解析 .sql 文件，基于 schema 缓存模拟 schema 变更并报告锁定、破坏或失败风险，而不实际执行 SQL。它支持 PostgreSQL 14–18，可离线用 --no-cache 做保守检查，也提供 GitHub Actions 工作流生成和 AI 编辑器钩子，供需要迁移安全检查的团队使用。",
+   "highlights": [
+    "解析 .sql 迁移文件并模拟 schema 变更，不执行迁移 SQL；内置 47 条检查规则",
+    "lint-chain 可按顺序检查迁移目录，自动识别 Prisma、Diesel、Drizzle、Supabase、Flyway 等框架",
+    "支持只读连接生成 .safe-migrate.cache（可加密），用于离线精确检查；提供 GitHub Actions 双工作流生成命令"
+   ],
+   "use_cases": [
+    "CI/CD 流水线中对 PR 变更的迁移文件做离线锁风险检查",
+    "在连接生产库前对迁移目录做无数据库的保守预检",
+    "接入 Claude Code / Cursor 等 AI 编码工具，自动检查 AI 生成的 SQL 迁移"
+   ]
+  },
+  "sha": "b4d216b1ad0b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

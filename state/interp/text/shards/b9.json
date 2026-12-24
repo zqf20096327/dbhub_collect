@@ -4155,5 +4155,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6997861482a0": {
+  "identity": {
+   "one_liner": "本地优先的开源会议 AI 记事本，无机器人入会，本地 SQLite 存储",
+   "review": "anarlog 是一款开源会议笔记应用，直接捕获设备音频进行转录，无需机器人加入通话，笔记与转录存于本地 SQLite，可导出 Markdown。支持 BYOK 及 Ollama 等 OpenAI 兼容本地服务器，MIT 许可。macOS 需 15+，Windows/Linux 为 beta 版；Apple Speech 实时转录仅限支持的 Apple Silicon 机型。",
+   "highlights": [
+    "音频在设备端捕获，转录可在本地运行（Apple Silicon 实时，Whisper 批量处理支持 Windows/Linux）",
+    "笔记与转录存储于本地 SQLite，支持导出 Markdown，本地使用无需账号",
+    "内置 CLI 与本地 MCP 服务器，供代理搜索和读取本地会议数据"
+   ],
+   "use_cases": [
+    "需要在会议中生成转录与摘要但不想邀请机器人加入通话的用户",
+    "偏好本地或自选 AI 提供商（BYOK、Ollama、LM Studio）处理会议笔记的场景",
+    "需要通过 MCP 让本地代理读取会议记录的开发者工作流"
+   ]
+  },
+  "sha": "6997861482a0",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a552bfb2c09": {
+  "identity": {
+   "one_liner": "将 PostgreSQL 模式转为受治理本体图的 MCP 服务器，按角色控制 AI 代理可见数据。",
+   "review": "governed-ontology 是一个 MCP 服务器，通过一条命令把 PostgreSQL 模式构建为图结构，记录每个节点的可见角色、历史时点数据与变更审批信息，供连接的 AI 代理按数据库角色读取。可运行于普通 PostgreSQL 或 Apache AGE 扩展，也支持 Neo4j/Memgraph（企业版）存储，MariaDB/MySQL 可作数据源。项目处于 alpha 阶段，CI 在 PostgreSQL 16（AGE 1.6.0）和 PostgreSQL 17（无 AGE）上测试。",
+   "highlights": [
+    "同一 Cypher 查询按角色返回不同结果，示例审计中 16 次探测 0 次泄漏；支持 as_of/known_at 时点查询与增量加载（变化 1% 约增加 1.7 MB）",
+    "提供 propose/approve/apply 变更审批流程，以及 REST API、容器镜像与 Kubernetes Helm chart 部署方式",
+    "无需 API key，可配置 Anthropic 或任意 OpenAI 兼容端点（含本地）生成描述；无声明外键的旧库可用 --llm-naming 或 --vector 推断关系"
+   ],
+   "use_cases": [
+    "让 AI 代理通过 MCP 访问数据库，且仅能读取其角色权限范围内的数据",
+    "需要按历史日期查询报表数据来源的定时加载场景",
+    "团队场景下以各自角色访问图数据，变更需人工审批的工作流"
+   ]
+  },
+  "sha": "2a552bfb2c09",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2bcf5b2d8c86": {
+  "identity": {
+   "one_liner": "Material Design 风格博客系统，内置本地 AI 评论审核",
+   "review": "墨水记忆（Play-Way）是一个基于 Java 17 + Spring Boot 3.2.6 与 Vue 3 的个人博客系统，包含前台博客与管理后台。评论审核由本地 Laya 服务加载自训练的 play-way-v9 模型完成，从违规、广告、诈骗三个维度打分并输出三态判定，纯 CPU 运行、不调用外部 API；另有口令文件柜、看门狗交互组件、敏感词防护等功能。数据层使用 PostgreSQL、Redis 与 MinIO，通过 Docker Compose 一条命令拉起 nginx、后端、数据库、存储、缓存与推理服务，初始账号 admin/admin123。",
+   "highlights": [
+    "内置 Laya 推理服务加载 play-way-v9 模型，对评论按违规/广告/诈骗三维并行打分，双阈值输出通过/拒绝/人工复核三态，模型判定后叠加敏感词引擎复核，全程离线运行、纯 CPU 推理",
+    "前台与管理后台为两套独立 Vue 3 工程；站点主题、Banner、侧边栏、点击特效等外观配置在后台修改后热更新生效；内置可交互看门狗组件并接入风控规则",
+    "口令文件柜支持寄文本（≤100KB）或文件（≤50MB），可设有效期与取件次数，生成 6 位取件口令，文件经后端代理下载；对象存储统一 S3 协议实现，可切换 MinIO/阿里云 OSS/腾讯云 COS/华为云 OBS/AWS S3"
+   ],
+   "use_cases": [
+    "搭建个人博客站点，需要前台展示、后台 Markdown 写作与评论运营管理",
+    "评论审核需要本地离线运行、数据不出内网、无 GPU 依赖的场景",
+    "站点内提供临时文件/文本寄送分享，凭口令取件并支持后台审计管控"
+   ]
+  },
+  "sha": "2bcf5b2d8c86",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

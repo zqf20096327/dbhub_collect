@@ -33777,5 +33777,1554 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "2004887dcd3b+2": {
+  "fn": "vahid-sohrabloo/chconn",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    5,
+    [
+     "Go Reference",
+     "codecov",
+     "Go Report Card",
+     "Actions Status",
+     "FOSSA Status"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "chconn is a pure Go driver for ClickHouse using the native TCP protocol. It is designed for high-performance, column-oriented data access with full generics support."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    26,
+    9,
+    26
+   ],
+   [
+    "replace",
+    26,
+    28,
+    26,
+    28,
+    [
+     " are now generic methods. Calls such as `column.NewString().LowCardinality().Array()`",
+     " do not change."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     " Call the method, or use the constructor: `column.NewBaseNullable(col)`."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     " `Nullable()` or `Array()` no longer matches the column types."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    32,
+    34
+   ],
+   [
+    "replace",
+    34,
+    38,
+    34,
+    38,
+    [
+     " `Rows.Scan`) is now a `*column.FixedString`, and its values are `string`, not",
+     " `[N]byte`. Code that type-asserts it to `*column.Base[[N]byte]`, or expects",
+     " `[N]byte` from `RowAny`, must change. `Scan` into `*[N]byte`, `*string` or `*[]byte`",
+     " still works. Typed columns from `column.New[[N]byte]()` do not change."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    41,
+    39,
+    41,
+    [
+     " `ValidateInsert`, and so the insert, return an error. Shorter strings are padded",
+     " with zero bytes, as ClickHouse does."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    48,
+    41,
+    48
+   ],
+   [
+    "replace",
+    48,
+    102,
+    48,
+    49,
+    [
+     "…（54 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    114,
+    49,
+    61
+   ],
+   [
+    "replace",
+    114,
+    131,
+    61,
+    62,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    141,
+    62,
+    72
+   ],
+   [
+    "replace",
+    141,
+    156,
+    72,
+    73,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    166,
+    73,
+    83
+   ],
+   [
+    "replace",
+    166,
+    180,
+    83,
+    84,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    190,
+    84,
+    94
+   ],
+   [
+    "replace",
+    190,
+    209,
+    94,
+    95,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    225,
+    95,
+    111
+   ],
+   [
+    "replace",
+    225,
+    244,
+    111,
+    112,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    268,
+    112,
+    136
+   ],
+   [
+    "replace",
+    268,
+    275,
+    136,
+    137,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    281,
+    137,
+    143
+   ],
+   [
+    "replace",
+    281,
+    282,
+    143,
+    144,
+    [
+     "|ClickHouse Type|Go Column|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    144,
+    145
+   ],
+   [
+    "replace",
+    283,
+    311,
+    145,
+    173,
+    [
+     "|Bool|`column.Newbool`|",
+     "|UInt8/16/32/64/128/256|`column.Newuint8`, `column.Newtypes.Uint128`, etc.|",
+     "|Int8/16/32/64/128/256|`column.Newint8`, `column.Newtypes.Int128`, etc.|",
+     "|Float32/64|`column.Newfloat32`, `column.Newfloat64`|",
+     "|BFloat16|`column.Newtypes.BFloat16`|",
+     "|Decimal32/64/128/256|`column.Newtypes.Decimal32`, etc.|",
+     "|String|`column.NewString()`|",
+     "|FixedString(N)|`column.New[[N]byte]()`|",
+     "|Date, Date32|`column.NewDatetypes.Date`, `column.NewDatetypes.Date32`|",
+     "|DateTime, DateTime64|`column.NewDatetypes.DateTime`, `column.NewDatetypes.DateTime64.SetPrecision(3)` (for `DateTime64(3)`)|",
+     "|Time, Time64|`column.Newtypes.ChTime`, `column.Newtypes.ChTime64`|",
+     "|UUID|`column.Newtypes.UUID`|",
+     "|IPv4, IPv6|`column.Newtypes.IPv4`, `column.Newtypes.IPv6`|",
+     "|Enum8, Enum16|`column.Newint8`, `column.Newint16`|",
+     "|Array(T)|`col.Array()`|",
+     "|Nullable(T)|`col.Nullable()`|",
+     "|LowCardinality(T)|`col.LowCardinality()`|",
+     "|Map(K, V)|`column.NewMapK, V`|",
+     "|Tuple(T1, ..., Tn)|`column.NewTuple(cols...)` or typed `column.NewTuple2T`|",
+     "|Nested|`column.NewNested(cols...)`|",
+     "|JSON|`column.NewJSON()`|",
+     "|Variant(T1, ..., Tn)|`column.NewVariant(cols...)`|",
+     "|Dynamic|`column.NewDynamic(cols...)`|",
+     "|Point|`column.NewPoint()`|",
+     "|Ring, LineString|`column.NewPoint().Array()`|",
+     "|Polygon, MultiLineString|`column.NewPoint().Array().Array()`|",
+     "|MultiPolygon|`column.NewPoint().Array().Array().Array()`|",
+     "|Nothing|`column.NewNothing()`|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    173,
+    174
+   ],
+   [
+    "replace",
+    312,
+    313,
+    174,
+    175,
+    [
+     "`Array()`, `Nullable()`, `LC()` and `LowCardinality()` are generic methods. Call them without type arguments, for example `column.NewString().LowCardinality().Array()`. Go builds a wrapper type only in the packages that call these methods, so a package that uses `column.Newuint64` does not also compile the nullable, array and low-cardinality types of `uint64`."
+    ]
+   ],
+   [
+    "equal",
+    313,
+    342,
+    175,
+    204
+   ],
+   [
+    "replace",
+    342,
+    350,
+    204,
+    205,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    363,
+    205,
+    218
+   ],
+   [
+    "replace",
+    363,
+    368,
+    218,
+    223,
+    [
+     " This includes `bool` on `UInt8` (written as 0/1) and chconn's own `types.DateTime`,",
+     " `types.Date` and `types.Date32` on their chtype. On a `Nullable` or",
+     " `LowCardinality(Nullable(...))` column, `*T` writes `nil` as NULL; a plain `T` is",
+     " never NULL and reads NULL back as the zero value. Array and Map elements still",
+     " need `*T`, or"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    369,
+    223,
+    224
+   ],
+   [
+    "replace",
+    369,
+    372,
+    224,
+    227,
+    [
+     " directions: `type Flag int8` with `chtype:\"Int8\"` writes `int8(m.Flag)` and reads",
+     " `Flag(...)`. Pointers and slices of named types (`*Flag`, `[]Flag`) are not cast;",
+     " use `chconv` for them, or"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    373,
+    227,
+    228
+   ],
+   [
+    "replace",
+    373,
+    379,
+    228,
+    234,
+    [
+     " func that takes one argument; `chconv:\".Method\"` writes `m.X.Method()`. The",
+     " result type must match the `chtype`. `Read` cannot invert a func or method, so",
+     " it leaves these fields zero. `chconv:\"Type\"` names a type instead: a `float32`",
+     " field with `chtype:\"Int32\" chconv:\"int32\"` writes `int32(m.X)` and reads",
+     " `float32(...)`. These are Go conversions, so they can lose data: `1.9` is",
+     " written as `1`, and an out-of-range value wraps."
+    ]
+   ],
+   [
+    "equal",
+    379,
+    392,
+    234,
+    247
+   ],
+   [
+    "replace",
+    392,
+    400,
+    247,
+    248,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    418,
+    248,
+    266
+   ],
+   [
+    "replace",
+    418,
+    419,
+    266,
+    267,
+    [
+     " `write`, `read`, `setWriteBufferSize`, `reset`, `columnNames`, `insertQuery`, `iter`."
+    ]
+   ],
+   [
+    "equal",
+    419,
+    431,
+    267,
+    279
+   ],
+   [
+    "replace",
+    431,
+    432,
+    279,
+    280,
+    [
+     " `Generates \"Write\"` (false when the package declares that method by hand)"
+    ]
+   ],
+   [
+    "equal",
+    432,
+    433,
+    280,
+    281
+   ],
+   [
+    "replace",
+    433,
+    436,
+    281,
+    284,
+    [
+     " `AppendMethod`, `WriteExpr`, `ReadExpr` (empty when it cannot be read back),",
+     " `NeedsStrictFalse` (`Constructor` already calls `SetStrict(false)`), `ArrLen`, `IsTuple`,",
+     " `IsNested`, `TupleType`, `SubColumns`"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    437,
+    284,
+    285
+   ],
+   [
+    "replace",
+    437,
+    438,
+    285,
+    286,
+    [
+     " `Constructor`, `AppendMethod`, `WriteExpr`, `ReadExpr`"
+    ]
+   ],
+   [
+    "equal",
+    438,
+    447,
+    286,
+    295
+   ],
+   [
+    "replace",
+    447,
+    452,
+    295,
+    296,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    452,
+    464,
+    296,
+    308
+   ],
+   [
+    "replace",
+    464,
+    468,
+    308,
+    309,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    478,
+    309,
+    319
+   ],
+   [
+    "replace",
+    478,
+    485,
+    319,
+    320,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    485,
+    493,
+    320,
+    328
+   ],
+   [
+    "replace",
+    493,
+    499,
+    328,
+    329,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    499,
+    521,
+    329,
+    351
+   ],
+   [
+    "replace",
+    521,
+    522,
+    351,
+    352,
+    [
+     "For more information, please see the documentation and Go package reference."
+    ]
+   ],
+   [
+    "equal",
+    522,
+    525,
+    352,
+    355
+   ],
+   [
+    "replace",
+    525,
+    526,
+    355,
+    356,
+    [
+     "For comparison with other Go ClickHouse drivers, see the benchmark repository and ch-bench results."
+    ]
+   ],
+   [
+    "equal",
+    526,
+    531,
+    356,
+    361
+   ],
+   [
+    "replace",
+    531,
+    542,
+    361,
+    362,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    542,
+    545,
+    362,
+    365
+   ],
+   [
+    "replace",
+    545,
+    547,
+    365,
+    366,
+    [
+     "FOSSA Status"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "e235b2e3633a+2": {
+  "fn": "square-story/blipko",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    1,
+    [
+     "Blipko Banner"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    11,
+    1,
+    8
+   ],
+   [
+    "insert",
+    11,
+    11,
+    8,
+    9,
+    [
+     "in telegram now: Telegram"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "Telegram Profile"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    26,
+    12,
+    18,
+    [
+     "Live",
+     "TypeScript",
+     "Next.js",
+     "PostgreSQL",
+     "Telegram",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    36,
+    18,
+    28
+   ],
+   [
+    "delete",
+    36,
+    38,
+    28,
+    28
+   ],
+   [
+    "equal",
+    38,
+    44,
+    28,
+    34
+   ],
+   [
+    "replace",
+    44,
+    64,
+    34,
+    35,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    35,
+    36
+   ],
+   [
+    "delete",
+    65,
+    67,
+    36,
+    36
+   ],
+   [
+    "equal",
+    67,
+    116,
+    36,
+    85
+   ],
+   [
+    "replace",
+    116,
+    117,
+    85,
+    86,
+    [
+     "|Dosage|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    86,
+    87
+   ],
+   [
+    "replace",
+    118,
+    122,
+    87,
+    91,
+    [
+     "|**Off**|Nothing (default)|",
+     "|**Gentle**|80% and over-budget warnings, once per cycle|",
+     "|**Aggressive**|+ a 50% heads-up and a daily check-in|",
+     "|**Relentless**|Daily check-in and repeated over-budget alerts|"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    128,
+    91,
+    97
+   ],
+   [
+    "replace",
+    128,
+    129,
+    97,
+    98,
+    [
+     "Sign in with Google at **blipko.lol** for the full picture: animated overview KPIs,"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    132,
+    98,
+    101
+   ],
+   [
+    "delete",
+    132,
+    134,
+    101,
+    101
+   ],
+   [
+    "equal",
+    134,
+    136,
+    101,
+    103
+   ],
+   [
+    "replace",
+    136,
+    137,
+    103,
+    104,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    104,
+    105
+   ],
+   [
+    "replace",
+    138,
+    149,
+    105,
+    114,
+    [
+     "|`/start`|Link this chat to your Blipko account|",
+     "|`/status`|Budget health this cycle + safe daily spend|",
+     "|`/report`|This cycle's summary and your biggest leaks|",
+     "|`/recurring`|Manage repeating income/expenses|",
+     "|`/boxes`|Savings boxes and progress toward their targets|",
+     "|`/settings`|Change your reminder intensity and income|",
+     "|`/help`|Full guide to everything the bot can do|",
+     "|`undo`|Remove your last entry|",
+     "|*(just ask)*|\"how much on groceries?\", \"can I afford X?\", \"biggest expense?\", \"what can you do?\"|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    152,
+    114,
+    117
+   ],
+   [
+    "replace",
+    152,
+    163,
+    117,
+    121,
+    [
+     "Category",
+     "Analytics",
+     "Overview",
+     "Telegram"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    166,
+    121,
+    124
+   ],
+   [
+    "replace",
+    166,
+    167,
+    124,
+    125,
+    [
+     "|Layer|Tech|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    125,
+    126
+   ],
+   [
+    "replace",
+    168,
+    179,
+    126,
+    135,
+    [
+     "|Backend|Node.js + Express, TypeScript (strict, Clean Architecture)|",
+     "|Database|PostgreSQL via Prisma (hosted on Railway)|",
+     "|AI parsing|OpenAI `gpt-6-luna` (primary) → Gemini 2.5 Flash (fallback), structured output|",
+     "|Assistant|OpenAI tool-calling assistant over pre-computed data tools|",
+     "|Voice|Sarvam AI transcription|",
+     "|Messaging|Telegram Bot API (webhook)|",
+     "|Scheduler|node-cron (recurring auto-post, nudges, pruning)|",
+     "|Web|Next.js 16 (App Router) + React 19, NextAuth v5 (Google), Server Actions|",
+     "|Tests|Vitest (unit) + Playwright (API/E2E)|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    189,
+    135,
+    145
+   ],
+   [
+    "replace",
+    189,
+    194,
+    145,
+    146,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    202,
+    146,
+    154
+   ],
+   [
+    "replace",
+    202,
+    207,
+    154,
+    155,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    217,
+    155,
+    165
+   ],
+   [
+    "delete",
+    217,
+    219,
+    165,
+    165
+   ],
+   [
+    "equal",
+    219,
+    224,
+    165,
+    170
+   ],
+   [
+    "replace",
+    224,
+    225,
+    170,
+    171,
+    [
+     "- Telegram bot token (from @BotFather)"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    270,
+    171,
+    216
+   ],
+   [
+    "delete",
+    270,
+    272,
+    216,
+    216
+   ],
+   [
+    "equal",
+    272,
+    280,
+    216,
+    224
+   ],
+   [
+    "delete",
+    280,
+    282,
+    224,
+    224
+   ],
+   [
+    "equal",
+    282,
+    286,
+    224,
+    228
+   ],
+   [
+    "replace",
+    286,
+    289,
+    228,
+    229,
+    [
+     "before generating its Prisma client. Live at **blipko.lol**."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    291,
+    229,
+    231
+   ],
+   [
+    "replace",
+    291,
+    297,
+    231,
+    232,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    232,
+    233
+   ],
+   [
+    "replace",
+    298,
+    300,
+    233,
+    234,
+    [
+     "MIT — see LICENSE. Built by **Mohammed Sadik**."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "9ff4d7060019+2": {
+  "fn": "BackWrite/BackWriteOSS",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Backwrite OSS — Agent-safe databases, inside your own walls"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    9,
+    [
+     "License: Apache-2.0",
+     "Rust: 1.80+",
+     "Binary: ~20 MB",
+     "Docker: Zero",
+     "Engines: 8 × 3 Versions",
+     "MCP: 35+ Tools",
+     "Egress: 0 Bytes"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    9,
+    10
+   ],
+   [
+    "replace",
+    4,
+    19,
+    10,
+    11,
+    [
+     "**Website** · **Documentation** · **AST Guardrails** · **PII Masking** · **35+ MCP Tools** · **Enterprise (`bw-ent`)**"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    32,
+    11,
+    24
+   ],
+   [
+    "replace",
+    32,
+    35,
+    24,
+    25,
+    [
+     "Backwrite Wire Guardrails — AST Reject & Wire PII Masking"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    38,
+    25,
+    28
+   ],
+   [
+    "replace",
+    38,
+    39,
+    28,
+    29,
+    [
+     "Backwrite OSS Languages & Runtime Stack"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    29,
+    30
+   ],
+   [
+    "replace",
+    40,
+    48,
+    30,
+    38,
+    [
+     "|Language|Role in Backwrite OSS|Key Components & Libraries|",
+     "|:---|:---|:---|",
+     "|Rust **Rust `1.80+`**|Single static core binary, wire proxy, SQL AST guardrails, `AES-256-GCM`/`HMAC` crypto, CoW brancher, engine supervisor, Git engine, HTTP/WS daemon|`tokio`, `axum`, `rustls`, `aes-gcm`, `hkdf`, `hmac`, `zeroize`, `rusqlite`, `zstd`|",
+     "|TypeScript **TypeScript**|Agent MCP server (`35+` tools), typed SDK, and embedded web UI compiled into the Rust binary|`@backwrite/mcp`, `@backwrite/sdk`, embedded Live Agent Canvas UI|",
+     "|SQL **SQL (6 Dialects)**|AST validation, schema catalog introspection, deterministic `SHA-256` schema diffs, and forward/rollback migration synthesis|PostgreSQL, MySQL, MariaDB, SQLite, DuckDB, ClickHouse|",
+     "|Go **Go Sidecars**|Optional lightweight single-binary test harnesses & event bus spawned on demand|**Mailpit** (local SMTP catcher), **NATS JetStream** (multiplayer agent event bus)|",
+     "|C **C / OS Native**|Embedded local metadata store, sub-millisecond branch locks, and zero-copy filesystem clones|Bundled **SQLite**, **Valkey 9** locks, Linux `FICLONE`, macOS `clonefile(2)`|",
+     "|POSIX Shell **POSIX CLI**|One-line native installer, air-gapped `--bundle` installs, structured `--json` CI workflows|`backwrite` / `bw` CLI with structured exit codes & shell completions|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    38,
+    41
+   ],
+   [
+    "replace",
+    51,
+    66,
+    41,
+    54,
+    [
+     "|Module|Responsibility|",
+     "|:---|:---|",
+     "|`crates/bw-engine`|Zero-Docker engine catalog (8 engines × 3 pinned versions), SHA-256 verified `.tar.zst` + offline `--bundle` installer, low-RAM config generator, process supervisor|",
+     "|`crates/bw-cow`|OS-native CoW storage (`APFS`, `FICLONE`, `ZFS`, `ext4` fallback), per-engine pre-clone quiesce hooks, 4-mode external DB importer, 4-stage `Prod Reconstruct`, TTL auto-sleep|",
+     "|`crates/bw-gateway`|Wire-protocol proxy, fail-closed SQL AST guardrails (`<0.5 ms`), `AES-256-GCM` field encryption, `HKDF` + `HMAC-SHA256` blind-index rewriter, masking & local audit log|",
+     "|`crates/bw-git`|Schema & reference-data diff engine, staging area, immutable `SHA-256` commit DAG, 4-check PR pipeline (lock-risk, PII, CoW dry-run, shadow query), real-time vendor promote & revert|",
+     "|`crates/bw-cdc`|Logical replication capture (`PG WAL`, `MySQL/MariaDB binlog`, `Mongo oplog`) with wire-level PII scrubbing into Valkey & NATS JetStream|",
+     "|`crates/bw-multiplayer`|Valkey branch/table schema locks, NATS JetStream live event bus (`branch.created`, `schema.conflict`, `handoff.ready`), encrypted shared agent memory|",
+     "|`crates/bw-harnesses`|Built-in lightweight test sidecars: Mailpit SMTP, Rust Webhook Sink & Replay, SMS/OTP Catcher, Local S3 Stub, Synthetic PII Seeder, Local JWT/RLS Stub, HTTP Cassette Mocker|",
+     "|`crates/bw-trust`|Zero-trust Ed25519 signature verification, SHA-256 artifact integrity, and fail-closed offline verification primitives|",
+     "|`crates/bw-daemon`|Unified `axum` HTTP + Unix socket + WebSocket/SSE control plane serving the embedded UI and coordinating all modules|",
+     "|`crates/bw-cli`|Native CLI (`engine`, `branch`, `import`, `reconstruct`, `gateway`, `stage`, `commit`, `pr`, `harness`, `policy`, `audit`, `doctor`)|",
+     "|`packages/mcp` & `packages/sdk`|`@backwrite/mcp` (35+ native tools + multiplayer handoffs) and `@backwrite/sdk` for Claude Code, Cursor, Codex, Gemini CLI, and Copilot|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    54,
+    57
+   ],
+   [
+    "replace",
+    69,
+    70,
+    57,
+    58,
+    [
+     "Backwrite OSS — 8 Supported Database Engines"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    58,
+    59
+   ],
+   [
+    "replace",
+    71,
+    81,
+    59,
+    69,
+    [
+     "|Engine|Pinned Versions|Runtime|Default Port|Pre-Clone Quiesce & CoW Mechanics|Tier|",
+     "|:---|:---|:---|:---:|:---|:---:|",
+     "|PostgreSQL **PostgreSQL**|`19`, `18`, `17`|Daemon|`5432`|`CHECKPOINT`, strip `postmaster.pid`, rebind port/socket, `wal_level=logical`, binary `COPY` import & WAL PITR|**GA**|",
+     "|MySQL **MySQL**|`9.7`, `8.4`, `8.0`|Daemon|`3306`|`LOCK INSTANCE FOR BACKUP` / `FTWRL`, regenerate `auto.cnf` `server_uuid`, binlog CDC & upgrade branch testing|**GA**|",
+     "|MariaDB **MariaDB**|`13.1`, `11.8`, `11.4`|Daemon|`3306`|`BACKUP STAGE` quiesce, InnoDB/Aria/MyRocks CoW clone, isolated GTID/binlog coordinates|**GA**|",
+     "|SQLite **SQLite**|`3.55`, `3.54`, `3.53`|Embedded|File|`PRAGMA wal_checkpoint(TRUNCATE)`, strip stale `-wal`/`-shm`, sub-second (`<1s`) CoW clone|**GA**|",
+     "|DuckDB **DuckDB**|`2.0`, `1.5`, `1.4`|Embedded|File|`CHECKPOINT` + WAL truncate, zero-copy hardlink/CoW sharing of immutable Parquet/Iceberg files|**GA**|",
+     "|Valkey **Valkey**|`9.2`, `9.1`, `9.0`|Daemon|`6379`|`BGSAVE` / forkless snapshot, isolated RDB/AOF branches, powers multiplayer branch locks|**Data Plane GA**|",
+     "|MongoDB **MongoDB**|`8.3`, `8.0`, `7.0`|Daemon|`27017`|`fsyncLock` / `fsyncUnlock`, strip `mongod.lock`, BSON path `AES-256-GCM` masking & oplog CDC|**Beta**|",
+     "|ClickHouse **ClickHouse**|`26`, `25`, `24`|Daemon|`8123`|`ALTER TABLE ... FREEZE`, zero-copy metadata/parts CoW, query-cost & runaway-scan guardrails|**Beta**|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    83,
+    69,
+    71
+   ],
+   [
+    "delete",
+    83,
+    85,
+    71,
+    71
+   ],
+   [
+    "equal",
+    85,
+    90,
+    71,
+    76
+   ],
+   [
+    "replace",
+    90,
+    101,
+    76,
+    85,
+    [
+     "|Mode / Component|Idle RAM|Idle CPU|Notes|",
+     "|:---|:---:|:---:|:---|",
+     "|**Backwrite Core Daemon** *(Rust gateway, CoW engine, SQLite Git/PR store, embedded UI, Webhook/JWT/SMS stubs)*|**25–45 MB**|`< 1%`|Single `~15–25 MB` static binary|",
+     "|**+ Local PostgreSQL 19** *(tuned `64 MB shared_buffers`, `wal_level=logical`)*|**+80–150 MB**|`< 2%`|Auto-sleeps idle agent branches|",
+     "|**+ Local SQLite / DuckDB** *(embedded mode)*|**+5–15 MB**|`< 0.5%`|Sub-second `< 1s` CoW branches|",
+     "|**+ Valkey & NATS JetStream** *(multiplayer locks & CDC bus)*|**+25–45 MB**|`< 1%`|Spawned only when multiplayer/CDC is enabled|",
+     "|**+ Mailpit** *(local SMTP test harness)*|**+15–25 MB**|`< 0.5%`|Spawned on demand|",
+     "|**Total — Proxy Mode** *(in front of Supabase / Neon / RDS)*|**~40–70 MB**|**`< 1%`**|Zero local DB required|",
+     "|**Total — Full Local Air-Gapped Stack**|**~150–260 MB**|**`< 3%`**|~10× lighter than Docker BaaS stacks|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    104,
+    85,
+    88
+   ],
+   [
+    "replace",
+    104,
+    105,
+    88,
+    89,
+    [
+     "Backwrite OSS Terminal Quickstart"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    122,
+    89,
+    106
+   ],
+   [
+    "replace",
+    122,
+    134,
+    106,
+    107,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    142,
+    107,
+    115
+   ],
+   [
+    "replace",
+    142,
+    149,
+    115,
+    116,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    116,
+    117
+   ],
+   [
+    "delete",
+    150,
+    152,
+    117,
+    117
+   ],
+   [
+    "equal",
+    152,
+    155,
+    117,
+    120
+   ],
+   [
+    "replace",
+    155,
+    162,
+    120,
+    125,
+    [
+     " Claude Code Claude Code &nbsp;·&nbsp;",
+     " Cursor Cursor &nbsp;·&nbsp;",
+     " OpenAI Codex OpenAI Codex &nbsp;·&nbsp;",
+     " Gemini CLI Gemini CLI &nbsp;·&nbsp;",
+     " GitHub Copilot GitHub Copilot "
+    ]
+   ],
+   [
+    "equal",
+    162,
+    169,
+    125,
+    132
+   ],
+   [
+    "replace",
+    169,
+    174,
+    132,
+    133,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    133,
+    134
+   ],
+   [
+    "delete",
+    175,
+    177,
+    134,
+    134
+   ],
+   [
+    "equal",
+    177,
+    182,
+    134,
+    139
+   ],
+   [
+    "replace",
+    182,
+    191,
+    139,
+    146,
+    [
+     "|Harness|Footprint|Purpose|",
+     "|:---|:---|:---|",
+     "|**Mailpit (SMTP)**|`~15–25 MB` Go binary|Catch and inspect transactional emails & magic links locally|",
+     "|**Webhook Sink & Replay**|Built-in Rust (`axum`)|Capture outbound webhooks, inspect payloads, and replay deterministically|",
+     "|**Synthetic PII Seeder**|Built-in Rust|Populate realistic fake emails, phones, and SSNs with zero production PII|",
+     "|**Local JWT / RLS Stub**|Built-in Rust|Mint local test JWT claims to verify Row-Level Security policies per branch|",
+     "|**SMS/OTP, S3 & HTTP Cassette Stubs**|Built-in Rust|Deterministic offline verification for auth flows, object writes, and external APIs|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    194,
+    146,
+    149
+   ],
+   [
+    "replace",
+    194,
+    203,
+    149,
+    156,
+    [
+     "|Capability|Backwrite Open Source (Apache-2.0)|Backwrite Enterprise Self-Managed (`bw-ent`)|",
+     "|:---|:---|:---|",
+     "|**Engine Launcher & CoW Branching**|All 8 engines × 24 pinned releases, unlimited saved DBs & CoW branches, **1 active primary engine** (`backwrite engine switch`)|**Unlimited concurrent engines & multi-node HA clusters** across VPCs & sites|",
+     "|**Workspaces & Identity**|Solo developer workspace|**Organizations, Teams, SSO (SAML 2.0 / OIDC) & SCIM 2.0**|",
+     "|**Wire PII & Permissions**|`AES-256-GCM`, `HMAC` blind-index, AST DDL guardrails, `Read-Only / Branch-Dev / Admin` roles|+ **7-Layer Per-Agent RBAC**, automated PII/PHI discovery, Human-in-the-Loop approval gates|",
+     "|**External Import & Git PRs**|4 Copy Modes + `Branch → Stage → Commit → PR → Real-Time Promote`|+ Team quorum approval gates & fleet shadow query replay|",
+     "|**KMS, Audit & Air-Gapped Licensing**|Local SQLite audit log, zero telemetry, zero time-bombs|BYOK KMS/HSM (Vault Transit, AWS/GCP KMS, PKCS#11), tamper-evident audit exports, signed offline Ed25519 `.lic`|"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    210,
+    156,
+    163
+   ],
+   [
+    "delete",
+    210,
+    212,
+    163,
+    163
+   ],
+   [
+    "equal",
+    212,
+    214,
+    163,
+    165
+   ],
+   [
+    "replace",
+    214,
+    215,
+    165,
+    166,
+    [
+     "> **Initial Public Release Notice:** This repository (`BackWrite/BackWriteOSS`) is being prepared for the public open-source code drop. Follow this repo or visit **backwrite.dev/docs** for architecture documentation, CLI references, and release updates."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    166,
+    167
+   ],
+   [
+    "replace",
+    216,
+    219,
+    167,
+    168,
+    [
+     "Licensed under the **Apache License 2.0**."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    222,
+    168,
+    171
+   ],
+   [
+    "replace",
+    222,
+    225,
+    171,
+    174,
+    [
+     "- **Guided Installation & Setup:** GETTING_STARTED.md",
+     "- **Contributing Guidelines:** CONTRIBUTING.md",
+     "- **Support, Security & Contributions Email:** support@backwrite.dev"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "6120115d4670+2": {
+  "fn": "naveedalinaveed9/-seedance-dfhd",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "delete",
+    3,
+    4,
+    3,
+    3
+   ],
+   [
+    "equal",
+    4,
+    16,
+    3,
+    15
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

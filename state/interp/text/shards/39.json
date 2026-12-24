@@ -3889,5 +3889,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "362893cadb26": {
+  "identity": {
+   "one_liner": "三策略模拟交易对比平台，以Git账本记录并每日自动更新表现",
+   "review": "该项目在S&P 500股票池上运行三种模拟交易策略：12-1月动量组合、多周期XGBoost集成与60日LSTM序列模型，每本账户初始1万美元，交易按每边5个基点滑点计入，交易记录与净值写入Git跟踪的CSV账本。执行通过AWS Lambda+EventBridge定时触发，GitHub Actions每日刷新快照与Streamlit仪表盘。适合研究量化策略实现与MLOps流水线的开发者参考；性能数据为模拟结果，非真实资金交易。",
+   "highlights": [
+    "三种策略（动量/XGBoost/LSTM）经统一BaseStrategy接口实现，支持Docker与AWS Lambda部署",
+    "每日流水线：缓存刷新→Lambda推理→快照与README更新，账本与净值均提交至Git",
+    "内置风险控制：个股15%止损、行业30%上限、组合回撤分级告警与交易暂停"
+   ],
+   "use_cases": [
+    "对比学习不同量化策略的实现细节与回测/模拟交易流程",
+    "搭建基于GitHub Actions与AWS Lambda的定时任务型MLOps流水线",
+    "以Git账本方式追踪模拟组合的交易与净值历史"
+   ]
+  },
+  "sha": "362893cadb26",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd98dca93a17": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Go 自托管持久化工作流引擎",
+   "review": "Sutra 是一个面向 Go 的自托管持久化工作流引擎，以 PostgreSQL 存储执行历史，通过日志重放实现 worker 重启后恢复执行，提供重试、定时器、信号、调度及 Web 控制台。定位为单集群运行的 Go 团队，目前处于公开 beta 阶段，要求服务端与 SDK 版本匹配，无内置跨区域复制，仅支持 PostgreSQL 存储（归档需 GCS）。",
+   "highlights": [
+    "提供重试、定时器、信号、调度和 Web 控制台",
+    "通过 PostgreSQL 中的历史记录实现 worker 重启后日志重放恢复",
+    "支持 Docker Compose、Kubernetes/Helm 部署及离线安装包"
+   ],
+   "use_cases": [
+    "订单履约、支付与退款等多步骤 Go 业务流程",
+    "需要等待人工审批信号的长流程",
+    "后台定时任务与文档处理编排"
+   ]
+  },
+  "sha": "fd98dca93a17",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "495fd88d7f93": {
+  "identity": {
+   "one_liner": "面向长程软件工程的因果快照编码微内核，Rust 快照引擎加零依赖 Python 调度器",
+   "review": "Steward 是一个用 Rust 和零依赖 Python 编写的编码代理微内核，固定向模型暴露 read/edit/write/glob/grep/bash 六个工具。内部通过 Bonsai 内容寻址快照、SQLite 因果 DAG、上下文折叠和因果撤销管理长程任务。安装只需 Python 3.12+ 与 Bash，预编译二进制覆盖 Linux 与 macOS；适合需在受控工具面与快照/审计机制下运行编码代理的开发者与外部 harness 集成场景。",
+   "highlights": [
+    "固定 6 工具接口（read/edit/write/glob/grep/bash），支持并行只读批处理与多文件原子补丁",
+    "Rust Bonsai 快照树存储于 SQLite 因果 DAG，提供三树 undo 与世界线 split-fold 合并",
+    "Python 端零 PyPI 依赖（要求 Python 3.12+），提供 8 KiB 无损溢出日志与盲评审、race 等工作流"
+   ],
+   "use_cases": [
+    "需要固定工具面与快照/撤销保障的自动化代码修改与多模块重构",
+    "在 Claude Code、Codex 等外部 harness 中作为 MCP 执行内核运行",
+    "通过 ACP v1 接入 Zed 等编辑器宿主，或自行搭建 ACP 客户端集成"
+   ]
+  },
+  "sha": "495fd88d7f93",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

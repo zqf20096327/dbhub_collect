@@ -4184,5 +4184,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f0d067118208": {
+  "identity": {
+   "one_liner": "在 SQLite 中直接运行统计、机器学习与分析函数的扩展数据库",
+   "review": "sqlmath 是一个在 SQLite 中内置统计、数学、压缩等 20 余个函数并嵌入 LightGBM 的数据库工具，使模型训练与预测可在 SQL 语句内完成。提供 Python（同步 API）、Node.js（异步 API）与浏览器 WebAssembly 三种运行方式，可用 pip 或 npm 安装。README 注明 Python 封装仍在开发中，使用 LightGBM 前需调用 lgbm_dlopen()。",
+   "highlights": [
+    "内置 20+ SQL 函数，涵盖统计聚合（MEDIAN、PERCENTILE、STDEV）、数组、日期整数格式转换、gzip 压缩与类型转换",
+    "嵌入 LightGBM，提供 LGBM_TRAINFROMTABLE 聚合函数与 LGBM_PREDICTFORTABLE 窗口函数，在 SQL 中完成模型训练与预测",
+    "支持 Python、Node.js 与浏览器（WebAssembly）三种平台，单二进制部署，README 标注零外部依赖"
+   ],
+   "use_cases": [
+    "数据已存储在 SQLite 中，需在库内直接做统计聚合或机器学习训练与推理",
+    "希望在浏览器（WebAssembly）中运行带统计与 LightGBM 能力的 SQL",
+    "对文本/BLOB 字段做 gzip 压缩存储，或需要在 SQL 中做正弦拟合等时间序列信号处理"
+   ]
+  },
+  "sha": "f0d067118208",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f147db62997": {
+  "identity": {
+   "one_liner": "自托管的本地索引器，将在线源导入 PostgreSQL 并离线匹配元数据",
+   "review": "AIOSources 是一个用 Go 编写、基于 Docker Compose 部署的自托管索引聚合服务。它按计划从 Torznab、UNIT3D、JSON API、HTML 页面等来源导入条目到本地 PostgreSQL，并离线镜像 TMDB、IGDB、MusicBrainz、Open Library 等元数据做本地匹配；仅存储索引记录与元数据引用，不存储媒体文件。搜索仅查本地库，不向上游发起请求。需要 4 vCPU、4 GB RAM、50 GB 存储，社区支持仅限法语 Discord。",
+   "highlights": [
+    "支持从 Torznab、UNIT3D、JSON API、HTML 页面及共享目录调度全量与增量导入，匹配 TMDB/IGDB/NVD CPE/MusicBrainz/Open Library 等本地元数据镜像",
+    "内置 Web UI 对接 AllDebrid、Real-Debrid、TorBox 等 debrid 服务，含浏览器下载、流式多文件 ZIP 与可选 VirusTotal 扫描",
+    "为 Stremio、Nuvio、AIOStreams、Torznab 客户端提供可撤销的独立连接，支持 Discord/ntfy/Telegram 等发布提醒及实例间只读目录同步"
+   ],
+   "use_cases": [
+    "需要本地化、离线优先索引搜索与即时结果的自托管媒体/软件/图书资源管理",
+    "通过 Stremio、Torznab 等客户端对接已有索引与 debrid 下载流程",
+    "在多个 AIOSources 实例间共享只读目录，或为访客提供客户端加密的公开访问"
+   ]
+  },
+  "sha": "4f147db62997",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb40e1b47991": {
+  "identity": {
+   "one_liner": "本地 Markdown 计划目录工具，供编码代理通过 MCP 读取与交接计划",
+   "review": "Planstash 将各仓库中的 Markdown 计划文件扫描汇总为本机统一目录，提供桌面应用、终端界面、CLI 和本地 MCP 服务器。代理可通过 MCP 认领计划、写进度备注并交接给下一个代理。数据全部存本地，无账号与遥测，对扫描文件夹只读；支持 macOS（Apple silicon）与 Windows x64，未打包 Linux。当前构建未签名，首次启动需在系统设置中手动放行。",
+   "highlights": [
+    "扫描 plans/、.claude/plans/ 等约定位置的 Markdown 计划文件，支持 front matter 中的标题与状态（open/in_progress/closed/cancelled）",
+    "提供本地 MCP 服务器，支持在 Codex、Claude Desktop、Claude Code、Antigravity、Gemini CLI 中注册，代理可认领、备注并交接计划",
+    "支持依赖关系与优先级（跨仓库）、全文搜索、过滤器、依赖图、归档、代理档案（Agent profiles）限制连接可见范围，以及每日与升级前备份"
+   ],
+   "use_cases": [
+    "多个编码代理（Claude、Codex、Gemini 等）在不同会话间共享同一批开发计划并交接进度",
+    "在本地统一浏览多个仓库中的计划状态、依赖阻塞与代理活动，筛选下一步可做的任务",
+    "用 planstash scan/list 等命令或 planstash:// 链接在终端和桌面端查看计划"
+   ]
+  },
+  "sha": "fb40e1b47991",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

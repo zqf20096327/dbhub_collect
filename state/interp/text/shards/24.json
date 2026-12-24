@@ -3837,5 +3837,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b0a735a2262e": {
+  "identity": {
+   "one_liner": "基于 Blood 语言的全栈框架，覆盖 Web、桌面与移动端。",
+   "review": "Vorma 是面向 Web、桌面和移动应用的全栈框架，正以 Blood 语言重写中，尚未发布正式版本，仅公开了 API 预览和已实现的原型。其机制包括：服务端路由将数据直传 UI 渲染函数、服务通过 `needs`/`provide` 抽象以复用跨端功能、基于 PostgreSQL 的持久化工作流。适用于希望单一代码库覆盖多端的应用开发。",
+   "highlights": [
+    "服务端路由可将数据值直接传递给浏览器中的 UI 渲染函数，共享同一 Blood 类型，无需单独编写 API",
+    "通过 Blood 的 `needs` 和 `provide` 机制，各端可为同一服务提供各自实现，共享包含 UI 的完整功能",
+    "将包含基于 PostgreSQL 的持久化工作流，服务器关闭后事件到达时可在另一台服务器恢复工作流"
+   ],
+   "use_cases": [
+    "需要 Web、桌面、移动端复用同一功能代码的应用开发",
+    "需要 SEO 元数据（标题、Open Graph、JSON-LD）按请求从实时数据生成的动态应用",
+    "需要可在服务器故障后恢复的持久化工作流的分布式系统构建"
+   ]
+  },
+  "sha": "b0a735a2262e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "659694840f3b": {
+  "identity": {
+   "one_liner": "FQLite 是用于查找并恢复 SQLite 数据库中已删除记录的取证工具。",
+   "review": "FQLite 用 Java 编写，扫描 SQLite 数据库文件中被标记为删除的条目并恢复显示，可处理 WAL 归档、回滚日志、溢出页和被删除的表。提供 JavaFX 图形界面、无 GUI 的 Java 库/命令行工具（发布于 Maven Central），以及供 AI 代理调用的只读 MCP 服务器。适用于数字取证人员分析数据库文件；README 提示 MCP 服务器为研究原型，使用云端模型时数据会离开本机。",
+   "highlights": [
+    "扫描数据库所有页面（含未分配空间、空闲块和 freelist 页）恢复常规与已删除记录，支持 UTF-8/UTF-16BE/UTF-16LE 编码及 sqlcipher 加密数据库",
+    "恢复引擎以三种形式提供：JavaFX GUI、无 GUI 的 Java 库与命令行工具（JSON/CSV 输出，可运行于服务器和容器）、只读 MCP 服务器（含 SHA-256 证据哈希和审计日志）",
+    "解析多种 BLOB 格式（protobuf、bplist、AVRO、typedstream 等），透明解压 gzip/zlib/zstd/LZ4/LZFSE，支持 JSONB 解码，可导出 CSV/TSV、HTML、新 SQLite 数据库及 CASE/UCO JSON-LD 格式"
+   ],
+   "use_cases": [
+    "数字取证中对 SQLite 数据库文件进行已删除记录的恢复与证据分析",
+    "将恢复引擎作为 Java 库集成到取证框架，或在服务器/容器中以命令行批量处理（JSON/CSV 输出）",
+    "通过 MCP 服务器让 AI 助手以自然语言辅助分析证据数据库，所有操作有审计日志且结果可通过字节偏移核验"
+   ]
+  },
+  "sha": "659694840f3b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27885dc68042": {
+  "identity": {
+   "one_liner": "基于 .NET 10 的模块化单体 Web API 模板，内置 DDD、垂直切片与事务性 Outbox。",
+   "review": "这是一个面向 .NET 开发者的 Web API 脚手架模板，包含 IAM、Products、Inventory、Notifications 等模块。模块间不直接引用，通过集成事件与跨模块请求（经 RabbitMQ）通信，可经环境变量决定单进程运行或按模块拆分为多进程。技术栈为 PostgreSQL、MassTransit、Keycloak、EF Core，需 .NET 10 SDK、Docker 与 GNU Make。",
+   "highlights": [
+    "模块边界由编译期约束：模块项目间无项目引用，架构测试与提交守卫在越界时使构建失败",
+    "事务性 outbox/inbox：事件与状态变更同事务提交，消费端以缓存预过滤加数据库去重，并提供滞后指标与清理任务",
+    "认证经由 Keycloak，realm 以 JSON 文件作为代码管理，支持手机号 + 短信 OTP 与邮箱 + 密码两种登录方式"
+   ],
+   "use_cases": [
+    "需要以单体方式开发、后续按模块拆分为独立进程部署的 Web API 项目",
+    "需要 DDD 写路径、垂直切片读路径及各模块独立数据库模式的后端脚手架",
+    "需要集成 Keycloak、RabbitMQ、Hangfire、OpenTelemetry 等基础设施的 .NET 起步项目"
+   ]
+  },
+  "sha": "27885dc68042",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "251bd5b44af7": {
+  "identity": {
+   "one_liner": "基于 Web 的 Laragon 本地开发环境管理面板",
+   "review": "该项目是一个运行在 Laragon 环境中的 Web 面板，用于管理 Windows 本地开发环境。它提供 Apache、MySQL、Nginx 等服务的启停控制、项目浏览、数据库查询（只读 SELECT）、日志查看和备份功能。README 说明其依赖 Laragon、PHP 7.4+ 及 MySQL，部署方式是将 ZIP 解压到 Laragon 的 www 目录，目前仅支持 Windows。",
+   "highlights": [
+    "提供服务管理（Apache、MySQL、Nginx、Redis、MongoDB、PostgreSQL、Mailpit 等的启动/停止/重启与状态、端口监控）、项目发现与框架识别（WordPress、Laravel、Drupal、Symfony 等）",
+    "包含只读 SQL 查询器、数据库/表结构浏览、日志查看器、CPU/内存/磁盘监控、项目备份（ZIP 压缩）与 GitHub 集成的更新管理",
+    "提供插件系统（含 CodePilot 编辑器插件）、8 种界面语言，并实现 CSRF 防护、速率限制、输入过滤、CSP 等安全机制"
+   ],
+   "use_cases": [
+    "在 Windows 上使用 Laragon 进行 PHP/Web 本地开发，需要通过浏览器管理服务、站点与数据库",
+    "本地开发中查看 Apache/PHP/MySQL 日志、监控资源占用，以及打包备份项目与数据库",
+    "希望为面板扩展自定义工具的团队或个人，可通过 plugin.json 规范编写并分发插件"
+   ]
+  },
+  "sha": "251bd5b44af7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

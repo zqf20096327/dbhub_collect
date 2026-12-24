@@ -3370,5 +3370,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "541dad1c760a": {
+  "identity": {
+   "one_liner": "面向 MCP 客户端的 SQLite 文件级项目任务跟踪器",
+   "review": "saga-mcp 是一个 MCP 服务器，用项目内单个 SQLite 文件存储项目、epic、任务、子任务、依赖、评论与决策，以 41 个工具暴露给 Claude Code、Claude Desktop 等 MCP 客户端，无需账号与外部服务。依赖自动阻塞/解除、描述锁定、强制覆盖写入日志等机制用于在多会话间保持计划与约束；`SAGA_TOOLS=core` 可减少工具数量与 token 占用。",
+   "highlights": [
+    "提供 41 个 MCP 工具，支持项目、epic、任务、子任务、依赖、评论与决策的读写，含活动日志和一次调用返回概览的 dashboard",
+    "任务与子任务依赖自动阻塞/解除，循环依赖被拒绝，强制覆盖写入会被记录；支持描述锁定与可逆的归档/软删除",
+    "配套 saga-web 网页界面读写同一数据库；仅需设置 DB_PATH，已在 Node 20/22/24、Linux/macOS/Windows 测试"
+   ],
+   "use_cases": [
+    "为 Claude Code 等 MCP 客户端中的编码 agent 提供跨会话的任务与计划持久化",
+    "在单仓库或多仓库共享数据库的场景下管理带依赖关系的任务排序",
+    "通过 saga-web 在浏览器中查看和编辑 agent 维护的跟踪数据"
+   ]
+  },
+  "sha": "541dad1c760a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0fca001b72a7": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与结构化 LLM 编排的动态测验生成与测评平台",
+   "review": "QuizGenAI 是一个 AI 驱动的测验生成与测评平台，从主题关键词或上传文档生成多题测验并进行自动评分。后端采用 FastAPI、Pydantic v2 与 SQLAlchemy（支持 SQLite/PostgreSQL），LLM 输出经 Pydantic 契约校验以固定 JSON 结构；前端为 React + Tailwind。需 Python 3.10+、Node.js 18+，并配置 NVIDIA NIM、Groq 或 OpenAI 等 LLM API 密钥。",
+   "highlights": [
+    "LLM 生成题目、选项、正确索引与解析，响应经 Pydantic 契约严格校验",
+    "支持 Argon2 密码哈希、会话管理、用户答题记录与全局排行榜",
+    "提供 Swagger/OpenAPI 文档、Alembic 数据库迁移及 timed 答题界面"
+   ],
+   "use_cases": [
+    "由主题或文档材料快速生成带解析的多题测验",
+    "需要服务端自动评分、计时与成绩排行榜的教学/练习场景",
+    "以 contract-first 方式集成 LLM 结构化输出的项目参考"
+   ]
+  },
+  "sha": "0fca001b72a7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc2c98e1ec07": {
+  "identity": {
+   "one_liner": "基于 Godot 4.8 的发行版，集成 GDX 工具包用于 AI 游戏测试与 Web 导出",
+   "review": "Godot Enhanced 是在 Godot 4.8 基础上扩展构建的游戏引擎发行版，面向使用 Codex、Claude Code 等 AI 代理做游戏测试的开发者。它包含 GDX CLI（发送输入、读取场景树与游戏数据）、make-godot-ui（HTML/CSS 转原生控件）、GDScript 编译缓存、C# 实验性 .NET 11 WebAssembly 导出等。安装需 Node.js 22+，通过克隆仓库执行 npm 脚本，或使用发布的编辑器安装包；C# Web 导出为实验性功能。",
+   "highlights": [
+    "GDX CLI 支持让 AI 代理运行游戏、发送按键/拖拽/点击输入并检查场景树、截图与游戏内数据，无需 MCP 服务器即可在 shell 中运行",
+    "提供 GDScript 编译缓存与预编译机制、导出时 gzip 预压缩（曾将 .side.wasm 传输量从 42.8 MB 降至 10.1 MB）",
+    "内置 SQLite 的 GDScript Web 模板及实验性 .NET 11 WebAssembly C# 导出路径，提供单线程与多线程四种模板变体"
+   ],
+   "use_cases": [
+    "让 Codex/Claude Code 等 AI 编码代理自动化运行游戏场景并验证游戏逻辑（如存档读取后道具数量）",
+    "将 HTML/CSS 设计稿转换为原生 Godot UI 控件并在不同屏幕尺寸下预览",
+    "需要浏览器端运行含 SQLite 的 GDScript 游戏或实验性 C# Web 导出的发布场景"
+   ]
+  },
+  "sha": "dc2c98e1ec07",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc77968f1c97": {
+  "identity": {
+   "one_liner": "API Maker 的官方文档站，用 MkDocs 构建，介绍这款 Rust 编写的开源后端及其 Supabase 迁移方案。",
+   "review": "本仓库是 docs.apimaker.dev 的文档源码。文档描述 API Maker——一个 Rust 编写的开源后端，为 PostgreSQL、MySQL、MariaDB 和 MongoDB 的表生成 REST API，支持 TypeScript 自定义逻辑，并可作为 Supabase 的自托管替代：保留 supabase-js，仅改一行 import，即可迁移项目到自己的服务器。内容涵盖 REST、Auth、Storage、Realtime、Edge Functions、GraphQL 等页面。文档站基于 MkDocs 与 Material for MkDocs，另提供面向 AI 代理的 llms.txt 等文件。贡献者需 Python 3.11+、Node.js 18+ 和 git 克隆。",
+   "highlights": [
+    "文档覆盖 Supabase 迁移全流程，包括三命令迁移、导入报告、回滚（restore）与兼容性清单",
+    "构建时通过 TypeScript 步骤生成 llms.txt、llms-full.txt、每页 Markdown 副本及 AI 代理技能包",
+    "包含测试记录：一个含 14 张表、26 个 SQL 函数的示例应用，191 项测试在 Supabase 与 API Maker 上运行并对比答案"
+   ],
+   "use_cases": [
+    "为 API Maker 查阅各 Supabase 兼容 API（REST、Auth、Storage、Realtime、Edge Functions、GraphQL）的文档页面",
+    "将本地或 supabase.com 上的 Supabase 项目迁移到自己服务器，并了解生产部署（HTTPS、备份、开机启动）",
+    "本地构建与修改该文档站，参与文档贡献"
+   ]
+  },
+  "sha": "dc77968f1c97",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70e5a4090a36": {
+  "identity": {
+   "one_liner": "即梦Seedance动漫短剧提示词教程，含五类镜头模板",
+   "review": "这是一份面向个人创作者的提示词教程资料，整理了即梦 Seedance 生成动漫短剧时五类高频镜头（定妆图、对话、特写、动作、空镜转场）的提示词模板与示例，并附角色一致性、动作畸变、风格漂移等常见问题的调优方法。文中含外部课程链接，模板本身可直接套用于视频生成流程。",
+   "highlights": [
+    "提供五类镜头的提示词模板与可直接套用的示例",
+    "包含角色不一致、动作畸变、风格漂移等常见问题的调优技巧",
+    "模板采用占位符结构，支持按镜头类型填充参数"
+   ],
+   "use_cases": [
+    "用即梦 Seedance 生成动漫短剧分镜镜头",
+    "为角色生成统一的定妆参考图",
+    "学习视频生成提示词的写法与调优方法"
+   ]
+  },
+  "sha": "70e5a4090a36",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

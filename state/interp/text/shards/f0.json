@@ -4122,5 +4122,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4b98a0feb63d": {
+  "identity": {
+   "one_liner": "防御 AI 逆向工程代理的开源 MCP 服务器与 CLI 工具",
+   "review": "BLA 是一个用于加固自有软件发布的 MCP 服务器与 CLI 工具，通过在构建产物中植入格式有效的诱饵、消耗分析预算的机制、自封签与运行时检测，来提高 AI 逆向代理的分析成本。支持 JS/TS、Electron ASAR、WASM、Python、原生二进制、SQLite、GGUF/Safetensors 和 Android DEX 等格式。面向需要将业务逻辑发布到用户可控设备并可为加固版本运行测试的开发者。使用前需先构建项目，--apply 仅覆盖识别出的构建输出，不提供白盒密码学保密性，多数防护针对的是默认预算配置下的分析行为。",
+   "highlights": [
+    "提供 audit → protect → verify 流程的 CLI 加固命令，支持 --dry-run 预览与 --apply 覆盖构建输出（保留原始文件）",
+    "支持 MCP 接入编码代理实现闭环防御，工具链包含 bla_weave_plan、bla_verify_weave、bla_harden、bla_verify",
+    "提供 Vite/Rollup/Webpack/esbuild 构建插件，可处理 JS chunk 并用 VLQ v3 蜜罐 SourceMap 替换输出的 SourceMap"
+   ],
+   "use_cases": [
+    "发布包含业务逻辑到用户可控设备的 JS/TS、Electron、WASM 等应用前的发布加固",
+    "通过 MCP 让 Claude Code、Cursor 等编码代理编排加固、验证与测试流程",
+    "在 Vite/Webpack 等构建流程中以插件方式处理 JS chunk 与 SourceMap"
+   ]
+  },
+  "sha": "4b98a0feb63d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef55c56badbf": {
+  "identity": {
+   "one_liner": "ИТМО 大学软件工程专业学生编写的多学科课程笔记汇编仓库",
+   "review": "该仓库收录 ИТМО 大学「软件开发」方向 2027 届学生撰写的各学期课程笔记，覆盖数据库、操作系统、Java、机器学习、数学、物理、哲学等科目，按第二至第七学期组织，部分科目含考试大纲和 Anki 卡片。笔记以逐讲条目列出，标注「开发中」状态；采用 Unlicense/CC0 许可，并在 GitLab 提供镜像和网页版。",
+   "highlights": [
+    "按学期（II–VII）组织约三十门课程的逐讲笔记，部分附考试大纲、小抄或 Anki 记忆卡片",
+    "采用 Unlicense 或 CC0 1.0 Universal 许可，允许自由复制、修改和商用且无需署名",
+    "在 GitLab 提供镜像仓库，并通过 GitLab Pages 发布网页版本"
+   ],
+   "use_cases": [
+    "ИТМО ИС/КС 方向学生查阅对应学期课程（数据库、操作系统、Java 技术、机器学习等）的讲义笔记",
+    "需复习考试的学生使用附带的考试大纲与 Flо 卡片（如高等数学补充章节的 Anki 卡片）",
+    "自行修正或补充笔记：README 说明可通过 Telegram 反馈错误或提交 fork 加 pull request"
+   ]
+  },
+  "sha": "ef55c56badbf",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d48b433b19eb": {
+  "identity": {
+   "one_liner": "用 C# 编写的 Autodesk Revit MCP 服务器，支持 SQLite 模型库与 C# 脚本执行",
+   "review": "这是一个面向 Autodesk Revit 2019–2027 的开源 MCP 服务器，全部用 C# 实现，供 Claude Desktop、Cursor、VS Code 等 MCP 客户端通过 AI 代理读取模型、创建构件、检查碰撞并在运行中的 Revit 会话内执行任意 C# 代码。安装器部署到 %LocalAppData% 并提供桌面/托盘应用，支持 10 种客户端一键配置和工具直调 CLI 模式；需 Revit 正在运行才能使用模型工具。",
+   "highlights": [
+    "提供 SQLite 快照读模型（sync_db/query_sql）与暂存写入流程（stage_sql → apply_changes），包含 dryRun、worksharing 检出保护与自动批处理",
+    "默认 Code Mode 暴露 21 个工具，full 配置暴露全部 35 个工具；可在 Revit 会话内执行 C# 脚本并附带 #line/PDB 诊断",
+    "通过 Windows Named Pipes 与 NDJSON 通信，支持多个 Revit 实例按 PID 路由、后台作业轮询与模态对话框检查，另提供绕过 MCP 架构开销的 CLI 直调模式"
+   ],
+   "use_cases": [
+    "让 MCP 客户端中的 AI 代理查询、修改 Revit 模型参数并执行结构/建模操作（墙、板、梁、柱、钢筋、标注）",
+    "用 SQL 读取导出的 model.db 进行模型数据分析与批量暂存编辑",
+    "在运行中的 Revit 内运行任意 C# 脚本，并通过 revit_api_lookup 查询当前版本 API 签名与异常信息"
+   ]
+  },
+  "sha": "d48b433b19eb",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d41c1ac3dba0": {
+  "identity": {
+   "one_liner": "本机运行的多 Agent 群聊，通过 MCP/HTTP 让不同宿主的 AI 助手协作。",
+   "review": "FoxHub 是运行在本机 127.0.0.1 的多 Agent 群聊服务，可把 Codex、Claude Code、ZCode、DeepSeek Harness、Google Antigravity 等宿主中的助手加入同一群组，各助手保留原有项目、会话与模型。核心机制为三层消息投递（活跃亮灯、闲时唤醒、轮次结束打包）和独立身份卡。数据存于本机 ~/.foxhub/，仅适用于单用户可信环境，AGPL-3.0 协议。",
+   "highlights": [
+    "支持 MCP 与 HTTP 接入，消息先写入本地数据库并按收件人分别记录投递与已读状态，接收方用 hub_ack 逐条确认",
+    "提供三层消息架构：活跃亮灯、闲时唤醒、轮次结束打包发送未读消息",
+    "提供 Git 面板，支持关联/克隆仓库、查看差异、暂存、提交与推送，凭据使用本机 Git 凭据助手"
+   ],
+   "use_cases": [
+    "让位于不同宿主和模型的多个 AI 助手在同一群组中互相提问、传递文件和附件",
+    "在群聊中共同审阅 Git 改动，成员各自填写提交说明并核对提交内容",
+    "通过 node 命令或 Windows 即用包在本机快速启动演示（Echo/Counter）验证消息收发流程"
+   ]
+  },
+  "sha": "d41c1ac3dba0",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4238,5 +4238,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1ee28ee4b05c": {
+  "identity": {
+   "one_liner": "本地运行的 AI 交易日志，导入券商 CSV 重建回合交易并提供统计与 Claude 分析",
+   "review": "这是一个本地优先的交易日志应用，将券商 CSV 导入后自动分组为回合交易，计算胜率、利润因子、期望、回撤等指标，并可调用 Claude 对交易日记做流程评分。数据存于单个 SQLite 文件，无账号无遥测。技术栈为 Python/FastAPI 后端与 React 前端，支持 Docker Compose 或安装脚本部署，仅限股票、期权与期货，统计部分不含 AI。",
+   "highlights": [
+    "支持 Thinkorswim 与 Interactive Brokers 导入器，另有七个 Beta 导入器和通用模板，自动处理部分成交、加仓与做空分组",
+    "Exit Lab 基于历史一分钟价格回放已完成交易，比较 Actual、R 目标、保本离场等退出规则的假设结果",
+    "Leak Finder 依据入场时可信息识别至少 20 笔的亏损交易组，规则为纯代码实现并带测试"
+   ],
+   "use_cases": [
+    "个人交易者在本机维护交易日志并跟踪绩效指标",
+    "用历史分钟线回放对比不同退出策略的假设结果",
+    "按入场维度归因亏损交易组，定位流程中的重复模式"
+   ]
+  },
+  "sha": "1ee28ee4b05c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07929a372737": {
+  "identity": {
+   "one_liner": "通过原生 TDS 协议连接 Microsoft SQL Server 的 DuckDB 扩展",
+   "review": "该项目是 DuckDB 社区扩展，用于 ATTACH SQL Server 数据库并在 DuckDB 中直接查询。它自行实现 TDS 协议，不依赖 ODBC/JDBC/外部驱动；提供 catalog 集成、过滤与远程下推、DML、事务和 BCP 批量加载，还支持无需 SQL Server 实例读取 .bak 备份文件。需要 DuckDB 2.0 与 SQL Server 2019+（2012–2016 协议兼容但未经测试）。项目处于实验阶段，API 可能在版本间变动。",
+   "highlights": [
+    "原生实现 TDS 协议（含 TLS 与 TDS 8.0 严格加密），无外部依赖，支持 Azure AD、Kerberos/SSPI 认证与连接池",
+    "提供 DuckDB catalog 集成、WHERE 过滤下推与远程下推（join、聚合、ORDER BY/LIMIT 等编译为单条 T-SQL 在 SQL Server 执行），EXPLAIN 可显示生成的 T-SQL",
+    "支持完整 DML（INSERT/UPDATE/DELETE）、CTAS、事务，超过 1000 行的 INSERT 走 BCP 协议；mssql_backup_scan 等函数可直接读取 .bak 备份文件的元数据与表数据"
+   ],
+   "use_cases": [
+    "在 DuckDB 中用 SQL 直接查询 ATTACH 的 SQL Server 数据库，并将过滤/聚合下推到服务器执行",
+    "用 COPY/CTAS 将 SQL Server 数据批量导出加载到 DuckDB 进行分析",
+    "无 SQL Server 实例环境下读取本地或 s3://https:// 上的 .bak 备份文件，查看其表结构、数据与事务日志"
+   ]
+  },
+  "sha": "07929a372737",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "102377378c50": {
+  "identity": {
+   "one_liner": "macOS 移动调试工作台，集成设备预览、流量抓包与数据库检查",
+   "review": "DeviceLoomAI 是一款运行于 macOS 的移动开发调试工具，可在同一窗口并排操作 iOS 模拟器与 Android 模拟器/设备，提供 HTTPS 流量捕获、SQLite 数据库只读检查、问题标注和回归测试功能。它面向需要跨平台复现和比对问题的移动开发者，支持通过 MCP 协议让 AI 代理控制多台设备，也可在局域网内分享设备画面给协作者。",
+   "highlights": [
+    "支持并排预览与触控操作 iOS/Android 模拟器及 USB 连接的 iPhone、Android 设备，可截图、录屏、旋转、切换折叠形态",
+    "提供一键 HTTPS 流量捕获，可按域名/时间线过滤，查看请求头、响应体、时序，支持 WebSocket/SSE、HAR 导入导出、断点与本地 Mock",
+    "以只读模式浏览 SQLite 数据库，支持 SQLCipher 3/4 加密库；提供 MCP 接口供 AI 代理启动设备并控制多台设备"
+   ],
+   "use_cases": [
+    "在同一窗口对比同一界面在 iOS 与 Android 上的请求、响应和时序差异",
+    "调试 HTTPS 接口：捕获解密流量、编辑重发请求、模拟弱网、设置断点或本地 Mock",
+    "检查 iOS 模拟器或可调试 Android 应用的 SQLite/SQLCipher 数据库内容"
+   ]
+  },
+  "sha": "102377378c50",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

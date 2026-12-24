@@ -4271,5 +4271,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7e0f50613aac": {
+  "identity": {
+   "one_liner": "自托管 AI 记忆库：Postgres+pgvector 单库存储，支持混合检索与 MCP 集成。",
+   "review": "Memory Vault 是一个本地优先的 AI 记忆系统，用 PostgreSQL 16 + pgvector 在单一数据库中存储向量嵌入、全文索引与关系数据。它向 Claude 提供 MCP 工具（recall/remember/forget 等），并提供 REST API、Web 仪表盘和基于 LM Studio 的本地 LLM 对话。检索采用向量相似度加关键词混合（RRF 融合），实体抽取由 spaCy 在 CPU 上完成，无 GPU 要求。永久删除由 MCP 工具之外的 CLI 命令执行。",
+   "highlights": [
+    "在单库中实现语义向量与关键词的混合检索（RRF 融合）",
+    "通过 MCP 向 Claude 暴露六个工具及两个资源，支持会话中读写记忆",
+    "提供 REST API、CLI、Web 仪表盘和本地 LLM 对话，CPU 即可运行嵌入与实体抽取"
+   ],
+   "use_cases": [
+    "为 Claude Desktop / Claude Code 会话提供持久化的决策与项目上下文记忆",
+    "在本地通过 LM Studio 检索和对话个人笔记与文档，数据不出本机",
+    "基于 REST API 为自有 AI 应用集成记忆存储与混合检索"
+   ]
+  },
+  "sha": "7e0f50613aac",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e77b0ae9c08": {
+  "identity": {
+   "one_liner": "本地优先的 AI 长篇写作桌面工坊，用分层记忆引擎维持跨章一致性",
+   "review": "说书人是一个面向长篇小说作者的开源写作工作台，提供小说创作与第一人称游戏本双模式。数据存储在本地单一 SQLite 文件中，无账号与遥测；AI 功能使用用户自己的 API Key。分层记忆按近章全文、摘要与远程要点装配上下文，另有跨章设定互审与 15 类世界书自动建档；支持 TXT/Markdown/HTML/EPUB/DOCX 导出，采用 MIT 协议，桌面安装版与便携包可在 GitHub Releases 下载。",
+   "highlights": [
+    "分层记忆引擎按近 4 章全文、近 3 章摘要与远楼层压缩三层装配上下文，配套 S/A/B/C 四级事件衰减",
+    "全书一致性互审对全部设定事实做跨章 LLM 核对，矛盾结果带章号锚点",
+    "数据存于本地单一 SQLite 文件，备份即复制文件；支持 TXT、Markdown、HTML、EPUB、DOCX 五格式导出"
+   ],
+   "use_cases": [
+    "撰写数百章规模的长篇网文，需要跨章保持人设与伏笔记录",
+    "将已完成的小说转换为第一人称互动游戏本，与 NPC 进行传音与多轮互动",
+    "导入原作文本解析人物与世界卡后进行同人创作"
+   ]
+  },
+  "sha": "3e77b0ae9c08",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae1ad78bebf9": {
+  "identity": {
+   "one_liner": "自托管持久化工作流服务器，以数据库记录步骤状态，Worker 通过 HTTP 连接。",
+   "review": "该项目是一个自托管服务器，用于运行持久化工作流：每个已完成的步骤被记录到数据库中，进程崩溃、重新部署或长时间等待后工作可从中断处继续。业务代码运行在用户自己的 Worker（Go、PHP、Python、Rust、TypeScript）中，通过 HTTP 与服务器通信。部署为单进程加数据库（SQLite、MySQL、MariaDB、PostgreSQL），提供 Docker 镜像、Helm Chart 等运行方式，附带 Web 界面（waterline）查看工作流状态。生产部署需自行设置 DW_AUTH_TOKEN 并配置 HTTPS。",
+   "highlights": [
+    "将工作流的每个已完成步骤记录到数据库，崩溃或重启后从中断处继续执行",
+    "Worker 支持 Go、PHP、Python、Rust、TypeScript，也可按 HTTP worker 协议实现其他语言的 Worker",
+    "支持 SQLite、MySQL、MariaDB、PostgreSQL 存储，提供 Docker、Compose、Helm Chart 等部署方式"
+   ],
+   "use_cases": [
+    "需要步骤级持久化与断点续跑的多步骤业务流程（如订单扣款、等待后发货）",
+    "包含重试、人工审批或运行中代码变更的工作流编排",
+    "微服务架构中跨多语言技术栈的分布式任务调度与编排"
+   ]
+  },
+  "sha": "ae1ad78bebf9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6318427e4d62": {
+  "identity": {
+   "one_liner": "本地优先的统计套利研究与模拟交易平台，FastAPI+React",
+   "review": "HedgeVision 是一个用于统计套利策略研究与模拟交易的开源平台，采用 FastAPI 后端与 React/TypeScript 前端。默认本地运行，仓库自带含 75 个资产、两年日线数据的 SQLite 库，无需外部服务即可启动；协整检验、回测、模拟下单等核心模块默认启用，而 Supabase、CCXT 实盘交易及外部 LLM 需通过环境变量显式开启。MIT 许可，要求 Python 3.10+ 与 Node 16+。",
+   "highlights": [
+    "提供协整筛选（Engle-Granger、Johansen 检验）、相关性热力图与配对分析（z-score、价差、半衰期、对冲比率）",
+    "内置均值回归策略回测引擎与模拟订单执行的纸面交易模块",
+    "仓库预置含 75 个资产两年日线数据的 SQLite 数据库，可通过 make db-bootstrap 从 yfinance 重新拉取数据"
+   ],
+   "use_cases": [
+    "在本地环境中进行配对交易策略的协整筛选、统计诊断与历史回测",
+    "通过模拟盘（paper broker）验证交易逻辑，接入 CCXT 后可连接交易所",
+    "作为 FastAPI/WebSocket 数据管道与有状态决策系统的参考工程"
+   ]
+  },
+  "sha": "6318427e4d62",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2843d187e03": {
+  "identity": {
+   "one_liner": "自托管家庭相册服务，本地合并多来源照片并按日期与旅行整理展示。",
+   "review": "OurDays 是运行在家庭局域网内的自托管相册服务，通过 macOS/Windows 导入应用读取 Apple Photos、Google Takeout 导出包和本地文件夹，将照片与视频合并为按日子和旅行分组的时间线，并提供适配电视遥控器的 /tv.html 界面。运行于 Python 3.12+，支持 Docker 部署；人脸识别等功能依赖一次性下载的本地模型，运行时离线。README 标注为预览版本，并列出了已知限制文档。",
+   "highlights": [
+    "提供 macOS 导入应用（读取 Apple Photos、Google Takeout、文件夹）与 Windows 导入应用（读取 Takeout 与文件夹），并支持浏览器通过 /upload.html 添加照片",
+    "初始化后本地运行模型（OpenCV YuNet/SFace、CLIP、NudeNet），运行时以 HF_HUB_OFFLINE=1 离线工作，检测文档、截图并堆叠近似照片、建议人物",
+    "提供 /tv.html 电视界面及 Samsung TV 启动器，展示副本去除 EXIF/GPS 元数据，附带每日备份校验脚本 restore_check.py"
+   ],
+   "use_cases": [
+    "在家庭 Mac、Linux 或 Windows 电脑上搭建仅限局域网访问的家庭照片时间线",
+    "合并 Apple Photos 库、Google Takeout 导出包与散落的旧文件夹，按人物规则筛选包含或排除的照片与视频",
+    "在客厅电视上以遥控器浏览相册，或以 Docker 方式部署到 homelab 环境"
+   ]
+  },
+  "sha": "f2843d187e03",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

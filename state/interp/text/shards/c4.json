@@ -4192,5 +4192,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "72be330b3df3": {
+  "identity": {
+   "one_liner": "可复现的全文检索基准，比较 ClickHouse 与 Elasticsearch 在日志场景的性能",
+   "review": "TextBench 是一个全文搜索基准项目，在 1B/10B/50B 行合成 OpenTelemetry 日志上对比 ClickHouse 与 Elasticsearch 的查询延迟与存储占用。仅测试两者共同支持的能力，包含 10 条查询、冷/热运行各 3 次，提供公开 S3 数据集与复现脚本。部署为 AWS 单节点实例。",
+   "highlights": [
+    "提供 50B 行公开 Parquet 数据集（S3 免凭证下载）及 1B/10B/50B 三档规模",
+    "定义 Q1–Q10 共 10 条查询，覆盖单词、AND/OR 布尔、FTS 结合结构化过滤及聚合场景",
+    "基准流程含重启服务清除内存状态，记录冷/热运行耗时与磁盘索引大小，结果输出为 JSON"
+   ],
+   "use_cases": [
+    "需要在日志分析场景下复现全文检索基准测试的工程团队",
+    "评估 ClickHouse 或 Elasticsearch 在大规模日志 FTS 负载下的查询延迟与存储占用",
+    "基于公开数据集搭建自定义检索性能实验"
+   ]
+  },
+  "sha": "72be330b3df3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "792d6550bc5b": {
+  "identity": {
+   "one_liner": "基于 Electron 的桌面应用，集中管理多家 AI 账号切换与额度跟踪",
+   "review": "Knitz 是一款 GPL-3.0 开源桌面应用（Electron，支持 Windows 和 Linux），用于在单一界面内管理 Claude、ChatGPT、Gemini、DeepSeek、Qwen、Grok 的多个账号。内置 Knitz-V1 本地路由按固定顺序在账号间转移对话，支持代理模式操作本地文件夹。README 提示多账号绕过限流可能违反服务商条款，风险由用户承担。",
+   "highlights": [
+    "提供多账号面板与一键切换（或 Ctrl+Tab），并显示各账号额度状态与恢复倒计时",
+    "内置 Knitz-V1 本地路由器，账号达限时按 Claude→Gemini→ChatGPT 固定顺序转移对话，并本地保存生成的工件",
+    "支持让 AI 读取和修改本地文件夹，可连接 MCP 服务器，提供 Ask first/Auto-edit/Full auto 三档自动化级别和一键撤销"
+   ],
+   "use_cases": [
+    "需要同时登录和管理多家 AI 服务的多个账号（如工作、学校、个人用途）的用户",
+    "对话中额度耗尽时需要在不同账号或不同 AI 服务间继续未完成工作的场景",
+    "通过 Agent 模式让 AI 操作本地文件夹内容并连接 MCP 工具的场景"
+   ]
+  },
+  "sha": "792d6550bc5b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

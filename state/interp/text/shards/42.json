@@ -3763,5 +3763,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e5ff6e304edd": {
+  "identity": {
+   "one_liner": "本地数据分析工作区，集 SQL、笔记本、看板与演示文稿于一体。",
+   "review": "Miracle 是一个本地优先的数据分析环境，当前版本 0.26.0，以桌面应用或本地服务器（浏览器访问）形式运行，支持 macOS（Apple Silicon）、Windows x64（经 WSL 2）及 GNU/Linux。它包含 SQL 编辑器（连接 ClickHouse、Trino 或内置 DuckDB 读取 Parquet）、Jupyter 笔记本、可连接区块的看板、Markdown 报告和演示文稿导出（独立 HTML 或 PDF），并可接入 Codex CLI 或 Claude Code 等 AI 代理。数据存储在本地，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "SQL 编辑器支持连接 ClickHouse/Trino，并可通过内置 DuckDB 直接打开 exports/ 目录下的 Parquet 文件，提供表名补全与查询格式化",
+    "支持通过 URL 或 SSH 连接 Jupyter 服务器，识别 Python 多行字符串中的 SQL，看板图形可迁移至演示文稿并导出为独立 HTML 或 PDF",
+    "可接入本机已安装的 Codex CLI 或 Claude Code，多个代理并行聊天共用项目文件夹，并通过 Git→PR 界面将代理改动合并到独立分支"
+   ],
+   "use_cases": [
+    "需要在本地连接 ClickHouse 或 Trino 编写并可视化 SQL 查询的分析人员",
+    "将查询结果、图表、表格与笔记组装为看板、Markdown 报告或演示文稿并对外分享",
+    "在与 AI 编码代理（Codex CLI、Claude Code）协作时管理共享文件与代理产生的代码变更"
+   ]
+  },
+  "sha": "e5ff6e304edd",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b023332e0595": {
+  "identity": {
+   "one_liner": "脚手架 CLI，用 Gin、sqlc、goose 等生成仅 API 的 Go+Postgres 服务并自动注册代码。",
+   "review": "Bogie 是一个 Go CLI，通过 rails new 式的生成器创建仅 API、仅支持 Postgres 的服务，基于 Gin、sqlc、goose、River 与 Kamal，并将生成的代码自动注册到路由等位置（弥补 Go 无 autoload）。生成应用不依赖 Bogie 本身。要求 Docker Compose v2 与 Go 1.26+，测试使用独立数据库。适合习惯 Rails 工作流的 Go 服务开发者。",
+   "highlights": [
+    "提供 new、g scaffold、g model、g controller、g job、g config、g policy、g authentication 等生成与运行命令，生成代码包含注册行，可用 bogie d scaffold 整体撤销",
+    "内置 bogie console（基于 yaegi 的 Go REPL，预载 store 与模型）、bogie dev（Procfile.dev 多进程）、bin/ci 本地流水线，以及 Dockerfile 与 Kamal 2 部署配置",
+    "凭据存于加密文件，测试读取独立数据库 URL；生成的应用不导入 Bogie 包"
+   ],
+   "use_cases": [
+    "从零启动一个 API-only 的 Go + Postgres 服务并生成迁移、查询与控制器",
+    "需要 Rails 式生成器与控制台工作流（含 bogie console 调试、bogie runner 运行脚本）的团队",
+    "生成带 River 后台任务、WebSocket channel 或认证中间件的定型服务结构，并用 Kamal 2 部署到 staging/production"
+   ]
+  },
+  "sha": "b023332e0595",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68d228936794": {
+  "identity": {
+   "one_liner": "面向阿尔及利亚自雇者的自托管后台：CRM、报价、发票、合同与营收看板",
+   "review": "Folio 是一个自托管的后台应用，覆盖个体经营者从线索到收款的全流程，包含 CRM、报价、发票、合同、任务管理和营收看板。它内置阿尔及利亚 auto-entrepreneur 状态规则：金额以第纳尔计、免增值税、年度营收上限提醒及按已收营收估算 IFU 税；上限、税率、编号等均为可配置项。基于 Laravel/Filament/MariaDB，通过 Docker Compose 部署。暂不支持商品转售场景。",
+   "highlights": [
+    "按客户旅程组织功能：请求→潜在客户→商机→报价→合同→任务→发票→收款，发票开出后不可编辑，通过贷项通知单更正，单据编号在并发下无断号无重复",
+    "看板展示已收营收对年度上限的进度（80%/95% 告警）、年终预测与 IFU 估算；界面提供法语与英语，可按用户选择",
+    "强制双因素认证、敏感字段静态加密、四种角色权限、界面内备份与恢复；可选 API 默认关闭并按数据类型授权"
+   ],
+   "use_cases": [
+    "在阿尔及利亚以 auto-entrepreneur 身份提供服务的个人，需要管理客户、报价、发票与合同",
+    "需要跟踪年度营收上限与 IFU 税务估算以规划开票节奏",
+    "需要自托管且包含双因素认证、加密存储与备份机制的单人/小团队后台系统"
+   ]
+  },
+  "sha": "68d228936794",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

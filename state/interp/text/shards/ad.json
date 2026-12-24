@@ -3988,5 +3988,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "06c28ecae6a3": {
+  "identity": {
+   "one_liner": "基于 Tauri 的桌面应用，用于快速浏览 Parquet/CSV/JSON 文件与多种数据库",
+   "review": "Duckling 是基于 Tauri 的桌面应用，用于浏览 Parquet/CSV/JSON 文件及 DuckDB、SQLite、PostgreSQL、MySQL、ClickHouse 等数据源。内置 Monaco SQL 编辑器、Jinja2 模板变量、透视表、列画像和数据导出，并提供 duckling 命令行与 MCP 入口。README 标明项目处于活跃开发中、尚不稳定，PostgreSQL 等连接为实验性支持。",
+   "highlights": [
+    "支持读取 Parquet/CSV/JSON 文件与 DuckDB、SQLite（原生）及 PostgreSQL、MySQL、ClickHouse 等（实验性）数据源",
+    "提供 Monaco SQL 编辑器、Jinja2 模板变量批量执行、透视表、列画像与值检查功能",
+    "提供 CLI 与 stdio MCP 入口，代理可查询、导出和画像数据；支持 CSV/TSV/JSON/Parquet/XLSX 导出"
+   ],
+   "use_cases": [
+    "快速浏览本地 Parquet/CSV 文件和 DuckDB/SQLite 数据库文件",
+    "连接多种数据库进行轻量查询、透视分析与结果导出",
+    "通过 MCP 接口供 AI 代理检查 schema、执行只读查询"
+   ]
+  },
+  "sha": "06c28ecae6a3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "373c383640a1": {
+  "identity": {
+   "one_liner": "面向汽修店预约与工单调度的管理应用，前后端分离仪表盘",
+   "review": "ARSM（Appointment and Resource Scheduling Management）是一个面向汽修团队的预约与运营管理应用，供机械师与管理员使用，支持预约登记、认领工单、报价与月度经营统计。后端为 .NET 10/ASP.NET Core/EF Core，前端为 React 19/TypeScript/Vite，数据层使用 PostgreSQL 与 S3 兼容对象存储，由 .NET Aspire 编排本地启动。注意：许可证非 MIT，采用自定义版权声明与学术使用政策。",
+   "highlights": [
+    "预约管理：月历与日视图、认领/分配流程、基于 SSE 的实时更新",
+    "客户与车辆档案含维修历史，配件与工时目录支持含税/不含税价格",
+    "报价按车辆生成配件与工时明细，走 Draft→Sent→Accepted/Rejected 流程，可导出 PDF 并邮件发送"
+   ],
+   "use_cases": [
+    "汽修店安排每日维修排期、认领工单并跟踪进度",
+    "生成含配件与工时明细的报价单并以 PDF/邮件发给客户",
+    "按年度与月份查看公司经营结果"
+   ]
+  },
+  "sha": "373c383640a1",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6bea01022e3d": {
+  "identity": {
+   "one_liner": "带 Z3 证明门的语言工具链及基于 MVCC 的并发写 SQLite 引擎",
+   "review": "该仓库是一个语言工具包，包含 #lang bedrock 等语言、Rust 编写的 bedrockc 编译器（零外部依赖，生成 LLVM IR/Core IR），并在此栈上构建了 MVCC SQLite：支持并发写 SSI、S3/R2 对象存储、混合检索（BM25/FTS 与向量索引）、SQL 分支与时点查询、三方合并、事务性 ALTER TABLE 与丰富类型、逻辑复制/CDC、HTTP 远程守护进程和 wasm32 目标。状态为 alpha（语言）与 early/beta（数据库），README 列有不支持项，构建依赖 Rust、Racket、Z3、clang。",
+   "highlights": [
+    "提供并发写 SSI SQL 引擎，包含分支、AS OF 时点查询与 3-way MERGE BRANCH",
+    "支持原生混合检索：BM25/WAND/code-aware FTS 与 CoW flat/IVF-SQ8/RaBitQ 向量索引",
+    "提供事务性 ALTER TABLE、BOOLEAN/UUID/JSON/JSONB/ENUM/ARRAY 类型、逻辑复制/CDC、HTTP/1.1 守护进程及 freestanding wasm32 构建"
+   ],
+   "use_cases": [
+    "需要多写者并发、分支合并或时点查询的嵌入式 SQL 场景",
+    "需要混合检索（全文+向量）的应用",
+    "以 C API（db_* 或 sqlite3_*）链接或将数据库编译为 WebAssembly 在浏览器运行"
+   ]
+  },
+  "sha": "6bea01022e3d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "327f986e0183": {
+  "identity": {
+   "one_liner": "为 Claude Code 提供长期个人记忆的 hooks 与 MCP 服务器，数据存于本地单个 SQLite 文件。",
+   "review": "memjoin 通过 Claude Code hooks 和 MCP 服务器记录用户偏好、学习方式和任务耗时，数据保存在本地 SQLite（含 FTS5）文件中，无服务器和账号。记录只追加不覆写，仅用户可用命令删除；每次会话注入约 1,500 token 的记忆卡。作者注明其为个人项目，仅在 Windows 11 上日常使用，不承诺支持。",
+   "highlights": [
+    "提供 recall、remember、fix、get_learner_context 四个 MCP 工具，并含 consolidate、doctor、forget、export 等命令",
+    "记录带历史：可终止、更正或撤回，不覆写，每条记录含来源 id；<private> 标签内容不存储，密码等被拒绝",
+    "支持定时整理（Windows 计划任务/systemd timer）与基于 restic 到 Backblaze B2 的加密备份"
+   ],
+   "use_cases": [
+    "跨多个项目每日使用 Claude Code，希望记住个人偏好、知识水平和任务耗时估计",
+    "需要记录可更正、可撤回、可彻底删除的个人记忆管理",
+    "配置定时整理任务或离机加密备份流程"
+   ]
+  },
+  "sha": "327f986e0183",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

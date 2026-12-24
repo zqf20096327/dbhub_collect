@@ -3661,5 +3661,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "923673e63a2d": {
+  "identity": {
+   "one_liner": "面向 coding agent 的本地优先长期记忆系统，基于七层 SQLite 主库与十个 memory_* 工具。",
+   "review": "宏记忆为 DSH、MCP 宿主和 CLI 提供同一套 createMacroEngine 内核，将偏好、事实、决定与教训写入本地 SQLite，按需召回并记录注入与落选流水。检索不依赖额外模型，语义向量与重排为可选增强；仅记录显式写入的记忆条目，不索引代码库，不支持多机同步。",
+   "highlights": [
+    "提供十个统一 memory_* 工具，覆盖写入、查读、组织与运维，DSH/MCP/CLI 共用同一套内核与权限契约",
+    "每轮注入 1,279 字符常驻手册加按字符预算挑选的条目，预算固定不随库变大；README 记载 1,200 条库下检索 p50 为 2.9 ms",
+    "支持七层记忆分类、版本回退、作废归档、private/workspace/global 范围隔离，以及注入账、成本账等可回查的运行记录"
+   ],
+   "use_cases": [
+    "长期项目中跨会话保存约定、教训与决策，并在新会话按需召回",
+    "多个 agent 或宿主经 MCP/CLI 读写同一份工作区本地记忆库",
+    "需要排查召回原因、注入内容与上下文开销的本地记忆维护"
+   ]
+  },
+  "sha": "923673e63a2d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c558b426fce2": {
+  "identity": {
+   "one_liner": "AI 助手通过 MCP 读写的开源 CRM，一人一行存于 Postgres",
+   "review": "supacrm 是一个开源 CRM，通过 MCP 协议供 AI 助手读写：以 Postgres 存储，每人一行，含两个工具（一个读取、一个写入带日期签名的记录）。服务器不发送消息、不含模型。支持 Docker 本地部署或官方托管版（每团队一工作区，最多 25 人）。数据陈旧、单文件导出场景下性能有限，且项目较新、由一人维护。适合日常使用 AI 编码助手的个人或小团队做联系人记录。",
+   "highlights": [
+    "通过 MCP 提供两个工具：一个读取人员完整信息与近期记录（含只读查询），一个写入带日期和签名的记录、笔记或提醒",
+    "按 email、LinkedIn 地址或电话合并记录为同一人，支持 Gmail、WhatsApp、LinkedIn、webhook 等渠道接入",
+    "服务器本身不发送任何消息，内嵌无模型、无 embedding、无提示词；可 Docker（Intel/ARM）本地运行，也可部署到 Render、Railway、Vercel"
+   ],
+   "use_cases": [
+    "在对话中让助手回答某个人是谁、说过什么、自己承诺过什么，每条回答附日期和来源",
+    "通过口头指令（如通话纪要）让助手更新看板并设置提醒",
+    "用 Claude Code 插件的 /supacrm:brief 与 /supacrm:remember 命令在会前获取简报、会后记录摘要"
+   ]
+  },
+  "sha": "c558b426fce2",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

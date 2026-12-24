@@ -4049,5 +4049,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cb0088e90703": {
+  "identity": {
+   "one_liner": "面向 Android 的注解驱动、编译期生成代码的 SQLite 数据库层",
+   "review": "SqliteMagic 是面向 Kotlin Android 项目的 SQLite 数据库层，通过 KSP 在编译期依据 @Table 等注解生成类型安全的 Kotlin 扩展函数与 SQL DSL，运行时不使用反射。它支持协程与 RxJava 的查询观察、FTS 全文检索、触发器、视图及自动 schema 迁移。需使用 KSP，支持 API 24+，消费模块需 Kotlin 2.3+；3.x 未发布到公共仓库，需自行从源码构建并安装到本地或自建 Maven 仓库。",
+   "highlights": [
+    "SQL-first Kotlin DSL，编译器检查子句顺序、列类型与可空性，查询为可复用的不可变值",
+    "KSP 编译期代码生成，不使用反射；支持协程与 RxJava 2/3 的查询观察及事务",
+    "支持 FTS5/FTS4 全文检索、SQLite 视图与触发器、对象转换器及生成迁移测试的自动 schema 迁移"
+   ],
+   "use_cases": [
+    "使用 Kotlin 与 KSP、需要类型安全 SQL DSL 的 Android 应用本地数据存储",
+    "需要全文检索、触发器或视图等 SQLite 特性的 Android 项目",
+    "需要通过观察查询在数据表变更时自动刷新 UI 的响应式应用"
+   ]
+  },
+  "sha": "cb0088e90703",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7b1ecf6ff3b": {
+  "identity": {
+   "one_liner": "开源多租户智能 CRM，集中管理 WhatsApp 对话并支持 RAG 与人工审核",
+   "review": "KronFlow（前称 Flowkron）是 Blandskron 以 Apache-2.0 协议发布的开源 CRM 平台，用于集中管理 WhatsApp 对话、联系人及商业机会，并提供带企业上下文的 AI 提案（RAG）与 Human-in-the-Loop 治理机制。后端包含 Django auth、operational、agent、mail、baileys 等微服务，前端为 Angular 21；每个租户使用独立的 PostgreSQL schema，通过 docker compose 可在本地启动。项目声明与 Meta/WhatsApp 无隶属关系。",
+   "highlights": [
+    "多租户采用 schema-per-tenant 模式，每个企业使用独立的 PostgreSQL 18 schema，含哈希链审计与多表自动保留策略",
+    "集成 Baileys WhatsApp 连接器，通过扫描 QR 配对账户，支持 ACEPTO/BAJA 同意登记",
+    "提供 RAG 模拟器（含来源轨迹）、事务性 outbox、同意台账及 AI 操作的 at-most-once 审批机制"
+   ],
+   "use_cases": [
+    "需要在一个平台上管理 WhatsApp 客户对话与商业机会流转的企业",
+    "要求租户数据隔离、隐私合规流程（导出/更正/限制/删除）的 SaaS 运营场景",
+    "需人工审核 AI 生成提案或动作（HITL）的商业跟进流程"
+   ]
+  },
+  "sha": "c7b1ecf6ff3b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8af8a05de1a": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编码代理会话归档，读取12种代理日志并统一检索",
+   "review": "Agent Archive 是一个开源桌面应用，读取本机12种 AI 编码代理（如 Claude Code、Codex、Gemini CLI 等）的本地日志，按项目分组为统一时间线，并通过 SQLite FTS5 缓存实现全文检索。它对源日志只读，支持导出 Markdown 和本地只读 MCP 服务器供代理查询。适用于在多个代理工具间产生分散会话记录、需要本地检索历史会话的开发者。当前构建未签名，首启需绕过系统警告。",
+   "highlights": [
+    "支持解析 Claude Code、Codex、Grok Build、Gemini CLI、GitHub Copilot CLI 等 12 种代理的本地日志，对源文件只读",
+    "提供统一时间线、SQLite FTS5 全文搜索、Markdown 导出，以及通过 stdio 运行的本地只读 MCP 服务器",
+    "提供桌面应用、`aa` CLI 和浏览器演示三种形态，界面含英文与简体中文双语；无遥测、无账号、无 API 密钥"
+   ],
+   "use_cases": [
+    "在本地统一检索多个 AI 编码代理的历史会话记录",
+    "通过 MCP 服务器让当前代理客户端搜索过去的会话内容",
+    "将单个或全部会话导出为 Markdown 文件用于留存或复查"
+   ]
+  },
+  "sha": "a8af8a05de1a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6758b88cf9e6": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 4 与 Spring AI 的企业级 Java 快速开发平台与 AI 应用底座",
+   "review": "BootFather 是一个包含 15 个 Maven 模块的开源 Java 后台脚手架与 AI 应用底座，后端采用 JDK 21、Spring Boot 4.2、Spring AI 与 MyBatis-Plus，前端基于 Vue 3.5 与 Element Plus，面向企业研发、外包交付团队与个人开发者。核心机制包括：仅允许单一适配器模块依赖 Spring AI 的防腐层设计，以及 5 个可配置关闭或物理移除的可逆业务插件。代码与文档遵循 MIT 协议，系统默认关闭遥测上报，支持 MySQL 8、PostgreSQL 17 与达梦、人大金仓数据库。",
+   "highlights": [
+    "内置五阶段 AI 安全治理流水线：请求鉴权、提示词注入拦截、PII 脱敏、权限感知 RAG 检索过滤与输出合规检测，调用记录存于本地数据库",
+    "通过 @BootFatherMcpTool 注解将 Spring Bean 方法暴露为受鉴权保护的 MCP Server，支持外部 MCP 服务纳管与执行步数熔断",
+    "提供双数据库全栈代码生成器、JSON Schema 动态表单引擎，以及微信支付、支付宝与 Stripe 统一收银插件"
+   ],
+   "use_cases": [
+    "在私有化机房或内网环境部署带 AI 治理能力的企业级后台管理系统",
+    "基于现有 MySQL/PostgreSQL 表结构生成前后端业务模块代码",
+    "在 Spring Boot 工程中以注解方式将业务方法发布为 MCP 工具供智能体调用"
+   ]
+  },
+  "sha": "6758b88cf9e6",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

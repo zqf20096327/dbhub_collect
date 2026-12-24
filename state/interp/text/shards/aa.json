@@ -4348,5 +4348,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6148736732d4": {
+  "identity": {
+   "one_liner": "本地仓库地图工具，为编码代理提供用途、符号与依赖索引",
+   "review": "ProjectAtlas 用 Rust 编写，在本机以项目级 SQLite 数据库维护仓库地图：目录/文件用途、符号关系、依赖路径与文档索引，供编码代理通过原生 CLI 或 MCP 查询，减少其读取文件的上下文开销。支持 Git worktree 级隔离地图与子代理钩子，覆盖 Rust、Python、TS 等多语言；图数据为静态分析结果，未解析引用会随结果标注。",
+   "highlights": [
+    "提供原生 atlas CLI 与 MCP 服务器，包含导航、搜索（字面/正则/模糊）、索引、图分析、用途与健康管理命令",
+    "每个 Git worktree 拥有独立 SQLite 地图，可通过 MCP 别名访问与跨 worktree 查询",
+    "内置 Rust、Python、JavaScript、TypeScript、Java、Go、C/C++ 等语言的解析导航，可选解析器包含 150 个语法"
+   ],
+   "use_cases": [
+    "编码代理定位变更位置前先查询区域用途、符号调用者与依赖路径",
+    "多代理在不同 worktree 并行工作，各自维护独立索引",
+    "索引 Markdown/PDF/DOCX 文档并建立与源码的关联"
+   ]
+  },
+  "sha": "6148736732d4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed68da6344ef": {
+  "identity": {
+   "one_liner": "基于 Rust 引擎的数据库表迁移工具，提供单行 Python API 并在有限内存下运行",
+   "review": "apitap 是一个数据迁移引擎，用于在 PostgreSQL、MySQL、ClickHouse、BigQuery、Apache Iceberg 等之间搬运整表数据，提供全量、增量和基于日志的 CDC 同步，以及跨库 SQL 查询。通过 pip install apitap 安装后以单行 Python API 调用，核心为 safe Rust 实现，内存占用按容器 cgroup 上限规划。支持 Polars/DuckDB/Parquet 流式读取，并可经 cron、Airflow 等调度。",
+   "highlights": [
+    "支持全量刷新、增量同步，以及基于 Postgres WAL 与 MySQL binlog 的日志式 CDC，首次调用从一致性快照引导，后续只传输变更并原子提交",
+    "使用原生二进制传输格式（COPY、RowBinary、binlog、WAL、ZSTD Parquet），启动前读取容器 CPU/内存上限以规划工作线程数与缓冲池",
+    "提供 apitap.sql() 跨数据库查询与 Apache Iceberg SQL，结果可输出为 DataFrame、目标表或增量 CDC 视图；提供 MCP Server 与 Agent Skill 工具"
+   ],
+   "use_cases": [
+    "在 Postgres、MySQL 向 ClickHouse、BigQuery、Iceberg 等目标之间进行整表全量或增量迁移",
+    "基于 WAL/binlog 的持续 CDC 复制，多表共享一个复制槽与内存预算",
+    "将大表以 Arrow C Stream 方式流式读入 Polars、DuckDB 或写出为 Parquet 文件"
+   ]
+  },
+  "sha": "ed68da6344ef",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "903f716946ae": {
+  "identity": {
+   "one_liner": "面向多租户 SaaS 的 Go 编写数据库迁移工具，以服务形式运行。",
+   "review": "migrator 是一个用 Go 编写的数据库迁移与演进工具，以单二进制服务形式运行（镜像约 30MB，监听 8181 端口），通过 GraphQL API 触发迁移。它将租户作为一等概念：租户迁移目录下的文件会自动应用到所有租户 schema，createTenant API 可一次性建 schema、注册租户并执行全部迁移。支持 PostgreSQL、MySQL、MS SQL Server、MongoDB。注意：目前仅提供前向迁移，不支持回滚。",
+   "highlights": [
+    "支持单一迁移、租户迁移、单一脚本、租户脚本四类目录，租户迁移自动应用到所有租户 schema",
+    "提供 GraphQL API，并内置 Prometheus 指标、健康检查与 webhook 通知；迁移源可为本地磁盘、AWS S3 或 Azure Blob Storage",
+    "每次运行生成带状态的命名版本记录，存储每条迁移的 SHA-256 校验和，并提供 Sync（仅记录不执行）与 Repair（校正校验和）操作"
+   ],
+   "use_cases": [
+    "采用 schema-per-tenant 或 database-per-tenant 架构的多租户 SaaS 产品的数据库模式演进",
+    "通过 createTenant API 在新租户入驻时自动创建 schema 并批量应用全部租户迁移",
+    "需要可审计版本历史（记录何人何时在何 schema 应用了哪些迁移）的合规场景"
+   ]
+  },
+  "sha": "903f716946ae",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50baaf1db443": {
+  "identity": {
+   "one_liner": "读取本地 Claude Code/Codex/OpenCode 会话记录，生成令牌用量仪表盘",
+   "review": "这是一个本地运行的令牌用量统计工具，读取 Claude Code、Codex 和 OpenCode 的本地会话记录，在浏览器中展示历史用量仪表盘。统计结果缓存在本地 SQLite 数据库中，可在原始记录被清理后仍保留完整历史；费用估算基于当前公开的 API 价格，价格可在设置中覆盖。通过 npx 运行或以 Docker/systemd 方式部署，默认绑定 127.0.0.1:4747。",
+   "highlights": [
+    "读取本地 Claude Code、Codex、OpenCode 三类工具的会话记录（含子代理记录），数据全程留在本机",
+    "提供过去一年的日历热力图、按工具/模型分层的每日总量、输入/输出/缓存读写拆分、5 小时与 7 天窗口及近期会话明细",
+    "统计缓存在本地 SQLite，支持 Docker、systemd 服务、release 包与源码四种部署方式，构建后无运行时依赖"
+   ],
+   "use_cases": [
+    "查看各项目、提供商与模型的历史令牌消耗分布及费用估算",
+    "跟踪 Anthropic/OpenAI 订阅的 5 小时与 7 天用量窗口",
+    "保留完整历史统计，避免原始会话记录被清理后数据丢失"
+   ]
+  },
+  "sha": "50baaf1db443",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a913ae287f19": {
+  "identity": {
+   "one_liner": "基于 marimo 主机协议的本地数据工作台，多引擎响应式文档",
+   "review": "mori 是一个本地数据工作区，通过 marimo 主机协议将 DuckDB、SQLite、JavaScript、Lua、Malloy、Hurl、R、Python 等多种运行时作为主机，以 `.py`、`.mori`、`.sql` 等文件形式承载响应式文档。复合文档中多引擎单元格共享一个依赖图并传递标量与 Arrow 表。项目处于实验阶段，依赖 pixi 管理 Bun、uv、Node.js、Hurl、R 等工具链。适合本地构建和探索响应式文档的人与编码代理使用，代理可通过 MCP 读写并运行单元格。",
+   "highlights": [
+    "在同一依赖图中混合 DuckDB、SQLite、JavaScript、Lua、Malloy、Hurl、R、Python 等引擎，单元格间传递标量与 Apache Arrow 表",
+    "Web 应用支持 Notebook、Canvas、Graph、Database 等多种并排视图，并提供 CSV/TSV/JSON/Parquet 导出与实时绑定",
+    "通过 MCP（stdio 或 Streamable HTTP）向编码代理暴露文档读写、运行与 PNG 渲染能力，请求需携带 Bearer token 鉴权"
+   ],
+   "use_cases": [
+    "在本地混合多种引擎构建跨运行时依赖的复合数据文档",
+    "用 Canvas 视图检查单元格输出与跨引擎依赖关系",
+    "让支持 MCP 的编码代理连接运行中的文档，编辑并执行单元格"
+   ]
+  },
+  "sha": "a913ae287f19",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

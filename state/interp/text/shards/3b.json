@@ -3854,5 +3854,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2e1850ee3ed7": {
+  "identity": {
+   "one_liner": "Python CLI，将 Garmin Connect 健康数据下载为本地文件并载入 SQLite 供分析",
+   "review": "该项目提供 `garmin` 命令行工具，用于从 Garmin Connect 下载睡眠、心率、HRV、活动文件等数据，保存原始文件并载入本地 SQLite 数据库，供量化自我分析使用。内建处理 SSO/MFA 登录的客户端，无第三方 Garmin 客户端依赖。要求 Python 3.10+ 与 SQLite 3.35+；登录可能受 Cloudflare 拦截，此时需通过浏览器票据手动登录，票据约每月需更新一次。",
+   "highlights": [
+    "单条 `garmin extract` 命令下载睡眠、HRV、压力、心率、VO2 max、月经周期及 FIT/TCX 活动文件并载入 SQLite，支持 `--extract-only`/`--process-only` 拆分阶段",
+    "支持多账号共用一个数据库，采用 ingest/process/storage/quarantine 四目录文件生命周期，可从上次更新自动续传并按日期/数据类型隔离失败",
+    "提供 `garmin downsample` 与 `garmin prune` 聚合或删除每秒级传感器数据以控制数据库体积，原始文件保留在磁盘可离线重放"
+   ],
+   "use_cases": [
+    "将个人 Garmin 健康与活动数据本地化为 SQLite，进行量化自我分析或作为 AI 代理的数据源",
+    "家庭成员多个 Garmin 账号定期增量下载，汇入同一数据库",
+    "以原始下载文件作离线备份，需要时通过 `--process-only` 从本地文件重建数据库"
+   ]
+  },
+  "sha": "2e1850ee3ed7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80e9a7e4ab18": {
+  "identity": {
+   "one_liner": "单二进制 Rust 数据库，用 ATQL 语言查询 AI Agent 轨迹与多模态遥测数据。",
+   "review": "TrajectDB 是一个用 Rust 编写的单二进制数据库，面向 AI Agent 轨迹、语音/多模态遥测与 RLVR 评测数据的存储查询。它在 PostgreSQL 与 ClickHouse SQL 语法基础上扩展轨迹模式匹配（TRAJECTORY）、调用树检查、重放、混合检索等能力，数据可存于本地或 S3/GCS/MinIO。提供 pip/npm/Go/Cargo 等多种 SDK，README 提示未配置认证时本地调用者具有管理员权限。",
+   "highlights": [
+    "ATQL 方言扩展轨迹模式匹配（TRAJECTORY）、SHOW TREE/SHOW TIMELINE/DIFF/REPLAY 等轨迹检查与重放语法",
+    "SQL 内置 BM25 全文（.ctidx）与 RaBitQ 向量索引（.tivf），支持 RRF 混合检索",
+    "兼容 PostgreSQL wire（:5432）、ClickHouse TCP（:9000）、OTLP gRPC 与 Arrow Flight SQL（:4317），并支持 Parquet/Iceberg v2 零 ETL 连接"
+   ],
+   "use_cases": [
+    "存储并结构化查询多步 Agent 运行轨迹，进行调用树检查、轨迹差异对比与从指定步骤重放",
+    "将 Span 遥测、日志全文检索、向量检索、训练数据 ETL 等工作负载合并到单一二进制运行",
+    "通过 pg-mirror 逻辑复制保持 PostgreSQL 为 OLTP 数据源，同时做流式聚合视图（DDSketch/HLL++）与合规校验"
+   ]
+  },
+  "sha": "80e9a7e4ab18",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d75d089f08ee": {
+  "identity": {
+   "one_liner": "Shabad OS 锡克教开源软件 Monorepo，含 Presenter、多端应用与经文库数据库",
+   "review": "该仓库汇集 Shabad OS 全部开发内容：供 gurdwara（锡克谒师所）、直播和电视频道使用的 Gurbani 展示器 Presenter，iOS/Android/Web 应用，古木基文文本处理包与字体，以及包含 154k JSON 文件的锡克经文与 Panthic 文本开放数据库。应用设计为离线优先；经文仅从数据库读取、不做改写。安装用 mise 与 bun，Presenter 单独走 npm，database 目录可 sparse-checkout 跳过。",
+   "highlights": [
+    "包含 gurdwara 展示器 Presenter、iOS/Android/Web 应用及锡克经文与 Panthic 文本的开放数据库",
+    "packages/gurmukhi 提供古木基文处理：停顿、larivaar、发音、行类型",
+    "所有应用离线优先，在线功能为附加项；经文仅从数据库读取，不做写入或改写"
+   ],
+   "use_cases": [
+    "gurdwara、直播与电视频道的 Gurbani 文本展示",
+    "移动端与网页端经文阅读应用开发",
+    "古木基文本处理与经文数据库的构建、校对工具使用"
+   ]
+  },
+  "sha": "d75d089f08ee",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f0ff272f5473": {
+  "identity": {
+   "one_liner": "基于 Express.js 与 TiDB 的单页个人档案示例网站",
+   "review": "该项目是一个单页个人简介网站示例，使用 Express.js 构建，通过 TiDB 数据库读取姓名数据。它面向想在 Altare 平台部署 Node.js 应用的开发者。姓名由服务端从 TiDB 的 profile 表查询并通过 /api/profile/name 端点返回，其余内容（职业、简介、项目、社交链接）直接编辑 public/index.html 修改。数据库凭据通过环境变量配置，本地可用 .env 文件，需 Node.js 20.12+。",
+   "highlights": [
+    "通过 /api/profile/name 端点从 TiDB 数据库读取姓名，凭据保留在服务端",
+    "支持 PORT 或 APP_PORT 环境变量配置端口并绑定 0.0.0.0，默认回退到 3000",
+    "提供 /health 健康检查路径，本地开发支持 .env 文件加载"
+   ],
+   "use_cases": [
+    "作为在 Altare 平台部署 Express.js 应用的入门示例",
+    "搭建可通过编辑 HTML 自定义内容的单页个人档案站点",
+    "学习 Express.js 连接 TiDB 数据库的环境变量配置方式"
+   ]
+  },
+  "sha": "f0ff272f5473",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

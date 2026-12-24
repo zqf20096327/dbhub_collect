@@ -4651,5 +4651,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b542a3e8e00f": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展，通过 SQL 直接实现与 NATS 消息系统的集成",
+   "review": "pgnats 是基于 Rust/pgrx 开发的 PostgreSQL 扩展，用于在 SQL 中操作 NATS 消息系统。它通过 Foreign Server 配置连接，支持发布二进制/文本/JSON 消息、订阅主题并回调 PostgreSQL 函数，以及 JetStream KV 与对象存储操作。订阅与外服务器配置需数据库超级用户权限。支持 PostgreSQL 15–18，默认构建目标为 15，不再支持 14 及更早版本。安装更新后需重启 PostgreSQL 以重载预加载库。",
+   "highlights": [
+    "提供 nats_publish_binary/text/json/jsonb 等 SQL 函数向 NATS 主题发布多种格式消息，并支持带超时的 request 请求",
+    "支持订阅 NATS 主题并调用接收 bytea 单参数的 PostgreSQL 函数，同时提供 JetStream KV 存储与对象存储的上传、下载、删除操作",
+    "基于 cargo pgrx 构建，可按 kv、object_store、sub 功能特性裁剪编译，并可在 Postgres 集群上运行"
+   ],
+   "use_cases": [
+    "需要在 SQL 存储过程或查询中直接向 NATS 主题发布事件的应用",
+    "希望 NATS 到达的消息触发 PostgreSQL 函数处理的事件驱动型数据库逻辑",
+    "使用 JetStream 从 SQL 层进行键值存储或文件对象存取的场景"
+   ]
+  },
+  "sha": "b542a3e8e00f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

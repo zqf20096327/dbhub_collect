@@ -4395,5 +4395,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "db83e6fcedb5": {
+  "identity": {
+   "one_liner": "Swift 内嵌加密键值数据库，以密码加密文件、Codable 类型读写记录",
+   "review": "BlazeDB 是运行在应用进程内的嵌入式数据库，将数据以页加密方式存入 .blazedb 文件，通过 BlazeStorable 协议保存和查询 Swift 结构体，无需独立数据库服务。要求 Swift 6.0+，打开时必须提供密码；单进程独占写入，默认包不含 SQL、同步和云服务。macOS 与 Linux 经 CI 运行时测试，iOS 等平台为编译测试，Android 处于实验阶段。经 Swift Package Manager 分发，附 blazedb CLI 工具。",
+   "highlights": [
+    "提供 put/get/query 类型化 API，保存符合 BlazeStorable（Codable+id）的 Swift 结构体，按模型类型自动生成命名空间",
+    "默认对文件页加密，打开数据库必须提供密码；通过磁盘恢复日志（WAL）支持崩溃后提交数据恢复",
+    "提供事务 API 以提交或回滚相关写入，查询包装器可在数据变化时刷新 SwiftUI 列表"
+   ],
+   "use_cases": [
+    "Swift 应用中的本地加密结构化存储，如笔记、任务清单等文档式记录",
+    "网络不可靠时的离线目录/库存等本地数据缓存",
+    "由单一自有进程持有并串行化写入的服务端或 worker 场景（macOS/Linux）"
+   ]
+  },
+  "sha": "db83e6fcedb5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4394,5 +4394,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4588140a3892": {
+  "identity": {
+   "one_liner": "编码代理的控制平面：用SQLite在代理框架之外保存循环状态、门禁与记忆",
+   "review": "LilCaddie 是一个面向编码代理的控制平面，以 MCP 服务器、hooks 和命令行形式运行，把循环状态、门禁与记忆存放在仓库旁的 SQLite 文件中，可在 Claude Code、Codex、Gemini CLI 等多个框架间延续工作。门禁由 lilcaddie 自行运行检查而非采信代理报告，末阶段需人工执行 lilcaddie approve。README 注明项目处于早期，仅 Claude Code 有模型驱动的实测记录，其余框架未试用。需 Node 22.18+，通过 npm 安装。",
+   "highlights": [
+    "通过 MCP、hooks、skills 和命令接入 Claude Code、Codex、OpenCode、Gemini CLI 和 GitHub Copilot CLI，状态保存在仓库旁的单一 SQLite 文件中",
+    "提供 18 个内置循环（quick、task、feature、bug 等）、自定义循环 JSON 定义、规则包（OWASP ASVS、NIST SP 800-63B、CWE）及可测试的自定义门禁模块",
+    "附带 hash 链式 append-only 账本（ledger verify 可校验）、本地仪表盘、Docker 沙箱、无人值守运行、签名审批与 CI 门禁集成"
+   ],
+   "use_cases": [
+    "小改动用 quick 流程自动推进各阶段，改动超过十文件或触及依赖、迁移、部署、密钥时被门禁拦截",
+    "在一套代理工具中中断后换另一套继续同一工作，共享记忆与上下文",
+    "在 CI 中对 pull request 运行仓库级门禁、提交 commit 状态并张贴门禁证据"
+   ]
+  },
+  "sha": "4588140a3892",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

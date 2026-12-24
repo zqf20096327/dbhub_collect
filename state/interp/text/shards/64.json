@@ -3714,5 +3714,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "399b787bea97": {
+  "identity": {
+   "one_liner": "Go 的免 cgo SQLite 驱动，兼容 database/sql 并内置 S3 备份",
+   "review": "liustack/sqlite 是一个面向 Go database/sql 的 SQLite 驱动，通过将 SQLite 的 C 代码经 LLVM 编译为 Go 汇编实现，CGO_ENABLED=0 下可构建静态二进制。同一进程的写操作按顺序排队，写事务在 BEGIN 处等待写锁；支持每次提交后约一秒复制到 S3/R2/MinIO，可用于恢复与回溯。当前版本 v0.3，API 在 v1 前可能变更。",
+   "highlights": [
+    "以纯 Go 构建（CGO_ENABLED=0），无需 C 编译器，可交叉编译出静态二进制",
+    "同一进程的并发写按顺序排队并合并提交，README 数据显示 256 goroutine 持续写 30 秒为 0 次 database is locked",
+    "内置实时备份：每次提交约一秒后复制到 S3、Cloudflare R2 或 MinIO，新机器可通过 Start 自动恢复副本"
+   ],
+   "use_cases": [
+    "部署为单个静态二进制、无 C 编译器的容器（如 scratch 镜像）的 Go 应用",
+    "单 VPS 上运行且需要异地备份/恢复的 SQLite 数据存储",
+    "多 goroutine 并发写入的后台任务队列场景（README 提及可替代 Redis/RabbitMQ 用途）"
+   ]
+  },
+  "sha": "399b787bea97",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a82bfed39aba": {
+  "identity": {
+   "one_liner": "对多种 C 库字符串/内存函数进行性能与正确性基准测试的工具",
+   "review": "libcBench 测量 glibc、musl、llvm-libc、Bionic 等多种实现在 x86_64 和 aarch64 上 memcpy、memmove、memset、memcmp、bcmp、memchr、strlen 七个函数的速度和正确性。构建时提取各库符号并重命名链接进单一二进制，防止静默回退到宿主 glibc。每个测试独立进程运行，缓冲区置于保护页之间以定位越界访问。结果以交互网页呈现，社区可按 AGENTS.md 流程提交新机器数据。",
+   "highlights": [
+    "支持对约二十种实现的七个内存/字符串函数在 x86_64 与 aarch64 多 ISA 级别下测量纳秒、周期和指令数",
+    "正确性检查覆盖 C 标准边界情况，包括越界读写、重叠距离、对齐组合与符号转换，并用参考实现与植入缺陷做自检",
+    "测量含固定尺寸、随机尺寸和多线程三类测试，固定单核运行，结果页支持 URL 共享与几何平均评分"
+   ],
+   "use_cases": [
+    "对比不同 libc 或 ISA 级别下 memcpy/memchr 等函数的性能差异",
+    "验证字符串/内存函数实现是否符合 C 标准边界行为",
+    "在自有 x86_64 或 aarch64 机器上复现并提交基准数据"
+   ]
+  },
+  "sha": "a82bfed39aba",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

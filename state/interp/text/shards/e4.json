@@ -4057,5 +4057,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bdd70dcf9b88": {
+  "identity": {
+   "one_liner": "以 DAG 可视化 ClickHouse 表、视图与物化视图数据流的 Web 服务",
+   "review": "ch-flow 是一个将 ClickHouse 数据库的数据流渲染为有向无环图（DAG）的 Web 服务，可展示表、视图、物化视图之间的数据流向，并对比两个数据库间的差异。它通过 Docker 部署，连接已存在的 ClickHouse 实例；MCP server 和沙盒功能默认关闭，需通过环境变量启用。README 注明这是非官方工具，与 ClickHouse Inc. 无关联。",
+   "highlights": [
+    "以 DAG 形式追踪表数据的来源与依赖，覆盖 join、dictionary 和 Distributed 表",
+    "支持两个数据库的差异对比，展示表、列和依赖的新增、删除与变更，并可并排查看定义 diff",
+    "提供只读 MCP server 供 AI agent 查询 schema、数据血缘与表统计，默认关闭"
+   ],
+   "use_cases": [
+    "在 schema 频繁变更的本地或开发环境中查看新的物化视图或迁移带来的影响",
+    "对比 dev 与 staging/prod 等两个数据库之间的表结构与依赖差异",
+    "通过沙盒在数据流副本上运行测试数据，观察各视图的处理结果"
+   ]
+  },
+  "sha": "bdd70dcf9b88",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28e7e97bb4d1": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的开发流程插件，将 PDLC 拆为 39 条命令，以退出码判定阶段完成",
+   "review": "pdlc-skills 是面向 AI 编码代理的开发流程插件，把产品开发生命周期拆为 39 条命令，覆盖需求文档、技术设计、测试先行、实现、评审到发布。它以脚本读取真实命令退出码来生成状态，产物写入 docs/ 目录并用状态文件记录进度。通过 install.sh 可装为 Claude Code 插件，Codex、Cursor 等支持 Agent Skills 标准的工具亦可安装。",
+   "highlights": [
+    "提供 39 条 PDLC 命令，覆盖 PRD、设计、TDD、实现、评审、发布到部署回顾全流程",
+    "测试/覆盖率/lint 等检查由脚本运行真实命令并将退出码映射为状态，无法运行的检查记为 null",
+    "支持无人值守循环：多特性可在各自 git worktree 中并行执行测试→实现→评审，失败、无进展或超预算时停止"
+   ],
+   "use_cases": [
+    "按需求→设计→测试先行→实现→评审的流程用 AI 构建功能或修复缺陷",
+    "对无文档的存量代码库做只读扫描，生成健康报告与基线文档",
+    "排查 MySQL/PostgreSQL 慢查询、EXPLAIN 分析与死锁问题，或在发布前生成质量报告"
+   ]
+  },
+  "sha": "28e7e97bb4d1",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

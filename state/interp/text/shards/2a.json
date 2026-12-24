@@ -3629,5 +3629,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "383f8be46b49": {
+  "identity": {
+   "one_liner": "基于 Sub2API 的非官方衍生分支，提供并发、回退组与 Codex 指纹扩展",
+   "review": "这是 Wei-Shaw/sub2api 的非官方分支，定位为支持路由、配额策略和供应商集成的 AI API 网关，技术栈为 Go、Vue、PostgreSQL 和 Redis，支持 Docker 部署。相比上游，新增了按用户/分组的并发上限、API 密钥的同平台回退组、单机多窗口 Codex 指纹及账号请求展示等扩展，需从源码构建或使用其专用安装脚本，保留 LGPL-3.0 许可。README 提示使用可能违反上游服务商条款，风险由使用者自行承担。",
+   "highlights": [
+    "为每个分组添加可选的用户级并发上限，按用户和分组独立计数，且原有的用户级和账号级并发控制仍然生效",
+    "每个 API 密钥可以选择同平台的回退组，主分组无可用账号时启用回退，并应用回退分组的定价倍率和订阅扣费规则",
+    "提供单机多窗口的 Codex 指纹功能，为每个账号提供稳定的设备身份，溢出会话以子代理方式渲染"
+   ],
+   "use_cases": [
+    "需要为不同用户和分组分别设置并发上限的多租户 API 网关部署",
+    "需要为 API 密钥配置同平台回退分组以处理主分组账号不可用情况的场景",
+    "希望在单机上运行多窗口 Codex 指纹并为每个账号保持稳定设备身份的部署"
+   ]
+  },
+  "sha": "383f8be46b49",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d973900d58f": {
+  "identity": {
+   "one_liner": "纯 Ruby 实现的 Rails structure.sql 生成 gem，经 ActiveRecord 连接读取数据库目录并输出 SQL。",
+   "review": "这是一个 Rails gem，通过 ActiveRecord 连接直接读取数据库目录生成 structure.sql，不依赖 pg_dump、mysqldump 或 sqlite3 二进制。支持 PostgreSQL（主要目标）、MySQL、MariaDB 和 SQLite。安装后接管 db:migrate、db:schema:dump 等任务，输出可为单文件或按对象的目录结构，并可选在数据库中存储 schema 版本、提供挂载式 Web UI。限制：仅导出 PostgreSQL 的 public schema，且从不导出 grants。",
+   "highlights": [
+    "经 ActiveRecord 连接读取数据库目录生成 SQL，无需数据库客户端二进制，PostgreSQL/MySQL/MariaDB/SQLite 可用",
+    "支持单文件、目录（约 500 行分块）或每表/视图/函数一文件的多种输出布局，附带合并驱动",
+    "提供 db:schema:verify、doctor、map、diff、history、store 等任务，可选 schema 版本存储与 Web UI 对比"
+   ],
+   "use_cases": [
+    "Rails 团队使用 structure.sql 且希望减少分支合并冲突、避免在每台开发机和 CI 安装数据库客户端",
+    "需要在 CI 中检测已提交 dump 与数据库的漂移（db:schema:verify）",
+    "希望在数据库中记录每次部署时的 schema 版本，并通过 Web UI 查看和对比版本"
+   ]
+  },
+  "sha": "9d973900d58f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

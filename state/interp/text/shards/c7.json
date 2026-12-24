@@ -4244,5 +4244,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1bd87d861596": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的本地优先持久化记忆 MCP 服务器，含本地模型路由。",
+   "review": "Prism Coder 是一个 MCP 服务器，为 Claude Code、Codex、Cursor 等代理提供跨会话持久记忆，包含会话账本、知识图谱与搜索。它优先使用本地 Ollama 或 oMLX 模型做推理路由，本地记忆与仪表盘无需账号即可离线运行；托管本地推理需一次 Synalux 免费登录以下载安全策略。通过 npm 全局安装后执行 prism connect 即可配置。",
+   "highlights": [
+    "提供跨会话的共享项目记忆：会话账本、知识图谱、搜索与交接记录，多条命令 prism connect 一次接入多个代理",
+    "支持本地模型路由：从已安装的 Ollama/oMLX 模型中按空闲内存和请求上下文选择，prism savings 以 token 计数展示本地服务量",
+    "技能按提示内容在首轮与会话中加载，在 Claude Code/Codex 压缩上下文后恢复记忆与受保护规则"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理（Claude Code、Codex、Cursor 等）需共享同一项目记忆的团队或个人",
+    "希望在本地运行推理、减少云端 token 消耗并计量节省的场景",
+    "长会话被压缩后仍需保留项目与对话上下文的工作流"
+   ]
+  },
+  "sha": "1bd87d861596",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "afee238d5377": {
+  "identity": {
+   "one_liner": "基于 GNU Stow 管理的个人 dotfiles 与脚本集合，以 Emacs 30+ 配置为主体。",
+   "review": "该仓库是作者的个人配置文件集合，用 GNU Stow 按工具目录（Git、Emacs 等）分模块管理，不同系统按需选用子集。Shell 部分面向 Zsh，使用 zinit 和 powerlevel10k。主体是 Emacs 30+ 的 Elisp 配置，集中于 my-setup.el，部分逻辑拆分为独立包（如 org-autotask），提供 macOS/Ubuntu/CentOS 的安装脚本。安装说明见 INSTALLATION.md。",
+   "highlights": [
+    "使用 GNU Stow 按工具或功能区域分模块管理配置文件，不同系统加载不同子集",
+    "包含 Emacs 30+ 配置，覆盖 org、magit、lsp-mode、mu4e、projectile 等包，并提供 kill-buffers-rm-worktree 等自定义命令",
+    "提供 setup-ubuntu.sh、setup-centos9.sh、setup-macos.sh 三个新系统初始化脚本"
+   ],
+   "use_cases": [
+    "作为 GNU Stow 管理 dotfiles 的参考结构",
+    "搭建基于原生 Elisp（非 literate、非 use-package）的 Emacs 配置",
+    "在新装 Ubuntu、CentOS 9 或 macOS 系统上批量初始化开发环境"
+   ]
+  },
+  "sha": "afee238d5377",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d74c9d7dc2e": {
+  "identity": {
+   "one_liner": "基于 Tauri v2 + Rust + SQLite 的个人财务管理软件",
+   "review": "Radinus 是一款 GNU GPL v3 许可的个人财务管理软件，跨平台版本由同作者的 Windows/WinDev 版 1.9.3 重写而来。功能涵盖多银行账户、交易、支票、周期操作、预算、统计视图与 OFX 银行对账单导入，并支持迁移旧版 zip 备份。数据存储于单一 SQLite 文件，全部内容集中于一个可从 USB 驱动器使用的文件夹内。开发需 Rust 与 Node.js。",
+   "highlights": [
+    "支持多银行账户、交易（含子交易与自动 Complement 拆分）、支票、周期操作、预算及六个交叉统计视图、仪表盘与余额演变图表",
+    "通过 OFX 标准导入银行对账单，并可迁移 Radinus 1.9.3（Windows）zip 备份",
+    "完全可移植：应用、数据库、设置、附件、日志均位于单一文件夹，可在该文件夹外零写入，采用 View→Controller→Model 单向分层架构，核心业务逻辑为独立 Rust 库 radinus-core"
+   ],
+   "use_cases": [
+    "在 macOS、Windows 等多平台管理个人银行账户与交易记录",
+    "通过 OFX 文件导入银行对账单进行账目跟踪",
+    "从 USB 驱动器以便携方式运行，数据集中于单一文件夹"
+   ]
+  },
+  "sha": "6d74c9d7dc2e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3fb7c5749877": {
+  "identity": {
+   "one_liner": "自托管数据治理层，在查询时执行行级安全、列掩码与 MCP 访问控制",
+   "review": "Classifyre 是一个 Apache-2.0 的自托管数据治理与查询层，覆盖 41 个内置数据源加 Python 自定义连接器。它在运行时执行行过滤、列掩码和受限字段硬阻断，无需复制或迁移数据，并以 PostgreSQL TLS/ODBC 网关服务 Power BI、Excel 等客户端，同时提供基于个人令牌的 13 个 MCP 工具供 AI 代理在用户真实 IdP 权限下查询。数据产品遵循 Bitol ODPS v1.1 与 ODCS v3.2 规范，支持版本化与认证自动暂停。可通过 Docker 一键容器运行，Web UI 与 SQL 网关端口分离。",
+   "highlights": [
+    "跨 41 个内置数据源加 Custom Python SDK（共 42 种源类型）在原位执行行级安全、列掩码与受限字段硬阻断",
+    "提供 PostgreSQL 兼容的 TLS SQL 网关与 13 个个人令牌 MCP 工具，BI 客户端与 AI 代理以登录用户 IdP 权限访问",
+    "数据产品支持 Bitol ODPS v1.1 / ODCS v3.2 导入导出、v2 版本共存及上游数据漂移时自动暂停的认证机制"
+   ],
+   "use_cases": [
+    "需对 Power BI、Excel、Tableau 等客户端统一施加行级过滤与列掩码策略的多源异构环境",
+    "让 Claude、ChatGPT、Copilot、Cursor 等 AI 代理在真实用户权限与机器可读上下文约束下查询已认证指标",
+    "自托管/离线部署场景下进行 PII 与密钥检测（正则、Python、本地 CPU AI、私有 LLM）并满足欧洲隐私合规要求"
+   ]
+  },
+  "sha": "3fb7c5749877",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

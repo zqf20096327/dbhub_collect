@@ -3849,5 +3849,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5540b6346854": {
+  "identity": {
+   "one_liner": "单 Node.js 进程的自托管邮件服务器套件，含 SMTP/IMAP/POP3 与网页客户端",
+   "review": "OpenMail 将 SMTP、IMAP、POP3、HTTP API、webmail 和管理后台实现在一个 Node.js 进程中，使用内置 node:sqlite（需 Node.js ≥ 22.5）以单个 SQLite 文件存储数据，无原生模块依赖。支持多域名、每域名 DKIM 密钥生成、SPF/DKIM/DMARC 入站验证与 2FA。README 注明其 IMAP/POP3 服务器为精简实现，未覆盖 RFC 3501 全部内容。",
+   "highlights": [
+    "单进程实现 SMTP（25/587/465）、IMAP（143/993）、POP3（110/995）及 HTTP，支持 dev 与 production 两套端口配置",
+    "零原生依赖，数据存于单个 SQLite 文件，支持 Linux、Windows、macOS、ARM64",
+    "内置 DKIM 自动签名与生成、SPF/DKIM/DMARC 入站验证、每 IP 限速、TOTP 两步验证与审计日志"
+   ],
+   "use_cases": [
+    "在自有 VPS 或 Docker 环境中自托管个人或小团队邮箱",
+    "为多域名实例管理用户配额、别名转发与 catch-all 收件",
+    "通过 Thunderbird、Apple Mail、Outlook 等标准 IMAP/SMTP 客户端收发邮件"
+   ]
+  },
+  "sha": "5540b6346854",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6786207d52cb": {
+  "identity": {
+   "one_liner": "为 Claude Code 提供本地长期记忆的 MCP 服务器与插件",
+   "review": "Counterparts 让 Claude Code 在会话中及结束时以自身措辞写入记忆，存于本地 ~/.counterparts 下的单个 SQLite 文件，通过 hooks 加载开场简报并关联回忆，经小型 MCP 服务器提供保存、日志与查询工具。面向每日使用 Claude Code 的用户。运行需 Node 22.15+ 或 bun 1.3+；写入前会剥离可识别的凭证类内容，但邮箱、电话等联系方式不移除。",
+   "highlights": [
+    "通过 hooks 与 MCP 服务器接入 Claude Code，会话开始加载简报、对话中召回相关记忆、结束时写入笔记",
+    "记忆存于本地 ~/.counterparts 的单个 SQLite 文件，支持浏览器 dashboard 查看、ask 查询与加密导出（scrypt + AES-256-GCM）",
+    "保存前剥离 API key、令牌、URL 密码等可识别形状的凭证，并按日期或主题触发前瞻提醒"
+   ],
+   "use_cases": [
+    "希望 Claude Code 跨会话保留工作进展与协作偏好的日常开发者",
+    "在多个项目目录间切换、需要按项目隔离记忆的团队或个人",
+    "想本地查看、导出或删除 AI 记忆的用户，或为 claude.ai 寻求托管版（免费 beta）的用户"
+   ]
+  },
+  "sha": "6786207d52cb",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c84592467f0": {
+  "identity": {
+   "one_liner": "自托管的渗透测试报告平台，支持团队协作与自有 AI 密钥生成报告草稿",
+   "review": "Pental Report 是一个运行在自有服务器上的开源（AGPL-3.0）渗透测试报告工具，以 Docker 方式安装并自带 PostgreSQL。面向渗透测试团队，提供项目管理、发现条目库、品牌化 PDF/Word 报告导出，AI 草稿生成使用用户自己的 API 密钥和提示词。支持 Tailscale 或自有域名部署，需约 1 GB 内存。",
+   "highlights": [
+    "提供项目（engagement）管理、测试日历、22 套清单与 21 套运行手册，覆盖 OSSTMM、PTES、OWASP WSTG/ASVS/MASVS、MITRE ATT&CK 等方法体系",
+    "支持从 CSV、Excel、Nmap、Nessus、Burp 等文件读取测试范围，自定义发现字段与报告章节，导出带企业品牌的 PDF/Word 报告",
+    "AI 草稿生成使用用户自有的 API 密钥与提示词，部署方式包括 Tailscale 内网共享、自有域名 HTTPS 或本机运行"
+   ],
+   "use_cases": [
+    "渗透测试团队协作撰写与维护发现条目库并生成客户报告",
+    "需将测试数据保留在自有服务器、以自有密钥调用 AI 的安全团队",
+    "按企业品牌（Logo、颜色、主题）定制输出的咨询公司"
+   ]
+  },
+  "sha": "0c84592467f0",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6aa8c3d95a0b": {
+  "identity": {
+   "one_liner": "基于体验的求职平台 TRY-CATCH 个人部署版，含 AI 职位推荐与 RAG 咨询机器人",
+   "review": "该仓库用于在免费基础设施（Oracle Cloud Always Free + TiDB Cloud）上部署体验型求职平台 TRY-CATCH，并提供一个在线演示地址。技术栈为 Spring Boot 3.5（Java 17）+ MyBatis + TiDB Cloud（MySQL 兼容、支持 Vector Search），AI 部分使用 FastAPI 与 Claude。配置已全部通过环境变量注入，由于 Oracle 免费实例容量不足，目前也运行在 AWS t4g.small（ARM）实例上，通过 Docker Compose 部署，并将 Spring 堆内存限制为 -Xmx320m。",
+   "highlights": [
+    "提供基于 Claude 的职位推荐功能：根据申请、收藏及最近浏览记录构建个人画像向量，检索在招职位，并由 Claude 从候选中给出推荐理由",
+    "内置基于 RAG 的咨询机器人：从问题中提取地区与职位等条件，通过 SQL 过滤 + TiDB 向量检索，基于检索到的职位内容生成带来源链接的回答",
+    "所有密钥均通过环境变量注入，AI 服务不可用时应用其余功能仍可正常运行"
+   ],
+   "use_cases": [
+    "希望在 Oracle Cloud、TiDB Cloud 或 AWS 免费套餐等免费/低成本基础设施上部署 Spring Boot + AI 应用的场景",
+    "参考基于 TiDB VECTOR(1536) 与 Claude 实现 RAG 聊天机器人或推荐功能实现思路的场景",
+    "构建包含支付验证、并发请求拦截、AI 限流等单元测试体系的场景"
+   ]
+  },
+  "sha": "6aa8c3d95a0b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4258,5 +4258,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9c7e887109a6": {
+  "identity": {
+   "one_liner": "基于只读元数据查询生成数据库 ER 图的协作式 Schema 可视化工具",
+   "review": "ZynErdx 是一个 TypeScript 编写的 Web 工具，用户在本地 SQL 客户端执行其提供的只读内省查询，将 JSON 结果粘贴后即可生成 ER 图，支持 PostgreSQL、MySQL、SQLite、SQL Server、Oracle、ClickHouse 等多种数据库。它不要求连接数据库或提交凭据；团队协作基于 Yjs 与 WebRTC 的免登录房间。采用 AGPL v3 许可证，可通过 npm 构建或 Docker 容器自托管。",
+   "highlights": [
+    "通过只读 Smart Query 工作流提取元数据并生成 ER 图，支持主外键、索引、视图、check 约束、自定义类型，以及 SQL DDL 与 DBML 的导入导出",
+    "基于 Yjs CRDT、y-webrtc 和 BroadcastChannel 的免登录协作房间，提供实时光标、viewport 跟随、表格便签和 6 位房间码/URL/QR 码分享",
+    "支持将 ER 图导出为 PNG、JPG、SVG，并内置 FinTech UPI 与 SaaS 多租户 RBAC 等示例 Schema"
+   ],
+   "use_cases": [
+    "在不暴露数据库凭据或建立 SSH 隧道的前提下，为现有数据库生成可交互的 ER 图",
+    "团队进行免账号的 Schema 评审，通过房间码实时协作并标注表格便签",
+    "在 SQL DDL、DBML、JSON 格式之间迁移或转换数据库 Schema 定义"
+   ]
+  },
+  "sha": "9c7e887109a6",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a5bc0b23888": {
+  "identity": {
+   "one_liner": "gqlgate：基于单个 YAML 配置为 TiDB schema 自动生成角色感知 GraphQL API 的 Go 包",
+   "review": "gqlgate 是一个 Go 包，读取一个 schema 下的 TiDB 表元数据，生成带 RBAC 的 GraphQL API，并提供 GraphiQL。角色规则与 JWT 校验方式由单个 YAML 文件定义，支持行/列级权限。仅验证 JWT，注册登录需自建。仅支持 TiDB：分页基于聚簇主键的 keyset 游标，订阅采用轮询，部分功能依赖 TiDB 专有 SQL。扩展逻辑为编译进网关的 Go hooks。",
+   "highlights": [
+    "读取 TiDB 表元数据自动生成查询、聚合、变更与订阅等 GraphQL 根字段，支持外键或 YAML 声明的关系且批量加载（无 N+1）",
+    "每个角色生成独立 schema，支持基于 JWT claim 的行过滤、列白名单与受限过滤面，集合读取使用主键上的 keyset 游标分页",
+    "支持 VECTOR 列上的 top-K 相似度搜索（cosine、L2、L1、内积）、JSON/REGEXP 过滤符、参数化原生只读查询与编译期 Go hooks"
+   ],
+   "use_cases": [
+    "为已有 TiDB 数据库快速生成带角色权限的 GraphQL 只读或读写接口",
+    "需要按 JWT 角色暴露不同表/列视图的多端 API 网关",
+    "在 TiDB 上对向量列执行相似度搜索并纳入同一 GraphQL 接口"
+   ]
+  },
+  "sha": "8a5bc0b23888",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b67a49526e01": {
+  "identity": {
+   "one_liner": "基于 Java Spring Boot 的学生管理系统，含安全认证与 MySQL 兼容数据库持久化",
+   "review": "该项目是面向教务场景的 Web 应用，用于管理学生记录、课程信息及选课数据。采用分层 MVC 架构（Controller/Service/Repository/Entity/DTO），通过 Spring Security 实现登录注册与 BCrypt 密码哈希，支持搜索、状态过滤和分页。运行需 JDK 27、MySQL 和 Maven Wrapper，本地运行前需创建数据库并设置管理员密码环境变量。",
+   "highlights": [
+    "提供学生和课程的增删改查，支持关键词搜索、状态过滤与分页，并对学号、邮箱、课程编码做唯一性与重复校验",
+    "实现 Spring Security 认证、用户自注册、BCrypt 密码哈希与 CSRF 保护，初始管理员账户通过环境变量配置",
+    "采用分层 MVC 架构与 Spring Data JPA 持久化，通过环境变量提供生产数据库（TiDB Cloud）配置，支持 Docker 部署"
+   ],
+   "use_cases": [
+    "学校或培训机构管理学生档案、课程信息及选课记录",
+    "需要学习 Spring Boot 全栈开发（Security、JPA、Thymeleaf）的参考项目",
+    "需要本地 MySQL 或 TiDB Cloud 部署的教学管理场景"
+   ]
+  },
+  "sha": "b67a49526e01",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

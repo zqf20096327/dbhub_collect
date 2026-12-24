@@ -4074,5 +4074,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4b7287a5ec2f": {
+  "identity": {
+   "one_liner": "运行在 Postgres 内部的实时查询引擎，通过 WAL 解码推送 SELECT 变更",
+   "review": "Kyber 是一个 Postgres 扩展，将任意 SELECT 变为实时查询，支持 join、聚合、CTE 和窗口函数。后台 worker 解码 WAL 并按事务提交推送行级变更，无需轮询或独立 sidecar。可经普通 SQL 从任意 Postgres 驱动订阅，或使用第一方 TypeScript 驱动 kybersql。当前处于预览阶段，支持 Postgres 14–19；时钟、目录、外部表等提交无法追踪的对象会被拒绝。",
+   "highlights": [
+    "后台 worker 在数据库内解码 WAL，提交时推送行级编辑，客户端无需复制协议或复制槽",
+    "通过追踪每条查询读取的行和索引范围跳过无关写入，聚合借助 Postgres 的 transition/inverse 函数增量推进",
+    "订阅接口为普通 SQL，每个订阅者以自身角色应用 Row-Level Security"
+   ],
+   "use_cases": [
+    "实时排行榜、多用户聊天、协作画布等需要数据变更推送的应用",
+    "希望用任意语言/Postgres 客户端订阅查询变更而无需专用后端服务的场景",
+    "基于 Drizzle ORM 等现有技术栈接入 Drizzle ORM live queries 场景"
+   ]
+  },
+  "sha": "4b7287a5ec2f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d7b397cca82": {
+  "identity": {
+   "one_liner": "单容器自托管的会话回放、错误追踪与行为分析工具，使用 SQLite 存储。",
+   "review": "Reel 是一个自托管 Web 观测工具，提供会话回放（基于 rrweb 事件）、错误分组追踪和行为分析（点击、滚动深度、热力图、Web Vitals）。部署为单个 Docker 容器，数据存于 SQLite 与 gzip 文件，适合希望数据留在自有服务器的站点开发者。项目处于早期阶段，API、数据库 schema 和 SDK 可能变动，部分功能尚未经生产验证。录制规则（脱敏、采样、URL 规则）可在面板按项目调整，无需重新部署。",
+   "highlights": [
+    "提供带时间线的会话回放，可从页面浏览、错误、控制台输出和网络请求的时间线跳转到任意时刻",
+    "支持按项目配置录制规则（console 级别、网络头/体、脱敏、URL 规则、采样），面板内修改无需重新部署",
+    "内置数据保留策略：默认回放保留 30 天、事件保留 90 天，可全局或按项目覆盖，每日自动清理旧数据"
+   ],
+   "use_cases": [
+    "需要回放用户会话以定位前端错误原因的 Web 开发团队",
+    "想自托管分析数据、不依赖第三方 SaaS 的站点运营者",
+    "需要通过 Node/edge/Lambda/Workers 后端 SDK 将服务端错误与浏览器会话关联的项目"
+   ]
+  },
+  "sha": "2d7b397cca82",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

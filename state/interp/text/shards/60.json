@@ -4090,5 +4090,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9ff4d7060019": {
+  "identity": {
+   "one_liner": "单二进制 Rust 数据库沙箱，为 AI Agent 提供受控分支与 PII 网关",
+   "review": "Backwrite OSS 以约 20 MB 静态 Rust 二进制运行，在任意数据库（PostgreSQL、MySQL、SQLite、ClickHouse 等 8 种引擎及 Supabase、RDS 等外部库）前充当代理：提供 OS 级 Copy-on-Write 分支、fail-closed 的 SQL AST 守护、线上 AES-256-GCM 字段掩码，并通过 MCP 暴露 35+ 工具供 AI 编码代理调用。面向让 Agent 访问数据库的开发者，支持 branch→stage→commit→PR→promote 的迁移流程；MongoDB 与 ClickHouse 支持处于 Beta 阶段。",
+   "highlights": [
+    "支持 8 种数据库引擎各 3 个固定版本，并提供 4 种模式的外部数据库导入与实时 promote 回写",
+    "SQL AST 守护在执行前解析 6 种方言的 SQL，拒绝破坏性 DDL 与未加防护的写入",
+    "提供线上 AES-256-GCM 字段加密与 HMAC-SHA256 盲索引，支持精确匹配查询而不暴露明文 PII"
+   ],
+   "use_cases": [
+    "让 AI 编码代理在隔离的 CoW 分支上测试 schema 变更与查询，再提升回生产库",
+    "为连接外部数据库（Supabase、Neon、RDS 等）的 Agent 流量提供 PII 掩码代理",
+    "在本地隔离分支上运行含 SMTP、Webhook、JWT/RLS 桩的端到端 Agent 测试工作流"
+   ]
+  },
+  "sha": "9ff4d7060019",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6120115d4670": {
+  "identity": {
+   "one_liner": "即梦 Seedance 音画协同生成动漫短剧的教程与提示词资料",
+   "review": "该 README 是一份关于即梦 Seedance 制作动漫短剧的教程与提示词集合，面向使用 AI 生成漫剧的创作者。内容围绕音频输入协同生成展开，介绍配音前置、音频参考生成、后期混音三个阶段，并说明口型对齐在复杂语速、多人物对话场景下存在错位边界，生成音频需在剪辑软件中替换为高品质商用音效。文首含外部课程链接。",
+   "highlights": [
+    "介绍 Seedance 音频输入协同生成能力，支持对白节奏与人物口型对齐",
+    "提供配音前置、音频参考生成、后期混音校准三阶段的流程说明",
+    "包含提示词素材，可在提示词中写明环境音与音效氛围"
+   ],
+   "use_cases": [
+    "使用 Seedance 制作带对白与音效同步的动漫短剧",
+    "规划漫剧分镜中的声音设计与轨道分层",
+    "规避生成短剧中的配乐音效版权风险"
+   ]
+  },
+  "sha": "6120115d4670",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

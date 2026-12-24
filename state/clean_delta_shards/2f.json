@@ -54669,5 +54669,560 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "27f237733fd9+2": {
+  "fn": "Tctcl/chord-postgres",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "interface over node-postgres, in one contained SQL dialect layer. On top of it:"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     " `StoreStorage` is a `Storage` over a chord store — nothing in pi-durable changes."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    33,
+    11,
+    33
+   ],
+   [
+    "replace",
+    33,
+    39,
+    33,
+    39,
+    [
+     "1. **The seam is SQL, so there is a dialect layer.** `src/dialect.ts` translates the exact statements",
+     " chord 1.8.0 generates: placeholders, `INSERT OR REPLACE`, `json_each` (the `inArray` idiom, a cached table's",
+     " read-back, a paged read's list CTE), the unary `+` on a bound limit and on a `where` term, scalar `max`/`min`,",
+     " `CROSS JOIN … ON`, `GLOB`, `STRICT`, `WITHOUT ROWID`, the type names, `PRAGMA encoding`, `sqlite_master`. Every",
+     " construct is listed in `docs/dialect.md`, and **anything the translator does not recognise throws**",
+     " instead of being sent to Postgres. A mis-translated statement writes the wrong row; a refused one fails a test."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    39,
+    40
+   ],
+   [
+    "replace",
+    40,
+    45,
+    40,
+    45,
+    [
+     " to \"queue unrelated operations and other transactions until the transaction finishes\", because the store hands out",
+     " raw reads and advances its in-memory `lastSeq` only after `COMMIT`. SQLite serialises everything on one connection;",
+     " this adapter does it with a queue, like chord's own Cloudflare adapter. A Postgres `BEGIN` also gives no writer lock",
+     " the way `BEGIN IMMEDIATE` does, so each transaction takes an advisory lock on the schema — that is what makes two",
+     " writers safe."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    62,
+    45,
+    62
+   ],
+   [
+    "replace",
+    62,
+    77,
+    62,
+    77,
+    [
+     "|Export|What it is|",
+     "|---|---|",
+     "|`postgresDatabase(options)`|Opens the schema and returns a `PostgresDatabase`: chord's `SqliteDatabase` over a node-postgres pool.|",
+     "|`postgresBackend(options)`|`sqliteBackend(await postgresDatabase(options))` — what `openStore`/`importStore` take.|",
+     "|`openPostgresStore(options, context)`|Publishes a chord store on Postgres: the database, the backend, `openStore`. Resolves with chord's `ChordStore`.|",
+     "|`PostgresDatabase`|The class behind `postgresDatabase`. `schema` is the Postgres schema; `close()` ends the pool this adapter created (a borrowed pool is left open).|",
+     "|`PostgresDatabaseOptions`, `PostgresStoreOptions`, `PostgresStore`|The option and return types (`PostgresStore` is `Awaited<ReturnType<typeof openStore>>`, so it follows chord).|",
+     "|`DEFAULT_SCHEMA`, `DEFAULT_STATEMENT_TIMEOUT_MS`|`\"chord\"` and `30000`.|",
+     "|`ConnectionLostError`|The connection died; this database object is unusable for good. Carries the driver error as `cause`.|",
+     "|`ClosedError`|The database or a transaction handle was already closed, or a statement was issued on the database inside its own transaction.|",
+     "|`SchemaTooNewError`|The schema holds a newer version of this adapter's own objects. `found` and `supported` say which.|",
+     "|`UnsupportedSqlError`|The dialect layer refused a statement. `sql` is the statement, and the message carries it too.|",
+     "|`CONSTRUCTS`|The table of translated constructs, as data (the same list as `docs/dialect.md`).|",
+     "|`ColumnKind`, `TableInfo`|What the catalogue reports about a table: the column kinds the translator reasons about.|",
+     "|`isConnectionLoss(error)`|Whether an error is the connection going away rather than the statement being wrong — the predicate behind the latch.|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    77,
+    80
+   ],
+   [
+    "replace",
+    80,
+    85,
+    80,
+    85,
+    [
+     "|Export|What it is|",
+     "|---|---|",
+     "|`postgresStorage(options, context)`|Opens the store, claims the owner's tables in it, and returns a pi-durable `Storage` over `StoreStorage`.|",
+     "|`PostgresStorage`|That `Storage`, plus its `store` (the chord store) — and its `close` closes the store too.|",
+     "|`PostgresStorageOptions`|The store options plus `owner`.|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    95,
+    85,
+    95
+   ],
+   [
+    "replace",
+    95,
+    101,
+    95,
+    96,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    110,
+    96,
+    105
+   ],
+   [
+    "replace",
+    110,
+    117,
+    105,
+    112,
+    [
+     "|Option|Default|What it does|",
+     "|---|---|---|",
+     "|`connection`|—|A `postgres://…` connection string. Exactly one of `connection` and `pool` is required.|",
+     "|`pool`|—|An existing node-postgres `Pool`. **It must be dedicated to this adapter** (see the session settings below).|",
+     "|`schema`|`\"chord\"`|The Postgres schema the store lives in. Created when missing. A plain identifier (`[A-Za-z_][A-Za-z0-9_$]*`).|",
+     "|`poolSize`|`4`|The pool's `max`, when this adapter creates the pool.|",
+     "|`statementTimeoutMs`|`30000`|Postgres' `statement_timeout` for this adapter's statements; `0` disables it. A hung commit should fail the store, not hang it.|"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    112,
+    115
+   ],
+   [
+    "replace",
+    120,
+    123,
+    115,
+    118,
+    [
+     "|Option|What it does|",
+     "|---|---|",
+     "|`owner`|The name pi-durable's tables live under, as `\"<owner>: \"`. pi-durable's rule for it is `[a-z0-9@/._~-]+`. The longest name it declares is `<owner>:entries:conversation`, so an owner longer than 38 characters exceeds Postgres' 63-byte identifier limit and is refused when the tables are declared.|"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    133,
+    118,
+    128
+   ],
+   [
+    "replace",
+    133,
+    134,
+    128,
+    129,
+    [
+     "The full table is in `docs/dialect.md`; these are the ones with visible consequences."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    129,
+    130
+   ],
+   [
+    "replace",
+    135,
+    148,
+    130,
+    143,
+    [
+     "|SQLite|Here|Why it matters|",
+     "|---|---|---|",
+     "|`TEXT` compares by byte order|`text COLLATE \"C\"`|chord compares text by code point (`compareText`) and turns a `prefix()` into a range (`prefixUpperBound`). A locale collation would reorder rows and break prefix ranges.|",
+     "|`INTEGER` is 64-bit|`bigint`|chord's `int` is a safe integer; the ±2^53−1 `CHECK` is kept. Postgres' `int8` comes back as a *string* by default — the adapter parses it per query, so a value JavaScript cannot hold exactly throws rather than losing digits.|",
+     "|`REAL` is 8 bytes|`double precision`|Postgres' `REAL` is 4 bytes and would drop digits from `num` columns.|",
+     "|`bool` is `0`/`1`|`bigint` + `CHECK (c IN (0, 1))`|chord reads `value === 1`; a Postgres `boolean` would come back as `true`.|",
+     "|`json(...)` columns are `TEXT`|`text`, unchanged|chord serialises and parses the JSON itself; a `jsonb` column would return a parsed object and break the codec.|",
+     "|`INSERT OR REPLACE`|`INSERT … ON CONFLICT (key) DO UPDATE`|Postgres will not infer a conflict target, so the primary key is read from the catalogue, once per table.|",
+     "|`IN (SELECT value FROM json_each(?))`|`= ANY(?::T[])`|The array's type comes from the column, not from the values: comparing a `bigint` column to `text[]` is an error, and comparing both as text would compare formatted numbers.|",
+     "|scalar `max(a, b)` is `NULL` if any argument is|`CASE WHEN … IS NULL … ELSE GREATEST(a, b) END`|Postgres' `GREATEST` ignores `NULL`s, which would turn a cleared value into a value.|",
+     "|`PRAGMA encoding`|`SELECT 'UTF-8' AS encoding`|Postgres stores valid UTF-8 or rejects the value.|",
+     "|`sqlite_master`|a view of the same name over `pg_catalog`|chord's import asks it whether the store exists yet.|",
+     "|DDL inside a transaction|unchanged|Postgres DDL is transactional, so `evolveTable`'s migrations commit or roll back with their commit.|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    152,
+    143,
+    147
+   ],
+   [
+    "replace",
+    152,
+    153,
+    147,
+    148,
+    [
+     " the adapter refuses it. chord's SQL names are `\"<owner>: \"` and index names add `\":<index>\"`."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    148,
+    149
+   ],
+   [
+    "replace",
+    154,
+    156,
+    149,
+    151,
+    [
+     " tolerates exactly one failure — the probe for its own schema — and the adapter answers that probe from the catalogue",
+     " instead of letting it fail. Nothing else in the store relies on the difference."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    188,
+    151,
+    183
+   ],
+   [
+    "replace",
+    188,
+    192,
+    183,
+    187,
+    [
+     " passed\") instead of queueing behind itself for ever. The contract describes the wait; a clear error is better than a",
+     " hang. \"Inside\" means the callback's own async context (`AsyncLocalStorage`), not the whole database object: a read",
+     " another async context issues while a transaction is open — a second request, a poll, another `Session` operation — is",
+     " not inside it, and waits on the queue until the commit, which is what the contract asks for."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    198,
+    187,
+    193
+   ],
+   [
+    "replace",
+    198,
+    205,
+    193,
+    200,
+    [
+     "|Operation|Statements|",
+     "|---|---|",
+     "|chord store commit, 1 row|**4** (`BEGIN`+lock, `INSERT … ON CONFLICT`, `UPDATE chord_meta`, `COMMIT`)|",
+     "|chord store commit, 5 rows|**8** (the same 3 + one per row)|",
+     "|`readTransaction` with two reads|**4** (`BEGIN`+lock, two reads, `COMMIT`)|",
+     "|pi-durable `commit()` of one entry (checks included)|**7–8**|",
+     "|pi-durable `commit()` of five entries|**18**|"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    212,
+    200,
+    207
+   ],
+   [
+    "replace",
+    212,
+    214,
+    207,
+    209,
+    [
+     " store generates (plus pi-durable's document-address migration); a chord release that generates a new construct",
+     " makes this package throw rather than mis-write. That is the maintenance contract, below."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    209,
+    210
+   ],
+   [
+    "replace",
+    215,
+    218,
+    210,
+    213,
+    [
+     " corrupt each other's rows (the advisory lock serialises them), but their in-memory `lastSeq`/id-allocator state is",
+     " each store's own, so their metadata row is last-writer-wins. Use one store per schema, and open several *storages* on",
+     " it instead (`StoreStorage.open(store, owner, context)`)."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    219,
+    213,
+    214
+   ],
+   [
+    "replace",
+    219,
+    220,
+    214,
+    215,
+    [
+     " \"C\"` order that chord depends on would not match its code-point comparison. Postgres' default (`UTF8`) is fine."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    215,
+    216
+   ],
+   [
+    "replace",
+    221,
+    222,
+    216,
+    217,
+    [
+     " have it."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    224,
+    217,
+    219
+   ],
+   [
+    "replace",
+    224,
+    225,
+    219,
+    220,
+    [
+     " the database-level form, see above)."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    226,
+    220,
+    221
+   ],
+   [
+    "replace",
+    226,
+    227,
+    221,
+    222,
+    [
+     " against this package's `dependencies` range."
+    ]
+   ],
+   [
+    "equal",
+    227,
+    230,
+    222,
+    225
+   ],
+   [
+    "replace",
+    230,
+    237,
+    225,
+    232,
+    [
+     "|`chord-postgres`|`@earendil-works/chord`|`@earendil-works/pi-durable`|Postgres|Node|",
+     "|---|---|---|---|---|",
+     "|0.5.x|`~1.11.0`|`~1.11.0` (optional)|16 … 19 (all tested in CI)|≥ 22.19|",
+     "|0.4.x|`~1.10.0`|`~1.10.0` (optional)|16 … 19 (all tested in CI)|≥ 22.19|",
+     "|0.3.x|`~1.9.0`|`~1.9.0` (optional)|16 … 19 (all tested in CI)|≥ 22.19|",
+     "|0.2.x|`~1.8.0`|`~1.8.0` (optional)|16 … 19 (all tested in CI)|≥ 22.19|",
+     "|0.1.x|`~1.7.0`|`~1.7.0` (optional)|16 … 19 (all tested in CI)|≥ 22.19|"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    242,
+    232,
+    237
+   ],
+   [
+    "replace",
+    242,
+    243,
+    237,
+    238,
+    [
+     "version the suite was run against: 1.11.0's port is `docs/port-chord-1.11.md`."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    258,
+    238,
+    253
+   ],
+   [
+    "replace",
+    258,
+    262,
+    253,
+    254,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    265,
+    254,
+    257
+   ],
+   [
+    "replace",
+    265,
+    266,
+    257,
+    258,
+    [
+     "`docs/dialect.md`, and a new `docs/port-chord-*.md` records it. pi-durable releases are checked the same"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    270,
+    258,
+    262
+   ],
+   [
+    "replace",
+    270,
+    273,
+    262,
+    265,
+    [
+     "- The store, its SQL and `StoreStorage` are `@earendil-works/chord`",
+     " and `@earendil-works/pi-durable` (MIT, © 2026 Earendil Inc.);",
+     " this package depends on them and ships none of their code."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    275,
+    265,
+    267
+   ],
+   [
+    "replace",
+    275,
+    279,
+    267,
+    271,
+    [
+     " gscode1/pi-durable-postgres and",
+     " tri2820/pi-durable-postgres (MIT), which solved these problems at the",
+     " pi-durable `Storage` layer first. No code is copied from them; the ideas are theirs.",
+     "- Postgres access is `pg` (MIT)."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    281,
+    271,
+    273
+   ],
+   [
+    "replace",
+    281,
+    283,
+    273,
+    274,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

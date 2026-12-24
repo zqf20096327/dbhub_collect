@@ -4624,5 +4624,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b3898046823": {
+  "identity": {
+   "one_liner": "面向电商的开源仓储管理系统，以条码扫描驱动仓内作业执行",
+   "review": "Sentry WMS 是面向电商仓库的开源 WMS，覆盖收货、上架、波次拣货、打包、发货、循环盘点和库位转移等作业流程，通过条码扫描连接仓库现场与既有 ERP/数据库。技术栈为 Flask API、PostgreSQL、React Native 移动端和 React 管理后台。README 明确其不管理订单、商品或客户，仅承担仓库物理执行层。",
+   "highlights": [
+    "支持多订单批量拣货、优化行走路径拣选与短拣上报，并提供波次拣货校验与创建 API",
+    "包含可插拔 Connector 框架，用于与 ERP/电商系统同步订单、商品、库存和履约数据，凭据经 Fernet 加密存储",
+    "审计日志为追加写入并带 SHA-256 链式哈希，提供 verify_audit_log_chain() 校验函数"
+   ],
+   "use_cases": [
+    "电商仓库使用条码枪执行收货、上架、拣货、打包、发货等日常作业",
+    "需要将仓库执行层接入 NetSuite、QuickBooks、SAP 等既有 ERP 的团队",
+    "多仓库之间的库存转移与库位级循环盘点、差异调整管理"
+   ]
+  },
+  "sha": "2b3898046823",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4936a68417ad": {
+  "identity": {
+   "one_liner": "哈萨克语全文检索 PostgreSQL 扩展，基于 Rust 词干提取器",
+   "review": "pg_kazsearch 为 PostgreSQL 和 Elasticsearch 提供哈萨克语词干提取，解决黏着语多后缀导致检索遗漏的问题。核心为纯 Rust 库 kazsearch-core，通过后缀层广度搜索加元音和谐与词序约束解析词条，可选 21,791 条词典提升准确率。提供 Docker 镜像、.deb 包与源码构建，仅支持 amd64。需 PostgreSQL 16–19 或 Elasticsearch 8.17–8.19。",
+   "highlights": [
+    "提供 PostgreSQL 扩展（pgrx 实现）、Elasticsearch 插件（JNI 调用 Rust 库）和独立 CLI，三者共用同一词干提取核心",
+    "支持 2021 拉丁转写自动识别、俄语键盘误输入还原（keyboard = restore）、以及免词典的 Snowball 算法版本",
+    "附带评测语料与脚本：132 条人工查询集、KazQAD 基准（825,309 条维基百科段落）及生成 README 中全部数据的脚本"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 中用 kazakh_cfg 配置与 GIN 索引构建哈萨克语全文检索",
+    "在 Elasticsearch 8.17–8.19 中为哈萨克语分析链添加词干提取 TokenFilter",
+    "结合 pg_textsearch（BM25）与 pgvector（稠密向量）实现混合检索 SQL"
+   ]
+  },
+  "sha": "4936a68417ad",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b3403a3076b": {
+  "identity": {
+   "one_liner": "命令行爬虫，将 E-Hentai/ExHentai 画廊列表与标签存入 SQLite",
+   "review": "ehentai-crawler 是一个面向想自建可查询画廊档案的用户设计的命令行爬虫。它把画廊列表写入 SQLite，再逐个抓取标签、收藏数与评分，可选下载图片。默认纯 HTTP，也可经 Selenium 用 Chrome。默认限速 1–2 秒、支持断点续爬、可合并两台机器的数据库，并提供离线假站点供练习。",
+   "highlights": [
+    "将标题、分类、上传者、标签、评分与收藏数写入单个 SQLite 文件",
+    "支持断点续爬与数据库合并（-ds），并提供限速、重试与封禁等待机制",
+    "默认纯 HTTP 运行，可通过 browser 附加项经 Selenium 使用 Chrome"
+   ],
+   "use_cases": [
+    "自建可 SQL 查询的画廊元数据档案",
+    "仅收集标签与评分、不下载图片的元数据采集",
+    "离线练习爬虫选项（使用内置假站点）"
+   ]
+  },
+  "sha": "2b3403a3076b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88eed906b498": {
+  "identity": {
+   "one_liner": "Rust 单二进制 CLI，将多种脏数据转储转为 Parquet 并支持检索检查。",
+   "review": "sheen 是用 Rust 编写的命令行工具，读取 CSV、TSV、JSON、JSONL、PostgreSQL COPY、MySQL 转储、SQLite、Excel（可压缩、任意编码）等输入并转换为 Parquet，提供 analyze、search、grep、schema 等子命令。采用流式处理，内存占用受批次大小约束，无法解析的行写入 .rejects 文件；支持编码探测、断点续传（--resume 依赖 .progress.json sidecar，MySQL 转储不支持）、zip/tar 归档路径访问和配置文件。适用于 OSINT 等场景下处理他人提供的大规模数据转储的用户。",
+   "highlights": [
+    "支持将 CSV、TSV、JSON、JSONL、PostgreSQL COPY、MySQL 转储、SQLite、Excel 等输入转换为 Parquet，并支持 gzip 压缩与非 UTF-8 编码输入",
+    "search 与 grep 提供子串、OR、正则、--exact/--prefix 检索，--exact 与 --prefix 可通过统计信息和 bloom filter 跳过 row group",
+    "采用流式处理，内存受批次大小约束，不解析的行写入 .rejects 文件并附带行号；分区输出可通过 .progress.json sidecar 断点续传"
+   ],
+   "use_cases": [
+    "检查编码、格式不明的数据转储文件并转换为 Parquet",
+    "在大量 Parquet 文件或任意编码的文本/归档文件中并行搜索内容",
+    "为特定 Parquet 文件生成 DuckDB SQL 示例（sheet 命令）"
+   ]
+  },
+  "sha": "88eed906b498",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

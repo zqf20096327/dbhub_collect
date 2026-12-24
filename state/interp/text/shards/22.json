@@ -4067,5 +4067,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6c5feb977d64": {
+  "identity": {
+   "one_liner": "本地优先双端 Personal Agent，DSH 桌面工作台与 QQ 陪伴 AI，数据存于本机 SQLite",
+   "review": "小鲸鱼是一个运行于 Windows 本机的 Personal Agent，包含 DSH 桌面工作台（日程/笔记/提案审批）、基于 SnowLuma OneBot v11 的 QQ 陪伴端与手机 PWA。核心机制为读写严格分离：写操作生成 120 秒过期、单次消费的确认卡片；高风险扩展（PKM 索引、日历写、邮件、飞书）默认关闭。仅支持 Windows 10/11 单机部署，无云端跨设备同步。",
+   "highlights": [
+    "提供独立工作台 /app、DSH 插件、QQ（OneBot v11）与手机 PWA 四种入口，支持 OpenAI 兼容 / DeepSeek / Ollama 模型",
+    "桌面端 11 项个人助手工具按只读查证与预览写提案两类划分，写操作需确认卡片且 120 秒过期",
+    "提供记忆主权治理接口（三域隐私隔离、scrypt + AES-256-GCM 加密迁移包）、L0–L3 分级信任策略与紧急急停"
+   ],
+   "use_cases": [
+    "在 DSH 桌面用自然语言管理日程、待办、笔记与邮件草稿并逐项审批",
+    "通过 QQ 私聊/群聊运行具备跨会话记忆与心情曲线的陪伴 AI",
+    "私聊描述需求生成带验收标准的代码提案，交由 coding agent 在隔离副本修改并回滚合并"
+   ]
+  },
+  "sha": "6c5feb977d64",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34248024bc0e": {
+  "identity": {
+   "one_liner": "基于纯 Python 标准库实现的 GaussDB/openGauss C++ 内核单 Bug 举一反三查透引擎",
+   "review": "该项目面向 GaussDB/openGauss 内核开发者，用于从单个已知 Bug（修后 commit、补丁 diff 或修前根因定位）出发，系统排查同类变体问题。v2.3 实现了 0-Token 确定性底座、4 轮薄主控流程与 7 维反证机制，并内置 17 个架构对称族与 18 条内核事实基线。可安装到 Claude Code、Cursor 等多种 Agent 环境运行，支持通过环境变量指向团队共享数据目录。",
+   "highlights": [
+    "纯 Python 3 标准库实现，零外部依赖，可安装到 Claude Code、Antigravity、Codex、Cursor 等任意 Agent",
+    "Stage 1 将 diff 中每个独立改动拆为子不变量 I1..Ik，Stage 0 自动提取新增守卫与 case 分支的跨文件引用信号",
+    "extract_seed.py 通过 git blame 追溯原始引入提交，verify_suspects.py 在质疑者开工前完成行号/文件验真、#ifdef 宏栈与外部调用方提取"
+   ],
+   "use_cases": [
+    "对一个已修复的内核 Bug 做同源变体排查，检查是否存在缺失同一守卫或漏分支的类似代码",
+    "在尚未编写补丁时基于修前根因定位结论进行举一反三检索",
+    "新仓库冷启动：通过 bootstrap_domain.py 体检旧知识、挖掘 Git 共变候选对称族并扫描构建宏候选"
+   ]
+  },
+  "sha": "34248024bc0e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

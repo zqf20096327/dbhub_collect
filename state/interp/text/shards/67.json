@@ -3867,5 +3867,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "94e1384bd04a": {
+  "identity": {
+   "one_liner": "Rust 编写的数据库代理，拦截查询结果实时掩码 PII 数据",
+   "review": "IronVeil 是一个部署在应用与数据库之间的 Rust 代理，拦截 PostgreSQL 与 MySQL 线协议查询并对结果集中的邮箱、信用卡、SSN 等敏感字段做掩码，无需修改应用代码。规则经 proxy.yaml 或管理 API 配置，支持确定性掩码、TLS、Prometheus 指标与 Web 仪表盘；/scan 与 /schema 仅支持 PostgreSQL。",
+   "highlights": [
+    "支持 PostgreSQL 与 MySQL 线协议，按 table+column 配置掩码规则，内置 email、credit_card、hash、json 等多种策略",
+    "自动检测邮箱、信用卡、SSN、电话、IP、出生日期、护照等 PII 类型，并可递归处理 JSON 与数组字段",
+    "提供管理 API 与 Web 仪表盘，含 Prometheus 指标、OpenTelemetry 追踪、审计日志及配置热重载"
+   ],
+   "use_cases": [
+    "需要在查询链路对个人敏感数据脱敏且不改动应用代码的环境",
+    "受 GDPR 等合规要求约束、需审计日志与追踪的数据库访问场景",
+    "测试环境中需要确定性掩码输出以保证数据一致性"
+   ]
+  },
+  "sha": "94e1384bd04a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a74bf7406f5": {
+  "identity": {
+   "one_liner": "自托管 Linux 媒体服务器，整合本地影音库与免 API 密钥的 YouTube 频道监控。",
+   "review": "Fasy Media 是用 Go、React 与 SQLite 构建的自托管媒体平台，面向 Linux 用户，用于管理本地电影、剧集、音乐和个人视频，并通过官方 RSS/Atom 源监控 YouTube 频道更新，无需 Google API 密钥。支持 Docker Compose、原生编译和 systemd 三种部署方式，播放仅链接回 YouTube 而不下载视频。路线图包含 Android TV、DLNA 等，目前尚未实现。",
+   "highlights": [
+    "提供个人媒体库管理，自动扫描文件系统并检测元数据与字幕，支持观看历史、继续观看和收藏功能",
+    "通过粘贴频道 URL、@handle 或频道 ID 监控任意 YouTube 频道，基于 RSS 轮询实现，不依赖 Google API 密钥",
+    "支持 HTTP Range 直接播放与按需 FFmpeg HLS 转码，兼容 WebVTT/SRT 外挂字幕及倍速播放"
+   ],
+   "use_cases": [
+    "在 Linux 服务器或 NAS 上自托管家庭影音库，供局域网内多用户访问",
+    "集中追踪多个 YouTube 频道的更新，并通过统一信息流与稍后观看队列管理内容",
+    "以 Docker、systemd 或原生编译方式部署个人媒体服务，可自选仅监听本地或开放局域网访问"
+   ]
+  },
+  "sha": "4a74bf7406f5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

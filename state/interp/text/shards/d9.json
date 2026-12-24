@@ -4472,5 +4472,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8ce099c4c677": {
+  "identity": {
+   "one_liner": "内嵌于 Android Debug 构建的应用内调试 MCP 服务器与浏览器检查面板",
+   "review": "DroidXRay 通过 debugImplementation 依赖在 Debug 应用内启动调试服务，暴露 MCP 接口与浏览器面板（默认端口 18080），供 Claude Code、Cursor 等 AI 工具和开发者读取 OkHttp 请求、编辑 Room/SQLite 与 SP/DataStore/MMKV 存储、查看实时屏幕与 View/Compose UI 树，并提供崩溃后日志与失败请求留存。需 Android API 23+ 与 Kotlin 2.0+，Release 使用 noop 桩。",
+   "highlights": [
+    "提供 14 个内置 MCP 工具与 7 个浏览器标签页，覆盖网络抓包与实时 Mock、数据库编辑、键值存储、沙盒文件、实时屏幕与 UI 层级、应用日志及崩溃记录",
+    "支持 Live mock 修改接口状态码、响应体与延迟而无需重新编译；崩溃后自动保存堆栈、最近 20 条日志与 12 条失败请求",
+    "Release 构建使用 droidxray-noop 桩，可选依赖缺失（如 MMKV、Compose）不会导致崩溃，支持 SQLCipher 加密库注册与自定义工具注册"
+   ],
+   "use_cases": [
+    "AI 辅助调试：让 Claude Code/Cursor 直接读取 401/500 响应、数据库与存储内容来定位 Bug",
+    "无需重新构建即可测试接口异常场景（mock 状态码/响应体/延迟）",
+    "通过浏览器面板以表格方式查看编辑 SQLite/Room 行、导出 .db 文件、检查 Compose/UI 布局"
+   ]
+  },
+  "sha": "8ce099c4c677",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e1a28676094": {
+  "identity": {
+   "one_liner": "Swift 原生的 Apple Mail MCP 服务器，直接读 SQLite 本地邮件库并支持 IMAP/SMTP 直连",
+   "review": "该项目为 macOS Apple Mail 提供 MCP 服务器，实现 65 个工具，覆盖搜索、读取、批量导出、撰写和管理。读取路径直接访问 Mail 本地 SQLite 与 .emlx 文件（需完全磁盘访问权限），写入经 AppleScript 或 IMAP/SMTP 直连。通过 Claude 插件市场安装，需手动授予 FDA、Automation 等权限。仅适用于 macOS。",
+   "highlights": [
+    "读取路径直接访问 Mail 本地 SQLite 存储和 .emlx 文件，支持按主题/发件人/收件人/日期搜索",
+    "提供 65 个工具，包括批量导出（每批最多 50 封邮件）为 Markdown、附件保存、规则/签名/VIP/智能邮箱管理",
+    "撰写操作不通过 AppleScript 注入邮件正文，支持 append_draft 后经 SMTP 发送、显式 IMAP 变更，并提供 CHE_MAIL_APP_ACCESS 环境变量禁用 Mail 应用访问"
+   ],
+   "use_cases": [
+    "让 MCP 客户端在本地搜索、读取和批量导出 Mail 邮件及附件",
+    "通过 MCP 自动化撰写、回复、转发、移动、标记和删除邮件",
+    "绕过 Mail 应用，经 IMAP/SMTP 直接创建和发送草稿"
+   ]
+  },
+  "sha": "6e1a28676094",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2265ce15d282": {
+  "identity": {
+   "one_liner": "自托管巡检系统：一键巡检 HTTP/数据库/Linux 主机并产出报告与告警",
+   "review": "IIMS 是一个以服务端为唯一形态的自托管巡检系统，面向运维与开发人员，用于对 HTTPS 应用、MySQL/Redis/Doris 数据库、Linux 主机及 Flink CDC/RocketMQ/K8s 中间件执行一键巡检。系统生成自包含 HTML 日报与 Excel 周报，支持飞书/邮件/企微通知、指标时序、阈值告警与可选的大模型解读；2.0.0 起移除了桌面 GUI 与 CLI，仅保留 iims-server 入口。",
+   "highlights": [
+    "支持 HTTPS 应用、MySQL/Redis/Doris、Linux 主机及三类中间件的一键巡检，产出 HTML 日报与 Excel 周报",
+    "提供阈值型主动告警、运维待办闭环、飞书/SMTP/企微通知通道与服务端自监控",
+    "包含组合鉴别（密码+TOTP）、三类全局职责分离与项目级 RBAC；AI 能力默认关闭且只做解读层"
+   ],
+   "use_cases": [
+    "团队需要定期批量巡检内网应用、数据库与 Linux 主机并生成可分享的报告",
+    "需要对磁盘/内存/证书临期/慢 SQL 等指标配置阈值告警与待办跟踪",
+    "需要多用户、角色隔离与 MFA 鉴权的自托管巡检平台"
+   ]
+  },
+  "sha": "2265ce15d282",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3cd33cf88fb3": {
+  "identity": {
+   "one_liner": "面向协会与公民行动团体的葡萄牙语网站，基于 SvelteKit 构建",
+   "review": "这是用 SvelteKit 开发的葡萄牙语网站系统，供居民协会、文化体育协会及公民行动团体发布新闻、活动、文档和立场声明，并配有管理后台。项目源自里斯本一个居民协会网站，以 MIT 许可证开源，可通过修改 src/lib 下的配置文件适配不同组织。运行需要 Node.js 24 和 MariaDB 11.4，部署在支持 Node.js 的主机上，非静态站点。",
+   "highlights": [
+    "提供机构页面、新闻、活动、文档与联系信息等板块，后台支持草稿、预览、审计日志及邮箱验证码加身份验证器两步登录",
+    "可选会员模块支持会费、入会费、单次捐赠及对接外部会员登记系统（如 QuotaGest），不含在线支付功能",
+    "提供本地配置脚本、数据库迁移与种子数据，并包含规则测试、MariaDB 集成测试和浏览器路径测试"
+   ],
+   "use_cases": [
+    "居民协会、文化或体育协会发布新闻、活动与文档并管理后台内容",
+    "无会费的公民倡议团体（如住房或出行议题的倡导运动），可关闭会员与合作商家模块使用",
+    "需替换旧网站的组织，可在 redirects.ts 中配置旧地址重定向"
+   ]
+  },
+  "sha": "3cd33cf88fb3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

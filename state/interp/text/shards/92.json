@@ -4159,5 +4159,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f189b592107a": {
+  "identity": {
+   "one_liner": "面向5651合规的日志封存工具：rsyslog收集设备日志，逐日SHA-256哈希成链并取RFC 3161时间戳。",
+   "review": "Damga将防火墙、DHCP、热点设备经syslog（UDP/TCP 514）发来的日志按来源IP分日存储，日结后压缩、计算SHA-256并与前日哈希成链，辅以可配置间隔（默认每小时）的中间封印与RFC 3161/Kamu SM时间戳，默认保留730天并定期校验。面向受土耳其5651号法令约束、需留存IP分配记录的网络运营方（酒店、咖啡馆、学校等）。规则由MariaDB触发器强制执行，防止篡改链记录、删除未到期数据。基于PHP 8.3、MariaDB、rsyslog与Nginx，不依赖Composer包或CDN，在Ubuntu Server 22.04/24.04上一条命令安装。",
+   "highlights": [
+    "通过rsyslog按来源IP收集防火墙、DHCP、热点日志，未识别来源自动建源并在面板标记",
+    "每日封印采用哈希链（SHA-256(前链|源号|日期|片段|文件摘要)）并获取RFC 3161时间戳（.tsr文件），每小时可对开放日文件做中间封印",
+    "定期校验（默认每7天）重算哈希、比对中间封印并用openssl ts -verify验证时间戳，异常时邮件通知"
+   ],
+   "use_cases": [
+    "需按5651号法令留存IP分配记录并提供可独立验证包的网络服务场所（酒店、咖啡馆、学校、医院、办公访客网络）",
+    "针对检察机关或监管机构的数据请求，按IP/MAC筛选并输出带请求方、页数、日期记录的导出包",
+    "对pfSense/OPNsense、MikroTik、FortiGate及Linux/Windows DHCP（NXLog）设备的syslog集成与多角色（管理员/操作员/监控者）TOTP双因子管理"
+   ]
+  },
+  "sha": "f189b592107a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a42b84fda1a1": {
+  "identity": {
+   "one_liner": "Fly Machines 参考页面：按需在 Fly.io 全球区域启动与伸缩 Firecracker microVM。",
+   "review": "该仓库是一个 Fly Machines 参考页面（Windows 10/11 环境标注为可用），以问答形式记录一位后端工程师的日常工作流：从 fly.toml 配置起步、fly launch 创建应用、fly deploy 滚动替换、fly machine update 单机调参、fly scale count 控制实例数等。面向在 Fly.io 上运行 API 后端与后台任务的工程师。README 注明为独立文档，与 Fly.io、AWS、Microsoft 无隶属关系。",
+   "highlights": [
+    "提供以 fly.toml 为起点的配置化工作流，含 fly launch/fly deploy/fly machine update/fly scale count 等命令的使用方式",
+    "README 声明支持 Windows 10/11，标注状态为 Working，采用 MIT 许可，版本 v1.0",
+    "包含经验问答与速查表，涵盖 auto-stop、区域数量、机型大小、部署策略、Volumes 等主题"
+   ],
+   "use_cases": [
+    "在小客户项目中按区域运行 API 后端与后台 worker，并在流量下降时停机",
+    "初次接触 Fly Machines 的开发者了解日常运维命令流程",
+    "项目交接前核对版本锁定、区域列表与实例数量配置"
+   ]
+  },
+  "sha": "a42b84fda1a1",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cbd43e8f6570": {
+  "identity": {
+   "one_liner": "链动小铺本地监控与 Sub2API 账号运营工作台",
+   "review": "TIDEMARK 是一个本地优先的工作台，整合链动小铺的价格/库存监控、价格记录、订单查询、官方支付下单与 Sub2API 账号运营功能，数据保存在本机 SQLite（backend/monitor.db）。面向需要监控该平台商品并管理 Sub2API 账号的用户，通过 start.cmd/start.sh 一键启动前后端服务。注意：登录、OAuth 导出与一键复活功能仅在 Windows 下可用，登录与复活需访问 OpenAI/ChatGPT，需配置系统代理。",
+   "highlights": [
+    "支持店铺与商品价格监控，提供 5/7/30/90 天价格与库存趋势记录及区间均价、最低价明细",
+    "提供 Sub2API 一键复活功能，检测 401/掉授权账号后先续期、失败则用本地凭证登录并原地更新，保留分组与代理",
+    "账号仓库支持邮箱、邮箱----密码、邮箱----密码----2FA 密钥三种格式，支持批量登录、JSON 推送与定时自动化"
+   ],
+   "use_cases": [
+    "监控链动小铺商品的库存、价格变动，并按目标价自动创建官方订单获取支付链接",
+    "管理 Sub2API 账号的批量登录、授权转换、401 复活与分组导入分配",
+    "查询订单状态、查看店铺排行与分类价格行情对比"
+   ]
+  },
+  "sha": "cbd43e8f6570",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

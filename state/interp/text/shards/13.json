@@ -4482,5 +4482,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6be88d7d141e": {
+  "identity": {
+   "one_liner": "Rust 嵌入式时序数据库，进程内同步 API，按名称/标签/时间查询",
+   "review": "tsink 是面向 Rust 应用的嵌入式时序数据库，可将传感器读数、指标或行情数据存于内存或本地目录，并提供按名称、标签与时间范围查询的同步 API。数据模型为「指标名+完整标签集」构成的序列，每序列绑定一种值类型；支持批量写入、降采样与聚合。构建需 Rust 1.90 及以上和 C 编译器（Zstandard），1.0 版本要求全新数据库目录，升级需先导出数据。",
+   "highlights": [
+    "支持内存或本地目录两种存储方式，目录模式通过 WAL 提供三种持久化级别（Sync/Periodic/NoWal），重开时恢复已提交写入",
+    "时间戳为有符号纳秒整数（可配置精度），区间含头不含尾，读取按时间戳排序并去重；提供 aggregate/downsample/iter 快照流式读取",
+    "支持数据保留策略、写入者限制、序列数量与内存预算配置，handle 可克隆跨线程共享，提供 db.stats() 跟踪用量"
+   ],
+   "use_cases": [
+    "在 Rust 应用进程内存储和查询传感器读数、运行指标或行情数据，无需独立数据库服务",
+    "需要按标签筛选序列子集、聚合或降采样窗口汇总时序数据的监控类应用",
+    "需要配置数据保留期并在重启后恢复数据的本地嵌入式存储场景"
+   ]
+  },
+  "sha": "6be88d7d141e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "554b4179177e": {
+  "identity": {
+   "one_liner": "本地优先的多平台消息收件箱，聚合 Google Messages、WhatsApp 和 Signal，提供 Web、macOS 应用和 MCP 接口。",
+   "review": "OpenMessage 是一个运行在本地的消息工作区，通过 mautrix/gmessages 库连接 Google Messages（支持 SMS/RCS），并可链接 WhatsApp 和 Signal 作为配套设备，将三类会话汇入同一个 SQLite 本地收件箱。用户可通过 macOS 原生应用、localhost Web UI 或 MCP 客户端（如 Claude Code）访问。配对采用 Google 账号加 emoji 确认方式（不再支持二维码），服务器 API 需控制令牌认证。",
+   "highlights": [
+    "支持 Google Messages（SMS/RCS）、WhatsApp、Signal 三种消息路由，统一本地收件箱",
+    "提供 stdio、Streamable HTTP、SSE 三种 MCP 传输方式，可接入 Claude Code 等 MCP 客户端",
+    "包含浏览器端排队发送（带幂等键）、定时发送、草稿、收藏会话、媒体与回复/转发功能"
+   ],
+   "use_cases": [
+    "在 Mac 或浏览器中读取和发送 Android 手机的 SMS/RCS 消息",
+    "通过 MCP 协议让 Claude Code 等客户端读取或操作本地消息收件箱",
+    "在 Linux systemd 服务中部署长驻消息同步，并配合 Chrome 配置文件自动修复 Google 会话 cookie"
+   ]
+  },
+  "sha": "554b4179177e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1fb5d67fda2b": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的 Django + React 框架，公共代码以版本化包提供",
+   "review": "Karni 是一个开源 Django + React 框架，用于配合 AI 编码代理构建 Web 应用和网页游戏。序列化器、权限、admin、React 页面、游戏引擎等公共代码以 Python/ npm 版本化包提供，代理只编写领域模型或游戏规则；`karni check` 在代理手写框架已提供代码时使构建失败。需 Python、Node 20.19+、PostgreSQL、Celery，Apache-2.0 许可。",
+   "highlights": [
+    "提供 `karni new`、`karni build`、`karni check`、`karni upgrade` 等命令，及七种应用配方（recipes）",
+    "声明模型和访问规则后生成 REST API、admin、RBAC、React 页面、TypeScript 类型、测试与演示数据",
+    "游戏侧提供 karni-game 与 @karni/game，包含场景、输入、碰撞、存档、积分与金币的服务端逻辑"
+   ],
+   "use_cases": [
+    "用 AI 编码代理从一行描述生成带支付、角色、admin 的全栈应用",
+    "构建含存档、排行榜、玩家钱包的网页游戏",
+    "维护多个 Django + React 项目并希望上游修复通过升级包同步"
+   ]
+  },
+  "sha": "1fb5d67fda2b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87912c9de505": {
+  "identity": {
+   "one_liner": "面向 GaussDB 的 Flink 连接器，提供 JDBC 读写与 CDC 变更捕获",
+   "review": "该项目是华为云 GaussDB 的 Flink 连接器实现，按实例类型区分模块：JDBC 模块用于通过 Flink 读写数据库，CDC 模块用于捕获数据变更，透明多写专用版通过 CMS 与租户认证读取并行逻辑复制流，并以 CSN、WAL-ID、LSN 三段位点标识进度。适用于在 HCS 透明多写实例或常规 GaussDB 上运行 Flink 作业的团队；部署前需配置 wal_level、复制权限、HBA 规则和专用复制槽，且同一类加载路径只能部署一种 CDC 实现。",
+   "highlights": [
+    "提供 JDBC Source/Sink 模块用于读写数据库，CDC 模块用于捕获数据变更",
+    "透明多写专用版通过 CMS 和租户认证读取并行逻辑复制流，使用 CSN,WAL-ID,LSN 三段位点",
+    "提供 Fat 与 Thin 两种包格式，Fat 包内置 507 CloudNative JDK8 驱动"
+   ],
+   "use_cases": [
+    "在 HCS GaussDB 透明多写实例上运行 Flink 增量作业，从多个写节点捕获变更",
+    "在常规 GaussDB 上通过 Flink SQL 或 DataStream 执行 JDBC 读写",
+    "需配合专用并行逻辑复制槽、checkpoint 持久化存储的 CDC 数据采集任务"
+   ]
+  },
+  "sha": "87912c9de505",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c828eb08371": {
+  "identity": {
+   "one_liner": "基于 Go + Wails v3 + React 的桌面数据库编辑器，支持 SQL 与 MongoDB 类数据库。",
+   "review": "Quire 是一个用 Go、Wails v3 与 React 构建的桌面数据库编辑器，支持 PostgreSQL、MySQL/MariaDB、SQL Server、Oracle、SQLite、ClickHouse、DuckDB 等 SQL 数据库，以及 MongoDB、DocumentDB（mongo shell JavaScript）和 Azure Cosmos DB。面向需要在本地连接多种数据库的开发者与运维人员，提供模式树浏览、查询执行、结果分页和导入导出。部分功能有平台限制：DuckDB 仅存在于带 duckdb 标签的构建中，Cosmos DB 仅支持查询，Oracle Instant Client 未随包捆绑。",
+   "highlights": [
+    "支持 14 种数据库连接，SQL 类使用各自驱动（pgx v5、go-sql-driver/mysql、godror/go-ora 等），MongoDB 与 DocumentDB 通过内嵌 goja 引擎运行 mongo shell JavaScript",
+    "连接具备自愈机制：读取自动重试，结果翻页在活跃连接上重新执行查询而无需重连或重跑脚本",
+    "提供导入导出能力，如 PostgreSQL 的 COPY、MongoDB 的 JSON Lines、JSON 数组与 mongodump 兼容 BSON（可 gzip）"
+   ],
+   "use_cases": [
+    "在单一桌面应用中连接并管理多种 SQL 与 NoSQL 数据库，浏览模式树并执行查询",
+    "通过 mongo shell JavaScript 语法查询、编辑 MongoDB/DocumentDB 文档并管理索引",
+    "通过 SSH 隧道访问 VPC 内的 DocumentDB 集群或其他受限网络中的数据库"
+   ]
+  },
+  "sha": "2c828eb08371",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

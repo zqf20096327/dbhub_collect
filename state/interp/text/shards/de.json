@@ -4171,5 +4171,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "767c1ea178a5": {
+  "identity": {
+   "one_liner": "开源桌面 SQL 工作台，支持 MySQL/PostgreSQL/SQLite，内置 MCP 服务器供 AI 代理查询数据库",
+   "review": "Tabularis 是一个开源桌面 SQL 工作台，用于连接和管理 MySQL/MariaDB、PostgreSQL、SQLite 数据库，另可通过插件安装 30+ 种数据库驱动（如 ClickHouse、Oracle、MongoDB 等）。它内置 MCP 服务器，允许 AI 代理浏览模式结构和执行查询，默认写操作需人工批准。功能涵盖连接管理（SSH 隧道、Docker 容器连接、Keychain 密码存储）、ER 图可视化、SQL 笔记本、数据导入导出。适合需要图形化数据库客户端并希望接入 AI 辅助查询的开发者和数据工程师使用。",
+   "highlights": [
+    "内置 MCP 服务器，AI 代理可探索 schema 并执行查询，写操作默认需批准",
+    "通过插件机制支持 30+ 额外数据库驱动，插件可用任意语言以 JSON-RPC over stdio 实现",
+    "提供 SQL 笔记本（SQL+Markdown 单元格）、AI 文本转 SQL（支持本地 Ollama 模型）、可视化 EXPLAIN 执行计划图、交互式 ER 图"
+   ],
+   "use_cases": [
+    "开发者需要跨多种数据库（关系型及 MongoDB、Redis、ClickHouse 等非关系型）进行图形化管理、查询和数据导入导出",
+    "团队希望通过 MCP 协议让 AI 代理安全地探索数据库结构和执行查询（写操作需人工审批）",
+    "需要通过 SSH 隧道或连接 Docker 容器（包括端口未发布的容器）管理远程或本地数据库"
+   ]
+  },
+  "sha": "767c1ea178a5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c45184ba334": {
+  "identity": {
+   "one_liner": "单 JAR 启动的异构数据库同步引擎，含全量、轮询增量与日志 CDC。",
+   "review": "Jync 捷同是用于异构数据库间结构与数据同步的开源工具，面向信创迁移与数据集成场景。单 JAR 运行，浏览器内完成建连接、选表与调度配置，支持 36 种数据库（含 19 种国产库）并允许自定义 JDBC 类型。自身不依赖 Kafka/ZooKeeper，日志 CDC 覆盖 MySQL、Oracle、达梦、PostgreSQL 系等六类源库；运行需 JDK 17+，部分数据库驱动需自备 jar。",
+   "highlights": [
+    "提供全量（keyset 分块并行、检查点续传）、轮询增量与六类日志 CDC 三种同步通路，支持缺表自动建表与方言类型映射",
+    "支持一源多目标分发、ETL DAG 工作流、Redis 缓存投影，以及 Kafka/RocketMQ 事件目标与源双角色",
+    "元数据库可选 H2 及 MySQL/PostgreSQL/Oracle/达梦等，支持国密加密套件与 Docker/Kubernetes 部署，内网离线可用"
+   ],
+   "use_cases": [
+    "信创数据库迁移与异构库间持续数据同步",
+    "生产库实时同步及热点表投影为 Redis 缓存",
+    "按 SQL 取数的报表加工、跨库取数与 DAG 任务编排"
+   ]
+  },
+  "sha": "4c45184ba334",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6be74fdb790e": {
+  "identity": {
+   "one_liner": "自托管的构建产物与大型文件仓库，支持 UPack、OCI、npm、Git LFS 等协议。",
+   "review": "Arkvory 是一个部署在自有服务器上的制品仓库，用于存储构建产物、软件包、容器镜像和大文件，并通过 HTTP API、命令行客户端 arkvoryctl、TypeScript SDK、OCI registry、Git LFS 和 npm registry 提供访问，面向部署代理、CI/CD 流水线与开发团队。上传分片且可断点续传，单对象上限约 10 TiB，文件经 SHA-256 校验。支持阶段晋升、保留策略、定时备份，以及基于 DRBD/Pacemaker 的单站点高可用；Docker Compose 与 Windows 部署仅支持独立模式，内容存储为本地目录，未实现 S3。",
+   "highlights": [
+    "支持 UPack、OCI（Docker/Podman/Helm/ORAS）、npm、Git LFS 及原始文件传输等多种协议与客户端",
+    "分片上传可在断线或重启后继续，下载支持 HTTP Range 续传，单对象可达约 10 TiB，文件经 SHA-256 校验",
+    "提供保留策略（保留每包最近 N 个构建）、配额、多存储卷、定时备份代理与单站点高可用集群（DRBD 9 + Pacemaker + fencing）"
+   ],
+   "use_cases": [
+    "为 CI/CD 流水线和部署代理提供构建产物的版本化存储与按阶段（qa/release/prod）的晋升分发",
+    "作为 Unity Package Manager 的 npm registry 和 Git LFS 服务器，管理游戏项目的大型资源文件",
+    "在自有服务器上集中管理容器镜像、SBOM、签名、报告等附件与元数据"
+   ]
+  },
+  "sha": "6be74fdb790e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af44d1b59d9b": {
+  "identity": {
+   "one_liner": "跨云免费额度组合部署的 CLI，以 stack.yaml 编排并在代码中强制各家条款",
+   "review": "FreeWeave 是开源 CLI，将 Cloudflare、Neon、Render 等十五家云服务商的免费层组合成一个应用栈：通过 stack.yaml 声明组件，自动选商、部署并填充连接串与 CORS，跨云私有连接经签名验证。内置条款合规检查（每商单账号、不自动注册、30 天迁移限制），部分服务商用量靠估算。适合想在免费额度上运行真实应用、需遵守各商条款的开发者。",
+   "highlights": [
+    "支持十五家服务商、七层组件（前端/后端/数据库/存储/队列/邮件/可观测性），单配置部署并自动填写连接信息",
+    "@freeweave/mesh 实现跨云内部连接验证与签名，提供 Node、Python、Java 零依赖辅助库，密钥轮换无停机",
+    "以代码强制免费条款：单账号限制、commercial 过滤、intent 条款、90 天复审标记及用量可视（status/capacity/watch）"
+   ],
+   "use_cases": [
+    "将前端、后端、数据库等组件分别部署到不同服务商的免费层并互相联通",
+    "在浏览器外用 npx freeweave demo 本地演练栈方案，或用 adopt 只读接入既有免费资源",
+    "开发 dev/staging/prod 多环境隔离的零成本个人项目或小型应用部署"
+   ]
+  },
+  "sha": "af44d1b59d9b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc2bea392224": {
+  "identity": {
+   "one_liner": "基于 Python 标准库与 SQLite 的 Telegram 群聊机器人，模拟群友式对话并具备蒸馏记忆机制",
+   "review": "柴柴是一个运行在 Telegram 群组中的聊天机器人，使用 Python 标准库和内置 SQLite 实现，无第三方依赖，通过 OpenAI 兼容接口接入大语言模型。它将群消息按游标增量提炼为事实、攻略、老梗等类别落盘，并跨全历史生成群友画像。面向需要长期运行群聊机器人的 Telegram 群主，支持 Python 直跑、Docker Compose 和 Systemd 三种部署方式，需在 .env 中配置 Bot Token、主人 ID 与 LLM 接口。",
+   "highlights": [
+    "仅依赖 Python 标准库与内置 SQLite（含 FTS5 全文检索），无需 pip install，MIT 协议开源",
+    "从群聊全历史按游标增量提炼 fact/playbook/lore/consensus 等记忆并按时间轴分桶合成总纲，各群记忆相互隔离",
+    "内置单文件 Web 管理后台（默认 127.0.0.1:8096），支持在线改配置、Skill 商店、群友画像查看与 SQLite 快照导出，管理员密码以 PBKDF2 哈希存储"
+   ],
+   "use_cases": [
+    "需要机器人在 Telegram 群中旁听并参与群聊、总结聊天记录或统计群活跃度的群主",
+    "想在群内用自然语言现场教机器人新技能、补充知识库或导入贴纸包、不依赖固定命令格式的场景",
+    "需要本地保存群聊记忆与群友画像、并通过 Web 后台在线管理配置和数据的自托管环境"
+   ]
+  },
+  "sha": "dc2bea392224",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d909a6f2d79c": {
+  "identity": {
+   "one_liner": "自托管开源 AI Wiki：智能体为文档撰写逐行带引用的知识页并持续更新",
+   "review": "KiWi 是面向组织文档的开源 RAG Wiki 与搜索引擎。用户导入法规、报告、幻灯片、扫描件等资料后，AI 智能体据此撰写 Wiki 页面，每行附引用并在独立调用中逐行核验；资料出新版本时仅修订受影响的行。人与 LLM 助手经 MCP 或 REST 在同一权限下检索页面与原文。支持 PDF、Office、韩文 HWP 等。",
+   "highlights": [
+    "每行引用来源，无引用或数据无出处的行在发布前被移除，可一键查看原文段落",
+    "检索结合 BM25 与段落向量并由交叉编码器重排，提供 MCP 服务器与 REST API",
+    "支持 PDF、Word、PowerPoint、Excel、HWP/HWPX、网页、邮件、图像等格式，界面支持英文与韩文"
+   ],
+   "use_cases": [
+    "组织内法规、标准、报告等文档的 Wiki 构建与持续维护",
+    "为人员与 LLM 助手提供基于文档的检索问答（MCP/REST）",
+    "在离线或气隙网络中以自有 GPU（vLLM、Ollama）部署文档知识库"
+   ]
+  },
+  "sha": "d909a6f2d79c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

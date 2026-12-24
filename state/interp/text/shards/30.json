@@ -3955,5 +3955,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4280e56a83bc": {
+  "identity": {
+   "one_liner": "本体驱动的代码库索引与查询服务，解析为本地图数据库并暴露 MCP 工具",
+   "review": "CodeExplorer 将多语言代码库增量索引到本地 SQLite 数据库（.ce/graph.db），内置 Cypher-to-SQL 编译器，通过 CLI 和 stdio MCP 服务器暴露 19 个工具，供开发者和 AI 编码代理查询调用链、依赖、数据血缘等信息。以独立 Rust 原生二进制和 VS Code 扩展分发，支持 Homebrew、GitHub Releases 与 VS Marketplace/Open VSX 安装；v1 C#/.NET 版本已归档于 legacy/v1 分支。",
+   "highlights": [
+    "提供 CLI 与 stdio MCP 服务器共 19 个工具，涵盖符号搜索、调用链追踪、影响分析、数据血缘查询和只读 Cypher 执行",
+    "以零依赖 Rust 原生引擎将仓库索引进单个本地 SQLite 数据库（.ce/graph.db），实体遵循 5 层图本体 schema",
+    "支持基于 YAML 规则的 Semantic Invariant Gates 与 SHA-256 ratchet 基线，可在 CI 中检查跨服务结构不变式"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Gemini CLI 等 AI 编码代理提供本地代码库的调用链、影响范围与数据血缘上下文",
+    "在 CI 中以声明式规则和基线机制检查跨服务、分层与数据归属的结构规则",
+    "在 VS Code 中查看微服务、端点、消息流、数据库表、云资源与 CI/CD 流水线的连接关系"
+   ]
+  },
+  "sha": "4280e56a83bc",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "542d55cbcad2": {
+  "identity": {
+   "one_liner": "JavaScript 机场数据查询库，内置数据集，支持按 IATA/ICAO 等多条件检索与本地时间计算",
+   "review": "该库以 npm 包形式内置约 18,800 个机场的数据集，提供按 IATA、ICAO、FAA 代码及城市、国家、大洲等条件的查询，并实现排序搜索、地理邻近检索、大圆距离计算、GeoJSON 路线生成和基于 IANA 时区与内置 Intl API 的夏令时感知本地时间函数。支持 ESM 与 CommonJS，另提供约 620 KB 的 lite 入口。注意 utc 字段为固定的七月快照，在实行夏令时的地区冬季会不准确。",
+   "highlights": [
+    "内置约 18,800 个机场数据，支持 IATA、ICAO、FAA 代码及城市、国家、大洲、类型等多条件查询，无外部运行时依赖",
+    "提供带排序与容错的城市感知搜索、按半径的邻近检索、机场间大圆距离与方位计算，以及可输出 GeoJSON 的路线构建函数",
+    "基于机场 IANA 时区和内置 Intl API 实现 UTC 偏移与本地时间的夏令时感知计算，支持 ESM 与 CommonJS"
+   ],
+   "use_cases": [
+    "为航班查询、行程规划类应用提供机场代码检索与自动补全搜索",
+    "在地图（Leaflet、Mapbox、MapLibre 等）上绘制机场点位与航线 GeoJSON",
+    "计算机场当地时间、UTC 偏移及两机场间时刻与时差转换"
+   ]
+  },
+  "sha": "542d55cbcad2",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e0552a62934c": {
+  "identity": {
+   "one_liner": "双语（阿拉伯语RTL/英语LTR）多行业B2B CRM，基于Firebase认证与PostgreSQL工作区隔离API",
+   "review": "该项目是一个支持阿拉伯语与英语双语界面的B2B CRM，用于管理公司、联系人、商机、活动、跟进及表格数据导入。前端为React 19 + Vite SPA，后端通过Express或Vercel函数访问PostgreSQL（Neon）。浏览器不直连数据库，所有读写经服务端API并验证Firebase ID令牌，以复合外键实现工作区级租户隔离。README提到项目正处于向Next.js App Router单应用迁移的中间状态（D-009阶段门槛）。安装需Node.js 24.15+/26.x、pnpm 12.23.0、PostgreSQL 16+与Firebase项目，亦提供scripts/rig-up.sh本地一次性开发环境。",
+   "highlights": [
+    "支持CSV、多工作表XLSX及Google Sheets导入，含模板、去重、错误报告与撤销机制",
+    "阿拉伯语感知搜索，规范化alef变体、声调符、阿拉伯-印度数字等字形差异",
+    "提供工作区限定的PostgreSQL API、参数化查询、服务端表/列名白名单及复合外键租户约束"
+   ],
+   "use_cases": [
+    "需要阿拉伯语RTL界面与阿拉伯文本搜索的B2B销售与客户管理",
+    "将电子表格数据批量导入CRM并进行去重处理",
+    "通过Vercel单项目或自托管Express运行多租户CRM工作负载"
+   ]
+  },
+  "sha": "e0552a62934c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2bea40cf75ce": {
+  "identity": {
+   "one_liner": "用单个 lead 会话管理 Claude Code/Codex 多 worker 的 CLI 工具",
+   "review": "hive 是一个 npm 分发的 CLI 工具，通过 MCP 服务器和 hooks 让一个 lead 会话生成并管理多个 Claude Code 或 Codex worker，每个 worker 运行在可见的 tmux 窗格中，状态通过 CLI 自身的 hooks 上报并写入 ~/.hive/hive.db 的共享 SQLite（WAL 模式）数据库。要求 macOS、Node ^22.14.0 || >=23.6.0 和 tmux。按设计为单用户，由作者本人在 macOS 上日常使用，测试套件在 Linux CI 上运行，MIT 许可。",
+   "highlights": [
+    "每个 worker 运行在真实 tmux 窗格中，可读取和输入，lead 分离后 worker 继续运行",
+    "无守护进程，所有实例读写同一 SQLite（WAL 模式）数据库；MCP 服务器、hooks 和调度器不发出外网请求",
+    "提供 hive queen/portfolio/next 跨项目命令，queen 仅通过各项目的 lead 写入且记录每次写入"
+   ],
+   "use_cases": [
+    "在单机单用户环境中由一个 lead 会话分派和监控多个编码 agent worker",
+    "需要在多个项目间汇总状态、由单一 lead 统一读取和分派的开发者工作流",
+    "希望 worker 状态持久化于本地数据库、并在会话结束后仍可接管查看的场景"
+   ]
+  },
+  "sha": "2bea40cf75ce",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed938a3cd240": {
+  "identity": {
+   "one_liner": "自托管个人网页邮件客户端，单 Go 二进制聚合多邮箱",
+   "review": "Epistra 是面向单一所有者的自托管 webmail 客户端，通过 OAuth（Gmail、Microsoft Graph）和 IMAP/SMTP 连接多个邮箱并聚合到统一收件箱。程序以单 Go 二进制运行，内嵌 Svelte SPA，数据本地存储于 SQLite（默认）或 PostgreSQL。部署可用 Docker 或从源码构建（Go 1.27.5+、Node 22、pnpm 10），首次启动通过日志中的一次性设置码完成 Web 向导配置。",
+   "highlights": [
+    "支持 Gmail/Microsoft Graph OAuth 及通用 IMAP/SMTP，统一收件箱含会话线程与本地索引搜索",
+    "阅读器默认阻止远程内容并提供净化 HTML/纯文本视图，通知支持 ntfy、webhook 与 Web Push",
+    "内置 MCP 端点（/mcp），以作用域 bearer token 向 MCP 客户端暴露邮件工具"
+   ],
+   "use_cases": [
+    "个人在一个 Web 界面集中管理多个邮箱账户",
+    "需要远程内容拦截与本地邮件索引的隐私敏感阅读场景",
+    "将邮件工具接入 MCP 客户端以实现自动化读取或撰写"
+   ]
+  },
+  "sha": "ed938a3cd240",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

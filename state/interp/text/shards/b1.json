@@ -4183,5 +4183,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f2ef3cb9eb44": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core 10 与 EF Core 的自托管 Git 服务，单进程含 Web、Git/SSH 与后台任务",
+   "review": "GitCandy 是一个用 ASP.NET Core 10 与 EF Core 构建的自托管 Git 服务端，默认使用 SQLite，无需独立数据库服务器或外部 SSH 守护进程。它提供仓库托管（HTTPS/内置 SSH/Git LFS）、代码评审、Issue 与 PR 关联、标签发布、签名 Webhook，以及与 GitHub/GitLab/Gitee 的单向镜像（不含 LFS、Issue 和 PR）。可通过 Docker Compose 或 systemd/Windows Service 部署，IIS 不受支持；Web 登录要求 HTTPS。采用 MIT 许可证。",
+   "highlights": [
+    "单进程同时提供 Web 界面、Git over HTTP/SSH 和后台任务，默认使用 SQLite，可无需独立数据库服务器运行",
+    "支持 HTTPS 与内置 SSH 推送、Git LFS 大文件、行级评审、审批要求、分支保护、标签发布与签名 Webhook",
+    "提供对 GitHub、GitLab、Gitee 的单向 pull/push 镜像，并可从仓库设置中检查失败与重试；镜像覆盖分支和标签，不含 LFS、Issue 和 PR"
+   ],
+   "use_cases": [
+    "在自有服务器上托管私有或公共 Git 仓库（用户或团队命名空间），无需独立数据库与外部 SSH 守护进程",
+    "团队需要 Issue 与 PR 关联、行级评审、审批与分支保护的代码协作流程",
+    "从 GitHub、GitLab 或 Gitee 单向同步分支与标签镜像，并从标签创建发布、附带下载与签名 Webhook"
+   ]
+  },
+  "sha": "f2ef3cb9eb44",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7638e18d0532": {
+  "identity": {
+   "one_liner": "面向编码代理的 SQL 审计与设计技能，用纯 Markdown 规则覆盖模式、迁移、查询与 TS 数据层",
+   "review": "Database Deslop 是一个供编码代理使用的技能包，用于审计 SQL 模式、迁移、查询以及 TypeScript ORM/驱动层。其核心机制是把数据不变量放入数据库层而非应用代码执行，并提供 33 条规则，审计报告标注 confirmed/lead 并附覆盖清单。项目为纯 Markdown、无可执行代码，支持 Postgres、MySQL、SQLite 及多种 ORM 与驱动。",
+   "highlights": [
+    "提供 33 条规则，覆盖建模、迁移、租户访问、事务并发与查询规模五类场景",
+    "以纯 Markdown 编写、无可执行代码，按仓库实际使用的 ORM/驱动/运行时按需加载对应规则包",
+    "自带无外部依赖的校验脚本与可执行的 SQL accept/reject 测试用例，CI 在 Postgres 14/18、MySQL 8.4 和 SQLite 上运行"
+   ],
+   "use_cases": [
+    "让编码代理审计分支 diff 中新增的模式、迁移与查询",
+    "审计已有代码库中属于 bug 而非设计选择的规则违规项",
+    "设计新表时为每条不变量生成可在与生产同引擎的临时库上执行的 SQL 验证用例"
+   ]
+  },
+  "sha": "7638e18d0532",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a37311f55647": {
+  "identity": {
+   "one_liner": "数据库工程基础公开课程资料，含事务与 ACID 示例课。",
+   "review": "这是一个数据库工程入门教学仓库，提供公开大纲及事务与 ACID 的示例课程。内容以动手实验为主，包含转账回滚、索引、副本延迟等免费练习，每项附预期结果。学习者可在 SQLite 或 PostgreSQL 本地会话中直接运行 SQL 脚本；文档站点基于 VitePress，通过 npm 构建预览。",
+   "highlights": [
+    "提供可在 SQLite/PostgreSQL 新会话中直接运行的临时表转账回滚实验脚本",
+    "包含 ACID 与 PostgreSQL、事务与系统设计等课程章节及四个免费练习的大纲",
+    "附带基于 VitePress 的文档站点，支持 npm dev 预览与静态构建"
+   ],
+   "use_cases": [
+    "初学者通过本地 SQL 会话练习事务回滚与提交行为",
+    "查阅事务、索引、并发等主题的学习大纲",
+    "在本地构建并浏览课程文档站点"
+   ]
+  },
+  "sha": "a37311f55647",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f0f7f7ffa187": {
+  "identity": {
+   "one_liner": "基于 Cycle ORM 派生的 PHP 8.4+ Data Mapper ORM，兼容 Cycle API",
+   "review": "Arcano 是面向 PHP 8.4+ 的 Data Mapper ORM，从 Cycle ORM 2.x 派生，API 保持 Cycle 兼容（Arcano 命名空间），支持 SQLite、MySQL、PostgreSQL 和 SQL Server。包含注解实体、schema 编译、类型转换、迁移生成等组件，可运行于常驻 PAM worker。注意基准数据为项目自测结果，README 未包含第三方验证。",
+   "highlights": [
+    "API 在 Arcano\\ORM 与 Arcano\\Database 命名空间下与 Cycle 保持兼容，并包含 schema builder、注解实体和迁移组件",
+    "值通过绑定参数传入数据库，orderBy/groupBy 仅接受列名或 JSON 路径形式的纯字符串，其他 SQL 须经 Expression/Fragment 传入",
+    "支持日期时间语义区分：datetime/timestamp 存时间点，date/time 存日历值，连接默认时区为 UTC"
+   ],
+   "use_cases": [
+    "已有 Cycle ORM 代码基础的 PHP 项目，需要沿用 Cycle 文档与 API 的场景",
+    "需要生成实体与数据库差异迁移（GenerateMigrations）的项目",
+    "在 PAM 等常驻 worker 中运行 PHP 应用并需要每请求清理堆与事务的场景"
+   ]
+  },
+  "sha": "f0f7f7ffa187",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf6be7260e82": {
+  "identity": {
+   "one_liner": "本地优先的期末复习 AI 助教桌面应用，整合课件笔记真题与 AI 问答",
+   "review": "面向中国大陆大学生的期末复习桌面应用，将课程课件、笔记、真题与考试日程集中管理。基于 Electron + React + Python FastAPI Sidecar + SQLite 构建本地优先架构，提供 PDF 精读批注、双链笔记、自测、截图 OCR 与教务网页提取考试时间等功能。无模型 Key 时可用本地搜索或生成提示词；需管理员自建服务发放邀请码。",
+   "highlights": [
+    "支持导入 PDF/Markdown 资料与 ZIP 包（单包 ≤50MB、解压 ≤200MB、≤200 文件），保留历史版本与回收站恢复",
+    "支持截图 OCR 识别考试表格（Windows 本机识别）与从教务页面提取考试时间，适配正方 jqGrid 和奥兰表格",
+    "支持本地搜索、配置 DeepSeek API 或 Codex CLI，并提供授权只读 MCP 供外部工具查询"
+   ],
+   "use_cases": [
+    "将一门课的课件、笔记、真题集中管理并在阅读原文时提问",
+    "从截图或教务网页批量导入考试时间表并查看倒计时",
+    "在断网或无模型 Key 环境下进行本地阅读与记笔记"
+   ]
+  },
+  "sha": "cf6be7260e82",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4135,5 +4135,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "85895676276b": {
+  "identity": {
+   "one_liner": "以 Markdown 文章为主体的 PostgreSQL 及数据库技术学习资料库",
+   "review": "该仓库包含 PostgreSQL、Greenplum、PolarDB 等数据库相关的文章、系列课程目录和学习资料清单，内容按 36 个主题分类（如应用开发、备份恢复、内核原理等），并提供视频下载链接与 Docker 学习镜像说明。面向 DBA、架构师和业务开发者。文章以逐月目录的 Markdown 文件组织，可通过 git clone 获取全部内容。",
+   "highlights": [
+    "提供 36 个主题分类索引，覆盖应用开发、日常维护、监控、备份恢复、高可用、内核原理等方向",
+    "收录多套系列课程目录，包括 PostgreSQL 培训视频、PolarDB 公开课及 DuckDB、pgvector、Milvus 等源码学习文章汇总",
+    "所有文档按年月目录以 Markdown 文件存放，提供 git clone 方式获取；另含 Oracle 迁移 PostgreSQL、数据库选型等主题资料"
+   ],
+   "use_cases": [
+    "DBA 与开发者按主题查找 PostgreSQL 运维、优化、内核相关的中文文章",
+    "Oracle DBA 参考迁移 PostgreSQL 的学习路径与资料",
+    "搭建本地数据库学习环境（配合仓库提供的 Docker 镜像说明）"
+   ]
+  },
+  "sha": "85895676276b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "817a136e5ed3": {
+  "identity": {
+   "one_liner": "header-only 的 SQLite ORM 库，用成员指针把 C++17 结构体映射为表",
+   "review": "sqlite_orm 是一个仅含头文件的 C++ 库，依赖 libsqlite3，通过成员指针将 C++ 结构体映射为 SQLite 表，并提供编译期检查的 DSL 来编写查询。它提供 insert/get/update/remove 等 CRUD 接口，也支持 C++ named module 方式引入。注意其开源许可为 AGPL，MIT 许可需付费购买。适用对象为使用 C++17 及以上并需在代码中操作 SQLite 的开发者。",
+   "highlights": [
+    "提供 CRUD 接口、带 where/joins/GROUP BY 等条件的 select、复合查询、窗口函数与预编译语句",
+    "支持迁移（sync_schema）、触发器、索引、外键、虚拟表（FTS5、R*Tree）、事务与 SAVEPOINT",
+    "支持通过 C++26 反射（需编译器支持）由结构体成员自动派生表和视图的列定义"
+   ],
+   "use_cases": [
+    "在 C++17 及以上项目中以类型安全方式读写 SQLite 数据库",
+    "对已有数据模型类（含私有成员，可通过 getter/setter 映射）做对象-表映射管理",
+    "需要使用内存数据库、异步存储（Linux 下 io_uring）或线程安全连接的场景"
+   ]
+  },
+  "sha": "817a136e5ed3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8e4facdd56b": {
+  "identity": {
+   "one_liner": "自托管的 AI 智能体个人记忆与知识库，以 OKF Markdown 存于单个 PostgreSQL，经 MCP 提供服务",
+   "review": "capsa 是面向个人或小团队及其智能体的知识库：概念以 OKF Markdown 形式存储在用户自己运行的 PostgreSQL 中，通过 MCP（Streamable HTTP 或 stdio）供智能体检索与写入。检索包含词法搜索与 embeddings 语义搜索，检索路径不调用 LLM；写入采用类型化概念加版本检查，并提供 62 条规则的 linter 与写入审计。支持 Obsidian 等 Markdown 目录整体导入导出。",
+   "highlights": [
+    "以 OKF Markdown（带 YAML frontmatter 的类型化概念与链接）存储，capsa import/export 可按字节原样还原目录",
+    "词法搜索（BM25 类）与 embeddings 语义搜索并存，检索过程不含模型调用",
+    "经 MCP 提供（/mcp 的 Streamable HTTP 或 capsa mcp 的 stdio），含 skills 目录中的 setup/resume/checkpoint/curate 技能"
+   ],
+   "use_cases": [
+    "跨会话保存项目决策，使后续会话或其他客户端连接的智能体可检索到对应笔记",
+    "将 Obsidian 等 Markdown 目录整体导入为知识库，再经 MCP 供智能体读写",
+    "自托管场景下用 docker compose 一条命令同时启动服务与数据库，单 token 接入智能体客户端"
+   ]
+  },
+  "sha": "b8e4facdd56b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "01b300351956": {
+  "identity": {
+   "one_liner": "基于 Laravel 与 Livewire 的自托管网站可用性与 TLS 到期监控面板",
+   "review": "SitePulse 是一个用 Laravel 和 Livewire 构建的自托管 HTTP/HTTPS 监控应用，供单一站点所有者使用，提供按可配置间隔的可用性检查、TLS 证书到期追踪及邮件告警。数据存于 SQLite（WAL）或 MySQL 8.0，依赖系统一分钟 cron 调度；所有者账户仅能通过 CLI 创建，不支持公开注册，也不支持多主机部署。当前版本为 v0.1.0，检查数据默认保留 30 天。",
+   "highlights": [
+    "支持 1–60 分钟检查间隔、2–15 秒超时及自定义 HTTP 状态码范围，状态分为 Operational/Degraded/Down/Paused 等",
+    "基于连续失败/成功的故障事件生命周期，两次连续失败开启事件、两次连续成功关闭，并可排队发送 SMTP 邮件告警",
+    "探测时读取远端 HTTPS 证书，展示有效期状态与到期时间，并在可配置窗口（默认 14 天）内发出到期提醒"
+   ],
+   "use_cases": [
+    "为个人或单一团队的自有站点与 API 提供私有可用性监控，替代外部 SaaS 服务",
+    "跟踪 HTTPS 站点证书到期时间并接收提前告警",
+    "通过自托管状态页查看 24h/7d/30d 可用率与延迟趋势历史"
+   ]
+  },
+  "sha": "01b300351956",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5a05fc72f18": {
+  "identity": {
+   "one_liner": "自托管菜谱服务器，菜谱以 Cooklang 纯文本存于 git，附带 Web UI 与 MCP 接口",
+   "review": "Simmer 是一个自托管菜谱服务器，用 Rust 编写，以 MIT 许可发布。每份菜谱是一个 Cooklang 文件，每次修改对应一次 commit，数据存于本地或任意 git 托管平台的仓库中。支持 Docker/Podman 或裸机部署，数据库可选 SQLite 或 PostgreSQL，提供搜索、标签、分量缩放、计时器和逐步烹饪视图，并可配置 MCP 端点供 AI 助手检索和编辑菜谱。当前为 0.x 版本。",
+   "highlights": [
+    "菜谱以 Cooklang 纯文本文件存储于 git 仓库，每次更改生成一次 commit",
+    "提供搜索、标签、分量缩放、计时器及手机/平板逐步烹饪视图，并支持按周餐计划和购物清单（默认关闭）",
+    "提供 MCP 端点，允许 AI 助手以只读或读写方式搜索、添加和编辑菜谱"
+   ],
+   "use_cases": [
+    "在家中原样部署家庭菜谱服务器，可通过无登录的厨房平板或带账号的家庭共享方式访问",
+    "用 git 管理个人菜谱集合，保留完整修改历史且无需导出",
+    "将菜谱库接入支持 MCP 的 AI 助手，实现检索与编辑"
+   ]
+  },
+  "sha": "b5a05fc72f18",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3977,5 +3977,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e7d40b5b16d3": {
+  "identity": {
+   "one_liner": "预装多种 FDW 扩展的 PostgreSQL 镜像，用于跨数据源 SQL 查询",
+   "review": "该项目将 MySQL、Oracle、MongoDB、Redis、DuckDB 等外数包装器编译进 Postgres 官方镜像，并提供包含全部 FDW 的 Datero 引擎镜像。使用者需通过 CREATE EXTENSION 启用扩展并配置外部凭据后，才能在单条 SELECT 中访问异构数据源。镜像以容器形式分发，可部署于本地或云端，标签格式为 Postgres 版本加 FDW 版本。",
+   "highlights": [
+    "提供 mysql_fdw、oracle_fdw、mongo_fdw、redis_fdw、tds_fdw、sqlite_fdw、duckdb_fdw、jdbc_fdw 等单一 FDW 镜像",
+    "Datero 引擎镜像包含全部支持的 FDW 扩展，另含内置的 postgres_fdw 和 file_fdw",
+    "配套提供 Compose 演示文件与 tests 目录下的连通性测试"
+   ],
+   "use_cases": [
+    "需要用 SQL 跨多个异构数据库（SQL/NoSQL）联合查询的场景",
+    "通过 jdbc_fdw 连接任意有 JDBC 驱动的数据源",
+    "经 duckdb_fdw 用 SQL 查询 JSON、Excel、Parquet 等文件类型"
+   ]
+  },
+  "sha": "e7d40b5b16d3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86e3ddce4acc": {
+  "identity": {
+   "one_liner": "基于 Rust rusqlite/Rustler 的 Elixir SQLite 库，内置编译 SQLite 并支持取消、错误结构与备份。",
+   "review": "Xqlite 是 Elixir 的 SQLite 库，通过 Rust NIF 层调用 rusqlite，将 SQLite 3.55.0 编译进库内，无需单独安装。面向 Elixir 开发者，提供进程级取消令牌、结构化错误、在线备份、FTS5 全文检索、53 个带校验的 PRAGMA 封装及行变更/事务钩子。项目处于 pre-1.0 阶段，次版本可能包含破坏性变更。",
+   "highlights": [
+    "预编译二进制覆盖 macOS、Linux（glibc/musl）与 Windows，支持 OTP 26 及以上、Elixir 1.18 及以上；也支持设置 XQLITE_BUILD 从源码构建（需 Rust 1.100+ 与 libclang）",
+    "query/execute/stream 等接口接受取消令牌，任意进程可通过 cancel_operation/1 终止操作；错误以 {:error, reason} 返回，含 92 种带结构化字段的类型化原因",
+    "内置类型扩展支持 DateTime、Date、Decimal、UUID、JSON 等的双向编解码；提供在线备份、快照序列化、SQLite session 变更捕获与 blob 分块读写"
+   ],
+   "use_cases": [
+    "在 Elixir 应用中以嵌入式 SQLite 做本地存储或开发/测试环境数据库，无需外部数据库服务",
+    "需要长时间运行查询可被其他进程取消、或需要备份进度、行级变更通知的应用",
+    "需要对存量表做 STRICT 迁移检查、FTS5 全文检索或通过 session 扩展向副本同步变更的场景"
+   ]
+  },
+  "sha": "86e3ddce4acc",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

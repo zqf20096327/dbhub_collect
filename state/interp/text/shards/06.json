@@ -4291,5 +4291,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1171685cb9e0": {
+  "identity": {
+   "one_liner": "本地优先的编码代理会话归档工具，读取多代理日志并做检索与用量分析",
+   "review": "Decant 读取 Claude Code、Codex、Gemini CLI 等多种编码代理在本机已写入的会话日志及导入的 ATIF 轨迹，建立单个 SQLite 归档，支持全文检索与本地 Web UI/CLI 浏览。运行时不发起外发网络请求（更新检查默认关闭），但归档为未加密 SQLite 文件，包含提示、工具输入输出及源代码等代理读取过的内容，仅对常见密钥格式做替换，且目前不提供原生 Windows 二进制。",
+   "highlights": [
+    "将多种编码代理的会话日志与导入的 ATIF 轨迹索引为单个 SQLite 归档，支持对提示、响应、工具名和工具输入的全文检索",
+    "提供按代理、模型、项目、仓库、结果和日期维度的 token、估算成本、上下文窗口与代理耗时分析，以及文件热点、工具和 MCP 使用统计",
+    "会话可导出为 Markdown、JSON、Letta trajectory-v1 和 ATIF，并提供带 OpenAPI 3.1 契约的本地 HTTP API；运行时默认不发起外发网络请求"
+   ],
+   "use_cases": [
+    "在本地检索和回顾多个编码代理的历史会话记录",
+    "按代理、模型、项目等维度查看 token 用量与估算成本",
+    "以 Markdown、JSON 或 ATIF 格式导出会话轨迹用于归档或共享"
+   ]
+  },
+  "sha": "1171685cb9e0",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2fc98d831d8": {
+  "identity": {
+   "one_liner": "WP-DBManager：在 WordPress 后台管理 MySQL 数据库的备份、还原、优化与修复插件",
+   "review": "WP-DBManager 是一款 WordPress 插件，通过调用 shell 中的 mysqldump 与 mysql 程序实现数据库的备份、还原、优化和修复，并支持清空/删除表、执行 SQL 查询和定时任务，备份完成后可通过邮件发送。备份默认存于 wp-content/backup-db，需设置为 web 根目录外或配置访问限制。安装要求 WordPress 6.8+、PHP 8.2+。与依赖 PHP 生成备份的 WP-DB-Backup 相比，它需要主机允许运行 mysqldump/mysql。",
+   "highlights": [
+    "通过 mysqldump/mysql 生成与还原备份，支持定时备份并将备份文件邮件发送",
+    "支持按计划自动优化和修复数据表，以及在 wp-admin 中运行自定义 SQL 查询",
+    "提供 WP-CLI 子命令（tables、backups、backup、optimize、repair、empty、drop 等），写操作需显式传 --yes"
+   ],
+   "use_cases": [
+    "需要在 WordPress 后台定时备份数据库并邮件接收备份文件的站点",
+    "主机允许执行 mysqldump/mysql、需要后台完成数据库优化与修复的管理员",
+    "需要通过 WP-CLI 脚本化执行备份、优化等数据库维护操作的运维场景"
+   ]
+  },
+  "sha": "f2fc98d831d8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a801c6f5dd8": {
+  "identity": {
+   "one_liner": "企业本体智能平台：对象/链接/动作统一语义层，React+Hono+SQLite 全栈单进程",
+   "review": "OntoOS 将业务实体建模为对象、链接、动作三类本体，在其上运行知识检索、交互分析、AI 助手（含 ChatBI 出图）、审批与自动化。面向需要私有化部署与本地运行的企业场景，43 个应用页面全部读写真实 SQLite 数据库；LLM 未配置时降级为本地规则引擎。升级路径包括 PostgreSQL（Drizzle 换方言）与 OIDC/LDAP 认证。",
+   "highlights": [
+    "统一本体建模：对象类型动态生成表格列与表单，链接构成关系图谱，动作走校验→审批→写回→审计闭环",
+    "知识检索采用 BM25 + 向量双路召回 + RRF 融合，结果可溯源到具体分块；AI 助手含 23 个工具，写操作需人工确认",
+    "提供 222 项 API 冒烟断言、120 项演示数据装载断言与 43 页功能验证矩阵；支持 Docker 镜像与在线备份（VACUUM INTO）"
+   ],
+   "use_cases": [
+    "企业数据/知识/流程统一语义层的私有化本地部署",
+    "基于本体对象的对话式查询与图表生成（ChatBI）场景",
+    "错题拍照识别、知识点统计与间隔复习的个人空间应用"
+   ]
+  },
+  "sha": "1a801c6f5dd8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

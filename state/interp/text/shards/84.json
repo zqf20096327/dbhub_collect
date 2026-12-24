@@ -4228,5 +4228,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b5438462695d": {
+  "identity": {
+   "one_liner": "Rust 原生编码代理框架，单 daemon 事件源引擎支撑 CLI/TUI/桌面",
+   "review": "fcode 是一个以 Rust 实现的编码代理运行框架，编译为单一原生工作区：一个 daemon 持有 append-only SQLite 日志，CLI、Ratatui TUI、Tauri v2 桌面端、ACP 编辑器客户端与 MCP 服务端基于该日志保持同步。面向需要多界面接入、本地模型探测与多代理协调的开发者。注意：采用 AGPL-3.0 许可，当前发布包未签名（提供 SHA256SUMS 校验）。",
+   "highlights": [
+    "提供 CLI、Ratatui TUI 与 Tauri v2 桌面端三种界面，共享同一 daemon 的 append-only SQLite 事件日志",
+    "内置 /swarm 多代理协调：编排器、规划器、跨家族评审者与基于 git worktree 的 worker，含逻辑文件锁与评审否决机制",
+    "支持 MCP 客户端/服务端与 ACP 协议，/connect 目录可接入 OpenAI、Anthropic、Gemini、Vertex AI 等 330+ 提供商及本地服务器"
+   ],
+   "use_cases": [
+    "在终端或桌面端对本地工作区执行代码代理任务",
+    "通过 /swarm 在多个 git worktree 中并行运行多代理协调流程",
+    "以 MCP/ACP 协议将代理能力接入编辑器或其他客户端"
+   ]
+  },
+  "sha": "b5438462695d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ae386c344bf": {
+  "identity": {
+   "one_liner": "纯 Go 编写的 SQL 数据库，兼容 MySQL 8.4 协议，可独立运行或嵌入式使用",
+   "review": "CobaltDB 是用纯 Go 实现的 SQL 数据库，无 CGO 依赖，可作为独立服务器或嵌入 Go 程序运行。它实现 MySQL 8.4 协议与 SQL 方言，数据以分页 B+树存储在磁盘并配 WAL。适用于需要 MySQL 客户端/ORM 直接连接的场景。当前版本为 v0.9.0，仅支持单节点，复制无自动故障转移，隔离级别为 read committed，不支持 repeatable read。",
+   "highlights": [
+    "以独立服务器（MySQL 8.4 协议）或嵌入式 Go 库两种方式运行，兼容 MySQL 客户端、ORM 与 mysqldump",
+    "实现 ACID 事务、InnoDB 风格行锁与死锁检测，支持 FOR UPDATE/FOR SHARE/NOWAIT/SKIP LOCKED",
+    "磁盘分页 B+树存储配 WAL、组提交与页校验，结果流式输出，大数据量操作落盘到临时文件"
+   ],
+   "use_cases": [
+    "用现有 MySQL 客户端、驱动或 ORM 直接连接的 Go 应用后端存储",
+    "将数据库作为库嵌入 Go 程序内运行",
+    "需要 Prometheus 指标、健康检查端点与主从复制的单节点部署"
+   ]
+  },
+  "sha": "0ae386c344bf",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af46b3bd5d5d": {
+  "identity": {
+   "one_liner": "面向 Go 服务的库型框架，统一装配配置、DI、传输与遥测",
+   "review": "go-service 是一个以包库形式发布的 Go 服务框架，本身不提供可执行入口，服务需自行编写 main 并通过 go-signal（基于 Dig）组装 module.Library/Server/Client 三个模块束，覆盖配置、传输、遥测、加密等子系统。配置支持 JSON/HJSON/TOML/YAML，可从文件、环境变量或默认路径加载。长驻服务建议从 go-service-template 起步，短时命令用 go-client-template。",
+   "highlights": [
+    "提供 module.Library、module.Server、module.Client 三种模块束，由 go-signal v2 管理依赖注入与生命周期",
+    "配置解码支持 JSON、HJSON、TOML、YAML 四种格式，支持 file、env 及默认查找三种来源",
+    "提供 config.NewConfig[T] 泛型助手，解码、零值检测与 validator 校验一体化"
+   ],
+   "use_cases": [
+    "从 go-service-template 生成并组装 module.Server 构建长驻后台服务",
+    "通过 go-client-template 与 module.Client 构建短时控制、迁移或批处理命令",
+    "在既有 Go 模块中按包引入，复用配置、缓存、加密、遥测等子系统装配"
+   ]
+  },
+  "sha": "af46b3bd5d5d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

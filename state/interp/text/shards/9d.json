@@ -4083,5 +4083,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c4bbdc4df450": {
+  "identity": {
+   "one_liner": "数据代理（Data Agents）论文持续更新列表，配套综述的六级自主性分类体系。",
+   "review": "这是 HKUSTDial 维护的数据代理领域论文列表，配套其 arXiv 综述《A Survey of Data Agents: Emerging Paradigm or Overstated Hype?》。项目借鉴 SAE J3016 自动驾驶分级标准，提出 L0-L5 六级自主性分类，论文按自主性等级再按数据管理、数据准备、数据分析任务归类索引。README 标注大多数现有工作集中于 L1-L3，L4-L5 属于愿景层面。适合综述写作与文献调研者使用；同时附有 SIGMOD 2026 三小时教程幻灯片。",
+   "highlights": [
+    "提供按 L0-L5 自主性等级、再按数据管理/准备/分析任务组织的论文索引",
+    "包含配置调优、查询优化、数据清洗、NL2SQL、NL2VIS、报告生成等细分任务条目",
+    "配套 arXiv 综述论文与 SIGMOD 2026 教程幻灯片，声明持续更新"
+   ],
+   "use_cases": [
+    "数据代理方向的文献调研与综述写作",
+    "按自主性等级定位 LLM 数据任务相关研究",
+    "数据库/数据分析课程或竞赛（如 KDD Cup 2026）选题参考"
+   ]
+  },
+  "sha": "c4bbdc4df450",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "14065ee7fa3e": {
+  "identity": {
+   "one_liner": "Rust 编写的 MySQL 兼容数据库，融合 HTAP、向量与图检索",
+   "review": "wodenbase 是用 Rust 实现的 MySQL 兼容数据库，支持 MySQL 协议、ROW/FULL binlog 复制及 RETURNING、部分索引等 PostgreSQL 风格特性，内置向量与属性图检索，并通过 REST SQL 与 MCP 接口供 AI Agent 调用。默认监听 0.0.0.0:8738，提供 systemd、Windows 服务与 Docker 部署方式。README 中的基准数字来自项目自述，未含第三方验证。",
+   "highlights": [
+    "支持 MySQL classic 协议，可使用 MySQL 客户端、驱动连接，并通过 binlog 复制分阶段迁移",
+    "在同一引擎内提供事务、并行/向量化分析查询、原生向量与属性图检索，AI_EMBED/AI_GENERATE 函数可调用 Ollama、OpenAI 等外部模型",
+    "提供 REST SQL（参数化 SQL + NDJSON 流）与 MCP Server，支持会话事务、批量、取消，默认 HTTPS 且需显式启用"
+   ],
+   "use_cases": [
+    "现有 MySQL 应用在不改动代码的情况下接入分析查询与向量检索",
+    "构建 RAG/GraphRAG、知识库或 Agent 持久记忆，把业务数据与 embedding、实体关系存于同一库",
+    "通过 MCP 或 REST SQL 让 AI Agent 执行建表、加列、建索引、写嵌入和查询等数据库操作"
+   ]
+  },
+  "sha": "14065ee7fa3e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5891d11918d8": {
+  "identity": {
+   "one_liner": "GORM 的 openGauss 方言器，基于 go-opengauss 驱动实现",
+   "review": "该项目为 GORM 提供 openGauss 方言适配，面向使用 GORM 访问 openGauss 数据库的 Go 开发者。启动时探测服务器版本与兼容模式（A/B/C/PG/D），B/C/D 模式下 Upsert 自动改用 ON DUPLICATE KEY UPDATE，标识符按模式选择引号风格。支持外部连接池注入、DSN 声明兼容模式、纯 Go 无 CGO。当前仅验证 openGauss 7.0.0，6.x/5.x 未验证。",
+   "highlights": [
+    "支持 openGauss 全部五种兼容模式（A/B/C/PG/D），按模式生成 Upsert 语句与标识符引号",
+    "启动时读取服务器版本与兼容模式并暴露诊断接口，支持通过配置或 DSN 显式声明模式",
+    "纯 Go 实现无需 CGO，可注入现有连接池且不关闭、包装或修改该池"
+   ],
+   "use_cases": [
+    "在 GORM 项目中通过 gorm.Open 接入 openGauss 数据库",
+    "使用 openGauss B/C/D 兼容模式需要 Upsert 语义的场景",
+    "复用已有 database/sql 连接池或连接器的应用"
+   ]
+  },
+  "sha": "5891d11918d8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

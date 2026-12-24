@@ -4452,5 +4452,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a76e017ae477": {
+  "identity": {
+   "one_liner": "自托管的开源发票系统，单 Docker 容器内置 SQLite",
+   "review": "Inkvoice 是 MIT 许可的自托管开票软件，面向自由职业者和小团队，支持发票、报价、在线收款（Stripe/PayPal）、费用跟踪与报表。技术栈为 TypeScript（Bun、Hono、React），数据存于单个 SQLite 文件，提供 XRechnung/ZUGFeRD 电子发票模块（默认关闭）、iOS/Android 客户端及托管版 Inkvoice Cloud。",
+   "highlights": [
+    "单 Docker 镜像运行（amd64/arm64），数据存于一个 SQLite 文件，闲置内存约 50-100 MB",
+    "支持 XRechnung 3.0 与 ZUGFeRD/Factur-X（EN 16931）电子发票生成与导入，CI 中使用 KoSIT 官方验证器和 Mustang 校验",
+    "提供 Stripe/PayPal 在线收款、多种货币汇率、OIDC 单点登录、REST API、webhooks 和 MCP 服务器"
+   ],
+   "use_cases": [
+    "自由职业者或小团队自托管管理发票、报价、费用与财务报表",
+    "需要向德国/欧盟客户发送符合 EN 16931 的电子发票（XRechnung/ZUGFeRD），含 PEPPOL 发送",
+    "通过发票公开链接让客户在线支付（Stripe/PayPal），并支持定期发票自动扣款"
+   ]
+  },
+  "sha": "a76e017ae477",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e77a5f5eb13b": {
+  "identity": {
+   "one_liner": "GotRo 是 Go 单字母工具库集与代码生成式 Web 框架",
+   "review": "GotRo 是一组以单字母命名的 Go 工具包（A/I/S/T/D 等，用于类型转换、日志、数据库访问）加上基于 fiber 和代码生成的 W2 Web 框架，前身是 gokil。提供 ClickHouse、PostgreSQL、Redis、Tarantool、ElasticSearch 等数据库适配器，每个类型和函数附有注释可通过 godoc 查看。MySQL 适配器尚不可用。安装方式为 go get 或导入子库后 go mod tidy。",
+   "highlights": [
+    "提供 12 个单字母支持包，覆盖数组、字符串、时间、数据库、模板引擎等常见操作，如 I.ToS(1234) 做 int64 转字符串",
+    "内置多数据库适配器：ClickHouse、PostgreSQL、Redis、Tarantool、ElasticSearch、Meilisearch、BigCache 等，部分附迁移工具",
+    "W2 框架基于 fiber 并使用代码生成，Z 模板引擎支持 #{foo} 等 Ruby 风格插值语法"
+   ],
+   "use_cases": [
+    "Go 后端服务中需要统一的类型转换、日志与数据库访问工具库的场景",
+    "需要接入 ClickHouse、Tarantool 等多种数据库并使用其适配器与迁移工具的项目",
+    "基于 fiber 的代码生成式 Web 应用开发，配合 Z 模板引擎做页面渲染或 JSON 输出"
+   ]
+  },
+  "sha": "e77a5f5eb13b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b2c8ec866c2": {
+  "identity": {
+   "one_liner": "将 JSON 即时转为带自动 CRUD REST API 的单二进制后端引擎",
+   "review": "ElysianDB 是一个自包含后端引擎，读取 JSON 后自动生成 REST CRUD 接口，内置鉴权、ACL、查询 API、JS hooks 及自研存储引擎 Ariane，以单个 Rust 二进制或 Docker 镜像分发。README 明确其尚未建议用于生产，也不适用于需要复杂跨实体联接或重事务负载的关系型场景。",
+   "highlights": [
+    "发送 JSON 即生成带分页、排序、过滤、投影的 REST CRUD 接口，支持逻辑运算符、嵌套过滤与数组遍历的查询 API",
+    "内置 token/basic/用户三种鉴权模式、API 层 ACL、读时数据处理的 JavaScript hooks，以及二进制自带的 Admin UI",
+    "存储引擎含 append-only 日志、写前同步的崩溃恢复、热备份命令与自动索引管理；亦提供可选 KV 接口"
+   ],
+   "use_cases": [
+    "快速原型与 MVP 开发",
+    "前端优先开发中不阻塞进度的后端、内部工具与管理后台",
+    "API 与数据集的模拟（mocking）"
+   ]
+  },
+  "sha": "9b2c8ec866c2",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7fdaf7a7ef75": {
+  "identity": {
+   "one_liner": "面向 Strava 数据的 MCP 服务器，用 SQLite 本地缓存并自动刷新令牌",
+   "review": "strava-mcp-vault 是一个非官方的 Strava MCP 服务器，基于 FastMCP 构建，提供活动、统计、流数据等约 20 个工具，通过缓存优先架构减少 API 调用。数据存于 SQLite，令牌存库并在过期前自动刷新。支持 Docker Compose 部署于独立服务器，供多个 MCP 客户端连接。需自行创建 Strava API 应用并完成 OAuth 授权。",
+   "highlights": [
+    "提供 19 个 MCP 工具，覆盖活动查询、批量同步、缓存查询与位置标注等功能",
+    "采用 cache-aside 架构：先查 SQLite，未命中才调用 Strava API，并为不同工具设置 1 小时至 7 天的缓存 TTL",
+    "包含隐私控制机制：路线导出按 privacy-trimmed polyline 裁剪，照片导出移除 EXIF 位置信息，未手动标注的位置默认不发布"
+   ],
+   "use_cases": [
+    "通过 Claude Code 等 MCP 客户端以自然语言查询个人 Strava 活动与统计数据",
+    "在家庭服务器或 VPS 上以 Docker 常驻运行，多台设备共享同一本地数据缓存",
+    "批量导入完整活动历史并导出自编辑的骑行地点与路线 GPX 用于自建网页"
+   ]
+  },
+  "sha": "7fdaf7a7ef75",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "572cbacf27ce": {
+  "identity": {
+   "one_liner": "自托管机架/布线/VLAN 规划应用，Go 服务器内嵌浏览器 UI 与 API",
+   "review": "WireDraft 是自托管的物理网络基础设施规划应用，用于在浏览器中绘制机架设备、端口布线、建模 VLAN 并验证 VLAN 不匹配、环路等。单个 Go 静态二进制内嵌前端与 API，PostgreSQL 存储拓扑文档、用户与 TOTP 状态，照片存于独立媒体卷。部署依赖 Docker Compose，须先设置数据库与管理员密码，容器内为纯 HTTP，需宿主侧 TLS 反代。适合网络运维团队做机架与布线文档化。",
+   "highlights": [
+    "支持机架布图、端口到端口连线、VLAN 与链路组建模，并验证 VLAN 不匹配、环路和生成树",
+    "支持导出 PDF、HTML、工作簿、SVG、PNG、JSON 格式，内置 MCP 服务器与每地图 Server-Sent Events",
+    "认证包含 Argon2id 密码、TOTP 与可选的 Microsoft Entra ID（OIDC/OAuth 2 PKCE），发布 scratch 镜像支持 amd64/arm64"
+   ],
+   "use_cases": [
+    "数据中心机架布局与跳线/配线架布线文档化",
+    "VLAN 与网络拓扑的可视化追踪及一致性校验",
+    "需自托管并带组织/用户隔离的网络资产图纸管理"
+   ]
+  },
+  "sha": "572cbacf27ce",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcb3936c051a": {
+  "identity": {
+   "one_liner": "面向 TES IV 湮灭模组俄译的 CLI 脚本与 AI 技能文件，通过 SQLite 索引减少 token 消耗",
+   "review": "该项目包含 Python 脚本 eet_tool.py 和供 AI 代理使用的 SKILL.md，用于配合 ESP-ESM Translator 导出的 XML，将 TES IV: Oblivion 模组翻译为俄语。脚本负责备份、去重、调用本地 1C 官方翻译数据库及 tm.sqlite 替换已有译名、按块拆分文本，并检查缺失标签、非法字体字符等问题后回写 XML。运行仅需 Python 3.10+，无其他依赖，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "提供 eet_tool.py CLI，包含 index-bdd、lookup 等命令，可从 BDD XML 重建官方译名索引",
+    "翻译前自动备份并填充 vanilla 已有译名、去除重复条目、按编号分块；分块结果分别保存于 work 目录，中断后可跳过已完成块继续",
+    "写入前检查遗漏、标签与占位符、1C 字体不含的字符（ё、«»、— 等）及人称/性别一致性；新译行状态标为 50（待人工审校）"
+   ],
+   "use_cases": [
+    "使用 ESP-ESM Translator 与支持技能文件的 AI 代理（如 OpenCode、Claude Code）协作翻译 Oblivion 模组文本",
+    "查询官方俄语译名数据库（bdd.sqlite）以统一人名、地名、物品名",
+    "在模组中复用既往翻译记录（tm.sqlite），避免重复翻译相同书籍与对白"
+   ]
+  },
+  "sha": "dcb3936c051a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

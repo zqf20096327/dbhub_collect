@@ -3855,5 +3855,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d763f9c1336a": {
+  "identity": {
+   "one_liner": "把 Discord 服务器消息存入本地 SQLite 的搜索 CLI",
+   "review": "discrawl 是一个 Go 编写的命令行工具，将 Discord 服务器的消息归档到本机 SQLite 数据库，供用户离线搜索、SQL 查询和终端浏览。归档来源支持配置 Discord bot 同步、读取 Discord Desktop 本地缓存、Git 快照订阅和远程归档。安装依赖 Homebrew、Nix 或 Go 1.27+ 构建，token 可从环境变量或系统 keyring 读取。",
+   "highlights": [
+    "提供基于 FTS5 的本地全文搜索，支持按频道和作者过滤，无需外部服务",
+    "支持四种归档来源：bot 同步、Discord Desktop 缓存导入、Git 快照订阅、远程 Worker 只读访问",
+    "输出稳定的 JSON 接口，并提供 metrics 采集与可选的 embedding 语义/混合搜索"
+   ],
+   "use_cases": [
+    "在本地离线检索和浏览 Discord 服务器的历史消息",
+    "通过只读 SQL 查询对频道消息做结构化分析",
+    "在多台机器之间通过 Git 快照共享归档而不共享 Discord 凭据"
+   ]
+  },
+  "sha": "d763f9c1336a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "160048c88f08": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源 MPP 数据仓库平台",
+   "review": "Greengage Database 是基于 Greenplum 数据库软件的开源 MPP 数据仓库，采用 coordinator 加多个 segment 的集群架构：用户数据存于 segment，coordinator 仅存元数据并负责拆分查询与汇总结果，配合基于代价的 GPORCA 优化器与 PostgreSQL planner。README 提供源码构建（make devel/dist 或 configure）、demo 集群启动与回归测试方法；注意 PostgreSQL 的 make check/installcheck 目标不可用，测试需 UTF-8 locale。",
+   "highlights": [
+    "采用 coordinator/segment 架构，查询被拆分为片段在 segment 上并行执行，用户数据全部存放于 segment 节点",
+    "内置基于代价的 GPORCA 优化器（默认启用），可通过 --disable-orca 或 optimizer=off 切换为 PostgreSQL planner",
+    "支持 plpython3u UDF，提供 gpinit/gpstart/gpstop 等 Python 编写的集群管理命令行工具"
+   ],
+   "use_cases": [
+    "部署 petabyte 规模的分析型（OLAP）数据仓库",
+    "搭建多节点分布式集群进行并行查询分析",
+    "参与开源数据库开发，进行源码构建、回归测试与贡献"
+   ]
+  },
+  "sha": "160048c88f08",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c637e6274be": {
+  "identity": {
+   "one_liner": "面向以色列家庭的本地优先记账应用，同步18家银行数据",
+   "review": "Penny 是一款运行在本地电脑上的家庭财务管理软件，面向以色列用户。它每日同步18家银行与信用卡的交易记录，提供分类、预算、预测、养老与投资查看、税务和养老金计算器，界面以希伯来语为主并支持 RTL。数据保存在本机文件中，支持 Windows、macOS 和 Docker 部署，无需注册或订阅。README 提示自动抓取银行数据可能违反银行服务条款，且仅供个人使用。",
+   "highlights": [
+    "支持每日同步18家以色列银行与信用卡，不支持的机构可导入 Excel/CSV 文件",
+    "包含预算与现金流预测、8家养老机构余额查看、36个计算器及 Telegram 通知",
+    "本地存储数据，银行密码使用 AES-256-GCM 加密，默认仅监听 127.0.0.1"
+   ],
+   "use_cases": [
+    "以色列家庭集中管理多个银行账户、信用卡与养老金账户的日常收支与预算",
+    "希伯来语用户在本地环境进行交易分类、账单预测与税金退还检查",
+    "通过 Docker 或 Linux 家庭服务器自托管，并经家庭网络或 Tailscale 从手机访问"
+   ]
+  },
+  "sha": "7c637e6274be",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3750,5 +3750,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d3aa815df200": {
+  "identity": {
+   "one_liner": "带表/行/列权限、脱敏与审计的自托管 AI 问数与 MCP 安全网关",
+   "review": "AgentSQL（智盾）是 Go 编写的自托管产品，提供自有工作台的 AI 问数（多轮提问、生成图表与个人 BI 大屏），并可独立部署为 MCP Server 数据库安全网关。查询按当前权限执行，支持越权阻断、结果脱敏和持久审计。README 提供了签名 Linux 包与 Docker 安装方式，管理端口默认仅绑定回环地址。",
+   "highlights": [
+    "支持独立问数工作台、独立 MCP 安全网关及两者联合部署，员工与外部 Agent 各自授权并共用审计",
+    "提供表、行、列三级权限控制，执行前检查 SQL 并按策略拒绝越权、脱敏返回字段",
+    "提供签名 Linux amd64/arm64 安装包与多架构 Docker 镜像，支持断网 systemd 安装、升级与回滚"
+   ],
+   "use_cases": [
+    "团队在自有页面上传 Excel/CSV 或连接 MySQL/PostgreSQL 进行受权限约束的问数并生成图表看板",
+    "为外部 AI Agent 配置 MCP 接入，使其在授权范围内查询数据库并留存审计",
+    "需要按人过滤行权限（如销售只看本人订单）与邮箱等字段脱敏的数据查询场景"
+   ]
+  },
+  "sha": "d3aa815df200",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3483841518b": {
+  "identity": {
+   "one_liner": "Flow Steward 的 OceanBase 独立连接器，经 MySQL 兼容接口读取与写入数据",
+   "review": "该仓库提供 Flow Steward 的 OceanBase 扩展（版本 1.3.26），包含 Dataset 连接器和工作流写操作 execute_write。Dataset 侧支持连接测试、schema 检查、保存的 SQL 查询与结果预览；写操作执行单条 INSERT/UPDATE/DELETE。仅支持 MySQL 兼容端点，不含 Oracle 模式。读取上限 100 行、480 KiB，SQL 支持受限子集。用户需配置 host/port/database/user 并在 secrets 中存密码。",
+   "highlights": [
+    "提供 Dataset 只读查询与工作流参数化写操作（INSERT/UPDATE/DELETE），参数值与 SQL 分离并使用原生驱动绑定",
+    "通过 OceanBase MySQL 兼容端点连接，不含 Oracle 模式接口；读取上限 100 行、480 KiB，语句执行截止时间为最长五秒",
+    "提供 Linux AMD64 与 ARM64 独立安装包，基于固定的 Google MCP Toolbox v1.21.0 构建，不下载运行时驱动"
+   ],
+   "use_cases": [
+    "在 Flow Steward 中将 OceanBase 表作为可复用 Dataset，供后续工作流步骤进行查询和报表提取",
+    "在工作流中通过参数化 SQL 保存输出或更新 OceanBase 中的应用记录（受服务端 SQL 支持与用户权限限制）",
+    "以应用查询（lookup）方式向工作流步骤提供 OceanBase 数据"
+   ]
+  },
+  "sha": "b3483841518b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

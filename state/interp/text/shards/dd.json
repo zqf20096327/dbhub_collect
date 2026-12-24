@@ -3971,5 +3971,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49015fe5c4e0": {
+  "identity": {
+   "one_liner": "对 CSV、LTSV、JSON、YAML、TBLN 等文本文件执行 SQL 查询的 CLI 工具",
+   "review": "trdsql 是一个命令行工具，把 CSV、LTSV、JSON、YAML、TBLN 等文件当作表名直接编写 SQL 查询，底层驱动可选 sqlite3、PostgreSQL 或 MySQL，并可将查询结果输出为 CSV、JSON、Markdown、ASCII 表等多种格式。适合需要在命令行中查询文本数据的用户。限制包括：非 JSON 格式需手动指定 NULL 字符串，多文件通配查询不能混用不同格式。",
+   "highlights": [
+    "支持输入 CSV、LTSV、JSON、JSONL、YAML、TBLN、width、text、logfmt 格式，输出 CSV、TSV、JSON、JSONL、LTSV、ASCII Table、Markdown、Raw、Vertical、YAML、TBLN 格式",
+    "可通过 -driver 选用 sqlite3、MySQL、PostgreSQL 语法与函数，支持 JOIN 表与文件、gzip/bz2/zstd/lz4/xz 压缩文件的自动解压与压缩输出",
+    "提供 -a/-A 文件分析建议 SQL、STDIN 输入、多文件通配、jq 表达式过滤 JSON、配置文件与多查询（分号分隔）等选项"
+   ],
+   "use_cases": [
+    "在命令行中对 CSV/JSON 等文本文件直接执行 SELECT、UPDATE 等 SQL 查询",
+    "配合管道处理 STDIN 数据流，或将一种格式文件转换为另一种格式（含压缩输出）",
+    "使用 PostgreSQL/MySQL 语法的函数与 JOIN 对本地文件做分析查询"
+   ]
+  },
+  "sha": "49015fe5c4e0",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7729c8490d4e": {
+  "identity": {
+   "one_liner": "基于 S6 Overlay 的 Borgmatic Docker 镜像，提供定时 BorgBackup 及数据库转储、钩子与监控。",
+   "review": "该项目提供 modem7/borgmatic-docker 镜像，是 borgmatic-collective/docker-borgmatic 的多架构分支，运行于 S6 Overlay，支持 linux/amd64 与 linux/arm64。镜像内置 Borg、Borgmatic 和 Apprise，可选安装 Docker CLI 用于容器启停钩子。通过环境变量配置 cron 调度、Healthchecks.io 监控、secret 文件和初始化脚本，面向使用 Docker Compose 部署备份任务的用户。注意：默认归档名含 {hostname}，容器重建会破坏 prune，需显式设置 archive_name_format。",
+   "highlights": [
+    "内置 Borg、Borgmatic、Apprise，可通过 DOCKERCLI=true 在启动时安装 Docker CLI 和 Compose",
+    "支持三种调度模式（CRON 环境变量、crontab.txt 挂载、内置每日 01:00 默认值），并提供 CRON_JITTER、NICE、IONICE 选项",
+    "支持 Healthchecks.io 及其他内置监控集成、*_FILE 形式的 secret 文件读取、自定义初始化脚本目录与 SIGTERM 信号转发"
+   ],
+   "use_cases": [
+    "在 Docker Compose 环境中以容器化方式运行定时 Borg 备份，并通过挂载卷指定源数据、仓库与配置目录",
+    "备份期间通过 Docker socket 停止/启动带标签的容器，并执行数据库转储",
+    "结合 Healthchecks.io、Uptime Kuma、ntfy 或 Apprise 通知（Telegram、Slack、Discord、邮件等）监控备份成败"
+   ]
+  },
+  "sha": "7729c8490d4e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

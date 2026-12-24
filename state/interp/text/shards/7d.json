@@ -4034,5 +4034,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "306ab43d66c3": {
+  "identity": {
+   "one_liner": "探索 Kafka、Kafka Connect 与 Kafka Streams 的 MySQL 到 Elasticsearch 数据管道示例项目",
+   "review": "该项目是一套学习性质的 PoC，包含 store-api（Spring Boot 单体应用，通过 REST 管理 MySQL 中的客户、商品、订单）、Source Connector（监听 MySQL 变更写入 Kafka）、store-streams（用 Kafka Streams 处理消息并回写新主题）和 Sink Connector（消费 Kafka 写入 Elasticsearch）。支持 JSON 与 Avro 两种序列化格式，通过 docker compose 启动环境。需要 Java 25+ 与容器工具；Avro 类由 Maven 插件在构建时生成，未提交至 Git。",
+   "highlights": [
+    "提供从 MySQL 变更到 Kafka 再到 Elasticsearch 的完整链路，中间经 Kafka Streams 处理生成新主题",
+    "支持 JSON（JsonConverter）与 Avro（AvroConverter）两种 (de)序列化格式，默认 JSON",
+    "提供一键脚本创建主题与连接器，附带 Kafka Topics/Connect/Schema Registry 三个 UI（端口 8085/8086/8001）"
+   ],
+   "use_cases": [
+    "学习 Kafka Connect 的 Source/Sink 连接器配置与运行",
+    "体验 Kafka Streams 消息处理流程及 Avro Schema Registry 用法",
+    "通过端到端演示（创建订单并查询 Elasticsearch）观察数据管道效果"
+   ]
+  },
+  "sha": "306ab43d66c3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd5e3020031c": {
+  "identity": {
+   "one_liner": "自托管多技术栈 AI 全栈应用构建器与团队工作区",
+   "review": "Wrenly 是一个开源自托管（Apache-2.0）的 AI 应用构建器与团队工作区，团队通过对话描述或附加参考生成 Next.js 16 / Laravel 13（FrankenPHP）全栈应用，在隔离 Docker 沙箱预览，配合 Dev/Prod PostgreSQL 审核迁移，经 Coolify 部署到自有服务器。模型可选 Ollama 本地推理，零遥测。Linux x86_64 下用 bunx @wrenly/cli 一条命令安装，当前处于 v0.1.0-beta.9 公开测试阶段。",
+   "highlights": [
+    "支持 Next.js 16 与 Laravel 13（FrankenPHP + PHP 8.4）两种技术栈，可通过 MCP 扩展更多框架，Vue 与 Django 在路线图中",
+    "支持本地 Ollama、OpenAI 兼容 API 及本机 CLI 模型提供方（codex/claude/gemini），无遥测且浏览器不直接调用 AI",
+    "提供隔离 Docker 执行环境（验证期间阻断对外网络）、Dev/Prod 双 PostgreSQL、GitHub 导入与分支推送、ZIP 导出"
+   ],
+   "use_cases": [
+    "团队在自有服务器上协作生成并迭代全栈 Web 应用",
+    "需要本地模型推理、数据不出内网的自托管开发环境",
+    "通过 Coolify 将生成的应用部署到自己控制的基础设施"
+   ]
+  },
+  "sha": "dd5e3020031c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0310d6eef310": {
+  "identity": {
+   "one_liner": "本地优先的文档搜索工具，抓取文档站入 SQLite+Tantivy 索引，经只读 MCP 服务器供 AI 助手检索。",
+   "review": "RefDesk 是一个 Rust 编写的单二进制工具，抓取文档站点及 docs.rs 页面（按 Cargo.lock 中依赖版本），建立本地全文索引（BM25），并通过只读 MCP 服务器向 Claude Code、Codex、VS Code、Cursor 等客户端提供五个检索工具。服务器端强制限制返回条数与片段长度；MCP 服务器不依赖爬虫与写入组件，SQLite 以只读方式打开。仅支持 crates.io 包的 docs.rs 页面，path/git 依赖不在覆盖范围。",
+   "highlights": [
+    "通过 `refdesk sync` 按 Cargo.lock 依赖版本索引 docs.rs 页面，也可抓取任意公开文档站点（sitemaps、robots.txt 支持、页数/深度/大小/超时限制）",
+    "只读 MCP 服务器提供恰好五个工具，返回条数、每文档条数、片段字符数等上限由服务器端强制执行",
+    "单原生二进制（约 18.9 MB），无需 Docker、Node、Python 或云账户；支持 Windows/Linux/macOS，可通过 pack 文件离线导入索引"
+   ],
+   "use_cases": [
+    "让 AI 编码助手查询项目 Cargo.lock 中实际依赖版本的 Rust crate 文档",
+    "为任意公开文档站建立本地全文索引并在离线环境检索（pack 导出/导入）",
+    "通过 `refdesk setup` 将本地文档检索接入 Claude Code、Codex、VS Code、Cursor 等 MCP 客户端"
+   ]
+  },
+  "sha": "0310d6eef310",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13cb9614c869": {
+  "identity": {
+   "one_liner": "本地零依赖的 AI 代理长期记忆库：单 SQLite 文件存储，写入不调用 LLM",
+   "review": "Teresis 是 Apache 2.0 开源的 AI 代理记忆提供者兼 MCP 服务器，将事实以键值形式存入本机单个 SQLite 文件，保存历史版本且写入时不调用 LLM。支持 Hermes Agent、Claude Code、Codex、Cursor 等客户端通过 MCP/HTTP/CLI/Python 接口共享同一数据库。需 Python 3.10+，pip 或 uv 安装；可选 Ollama 等嵌入服务启用语义检索。",
+   "highlights": [
+    "事实按键存储为新版本并保留历史，可用 history 和 --as-of 查看时间线；支持作用域继承与 --since/--until 日期过滤",
+    "默认检索为带词干化与三元组容错的 BM25，无需 API 密钥或模型下载；可选 Ollama/OpenAI 兼容服务实现语义搜索",
+    "通过 MCP 服务器、HTTP API、CLI、Python API 和 Hermes provider 访问同一 memory.db，使用 WAL 模式支持多进程并发写入；存储前自动脱敏密钥/令牌"
+   ],
+   "use_cases": [
+    "让多个编码代理（Claude Code、Codex、Cursor）通过 MCP 共享同一本地记忆文件",
+    "为 Hermes Agent 提供回复前的事实召回，可迁移已有 MEMORY.md/USER.md 笔记",
+    "用 teresis ui（Studio）查看、校对、恢复代理保存的记忆与检查点，排查事实冲突"
+   ]
+  },
+  "sha": "13cb9614c869",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d192b6320c03": {
+  "identity": {
+   "one_liner": "运行在树莓派等单板机上的原生触摸面板程序，直绘 Linux framebuffer 显示数据源内容",
+   "review": "zugpanel 用 Rust 编写，在树莓派等单板机的最小 Linux 系统上以独占方式绘制屏幕，无需桌面、窗口系统或浏览器。它从 Home Assistant、Prometheus 和 PostgreSQL 读取数据，显示为可自定义网格布局的磁贴，支持点击切换灯光、开关和调节恒温器。配置为单个 YAML 文件，面板每秒检测文件变更并自动重启生效；密钥单独存于受限读取的 .env 文件，运行程序的用户无登录权限。",
+   "highlights": [
+    "基于 tiny-skia 和 cosmic-text 自带 2D 软件渲染器，直接输出到 Linux framebuffer，不依赖桌面环境或浏览器",
+    "支持 Home Assistant、Prometheus 和 PostgreSQL 三种数据源，每个磁贴可指定来源并混合显示，磁贴可显示实时数值、历史曲线或控制控件",
+    "面板可暴露自身指标（帧绘制耗时、帧数、抓取错误）供 Prometheus 抓取；配置文件变更自动生效，配置错误信息直接以红色绘制在屏幕上"
+   ],
+   "use_cases": [
+    "将树莓派接 DSI 或 HDMI 触摸屏，作为 Home Assistant 的灯光、开关和恒温器控制面板",
+    "通过 Prometheus 查询展示 PC 硬件温度、风扇、负载、功耗和网络数据，或服务器与存储状态",
+    "在无人交互的屏幕上展示任意 Prometheus 或 PostgreSQL 查询结果，并利用自动翻页轮播多个页面"
+   ]
+  },
+  "sha": "d192b6320c03",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

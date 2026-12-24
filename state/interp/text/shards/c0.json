@@ -3869,5 +3869,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "06f40468f817": {
+  "identity": {
+   "one_liner": "基于纯 Rust 进程内 Whisper 引擎、面向 Agent 的 ASR 编排栈",
+   "review": "franken_whisper 是用 Rust 编写的语音识别编排栈，面向 LLM Agent 工作流。其核心是在进程内运行的纯 Rust Whisper 引擎（无 FFI、无 Python、无子进程），并提供自适应贝叶斯路由以在多个后端间调度。程序通过 fw robot run 以 NDJSON 流式输出结构化结果，运行历史存入 SQLite，内置 conformance 测试框架。模型需经 fw pull all 显式下载并通过 SHA-256 校验；原生引擎的部分基准比率基于 int8 编码器，而默认已改为 f32 编码器，相对 whisper.cpp 1.8.6 的比率未重新认证。",
+   "highlights": [
+    "进程内纯 Rust Whisper 引擎，无 FFI/Python/子进程，辅以 DTW 词级时间戳与 SQLite 运行历史",
+    "自适应贝叶斯路由在 whisper.cpp、insanely-fast-whisper、diarization 后端间调度，NDJSON 流式输出并发布 13 个 FW-* 错误码",
+    "site/ 目录含 WebAssembly 浏览器端转录与说话人归属管线，本地运行并支持取消与部分导出"
+   ],
+   "use_cases": [
+    "LLM Agent 需要机器可读、流式、结构化 ASR 输出的自动化流水线",
+    "需要说话人分离（diarization）的音频转录任务",
+    "浏览器端本地运行的 WebAssembly 转录与说话人归属场景"
+   ]
+  },
+  "sha": "06f40468f817",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f8c696085df": {
+  "identity": {
+   "one_liner": "本地多邮箱收发与验证码聚合工具，Go 单文件服务端加 SQLite FTS5。",
+   "review": "MailLite 运行于本地，用于管理多个 IMAP 邮箱并聚合提取 4～8 位验证码。服务端为约 14～15 MB 的纯 Go 单文件（CGO_ENABLED=0，内置 React 前端与 SQLite FTS5），提供 macOS/Windows/Linux 桌面客户端与 Docker 镜像，凭据与邮件以 AES-256-GCM 加密存于本地；验证码通过本地正则提取，不接入大模型 SDK，也无遥测模块。安装方式包括 Releases 安装包、Homebrew/CLI 脚本、Docker 与源码编译。",
+   "highlights": [
+    "提供三栏收件视图与按发件人归并的 TeleMail 对话视图，支持收件/已发/垃圾分箱、批量多选、写信回复与 5 秒撤销删除",
+    "提供接码 API：支持只读令牌 mht_* 与零正文子 Bot 令牌 mhb_*，参数含 to、sender、after_id、within、unread_only、wait（最长 60s 长轮询）与 redact",
+    "内置 Gmail、Outlook、QQ、163 等邮局预设及代理/直连策略，支持任意标准 SSL/TLS IMAP/SMTP 并可按账号覆盖代理"
+   ],
+   "use_cases": [
+    "在本地或 NAS（Docker）上集中挂载多个 IMAP 邮箱进行收发管理",
+    "通过长轮询接码 API 在自动化脚本中获取验证码与确认链接",
+    "通过桌面端或 PWA 在多设备查看邮件并一键拷贝验证码"
+   ]
+  },
+  "sha": "5f8c696085df",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

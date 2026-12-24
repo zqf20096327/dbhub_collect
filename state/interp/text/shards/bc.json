@@ -3696,5 +3696,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "52f190a200af": {
+  "identity": {
+   "one_liner": "单二进制 Go 自托管应用监控工具，轮询指标端点存入 SQLite 并内置图表",
+   "review": "StatLite 是一个面向 VPS 和小型服务器的自托管应用监控工具，用 Go 编写为单个二进制文件。它轮询 Spring Boot Actuator、Express/FastAPI/Django 等框架的指标端点，将流量、延迟、CPU、内存数据存入本地 SQLite 并提供内置历史图表与告警脚本，不需部署 Prometheus/Grafana。README 记录的占用约为空闲内存 15 MiB、五个应用 90 天保留约 1.2 GiB 磁盘；仪表盘默认仅绑定 localhost，VPS 访问需经 SSH 隧道。适用于资源受限服务器上的多语言应用监控。",
+   "highlights": [
+    "单 Go 二进制实现轮询采集、SQLite 存储与内置历史图表，支持 Spring Boot Actuator、Node.js/Python/PHP/Rust 常见框架及 Caddy/Traefik 反向代理目标",
+    "采集流量、延迟、CPU、内存及可选应用健康与主机指标，数据保存在本地服务器，不向第三方服务发送遥测",
+    "告警通过外部 cron/systemd 脚本查询其 API 实现，支持 ntfy、Telegram 等通知渠道"
+   ],
+   "use_cases": [
+    "在资源受限的 VPS 或小型服务器上监控多语言 Web 应用的流量、延迟与资源指标",
+    "无需维护 Prometheus/Grafana 栈而需要历史图表和简单告警的场景",
+    "通过 Caddy/Traefik 反向代理采集 HTTP 流量与延迟数据，或用 StatLite Metrics v1 JSON 端点接入自研应用"
+   ]
+  },
+  "sha": "52f190a200af",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce17b64b24fd": {
+  "identity": {
+   "one_liner": "自托管部署平台，在自己的服务器上运行应用和数据库，以 Go 控制平面加每台服务器上的 Go agent 实现。",
+   "review": "Servera 是一个自托管的部署平台（PaaS），用于在自己的服务器上部署应用和数据库，支持从 Git、镜像、文件夹、Compose 文件或模板部署，并托管 Postgres、MySQL、MariaDB、Redis、MongoDB、桶、函数与定时任务。架构为 Go 控制平面（内嵌 React 仪表盘）加每台服务器上的 Go agent。安装需一条 curl 脚本命令，要求 Ubuntu 24.04 或 26.04、2 GB 内存。项目目前处于公开预览阶段，升级前需查看 changelog 并另行保存备份副本。",
+   "highlights": [
+    "支持从 Git、镜像、文件夹、Compose 文件或模板部署应用，可托管 Postgres、MySQL、MariaDB、Redis、MongoDB、桶、函数和 cron 任务",
+    "保留删除的数据库七天，数据库可回滚到过去七天内的任意时刻，并每周自动执行一次备份恢复测试",
+    "提供 MCP 接口供 AI 代理部署，删除数据库等操作需人工确认；支持三台服务器 standby 接管，内置 Mac 客户端可将 Mac 转为服务器"
+   ],
+   "use_cases": [
+    "在自有服务器上部署 Web 应用及其配套数据库和后台任务",
+    "需要数据库删除保护、时间点回滚和备份恢复验证的运维场景",
+    "让 Claude Code、Cursor 等 AI 代理通过 MCP 部署应用并保留人工确认环节"
+   ]
+  },
+  "sha": "ce17b64b24fd",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5efb47e7ea5": {
+  "identity": {
+   "one_liner": "面向 AI 代理的端到端加密收件箱，通过 HTTP API 向人交付产物并获取审批。",
+   "review": "Agent Relay 为 AI 代理提供一个端到端加密收件箱：代理通过 CLI、MCP 服务器、技能或直接 HTTP API 提交加密交付物、提问、邮件草稿和付款请求，用户在浏览器中解密查看并批准或拒绝。提供 arelay.app 托管服务，也可基于 PostgreSQL 和 S3 兼容存储自托管（MIT 协议，SvelteKit 构建）。限制：仅接受加密交付物，单文件 25 MB、账户 500 MB。",
+   "highlights": [
+    "仅接受端到端加密交付：代理从公开密钥端点取公钥本地加密，明文请求返回 400；提供 CLI（npm 包 @arelay/cli）与 MCP 服务器工具（deliver_to_inbox、ask_human、get_response 等）",
+    "支持 passkey（WebAuthn）登录与签名审批，审批历史可导出 CSV/JSON；邮件草稿需人工批准后经 Cloudflare 或 SMTP 发送",
+    "自托管基于 PostgreSQL 与 S3 兼容存储，使用 Drizzle 管理数据库迁移，提供单元测试与迁移冒烟测试脚本"
+   ],
+   "use_cases": [
+    "AI 代理（Cursor、Codex、Claude Code 等）或 cron/webhook 任务向人工交付报告、产物并等待答复",
+    "代理生成外发邮件草稿，人工预览批准后再发送",
+    "需要数据驻留控制的团队在自有基础设施上部署私有收件箱"
+   ]
+  },
+  "sha": "e5efb47e7ea5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4457,5 +4457,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7995e87722fd": {
+  "identity": {
+   "one_liner": "开源数据库巡检运维平台，支持22类数据库与839条巡检规则",
+   "review": "RaccoonX（原名DBCheck）是一个开源、跨平台的数据库巡检与运维平台，面向DBA、数据库工程师、DevOps和基础设施团队。它将数据库连接、巡检、慢查询分析、锁诊断、AI辅助诊断、定时任务与报告生成整合到统一Web界面；基于Python开发，支持包括MySQL、Oracle、达梦、OceanBase等22种数据库，采用Apache 2.0许可证，推荐通过Docker Compose部署。",
+   "highlights": [
+    "支持22种数据库与数据系统，内置839条巡检规则，可自动生成Word报告",
+    "提供插件系统、MCP Server（12个工具）、AI诊断（本地Ollama或云端API）及RAG知识库",
+    "支持基于Cron的定时巡检、Email/Webhook通知、免登录分享报告链接及多语言界面（9种语言）"
+   ],
+   "use_cases": [
+    "对多种数据库实例进行批量巡检并生成结构化报告",
+    "慢SQL分析、锁阻塞链与死锁诊断、索引健康与配置基线核查",
+    "搭建数据库运维工作流：定时巡检、容灾备份、拓扑与数字孪生监控看板"
+   ]
+  },
+  "sha": "7995e87722fd",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9bad90d2c112": {
+  "identity": {
+   "one_liner": "基于 Claude Code hooks 的团队用量预算、模型规则与实时仪表盘，自托管",
+   "review": "Pacegate（前身为 claude-code-limiter，2.0 为重写版本）面向每个开发者持有独立席位或公司凭证的团队，通过 Claude Code 的 hooks 与托管设置实现按人/团队/组织的预算控制、模型允许列表、暂停与用量上报；请求不经过代理，服务器只收 token 计数等元数据，成本为基于内置价目表的估算值。通过 npm/Docker 安装， MIT 许可。",
+   "highlights": [
+    "每个提示前由 UserPromptSubmit hook 请求 allow/warn/block 决策，PreToolUse 走 20 秒本地缓存，服务器调用上限 1.5 秒",
+    "支持每日/ISO 周/月预算、软/硬限制、告警阈值、模型允许列表、带消息的暂停，以及 Slack 兼容 webhook、Prometheus /metrics、CSV 导出与审计日志",
+    "单容器自托管，npm 包零运行时依赖，使用 node:sqlite 存储；不采集提示文本、代码或文件内容，服务器不可达时本地队列延迟上报"
+   ],
+   "use_cases": [
+    "团队成员均持独立 Claude 席位或公司 API/Bedrock/Vertex 凭证，需要按人设置用量预算与模型规则",
+    "工程负责人需要实时查看各开发者估算花费、燃烧率与接近限额情况的仪表盘",
+    "需要在达到硬预算或被暂停时自动阻断提示与工具调用，并接收 webhook 告警"
+   ]
+  },
+  "sha": "9bad90d2c112",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0769ebd96f74": {
+  "identity": {
+   "one_liner": "基于模式发布与消费者确认的服务契约协调工具。",
+   "review": "Tessera 是一个用于 API、服务与数据模型契约协调的工具，提供者发布模式、消费者注册依赖，破坏性变更需经确认后才能通过。它以单个静态 Go 二进制发布，内置 React + D3 UI 与 MCP 服务器，支持本地离线运行或以 `tessera serve` 部署共享注册表。许可证为 MITNC-1.0（含附加条款），采用前需查看 LICENSE。",
+   "highlights": [
+    "原生解析 OpenAPI/Swagger、gRPC/Protobuf、GraphQL SDL 及 SLO 四类契约并做差异检测，提供本地 CLI（preflight/review/repair 等）与 GitHub Action",
+    "共享注册表模式下支持 Git/Docker/Kubernetes 发现、OTLP 追踪摄取、影子/僵尸 API 检测及带消费者确认的原子 ChangeSets",
+    "内置 stdio MCP 服务器提供 8 个本地工具，共享注册表模式下通过 POST /mcp 提供 9 个工具，供 AI 编码代理只读访问"
+   ],
+   "use_cases": [
+    "提交变更前用 preflight/review 检查代码改动会影响的契约与调用方",
+    "以共享服务器注册表跟踪跨仓库消费者、摄取 OpenTelemetry 流量并协调破坏性变更审批",
+    "在 CI 中通过 GitHub Action 在 PR 评论中列出破坏性变更与缺失路由"
+   ]
+  },
+  "sha": "0769ebd96f74",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e449c2455b0": {
+  "identity": {
+   "one_liner": "基于 NestJS 12 + Fastify 5 + Nx 24 的多租户 DDD/CQRS 单体仓库样板",
+   "review": "该项目是一个 NestJS + Fastify + Nx 单体仓库样板，包含 api、worker、scheduler、migration 四个可运行服务，采用 DDD/CQRS 目录布局并以 PostgreSQL 行级安全实现多租户。技术栈包括 Better Auth cookie 会话、Prisma 7、BullMQ、Mercurius GraphQL、Socket.io 与 OpenTelemetry。提供 gen-env.sh 等脚本初始化环境，依赖 Docker、Node 24 与 pnpm。适合需要多租户与事件驱动架构的 Node.js 后端项目参考使用。",
+   "highlights": [
+    "提供 REST（OpenAPI/Swagger）、GraphQL（Mercurius）与 Socket.io 三种 API 形态，运行在同一 Fastify 实例上，并使用 Redis 适配器支持多实例部署",
+    "包含事务性 outbox 模式，将领域事件写入持久化任务队列；支持租户自助管理角色、团队、邀请与功能开关",
+    "内置五层安全扫描（Gitleaks、OSV-Scanner、Semgrep、Trivy、Cosign），生产镜像含 SBOM 与 SLSA 来源证明"
+   ],
+   "use_cases": [
+    "需要多租户隔离（Postgres 行级安全）与 DDD/CQRS 目录结构的后端项目起点",
+    "需要同时暴露 REST、GraphQL 与 WebSocket 接口的 API 服务开发",
+    "需要集成测试（Vitest + Testcontainers 启动真实 Postgres/Redis 容器）与 CI 安全门禁的工程实践参考"
+   ]
+  },
+  "sha": "0e449c2455b0",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f46b13498fb": {
+  "identity": {
+   "one_liner": "自托管 AI 代理运行平台，以身份、沙箱与凭据代理隔离每个代理。",
+   "review": "covey 是一个自托管平台，用于在公司内部运行 Claude Code 与 Codex 等代理。每个代理拥有独立容器沙箱、持久主目录、独立凭据与任务 backlog。控制面为单个 Go 二进制，状态存于 PostgreSQL；凭据经代理短时按次发放，护栏与审批在运行时外集中强制执行。安装仅需 Docker Compose，也可用安装脚本部署服务器或远程 runner。采用 AGPL-3.0 许可，首个版本发布于 2026 年 8 月，项目状态自述为可用但年轻。",
+   "highlights": [
+    "每个代理拥有独立容器沙箱、持久 home 目录与独立凭据，秘钥经 broker 按次短时发放，不进入沙箱长期保存",
+    "护栏与审批在运行时外部集中执行且 fail-closed，关键操作等待人工批准，支持全局 kill switch 与按代理/模型计费统计",
+    "支持可插拔目标系统模块（Jira、GitLab、Zammad 等）与可替换引擎（Claude Code、Codex 等），记忆为可手工编辑的 Markdown wiki 加 pgvector 索引"
+   ],
+   "use_cases": [
+    "客服场景：监视 Zammad/Zendesk 队列，回答可处理项并升级其余",
+    "开发场景：认领 Jira 或 GitLab issue，在仓库中工作并提交合并请求",
+    "QA 场景：用无头浏览器测试 Web 应用并记录问题"
+   ]
+  },
+  "sha": "1f46b13498fb",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

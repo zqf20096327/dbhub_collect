@@ -4441,5 +4441,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "462fcb9866bc": {
+  "identity": {
+   "one_liner": "读取 MaxMind GeoIP2/GeoLite2 .mmdb 数据库的 Go 库",
+   "review": "该库用于在 Go 程序中查询 MaxMind GeoIP2 与 GeoLite2 数据库文件，支持 City、Country、ASN、ISP、Anonymous IP、Enterprise、Domain、Connection Type 等数据库类型。它基于 maxminddb-golang 构建并解码记录数据，查询方法可并发调用，结果结构体含 JSON 标签。需 Go 1.26 及以上版本和 .mmdb 文件；不支持的数据库类型返回 UnknownDatabaseTypeError。",
+   "highlights": [
+    "支持查询 MaxMind 多种数据库类型（City、Country、ASN、ISP、Enterprise、Anonymous IP、Domain、Connection Type 等）",
+    "查询方法与 Metadata 可被多个 goroutine 并发调用，Close 须等待所有查询返回后执行",
+    "结果结构体包含 Network、IPAddress 字段、HasData() 方法与 JSON 标签"
+   ],
+   "use_cases": [
+    "服务端根据 IP 地址查询城市、国家等地理位置信息",
+    "结合 ASN/ISP 数据库获取 IP 的自治系统号与所属组织",
+    "使用 Anonymous IP 数据库识别匿名与代理网络"
+   ]
+  },
+  "sha": "462fcb9866bc",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a76106297d6c": {
+  "identity": {
+   "one_liner": "离线优先的开源记账 PWA，浏览器内 SQLite 存储账本，可选云同步",
+   "review": "Pancakemaker 是一个面向个人与商业开支记录的开源 PWA，账本默认存储在浏览器内的 wa-sqlite（IndexedDB 持久化）中，可通过邮箱登录启用云同步，也可在 Cloudflare 免费账户上自托管独立副本。支持多币种、周期性支出、小票附件与 CSV/JSON 导出；小票自动识别与 AI 连接功能需同步开启且会将文件发送至第三方 AI 服务。采用 MIT 许可。",
+   "highlights": [
+    "离线优先：前端在无后端时可完全离线运行，数据存储于浏览器内 SQLite（wa-sqlite + IndexedDB）",
+    "支持个人与商业分账、多币种与基础货币报表、周期性支出、标签 Lens、购买评价与单次使用成本统计",
+    "提供 CSV/JSON 导出、.pancake 全量备份与恢复，以及基于 Cloudflare Workers/D1 的自托管部署方案"
+   ],
+   "use_cases": [
+    "需要在移动端或桌面端离线记录个人及商业开支的用户",
+    "希望在多设备间同步同一账本，或在自有 Cloudflare 账户上自托管数据的用户",
+    "需要导出税务相关支出（Tax Envelope）或进行周期性订阅续费管理的用户"
+   ]
+  },
+  "sha": "a76106297d6c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d2260b8f9a9": {
+  "identity": {
+   "one_liner": "开源自托管工作区，集成页面、数据库、团队消息、邮件及内置 MCP 服务器",
+   "review": "Leafdesk 提供页面、数据库、团队消息与邮件整合的工作区，支持实时协作与离线编辑，并内置 MCP 服务器供 AI 助手经 OAuth 授权后读写工作区。数据存于 PostgreSQL，通过 docker compose 部署，另有 macOS/Windows/Linux 桌面版无需服务器；AGPL-3.0 许可，若修改后对外提供网络服务需公开源码。",
+   "highlights": [
+    "提供块编辑器与数据库视图（表格、看板、日历、时间线、仪表盘等），支持关联、公式、汇总与按钮",
+    "内置 MCP 服务器，AI 助手可经 OAuth 2.1 连接并按授权范围读取或修改工作区，支持 Anthropic、OpenAI、Google、OpenRouter 或本地模型",
+    "支持导入 Notion、Obsidian、Logseq、Confluence 等多种来源，并与 Jira、GitHub、Google Calendar、PostgreSQL、Google Sheets 保持同步"
+   ],
+   "use_cases": [
+    "团队自托管部署：通过 docker compose 运行于自有服务器，数据存储在自己的 PostgreSQL 中",
+    "个人本地使用：下载桌面版选择「On this computer」，无需配置服务器并每日备份",
+    "AI 辅助工作：让 Claude 等 MCP 客户端在授权后搜索、读取、编辑页面与数据库行"
+   ]
+  },
+  "sha": "0d2260b8f9a9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

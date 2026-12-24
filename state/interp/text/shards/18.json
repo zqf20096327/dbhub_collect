@@ -3678,5 +3678,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b2e342245e50": {
+  "identity": {
+   "one_liner": "开源自托管电子书阅读器，内置语境释义、SRS 词汇复习与 MCP 协议接入 AI 助手",
+   "review": "TextStack 是一个阅读器项目，用于阅读自己的 EPUB、MOBI、AZW3、FB2、CBZ 和 PDF 图书，供需要边读边查词并管理词汇的读者使用。它支持划词解释翻译、间隔重复复习、多设备同步与 Android 离线阅读，并通过 MCP 协议让 Claude、ChatGPT 等助手读取指定章节、回存笔记。采用 AGPL-3.0 许可，可通过 Web、Google Play 或本地自托管获取。",
+   "highlights": [
+    "支持 EPUB、MOBI、AZW3、FB2、CBZ、PDF 格式，提供亮色、sepia、暗色主题、书签、带笔记的高亮和阅读统计",
+    "划选单词或短语可获取贴合书中文本的简短解释或翻译，词汇随句子保存并按间隔重复呈现",
+    "内置 MCP 服务器，助手可在用户授权的章节范围内读取、讨论并将结论、高亮和新词保存回书库"
+   ],
+   "use_cases": [
+    "阅读技术类或内容较深的图书时查询生词和概念释义",
+    "在 Web 与 Android 设备间同步进度、高亮和笔记，并在无网络环境下继续阅读",
+    "将个人书库通过 MCP 接入已有的 AI 助手进行章节讨论并留存学习记录"
+   ]
+  },
+  "sha": "b2e342245e50",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89327f039ad2": {
+  "identity": {
+   "one_liner": "本地运行的 OpenAI 兼容代理缓存，用短名单加裁判模型判定改写问题并复用答案",
+   "review": "MorrowCache 是一个本地代理，客户端把 baseURL 指向它即可使用，面向使用 OpenAI 兼容聊天 API 的应用与 AI 代理。请求先经相似度选出候选，再由裁判模型确认意图相同才返回缓存答案，否则转发上游。仅存储最终文本，tool_calls 从不存储；裁判不可用或不确定时按失败放行处理。",
+   "highlights": [
+    "支持精确匹配、意图裁判（短名单+裁判模型）和代理轮次缓存三种命中路径，通过 X-Jevcache 系列响应头返回 HIT/MISS/BYPASS 及原因",
+    "裁判后端可选用 OpenRouter 云端 Jev、本地 Kev/Laya/Laya MLX、任意 System One 服务器或仅精确匹配模式",
+    "仅缓存最终文本，tool_calls 永不存储或重放；请求按命名空间隔离，提供 Docker 镜像与 stats 仪表盘"
+   ],
+   "use_cases": [
+    "为调用 OpenAI 兼容 API 的应用减少对重复或改写问题的模型调用",
+    "代理重试时复用相同对话上下文与同意图追问的最终回答",
+    "用 `jevcache init`/`doctor` 等命令行工具或 Claude Code 插件快速接入现有项目"
+   ]
+  },
+  "sha": "89327f039ad2",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d2158078df2": {
+  "identity": {
+   "one_liner": "本地优先的 SQLite 证据数据库，将论断绑定到版本化引文",
+   "review": "WarpBeam 是一个零运行时依赖的本地 SQLite 证据数据库，面向 AI 代理与研究人员，用于把论断绑定到具体文档版本的精确段落。支持版本化引文（wb1: 格式）、按读者的域内授权隔离、WAL 事务提交，并通过 MCP、Python SDK、CLI 或单用户 HTTP 访问。仅支持单机单写入者，不适用于分布式多租户场景。",
+   "highlights": [
+    "引文绑定 domain + doc_id + revision + sha256 + chunk_id，文档修订不会静默重绑旧论断",
+    "在 SQLite 内实现按读者的授权隔离，使用独立的域内 FTS5 表避免跨域 IDF 泄漏",
+    "提供 MCP stdio、零依赖 Python SDK、owner CLI 与单用户回环 HTTP 四种访问方式"
+   ],
+   "use_cases": [
+    "需要将 AI 代理的回答追溯到具体文档版本和原文段落的知识库场景",
+    "多读者授权隔离下的文档语料管理（如 API 规范、合规政策、RFC、论文）",
+    "文档版本更新后审计哪些论断需要重新审查"
+   ]
+  },
+  "sha": "9d2158078df2",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

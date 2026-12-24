@@ -3969,5 +3969,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "267d09e6450b": {
+  "identity": {
+   "one_liner": "本地运行的小米运动健康数据中枢，提供 MCP 服务、REST API 与 Web 仪表盘",
+   "review": "该项目从小米运动健康云端拉取手环/手表的 8 类健康数据（步数、心率、睡眠分期、血氧等），存入本地 SQLite，供用户通过 MCP 客户端以自然语言查询，或在本地仪表盘浏览与导出 CSV/JSON。面向希望本地留存健康数据的个人用户。需注意小米云端接口属非官方协议，MCP 目前仅支持本地 stdio 模式，8321 端口只提供 Web/REST 而非远程 MCP 端点。",
+   "highlights": [
+    "同步 8 类健康数据到本地 SQLite，断网后 MCP 问答、仪表盘、REST API 与命令行分析仍可运行",
+    "支持扫码、账号密码及已有 userId/passToken 三种登录方式，覆盖 cn/de/i2/ru/sg/us 区域，凭据保存于系统密钥环或加密凭据库",
+    "提供流式导出任意时间范围数据为 CSV 或 JSON，并通过 MCP Prompts 内置 morning_brief、weekly_review 等简报模板"
+   ],
+   "use_cases": [
+    "接入 Claude Desktop、Cursor 等本地 MCP 客户端，用自然语言查询个人健康数据与周期对比",
+    "自托管 Web 仪表盘（Docker 或 pip/uv 安装），本地查看趋势、睡眠分期并导出历史数据",
+    "为云端 AI Agent 生成健康简报摘要后粘贴使用，或将本机 stdio MCP 注册给 Codex 等本地 Agent"
+   ]
+  },
+  "sha": "267d09e6450b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2efab6973782": {
+  "identity": {
+   "one_liner": "面向 Windows 终端的命令行客户端，通过 Replicate 平台运行预测模型并流式输出结果。",
+   "review": "Replicate Cli 是 Replicate 平台的命令行客户端，稳定版 v1.0，MIT 许可，面向 Windows 10/11。用户可用 replicate run / predict 等命令运行图像与文本模型，支持 --stream 流式输出、JSON 输出管道、.replicate 配置文件及 --output 目录写入，适合将模型调用编入脚本化批处理流程。README 以问答形式呈现工作流，行为可能随客户端版本与 Windows 构建而不同。",
+   "highlights": [
+    "提供 replicate run 与 replicate predict 命令，可在终端或脚本中发起模型预测并读取 JSON 响应",
+    "支持 --stream 标志流式输出部分结果，以及 --output 参数将结果写入指定目录",
+    "支持在仓库根目录创建 .replicate 配置文件保存默认模型与令牌引用"
+   ],
+   "use_cases": [
+    "在脚本或定时任务中批量运行图像与文本模型，并将输出写入结果目录",
+    "通过管道将 JSON 输出接入内部工具或后续处理流程",
+    "在终端中调试模型参数：逐个调整输入并观察流式进度"
+   ]
+  },
+  "sha": "2efab6973782",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd816e935a43": {
+  "identity": {
+   "one_liner": "C++ 城市名搜索库，将 GeoNames 数据集加载为约 4 MB 内存数据库。",
+   "review": "GeoNames 是面向 C++ 应用的离线城市搜索库，把 geonames.org 数据集编译为约 4 MB 内存数据库，支持城市名前缀查询并返回名称与经纬度坐标。通过 CMake 以 add_subdirectory 方式接入，数据可用 generate.py 重新生成，且支持通过 --lang 指定其他语言。数据库基于 CC BY 4.0 许可的 GeoNames 修改版。",
+   "highlights": [
+    "将 geonames.org 数据集加载为约 4 MB 内存数据库，离线运行",
+    "支持城市名前缀搜索，返回城市名称与经纬度坐标",
+    "提供 generate.py 重建数据库，可用 --lang 生成不同语言版本"
+   ],
+   "use_cases": [
+    "需要在 C++ 应用中离线查询城市名称与坐标的场景",
+    "希望以单头文件 include 与 CMake 链接方式集成的项目",
+    "需要非英语（如法语）城市名数据的搜索功能"
+   ]
+  },
+  "sha": "bd816e935a43",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

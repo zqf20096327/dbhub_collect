@@ -4241,5 +4241,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ffdcfb433b6c": {
+  "identity": {
+   "one_liner": "基于 .erd.json 文件的浏览器/IDE 实体关系图数据库模式设计编辑器",
+   "review": "ERD Editor 用于以实体关系图方式设计数据库模式，通过 .erd.json 文件在浏览器、Google Drive、VS Code、JetBrains IDE、Obsidian 及自有应用中运行。支持导入 SQL DDL、GraphQL SDL、DBML 和 AML，导出 8 种数据库的 DDL 与 22 种语言/ORM 代码，并提供 MCP 服务器让编码代理实时编辑图。在线协作基于 WebRTC，使用 AES-GCM 加密，会话存于宿主浏览器，宿主关闭页面后会话结束。",
+   "highlights": [
+    "支持导入 SQL DDL、GraphQL SDL、DBML 与 AML，可替换或追加到现有图；导出 8 种数据库的 DDL 及 22 种语言与 ORM 的代码、PNG/SVG 图像",
+    "提供 MCP 服务器 @dineug/erd-editor-mcp，使 Claude Code、Codex 等编码代理作为协作者实时编辑图，其撤销仅回退自身编辑，需 Node.js 22.12+",
+    "提供 <erd-editor> 与只读 <erd-viewer> 自定义元素，可嵌入任意框架或无框架页面；在线协作采用 WebRTC 并以 AES-GCM 加密，房间密钥存于 URL fragment"
+   ],
+   "use_cases": [
+    "在浏览器、VS Code、JetBrains IDE 或 Obsidian 中绘制和维护数据库 ER 图，并通过 .erd.json 文件跨环境同步",
+    "将现有 SQL DDL、DBML 或 GraphQL SDL 导入为 ER 图，再导出为特定数据库的 DDL 或 TypeScript、Java、Go、Rust 等代码与 ORM 定义",
+    "让 Claude Code、Codex 等编码代理通过 MCP 直接修改模式文件，同时开发者实时查看变更"
+   ]
+  },
+  "sha": "ffdcfb433b6c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c362c88ee0fd": {
+  "identity": {
+   "one_liner": "面向 AI 编程代理的 39 条规则集，以 Agent Skills 格式分发并随代码编写/评审时遵循。",
+   "review": "该仓库为 AI 编程代理提供规则集（skills），覆盖 Laravel（PHP、Rust、Go）、Inertia+React、TypeScript、Tailwind、测试、安全与代码质量，共 39 项。每个 skill 包含 SKILL.md、AGENTS.md、metadata.json 与 rules/ 目录。通过 npx 安装到项目或全局目录，支持按名称选取、搜索与更新；文档说明与 Laravel Boost 同名 skill 的冲突及三种处理方式，并指出部分 PHP skill 不适用于 Rust/Go 版 Laravel。",
+   "highlights": [
+    "包含 39 个 skill，覆盖 Laravel PHP/Rust/Go、React 前端、测试、代码质量与 API 等领域",
+    "支持 npx 一键安装全部或按 --skill 选取，提供项目级与全局级两种安装范围及 list/find/remove/update 管理命令",
+    "安全类 skill（laravel-owasp-security）的每项审计发现附带 Pest 测试证明，并标记 Confirmed/Needs validation/Hardening"
+   ],
+   "use_cases": [
+    "为 Claude Code 等读取 Agent Skills 格式的 AI 编程代理配置项目级或全局编码规则",
+    "在编写或评审 Laravel、Inertia+React 前端代码时让代理按约定规则执行",
+    "执行 OWASP 安全审计、数据库查询优化或队列配置审查等专项任务"
+   ]
+  },
+  "sha": "c362c88ee0fd",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6411772712b4": {
+  "identity": {
+   "one_liner": "单二进制+SQLite 的自托管短链接服务，附带文本与文件分享",
+   "review": "Sani 是一个面向单管理员的自托管短链接服务，用 Go 编写为单个二进制文件，元数据存于 SQLite，上传文件存本地目录，无需外部数据库或缓存。支持自定义短链、文本（≤1MB）与文件（默认99MB）分享、点击统计、标签、过期/密码/访问次数限制等控制。不适合多用户托管，公开部署需自行配置 HTTPS 与备份。",
+   "highlights": [
+    "重定向目标缓存在内存中读取，官方基准为单机约每秒13万次请求、亚毫秒中位延迟，且每次点击均计数",
+    "提供每链接控制：过期时间、访问次数上限、访问密码、临时/永久重定向及停用开关，修改目标即时生效",
+    "支持 Unicode 短链别名（大小写不敏感）、彩色标签过滤、命令面板与全键盘操作的管理界面"
+   ],
+   "use_cases": [
+    "个人或小团队自托管短链接服务，部署于自己的域名下",
+    "通过 /p/ 路径分享配置片段、笔记文本或最大99MB的文件",
+    "通过 API Token 在脚本或快捷指令中批量创建短链"
+   ]
+  },
+  "sha": "6411772712b4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b60e843e7522": {
+  "identity": {
+   "one_liner": "基于 Tauri v2 + Rust + SQLite + React 的本地优先桌面学习工作区应用。",
+   "review": "StudyNexus 是一个离线优先的桌面学习工作区，无需账户即可完全离线运行，核心数据存储在本地 SQLite（WAL 模式）。它把专注计时器、课程路线图、Markdown/KaTeX 笔记、.ics 课表同步和学习分析整合在一个原生应用中，GPL-3.0 协议开源。可选通过 OAuth 2.0 PKCE 将压缩快照备份到 Google Drive 的 appData 隐藏目录，桌面与安卓之间的恢复始终为手动操作。",
+   "highlights": [
+    "提供 Focus、Pomodoro、Continuous 三种计时模式，含 Strict Focus 全屏模式和崩溃恢复检查点",
+    "支持本地/远程 .ics 订阅源同步，包含 RRULE 展开与 60 分钟后台自动刷新",
+    "内置离线 KaTeX 的 Markdown 笔记抽屉、周课表编辑、热力图分析及 CSV/MD 导出"
+   ],
+   "use_cases": [
+    "需要在无网络环境下管理专注计时、课表与学习笔记的桌面用户",
+    "希望跨设备（桌面与 Android 8.0+）手动同步学习数据备份的多设备使用者",
+    "需要本地开发或自行构建安装器的开发者（Node.js 20+ 与 Rust stable 工具链）"
+   ]
+  },
+  "sha": "b60e843e7522",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7760a857f7fd": {
+  "identity": {
+   "one_liner": "CloudNativePG 项目官网源码，基于 Hugo 与 Tailwind 构建静态站点",
+   "review": "该仓库包含 cloudnative-pg.io 网站的源码，使用 Hugo 和 Node.js 构建，样式由 Tailwind 编译。它供希望参与网站建设的贡献者使用，支持本地 npm 脚本或官方 gohugoio/hugo Docker 镜像运行。注意文档不在此仓库构建，而是由 operator 仓库的 docs/src 导入到独立 Docusaurus 站点；发布需管理员将 main 快进合并至 production 分支。",
+   "highlights": [
+    "支持本地（Hugo + npm）和 Docker（gohugoio/hugo 镜像）两种构建运行方式",
+    "通过 hugo new 命令创建作者档案和博客草稿，支持草稿预览（-F 参数）",
+    "发布流程要求将 main 以 --ff-only 快进合并到 production 分支，由管理员执行，合并后触发 hugo_build 工作流更新站点"
+   ],
+   "use_cases": [
+    "为 CloudNativePG 官网撰写或修改博客文章、作者信息等内容贡献",
+    "本地预览和调试网站页面与 Tailwind 样式",
+    "了解 cloudnative-pg.io 的发布流程和文档站点架构（如参与维护）"
+   ]
+  },
+  "sha": "7760a857f7fd",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e2a5fdb3650": {
+  "identity": {
+   "one_liner": "开源坦克世界数据追踪站，含玩家/战队档案与WN7/WN8/WNX评分",
+   "review": "unicum.gg 是一个免费开源的坦克世界数据追踪项目，提供玩家档案、战队页面、排行榜、回放、赛事日历及 WN7/WN8/WNX 等评分，覆盖 EU/NA/ASIA/CN 四个区服。技术栈为 Next.js、React、TypeScript 与 Drizzle 管理的 PostgreSQL，采用 pnpm monorepo 组织多个包与应用。需向 Wargaming 开发者平台申请应用 ID 方可运行，许可证为 AGPL v3。",
+   "highlights": [
+    "提供玩家与战队统计、24h/7天/30天/全期评分排行榜、单车记录与战斗回放",
+    "公开 API 以 OpenAPI 文档化，并同时暴露为远程 MCP 服务器工具（gg.unicum/wot-stats）",
+    "配套 Discord 机器人（/player、/clan）和游戏内 mod，支持 36 种语言"
+   ],
+   "use_cases": [
+    "查询坦克世界玩家/战队战绩、评分排行与历史数据",
+    "通过公开 API 或 MCP 工具在自己应用中集成坦克世界数据",
+    "本地部署运行自建统计站点（需 Wargaming 应用 ID 与 PostgreSQL）"
+   ]
+  },
+  "sha": "8e2a5fdb3650",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

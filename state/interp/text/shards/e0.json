@@ -4204,5 +4204,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c98d9a811e43": {
+  "identity": {
+   "one_liner": "基于 FastAPI、React/Vue3 与 PostgreSQL 的全栈 Web 应用模板",
+   "review": "该模板提供 FastAPI 后端（SQLModel、Pydantic v2、JWT 认证）与 Vue 3.5、React 19 两套独立的 TypeScript 前端，数据库为 PostgreSQL，并以 teacher→student→assignment 流程演示动态表格、通用表单、视图组件与多租户式层级数据访问。README 未附源码链接，live preview 链接为空，Docker Compose 一条命令即可启动全部服务。",
+   "highlights": [
+    "提供 React 与 Vue 3 两套结构相似的独立前端，均使用 TypeScript 编写",
+    "后端采用全异步 FastAPI 与 SQLModel，内置 JWT 认证、动态路由与查询过滤器",
+    "包含 docker-compose 启动脚本、GitHub Action CI 示例与 Pytest 异步测试配置"
+   ],
+   "use_cases": [
+    "需要同时维护 React 与 Vue 前端的 TypeScript 全栈项目起点",
+    "需要表格、表单、详情视图及登录流程的 CRUD 应用原型",
+    "教学 parent→child 层级访问控制（多租户风格）场景的参考实现"
+   ]
+  },
+  "sha": "c98d9a811e43",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "622886435204": {
+  "identity": {
+   "one_liner": "本地优先的 AI 记忆系统：append-only 原文归档加知识图谱与混合检索。",
+   "review": "taOSmd 是一个面向本地/离线环境的 LLM 代理记忆系统，在 8 GB+ 内存设备（树莓派 4B、Orange Pi 5 Plus、迷你主机、笔记本等）上运行，无需云端与 API key。其机制是将对话原文写入不可修改的 append-only 归档，再从归档派生可检索记忆，并对每条抽取事实校验来源，将无法支撑的条目排除在召回之外。通过 pip 安装，支持 MCP 服务器与多代理隔离。",
+   "highlights": [
+    "零丢失原文归档（append-only，不覆盖不删除），可搜索记忆由归档派生而非覆写",
+    "带来源校验的事实抽取：报告不可支撑事实占比，并将其排除在召回之外",
+    "本地混合检索与知识图谱，嵌入模型走 ONNX，RK3588 上提供 NPU 版 Qwen3-4B RKLLM 模型"
+   ],
+   "use_cases": [
+    "在离线或隔离网络设备上为 LLM 代理提供长期记忆，避免对话数据发送到第三方 API",
+    "Pi + 桌面 + 笔记本等小机器分布式部署，记忆层跨节点共享且支持多代理隔离索引",
+    "需要保留对话逐字原文、可核查摘要或抽取事实来源的场景"
+   ]
+  },
+  "sha": "622886435204",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15b0b66f5ddc": {
+  "identity": {
+   "one_liner": "简化在 Nuxt 应用中运行 PGlite（WebAssembly 版 PostgreSQL）的 Nuxt 模块。",
+   "review": "nuxt-pglite 是一个 Nuxt 模块，用于在应用内运行基于 WebAssembly 构建的 PGlite 数据库。浏览器端可在设备上存数据并通过 live queries 更新组件；服务器端由 Nitro 路由共享磁盘数据库（默认开启，数据存于 .data/pglite）。开发时可通过本地 Postgres URL 连接 pg、Drizzle 或 psql。要求 Nuxt 4.7+。",
+   "highlights": [
+    "支持浏览器端与服务器端两种数据库运行模式，数据分开存储",
+    "开发时提供本地 Postgres URL，可连接 pg、Drizzle 或 psql，无需启动容器",
+    "支持 SQL 迁移、DevTools 中执行 SQL、为每个测试提供全新数据库"
+   ],
+   "use_cases": [
+    "在 Vue 组件中运行查询并在结果变化时更新 UI",
+    "通过 Nitro 服务器路由共享磁盘上的数据库",
+    "部署到 Docker、Netlify、Neon、Cloudflare Workers 等环境"
+   ]
+  },
+  "sha": "15b0b66f5ddc",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10039e50b5a1": {
+  "identity": {
+   "one_liner": "在 Ubuntu 上自动化部署面向 Cloudflare 的 WordPress LEMP 服务器的脚本",
+   "review": "EngineScript 是一组 Bash 脚本，用于在全新 Ubuntu 24.04/26.04 VPS（需 root、1GB 以上内存、Cloudflare 账号）上自动安装 Nginx、PHP、MariaDB、Redis 等组件，并部署启用 Nginx FastCGI 缓存的 WordPress 站点，README 称该流程约需 30 分钟。安装会移除服务器上已有的 Apache/Nginx/PHP/MySQL，故须用于全新服务器；通过 es.config/es.install/es.menu 等命令操作，HTTPS 默认启用混合后量子密钥交换。项目处于 Beta 阶段。",
+   "highlights": [
+    "自动化安装 LEMP 栈并部署启用 Nginx FastCGI 缓存的 WordPress，通过 Cloudflare API 自动添加 DNS 记录、签发 SSL 证书",
+    "HTTPS 默认使用 X25519MLKEM768 混合后量子密钥交换，并支持按站点配置 ML-DSA-44 后量子 Cloudflare Origin 客户端证书",
+    "Nginx 在服务器上编译，AUTO_UPDATE_NGINX 选项可在 OpenSSL/PCRE2/zlib 新版本发布后重建 Nginx，站点服务不中断，失败时回退到上一版本"
+   ],
+   "use_cases": [
+    "在全新 DigitalOcean droplet 等 Ubuntu VPS 上快速搭建 WordPress 站点",
+    "将已有 WordPress 站点迁移至 Cloudflare 代理的服务器（Import Domain 功能）",
+    "需要后量子密钥交换与自动化服务器更新管理的托管环境"
+   ]
+  },
+  "sha": "10039e50b5a1",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8632261f3695": {
+  "identity": {
+   "one_liner": "本地优先的便携单文件媒体库，Flask+SQLite 管理游戏、视频与图片三库",
+   "review": "TGL 是一个 Windows 便携单文件本地工具，通过浏览器访问 http://127.0.0.1:8081 管理游戏、视频和图片三类本地媒体。游戏侧从目录名解析 DLsite/Steam 番号并抓取元数据；视频侧支持 HTML5/mpv 播放、多源刮削与书签；图片侧覆盖文件夹漫画、CBZ、PDF 阅读与批量管理。数据与缓存存于 exe 同目录，原媒体文件保持只读。",
+   "highlights": [
+    "游戏库按目录名解析 RJ/RG/RA/d_/SteamApp 番号，支持 DLsite/Steam/VNDB 并行搜索候选并逐条人工确认绑定",
+    "视频库提供 TMDB/TVmaze/AniList/JavDB/JavBus 多源刮削、缩略图生成、书签/PBF 导入与 mpv IPC 播放控制",
+    "图片库支持单图/GIF、文件夹漫画、CBZ（按页读取含安全拦截）、PDF 按需阅读，以及虚拟合集、智能筛选与带快照撤销的批量操作"
+   ],
+   "use_cases": [
+    "在 Windows 本地整理多平台游戏收藏，从文件夹名扫描入库并启动游玩",
+    "管理本地视频目录，进行刮削补元数据、观看进度与书签记录",
+    "阅读文件夹漫画、CBZ 与 PDF，并对大量图片做标签、合集和批量管理"
+   ]
+  },
+  "sha": "8632261f3695",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

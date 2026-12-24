@@ -3944,5 +3944,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5cfb6c917e8f": {
+  "identity": {
+   "one_liner": "Django 迁移缓存工具，在 CI 与本地复用已迁移的数据库状态以跳过重复迁移",
+   "review": "这是一个 Django 应用，通过 migrateci 命令执行迁移并生成 migrateci-* 缓存文件，若缓存存在则直接加载数据库状态而不再运行全部迁移。面向在 CI 或本地运行 Django/pytest 测试的开发者。支持自定义存储后端复用部分缓存，依赖 pg_dump、mysqldump 等客户端工具，Oracle 并行测试不受支持。",
+   "highlights": [
+    "提供 migrateci 管理命令与 pytest-django 插件（--migrateci --reuse-db），缓存文件存在时跳过全部迁移",
+    "支持通过 Django STORAGES 配置文件存储后端（如 S3），可加载部分缓存并只运行新增迁移",
+    "支持 Django test --parallel 与 pytest-xdist 并行测试，含 MIGRATECI_DEPTH 缓存匹配深度设置"
+   ],
+   "use_cases": [
+    "CI 流水线中避免每次运行全部 Django 迁移，仅对新增迁移执行迁移",
+    "本地开发测试时复用数据库状态（默认缓存于 ~/.migrateci）",
+    "使用 pytest-xdist 或 Django 并行测试时为每个进程准备克隆数据库"
+   ]
+  },
+  "sha": "5cfb6c917e8f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f9f9bc36c2a": {
+  "identity": {
+   "one_liner": "基于 Electron 的 macOS 本地音乐播放器，支持无缝播放与库管理",
+   "review": "hihat 是一款面向 macOS 的开源本地音乐播放器，用于管理和播放本地音乐库，不联网、无广告和账号。它基于 Electron、React、TypeScript 与 SQLite 构建，通过扫描指定文件夹递归导入音乐文件，导入速度约为每万首一分钟。它不播放在线流媒体和受保护内容（M4P、AAX），通过 .dmg 安装，首次打开需确认 unidentified developer 提示。",
+   "highlights": [
+    "支持 MP3、FLAC、ALAC、WAV、AAC、Opus、Ogg Vorbis 等多种音频格式，可混合存放于同一库中",
+    "提供无缝播放（gapless playback）、随机播放历史（最多 100 首）、重复模式与音频输出设备选择",
+    "支持递归导入任意文件夹结构、导入去重（优先高质量文件）、元数据编辑回写文件标签及增量备份到外部驱动器"
+   ],
+   "use_cases": [
+    "在 macOS 上管理并播放大规模本地音乐库（支持智能播放列表、浏览过滤与搜索排序）",
+    "希望在离线环境播放音乐、不使用广告或账号的用户",
+    "需要编辑音频文件元数据标签或向外部驱动器增量备份音乐库的用户"
+   ]
+  },
+  "sha": "6f9f9bc36c2a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

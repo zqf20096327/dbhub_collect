@@ -4519,5 +4519,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b645a985d5a9": {
+  "identity": {
+   "one_liner": "Prisma ORM 的 TypeScript 重写版，用可读查询替代 SQL，内置 AI 代理技能支持。",
+   "review": "Prisma 8 是 Prisma ORM 的 TypeScript 重写版本，面向使用 Node.js 与 TypeScript 的开发者。它以极简核心加公共 SPI 实现扩展机制，并为 Claude Code、Cursor 等代理运行时安装 SKILL.md 技能文件。MongoDB、MySQL 等数据库支持目前处于 Early Access 阶段，仅有 PostgreSQL 为 Generally Available。",
+   "highlights": [
+    "提供交互式脚手架（npm create prisma）与 orm init 两种安装方式，支持 Next.js、Hono、Nuxt、Astro、NestJS、SvelteKit、TanStack Start、Elysia 等应用模板",
+    "为 Claude Code、Cursor、Copilot Agent、Devin 等代理运行时安装 SKILL.md 技能文件，技能随安装的 Prisma 包分发并对应其版本",
+    "通过公共 SPI 支持扩展开发，已发布 pgvector、PostGIS、Supabase、arktype JSON、PostgreSQL contrib 模块及可搜索加密等扩展包"
+   ],
+   "use_cases": [
+    "TypeScript 项目中以人类可读查询替代 SQL 访问 PostgreSQL 或 MongoDB 等数据库",
+    "通过 AI 代理端到端执行数据建模与查询编写等 Prisma 相关变更",
+    "为自定义数据库、工具或库编写 Prisma 扩展，如向量列、地理查询或可搜索加密"
+   ]
+  },
+  "sha": "b645a985d5a9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "429181f4d9ed": {
+  "identity": {
+   "one_liner": "自托管邮件 API 服务，基于 Bun+Elysia，单 Docker 容器运行",
+   "review": "BunMail 是一个面向开发者的自托管事务邮件发送服务，用 TypeScript 基于 Bun、Elysia 和 Drizzle ORM 构建，依赖 PostgreSQL 存储，以单个 Docker 容器分发。它提供 REST API、Web 仪表盘、DKIM 签名、重试队列、Webhook、模板和入站 SMTP 等功能，通过种子脚本生成 bm_live_ 格式的 API 密钥；生产模式下发件域名须先注册并通过 SPF/DKIM/DMARC 验证，应用仅监听 127.0.0.1:3000，需经反向代理加 TLS 对外暴露。",
+   "highlights": [
+    "提供 REST API 与 Web 仪表盘，支持 DKIM 签名、SPF/DMARC 记录检查与基于 Postgres 的重试队列",
+    "支持通过 SMTP 提交接口接收应用邮件、HMAC 签名 Webhook、Mustache 风格模板与单次最多 100 封的批量发送",
+    "单 Docker 容器部署，生产模式下要求注册发件域名，未验证域名时返回 422 或拒绝发送"
+   ],
+   "use_cases": [
+    "需要通过 API 或 SMTP 从自有服务器发送事务性邮件的开发团队",
+    "需要接收入站邮件并在仪表盘查看、回复的场景",
+    "需要定时发送、幂等重试与退订/投诉抑制列表管理的邮件发送流程"
+   ]
+  },
+  "sha": "429181f4d9ed",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21a906ac9f9b": {
+  "identity": {
+   "one_liner": "本地运行的 DFIR 取证数据查看器，基于 SQLite 单文件案例管理大规模 CSV 日志。",
+   "review": "Winnow 是一个在本地运行的取证与日志分析工具，面向 DFIR 事件响应人员，用于浏览 EvtxECmd、MFTECmd、KAPE 输出等产生的大型 CSV 与多种日志格式。它以单个 SQLite 文件保存案例数据（含导入行副本、标签、笔记、监视列表与仪表板），不修改原始证据文件；核心工作流为过滤、打标签、回读发现结果。需要 Python 3.10+，通过 python server.py 在浏览器或应用窗口运行。",
+   "highlights": [
+    "支持 CSV/TSV、JSON/JSONL、SQLite、Excel、.plaso、wtmp/btmp/utmp、bodyfile 及原始文本日志等多种导入格式，并可展开 zip/tar 压缩包",
+    "提供列级过滤语法、27 个预置分诊过滤器、数字键打标签、时间线聚合、监视列表、Markdown 笔记和可点击下钻的仪表板",
+    "内置只读 SQL 查询面板，每张表以 src_N 视图暴露派生列、标签与笔记；案例为单个 SQLite 文件，原始证据不被修改"
+   ],
+   "use_cases": [
+    "对 EvtxECmd、RECmd、MFTECmd、KAPE 输出等 DFIR 分诊数据进行本地浏览与筛选打标",
+    "在离线（airgapped）分析环境中导入日志并跨表搜索 IOC、维护监视列表",
+    "多表合并查看、生成发现结果清单，并以 CSV/Excel/HTML 等格式导出 tagged 行"
+   ]
+  },
+  "sha": "21a906ac9f9b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

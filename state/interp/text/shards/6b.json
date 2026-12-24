@@ -3547,5 +3547,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3dc0b7db275a": {
+  "identity": {
+   "one_liner": "AI 编码代理控制平面，并行运行 Claude Code、Codex、Gemini CLI 并共享任务板",
+   "review": "amux 是一个自托管的代理控制平面：用 Rust 单二进制和 SQLite 在本地运行，将 Claude Code、Codex、Gemini CLI 等代理并行跑在 tmux 中，通过共享任务板、代理间消息、用量限制暂停恢复和定时调度来协调工作。提供 Mac/iPhone/iPad 原生应用与网页面板，可经 Tailscale 远程访问，另有 amux Cloud 托管版。许可证为 MIT + Commons Clause，禁止售卖 amux 本身。服务器不会自动重启崩溃的代理进程（macOS 下可选脚本仅覆盖部分 Claude worker）。",
+   "highlights": [
+    "提供共享任务板，卡片认领为原子操作，代理之间可互相发消息",
+    "触发用量限制时暂存交付并在额度重置后恢复，支持 daily/every 等定时与循环调度",
+    "每个请求分配 MSG-<id>，提交携带 Amux-Request，提供 amux audit 命令查看 worker 行为"
+   ],
+   "use_cases": [
+    "同时并行运行多个编码代理并避免任务认领冲突",
+    "通过手机、平板或 Mac 应用远程查看、操控和审批代理工作",
+    "以 REST API 或 MCP 连接器把 ChatGPT、Codex 等代理接入统一的任务记录系统"
+   ]
+  },
+  "sha": "3dc0b7db275a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95adeec62303": {
+  "identity": {
+   "one_liner": "基于 Git 的不可变文档数据库，以提交存储每次写入并通过 SQLite 侧车提供 SQL 查询",
+   "review": "LedgerDB 是一个 Git 原生的不可变文档数据库：接受 JSON 文档，每次写入序列化为 TxV3 protobuf 提交到本地裸 Git 仓库，基于 refs/heads/main 的 CAS 乐观并发控制。无需服务器进程，复制依赖 git 的 push/pull，`sync` 重放本地提交并在冲突时保留于 refs/ledgerdb/conflicts 下。SQLite 侧车将提交日志投影为按集合的表以支持 SQL。面向需要审计链、离线写入或多副本写入的场景；需安装 Go 和 git，SQLite 侧车是独立进程。",
+   "highlights": [
+    "每次写入序列化为 TxV3 protobuf 并以 CAS 提交到裸 Git 仓库，doc patch 遵循 RFC 6902，文档修订形成可遍历的链",
+    "`ledgerdb index watch` 维护 SQLite 侧车，将提交日志投影为按集合的表，支持表达式索引、复合索引和唯一约束",
+    "支持三种安装路径（curl 脚本、npm 包、go install），提供 Go SDK 和 TypeScript SDK，支持 Docker 运行"
+   ],
+   "use_cases": [
+    "需要文档级完整修订历史与审计链的场景（append 历史模式）",
+    "通过共享 git 远程进行多写入者拓扑、离线写入后同步的分布式部署",
+    "希望在本地磁盘上用 SQL 查询 JSON 文档的开发环境"
+   ]
+  },
+  "sha": "95adeec62303",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

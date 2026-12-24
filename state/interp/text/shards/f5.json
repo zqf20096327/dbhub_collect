@@ -3940,5 +3940,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2a1c714c3c4c": {
+  "identity": {
+   "one_liner": "基于 MCP 的 AI 代理长期记忆服务器，数据存储于单个本地 SQLite 文件。",
+   "review": "CPersona 是一个 MCP 服务器，为 Claude Code、Codex、Cursor 等 MCP 客户端提供跨会话记忆存储，使用 MIT 许可。它不在存储或召回环节调用生成式模型，由代理自己写入摘要；检索时向量搜索与全文、关键词搜索并行运行，reconstruct 工具会引用每条答案背后的原始记录。数据存于单个 SQLite 文件，可用 project_id 和 channel 隔离多个代理与项目；无嵌入服务器时退化为关键词搜索并在召回时提示。",
+   "highlights": [
+    "存储与召回过程不调用生成式模型，reconstruct 返回可追溯的原始记录引用",
+    "向量、全文与关键词三路搜索并行，支持日文等无空格文字中的精确标识符匹配",
+    "内置 cpersona dashboard 只读面板，展示最近存储、高频召回与全部记忆内容"
+   ],
+   "use_cases": [
+    "为编码代理（Claude Code、Codex、Cursor、VS Code 等）保留跨会话的决策与上下文记录",
+    "需要数据完全留在本地、可用 sqlite3 .backup 直接备份的单文件记忆存储",
+    "将 ChatGPT、Gemini、Claude 记忆或 MEMORY.md、Obsidian 库中既有记忆迁移或索引到统一存储"
+   ]
+  },
+  "sha": "2a1c714c3c4c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38bc6a4aeae2": {
+  "identity": {
+   "one_liner": "自托管的 OpenWrt 路由器状态仪表盘，读取路由器日志存入 SQLite 并按 13 条规则生成告警。",
+   "review": "该项目为在家庭网络中运行 OpenWrt 的用户提供网络观测面板：路由器通过 UDP syslog 与 cron 脚本将 DNS、Wi-Fi 日志和状态发送到局域网内 Linux 主机，由 rootless Podman 容器中的 FastAPI 后端存入 SQLite 并展示仪表盘。仅观测 DNS 查询和系统计数器，不捕获数据包、不拦截流量；路由器端需开启 DNS 查询日志，部署时会有短暂 DNS 中断，且主机离线期间数据不保留。",
+   "highlights": [
+    "从路由器现有 syslog 与系统计数器收集 DNS、Wi-Fi、设备与路由器健康数据，存储于单个 SQLite 文件，默认保留 14 天",
+    "包含 13 条固定告警规则（可疑域名、DNS 隧道、新设备、WAN 中断、路由器温度与内存等），阈值可调，支持 webhook、ntfy、Discord、Slack 通知",
+    "提供按设备查询 DNS 历史（CSV/JSON 导出）、网络拓扑、Wi-Fi 信号与频段变化记录、WireGuard 传输历史，支持 MCP 与生成 AI 助手提示词"
+   ],
+   "use_cases": [
+    "查看局域网内哪些设备连接在哪个 Wi-Fi 频段或以太网端口及其 DNS 查询记录",
+    "在发现可疑域名或异常查询量告警后，将证据生成提示词交给外部 AI 助手分析并获取拦截命令",
+    "通过手机 PWA（如经 Tailscale）远程查看路由器负载、温度、WAN 时延与端口状态"
+   ]
+  },
+  "sha": "38bc6a4aeae2",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5ccf50803aa": {
+  "identity": {
+   "one_liner": "基于Clean Core的SAP S/4HANA与越南国家追溯平台对接PoC",
+   "review": "该项目是一个概念验证，使用FastAPI适配器与PostgreSQL将SAP S/4HANA（MM/PP/QM/SD/LE-HU）的物料、批次与移动数据转换为越南法规（第37/2026号、372/2026号法令）要求的GS1 Digital Link与追溯档案。面向运行SAP的越南农产品加工企业。数据模型分staging/governance/canonical/integration四层，包含DQ校验门、批次谱系图与Power BI仪表板。README注明演示部署于Render免费层，闲置15分钟后首次请求需约45–50秒唤醒。",
+   "highlights": [
+    "通过MDG交叉引用层将SAP内部键（MATNR/CHARG等）映射为GS1编码（GTIN-13/14、GLN-13、SSCC-18），并做Mod-10校验",
+    "事件映射器将ERP移动合并为EPCIS 2.0 CTE事件，用WITH RECURSIVE构建支持拆分（1→N）与合并（N→1）的N–N批次谱系图并做质量守恒核对",
+    "集成适配器提供Pydantic v2白名单字段隔离（7字段公众电子标签与9字段监管档案）、幂等键（HTTP 409）、重试队列与DLQ（HTTP 503），以及10条DQ规则（DQ-01..DQ-10）与追加式审计日志"
+   ],
+   "use_cases": [
+    "越南农产品加工企业需向国家追溯平台/监管门户提交9字段追溯档案与公众电子标签数据的对接场景",
+    "批次召回模拟：从原料批次沿谱系图定位受影响成品批次及在库/已发货数量",
+    "ERP到追溯数据管道的数据质量治理演练（脏数据隔离、异常表记录）"
+   ]
+  },
+  "sha": "b5ccf50803aa",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

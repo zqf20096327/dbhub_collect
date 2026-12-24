@@ -4105,5 +4105,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "953c3bf741b7": {
+  "identity": {
+   "one_liner": "自托管的分布式在线状态监控工具，以单个 Go 二进制运行",
+   "review": "SolidPing 提供自托管的分布式可用性监控，支持 50 种检查类型（HTTP、ICMP、数据库、消息队列、Kubernetes 等）、多区域 worker、NAT 后私有 agent、事件时间线与 on-call 升级。默认使用 SQLite，可切换 PostgreSQL；提供 REST API、Terraform/Ansible 集成、内置 MCP 服务器，以及从 Uptime Kuma 等导入监控项的命令。适合运维团队部署监控与状态页。",
+   "highlights": [
+    "支持 50 种检查类型，涵盖 HTTP/TCP/UDP/ICMP/DNS、多种数据库与消息队列、SSL 证书、systemd 单元等",
+    "可在多个区域运行 worker，并支持 NAT 后的私有 agent 进行内网监控",
+    "单二进制部署，默认 SQLite，可切换 PostgreSQL；内置 MCP 服务器与导入工具（Uptime Kuma 一条命令迁移）"
+   ],
+   "use_cases": [
+    "对网站、API、数据库、消息队列等基础设施做多区域可用性监控",
+    "需要事件时间线、on-call 升级、维护窗口和自定义域名状态页的团队",
+    "从 Uptime Kuma、Gatus、UptimeRobot 或 Better Stack 迁移监控配置"
+   ]
+  },
+  "sha": "953c3bf741b7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f83704297642": {
+  "identity": {
+   "one_liner": "本地优先的 AI 教师题库与智能组卷工作台，识别试卷题目并存为可检索题库",
+   "review": "TeacherDB（拣题）面向中小学教师，把 PDF、Word、照片试卷经 AI 整卷识别转成个人题库，支持逐题审校、变式生成、智能组卷，并导出含原生 OMML 公式的 Word/PDF。数据以 SQLite 存于本机，技术栈为 Next.js + NestJS；AI 识题需自行配置支持图片输入的模型 API，且识别结果需人工核对。",
+   "highlights": [
+    "支持 PDF、Word（.docx/.doc）与多图拍照组卷导入，Word 模式读取 OMML/MathType 公式转 LaTeX；默认模式仅支持 PDF 和图片，Word 导入需启动 Python 模式（Node.js 22+、Python 3.11+，旧版 .doc 另需 LibreOffice）",
+    "提供对照原卷逐题审校、组合词检索与近期用题排除、可追溯变式生成（独立审校评分≥75 分后人工采用），及按模板组卷并分别导出学生卷与解析答案",
+    "题库与文件存于本机 data/ 目录（SQLite），模型 API Key 以 AES-GCM 加密；识题请求会发送页面图片和文本到用户配置的外部模型服务"
+   ],
+   "use_cases": [
+    "教师批量导入历年试卷 PDF/Word/照片，建立按学段与学科隔离的个人可检索题库",
+    "按知识点、题量与近期使用情况生成周测/作业草稿，实时预览 A4 版式后导出可编辑 Word 或 PDF 试卷",
+    "基于已复核原题生成变式题，经规则校验、独立审校评分与人工确认后入库复用"
+   ]
+  },
+  "sha": "f83704297642",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2063efc03e0b": {
+  "identity": {
+   "one_liner": "自托管的网页归档工具，一次访问可保存WARC、PDF、截图、正文与视频等多种格式",
+   "review": "WebFrost 是一个自托管网页归档服务：输入 URL 后用单次抓取加一次无头 Chromium 打开，生成 WARC、HTML、可读文本、PDF、截图、渲染 DOM、单文件 HTML 等最多八种格式，并将文本建立搜索索引。它提供 CLI、Web UI、HTTP API 和 TypeScript SDK 四种入口，内置 Cron 定时与 RSS 导入，数据存为 SQLite（或 PostgreSQL/MySQL）加普通文件夹。限制：以匿名访客抓取，无法保存需登录的页面；视频抓取需另行安装 yt-dlp 和 ffmpeg；项目处于 0.x 阶段，HTTP API、SDK 和磁盘文件结构可能在次版本间变动。",
+   "highlights": [
+    "一次访问生成最多八种格式：WARC、原始 HTML、可读文本、PDF、全页截图、渲染 DOM、单文件 HTML，以及经 yt-dlp 支持的音视频（mp4 默认至 1080p，音频 mp3）",
+    "提供 Web UI、CLI、带 API 密钥的 REST API（/api/v1）与零依赖的 TypeScript SDK；支持书签 HTML、OPML、RSS、Atom 及 URL 列表导入（默认单次至多 10,000 条）",
+    "归档为普通文件夹结构：默认 SQLite 数据库加文件目录，可改为 PostgreSQL/MySQL 元数据加 S3 兼容存储；支持 Cron 调度、RSS 订阅、API 密钥、会话撤销、速率限制、只读公开模式和内网访问防护"
+   ],
+   "use_cases": [
+    "在个人或小型服务器上自托管保存网页，生成可搜索的本地归档",
+    "通过 CLI 脚本或 HTTP API 将网页归档集成到自动化流程中（含定时 Cron 任务与书签批量导入）",
+    "为编码代理（Claude Code、Codex、Cursor 等）配置 skills，以操作归档或自建服务端"
+   ]
+  },
+  "sha": "2063efc03e0b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "389c3b26c2ea": {
+  "identity": {
+   "one_liner": "跨编程代理的本地会话存档与文档检索库，经 CLI 与只读 MCP 服务器提供。",
+   "review": "agent-whisker 在单一代理程序之外保存三类数据：各编程代理的逐字会话记录、用户文档证据、以及供审计的任务状态账本（taskstate）。数据存于本地 ~/.agent-whisker，truth/ 为只追加原始层，FTS5 索引可由 index repair 重建。代理通过 stdio 只读 MCP 工具查询；语义检索、重排与抽取端点需用户自行配置。运行要求 Node 特定版本，PDF/DOCX 导入依赖 Poppler 与 Pandoc。",
+   "highlights": [
+    "支持同步 Claude Code、Codex、pi、Antigravity、DeepSeek Harness 的会话，MCP 工具只读，不导入、修改或删除数据",
+    "文档导入支持 Markdown、纯文本、PDF、DOCX，checkout 中还支持表格与图片（可 --ocr），命中结果固定到所搜版本",
+    "taskstate 账本将 expect、run、claim、conclude 四类记录分开保存，可在另一模型上运行 review 子代理审计"
+   ],
+   "use_cases": [
+    "多个编程代理之间查找跨程序的会话决策与历史记录",
+    "为代理检索本地文档（运行手册、规格等） passages 并按版本回读原文",
+    "在代码合并后按记录对代理所声称的改动做逐条审计"
+   ]
+  },
+  "sha": "389c3b26c2ea",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b024043f29b": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的前瞻记忆与角色引擎，基于 SQLite 做事实溯源存储",
+   "review": "Longtemps v3 为 AI Agent 提供长期记忆与角色管理：写入原始语句及未来触发的提示线索，读取时按线索回溯原文，支持模型切换后保留存储并清除旧上下文。仅接受原始记录与用户确认作为事实依据，提供来源追踪、记录更正与撤销。仅依赖 Python 标准库，无 API key，含 11 套行为测试与离线复现脚本。",
+   "highlights": [
+    "存储原始语句并附带前瞻性提示线索，读取时可按线索回溯到原文",
+    "支持模型切换：保留存储、清除旧模型上下文并开启新会话",
+    "提供来源追踪、记录更正/撤销 API，verify 命令运行 11 套行为测试"
+   ],
+   "use_cases": [
+    "需要跨会话、跨模型保留用户请求并按情境触发提醒的 Agent",
+    "要求记忆内容可溯源、可更正和可撤销的应用",
+    "离线本地运行、不依赖外部 API 的记忆引擎研究环境"
+   ]
+  },
+  "sha": "4b024043f29b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53f9fa9457ef": {
+  "identity": {
+   "one_liner": "股票预测实验项目，将机器学习预测与不变化基线对比并跟踪验证",
+   "review": "MarketMindAI 是一个预测研究系统，用于记录每日收盘价预测并在目标交易日结束后与实际收盘价对比误差，与不变化基线（次日收盘等于当日）进行较量。它包含按代码（ticker）和期限分别选择模型的机制、基于 PostgreSQL 的实验记录、审计追踪，以及一个由五个 AI 经理参与的模拟交易联赛。项目作者为 Robert Killinger，公开仓库仅含可复现的演示与仪表盘模板，数据源与生产部署保持在仓库之外。",
+   "highlights": [
+    "每次预测在结果揭晓前记录，事后与不变化基线对比误差，支持 5、20、60 个交易日三种期限",
+    "基于 Python、PostgreSQL、本地语言模型和定时任务运行，特征工程包含未来数据泄漏测试",
+    "提供仅依赖标准库的离线演示、单元测试，以及用 SQLite 存储结果的模型竞赛脚本（Ridge、Random Forest、XGBoost、集成）"
+   ],
+   "use_cases": [
+    "学习预测模型与基线对比的前向评分方法",
+    "研究模型晋升与回滚的治理流程演练（governance_demo.py）",
+    "观察 AI 代理在模拟组合交易联赛中的表现"
+   ]
+  },
+  "sha": "53f9fa9457ef",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

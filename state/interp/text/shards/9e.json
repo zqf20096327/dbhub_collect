@@ -4119,5 +4119,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "11763d6070d1": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源上下文管理服务，将对话与文档转为可溯源、可检索的记忆。",
+   "review": "PowerContext 是 OceanBase 开源的上下文管理服务，将对话、文档、工作记录处理为可检索、可溯源的记忆（Artifacts），供编码 Agent、个人助理及业务应用在后续轮次召回。通过 HTTP、MCP、Python SDK 或网关接入，数据存于 SQLite/OceanBase/seekDB；按 README 的 24 任务基准报告 token 下降 32.57%。支持 Scope 级记忆规则与访问控制。",
+   "highlights": [
+    "将 Sources 后台处理为记忆、Topic Memory、用户画像、经验与技能等 Artifacts，并按 Scope 隔离与共享",
+    "每条记忆可回溯至来源证据与具体修订版本；生成的经验与技能经审核后方可被召回",
+    "可通过 hooks、MCP、SDK 或网关接入，安装要求 Python 3.11+ 与 uv，支持 macOS/Linux（Windows 实验性）"
+   ],
+   "use_cases": [
+    "编码 Agent 跨会话延续任务进度，Codex、Claude Code、OpenCode 共享同一 Scope 记忆",
+    "将 Markdown 与图片构建为知识库，检索结果指向原文具体位置",
+    "按业务用户 ID 累积用户画像，并在 LangChain/LangGraph 应用中召回"
+   ]
+  },
+  "sha": "11763d6070d1",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c3048944f49": {
+  "identity": {
+   "one_liner": "自托管、离线优先的开源餐厅 POS 与管理系统，含账单、厨显、库存等模块",
+   "review": "OrderRestro 是一个基于 NestJS 与 Next.js 的餐厅 POS 和管理系统，以 Docker Compose 部署在本地服务器或 NAS 上，供独立餐厅、咖啡店、餐车及小型多门店使用。功能覆盖账单、餐桌预订、厨房显示、库存、工资、会计等 20 个模块。金额计算在服务端完成，断网时本地仍可运行；支持 UPI 收款及 GST、EU VAT 等多种税务。安装、备份与更新由使用者自行负责。",
+   "highlights": [
+    "提供 20 个模块，含 POS 账单、厨房显示、库存采购、员工考勤工资、会计报表、CRM 会员与配送管理",
+    "支持离线运行：单个 Docker Compose 栈在本地服务器上保持账单、厨显和打印可用，Android/Windows 有客户端应用",
+    "金额、税费、折扣与积分由服务端计算；支持 UPI QR 收款及 GST、US 销售税、EU VAT 等多地区税务"
+   ],
+   "use_cases": [
+    "无网络或网络不稳定环境下需要本地运行 POS、厨显与打印的餐厅",
+    "需要在自有服务器上保存数据、自带备份恢复的独立餐厅或小型多门店",
+    "支持 UPI 收款（印度）及多国税务格式的外卖、堂食、自提场景"
+   ]
+  },
+  "sha": "8c3048944f49",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6658f839b942": {
+  "identity": {
+   "one_liner": "ClickHouse 备份工具，将 MergeTree 表备份到 S3 兼容存储并支持恢复",
+   "review": "ch-backup 是面向 ClickHouse DBMS 的备份与恢复命令行工具，由 Python 实现，可将 MergeTree 引擎族表备份到 S3 兼容存储，并在原数据损坏时从备份恢复。备份仅覆盖 MergeTree 引擎族表（支持不停机一致性快照），默认启用 part 级别去重，可通过配置文件设置；恢复支持失败分片重试、 Keeper 元数据处理、--keep-going 与校验等。通过 make build 生成 wheel 包后用 pip 或 uv tool install 安装。",
+   "highlights": [
+    "仅针对 MergeTree 引擎族表执行备份，支持 S3 兼容存储，默认启用 part 级别去重，可设置去重起始时间",
+    "恢复流程支持失败分片记录与重试（--keep-going）、cloud 存储跳过（--skip-cloud-storage）、--schema-only、--parts-from-backup 等，TAR 备份可兼容早前缺少 padding 的格式",
+    "提供 ch-backup check 校验备份可恢复性（--all/--deep），支持 JSON 输出与多 worker"
+   ],
+   "use_cases": [
+    "对 ClickHouse 集群的 MergeTree 表进行周期性备份到 S3 兼容存储",
+    "原数据损坏或需要重建时，从备份恢复本地与云端分片（含副本表协同恢复）",
+    "运维侧校验备份完整性（ch-backup check --all / --deep），或在无云存储盘的目标服务器上做 schema/本地分片恢复"
+   ]
+  },
+  "sha": "6658f839b942",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9d2a5aebd6a": {
+  "identity": {
+   "one_liner": "零 Python 依赖的本地 LLM 与多模态推理引擎，基于自研 LLVM 编译语言构建。",
+   "review": "Vok 是一个用自研 LLVM 语言（TypeScript 语法）编写的本地推理引擎，无需 Python 和云账户，以单个原生二进制提供 OpenAI、Anthropic 与 MCP API 及多模态生成（图像、视频、3D、语音、OCR）。支持 CUDA、ROCm、Metal 与 CPU 后端，还包含 VokDB 数据库与实时 Web 应用框架。当前处于 0.y.z 开发者预览阶段，语法与 ABI 在 1.0 前仍会变动。",
+   "highlights": [
+    "单原生二进制提供 OpenAI、Anthropic 与 MCP API，支持 CUDA、ROCm、Metal 与 CPU 后端",
+    "@vok/ai-media 在进程内运行 25+ 个多模态模型家族，覆盖图像、视频、3D、语音与 OCR",
+    "编译器、运行时、GPU 内核与 VokDB 均在仓库内以 Apache-2.0 开源，并提供 Ed25519 签名验证的发布包"
+   ],
+   "use_cases": [
+    "在本地 GPU（8 GB 笔记本至 H100）上运行 LLM 服务并接入 OpenAI 兼容 API",
+    "命令行生成图像、视频、3D 模型（GLB/高斯泼溅）、克隆语音与转写音频",
+    "使用 TypeScript/Vok 语法编译静态原生二进制并构建实时 Web 应用"
+   ]
+  },
+  "sha": "e9d2a5aebd6a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e88b93a85be": {
+  "identity": {
+   "one_liner": "基于Spring Boot与Kafka的用户事件溯源示例项目，含端到端测试",
+   "review": "该项目包含两个Spring Boot应用：user-service通过REST管理用户并存入MySQL，每次创建、更新或删除操作均向Kafka发送事件；event-service监听这些事件并保存到Cassandra。序列化支持JSON和Avro（依赖Schema Registry），由SPRING_PROFILES_ACTIVE切换。项目使用Testcontainers实现端到端测试，需Java 25及以上和Docker。事件查询接口仅支持按userId过滤。",
+   "highlights": [
+    "user-service提供用户CRUD REST接口，数据存MySQL，变更事件发送至Kafka",
+    "支持JSON与Avro两种序列化格式，通过Spring Profile切换，Avro类由Maven插件生成",
+    "end-to-end-test应用使用Testcontainers自动启停Kafka、MySQL、Cassandra等容器执行测试"
+   ],
+   "use_cases": [
+    "学习Spring Cloud Stream与Kafka生产者/消费者实现方式",
+    "参考如何在Spring Boot项目中使用Event Sourcing模式",
+    "复用其Testcontainers端到端测试配置思路"
+   ]
+  },
+  "sha": "0e88b93a85be",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4239,5 +4239,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5abf17471790": {
+  "identity": {
+   "one_liner": "开源 AI 原生 ERP，通过自然语言对话管理账务、销售、采购与库存。",
+   "review": "Lambda ERP 是一个可自托管的开源 ERP 系统，通过对话（WebSocket 传输）以自然语言完成建账、开票、库存查询等操作。技术栈为 Python/FastAPI 后端、React 前端、SQLite/PostgreSQL 存储，内置 MCP 服务器。文档定位为单公司自托管部署，而非多租户 SaaS；LLM 无法执行原生 SQL，仅能调用白名单语义数据集。",
+   "highlights": [
+    "所有文档类型、报表和主数据均可通过聊天中的工具调用访问，插件注册的 doctype 会被聊天自动发现",
+    "所有文档共享单一 Document 基类与三态生命周期（Draft→Submitted→Cancelled），提交触及总账的凭证强制借贷平衡",
+    "LLM 通过白名单语义数据集（sales_invoices、stock_balances 等）查询数据，报表为声明式 JSON 规范，浏览器不执行生成的代码"
+   ],
+   "use_cases": [
+    "中小企业通过对话完成建账、开票、对账等日常账务与库存操作",
+    "需要自托管 ERP 并通过插件注册自定义 doctype 扩展系统的部署",
+    "设备出租场景：用 Asset 与 Reservation 管理实物单元租借与档期查询"
+   ]
+  },
+  "sha": "5abf17471790",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a42609f6bed": {
+  "identity": {
+   "one_liner": "业余无线电竞赛日志存档库，附256个SQLite分片索引",
+   "review": "该仓库汇总多个竞赛（CQWW、CQWPX、ARRL等39个）的公开日志文件，截至2026-12-23索引约254万份日志、18.6万个呼号。SH6目录下的SQLite分片仅存元数据（路径、呼号、竞赛、年份、模式等），通过CRC32(呼号)&255定位分片，用户据此用Raw链接下载对应文件。仓库支持sparse-checkout按需拉取；完整克隆需大量磁盘空间。权利归源提供方，复用需遵守原条款。",
+   "highlights": [
+    "SH6目录含256个SQLite分片，logs表包含path/callsign/contest/year/mode等字段，呼号字段已建索引",
+    "按CRC32(大写ASCII呼号)&255定位分片文件，可用sqlite3直接查询日志路径",
+    "支持git sparse-checkout按竞赛/年份子目录增量拉取索引，完整副本包含数百万文件"
+   ],
+   "use_cases": [
+    "按呼号或竞赛/年份检索并下载对应日志文件",
+    "对存档元数据做本地SQL查询与统计分析",
+    "需要历史竞赛日志数据的研究或存档用途（需遵守来源条款）"
+   ]
+  },
+  "sha": "0a42609f6bed",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

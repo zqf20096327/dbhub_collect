@@ -4556,5 +4556,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0643e0a94fd5": {
+  "identity": {
+   "one_liner": "OpenNetLimit 是基于 WinDivert 的 Windows 逐应用带宽控制与流量监控工具。",
+   "review": "OpenNetLimit 运行于 Windows 10/11，逐应用显示实时上下行流量，支持在应用行内直接输入 KB/s 限速或一键阻断，底层通过 WinDivert 驱动实现限速，历史数据存于本地 SQLite。提供全机总限速、Ask 模式、配额与计划规则、CLI 和回环 REST API。修改规则需管理员权限，不提供 Arm 版本。",
+   "highlights": [
+    "逐应用实时显示下载/上传速率与开放连接，支持在列表内设置限速、通配符路径和协议过滤",
+    "全机总限速可按应用优先级分配带宽，默认仅计互联网流量",
+    "支持按小时/天/计划的规则、数据配额与阈值告警、规则 JSON 导入导出"
+   ],
+   "use_cases": [
+    "限制占满带宽的下载应用以保障视频通话",
+    "控制后台应用消耗热点流量配额",
+    "按小时/网络条件制定可重复的限速与配额策略"
+   ]
+  },
+  "sha": "0643e0a94fd5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4977c31cc04f": {
+  "identity": {
+   "one_liner": "自托管的公司级 AI 代理记忆服务器，通过 MCP 按用户权限提供检索",
+   "review": "Prisma Memory 是一个自托管服务器，用于接收公司文档和会议记录，经后台流水线生成摘要、事件与可检索段落，并通过 MCP（Streamable HTTP）对外部 AI 代理提供问答，回答中应用个人访问权限并标注来源。技术上基于 Node.js 22、PostgreSQL 16 + pgvector 与 Docker Compose 部署。支持 OpenAI 兼容端点、Anthropic 和 Gemini API；未配置聊天模型时记录仍可存储并按关键词检索。内置 PDF 阅读器不识别纯图片页面，扫描件需自带文本层。",
+   "highlights": [
+    "按空间与数据类别（开放/封闭）管理记录，代理仅以所属用户权限访问，管理员不读取记录内容",
+    "后台流水线对每条记录生成摘要、提取带原文引用的事件与决策，支持关键词检索及可选的向量语义检索与重排序",
+    "支持 OpenAI 兼容端点、Anthropic/Gemini API，可配置数据策略限定不同模型端点接收的记录类别；提供审计日志、模型调用预算、界面支持英德西法俄五种语言"
+   ],
+   "use_cases": [
+    "为使用 Claude Code、Codex 等支持 MCP 的代理工具的团队提供公司内部文档与会议记录的统一检索入口",
+    "需要按员工权限隔离公司知识访问，并要求答案附带来源出处与审计日志的场景",
+    "希望自托管部署并通过目录、LDAP 或 OpenID Connect 管理人员登录的组织"
+   ]
+  },
+  "sha": "4977c31cc04f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43565d7141ce": {
+  "identity": {
+   "one_liner": "面向 Node.js 与 AI 代理的无容器 Wasm 沙箱，基于 WASI 0.3 与 SQLite VFS 分层运行",
+   "review": "Nanocell 是一个供 Node.js 应用与 AI 代理框架调用的执行沙箱，无需 Docker/VM。它在事务性 SQLite POSIX 文件系统上分两层运行工作负载：L1 在 Wasmtime 上执行 fork 的 Brush Bash 5 shell、90 余个纯 Rust WASI 0.3 CLI 工具及进程内 QuickJS/Monty 的 JS/TS 与 Python；L2 按需回退到 Wasm-Linux 或原生 OS 沙箱。要求 Node.js 22.18+，通过 @nanocell/core SDK 或 5 命令 CLI 使用；Wasm-Linux 回退需 Node.js 24+。",
+   "highlights": [
+    "在 Wasmtime + Cranelift AOT 缓存上运行 Bash 5 shell、90+ 纯 Rust WASI 0.3 CLI 工具，以及进程内 QuickJS-NG/Oxc（TS/JS）与 Monty（Python 3）执行",
+    "内嵌 SQLite POSIX VFS，支持 CAS 去重、快照/回滚、CoW 主机挂载，以及统一的 rw/ro/deny 路径规则与域名/CIDR 网络策略",
+    "提供 Vercel AI SDK 与 DeepSeek Harness (DSH) 的一方适配器，支持加载 PDF/Office 等 WASI 0.3 WIT 组件工具箱"
+   ],
+   "use_cases": [
+    "为 AI 代理框架提供本地 shell、TS/JS、Python 执行环境与沙箱文件系统",
+    "在 macOS/Linux/Windows 上跨平台运行 Linux Bash 风格命令而不依赖 Docker、WSL 或虚拟机",
+    "处理 PDF/Office 文档（office2md、xlsx read 等 WASI 组件）并配合 jq/rg 等管道工具做数据筛选"
+   ]
+  },
+  "sha": "43565d7141ce",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c0d3f10e3495": {
+  "identity": {
+   "one_liner": "面向 LLM 应用的开源可观测性平台，通过 SDK 上报 span 展示调用轨迹、成本与延迟。",
+   "review": "Pulse 是一个面向 LLM 应用的开源可观测性平台，采用 MIT 许可证。应用通过两行 Python 或 TypeScript SDK 代码发送 span，SDK 在数据离开进程前先掩码个人数据；后端基于 ASP.NET Core、PostgreSQL、Redis，并支持 OTLP 接入。仪表盘为键盘优先设计，提供轨迹、会话、用户、模型等视图，可自托管运行。",
+   "highlights": [
+    "SDK 在进程内替换邮箱、电话、卡号、IBAN、API 密钥和 JWT 为占位符，Pulse 仅接收掩码计数",
+    "提供 Budget Guard：按日/月预算，超支时 SDK 可警告、切换到配对的低价模型或抛出 BudgetExceeded 中止调用",
+    "支持记录模型调用的 Replay（用项目自身的 OpenAI/Anthropic 密钥运行）、审计日志哈希链验证，以及导出 JSON Lines"
+   ],
+   "use_cases": [
+    "追踪产品内每次模型调用与代理步骤的输入输出、成本、延迟和失败位置",
+    "需要掩码个人数据后再上报轨迹、并查看逐小时掩码统计的应用",
+    "为模型调用设置预算策略、延迟/错误率告警 webhook 和基于规则的 Evals"
+   ]
+  },
+  "sha": "c0d3f10e3495",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

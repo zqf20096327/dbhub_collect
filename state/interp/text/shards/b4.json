@@ -4779,5 +4779,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fea98a2daecc": {
+  "identity": {
+   "one_liner": "用 Embedded Swift 从零编写的 64 位 ARM 操作系统内核",
+   "review": "swift-os 是一个以 Embedded Swift（目标 aarch64-none-none-elf）编写的 64 位 ARM 操作系统，包含 MMU 进程隔离、基于 capability/principal 的安全模型、内核内 sans-IO TCP/IP 栈和三层文件系统，可在 QEMU 与 Hetzner ARM 裸机启动，运行 nginx、Node.js 与 SQLite。README 声明其为学习项目、非生产用途；无 Linux ABI，仅静态链接。通过 make build && make run 运行。",
+   "highlights": [
+    "免宿主 Swift 内核，每进程独立地址空间，授权基于 principal + capability mask 而非 uid",
+    "内核内纯 Swift TCP/IP 栈（DHCP/TCP/UDP/DNS/HTTP/TLS），协议核心同时编译进内核与宿主单元测试",
+    "支持 SMP 多核调度、UEFI/GPT 启动、virtio-blk 基础镜像（约 208 KiB）及可重启用户态驱动服务演示"
+   ],
+   "use_cases": [
+    "在 macOS Apple Silicon 或 Linux 上通过 QEMU 学习和研究 ARM64 操作系统内核机制",
+    "运行 make test / make smp-test / make nginx-tls-test 等验证内核、网络栈与 TLS/HTTPS 服务行为",
+    "在 Hetzner Cloud ARM 裸机 VM 上通过 ACPI + GICv3 + PCIe 部署启动同一镜像"
+   ]
+  },
+  "sha": "fea98a2daecc",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc6df6d0bea8": {
+  "identity": {
+   "one_liner": "自托管终端检测与响应（EDR）平台，含控制台、API、代理网关与数据湖。",
+   "review": "SEGARK EDR 是部署在自有基础设施上的终端检测与响应平台，包含 Web 控制台、管理 API、代理网关和基于 ClickHouse 的遥测存储，依赖 PostgreSQL 存储租户与审计数据。Linux/Windows 代理以签名包形式单独分发，Linux 代理为 beta，暂无 macOS 代理。平台代码公开，代理为签名二进制，需导入许可证后代理才能注册。适合需要在本地环境运行终端安全检测与事件响应的运维和安全团队。",
+   "highlights": [
+    "提供告警（含进程/文件/网络上下文）、勒索软件防护与文件回滚、文件信誉与哈希黑名单，行为规则支持先以 shadow mode 统计命中再启用告警",
+    "调查功能包含进程树（关联文件、连接、DNS）、跨主机流行度、数据湖检索、基于稳定视图的 SQL 威胁狩猎和在线终端实时查询；响应动作含远程 shell、进程终止、文件隔离、主机与容器网络隔离，可选第二管理员审批",
+    "架构上 agent-gateway 是代理唯一可达服务，signer 以预构建签名镜像持私钥并对动作、策略清单与更新目录签名，集成通过带服务账户、scope 和限流的 REST API /api/v1"
+   ],
+   "use_cases": [
+    "在自有服务器上托管控制台与遥测数据的终端检测与响应部署",
+    "通过进程树、数据湖检索与 SQL 查询进行威胁狩猎与事件调查",
+    "通过 REST API /api/v1 与 SOAR/SIEM 系统集成"
+   ]
+  },
+  "sha": "dc6df6d0bea8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

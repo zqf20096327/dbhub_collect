@@ -4310,5 +4310,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5fb90160327a": {
+  "identity": {
+   "one_liner": "基于 Calico 缓冲池增强 pgvector 向量检索性能的 PostgreSQL 扩展。",
+   "review": "pgvectorfast 是面向 PostgreSQL 18/19 的扩展，通过将共享缓冲管理器替换为 Calico 缓冲池来加速向量相似度搜索与分析查询。它保持与 pgvector 全部数据类型、距离算子和索引类型的 SQL 及磁盘兼容，使用标准 pgvector SQL。需在 shared_preload_libraries 中预加载并 CALL calico.activate() 激活，仅支持 Linux x86-64，Ubuntu 因 LTO 编译需用 Docker 或源码构建。",
+   "highlights": [
+    "以 drop-in 方式兼容 pgvector 的 vector、halfvec、bit、sparsevec 数据类型及 hnsw、ivfflat 索引",
+    "采用数组式页转换与路径缓存、无锁乐观读取（calico.optimistic_reads）和 HNSW 分组预取（hnsw.enable_prefetch）三项机制",
+    "提供 Docker、APT、PGXN 与源码四种安装方式"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 中运行 HNSW 向量相似度搜索（如 RAG 检索）的场景",
+    "向量索引遍历与大规模分析扫描/连接并存的混合负载",
+    "需要保持 pgvector SQL 与磁盘格式不变、仅替换缓冲管理层的既有部署"
+   ]
+  },
+  "sha": "5fb90160327a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61c9cf23802d": {
+  "identity": {
+   "one_liner": "单二进制的 Postgres 与 SQLite 数据库浏览器，支持浏览器界面与命令行查询。",
+   "review": "zetta 是一个以 Zig 编写、体积小于 3 MB 的单二进制数据库浏览器，通过嵌入式 Web UI 浏览和查询 Postgres 与 SQLite，也可在 shell 中执行 SQL。UI 依赖内嵌，自带 Postgres 客户端（TLS），SQLite 编译内置，无需 libpq 与 OpenSSL。默认监听 127.0.0.1 并使用每次运行新生成的 token。项目处于早期开发阶段，采用 MIT 许可证。",
+   "highlights": [
+    "提供 Web 界面浏览模式、表、视图和函数，数据网格支持筛选、排序和分页，行详情可查看 JSON 并跟随外键",
+    "提供 zetta query 与 zetta tables 子命令，输出 table、CSV 或 JSON，附带 bash、zsh、fish 补全",
+    "支持 Docker 与 Docker Compose 部署，镜像为 scratch 上的静态二进制（amd64/arm64），可置于反向代理路径下共享使用"
+   ],
+   "use_cases": [
+    "本地浏览 SQLite 数据文件或 Postgres 数据库，进行表数据查看、筛选与 SQL 查询",
+    "通过 docker compose 在项目数据库旁部署，供开发过程查询数据",
+    "在 shell 脚本或管道中执行 SQL 并导出 CSV/JSON 结果"
+   ]
+  },
+  "sha": "61c9cf23802d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fd0785b7dbe": {
+  "identity": {
+   "one_liner": "本地 Markdown + SQLite 索引的第二大脑个人工作台",
+   "review": "Second Brain 是一个基于本地 Markdown 文件的个人知识工作台，用于汇总日报、项目笔记和对话结论。笔记可用普通编辑器或 Obsidian 打开，索引由本机 SQLite FTS5 生成，运行需 Python 3.10+。提供虚构数据演示（python3 start.py demo）与独立的个人库（默认 vault/ 目录），支持只读 MCP 供其他工具查询，无默认云同步或加密存储。",
+   "highlights": [
+    "笔记以本地 Markdown 存储，索引由本机 SQLite（含 FTS5）生成，可离线阅读与搜索",
+    "提供虚构数据演示库（.demo/）与个人库（vault/）分离的运行方式，提供 search、resume、timeline、briefing 等命令",
+    "支持只读 MCP 查询个人库，前端为浏览器原生 ES 模块且无打包步骤"
+   ],
+   "use_cases": [
+    "将日报、项目笔记、对话结论集中在一处以日期追踪和搜索的方式管理",
+    "在无账号、无模型密钥的本地环境中试用或演示知识库工作流",
+    "通过只读 MCP 让其他工具检索已导入的知识库内容"
+   ]
+  },
+  "sha": "2fd0785b7dbe",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

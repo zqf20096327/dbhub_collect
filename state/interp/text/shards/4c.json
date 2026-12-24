@@ -4543,5 +4543,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d3363c5665df": {
+  "identity": {
+   "one_liner": "自托管移动端深度链接、归因、分析与推送/应用内消息平台后端",
+   "review": "Grovs 是一个自托管的移动增长平台后端，基于 Rails 8.1、PostgreSQL 16 与 Redis，可选 ClickHouse 存储事件与支撑分析读路径，通过 Sidekiq 批量处理事件。它以子域名路由区分仪表盘 API（OAuth2）、移动 SDK API、短链跳转等入口，采用多租户架构，MIT 核心外加企业版目录（ee/）。部署提供 Docker Compose 与 Kamal，企业版功能需设 GROVS_EE=true 加载。",
+   "highlights": [
+    "提供深度链接、延迟深度链接、安装归因与收入追踪，事件经 Redis 队列批量写入每日统计，可切换至 ClickHouse 存储",
+    "按子域名划分 API：api.*（OAuth2 仪表盘 API）、sdk.*（设备指纹认证）、go.*（短链跳转）、mcp.*（供 AI 助手读取数据的 MCP 服务）",
+    "支持从 Branch.io/AppsFlyer 旧链接迁移（首次点击时解析上游并生成本地链接）、自定义域名、多应用多租户；推送经 RPush 使用 APNs 与 FCM"
+   ],
+   "use_cases": [
+    "为 iOS/Android 应用自建深度链接与安装来源追踪，不向 Meta/Google Ads/TikTok 回传安装或事件数据",
+    "为多个 App 部署一套自托管分析仪表盘，事件量大时启用 ClickHouse 读取或主存储",
+    "构建推送活动、应用内消息与用户旅程流程（需企业版），或将原始事件流输出到 S3/网关"
+   ]
+  },
+  "sha": "d3363c5665df",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

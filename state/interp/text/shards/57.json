@@ -3593,5 +3593,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "711b830ba5ba": {
+  "identity": {
+   "one_liner": "基于 file_id 组织嵌入的 RAG FastAPI，结合 Langchain 与 PostgreSQL/pgvector",
+   "review": "该项目是 LibreChat 生态中的 RAG API 服务，用 FastAPI 以异步方式封装 Langchain 的文档索引与检索，向量存储采用 PostgreSQL/pgvector，文件按 file_id 组织嵌入。主要面向 LibreChat 集成场景，也可用于其他基于 ID 的检索需求。README 大篇幅说明本版本引入的 owner 范围（scope）授权机制，包括按 token 解析的 owner 集合、entity_id 归属、RAG_JWT_SECRET 配置及升级时需处理的 public 归属数据迁移。",
+   "highlights": [
+    "提供文档的添加、检索与删除接口，按 file_id 在文件级别组织嵌入",
+    "检索与删除路由在排序前根据验证 token 解析调用者的 owner 集合并限定存储查询，范围外的 chunk 不进入进程",
+    "支持通过 entities claim 在 token 中绑定 entity_id，并提供 requirements.lite.txt 精简依赖安装与 Docker Compose 部署方式"
+   ],
+   "use_cases": [
+    "为 LibreChat 部署提供文件级 RAG 检索后端",
+    "需要按文件 ID 与元数据进行定向查询的文档索引与检索场景",
+    "多用户/多 agent 环境中按 owner（user_id 或 entity_id）隔离向量数据的部署"
+   ]
+  },
+  "sha": "711b830ba5ba",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6faaca39541": {
+  "identity": {
+   "one_liner": "纯 Dart 实现的轻量键值 NoSQL 数据库，Hive v2 的社区延续版",
+   "review": "Hive CE 是 Hive v2 的社区延续版本，用纯 Dart 实现的键值数据库，面向 Dart/Flutter 开发者，设计灵感来自 Bitcask。使用方式类似 Map，写入立即可读，进程被杀死前未完成的 future 写入可能丢失，VM 上可用 flush() 落盘。要求 Dart 3.4 及以上，通过 pubspec.yaml 声明 sdk 约束安装。相比 Hive v2 增加了 IsolatedHive 隔离支持、Flutter Web WASM 支持和基于 GenerateAdapters 注解的代码生成。",
+   "highlights": [
+    "跨平台运行于移动、桌面、浏览器，无原生依赖，内置加密支持",
+    "提供 IsolatedHive 隔离支持、Flutter Web WASM 支持及 Inspector DevTools 扩展用于浏览和搜索 box 内容",
+    "代码生成支持 GenerateAdapters 注解、HiveRegistrar 一次性注册、Freezed、内置 Set/Duration 类型及微秒精度的 DateTime"
+   ],
+   "use_cases": [
+    "Flutter/Dart 应用的本地键值数据存储",
+    "需要无原生依赖、内置加密或 WASM/Web 支持的跨平台 Dart 项目",
+    "需要 Isolate 隔离访问或通过代码生成适配器序列化自定义类的场景"
+   ]
+  },
+  "sha": "c6faaca39541",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80a78bbe305f": {
+  "identity": {
+   "one_liner": "Go 类型化 ORM，用指向结构体字段的探针替代字符串构建查询。",
+   "review": "ant 是一个 Go ORM，支持 PostgreSQL、MySQL、MariaDB、SQLite 和 SQL Server。查询条件通过指向模型字段的 field probe 构建，如 ant.Gt(&Users.Age, 18)，由编译器检查，无需字符串和代码生成；另附 antvet 分析器经 go vet 检查跨模型列等问题。需要 Go 1.27+（Include 依赖其类型参数能力），提供变更跟踪、SaveChanges、纯 SQL 迁移等。",
+   "highlights": [
+    "列引用是指向结构体字段的指针（field probe），查询错误可在编译期发现，无需代码生成",
+    "提供变更跟踪（SaveChanges 只写变更列）、Include 批量加载关系、无条件 UPDATE/DELETE 防护",
+    "迁移为纯 SQL，由 diff 从 struct 生成、drift 与数据库比对；附 go vet 分析器、N+1 查询测试工具"
+   ],
+   "use_cases": [
+    "希望在 Go 项目中让查询中的列名、关系名拼写错误在编译期暴露的团队",
+    "需要支持多种数据库（PostgreSQL、MySQL、MariaDB、SQLite、SQL Server）并使用普通 SQL 迁移的应用",
+    "已升级到 Go 1.27+、希望不引入代码生成步骤即可获得类型检查查询的场景"
+   ]
+  },
+  "sha": "80a78bbe305f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c0a41a8b4d1e": {
+  "identity": {
+   "one_liner": "基于 PySide6 与 SQLite 的本地人力资源桌面管理系统",
+   "review": "MyHR 是运行于 Windows 的桌面人事管理应用，提供员工档案、组织层级、晋升、调薪、奖惩与审计记录等功能，数据存储在本地 SQLite 文件中。项目源自布达佩斯技术与经济大学的课程作业，master 分支为可复现的课程快照，另有 thesis、web、research 等分支分别承载发布版、Next.js/FastAPI 网页版与异常检测研究扩展。README 明确说明该检查点数据库未加密，建议仅使用虚构数据。",
+   "highlights": [
+    "支持员工记录、CSV/XLSX 导入、组织架构、晋升与年度调薪审批及审计日志",
+    "提供管理员与 HR 专员两级角色权限，界面支持英语、匈牙利语和阿拉伯语（含 RTL 布局）",
+    "晋升剩余时长按规则实时计算，奖惩按类别增减晋升所需月数"
+   ],
+   "use_cases": [
+    "需要在本地离线管理员工档案、组织层级与晋升调薪记录的场景",
+    "作为 SQLAlchemy + PySide6 桌面应用结构的学习或课程参考",
+    "作为 policy-aware 异常检测研究分支的数据与流程基础"
+   ]
+  },
+  "sha": "c0a41a8b4d1e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

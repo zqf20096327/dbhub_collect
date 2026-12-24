@@ -4796,5 +4796,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1ea2798425ec": {
+  "identity": {
+   "one_liner": "开源自托管任务管理应用，Go 后端 + SQLite，本地优先同步",
+   "review": "OpenTodo 是一个 AGPL-3.0 协议的开源待办事项应用，用户可在自己的服务器上运行，也可使用托管服务。后端为单个 Go 二进制或容器加一个 SQLite 文件，前端为 React Web 应用，另有 iOS/Android 客户端。支持离线读写、任务共享、端到端加密、从 Todoist 等导入、CalDAV、REST API 与 MCP 接入。注意 Family 与 Read 为早期作品。",
+   "highlights": [
+    "本地优先架构：每台设备保留完整任务副本，离线可读写，联网后同步；服务端为一个 Go 二进制/容器加一个 SQLite 文件",
+    "提供自然语言快速录入（日期/时间/项目/优先级）、番茄钟计时、项目共享（viewer/editor/admin 角色）、笔记与习惯/目标模块",
+    "数据可导出/导入，支持加密备份到磁盘、S3 或 WebDAV；可选端到端加密，无遥测与分析脚本；提供 CalDAV、REST API、CLI 与 Obsidian 插件"
+   ],
+   "use_cases": [
+    "个人或团队在自托管服务器上运行任务管理，替代需要订阅的商业待办应用",
+    "家庭成员或小组共享项目列表，各自可离线编辑并同步",
+    "从 Todoist、TickTick、Microsoft To Do 等服务迁移任务数据"
+   ]
+  },
+  "sha": "1ea2798425ec",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2530eb79c18": {
+  "identity": {
+   "one_liner": "为 Claude Code 提供会话记忆、依赖分析、大文件导航与多智能体协作的工具包",
+   "review": "Claude Capsule Kit 是一个通过 Claude Code 官方 hooks、skills、commands 与 sub-agents 扩展机制运行的工具包。它将文件读写、编辑和 agent 调用记录到本地 SQLite 数据库（capsule.db），会话结束保存摘要并在下次会话自动恢复；progressive-reader 按 AST 切分超过 50KB 的大文件供分段读取；内置 18 个只读专项 agent 与基于 git worktree 的并行多分支协作。需 Node.js 18+、Claude Code hooks 支持、Git，通过 npm 全局安装后执行 cck setup 激活。",
+   "highlights": [
+    "十二个 hooks 在会话启动、工具调用等时刻自动捕获操作到 capsule.db，会话结束时保存摘要并在下次启动恢复上下文",
+    "progressive-reader 解析 AST 将大文件切分为函数/类等区块，支持 TypeScript、JavaScript、Python、Go",
+    "18 个只读专项 agent 按任务类型路由，crew 模式通过 git worktree 让每个成员在独立分支工作，并提供合并预演、健康监控与任务分解"
+   ],
+   "use_cases": [
+    "需要跨会话保留文件操作记录、决策与发现的长期项目开发",
+    "阅读或分析超过 token 限制的大型框架或生成代码文件",
+    "多个功能需在独立分支上并行开发并最终合并的场景"
+   ]
+  },
+  "sha": "d2530eb79c18",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66b5548865f4": {
+  "identity": {
+   "one_liner": "Rust 编写的 Redis 兼容内存数据服务器，采用分核分片执行与有界时钟机制",
+   "review": "Redix 是用 Rust 实现的单二进制 Redis 兼容内存数据服务器，支持 RESP2/RESP3 协议、RDB/AOF 与原生 journal 持久化、PSYNC 复制、Cluster/Sentinel 部署、ACL v2 及 Lua 脚本。其机制包括每核分片执行、有界不确定时间（TTL 在最早可能时间过截止线才过期）、fencing token 租约和 journal 模式下回复前落盘。面向需要这些语义的分布式系统团队。",
+   "highlights": [
+    "Redis 线协议兼容，Redis 客户端与 redis-cli 可直接使用；RDB/AOF 文件双向加载，Redix 与 Redis 节点可互相跟随复制或共享集群",
+    "实现 shard-per-core 执行（1–64 分片）、单调递增 fencing token 的 REDIX.LOCK、commit-wait 排序，journal/AOF 模式下写入在回复前同步到磁盘",
+    "TTL 过期采用有界时间判定，时钟不可信时拒绝操作；时钟决策可写审计日志"
+   ],
+   "use_cases": [
+    "需在现有 Redis 部署旁逐步并行的环境：以副本、集群节点或 Sentinel 监控对象身份接入",
+    "依赖租约锁与 fencing token 协调 worker、需容忍 GC 停顿等时钟与停顿异常的系统",
+    "要求确认写入不丢失（回复前落盘）且 TTL 不因时钟跳变提前过期的键值存储负载"
+   ]
+  },
+  "sha": "66b5548865f4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6490d26c5d7b": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 OceanBase database/sql 驱动，支持 MySQL 与 Oracle 兼容模式。",
+   "review": "该项目为 OceanBase 提供 Go database/sql 驱动，面向使用 MySQL 或 Oracle 兼容模式的 Go 应用开发者。核心机制是通过标准库接口提供查询、预编译语句和事务，另以 oceanbase 包扩展批量执行、LOB、游标和 XA。核心驱动无需 cgo，要求 Go 1.27 及以上；README 标注为 release candidate，部分部署组合（如 mTLS、OBProxy）记录为未验证边界。",
+   "highlights": [
+    "支持 MySQL 与 Oracle 兼容模式，可经 sql.Open 以 URL 风格 DSN 连接，DSN 拒绝未知选项",
+    "提供批量执行（ExecBatch）、LOB 访问、显式游标、XA 分支事务及 TLS 连接",
+    "核心驱动构建无需 cgo，含 72 场景独立验收工具 obtest 与协议对等基准测试"
+   ],
+   "use_cases": [
+    "Go 应用通过 database/sql 直接访问 OceanBase（直连或经 OBProxy）",
+    "需要 Oracle 兼容模式下的命名参数、OUT/INOUT、原生 LOB 与对象/集合访问的场景",
+    "需要 XA 分布式事务分支操作的应用（由应用自备持久化协调器）"
+   ]
+  },
+  "sha": "6490d26c5d7b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

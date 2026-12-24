@@ -3780,5 +3780,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4ee443c9a1dd": {
+  "identity": {
+   "one_liner": "本地影片库元数据与文件整理器，Electron GUI + 面向 agent 的 CLI 共享 SQLite 库。",
+   "review": "Kura 是本地影片库管理器，支持影视（电影/剧集，身份为 TMDB id）与番号制两种库域，建库时选定后不可改。它扫描本地已有文件、从 TMDB/DMM/JavBus/JavDB 抓取元数据、按模板整理目录并写 NFO，面向自托管本地影片库用户。无服务端与常驻进程，GUI 与 CLI 共享同一库文件；scan/scrape/organize 三个动作互不触发，organize 默认 dry-run。README 提供的下载产物均为 Windows 平台。",
+   "highlights": [
+    "提供 Electron 桌面应用与单文件二进制 CLI（README 称冷启动约 40ms），共享一份 TypeScript core 和同一 SQLite 库文件",
+    "scan 只读磁盘、scrape 只读网络、organize 默认 dry-run，--apply 才写磁盘；CLI 提供 --json/--stream 机器通道、机器可读 schema 与固定退出码",
+    "元数据按来源逐字段记录，支持字段锁定、NFO 双向同步、多源逐字段择优，翻译仅覆盖含假名的日文标题与简介，走任意 OpenAI 兼容端点"
+   ],
+   "use_cases": [
+    "整理本地已合法持有的影片文件：按番号/演员/年份等维度模板重命名建目录，并生成 NFO 与本地海报供播放器读取",
+    "批量扫描、刮削、翻译与字段修正：通过 CLI 脚本化执行 scan/scrape/organize/nfo sync 等命令并读取任务记录与退出码",
+    "换盘/换机迁移：用 library relocate、nfo recover、repair-paths 仅改索引或按盘上 NFO 重建条目，不搬文件"
+   ]
+  },
+  "sha": "4ee443c9a1dd",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a37ec566c2e": {
+  "identity": {
+   "one_liner": "自托管个人理财应用，用 SvelteKit/Fastify/SQLite 追踪账户、预算与净资产。",
+   "review": "HomeLedger 是一个 MIT 协议的开源自托管个人理财应用，用于追踪银行账户、信用卡、现金、投资与净资产，记录收支、设置预算和储蓄目标、管理订阅与贷款。支持 Docker、Windows 桌面预览版和 Home Assistant 插件部署，可导入 Actual Budget 与 Firefly III 的 CSV 数据，提供 REST API 和默认关闭的 MCP 集成。技术栈为 SvelteKit、Fastify、TypeScript 和 SQLite；汇率需手动维护，桌面版为未签名的预览版。",
+   "highlights": [
+    "支持追踪多币种账户、收支、预算、储蓄目标、订阅、贷款与净资产，汇率手动维护",
+    "支持 Docker、Windows x64 桌面预览版与 Home Assistant 插件/HACS 集成三种部署方式",
+    "提供 REST API、可选 MCP 集成（默认关闭）、收据附件与 CSV 导入（兼容 Actual Budget、Firefly III）"
+   ],
+   "use_cases": [
+    "在自有服务器、NAS 或 homelab 上以 Docker 运行个人记账与预算管理",
+    "接入 Home Assistant 的智能家居用户集中查看财务数据",
+    "从 Actual Budget 或 Firefly III 迁移交易数据的用户"
+   ]
+  },
+  "sha": "5a37ec566c2e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

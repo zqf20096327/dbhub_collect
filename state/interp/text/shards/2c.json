@@ -4296,5 +4296,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "452a7b182aed": {
+  "identity": {
+   "one_liner": "通过 Chef 自定义资源管理 Oracle MySQL 实例、配置、客户端、数据库与账户的 cookbook",
+   "review": "该 cookbook 提供一组扁平自定义资源（mysql_service、mysql_user、mysql_database 等），用于在 Linux 平台上安装、配置和管理 Oracle MySQL，默认 8.4 LTS，要求 Chef Infra 17+ 与 systemd。密码属性为 sensitive，SQL 通过临时私有选项文件执行，错误只报告 MySQL 错误号。仓库配置由调用者负责，不适用于 MariaDB 或 Percona。",
+   "highlights": [
+    "提供 mysql_service、mysql_client、mysql_database、mysql_user、mysql_backup 等 8 个自定义资源",
+    "SQL 经供应商客户端与临时私有选项文件执行，无 shell 插值或密码参数，错误仅报告 MySQL 错误号",
+    "支持 AppArmor 规则追加与 reload，配置基于显式 defaults file，服务管理依赖 systemd"
+   ],
+   "use_cases": [
+    "用 Chef Infra 以声明式资源管理多实例 MySQL 服务、数据库与账户",
+    "在 AlmaLinux、Debian、RHEL、Ubuntu 等发行版上部署 MySQL 8.4 LTS",
+    "使用 install_method 'none' 管理预装服务器的配置、用户与备份"
+   ]
+  },
+  "sha": "452a7b182aed",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a6ba9f69b1f": {
+  "identity": {
+   "one_liner": "不列颠哥伦比亚省法律实体与资产登记系统，基于 Flask 与 Vue 的单仓多服务项目。",
+   "review": "LEAR 是 BC Registry 旗下管理法律实体与资产的登记项目，采用 Python uv 工作区组织 legal-api、队列服务、GCP 任务及 python/common 共享库，共享同一 .venv 与 uv.lock。技术栈包括 Flask、PostgreSQL、NATS Streaming 与 Vue/Vuetify。README 主要面向贡献者，描述依赖锁定、lint、本地运行与共享库版本联动的维护流程。",
+   "highlights": [
+    "使用 uv 工作区统一管理 legal-api、queue_services、gcp-jobs 及 python/common 共享库，单一份 uv.lock 锁定依赖",
+    "共享库变更需通过 uv version 同步递增库与使用方服务的版本，CI 对过期锁文件直接报错",
+    "提供本地运行方式：uv run flask run 启动 legal-api 与 business-filer，镜像从仓库根目录用 Docker 构建"
+   ],
+   "use_cases": [
+    "为 BC Registry 参与者开发、测试与部署法律实体登记相关服务",
+    "维护多服务共享 Python 库的版本更新与依赖一致性",
+    "本地搭建 Flask 服务与 Docker 镜像以进行开发调试"
+   ]
+  },
+  "sha": "2a6ba9f69b1f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2312a4810bf8": {
+  "identity": {
+   "one_liner": "本机只读钉钉消息读取 CLI，离线解密生成快照供终端与 AI Agent 查询。",
+   "review": "这是一个 Go 编写的命令行工具，用于读取本机已登录钉钉桌面客户端的本地数据：sync 命令将消息解密导出为本地只读 SQLite 快照，之后 unread、messages、search 等命令离线查询，并支持只读 SELECT/WITH SQL 与紧凑 TOON 输出。适合在终端检索钉钉历史记录，或接入 AI 编码助手查询上下文。依赖本机钉钉客户端，不含发送消息等写入能力。",
+   "highlights": [
+    "纯离线只读：不写入钉钉源目录、不发起网络请求，生成 0700/0600 权限的本地快照",
+    "覆盖未读速览、待回复筛选、单会话/跨会话消息流、引用展开、全库关键词搜索与联系人检索",
+    "输出紧凑 TOON 格式并附带下一步命令建议，内置 schema 与只读 sql 命令（支持 ? 参数绑定）"
+   ],
+   "use_cases": [
+    "在终端快速检索钉钉历史消息、未读会话与联系人信息",
+    "作为 Claude Code、Codex、OpenCode 等 AI 编码助手的工具指令查询钉钉上下文",
+    "通过只读 SQL 对本地消息快照做自定义统计分析"
+   ]
+  },
+  "sha": "2312a4810bf8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

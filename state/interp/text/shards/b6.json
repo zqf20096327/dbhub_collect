@@ -3936,5 +3936,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ce9257d40490": {
+  "identity": {
+   "one_liner": "AI 代理的可审计记忆层：仅追加账本、带清单的上下文编译器与 MCP 服务器",
+   "review": "Lumind 是一个 TypeScript 编写的本地优先代理记忆系统，核心是仅追加的 SQLite 账本，所有变更都记录为事件，读取由配额优先的打包器完成并附清单说明每项取舍。去重与矛盾检测只生成审查项，不自动合并或删除。通过 pnpm add lumind 安装，提供 SDK、MCP 服务器（5 个工具）和本地 Web 检查器，需 Node 24+。",
+   "highlights": [
+    "仅追加账本：所有变更均为事件，无更新或删除代码路径，状态可重建",
+    "上下文编译器按配额与位置打包，用 o200k 精确分词器执行 token 预算，每次读取返回含 token、成本与取舍原因的清单",
+    "通过 MCP（JSON-RPC 2.0 over stdio）暴露 memory_remember/recall/pack/forget/inspect 五个工具；嵌入默认使用本地 ONNX MiniLM，运行时不下载文件"
+   ],
+   "use_cases": [
+    "为基于 Claude 等 LLM 的代理接入跨会话持久记忆，如客服代理保留客户偏好",
+    "需要审计与人工审查的记忆管理场景：矛盾条目进入审查队列，读取时抑制旧来源但保留在账本",
+    "有 token 预算约束的上下文组装，需要每次读取可解释包含/排除原因的流水线"
+   ]
+  },
+  "sha": "ce9257d40490",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7522e41ef12": {
+  "identity": {
+   "one_liner": "本地优先的桌面 AI 文献工作台，整合 RSS 发现、文献库、PDF 阅读与分类",
+   "review": "LiteratureX 是运行在 Windows 上的 Electron 桌面应用，将期刊 RSS 订阅、文献库管理、内置 PDF 阅读器、用户自定义层级分类体系与 LLM 多标签分类组合在一个本地应用中，数据存储于 SQLite。面向需要跟踪期刊并管理文献的研究人员。支持 OpenAI 兼容 API 或本地启发式分类器；目前仅构建和验证 Windows 平台，安装包未签名。",
+   "highlights": [
+    "期刊 RSS 自动发现与增量同步，按 DOI/标题去重，支持按研究兴趣画像排序与标签筛选",
+    "PDF 导入含 SHA-256 去重与元数据补全（Crossref/OpenAlex/Semantic Scholar/PubMed），内置 EmbedPDF/PDFium 阅读器",
+    "SQLite FTS5 全文检索、AI 多标签分类含审核队列，人工修正不被覆盖"
+   ],
+   "use_cases": [
+    "订阅期刊 RSS 并用 AI 按自定义分类体系自动归类新文章",
+    "集中管理本地 PDF 文献并在内置阅读器中阅读、全文检索",
+    "在 WPS/Word 中搜索本地文库插入引用与参考文献表"
+   ]
+  },
+  "sha": "b7522e41ef12",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

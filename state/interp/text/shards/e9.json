@@ -4834,5 +4834,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e235b2e3633a": {
+  "identity": {
+   "one_liner": "基于 Telegram 的对话式个人预算追踪机器人，用自然语言记录支出并按 50/30/20 分桶。",
+   "review": "Blipko 是一个在 Telegram 上运行的对话式个人预算追踪器，用户以文本或语音输入自然语言支出（支持英语、印地语、Hinglish、马拉雅拉姆语等），系统解析金额与类别并归入 50/30/20 预算桶。面向有记账需求的个人用户。后端为 Node.js/Express + Prisma/PostgreSQL，AI 解析用 OpenAI 与 Gemini 双模型，数值计算在代码中完成而非由模型生成；助手提出的修改需用户点击确认。本地运行需 OpenAI 与 Gemini API 密钥、Telegram bot token 及 PostgreSQL。",
+   "highlights": [
+    "支持文本和语音输入，AI 解析非正式、混合语种的支出记录并自动归类到 Needs/Wants/Savings 三桶",
+    "通过基于预计算数据工具的 tool-calling assistant 回答自由提问，所有金额计算与比较在代码中完成，写操作需用户确认",
+    "包含 Next.js Web 仪表盘：KPI 概览、趋势图表、交易列表与 CSV 导出、类别限额编辑、周期性收支规则管理"
+   ],
+   "use_cases": [
+    "在 Telegram 中用口语化消息快速记录日常支出并查看剩余预算",
+    "设置周期性收支规则（房租、订阅、工资）自动入账",
+    "用命名储蓄目标（Boxes）追踪朝目标存钱的进度"
+   ]
+  },
+  "sha": "e235b2e3633a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "14a7c79f95c6": {
+  "identity": {
+   "one_liner": "基于 LangChain 的 TiDB 中文文档 RAG 问答助手",
+   "review": "该项目以 TiDB 中文文档为知识库，用 uv 管理环境，通过 tidb-rag 命令完成索引、问答与评测。检索采用向量加 BM25 混合检索并由重排序模型排序，复杂问题先拆成子问题再检索，回答带引用；对话模型默认用 DeepSeek，向量与重排序用阿里云百炼。附带 710 题评测集与只检索不生成的 HTTP 服务，可供研究助手 Agent 调用。",
+   "highlights": [
+    "提供向量 + BM25 混合检索与 qwen3-rerank 重排序，支持复杂问题拆分为子问题后检索，回答带引用",
+    "内置 710 道题的两版评测集，支持分层划分开发集/保留集、检索指标统计与逐题对比",
+    "支持可选 Redis 向量缓存与 MySQL 切片清单、评测结果库，实现增量索引更新；可启动只检索不生成的 HTTP 检索服务（POST /search）供 Agent 使用"
+   ],
+   "use_cases": [
+    "面向 TiDB 用户的中文文档问答与交互式查询（tidb-rag chat）",
+    "需要量化检索与回答效果的 RAG 方案评测与迭代",
+    "为 deep-research-agent 类研究助手提供文档检索工具"
+   ]
+  },
+  "sha": "14a7c79f95c6",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

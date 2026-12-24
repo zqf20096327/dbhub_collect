@@ -4316,5 +4316,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "848f46aa0604": {
+  "identity": {
+   "one_liner": "Windows 本地优先的个人知识工作台，收集文件并解析入库，答案可追溯原文出处",
+   "review": "SourceLoom（拾源）是一款面向 Windows 的桌面端个人知识工作台，用于把散落的论文、报告、邮件、扫描件等收集解析为可检索正文。其机制是把收集与入库分离（勾选后才进入索引）、基于内嵌 PostgreSQL 全文索引做三路召回，回答附带原文片段出处；未配置大模型时解析、检索与证据功能可独立运行。单文件上限 64 MB。",
+   "highlights": [
+    "支持多种格式解析与内置离线 OCR（PP-OCRv6 small），表格输出为 Markdown 结构；清单外格式仅登记元数据",
+    "基于 PostgreSQL 全文索引的三路召回（路径/文件名/正文，中文 jieba 分词），可选接入 Embedding 向量检索融合排序",
+    "内置只读 MCP 服务与项目知识空间，外部令牌绑定单项目，local_only 项目硬拦截外部模型调用"
+   ],
+   "use_cases": [
+    "个人整理散落的论文、报告、邮件、扫描件并按原文出处检索核对",
+    "通过 MCP 接入 Agent，让外部工具只读检索本地知识库",
+    "对多版本文档做家族归并、版本比较与重复文件管理"
+   ]
+  },
+  "sha": "848f46aa0604",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5214ea5871e4": {
+  "identity": {
+   "one_liner": "基于 Postgres 行级安全为 Prisma 实现角色访问控制的模块",
+   "review": "Yates 是一个配合 Prisma Client 与 PostgreSQL 使用的模块，利用 Postgres 的 Row Level Security 功能实现基于角色的访问控制。它通过 Prisma Client Extensions 拦截查询并按策略自动应用 RLS，为每个能力创建 PG 角色并授予相应权限。需要 Prisma v7+ 及 @prisma/adapter-pg 适配器，Prisma 中间件须在创建扩展客户端之前注册；README 还注明 findManyWritable 不支持原生 uuid 列等限制。",
+   "highlights": [
+    "通过 Prisma Client Extensions 自动为每个查询应用 PostgreSQL 行级安全策略，无需改动常规 Prisma 用法",
+    "提供 migrateYates/createYatesClient/validateYatesSetup 等 API，将策略迁移与运行时客户端分离",
+    "提供 findManyWritable 辅助函数，在同一事务中同时校验 SELECT 与 UPDATE 策略并锁定行"
+   ],
+   "use_cases": [
+    "使用 Prisma + PostgreSQL 并需以行级安全策略执行角色访问控制的应用",
+    "需要将 RLS 策略变更纳入独立部署/迁移流程的生产部署",
+    "读取前需确认当前角色同时具有 SELECT 与 UPDATE 权限的场景（如签署上传 URL 前校验）"
+   ]
+  },
+  "sha": "5214ea5871e4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

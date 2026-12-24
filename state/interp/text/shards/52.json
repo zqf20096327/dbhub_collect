@@ -4491,5 +4491,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c1a27954e975": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的 Windows 数据库客户端，GPU 渲染、单文件 exe",
+   "review": "Locus 是面向 Windows 10/11 的数据库客户端，支持 MySQL/MariaDB、PostgreSQL、SQLite、Redis、Oracle 和 SQL Server（Oracle/SQL Server 经内置 sidecar.exe 辅助进程连接）。界面用 GPUI 做 GPU 渲染，结果以流式方式写入网格，查询可在服务端取消；提供 Spaces 工作区、命令面板、SSH 隧道、生产连接写保护与审计日志、CSV/Excel 导入和多格式导出，以及默认关闭的本地 MCP 服务。密码存于 Windows Credential Manager。采用 AGPL-3.0 许可，发布版本未经代码签名。",
+   "highlights": [
+    "支持六种数据库：MySQL/MariaDB、PostgreSQL、SQLite、Redis 为 Rust 内置实现，Oracle 与 SQL Server 通过随包分发的 go-ora/go-mssqldb 辅助进程 sidecar.exe 连接",
+    "查询结果流式加载且不阻塞输入与切换，支持服务端取消；提供外键关系图、SQL 补全、执行计划、事务提交/回滚与单元格就地编辑",
+    "生产连接默认只读，写入需限时解锁并逐条确认，写入记录进审计日志；内置 MCP 服务默认关闭且仅监听 127.0.0.1"
+   ],
+   "use_cases": [
+    "在 Windows 上日常管理 MySQL、PostgreSQL、Oracle 等多种数据库的开发与运维工作",
+    "需要限制生产库写入操作并留存审计记录的团队环境",
+    "需要在本地通过 MCP 协议让 Claude Code、Cursor 等工具读取数据库的 AI 辅助工作流"
+   ]
+  },
+  "sha": "c1a27954e975",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eefe19a52d5e": {
+  "identity": {
+   "one_liner": "Rust 编写的 GTK4/Libadwaita Linux 文件管理器，面向键盘操作",
+   "review": "Flux 是用 Rust 编写的 GTK4/Libadwaita 文件管理器，面向 Linux/GNOME/Wayland 用户。README 描述其采用 Tokio 异步 I/O、Rayon 多线程目录加载、FTS5 文件名索引与压缩包内缩略图缓存，目标为百毫秒级冷启动。需 GTK4 与 libadwaita 1.5+，较老发行版（Debian 12、Ubuntu 22.04）无法运行，提供 AppImage、Flatpak、AUR 与源码编译安装。",
+   "highlights": [
+    "压缩包（zip/7z/rar/tar/iso/deb）可像目录一样直接打开，无需解压；支持 SMB、SFTP、FTP、WebDAV、NFS、MTP、Google Drive 及 LUKS 加密卷",
+    "内置集成终端（F4）与预览面板，覆盖图片、视频、音频、PDF、Office 文档、Markdown、CSV、字体等格式",
+    "标签存储于标准 user.xdg.tags 属性；AI 批量重命名可本地运行（Ollama）或调用 OpenAI 风格 API，API 密钥存于系统密钥环"
+   ],
+   "use_cases": [
+    "Linux 桌面环境下偏好键盘驱动操作文件的用户",
+    "需要不解压直接浏览压缩包内容或访问网络存储/加密卷的场景",
+    "GNOME/Wayland 桌面上需要快速启动文件管理器的使用者"
+   ]
+  },
+  "sha": "eefe19a52d5e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2ee7713cb18": {
+  "identity": {
+   "one_liner": "纯 Go 零 CGO 的原生桌面邮件客户端，支持 macOS 与 Windows",
+   "review": "Plume 是基于 Go 与 MyGo 构建的桌面邮件客户端，支持 Gmail、Outlook/Microsoft 365（OAuth2 PKCE）、QQ、163、iCloud 及任意 IMAP/SMTP 邮箱。内置 IMAP IDLE 实时推送、SQLite（WAL+FTS5）本地缓存、AES-256-GCM 加密存储、AI 摘要与本地 CLI，采用 GPL-3.0 协议，构建需 Go 1.27+ 且全程 CGO_ENABLED=0。",
+   "highlights": [
+    "纯 Go 零 CGO 实现，macOS Apple Silicon 安装包约 7.6 MB，Windows 约 8.2 MB",
+    "支持 IMAP IDLE 实时推送、UID 增量同步、多账号统一管理与微软 OAuth2 PKCE 接入",
+    "内置 AI 摘要与 plume CLI，提供三档分级权限并支持 --json/--dry-run 输出"
+   ],
+   "use_cases": [
+    "同时管理多个 IMAP/SMTP 或 OAuth2 邮箱账号的桌面收发场景",
+    "希望在本地完成全文检索、缓存与加密存储的邮件阅读与撰写",
+    "需要通过 CLI 或 AI 接口批量整理、检索邮件的自动化场景"
+   ]
+  },
+  "sha": "f2ee7713cb18",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

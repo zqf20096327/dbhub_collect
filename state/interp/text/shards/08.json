@@ -4114,5 +4114,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "20053169db7a": {
+  "identity": {
+   "one_liner": "浏览器端数据库 IDE，以 provider 包机制连接多种 SQL/NoSQL 引擎并部署在数据旁",
+   "review": "LibreDB Studio 是一个以浏览器为界面的数据库 IDE，通过 Docker、Helm、npx、系统包或 npm 库等方式部署在数据库所在网络内，数据库端口无需暴露到互联网。面向团队使用，提供 SSO、角色、审计日志和 AI 辅助查询，MIT 许可发布。各引擎以 provider 包形式接入，功能（如内联编辑、EXPLAIN）视引擎支持情况而定。",
+   "highlights": [
+    "通过 provider 包接入 PostgreSQL、MySQL、Oracle、MongoDB、Redis、ClickHouse、Kafka、S3 等多种数据库、消息代理、对象存储及工业协议",
+    "提供 Monaco 编辑器（schema 感知补全、保存查询）、虚拟化结果网格（筛选、透视表、图表、CSV/JSON/SQL 导出）、ER 图与 schema diff 等功能",
+    "包含数据库 agent（支持 Gemini、OpenAI、Ollama 或 OpenAI 兼容模型）与默认关闭的 MCP 服务器，均以只读查询方式运行"
+   ],
+   "use_cases": [
+    "团队在统一界面内访问多类数据库，避免各数据库端口直接暴露于互联网",
+    "需要本地账号（双因素/Passkey）或 OpenID Connect 单点登录、管理员角色与审计日志的团队环境",
+    "通过 npm 将编辑器嵌入自有 React 应用，或以 Kubernetes/OpenShift 方式部署"
+   ]
+  },
+  "sha": "20053169db7a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "329a9f0046bd": {
+  "identity": {
+   "one_liner": "基于 MCP 的 AI 代理共享记忆服务器，以单个 SQLite 文件存储双时态事实与决策",
+   "review": "MIRSAD 是一个面向 AI 代理的共享记忆服务器，通过 MCP 协议让 Claude、ChatGPT 等 MCP 客户端读写同一个本地 SQLite 存储。它以双时态方式记录事实（含有效时间与记录时间），将决策及其理由、证据、被否方案作为一等单元存储；代理间冲突进入队列，由所有者裁决而非后写入者自动覆盖。写入路径不含 LLM。Python 3.11+，Apache-2.0 许可，可通过 uvx 或 pip 安装。README 作者注明其 A/B 测试结果为个人使用轶事，非可复现基准",
+   "highlights": [
+    "双时态事实：更新使旧值失效而非删除，可查询任意时间点的状态；每条记录带 source_agent 归属",
+    "决策一等单元：包含理由、证据、被否方案、影响与结果，支持 why 查询和 supersede 链",
+    "跨代理冲突队列与 attestation 机制：分歧以 pending 状态等待所有者裁决，无自动胜出"
+   ],
+   "use_cases": [
+    "多个代理或客户端在没有共享仓库的同一项目上协作，需要共享事实与决策",
+    "聊天中做出的决策需要记录并传递给后续实现会话",
+    "长周期项目中避免各会话反复重新决定已定事项"
+   ]
+  },
+  "sha": "329a9f0046bd",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "472678a2029c": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 PostgreSQL 的自托管人事管理系统，支持角色权限与审计日志。",
+   "review": "这是一个 Web 人事管理系统，管理员工、部门职位、请假、绩效评估和公司公告，并记录员工数据变更、登录与请假的审计日志。系统分 HR_ADMIN 与 EMPLOYEE 两种角色共用一个登录入口，HR 管理员可管理人事记录，员工可查看自己的数据与公告。技术栈为 Next.js、TypeScript、Prisma 与 PostgreSQL，通过 Docker Compose 自托管部署，首次部署需用命令行脚本创建初始管理员。",
+   "highlights": [
+    "支持 HR_ADMIN 与 EMPLOYEE 两种角色，基于角色的访问控制，员工与 HR 均可提交请假申请",
+    "提供员工 CSV 导入向导，以及 CSV/JSON 格式数据导出页面（/data）",
+    "在 /api/mcp 提供 Model Context Protocol 接口，可配置个人访问令牌（默认只读、最长 90 天有效）供 AI 助手按用户自身权限读取数据"
+   ],
+   "use_cases": [
+    "需要集中管理员工档案、部门职位、请假流程与绩效评估的组织",
+    "需要保留员工数据变更、登录与请假审计记录的团队",
+    "希望将 HR 数据通过 MCP 接入已获组织批准的 AI 助手的用户"
+   ]
+  },
+  "sha": "472678a2029c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f8b19870211": {
+  "identity": {
+   "one_liner": "面向多AI代理的本地知识库，答案以文件、行号、commit为依据锚定（KAG路线）",
+   "review": "AnchorWiki将多仓库代码与团队文档汇总为带证据的知识库，每条事实以node/edge/evidence形式存为SQL文本文件并提交到Git，检索用SQLite由其生成。回答按固定格式附来源、置信度与版本号，未确认项标注\"未验证\"。通过Claude Code、Codex CLI、Gemini CLI、Antigravity以自然语言或命令提问。本地运行，不需服务器、向量数据库或API密钥。依赖Git、uv、Python 3.11以上；绘图需各语言的language server。支持TypeScript、Java、PHP、Python等语言，Kotlin、Go等暂不读取。许可为Elastic License 2.0，禁止以云服务形式提供。",
+   "highlights": [
+    "以KAG方式存储知识：每个事实为一行node、每个关系为一行edge，均带含文件、行号与原文哈希的evidence，来源变更时可见前后对照",
+    "answer.py、query.py、map.py、check.py等脚本不调用AI；安装后通过uv在本地.venv运行，无需向量数据库、独立服务器或API密钥",
+    "answer.py --validate-file与--against可校验AI回答的格式、标注与版本是否与工具结果一致，但AI是否遵循指令不会被自动检查"
+   ],
+   "use_cases": [
+    "团队用Claude Code、Codex CLI、Gemini CLI等代理查询代码与文档，需回答附带文件行号与commit以便当场核对",
+    "从界面代码追溯后端函数及其读写的数据库表，逐步骤查看依据",
+    "在本地维护随Git共享、无外部服务依赖的团队知识库"
+   ]
+  },
+  "sha": "0f8b19870211",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

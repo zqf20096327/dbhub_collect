@@ -50258,5 +50258,252 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "495fd88d7f93+2": {
+  "fn": "herenfor/steward",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# Steward"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "delete",
+    10,
+    12,
+    10,
+    10
+   ],
+   [
+    "equal",
+    12,
+    14,
+    10,
+    12
+   ],
+   [
+    "replace",
+    14,
+    26,
+    12,
+    22,
+    [
+     "|Pillar|Microkernel Mechanism|",
+     "|:---|:---|",
+     "|**Fixed 6-Tool Surface & Batching**|`read` / `edit` / `write` / `glob` / `grep` / `bash` with parallel read-only batching (`~3` tools/step), `outline=True` symbol skeletons, read deduplication, multi-file atomic patches, and zero-dep multimodal `read`.|",
+     "|**Bonsai Snapshots & Safe `undo`**|Immutable Rust snapshot trees per tool batch (`25.5 ms` diskless `grep` across `1,638` files); three-tree `steward undo` (`B, M, P`) reverts only authored edits without touching concurrent editor saves, guarded by external write-ahead causal barriers `S = (T, E)`.|",
+     "|**`8 KiB` Lossless Spill Budgets**|`bash` and routed calls reserve `[exit code: N]` strictly inside `8 KiB` (`2K head + 6K tail`) and persist full logs to `spill/*.log` for parallel `grep`/`read`; `Tools.bash_hint` appends separate context advice without mutating receipts.|",
+     "|**Causal Concurrency (`Split-Fold` & `race`)**|`STEWARD_SPLIT` forks Byte-0-identical worldlines and collapses via Rust K-way Myers `merge_trees` (zero `<<<<<<<` markers); `steward race --recon -n 3` shares diskless recon before racing `--check`-gated candidates.|",
+     "|**Hysteresis Context Folding (`180K / 250K`)**|Folds at natural phase boundaries inside `[180K, 250K)` tokens into a 4-section Markov receipt (`:handoff`, Bonsai delta, deduplicated receipts, SHA-256 `CLAIM`s) while maintaining `append_only_rate = 1.0`.|",
+     "|**Zero-History Blind Review (`--review`)**|Forks a diskless, zero-history read-only branch to audit `tree_diff` and verification receipts, automatically spawning a repair pass on `NEEDS_FIX`.|",
+     "|**Off-Bonsai Mounts, Packs & Skills**|Read-only `--read-dir`, diskless `STEWARD_PROBE`, declarative Domain Packs (`--pack`), passive `SKILL.md` bundles (`steward skill`), and trunk-only `--write-dir`—zero extra model tools and zero snapshot bloat.|",
+     "|**Byte-0 Extensions (MCP / ACP)**|Standard `stdio` & Streamable HTTP MCP + OAuth 2.1 vault pinned to `mcp_list` / `mcp_call`; opt-in `RoutedTools(..., split_writes=True)` for fixed read/write meta-tool separation; zero-network-startup `steward acp` v1 server.|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    22,
+    25
+   ],
+   [
+    "replace",
+    29,
+    30,
+    25,
+    26,
+    [
+     "Requires **Python 3.12+** and **Bash**—no git checkout, Rust toolchain, or PyPI packages needed (prebuilt releases target Linux `x86_64`/`aarch64` and macOS `arm64`/`x86_64`; **on Windows, install and run the Linux build inside WSL2**):"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    35,
+    26,
+    31
+   ],
+   [
+    "replace",
+    35,
+    43,
+    31,
+    32,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    32,
+    35
+   ],
+   [
+    "delete",
+    46,
+    48,
+    35,
+    35
+   ],
+   [
+    "equal",
+    48,
+    59,
+    35,
+    46
+   ],
+   [
+    "replace",
+    59,
+    68,
+    46,
+    47,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    76,
+    47,
+    55
+   ],
+   [
+    "replace",
+    76,
+    95,
+    55,
+    56,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    111,
+    56,
+    72
+   ],
+   [
+    "replace",
+    111,
+    114,
+    72,
+    73,
+    [
+     "Run `steward connect` once to wire Steward into **Antigravity (`agy`)**, **Claude Code (`cc`)**, **Codex (`codex`)**, and **DeepSeek Harness (`dsh`)** as a native Plugin / 40-minute stdio MCP bridge + slash commands. Keep your outer chat lean for planning and quick tweaks while offloading multi-module refactors (`steward_run` / `/steward`), speculative bug races (`steward_race` / `/steward-race`), and pre-commit zero-history blind reviews (`steward_review` / `/steward-review`) to Steward's isolated causal DAG. See the **Multi-Harness Integration & Recommended Usage Guide**."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    119,
+    73,
+    78
+   ],
+   [
+    "replace",
+    119,
+    128,
+    78,
+    85,
+    [
+     "|Empirical Study (All Wins & Counterexamples Preserved)|Key Measured Result|Full Report|",
+     "|:---|:---|:---|",
+     "|**Self-Hosting vs Single-Stream Shell Agent**|Same frontier Responses model: 3 self-hosted runs + 3 blind reviews + 2 repairs (`21` files, **`1,441K`** billing units) cost less than 1 unreviewed `Codex CLI` run (`1,547K`), batching `3.0+` tools/request.|Benchmarks|",
+     "|**Pure-Core OSS Python PR A/B (Issue #5)**|`@Gu995` same-model blind A/B on `pallets/click` & `Textualize/rich` PRs: **`-30.5%`** wall time, **`-51.9%`** input tokens, **`-38.5%`** billing units; `rich` lazy-import targets **`9/9`** (vs baseline `600s` timeout at `2/9`).|Tool-Output & Harness Study|",
+     "|**`8 KiB` + Spill vs `~50 KB` Wire Forensics**|Across `732` local spills, **`91.9%` never needed re-reading** and `20/20` (`100%`) mid-log failures closed via `read`/`grep`; Brotli wire dumps proved a `50 KB` inline budget saved **`0` steps** on `55.9 KB` buried-error logs while inflating localization context **`3.39×`** and peak prompt **`1.96×`**.|Tool-Output & Harness Study|",
+     "|**65nm EDA Loop & 1,064-Step Refactor (Issue #2)**|`6/6` 65nm CMOS signoff in `450.3s` (**`-85.9%`** tokens vs `1,200.8s` free-shell timeout); `1,064`-step pure-core refactor across `50` files on CentOS 7.7 (**`97.45%`** KV cache hit, `0` crashes).|Benchmarks|",
+     "|**`15.4B`-Token Field & v2.8 System Study**|**`41.1K`** prompt tokens/tool (vs `147K–257K` in single-tool harnesses); **`28/28`** audited positive blind-review precision; **`18.3×`** batched diff speedup.|v2.8.0 Empirical Study · 3051c4d Suite|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    145,
+    85,
+    102
+   ],
+   [
+    "delete",
+    145,
+    147,
+    102,
+    102
+   ],
+   [
+    "equal",
+    147,
+    149,
+    102,
+    104
+   ],
+   [
+    "replace",
+    149,
+    152,
+    104,
+    107,
+    [
+     "- **Quick Reference & Machine Spec**: Multi-Harness Integration & Usage Guide (`docs/harness-integration.md`) · Interactive Offline Manual (`docs/manual.html`) · Zero-Drift Agent Contract (`llms.txt`) · Documentation Index (`docs/README.md`)",
+     "- **Empirical Studies & Benchmarks**: v2.8.0 System Empirical Study (中文) · v2.9.0 Tool-Output Budgets, Spill Retrieval & Cross-Harness Study (中文) · Benchmarks Summary · 9-Arm Cross-Harness Suite",
+     "- **Architecture & Contracts**: Engineering Notes · ACP v1 Contract (Host Integration) · MCP & OAuth 2.1 Contract · Domain Pack Contract · Rust Kernel Contract · Process Runtime Semantics"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    154,
+    107,
+    109
+   ],
+   [
+    "replace",
+    154,
+    156,
+    109,
+    110,
+    [
+     "Copyright 2026 herenfor. Licensed under the Apache License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

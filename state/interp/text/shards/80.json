@@ -4215,5 +4215,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "99809fbb7514": {
+  "identity": {
+   "one_liner": "基于 Go 标准库与 SQLite 的永续合约量化研究原型，实盘默认关闭",
+   "review": "该项目用 Go 标准库和本地 SQLite 实现永续合约行情同步、K线质量检查、Scalp TPSL/SMA 回测、paper trading、风控检查与本地看板，面向做加密货币短线策略研究的开发者。真实下单需同时设置环境变量 ONEBULLEX_LIVE_TRADING=true 与 SUBMIT_EXCHANGE=true，默认仅 dry-run；回测信号按 K 线收盘确认、下一根收盘价成交，并结算区间内资金费率。",
+   "highlights": [
+    "同步 OneBullEx 永续合约 K线、资金费率、标记价格、指数价格、订单簿、合约规格与杠杆档位至本地 SQLite",
+    "支持 Scalp TPSL 回测与 SMA 均线交叉基线对比、单币对多参数网格扫描，回测结果落库并生成排名报告",
+    "paper trading 由真实行情驱动本地模拟开平仓，包含趋势过滤、日亏损/连续亏损熔断、保本止损与 ATR 追踪止损"
+   ],
+   "use_cases": [
+    "本地存储与研究永续合约行情数据，进行 K 线缺口检查与回测数据快照冻结",
+    "在小资金（如 300U 档）模拟环境下验证短线合约策略并评估手续费、滑点与资金费的成本拖累",
+    "审计 dry-run 订单、风控拒绝记录与每日运行报告，配合人工急停开关进行流程演练"
+   ]
+  },
+  "sha": "99809fbb7514",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57dcbefac609": {
+  "identity": {
+   "one_liner": "用单个 Rust 二进制运行 Terraform/OpenTofu 配置的 IaC 工具",
+   "review": "oxid 是一个用于 AI 代理与人类的基础设施即代码工具，可直接运行现有 Terraform/OpenTofu 配置及同款 provider，底层不依赖 terraform/tofu 二进制。状态与运行历史存于 SQLite 或 PostgreSQL，每个资源一行并带锁，.apply 只锁定所改资源以支持多代理并发；拒绝过期 plan，并通过 oxid query 提供只读 SQL 查询。目前处于 pre-1.0（稳定版 0.11.0），暂不支持 remote-exec/file provisioner、ephemeral resources 等，仅支持 macOS 与 Linux。",
+   "highlights": [
+    "apply 按资源粒度加锁：不同资源可并发执行，同一资源第二个申请被拒绝并提示持有者",
+    "状态与运行历史存储于 SQLite 或 PostgreSQL，支持 oxid query 只读 SQL 查询，记录每次 apply 的执行者、原因与 git commit",
+    "支持 oxid init 只读导入本地、S3、GCS、HTTP、pg、HCP Terraform 的既有状态；密钥可用口令或 KMS 在客户端加密"
+   ],
+   "use_cases": [
+    "多个 AI 代理并行修改基础设施、需要按资源隔离写权限与变更归因",
+    "从 Terraform/OpenTofu 迁移既有项目并保留原状态与 provider",
+    "团队需要通过 SQL 审计基础设施变更历史并将状态集中存于 PostgreSQL"
+   ]
+  },
+  "sha": "57dcbefac609",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

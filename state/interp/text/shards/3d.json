@@ -4786,5 +4786,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "55e18a3eac47": {
+  "identity": {
+   "one_liner": "自托管轻量级日志服务器，基于 SQLite 存储并附带 Web 仪表盘",
+   "review": "ZinaLog 是一个可自托管的日志与监控平台，通过 HTTP 接口（POST /api/logs）接入日志，数据存储在本地 SQLite，无需外部数据库。提供 Web 仪表盘查看日志、错误与指标，支持 admin/operator/viewer 三种角色和 API key 认证。要求 Node.js 20+，可用 npx 脚手架或 Docker 部署。",
+   "highlights": [
+    "提供 HTTP 日志接入接口与实时日志流式输出",
+    "使用 SQLite 本地存储，备份/恢复以 ZIP 形式导出全部数据库内容",
+    "支持基于角色的访问控制、API key 认证与 IP 限制、速率限制，告警可发送至邮件、Slack、Telegram、Discord"
+   ],
+   "use_cases": [
+    "为自托管应用集中收集与查看运行日志和错误",
+    "在无外部数据库依赖的环境中部署轻量监控面板",
+    "需要多角色权限与告警通知的团队日志管理场景"
+   ]
+  },
+  "sha": "55e18a3eac47",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d06a7c87f93a": {
+  "identity": {
+   "one_liner": "自托管的《黑暗世界》跑团 Web 应用，以本地 LLM 担任 AI Storyteller。",
+   "review": "这是一个用于运行《黑暗世界》编年史（Classic Revised 与 V5 两种规则）的自托管 Web 应用。模型通过 llama-swap 或 LM Studio 在用户自己的机器上运行，支持 Docker 或原生安装。服务端执行骰子判定并从角色卡计算骰池，内置 Discord 风格聊天、语音（Piper/Whisper）、ChromaDB RAG 记忆，界面支持英语与希腊语。角色卡为只读，后续修改需经 Storyteller 审批。",
+   "highlights": [
+    "支持 Classic（oWoD Revised）与 V5 两套规则的骰子判定：服务端掷骰并根据角色卡、专精、Hunger、损伤等计算骰池",
+    "通过 llama-swap/LM Studio 运行本地模型，按角色分配（英语/希腊语 Storyteller、翻译、分类器等），并用 bge-m3 嵌入在 ChromaDB 中实现长期记忆与规则书检索",
+    "内置语音功能：Piper/Whisper 实现朗读、录音与转写，支持英希双语互译，另可选接入 Anthropic 或 OpenAI 云端 API（默认关闭）"
+   ],
+   "use_cases": [
+    "在自托管环境中以 AI Storyteller 运行《黑暗世界》线上编年史，数据保留在本地机器",
+    "支持 Classic 与 V5 规则的角色创建、只读角色卡跟踪（Hunger、Willpower、Humanity）及 PDF 导出",
+    "英希双语玩家的远程跑团：聊天、语音朗读/录音、游戏术语翻译与转写校对"
+   ]
+  },
+  "sha": "d06a7c87f93a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65a5986cceaa": {
+  "identity": {
+   "one_liner": "开源数据访问治理平台，以代理加审批工作流审计查询",
+   "review": "AccessFlow 是部署在自有基础设施中的开源数据库与 API 访问代理，覆盖 SQL、NoSQL、数仓及 REST/SOAP/GraphQL/gRPC 出站调用。每条查询经解析、AI 分析、策略路由和多级审批后才到达真实数据源，凭据由代理以 AES-256-GCM 加密托管，用户不接触生产凭据。支持 JWT/SAML/OIDC 登录与 SCIM 供应，提供不可篡改审计日志和 Terraform 管理，采用 Apache 2.0 协议。",
+   "highlights": [
+    "代理支持 PostgreSQL、MySQL、Oracle、MongoDB、Redis、Cassandra、Elasticsearch、Snowflake、BigQuery 等多种引擎，可上传 JDBC 驱动扩展",
+    "提供可配置的多级审批工作流、基于属性的策略路由、18 条内置 SQL 审查规则及自定义规则",
+    "包含防篡改审计日志、结果缓存、副本读负载均衡，及可对外部策略服务（如 OPA）发起 HMAC 签名决策钩子"
+   ],
+   "use_cases": [
+    "团队以自服务加审批方式管理生产数据库查询与写入",
+    "对出站 API 调用实施 AI 风险评分、审批与响应脱敏",
+    "将 CI/CD 流水线接入部署门禁并结合审计满足合规需求"
+   ]
+  },
+  "sha": "65a5986cceaa",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "963f3e2dedf1": {
+  "identity": {
+   "one_liner": "PHP 编写的自托管网页分析工具，默认以 SQLite 存储数据",
+   "review": "Petitstats 是一个用 PHP 编写的自托管网页分析工具，面向希望在普通虚拟主机上部署分析服务的用户。它无需 Node.js、Docker 或独立数据库服务器，默认使用 SQLite，也支持切换到 MySQL/MariaDB。安装仅需下载发布压缩包并解压到网站根目录，数据目录默认位于 web 根之外。前身名为 Minilytics，2026 年 10 月更名。MIT 许可证发布。",
+   "highlights": [
+    "支持 SQLite（默认）、MySQL 和 MariaDB 三种存储后端，可在仪表盘设置中切换并测试连接",
+    "可从仪表盘或命令行导入 Umami 和 Matomo 的历史数据，Google Analytics、Plausible 等导入器在计划中",
+    "支持自定义事件、漏斗、目标和旅程，提供 Stats API、MCP 接口，并内置本地 MaxMind GeoLite2 地理位置数据库下载"
+   ],
+   "use_cases": [
+    "在廉价 Apache/LiteSpeed 虚拟主机上运行网页分析，无需 VPS",
+    "从 Umami、Matomo 等已有分析工具迁移历史数据",
+    "需要隐私友好、数据存储在自有服务器上的网站访问统计"
+   ]
+  },
+  "sha": "963f3e2dedf1",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e461d8996946": {
+  "identity": {
+   "one_liner": "自托管的 ListenBrainz 兼容 scrobble 服务器，基于 PHP 与单个 SQLite 文件运行",
+   "review": "Earlog 是一个自托管的音乐收听记录（scrobbling）服务器，实现 ListenBrainz 协议，可接收兼容客户端提交的收听数据，并支持从 Last.fm、ListenBrainz、Spotify、Maloja、Koito 或 Rockbox 播放器导入历史记录。数据存储于单个 SQLite 文件，无需独立数据库服务，可通过 Docker 或支持 PHP 8.1+ 的普通网页主机部署。适合想在自己服务器上保存并浏览个人收听历史的用户。",
+   "highlights": [
+    "实现 ListenBrainz 协议，兼容的 scrobbler 可直接指向该服务器，并提供可选的转发到 ListenBrainz 的中继功能",
+    "后台通过 MusicBrainz 与 Cover Art Archive 填充 ID、发行日期、厂牌与封面，匹配不确定时由用户确认",
+    "支持重命名、合并重复条目（可撤销）、标记合辑、更换专辑版本等数据整理操作，并提供 14 种收听统计视图"
+   ],
+   "use_cases": [
+    "用 Docker 或共享虚拟主机自建个人音乐收听历史存档，按日、月、年浏览记录",
+    "从 Last.fm、Spotify、Maloja、Koito 等服务导入并导出完整收听历史",
+    "运行 Rockbox 播放器的用户将本地播放记录集中到自己的服务器上"
+   ]
+  },
+  "sha": "e461d8996946",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

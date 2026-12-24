@@ -3789,5 +3789,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e64926c1e447": {
+  "identity": {
+   "one_liner": "本地插件，把编码代理的工具输出存入本地 SQLite，按需检索以减少上下文占用",
+   "review": "Context Mode 是一个支持 11 种编码代理（Claude Code、Codex、Gemini CLI 等）的本地插件。它通过 hooks 将工具输出重定向到本地沙箱执行，完整结果存入项目目录下的 SQLite 索引（~/.context-mode），代理通过 ctx_execute、ctx_index、ctx_search 等 9 个 MCP 工具按需查询，还提供 Code Mode 让代理写脚本处理数据、只回传打印结果。需 Node 24.15.0+，Windows 需 Git Bash；安装后可离线运行，无遥测。注意其许可证为 source-available 的 ELv2，托管的 Gateway 服务为另行收费的独立产品。",
+   "highlights": [
+    "支持 11 种编码代理，提供 hooks、MCP 服务器与 skills 三种接入方式，npm 包名 context-mode",
+    "工具输出存入本地 SQLite（含 FTS5 搜索），README 基准显示 36 行 10KB 以上原始输出的中位缩减为 99.4%",
+    "零遥测，安装后可离线运行，所有索引数据保存在本机 ~/.context-mode 目录"
+   ],
+   "use_cases": [
+    "长时间运行的编码代理会话中减少工具输出（网页抓取、命令执行、文件读取）对上下文窗口的占用",
+    "压缩（compaction）后恢复会话时以小块索引替代完整历史记录",
+    "需要数据不出本机的离线或隐私敏感开发环境"
+   ]
+  },
+  "sha": "e64926c1e447",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4aa9b61f5aaf": {
+  "identity": {
+   "one_liner": "面向 PHP/MySQL 的轻量 MVC 框架，附编码代理配套技能插件。",
+   "review": "Pair 是一个用于构建可维护服务端渲染应用的轻量 PHP 框架，面向中小型 PHP/MySQL 项目。它提供显式 MVC 响应、ActiveRecord 风格 ORM、CRUD 与 OpenAPI 工具、表单校验、认证/ACL、渐进增强与 PWA 支持，并随附编码代理插件，以六个技能指导模块、API、表单、迁移与 CRUD 开发。要求 PHP 8.4+、MySQL 8.0+、Apache mod_rewrite，当前稳定版为 4.4.11，采用 MIT 许可。",
+   "highlights": [
+    "提供显式控制器、类型化页面状态及页面/片段/JSON/文本等响应类型，配合 ActiveRecord 持久化、关系与集合",
+    "内置表单校验、CSRF、认证、ACL、会话，以及基于 OpenAPI 契约的 API 与 CRUD 生成工具",
+    "随框架维护编码代理插件，包含模块、API、表单、迁移与 CRUD 六个版本感知技能，支持 Claude Code、Copilot CLI、Cursor、Codex 等多种代理"
+   ],
+   "use_cases": [
+    "开发以服务端渲染为主、不依赖前端构建工具链的中小型 PHP/MySQL 业务应用",
+    "需要在代码库中引入编码代理（Codex、Claude Code、Cursor 等）协作完成模块、API 与 CRUD 开发的团队",
+    "需要 CLI 生成器、迁移与渐进增强/PWA、passkey 能力的应用开发与维护项目"
+   ]
+  },
+  "sha": "4aa9b61f5aaf",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9043feeb638": {
+  "identity": {
+   "one_liner": "本地优先的发布、需求、审批与 Git 工作台，结合轻量云端协作账本",
+   "review": "Railmark 是一个面向发布流程的桌面与 Web 应用，提供需求池、讨论、产品确认签核和本地 Git 检查，并将 codex、claude 等 CLI 编码代理绑定在本地运行。桌面端用 Go 与 SQLite 实现本地 Git 读写，云端仅通过 Supabase 同步团队与审批状态，不托管代理算力。官方安装包即装即用，从源码构建需 Node.js >= 22 与 Go >= 1.27.3。",
+   "highlights": [
+    "支持需求池多视图规划（看板、日历、未排期队列）、版本矩阵拆解与成员跨版本超载（>100%）冲突提示",
+    "支持将讨论评论转为正式产品确认签核（提交→确认/退回→继续），并生成快照防止过期修订",
+    "支持多引擎本地 CLI 代理（codex、claude、gemini、cursor、opencode、grok、自定义），在隔离仓库副本中执行，测试与提交由用户控制"
+   ],
+   "use_cases": [
+    "需要将产品需求讨论与确认签核流程留痕的版本发布协作",
+    "需要在本地仓库运行 CLI 编码代理并保留测试、提交、推送控制权的开发场景",
+    "发布前执行 Release Checks 检查分支漂移、未提交变更与跨版本重复绑定"
+   ]
+  },
+  "sha": "b9043feeb638",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

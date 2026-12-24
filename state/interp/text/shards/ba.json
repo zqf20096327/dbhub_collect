@@ -4341,5 +4341,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4f35da49e845": {
+  "identity": {
+   "one_liner": "自托管的 OpenWrt/GL.iNet 家庭网络监控仪表盘，Go 二进制 + React PWA 实时呈现。",
+   "review": "NetPulse 是一个自托管的家庭网络监控系统，由单个 Go 静态二进制（SQLite 存储）与 React PWA 前端组成，通过 SSE 实时更新。它监控 OpenWrt/GL.iNet 路由器及 MikroTik、Asuswrt、OPNsense、UniFi 等设备，提供拓扑图、设备列表、WireGuard、AdGuard Home 统计与告警，数据不出局域网。安装需一台 Linux 主机，通过 SSH 授权密钥并在应用内一键部署 agent。",
+   "highlights": [
+    "提供 0-100 网络健康评分、每 5 秒 SSE 实时更新、拓扑图（基于桥接 FDB 与 LLDP 推断）与设备分类列表",
+    "支持多平台 agent 集成（OpenWrt 原生 ipk/apk 包、MikroTik/Asuswrt/OPNsense/UniFi 外部 pusher）与 SNMP 管理交换机",
+    "内置 MCP 只读服务器、MQTT/Home Assistant 可选集成、多用户（bcrypt、admin/viewer 角色）与 ES/EN/ZH/RU 多语言"
+   ],
+   "use_cases": [
+    "监控由 OpenWrt/GL.iNet 路由器组成的家庭局域网，查看每台路由器 CPU、内存、温度与流量",
+    "管理 WireGuard 隧道节点与 AdGuard Home 拦截统计，并在温度异常、新设备上线、WAN 断开时接收通知",
+    "通过定时或按需 WAN 测速（M-Lab/Ookla/Cloudflare/LibreSpeed）跟踪宽带速率是否低于套餐百分比"
+   ]
+  },
+  "sha": "4f35da49e845",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3952c872dc4": {
+  "identity": {
+   "one_liner": "自托管媒体管理器，单个 Docker 容器整合搜索、下载与整理流程",
+   "review": "Mediarium 是一个用 Go 编写的自托管媒体管理器，覆盖电影、电视剧、音乐、电子书和有声书：从索引器搜索、下载、解压、重命名到入库存放，供 Plex、Jellyfin、Emby 等媒体服务器使用。部署方式为单一 Docker 镜像（amd64/arm64），通过 Web 界面（默认端口 8264）和设置向导完成配置。README 提及当前版本中音乐、电子书和有声书需手动开启，且功能存在未完善之处。",
+   "highlights": [
+    "内置 Usenet 与种子下载器，含修复、解压与 WireGuard VPN（针对种子）",
+    "提供内置电子书阅读器和有声书播放器，支持 Kindle 电子书、章节跳转与跨设备进度同步",
+    "可读取 Radarr、Sonarr、Prowlarr、SABnzbd 等多个应用的现有配置进行迁移（只读不改）"
+   ],
+   "use_cases": [
+    "在 Synology、Unraid、QNAP、Linux 服务器或 64 位树莓派上搭建统一的媒体下载与库管理",
+    "家庭场景下按成员设置权限与请求审批，并通过标签在媒体服务器中生成合集",
+    "从多个 *arr 类应用整合为单容器管理，或使用 nzb360、LunaSea 等手机应用对接"
+   ]
+  },
+  "sha": "a3952c872dc4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af7b448ca2d4": {
+  "identity": {
+   "one_liner": "本地优先的 OpenTelemetry 链路调试器，以失败为入口检索 trace",
+   "review": "Geko 是一个用 Go 编写的单二进制工具，接收 OTLP/HTTP（可选 OTLP/gRPC）遥测数据，存入 SQLite 并提供本地 Web 看板。它首先列出记录了异常、HTTP 5xx 或错误状态的请求，而非全部 trace；仅处理 traces，不涉及日志和指标。应用需已有 OpenTelemetry 埋点，环境变量本身不会注入埋点。支持通过安装脚本、Homebrew、Scoop、Docker 或 go install 运行，默认监听 loopback 地址。",
+   "highlights": [
+    "提供 Failures 首屏，按异常、HTTP 5xx 或错误状态筛选 trace，并保留重试成功场景下的异常证据",
+    "通过 `geko mcp setup` 注册到 Claude Code、Cursor 或 VS Code，向编码代理提供异常证据；附带 GitHub Action 在 PR 上评论测试运行的失败 trace",
+    "存储前按属性 allowlist 过滤并做 redaction，strict 模式只保留异常类型和消息哈希；含 Collector Doctor 和 Telemetry Budget 诊断功能"
+   ],
+   "use_cases": [
+    "开发者在本地机器上排查跨服务请求的失败与异常，无需 Docker 或外部存储",
+    "通过 `geko demo` 在合成数据集（七服务六小时 trace）上预览功能，无需先对自己的应用埋点",
+    "在共享开发/预发实例上以 Docker 加 token 或 TLS 反代方式供团队使用"
+   ]
+  },
+  "sha": "af7b448ca2d4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "291048be7f68": {
+  "identity": {
+   "one_liner": "面向 cPanel 主机的 PHP+MySQL 内容管理系统，含分节页面构建器与向导安装",
+   "review": "Eolo Web CMS 是运行于 Apache/PHP 8.3+ 与 MySQL 的自托管 CMS，面向使用 cPanel 共享主机的建站者。安装需解压 ZIP 到公开目录、创建 config/install.enable 空文件后经 /eolo-setup/ 向导完成配置，管理面板位于 /admin。发行包内置 Twig 3.32.1，附 Nissan 350Z 示例站点，文档提供西、英、葡三语版本。",
+   "highlights": [
+    "提供按分节构建页面的页面构建器，以及菜单、博客和站点品牌管理",
+    "安装包内置 Twig 3.32.1，下载支持 SHA-256 校验，增量更新支持 Ed25519 签名",
+    "提供西班牙语、英语、葡萄牙语三种语言的使用指南与安装向导"
+   ],
+   "use_cases": [
+    "在 cPanel 共享主机上搭建企业或个人网站",
+    "需要向导式安装、无需命令行部署的 PHP/MySQL 环境",
+    "需要多语言文档的西班牙语、英语或葡萄牙语用户建站项目"
+   ]
+  },
+  "sha": "291048be7f68",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

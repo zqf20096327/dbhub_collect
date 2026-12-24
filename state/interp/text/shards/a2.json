@@ -4244,5 +4244,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ce49f4ea1dda": {
+  "identity": {
+   "one_liner": "基于 Roslyn 将 .NET 解决方案索引到 SQLite 的语义代码地图，供 MCP 代理查询。",
+   "review": "Lurp 是一个 .NET 全局工具，通过 Roslyn 编译加载解决方案，将符号、类型化关系、源码区间及证据等级存入 SQLite，提供上下文胶囊、影响可达性、语义 diff、全文搜索等命令，并以 MCP 服务形式供 AI 代理调用。运行需 .NET 10 运行时，索引还需可构建目标解决方案的 SDK；仅支持 Windows 和 Linux，macOS 未测试。",
+   "highlights": [
+    "提供 context、impact、diff、query、search、grep、dead-candidates 等十余个 CLI/MCP 命令，返回带 provenance 证据等级（compiler_proved 至 runtime_unknown）的事实",
+    "支持 DI、路由、MediatR、EF Core 等框架适配器，将框架中介关系作为类型化事实写入同一模型",
+    "快照绑定索引，保留最近 3 个完整快照，可用 pin-snapshot 固定；被截断的胶囊以 continue_with 的 lurp_query 请求续接"
+   ],
+   "use_cases": [
+    "为运行于 MCP 的 AI 代理提供 C# 代码库的符号邻域检索与字节有界的上下文组装",
+    "索引后查找符号的调用方/依赖方（impact、query 方向过滤）或列出死代码候选",
+    "比较两个索引快照间的语义变化（diff），或按文件行号导航与获取声明"
+   ]
+  },
+  "sha": "ce49f4ea1dda",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8812cb82e5c": {
+  "identity": {
+   "one_liner": "面向自由职业者和小型代理机构的自托管工时追踪、预付小时与开票系统",
+   "review": "TimeWren 是一个 AGPL v3 开源的时间追踪应用，提供实时计时、预付小时包（扣减与低余额提醒）以及向 PDF、Peppol/OIOUBL 电子发票 XML 或 Billy、Dinero、e-conomic 会计系统输出发票的功能。面向自由职业者和小型代理机构，支持 Docker、Helm 等多种自托管方式，也可使用云服务；自托管实例目前提供 Web 应用，桌面/移动端等其他客户端见 Apps 文档。",
+   "highlights": [
+    "支持实时计时器、手动条目、日历视图、CSV 导入，并在网页、桌面、移动与浏览器扩展间同步",
+    "预付小时包按客户或项目管理，自动扣减余额、低余额提醒，含使用历史与 CSV/PDF 导出",
+    "内置 MCP 服务器，允许 Claude 或 ChatGPT 通过 OAuth 记录和查询时间，权限可由用户批准和撤销"
+   ],
+   "use_cases": [
+    "自由职业者按小时向客户计费并生成发票",
+    "代理机构管理客户预付小时包并跟踪余额",
+    "需要欧盟托管或自托管数据的团队进行工时与出勤记录"
+   ]
+  },
+  "sha": "e8812cb82e5c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

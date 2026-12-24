@@ -3770,5 +3770,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b172e36f93f2": {
+  "identity": {
+   "one_liner": "基于 knex 的 express-session 会话存储，将 session 写入关系型数据库。",
+   "review": "connect-session-knex 为 express-session 提供基于 knex 的会话存储实现，支持 PostgreSQL、CockroachDB、MySQL、MariaDB 和 SQLite，需 Node 26+。通过 knex 实例连接数据库，自动建表，并提供表名/列名、会话有效期、过期清理间隔等配置项。适合已使用 knex 且需将会话持久化到数据库的 Node.js 应用。",
+   "highlights": [
+    "通过 knex 支持 PostgreSQL、CockroachDB、MySQL、MariaDB 和 SQLite 作为会话存储后端",
+    "提供 schemaName、tableName、sidFieldName、createTable、defaultMaxAge、cleanupInterval、onError 等配置项",
+    "默认每 60000 毫秒清理过期会话，可通过 close() 停止后台清理"
+   ],
+   "use_cases": [
+    "为基于 express-session 的 Node.js 应用将会话数据持久化到关系型数据库",
+    "应用需在多个后端数据库（如 PostgreSQL 或 MySQL）间切换会话存储时，统一使用 knex 接口",
+    "需要控制会话表结构、过期清理周期与默认会话生命周期的场景"
+   ]
+  },
+  "sha": "b172e36f93f2",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d1cf61fd722": {
+  "identity": {
+   "one_liner": "本地项目上下文引擎，为 MCP 编程助手提供跨会话记忆与代码索引检索。",
+   "review": "Project Context MCP 是一个本地运行的项目上下文引擎，用 TypeScript 编写，数据以 SQLite（WAL、FTS5、n-gram）存放在项目目录 .project-context 下。它为 Codex、Claude Code、Cursor 等 MCP 客户端提供代码与文档索引、跨会话任务与记忆、前后端调用链检索、Token 预算控制及本地工作台。数据默认留在本机，团队同步与云托管需自行搭建；源码安装更新后需重新构建并重启相关进程。",
+   "highlights": [
+    "使用 SQLite WAL、FTS5 与 Unicode n-gram 合并排名实现代码与文档索引，Tree-sitter 解析 TypeScript/Python/Go/Rust/Java/C/C++/C#/PHP 及 Vue/Svelte 脚本块的符号与代码关系",
+    "提供跨会话任务、检查点、更新历史与结构化记忆（user/workspace/project/module/task 作用域），并从版本控制变更生成待审核记忆候选",
+    "project_context 工具按任务相关性组装上下文并执行 Token 预算，配套本地工作台提供 MCP 监测、索引升级、空间回收与质量评估"
+   ],
+   "use_cases": [
+    "使用 Cursor、Claude Code、Codex 等 MCP 客户端，希望助手在换会话后继续保留项目决定与未完成任务的开发者",
+    "本地优先、不愿依赖云托管服务的个人项目知识管理，配合可选备份与团队自建",
+    "大型仓库的代码检索与前后端联查（通过 relatedProjectIds 最多关联三个项目）"
+   ]
+  },
+  "sha": "7d1cf61fd722",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6344d3759ec9": {
+  "identity": {
+   "one_liner": "基于 Laravel 13 的单败淘汰制赛事对阵管理平台，自动生成含 BYE 的赛程",
+   "review": "BracketKu 是一个用于管理单败淘汰赛（电子竞技、足球、羽毛球等）的 Web 平台，基于 Laravel 13、MySQL 8、Tailwind CSS v4 和原生 JavaScript 构建。支持 2–32 名参赛者，通过自动添加 BYE 空位来处理非 2 的幂次方的队伍数。提供 AJAX 比分录入、可公开访问的对阵图页面 (/t/{slug})，以及公开的只读 JSON API。包含演示账号和 PHPUnit 测试，通过 GitHub Actions 进行 CI。采用 MIT 许可证发布。",
+   "highlights": [
+    "自动生成单败淘汰赛程，支持 2-32 名参赛者并为非 2 的幂次方人数平衡添加 BYE 空位",
+    "交互式比分录入，采用 DB 锁定、败者淘汰和自动晋级；支持种子排序或随机配对模式",
+    "公开可分享的对阵图页面 (/t/{slug})、只读 JSON API 接口以及基于状态的所有权策略"
+   ],
+   "use_cases": [
+    "管理 2-32 支队伍的电子竞技或体育赛事（如 MLBB、Valorant、五人制足球、羽毛球）的单败淘汰赛程",
+    "与不需要登录的参与者分享赛程进度",
+    "通过公共 JSON API 将赛事数据集成到第三方应用或移动端"
+   ]
+  },
+  "sha": "6344d3759ec9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

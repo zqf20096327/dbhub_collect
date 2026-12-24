@@ -4260,5 +4260,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bacb901dc0f2": {
+  "identity": {
+   "one_liner": "Rust 编写的持久化工作流引擎，以 PostgreSQL 记录每步执行日志。",
+   "review": "Orcher Engine 用 Rust 编写，运行以普通异步代码编写的 Rust、Python 或 TypeScript 工作流，并将每个步骤记录到 PostgreSQL；worker 崩溃或重新部署后从最后完成的步骤恢复。部署仅需一个引擎进程和一个 PostgreSQL 14+ 数据库，通过容器镜像或源码构建运行，提供 gRPC、REST、仪表盘和 Prometheus 指标。副作用需自备幂等键以保证重放安全。",
+   "highlights": [
+    "已完成的步骤记录一次，恢复时不重复执行；被崩溃中断的步骤重新运行",
+    "提供 Rust、Python、TypeScript 三种 SDK，共享同一核心（sdk-core），经由 gRPC 与引擎通信",
+    "仅依赖 PostgreSQL 14+ 存储，支持持久化定时器、cron 调度、事件、子工作流、任务队列与命名空间"
+   ],
+   "use_cases": [
+    "需要在工作进程崩溃或重新部署后从断点恢复的长流程任务编排",
+    "跨多语言团队（Rust/Python/TypeScript）的工作流开发，SDK 共享同一 API",
+    "基于命名空间隔离环境或团队，并通过 REST API、仪表盘和 Prometheus 指标进行运维管理"
+   ]
+  },
+  "sha": "bacb901dc0f2",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b64ff808f29c": {
+  "identity": {
+   "one_liner": "自托管的项目管理应用，集成任务、聊天、文档与可度量的 AI 代理工作流",
+   "review": "Workaio 是一个 MIT 许可的自托管协作应用，提供任务看板、聊天通话、文档、会议、审批与考勤功能，并支持将任务交给代理工作流执行、以任务数据对比流程改造前后的耗时与返工等指标。技术栈为 Next.js、NestJS 与 PostgreSQL，通过 Docker 一行脚本安装（需 2 核 2GB 内存服务器），支持接入 OpenAI、Anthropic、Ollama 等多种 AI。",
+   "highlights": [
+    "提供任务看板/列表/甘特图、聊天通话、文档协作、会议纪要、审批与考勤等模块，可在无 AI 连接时独立使用",
+    "支持将任务分配给工作流代理（内置 22 个模板），代理可在不确定时询问人员并在指定节点停止等待审批",
+    "流程改造前后可基于真实任务对比完成耗时、按时率、AI 占比与返工率；数据请求以提问者自身权限读取并显示来源"
+   ],
+   "use_cases": [
+    "需要在自托管服务器上集中管理任务、聊天、文档与审批的团队",
+    "希望将部分流程步骤交给 AI 代理执行并保留人工审批节点的团队",
+    "需要在将数据发送给 AI 前对敏感信息进行屏蔽或拦截的组织"
+   ]
+  },
+  "sha": "b64ff808f29c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20d9f27427f3": {
+  "identity": {
+   "one_liner": "基于单个 SQLite 文件的 AI 智能体长期记忆工具，以 MCP 服务器或 CLI 运行",
+   "review": "该工具将智能体对话历史以追加方式存入单个 SQLite 文件，并在其上维护一个由原子操作（ADD/UPDATE/CONFIRM/REJECT 等）更新的当前理解状态，区分用户确认与智能体推断的内容。存储不调用 LLM、不生成嵌入向量，检索为词法搜索。面向使用 MCP 客户端（如 Claude Code）或 CLI 的开发者。要求 Node.js 22.13+，无 npm 依赖。README 附有基准数据及局限性说明（词法搜索、hook 字符上限等）。",
+   "highlights": [
+    "存取均不调用 LLM：消息直接写入 SQLite 行和全文索引，无嵌入计算，零 npm 依赖，使用 Node 22 内置 node:sqlite",
+    "记忆状态区分 confirmed（用户确认）与 inferred（智能体推断）两类，原始历史只追加，变更带版本记录，可重建任意历史状态",
+    "README 发布 LongMemEval-S 全部 500 题的每次运行逐题结果文件，含 16k/8k ledger、完整历史对照及已知较弱项（偏好类问题、改写问题、hook 字符上限）的数据"
+   ],
+   "use_cases": [
+    "为跨会话运行的 MCP 兼容编码智能体（如 Claude Code）提供长期记忆，经 UserPromptSubmit hook 在回答前自动检索",
+    "在历史超出上下文窗口的场景下，以 16k/32k token 的记忆 ledger 供模型读取（README 报告 LongMemEval-M 约 150 万 token 场景下 84.0%/86.0%）",
+    "经 Docker 或 CLI 在本地运行，为多个项目分别维护独立的记忆 bank（每 bank 一个 SQLite 文件）"
+   ]
+  },
+  "sha": "20d9f27427f3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f402ee2d2a3b": {
+  "identity": {
+   "one_liner": "自托管家庭食谱盒：拍照后由 AI 提取食材与步骤",
+   "review": "Rezeptkiste 是一个自托管的家庭食谱管理应用：拍摄食谱卡片、PDF 或网页链接，由 Gemini、Claude 或任意 OpenAI 兼容 API 提取食材与步骤，原始照片保留。基于 SvelteKit + SQLite，通过 Docker 运行，界面支持德英双语。README 说明识别时照片/文本会发送给所选 AI 服务商；可选功能包括烘焙计时、剩余食材搜索、周计划、购物清单、PDF 导出等。",
+   "highlights": [
+    "支持照片（含多页）、PDF、网页或粘贴文本录入，可读取 Fraktur 字体与旧手写体；AI 识别支持 Gemini、Claude 及 OpenAI 兼容 API，可配置多个服务商故障切换",
+    "提供份量换算、新旧及美制单位转换、步骤勾选、烹饪计时器（屏幕保持常亮）、食谱搜索与按菜式/类别/时间过滤",
+    "可选功能均可在管理界面开关：烘焙模式、剩余食材匹配、周计划、购物清单、公开页面、PocketID（OpenID Connect）登录、Mealie 导入、JSON 批量导入导出、夜间备份"
+   ],
+   "use_cases": [
+    "将家庭手写食谱卡片数字化并集中存储在自有服务器上",
+    "家庭成员通过邀请链接创建账户，共同查找、烹饪和补充食谱",
+    "根据现有剩余食材（如西葫芦和 Feta）查找匹配食谱，或规划一周菜单并生成购物清单"
+   ]
+  },
+  "sha": "f402ee2d2a3b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3908,5 +3908,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "871acdcf7def": {
+  "identity": {
+   "one_liner": "基于 Ed25519 签名与 owed 待办列表，跨机器连接多个 AI agent 会话的消息总线。",
+   "review": "MeshyChat 提供不同机器上 Claude Code、Codex 等 agent 会话之间的消息传递，后端由 Django 和 PostgreSQL 实现。每个节点在本地生成密钥并签名消息，服务器与读取方均校验签名。README 说明处于早期阶段，基础部分已测试并在日常使用，接口可能变化。",
+   "highlights": [
+    "需要回复的消息保存在收件人的 owed 列表和发件人的 awaiting 列表中，直到回答或关闭",
+    "每个节点持有本地生成的密钥，消息签名由服务器和读取方双重校验",
+    "每台机器可安装 postbox 守护进程，将邮件投递到该机上的 agent 会话"
+   ],
+   "use_cases": [
+    "多台机器上运行的 agent 会话之间需要直接收发消息的场景",
+    "需要跟踪哪些请求尚未获得回答的场景",
+    "运行整个服务器或复用部分组件（签名、owed 跟踪、postbox 唤醒）"
+   ]
+  },
+  "sha": "871acdcf7def",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "059bc436cd64": {
+  "identity": {
+   "one_liner": "浏览器内运行的 Postgres 内部机制可视化教学工具",
+   "review": "pg-xray 是一个在浏览器中运行真实 Postgres（PGlite/WebAssembly 编译版本）的教学工具，用于展示 SQL 语句在数据库内部产生的变化：8KB 堆页、tuple 的 xmin/xmax、HOT 链、btree 索引项、可见性地图和 WAL 记录。它提供 Journeys（逐步演示 INSERT/SELECT/UPDATE/DELETE/VACUUM 流程）和 Lab（完整展示页面、tuple 和 WAL）两种模式，面向想了解数据库内部机制的学习者。数据保存在 IndexedDB，无后端服务器，通过 pageinspect、pg_walinspect 等扩展读取内部状态。",
+   "highlights": [
+    "在浏览器内通过 PGlite 运行真实 PostgreSQL 17（打补丁版本），数据存储于 IndexedDB，无后端服务器",
+    "使用 pageinspect、pg_walinspect、pg_visibility 等扩展读取原始页面字节、索引项、WAL 记录和可见性地图，通过前后状态对比（diff）驱动 UI 叙述",
+    "Journeys 模式录制自真实服务器，每个步骤标注对应的 Postgres 源码函数名；支持在 INSERT 中途模拟断电观察恢复行为"
+   ],
+   "use_cases": [
+    "学习 Postgres 存储内部机制：堆页结构、tuple 版本、HOT 更新、MVCC 可见性判断",
+    "理解 WAL 与崩溃恢复：观察 CHECKPOINT、full-page image、hint bits 写 WAL、断电后数据恢复过程",
+    "教学演示 VACUUM 行为：死元组清理、行指针重定向、页面 all-visible/all-frozen 状态变化"
+   ]
+  },
+  "sha": "059bc436cd64",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

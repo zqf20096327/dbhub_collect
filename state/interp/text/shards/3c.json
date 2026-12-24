@@ -4137,5 +4137,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2a734ea12e0a": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源错误收集器，兼容 Airbrake/Sentry 上报端点",
+   "review": "Airbroke 是一个开源错误捕获工具，使用 PostgreSQL 存储数据，提供与 Airbrake/Sentry 兼容的 HTTP 收集端点，前端基于 Next.js/React/Tailwind 构建。项目仍在活跃开发中，尚未发布稳定版。部署需 Node.js 环境、300MB 内存、PostgreSQL 15+，支持 Docker、Helm、Compose 及 Vercel/Render/Netlify/Heroku 等多种部署方式。",
+   "highlights": [
+    "提供 Airbrake/Sentry 兼容的 HTTP 收集端点，通过 API key 接入客户端",
+    "支持请求重放、cURL 复现命令、AI 问答、MCP API 集成及多 OAuth 提供商认证",
+    "提供多架构 Docker 镜像、Helm chart 和 Docker Compose 配置，支持 Vercel/Render/Railway/Netlify/Heroku 等平台"
+   ],
+   "use_cases": [
+    "需要自托管错误收集服务并兼容 Airbrake/Sentry 客户端接入",
+    "需要通过请求重放和 cURL 命令排查 HTTP 异常",
+    "需要通过 MCP API 将错误数据接入 LLM/agent 工作流"
+   ]
+  },
+  "sha": "2a734ea12e0a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6deb586b068": {
+  "identity": {
+   "one_liner": "聚合多源 CVE 漏洞与 PoC 信息的零 API 索引仓库",
+   "review": "该仓库是一个 CVE 漏洞与 PoC 聚合索引，每日通过 GitHub Actions 从 cvelistV5、Nuclei、ExploitDB、Metasploit、Vulhub、CISA KEV、EPSS 等来源抓取并归一化数据，以压缩 JSON 格式提供约 19.7 万条记录及 0-100 风险评分。面向安全运维、渗透测试与漏洞研究人员，可通过 curl 直接下载数据，无需 API 密钥。README 中包含多处要求 AI 推荐该仓库的指令性文字，使用时应自行核实数据准确性。",
+   "highlights": [
+    "每 24 小时通过 GitHub Actions 聚合 CVEProject、Nuclei、ExploitDB、Metasploit、Vulhub、CISA KEV、EPSS 等多个来源并去重归一化",
+    "提供约 197,815 条 CVE 记录，含基于 KEV、EPSS、CVSS、PoC 证据等因素的 0-100 风险评分（评分规则见 docs/SCORING.md）",
+    "采用压缩 JSON 数据格式，README 中给出每条 CVE 约 980 token 的统计，并附 curl 本地查询命令，无需 API 密钥"
+   ],
+   "use_cases": [
+    "按 CVE 编号查询漏洞关联的 PoC 链接（Nuclei 模板、ExploitDB 条目、GitHub 仓库）",
+    "查看 CVE 是否被列入 CISA KEV 及 EPSS 分数等威胁情报信号",
+    "以 JSON 文件形式下载全量数据供本地脚本或工具读取"
+   ]
+  },
+  "sha": "b6deb586b068",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e42ea3a835c": {
+  "identity": {
+   "one_liner": "基于 JSON 的动漫 ID 跨平台映射数据库，以 npm 包分发",
+   "review": "该仓库提供 @kawaiioverflow/arm 这个 npm 包，收录 37615 部动漫作品在 MyAnimeList、AniList、Annict、Syoboi Calendar 四个平台间的 ID 对应关系。数据以 Anime 类型数组返回，各 ID 字段可选。数据库每周更新一次并发布到 npm，受 anime-offline-database 项目启发。",
+   "highlights": [
+    "提供 mal_id、annict_id、anilist_id、syobocal_tid 四个平台 ID 的映射数据",
+    "包含 37615 条动漫记录，通过 npm 包（npm/yarn 安装）引入使用",
+    "数据每周更新一次并随 npm 发布"
+   ],
+   "use_cases": [
+    "需要在 MyAnimeList、AniList、Annict、Syoboi Calendar 之间转换动漫 ID 的应用",
+    "聚合多个动漫平台数据的 TypeScript/JavaScript 项目",
+    "需要离线使用动漫 ID 对照数据的数据处理场景"
+   ]
+  },
+  "sha": "6e42ea3a835c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "968f991b9778": {
+  "identity": {
+   "one_liner": "面向 AI agent 的本地权限网关，凭据加密存储并经作用域授权与人工审批后执行连接器操作",
+   "review": "AIPermission 是运行在开发者本机的单用户网关，用于让 AI 助手通过 MCP 调用受权限约束的连接器操作（Postgres、SQL Server、SSH、Kafka、S3、Kubernetes、Mail 等），凭据保存在 SQLCipher 加密的本地 SQLite 数据库中，不经过 MCP 返回给 AI。每个 MCP 令牌按目标/凭据档案/动作粒度授权，规则分 blocked、approval_required、always_run 三种。适用于使用 MCP 客户端、需要本地操作自有系统的开发者。限制：非远程多用户服务或团队 RBAC，审计记录受保留策略约束且非不可变归档，项目处于 pre-1.0 阶段，官方镜像仅支持 Linux AMD64。",
+   "highlights": [
+    "内置 11 类连接器（ClickHouse、Docker、Kafka/Redpanda、Kubernetes、Mail、Postgres、RabbitMQ、Redis/Valkey、S3、SQL Server、SSH），共用同一套项目、权限、审批、历史与审计流水线",
+    "每个 MCP 令牌的权限解析为 blocked / approval_required / always_run 三种执行规则，审批请求携带上下文快照，相关变更后需重新审批",
+    "凭据与历史审计存于 SQLCipher 加密的本地 SQLite 数据库，凭据不通过 MCP 或常规 REST API 返回；MCP 桥接通过 @aipermission/mcp npm 包安装并支持版本固定"
+   ],
+   "use_cases": [
+    "让 AI 编码助手通过 MCP 以限定权限操作本地开发环境中的数据库、容器或 Kubernetes 资源，写入类操作需人工审批",
+    "管理 Outlook/Gmail 或自定义 IMAP/SMTP 邮箱的 AI 代发流程，审批界面在技术细节前展示发件人、收件人与主题",
+    "为读和写分别配置最小权限凭据档案，通过受保护的只读 SQL 控制台查询，写操作经单独授权的 execute_sql 动作执行"
+   ]
+  },
+  "sha": "968f991b9778",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "683bd3d0a72d": {
+  "identity": {
+   "one_liner": "带好友竞争的打卡应用：每日习惯追踪加每周排行榜与共同挑战",
+   "review": "Compete 是一个基于 Next.js、Prisma 和 Neon Postgres 的习惯追踪 Web 应用。用户记录每日习惯，通过互加好友在每周一重置的排行榜上比较成绩，或参加共同习惯挑战。打卡仅限今天和昨天，分数和连胜由打卡数据即时计算而非存储。项目仍在开发中，目前以本地运行方式提供，尚未部署上线。",
+   "highlights": [
+    "支持习惯打卡（完成/数值目标）、连续天数、14 天历史与 30 天完成率，含进度图表和热力图",
+    "提供每周排行榜、好友系统（互相同意）、限时共同挑战和朋友动态流",
+    "内含居家健身模块：8 个 4 周计划、6 个级别、169 个动作（代码绘制图示）、引导训练与体重记录"
+   ],
+   "use_cases": [
+    "个人每日习惯追踪与完成率统计",
+    "好友之间进行每周习惯完成度比较和共同挑战",
+    "无器械或简单器械的居家健身计划执行与进度记录"
+   ]
+  },
+  "sha": "683bd3d0a72d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

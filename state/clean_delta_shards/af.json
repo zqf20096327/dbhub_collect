@@ -67707,5 +67707,1256 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "e1087ad1b80c+2": {
+  "fn": "ClickHouse/clickhouse-odbc",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# ODBC Driver for ClickHouse "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "Build and Test - Linux",
+     "Build and Test - macOS",
+     "Build and Test - Windows"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "## Introduction "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "For more information on ClickHouse go to ClickHouse home page."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "For more information on what ODBC is go to ODBC Overview."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "The canonical repo for this driver is located at https://github.com/ClickHouse/clickhouse-odbc."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "See LICENSE file for licensing information."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    43,
+    18,
+    20,
+    [
+     "## Table of contents  ",
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    47,
+    20,
+    24
+   ],
+   [
+    "replace",
+    47,
+    48,
+    24,
+    25,
+    [
+     "- Releases"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    57,
+    25,
+    34
+   ],
+   [
+    "replace",
+    57,
+    58,
+    34,
+    35,
+    [
+     "CI tests the driver against the ClickHouse server versions in `.github/clickhouse-versions.json`. For better compatibility, use ClickHouse server 24.11 or later. Older servers can have problems, for example with `Null` values and `Nullable` types, or with time zones in date and time conversions."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    65,
+    35,
+    42
+   ],
+   [
+    "replace",
+    65,
+    66,
+    42,
+    43,
+    [
+     "If you have Homebrew installed (usually applicable to macOS only, but can also be available in Linux), just execute:"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    71,
+    43,
+    48
+   ],
+   [
+    "replace",
+    71,
+    72,
+    48,
+    49,
+    [
+     "If you don't see a package that matches your platforms under Releases, or the version of your system is significantly different than those of the available packages, or maybe you want to try a bleeding edge version of the code that hasn't been released yet, you can always build the driver manually from sources:"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    49,
+    50
+   ],
+   [
+    "replace",
+    73,
+    74,
+    50,
+    51,
+    [
+     "- Building from sources"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    51,
+    52
+   ],
+   [
+    "replace",
+    75,
+    76,
+    52,
+    53,
+    [
+     "Note, that it is always a good idea to install the driver from the corresponding **native** package (if one is supported for your platform, like `.msi`, etc., which you can also easily create if you are building from sources), than use the binaries that were manually copied to a destination folder."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    53,
+    56
+   ],
+   [
+    "replace",
+    79,
+    83,
+    56,
+    57,
+    [
+     "（目录 4 行略）"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    96,
+    57,
+    70
+   ],
+   [
+    "replace",
+    96,
+    99,
+    70,
+    73,
+    [
+     "- Configuration: MDAC/WDAC (Microsoft/Windows Data Access Components)",
+     "- Configuration: UnixODBC",
+     "- Configuration: iODBC"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    73,
+    76
+   ],
+   [
+    "replace",
+    102,
+    129,
+    76,
+    103,
+    [
+     "|Parameter|Default value|Description|",
+     "|:---------------------:|:----------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`Url`|empty|URL that points to a running ClickHouse instance, may include username, password, port, database, etc. Also, see URL query string|",
+     "|`Proto`|deduced from `Url`, or from `Port` and `SSLMode`: `https` if `443` or `8443` or `SSLMode` is not empty, `http` otherwise; with OAuth, `https` for a host of ClickHouse Cloud, see OAuth (ClickHouse Cloud)|Protocol, one of: `http`, `https`|",
+     "|`Server` or `Host`|deduced from `Url`, `localhost` otherwise|IP or hostname of a server with a running ClickHouse instance on it|",
+     "|`Port`|deduced from `Url`, or from `Proto`: `8443` if `https`, `8123` otherwise|Port on which the ClickHouse instance is listening|",
+     "|`Path`|`/query`|Path portion of the URL|",
+     "|`UID` or `Username`|`default`|User name|",
+     "|`PWD` or `Password`|empty|Password|",
+     "|`AccessToken`|empty|A JWT that the driver sends to the server as the bearer token (`Authorization: Bearer <JWT>`), in place of the user name and password (experimental). The driver does not read it: the application gets a new one when it expires. When both `AccessToken` and a password are set, the driver uses `AccessToken`. Cannot be used together with `OAuthAccessToken`|",
+     "|`OAuthAccessToken`|empty|An OAuth access token of the identity provider of ClickHouse Cloud. The driver exchanges it for a ClickHouse JWT, see OAuth (ClickHouse Cloud)|",
+     "|`OAuthTokenExchangeUrl`|for a host of ClickHouse Cloud: the token exchange endpoint of the ClickHouse Cloud API|The endpoint that exchanges the access token for a ClickHouse JWT. Required for a host that is not a host of ClickHouse Cloud. Must be an `https` URL, or an `http` URL of a loopback address|",
+     "|`Database`|`default`|Database name to connect to|",
+     "|`Timeout`|`30`|Connection timeout in seconds. It is also the time in seconds with no data sent or received after which a request fails|",
+     "|`VerifyConnectionEarly`|`off`|Verify the connection and credentials during `SQLConnect` and similar calls (adds a typical overhead of one trivial remote query execution), otherwise, possible connection-related failures will be detected later, during `SQLExecute` and similar calls|",
+     "|`SSLMode`|empty|Certificate verification method (used by TLS/SSL connections), one of: `allow`, `prefer`, `require`. With `allow` the server certificate is not verified at all (neither the trust chain nor the host name); with any other value the connection fails if the certificate is not trusted or does not match the host name. On Windows, the connection fails for a revoked server certificate, but not when the revocation status is not available|",
+     "|`PrivateKeyFile`|empty|Client certificate for TLS/SSL connections. On Linux and macOS: path to the private key file (PEM). On Windows: the subject common name of a certificate in the `CurrentUser\\MY` (Personal) certificate store, or a store reference in the form `CurrentUser\\MY\\<SHA-1 thumbprint>`; PKCS#12 (`.pfx`/`.p12`) files are not supported, import them into the store instead|",
+     "|`CertificateFile`|empty|Path to the client certificate file (PEM), used by TLS/SSL connections on Linux and macOS, ignored on Windows (the certificate comes from the store, see `PrivateKeyFile`); if the private key and the certificate are stored in the same file, this can be empty if `PrivateKeyFile` is specified|",
+     "|`CALocation`|empty|Path to the file or directory containing the CA/root certificates, used by TLS/SSL connections on Linux and macOS, ignored on Windows (the system certificate store is used)|",
+     "|`HugeIntAsString`|`off`|Report integer column types that may underflow or overflow 64-bit signed integer (`SQL_BIGINT`) as a `String`/`SQL_VARCHAR`|",
+     "|`StringMaxLength`|`16777215`|The maximum length that the driver reports for a `String` or `FixedString` column (`SQL_DESC_LENGTH`). The DSN setup dialog on Windows saves `1048575` when the DSN has no value|",
+     "|`DriverLog`|`on` if `CMAKE_BUILD_TYPE` is `Debug`, `off` otherwise|Enable or disable the extended driver logging|",
+     "|`DriverLogFile`|`\\temp\\clickhouse-odbc-driver.log` on Windows, `/tmp/clickhouse-odbc-driver.log` otherwise|Path to the extended driver log file (used when `DriverLog` is `on`)|",
+     "|`AutoSessionId`|`off`|Auto generate session_id required to use some features of CH (e.g. TEMPORARY TABLE)|",
+     "|`ClientName`|empty|Sets additional information about the calling application. This string will be used as a prefix for the User-Agent header.|",
+     "|`Compression`|`on`|Enables compression for data sent from ClickHouse to the driver|",
+     "|`SqlCompatibilitySettings`|`off`|Enables query settings such as `cast_keep_nullable` and `prefer_column_name_to_alias` that make ClickHouse behave more like a traditional relational database.|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    136,
+    103,
+    110
+   ],
+   [
+    "replace",
+    136,
+    144,
+    110,
+    118,
+    [
+     "|Parameter|Default value|Description|",
+     "|:--------------:|:-----------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`database`|`default`|Database name to connect to|",
+     "|`default_format`|`ODBCDriver2`|Default wire format of the resulting data that the server will send to the driver. Formats supported by the driver are: `ODBCDriver2` and `RowBinaryWithNamesAndTypes` (experimental)|",
+     "|`session_id`|empty|Server session ID. When it is not empty, the driver does not add the session ID of `AutoSessionId`|",
+     "|`enable_http_compression`|set by `Compression`|When it is not empty, the driver does not add `enable_http_compression=1` for `Compression`|",
+     "|`cast_keep_nullable`|set by `SqlCompatibilitySettings`|When it is not empty, the driver does not add `cast_keep_nullable=1` for `SqlCompatibilitySettings`|",
+     "|`prefer_column_name_to_alias`|set by `SqlCompatibilitySettings`|When it is not empty, the driver does not add `prefer_column_name_to_alias=1` for `SqlCompatibilitySettings`|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    176,
+    118,
+    150
+   ],
+   [
+    "replace",
+    176,
+    177,
+    150,
+    151,
+    [
+     "To reuse connections, turn on the connection pooling of the driver manager. The pool is in the process of the application. Thus pooling does not help a program that starts a new process for each query. The driver does not support driver-aware pooling (`SQL_CP_DRIVER_AWARE`, see #745)."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    200,
+    151,
+    174
+   ],
+   [
+    "replace",
+    200,
+    201,
+    174,
+    175,
+    [
+     "See Driver Manager Connection Pooling."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    206,
+    175,
+    180
+   ],
+   [
+    "replace",
+    206,
+    207,
+    180,
+    181,
+    [
+     "- Before the driver manager puts a connection into the pool, it can tell the driver to reset the connection (`SQL_ATTR_RESET_CONNECTION`). Then the driver sets the current catalog (`SQL_ATTR_CURRENT_CATALOG`) and `SQL_ATTR_METADATA_ID` back to their values at the connect. Driver versions 1.7.0-beta.1 and older do not do this reset (#748)."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    181,
+    182
+   ],
+   [
+    "replace",
+    208,
+    210,
+    182,
+    184,
+    [
+     " - The application set `SQL_ATTR_ODBC_VERSION` to `SQL_OV_ODBC3_80`.",
+     " - The driver is the ANSI driver, or UnixODBC is version 2.3.13 or later. Before 2.3.13, UnixODBC sends the reset only through `SQLSetConnectAttr`, and the Unicode driver has only `SQLSetConnectAttrW`."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    184,
+    185
+   ],
+   [
+    "replace",
+    211,
+    212,
+    185,
+    186,
+    [
+     " With no reset, the next user gets the catalog and the `SQL_ATTR_METADATA_ID` value of the previous user. Thus an application that changes them must set them again after each connect."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    186,
+    187
+   ],
+   [
+    "replace",
+    213,
+    215,
+    187,
+    189,
+    [
+     "- With `AutoSessionId`, a pooled connection keeps its server session. Thus the next user gets the temporary tables and the `SET` settings of the previous user (#751).",
+     "- Sometimes a reused HTTP connection closes after the server ran a statement, but before the response arrives. Then libcurl sends the statement again, and the server runs it two times (#655). Pooling reuses HTTP connections more often, so this can happen more often with pooling."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    221,
+    189,
+    195
+   ],
+   [
+    "replace",
+    221,
+    224,
+    195,
+    198,
+    [
+     " - Enabling driver manager tracing: MDAC/WDAC (Microsoft/Windows Data Access Components)",
+     " - Enabling driver manager tracing: UnixODBC",
+     " - Enabling driver manager tracing: iODBC"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    233,
+    198,
+    207
+   ],
+   [
+    "replace",
+    233,
+    236,
+    207,
+    210,
+    [
+     " Clang 16 and later, or GNU binutils 2.40 and later. With an older binutils (e.g. Ubuntu 22.04, RHEL 9),",
+     " GCC can still be used for C and C++ if a recent Clang is used as the assembler: `-DCMAKE_ASM_COMPILER=clang-18`.",
+     " The configuration step checks this and stops with an explanation if the assembler is too old."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    210,
+    211
+   ],
+   [
+    "replace",
+    237,
+    240,
+    211,
+    214,
+    [
+     " - Clang 18 and GCC 12 on Linux",
+     " - Apple Clang (Xcode) on macOS",
+     " - Microsoft Visual Studio 2022 on Windows"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    250,
+    214,
+    224
+   ],
+   [
+    "replace",
+    250,
+    254,
+    224,
+    225,
+    [
+     "（目录 4 行略）"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    257,
+    225,
+    228
+   ],
+   [
+    "replace",
+    257,
+    271,
+    228,
+    242,
+    [
+     "|Option|Default value|Description|",
+     "|:------------------------------------:|:----------------------------------------------------------:|:---------------------------------------------------------------------------------------|",
+     "|`CMAKE_BUILD_TYPE`|`RelWithDebInfo`|Build type, one of: `Debug`, `Release`, `RelWithDebInfo`|",
+     "|`CH_ODBC_ALLOW_UNSAFE_DISPATCH`|`ON`|Allow unchecked handle dispatching (may slightly increase performance in some scenarios)|",
+     "|`CH_ODBC_ENABLE_INSTALL`|`ON`|Enable install targets (required for packaging)|",
+     "|`CH_ODBC_ENABLE_TESTING`|inherits value of `BUILD_TESTING`|Enable test targets|",
+     "|`CH_ODBC_DEFAULT_DSN_ANSI`|`ClickHouse DSN (ANSI)`|Default ANSI DSN name|",
+     "|`CH_ODBC_DEFAULT_DSN_UNICODE`|`ClickHouse DSN (Unicode)`|Default Unicode DSN name|",
+     "|`TEST_DSN_LIST`|`${CH_ODBC_DEFAULT_DSN_ANSI};${CH_ODBC_DEFAULT_DSN_UNICODE}`|`;`-separated list of DSNs, each test will be executed with each of these DSNs|",
+     "|`BUILD_TESTING`|`OFF`|Build the test targets|",
+     "|`CH_ODBC_TEST_TLS`|`OFF`|Enable the TLS integration tests (they need the TLS test server of `test/docker-compose.tls.yml`); needs `CH_ODBC_ENABLE_TESTING`|",
+     "|`CH_ODBC_ENABLE_CODE_COVERAGE`|`OFF`|Build the driver with Clang code coverage instrumentation (`-fprofile-instr-generate -fcoverage-mapping`)|",
+     "|`SANITIZE`|empty|Build with a sanitizer, one of: `address`, `thread`, `undefined`|",
+     "|`CMAKE_OSX_DEPLOYMENT_TARGET`|`13.4`|The oldest macOS version that the driver runs on (macOS only)|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    284,
+    242,
+    255
+   ],
+   [
+    "replace",
+    284,
+    285,
+    255,
+    256,
+    [
+     "#### iODBC "
+    ]
+   ],
+   [
+    "equal",
+    285,
+    286,
+    256,
+    257
+   ],
+   [
+    "replace",
+    286,
+    287,
+    257,
+    258,
+    [
+     "Execute the following in the terminal (assuming you have Homebrew installed):"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    293,
+    258,
+    264
+   ],
+   [
+    "replace",
+    293,
+    294,
+    264,
+    265,
+    [
+     "#### UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    265,
+    266
+   ],
+   [
+    "replace",
+    295,
+    296,
+    266,
+    267,
+    [
+     "Execute the following in the terminal (assuming you have Homebrew installed):"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    304,
+    267,
+    275
+   ],
+   [
+    "replace",
+    304,
+    305,
+    275,
+    276,
+    [
+     "#### UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    305,
+    312,
+    276,
+    283
+   ],
+   [
+    "replace",
+    312,
+    313,
+    283,
+    284,
+    [
+     "#### iODBC "
+    ]
+   ],
+   [
+    "equal",
+    313,
+    322,
+    284,
+    293
+   ],
+   [
+    "replace",
+    322,
+    323,
+    293,
+    294,
+    [
+     "#### UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    323,
+    330,
+    294,
+    301
+   ],
+   [
+    "replace",
+    330,
+    331,
+    301,
+    302,
+    [
+     "#### iODBC "
+    ]
+   ],
+   [
+    "equal",
+    331,
+    347,
+    302,
+    318
+   ],
+   [
+    "replace",
+    347,
+    348,
+    318,
+    319,
+    [
+     "- Installing and Configuring the ODBC Software"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    349,
+    319,
+    320
+   ],
+   [
+    "replace",
+    349,
+    350,
+    320,
+    321,
+    [
+     "Note, that the keys are subject to \"Registry Redirection\" mechanism, with caveats."
+    ]
+   ],
+   [
+    "equal",
+    350,
+    353,
+    321,
+    324
+   ],
+   [
+    "replace",
+    353,
+    355,
+    324,
+    326,
+    [
+     "- odbcinst.ini.sample",
+     "- odbc.ini.sample"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    364,
+    326,
+    335
+   ],
+   [
+    "replace",
+    364,
+    367,
+    335,
+    338,
+    [
+     "- unixODBC without the GUI",
+     "- odbcinst - An unixODBC tool for manipulating configuration files",
+     "- unixODBC - An ODBC implementation for Unix - for description of recognized run-time environment variables"
+    ]
+   ],
+   [
+    "equal",
+    367,
+    370,
+    338,
+    341
+   ],
+   [
+    "replace",
+    370,
+    372,
+    341,
+    343,
+    [
+     "- odbcinst.ini.sample",
+     "- odbc.ini.sample"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    390,
+    343,
+    361
+   ],
+   [
+    "replace",
+    390,
+    392,
+    361,
+    363,
+    [
+     "- What's an odbc.ini and what do I put in it?",
+     "- What's a libiodbc and what goes in my Driver= lines in odbc.ini?"
+    ]
+   ],
+   [
+    "equal",
+    392,
+    395,
+    363,
+    366
+   ],
+   [
+    "replace",
+    395,
+    397,
+    366,
+    368,
+    [
+     "- odbcinst.ini.sample",
+     "- odbc.ini.sample"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    402,
+    368,
+    373
+   ],
+   [
+    "replace",
+    402,
+    405,
+    373,
+    376,
+    [
+     "- 5.8.1 Enabling ODBC Tracing on Windows",
+     "- ODBC Troubleshooting: How to Enable Driver-manager Tracing",
+     "- Enabling Tracing"
+    ]
+   ],
+   [
+    "equal",
+    405,
+    410,
+    376,
+    381
+   ],
+   [
+    "replace",
+    410,
+    412,
+    381,
+    383,
+    [
+     "- ODBC Troubleshooting: How to Enable Driver-manager Tracing",
+     "- How do I turn unixODBC tracing on or off?"
+    ]
+   ],
+   [
+    "equal",
+    412,
+    417,
+    383,
+    388
+   ],
+   [
+    "replace",
+    417,
+    419,
+    388,
+    390,
+    [
+     "- ODBC Troubleshooting: How to Enable Driver-manager Tracing",
+     "- Tracing Application Behavior"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    422,
+    390,
+    393
+   ],
+   [
+    "replace",
+    422,
+    423,
+    393,
+    394,
+    [
+     "#### Build-time dependencies "
+    ]
+   ],
+   [
+    "equal",
+    423,
+    428,
+    394,
+    399
+   ],
+   [
+    "replace",
+    428,
+    429,
+    399,
+    400,
+    [
+     "You will need to install WiX toolset to be able to generate `.msi` packages. You can download and install it from WiX toolset home page."
+    ]
+   ],
+   [
+    "equal",
+    429,
+    430,
+    400,
+    401
+   ],
+   [
+    "replace",
+    430,
+    431,
+    401,
+    402,
+    [
+     "#### Build steps "
+    ]
+   ],
+   [
+    "equal",
+    431,
+    450,
+    402,
+    421
+   ],
+   [
+    "replace",
+    450,
+    458,
+    421,
+    422,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    458,
+    481,
+    422,
+    445
+   ],
+   [
+    "replace",
+    481,
+    482,
+    445,
+    446,
+    [
+     "#### Build-time dependencies "
+    ]
+   ],
+   [
+    "equal",
+    482,
+    485,
+    446,
+    449
+   ],
+   [
+    "replace",
+    485,
+    486,
+    449,
+    450,
+    [
+     "Install Homebrew using the following command, and follow the printed instructions on any additional steps required to complete the installation:"
+    ]
+   ],
+   [
+    "equal",
+    486,
+    491,
+    450,
+    455
+   ],
+   [
+    "replace",
+    491,
+    492,
+    455,
+    456,
+    [
+     "Then, install the latest Xcode from App Store. Open it at least once to accept the end-user license agreement and automatically install the required components."
+    ]
+   ],
+   [
+    "equal",
+    492,
+    502,
+    456,
+    466
+   ],
+   [
+    "replace",
+    502,
+    503,
+    466,
+    467,
+    [
+     "#### Build-time dependencies: iODBC "
+    ]
+   ],
+   [
+    "equal",
+    503,
+    511,
+    467,
+    475
+   ],
+   [
+    "replace",
+    511,
+    512,
+    475,
+    476,
+    [
+     "#### Build-time dependencies: UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    512,
+    520,
+    476,
+    484
+   ],
+   [
+    "replace",
+    520,
+    521,
+    484,
+    485,
+    [
+     "#### Build steps "
+    ]
+   ],
+   [
+    "equal",
+    521,
+    535,
+    485,
+    499
+   ],
+   [
+    "replace",
+    535,
+    540,
+    499,
+    500,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    540,
+    563,
+    500,
+    523
+   ],
+   [
+    "replace",
+    563,
+    564,
+    523,
+    524,
+    [
+     "#### Build-time dependencies: UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    564,
+    575,
+    524,
+    535
+   ],
+   [
+    "replace",
+    575,
+    576,
+    535,
+    536,
+    [
+     "#### Build-time dependencies: iODBC "
+    ]
+   ],
+   [
+    "equal",
+    576,
+    587,
+    536,
+    547
+   ],
+   [
+    "replace",
+    587,
+    588,
+    547,
+    548,
+    [
+     "#### Build steps "
+    ]
+   ],
+   [
+    "equal",
+    588,
+    608,
+    548,
+    568
+   ],
+   [
+    "replace",
+    608,
+    612,
+    568,
+    569,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    612,
+    629,
+    569,
+    586
+   ],
+   [
+    "replace",
+    629,
+    630,
+    586,
+    587,
+    [
+     "#### Build-time dependencies: UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    630,
+    637,
+    587,
+    594
+   ],
+   [
+    "replace",
+    637,
+    638,
+    594,
+    595,
+    [
+     "#### Build-time dependencies: iODBC "
+    ]
+   ],
+   [
+    "equal",
+    638,
+    645,
+    595,
+    602
+   ],
+   [
+    "replace",
+    645,
+    646,
+    602,
+    603,
+    [
+     "#### Build steps "
+    ]
+   ],
+   [
+    "equal",
+    646,
+    647,
+    603,
+    604
+   ],
+   [
+    "replace",
+    647,
+    648,
+    604,
+    605,
+    [
+     "Assuming, that the system `cc` and `c++` are pointing to the compilers that satisfy the minimum requirements from Building from sources."
+    ]
+   ],
+   [
+    "equal",
+    648,
+    651,
+    605,
+    608
+   ],
+   [
+    "replace",
+    651,
+    653,
+    608,
+    610,
+    [
+     "- Kitware APT Repository",
+     "- Installing CMake"
+    ]
+   ],
+   [
+    "equal",
+    653,
+    654,
+    610,
+    611
+   ],
+   [
+    "replace",
+    654,
+    655,
+    611,
+    612,
+    [
+     "On Ubuntu 22.04 and older, the system assembler and Clang are too old for the bundled OpenSSL (see Building from sources). Install a recent Clang from apt.llvm.org and either use it as the compiler, or pass `-DCMAKE_ASM_COMPILER=clang-18` to the configuration step to keep GCC for C and C++."
+    ]
+   ],
+   [
+    "equal",
+    655,
+    669,
+    612,
+    626
+   ],
+   [
+    "replace",
+    669,
+    673,
+    626,
+    627,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    673,
+    687,
+    627,
+    641
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

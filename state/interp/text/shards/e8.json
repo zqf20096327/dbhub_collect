@@ -3835,5 +3835,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "13e169a3d158": {
+  "identity": {
+   "one_liner": "CUBRID 数据库的 MCP 服务器，通过 pycubrid 让 LLM 检查模式并执行只读 SQL。",
+   "review": "cubrid-mcp-server 是面向 CUBRID 数据库的 Model Context Protocol 服务器，基于 Python（3.11+）与 pycubrid 实现，通过 stdio 供 Claude Desktop、Claude Code、Cursor 等 MCP 客户端连接。它默认只读，以代码级 SQL 白名单限制 SELECT/SHOW/DESC/WITH 语句，并提供 schema 检查、执行计划、可选写入等工具与资源。需自备 CUBRID 10.2–11.4 broker，可用 uvx/pipx 或源码运行。",
+   "highlights": [
+    "提供 12 个 MCP 工具，包括表名列举、schema 元数据、索引、行数统计、explain_query（基于 SHOW TRACE）和 health_check；execute_write 仅在开启 opt-in 写模式后注册",
+    "以只读 MCP Resources 暴露 schema 索引、每表元数据和 4 份静态 Markdown 主题指南，另提供 9 个仅返回指导文本的 Prompt 模板",
+    "默认启用 SQL 白名单（仅 SELECT/SHOW/DESC/DESCRIBE/WITH），拒绝多语句及 INCR、DECR、serial NEXT_VALUE 等在 SELECT 内改数据的语句；支持多连接配置与可配置的输出截断、超时、审计日志"
+   ],
+   "use_cases": [
+    "让 LLM 客户端检查 CUBRID 数据库的表结构、索引与 SERIAL 序列等元数据",
+    "在只读约束下让 LLM 执行 SELECT 查询与执行计划分析（如安全数据分析、查询优化建议）",
+    "需要按 CUBRID SQL 方言编写或迁移 MySQL 查询语句时获取指导模板"
+   ]
+  },
+  "sha": "13e169a3d158",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1becf2ebdb12": {
+  "identity": {
+   "one_liner": "基于 Laravel 8 的印尼语学校学费（SPP）缴纳记录管理系统",
+   "review": "Sppie 是一个用于记录学校学费（SPP）缴纳情况的 Web 应用，基于 Laravel 8 构建，界面为印尼语，源自 2021 年职业中学毕业考试项目（UJIKOM），仓库已于 2026 年 12 月归档为只读。系统含管理员、教职工、学生三种角色，仅手工录入缴费记录，不支持在线支付。README 明确提示权限检查薄弱、表单输入缺乏校验，仅适合本地学习使用，不适合部署上线。",
+   "highlights": [
+    "提供管理员、教职工、学生三种角色仪表盘：管理员可增删改学生/教职工/班级并导出 Excel、CSV、PDF 或打印报表，教职工查看并录入缴费，学生查看本人缴费历史",
+    "技术栈包含 Laravel 8.28.0（Breeze 登录）、MySQL、Stisla 后台模板（Bootstrap 4）、DataTables，前端资源已内置于仓库，无需 Node.js",
+    "仅支持本地运行：需 PHP 7.3–8.0（不支持 8.1+）、Composer 2、MySQL 及 CDN 网络；通过 migrate --seed 建库并生成各角色示例账号"
+   ],
+   "use_cases": [
+    "PHP/Laravel 初学者在本地研究多角色学校管理系统的实现",
+    "需要参考 Laravel Breeze 登录、DataTables 导出、Stisla 模板集成的示例代码",
+    "作为职业教育毕业考试（UJIKOM）类学生项目的参考样本"
+   ]
+  },
+  "sha": "1becf2ebdb12",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1dc50dcf716a": {
+  "identity": {
+   "one_liner": "面向印度演出行业的艺人场馆预订平台，含混合推荐与托管钱包",
+   "review": "这是 PES University 的 MCA 毕业项目：基于 Flask 与 TiDB Cloud 的艺人/场馆预订市场，提供 TF-IDF + 余弦相似度与 k-NN 组成的混合推荐、K-Means 艺人分层、模拟托管钱包流程与应用内议价。数据集为合成的 10,000 艺人与 5,000 场馆；支付未接入真实网关，密码使用 SHA-256 哈希。本地通过 pip 装依赖、配置 .env 与 ca.pem 后运行 python wsgi.py。",
+   "highlights": [
+    "混合推荐：TF-IDF 内容过滤 + k-NN 协同过滤 + K-Means 分层，无预订历史的新艺人可按档案特征排序",
+    "模拟 Escrow 钱包流程（充值→冻结→完成→释放/争议）与 7 天自动结算逻辑，含价格锁定议价聊天",
+    "后端为统一 Flask WSGI 服务（wsgi.py），使用 TiDB Cloud（MySQL 兼容，TLS via ca.pem），含 14 张表 schema 与 Chart.js 分析面板"
+   ],
+   "use_cases": [
+    "新艺人缺少预订历史时基于类目、城市、经验、价格进行内容匹配推荐",
+    "演出预订流程演示：发现、议价锁价、托管支付与评价验证",
+    "Flask + TiDB Cloud + scikit-learn + Render 的全栈学术项目部署参考"
+   ]
+  },
+  "sha": "1dc50dcf716a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

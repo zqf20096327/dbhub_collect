@@ -3884,5 +3884,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "20030fd2a13d": {
+  "identity": {
+   "one_liner": "单二进制应用一键托管平台，每个应用运行于独立 Firecracker microVM",
+   "review": "nibrun 用于部署单个编译后的 Linux x86_64 二进制文件：平台为每个应用提供 1 vCPU/256 MiB 的 Firecracker microVM 和一个跨重新部署保留的 data/ 目录，启动后以 HTTPS 子域名响应，空闲五分钟后休眠、收到请求约 120 ms 唤醒。部署方式包括网页拖拽、CLI（nib run）及面向 Agent 的 skills 安装。平台按设计只支持单机应用，导出时可取回原始二进制、磁盘文件与 .env。",
+   "highlights": [
+    "每个应用运行在独立的 Firecracker microVM（1 vCPU、256 MiB），附带可跨重新部署保留的 data/ 目录",
+    "应用启动后以 HTTPS 子域名响应，空闲 5 分钟休眠、收到请求约 120 ms 唤醒",
+    "支持网页拖拽、CLI（nib run）与 npx skills add 三种部署方式，可通过 nib apps export 导出二进制、磁盘文件与 .env"
+   ],
+   "use_cases": [
+    "部署编译为单个 Linux x86_64 二进制的 HTTP 应用（如基于 bun-full-stack-starter 模板的项目）",
+    "运行只需一台机器和一个磁盘、不需要数据库或负载均衡的小型应用",
+    "需要托管平台无托管数据库绑定、可完整导出应用数据并本地运行的场景"
+   ]
+  },
+  "sha": "20030fd2a13d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d68e4e5d825d": {
+  "identity": {
+   "one_liner": "面向生产事故的只读 AI 排查助手，输出带证据引用的诊断。",
+   "review": "该项目用于生产事故排查：粘贴告警后，只读代理收集指标、日志、部署历史与 runbook，返回可能原因、严重级别、含回滚步骤的缓解措施和事后复盘草稿，每条事实性结论附带证据引用，引用未通过自动检查时诊断会被修正或不输出。提供 Web、CLI 和 MCP 三种入口，自建调查需配置 DeepSeek 等 API key，部署历史暂无实时数据源。README 明确说明实测中单次调用模型的成本更低、耗时更短，代理在此测试中未表现出优势。",
+   "highlights": [
+    "诊断中的每条事实性声明均链接到证据，引用未通过自动检查时修正或不给出诊断",
+    "支持接入 Prometheus 指标与 Loki 日志，凭据模式在证据发送给模型提供商前被脱敏",
+    "提供 Web、CLI（单文件 ESM、零依赖、Node 20+）和 MCP（7 个工具）三种使用方式"
+   ],
+   "use_cases": [
+    "on-call 人员在终端通过管道输入 Datadog/PagerDuty/Sentry 告警 JSON 获取结构化分析",
+    "通过 telemetry.config.json 将自定义调查接入自有的 Prometheus/Llama 遥测源",
+    "经 MCP 客户端调用事故数据检索、告警解析、知识库搜索与结果持久化工具"
+   ]
+  },
+  "sha": "d68e4e5d825d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3450e6fd3354": {
+  "identity": {
+   "one_liner": "基于 Kafka 事件驱动的数字钱包微服务参考架构，含 saga、outbox/inbox 与幂等设计",
+   "review": "这是一个以数字钱包为主题的概念验证项目，由 .NET 10（C#）微服务与 Go 服务组成，服务间仅通过 Kafka 通信，实现 DDD、Clean Architecture、CQRS、事件溯源及 saga 补偿、事务性 outbox/inbox、三层幂等等模式。包含 Next.js Web 与 Flutter 移动端客户端，附设计文档、PDF 手册与六个端到端业务用例。README 明确说明其是架构骨架而非成品，钱、银行卡网关、银行与制裁名单均为模拟。适合作为事件驱动架构的学习与参考材料。",
+   "highlights": [
+    "支持编排式与编舞式 saga：转账（hold→screen→capture）与提现（hold→pay out）失败时释放冻结额",
+    "实现事务性 outbox/inbox、按事件 ID 去重、每服务死信队列，以及请求 Idempotency-Key、消息 inbox、伙伴调用固定键三层幂等",
+    "提供全套可观测与部署设施：OpenTelemetry/Jaeger/Prometheus/Loki/Grafana、Debezium CDC、Testcontainers/k6 测试，一条 Docker Compose 命令启动"
+   ],
+   "use_cases": [
+    "学习事件驱动微服务中 saga、outbox/inbox、幂等等模式的可运行实现",
+    "作为 .NET + Go 混合微服务系统架构（含 CQRS、事件溯源、复式记账）的参考骨架",
+    "在本地 Docker 环境中演练破坏性测试（重复支付、事件重复投递、服务宕机、扩缩 worker）并观察系统行为"
+   ]
+  },
+  "sha": "3450e6fd3354",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "063c07a07d1b": {
+  "identity": {
+   "one_liner": "面向GPS追踪业务的开源自托管ERP，含客户、设备、SIM卡与订阅计费。",
+   "review": "FleetERP 是一个面向 GPS 追踪设备销售、安装和服务公司的开源 ERP 与计费系统，采用 AGPL-3.0 许可。它不提供实时车辆追踪，需配合 Wialon、Navixy 或 Traccar 等追踪平台使用，负责管理客户、安装设备、SIM 卡库存、安装工单、报价单、发票及订阅计费。通过 Docker Compose 部署，最低 2 GB 内存即可运行，数据存储于自建服务器的 Postgres 中。",
+   "highlights": [
+    "管理资产（安装设备及其车辆、状态）、SIM 卡激活/停用登记、安装与服务工单，工单可一步生成发票",
+    "支持按客户级别定价、报价单、发票、贷记单、收款，订阅由每夜定时任务生成发票并经自有 SMTP 发送 PDF",
+    "多租户工作区、按对象授权的角色权限、活动日志、报告导出 Excel/CSV；技术栈为 React 19 + Hono/oRPC + Postgres 17 + Redis 8 的 TypeScript monorepo"
+   ],
+   "use_cases": [
+    "GPS 追踪设备经销商、安装商管理客户、设备与 SIM 卡库存记录",
+    "车联网服务商按合同价格每月向客户批量开票（每夜 02:00 计费任务）",
+    "需要将安装工单流转为发票、并保留设备完整历史的运营场景"
+   ]
+  },
+  "sha": "063c07a07d1b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

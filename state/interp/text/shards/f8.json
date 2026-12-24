@@ -3945,5 +3945,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5b08cc610b41": {
+  "identity": {
+   "one_liner": "面向 JSON/XML 的双时态版本化数据库，每次提交生成可查询的不可变修订版",
+   "review": "SirixDB 是一个以追加写入方式存储 JSON 与 XML 数据的双时态数据库，每笔提交生成不可变修订版，可按版本号或时间戳直接读取历史状态并对任意两版做字段级比较。它以嵌入式 Java 库或 REST 服务器运行，数据底层为共享未变更页面的持久化树结构，页面版本策略可按资源配置。适合需要在同一系统内同时查询当前数据与历史版本的场景。",
+   "highlights": [
+    "记录事务时间与有效时间两条时间线，修正数据后仍可查询修正前的认知状态与真实历史状态",
+    "通过写时复制与页面片段共享（默认 sliding-snapshot 策略，快照窗口默认 3）存储修订版，读取任意修订版页面最多合并 N 个片段",
+    "支持嵌入式 Java 库、REST 服务器（含 Docker 镜像与 OpenAPI 规范）、sirix-cli 与 sirix-shell（JSONiq/XQuery REPL）多种运行方式"
+   ],
+   "use_cases": [
+    "需要审计追踪与数据撤销的场景，例如追踪和回滚 AI 代理对文档的修改",
+    "需要按事务时间与有效时间两个维度查询历史状态的记录系统",
+    "在 Java 应用内嵌入使用，或通过 REST API / CLI 对 JSON、XML 资源进行版本化读写与 diff"
+   ]
+  },
+  "sha": "5b08cc610b41",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b00be7b9357": {
+  "identity": {
+   "one_liner": "基于 Raft 共识算法的树状复制磁盘数据库库，面向 Erlang/Elixir。",
+   "review": "Khepri 是面向 Erlang 和 Elixir 的树状复制式磁盘数据库库，以 Ra（Raft 共识实现）中的状态机运行，数据以树结构组织并通过路径读写。它被用作 RabbitMQ 4.2.x 的默认元数据存储。数据集同时保存在内存和磁盘上，故数据规模有现实限制；事务函数不得有副作用或非确定性输入。仍处于活跃开发中，API 可能出现破坏性变更。",
+   "highlights": [
+    "以树结构存储数据，路径支持 Erlang 原子/二进制列表及 Unix 风格路径字符串",
+    "基于 Raft（Ra 实现）实现一致性与复制，数据持久化在磁盘上",
+    "支持匿名函数事务，以及存储在树中的存储过程和基于事件过滤器的触发器"
+   ],
+   "use_cases": [
+    "Erlang/Elixir 应用中需要多节点一致性与复制的元数据或配置存储",
+    "从 Mnesia 迁移的项目，可配合 khepri_mnesia_migration 应用同步集群成员并复制表",
+    "需要在特定树节点变更时自动执行代码的事件驱动场景（触发器），函数需幂等"
+   ]
+  },
+  "sha": "9b00be7b9357",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1db809186233": {
+  "identity": {
+   "one_liner": "自托管多媒体库服务，统一管理观影、阅读、听书与音乐",
+   "review": "Prismedia 是一个自托管媒体库服务器，以统一的 Entity 数据结构管理电影、剧集、音乐、电子书、有声书、漫画和照片，支持网页端播放阅读及 iPhone/iPad/Apple TV 原生应用。单个 Docker 容器包含数据库、Web 应用、API 与后台任务，需自行挂载 /data 持久化状态和 /media 媒体目录，媒体文件由用户自备。",
+   "highlights": [
+    "支持视频播放、EPUB/PDF/漫画阅读、有声书与音乐播放，各设备播放进度独立",
+    "通过元数据 provider 插件（含 Stash YAML 兼容适配器）匹配条目信息与封面",
+    "提供媒体请求、索引器/下载客户端对接、浏览器文件管理器与数据库备份功能"
+   ],
+   "use_cases": [
+    "在个人电脑或 NAS 上集中管理多类型媒体收藏并跨设备观看收听",
+    "从 iPhone/iPad 备份照片并按时间线、地图和图库浏览",
+    "配置下载客户端与请求流程，完成从搜索到导入入库的媒体获取链路"
+   ]
+  },
+  "sha": "1db809186233",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8323e3ea4d45": {
+  "identity": {
+   "one_liner": "单文件表格编辑器，表格、视图与仪表盘合一，人和 AI 代理可共同编辑。",
+   "review": "Kition Table 是 Kition 的表格组件，将表格、视图和仪表盘保存在一个 .ktable ZIP 文件中。编辑器以 Rust 编译为 WebAssembly 在浏览器运行，同一引擎也可 headless 运行并通过 MCP 工具供 AI 代理读写，写入需携带所读版本号以做冲突检查。适合需要在自有页面嵌入编辑器或让代理操作表格数据的开发者。",
+   "highlights": [
+    "单个 .ktable 文件包含表格、类型化字段、记录、多种视图（网格/看板/画廊/日历）和仪表盘",
+    "提供 MCP 工具（table_inspect、table_run、table_check 等），代理写入基于修订版本做冲突检测",
+    "编辑器为静态包可嵌入任意网页，运行在沙箱 iframe 中；支持 CSV/TSV/Excel/ODS 导入，导出 CSV 和 Markdown"
+   ],
+   "use_cases": [
+    "在自己的 Web 应用中嵌入表格编辑器，由宿主提供存储函数和 AI 模型调用",
+    "让支持 MCP 的代理（如 Claude、Cursor）通过 kition CLI 读写文件夹中的表格文件",
+    "项目追踪、销售管道、内容日历等需要视图切换和仪表盘统计的场景"
+   ]
+  },
+  "sha": "8323e3ea4d45",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "faa4db93561b": {
+  "identity": {
+   "one_liner": "基于 Flutter 与 Supabase 的移动车间收银应用，通过 wa.me 发送数字收据。",
+   "review": "AutoPas 是为 SMK Negeri Pasirian 教学工厂（TKRO）员工/收银员编写的移动端 POS 应用，采用 Flutter 构建并连接 Supabase PostgreSQL。它提供 PIN 登录、服务队列、两步结账（现金/静态 QRIS）、库存 CRUD、报表以及通过 wa.me 发送收据与换油提醒；不设客户应用。仓库含 7 表 schema（RLS、RPC 事务）与种子数据，可本地演示或经 --dart-define 连接 Supabase。",
+   "highlights": [
+    "提供 PIN 收银登录、服务队列、两步结账（现金/QRIS）与库存目录 CRUD",
+    "通过 wa.me 链接发送数字收据和换油提醒，无需客户应用",
+    "supabase/schema.sql 包含 7 张带约束和索引的表，启用 RLS，以及原子 RPC 函数 complete_pos_transaction"
+   ],
+   "use_cases": [
+    "SMK Negeri Pasirian TKRO 教学工厂的日常收银运营",
+    "运行无 Supabase 的本地 Flutter 演示（Chrome/Android），使用演示 PIN 123456",
+    "将 Flutter 客户端连接到已运行的 Supabase 项目以进行生产部署"
+   ]
+  },
+  "sha": "faa4db93561b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

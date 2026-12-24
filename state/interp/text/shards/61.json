@@ -4286,5 +4286,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "77a867c9d8f5": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展，生成 64 位按时间排序的 Snowflake ID",
+   "review": "pgflake 是一个 PostgreSQL 扩展，通过 C 库以 Snowflake 算法生成 64 位 ID：41 位毫秒时间、10 位实例 ID、12 位序列号，ID 天然可按时间排序，可用函数拆解出时间、实例与序列成分。需要预加载库，且各实例须配置一致的 epoch 与唯一 instance_id。时钟回拨时会拒绝生成，跨重启的唯一性依赖时钟与实例配置。仅验证过 PostgreSQL 18。",
+   "highlights": [
+    "ID 为 64 位，由 41 位时间（自定义 epoch，约 69 年）、10 位实例 ID（支持最多 1024 个实例）、12 位序列号组成",
+    "提供 pgflake_extract_time/instance/sequence 函数，用于从 ID 中读取时间、实例号和序列号",
+    "通过 shared_preload_libraries 加载，可作为列默认值 pgflake_generate() 使用，附带并发重复检测测试与基准脚本"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 表中以 bigint 列默认值方式生成按时间排序的主键 ID",
+    "需要从 ID 中反解生成时间或来源实例号的应用",
+    "多实例部署下需要各实例独立生成 ID 并保持格式统一的场景"
+   ]
+  },
+  "sha": "77a867c9d8f5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

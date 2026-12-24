@@ -4021,5 +4021,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e0768916b801": {
+  "identity": {
+   "one_liner": "本地优先的微信 4.x MCP 服务器，含 SQLCipher 4 解密与混合检索",
+   "review": "该项目为 macOS 和 Windows（第一阶段）上的微信 4.x 提供本地解密、索引与 MCP 服务，面向需要通过 AI 客户端查询本地微信数据的用户。核心机制包括纯 Python 的 SQLCipher 4 密钥提取、kqueue 增量同步、FTS5 加向量混合检索，以及带白名单与配额限制的 iLink 发送桥。密钥提取依赖 macOS 全盘访问与开发者调试设置，项目不修改微信客户端本体，密钥与索引仅存本地。",
+   "highlights": [
+    "提供 48 个 FastMCP 工具（--core-only 模式为 38 个），并附带 REST API（:8300）与 SSE 推送（:8301）",
+    "支持 kqueue 实时增量同步、SQLite FTS5 + Ollama/OpenAI 回环向量 RRF 混合检索，以及 HTML/Obsidian/CSV/JSONL 导出",
+    "支持多账号隔离运行，每个账号拥有独立的配置、密钥、快照目录与命名 MCP 服务器"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor、Codex 等 MCP 客户端中检索本地微信聊天记录、收藏、朋友圈与群成员信息",
+    "通过 send-queue 审批队列与 iLink Bot 以白名单方式向指定联系人发送 1:1 消息草稿",
+    "对已撤销消息进行本地存档并在本项目读面中还原展示"
+   ]
+  },
+  "sha": "e0768916b801",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a21d461ba88": {
+  "identity": {
+   "one_liner": "以 SQLite 为核心的嵌入式数据库，在 .zova 文件中存储记录、对象、向量与图关系。",
+   "review": "Zova 是一个嵌入在本地 .zova 文件中的数据库，保留 SQLite 关系核心，并添加内容寻址对象、向量集合、图关系、备份与迁移等存储能力。提供 Rust、Python、Go、JavaScript、Zig、C ABI 绑定及 CLI，也可经 zova-wasm 在浏览器运行。当前 2.0.0-alpha.1 为预发布版本，API、ABI 与存储格式可能变动，需保留数据备份。",
+   "highlights": [
+    "以 SQLite 为关系核心，内嵌启用 FTS5、R-Tree、Geopoly 等编译选项的 SQLite 3.53.4",
+    "支持四类存储形态：SQLite 记录、SHA-256 内容寻址对象（FastCDC-v1 或 1 MiB 分块）、精确检索向量集合、显式有向边图",
+    "提供跨文件提交协议（CWAL）、格式 9–15 向前迁移（写入独立目标文件）、诊断、备份、压缩复制与修复工具，并支持将现有 SQLite 数据库复制为 .zova 文件"
+   ],
+   "use_cases": [
+    "需要单文件本地存储中同时管理 SQL 表、内容寻址对象与向量集合的应用",
+    "已有 SQLite 数据库、需在不改动源库前提下增加对象/向量与诊断备份能力的项目",
+    "需在 Node/Bun/浏览器（OPFS）等多语言或 WASM 环境中运行嵌入式数据库的场景"
+   ]
+  },
+  "sha": "5a21d461ba88",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

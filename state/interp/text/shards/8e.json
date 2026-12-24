@@ -3447,5 +3447,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e3b0db46f1cb": {
+  "identity": {
+   "one_liner": "基于 Rust 引擎的本地代理工作台，统一审批、回执与验证机制。",
+   "review": "Jeeves 是一个构建于 Rust 引擎之上的本地代理工作台，提供编码工作台、延迟提醒（Commitments）和桌面操作模拟（Handoff）三种结果验证方式。用户可通过浏览器、终端 UI 或 Electron 桌面客户端使用同一份本地历史。宿主端决定命令执行范围与保留的证据，支持会话确认与 macOS 隔离模式；0.2.0 为源码发布，需用 cargo 构建并自行配置模型连接，模型调用可能产生费用。",
+   "highlights": [
+    "内核接受模型与环境，每个环境提供零或一个动作，单次模型回复可请求多次调用",
+    "提供 Workbench、Commitments、Handoff 三种能力，分别以可检查的变更、送达本地收件箱的提醒、匹配的回执作为完成判据",
+    "支持浏览器、终端 UI、CLI 脚本（--json）与 Electron 桌面应用四种入口，共享本地会话历史；文件预览支持定时复查并在重启后补跑"
+   ],
+   "use_cases": [
+    "在本地项目中让模型执行命令、修改代码并审查 diff 与测试结果",
+    "设置定时复查或延迟提醒，结果送达本地收件箱",
+    "通过模拟器验证桌面操作交接请求（物理操作保持禁用）"
+   ]
+  },
+  "sha": "e3b0db46f1cb",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61c3e767a495": {
+  "identity": {
+   "one_liner": "基于 Rust + Tauri 的本地 Web 开发环境管理应用，以 GUI 管理多版本 PHP 站点栈",
+   "review": "BHServe 是一款运行于 macOS、Windows 和 Linux 桌面托盘的本地开发环境管理工具，用于在 GUI 中创建和管理站点：可按站点选择 PHP 7.4 至 8.x 版本、nginx 或 Apache 后端，自动生成 *.test 域名并用 mkcert 签发本地可信证书。内置 WordPress 一键建站、Node/Python 应用进程托管与反向代理，并通过 Cloudflare Tunnel 提供临时公网分享。数据库默认 root 无密码，仅限本机访问；运行时占用 80/443 端口，需先退出其他本地集成环境。",
+   "highlights": [
+    "支持多版本 PHP（7.4、8.1–8.6）按站点独立配置，包含 ionCube 及 WordPress/OpenCart/WHMCS 等常用扩展",
+    "每站点可选 nginx 或 Apache（含 .htaccess 支持），通过 *.test 域名与 mkcert 本地 HTTPS 提供访问",
+    "提供 MariaDB/MySQL、PostgreSQL、MongoDB、Redis、Memcached 及 phpMyAdmin/Adminer/Mailpit 的图形化管理，并支持 Node/Python 应用进程托管与 Cloudflare Tunnel 公网分享"
+   ],
+   "use_cases": [
+    "在本地开发和运行 WordPress、PHP 站点，需要多 PHP 版本共存或 .htaccess 兼容",
+    "托管前端加后端组合（如 Next.js + Laravel）或 Flask/Django/FastAPI 应用，并在应用内管理启动、环境变量和依赖安装",
+    "通过 Cloudflare Tunnel 将本地站点临时分享给外部访问，无需公网服务器或端口转发"
+   ]
+  },
+  "sha": "61c3e767a495",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00cb1d17f88e": {
+  "identity": {
+   "one_liner": "运行于 dbt 内部的节点复用工具，逐节点判断沿用旧数据或重建。",
+   "review": "dbt-hodor 是 dbt State 的自托管替代，pip 安装后随 dbt 加载。对每个节点归一化 SQL 哈希、比对上游数据版本（Delta 提交历史、Iceberg 快照等），决定复用或重建。仅支持 dbt-core 1.12 的四个适配器；Python 与 microbatch 模型始终按原样构建。项目处于早期开发阶段，README 建议先以 shadow 模式运行观察。",
+   "highlights": [
+    "提供 off/shadow/on 三种模式，默认 shadow 下只记录决策不跳过任何节点",
+    "决策失败一律转为 build（fail open），不中断 dbt 运行",
+    "状态可存于 Databricks Delta 表、Trino 表、Postgres 或本地 DuckDB 文件，无需外部服务"
+   ],
+   "use_cases": [
+    "CI 中只重建代码或上游数据发生变化的节点，其余沿用仓库中已有对象",
+    "dbt-core 与 dbt v2（通过 dbt-hodor serve 状态服务器）的自托管增量构建",
+    "切换或评估 dbt State 方案时，通过 shadow 模式对比复用决策"
+   ]
+  },
+  "sha": "00cb1d17f88e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5c7c8f28c53": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Workers 与 Neon PostgreSQL 的开源短链接服务，统计每次点击。",
+   "review": "Mendekin 是一个开源 URL 短链接服务，main 分支部署在 Cloudflare Workers 上，使用 Workers Static Assets 提供前端、Neon PostgreSQL 存储短链与点击数。支持自定义别名、302 跳转、原子点击计数及按 IP 的创建频率限制（60 秒 10 次）。需要 Node.js 20+、Cloudflare 账号与 Neon 数据库；Netlify 实现保留在 netlify-ver 分支。MIT 许可。",
+   "highlights": [
+    "提供 JSON API：创建/查询短链、302 跳转并计数，HEAD 请求不计入点击数",
+    "实现每 IP 60 秒 10 次的建链频率限制与原子点击计数",
+    "支持 HTTP/HTTPS 链接与可选自定义别名，前端由 Cloudflare 网络分发"
+   ],
+   "use_cases": [
+    "需要自托管短链服务并统计点击量的开发者/团队",
+    "已有 Cloudflare 与 Neon PostgreSQL 环境、希望以 Workers 形式部署的场景",
+    "需要通过 JSON API 程序化创建和查询短链接的集成场景"
+   ]
+  },
+  "sha": "e5c7c8f28c53",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

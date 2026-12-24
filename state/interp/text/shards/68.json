@@ -4153,5 +4153,113 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e7ee88bffed3": {
+  "identity": {
+   "one_liner": "基于 Turborepo 与 Bun 的实时多人协同绘图应用，前后端与 WebSocket 服务分离。",
+   "review": "CoSketch 是一个实时协同白板式绘图应用，采用 Turborepo 管理的 monorepo 结构，包含 Next.js 前端、Express 后端 API 与 WebSocket 服务器三个独立应用。绘制数据经 WebSocket 广播实现多用户同步，形状通过 Prisma ORM 持久化到 PostgreSQL，使用 JWT 认证。适合需要在本地或自部署环境运行协同绘图功能的开发者。",
+   "highlights": [
+    "支持矩形、椭圆、菱形、箭头、直线等形状绘制与自定义笔刷大小的自由手绘、文本标注，可选中、拖拽、调整大小并修改颜色、描边宽度、填充等样式",
+    "通过 WebSocket 在多用户间广播并同步形状与绘图状态，展示各参与者的光标位置、名称与颜色，并可查看当前打开画板的用户",
+    "所有形状与绘图数据经 Prisma ORM 存储于 PostgreSQL；提供 Docker Compose 数据库配置、生产环境 Dockerfile 及 GitHub Actions 部署工作流"
+   ],
+   "use_cases": [
+    "多用户实时共同绘制草图、示意图或流程图",
+    "需要前后端与 WebSocket 服务分离架构的协同应用开发参考",
+    "本地或自托管环境中部署带持久化存储的协同画板"
+   ]
+  },
+  "sha": "e7ee88bffed3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2af605a142da": {
+  "identity": {
+   "one_liner": "本地运行的苹果端文档问答应用，答案附原文引用，支持OCR与混合检索",
+   "review": "OpenIntelligence 是一款 iOS/iPadOS/macOS 应用，用于导入 PDF、Office 文件、扫描件等文档并建立可搜索库，对文档提问并生成附引用的答案。检索采用 Granite 嵌入模型（语义）加 SQLite FTS5/BM25（关键词）的混合方式，经 Granite 重排序器排序；答案由 Apple 设备端基础模型生成，可选 Private Cloud Compute。要求设备支持 Apple Intelligence，免费下载含付费计划，MIT 许可。",
+   "highlights": [
+    "混合检索：Granite 嵌入模型与 SQLite FTS5（BM25）结合，经 Granite 重排序器在设备端通过 Core ML 运行",
+    "三种答案模式（Standard、Deep Think、Maximum），答案附来源段落、页码与验证标签",
+    "支持 Siri、快捷指令、Spotlight、共享扩展、Handoff 等系统集成，导入与设备端回答可离线工作"
+   ],
+   "use_cases": [
+    "对个人持有的合同、报告、手册等 PDF/扫描件提问并追溯原文出处",
+    "在无网络环境（如飞行模式）检索和问答自有文档库",
+    "需限制文件上传的文档问答场景，回答默认在设备端生成"
+   ]
+  },
+  "sha": "2af605a142da",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db68867d3936": {
+  "identity": {
+   "one_liner": "自托管的便携工作系统：关联记录、文档与自动化，通过 MCP、REST、CLI 访问，SQLite 存储",
+   "review": "weave 是一个自托管的工作数据库系统，将表格、记录、双向关系与 markdown 文档存放在单个 SQLite 文件中，由一个 Node 进程提供服务。它面向人和 AI 智能体的共同使用，浏览器、REST、CLI 与内置 MCP 服务器共享同一引擎。要求 Node ≥ 22.16，零运行时依赖，无需构建步骤，本地安装不需要账号且不发送遥测数据。",
+   "highlights": [
+    "提供 MCP（默认 17 个工具，可开启全部 66 个）、REST API 和 CLI 三种访问方式，支持 Claude Code、Codex CLI、Cursor、Gemini CLI 等 stdio MCP 客户端",
+    "每个工作区为一个 SQLite 文件，表格含双向关系、查找、汇总、公式、工作流状态、自动化，每条记录可挂多个 markdown 文档",
+    "支持撤销任何行级变更（编辑、创建、删除、链接、评论），文档字段保留修订版本并可从页面、CLI 或 MCP 工具恢复"
+   ],
+   "use_cases": [
+    "让现有 AI 智能体通过 MCP/REST/CLI 直接读写本地工作区的结构化数据",
+    "在笔记本或小型 VPS 上自托管团队任务与知识管理（可用 docker compose 或 GHCR 镜像部署）",
+    "通过 weave backup 将自托管工作区的加密归档备份到 weave cloud，或用 workspace migrate 在两者间迁移"
+   ]
+  },
+  "sha": "db68867d3936",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec998942ceae": {
+  "identity": {
+   "one_liner": "自托管企业应用门户，支持 OIDC/SAML 单点登录与三节点高可用。",
+   "review": "Crispy Portal 是面向基础设施团队的自托管应用门户，用户经企业身份提供方（OIDC 或 SAML）登录后，按分组看到可用的内部工具磁贴。技术栈为 Node.js/Express 后端加 React 18 前端，通过 Docker Compose 部署，支持单节点或由 Patroni、etcd、HAProxy 和 keepalived 组成的三节点集群。许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持 OIDC（含 discovery）与 SAML 2.0 登录，管理员权限可由 SSO 组授予，并提供带 TOTP 两步验证和恢复码的本地管理员账户",
+    "三节点高可用模式：Patroni + etcd 管理 PostgreSQL 主备切换（3 节点取 2 仲裁），HAProxy 分发流量，keepalived 提供虚拟 IP",
+    "提供浏览器端管理（磁贴、外观、HTTPS 证书）与默认关闭的 REST API，附带 ops/ 目录下的安装、诊断、备份、CVE 扫描和更新回滚脚本"
+   ],
+   "use_cases": [
+    "为内部团队的多个 Web 工具（监控、Git、wiki、工单等）提供统一入口页面，按用户组控制磁贴可见性",
+    "以已有身份提供方（如 Keycloak、Entra ID、Authentik）为认证源搭建内部应用导航门户",
+    "需要单点登录门户在三台服务器上以集群方式运行并通过脚本进行日常运维的场景"
+   ]
+  },
+  "sha": "ec998942ceae",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "159505d3590e": {
+  "identity": {
+   "one_liner": "本地运行的 AI 编码代理控制平面，统一记录各代理工作日志",
+   "review": "Mizan 是一个本地优先的 AI 编码代理控制平面，将 Claude Code、Codex、Antigravity 等代理的工作记录写入本机统一日志，并在 127.0.0.1:4321 提供仪表盘。通过 stdio MCP 提供 8 个工具，经 `mizan connect` 自动接入各代理，需 Node.js 24+，也支持 npx、Docker 或源码运行。每条日志标注来源（seen/read/claimed），密封行经哈希链保护。限制包括：Codex 文件列表可能不完整，Cursor 与 OpenCode 的操作暂未记录，macOS 仅在 CI 中测试。",
+   "highlights": [
+    "每个代理 hook 到本地工作日志，每条记录区分 seen/read/claimed 三种来源；`mizan log verify` 通过哈希链检查密封行是否被篡改；常见密钥格式在写入前被移除，模型思考与回复不记录"
+   ],
+   "use_cases": [
+    "多代理并用的开发者需要在本机集中查看各代理的请求、改动文件与检查结果",
+    "需要离线加密同步工作日志到多台机器",
+    "想为代理提供本地 MCP 工具（课程检索、决策记录、磁盘空间预警等）"
+   ]
+  },
+  "sha": "159505d3590e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4193,5 +4193,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5ac3866be462": {
+  "identity": {
+   "one_liner": "为 DXSpider 业余无线电 DX 集群提供 Web 界面的 Python/Flask 应用",
+   "review": "Spiderweb 为 DXSpider DX 集群软件添加 Web 界面，展示集群收集的 spot。需先部署 DXSpider 并配置其写入 MariaDB/MySQL，程序用 Python 3.12+ 和 uv 管理。每次显示 50 条 spot，可按波段、 spotter 与被呼大洲过滤；含 ECharts 图表、传播信息（数据来自 hamqsl、kc2g、silso）及网页端管理页。",
+   "highlights": [
+    "读取 DXSpider 写入的 MariaDB/MySQL 数据库，分页显示 50 条 spot，支持按波段、spotter 大洲、被呼大洲过滤",
+    "集成 Apache ECharts 图表，并从 qrz.com、ng3k.com、hamqsl、silso、kc2g 等外部站点获取呼号资料、DX 远征与传播数据",
+    "提供 Web 管理页：表单或 JSON 编辑配置、用户管理；用户存于 SQLite，密码规则遵循 NIST SP 800-63B，支持 Docker 与环境变量配置"
+   ],
+   "use_cases": [
+    "已运行 DXSpider 并与其他集群节点互联的业余无线电簇站点，为其节点用户提供网页浏览 spot 的界面",
+    "需要查看波段活动图表、传播趋势与太阳/波段条件的 DX 爱好者",
+    "希望多用户访问并允许登录用户向集群发送 spot（需开启 spot_send_enabled）的站点管理"
+   ]
+  },
+  "sha": "5ac3866be462",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23198be333e8": {
+  "identity": {
+   "one_liner": "本地优先的待办与知识工作台，Electron+SQLite，通过 MCP 连接编码代理",
+   "review": "Tomrade 是面向独立开发者和小团队的本地优先工作台，将工单看板、终端、代理会话与 Markdown 笔记整合在同一 Electron 应用中。项目数据以普通文件夹存放，SQLite 仅作缓存；代理经本地 MCP 服务器读写内容，写入均带归属且可整批撤销。当前为 preview 阶段，README 提醒需自行备份。",
+   "highlights": [
+    "运行仅监听 127.0.0.1 的 MCP 服务器，提供 list_items、claim_ticket、search_files 等工具，可生成 Claude Code、Codex、Cursor 等代理的连接配置",
+    "每个代理写入按运行归属分组，支持一键撤销；字段锁定后基于过期读取的写入会被拒绝",
+    "支持 Auto run 按依赖图依次处理工单并设置并发与花费上限；提供 Discord、Slack、Telegram、飞书、钉钉、企业微信的手机端消息接入"
+   ],
+   "use_cases": [
+    "与 AI 编码代理协作的小团队：让代理自行认领工单、开分支、汇报并等待人工确认合并",
+    "在本地磁盘以文件夹+Markdown 管理笔记、日志与图表，并用 wiki 链接和全文检索组织知识",
+    "非代码项目（论文、行程、家务）使用看板与助手管理任务和例行安排"
+   ]
+  },
+  "sha": "23198be333e8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb660f114a1b": {
+  "identity": {
+   "one_liner": "EVM 内运行的常量存储单槽 AI 决策预言机，基于 Q16.16 分形多项式计算",
+   "review": "Werracle 将 WERR 分形反射引擎移植为 Solidity 合约，在 EVM 内用 Q16.16 定点多项式逃逸动态计算决策边界，不存储神经网络权重，占用单个 bytes32 槽。合约面向 DeFi 协议开发者，提供 Uniswap v4/PancakeSwap v4 费率钩子、借贷金库风险遥测等接口，通过 forge install 集成，另含 NEAR Intent 守卫脚本与 Lean 4 形式化证明。许可为 BSL 1.1。",
+   "highlights": [
+    "提供常量存储决策合约：神经权重占 0 字节状态存储，决策边界在运行时按几何不变量计算",
+    "包含 Werracle.sol 与 WerracleTripodZMod9.sol 等合约，Gas 消耗约 20,700–21,400，部署于 Aurora 测试网并支持多 EVM 链",
+    "附带 Uniswap v4 与 PancakeSwap v4 动态费率钩子、NEAR Intents 离线校验脚本及 1000 例密封测试与 Lean 4 证明套件"
+   ],
+   "use_cases": [
+    "在 AMM 上部署 beforeSwap 动态费率钩子，用于调整波动行情下的交易费率",
+    "借贷协议集成链上决策调用（decideNoul/decideChoice/decideScore）用于清算与风险监测",
+    "NEAR/Aurora Intent 流水线中运行零依赖 Python 守卫脚本对交易意图做离线预校验"
+   ]
+  },
+  "sha": "eb660f114a1b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3976807a1ddf": {
+  "identity": {
+   "one_liner": "本地无限画布，用于对 AI 编码代理产出的 UI 截图标注评论并回传修订",
+   "review": "Pinboard 是一个本地运行的 UI 评审画布，面向与 AI 编码代理协作的 UI 开发者。代理通过 pinboard upload 上传截图或 MP4/WebM 录屏，用户在画布上放置编号图钉或区域高亮框，点击发送后代理通过 comments watch 自动读取评论与自动裁剪的特写 PNG 并推送新版本，同一卡片可叠加 v1→v2→v3 修订并记录 git commit SHA。运行需 Node.js >= 24 与 pnpm，数据存储于 ~/.pinboard/ 的 SQLite 数据库，服务默认监听 localhost:4789。",
+   "highlights": [
+    "支持图钉、拖拽高亮框和自动裁剪特写 PNG，评论附带精确坐标，可在视频上自动记录播放时间戳",
+    "通过 --slot 在同一卡片叠加多版本修订，自动记录 git commit SHA，支持 Before/Latest 并排对比，Git worktree 按仓库分组隔离",
+    "零运行时依赖：使用 Node 24+ 内置 node:sqlite（WAL 模式），上传支持 PNG/JPEG/GIF/WebP/AVIF/SVG/MP4/WebM，可导出 Markdown/JSON 及离线 HTML 快照"
+   ],
+   "use_cases": [
+    "单人与 Claude Code、Antigravity、Codex 等 CLI 代理迭代 UI 时，在一张本地画布上对多屏、多视口截图标注修改意见",
+    "对移动模拟器、桌面应用、邮件或 UI 录屏等代理可捕获的任意视觉内容进行前后版本对比评审",
+    "多个 git worktree 并行运行代理线程时，按仓库与页面隔离评论，避免互相混淆"
+   ]
+  },
+  "sha": "3976807a1ddf",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3807,5 +3807,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e9e2bcce1f3d": {
+  "identity": {
+   "one_liner": "自托管基础设施资产与运维工作台，以单容器 Docker 部署、SQLite 存储。",
+   "review": "Rackpad 是面向家庭实验室、小型机柜和网络机房的自托管基础设施台账与运维应用，将机柜、设备、端口、线缆、VLAN/IPAM、Wi-Fi、计算与存储、发现扫描、监控告警和拓扑可视化整合在一个应用中。技术栈为 React+Vite 前端、Fastify API、SQLite 持久化，支持 admin/editor/viewer 三种角色的会话认证与可选 OIDC。Docker 单容器为受支持的部署方式，原生 Proxmox LXC 仍为实验性。当前稳定版为 v1.10.0。",
+   "highlights": [
+    "按设备配置 ICMP、TCP、HTTP/HTTPS 与 SNMP（v1/v2c/v3）健康检查，支持邮件/Discord/Telegram 告警",
+    "包含 VLAN、子网、DHCP 作用域与保留的 IPAM 管理，以及基于 React Flow 的可移动拓扑图",
+    "支持 Proxmox、Hyper-V 导入与 Proxmox/UniFi/Omada/OPNsense/Dockhand 控制器集成，导入前需人工审核"
+   ],
+   "use_cases": [
+    "为家庭实验室或小型机柜建立设备、端口、线缆与机柜位置的台账",
+    "通过子网扫描与导入审核对基础设施资产进行发现与对账",
+    "记录存储槽位、跨设备存储池与 DHCP/VLAN 网络规划"
+   ]
+  },
+  "sha": "e9e2bcce1f3d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aafbb37fd01b": {
+  "identity": {
+   "one_liner": "自托管桌面应用，把社交动态分类为机会、活动与截止日期流。",
+   "review": "Oppwire 是一个自托管的桌面应用（Tauri + FastAPI/SQLite），通过 Chrome 扩展读取用户在 Instagram、LinkedIn、X 和 YouTube 的动态，并结合 Devfolio、Unstop、Luma 的公开列表，将内容分类为机会、活动、新闻或噪音并附 1-5 优先级。内置本地嵌入分类器，可用 Tesseract 或外部 AI 读取图片文字和视频转录。适合想在本地整理社交信息流的个人用户；目前处于早期开发阶段，安装包未签名。",
+   "highlights": [
+    "Chrome 扩展读取四个社交平台动态，经配对码与本地后端（FastAPI + SQLite，仅监听 127.0.0.1）通信",
+    "本地多语言嵌入分类器支持从用户纠正中学习，配合关键词规则输出五个类别与 1-5 优先级",
+    "支持 Tesseract/外部 AI 读取图片文字，支持 YouTube 字幕或本地 faster-whisper 转录（15 分钟内视频）；可选接入 Claude、Gemini、Ollama 等 AI 提供商"
+   ],
+   "use_cases": [
+    "把多个社交平台动态整理为按截止日期排序的 Today 列表和日历视图",
+    "收集 Devfolio、Unstop、Luma 上的公开活动与机会信息",
+    "在本地运行、不依赖云服务的个人化信息流分类（AI 提供商默认关闭）"
+   ]
+  },
+  "sha": "aafbb37fd01b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b6c33b0b7d1": {
+  "identity": {
+   "one_liner": "自托管邮件营销平台，通过自行接入的发送服务投递邮件",
+   "review": "Mailquilt 是一个基于 AGPLv3 的开源邮件平台，用于新闻邮件、自动化流程和事务性邮件。它本身不发送邮件，而是通过用户自行接入的 SMTP、Amazon SES 等发送服务投递。基于 TypeScript 编写，以 Docker Compose 方式运行，依赖 PostgreSQL 和可选的 S3 兼容存储。适合希望自行托管、用自己的发送账号控制投递成本的团队；生产部署需 HTTPS 反向代理，当前版本为 v0.7.0。",
+   "highlights": [
+    "支持 SMTP、Amazon SES、Mailgun、Postmark、SendGrid 五种发送服务接入，并管理 DKIM/DMARC 域名验证",
+    "提供联系人管理、列表与 SQL 片段（Segments）、可视化/MJML/HTML 模板、定时发送、退信与投诉自动暂停、打开与点击跟踪",
+    "支持可视化自动化流程构建、事务性消息 API、联系人事件 API，以及来自 Mailchimp、Substack、listmonk 等的迁移导入"
+   ],
+   "use_cases": [
+    "在自有服务器上用 Docker 自托管邮件营销系统，通过自己的 SMTP/SES 发送",
+    "新闻邮件与营销活动的分组定向、定时发送与效果跟踪",
+    "事务性邮件与基于事件的自动化流程（通过 API 与 Webhook 集成）"
+   ]
+  },
+  "sha": "7b6c33b0b7d1",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb3f5944df8e": {
+  "identity": {
+   "one_liner": "用 Python 桥接读取 ZCode 本地 SQLite 数据，在安卓手机上远程查看与操控 ZCode 任务。",
+   "review": "该项目由电脑端 Python 桥接与 Android App 组成：桥接以只读方式读取 ZCode 写入本地 SQLite 的会话数据，经 SSE 增量推送到手机，支持查看任务列表、思考过程、工具调用与待办，并通过官方 CLI 下发指令、增删定时任务、切换模型。连接采用 UDP 广播发现、6 位配对码与设备令牌，默认局域网直连，外网可走 Tailscale 或隧道。依赖 ZCode 的库表结构，桌面端需保持运行。",
+   "highlights": [
+    "以只读模式（mode=ro + query_only）读取 ZCode 本地 SQLite 的 session/message/part/todo 数据，SSE 增量推送",
+    "支持定时任务的新建、编辑、启停、删除与立即运行，以及模型切换（含思考档位）",
+    "设备身份 + 6 位配对码 + 独立设备令牌鉴权，令牌可单独吊销，支持局域网/Tailscale/隧道多地址回退"
+   ],
+   "use_cases": [
+    "在同一 WiFi 或 Tailscale 网络下，用手机查看电脑上 ZCode 任务的运行状态与细节",
+    "在手机端向已有任务下发新指令或新建任务",
+    "在手机端管理 ZCode 定时任务与切换默认模型"
+   ]
+  },
+  "sha": "bb3f5944df8e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

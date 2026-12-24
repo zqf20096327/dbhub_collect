@@ -4678,5 +4678,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "194dccf36709": {
+  "identity": {
+   "one_liner": "LMDB 的 Java 绑定，基于内存映射文件的嵌入式事务型键值存储",
+   "review": "LmdbJava 为 C 语言版 LMDB 提供 Java API，实现具备 ACID 事务的有序键值存储。它通过内存映射文件与零拷贝设计访问数据，键值为 Java MemorySegment。LMDB 原生库已嵌入 JAR，无需额外安装；1.0.0 版要求 Java 25，0.10.0 版最低 Java 8。适用于需要在应用进程内嵌入持久化键值存储的场景。",
+   "highlights": [
+    "提供完整 ACID 事务、有序键的游标遍历、多线程 MVCC 隔离事务与多进程共享访问（同一主机本地文件系统）",
+    "采用内存映射文件与零拷贝设计，键值以标准 Java MemorySegment 表示，除 JDK 与 LMDB 外无其他运行时依赖",
+    "JAR 内嵌各平台 LMDB 原生库，可通过 lmdbjava.library.path 系统属性替换为其他 LMDB 库"
+   ],
+   "use_cases": [
+    "需要在 Java 应用内嵌入低延迟持久化键值存储的场景",
+    "需要 ACID 事务与有序键遍历的本地数据管理",
+    "同一主机上多进程或多线程共享读写一份数据文件的场景"
+   ]
+  },
+  "sha": "194dccf36709",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fba853c0d3f9": {
+  "identity": {
+   "one_liner": "面向AI代理的代码检索MCP服务器：tree-sitter解析入SQLite索引，单二进制运行",
+   "review": "该工具以MCP协议向AI代理提供代码搜索与导航，解析源码为语法树并将符号、函数体、调用关系存入SQLite索引，由后台守护进程构建、服务器只读。支持14种语言的tree-sitter解析及1С:Предприятие（Конфигуратор/EDT导出）的元数据索引，含43个MCP工具（无1С版26个）。适用于Windows/Linux/macOS，可经npm、安装脚本或源码构建部署。",
+   "highlights": [
+    "tree-sitter支持14种语言，可解析1С/BSL及EDT导出，含元数据、调用图等43个MCP工具（无1С版26个），工具均声明readOnlyHint",
+    "索引存于SQLite，服务器只读、后台daemon构建索引；HTTP监听127.0.0.1并可配置允许的Host，README报告88284文件索引约5分51秒、单次查询约10毫秒",
+    "提供code-index-guard（PreToolUse钩子引导走索引读取）与code-index-copy（复制项目并携带现成索引）等辅助工具，部署含Docker/systemd选项"
+   ],
+   "use_cases": [
+    "为Claude Code、Cursor、VS Code等MCP客户端提供代码符号查找、全文搜索与调用关系查询",
+    "索引和分析1С:Предприятие 8.3配置导出（Конфигуратор与EDT），含元数据、表单、权限与调用图",
+    "团队共享部署：通过HTTP在Linux上以Docker或systemd运行，多客户端共用一个索引服务多代码库"
+   ]
+  },
+  "sha": "fba853c0d3f9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99524b01e45d": {
+  "identity": {
+   "one_liner": "本地索引并检索多个 AI 编程代理 CLI 会话记录的终端工具",
+   "review": "Nekyia 是一个用 Bun 运行的 CLI/TUI 工具，对本机上多个 AI 编程代理客户端（如 Claude Code、Codex、Cursor、goose 等）的会话历史建立本地索引，支持按关键词搜索并读取会话记录。用户可通过它恢复旧会话（如执行 claude --resume）或将摘要交给其他代理启动新会话。本地索引无需网络、API 密钥，不发送遥测数据。当前需 Bun 1.4+，暂无独立编译二进制。",
+   "highlights": [
+    "对 Claude Code、Codex、Cursor、opencode、goose 等多种代理客户端的会话建立本地索引并支持关键词搜索",
+    "按客户端分 Resume/Search 两类：Resume 类直接以 --resume 等命令恢复原会话，Search 类以会话摘要作为 prompt 启动新会话",
+    "本地索引运行无需网络与 API 密钥，不发送遥测数据"
+   ],
+   "use_cases": [
+    "忘记某个会话内容时，凭记忆中的短语检索历史会话并读取记录",
+    "在启动客户端前先查阅相关会话记录",
+    "将找到的会话交给其他代理客户端继续处理"
+   ]
+  },
+  "sha": "99524b01e45d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

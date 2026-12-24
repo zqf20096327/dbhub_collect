@@ -4310,5 +4310,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7b5c2545e041": {
+  "identity": {
+   "one_liner": "对象存储服务，用 Postgres 存元数据并支持 S3 等多协议访问",
+   "review": "Supabase 的对象存储服务，将文件元数据存入 Postgres，并复用其 Row Level Security 策略做授权。支持 HTTP/REST、TUS 断点续传、S3 兼容 API 和 Iceberg REST Catalog 四种协议，可对接 S3 兼容存储。面向 Supabase 用户及需要自托管对象存储的开发者。README 未说明文件实体数据的具体存储位置。",
+   "highlights": [
+    "支持 HTTP/REST、TUS 断点续传上传、S3 兼容 API、Iceberg REST Catalog 四种协议",
+    "元数据存储于 Postgres，授权通过 Postgres Row Level Security 策略实现",
+    "提供 OpenAPI 规范、存储指南与客户端库文档"
+   ],
+   "use_cases": [
+    "为 Supabase 项目添加带 RLS 授权的对象存储",
+    "通过 S3 兼容 API 或 TUS 协议上传和管理文件",
+    "作为 Iceberg REST Catalog 使用"
+   ]
+  },
+  "sha": "7b5c2545e041",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03034ff4e401": {
+  "identity": {
+   "one_liner": "面向自主代理的身份基础设施，签发可验证凭证并管理委派链",
+   "review": "ZeroID 是用于自主 AI 代理的身份管理系统，为每个代理签发加密可验证的凭证，支持代理间委派（范围逐级收窄）与实时撤销。基于 OAuth 2.1、WIMSE/SPIFFE 与 RFC 8693 实现。适用于需要审计代理行为归属的安全与合规场景，不替代人类 IAM 或通用 NHI 平台，而是与它们联邦集成。",
+   "highlights": [
+    "实现 OAuth 2.1 多种授权方式，含 client_credentials、jwt_bearer、token_exchange（RFC 8693）、CIBA 与 DPoP（RFC 9449）发送方约束令牌",
+    "支持代理身份注册表，按角色分类并管理注册—激活—停用—注销全生命周期，委派时自动收窄范围并携带完整 on-behalf-of 链",
+    "提供 RFC 7591/7592 动态客户端注册、CIMD 零预注册接入，以及基于 CAE/SSF 信号的实时级联撤销"
+   ],
+   "use_cases": [
+    "为多代理工作流签发逐级收窄的委派凭证并保留完整授权链",
+    "对调用工具、MCP 服务器或 API 的代理进行身份归属审计",
+    "通过 CIBA 背信道审批让人在自主代理流程中对具体动作进行授权确认"
+   ]
+  },
+  "sha": "03034ff4e401",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2cb155b24b74": {
+  "identity": {
+   "one_liner": "PocketBase 的社区分支，通过少量钩子加扩展机制扩展核心功能",
+   "review": "PocketOne 是 PocketBase 的社区分支，追踪上游并保持对核心的改动最小，仅添加供扩展使用的钩子，其余功能均为扩展实现。它提供 Litestream 时间点恢复、多站点托管、MCP 端点、LLM 接入等内置扩展，核心通过 PocketBase 原有测试套件验证。适合需要在 PocketBase 基础上增加社区功能、或在一台服务器托管多实例的用户；与 PocketBase 项目无官方关联。",
+   "highlights": [
+    "核心通过 PocketBase 未修改的测试套件，每次变更及每日运行，仅一处已记录的兼容性例外",
+    "单个二进制内置 Litestream 时间点恢复（72 小时内）、MCP 端点、OAuth 2.1 服务器、多站点托管等扩展，未启用的扩展不增加运行时开销",
+    "对 PocketBase 核心的改动限于少量钩子和生产中发现的问题修复，core-changes 分支可在单个 diff 中审计"
+   ],
+   "use_cases": [
+    "使用 Homebrew、安装脚本或系统包在 macOS/Linux 上单命令部署 PocketBase 类后端服务",
+    "通过 pocketone.yaml 的 multisite 配置，在同一进程（Pocker）或容器（Docker）中按主机名路由托管多个实例",
+    "基于 extkit 编写扩展，用少量核心钩子扩展功能，同一扩展可运行于单应用或多站点主机的每个实例"
+   ]
+  },
+  "sha": "2cb155b24b74",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b47f9fa0750": {
+  "identity": {
+   "one_liner": "基于 SQLAlchemy 直接读写 Magento 2 数据库的 Python 模块",
+   "review": "PyGento 用 SQLAlchemy 提供 Magento 2 数据库的 Python 访问层，附 FastAPI JSON API、Jinja2 店面和 CSV 批量导入脚本，供需要在 PHP 之外操作 Magento 数据的开发者使用。支持 MySQL、MariaDB 与 Postgres，兼容 Community/Enterprise 表结构差异；通过 .env 配置连接，依赖 Python 3.8+。限制：不支持由模型建表，企业版在 Postgres 上未测试。",
+   "highlights": [
+    "提供覆盖 36 个模型（商品、分类、库存、订单、客户等）的 SQLAlchemy 数据模型，兼容 Community 与 Enterprise 版本",
+    "提供 FastAPI JSON API（/products 等）、三路由店面及 Magmi 风格 CSV 批量导入命令 import_products.py",
+    "支持 MySQL/MariaDB 与 Postgres 两种数据库后端，批量导入按 EAV backend_type 分表执行多行 upsert"
+   ],
+   "use_cases": [
+    "在不运行 Magento PHP 代码的环境下读取或写入商品、订单、客户等数据",
+    "为现有 Magento 2 店面数据库搭建独立的 JSON API 或商品浏览页面",
+    "批量导入 CSV 商品数据，按 EAV 值表批量 upsert 属性值"
+   ]
+  },
+  "sha": "8b47f9fa0750",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b64e7684eb8f": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri v2 的 Windows 桌面悬浮 AI 助手",
+   "review": "MIKO 是一个面向 Windows 用户的桌面 AI 助手，以约 4 MB 的签名安装包提供。它支持语音唤醒（本地 Silero VAD 与 openWakeWord）、Gemini Live 实时语音对话、18 种语言的神经 TTS、SQLite FTS5 记忆存储，并设有三级权限门与审计日志。模型需自行配置 API 密钥，运行依赖 Windows WebView2。",
+   "highlights": [
+    "使用 Rust + Tauri v2 构建，签名安装包约 4 MB，运行于 Windows WebView2",
+    "支持本地离线语音唤醒（Silero VAD + openWakeWord ONNX）、18 种语言神经 TTS 及 Gemini Live 实时语音",
+    "包含三级权限门与 SQLite 审计日志、111 个 MCP 连接器、Markdown 技能系统及 FTS5 全文记忆检索"
+   ],
+   "use_cases": [
+    "在 Windows 桌面上通过语音唤醒词与 AI 助手进行免手操作交互",
+    "让助手读取屏幕内容并执行 UI 自动化任务（含 Dry-Run 预览模式）",
+    "通过 MCP 连接器与自定义技能扩展助手的工具调用能力"
+   ]
+  },
+  "sha": "b64e7684eb8f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

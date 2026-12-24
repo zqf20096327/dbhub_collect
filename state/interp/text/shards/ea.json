@@ -4398,5 +4398,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4c674606afe4": {
+  "identity": {
+   "one_liner": "自托管的 Google 健康数据仪表盘与本地 SQLite 镜像",
+   "review": "Hælan 从 Google Health API 或配套 Android 应用读取家庭健康数据，写入单个 SQLite 文件形成本地镜像，以 Docker 容器运行。面向单一家庭的多成员使用，每人只见自己的数据。提供十个数据页面、个人基线对比、每日笔记与事件分析变量、修正覆盖机制，以及 18 个只读 MCP 工具。README 注明代码由 AI 代理编写且未经安全审计，营养页为空占位。",
+   "highlights": [
+    "将全部历史存入单个 SQLite 文件，保留分钟级日内样本",
+    "提供个人基线对比：数值相对本人近 60 天或此前周期的常值展示",
+    "支持每日笔记与类型化事件作为分析变量，可回答事件与指标关联类问题"
+   ],
+   "use_cases": [
+    "家庭自托管健康数据仪表盘与长期本地存档",
+    "有 Google Health API 数据的 Android 家庭成员的个人数据分析",
+    "通过 MCP 工具让代理以只读方式查询本人健康数据"
+   ]
+  },
+  "sha": "4c674606afe4",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5410abe75fa0": {
+  "identity": {
+   "one_liner": "自托管 IPAM 服务，用 PostgreSQL 约束分配不重叠的地址段",
+   "review": "cloudipam 是一个自托管的 IP 地址管理服务，面向管理 AWS、Azure、Google Cloud 及本地网络地址段的团队。用户按前缀长度请求地址段，服务端分配最低空闲段并记录使用者；重叠检查由 PostgreSQL 在数据库层强制执行，包括并发写入场景。部署为单个 Go 二进制，依赖 PostgreSQL；当前版本 0.1.0-alpha.3 为 alpha，API 可能变动。",
+   "highlights": [
+    "支持 IPv4 与 IPv6，按前缀长度请求即分配最低空闲段，可 dry run 检查任意 CIDR",
+    "层级模型（Org/Block/Stage/Subnetwork/Secondary range）由 PostgreSQL 强制子网不越界、同级不重叠",
+    "提供 REST API、web UI、ipamctl 命令行、OpenTofu 与 Crossplane provider，以及 OIDC 登录、审计日志和 Prometheus 指标"
+   ],
+   "use_cases": [
+    "为多云与本地环境统一分配子网地址段",
+    "在 Terraform/OpenTofu 或 Crossplane 流水线中以代码方式申请地址段",
+    "以 YAML/JSON/CSV 批量导入导出并审计地址段变更记录"
+   ]
+  },
+  "sha": "5410abe75fa0",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

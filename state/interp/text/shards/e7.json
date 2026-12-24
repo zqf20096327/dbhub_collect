@@ -4343,5 +4343,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fded99c53a9a": {
+  "identity": {
+   "one_liner": "Hyperion Stellar Testnet 索引器与 Fastify API，用 PostgreSQL 存链上事件历史",
+   "review": "该项目索引 Hyperion 合约事件，提供转账/认领历史查询、轨道状态轮询，并可选提交 Stellar 维护交易。面向在 Stellar Testnet 与以太坊 Sepolia、Base Sepolia 等链间转账 USDC 的部署者。需 Node 22.13+ 与 PostgreSQL；启动时校验数据库 schema 版本，API 连接强制只读角色，索引与 API 权限分离。",
+   "highlights": [
+    "索引 Hyperion 合约事件并通过 Fastify API 提供公开的转账与认领历史读取",
+    "对已支付的 ITS 和 CCTP 目的地回执执行独立验证，包括接收方、代币、金额、终态与确认数",
+    "支持定时追赶索引、基于租约的多副本游标管理，以及 signer 签名的 Stellar 维护交易（可选 keeper）"
+   ],
+   "use_cases": [
+    "为 Stellar Testnet 跨链转账（Axelar ITS / Circle CCTP 到 EVM 测试网）提供历史查询 API",
+    "在 Vercel 部署只读 API，由 GitHub Actions 定时工作流每五分钟独立执行索引",
+    "以持久化 PostgreSQL 游标和租约机制运行多副本持续索引容器"
+   ]
+  },
+  "sha": "fded99c53a9a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "503af34c370b": {
+  "identity": {
+   "one_liner": "面向 Claude Code 和 Codex 的 MCP 记忆服务器，本地 SQLite 存储并保留来源文本",
+   "review": "Cairn.ink Memory 是一个 MCP 服务器，为 Claude Code 和 Codex 提供跨会话共享记忆，每条记忆保存其来源文本（Source Receipt），可检查、修正或遗忘。支持本地模式（SQLite，无需账号）与云模式（cairn.ink 托管）。当前处于开发者预览阶段，自动保存会话在 macOS 上仅支持 Claude Code，且当前引擎关闭捕获后无法重新开启。",
+   "highlights": [
+    "提供 remember_memory、inspect_memory、correct_memory、forget_memory 等记忆管理工具，关键词搜索无需模型密钥",
+    "本地模式将数据存于明文 SQLite 数据库（默认 ~/.cairn-memory/），不发送数据、无需账号",
+    "支持本地/云两种模式，云模式自动保存并脱敏会话文本，可用 pause/resume 命令暂停"
+   ],
+   "use_cases": [
+    "在多个 Claude Code / Codex 会话间保留偏好与项目决策，避免重复说明",
+    "需要查看记忆来源、修正过期记忆或删除不再使用记忆的工作流",
+    "需要在本地保存对话文本并在后续按关键词检索已讨论内容"
+   ]
+  },
+  "sha": "503af34c370b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6154e783bce1": {
+  "identity": {
+   "one_liner": "自托管的团队投票与排期应用，基于 React + Express + PostgreSQL。",
+   "review": "Polly 是一个运行在自有服务器上的投票与排期工具，支持三种投票类型：约期投票（Yes/Maybe/No）、调查问卷和带容量上限的名额登记。参与者通过链接或二维码免登录投票，结果经 WebSocket 实时更新。面向需要自行托管、不依赖外部云服务的团队或组织。通过 docker compose 一键部署，内置 PostgreSQL 和初始管理员账号；需要数据库连接串和会话密钥配置，可选 SMTP、Keycloak SSO、ClamAV 等扩展。",
+   "highlights": [
+    "支持约期投票、问卷调查、名额登记三种类型，名额登记使用 PostgreSQL 行级锁防止超订",
+    "访客免注册投票，支持 WebSocket 实时结果、CSV/PDF 导出、ICS 日历导出与二维码分享",
+    "可选 Keycloak OIDC 单点登录、基于角色的权限控制、管理员 MFA 策略及 ClamAV 上传扫描"
+   ],
+   "use_cases": [
+    "团队寻找会议时间并通过 ICS 同步到日历",
+    "需要限制名额的报名/登记场景（如活动、课程名额）",
+    "需要在自托管环境中收集匿名反馈或开展调查的组织"
+   ]
+  },
+  "sha": "6154e783bce1",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

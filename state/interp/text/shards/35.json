@@ -3915,5 +3915,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bf87782483f0": {
+  "identity": {
+   "one_liner": "供人与 AI 智能体协作的数据分析工作区，含 SQL 客户端与 MCP 接入",
+   "review": "Dory 是一个数据工作区，提供标签页式 SQL 编辑器、模式图、查询历史和图表导出等客户端功能，并可通过 Work 模块让 AI 智能体基于团队知识库中的指标定义生成报告。支持 ClickHouse 深度集成及 MySQL、PostgreSQL、SQLite 等多种数据库。可通过 Homebrew 或安装包运行，桌面端数据存本机，也可用 Docker Compose 自托管；对外通过 MCP 向 Codex CLI、Claude Code 等客户端开放只读查询。采用 Apache-2.0 许可证。",
+   "highlights": [
+    "提供多标签 SQL 编辑器、模式图、结果图表与导出，支持 ClickHouse 慢查询与权限监控",
+    "通过 MCP 服务器向 Codex CLI、Claude Code 等客户端开放连接、模式浏览与只读 SQL 执行",
+    "支持 Docker Compose 自托管，AI 提供方可选 OpenAI、Anthropic、Gemini、Qwen、xAI 或 OpenAI 兼容服务"
+   ],
+   "use_cases": [
+    "日常 SQL 查询、数据库对象浏览与结果可视化导出",
+    "团队基于共享指标定义让 AI 智能体生成和更新数据报告",
+    "让外部 MCP 智能体复用已配置的数据库连接执行只读查询"
+   ]
+  },
+  "sha": "bf87782483f0",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "31678a5ef11b": {
+  "identity": {
+   "one_liner": "Pomm 数据库框架的基础组件，通过会话机制连接客户端与 PostgreSQL。",
+   "review": "Foundation 是 Pomm 数据库框架的核心组件，使各客户端通过会话与数据库或彼此通信。面向需要自建数据库访问层或直接执行 SQL 的 PHP 开发者，可用作 DBAL。要求 PHP 使用 mod-pgsql 扩展（非 PDO），PHP 配置需正确设置时区。README 声明该仓库已停止维护，由 Conserto 接管。",
+   "highlights": [
+    "内置转换器支持全部 PostgreSQL 内置类型及数组、HStore 等",
+    "支持 LISTEN/NOTIFY 异步消息与参数化预编译查询",
+    "提供可遍历结果的可寻址迭代器及适配依赖注入容器的服务管理器"
+   ],
+   "use_cases": [
+    "在 PHP 应用中执行参数化 SQL 查询",
+    "构建自定义数据库访问层",
+    "需要 PostgreSQL LISTEN/NOTIFY 异步通知的场景"
+   ]
+  },
+  "sha": "31678a5ef11b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "668e010fcf70": {
+  "identity": {
+   "one_liner": "开源反向 ETL 工具，用 YAML 声明式配置将仓库数据同步回业务工具",
+   "review": "drt 是一个开源反向 ETL 命令行工具，用于将数据仓库中的数据同步到 Slack、HubSpot 等业务工具。项目以 YAML 定义同步、支持 dbt 模型导入脚手架，提供 drt plan/apply 的先审后写流程与删除百分比防护，内置 MCP 服务器供 AI 工具调用。通过 pip 安装 drt-core 即可运行。注意：plan 需要目标端可读回，目前仅限 SQL 数据库和仓库。",
+   "highlights": [
+    "提供 drt init/run/plan/apply 等 CLI 命令，同步以 YAML 定义并支持从 dbt manifest.json 或 Ossie 语义模型脚手架生成配置",
+    "支持 write_policy: fill_empty 写入策略、max_delete_pct 删除防护，以及基于 age 加密载荷的精确回放（--exact）",
+    "内置 MCP 服务器（提供 drt_plan、drt_apply、drt_dlq 等工具）和 Claude Code 技能，支持 dry-run 预览、Dead Letter Queue 重试、Mermaid DAG 生成"
+   ],
+   "use_cases": [
+    "将仓库中 dbt 模型的结果回填到 CRM 等业务系统，且仅填充空字段、保留人工已录入值",
+    "在 GitHub Actions、Dagster、Airflow 等编排环境中以 CLI 和退出代码方式运行同步并配合 PR 审核计划",
+    "通过 MCP 兼容客户端（Claude、Cursor 等）以 AI 工具生成、校验和执行同步配置"
+   ]
+  },
+  "sha": "668e010fcf70",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1d1ef550b94": {
+  "identity": {
+   "one_liner": "基于 Rust 和 ratatui 的终端数据库浏览 UI，以单个可执行文件分发。",
+   "review": "tablecli 是一个运行于终端的数据库浏览与查询工具，用 Rust 编写，以单个二进制文件（约 15 MB）分发，面向需要在终端中查看和操作数据库的用户。它支持 SQLite、PostgreSQL、MySQL/MariaDB、DuckDB 等稳定适配器，以及 SQL Server、ClickHouse、MongoDB 等实验性适配器；数据文件目录和 S3 存储桶也可通过可选的 tablecli-duckdb 程序打开。它提供带自动补全的 SQL 编辑器、结果虚拟化网格、ER 图、schema diff、仪表盘和图表功能。当前版本 0.3.4，支持 macOS 和 Linux（Windows 为预览版），通过 Homebrew、安装脚本、Nix 或源码安装。",
+   "highlights": [
+    "支持 SQLite、PostgreSQL、MySQL/MariaDB、DuckDB 等稳定适配器，以及 SQL Server、ClickHouse、DynamoDB、MongoDB（只读）、ODBC、S3 数据文件等实验性适配器",
+    "提供目录浏览、ER 图、带 schema 感知自动补全的编辑器、EXPLAIN 树、schema diff、图表、连接仪表盘、CSV/JSON/Markdown/INSERT/Parquet 导出等终端内功能",
+    "以单个便携二进制运行，支持 SSH 隧道、Docker 发现、OS 钥匙串存密码、只读模式和生产连接写确认，可通过 -e 参数或管道以脚本方式输出 CSV/JSON/表格"
+   ],
+   "use_cases": [
+    "在本地笔记本、SSH 服务器或最小容器中浏览、查询和编辑 SQLite、Postgres、MySQL、DuckDB 等数据库的数据与结构",
+    "直接用 SQL 查询本地目录或 S3 存储桶中的 CSV、Parquet、JSON 数据文件",
+    "在终端中查看连接的会话、锁、慢查询等仪表盘信息，或对比两个 schema 并生成变更脚本"
+   ]
+  },
+  "sha": "d1d1ef550b94",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "215ae7ebf211": {
+  "identity": {
+   "one_liner": "嵌入编码代理的技能包，只读访问数据库并用已保存的定义回答业务指标问题",
+   "review": "dataStack 以 Claude Code 技能形式安装（克隆到 ~/.claude/skills/datastack 后运行 setup），面向用自然语言查询数据库或审查 SQL 变更影响的用户。核心机制包括只读检查、逐查询审批、Metric Lock 定义保存文件（.datastack/metrics/*.md）以及阻止读取 .env 等密钥文件的钩子。当前支持 Supabase 与 Postgres，其余数据栈处于计划状态。README 中所有测试均基于作者编写的虚构数据库，样本量小。",
+   "highlights": [
+    "通过 Supabase MCP 服务器以只读模式连接数据库，连接前检查角色能否写入",
+    "Metric Lock 将已批准的指标定义保存为 .datastack/metrics/<name>.md 文件，新会话从该定义出发",
+    "钩子拦截读取 .env 等密钥文件的命令；/ds-review-change 在合并前对比查询变更前后的数值结果"
+   ],
+   "use_cases": [
+    "在 Claude Code 中用自然语言向 Supabase 或 Postgres 询问业务数字",
+    "在合并前评估 SQL 变更对指标数值的影响，并与团队已保存的定义比对",
+    "跨会话保持同一指标定义一致，按月重复回答同一指标"
+   ]
+  },
+  "sha": "215ae7ebf211",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

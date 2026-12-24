@@ -4155,5 +4155,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "594af3954208": {
+  "identity": {
+   "one_liner": "自托管 AI 代理管理系统：以版本化 JSON 配置定义代理，含审批与审计。",
+   "review": "EDDI 是一个部署在自己服务器上的 AI 代理管理服务（Java/Quarkus 实现，Apache-2.0 许可）。代理以版本化 JSON 配置定义，支持 19 家模型提供商、多代理群组、记忆与 RAG，并内置人工审批环节与追加式审计账本。面向需要在自有基础设施上运行并管控代理的团队，通过一条 Docker 命令或 Kubernetes/Helm 安装，需自行配置数据库、密钥库与认证（默认无登录、仅绑定 127.0.0.1）。",
+   "highlights": [
+    "代理以版本化 JSON 文档配置，可 diff、导出 ZIP 或同步到其他实例，改动无需重建或重启",
+    "支持 19 家 LLM 提供商（含 Ollama 本地模型），提供工具调用、模型级联、持久记忆与 RAG（8 种嵌入提供商、6 种向量存储）",
+    "整轮对话、单次工具调用或群组讨论阶段可设置人工审批，所有步骤写入 HMAC 签名的追加式审计账本，内置 GDPR/CCPA 删除与导出"
+   ],
+   "use_cases": [
+    "在自有服务器上运行代理团队，并限制其可用工具、速率与成本预算，代理不执行任意代码",
+    "让已有 MCP 客户端（如 Claude、Cursor）通过 MCP 创建、测试、修改代理，或咨询持有内部数据库/API 凭据的代理",
+    "通过 Manager、Slack/Discord/邮件等渠道对关键决策执行人工审批，并留存带签名的操作记录"
+   ]
+  },
+  "sha": "594af3954208",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3d2a29361d9": {
+  "identity": {
+   "one_liner": "连接数据库生成 TypeScript 后台管理系统的开源项目",
+   "review": "AntelopeJS DMS 是一个自托管的开源后台管理系统生成器，支持连接 Postgres、MySQL/MariaDB 或 MongoDB，由 AI（Claude Code 或 Codex）先绘制 mockup 页面草稿，用户确认后生成 TypeScript 页面代码写入用户仓库。内置账号、角色权限、多租户等模块，助手仅作开发工具，生产环境不运行。",
+   "highlights": [
+    "支持 Postgres、MySQL/MariaDB、MongoDB 连接，为每张表生成含搜索、筛选、导出的页面及 14 条 API 路由",
+    "内置 42 个构建块（表格、表单、KPI 卡片、13 种图表），页面为可读可改的 TypeScript 类",
+    "默认只读，权限控制到每个页面、块和操作；支持登录、邀请、两步验证与多租户"
+   ],
+   "use_cases": [
+    "为已有产品的数据库快速生成后台管理页面",
+    "需要账号、角色权限和多租户的内部工具系统",
+    "由 AI mockup 流程驱动的后台页面定制开发"
+   ]
+  },
+  "sha": "a3d2a29361d9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b8d3db55178": {
+  "identity": {
+   "one_liner": "本地优先的桌面个人 AI 助手，结合语音对话、SQLite 记忆与审批制自动化。",
+   "review": "Zeno 是一个面向个人用户的本地优先桌面 AI 助手，支持语音与文本对话、屏幕感知、来源标注的记忆和审批门控自动化。它基于 Python 实现，通过 OpenCode CLI 提供无 API 密钥的运行路径，也支持填入 Claude、Gemini、OpenAI 等兼容端点的密钥。数据存于本地 SQLite，需在 Windows/Linux/macOS 上运行。",
+   "highlights": [
+    "提供语音与文本双通道交互，本地唤醒词检测使用 Vosk 模型，转写可安装 Whisper，说话人匹配指纹存储在 data/speaker.npy",
+    "记忆与领域知识库存于本地 SQLite（含 FTS5 搜索），每条事实带来源 URL/文件和时间戳，支持 SQLite 备份/恢复与导出",
+    "自动化操作经审批门控执行；可通过 Keys Hub 配置 OpenAI 兼容端点，编码与工作流请求路由至 OpenCode，限流或无密钥时由 OpenCode 兜底"
+   ],
+   "use_cases": [
+    "通过 'Hey Zeno' 唤醒进行免手动语音对话、设置提醒、启动应用或 Chrome 配置文件",
+    "将本地 PDF、Word 文档、YouTube 频道/播放列表内容摄入为带来源的记忆，用于后续有据可查的问答",
+    "使用 Founder/Trader/School/Student 等角色模式，运行 CRM 管线、风险仓位计算、课程计划、Leitner 抽认卡等工作区套件工具"
+   ]
+  },
+  "sha": "1b8d3db55178",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fd740686f62": {
+  "identity": {
+   "one_liner": "钩编产品定价计算器，支持成本拆解、利润定价与记录管理",
+   "review": "这是一个面向钩编（crochet）卖家的网页定价工具，用于计算每件产品的成本并给出含利润率的建议售价。前端为无构建步骤的 HTML/CSS/原生 JavaScript，后端依赖 Supabase 提供账号登录与 Postgres 存储；记录页支持搜索与 CSV 导出。部署到 Vercel 或 GitHub Pages 需自建 Supabase 项目并配置 anon key。采用非商业许可。",
+   "highlights": [
+    "提供毛线、材料、人工、包装及开销的成本拆解，并生成含利润率的建议售价",
+    "支持账号登录，计算结果可保存，记录页含搜索与 CSV 导出",
+    "前端无构建步骤，可部署于 Vercel 或 GitHub Pages，测试通过 npm test 运行"
+   ],
+   "use_cases": [
+    "钩编手作者逐件核算材料与人工成本并设定售价",
+    "保存历史定价记录、检索明细并导出 CSV 做账目管理",
+    "自托管部署：自行创建 Supabase 项目并运行 schema.sql"
+   ]
+  },
+  "sha": "5fd740686f62",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

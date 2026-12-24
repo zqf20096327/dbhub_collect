@@ -4586,5 +4586,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "17bad4f83688": {
+  "identity": {
+   "one_liner": "用 Rust 编写的 AI 代理认知记忆数据库，支持衰减、合并与矛盾检测",
+   "review": "YantrikDB 是面向 AI 代理的记忆数据库，实现带时间衰减的记忆管理、相似记忆合并（think()）和基于实体关系的矛盾检测。以 Python/Rust 嵌入库、MCP 服务器（pip 安装后配置一段 JSON，本地 SQLite 存储，含 15 个工具）或 HTTP 集群（Docker，2 投票者+1 证人 openraft HA）三种方式运行。README 记录了早期基准数据勘误和尚未修复的读性能问题；矛盾检测仅覆盖提取器识别的单值关系，系主语键控，系表属性声明默认关闭。",
+   "highlights": [
+    "提供三种部署形态：Python/Rust 嵌入库、MCP 服务器（15 个记忆工具）、基于 openraft 的 HTTP HA 集群",
+    "记忆管理包含可配置半衰期的时间衰减、think() 合并重复记忆、以及限定在已识别单值关系上的矛盾检测",
+    "内置 Studio 管理控制台（/admin）、Prometheus 指标、按租户配额、AES-256-GCM 静态加密及运行时死锁检测"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Windsurf 等 MCP 客户端接入持久化记忆层",
+    "通过 HTTP 集群实现多机或多团队共享记忆",
+    "以 Python/Rust 库形式嵌入需要记录、召回与合并流程的应用"
+   ]
+  },
+  "sha": "17bad4f83688",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "765b9027bbce": {
+  "identity": {
+   "one_liner": "基于 Oracle AI 数据库构建、测试与评估 GenAI 应用的开源智能体平台",
+   "review": "Oracle AI Optimizer and Toolkit 是一个用于构建、测试和评估 GenAI 应用的开源平台。面向需要在 Oracle AI Database 上试验 RAG 与 NL2SQL 的开发者，其 Server 提供 REST API 和 MCP 端点，AgentSpec 定义加载进 LangGraph 运行时，包含 LLM-only 智能体、基于 SQLcl MCP 的 NL2SQL 智能体和 Vector Search RAG 流程。运行依赖 Oracle AI Database、语言与嵌入模型及 SQLcl，支持裸机、容器、OCI 与 Kubernetes 部署。",
+   "highlights": [
+    "Server 暴露 REST API 与 MCP 端点，提供可选 Streamlit Web 客户端用于配置和实验",
+    "AgentSpec 定义可加载至 LangGraph 运行时，运行 LLM-only 智能体、SQLcl MCP 支持的 NL2SQL 智能体与 Vector Search RAG 流程",
+    "支持 OCI GenAI、OpenAI 兼容 API、Ollama、Hugging Face、vLLM 等模型来源，并可通过 Docker/Podman、Helm、OpenTofu 部署"
+   ],
+   "use_cases": [
+    "将文档切分并向量化后存入 Oracle AI Database Vector Search，构建 RAG 实验流程",
+    "通过 SQLcl MCP 运行 NL2SQL 智能体查询数据库",
+    "在裸机、容器或 OCI/Kubernetes 环境中部署以测试和评估 Q&A 数据集"
+   ]
+  },
+  "sha": "765b9027bbce",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d0e00e64166": {
+  "identity": {
+   "one_liner": "自托管车队 GPS 追踪与行车记录仪视频服务器，基于 Postgres，内置 MCP",
+   "review": "Routly 是一个自托管的开源（AGPL-3.0）GPS 追踪与视频远程信息处理服务器，面向使用支持 JT/T 808、JT/T 1078、T/JSATL12 协议 MDVR 行车记录仪、Howen 录像机及 Teltonika 追踪器的车队运营者。它通过 Docker Compose 在单台 2 GB 内存虚拟机上运行设备网关、Postgres 和 Web 控制台，提供实时视频、报警片段、行程报告与 52 个工具的 MCP 服务器。当前处于早期阶段，一键安装脚本的托管地址尚未上线，需用 compose 文件或源码构建部署。",
+   "highlights": [
+    "支持 JT/T 808、JT/T 1078、T/JSATL12（苏标）协议的 MDVR 摄像头、Howen H-protocol 录像机，以及 Teltonika FMB/FMC/FMM/FMU 追踪器（Codec 8/8 Extended/16，端口 5027）",
+    "保存驾驶员卡与车载单元 .ddd 记录仪文件：可从 TachoSync 每小时导入，按 EU 根证书校验，显示 28 天/90 天到期提醒，导出 ZIP 并读取 561/2006 项下违规提示",
+    "提供含 52 个工具的 MCP 服务器（/v1/mcp 或 routly mcp stdio），API 密钥仅持有其角色动作的显式子集，不能创建密钥、管理人员或删除录像"
+   ],
+   "use_cases": [
+    "在自有 Linux 虚拟机上自托管车队追踪与行车记录视频，设备直连、不经厂商云",
+    "管理 EU 记录仪文件的下载归档、到期提醒与检查导出",
+    "通过 MCP 让 AI 智能体读取和操作车队单元、事件、行程、报告与录像分享链接"
+   ]
+  },
+  "sha": "4d0e00e64166",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

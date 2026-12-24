@@ -60429,5 +60429,1532 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "f7aa46216597+2": {
+  "fn": "ZapCon1/erp-portal-primer",
+  "clean_ver": "2",
+  "raw_lines": 75,
+  "ops": [
+   [
+    "equal",
+    0,
+    75,
+    0,
+    75
+   ],
+   [
+    "delete",
+    75,
+    77,
+    75,
+    75
+   ],
+   [
+    "equal",
+    77,
+    80,
+    75,
+    78
+   ],
+   [
+    "replace",
+    80,
+    84,
+    78,
+    82,
+    [
+     " data through different doors. Every number must compute identically on",
+     " both. This is the defining concern of an ERP-with-portal and it never",
+     " goes away — hence `/perp-review-parity` and the Parity section in",
+     " `CLAUDE.md`."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    86,
+    82,
+    84
+   ],
+   [
+    "replace",
+    86,
+    89,
+    84,
+    87,
+    [
+     " reason the system exists. One formula per number, exact arithmetic,",
+     " approved-only inputs, and an audit-log entry on every financial mutation.",
+     " See `DOMAIN_MODEL.md` § Invariants."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    91,
+    87,
+    89
+   ],
+   [
+    "replace",
+    91,
+    97,
+    89,
+    93,
+    [
+     " tenancy boundary; every portal query filters by client id — and the kit",
+     " tells you to back that with a mechanism that fails closed (Postgres RLS or",
+     " a Prisma client extension), with wrappers, tests and the parity audit as",
+     " layers on top. Cross-tenant access returns 404, never 403."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    138,
+    93,
+    134
+   ],
+   [
+    "replace",
+    138,
+    140,
+    134,
+    136,
+    [
+     " command, every table, CSV or JSON. Build it before the first real record",
+     " exists, not when you need it."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    136,
+    137
+   ],
+   [
+    "replace",
+    141,
+    142,
+    137,
+    138,
+    [
+     " Most PSA and shop-ERP products import a CSV of those."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    138,
+    139
+   ],
+   [
+    "replace",
+    143,
+    145,
+    139,
+    141,
+    [
+     " file store (export it as a folder tree beside the CSVs, not as links that",
+     " die with the app). Say this out loud before you start, not after."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    141,
+    142
+   ],
+   [
+    "replace",
+    146,
+    152,
+    142,
+    146,
+    [
+     " working quote-to-cash system; after `/perp-build-core` alone you have a",
+     " clickable skeleton and no obligation. Neither is a trap. The trap is a",
+     " half-migrated business with data in two places — so don't turn off the old",
+     " spreadsheet until the export works."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    157,
+    146,
+    151
+   ],
+   [
+    "replace",
+    157,
+    158,
+    151,
+    152,
+    [
+     "|File|Goes in|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    152,
+    153
+   ],
+   [
+    "replace",
+    159,
+    163,
+    153,
+    157,
+    [
+     "|`CLAUDE.md`|repo root|Loaded by Claude each session. Engineering principles + the ERP-with-portal domain shape + the **Parity** discipline. Pre-filled; fill the `<TODO>`s.|",
+     "|`secure_coding.md`|repo root|Required security practices for API routes, auth, input validation, secrets + the secret-exposure rotation protocol. (Stack-agnostic baseline.)|",
+     "|`testing-conventions.md`|repo root|Test philosophy + mechanics, including tenant-isolation tests. (Mock examples are Vitest-flavored — rewrite for your stack.)|",
+     "|`ARCHITECTURE.template.md`|rename → `ARCHITECTURE.md`|Skeleton for documenting your non-obvious wiring (auth wrappers, tenant isolation, webhooks, server-only boundary).|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    166,
+    157,
+    160
+   ],
+   [
+    "replace",
+    166,
+    167,
+    160,
+    161,
+    [
+     "|File|Goes in|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    161,
+    162
+   ],
+   [
+    "replace",
+    168,
+    185,
+    162,
+    179,
+    [
+     "|`docs/STACK.md`|`docs/`|**The stack decision record**: Next.js + TypeScript + Prisma + PostgreSQL, pinned conventions, the per-concern library table, integrity rules, deployment (never serverless), the CAD part-viewing architecture, and what deviating costs you.|",
+     "|`docs/DOMAIN_MODEL.md`|`docs/`|The conceptual entity model and the **invariants** that keep an ERP correct — including what must never be pruned.|",
+     "|`docs/FEATURE_CATALOG.md`|`docs/`|The menu of features an ERP-with-portal grows into, tagged by surface, with sequencing advice. A planning aid.|",
+     "|`docs/CONTROLS.md`|`docs/`|**What actually enforces the rules.** Splits every control into *guides* (steer before — docs and skills; weak) and *sensors* (observe after — types, tests, scans; strong), maps each rule to whatever enforces it, and marks which sensors **gate** a push versus which are only drift signals. Names the rules nothing enforces yet, rather than letting silence read as coverage. Home of the permanent **go-live gates**.|",
+     "|`docs/DEPLOYMENT_TARGETS.md`|`docs/`|**Where it runs.** Maps STACK.md's web + worker + Postgres shape onto a VPS, a PaaS, AWS, **AWS GovCloud**, Azure, and GCP — the four concerns that change per substrate, the two rules that never do, why Fargate honors the never-serverless pin and Lambda doesn't, the CUI egress trap, and a decision ladder that ends in \"the VPS\" for most shops.|",
+     "|`docs/MODULES.md`|`docs/`|The **boundary map** over that menu: spine vs. capability modules vs. integration modules vs. dimensions, the dependency graph, the module contract, and the shared integration scaffold. Answers \"what can I leave out?\" — including AS9100 doc control, the CAD/OpenCascade module, Toolpath DFM, and the CMMC posture.|",
+     "|`docs/modules/`|`docs/`|Long-form detail for the three integrations with the most of it — Toolpath, transactional email, and cloud file storage. `MODULES.md` keeps each one's summary and the facts that are expensive to learn late (Toolpath speaks **millimetres**; email **blocks portal login**; the app owns the rev letter, not Dropbox). These pages are what you read when you actually build one.|",
+     "|`docs/PORTAL_UX.md`|`docs/`|Portal UX + accessibility baseline — required states, keyboard/semantic-HTML rules. MUST for portal (👤) and public (🌐) UI work.|",
+     "|`docs/WHEN-IT-GOES-WRONG.md`|`docs/`|**Read this one before you need it.** Written for the owner, not the AI: the warning signs that a stretch has gone sideways, the phrase to type when you are lost, the expensive rabbit holes named in order, what can and cannot be undone, and the secrets rule. The single habit it asks for is committing when something works.|",
+     "|`docs/GITHUB.md`|`docs/`|**Making a red build actually stop something.** GitHub blocks nothing by default: a failing check leaves the merge button green. Six settings, with both the click path and the `gh` command — required status checks, secret-scanning push protection, Dependabot, a read-only workflow token, a deploy environment that waits for a human, and when CODEOWNERS starts being worth it. These live in GitHub's settings, so no check in this repo can see them.|",
+     "|`.github/workflows/deploy.yml.template` + `docs/runbooks/Dockerfile.template`|root|**The deploy, gated.** A workflow that will not start unless the gates pass (`needs:`) and will not proceed without a human click (a `production` environment with a required reviewer) — then checks `/api/health` afterwards rather than trusting an exit code. Four target blocks: VPS + Compose (the default), ECS/Fargate (and GovCloud), Azure Container Apps, PaaS. Each honours its own one-shot migration construct (`OPS-2`). Shipped as `.template` so a half-configured deploy cannot fire on your first push.|",
+     "|`docs/GLOSSARY.md`|`docs/`|Plain-language definitions of the terms of art in these docs — domain, security, and build/ship vocabulary.|",
+     "|`docs/TESTING-PIPELINE.md`|`docs/`|**Optional, stack-specific**: ready-to-copy Vitest + Playwright + merged-coverage + a11y pipeline. Delete if you're not on that stack.|",
+     "|`docs/runbooks/backup-restore.template.md`|rename → `backup-restore.md`|The backup set, encryption, restore procedure, rehearsal log. Fill in **before the first real client data**.|",
+     "|`docs/runbooks/deploy.template.md`|rename → `deploy.md`|The executable deploy: compose skeleton (web + worker + Postgres), migrations run exactly once, rollback. Fill in **before go-live**.|",
+     "|`docs/runbooks/incident-response.template.md`|rename → `incident-response.md`|One-page incident playbook: secret leak, breach, data loss, downtime. Fill in **before go-live**.|",
+     "|`docs/runbooks/release-checklist.template.md`|rename → `release-checklist.md`|The pre-release ritual, with `/perp-review-parity` as its anchor.|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    179,
+    180
+   ],
+   [
+    "replace",
+    186,
+    187,
+    180,
+    181,
+    [
+     "|`docs/BRAND.template.md`|rename → `docs/BRAND.md`|Company display name, logo, the one accent color (with its accessible text variant), and tone. `/perp-scope` writes it **always** — with neutral defaults in force when no brand was collected — because `/perp-build-core` depends on it.|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    190,
+    181,
+    184
+   ],
+   [
+    "replace",
+    190,
+    191,
+    184,
+    185,
+    [
+     "|File|Goes in|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    185,
+    186
+   ],
+   [
+    "replace",
+    192,
+    194,
+    186,
+    188,
+    [
+     "|`features/_TEMPLATE.md`|`features/`|Per-feature plan-doc template.|",
+     "|`features/feature_overview.md`|`features/`|Living index of your features, seeded with the Tier-0 set.|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    197,
+    188,
+    191
+   ],
+   [
+    "replace",
+    197,
+    198,
+    191,
+    192,
+    [
+     "|Skill|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    192,
+    193
+   ],
+   [
+    "replace",
+    199,
+    212,
+    193,
+    206,
+    [
+     "|`/perp-scope`|**Run this first.** Guided-start interview (~30 min, or ~10 in express mode; plain language): your business, volume and who-sees-what, how you quote, billing model, deposits, shop floor, shipping, certification and regulated data, portal, notifications, where files live, stock, goals, and the one feature you wish you had → fills the CLAUDE.md `<TODO>`s, writes `docs/SCOPE.md` + `docs/BRAND.md` + `docs/VOICE.md`, proposes what to prune and build first.|",
+     "|`/perp-build-core`|**Run this second — the magic moment.** One pass, no questions: both shells, both dashboards (your pain point top-left), Settings pre-filled, your spine's screens in your vocabulary, portal faces, SAMPLE data so everything's clickable, dev-mode sessions behind real auth wrappers — ends with a running URL and \"what should we make real first?\"|",
+     "|`/perp-feature <name>`|Scaffold a `features/<name>.md` plan doc and register it in the index. **The one-minute demo.**|",
+     "|`/perp-check`|Full verification suite. Per-step `<TODO>` guard — runs what's configured, reports what isn't, never improvises.|",
+     "|`/perp-commit`|Stage + commit locally (secret-file guard, no AI attribution). **Never pushes on a bare \"commit\".**|",
+     "|`/perp-push`|The explicit publish step; confirms before pushing to `main` (documented opt-out for solo repos).|",
+     "|`/perp-status`|Read-only session checkpoint: what changed, what's open, anything risky uncommitted (including a stale backup-rehearsal check).|",
+     "|`/perp-setup-testing`|Wire a test framework, factories, coverage, CI, and the pre-push hook from zero — hook-manager-aware, monorepo-aware.|",
+     "|`/perp-review-code`|Structural quality audit.|",
+     "|`/perp-review-testing`|Test-quality audit.|",
+     "|`/perp-review-parity`|**Drift audit between the internal app and the portal.** The signature command for this kind of app.|",
+     "|`/perp-voice`|Makes the system write like *you*, not like AI — emails, empty states, confirmations, help text. Seeded automatically from how you answered `/perp-scope` (no extra interview), so two shops adopting this kit don't ship the same copy. Security error text, a11y labels, and money/date/legal strings are excluded by design.|",
+     "|`/panel-review`|16-perspective product review (UX **and** depth/correctness). Works day one. Note: if you also keep a personal copy of this skill, project and user copies both load — keep them identical or delete one.|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    215,
+    206,
+    209
+   ],
+   [
+    "replace",
+    215,
+    216,
+    209,
+    210,
+    [
+     "|File|Goes in|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    210,
+    211
+   ],
+   [
+    "replace",
+    217,
+    223,
+    211,
+    217,
+    [
+     "|`.gitignore`|repo root|Secrets/artifacts ignore list — verify it covers your stack **before the first commit**. Also ignores where **review, audit and screenshot output** lands (`reviews/`, `screenshots/`, `shots/`, `docs/reviews/`, `*.review.md`, `panel-review-*.md`) and scratch working files (`*.draft.md`, `*.bak`). Those state plainly where the product is weak, or show it — that candour is the point and is meant to stay local; the *fixes* are what reach the repo. Images are **not** blanket-ignored, so a logo referenced by `BRAND.md` still commits.|",
+     "|`.env.example`|repo root|Placeholder env contract (no real secrets). Copy to `.env`, fill in, and add a startup check for required vars.|",
+     "|`.claude/settings.json`|`.claude/`|Two things. (1) Permission denies for Claude Code's file Read/Edit tools on `.env` variants, keys, and credentials (`.env.example` is deliberately readable). **Boundaries**: shell output is not covered, and none of it applies in other AI tools — the `secure_coding.md` § 8 rules are the defense there. (2) A **SessionStart hook** — **executable shell that runs automatically at session start** — that auto-starts `/perp-scope` when `docs/SCOPE.md` is missing. ⚠️ **Treat this file like CI config**: review every change to it in a PR, and never merge an edit to the `hooks` block you didn't write; once a second person can land a commit, editing that one string is code execution on your machine with no permission prompt, so a freshly adopted repo goes straight into the guided setup. It emits nothing once you've been scoped, and nothing if you renamed the `perp-` prefix away — delete the `hooks` block to opt out.|",
+     "|`.github/workflows/kit-check.yml` + `scripts/kit-check.sh`|**keep the half that's yours**|Mixed: some checks are the primer's own bookkeeping (version stamps, its cross-references) and are safe to delete. **Others bind *your* repo forever** and should be kept and wired into your CI — skill-name-matches-directory, the CLAUDE.md size budget (yours is the one that will grow), every `features/*.md` registered in the index (that's the `/perp-feature` workflow), `§` anchors resolving, the auto-scope hook still firing, and `reviews/` staying gitignored so panel reports are never committed. Deleting the lot removes the only thing enforcing the discipline the rest of this kit argues for. Your app's test CI is separately the `ci.yml` that `/perp-setup-testing` writes.|",
+     "|`LICENSE`|**reference only**|MIT, for the primer itself — keep it as `LICENSE-primer.md` or in your notes. Do NOT place it at your repo root unless you intend to MIT-license your own code.|",
+     "|`CHANGELOG.md`|reference only|The primer's own version history — check it when a new primer version ships.|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    250,
+    217,
+    244
+   ],
+   [
+    "delete",
+    250,
+    252,
+    244,
+    244
+   ],
+   [
+    "equal",
+    252,
+    258,
+    244,
+    250
+   ],
+   [
+    "replace",
+    258,
+    268,
+    250,
+    260,
+    [
+     " words mean anything to you, that's fine — ask Claude Code to walk you",
+     " through installing them before going further.",
+     " - **Claude Code** (paid subscription) — this kit is a set of files it reads.",
+     " - **Node.js** (LTS) and **git**.",
+     " - **A Postgres you can reach.** `/perp-build-core` needs a real database",
+     " and will stop before writing anything if there isn't one. Docker is the",
+     " easiest route (`docker run -d -e POSTGRES_PASSWORD=devpw -p 5432:5432",
+     " postgres:17`), but you don't have to install anything —",
+     " `docs/STACK.md` § Getting a database has a no-installer option that",
+     " unzips, runs, and deletes cleanly."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    269,
+    260,
+    261
+   ],
+   [
+    "replace",
+    269,
+    276,
+    261,
+    268,
+    [
+     " **And one thing to start now rather than later:** if you'll have a",
+     " customer portal, customer login is a **magic link**, so the portal cannot",
+     " work until email sends from a domain you've verified — which means adding",
+     " DNS records and waiting. **Begin domain verification in week one**, even",
+     " though you won't send for a while. Development is never blocked by it",
+     " (dev writes the email to the console), but go-live is.",
+     " `docs/MODULES.md` § Transactional email has the order to do it in."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    278,
+    268,
+    270
+   ],
+   [
+    "replace",
+    278,
+    279,
+    270,
+    271,
+    [
+     " primer.** Either click **Use this template** on GitHub, or:"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    286,
+    271,
+    278
+   ],
+   [
+    "replace",
+    286,
+    293,
+    278,
+    285,
+    [
+     " ⚠️ **Why this matters more than it looks.** If you clone the primer and",
+     " start working in it, `origin` still points at a public repository. Your",
+     " `docs/SCOPE.md` will hold your billing model, your margins policy, your",
+     " client list, and your regulated-data answers — and a `/perp-push` to a",
+     " fork publishes all of it. `/perp-scope` refuses to run if `origin` is",
+     " still the primer, but get this right at step 1 rather than relying on",
+     " the guard."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    285,
+    286
+   ],
+   [
+    "replace",
+    294,
+    298,
+    286,
+    290,
+    [
+     " Then: **record the primer version** (top of this file) in your repo, and",
+     " **commit the pristine copy first**, so you can diff your adaptations and",
+     " future primer releases against it. Prove it works with",
+     " `/perp-feature invoicing` — a scaffolded plan doc in under a minute."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    290,
+    291
+   ],
+   [
+    "replace",
+    299,
+    305,
+    291,
+    297,
+    [
+     " billing and datetime decisions, and your brand/scope docs",
+     " conversationally. The default stack (Next.js + TypeScript + Prisma +",
+     " PostgreSQL — `docs/STACK.md`) simply applies; it isn't a question",
+     " unless you bring a preference or an existing codebase. Provider",
+     " choices (which storage/payment service) wait for `/perp-feature`'s",
+     " feature interview — scope collects capabilities, not vendors."
+    ]
+   ],
+   [
+    "equal",
+    305,
+    306,
+    297,
+    298
+   ],
+   [
+    "replace",
+    306,
+    312,
+    298,
+    304,
+    [
+     " and the runbook templates. **Leave the ones inside `.claude/skills/`",
+     " alone until your stack exists in code**: filling `/perp-check`'s commands",
+     " before there's a `package.json` turns its honest \"not configured\" into",
+     " failures you can't diagnose. `/perp-setup-testing` fills those when the",
+     " time comes. Easiest route: ask Claude *\"which TODOs do I still need to",
+     " answer?\"* rather than searching by hand."
+    ]
+   ],
+   [
+    "equal",
+    312,
+    313,
+    304,
+    305
+   ],
+   [
+    "replace",
+    313,
+    317,
+    305,
+    309,
+    [
+     " shop does not need SSO, retainers, or a partner program on day one. Don't",
+     " carry dead rules forward — but read `DOMAIN_MODEL.md`'s \"what's prunable",
+     " and what isn't\" note first: the invariants, invoice immutability, and",
+     " tenant isolation are not on the menu."
+    ]
+   ],
+   [
+    "equal",
+    317,
+    318,
+    309,
+    310
+   ],
+   [
+    "replace",
+    318,
+    321,
+    310,
+    313,
+    [
+     " place — it's self-deleting and prompts Claude to create the things this",
+     " primer intentionally doesn't ship (`ARCHITECTURE.md`, CI, runbooks) at the",
+     " right moments. Check items off; delete the section when all are done."
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    313,
+    314
+   ],
+   [
+    "replace",
+    322,
+    330,
+    314,
+    322,
+    [
+     " full order: `DOMAIN_MODEL.md` § What to build first): Phase One is",
+     " the whole clickable skeleton in one pass — both shells, dashboards,",
+     " settings, your spine's screens, sample data, dev-mode sessions",
+     " behind real auth wrappers. Phase Two is driven by what you ask for",
+     " next — money flow, invoicing + audit log, real login before anyone",
+     " else touches it — with **each feature's portal face shipping in the",
+     " same phase** (the portal is a dimension, never a follow-up project).",
+     " Resist building the whole catalog at once."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    348,
+    322,
+    340
+   ],
+   [
+    "delete",
+    348,
+    350,
+    340,
+    340
+   ],
+   [
+    "equal",
+    350,
+    356,
+    340,
+    346
+   ],
+   [
+    "replace",
+    356,
+    359,
+    346,
+    349,
+    [
+     " **github.com/ZapCon1/erp-portal-primer**, or use GitHub's",
+     " \"Watch → Releases\" for notifications. Questions or a defect to",
+     " report: **chris@zappettiniconsulting.com**."
+    ]
+   ],
+   [
+    "equal",
+    359,
+    360,
+    349,
+    350
+   ],
+   [
+    "replace",
+    360,
+    365,
+    350,
+    355,
+    [
+     " further.** Anything before **v0.19.0** predates the public repo, has no",
+     " diff base you could act on, and is kept only as history. Releases may",
+     " come in bursts (they did during the kit's bootstrap; expect batched,",
+     " occasional ones from here; pre-1.0 may still reorganize files).",
+     " Security-section changes are do-not-skip."
+    ]
+   ],
+   [
+    "equal",
+    365,
+    366,
+    355,
+    356
+   ],
+   [
+    "replace",
+    366,
+    371,
+    356,
+    361,
+    [
+     " step 1) **once, against the latest tag** — no need to walk",
+     " intermediate tags — then apply the hunks that touch files you kept.",
+     " Your filled `<TODO>`s and pruned sections stay yours. (History note:",
+     " the public repo starts at **v0.19.0**; earlier versions were",
+     " pre-release and have no public diff base — re-adopt from current.)"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    379,
+    361,
+    369
+   ],
+   [
+    "delete",
+    379,
+    381,
+    369,
+    369
+   ],
+   [
+    "equal",
+    381,
+    387,
+    369,
+    375
+   ],
+   [
+    "replace",
+    387,
+    388,
+    375,
+    376,
+    [
+     "|When|Ritual|Rough cost|"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    389,
+    376,
+    377
+   ],
+   [
+    "replace",
+    389,
+    400,
+    377,
+    386,
+    [
+     "|Every commit|Type check + tests run (`/perp-check` on significant changes)|seconds–minutes|",
+     "|Every push|Pre-push hook (fast gate)|under ~90s, by design|",
+     "|Long sessions|`/perp-status` checkpoint|one minute|",
+     "|Every feature|`features/<name>.md` plan + Progress updates|15–30 min over the feature's life|",
+     "|Every release|`release-checklist.md`, anchored by `/perp-review-parity`|30 min–2 h, scales with surface|",
+     "|Quarterly|Backup **restore rehearsal** (`/perp-status` nags when stale)|~1 h|",
+     "|Quarterly (or per framework minor)|**Dependency/framework upgrade pass** — audit, changelog review (Better Auth is pinned exact), migration work (STACK.md § Honest costs)|1–4 h|",
+     "|When a schema or scope decision changes|Update DOMAIN_MODEL/SCOPE **in the same commit** (perp-scope update mode helps)|minutes|",
+     "|Per primer release (batched is fine)|Diff + selectively merge (see Staying current)|15–60 min|"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    404,
+    386,
+    390
+   ],
+   [
+    "replace",
+    404,
+    406,
+    390,
+    392,
+    [
+     " still `<TODO>`. Run `/perp-setup-testing` to fill the testing ones; it",
+     " reports exactly which steps remain."
+    ]
+   ],
+   [
+    "equal",
+    406,
+    407,
+    392,
+    393
+   ],
+   [
+    "replace",
+    407,
+    411,
+    393,
+    397,
+    [
+     " auto-scope *session* hook, which is a convenience, not the mechanism.",
+     " It stays quiet if hooks are disabled, if you're in another AI tool, or on",
+     " a shell that can't run its POSIX one-liner (Windows without Git Bash).",
+     " Nothing is broken: just type `/perp-scope`. That always works."
+    ]
+   ],
+   [
+    "equal",
+    411,
+    412,
+    397,
+    398
+   ],
+   [
+    "replace",
+    412,
+    416,
+    398,
+    402,
+    [
+     " session hook. It stops on its own the moment `docs/SCOPE.md` exists; to",
+     " silence it now, delete the `hooks` block from `.claude/settings.json`.",
+     " Adopting into an existing codebase? It detects that and switches to",
+     " brownfield advice instead of pushing the interview."
+    ]
+   ],
+   [
+    "equal",
+    416,
+    417,
+    402,
+    403
+   ],
+   [
+    "replace",
+    417,
+    420,
+    403,
+    406,
+    [
+     " personal one at `~/.claude/skills/`. **The project copy is the one to",
+     " keep**: delete `~/.claude/skills/panel-review/`. Editing the wrong copy is",
+     " a change that silently does nothing."
+    ]
+   ],
+   [
+    "equal",
+    420,
+    421,
+    406,
+    407
+   ],
+   [
+    "replace",
+    421,
+    425,
+    407,
+    411,
+    [
+     " it working. (Two different hooks share the word: the git pre-push hook",
+     " runs your tests; the session hook above starts the interview.) Fix the",
+     " failure (`/perp-check` shows it), then push again. `--no-verify` is for",
+     " genuine emergencies, not red suites."
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    411,
+    412
+   ],
+   [
+    "replace",
+    426,
+    428,
+    412,
+    414,
+    [
+     " per-clone config; run `npm ci` (the `prepare` script re-activates it)",
+     " or re-run `git config core.hooksPath .githooks`."
+    ]
+   ],
+   [
+    "equal",
+    428,
+    429,
+    414,
+    415
+   ],
+   [
+    "replace",
+    429,
+    432,
+    415,
+    418,
+    [
+     " `core.hooksPath` blindly. Unset it (`git config --unset core.hooksPath`)",
+     " and put the gate in `.husky/pre-push` instead; current",
+     " `/perp-setup-testing` checks for this before touching hook config."
+    ]
+   ],
+   [
+    "equal",
+    432,
+    433,
+    418,
+    419
+   ],
+   [
+    "replace",
+    433,
+    434,
+    419,
+    420,
+    [
+     " personal copy. Keep them identical or delete one."
+    ]
+   ],
+   [
+    "equal",
+    434,
+    435,
+    420,
+    421
+   ],
+   [
+    "replace",
+    435,
+    437,
+    421,
+    423,
+    [
+     " above; the skills are Claude Code layout, and the settings.json",
+     " protections don't transfer."
+    ]
+   ],
+   [
+    "equal",
+    437,
+    438,
+    423,
+    424
+   ],
+   [
+    "replace",
+    438,
+    440,
+    424,
+    426,
+    [
+     " recorded with `git update-index --chmod=+x .githooks/pre-push`",
+     " (`/perp-setup-testing` does this)."
+    ]
+   ],
+   [
+    "equal",
+    440,
+    441,
+    426,
+    427
+   ],
+   [
+    "replace",
+    441,
+    443,
+    427,
+    429,
+    [
+     " rotation protocol, immediately. Deleting the message or commit is not",
+     " a fix."
+    ]
+   ],
+   [
+    "equal",
+    443,
+    444,
+    429,
+    430
+   ],
+   [
+    "replace",
+    444,
+    446,
+    430,
+    432,
+    [
+     " checkpoints each phase to `docs/SCOPE.draft.md`; re-run `/perp-scope`",
+     " and it resumes from the first unanswered question."
+    ]
+   ],
+   [
+    "equal",
+    446,
+    447,
+    432,
+    433
+   ],
+   [
+    "replace",
+    447,
+    450,
+    433,
+    436,
+    [
+     " exists yet (the kit ships none). The step reports `⊘ N/A at this",
+     " stage` until your schema exists; if it's erroring instead, your",
+     " perp-check copy predates v0.11.0."
+    ]
+   ],
+   [
+    "equal",
+    450,
+    451,
+    436,
+    437
+   ],
+   [
+    "replace",
+    451,
+    455,
+    437,
+    441,
+    [
+     " youngest pinned dependency: roll back to the pinned exact version",
+     " (lockfile), read its changelog for session/cookie/plugin changes, and",
+     " see STACK.md's auth rows — including the hand-rolled-sessions",
+     " fallback if the two-instance setup fights the new version."
+    ]
+   ],
+   [
+    "equal",
+    455,
+    456,
+    441,
+    442
+   ],
+   [
+    "replace",
+    456,
+    459,
+    442,
+    445,
+    [
+     " pattern-matches all `.env*` names; the file is placeholders only. Use",
+     " `[allow-secret]` for that one read — never a standing `[allow-all]`",
+     " (CLAUDE.md § Security has the framing)."
+    ]
+   ],
+   [
+    "equal",
+    459,
+    460,
+    445,
+    446
+   ],
+   [
+    "replace",
+    460,
+    464,
+    446,
+    450,
+    [
+     " search-and-replace deliberately skips CHANGELOG.md, and kit-check",
+     " knows to exclude it; if you kept the workflow, update its skill-name",
+     " checks for your new prefix or delete it (it only guards the primer's",
+     " own consistency)."
+    ]
+   ],
+   [
+    "equal",
+    464,
+    465,
+    450,
+    451
+   ],
+   [
+    "replace",
+    465,
+    469,
+    451,
+    453,
+    [
+     " job: correct the wording anywhere and it updates `docs/VOICE.md`, so",
+     " the fix sticks instead of being re-made next week."
+    ]
+   ],
+   [
+    "equal",
+    469,
+    473,
+    453,
+    457
+   ],
+   [
+    "replace",
+    473,
+    475,
+    457,
+    459,
+    [
+     " codebase. Translate `DOMAIN_MODEL.md` into your Prisma schema yourself",
+     " (or your ORM of choice, if you deviated)."
+    ]
+   ],
+   [
+    "equal",
+    475,
+    476,
+    459,
+    460
+   ],
+   [
+    "replace",
+    476,
+    477,
+    460,
+    461,
+    [
+     " template once you have non-obvious wiring."
+    ]
+   ],
+   [
+    "equal",
+    477,
+    478,
+    461,
+    462
+   ],
+   [
+    "replace",
+    478,
+    484,
+    462,
+    466,
+    [
+     " machine-specific; `/perp-setup-testing` writes the starting `ci.yml`",
+     " when the stack exists. (The shipped `kit-check.yml` only guards the",
+     " primer's own cross-references; `scripts/README.md` says which checks are",
+     " ours to delete and which bind your repo.)"
+    ]
+   ],
+   [
+    "equal",
+    484,
+    488,
+    466,
+    470
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "e38a932fead4+2": {
+  "fn": "sahil0x01/prefill",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Open Prefill · Run locally · Contribute · Good first issues"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Watch the one-minute Prefill tour"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    12,
+    7,
+    12
+   ],
+   [
+    "replace",
+    12,
+    20,
+    12,
+    20,
+    [
+     "|App|Highlights from the one-minute tour|",
+     "|---|---|",
+     "|Notes|**0:03** Check off a launch list and connect ideas on a drawing canvas.|",
+     "|Journal|**0:12** Sketch on a page, move a photo and revisit the month.|",
+     "|Tasks|**0:24** Schedule a task in a sentence, move a Kanban card and check the calendar.|",
+     "|Drive|**0:36** Preview a CSV and choose who can open a shared file.|",
+     "|Docs|**0:42** Write a brief with a live table from Sheets.|",
+     "|Sheets|**0:48** Edit a budget, select a range and turn a chart into a heatmap.|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "Books opens PDFs and EPUBs from Drive and keeps private annotations in separate encrypted records. Reader implementation · Browser checks"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    34,
+    22,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "Open local signup and create a test account. The first run builds the Rust API and React app and starts PostgreSQL 17 in Docker. The preview uses a separate local database and generates its own service configuration."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    40,
+    35,
+    40
+   ],
+   [
+    "replace",
+    40,
+    43,
+    40,
+    43,
+    [
+     "- One React app loads the module for the current product URL. Notes, Journal and Tasks keep their own editors, offline storage and tests. Drive, Books, Docs and Sheets share file and editor components.",
+     "- One Rust API serves Accounts, Notes, Drive, Journal and Tasks on one listener. Accounts manages sign-in, sessions and storage limits. Drive reuses the Notes storage code with its own schema. Books, Docs and Sheets keep their encrypted records in Drive.",
+     "- The landing page and Learn have their own npm projects. See deployment notes for the production setup."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    43,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "Pick a frontend issue or a backend issue. Each starter issue points to a source file and describes how to check your change. The contributor guide covers setup, focused tests and pull requests."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    49,
+    47,
+    49
+   ],
+   [
+    "replace",
+    49,
+    51,
+    49,
+    50,
+    [
+     "The code is licensed under MIT. Written material in `prefill-learn/src/content/` is licensed under CC BY 4.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "6344d3759ec9+2": {
+  "fn": "mhattaprima/bracketku",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    27,
+    7,
+    27
+   ],
+   [
+    "replace",
+    27,
+    34,
+    27,
+    34,
+    [
+     "|Prinsip|Penerapan di BracketKu|File Terkait|",
+     "|:---|:---|:---|",
+     "|**S — Single Responsibility**|Setiap class memegang satu tanggung jawab jelas: validasi (`FormRequest`), otorisasi (`TournamentPolicy`), transformasi JSON (`Resources`), label ronde (`RoundLabelFormatter`), dan logika domain terpisah per service (`SlugGenerator`, `TournamentService`, `ParticipantService`, `BracketGeneratorService`, `MatchResultService`, `AuthService`).|`app/Services/*`, `app/Policies/*`, `app/Http/Requests/*`, `app/Http/Resources/*`|",
+     "|**O — Open/Closed**|Menambah format turnamen baru (misal Double Elimination) atau mode seeding baru cukup menambahkan implementasi baru dan mendaftarkannya ke registry tanpa mengubah `BracketGeneratorService`.|`BracketStrategyRegistry`, `SeedingStrategyRegistry`, `SingleEliminationStrategy`|",
+     "|**L — Liskov Substitution**|Setiap implementasi `BracketStrategyInterface` & `SeedingStrategyInterface` patuh pada kontrak yang sama — terbukti dengan unit test menggunakan `InMemoryMatchRepository` tiruan.|`app/Contracts/Strategies/*`, `tests/Unit/SingleEliminationStrategyTest.php`|",
+     "|**I — Interface Segregation**|Kontrak repository dipisah berdasarkan kebutuhan. `TournamentApiController` dan `PublicTournamentController` hanya bergantung pada kontrak baca (`TournamentReadRepositoryInterface`).|`app/Contracts/Repositories/*`|",
+     "|**D — Dependency Inversion**|Service dan controller bergantung pada interface, bukan implementasi Eloquent langsung. Seluruh binding diatur terpusat di `AppServiceProvider`.|`app/Providers/AppServiceProvider.php`|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    41,
+    34,
+    41
+   ],
+   [
+    "replace",
+    41,
+    86,
+    41,
+    42,
+    [
+     "…（45 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    90,
+    42,
+    46
+   ],
+   [
+    "replace",
+    90,
+    95,
+    46,
+    51,
+    [
+     "|Method|Endpoint|Keterangan|",
+     "|:---|:---|:---|",
+     "|`GET`|`/api/tournaments`|Daftar turnamen publik (mendukung filter `?category=`, `?status=`, `?per_page=`)|",
+     "|`GET`|`/api/tournaments/{slug}`|Detail turnamen & daftar peserta|",
+     "|`GET`|`/api/tournaments/{slug}/bracket`|Bagan pertandingan terkelompok per ronde lengkap dengan label (`Perempat Final`, `Semifinal`, `Final`)|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    102,
+    51,
+    58
+   ],
+   [
+    "replace",
+    102,
+    117,
+    58,
+    59,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    123,
+    59,
+    65
+   ],
+   [
+    "replace",
+    123,
+    125,
+    65,
+    67,
+    [
+     " 1. **Cup Futsal SMK 2026** (6 tim, `draft` — siap dites auto-generate `BYE`)",
+     " 2. **MLBB Classmeet Season 4** (8 tim, `ongoing` — QF1 & QF2 selesai, 3 match siap input skor)"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    148,
+    67,
+    90
+   ],
+   [
+    "replace",
+    148,
+    149,
+    90,
+    91,
+    [
+     "Proyek ini menggunakan lisensi MIT."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "db082c08dd56+2": {
+  "fn": "mem9-ai/tidblink-sdk",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "The TypeScript SDK lives in `typescript/`. It targets Node.js"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "The Python SDK lives in `python/`. It follows the TypeScript"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    19,
+    12,
+    19,
+    [
+     "- TypeScript quick start",
+     "- Python quick start",
+     "- Examples by scenario and language",
+     "- Contributing",
+     "- Release process",
+     "- Changelog",
+     "- Security policy"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    31,
+    19,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "the TypeScript README for the supported"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    41,
+    32,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "For the Python SDK, see `python/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    44,
+    42,
+    44
+   ],
+   [
+    "replace",
+    44,
+    46,
+    44,
+    45,
+    [
+     "Apache-2.0. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

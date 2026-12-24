@@ -3977,5 +3977,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e1087ad1b80c": {
+  "identity": {
+   "one_liner": "ClickHouse 官方 ODBC 驱动，通过 ODBC 管理器将 ClickHouse 作为数据源接入",
+   "review": "clickhouse-odbc 是 ClickHouse 官方提供的 ODBC 驱动实现，用于让支持 ODBC 的应用程序以 ClickHouse 为数据源读取数据。它支持 Windows（MDAC/WDAC）、UnixODBC 和 iODBC 三种驱动管理器，提供各平台预编译包，也可从源码构建。安装时驱动与应用须为同架构且使用同一驱动管理器；官方建议搭配 24.11 及以上版本的 ClickHouse 服务器。配置通过注册驱动和定义 DSN（设置 Url、认证、TLS、压缩等参数）完成。",
+   "highlights": [
+    "提供 Windows（.msi 及免安装 zip）、Linux x86_64、macOS arm64（UnixODBC）的预编译包，支持 brew install 及源码构建",
+    "DSN 参数支持 HTTP/HTTPS 协议、用户名密码与 JWT/OAuth 访问令牌、TLS 客户端证书、数据压缩、扩展日志等配置",
+    "兼容三种 ODBC 驱动管理器：MDAC/WDAC、UnixODBC、iODBC"
+   ],
+   "use_cases": [
+    "通过 ODBC 接口（如 BI 工具、报表软件）连接 ClickHouse 读取数据的场景",
+    "Windows/Linux/macOS 上需经 MDAC、UnixODBC 或 iODBC 管理器接入 ClickHouse 的应用集成",
+    "需要 TLS 客户端证书或 OAuth/JWT 令牌认证方式连接 ClickHouse（含 ClickHouse Cloud）的部署"
+   ]
+  },
+  "sha": "e1087ad1b80c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dbb611822bd9": {
+  "identity": {
+   "one_liner": "面向 KDE 文件管理器的右键服务菜单合集，基于 Freedesktop Desktop Entry 规范实现。",
+   "review": "该项目是一组 Dolphin/KDE 服务菜单（INI 格式 desktop 文件），可在 Dolphin、Krusader、Konqueror、KFind 的上下文菜单中调用外部工具处理选中的文件或文件夹。每个服务仅打包 desktop 文件与安装脚本，命令写入 desktop 文件内，兼容 Bash/Dash，通过 KDialog 提供多语言消息，支持 KDE 4、Plasma 5 与 Plasma 6。可通过 KDE Store、Makefile 或 servicemenuinstaller 安装。",
+   "highlights": [
+    "包含约 17 个服务菜单，涵盖邮件附件发送（Thunderbird/Betterbird）、剪贴板操作（Klipper）、yt-dlp/youtube-dl 下载、ClamAV 扫描、gVIM/Kate/Lazygit/Midnight Commander 打开等",
+    "安装器提供安装、卸载及测试模式（make test）验证运行要求；翻译按系统 LANG 变量自动选择",
+    "遵循 Freedesktop Desktop Entry Specification，POSIX 兼容 Bash 与 Dash，支持 KDE 4、Plasma 5、Plasma 6 三代环境"
+   ],
+   "use_cases": [
+    "在 Dolphin 等文件管理器中右键直接以 gVIM、Kate、Konsole、Yakuake 等工具打开或处理选中文件/文件夹",
+    "在文件管理器上下文菜单中调用 ClamAV 扫描目录，或将文件作为附件通过 Thunderbird/Betterbird 发送",
+    "需要通过 KDE Store、Makefile 或 servicemenuinstaller 多种方式安装/卸载服务菜单的 KDE 用户"
+   ]
+  },
+  "sha": "dbb611822bd9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "376e930f21b6": {
+  "identity": {
+   "one_liner": "面向 OceanBase MySQL/Oracle 租户模式的托管 ADO.NET 数据提供程序",
+   "review": "该项目以单一驱动连接 OceanBase 的 MySQL 与 Oracle 兼容租户，共享协议基础设施，同时按模式保留 SQL、绑定、类型与元数据实现。通过 NuGet 包发布，提供连接、命令、参数、读取器、事务、连接池、TLS、XA 等能力。项目状态为实验性，仅在选定环境（OceanBase 4.4.2.2、Windows、指定 TLS 配置）有实测证据，明确声明不承诺完整原生驱动兼容性。",
+   "highlights": [
+    "以单个提供程序支持 MySQL 与 Oracle 两种租户兼容模式，兼容模式默认 Auto 自动检测，可显式指定并在模式不匹配时使 Open 失败",
+    "实现 ADO.NET 连接、命令、参数、读取器与事务 API，附带可选依赖注入集成包，目标 netstandard2.0/2.1 与 net8.0/9.0/10.0",
+    "TLS 默认 VerifyFull 验证证书信任与主机名，支持连接池；结果未知的已发送操作不会自动重放"
+   ],
+   "use_cases": [
+    "在 .NET 应用中通过 ADO.NET 接口访问 OceanBase MySQL 或 Oracle 兼容租户",
+    "需要依赖注入集成或跨 netstandard2.0 至 net10.0 多目标部署的数据访问层",
+    "接受实验性状态、需直连 OceanBase 并按文档配置 TLS 与连接池的场景"
+   ]
+  },
+  "sha": "376e930f21b6",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

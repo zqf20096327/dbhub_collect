@@ -3796,5 +3796,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "12306cf22fbe": {
+  "identity": {
+   "one_liner": "针对 Adminer 数据库管理工具的定制化集合包",
+   "review": "dg/adminer 是 Adminer 数据库管理工具的定制包，包含界面样式、SQL 自动补全、导出 PHP 代码（Nette Database / Nette Forms）、菜单滚动位置记忆及生产/开发服务器视觉区分等插件。通过 composer 安装，在文档根目录创建 index.php 引入入口文件即可运行。项目文档声明仅支持 3.4 版本，更早版本不再获得修复。",
+   "highlights": [
+    "提供 SQL 自动补全插件，使用 tab 键触发补全",
+    "支持导出为 Nette Database 和 Nette Forms 的 PHP 代码",
+    "通过红色顶边框视觉区分生产服务器，支持环境变量自动登录与 https 重定向"
+   ],
+   "use_cases": [
+    "需要通过浏览器管理 MySQL、PostgreSQL、SQLite、Oracle、MongoDB、Elasticsearch 等数据库",
+    "使用 Nette 框架开发，需要将表结构导出为 PHP 代码",
+    "希望在本地等非公开环境中配置自动登录"
+   ]
+  },
+  "sha": "12306cf22fbe",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "129c3bc304d8": {
+  "identity": {
+   "one_liner": "VideoDB 的 Python SDK，以编程方式访问其无服务器视频基础设施。",
+   "review": "该 SDK 提供对 VideoDB 视频基础设施的编程访问，用于将视频作为结构化数据处理。面向构建 AI 应用的开发者，通过 pip 安装、API Key 连接。核心机制为 Understand→Index→Retrieve 三段流水线：分析器生成带时间戳的工件，再据此建立索引供语义搜索、结构化查询等检索使用，另含编辑器与实时流等模块。",
+   "highlights": [
+    "提供 upload、generate_stream、understand、index、search 等方法，支持视频、音频和图像的上传、索引与语义检索",
+    "内置 spoken_words、vlm、object_detection、ocr 等分析器类型，理解结果可独立查看、列举和删除",
+    "包含多轨时间线编辑器（Assets/Clips/Tracks/Timeline 四层结构），以及实时流处理、屏幕录制、生成式媒体、配音翻译、转码等模块"
+   ],
+   "use_cases": [
+    "为 AI 应用或 Agent 构建视频语义搜索与检索（RAG）管道",
+    "通过代码实现多轨视频合成、字幕叠加与缩略图生成",
+    "处理实时视频流、录制会议或桌面屏幕并生成转录"
+   ]
+  },
+  "sha": "129c3bc304d8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef4b56287367": {
+  "identity": {
+   "one_liner": "将 SQLite 流式复制工具 Litestream 集成进 Django 的第三方包",
+   "review": "django-litestream 是 Litestream（SQLite 流式复制工具）的 Django 集成包，通过 pip 安装并在 INSTALLED_APPS 注册后，将 Litestream 的全部上游命令封装为 python manage.py litestream 管理命令。平台专属 wheel 内置 Litestream 二进制文件，配置从 Django settings 动态生成而无需 YAML，数据库别名可代替文件路径。限制：仅支持 Linux/macOS 的 x86_64 与 arm64，二进制遵循 Apache 2.0 许可，包本身为 MIT。",
+   "highlights": [
+    "提供 manage.py litestream 命令入口，暴露全部上游命令，并额外提供 config（生成 YAML 预览）与 verify（写入校验行、等待复制、恢复并确认）两个自有命令",
+    "配置由 Django settings 动态生成，未指定 replica 时可依据 LITESTREAM_REPLICA_* 等环境变量自动生成 S3 副本",
+    "可选 [vfs] 扩展以只读方式按页拉取云端副本（S3/GCS/Azure Blob 等），并暴露 litestream_time()/litestream_txid() 等 SQL 函数用于时间点读取"
+   ],
+   "use_cases": [
+    "生产环境中以 manage.py litestream replicate 持续复制 SQLite 数据库到 S3 等远端存储",
+    "使用 restore 的 -timestamp/-txid 参数做时间点恢复，或用 verify 命令端到端验证备份完整性",
+    "通过 VFS 只读副本别名直接查询云端数据库，无需先完整下载"
+   ]
+  },
+  "sha": "ef4b56287367",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23c3b7fb245e": {
+  "identity": {
+   "one_liner": "从官方卡牌画廊与勘误页自动抓取并归一化的 Riftbound TCG 卡牌数据库。",
+   "review": "这是一个涵盖 Riftbound（英雄联盟 TCG）五套约 1080 张卡牌的机器可读数据库，数据来源于抓取官方 Card Gallery 与勘误页，并归一化为 JSON、CSV 和 SQLite 输出。工作流每日自动抓取并与上一快照做差异比对，仅在内容变化时发布；勘误与印刷版差异通过可手工编辑的 CSV 覆盖层修正。不包含对战统计数据，适合社区工具开发者、牌组构建器和对战日志类应用使用。",
+   "highlights": [
+    "每日 06:00 UTC 自动抓取并生成带日期标签的快照，仅在数据有变化时发布",
+    "同时保留 abilityOriginal（印刷原文）与 abilityCorrected（勘误后）字段，并提供手工覆盖层",
+    "提供 JSON、CSV、Prisma 管理的 SQLite 三种格式，以及 744×1039 原始分辨率卡图 URL"
+   ],
+   "use_cases": [
+    "为牌组构建器或卡牌查询工具提供结构化卡牌数据源",
+    "通过 GitHub releases 固定日期快照实现可复现的数据引用",
+    "通过 Hugging Face datasets 接口直接加载数据用于分析或原型开发"
+   ]
+  },
+  "sha": "23c3b7fb245e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edcf0fa63068": {
+  "identity": {
+   "one_liner": "自托管的 AI 智能体应用，为每个智能体提供邮箱、审批机制和可选虚拟机",
+   "review": "Lanyard 是一个 Rails + SQLite（可换 PostgreSQL）的单体应用，配合 Node sidecar 在 Pi Durable 上运行智能体，供家庭或小团队在自己的服务器上部署。每个智能体拥有名称、邮箱、线程、指令与模型配置，可连接 Gmail、Slack、Linear 等 connector，并可经邮件、Campfire 或 Concourse 网络被访问。项目处于 1.0 之前阶段，跟踪 Rails main 和实验性的 Pi Durable，版本间可能有变更。部署需 Ruby 4.0.10、Node 22.19+、OIDC 登录提供方及模型账号。",
+   "highlights": [
+    "每个智能体拥有独立名称、邮箱地址、线程、指令和模型配置，可绑定虚拟机（Sprites、boxd、SSH 机器）运行命令",
+    "支持 Gmail、Google Calendar/Drive、Slack、Linear 连接器及任意 MCP 服务器，默认在执行高风险操作前请求确认",
+    "部署使用 Docker 和 Kamal，数据保留在自托管服务器上；登录通过 OpenID Connect，应用不存储密码"
+   ],
+   "use_cases": [
+    "家庭或小团队在自有服务器上运行多个带独立邮箱和权限审批的 AI 智能体",
+    "需要智能体定时任务、跨供应商智能体通信（Concourse 网络）或通过邮件/Telegram/电话渠道触达的场景",
+    "为每个成员提供自服务 workspace，并可将线程、笔记、文档导出为 zip 归档"
+   ]
+  },
+  "sha": "edcf0fa63068",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3405dc8253a": {
+  "identity": {
+   "one_liner": "openGauss 的托管 ADO.NET 数据提供程序，实现连接、命令、读取器、事务与数据源。",
+   "review": "该项目为 openGauss 数据库提供托管 ADO.NET 驱动，包含连接、命令、读取器、事务、批次与数据源等实现，类型沿用上游驱动命名并迁移至 netstandard2.0/2.1 与 .NET 8/9/10。面向需要通过 .NET 访问 openGauss 的开发者，另提供依赖注入、PostGIS、JSON、NodaTime 映射与 OpenTelemetry 追踪等扩展包。README 明确其验证基于 openGauss 7.0.0 单节点 PG 模式，主备切换、Unix 套接字、分布式事务等项暂未完成。",
+   "highlights": [
+    "实现 ADO.NET 提供程序模型，包含 OpenGaussConnection、OpenGaussCommand、OpenGaussDataReader 等公共类型",
+    "提供七个 NuGet 包，覆盖核心提供程序、依赖注入集成、PostGIS/JSON/NodaTime 映射及 OpenTelemetry 命令追踪",
+    "支持 PG/A/B/C/D 兼容性模式设置、TLS（SslMode 含 VerifyCA/VerifyFull）与 .NET 8+ 的 OpenGaussDataSource 独立连接池"
+   ],
+   "use_cases": [
+    ".NET 应用（含 .NET Framework 4.8 等通过 netstandard 资产支持的主机）连接并操作 openGauss 数据库",
+    "ASP.NET Core 等基于 IServiceCollection 的项目通过 AddOpenGaussConnection/AddOpenGaussDataSource 注入连接或数据源",
+    "需要命令级 OpenTelemetry 追踪或 PostGIS、NodaTime、json/jsonb 类型映射的数据访问场景"
+   ]
+  },
+  "sha": "a3405dc8253a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

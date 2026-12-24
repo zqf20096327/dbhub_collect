@@ -46012,5 +46012,1297 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "27885dc68042+2": {
+  "fn": "baranacikgoz/modular-monolith-ddd-vsa-webapi",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    12,
+    4,
+    10,
+    [
+     "CI/CD",
+     ".NET 10",
+     "PostgreSQL",
+     "RabbitMQ",
+     "Keycloak",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    18,
+    11,
+    12,
+    [
+     "Live site · Quick start · One request, end to end · What is in the box · Guardrails · Documentation"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    37,
+    12,
+    31
+   ],
+   [
+    "replace",
+    37,
+    54,
+    31,
+    32,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    58,
+    32,
+    36
+   ],
+   [
+    "replace",
+    58,
+    59,
+    36,
+    37,
+    [
+     "This is deployment isolation on demand, not full microservices. `docs/ARCHITECTURE.md` explains every decision, its trade-offs and where it stops."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    68,
+    37,
+    46
+   ],
+   [
+    "replace",
+    68,
+    86,
+    46,
+    47,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    104,
+    47,
+    65
+   ],
+   [
+    "replace",
+    104,
+    115,
+    65,
+    66,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    117,
+    66,
+    68
+   ],
+   [
+    "replace",
+    117,
+    118,
+    68,
+    69,
+    [
+     "The API refuses to boot while a module has pending migrations (see Database changes), which is why step 3 comes first."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    121,
+    69,
+    72
+   ],
+   [
+    "replace",
+    121,
+    129,
+    72,
+    80,
+    [
+     "|What|Where|",
+     "|:--|:--|",
+     "|Swagger UI (Development only)|http://localhost:5001/swagger|",
+     "|Health probes|`/health/live`, `/health/ready`, `/health/startup`, `/health/dependencies`|",
+     "|Hangfire dashboard (needs the `hangfire:manage` scope)|http://localhost:5001/hangfire|",
+     "|Aspire Dashboard (traces, metrics, structured logs)|http://localhost:18888|",
+     "|Keycloak admin console (`admin` / `admin`)|http://localhost:8080|",
+     "|RabbitMQ management (`guest` / `guest`)|http://localhost:15672|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    136,
+    80,
+    87
+   ],
+   [
+    "replace",
+    136,
+    140,
+    87,
+    88,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    142,
+    88,
+    90
+   ],
+   [
+    "replace",
+    142,
+    143,
+    90,
+    91,
+    [
+     "The second call returns `accessToken`, `refreshToken` and their expiry times. Paste the access token into Swagger's **Authorize** button, or send it as `Authorization: Bearer <token>`. More seeded users, the email and password login and the whole Keycloak model are in `keycloak/README.md`. Three requests worth watching (two modules cooperating, queued work, a warehouse connection) and a table of the usual start-up problems are in `docs/getting-started.md`."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    146,
+    91,
+    94
+   ],
+   [
+    "replace",
+    146,
+    154,
+    94,
+    102,
+    [
+     "|Module|What it owns|Database|",
+     "|:--|:--|:--|",
+     "|**IAM**|Login, registration, tokens, sessions and permissions, brokered through Keycloak. Phone + SMS OTP or email + password. Also provisions and deprovisions users for other modules (the password travels encrypted), looks up user names in bulk, lists the effective members of a role (composite roles and groups included) and grants the store-owner role when a store is approved.|None. Keycloak is the identity store.|",
+     "|**Products**|Stores (an application with email ownership proof, an approval flow, a status gate on every store and product write, an administration listing of every status), product templates and products (images, SKU, attributes, package dimensions), queued spreadsheet import and CSV export. The exemplar module: copy its shape.|Schema `Products`|",
+     "|**Inventory**|Stock levels with an immutable, sequenced movement ledger and low stock thresholds, stock reservations (a saga-shaped aggregate whose status follows the warehouse system, with a reconcile for unknown outcomes), per-store warehouse connections with encrypted, rotatable credentials, a per-provider gateway behind an address guard (and an in-memory `Dummy` provider for development), an HMAC-signed webhook that applies each delivery once and in the provider's time order, a dirty-set stock push, a queued bulk adjustment, owner-scoped `my` reads and sweep jobs.|Schema `Inventory`|",
+     "|**Notifications**|SMS, email, push (Firebase), SignalR hub, OTP issuing and verification, device registry, critical alerts to a role.|Schema `Notifications`|",
+     "|**Outbox**|Transactional outbox processor, cleanup, lag metrics and the inbox cleanup job. Loads on every instance.|Schema `Outbox`|",
+     "|**BackgroundJobs**|Hangfire server, dashboard, job metrics and the no-overlap filter. Loads on every instance.|Schema `BackgroundJobs`, created by Hangfire itself|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    161,
+    102,
+    109
+   ],
+   [
+    "replace",
+    161,
+    171,
+    109,
+    119,
+    [
+     "|Capability|What you get|",
+     "|:--|:--|",
+     "|Configuration-driven modules|`modules.json` lists the enabled modules (`\"*\"` for all). Modules are found by assembly scan and start in an explicit priority order. Outbox and BackgroundJobs are core modules that always load.|",
+     "|Compiler-enforced boundaries|No module project references another. Architecture tests and a commit guard fail the build the moment one does.|",
+     "|DDD on writes, vertical slices on reads|Writes go endpoint, aggregate method, domain event, save. Reads project straight into DTOs with `AsNoTracking`.|",
+     "|REPR minimal APIs|One folder per feature: `Endpoint.cs`, `Request.cs` with its validator inline, `Response.cs`. URL-segment API versioning (`/v1/...`); IAM and Notifications routes are version neutral.|",
+     "|Railway-oriented code|A `Result<T>` monad with `BindAsync`, `TapAsync`, `MapAsync` and `CombineAsync`. Errors carry a key, a parameter, a value and an HTTP status, and become localized `ProblemDetails`.|",
+     "|Strongly typed ids|Ids are value types with EF converters, route binding and a Swagger schema filter. A test forbids reaching into `.Value` inside a query.|",
+     "|Versioned, frozen domain events|A shipped `V1` event never changes. New shapes ship as `V2`. A contract test enforces which payload types an event may carry.|",
+     "|Schema per module|Each module owns a `DbContext` and a PostgreSQL schema, and no module reads another module's tables. All contexts share one connection string today, so giving a module its own database is a code change in the persistence setup (see `docs/ARCHITECTURE.md`, decision 6).|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    174,
+    119,
+    122
+   ],
+   [
+    "replace",
+    174,
+    182,
+    122,
+    130,
+    [
+     "|Capability|What you get|",
+     "|:--|:--|",
+     "|Transactional outbox|Events are written in the same transaction as the state change. The processor claims batches with `FOR UPDATE SKIP LOCKED`, publishes in parallel, retries with backoff, cleans up after itself and exports lag metrics.|",
+     "|Transactional inbox|Consumers inherit `IntegrationEventHandlerBase<T>`: a FusionCache pre-filter plus a `ProcessedMessages` row committed with the handler's own save. A scheduled job prunes old rows.|",
+     "|Event coalescing|Events implementing `ICoalescableIntegrationEvent` collapse into one outbox row per type and key per save, so a bulk change does not become a message storm.|",
+     "|Inter-module requests|`IInterModuleRequestClient<TRequest, TResponse>` runs over MassTransit request/response, with per-request timeouts and a dedicated receive endpoint per handler. A timeout reaches the HTTP client as `503` with `Retry-After`, a handler fault as `502`.|",
+     "|No ordering assumptions|Delivery order is never guaranteed. Ready-made projection building blocks (`ProjectionEntity`, `UpsertIfNewerAsync`) drop stale events, and a reconciliation job heals drift.|",
+     "|Trace context across hops|The trace context is stored with each outbox row and sent with the message, so a consumer in another process can continue the same trace.|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    185,
+    130,
+    133
+   ],
+   [
+    "replace",
+    185,
+    194,
+    133,
+    142,
+    [
+     "|Capability|What you get|",
+     "|:--|:--|",
+     "|Keycloak, realm as code|Users, roles, clients, flows, authorization services and seed users live in `keycloak/realm-modular-monolith.json`. Compose, tests and production start import the same file. Clients only talk to this API.|",
+     "|Two login schemes|Phone + SMS OTP for end users, email + password with email verification for staff. `identityScheme.json` picks which self-service registration and login routes exist (`PhoneNumber` or `Email`).|",
+     "|Fine-grained permissions|Endpoints declare `.RequireScope(KeycloakScopes.X.Y)`. The API asks Keycloak for a `resource#scope` decision with the caller's token and caches it per token. An administration read asks `-view-all`, its owner twin `-view-own`; one right is held by a realm role policy (`store-owner`). A test keeps code and realm in sync.|",
+     "|Sessions and devices|Every login binds a device and client. Users can list their sessions, revoke one or revoke all. Access tokens live 5 minutes and refresh tokens rotate.|",
+     "|Token reuse defence|Replaying a rotated refresh token revokes the whole user session and sends the user a security alert push.|",
+     "|Machine callers|A client-credentials sample (`ci-integration`) shows service-to-service access through a service account policy.|",
+     "|Optional captcha|reCAPTCHA with a score threshold behind the `IAM.Captcha` feature flag. A `Dummy` provider passes everything in development.|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    197,
+    142,
+    145
+   ],
+   [
+    "replace",
+    197,
+    210,
+    145,
+    158,
+    [
+     "|Capability|What you get|",
+     "|:--|:--|",
+     "|EF Core 10 on PostgreSQL|One `DbContext` per module, queries tagged with `TagWith`, unique-violation mapping through `EntityFrameworkCore.Exceptions`.|",
+     "|Multilingual full-text search|Per-row authored language, generated `tsvector` columns with GIN indexes, accent folding, relevance ranking. See `docs/full-text-search.md`.|",
+     "|Trigram and pattern indexes|`HasTrigramIndex` and `HasPatternIndex` plus `LikePattern.Contains` and `LikePattern.StartsWith` for names, codes and barcodes a user types a fragment of.|",
+     "|Automatic audit trail|Every domain event an aggregate raises is stored in `AuditLog` (type, version, payload, actor) in the same transaction. A retention job prunes it (90 days by default, per-schema overrides) and history endpoints page it with a keyset cursor.|",
+     "|Offset and keyset pagination|`PageNumber`/`PageSize` or an opaque `After` cursor with a tiebreaker. `IncludeTotal=false` skips the `COUNT(*)`.|",
+     "|S3-compatible object storage|A public store for CDN-cached objects and a private store with presigned upload and download URLs. Circuit breaker, retries and multipart uploads are configurable.|",
+     "|Caching|FusionCache with a size-bounded in-memory L1. Switch on Redis for an L2 and a backplane, with fail-safe settings for slow or failing sources.|",
+     "|Seeding|Ordered `IDatabaseSeeder`s run after the host has fully started.|",
+     "|Queued jobs|Accept, queue, poll: `JobRow`, an atomic claim, 202 answers, bounded batches with a stored cursor, a stuck-job sweep and housekeeping. Worked examples: product import and export, stock bulk adjustment.|",
+     "|Spreadsheets and CSV|Uploaded `.xlsx` and `.xls` files are read in batches (ExcelDataReader) with a row ceiling, row-level rejections and a stored list of the first errors. A CSV writer guards against formula injection, and the file is served as a download.|",
+     "|Secret protection|`SecretProtector` encrypts credentials a module must read back (AES-GCM, key from `secretProtection.json`, key id in every value so the key can be rotated through `PreviousEncryptionKeys`), and `SecretGenerator` invents the secrets a caller presents back.|"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    213,
+    158,
+    161
+   ],
+   [
+    "replace",
+    213,
+    223,
+    161,
+    171,
+    [
+     "|Capability|What you get|",
+     "|:--|:--|",
+     "|Rate limiting|Named fixed-window policies (global, SMS, email, OTP verify, registration, registration check, token create and refresh, own-store creation, store application, warehouse webhook). With Redis configured every replica shares one counter, without it an in-process limiter takes over. Each policy chooses to fail open or closed.|",
+     "|Keyed resilience pipelines|Outbound HTTP gets timeouts, retries and circuit breakers from `ResiliencyOptions`, with keyed overrides per dependency. The warehouse gateway builds one pipeline per store connection, without a retry for calls that change state, and its HTTP client refuses addresses that lead into the server's own network (no private, loopback or link-local target, no redirects, no proxy).|",
+     "|Webhook hardening|Constant-time HMAC-SHA256 verification (hex or base64, with or without `sha256=`), a secret per connection, a request body size limit, a per-connection rate limit, each delivery applied once through a delivery id table, and statuses applied in the order of the provider's own timestamp.|",
+     "|Security headers|Configurable response headers from `securityHeaders.json`: `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`.|",
+     "|Reverse proxy support|Forwarded headers honoured only from configured trusted networks.|",
+     "|Request and response logging|Size-capped body logging with per-path redaction for tokens, OTP codes, registrations, store applications and warehouse connection credentials, and path exclusions.|",
+     "|Feature management|`Microsoft.FeatureManagement` with targeting and variants, plus a `.RequireFeature(...)` endpoint filter.|",
+     "|Health checks|Separate live, ready, startup and dependency probes. PostgreSQL, RabbitMQ and Redis (when configured) gate readiness. Keycloak is reported on the dependency probe only, and only in a process that runs the IAM module, so an outage never takes the whole API out of rotation.|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    226,
+    171,
+    174
+   ],
+   [
+    "replace",
+    226,
+    233,
+    174,
+    181,
+    [
+     "|Capability|What you get|",
+     "|:--|:--|",
+     "|SMS, email, push|NetGSM, Brevo and Firebase Cloud Messaging adapters. Each has a `Dummy` provider that logs instead of sending, which startup validation rejects in Production, and a `None` provider for a deployment without that channel.|",
+     "|OTP with quotas|Configurable code length, expiry, resend interval and per-recipient and daily send caps. Templates are localized.|",
+     "|SignalR hub|`/hubs/notifications` for authenticated users, with an optional Redis backplane that production configuration requires by default.|",
+     "|Device registry|Device sessions per user, push token updates and a scheduled reconciliation job.|",
+     "|Hangfire jobs|PostgreSQL storage, a dashboard guarded by a Keycloak scope, recurring jobs that never overlap themselves, last-success gauges, and an `IsServer` switch to keep an instance out of job execution.|"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    236,
+    181,
+    184
+   ],
+   [
+    "replace",
+    236,
+    241,
+    184,
+    189,
+    [
+     "|Capability|What you get|",
+     "|:--|:--|",
+     "|OpenTelemetry|Traces and metrics over OTLP with ASP.NET Core, HTTP, EF Core, Npgsql, runtime and process instrumentation. Every module has its own `ActivitySource` and `Meter` named `ModularMonolith.{Module}`.|",
+     "|Serilog|Console, rolling compact-JSON files and an optional Seq, Elasticsearch or OTLP sink. Logs are enriched with the user, the trace and the span, and use source-generated `[LoggerMessage]` methods only.|",
+     "|Aspire Dashboard|Included in Docker Compose, so traces, metrics and logs work before you configure anything else.|"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    244,
+    189,
+    192
+   ],
+   [
+    "replace",
+    244,
+    253,
+    192,
+    201,
+    [
+     "|Capability|What you get|",
+     "|:--|:--|",
+     "|Real-infrastructure tests|xUnit v3 on Microsoft.Testing.Platform with Testcontainers (PostgreSQL, Keycloak), Respawn resets, test data that is the same on every run and NSubstitute for external APIs only.|",
+     "|CI matrix|Build, migration drift check, then one test job per module on separate runners. Release and hotfix branches, or a manual run with a tag, also build and push the Docker image.|",
+     "|Load testing|A k6 suite with buyer, store owner, new store owner and admin scenarios (50 virtual users at peak). `make perf` runs it with the Aspire Dashboard open.|",
+     "|Postman collection|`postman/ModularMonolith-API.postman_collection.json` covers the IAM, Products, Inventory and Notifications endpoints, including the HMAC-signed warehouse webhook.|",
+     "|Compose variants|Full stack, app only and performance run.|",
+     "|Localization|Turkish (default) and English through `Aigamo.ResXGenerator`, so every message is a strongly typed `IResxLocalizer` member.|",
+     "|Strict compiler|`TreatWarningsAsErrors`, `AnalysisMode all` and SonarAnalyzer on every project.|"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    258,
+    201,
+    206
+   ],
+   [
+    "replace",
+    258,
+    276,
+    206,
+    224,
+    [
+     "|Rule|Enforced by|",
+     "|:--|:--|",
+     "|A module never depends on another module|`ModuleBoundaryTests`, plus a hook that blocks `git commit` while a module `.csproj` references another|",
+     "|Integration events live only in `Common.IntegrationEvents`|`ModuleBoundaryTests`|",
+     "|Domain events carry only frozen payload types|`DomainEventContractTests`|",
+     "|Queries never compare a strongly typed id through `.Value` (EF cannot translate it)|`StronglyTypedIdQueryTests`|",
+     "|Aggregate methods take child entities, never child ids|`AggregateChildEntityParameterTests`|",
+     "|Stock ledger rows are written only by the `StockLevel` aggregate|`StockMovementWriteGuardTests`|",
+     "|Each owner and administration route asks the scope it should|`StockLevelRouteScopesTests`, `StockReservationRouteScopesTests`, `StoreRouteScopesTests`|",
+     "|Every Inventory error key has a localized text|`ErrorKeyLocalizationTests`|",
+     "|Product writes go through the store status gate|`StoreStatusGuardTests`, and the `internal` `Product` mutators|",
+     "|Every endpoint scope exists in the Keycloak realm, and every realm scope is used|`PermissionCoverageTests`|",
+     "|Handlers that bind request parts declare `[AsParameters]`|`EndpointParameterBindingTests`|",
+     "|Every model migration has a committed SQL script|`make check-migration-drift`, run in CI|",
+     "|The app never starts against an unmigrated database|`MigrationGuard`|",
+     "|The committed SQL builds the schema the app expects|`MigrationsImageTests`|",
+     "|Production never boots with a fake provider|Startup validation rejects the `Dummy` SMS, email, push and captcha providers, a fixed OTP code, a cache without Redis (unless explicitly allowed) and SignalR without a Redis backplane. Outside Development it also rejects the checked-in secret protection key, and in Production it rejects `AllowPrivateWarehouseAddresses` and refuses a `Dummy` warehouse connection|",
+     "|Zero warnings|`TreatWarningsAsErrors` with analyzers on|"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    295,
+    224,
+    243
+   ],
+   [
+    "replace",
+    295,
+    308,
+    243,
+    256,
+    [
+     "|Command|What it does|",
+     "|:--|:--|",
+     "|`make build`|Builds every project, excluding the Docker Compose project|",
+     "|`make test`|Runs all test projects one after another|",
+     "|`make test-{common,host,iam,products,inventory,outbox,notifications,backgroundjobs}`|Runs one test project|",
+     "|`make ef-add-{Notifications,Products,Inventory,Outbox} name=X`|Adds a migration to a module|",
+     "|`make ef-script-{Module} from=A to=B`|Generates an idempotent SQL script|",
+     "|`make ef-script-all from=A to=B`|Generates scripts for all modules|",
+     "|`make ef-update-all`|Creates the database and applies all migrations (local development only)|",
+     "|`make check-migration-drift`|Fails when a model migration has no committed SQL script|",
+     "|`make perf` / `make perf-smoke` / `make perf-down`|Full k6 load test, 30 second smoke test, tear down|",
+     "|`make perf-rider`, `perf-rider-smoke`, `perf-rider-down`|The same against infrastructure an IDE already runs|",
+     "|`make sonar`|SonarQube analysis (needs a `.env` with the SonarQube variables)|"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    311,
+    256,
+    259
+   ],
+   [
+    "replace",
+    311,
+    325,
+    259,
+    273,
+    [
+     "|Area|Choice|",
+     "|:--|:--|",
+     "|Runtime|.NET 10, ASP.NET Core Minimal APIs, C# preview language version|",
+     "|Data|EF Core 10, Npgsql, PostgreSQL|",
+     "|Messaging|MassTransit 8 over RabbitMQ 3.13|",
+     "|Identity|Keycloak 26 with Authorization Services|",
+     "|Caching|FusionCache 2 with optional Redis L2 and backplane|",
+     "|Background jobs|Hangfire with PostgreSQL storage|",
+     "|Validation and API|FluentValidation, Asp.Versioning, Swashbuckle|",
+     "|Observability|OpenTelemetry, Serilog, Aspire Dashboard|",
+     "|Object storage|AWSSDK.S3 (any S3-compatible service)|",
+     "|Spreadsheets|ExcelDataReader (reading `.xlsx` and `.xls` uploads)|",
+     "|Providers|NetGSM (SMS), Brevo (email), Firebase Admin (push), reCAPTCHA|",
+     "|Tests|xUnit v3, Testcontainers, Respawn, NetArchTest, NSubstitute, k6|"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    330,
+    273,
+    278
+   ],
+   [
+    "replace",
+    330,
+    333,
+    278,
+    281,
+    [
+     "- `CLAUDE.md` and `.claude/rules/` tell an agent (or a new teammate) what never to do here and which facts the code does not show. A rule that a test can enforce is a test.",
+     "- `.claude/commands/` holds two slash commands: `manage-migration` and `audit-architecture`.",
+     "- Two hooks in `.claude/hooks/` stop an agent from creating a cross-module project reference, after a project file edit and again before a commit."
+    ]
+   ],
+   [
+    "equal",
+    333,
+    334,
+    281,
+    282
+   ],
+   [
+    "replace",
+    334,
+    335,
+    282,
+    283,
+    [
+     "- `AGENTS.md` points agents that look for that file to the rulebook, and the live site publishes an `llms.txt` index of the documents."
+    ]
+   ],
+   [
+    "equal",
+    335,
+    340,
+    283,
+    288
+   ],
+   [
+    "replace",
+    340,
+    347,
+    288,
+    295,
+    [
+     "|Document|Read it to|",
+     "|:--|:--|",
+     "|`docs/getting-started.md`|Try the API after the Quick start and fix the usual start-up problems|",
+     "|`docs/ARCHITECTURE.md`|Understand why the architecture looks the way it does|",
+     "|`docs/full-text-search.md`|Understand why search is multilingual, accent-insensitive and ranked, and what it does not do|",
+     "|`keycloak/README.md`|Edit the realm, understand the permission model, rotate secrets|",
+     "|`src/Host/Host/Configurations/README.md`|Configure an environment and deploy|"
+    ]
+   ],
+   [
+    "equal",
+    347,
+    349,
+    295,
+    297
+   ],
+   [
+    "replace",
+    349,
+    352,
+    297,
+    298,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    354,
+    298,
+    300
+   ],
+   [
+    "replace",
+    354,
+    355,
+    300,
+    301,
+    [
+     "This template is the backend foundation of randevufast.com, an online appointment platform for barbershops, salons and clinics in Turkey. A second production system built the same way is a dropshipping platform where a product supplier's sellers connect their Trendyol and Hepsiburada stores and sell the supplier's catalogue, with stock tracked across all of them."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    360,
+    301,
+    306
+   ],
+   [
+    "replace",
+    360,
+    361,
+    306,
+    307,
+    [
+     "Write to baran-acikgoz@outlook.com."
+    ]
+   ],
+   [
+    "equal",
+    361,
+    363,
+    307,
+    309
+   ],
+   [
+    "replace",
+    363,
+    365,
+    309,
+    310,
+    [
+     "Apache License 2.0. See `LICENSE`."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "985d69f46295+2": {
+  "fn": "evangauer/openvpm",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "OpenVPM paw mark"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " OpenVPM "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " Open-source veterinary software. Your practice. Your data. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    21,
+    6,
+    15,
+    [
+     " Live Demo &middot;",
+     " Website &middot;",
+     " Put yourself on the map &middot;",
+     " Guides &middot;",
+     " Features &middot;",
+     " Quick Start &middot;",
+     " API Docs &middot;",
+     " Roadmap &middot;",
+     " Contributing"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    15,
+    16
+   ],
+   [
+    "replace",
+    22,
+    29,
+    16,
+    21,
+    [
+     " CI",
+     " AGPL v3 License",
+     " PRs Welcome",
+     " Discussions",
+     " GitHub Stars"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    21,
+    22
+   ],
+   [
+    "replace",
+    30,
+    33,
+    22,
+    23,
+    [
+     " Veterinary software should belong to the people who use it. "
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    23,
+    26
+   ],
+   [
+    "replace",
+    36,
+    41,
+    26,
+    29,
+    [
+     " <a href=\"https://docs.openvpm.com/media/openvpm-product-tour-v1.mp4\">",
+     " Watch the 56-second OpenVPM product tour: appointments, patient records, invoices, and data export",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    29,
+    30
+   ],
+   [
+    "replace",
+    42,
+    47,
+    30,
+    33,
+    [
+     " Watch the 56-second product tour &middot;",
+     " Try the live demo &middot;",
+     " Build with the API"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    33,
+    34
+   ],
+   [
+    "replace",
+    48,
+    51,
+    34,
+    35,
+    [
+     " Real product footage with fictional demo data. The API segment illustrates documented interfaces. English captions · Clinic pilot readiness guide. "
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    35,
+    36
+   ],
+   [
+    "replace",
+    52,
+    57,
+    36,
+    37,
+    [
+     " If you want veterinary software to be open, star OpenVPM to help clinics and builders find it."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    72,
+    37,
+    52
+   ],
+   [
+    "replace",
+    72,
+    75,
+    52,
+    53,
+    [
+     " OpenVPM dashboard with clinic metrics, follow-up queue, and upcoming appointments"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    53,
+    54
+   ],
+   [
+    "replace",
+    76,
+    80,
+    54,
+    56,
+    [
+     " OpenVPM multi-doctor appointment schedule",
+     " OpenVPM patient record with allergy alert"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    56,
+    57
+   ],
+   [
+    "replace",
+    81,
+    82,
+    57,
+    58,
+    [
+     " Current application UI rendered from the repository's seeded demo practice. The reproducible capture flow lives in e2e/demo-screenshots.spec.ts. "
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    58,
+    61
+   ],
+   [
+    "replace",
+    85,
+    86,
+    61,
+    62,
+    [
+     "OpenVPM Help has step-by-step guides with real screens for the front desk, clinical team, and practice managers, a tour of every screen, and a training path for each role. The site lives in apps/docs, and its screenshots are captured from the seeded demo clinic (how). Self-hosting setup guides stay in docs/help. Before evaluating OpenVPM for live clinic use, read the Clinic Pilot Readiness Guide for the current supported, configuration-dependent, and not-yet-supported boundaries. Switching from another PIMS? Start with Migrating to OpenVPM."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    135,
+    62,
+    111
+   ],
+   [
+    "replace",
+    135,
+    149,
+    111,
+    125,
+    [
+     "|Layer|Technology|",
+     "|----------------|------------------------------------------------------------------|",
+     "|**Frontend**|Next.js 15 (App Router), TypeScript, React 19|",
+     "|**UI**|shadcn/ui + Radix UI + Tailwind CSS|",
+     "|**API**|tRPC dashboard API + versioned `/api/v1` REST|",
+     "|**Database**|PostgreSQL 16 + Drizzle ORM|",
+     "|**Auth**|NextAuth.js, role-based access, optional TOTP MFA, recovery codes|",
+     "|**Events**|Signed webhook delivery for integrations|",
+     "|**Email/SMS**|Resend + Telnyx SMS (Twilio fallback)|",
+     "|**Payments**|Stripe|",
+     "|**File Storage**|S3-compatible or Vercel Blob (PGSTY Silo for self-hosted)|",
+     "|**Monorepo**|Turborepo + pnpm workspaces|",
+     "|**Testing**|Vitest + Playwright|",
+     "|**Deployment**|Docker Compose (self-host) or Vercel (cloud)|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    156,
+    125,
+    132
+   ],
+   [
+    "replace",
+    156,
+    173,
+    132,
+    133,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    205,
+    133,
+    165
+   ],
+   [
+    "replace",
+    205,
+    236,
+    165,
+    166,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    245,
+    166,
+    175
+   ],
+   [
+    "replace",
+    245,
+    246,
+    175,
+    176,
+    [
+     "Open http://localhost:3000 and sign in with the demo credentials:"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    176,
+    177
+   ],
+   [
+    "replace",
+    247,
+    253,
+    177,
+    183,
+    [
+     "|Role|Email|Password|",
+     "|------------|-----------------------------------------|-----------|",
+     "|Admin|admin@neighborhoodvet.example.com|password123|",
+     "|Veterinarian|sarah.chen@neighborhoodvet.example.com|password123|",
+     "|Technician|jamie.torres@neighborhoodvet.example.com|password123|",
+     "|Front Desk|morgan.bailey@neighborhoodvet.example.com|password123|"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    256,
+    183,
+    186
+   ],
+   [
+    "replace",
+    256,
+    257,
+    186,
+    187,
+    [
+     "The Docker Compose stack uses PGSTY Silo, a maintained MinIO-compatible server, pinned to a release and image digest for both AMD64 and ARM64 hosts. Its bundled `mcli` client creates the `openpims` bucket used by `S3_BUCKET`; the bootstrap exits with an error if storage cannot be reached after 60 attempts. When using an external S3-compatible store, create that bucket yourself and grant the app credentials read/write/delete/head access before uploads, backups, or file previews run."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    187,
+    188
+   ],
+   [
+    "replace",
+    258,
+    259,
+    188,
+    189,
+    [
+     "The Compose service name `minio`, volume name `minio_data`, S3 endpoint, and `MINIO_*` settings remain compatible with existing configuration. Before upgrading an existing MinIO installation, keep an independent backup and follow the Silo migration guide. Do not delete the existing storage volume to upgrade."
+    ]
+   ],
+   [
+    "equal",
+    259,
+    261,
+    189,
+    191
+   ],
+   [
+    "replace",
+    261,
+    263,
+    191,
+    193,
+    [
+     "open-source release checklist and the",
+     "clinic pilot readiness guide. A successful"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    304,
+    193,
+    234
+   ],
+   [
+    "replace",
+    304,
+    305,
+    234,
+    235,
+    [
+     "The Docker setup includes PostgreSQL 16 with health checks, PGSTY Silo for S3-compatible file storage, automatic bucket bootstrap, and a multi-stage production build of the web application. For production, run `pnpm db:migrate`, then `OPENPIMS_APP_DB_PASSWORD=' ' pnpm db:rls`, verify with `OPENPIMS_APP_DB_PASSWORD='<same>' pnpm db:rls:test`, and point the app at the generated least-privilege `openpims_app` database role before serving traffic."
+    ]
+   ],
+   [
+    "equal",
+    305,
+    317,
+    235,
+    247
+   ],
+   [
+    "replace",
+    317,
+    318,
+    247,
+    248,
+    [
+     " - **nginx** doesn't send it by default. Add it to every `location` that proxies to OpenVPM:"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    325,
+    248,
+    255
+   ],
+   [
+    "replace",
+    325,
+    328,
+    255,
+    258,
+    [
+     " Without the `X-Forwarded-For` line, the app sees nginx's own address. OpenVPM then skips per-IP limits (see below) and shows administrators a Settings notice that the proxy isn't forwarding client addresses.",
+     " - **Caddy** (`reverse_proxy`) sends it by default. It replaces any client-supplied value unless the client is listed in the global `servers { trusted_proxies ... }` option, in which case it appends. Leave `trusted_proxies` unset when Caddy faces the internet directly. If Caddy sits behind a load balancer or CDN, list that hop's addresses in `trusted_proxies` and count both hops (`2`). Caddy behind Cloudflare without `trusted_proxies` is a common mistake: Caddy discards Cloudflare's entry and records the Cloudflare edge server as the client, so every visitor is limited under a handful of shared Cloudflare addresses and one person's failures can hold back everyone routed through the same edge. Those are public addresses, so OpenVPM can't tell anything is wrong and no Settings notice appears.",
+     " - **Traefik** sends it by default and drops client-supplied forwarded headers unless the entry point's `forwardedHeaders.trustedIPs` includes the client. Same rule as Caddy: leave it unset when Traefik faces the internet, or list the upstream hop and count it."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    330,
+    258,
+    260
+   ],
+   [
+    "replace",
+    330,
+    332,
+    260,
+    262,
+    [
+     " - If the proxy runs in a container, put it on the same Compose network as `web`, point it at `http://web:3000`, and remove the `ports:` entry from `web`. Inside a container, `127.0.0.1` is the container itself, not the host.",
+     " - If the proxy runs directly on the host, publish the app on loopback only: `\"127.0.0.1:3000:3000\"`."
+    ]
+   ],
+   [
+    "equal",
+    332,
+    333,
+    262,
+    263
+   ],
+   [
+    "replace",
+    333,
+    334,
+    263,
+    264,
+    [
+     " Docker-published ports bypass host firewalls such as `ufw`, so a firewall rule alone is not enough."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    354,
+    264,
+    284
+   ],
+   [
+    "replace",
+    354,
+    355,
+    284,
+    285,
+    [
+     "See docs/api for endpoints, scopes, rate limits, and the error format. This namespace can also serve as the foundation for vendor-compatibility adapters, but each incumbent API requires its own mapping and validation work."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    364,
+    285,
+    294
+   ],
+   [
+    "replace",
+    364,
+    372,
+    294,
+    295,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    408,
+    295,
+    331
+   ],
+   [
+    "replace",
+    408,
+    409,
+    331,
+    332,
+    [
+     "To run OpenVPM as a hosted service for many clinics, see docs/production-deployment.md."
+    ]
+   ],
+   [
+    "equal",
+    409,
+    410,
+    332,
+    333
+   ],
+   [
+    "replace",
+    410,
+    411,
+    333,
+    334,
+    [
+     "For self-hosted clinic integrations, follow Stripe payment setup and SMS setup. For a practice owner handling care and checkout alone, see Run a solo practice."
+    ]
+   ],
+   [
+    "equal",
+    411,
+    426,
+    334,
+    349
+   ],
+   [
+    "replace",
+    426,
+    442,
+    349,
+    350,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    443,
+    350,
+    351
+   ],
+   [
+    "replace",
+    443,
+    449,
+    351,
+    352,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    449,
+    459,
+    352,
+    362
+   ],
+   [
+    "replace",
+    459,
+    466,
+    362,
+    363,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    466,
+    467,
+    363,
+    364
+   ],
+   [
+    "replace",
+    467,
+    473,
+    364,
+    365,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    474,
+    365,
+    366
+   ],
+   [
+    "replace",
+    474,
+    486,
+    366,
+    367,
+    [
+     "**GNU AGPLv3** — see LICENSE for the full text."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

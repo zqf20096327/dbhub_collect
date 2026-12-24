@@ -3902,5 +3902,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5b4f2d086212": {
+  "identity": {
+   "one_liner": "本地优先的健康数据 MCP 服务器，带证据分级与数据质量标注",
+   "review": "该项目是一个本地运行的 Model Context Protocol 服务器，读取 Apple Health、Garmin、Fitbit、Oura、WHOOP、Health Connect 等 10 余种健康数据导出，存入本地 SQLite，并提供 20 个分析工具。每个分析结果附带来源溯源、覆盖度检查和 ClaimEvidence 证据等级（如 HRV 混用 SDNN/RMSSD 会拒绝计算），支持经 HEALTH_PRIVATE_FIELDS 字段级脱敏、SQLCipher 可选加密及 launchd/systemd 定时自动同步，供接入 LM Studio、Ollama、Claude Desktop、Cursor 等 AI 客户端使用。注意本地存储不等于本地推理，连接云端客户端时数据会发给对应服务商。",
+   "highlights": [
+    "读取 Apple Health、Garmin、Fitbit、Oura、WHOOP v2、Health Connect 等 10 余种健康数据源，分析结果附带来源溯源、覆盖度缺口检查与 ClaimEvidence 证据等级",
+    "20 个专用工具覆盖原始测量、纵向统计与数据健康，HRV 分析区分 SDNN/RMSSD 算法且拒绝混合统计的计算",
+    "数据存于本地 SQLite，支持字段级脱敏（HEALTH_PRIVATE_FIELDS）、可选 SQLCipher 加密，并可通过 launchd/systemd 定时同步 Oura 与接收 Apple Health 推送"
+   ],
+   "use_cases": [
+    "将个人可穿戴设备健康数据接入 LM Studio、Ollama 等本地模型进行零云端推理分析",
+    "接入 Claude Desktop、Cursor、Windsurf 等客户端，对健康趋势、HRV 变化、睡眠与运动关联进行带证据等级的问答",
+    "量化自我（quantified self）场景下管理多设备来源的健康历史并做数据质量核查"
+   ]
+  },
+  "sha": "5b4f2d086212",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1293553798f": {
+  "identity": {
+   "one_liner": "自托管控制面板，基于 Docker Swarm 与 Traefik 部署应用和数据库",
+   "review": "Opsifier 是一个 Apache 2.0 许可的自托管控制面板，用于在自己的 Linux 服务器上通过 Web 界面部署应用和管理 Postgres、MySQL、MariaDB、MongoDB、Redis 等数据库。期望状态存储于 SQLite，部署时编译为 Swarm 服务和 Traefik 路由。项目处于 1.0 之前阶段，新版本可能改变行为；无遥测数据上传。",
+   "highlights": [
+    "支持从 Docker 镜像、Git 仓库、GitHub、内联 Dockerfile 或上传压缩包部署，可一键回滚到早期版本",
+    "提供定时备份到本地磁盘、SFTP、FTP、S3 兼容存储、Dropbox 或 Google Drive，支持整机加密备份恢复",
+    "包含命令行 opsifier push 和 MCP server，与 Web 面板共用同一 API 和权限"
+   ],
+   "use_cases": [
+    "在自有 Ubuntu/Debian 服务器上通过 Web 界面部署和管理应用与数据库",
+    "需要 HTTPS 域名、日志、指标、定时备份等运维能力的单服务器站点托管",
+    "通过命令行、API 或 AI 代理（MCP server）以脚本方式管理项目和服务"
+   ]
+  },
+  "sha": "e1293553798f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3965,5 +3965,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c0139c91bfeb": {
+  "identity": {
+   "one_liner": "本地保存编码代理聊天记录并支持语义与精确检索的插件",
+   "review": "memhole 是一个面向编码代理的记忆检索插件，逐字保存用户在本机上的聊天记录，供 Claude Code、Codex、Antigravity、Hermes、pi、opencode 等 MCP 客户端跨代理搜索。检索按句子切分并结合语义与精确词匹配，由本地小模型重排，无需账号或 API key。README 中的基准分数为各项目自报数据，不同工具使用各自模型与设置。需要 Node 22 或更新版本。",
+   "highlights": [
+    "在本地逐字保存聊天记录，运行时不需要账号或 API key",
+    "按句子切分进行语义检索与精确词检索，并提供原始消息及日期",
+    "支持通过 MCP 服务器接入 Cursor、Claude Desktop 等其他 MCP 客户端"
+   ],
+   "use_cases": [
+    "跨代理或跨项目查找过去会话中的决定与修复记录",
+    "长时间中断后回顾项目上下文，例如最近修改与未提交内容",
+    "在事实发生变更时同时获取新旧消息及日期，确认最终结论"
+   ]
+  },
+  "sha": "c0139c91bfeb",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a9e2ff22f9e": {
+  "identity": {
+   "one_liner": "本地加密文档数据库，单文件存储，Go 引擎配合多语言 SDK。",
+   "review": "Rizzbase 是一个本地加密 JSON 文档数据库，数据以 AES-256-GCM 加密的 .rizz 文件（V1）或分页目录（V2 预览）形式存储在本地，无需账号或服务器。提供 TypeScript/Node.js、Python、Go 三种 SDK，通过独立安装的 Go 引擎进程操作。定位为个人离线数据存储，不支持 SQL、连接与通用事务；JSON 备份为明文且上限 64 MiB。",
+   "highlights": [
+    "支持 V1 单加密文件与 V2 分页存储预览两种项目格式，使用 AES-256-GCM 加密，密钥派生采用 PBKDF2 HMAC SHA256（600,000 轮）",
+    "提供 Node.js（20+）、Python（3.10+）、Go 三种官方 SDK，SDK 不会自动下载引擎，需单独安装或显式调用安装助手",
+    "支持加密时间序列集合（范围、最新值、聚合、降采样、保留策略），并可导出明文 JSON 快照备份"
+   ],
+   "use_cases": [
+    "需要将个人 JSON 数据加密保存在本地单文件中的应用",
+    "离线优先（local-first）场景下不依赖服务器与账号的数据存储",
+    "存储带聚合与降采样功能的本地加密时序测量数据"
+   ]
+  },
+  "sha": "1a9e2ff22f9e",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db1a4bf0ef09": {
+  "identity": {
+   "one_liner": "单二进制 Rust 数据库，兼容 PostgreSQL/MySQL 协议并内置向量与全文检索",
+   "review": "HeliosDB-Nano 是一个以 Rust 编写的单二进制/可嵌入数据库，实现 SQL:2023 与 PostgreSQL 18 兼容子集、MySQL 8 wire、HTTP/PostgREST 接口，同一 ACID 存储内提供 HNSW/PQ 向量检索、tsvector BM25 全文检索、copy-on-write 分支与物理复制。可通过 Rust crate 进程内嵌入或以 Server Mode 运行；基准数据与兼容性声明均来自其 README，实际兼容范围需自行验证。",
+   "highlights": [
+    "支持 PostgreSQL wire、MySQL wire 与 HTTP/PostgREST 三种协议访问同一存储，可作为 heliosdb-nano crate 嵌入或以 start 命令运行服务器",
+    "内置 HNSW/PQ 向量检索、BM25（tsvector）全文检索、copy-on-write 分支（CREATE BRANCH / MERGE / AS OF）与物理 standby 复制",
+    "提供内置 BaaS 端点（/auth/v1、/rest/v1、Realtime WebSocket）与 MCP server（heliosdb-nano mcp serve），Apache-2.0 许可"
+   ],
+   "use_cases": [
+    "需要同时服务 PG/MySQL 客户端或通过 REST 访问同一数据库的应用",
+    "AI Agent 场景下需要向量检索、BM25 全文检索与 MCP 工具接入的存储层",
+    "需要分支隔离沙箱（开发/测试环境快照）与 AS OF 时间旅行查询的 OLTP 工作负载"
+   ]
+  },
+  "sha": "db1a4bf0ef09",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93638d9ac605": {
+  "identity": {
+   "one_liner": "多语言自托管网站，收录 GitHub 创意项目并提供演示与榜单",
+   "review": "GitSteam 是一个以演示为核心、支持中英日韩西五种语言的 GitHub 创意项目发现网站，面向独立开发者与创作者。它用 Python 标准库即可本地运行，后端基于 SQLite，包含每周自动发现、规则评分候选区、README 媒体提取和账号 Star 收藏机制。热榜与新作榜仅比较已收录项目；GitHub 登录与 Star 同步在生产配置中默认关闭，仅官网启用。",
+   "highlights": [
+    "支持中文、英文、日文、韩文、西文五种语言界面与搜索，搜索含同义词和拼写容错",
+    "每周自动发现新仓库，按相关度、演示、文档等维度规则评分，新项目进入候选区待管理员收录",
+    "本地预览仅需 Python 3.9+ 标准库，目录、账号、流量、翻译缓存分别持久化到 SQLite"
+   ],
+   "use_cases": [
+    "希望先观看项目演示再决定是否尝试的浏览者按榜单或创意专题发现项目",
+    "自托管者用 Nginx、systemd 示例配置部署私有项目目录站",
+    "管理员通过采集设置与流量看板维护收录内容和访客统计"
+   ]
+  },
+  "sha": "93638d9ac605",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d8c8139e629": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 插件：用自然语言查询数据库并生成图表、看板与推送",
+   "review": "dsh-nl2sql 是 DeepSeek Harness 的插件，通过 nl2sql_* 代理工具将自然语言转换为只读 SQL，连接 MySQL、PostgreSQL、Elasticsearch、阿里云 SLS，或将 CSV/Excel 导入本地 SQLite，结果以 ECharts 图表或表格呈现，并支持看板、定时报告、告警与 IM 机器人推送。适用于已在运行 DeepSeek Harness 的团队。需要 Harness 0.2+ 及可访问的数据库账号，README 建议使用只读账号。",
+   "highlights": [
+    "支持 MySQL 5.7+、PostgreSQL、Elasticsearch、阿里云 SLS 连接（可选 SSH 隧道），以及 CSV/Excel 导入本地 SQLite",
+    "提供看板、定时报告、指标告警（阈值/变化/异常/缺数据）、模式变更检测，并可推送至飞书、Telegram、企业微信、钉钉",
+    "查询设计为只读，支持表/列访问策略与脱敏、全表扫描防护、成员角色与行级规则、审计历史"
+   ],
+   "use_cases": [
+    "团队用自然语言查询业务数据库并生成图表看板，通过 IM 群机器人 @ 提问或接收定时报告与告警",
+    "跨数据源对账：按主键比较两个来源的查询结果，定时推送差异与 Excel 附件",
+    "数据质量巡检：监控表新鲜度、停止更新告警及每日健康评分"
+   ]
+  },
+  "sha": "6d8c8139e629",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

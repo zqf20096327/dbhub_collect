@@ -4117,5 +4117,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "79ce9e4e220a": {
+  "identity": {
+   "one_liner": "PostgreSQL BM25 相关性排序全文检索扩展，C 语言实现，提供 <@> 排序运算符。",
+   "review": "pg_textsearch 是 Timescale 发布的 PostgreSQL 扩展，为文本列提供 BM25 排序索引（USING bm25），通过 ORDER BY content <@> '查询词' 返回相关文档。支持多字段加权、tsquery 布尔过滤、表达式/部分/分区索引及 Block-Max WAND top-k 查询。需 PostgreSQL 17–19，并加入 shared_preload_libraries。安装可通过 Releases 预编译包或源码 make 编译。",
+   "highlights": [
+    "提供 <@> 运算符做 BM25 排序，k1、b 参数可配置，支持多字段不同权重检索",
+    "支持表达式索引、部分索引，以及与 tsquery 布尔过滤结合的排序索引扫描",
+    "top-k 查询使用 Block-Max WAND，大表索引构建支持并行 worker"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 内对文档表按 BM25 相关性返回 top-k 结果",
+    "通过 title/body 等多字段加权检索文章类数据",
+    "结合 zhparser 等文本搜索配置处理中文分词检索"
+   ]
+  },
+  "sha": "79ce9e4e220a",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5d4607eca986": {
+  "identity": {
+   "one_liner": "面向中小学三个学段的配置驱动型 AI 智慧教学平台，覆盖教学全流程。",
+   "review": "SmartKBS 是面向小学、初中、高中的学科无关 AI 教学平台，包含题库组卷、考试练习、课堂活动、学情分析等 60+ 功能点。技术栈为 FastAPI 与 React，AI 引擎可接 DashScope、DeepSeek 或本地 Ollama，数据存于本地 SQLite，支持完全离线部署，提供桌面版一键安装、源码包和 Git 克隆三种部署方式，采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "支持云端、混合、本地三档 AI 引擎切换，接入 DashScope、DeepSeek 与本地 Ollama，AI 回答标注引用来源与所用模型",
+    "学科、年级、题型、称号与提示词模板全部配置驱动，预置小学至高中 12 个年级，含 54 个功能分区、60+ 功能点",
+    "数据存储于 3 个本地 SQLite 库与本地目录，可完全离线部署，提供 Windows 桌面版一键安装"
+   ],
+   "use_cases": [
+    "中小学整校私有化部署，包括内网或断网环境下的离线使用",
+    "教研组共用题库、进度与学情数据的教学协作",
+    "单教师轻量使用，通过桌面版安装后本地运行"
+   ]
+  },
+  "sha": "5d4607eca986",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a393a521bb14": {
+  "identity": {
+   "one_liner": "将 pgBackRest 打包为 Docker 镜像的备份工具容器化项目",
+   "review": "docker-pgbackrest 提供 pgBackRest 的 Docker 镜像，免去通过 yum/apt 安装系统包，适用于专用备份仓库主机或 CI/CD 环境。镜像基于 Ubuntu 或 Alpine 构建，支持多版本标签及带 Greenplum 支持的分支版本，可通过环境变量配置运行用户、SSH/TLS 通信模式；PostgreSQL 服务端仍需按 pgBackRest 文档另行配置。",
+   "highlights": [
+    "提供 pgBackRest 最近 5 个版本及 alpine 变体的镜像，发布于 Docker Hub 与 GitHub Registry",
+    "支持通过环境变量配置运行用户 UID/GID、时区及 SSH/TLS 仓库主机连接方式",
+    "提供包含 Greenplum 支持的 pgBackRest fork 版本标签（*-gpdb）"
+   ],
+   "use_cases": [
+    "在专用备份仓库主机上以容器方式运行 pgBackRest 备份任务",
+    "在 CI/CD 流程中执行 pgBackRest 命令而无需安装系统包",
+    "为带 Greenplum 支持需求的环境运行 pgBackRest fork 版本"
+   ]
+  },
+  "sha": "a393a521bb14",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63d1425e55bf": {
+  "identity": {
+   "one_liner": "自托管的 AI 原生学习平台，以目标澄清、回合式教学与 FSRS-6 复习构成学习闭环。",
+   "review": "WenFlow 问流是一个开源、可自托管的 AI 学习平台，不设预置课程，从用户想解决的具体问题出发，经多轮目标澄清生成阶段化学习路径，并以带随堂白板的回合式课堂推进教学。技术栈为 Vue 3 + Node.js + SQLite 双库，内置 OpenAI 兼容模型网关、向量检索资料库与可观测管理后台，采用 MIT 协议，适合想围绕自身问题自建学习环境或参考其多 Agent 教学编排、学习者建模的开发者部署与二次改造。",
+   "highlights": [
+    "提供目标澄清、阶段路径生成、回合式课堂（含随堂白板、算式复算与防剧透护栏）与掌握证据回写的完整流程",
+    "基于 FSRS-6 遗忘曲线安排复习，并按日追踪学习负荷与疲劳趋势以调节推进节奏",
+    "内置统一 OpenAI 兼容网关（对话/向量/重排槽位、BYOK）、个人资料库向量检索，以及含 Token 成本分析、Agent 链路追踪和虚拟学习者仿真的管理后台"
+   ],
+   "use_cases": [
+    "自托管一个围绕个人具体问题推进的 AI 学习环境",
+    "拆解参考多 Agent 教学编排、学习者状态建模与仿真评测体系的实现",
+    "面向需要建立底层认知与独立判断的复杂领域入门或业务决策学习"
+   ]
+  },
+  "sha": "63d1425e55bf",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef7d4a48da58": {
+  "identity": {
+   "one_liner": "自托管邮箱自动回复与转发工具，基于 IMAP/SMTP 按规则处理未读邮件",
+   "review": "MailRelay 定时检查一个或多个邮箱的未读来信，按规则执行自动回复、转发或两者兼做，内置演练模式、防循环检查、冷却期与发信额度控制。支持 Windows 免安装版、源码和 Docker 三种运行方式，数据（规则、模板、日志、加密凭据）保存在本地 SQLite。需 IMAP/SMTP 授权码，暂不支持 OAuth 账号。适合需要在自有设备上运行邮件自动应答的个人或小团队。",
+   "highlights": [
+    "支持按发件人、主题（含正则）、正文关键词和生效时间（日期/星期/时段）匹配规则，回复与转发可同时启用",
+    "内置两级演练模式、发件人黑白名单、防循环邮件头检查、默认 24 小时冷却和每分钟/每小时发信上限",
+    "提供模拟测试、富文本模板（含内嵌图片）、AES-256-GCM 加密备份导出，以及 REST API 与 OpenAPI 文档"
+   ],
+   "use_cases": [
+    "为旧邮箱来信自动发送地址变更通知或休假/非工作时间自动回复",
+    "将特定主题的邮件自动转发给同事或指定地址",
+    "部署在个人电脑或自控服务器上集中管理多个邮箱的自动应答规则"
+   ]
+  },
+  "sha": "ef7d4a48da58",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "480d55baa773": {
+  "identity": {
+   "one_liner": "SQLite3 混编文件的 Ada 薄封装库，直接编译内嵌 SQLite 3.55.0",
+   "review": "ada-sqlite-thin 是对随库内嵌的 SQLite3 amalgamation（3.55.0）的 Ada 薄封装，仅支持 Linux。GPRbuild 项目直接编译 sqlite3.c（启用 FTS5、RTREE、线程安全等编译选项），使用方无需系统 libsqlite3。绑定层含原始 C 接口、参数绑定/列读取、在线备份，并提供测试工程。适合需要在 Ada 程序中嵌入 SQLite、通过 GPRbuild 或 Alire 集成依赖的开发者。",
+   "highlights": [
+    "通过 GPRbuild 直接编译内嵌的 sqlite3.c amalgamation，不依赖系统 libsqlite3，支持 static/static-pic/relocatable 三种库类型",
+    "提供 ABI 级 C 绑定，Bind 支持位置与命名参数及多种类型，Column 提供多类型读取，并区分空字符串/Blob 与 SQL NULL",
+    "实现基于 sqlite3_backup_* 的在线备份，含 SQLITE_BUSY/SQLITE_LOCKED 重试；Step 提供抛异常与不抛异常两种方式"
+   ],
+   "use_cases": [
+    "Ada 项目中以源码方式内嵌 SQLite，无需安装系统 SQLite 库",
+    "需要对数据库文件执行在线备份的应用",
+    "通过 GPRbuild 或 Alire 管理 Ada 依赖并集成 SQLite 的构建流程"
+   ]
+  },
+  "sha": "480d55baa773",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

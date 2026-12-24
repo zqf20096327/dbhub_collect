@@ -4009,5 +4009,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "71e651ba7a16": {
+  "identity": {
+   "one_liner": "微软官方 PHP 扩展，通过 SQLSRV/PDO_SQLSRV 读写 SQL Server 数据",
+   "review": "该项目包含 SQLSRV 与 PDO_SQLSRV 两个 PHP 扩展，用于在 PHP 脚本中读写 SQL Server（含 Azure SQL DB）数据，底层依赖 Microsoft ODBC Driver 处理通信。面向需要在 PHP 应用中访问 SQL Server 2012+ 的开发者。5.14.0 版本仅支持 PHP 8.4–8.6，可通过 PIE 安装或使用预编译二进制，输出参数需在结果集读取完毕后方可获取。",
+   "highlights": [
+    "提供 SQLSRV（过程式接口）和 PDO_SQLSRV（PDO 实现）两个扩展，支持 SQL Server 2012 及以上版本与 Azure SQL DB",
+    "自 5.14.0 起通过 PIE 发布，支持 Windows、Linux、macOS，并提供线程安全/非线程安全及 32/64 位预编译二进制",
+    "遵循语义化版本编号，包含 Windows、Linux 构建流水线与 macOS CI 设置"
+   ],
+   "use_cases": [
+    "PHP 脚本中读取和写入 SQL Server 或 Azure SQL DB 数据",
+    "在 IIS、Apache 等 Web 服务器托管的 PHP 应用中连接 SQL Server",
+    "调用存储过程并读取输出/输入输出参数"
+   ]
+  },
+  "sha": "71e651ba7a16",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "834597087ef6": {
+  "identity": {
+   "one_liner": "面向 AI agent 的开源记忆引擎，将文档整理为可溯源的声明-实体-事实图谱",
+   "review": "RememberStack 是一个面向 AI agent 的开源记忆系统，处理邮件、聊天、会议记录、图片、音视频等来源，将其转化为声明、实体和带时间区间的事实，并保留原文引用与矛盾标记。通过 CLI、MCP、Python SDK 或 HTTP API 供 agent 访问，支持自托管。核心数据流程（抽取、实体消歧、事实覆盖、遗忘）代码均在仓库内。",
+   "highlights": [
+    "每条声明保存原始出处与日期且不修改，事实记录生效时间段并标记来源矛盾",
+    "实体解析支持同一人称不同写法合并、同名区分，合并可撤销",
+    "提供 CLI、MCP 服务器、Python SDK 和 HTTP API 四种接入方式，支持 Markdown/Office 文件及 OCR 转换"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor 等 MCP 客户端接入长期记忆能力",
+    "将邮件、会议记录、工单等资料整理为可引用溯源的知识供 agent 查询",
+    "自托管场景下查询过去某时间点的状态或事实变更过程"
+   ]
+  },
+  "sha": "834597087ef6",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27f237733fd9": {
+  "identity": {
+   "one_liner": "在 Postgres 上实现 chord 存储接口的适配器包",
+   "review": "chord-postgres 是 @earendil-works/chord 的 SqliteDatabase 接口在 node-postgres 之上的实现，使 chord 应用和 pi-durable 运行在 Postgres 上。核心是一个 SQL 方言翻译层，将 chord 生成的 SQLite 语句转换为 Postgres 语法，未识别的语句直接抛错；事务通过队列串行化并使用 advisory lock 保证写安全。唯一依赖为 pg。",
+   "highlights": [
+    "提供方言翻译层，将 chord 1.8.0 生成的 SQLite 语句转换为 Postgres，未识别的构造抛 UnsupportedSqlError 而非发往 Postgres",
+    "通过操作队列和每事务 schema advisory lock 实现串行化事务",
+    "通过 postgresStorage(options, context) 一次调用为 pi-durable 提供 Storage，close 同时关闭存储与连接池"
+   ],
+   "use_cases": [
+    "将已声明 chord 表、文档引擎、outbox 与 export/import 的 chord 应用运行在 Postgres 上",
+    "为 pi-durable 的 Harness 提供基于 Postgres 的 Storage（postgresStorage/pi-durable 子路径导出）",
+    "使用传入的连接字符串或专用 node-postgres Pool、自定义 schema 与 statement_timeout 打开 chord 存储"
+   ]
+  },
+  "sha": "27f237733fd9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

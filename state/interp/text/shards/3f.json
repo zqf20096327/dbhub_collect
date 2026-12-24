@@ -4468,5 +4468,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f7659914a00f": {
+  "identity": {
+   "one_liner": "etcd 兼容层，将 Kubernetes 的存储后端替换为 SQL 等数据存储。",
+   "review": "Kine 是一个 etcd shim，在 SQLite、MySQL/MariaDB、Postgres、NATS、T4 及内存等数据存储之上提供 etcd 兼容 API。它实现 Kubernetes API server 所需的 etcd V3 API 子集（KV、Lease、Watcher 等），可独立运行供任意 Kubernetes 集群使用，不面向通用 etcd 用途。高可用部署需使用外部 SQL 数据库、NATS 或 T4，SQLite 与内存后端仅支持单实例。",
+   "highlights": [
+    "在 SQL（SQLite、MySQL/MariaDB、Postgres）、NATS、T4 及内存等后端之上提供 etcd 兼容 API",
+    "实现 Kubernetes API server 所需的 etcd V3 API 子集，包括 KV 的 Put/Get/Delete/Compact/Txn、Lease 的 Grant、Watcher 的 Watch 等",
+    "支持独立运行，可被 K3s 之外的 Kubernetes 发行版使用"
+   ],
+   "use_cases": [
+    "为 Kubernetes 集群提供基于 MySQL、Postgres 等关系型数据库的存储后端",
+    "使用 NATS JetStream 或 T4/S3 作为多实例 Kine（或多 K3s server 节点）的高可用数据存储",
+    "开发测试环境中使用 SQLite 或内存后端运行单实例 Kubernetes API server"
+   ]
+  },
+  "sha": "f7659914a00f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "92fc84bac81d": {
+  "identity": {
+   "one_liner": "面向受监管行业 AI Agent 的合规数据库，以哈希链记录决策因果链",
+   "review": "ZizkaDB 是基于 Postgres 的审计数据库，为 AI Agent 的每个决策记录成因并做 SHA-256 校验与哈希链，支持 db.why() 溯源、db.at() 时间回放与 GDPR 删除墓碑机制，面向欧洲银行、保险、医疗和公共部门。采用 AGPL-3.0 许可，提供 MCP、Python 与 TypeScript SDK；自托管单容器版仅支持单 Agent。",
+   "highlights": [
+    "每个事件携带 parent_id 并做 SHA-256 校验和哈希链，db.verify_chain() 可验证记录未被修改，GDPR 删除以无内容墓碑保持链完整",
+    "提供 db.why() 因果追溯、db.at() 历史状态重建、db.behavior_change() 行为变化统计与 db.guard() 挂起拦截等 API",
+    "单 Docker 容器运行（Postgres、API、仪表盘合一），向量存储于 pgvector，支持关键词检索与可选嵌入混合检索"
+   ],
+   "use_cases": [
+    "为受 EU AI Act、DORA 或 GDPR 约束的 AI Agent 构建可验证的记录留存",
+    "审计或调试 Agent 决策，回放会话并追溯到触发决策的用户消息或工具结果",
+    "在自托管服务器、EU 云或自有 VPC 中运行，数据保留在自有基础设施内"
+   ]
+  },
+  "sha": "92fc84bac81d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04563dd2ec02": {
+  "identity": {
+   "one_liner": "自托管健康数据聚合器：一个 Go 二进制加 Postgres，把多源穿戴数据统一到一个 API",
+   "review": "Open Health Sync 是一个自托管健康数据聚合服务，面向开发者与个人用户，从 Apple Health、Health Connect、Garmin、Oura 等 19 个来源采集数据，经 ETL 归一化后通过 REST、FHIR R4、Open mHealth、webhooks、CSV/Parquet 及只读 MCP 服务器输出。原始数据逐字保留以便重新映射；当前版本 0.5.0，API、配置与数据库架构可能随版本变更，非医疗设备。",
+   "highlights": [
+    "支持 19 个数据来源（含云连接器 OAuth 拉取、HealthKit/Health Connect 上传、FIT/GPX/TCX 文件导入、蓝牙设备），统一为带 UCUM 单位与 LOINC 编码的规范数据模型",
+    "提供 REST API、FHIR R4、Open mHealth、签名 webhooks、CSV/Parquet 导出及只读 MCP 服务器等多种输出方式",
+    "多租户运营：按源授权同意、一键用户删除、审计日志、加密 provider 令牌与密钥轮换、Prometheus 指标"
+   ],
+   "use_cases": [
+    "为自有 App 提供统一接口聚合多个穿戴/健康平台数据（含 Swift、Kotlin、React Native、Flutter、TypeScript、Python SDK）",
+    "个人自托管集中管理健康数据，数据保留在本地 Postgres，可直连 SQL",
+    "通过只读 MCP 服务器让 AI 代理读取用户健康数据，或以 FHIR R4 接口对接医疗信息系统"
+   ]
+  },
+  "sha": "04563dd2ec02",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99a79c8fc162": {
+  "identity": {
+   "one_liner": "解析 PostgreSQL interval 字符串为 JavaScript interval 对象的 Node.js 库",
+   "review": "postgres-interval 将 Postgres 默认格式的 interval 字符串解析为字段对象，并提供 toPostgres、toISOString、toTemporalDuration 等输出方法。面向 Node.js 开发者处理 Postgres interval 列。注意：不校验输入，需将 intervalstyle 保持为默认；混合符号及无限间隔在部分方法下会抛出 RangeError。",
+   "highlights": [
+    "解析 Postgres 默认格式 interval 字符串，缺失字段置为 0",
+    "支持输出为 Postgres 字符串、ISO 8601（含短格式）及 Temporal.Duration",
+    "支持 Postgres 17+ 的 infinity/-infinity 间隔（ISO 输出除外）"
+   ],
+   "use_cases": [
+    "Node.js 应用中读取 Postgres interval 列并转为 JS 对象",
+    "将 interval 对象通过预编译语句写回 Postgres（toPostgres）",
+    "需要 ISO 8601 时长字符串或 Temporal.Duration 的场景"
+   ]
+  },
+  "sha": "99a79c8fc162",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7fbb9fcd30c8": {
+  "identity": {
+   "one_liner": "浏览器端 IFC 查看器与本地 ERP 内核，零安装单标签页运行",
+   "review": "该项目将 IFC 建筑模型查看与源自 iDempiere 血统的 ERP 内核整合在同一浏览器标签页中，无需服务器与安装。支持 4D 排程、5D 估价、碰撞检测及 .rvt 回写实验。当前为 Alpha 状态，README 明确声明不适用于生产环境，且部分能力基于单一公开样例验证。",
+   "highlights": [
+    "纯浏览器解析 IFC2x3/IFC4 模型，含 3D/2D 查看、规则碰撞检测与 BOM 提取",
+    "提供 4D 施工排序播放、5D 成本估算（17 国费率模板、Excel 导出）与本地 ERP 账簿",
+    "支持 PWA 离线使用、18 种语言自动检测，以及基于本地语音识别的免 AI 模型交互"
+   ],
+   "use_cases": [
+    "无服务器环境下查看与查询 IFC 建筑模型并做碰撞检测",
+    "在浏览器中将建筑构件关联采购订单与账务（BIM-ERP 数据层实验）",
+    "通过 4D/5D 覆盖层对建筑元素追加进度与成本信息"
+   ]
+  },
+  "sha": "7fbb9fcd30c8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53efd6aecd5c": {
+  "identity": {
+   "one_liner": "开源邮件已读与简历链接追踪工具，面向求职者",
+   "review": "SeenPing 是一个自托管的开源追踪服务，用于记录招聘者打开求职邮件、点击简历链接的事件。核心机制是嵌入邮件中的 1x1 像素图（/p/[id].png）和 302 跳转链接（/r/[id]），点击后通过 Brevo 或 ntfy.sh 推送通知。技术栈为 Next.js 15 + Supabase PostgreSQL，未配置 Supabase 时回退到浏览器 localStorage 模式。",
+   "highlights": [
+    "提供 1x1 邮件像素追踪与简历链接 302 跳转追踪两种方式，并内置过滤邮件安全扫描器、社交预览爬虫等误报的机制",
+    "支持 Brevo 邮件、ntfy.sh 免密钥推送、浏览器桌面通知三种实时提醒渠道",
+    "仪表盘支持搜索、筛选、分页、CSV 导出，数据层使用 PostgreSQL 行级安全（RLS）与按日/IP 速率限制"
+   ],
+   "use_cases": [
+    "求职者追踪简历投递邮件的打开时间与简历链接点击情况",
+    "需要自托管、隐私隔离的链接点击统计场景",
+    "通过 ntfy.sh 或邮件在移动端/桌面端接收即时提醒"
+   ]
+  },
+  "sha": "53efd6aecd5c",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

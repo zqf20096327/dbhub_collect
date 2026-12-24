@@ -45830,5 +45830,409 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "88eed906b498+2": {
+  "fn": "SergeySetti/sheen",
+  "clean_ver": "2",
+  "raw_lines": 9,
+  "ops": [
+   [
+    "equal",
+    0,
+    9,
+    0,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "> versions. Plans and design notes are in docs/PLAN.md."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "sheen convert turns a CSV file into Parquet with a live progress bar and, with --stats, the time each phase took"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "sheen grep and sheen search look through the same data"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "The recordings are real runs on generated data (how)."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    30,
+    16,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     " `*.rejects` file with their line number. The run always ends with a summary."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     " not only from the extension. You can always override them."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    33,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     " and it continues where it stopped."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    35,
+    36
+   ],
+   [
+    "replace",
+    36,
+    38,
+    36,
+    38,
+    [
+     " stdout, logs to stderr. `--silent` prints only results, `-j` prints JSON Lines, and `--stats`",
+     " shows live progress."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    40,
+    38,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     " `file:///` paths are normalized."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    41,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     "|`sheen`&nbsp;command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    45,
+    46
+   ],
+   [
+    "replace",
+    46,
+    57,
+    46,
+    57,
+    [
+     "|`analyze`|Check files: encoding (BOM, invalid UTF-8 with byte offsets, code-page guess), format, CSV dialect. Prints the exact `sheen convert` command to run next. Parquet: schema from the footer only. SQLite: tables and declared types. Excel: sheets, their header row and column types.|",
+     "|`convert`|Any supported input → Parquet. Auto-detects the format, or force it with `-f csv\\|tsv\\|json\\|jsonl\\|pgcopy\\|sqlite\\|mysql\\|xlsx`. Skips junk lines before the header, streams in bounded memory, writes `NAME.parquet.part` and renames it when done. Rows with the wrong field count (or a value that doesn't fit the column type) go to `NAME.parquet.rejects` with their line number; JSON values that don't fit go to an `_extra` column. JSON arrays and concatenated objects too; `--flatten` turns nested objects into `a.b.c` columns. SQLite: every table (or `--table`, `-q`), typed by the values actually stored. MySQL dumps (`mysqldump`, phpMyAdmin): every table in one pass, typed by its `CREATE TABLE`. Excel (`.xlsx`, `.xlsm`): every sheet with data (or `--sheet`), with rows above the header skipped, dates as ISO text and error cells as NULL. `--partition-rows` / `--partition-mem` write `NAME_0.parquet`, `NAME_1.parquet`, …; after an interruption `--resume` continues and gives the same files as an uninterrupted run.|",
+     "|`fix-utf8`|Stream a text file into a clean UTF-8 copy, transcoding from a detected or given code page (`--from cp1251`).|",
+     "|`schema`|Columns and types of Parquet files, read from the footer only, so it's instant even on huge files over SMB. SQLite: tables and declared types. MySQL dumps (`.sql`, `.sql.gz`): tables, declared types and row counts; the whole dump is read. Excel: sheets and column types. Has `--filter` and `-j`.|",
+     "|`head`|First N rows of a Parquet file SQLite table (`--table`) or Excel sheet (`--sheet`), or first N lines of a text file in any encoding, compressed or not.|",
+     "|`search`|Substring, `a\\|b` OR, `--exact`, `--prefix` or `--regex` search across many Parquet files, folders and globs, in parallel over row groups. Searches every text column by default, nested ones too; `-c emails.email` reaches into lists of structs. `-i`, `-n limit`, `--ordered`. Each match comes with `_file` and `_row`, as a table, `-j` JSON Lines, or `-o` CSV, JSON Lines or Parquet. `--exact` and `--prefix` skip row groups by statistics and bloom filters. Exit code 3 when nothing matched.|",
+     "|`grep`|Lines that match, in text files of any encoding, compressed or inside zip and tar archives, in parallel. `a\\|b` OR, `-i`, `--regex`, `-n limit`, `--glob` for files or archive members. Prints `file:line:text`, or `-j` JSON Lines; `-o` writes `.csv` or `.jsonl`, or only the lines to any other name. Exit code 3 when nothing matched.|",
+     "|`ls`|The files that a folder, glob or archive stands for, one per line, ready to pipe into another command. `-j` adds sizes.|",
+     "|`sheet`|A ready-to-paste DuckDB SQL cheat sheet made for one specific Parquet file and its real column names, with sections like `like`, `regex` and `multi` (`-s` picks some). Give one or two words to search for, `-c` for the main column and `-u a,b` for the several-columns examples. `-o` writes it to a file, `--copy` puts it on the clipboard, and `--run` runs the `basics` queries, or the `-s` sections, with the `duckdb` on your PATH.|",
+     "|`torrent`|List the files inside `.torrent` files (v1 and v2) as CSV or JSONL, with info-hash, sizes and a magnet link. Padding files are left out unless `--padding`.|",
+     "|`history`|The last 40 files given by name to `analyze` or `sheet`, newest first. `@N` as an argument stands for one anywhere an input path is expected: `sheen sheet @1`. `--clear` deletes it; `--no-history` or `SHEEN_HISTORY=off` keeps files out of it.|"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    64,
+    57,
+    64
+   ],
+   [
+    "replace",
+    64,
+    120,
+    64,
+    65,
+    [
+     "…（56 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    132,
+    65,
+    77
+   ],
+   [
+    "replace",
+    132,
+    133,
+    77,
+    78,
+    [
+     "|Flag|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    78,
+    79
+   ],
+   [
+    "replace",
+    134,
+    146,
+    79,
+    91,
+    [
+     "|`-l, --list FILE`|Read input paths from a file, one per line. Stdin works the same way.|",
+     "|`-o, --output PATH`|Output file or folder.|",
+     "|`-j, --jsonl`|Machine-readable JSON Lines output.|",
+     "|`--silent`|Results only, with no banner or log lines.|",
+     "|`-v, --verbose` / `--debug`|More logging.|",
+     "|`--stats`|At the end, the time spent reading, parsing and writing. The progress bar shows on every terminal.|",
+     "|`-t, --threads N`|Worker threads (default: number of CPUs).|",
+     "|`--compression`|Parquet codec: `zstd` (default), `snappy`, `lz4`, `gzip`, `none`.|",
+     "|`--batch N`|Rows per batch and row group (default 100,000).|",
+     "|`--resume`|Continue from the `*.progress.json` sidecar (on by default for partitioned output).|",
+     "|`--force`|Overwrite existing outputs.|",
+     "|`--no-config`|Ignore the config file.|"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    184,
+    91,
+    129
+   ],
+   [
+    "replace",
+    184,
+    199,
+    129,
+    130,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    202,
+    130,
+    133
+   ],
+   [
+    "replace",
+    202,
+    203,
+    133,
+    134,
+    [
+     " workers parse them into Arrow batches, and one writer puts them out in order."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    205,
+    134,
+    136
+   ],
+   [
+    "replace",
+    205,
+    206,
+    136,
+    137,
+    [
+     " to it (columns widened, missing columns filled with nulls). `--all-text` skips inference."
+    ]
+   ],
+   [
+    "equal",
+    206,
+    217,
+    137,
+    148
+   ],
+   [
+    "replace",
+    217,
+    218,
+    148,
+    149,
+    [
+     "Releases page, with `SHA256SUMS`. Unpack the archive"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    227,
+    149,
+    158
+   ],
+   [
+    "replace",
+    227,
+    228,
+    158,
+    159,
+    [
+     "**Cargo, without compiling** (needs cargo-binstall;"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    245,
+    159,
+    176
+   ],
+   [
+    "replace",
+    245,
+    261,
+    176,
+    177,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    262,
+    177,
+    178
+   ],
+   [
+    "replace",
+    262,
+    267,
+    178,
+    179,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    179,
+    180
+   ],
+   [
+    "replace",
+    268,
+    275,
+    180,
+    181,
+    [
+     "Licensed under either of Apache License, Version 2.0 or MIT license,"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

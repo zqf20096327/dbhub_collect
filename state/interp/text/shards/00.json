@@ -3787,5 +3787,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a898924eb130": {
+  "identity": {
+   "one_liner": "自托管的 Agent 工作台：SQLite 台账跟踪任务与到期，内核强制权限卡",
+   "review": "APA（Awesome Personal Agent）是一个开源、自托管的 Agent 工作台，作为 Hermes、Claude Code、Codex CLI 等 CLI Agent 的后台，监听消息与到期项，将项目和工作记录保存在一个 SQLite 台账中，按内核强制执行的权限卡限制各 Agent 行为，并将需要用户决策的事项汇总为问题队列。README 指出其边界：修改权限卡、签发密钥、永久删除等操作仅限用户本人，且需在 Web 端 10 分钟内输入密码才可操作。",
+   "highlights": [
+    "单 Go 二进制，默认监听 127.0.0.1:7777，包含内核、CLI、Web 控制台，运行于 macOS/Linux（amd64/arm64），版本 0.4.7",
+    "工作数据保存在一个 SQLite 台账，含项目、事项、讨论、材料、决策与偏好规则，Agent 通过 apa search/apa item show 等命令检索",
+    "每个 Agent 配有十组权限的权限卡，新 Agent 默认仅开放前三组；状态类规则以观察（Trial）模式启动"
+   ],
+   "use_cases": [
+    "将多个 CLI Agent（Claude Code、Codex CLI、Hermes、Alma 等）接入同一工作台，跨会话跟踪任务、到期项与委派工作",
+    "需要决策队列场景：Agent 仅提出一个具体问题等待用户回复，而非自行决定",
+    "需要审计与追溯场景：台账记录可查看、修改、撤销，Agent 代答内容可见且可撤回"
+   ]
+  },
+  "sha": "a898924eb130",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1198bef09b3": {
+  "identity": {
+   "one_liner": "自托管 NoSQL + 向量数据库 Montycat 的官方异步 Python 客户端",
+   "review": "Montycat 是一个用 Rust 编写的自托管引擎，在同一系统中提供 NoSQL 存储与向量/语义检索；本仓库是其基于 asyncio 的 Python 客户端，通过 pip 安装并连接 Montycat 服务器使用。语义搜索需运行 montycat-semantic 版服务端（内置 bge-small ONNX 嵌入模型），也支持外部预计算向量（1–4096 维）。检索提供语义、BM25 关键词与混合三种模式，混合模式采用 RRF 融合。",
+   "highlights": [
+    "支持 SEMANTIC、KEYWORD（BM25）与 HYBRID（RRF 融合）三种检索模式，可选元数据硬过滤，评分分别为余弦相似度、BM25 相关性与归一化 [0,1] RRF 分数",
+    "语义搜索内嵌于服务端（semantic 版内置 bge-small 模型，嵌入在本机运行），并支持自带向量，接受 1–4096 维的外部嵌入空间",
+    "基于 asyncio 的全异步客户端 API，提供 Schema 运行时校验、按 key 或 keyspace 的实时订阅，以及内存/持久化混合存储"
+   ],
+   "use_cases": [
+    "LLM 应用的 RAG 检索管线与语义检索",
+    "AI 代理/聊天机器人的长期记忆存储",
+    "需要语义、关键词或混合检索的自托管数据存储，如产品搜索、推荐或事件驱动系统"
+   ]
+  },
+  "sha": "d1198bef09b3",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

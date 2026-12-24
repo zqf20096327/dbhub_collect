@@ -4359,5 +4359,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "322e7991e41d": {
+  "identity": {
+   "one_liner": "ZQLZ 数据库 IDE 的开源引擎仓库，以 Rust crate 集合提供驱动、分析与 CLI。",
+   "review": "该仓库托管 ZQLZ 数据库 IDE 的开源引擎，包含数据库驱动、核心类型（含只读判定）、schema 内省、查询分析与 EXPLAIN 解析等 Rust crate，并提供 zqlz 命令行工具及其 MCP server。桌面应用自 0.1.0 起为闭源，需单独下载安装。仓库不接受 pull request，仅通过 Issues 报告缺陷，代码采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQLite、Redis 等数据库的驱动与 schema 内省",
+    "提供 zqlz CLI 与 MCP server，可对接 Claude Code、Cursor、Codex 等 MCP 客户端",
+    "zqlz query、connections、schema 子命令可独立运行，mcp 子命令需桌面应用运行中"
+   ],
+   "use_cases": [
+    "在命令行执行数据库查询、连接管理与 schema 查看",
+    "通过 MCP 协议让 AI 代理操作运行中的 ZQLZ 应用",
+    "为数据库 IDE 相关工具链提供查询分析与 EXPLAIN 计划解析能力"
+   ]
+  },
+  "sha": "322e7991e41d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7805a9fcfa7": {
+  "identity": {
+   "one_liner": "基于 Supabase 与 pgvector 的向量存储与相似度检索工具集",
+   "review": "该项目提供面向 Windows 10/11 的 Supabase Vector 参考资料与安装入口，内容围绕 pgvector 扩展展开：通过创建 vector 扩展、定义 embedding vector(1536) 列和元数据列来存储嵌入，使用 match_documents RPC 执行相似度查询、元数据过滤与行数限制，并支持 HNSW 与 IVFFlat 索引。查询与索引行为依赖 Supabase 项目版本和套餐。面向使用 RAG、LangChain 与嵌入管线的开发者。",
+   "highlights": [
+    "基于 Supabase/Postgres 的 pgvector 扩展，支持定义 vector(1536) 等嵌入列",
+    "提供 match_documents RPC，将相似度查询、元数据过滤与行数限制集中于一处",
+    "支持 HNSW 与 IVFFlat 索引及 explain analyze 查询分析"
+   ],
+   "use_cases": [
+    "为文档问答产品构建嵌入存储与相似度检索功能",
+    "结合元数据过滤与混合查询实现 RAG 检索管线",
+    "在 SQL 编辑器中迭代 schema、调参并导出迁移与种子脚本"
+   ]
+  },
+  "sha": "c7805a9fcfa7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4bbfa20fcc41": {
+  "identity": {
+   "one_liner": "本地优先的 Claude Code 与 Codex CLI 记忆系统，Rust CLI+hooks+MCP 实现",
+   "review": "remem 是一个本地优先的持久化记忆工具，面向 Claude Code、OpenAI Codex CLI（及 Cursor v1 部分）用户，自动捕获会话内容并后台 LLM 蒸馏为决策、bug 修复依据等项目记忆，通过 SessionStart hook 注入上下文。数据存于 SQLCipher 加密的 SQLite，提供 MCP、CLI 与本地 REST 访问。限制包括：锁冲突最多延迟 hook 五秒，复制备份需用 admin backup 保持一致。",
+   "highlights": [
+    "自动捕获会话并由后台 LLM 蒸馏，支持决策、bug 修复、架构笔记与原始会话证据的搜索",
+    "SQLite+SQLCipher 加密存储，提供来源标注、陈旧度标签、审查队列与注入审计",
+    "以 hooks、MCP、CLI 和本地 REST API 四种方式访问同一 Rust 运行时"
+   ],
+   "use_cases": [
+    "长时间运行的编码项目需要跨会话保留决策与修复依据",
+    "多个 AI 编码代理（Claude Code/Codex）共享同一份本地项目记忆",
+    "需要追溯某条记忆为何未被记住时的诊断与审计"
+   ]
+  },
+  "sha": "4bbfa20fcc41",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a260a36a547": {
+  "identity": {
+   "one_liner": "本地音频采样浏览器，基于 SQLite 索引实现全库搜索与标签管理",
+   "review": "SONICATOR 是一款运行于 macOS、Windows 和 Linux 的本地采样文件浏览器，使用 C++ 与 JUCE 框架构建，以 SQLite 数据库为索引对既有采样文件夹进行编目。它支持递归扫描、SHA-256 去重、按标签/调性/BPM 等元数据检索、波形试听与批量导出，并提供 VST3/AU 插件版本与采样器播放组件。音频文件保持只读，目录数据存储于独立数据库中。项目采用 AGPL-3.0-or-later 许可，Windows 与 Linux 版本状态记录在各自的移植文档中。",
+   "highlights": [
+    "提供单字段搜索语法，支持文件名掩码、ext:/type:/tag:/key:/bpm: 等字段过滤、数值范围与排除项，虚拟化列表可加载 30 万条目录",
+    "内置波形试听与编辑缓存（剪切、淡入淡出、归一化、单声道转换），支持按静音分割、批处理导出至 WAV/AIFF/FLAC/MP3/OGG",
+    "读取 REX2、SoundFont 2、EXS24/NKI/SFZ、MOD/XM/S3M 等多种采样器与追踪器格式；附带 VST3/AU 插件与 Play 采样器组件，共享同一目录"
+   ],
+   "use_cases": [
+    "在本地大容量采样合集（如打包素材盘、旧采样器库）中按名称、格式、标签或声音相似度检索文件",
+    "将检索到的音频拖拽到 DAW 中使用，或在插件内做 BPM/调性匹配后进入编曲流程",
+    "对选中的采样进行裁剪、淡变、归一化等编辑并批量转换导出为多种音频格式"
+   ]
+  },
+  "sha": "9a260a36a547",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c37ce551b33d": {
+  "identity": {
+   "one_liner": "开源本地音乐播放器，基于 Flutter 支持 Android 与 Windows 离线播放。",
+   "review": "Lirvelo 是一款读取本地音频文件的开源音乐播放器，提供 Android（8.0+ ARM64）与 Windows（10/11 x64）版本，采用 Flutter 与 Rust 构建，以 GPL-3.0 许可发布。它支持无间隙播放、五段均衡器、ReplayGain 音量平衡、同步歌词（内嵌或 .lrc，可搜 LRCLIB）、主屏小组件、Android Auto 及备份恢复；库与播放列表存储在本机，无广告与统计。安装方式包括 APK/EXE 下载、F-Droid 渠道或从源码构建。",
+   "highlights": [
+    "支持五款播放界面主题、五个主屏小组件与五段均衡器（Android），Windows 提供同步歌词显示与专辑封面",
+    "支持 M3U、CSV、XSPF、JSPF 播放列表导入、无间隙播放、ReplayGain（含 Opus）、睡眠定时淡出与 Android Auto",
+    "提供备份预览恢复、SHA-256 文件校验说明，源码可用 Flutter 3.50 / Dart 3.14 / JDK 17 / Rust 构建"
+   ],
+   "use_cases": [
+    "在 Android 或 Windows 上离线播放本地音频文件，无需账号",
+    "需要同步歌词（内嵌或 .lrc，或从 LRCLIB 搜索）的本地音乐场景",
+    "希望在 Android Auto 中使用文件夹排除与曲目筛选等既定过滤器浏览音乐库"
+   ]
+  },
+  "sha": "c37ce551b33d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

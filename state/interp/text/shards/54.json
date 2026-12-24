@@ -4206,5 +4206,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f69cbecd413f": {
+  "identity": {
+   "one_liner": "收录55个免费/免费层开发工具的清单，状态由GitHub Actions每晚自动检测",
+   "review": "这是一个面向开发者与 Vibe Coder 的免费工具编目仓库，以表格形式收录 55 个工具，按 AI 编码 IDE/代理、云托管、数据库后端、DevOps、安全、自托管等 16 个类别分组，每条记录包含用途、定价模式与在线状态。状态检查由 GitHub Actions 每晚自动运行，按 HTTP 响应判定在线/离线。仓库采用 MIT 许可，接受通过 PR 或 Issue 提交新工具。",
+   "highlights": [
+    "收录 55 个工具，分 16 个类别，每条含用途、定价（免费/免费层/开源等）与状态",
+    "通过 GitHub Actions 每晚自动检测各工具链接状态（响应码 <500 为在线）",
+    "采用 MIT 许可，支持通过 Pull Request 或 Issue 贡献新条目"
+   ],
+   "use_cases": [
+    "查找特定类别（如 AI 编码代理、无服务器数据库）下提供免费层或开源版本的工具",
+    "为个人项目选型时核对工具的在线状态与定价模式",
+    "向社区提交或补充免费开发工具条目"
+   ]
+  },
+  "sha": "f69cbecd413f",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93cca80fce7d": {
+  "identity": {
+   "one_liner": "基于数据库的 Django django.tasks 任务队列后端",
+   "review": "dj_queue 实现 Django django.tasks 框架的数据库任务队列后端，队列状态、并发信号量、周期调度和任务结果存于 Django 管理的 SQL 表，无需 Redis 等独立中间件。适用于已有 Django 与关系型数据库的项目。要求 Python 3.12+ 与 Django 6.0/6.1，PostgreSQL 支持 LISTEN/NOTIFY，轮询为各数据库的正确性路径。",
+   "highlights": [
+    "任务定义使用 Django 标准 @task 装饰器，支持 def 与 async def，后端实现 enqueue/get_result 及对应异步方法",
+    "支持立即、延迟（run_after）、周期性任务及优先级（-100 到 100）与并发信号量限制，批量入队 enqueue_all 在单事务内完成",
+    "内置 supervisor/worker/dispatcher/scheduler 运行时组件，附带 Django admin 视图、健康检查与 Prometheus/JSON 遥测"
+   ],
+   "use_cases": [
+    "希望用已有关系型数据库承载后台任务、不引入 Redis/RabbitMQ 的 Django 项目",
+    "需要延迟执行、周期调度或并发数受限任务的场景",
+    "需要在 Django admin 中查看任务状态并收集 Prometheus 指标的部署"
+   ]
+  },
+  "sha": "93cca80fce7d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f7fe355a88b8": {
+  "identity": {
+   "one_liner": "为 Meta Muse Code CLI 提供图形界面的跨平台桌面/Web 客户端",
+   "review": "MuseCodeIcon 是一个 GPL-3.0 授权的非官方社区客户端，用 Tauri 封装 Meta 的 Muse Code CLI（muse），为 Windows、macOS 和 Linux 提供桌面界面及共享同一 React UI 的 Web 版本。它按工作目录组织项目和会话，支持定时提示、技能文件夹自动加载、MCP 服务器管理、消息编辑与回滚、worktree 管理等。使用需预先安装 muse CLI 并登录，源代码未公开，安装包在 Releases 页面分发。",
+   "highlights": [
+    "支持按项目目录分组的会话管理，含完整历史、恢复、diff 查看，可接管终端 TUI 启动的会话",
+    "提供定时提示、技能文件夹自动加载（按提示词中的完整名称匹配）、MCP 服务器管理器和 worktree 管理器",
+    "单一代码库同时产出桌面版（Tauri）和 Web 版，Windows 原生运行 muse 或经路径翻译在 WSL2 中运行"
+   ],
+   "use_cases": [
+    "习惯图形界面操作 Muse Code CLI 的开发者，需要会话历史、文件查看器和审批管理",
+    "跨平台团队在 Windows/macOS/Linux 上使用同一客户端连接 muse CLI",
+    "需要定时运行提示、按任务模式（构建/监督/规划/研究/调试）组织线程的工作流场景"
+   ]
+  },
+  "sha": "f7fe355a88b8",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "670e42ca7279": {
+  "identity": {
+   "one_liner": "自托管的多服务器 Linux 安全事件监控仪表盘，Agent 上报、Hub 关联告警",
+   "review": "SecWatch 由 Hub（单容器，Docker 部署于 Debian/Ubuntu）与各被监控节点上的 Agent（Python 标准库实现，以 systemd 服务运行）组成：Agent 经 HTTPS 上报登录、sudo/su 提权、新增监听端口、容器异常等事件，Hub 用 SQLite（WAL 模式）存储并关联，通过浏览器或 Telegram 告警。Agent 不监听端口、不执行下发命令；仪表盘与通知目前仅支持中文；Agent 以 root 运行以读取系统日志，更新需在节点上手动执行。",
+   "highlights": [
+    "覆盖 SSH 认证、提权、账户与关键文件变更、新增监听端口、容器异常退出/OOMKilled/特权容器、代理服务连接来源、RAID/ZFS/Btrfs 阵列降级及可选 SMART 磁盘健康等事件采集",
+    "Agent 仅向外连接 Hub，不监听端口、不接收远程命令，无需 SSH 密钥，节点令牌在 Hub 侧仅存哈希；离线时事件存入 5 MiB 本地队列，重连后上报",
+    "Hub 以非 root、只读根文件系统容器运行，支持两步验证与失败登录限制；前端不依赖外部 CDN"
+   ],
+   "use_cases": [
+    "需要集中查看多台 Debian/Ubuntu 服务器登录、提权与端口变动事件的自托管运维环境",
+    "运行 Docker 容器或 Xray/sing-box/frps 等代理服务、需监控容器异常与流量配额的服务器",
+    "使用软件 RAID/ZFS/Btrfs 存储、需跟踪阵列降级与磁盘 SMART 告警的节点"
+   ]
+  },
+  "sha": "670e42ca7279",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

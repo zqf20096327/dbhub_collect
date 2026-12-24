@@ -4267,5 +4267,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c1f52655d136": {
+  "identity": {
+   "one_liner": "基于Spring Boot与Flowable的人力资源管理系统，含RAG知识库智能问答",
+   "review": "数智人事是一套前后端分离的人力资源管理系统，覆盖组织架构、员工档案、RBAC 权限、Flowable 审批、考勤、假期与薪资核算等模块，并集成基于 PostgreSQL/pgvector 与 Spring AI 的 RAG 知识库问答。后端 Java 17 + Spring Boot 3.4，前端 Vue 2.6 + Element UI，采用 MySQL/Redis/PostgreSQL/MinIO 多存储组合，README 提供 docker compose 启动与数据库初始化步骤，采用 GPL-3.0 许可证。",
+   "highlights": [
+    "集成 Flowable 8.0 工作流引擎，引擎表置于同实例 hrm_flowable 库并与业务共享本地事务；提供请假审批、考勤统计、加班与薪资核算、五险一金配置等模块",
+    "RAG 检索链路采用向量召回与关键词召回、RRF 融合及可配置重排，问答支持意图分流、员工上下文注入、证据引用编号与流式输出，兼容 DashScope/OpenAI 接口规范",
+    "考勤、加班、薪资等支持 EasyExcel 流式异步导入导出，进度经 SSE 推送并提供失败行明细与错误文件下载；鉴权采用基于 httpOnly Cookie 的双 Token 无感续期机制"
+   ],
+   "use_cases": [
+    "企业内部人事流程的数字化管理，包括审批流转、考勤打卡、假期与薪资核算等日常事务处理",
+    "面向员工的人事政策制度咨询，通过知识库问答结合部门、岗位等档案上下文生成带引用的回答",
+    "作为前后端分离 + Flowable 工作流 + RAG 技术组合的学习与二次开发参考项目"
+   ]
+  },
+  "sha": "c1f52655d136",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d0b0c43e02d5": {
+  "identity": {
+   "one_liner": "面向 AI 代理与 MCP 调用的自托管事务服务器，实现重试、补偿与审计",
+   "review": "makegood 是部署在 AI 代理与 HTTP API/MCP 服务之间的 Go 语言事务服务器：代理把多步操作声明为目录中的事务，makegood 预先记录每步、在代理中断后完成或反向补偿、对结果未知的调用进行查询而非盲目重试。它以 MCP 工具形式暴露操作，提供人工审批与审计页面，支持 SQLite 或 Postgres 存储，采用 Apache-2.0 许可，1.0 前接口可能变动。",
+   "highlights": [
+    "将代理的多步操作作为事务运行，失败时按逆序执行补偿操作，并用审计日志记录每次调用",
+    "对结果未知的调用先记录再查询，避免重复执行；每个目录操作可声明为 MCP 工具供代理调用",
+    "提供浏览器审批页面与 Slack 通知，支持按代理限制可用操作，代理不接触 API 凭据"
+   ],
+   "use_cases": [
+    "代理执行创建服务器、发送邮件、退款等无法轻易撤销的外部操作，需要中断后完成或回退",
+    "多步业务流程（如预订库存后联系快递）需要失败时自动释放资源",
+    "需要人工审批敏感金额操作并保留完整审计记录的代理工作流"
+   ]
+  },
+  "sha": "d0b0c43e02d5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b2eaf75dfae5": {
+  "identity": {
+   "one_liner": "自托管的拨测监控工具，单二进制加SQLite，从外部节点探测服务可达性。",
+   "review": "eyoRadar 用部署在多个节点的 agent 从外部探测服务，并与内部监控对比，用于判断服务不可达还是宕机，适合自建拨测的运维人员。由 hub 与 agent 组成，同一程序，单静态二进制加每节点一个 SQLite 文件。hub 为单节点，agent 不接管其工作；不含指标、日志与库存功能。接口为英文。",
+   "highlights": [
+    "提供 15 种探测类型（http、ping、tcp、dns、postgres、redis、bgp 等），含 TLS 到期检查",
+    "支持 Slack、Signal、SMS 及 shoutrrr 所支持的 Telegram、邮件、webhook 等告警通道，带信号网关 failover 与外部 heartbeat",
+    "可从 Uptime Kuma 导入探测及最多一年历史，支持通过管理界面或带命名令牌的 API 实时修改配置"
+   ],
+   "use_cases": [
+    "在自有服务器上从多个地点探测服务对外可达性并做状态页",
+    "为不同客户隔离展示各自的探测项、告警通道与 SLA 报告",
+    "从 UptimeRobot 或 Uptime Kuma 迁移拨测数据并自行保存"
+   ]
+  },
+  "sha": "b2eaf75dfae5",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

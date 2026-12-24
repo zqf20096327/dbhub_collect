@@ -3987,5 +3987,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a80717951d70": {
+  "identity": {
+   "one_liner": "基于 CoW 的 PostgreSQL 数据库薄克隆与分支引擎",
+   "review": "DBLab Engine 为 PostgreSQL 提供基于写时复制的薄克隆与分支能力，依赖 ZFS（默认）或 LVM 实现秒级克隆快照数据目录。支持物理（pg_basebackup、WAL-G、pgBackRest）与逻辑（dump/restore）两种数据获取方式，以 Docker 容器形式运行，支持 PostgreSQL 10–18。源库可为自管实例或 AWS RDS、GCP Cloud SQL 等托管服务，后者需在同一区域单独 VM 中运行并定期刷新数据。",
+   "highlights": [
+    "基于 ZFS/LVM 写时复制实现薄克隆，单机可同时运行数十个独立克隆",
+    "支持物理与逻辑两种数据供给方式，含 PITR、定时全量刷新与部分数据检索",
+    "提供 UI、API 与 CLI，组件以 Docker 容器打包，暴露 /metrics 与 /healthz 端点"
+   ],
+   "use_cases": [
+    "使用生产规模数据库构建开发、QA 与 staging 环境",
+    "在 CI/CD 流水线中自动测试数据库迁移变更",
+    "为 SQL 查询分析与优化提供临时的全尺寸数据库克隆"
+   ]
+  },
+  "sha": "a80717951d70",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "11399d07e6a7": {
+  "identity": {
+   "one_liner": "基于 CodeIgniter 3 与 Bootstrap 4 的印尼语浏览器游戏门户",
+   "review": "GameINA 是 2020 年的印尼语游戏门户网站，面向玩家、游戏发布者和管理员三类角色，包含按类别浏览的免费游戏页、发布者提交表单、含模拟支付步骤的商店页面和管理后台。基于 CodeIgniter 3.1.11、PHP、MySQL/MariaDB 和 Bootstrap 4 构建，框架已随仓库附带，无需 Composer。项目定位为学习参考，README 明确说明缺少部分访问校验，不宜直接部署上线。",
+   "highlights": [
+    "提供玩家、发布者、管理员三种角色的注册登录，以及含查看、编辑、删除功能的管理后台",
+    "免费游戏按 FPS、赛车、益智、教育、体育、冒险、街机、动作、多人等类别分类展示",
+    "框架与模板随仓库附带，无需 Composer；商店包含模拟支付步骤"
+   ],
+   "use_cases": [
+    "在本地 XAMPP 环境运行，用于学习 CodeIgniter 3 项目结构与部署流程",
+    "参考管理员后台、多角色账户和游戏分类的实现方式",
+    "作为学校项目或 PHP 框架入门的参考代码阅读"
+   ]
+  },
+  "sha": "11399d07e6a7",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a88e7948683": {
+  "identity": {
+   "one_liner": "单文件版本化嵌入式数据库，提供分支、三方合并与精确向量检索",
+   "review": "BloodDB 是用 Blood 语言编写的嵌入式单文件版本化数据库，将文档、向量与图边存于同一 .bdb 文件，支持快照、可写分支、字段级 diff 与三方合并，面向 AI 代理的本地状态与记忆管理。当前为 v0.4.1 实验版本，仅验证 macOS arm64 平台，明文存储，单写入者，向量检索为无 ANN 索引的精确扫描。",
+   "highlights": [
+    "支持 O(1) 快照、可写分支、字段级 diff、dry-run 预览与 --if-head/--if-source 乐观并发控制",
+    "在同一原子事务中写入 JSON、文本、字节、f32 向量与有向边，可跨分支与历史快照执行精确余弦检索",
+    "提供 CLI、C ABI、Python 绑定与离线 WASM 构建目标，原生二进制仅依赖 libSystem"
+   ],
+   "use_cases": [
+    "为 AI 代理提供可分支、可回滚的版本化本地记忆存储",
+    "需要文档、向量与图数据在同一提交中原子写入的本地应用",
+    "通过 branches 与乐观锁实现多代理并发工作流"
+   ]
+  },
+  "sha": "9a88e7948683",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "14bed4ba8cc9": {
+  "identity": {
+   "one_liner": "基于 Rust 的 FiveM 角色扮演服务器框架，以旁路核心服务管理角色与资产状态",
+   "review": "FSX Core 是面向 FiveM 角色扮演服务器的框架，将角色、货币、物品、群组和载具等状态保存在与 FXServer 并行运行的 Rust 服务中，资源通过 Lua SDK 访问。变更以数据库事务处理并附带账目、审计与回执，重复调用可安全重试；读写需要 Rust 1.89+、启用 OneSync 的 FXServer，存储为单 SQLite 文件。",
+   "highlights": [
+    "货币、物品、所有权变更以单条数据库事务完成，包含账目或移动记录、审计条目与回执",
+    "每次持久化调用携带操作 ID，重复调用返回已存回执而不重复执行变更",
+    "每世界一个 SQLite 文件，支持在线备份、恢复验证与带校验的迁移"
+   ],
+   "use_cases": [
+    "搭建 FiveM 角色扮演服务器并统一管理角色、货币、物品、群组与载具状态",
+    "需要资源间通过 Lua SDK 访问共享玩家数据的 FiveM 服务端开发",
+    "在 Linux（systemd）或 Windows 上以单 SQLite 文件部署、无需独立数据库服务器的服务端运行环境"
+   ]
+  },
+  "sha": "14bed4ba8cc9",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

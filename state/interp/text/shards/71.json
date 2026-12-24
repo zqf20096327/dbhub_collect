@@ -4079,5 +4079,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "16d710355a7d": {
+  "identity": {
+   "one_liner": "自动汇集欧洲科技实习与应届岗位的开源目录，三日周期采集",
+   "review": "该项目自动采集并汇总 2027 招聘周期内欧洲的科技实习与应届生岗位，面向求职者与需要岗位数据的开发者。清单经录用规则校验（岗位类型、资历、周期、发布日期、欧洲地点），存入 SQLite，通过 Next.js 网站、只读公共 API、CSV/JSON 下载及 RSS 订阅提供访问；用户本地列表仅存于浏览器，不同步设备。",
+   "highlights": [
+    "支持网站浏览、CSV/JSON 下载、只读公共 API（无需密钥）与 RSS/Atom 订阅五种数据访问方式",
+    "采集基于固定请求限制与明确授权，含录用/拒绝的确定性校验规则，每三日定时采集",
+    "技术栈为 Python 3.12+ 异步采集、SQLite 持久化、Next.js/React 严格 TypeScript 前端，测试涵盖 Pytest、Playwright 与 axe 无障碍检查"
+   ],
+   "use_cases": [
+    "在欧洲寻找 2027 周期实习或应届生岗位的求职者浏览与筛选",
+    "将岗位数据用于表格分析、脚本或个人项目的开发者",
+    "通过 RSS 阅读器或 API 集成订阅特定国家/类别岗位更新"
+   ]
+  },
+  "sha": "16d710355a7d",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab5d9ac0e78b": {
+  "identity": {
+   "one_liner": "面向 pgx v5 的 OpenTelemetry 追踪与指标插桩库",
+   "review": "pgxotel 为 Go 的 PostgreSQL 驱动 pgx v5 提供 OpenTelemetry 追踪与指标：将 QueryTracer 挂到 ConnConfig 或 pgxpool.Config 即可生成 span 与查询耗时直方图，调用 RegisterPool 可导出连接池指标。span 名称支持从 SQL 注释 -- name: 提取或回退到首个 SQL 关键字；敏感属性（SQL 文本、参数、PID）默认关闭需显式开启。测试使用 ginkgo，含无需数据库的单元测试与需要 PostgreSQL 的集成测试。",
+   "highlights": [
+    "实现 pgx 全部五个 tracer 接口（QueryTracer、BatchTracer、ConnectTracer、PrepareTracer、CopyFromTracer）",
+    "记录 db.client.operation.duration 直方图指标，并通过 RegisterPool 导出标准 OTel 与扩展 pgx.pool.* 连接池指标",
+    "遵循 OpenTelemetry 稳定语义约定（semconv/v1.40.0），提供 With*/Accept*/Ignore* 组合式选项与过滤器"
+   ],
+   "use_cases": [
+    "使用 pgx v5 或 pgxpool 的 Go 服务需要生成数据库查询 span 与耗时指标",
+    "需监控连接池状态（空闲/占用连接数、获取耗时等 pgxpool.Stat 指标）",
+    "通过 -- name: 注释或 SQL 关键字控制 span 命名，并按事件或 SQL 内容过滤埋点"
+   ]
+  },
+  "sha": "ab5d9ac0e78b",
+  "source": "readme",
+  "generated_at": "2026-12-24",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
