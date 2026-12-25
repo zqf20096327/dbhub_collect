@@ -4082,5 +4082,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c4a5ea4a862b": {
+  "identity": {
+   "one_liner": "自托管开源考勤与排班应用，围绕德国劳动法检查与GoBD审计链构建",
+   "review": "Soll 是一个自托管的 Web 考勤与排班应用，面向 2–50 人的小型企业，基于 BAG 判例（1 ABR 22/21）和 ArbZG、MiLoG 等德国法规构建。它支持网页/手机 PWA/平板终端打卡、按具体法条输出合规检查、哈希链月度结账与 DATEV 工资导出。技术栈为 TypeScript + Bun + Hono + SolidJS + SQLite，以单容器运行，无需独立数据库服务器，按 AGPL-3.0 发布。",
+   "highlights": [
+    "按 ArbZG/MiLoG/JArbSchG/MuSchG 等法规逐条检查工时、休息、夜班、周日节假日与最低工资，每项结果标注具体法条",
+    "每次写操作追加到审计哈希链，月度结账后锁定，工时单 PDF 含可供独立验证的校验值（GoBD）",
+    "支持浏览器、可离线的 PWA 与带 PIN/QR/NFC 的共享 Android 平板终端打卡，并提供 DATEV（LODAS 等）工资导出"
+   ],
+   "use_cases": [
+    "需按德国工作时间记录义务（BAG 2022 判决）记录员工上下班时间的小型企业",
+    "需要排班（含轮班模板、按角色需求、排班时工时预检）与项目工时（客户、订单、预算）管理的团队",
+    "需将已结账月份的工时导出为 DATEV 工资数据，或从 Clockodo、Kimai、Personio 等工具迁移数据的企业"
+   ]
+  },
+  "sha": "c4a5ea4a862b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adbd338066de": {
+  "identity": {
+   "one_liner": "自托管多云 IPAM：按前缀长度分配下一个空闲网段，由 PostgreSQL 防重叠",
+   "review": "cloudipam 是一个自托管 IP 地址管理服务，用于在 AWS、Azure、Google Cloud 和本地环境中登记并分配地址段。用户按前缀长度请求，服务端选取最低空闲网段并记录领取者，由 PostgreSQL 约束保证父子包含与兄弟不重叠，支持并发请求。它以单个 Go 二进制运行，提供 REST API 与 Web UI，仅依赖 PostgreSQL。当前版本 0.1.0-alpha.4 为 alpha 阶段，接口可能变动，项目不接受外部 PR。",
+   "highlights": [
+    "按前缀长度分配最低空闲 CIDR，支持 IPv4 与 IPv6，可做 dry-run 检查",
+    "PostgreSQL 层强制网段层级包含与兄弟不重叠，并记录完整审计日志（可导出至 Elastic 与 Splunk）",
+    "提供 REST API、web UI、ipamctl 命令行，以及 OpenTofu 和 Crossplane provider；登录支持本地账户及 Google、Microsoft Entra ID、Okta、Auth0、Keycloak、GitLab 等 OIDC 方式"
+   ],
+   "use_cases": [
+    "跨 AWS、Azure、Google Cloud 与本地环境的地址段登记与分配",
+    "在 OpenTofu plan 或 Crossplane 创建云网络的流程中以 API 自动分配网段",
+    "团队级 IPAM 部署于 Kubernetes，配合 Prometheus/Grafana 监控容量与告警"
+   ]
+  },
+  "sha": "adbd338066de",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89d7f4f97f99": {
+  "identity": {
+   "one_liner": "自托管的 SQLite 个人记录库，按日期、地点、状态整理生活数据。",
+   "review": "LIFE-OS 是一个用 Python/FastAPI 编写、基于 SQLite 的自托管个人数据库，包含酒窖、餐厅、旅行、提醒、信用卡还款、投资信号和新闻七个基础模块。数据存储在部署者自己的电脑或服务器上，支持网页录入与查询、本地备份，以及按模块授权的 AI 只读查询（默认关闭）。适合希望在自己控制数据存储的前提下使用 AI 个人助手的用户。",
+   "highlights": [
+    "提供七个基础模块（酒窖、餐厅、旅行、提醒、信用卡还款、投资信号、新闻），数据统一存入本机 SQLite 数据库",
+    "规划中的 MCP 接入支持按模块只读授权，默认全部关闭，可只开放部分模块",
+    "支持 Docker Compose 或 Python 3.12 + uv 运行，提供备份、恢复与升级流程，代码采用 Apache License 2.0"
+   ],
+   "use_cases": [
+    "在自己服务器上集中保存旅行行程、提醒事项和信用卡还款记录并按日期核对",
+    "为 AI 个人助手提供本地只读数据源，按模块控制助手可查询的范围",
+    "记录酒窖库存、餐厅到访和手工投资点位等个人生活数据"
+   ]
+  },
+  "sha": "89d7f4f97f99",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

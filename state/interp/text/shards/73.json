@@ -4281,5 +4281,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2d951dabaebf": {
+  "identity": {
+   "one_liner": "Myanon 是一款以流式方式处理 mysqldump 输出的数据库脱敏工具",
+   "review": "Myanon 是一个用 C 编写的 MySQL/MariaDB 转储（mysqldump）脱敏工具。它读取 SQL 转储流，按配置文件中的规则（HMAC-SHA256 哈希、固定值、JSON 路径规则、Python 自定义函数等）改写 INSERT 数据后输出，不落中间存储。确定性哈希使同一输入产生相同输出，从而保留跨表引用关系。适合需要在共享数据库转储前处理敏感字段的开发与运维团队。",
+   "highlights": [
+    "内置基于 HMAC-SHA256 的确定性哈希规则，同一输入产生相同输出，跨表外键关系随之保留",
+    "支持 JSON 列内路径级脱敏、正则匹配表名，并可选启用 Python 自定义函数（含 get_row 跨字段逻辑与非 UTF-8 转储透传）",
+    "以流式管道运行，零中间存储；提供 Ubuntu PPA、Docker 镜像与源码编译（flex/bison）三种安装方式"
+   ],
+   "use_cases": [
+    "在将生产 mysqldump 转储分发给开发或测试环境前，对姓名、邮箱等字段做规则化替换",
+    "通过 tee/管道同时生成加密的真实备份与脱敏备份",
+    "对包含 JSON 列或非 UTF-8 编码数据的转储进行定制化脱敏处理"
+   ]
+  },
+  "sha": "2d951dabaebf",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1113e9337a25": {
+  "identity": {
+   "one_liner": "整合健保健康存摺、Apple 健康與 CPAP 資料的本機家庭健康紀錄桌面 App",
+   "review": "HealthWorkbench 是 macOS／Windows 桌面應用，用 Tauri 2 + Preact 建置，把台灣健保健康存摺 JSON、Apple 健康匯出檔與 ResMed CPAP SD 卡資料匯入同一個本機 SQLite 資料庫，重複內容自動略過。適合想長期累積家庭健康紀錄、且希望資料不離開本機的使用者。限制：CPAP 僅實測 ResMed S9 AutoSet，Windows 安裝檔未簽章，健康存摺原始只保留三年資料需定期下載累積。",
+   "highlights": [
+    "支援匯入健保健康存摺 JSON、Apple 健康匯出檔與 ResMed CPAP SD 卡資料夾，格式自動判別、重複自動略過，並以遮罩身分證核對成員歸屬",
+    "提供總覽、就醫、用藥、檢驗、測量、睡眠呼吸六個分頁與全文搜尋，可匯出含互動功能的單檔 HTML 或 EPUB，並可列印看診摘要卡與用藥清單",
+    "資料全程存於本機 SQLite 資料庫，檢視過程零網路請求，不註冊帳號，SQLite 資料庫開放外部工具以唯讀模式查詢"
+   ],
+   "use_cases": [
+    "定期匯入健康存摺下載檔，將三年滾動視窗的就醫與用藥紀錄累積為長期家庭健康檔案",
+    "匯入 CPAP SD 卡與 Apple 健康資料，在同一時間軸上對照每晚 AHI 與體重、血壓等量測數據",
+    "匯出單檔 HTML 或 EPUB 給家人，或列印看診摘要卡、用藥清單帶去門診溝通使用"
+   ]
+  },
+  "sha": "1113e9337a25",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1840b3bf01c": {
+  "identity": {
+   "one_liner": "基于 migrant_lib 的 PostgreSQL/SQLite/MySQL 迁移管理 CLI",
+   "review": "Migrant 是一个用 Rust 编写的数据库迁移管理工具，支持 PostgreSQL、SQLite 和 MySQL。迁移文件存放于项目目录下的 migrations/ 目录，已应用的迁移记录在数据库的 __migrant_migrations 表中。每个迁移与其记账行默认在单个事务中执行，可通过 -- migrant:no-transaction 注释行对不支持事务的 DDL 跳过。配置支持 env: 前缀的环境变量引用和自动加载 .env 文件。既提供多平台二进制发行和 Docker 镜像，也可作为 migrant_lib 嵌入项目使用。",
+   "highlights": [
+    "支持 postgres、sqlite、mysql 三种数据库后端，postgres 与 mysql 可通过 rustls 特性启用 TLS 连接",
+    "迁移默认在单事务中应用与回滚，支持用 no-transaction 注释为特定迁移关闭事务",
+    "提供 init/new/apply/status/redo/check/repair/tui 等子命令，配置值支持 env: 前缀读取环境变量与 .env 文件"
+   ],
+   "use_cases": [
+    "需要为 PostgreSQL/SQLite/MySQL 项目管理带 up/down SQL 文件的数据库模式迁移",
+    "在部署或 CI 流程中通过 check 命令在无数据库环境下校验迁移文件",
+    "在 Rust 应用中通过 migrant_lib 以库方式集成迁移管理逻辑"
+   ]
+  },
+  "sha": "f1840b3bf01c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "224ea5dca35b": {
+  "identity": {
+   "one_liner": "用 GitHub Actions 定时推送 64×32 图像到 Tidbyt 显示屏的应用集合",
+   "review": "该项目在 GitHub Actions 上定时运行多个 Tidbyt 应用：每个脚本抓取公开数据、用 Pillow 渲染 64×32 图像并推送至 Tidbyt HTTP API。应用按 tick-fast（15 分钟）、tick-slow（2 小时）及独立日程分批执行；设备令牌存于 Secrets，未配置令牌的设备自动跳过；HA 相关应用需通过 Tailscale 接入私有 Home Assistant。适合熟悉 Actions 与 cron 的 Tidbyt 用户自托管这类定时推送。",
+   "highlights": [
+    "每个应用实现抓取数据、渲染 64×32 PIL 图像并经 lib/tidbyt.py 推送到 Tidbyt HTTP API",
+    "支持本地 SAVE_PREVIEW=1 生成 preview.png 预览而不推送；未设令牌的设备被跳过",
+    "含 30 余个应用，数据源覆盖 open-meteo、USGS、ESPN、CoinGecko、Gmail IMAP、Tailscale 内的 Home Assistant REST API 等"
+   ],
+   "use_cases": [
+    "无 NAS 或常驻服务器时，用 GitHub Actions 定时向 Tidbyt 推送天气、赛事、地震等信息",
+    "需要经 Tailscale 读取自托管 Home Assistant 传感器并渲染到像素屏",
+    "作为新增应用的模板：复制 workflow、改路径与 cron 即可接入新数据源"
+   ]
+  },
+  "sha": "224ea5dca35b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

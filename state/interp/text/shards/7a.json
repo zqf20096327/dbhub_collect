@@ -4884,5 +4884,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ec83c8f80156": {
+  "identity": {
+   "one_liner": "本地 SQLite 存储的 MCP 记忆服务器，混合检索与知识图谱",
+   "review": "这是一个为 Claude、Cursor、Codex 等 AI 客户端提供本地持久化记忆的 MCP 服务器，数据存于本机 SQLite，不依赖云服务或 API 密钥。它提供 25 个工具，包含 FTS5 BM25 与本地多语言向量嵌入经 RRF 融合的混合检索、知识图谱式实体观察、矛盾扫描与事实 supersession。通过 npx 安装，支持环境变量关闭向量功能。README 声明仅支持 valid-time 单轴查询，无完整事务时间审计。",
+   "highlights": [
+    "提供 25 个 MCP 工具，混合检索将 FTS5 BM25 与 384 维本地向量嵌入通过 RRF（k=60）融合，向量不可用时回退为纯 FTS5",
+    "嵌入模型为 multilingual-e5-small（q8 量化，约 30 MB 缓存），CPU 运行，支持 100+ 语言，可用 MEMORY_EMBED_MODEL 等环境变量替换",
+    "包含 bi-temporal asOf 查询（valid-time 单轴）、无 LLM 的矛盾扫描（否定标记与置信度漂移）、observation supersede 与 learning 软删除/更新生命周期工具"
+   ],
+   "use_cases": [
+    "为 Claude Code、Claude Desktop、Cursor/VS Code、Codex 配置会话间持久记忆，跨对话加载上下文",
+    "在离线或企业代理环境下使用 MEMORY_EMBED_DISABLED 仅以关键词检索运行",
+    "需要多语言混合存储与按日期回溯实体观察集（asOf 查询）的本地知识图谱场景"
+   ]
+  },
+  "sha": "ec83c8f80156",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

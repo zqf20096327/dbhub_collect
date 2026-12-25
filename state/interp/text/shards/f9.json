@@ -3612,5 +3612,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "327042b7e1ea": {
+  "identity": {
+   "one_liner": "Dataflare 是一款支持多数据源连接、SQL 编辑与数据可视化的数据库管理客户端。",
+   "review": "Dataflare 是一款桌面数据库管理工具，用于连接数据库、管理表结构、查看与编辑数据、编写和执行 SQL。面向需要日常管理多种数据库的开发者与数据使用者。其机制包括保存多连接并切换、内置 SQL 编辑器、模式查看、图表仪表盘、只读模式与 AI 辅助生成 SQL。支持 MySQL、PostgreSQL、SQLite 等多种数据源，采用 AGPL-3.0 许可，可通过购买许可证支持开发。",
+   "highlights": [
+    "支持管理多个数据库连接并在数据库间切换",
+    "内置 SQL 编辑器，包含语法高亮、自动补全和实时保存",
+    "提供只读模式、SQL 预览和 AI 辅助生成/解释 SQL"
+   ],
+   "use_cases": [
+    "需要同时连接和管理多种数据库（如 MySQL、PostgreSQL、DuckDB、Redis 等）的场景",
+    "通过表格界面筛选、排序及增删改查数据的日常数据操作",
+    "通过图表查看或分析数据，以及生成随机测试数据"
+   ]
+  },
+  "sha": "327042b7e1ea",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2dfe9068404b": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 SQLite 驱动，注册 sqlite/sqlite3 双名称并附类型化搜索与 VFS 扩展",
+   "review": "gosqlite 是不依赖 CGo 的 Go SQLite 驱动，导入后嵌入 *sql.DB，注册为 \"sqlite\" 和 \"sqlite3\" 两个驱动名，用于替代 mattn/modernc/glebarez 等接入方式。核心模块提供类型化向量搜索、FTS5 全文检索、混合排序（RRF）、校验和 VFS、内存 MVCC、可自定义 VFS、有界页缓存及 ext/ 目录下的 SQL 扩展；加密、blobstore、gorm 方言器与 LiteORM 为独立模块。迁移时个别 DSN 需改为 file: URI，ncruces 代码需部分重写。",
+   "highlights": [
+    "注册 \"sqlite\" 与 \"sqlite3\" 双驱动名，支持 sql.Open 现有调用与 _* DSN 标志透明转换，旧 _pragma 形式仍被接受",
+    "提供类型化 vec.Table 向量搜索（L2/Cosine/L1/Hamming，JSON/二进制/int8/bit 量化编码）、fts.Index 全文检索及 fusion.RRF 混合排序",
+    "实现 vfs.Register 自定义 VFS 接口、pcache.InstallBoundedLRU 有界页缓存、sessions/changesets 记录与应用，以及 ext/ 下的标量函数、虚拟表等可加载扩展"
+   ],
+   "use_cases": [
+    "需交叉编译为静态二进制且不引入 C 工具链的 Go 应用接入 SQLite",
+    "已有基于 mattn/go-sqlite3、modernc.org/sqlite 或 glebarez gorm 方言器的项目改用纯 Go 驱动",
+    "在 Go 中使用向量检索、FTS5 全文搜索及两者 RRF 混合排序的场景"
+   ]
+  },
+  "sha": "2dfe9068404b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c114ea58253": {
+  "identity": {
+   "one_liner": "Go 原生微服务电商系统，采用 Clean Architecture、gRPC 与 Transactional Outbox。",
+   "review": "该项目是一个基于 Go 1.26 与 MySQL 8.0 的微服务电商系统，包含认证、用户、商品、订单、支付、通知六个服务，供学习或搭建电商后端的开发者参考。服务间同步调用走 gRPC，订单与库存扣减通过 Transactional Outbox 在本地事务中记录后由 Worker 重试同步，秒卖场景使用数据库行级锁防止超卖。README 注明 Kafka 目前仅用于异步通知，Saga、分布式追踪、Redis 等仍属规划项。",
+   "highlights": [
+    "六个独立部署的微服务（Auth、User、Product、Order、Payment、Notification），各服务内部实现 Clean Architecture 分层",
+    "订单服务在单个 MySQL 本地事务中写入订单与 outbox 事件，由 Outbox Worker 通过 gRPC 调用商品服务扣减库存并自动重试",
+    "结算支持幂等键（idempotency key），秒卖库存使用行级锁保护；use case 层基于 interface 可用 testify mock 进行单元测试"
+   ],
+   "use_cases": [
+    "学习 Go 微服务下 Clean Architecture、gRPC 通信与 Transactional Outbox 的落地实现",
+    "作为包含认证、商品目录、结算、支付（Midtrans 集成）与通知流程的电商后端基础进行二次开发",
+    "研究秒卖高并发场景下基于 MySQL 行级锁的防超卖方案"
+   ]
+  },
+  "sha": "9c114ea58253",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

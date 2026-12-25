@@ -4269,5 +4269,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1813cb81e0ca": {
+  "identity": {
+   "one_liner": "Rust 编写的关系数据库，实现 MS-TDS 协议与 T-SQL，兼容 SQL Server 客户端",
+   "review": "casSQL 是用 Rust 编写的关系数据库，实现了 MS-TDS 7.4/8.0 协议和 T-SQL 语言，自带 WAL、MVCC 存储、.bak 备份、RBAC 和 SQL Agent，并附带图形管理工具 cas Management Studio。现有 SSMS、DBeaver、sqlcmd 及 ODBC/JDBC/.NET 驱动可直接连接。项目处于 Alpha/Beta 阶段，README 建议用于开发、测试和轻量负载，并明确提示不可作为唯一数据存放处；T-SQL 兼容审计（462 条命令）中 131 条尚不支持。",
+   "highlights": [
+    "实现 MS-TDS 7.4/8.0 协议，SSMS、DBeaver、sqlcmd 及 ODBC/JDBC/.NET 驱动无需专用驱动即可连接",
+    "支持 T-SQL、WAL、MVCC、.bak 备份与恢复、RBAC、SQL Agent，服务器以 SQL Server 2025 RTM 版本号（17.0.1000.7）对外宣告",
+    "附带图形工具 cas Management Studio，提供 Windows、macOS、Linux 安装包及 Docker 镜像"
+   ],
+   "use_cases": [
+    "需要现有 SQL Server 客户端工具和驱动直接连接的开发、测试（homologação）环境",
+    "自动化任务与轻量负载数据库场景（README 建议的当前用途）",
+    "需要部分兼容 SQL Server .bak 备份文件（v0.1.1 起支持部分 RESTORE）的场景"
+   ]
+  },
+  "sha": "1813cb81e0ca",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47efdc39b6ae": {
+  "identity": {
+   "one_liner": "单二进制加 SQLite 的 sing-box 服务端管理面板，一条命令部署。",
+   "review": "CantaBox 是一个 sing-box 服务端管理面板，面向自托管服务器的运维者。它以单二进制和 SQLite 存储，支持 Docker Compose 或脚本安装。面板管理 VLESS、VMess、Trojan、Hysteria2 等入站协议，提供用户流量配额、订阅生成、证书自动签发与备份恢复。修改配置前执行 sing-box check，失败时自动回滚。默认凭据为 admin/admin，首次登录需强制修改。",
+   "highlights": [
+    "支持 VLESS（Reality）、VMess、Trojan、Hysteria2、TUIC 等协议及 WebSocket、gRPC 传输，提供 Clash Meta、sing-box、v2ray 等四种订阅格式自动识别",
+    "内置用户流量配额与到期管理，配额用尽或到期自动暂停，恢复后自动启用",
+    "证书支持 HTTP-01 与 Cloudflare DNS-01 自动申请续签（含泛域名），备份可定时上传 WebDAV / S3"
+   ],
+   "use_cases": [
+    "自托管服务器上集中管理多个 sing-box 入站与多用户流量配额",
+    "为不同客户端分发 Clash Meta、sing-box、v2ray 等格式订阅链接",
+    "通过 API Token 调用 OpenAPI 接口获取流量数据或集成外部运维流程"
+   ]
+  },
+  "sha": "47efdc39b6ae",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15e5030ab163": {
+  "identity": {
+   "one_liner": "基于 Grafana MCP 与 Spring AI 的自然语言可观测性助手",
+   "review": "该项目是一个面向应用性能、服务健康与数据库问题排查的 AI 可观测性平台，通过 Grafana MCP 以只读方式查询 Prometheus 指标与 Loki 日志，前端为 Angular，后端为 Kotlin/Spring Boot。支持 Ollama 与云端多 LLM 供应商、按用户和模型的日/月 token 配额（软限制）、JWT 认证与 ADMIN/USER 角色，部署依赖 Docker Compose、PostgreSQL 与 Flyway 迁移。",
+   "highlights": [
+    "通过 Grafana MCP 提供只读的 Prometheus 指标与 Loki 日志查询，并在 Grafana Tempo 中追踪 AI 请求链路",
+    "支持多 MCP 服务器注册与工具级权限管理，工具自动发现同步，新工具默认禁用",
+    "按用户和模型配置日/月 token 配额，配额期间由存储用量计算，无需定时重置任务"
+   ],
+   "use_cases": [
+    "运维团队通过自然语言排查应用性能、服务健康与慢 SQL 问题",
+    "需要按用户控制 LLM token 消耗并生成用量报表的平台场景",
+    "在 Grafana 监控栈之上接入多 MCP 服务器并集中管理工具权限"
+   ]
+  },
+  "sha": "15e5030ab163",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

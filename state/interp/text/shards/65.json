@@ -4041,5 +4041,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7e378e7d5ca7": {
+  "identity": {
+   "one_liner": "键盘优先的桌面 SQL 客户端，支持 PostgreSQL、MySQL 等多种数据库",
+   "review": "data-peek 是一款桌面 SQL 客户端，支持 PostgreSQL、MySQL、SQL Server、SQLite 和 beta 版 ClickHouse，面向需要快速执行查询的开发者。核心机制包括 Monaco 编辑器的模式感知补全、Watch Mode 定时重跑只读查询、内置 MCP 服务器（写操作需应用内批准）、凭据经操作系统密钥链加密且无遥测。源码 MIT 许可，预构建应用对个人免费，两人及以上营利机构需 Pro 许可。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQL Server、SQLite 和 ClickHouse（beta）连接，提供 SSH 隧道接入",
+    "提供 EXPLAIN ANALYZE 计划树、查询遥测与基准测试（avg/p90/p95/p99）、Schema Intel 诊断及修复 SQL 建议",
+    "内置 MCP 服务器（默认关闭）：读取限流且只读，写操作需用户在应用内批准"
+   ],
+   "use_cases": [
+    "开发者快速查看和编辑数据库中的数据，并通过 Watch Mode 持续观察查询结果变化",
+    "用 npx @data-peek/cli doctor 在终端或 CI 中检查 Postgres 模式问题（如未索引外键、缺失主键）",
+    "通过自然语言转 SQL 的 AI 助手生成查询与图表，或将连接以 MCP 方式暴露给 AI 代理"
+   ]
+  },
+  "sha": "7e378e7d5ca7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8370aaf4dd3": {
+  "identity": {
+   "one_liner": "基于 Go + Eino ADK 的 AI 自主渗透测试系统，单二进制内嵌 React 前端与 SQLite",
+   "review": "ARTEX 是基于 CloudWeGo Eino ADK 构建的 AI 自主渗透测试系统，采用 Go 单体后端、React 19/Vite 前端（go:embed 内嵌）与纯 Go SQLite 存储。核心机制为资产图与探索图双图架构，由 planner/worker 多 Agent 事件驱动闭环推进。本仓库为 Autumn-27/ARTEX v0.3.15 的自维护分支，自 v1.0.1 起独立版本化，不提供 PostgreSQL 迁移兼容。README 明确仅限本地隔离环境学习研究，禁止对线上系统实际测试。",
+   "highlights": [
+    "多 Agent 协同（goals/planner/worker/mainagent/retester），通过资产图与探索图锚点关联实现事件驱动探索与资产覆盖度统计",
+    "内置 StealthCDP 浏览器工具链与 MCP 客户端（支持 Streamable HTTP / stdio / SSE 多版本协商），主模型支持多模态直接读图",
+    "前端内嵌单二进制、零外部数据库依赖，支持 Docker、一键脚本、预编译包与源码编译多种部署方式，提供页面一键更新与自动回滚"
+   ],
+   "use_cases": [
+    "在本地隔离环境中研究 AI Agent 驱动的渗透测试系统架构与实现",
+    "阅读学习 Go 单体后端、Eino ADK 多 Agent 编排与双图数据模型设计",
+    "非攻击性用途的个人学习、学术研究与代码审阅"
+   ]
+  },
+  "sha": "f8370aaf4dd3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dda40616d014": {
+  "identity": {
+   "one_liner": "在 wp-admin 中管理 WordPress 数据库备份、恢复、优化与修复的插件",
+   "review": "WP-DBManager 是一个 WordPress 插件，通过调用服务器上的 mysqldump 和 mysql 命令行工具，在 wp-admin 后台实现数据库的备份、恢复、优化、修复、清空/删除表和运行 SQL 查询，并支持计划任务和备份邮件发送。适用于能运行这些命令的主机环境；备份文件夹必须妥善配置以防通过 HTTP 被下载。也提供 WP-CLI 子命令。",
+   "highlights": [
+    "提供备份、恢复、优化、修复、清空/删除表和执行 SQL 查询功能，均可在 wp-admin 完成",
+    "备份、优化、修复支持计划任务，备份完成后可通过邮件发送",
+    "提供 wp dbmanager 命令集，tables 和 backups 支持多种输出格式，修改类命令需 --yes 确认"
+   ],
+   "use_cases": [
+    "在不使用 shell 或 phpMyAdmin 的情况下从 WordPress 后台执行数据库备份与恢复",
+    "定期自动备份、优化和修复数据库，并将备份文件邮件发送",
+    "需要通过脚本执行备份（使用 WP-CLI）或运行单条 SQL 语句的站点管理"
+   ]
+  },
+  "sha": "dda40616d014",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b7421427396": {
+  "identity": {
+   "one_liner": "以浏览器或移动API抓取EduVulcan电子日志并生成Home Assistant传感器的附加组件",
+   "review": "Vultron 是 Home Assistant 附加组件/Docker 容器，通过 Selenium 无头浏览器（每 40-60 分钟）或可选的 eduVULCAN 移动 API（默认每 15 分钟）读取 EduVulcan 电子日志，为家长和学生的成绩、消息、课表、考勤、事件等数据生成传感器和 Lovelace 卡片，支持多子女账户与幼儿园账户。README 明确说明使用该项目违反 EduVulcan 服务条款，且账户需 2FA 时须提供 totp_secret。需先在网页端登录并接受新条款后安装。",
+   "highlights": [
+    "提供两种数据获取方式：默认 Chromium 无头浏览器登录（工作日随机间隔 40-60 分钟，周末固定时段，01:00-05:59 暂停），或可选移动 API（mobile_api，默认 15 分钟、最低 10 分钟）",
+    "为每个子女账户自动生成独立传感器集，包含成绩（含平均分）、消息计数与内容、课表、出勤、成就、会议等，并支持幼儿园账户的独立数据路径（考勤、菜单含过敏原等）",
+    "数据存储于本地 SQLite 数据库（vultron.db），自动向 Lovelace Resources 注册 JavaScript 卡片；连续两次登录被拒后自动停止以避免账户锁定"
+   ],
+   "use_cases": [
+    "家长希望在 Home Assistant 仪表板上查看子女在 EduVulcan 电子日志中的成绩、消息、课表和考勤信息",
+    "使用 GPE 格但斯克教育平台账户的家庭（通过 gdansk 供应商选项）",
+    "需要多子女或幼儿园账户数据分别生成传感器并进行自动通知的场景"
+   ]
+  },
+  "sha": "4b7421427396",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c9221226b3c": {
+  "identity": {
+   "one_liner": "自托管家庭咖啡冲煮应用：Docker 容器加 SQLite，含配方、研磨换算与库存",
+   "review": "Brewlab 是一个面向家庭冲煮者的自托管咖啡应用，通过单个 Docker 容器和 SQLite 数据库运行，默认无账号登录。它提供引导式冲煮计时、研磨度换算（按研磨度区间内位置映射）、咖啡豆库存、冲煮日志与图表统计，并可导入 CoffeeJSON 格式的咖啡与配方。README 提醒默认未启用登录，建议部署于家庭网络或反向代理后并自行加认证。",
+   "highlights": [
+    "提供研磨度换算：按设置在源研磨器该冲煮方式区间中的位置映射到目标研磨器区间，不使用微米每格",
+    "支持 CoffeeJSON 开放格式：可从链接、二维码或 .json/.coffeejson 文件导入咖啡豆与配方，并分享出去",
+    "包含库存、冲煮日志、Insights 图表统计、水质配方（自动按摩尔质量或公布数值计算 GH/KH）"
+   ],
+   "use_cases": [
+    "居家冲煮者记录配方、研磨参数与冲煮评分",
+    "多台研磨器之间换算研磨设定",
+    "搭建于家庭网络或反向代理之后的个人咖啡数据管理"
+   ]
+  },
+  "sha": "5c9221226b3c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

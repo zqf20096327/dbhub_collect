@@ -4229,5 +4229,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a50804cb8fec": {
+  "identity": {
+   "one_liner": "本地优先的媒体库桌面应用，扫描文件夹并索引视频、图片与音频",
+   "review": "Meguri 是一款面向个人用户的桌面媒体管理应用，用于浏览本地磁盘上的视频、照片和音频。它无需导入或移动文件，直接对指定文件夹递归扫描建库，用 SQLite 索引、内置 ffmpeg 生成缩略图，并支持标签、评分、收藏等标记。无云端、无账号，数据保留在本地。支持 Windows、Linux 和 macOS。",
+   "highlights": [
+    "递归扫描任意文件夹建立索引，启动时增量更新，按内容追踪文件移动与重命名，标签和评分随文件保留",
+    "用内置 ffmpeg 为视频、图片和音频（含内嵌封面）生成缩略图，悬停视频缩略图可预览场景帧",
+    "支持远程访问：手机或另一台 PC 可通过同一局域网或 Tailscale 浏览共享的工作区，默认关闭且仅监听私有网络"
+   ],
+   "use_cases": [
+    "在本地磁盘上集中浏览和检索分散于多个文件夹的视频、照片与音频",
+    "通过标签、评分、收藏、Markdown 笔记和场景书签为文件留标记，便于日后查找",
+    "在手机或另一台 PC 上远程浏览家中电脑的媒体库，文件只读"
+   ]
+  },
+  "sha": "a50804cb8fec",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7594e67341bd": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 Frappe Bench CLI，命令兼容并增加更新日志、回滚与健康检查。",
+   "review": "rbench 是用 Rust 实现的 Bench 命令行工具，用于管理 Frappe 站点，支持 init、get-app、new-site、start、update、migrate 等既有命令。操作层面提供带日志、可恢复和回滚的更新流程、self doctor 健康检查，自身代码不调用 sudo。框架与应用命令（如 migrate、backup）不重新实现，而是按原样交给 Frappe 执行。README 标明这是早期预览版，仅用于测试机，不适合生产数据。",
+   "highlights": [
+    "update 失败时保留日志，支持 --resume 续跑和 --rollback 回滚代码与配置（不自动回滚站点数据库）",
+    "提供 rbench self doctor 检查 bench 自身健康状况；自身代码不调用 sudo，需要 root 的命令会打印出来",
+    "框架和应用命令（共 99 个）按 Bench 相同方式交给 Frappe 执行，未重新实现；支持的安装产物为 ~/.local/bin 下的 rbench，无 root 权限要求"
+   ],
+   "use_cases": [
+    "在测试机上以不调用 sudo 的方式初始化、启动和管理 Frappe/ERPNext 开发环境",
+    "需要对更新过程做 dry-run、中断续跑或回滚代码配置的 bench 维护操作",
+    "为 Frappe 全栈应用（ERPNext、CRM、HRMS）搭建本地站点并执行 migrate、backup、console 等站点命令"
+   ]
+  },
+  "sha": "7594e67341bd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

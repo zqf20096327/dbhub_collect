@@ -3535,5 +3535,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9964e4e38aa2": {
+  "identity": {
+   "one_liner": "自托管家庭显示面板，Docker 部署，支持拖拽编辑与实时同步",
+   "review": "Magic Frame 将浏览器可访问的屏幕（平板、旧电视、显示器）变为家庭显示面板，可用于家庭看板、智能家居控制、电子相框或状态展示。每个屏幕对应一个独立的 view（含各自 URL、布局与壁纸），编辑改动可在一秒内同步到所有屏幕。基于 Next.js，通过 Docker 安装脚本部署预构建多架构镜像，可运行于树莓派、NAS 或 Home Assistant OS 加载项。内置 21 种组件，支持 Immich/WebDAV 壁纸轮播、Home Assistant 实体、内置 MCP 服务器供 AI 代理操作。注意：采用 Polyform NC 许可，非商业用途。",
+   "highlights": [
+    "提供 21 种内置组件（时钟、天气、日历、购物清单、Home Assistant 实体、媒体播放器等），支持 24 列网格拖拽布局",
+    "每个显示屏幕对应独立 view 与 URL，组件变更一秒内同步到所有屏幕，无需刷新",
+    "内置 MCP 服务器，支持 AI 代理重建视图和写入便签；支持 Immich/WebDAV 壁纸轮播"
+   ],
+   "use_cases": [
+    "在平板或旧屏幕上搭建家庭看板（购物清单、待办、日历、天气）",
+    "通过 Home Assistant 实体卡片和场景按钮控制智能家居设备",
+    "将 Immich 或 WebDAV 照片作为轮播壁纸，用作数码相框或信息展示屏"
+   ]
+  },
+  "sha": "9964e4e38aa2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fa170ab94a95": {
+  "identity": {
+   "one_liner": "自托管的 RAG 与 MCP 智能体工作台，集成检索问答、知识图谱与文件管理",
+   "review": "该项目将资料检索、流式问答和 3D 知识图谱整合在同一 Web 工作台中，前端为 Vue 3 + TypeScript，后端为 Django ASGI，检索融合 Milvus 稠密向量与 BM25 并经重排模型处理。支持 Docker Compose 单机部署，模型权重、凭据和资料由部署者自行提供，仓库不含默认登录信息。面向个人与研发团队的自托管知识检索场景，采用 Apache License 2.0。",
+   "highlights": [
+    "检索融合 Milvus 稠密向量与 BM25 候选，经 RRF 合并、权限复核后由重排模型分批重排",
+    "前端提供流式回答、执行轨迹与可点击引用预览，回答的引用按会话与文件权限核验来源",
+    "支持多步骤问答，逐项汇报进度与出处，可在当前授权范围内补查遗漏"
+   ],
+   "use_cases": [
+    "团队自托管知识库：上传文档后进行带原文引用的检索问答与权限控制",
+    "知识图谱浏览：以 3D 球体查看实体、关系与出处，支持搜索筛选",
+    "在已有 Python 应用中嵌入智能体运行时，接入自有模型 API 与本地 MCP 工具"
+   ]
+  },
+  "sha": "fa170ab94a95",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ead72d58a5c": {
+  "identity": {
+   "one_liner": "Zig 编写的 Linux 入侵防护守护进程，解析日志并通过 nftables/ipset/iptables 封禁 IP",
+   "review": "fail2zig 是一个 Linux 入侵防护守护进程，用 Zig 编写并内嵌 SQLite，以单一静态二进制发行。它监视文件与 journal 日志，用有界原生解析器检测滥用行为，通过 nftables、ipset 或 iptables 执行封禁；内置过滤器覆盖 SSH、nginx、Apache、邮件、DNS、FTP、MySQL、PortSentry，并提供 fail2ban 迁移工具，但不承诺完全兼容 fail2ban。自定义规则受限，不支持运行时任意正则与 shell 封禁动作，仅支持 Linux。",
+   "highlights": [
+    "单个静态二进制包含守护进程、管理命令、规则测试与 fail2ban 迁移工具，运行时无需 Python 或共享 SQLite 库",
+    "支持 active ban（最长 7 天）与 standing ban（永久）两种封禁，默认上限分别为 16,384 与 1,048,576 条；三次检测封禁后第四次触发永久封禁",
+    "内置过滤器覆盖 SSH、nginx、Apache、邮件、DNS、FTP、MySQL 与 PortSentry v2.0.7 历史文件；nftables 后端直接使用 netlink"
+   ],
+   "use_cases": [
+    "需要从 fail2ban 迁移的 Linux 主机，可先通过配置投影与兼容性报告进行离线评估",
+    "监控 SSH、Web、邮件、DNS、FTP、MySQL 等服务日志并自动封禁暴力尝试来源 IP",
+    "以专用非 root 服务账户运行、需静态单文件部署的防护场景"
+   ]
+  },
+  "sha": "5ead72d58a5c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "196b69361e91": {
+  "identity": {
+   "one_liner": "将 PostgreSQL 19.0 逐模块移植到 Rust 的数据库服务器实现",
+   "review": "rustyelephant 是 PostgreSQL 向 Rust 的移植项目，兼容目标为 PostgreSQL 19.0，通过 v3 线协议支持 psql 与常规驱动连接。存储引擎采用 OrioleDB 设计（B+-树表、undo-log MVCC、行级 WAL、写时复制检查点），非移植原 heap。内置目录由 PostgreSQL 19.0 目录数据生成。限制：无 TOAST、undo 未持久化、单引擎锁，数据目录无 pg_hba.conf 前客户端身份受信任。",
+   "highlights": [
+    "支持 PostgreSQL v3 线协议，psql 与普通驱动可直接连接，兼容性测试与真实 PostgreSQL 19.0 服务器输出做逐项比对",
+    "存储引擎按 OrioleDB 设计实现：索引组织表、undo-log MVCC、行级 WAL、写时复制检查点，崩溃后经 WAL 重放恢复",
+    "内置目录（pg_type、pg_proc 等）由 PostgreSQL 19.0 的目录数据生成，兼容目标为 PostgreSQL 19.0"
+   ],
+   "use_cases": [
+    "需要与 PostgreSQL 19.0 客户端、驱动、ORM 协议兼容的 Rust 数据库服务器环境",
+    "研究 OrioleDB 式存储设计（B+-树表、undo MVCC）在 Rust 中的实现",
+    "替代需 VACUUM 的场景：项目通过 undo 修剪与页压缩清理死行，无 VACUUM 机制"
+   ]
+  },
+  "sha": "196b69361e91",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

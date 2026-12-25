@@ -4600,5 +4600,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9a6d53182e36": {
+  "identity": {
+   "one_liner": "Rust 编写的兼容 Redis 协议的内存键值服务器，线程每核分片锁。",
+   "review": "NameoKV 是 NameOcean 用 Rust 实现的键值服务器，实现 RESP 协议，现有 Redis 客户端无需修改即可连接。它采用 thread-per-core 模型并把每个数据库分为 1024 个独立加锁的 stripe；支持 RDB 读写与 Redis/Valkey 7+ 多段 AOF 格式互认。若配置文件中出现 rename-command、ACL、TLS 等会影响行为的指令则拒绝启动。安装提供静态二进制、Homebrew、容器镜像、systemd 单元和 Cargo 源码编译。",
+   "highlights": [
+    "实现 RESP 协议，redis-cli、redis-py、ioredis、go-redis 等客户端无需改动即可使用",
+    "thread-per-core 架构，每个数据库分为 1024 个独立加锁的 stripe，不同 key 的命令可并行执行",
+    "读写标准 RDB 格式（v1–13）并兼容 Redis/Valkey 7+ 的多段 AOF 目录布局，数据可双向迁移"
+   ],
+   "use_cases": [
+    "以 Redis 协议作为缓存的部署，通过容器镜像、Homebrew 或 systemd 二进制运行",
+    "需要与 Redis/Valkey 之间迁移 RDB 快照或 AOF 数据的场景",
+    "从源码用 Cargo（Rust 1.85+）构建自托管的键值服务"
+   ]
+  },
+  "sha": "9a6d53182e36",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

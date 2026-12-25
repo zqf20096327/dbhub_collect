@@ -4373,5 +4373,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e175958be899": {
+  "identity": {
+   "one_liner": "Rust 编写的分析型 SQL 引擎，支持 Parquet、Iceberg 及原生 .goose 列式格式",
+   "review": "GooseDB 是一个用 Rust 编写的开源分析型 SQL 引擎，用于查询 Parquet、Apache Iceberg、JSONL 和 CSV 数据，提供单二进制 CLI、嵌入式运行（Python/C11/Rust）以及跨静态 worker 池（Flock）执行同一 SQL 的方式。当前处于 v1.0 候选版本，CLI、HTTP API、Goosefile 等接口正在趋稳，原生 .goose 格式仍为实验性，README 提示生产部署前需查阅运行手册。支持 Apache-2.0 许可，需要 Rust 1.98+ 构建。",
+   "highlights": [
+    "读取和写入 Parquet、Apache Iceberg（v2/v3）、JSONL、CSV，支持本地存储及 s3://、gs://、az:// 对象存储，包含基于 S3 条件写入的免 catalog iceberg-s3 表",
+    "提供单二进制 CLI、Python（pygoose，零第三方依赖、零拷贝 Arrow 导出）、C11 ABI、Rust 嵌入以及 HTTP API 多种使用方式，并支持 stateless 协调器加静态 worker 池的分布式执行",
+    "内置资源与安全边界机制：每查询内存限制、扫描预算、截止时间、磁盘 spill、Goosefile 凭证作用域、RBAC/OIDC 认证，并提供 EXPLAIN ANALYZE 与 goose perf HTML 离线剖析"
+   ],
+   "use_cases": [
+    "在本地 NVMe 或对象存储上用 SQL 直接查询 Parquet、Iceberg、CSV、JSONL 文件，无需启动服务",
+    "在 Python 数据处理流程中通过 pygoose 嵌入式执行分析查询并零拷贝导出到 PyArrow/Polars",
+    "通过协调器加静态 worker 池在单机或多机运行同一 SQL 的无状态分析任务池（Flock），支持交互与分离式作业提交"
+   ]
+  },
+  "sha": "e175958be899",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62e928b36ca8": {
+  "identity": {
+   "one_liner": "本地优先的多供应商 AI 聊天、深度研究与自治代理平台",
+   "review": "Lorph 是一个 React 19 + Node.js/Express 全栈本地优先 AI 平台，包含标准聊天、深度网络研究（Wikipedia、YouTube、HTML 抓取并合成带引用答案）和带审批门与回滚的自治编码/浏览器代理三种模式。支持 Ollama 云/本地、6 家官方供应商、46 个预编目社区供应商（488 个模型）、自定义端点、MCP 服务器与 SKILL.md 技能。API 密钥存储在服务端 AES 加密的 SQLite SecretVault 中。",
+   "highlights": [
+    "统一 llmRouter 支持 5 种线格式（openai/anthropic/ollama/gemini/aihorde），可接入官方与自定义供应商端点",
+    "注册 32 个代理工具（含 30 个内置），支持任务规划、工作区差异与回滚、代码依赖图分析、Playwright 浏览器验证，并可动态接入 MCP 服务器工具",
+    "本地浏览器内文档提取（OCR/PDF/DOCX/XLSX），API 密钥存于服务端 AES 加密 SecretVault，具备 CSRF 校验、限流与 SSRF 防护"
+   ],
+   "use_cases": [
+    "在单一工作区中切换多家供应商模型进行流式对话与跨模型记忆管理",
+    "多轮迭代式网络研究并生成带引用来源的综合答案",
+    "授权门控的本地编码代理：文件编辑、Git 操作、代码图谱与浏览器验证"
+   ]
+  },
+  "sha": "62e928b36ca8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e7f9cba876b7": {
+  "identity": {
+   "one_liner": "MongoDB 集群间克隆与持续变更复制的 Go 工具",
+   "review": "Percona ClusterSync for MongoDB 用于在 MongoDB 集群之间克隆数据并基于 Change Streams 持续复制变更，支持副本集与分片集群，可通过 CLI 或 HTTP API 操作。安装方式包括 Percona 软件仓库和源码构建；迁移过程中不支持无损升级 PCSM 版本，需在迁移之间更换版本。采用 Apache License 2.0。",
+   "highlights": [
+    "提供从源集群到目标集群的数据克隆及基于 Change Streams 的实时变更复制",
+    "支持命名空间过滤与映射（include/exclude 库和集合、`--namespace-mapping`）",
+    "同时提供 CLI 工具与 HTTP API，并支持目标集群索引自动管理"
+   ],
+   "use_cases": [
+    "需要在副本集或分片集群之间克隆并持续同步数据的场景",
+    "需将源数据库以不同名称复制到目标集群的命名空间迁移",
+    "需要通过 CLI 或 HTTP API 管理、查询迁移状态的运维环境"
+   ]
+  },
+  "sha": "e7f9cba876b7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "733a649c00bd": {
+  "identity": {
+   "one_liner": "在标普500股票上并行运行三个量化模拟组合的自动化纸面交易系统",
+   "review": "该项目用同一标普500股票池和1万美元初始资金，并行运行动量、XGBoost集成和LSTM三个模拟交易策略。每笔交易按每边5个基点建模交易成本，执行账本以CSV形式提交至Git；生产环境部署于AWS Lambda（EventBridge定时触发），本地可通过Python或Docker运行，配Streamlit仪表盘展示每日更新的净值与持仓。README中的业绩窗口自2025年10月起，属模拟交易而非实盘资金。",
+   "highlights": [
+    "内置12-1月动量、多期限XGBoost集成（1d/5d/20d）与60日OHLCV序列LSTM三类策略，统一实现BaseStrategy接口并通过StrategyRegistry工厂注册",
+    "所有买卖按每边5bps建模滑点，账本支持FIFO成本、高水位与逐笔重放核算，并提交到Git实现可审计",
+    "包含分层风控：单票15%上限、GICS行业30%上限、15%个股止损，以及组合层面-15%警告/-20%暂停交易/-25%清仓保护的回撤控制"
+   ],
+   "use_cases": [
+    "观察不同机器学习与传统因子策略在相同约束（统一成本模型与风控）下的模拟运行过程",
+    "作为量化策略工程化参考：包含时间序列交叉验证、因果目标阈值、月度重训练与版本化模型产物等MLOps流程",
+    "本地复现或二次开发：通过Docker运行指定策略、执行pytest测试套件或启动Streamlit仪表盘"
+   ]
+  },
+  "sha": "733a649c00bd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d37a7dfcfe54": {
+  "identity": {
+   "one_liner": "只读读取本地钉钉桌面端数据的离线 CLI，生成快照供终端与 AI Agent 查询。",
+   "review": "该项目从本机已登录的钉钉桌面客户端目录解密导出消息，生成独立的本地只读快照（SQLite），全程离线且不写入源目录。提供未读速览、会话/消息读取、全库搜索、联系人检索及只读 SELECT 查询等命令，输出紧凑 TOON 格式，附带下一步命令提示。限制：仅能读取本人设备上的本人数据，无发送或写入能力。",
+   "highlights": [
+    "读取本地钉钉数据生成只读快照，纯离线运行，不写源目录、不发起网络请求",
+    "支持未读速览、跨会话消息流、引用展开、全库搜索、联系人与群成员检索",
+    "提供 schema 与 sql 命令对快照执行只读 SELECT/WITH 查询"
+   ],
+   "use_cases": [
+    "在终端快速检索本机钉钉历史消息与未读会话",
+    "接入 Claude Code、Codex 等 AI 编码助手查询钉钉上下文",
+    "对本地快照执行 SQL 统计分析"
+   ]
+  },
+  "sha": "d37a7dfcfe54",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4189,5 +4189,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "05e1bc4b96e0": {
+  "identity": {
+   "one_liner": "基于 MCP 协议连接 MySQL 数据库的服务器，提供 SQL 执行、模式查询与采样工具。",
+   "review": "该项目是 Model Context Protocol 的服务器实现，通过 STDIO 或 SSE/HTTP 传输在 AI 应用（如 Claude Desktop、VS Code）与 MySQL 数据库之间提供受控接口。它提供 execute_sql、get_schema_info、get_table_sample 三个工具和两个工作流 prompt，支持多数据库模式、SSH 隧道与多实例前缀命名。安装方式为 pip 或各 CLI 注册，需通过环境变量配置连接；README 建议使用只读账户，且不作为独立程序运行。",
+   "highlights": [
+    "提供 execute_sql、get_schema_info、get_table_sample 三个 MCP 工具，支持 SELECT/SHOW/DESCRIBE 及 DML 操作，仅支持单条 SQL 语句",
+    "支持 STDIO 与 SSE/HTTP 两种传输模式、SSH 隧道、SSL/TLS 连接，并可配置 TOOL_NAME_PREFIX 运行多个实例",
+    "未设置 MYSQL_DATABASE 时进入多数据库模式，可用 database.table 限定名跨库查询；表名经白名单校验以防止 SQL 注入"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Claude Code 或 VS Code 中让 AI 查询 MySQL 表结构、采样数据和执行 SQL",
+    "通过 explore_database、analyze_table 等内置 prompt 系统性探索数据库或分析具体表",
+    "SSE 模式配合反向代理用于远程/自托管部署场景"
+   ]
+  },
+  "sha": "05e1bc4b96e0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de1507eb6da6": {
+  "identity": {
+   "one_liner": "自托管 PaaS 控制面板，在自有 VPS 上部署 Docker 应用并托管数据库、存储、边缘函数与邮件",
+   "review": "KH Cloud 是部署在自有 VPS 上的自托管 PaaS 与云控制面板，用于发布 Docker 化 Web 应用。安装脚本面向 Ubuntu/Debian，依赖 Docker Engine 与 Compose，通过 Traefik v3 提供自动 TLS。内置 GitHub App 驱动的 GitOps 构建、PostgreSQL/MySQL/Redis/MongoDB 托管数据库、MinIO S3 存储、isolated-vm V8 边缘函数及带 DKIM/SPF/DMARC 的事务邮件。直接外发邮件要求 VPS 开放 TCP 25 端口，受限时需改用上游 SMTP。",
+   "highlights": [
+    "GitOps 应用托管：GitHub App 选择性仓库授权，Docker BuildKit 构建，隔离端口分配与 Traefik 零停机路由切换，支持自定义域名与 Let's Encrypt 证书",
+    "托管服务：一键创建 PostgreSQL、MySQL、Redis、MongoDB 7 容器（含浏览器内表格编辑器、SQL 控制台与 REST 查询 API），MinIO S3 兼容存储，isolated-vm 沙箱边缘函数",
+    "内置 SMTP 服务器（25/587 端口）与 Resend 兼容 REST API，自动生成 2048 位 RSA DKIM 密钥并验证 SPF/DMARC/MX 记录"
+   ],
+   "use_cases": [
+    "在自有 VPS 上部署和维护 Docker 化 Web 应用并绑定自定义域名",
+    "为团队提供托管的 PostgreSQL/MySQL/Redis/MongoDB 实例与 S3 兼容对象存储",
+    "自建事务邮件发送服务（需 VPS 开放 25 端口或配置上游 SMTP）"
+   ]
+  },
+  "sha": "de1507eb6da6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b93bf430c29": {
+  "identity": {
+   "one_liner": "面向越南球迷的英超数据、梦幻阵容与赛果推送全栈 Web 应用",
+   "review": "PrismaXI 是覆盖 2026/27 英超赛季的全栈 Web 应用，提供赛程比分、球员数据、梦幻阵容、社区评分和小游戏，界面为越南语。后端为 Spring Boot 4.1 REST API 直接使用 SQL，前端为 React 19 单页应用，生产环境用 TiDB Cloud、本地用 H2。作者为 IT 学生，项目声明为非商业学习项目。",
+   "highlights": [
+    "比分每 30 秒刷新并通过 Server-Sent Events 推送到浏览器，比赛提醒使用 Web Push（自行实现 RFC 8291 加密与 RFC 8292 VAPID 签名）",
+    "后端为 Java 21 / Spring Boot 4.1，使用 Spring JDBC 直接 SQL，生产数据库为 TiDB Cloud，本地开发与测试使用 H2",
+    "包含 814 个后端与 330 个前端测试，数据导入命令可重复执行且结果不变，并在 H2 上预演后写入生产"
+   ],
+   "use_cases": [
+    "越南语用户查看英超赛程、积分榜、射手榜和逐轮比赛统计",
+    "在评分上限内组建 11 人梦幻阵容，按轮次计分并查看排行榜",
+    "通过公开 REST API 和 SSE 接口读取积分榜、球员、单轮比赛与实时比分数据"
+   ]
+  },
+  "sha": "7b93bf430c29",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

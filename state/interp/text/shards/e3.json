@@ -4234,5 +4234,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e2dadb1babcd": {
+  "identity": {
+   "one_liner": "在 AI 编码代理执行前拦截危险命令的 Rust 钩子，提供备份与回滚",
+   "review": "Termaxa 是一个单二进制 Rust 工具，位于代理的 hook 路径中，在命令执行前按仓库内策略判定允许、询问或拒绝，预览后果（删除文件、丢失提交等），并在执行前备份以便 rollback。适用于使用 Claude Code、Codex、Cursor、Copilot CLI、Hermes Agent 的用户。限制：无法理解用户意图，路径拼写错误时会如实报告该路径的破坏范围；Postgres 行数估计来自 planner 且可能过期。",
+   "highlights": [
+    "按策略判定每条命令（allow/ask/deny），复合命令按 &&、||、;、| 分段并以最危险段为准",
+    "执行前备份文件、钉住引用、导出表，支持 termaxa rollback 回滚",
+    "熔断器跨 shell 统计同类破坏意图，超过阈值后拒绝；决策记录写入仅追加、哈希链接的日志"
+   ],
+   "use_cases": [
+    "运行 Claude Code、Codex、Cursor、Copilot CLI 或 Hermes Agent 的项目，需要拦截 rm -rf、git reset --hard、DROP TABLE 等命令",
+    "无人值守运行编码代理前，先以 observe 模式记录并调整策略，再切换到 enforce",
+    "通过 termaxa replay 检查代理在本机已运行过的命令中潜在的破坏操作"
+   ]
+  },
+  "sha": "e2dadb1babcd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "954456849f05": {
+  "identity": {
+   "one_liner": "基于 .NET 控制台的 PostgreSQL 表和视图数据一次性迁移到 SQL Server 的工具",
+   "review": "这是一个 .NET 控制台工具，用于将 PostgreSQL 中的表、视图及其数据复制到 SQL Server。它复制列定义、可空性与行数据，但不复制键、索引、约束、默认值、序列、函数或物化视图。运行需要 .NET 10 SDK 与两端数据库的连接串（支持环境变量或本地 JSON 配置文件）。每个表在单事务中写入，失败表不残留数据，且不覆盖已存在的目标表。",
+   "highlights": [
+    "提供内置的 PostgreSQL 到 SQL Server 类型映射表，未匹配类型（如 jsonb、数组、PostGIS geometry）以 nvarchar(max) 存储",
+    "支持 --include/--exclude 通配符筛选表、--schema-map 模式重命名（如 public=dbo）与 --numeric 指定无精度数值列的目标精度",
+    "每个表以单事务创建和填充，失败时回滚该表并在结束时列出全部失败项，通过退出码区分三种运行结果"
+   ],
+   "use_cases": [
+    "需要将 PostgreSQL 表结构和数据批量迁移到已有 SQL Server 数据库的场景",
+    "通过 --schema-map 和 --schema-suffix 在目标端重命名模式以避免冲突",
+    "复制包含 PostGIS geometry 的表（以十六进制 EWKB 文本形式写入，或通过视图导出 WKT）"
+   ]
+  },
+  "sha": "954456849f05",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51f77e44c13e": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的开源自托管 PDM/PLM 系统，含版本库与 BOM 管理",
+   "review": "TeamCraft 是用 Rust 编写的开源自托管 PDM/PLM 系统，数据存于用户自己的 PostgreSQL 数据库和文件库。提供 CAD 文件检出/检入（带独占锁与过期拒绝写入）、版本历史、多级 BOM、工程变更请求/变更单流程、浏览器端 STEP 等格式的 3D 预览、仿真结果管理及 REST API。面向早期硬件初创团队和学生工程组织。项目处于 0.x 开发阶段，尚无稳定版本，官方提示勿用于生产数据。",
+   "highlights": [
+    "支持每修订版独占锁的检出/检入，基于过期版本的检入将被拒绝，历史版本可下载或回滚",
+    "识别 160+ 种文件格式，并提供 STEP、NX、SOLIDWORKS、Inventor、Rhino、点云等多种模型的浏览器端 3D 预览",
+    "提供多级 BOM（含质量/成本汇总）、ECR/变更单四眼审批流程、生命周期状态管理及 REST API、MCP server、桌面应用与 CLI"
+   ],
+   "use_cases": [
+    "硬件初创团队需要交付修订记录、审批追溯和 BOM 审计时",
+    "学生赛车、火箭、卫星、机器人等大型团队需要跨届成员的工程资料交接",
+    "需要自托管、数据留在自有 PostgreSQL 数据库中的产品数据管理场景"
+   ]
+  },
+  "sha": "51f77e44c13e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

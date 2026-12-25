@@ -4592,5 +4592,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49a183948314": {
+  "identity": {
+   "one_liner": "chDB 的 Node.js 原生绑定，进程内运行 ClickHouse SQL OLAP 引擎",
+   "review": "chdb-node 通过预编译原生二进制为 Node/Bun/Deno 提供进程内 ClickHouse 引擎（libchdb）的调用接口，无需本地编译。支持同步/异步查询、Session 持久化、服务端参数绑定、插入、流式结果与 Arrow IPC 输出，并提供 JS 标量函数注册。限制包括：每进程绑定一个数据目录，独占式会话管理需用 drainPending() 等待；Windows 需 AVX2 且不支持 ARM64。",
+   "highlights": [
+    "提供同步/异步无状态查询、Session 持久会话、服务端参数绑定、插入与 AsyncIterable 流式结果",
+    "支持 Arrow IPC 输出，以及 registerScalarFunction 将 JS 函数注册为 SQL 标量函数",
+    "错误为类型化异常（ChdbSyntaxError、ChdbQueryError 等），携带 .code 与 .clickhouseCode"
+   ],
+   "use_cases": [
+    "在 Node.js 应用中直接嵌入 ClickHouse 引擎执行 SQL 分析查询，无需独立部署服务端",
+    "通过 Session 持久化数据目录，进行本地 OLAP 数据的建表、插入与流式读取",
+    "将 JavaScript 函数注册为 SQL 标量函数，在查询中使用自定义逻辑"
+   ]
+  },
+  "sha": "49a183948314",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4128,5 +4128,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "894f17dde435": {
+  "identity": {
+   "one_liner": "命令行数据整理工具，用 SLQ 语言（SQL+jq 风格管道）查询数据库与文件",
+   "review": "sq 是一个 Go 编写的命令行工具，用于检查和查询 SQL 数据库及 CSV、Excel、JSON 等文件格式。其查询语言 SLQ 结合 SQL 与 jq 式管道，支持跨源连接查询、sq diff 比较、生成 Mermaid ERD 和 Markdown/HTML 文档，结果可导出为多种格式或直接写入数据库表。适合需要在命令行中处理多数据源的开发者和数据工程师，可通过 Homebrew、Scoop、Docker 等方式安装。",
+   "highlights": [
+    "支持 Postgres、MySQL、SQLite、Excel、CSV、JSON 等多种数据源，可用同一套命令检查和查询",
+    "sq inspect 可输出数据源结构元数据（JSON/YAML），并生成 Mermaid ERD 及 Markdown/HTML 架构文档",
+    "支持跨源查询连接，结果可导出为 XLSX/CSV/JSON/YAML 等格式或用 --insert 写入数据库表"
+   ],
+   "use_cases": [
+    "探索不熟悉的数据库 schema，生成 ERD 或架构文档",
+    "将 CSV 或 Excel 文件与数据库表进行跨源连接查询",
+    "用 sq diff 比较不同环境数据源的 schema 和行数据差异"
+   ]
+  },
+  "sha": "894f17dde435",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af7cac5ecdec": {
+  "identity": {
+   "one_liner": "100%离线的Rust上下文网关，用PostgreSQL 17+pgvector混合RAG管理长会话上下文",
+   "review": "sfoltire 是一个运行在本地硬件上的离线上下文网关，为长时自主编码/多模态 agent 会话提供 OpenAI 兼容代理。核心机制包括四路混合 RAG（pgvector 向量、pg_trgm、FTS、递归 CTE）、EOQ 上下文压缩与双时间线 Truth Ledger，后端为 PostgreSQL 17。面向在单张消费级 GPU 上运行本地 LLM 的开发者。安装支持 Windows 一行脚本（免管理员、便携 PG17）、Docker Compose 与 Linux/macOS 脚本，Web UI 在 8083 端口。README 含基准数据与诚实披露，但环境特定，读者需自行验证。",
+   "highlights": [
+    "提供 OpenAI Chat、Anthropic Messages、OpenAI Responses 及 Streamable HTTP MCP 四种协议端点，支持多上游路由（/u/<alias>/、/p/<slug>/）",
+    "在单个 PostgreSQL 17 中实现 4 路检索：halfvec(1024)+HNSW 向量、pg_trgm 模糊匹配、FTS 全文、递归 CTE 图遍历",
+    "支持 Windows 免管理员便携安装（用户态 PG17+预编译 pgvector）、Docker Compose、Linux/macOS 脚本三种部署方式，附 Web UI 与 Truth 检查器"
+   ],
+   "use_cases": [
+    "本地 LLM（llama.cpp/TabbyAPI/LM Studio/Ollama）在有限 KV-cache 下运行长时编码 agent 会话",
+    "为 Claude Code、Codex CLI、OpenCode、Cursor 等工具提供离线上下文管理与记忆层",
+    "多 agent 并发写入场景需要 ACID 事务内统一向量/全文/图检索"
+   ]
+  },
+  "sha": "af7cac5ecdec",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4049,5 +4049,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a945e017f324": {
+  "identity": {
+   "one_liner": "基于 Idempotency-Key 头的 Spring Boot 幂等演示服务，用 PostgreSQL 原子认领加 Redis 缓存重放首次响应",
+   "review": "这是一个网约车预订演示服务，展示 idempify 幂等 Starter 与 oncebox Outbox/Inbox Starter 的集成：同一 Idempotency-Key 的重试会重放首次响应，指纹不匹配返回 422，并发重复返回 409。面向需要学习或验证幂等键模式的 Spring Boot 开发者。收费通过 Stripe 在事务外执行，借 Stripe 侧同键去重保证至多一次扣款；收据经 Kafka 投递。技术栈为 Java、Spring Boot、PostgreSQL、Redis、Kafka，本地用 stripe-mock 替代 Stripe。",
+   "highlights": [
+    "idempify 以单条原子语句在 PostgreSQL 认领键，指纹含路径、方法与键排序后的 JSON 体，响应记录在认领行上并可缓存至 Redis 分布式缓存",
+    "键认领带 2 分钟租约，租约超时后重复请求可接管键并重跑，各步骤按键查找可安全重入；已完成响应保留 24 小时可重放",
+    "拒绝响应采用 RFC 9457 problem details 并带稳定 type URI；提供结构化 JSON 日志（每请求关联 ID）、Micrometer/Prometheus 指标与 Grafana 面板"
+   ],
+   "use_cases": [
+    "客户端在不稳定网络下重试非天然幂等的写操作（支付、预订、下单）的服务端防护",
+    "集成 idempify 与 oncebox（事务性 Outbox/Inbox）到 Spring Boot 微服务的参考实现",
+    "基于 Idempotency-Key 模式的 API 设计教学与本地演示（含 ride-simulator 模拟弱网客户端）"
+   ]
+  },
+  "sha": "a945e017f324",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1acd12cb2b2": {
+  "identity": {
+   "one_liner": "本地优先的个人 AI 助手，以 SQLite 文件为记忆，核心循环约百余行 Python。",
+   "review": "灵犀是一个可运行于本机的 AI 助手，支持终端、浏览器桌面端、Telegram、Discord、微信、飞书等多种入口，围绕一个 agent 循环工作。记忆保存于 ~/.lingxi-agent/state.db 单个 SQLite 文件，分语义、情景、程序三层，并配记忆闸门与整理机制。模型通过用户自配的 provider key 调用，每回合生成用量与 trace 记录。安装需 clone 仓库并用 uv 或 venv 本地构建，尚未发布到 PyPI。MIT 许可。",
+   "highlights": [
+    "记忆存储为单个 SQLite 文件（~/.lingxi-agent/state.db），分语义、情景、程序三层，含记忆闸门与整理机制",
+    "支持终端、浏览器控制台（localhost:7777）、Tauri 桌面端，以及 Telegram、Discord、微信、飞书、WhatsApp 等入口",
+    "每回合生成一行用量与一份 trace，均落在本机；支持中英文界面切换（LINGXI_LANG）"
+   ],
+   "use_cases": [
+    "在本机运行个人 AI 助手，让其跨会话记住偏好信息（如日程、联系人喜好）",
+    "通过 MCP 接入 Windows 电脑操作与 Playwright 浏览器，执行桌面/浏览器自动化任务",
+    "配置定时任务按时间自动运行 agent 轮次，结果写入 outbox 或推送到指定频道"
+   ]
+  },
+  "sha": "e1acd12cb2b2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

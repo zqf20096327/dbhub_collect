@@ -4159,5 +4159,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c416a0179df0": {
+  "identity": {
+   "one_liner": "用 Rust 实现的 DefraDB：P2P 文档数据库，基于内容寻址 CRDT、访问控制与 GraphQL。",
+   "review": "DefraDB.rs 是 Go 版 DefraDB 在 Rust 下的完整实现，兼容 v1.0.0-rc1 的 CLI、HTTP API 与 GraphQL 行为。存储层使用纯 Rust 的 LSM-tree 引擎 Regolith，支持嵌入式、服务器、浏览器（WASM）部署，并提供 FFI 静态库供 Go 等语言嵌入。P2P 复制运行在 pinc 协议上，Go 节点无法与之通信，跨生态互操作受限；Postgres 兼容为实验特性。适合想在 Rust 或浏览器环境使用文档式 P2P 数据库的开发者。",
+   "highlights": [
+    "提供 GraphQL 查询引擎（查询、变更、订阅、聚合、explain），覆盖 defradb 测试套件",
+    "支持经 pinc（UDP 加密）的 P2P 复制、BM25 全文检索、可搜索加密与基于 WASM 的无损 schema 迁移",
+    "存储引擎 Regolith 为纯 Rust ACID LSM-tree，读和扫描以流式方式执行，内存占用以页为单位"
+   ],
+   "use_cases": [
+    "嵌入式设备、边缘或浏览器（WASM）环境中的本地文档存储与查询",
+    "需要 P2P 节点间数据复制与访问控制（Zanzibar/ACP）的分布式应用",
+    "通过 FFI 将数据库嵌入 Go 或其他语言的应用程序"
+   ]
+  },
+  "sha": "c416a0179df0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

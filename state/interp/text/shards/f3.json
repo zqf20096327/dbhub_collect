@@ -4352,5 +4352,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a541a5c68b5d": {
+  "identity": {
+   "one_liner": "通过 ProxySQL 将 Spring Boot 请求负载均衡到 MySQL 主从复制集群的示例项目",
+   "review": "该项目演示 Spring Boot 应用（customer-api）不直连 MySQL，而是连接 ProxySQL，由其按 hostgroup（writer=10、reader=20）将写请求路由到主库、读请求路由到两个从库。提供 customerdb 的 REST CRUD 接口，并附带环境启动、复制状态检查与读写分流验证脚本。需要 Java 25+ 与 Docker/Podman，属概念验证性质项目。",
+   "highlights": [
+    "ProxySQL 配置 writer=10 与 reader=20 两个 hostgroup，主库归 writer、从库归 reader，实现读写请求分流",
+    "customer-api 提供 GET/POST/PUT/DELETE 五个 REST 端点，连接 ProxySQL 而非直接连接 MySQL",
+    "提供 init-environment.sh、check-replication-status.sh、proxysql-admin.sh 脚本用于环境启动、复制检查与 ProxySQL 配置查看"
+   ],
+   "use_cases": [
+    "学习 ProxySQL 在 MySQL 主从集群中的读写分流配置方式",
+    "验证 Spring Boot/Spring Data JPA 应用经代理层访问主从库的请求路由行为",
+    "通过 MySQL general_log 表观察 insert/update/delete 走主库、select 走从库的演示教学场景"
+   ]
+  },
+  "sha": "a541a5c68b5d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc1a1d03e679": {
+  "identity": {
+   "one_liner": "自托管的电动车充电记录面板，通过车辆 API 自动获取充电数据",
+   "review": "面向电动车车主的自托管充电追踪应用，用 Flask + SQLite 在本地运行，数据存于本机。通过 API 连接 15 个品牌车辆，自动填充电量、里程等，记录成本、度数、CO2 与回收能量，支持 PDF 报表、ENTSO-E 电网碳排放数据、多车管理。README 注明代码主要由 AI 辅助编写、未经审计，厂商 API 非官方支持且可能变动。",
+   "highlights": [
+    "通过车辆 API 连接 15 个品牌（Kia、Hyundai、Tesla、VW 集团、Renault、Polestar 等），自动填充 SoC、里程与充电状态",
+    "提供 AC/DC/PV 充电分类、ENTSO-E 每小时电网 CO2 强度获取、THG 配额卡片、CSV/XLSX 导出导入",
+    "支持多车管理（每车独立 API 凭据与配额计数）、保养记录、折扣核销、浏览器内 OBD/ELM327 电芯读取与自生成电池健康证书 PDF"
+   ],
+   "use_cases": [
+    "在自己服务器/NAS/树莓派上长期记录多辆电动车的充电成本与电耗",
+    "按 AC/DC/PV 分档统计成本与碳排放，结合 ENTSO-E 数据追踪充电的电网 CO2",
+    "导入厂商（如 XPENG）数据导出文件，或在电芯层面读取电池状态生成自评电池证书"
+   ]
+  },
+  "sha": "dc1a1d03e679",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

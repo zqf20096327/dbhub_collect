@@ -3946,5 +3946,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cdfd7b4ff3cb": {
+  "identity": {
+   "one_liner": "Python 事务性 Outbox 库，将 PostgreSQL 写入与 NATS JetStream 发布原子化绑定。",
+   "review": "nats-outbox 是一个面向异步 Python 应用的库，实现事务性 Outbox 与 Inbox 模式，用于解决数据库提交与事件发布两个独立网络调用间的不同步问题。它基于 SQLAlchemy 2.0、asyncpg 与 nats-py，通过同一 PostgreSQL 事务提交业务行与 outbox_events 表，配合 relay worker 发布事件。限制：针对 Postgres 与 NATS JetStream 组合，README 未提及对其他数据库或消息系统的支持。",
+   "highlights": [
+    "业务数据与 outbox_events 表在同一 PostgreSQL 事务中原子提交",
+    "使用 SELECT FOR UPDATE SKIP LOCKED 支持多 relay worker 并行认领事件",
+    "设置 Nats-Msg-Id 头实现 JetStream 去重，并提供 InboxDeduplicator 供消费端幂等处理"
+   ],
+   "use_cases": [
+    "使用 FastAPI/SQLAlchemy 异步服务向 NATS JetStream 发布事件且需与数据库写入保持一致的场景",
+    "需要运行多个 relay worker 水平扩展事件投递的应用",
+    "消费端需要幂等去重或运维侧需要死信检查与重放的部署"
+   ]
+  },
+  "sha": "cdfd7b4ff3cb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

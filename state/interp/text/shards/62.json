@@ -4416,5 +4416,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "659a72949011": {
+  "identity": {
+   "one_liner": "自托管开源 CRM，通过 MCP 和 REST API 供 AI 代理读写数据",
+   "review": "Relaticle 是一个可自托管的 CRM，管理公司、联系人、商机、任务与笔记。面向无销售团队、面向固定客户名单的用户。内含 MCP 服务器，可连接 Claude、ChatGPT 等代理进行读写；MCP 写入即时生效，内置助手 Rela 在写入前需人工确认。支持自定义字段（部分类型支持加密）、REST API、多工作区隔离与角色权限。采用 Laravel/Filament 技术栈，要求 PHP 8.5+ 与 PostgreSQL 17+，提供 Docker Compose 部署。",
+   "highlights": [
+    "内置 MCP 服务器与 REST API，支持对公司、人员、商机、任务和笔记的增删改查",
+    "自定义字段类型（文本、日期、货币、选择、记录关联），支持按字段加密，无需迁移",
+    "多工作区数据隔离与基于角色的权限，MCP 连接可限定为单一工作区并按成员角色运行"
+   ],
+   "use_cases": [
+    "需要 AI 代理（Claude、ChatGPT 等）直接读取和更新 CRM 数据的团队",
+    "面向固定名单客户销售、无专职销售团队的用户",
+    "需自托管并保留数据在本地服务器、要求多工作区权限隔离的场景"
+   ]
+  },
+  "sha": "659a72949011",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df38f400f13e": {
+  "identity": {
+   "one_liner": "Go 微服务后台脚手架，含 Traefik 网关、12 个 API 服务与 React 管理台",
+   "review": "GopherForge（曾用名 go-admin-kit）是一个以 MIT 协议开源的 Go 微服务脚手架，后端 Gin + PostgreSQL/Redis/NATS，前端 React 19 + Ant Design 6，内置认证、RBAC、审计、监控与代码生成等 7 个平台服务及审批、工单、IM、呼叫中心、AI 助手 5 个业务引擎。支持 Compose、Swarm、Helm 部署及本地源码联调，README 提示上线前需替换默认密码与各类密钥。",
+   "highlights": [
+    "包含 7 个平台服务与 5 个业务引擎，共 12 个 API 服务及独立 migrator 数据库迁移任务，经 Traefik 网关统一分发",
+    "支持 Docker Compose、GHCR 预构建镜像、Docker Swarm 合并部署与 Kubernetes Helm Chart（allinone/microservices 双模）四种启动方式",
+    "全部 7 个业务域启用 PostgreSQL RLS strict 强制行级隔离，内部 gRPC 使用双向 mTLS，Helm 内置 cert-manager 自动签发证书"
+   ],
+   "use_cases": [
+    "搭建包含认证、权限、审计与监控的后台管理系统",
+    "需要审批流、工单、IM 或呼叫中心等业务模块的企业内部系统",
+    "以 Compose、Swarm 或 Kubernetes 方式部署多服务 Go 应用并进行本地源码联调"
+   ]
+  },
+  "sha": "df38f400f13e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c7da3b3768f": {
+  "identity": {
+   "one_liner": "基于 GitHub/Gitee OAuth 的开发者互点 Star 互助社区",
+   "review": "StarBridge 是一个开源项目互助社区，基于 FTLIKON/EachStar 重构，遵循 GPL-3.0。开发者可用 GitHub/Gitee 登录免费发布公开仓库卡片，互相通过 OAuth 授权帮点 Star，并按 1:1 记录回 Star 提醒；同时支持 Fork 与仓库元数据自动读取。技术栈为 Vue 3 + Vite 前端、Koa + PostgreSQL 后端，相比原版移除了星币/悬赏机制，并做了会话签名、OAuth state、越权校验等安全修复。",
+   "highlights": [
+    "支持 GitHub / Gitee 双平台账号登录，发布仓库免费，无星币与悬赏机制",
+    "帮点 Star 与 Fork 通过用户 OAuth 授权调用平台 API 完成，回 Star 按 1:1 对等提醒，仅提醒不自动操作",
+    "后端提供幂等建表、事务化写入、写接口限流（如 Star 30 次/分钟）与仓库元数据 12 小时缓存"
+   ],
+   "use_cases": [
+    "开发者发布个人开源仓库，获取来自社区的 Star / Fork 与反馈",
+    "希望按 1:1 对等规则互相点 Star、维护互助记录的开发者群体",
+    "需要自部署的 GitHub/Gitee 互助社区（Vue + Koa + PostgreSQL 技术栈）"
+   ]
+  },
+  "sha": "6c7da3b3768f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89ea4b6fe5cd": {
+  "identity": {
+   "one_liner": "数据库、API 与部署访问治理平台，以代理加审批工作流控制生产访问",
+   "review": "AccessFlow 以代理方式置于用户与数据库、API 及 CI/CD 发布之间，查询需经解析、AI 分析与人工审批后执行。支持 PostgreSQL、MySQL、MongoDB、Redis、Snowflake 等多种引擎及 REST/GraphQL/gRPC 调用治理，凭据 AES-256-GCM 加密存储，全程记录审计日志，可部署于自有基础设施，采用 Apache 2.0 许可。适合需要对生产数据访问实施审批与审计流程的工程团队。",
+   "highlights": [
+    "作为查询代理支持关系型、NoSQL、云数仓等多种数据库引擎及 REST/SOAP/GraphQL/gRPC 出站 API 调用治理",
+    "提供可配置的多级审批工作流、基于属性的策略路由、确定性 SQL 审查规则与外部策略决策钩子",
+    "认证支持 JWT (RS256)、SAML 2.0 SSO、OAuth 2.0/OIDC 及 SCIM 2.0 供应，凭据 AES-256-GCM 加密存储并记录防篡改审计日志"
+   ],
+   "use_cases": [
+    "需要审批流程控制开发人员对生产数据库写入操作访问的团队",
+    "需要治理出站 API 调用与 CI/CD 部署门禁并留存审计记录的组织",
+    "需要基于策略对查询进行自动路由、风险评分与结果脱敏的环境"
+   ]
+  },
+  "sha": "89ea4b6fe5cd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "421a83b23e50": {
+  "identity": {
+   "one_liner": "基于 Claude Code 原生原语的本地优先治理层，将代理会话记录为 SQLite 查询库",
+   "review": "CAST 是 Claude Code 的治理层插件，通过 hooks、子代理、skills、MCP 等原生原语，把每次调度、审查与成本写入本机 cast.db 的 46 张类型化表，再读回用于预测调度成本、召回历史事件、门控提交。含 27 个专职代理与 17 个带日志的 git 逃生口。依赖 Claude Code 2.1.295+；以跳过 hook 发现模式启动的会话不生效。适合需要本地留存代理工作记录并做提交门控的开发者。",
+   "highlights": [
+    "提供 cast predict/cost/ask/doctor 命令，基于 SQLite（含 FTS5，--semantic 经 Ollama 本地嵌入）查询本地记录",
+    "PreToolUse 守卫钩子阻止原始 git commit/push、rm -rf 保护目录与 pkill；17 个 git 逃生口写 ack_events 行记录绕过原因",
+    "SubagentStop 钩子解析代理 Handoff，将截断、声称与实际文件不符等记入 agent_hallucinations、agent_truncations 等表；记录经 Litestream 复制到 ~/.claude 之外"
+   ],
+   "use_cases": [
+    "需要按任务归集代理成本并在调度前获取估算的多代理开发流程",
+    "要求提交可追溯到已记录会话、代码改动经过独立 code-reviewer 审查的提交门控场景",
+    "需要全部代码、提示词、记录保留在本机、无遥测外发的本地优先工作环境"
+   ]
+  },
+  "sha": "421a83b23e50",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f15384bc3be": {
+  "identity": {
+   "one_liner": "通过 MCP 供 AI 助手读写的开源 CRM，一人一行存储联系人",
+   "review": "supacrm 是一个开源 CRM，通过 MCP 协议供 Claude、Cursor 等 AI 助手读写，数据存于 Postgres，一人一行，仅含两个工具。面向已在 AI 助手中工作的创始人、自由职业者和小团队。服务器内置模型与发送功能均无，代码较新，部分设置仍使用 gtmsync 旧名。",
+   "highlights": [
+    "通过 MCP 提供一个读取工具和一个写入工具，写入内容为带日期签名的记录、备注或提醒，服务器不发送任何消息",
+    "按邮箱、LinkedIn 或电话合并同一个人的记录，Gmail、WhatsApp、LinkedIn 等渠道及 webhook 工具可映射接入",
+    "支持托管版（Google 或邮件链接登录，每团队一工作区，上限 25 人）与本地 Docker 部署（Intel 与 ARM 镜像，无需账号）"
+   ],
+   "use_cases": [
+    "在与 AI 助手的对话中记录通话或沟通，并自动更新看板状态与设置提醒",
+    "会面前让助手汇总某人身份、历史发言与待办承诺",
+    "自托管在本地机器上保存联系人数据，不使用托管服务"
+   ]
+  },
+  "sha": "7f15384bc3be",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

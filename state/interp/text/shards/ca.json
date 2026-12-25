@@ -4102,5 +4102,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "71f479e6bcbd": {
+  "identity": {
+   "one_liner": "用于 PostgreSQL 模式分析的可嵌入 Java 库，检测常见模式反模式。",
+   "review": "pg-index-health 是一个 Java 库，通过 JDBC 或 R2DBC 连接读取 PostgreSQL 数据库结构，运行内置及自定义检查以发现模式层面的常见反模式。典型用法有二：在单元/集成测试或 CI 中以标准测试验证库结构，或在生产运行时收集索引、表和序列的健康数据与膨胀监控。0.61.0 起检查不依赖数据库驱动，查询默认限时 120 秒。",
+   "highlights": [
+    "提供 StandardChecksOnHost / StandardChecksOnCluster 获取检查集合，并支持用户自定义检查",
+    "提供 JDBC 与 R2DBC 两种连接工件，支持单主机与多主机 URL 并自动定位主库",
+    "提供 Spring Boot 测试 starter（含 R2DBC 版本），可在测试中嵌入检查"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中以单元/功能测试检查数据库结构是否符合最佳实践",
+    "在生产运行时收集索引、表、序列健康数据并进行膨胀监控",
+    "结合 Testcontainers 或 Spring Boot starter 在集成测试中运行模式检查"
+   ]
+  },
+  "sha": "71f479e6bcbd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10728ca34ce3": {
+  "identity": {
+   "one_liner": "自托管健康数据聚合服务：单一 API 汇聚多源可穿戴与健康应用数据",
+   "review": "Open Health Sync 是一个自托管的健康数据聚合服务，将 Apple Health、Garmin、Oura、WHOOP 等多个来源的数据采集后以统一数据模型对外提供 REST、FHIR R4、Open mHealth、webhooks、CSV/Parquet 导出及只读 MCP server。由一个 Go 二进制加 Postgres（TimescaleDB）组成，运行于 Linux/macOS，支持 Docker、Kubernetes 等。项目版本 0.6.0，处于 pre-1.0 阶段，API、配置与数据库 schema 可能在任意版本变更，且并非医疗器械。",
+   "highlights": [
+    "支持 19 个数据来源接入，输出统一数据模型，经 REST API、FHIR R4、Open mHealth、签名 webhooks、CSV/Parquet 及只读 MCP server 提供读取",
+    "采集流程将原始负载先逐字存入 raw store（本地磁盘或 S3 兼容存储），再由 ETL 映射为规范记录；多源测量同一指标时按用户优先级合并为单一来源",
+    "提供 Swift、Kotlin、React Native、Flutter 应用端 SDK 与 TypeScript、Python 服务端 SDK；支持多租户、按来源授权、审计日志与备份恢复脚本"
+   ],
+   "use_cases": [
+    "开发者为自己的应用接入多个可穿戴与健康数据来源，通过 SDK 读取 HealthKit/Health Connect 并上传，后端经统一 REST API 或 webhooks 消费数据",
+    "个人或团队在自有服务器（含 Raspberry Pi 5）聚合健康数据，以 CSV/Parquet 或 SQL 直接查询自己的 Postgres 数据",
+    "向 AI 代理提供只读 MCP server（get_daily、get_sleep、get_samples 等工具）读取用户健康数据"
+   ]
+  },
+  "sha": "10728ca34ce3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b04e4bb016a4": {
+  "identity": {
+   "one_liner": "单二进制 OLTP 数据库引擎，统一 PostgreSQL 与 T-SQL 方言并支持存储过程。",
+   "review": "LionSQL 是用 Go 编写的单静态二进制 OLTP 数据库服务器，在统一方言引擎上同时提供 PostgreSQL 协议（端口 5433）与 MSSQL TDS 协议（端口 1433），T-SQL 存储过程编译为字节码在 VDBE 虚拟机执行。提供内存 OCC 与 WiredTiger MVCC 磁盘两种存储引擎、Web 管理界面、REST API 与快照备份，支持 macOS、Linux 与 Windows。",
+   "highlights": [
+    "同时监听 PGWire v3（:5433）与 MSSQL TDS 7.x/8.0（:1433）双协议，实现 PostgreSQL 与 T-SQL 方言超集",
+    "支持存储过程、函数、触发器、TRY...CATCH、游标等 T-SQL 过程语法，编译为字节码并缓存（EXPLAIN BYTECODE 可查看）",
+    "包含内存 OCC 引擎与 WiredTiger MVCC 磁盘引擎、WAL 流复制、在线快照热备份、Web Studio 与自动生成的 REST CRUD API"
+   ],
+   "use_cases": [
+    "需要连接现有 SQL Server 客户端工具（SSMS、sqlcmd、.NET SqlClient）或 T-SQL 存储过程的应用",
+    "希望用 PostgreSQL 驱动（pgx、GORM、Prisma 等）访问支持 T-SQL 语法的引擎的场景",
+    "需要单文件部署并自带 Web 管理界面与静态前端托管的嵌入式数据库环境"
+   ]
+  },
+  "sha": "b04e4bb016a4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb9a5903ffd6": {
+  "identity": {
+   "one_liner": "本地优先的多账户邮件与日历桌面客户端，内置只读MCP防火墙",
+   "review": "EveryBox 是一款基于 Electron 的桌面邮件/日历客户端，支持 Windows 与 Linux（.deb），并通过加密同步配对 Android 手机/平板。它将 Gmail、Outlook、IMAP 等多账户聚合到一个统一收件箱与合并日历，AI 功能可本地运行（Ollama/LM Studio）或由用户自带密钥。数据存储于本地 SQLite（含 FTS5 全文检索）。macOS 与 iOS 版本尚在计划中。",
+   "highlights": [
+    "支持 Gmail、Outlook/Microsoft 365、IMAP/SMTP 与 Classic Outlook 账户，通过 Ctrl+1..9 焦点切换同时过滤邮件、搜索与合并日历",
+    "内置只读 MCP 服务器（stdio JSON-RPC），提供 get_context、search_mail、read_thread、upcoming_calendar 等工具，不暴露任何发送/删除工具，并对不可信内容使用每次调用随机化的边界标签",
+    "AI 支持本地 Ollama/LM Studio、桥接已有 Claude/Codex CLI 订阅（禁用工具）或自带 API 密钥，离线时客户端功能不受影响"
+   ],
+   "use_cases": [
+    "管理多个个人与工作邮箱及跨账户日历，需要统一视图与账户快速切换的用户",
+    "希望让 Claude Desktop、Cursor 等 AI 代理读取邮件内容但不共享原始凭据、防止间接提示注入的场景",
+    "依赖 IMAP/Classic Outlook 且需要本地日历与离线可用客户端的桌面用户"
+   ]
+  },
+  "sha": "eb9a5903ffd6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

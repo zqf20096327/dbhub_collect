@@ -44302,5 +44302,1068 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "ee1893f82767+2": {
+  "fn": "orbitnorth/lumind",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Lumind "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    5,
+    [
+     " Inspectable, budgeted memory for AI agents. ",
+     " An append-only ledger, a context compiler with a manifest for every read, and an MCP server.",
+     " Local-first TypeScript."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    15,
+    6,
+    11,
+    [
+     " npm",
+     " tests",
+     " license",
+     " node",
+     " MCP"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    11,
+    12
+   ],
+   [
+    "replace",
+    16,
+    22,
+    12,
+    16,
+    [
+     " lumind.si ·",
+     " npm ·",
+     " quickstart ·",
+     " overview"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    52,
+    16,
+    46
+   ],
+   [
+    "replace",
+    52,
+    53,
+    46,
+    47,
+    [
+     "Published on npm as `lumind` (0.2.1). You can still run it"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    55,
+    47,
+    49
+   ],
+   [
+    "replace",
+    55,
+    62,
+    49,
+    56,
+    [
+     "|Package|Status|What it is|",
+     "|-------|------|----------|",
+     "|`lumind`|published on npm|Public package: SDK + core + adapters + the `lumind-mcp` bin|",
+     "|`@lumind/core`|workspace-internal|Ledger, policy, scorers, packer, manifest, embeddings, tokenizer|",
+     "|`@lumind/adapters`|workspace-internal|Adapter contract + suite, in-memory, SQLite and pgvector adapters|",
+     "|`@lumind/mcp`|workspace-internal|MCP server source; shipped inside `lumind` as `lumind-mcp`|",
+     "|`@lumind/inspector`|local app|The vanilla memory inspector (`pnpm inspector`)|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    56,
+    59
+   ],
+   [
+    "replace",
+    65,
+    73,
+    59,
+    67,
+    [
+     "|Area|What it does|",
+     "|----|------------|",
+     "|Ledger|Append-only SQLite events plus rebuildable current-state rows, versions, reviews and retrieval log|",
+     "|Context compiler|Quota-first, placement-aware packer with a manifest on every read: tokens, cost, why each item is in or out|",
+     "|Memory quality|Exact-hash, MinHash and embedding dedupe; contradiction review with read-time suppression; PII masking|",
+     "|Policy|Scopes, TTL, redaction, legal hold and size caps - simulated before applied|",
+     "|Interfaces|TypeScript SDK (`get`, `history`, `redact`, `health`, ledger `export`), MCP server over stdio (10 tools, prompts, resources), local web inspector|",
+     "|Runtime|Node 24+, SQLite via `node:sqlite`, local ONNX MiniLM embeddings, exact o200k tokenizer|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    77,
+    67,
+    71
+   ],
+   [
+    "replace",
+    77,
+    78,
+    71,
+    72,
+    [
+     " one. Inspect any memory's versions, contradiction edges, reviews and retrievals."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    72,
+    73
+   ],
+   [
+    "replace",
+    79,
+    81,
+    73,
+    75,
+    [
+     " contradicted and enforces the budget with the exact tokenizer. The manifest explains every",
+     " inclusion and exclusion."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    75,
+    76
+   ],
+   [
+    "replace",
+    82,
+    83,
+    76,
+    77,
+    [
+     " edges; they never merge or invalidate automatically."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    77,
+    78
+   ],
+   [
+    "replace",
+    84,
+    85,
+    78,
+    79,
+    [
+     " decay."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    90,
+    79,
+    84
+   ],
+   [
+    "replace",
+    90,
+    91,
+    84,
+    85,
+    [
+     "`results/`."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    85,
+    86
+   ],
+   [
+    "replace",
+    92,
+    100,
+    86,
+    94,
+    [
+     "|Experiment|Measured|Decision it drove|",
+     "|----------|--------|-----------------|",
+     "|E1 retention|utility won 9/9 regime x capacity cells; under a poison flood Ebbinghaus was 83.7% junk vs 3.0% for utility|utility + policy retention, no decay|",
+     "|E2 retrieval|BM25 P@5 0.289 vs RRF 0.258 with a weak dense path|hybrid retrieval stays conditional|",
+     "|E3 dedupe|best F1 0.776 (MinHash 0.5); embedding@0.8 precision 0.018|review-only cascade, never auto-merge|",
+     "|E4 contradiction|surface rules 0.778 detection at 0.500 false positives|review queue, never auto-invalidate|",
+     "|E5 packing|needle inclusion 1.00 vs 0.50 at a 1k budget; middle position 0.511 vs start 0.800|quota-first packing + placement|",
+     "|E6 cost|break-even turn 2-93 (median 15); 24 -> 109 with caching on one config; savings -563.9% to +97%|prompt-cache-aware cost in the manifest|"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    103,
+    94,
+    97
+   ],
+   [
+    "replace",
+    103,
+    104,
+    97,
+    98,
+    [
+     "- docs/overview.html - self-contained visual overview (open it in a browser)"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    107,
+    98,
+    101
+   ],
+   [
+    "replace",
+    107,
+    108,
+    101,
+    102,
+    [
+     "- MCP server: packages/mcp"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    115,
+    102,
+    109
+   ],
+   [
+    "replace",
+    115,
+    129,
+    109,
+    110,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    137,
+    110,
+    118
+   ],
+   [
+    "replace",
+    137,
+    150,
+    118,
+    119,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    160,
+    119,
+    129
+   ],
+   [
+    "replace",
+    160,
+    173,
+    129,
+    142,
+    [
+     "|Path|What it is|",
+     "|----|----------|",
+     "|`apps/inspector/`|Local memory inspector: `node:http` JSON API + one static page with hash-routed screens (`pnpm inspector`)|",
+     "|`packages/core/`|Types, SQLite ledger, policy engine, scorers, contradiction check, quota packer, manifest, retention simulation, embedding providers and tokenizer|",
+     "|`packages/sdk/`|`createLumind({ dbPath, adapter?, clock?, policy?, cost?, embedding?, tokenizer?, contradictionJudge?, judgeLimits? })` with `remember`, `recall`, `pack`, `inspect`, `forget`, `review`, `resolveReview`, `simulateRetention`, `reembed`, `embeddingStatus`, `list`, `ledger`, `get`, `history`, `redact`, `health`, `export`|",
+     "|`packages/adapters/`|Adapter contract + reusable contract suite, in-memory reference adapter, SQLite adapter, pgvector adapter (`lumind/adapters/pgvector`, `pg` optional peer)|",
+     "|`packages/mcp/`|MCP server over stdio exposing `memory_remember`, `memory_recall`, `memory_pack`, `memory_forget`, `memory_inspect`, `memory_review_list`, `memory_review_resolve`, `memory_health`, `memory_simulate_retention`, `memory_ledger`, plus `memory_pack`/`memory_review` prompts and `lumind://ledger` / `lumind://health` resources|",
+     "|`evals/`|Eval harness (`pnpm eval`): fixture smoke suite plus a file-based suite with a full-context baseline, per-question files and a labelled offline answerer stand-in|",
+     "|`packages/cli/`, `packages/config/`|Placeholders (README only) for later|",
+     "|`docs/overview.html`|Self-contained visual overview of Lumind (inline CSS/SVG, opens by double-click)|",
+     "|`examples/`|Three runnable agents using the SDK end-to-end|",
+     "|`tests/`|`node:test` coverage of the write path, dedupe, contradiction, packer, manifest, forget, retention, adapters, router and the web APIs|",
+     "|`experiments/`, `results/`|The six earlier experiments and their raw JSON (unchanged)|"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    190,
+    142,
+    159
+   ],
+   [
+    "replace",
+    190,
+    209,
+    159,
+    160,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    225,
+    160,
+    176
+   ],
+   [
+    "replace",
+    225,
+    235,
+    176,
+    177,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    251,
+    177,
+    193
+   ],
+   [
+    "replace",
+    251,
+    262,
+    193,
+    194,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    279,
+    194,
+    211
+   ],
+   [
+    "replace",
+    279,
+    285,
+    211,
+    212,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    310,
+    212,
+    237
+   ],
+   [
+    "replace",
+    310,
+    318,
+    237,
+    245,
+    [
+     "|Route|Page|What it shows|",
+     "|-----|----|-------------|",
+     "|`#/overview`|Overview|Summary only: memory, open-review and agent totals; counts per scope; the latest open review items; the last ledger events. No tables of everything.|",
+     "|`#/agents`|Agents|Agent tabs (support / coding / research), the selected agent's description and scope, its memories, and a Run button that opens the run view.|",
+     "|`#/run/:agent`|Run|A separate screen: status badge, numbered step log, Run again, back link. Page nav and the agent switcher are hidden while running. An unknown agent shows a not-found state listing the available agents.|",
+     "|`#/memories`|Memories|The memory table with search, status filter, a scope/agent dropdown and the detail drawer (provenance, contradiction history, retrieval count, forget).|",
+     "|`#/pack`|Pack|Query + budget + scope; compiled context and the manifest with included/excluded reasons, tokens and cost.|",
+     "|`#/ledger`|Ledger|The append-only event stream, newest first, with a refresh action.|"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    326,
+    245,
+    253
+   ],
+   [
+    "replace",
+    326,
+    337,
+    253,
+    264,
+    [
+     "|Method|Route|Purpose|",
+     "|------|-----|-------|",
+     "|GET|`/api/agents`|Agent catalogue plus live counts per agent and per scope, and totals|",
+     "|GET|`/api/reviews?status=&limit=`|Open (or resolved) review items|",
+     "|GET|`/api/memories?q=&status=&scope=`|List memories with derived validity and open review counts|",
+     "|GET|`/api/memories/:id`|Provenance, versions, edges, reviews, retrievals, retrieval count, ledger|",
+     "|POST|`/api/memories`|Write `{ content, kind?, scope?, source?, importance?, metadata? }`|",
+     "|POST|`/api/memories/:id/forget`|Forget `{ reason, mode?: \"soft\" \\|\"hard\" }`; `DELETE /api/memories/:id` also works|",
+     "|POST|`/api/pack`|Pack `{ query, budgetTokens, scope?, placement?, suppressContradictions? }`|",
+     "|POST|`/api/scenarios/:name`|Run `support`, `coding` or `research`|",
+     "|GET|`/api/ledger?limit=`|Append-only ledger events in order|"
+    ]
+   ],
+   [
+    "equal",
+    337,
+    340,
+    264,
+    267
+   ],
+   [
+    "replace",
+    340,
+    358,
+    267,
+    285,
+    [
+     "|Piece|Status|",
+     "|-----|------|",
+     "|SQLite ledger, append-only events, versions, reviews, retrieval log|**Real** (`node:sqlite`, file-backed)|",
+     "|Scope isolation, TTL expiry, legal hold, PII masking|**Real** (regex PII, policy-driven)|",
+     "|Exact-hash dedupe|**Real**|",
+     "|MinHash near-duplicate score|**Real algorithm** over token 3-shingles|",
+     "|Embedding cosine|**Real local model** when cached: ONNX `all-MiniLM-L6-v2` (384d, offline via `@huggingface/transformers`). The hashed n-gram embedding is an explicit, labelled fallback; an API provider is opt-in|",
+     "|Embedding storage and re-embedding|**Real**: vectors are keyed by model id in SQLite; `reembed()` migrates after a model change and records it in the ledger|",
+     "|Contradiction detection|**Heuristic**: surface rules + embedding gate, clearly labelled; not an LLM judge|",
+     "|BM25, RRF, quota packing, placement, manifest|**Real implementations** with documented heuristics|",
+     "|Token counts|**Real tokenizer** (`gpt-tokenizer`, o200k BPE) recorded in the manifest; the ~4 chars/token estimate is an explicit fallback only|",
+     "|Cost in the manifest|**Explicit cost model** ($3/M in, $0.30/M cached, $15/M out), not a measured bill|",
+     "|Retention utility + simulation|**Real** ranking/simulation; the weights are disclosed heuristics|",
+     "|Retention enforcement|**Real**: `enforceRetention()` defaults to dry-run (writes nothing); a real run forgets via `forget()` semantics, refuses wholesale on legal hold (`policy_denied`), and appends one `retention.enforced` ledger event|",
+     "|MCP transport and tools|**Real** minimal protocol subset over stdio|",
+     "|Web inspector|**Real** `node:http` server + vanilla UI rendering actual SDK responses; no mocked data|",
+     "|pgvector adapter|**Real** optional projection (`lumind/adapters/pgvector`, `pg` peer dep): SQL scope/kind filters, HNSW cosine index; contract suite runs when `LUMIND_TEST_PGVECTOR_URL` is set (see `docker-compose.pgvector.yml`), skipped otherwise|",
+     "|Mem0 adapters, hosted API, dashboard|**Not in this MVP**|"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    371,
+    285,
+    298
+   ],
+   [
+    "replace",
+    371,
+    375,
+    298,
+    299,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    375,
+    391,
+    299,
+    315
+   ],
+   [
+    "replace",
+    391,
+    394,
+    315,
+    318,
+    [
+     " domain and can still miss paraphrases; dedupe stays review-only. If `data/models` is absent, the",
+     " labelled hash fallback is used - run `pnpm model:fetch` to get the real model. The API embedding",
+     " provider is a thin OpenAI-compatible client, not a tested vendor integration."
+    ]
+   ],
+   [
+    "equal",
+    394,
+    395,
+    318,
+    319
+   ],
+   [
+    "replace",
+    395,
+    398,
+    319,
+    322,
+    [
+     " for distinct papers, and a negation-polarity mismatch can suppress an unrelated memory in the",
+     " pack. E4 measured 0.778 detection at 0.500 false positives for surface rules. Treat",
+     " the queue as triage, not truth."
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    322,
+    323
+   ],
+   [
+    "replace",
+    399,
+    401,
+    323,
+    325,
+    [
+     " different tokenizer, so the manifest records which one counted; the estimate fallback is",
+     " labelled and only used when explicitly selected."
+    ]
+   ],
+   [
+    "equal",
+    401,
+    402,
+    325,
+    326
+   ],
+   [
+    "replace",
+    402,
+    403,
+    326,
+    327,
+    [
+     " economics can invert per configuration."
+    ]
+   ],
+   [
+    "equal",
+    403,
+    404,
+    327,
+    328
+   ],
+   [
+    "replace",
+    404,
+    405,
+    328,
+    329,
+    [
+     " per-corpus quality evaluation."
+    ]
+   ],
+   [
+    "equal",
+    405,
+    406,
+    329,
+    330
+   ],
+   [
+    "replace",
+    406,
+    413,
+    330,
+    337,
+    [
+     " SQL on normalized columns with per-scope indexes, but ranking still scans the active set in JS",
+     " (no ANN index in the ledger): `pnpm bench` measures warm pack medians of ~0.2s at 1k memories,",
+     " ~1.1s at 10k, and ~13s at 100k on this machine (hash embedder, synthetic contents). Writes",
+     " compare at most `limits.peerCandidates` same-scope peers (default 200; a hit is reported on the",
+     " result and in the ledger, never silent). The pgvector adapter pushes search-side scope/kind",
+     " filters and cosine ANN into SQL. Adapters search with an injected embedder when one is",
+     " supplied, otherwise the labelled hashed n-gram stand-in."
+    ]
+   ],
+   [
+    "equal",
+    413,
+    414,
+    337,
+    338
+   ],
+   [
+    "replace",
+    414,
+    415,
+    338,
+    339,
+    [
+     " resources) and has no auth; it is a local stdio server."
+    ]
+   ],
+   [
+    "equal",
+    415,
+    416,
+    339,
+    340
+   ],
+   [
+    "replace",
+    416,
+    419,
+    340,
+    343,
+    [
+     " `createLumind`, per-write `contradiction: \"judge\"`); Lumind ships no model call for it. It only",
+     " ever clears or confirms a rules-flagged candidate for review - precision against a real model",
+     " has not been measured yet, so the rules default is unchanged."
+    ]
+   ],
+   [
+    "equal",
+    419,
+    420,
+    343,
+    344
+   ],
+   [
+    "replace",
+    420,
+    422,
+    344,
+    346,
+    [
+     " v1 then v2 (normalized scope columns + indexes), records one `schema.migrated` event per applied",
+     " migration, and leaves a `*.pre-v0-schema-v2.bak` copy beside it."
+    ]
+   ],
+   [
+    "equal",
+    422,
+    423,
+    346,
+    347
+   ],
+   [
+    "replace",
+    423,
+    426,
+    347,
+    350,
+    [
+     " no review-resolution buttons outside the scenarios, and its demo SQLite file persists between",
+     " runs (delete `apps/inspector/.data/demo.db` to reseed). Routing is client-side hash routing on one",
+     " static page (no SSR)."
+    ]
+   ],
+   [
+    "equal",
+    426,
+    427,
+    350,
+    351
+   ],
+   [
+    "replace",
+    427,
+    429,
+    351,
+    353,
+    [
+     " scoring and retention weights remain disclosed heuristics. The API embedder is the only path",
+     " that touches the network, and only when explicitly selected."
+    ]
+   ],
+   [
+    "equal",
+    429,
+    432,
+    353,
+    356
+   ],
+   [
+    "replace",
+    432,
+    436,
+    356,
+    360,
+    [
+     "|Path|What it is|",
+     "|----|----------|",
+     "|`experiments/`|Six dependency-light TypeScript experiments testing the memory research findings|",
+     "|`results/`|Per-experiment JSON with numbers, edge cases and a one-line verdict|"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    446,
+    360,
+    370
+   ],
+   [
+    "replace",
+    446,
+    450,
+    370,
+    371,
+    [
+     "Apache-2.0. The SDK, core, adapters, MCP server and CLI are open source under it. The"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "3d2a50a0a32e+2": {
+  "fn": "kinganyi/dsh-superfish",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "SuperFish 是运行在 DeepSeek Harness（DSH）里的「人与 AI 的第二大脑」插件：把你和 AI 的一切上下文——对话、产出、决定、案例——沉淀为可继承的**语料、记忆、知识库与职能**；再让一支有岗位、有目标、有纪律的 **AI 军团**持续推进项目。你的注意力，只花在拍板和抽检上。"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    11,
+    6,
+    9,
+    [
+     "npm",
+     "license",
+     "dsh"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    17,
+    9,
+    15
+   ],
+   [
+    "delete",
+    17,
+    19,
+    15,
+    15
+   ],
+   [
+    "equal",
+    19,
+    57,
+    15,
+    53
+   ],
+   [
+    "delete",
+    57,
+    59,
+    53,
+    53
+   ],
+   [
+    "equal",
+    59,
+    74,
+    53,
+    68
+   ],
+   [
+    "replace",
+    74,
+    75,
+    68,
+    69,
+    [
+     "|层|它是什么|解决什么问题|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    69,
+    70
+   ],
+   [
+    "replace",
+    76,
+    79,
+    70,
+    73,
+    [
+     "|**语料 Corpus**|一切互动的原始记录：对话片段、事件、产物|「到底发生了什么」的真相底账；可检索、可溯源|",
+     "|**记忆 Memory**|从语料与案例里提炼出的可复用结论、偏好、教训|让下一个会话开场就知道该知道的|",
+     "|**知识库 Vault**|你自己写的 Markdown 文档（File-over-App）|人的知识资产留在你自己手里，也能被 AI 按需查阅|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    103,
+    73,
+    97
+   ],
+   [
+    "delete",
+    103,
+    105,
+    97,
+    97
+   ],
+   [
+    "equal",
+    105,
+    113,
+    97,
+    105
+   ],
+   [
+    "replace",
+    113,
+    130,
+    105,
+    106,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    142,
+    106,
+    118
+   ],
+   [
+    "replace",
+    142,
+    145,
+    118,
+    119,
+    [
+     "更细的分层、每层职责、各能力的模块与数据表对照、权限模型见 `docs/ARCHITECTURE.md`。"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    155,
+    119,
+    129
+   ],
+   [
+    "replace",
+    155,
+    156,
+    129,
+    130,
+    [
+     "- 本版与 `2.11.2` 产品功能相同；npm 安装与可用版本以 npm 包页 为准。已知未实跑项：DSH 0.4 下的新建根会话实际拉起、`/compact` 实际触发与远端分身全链路；`0.3.0-rc.4` 仍是稳定基线。"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    163,
+    130,
+    137
+   ],
+   [
+    "replace",
+    163,
+    164,
+    137,
+    138,
+    [
+     "- **远端持久分身（Phase1A+1B，本地集成；`avatarEnabled` 默认关闭，生产未启用）**：`superfish_remote_avatar` 支持同远端会话派发/续聊、只读上下文桥、待本地协作回答→唯一续聊任务、收件箱汇报/验收；设置「执行器与外发」页只读显示空闲/运行中/等待本地/离线/错误与待汇报，并提供所有者暂停/恢复/退役、回答与显式重试入口。薄 MCP 工具 `ask_local` 只记录请求后立即返回 deferred；Worker v2.1 据结构化请求文件结束为 `needs_local`，Relay 独立 lane 幂等摄入/签名 ACK/清单截止收敛；每次 DSH 子进程确认退出后 worker 以真实 ACL probe 校验四个受保护根，发现临时沙箱 ACE 即按精确 allowlist 修复并复测（结果记 `workspaceAclRepair`，修复失败则 job `failed/STATION_ACL_UNSAFE` 且 daemon 丢弃 preflight 缓存）；worker 在后续 `runWorkerJob`（或 `verify-acks` CLI）真实读取并校验 pinned trust 的 ACK 后才清理配对请求文件（thin bridge 保持 deferred-only、不读 ACK）；回答由所有者确认后以 Ed25519 签名并续跑同一远端会话，不自动重试或伪造人类授权。**当前限制（N5）**：尚无已绑定远端 session 的首轮新会话中 `bridge-context.json.remoteSessionId=null`，模型调用 `ask_local` 会得到 `BRIDGE_SESSION_UNAVAILABLE`，需先有 seed/已建立 session 的 job；finalizing 期间取消仅在控制面确认 final 已收且无 active lease/执行后收敛 `cancelled`，否则保持 cancelling。详见 `docs/AVATAR-PHASE1A-CONTRACT.md` §10–§11；架构的完整控制台、Broker inline、自动通知与生产驻点启用仍是后续范围。旧驻点一次性远程任务 v1 不受影响。"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    166,
+    138,
+    140
+   ],
+   [
+    "replace",
+    166,
+    167,
+    140,
+    141,
+    [
+     "详见项目资料与密码凭证使用、合入和回退说明。"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    197,
+    141,
+    171
+   ],
+   [
+    "delete",
+    197,
+    199,
+    171,
+    171
+   ],
+   [
+    "equal",
+    199,
+    204,
+    171,
+    176
+   ],
+   [
+    "replace",
+    204,
+    207,
+    176,
+    177,
+    [
+     "- **受控自进化（ADR-4 Wave-3）**：KR 验收/退回与委托结算后由系统静默写入 `sf_function_outcome_samples`（固定枚举 note + 幂等 execution_id + 项目名册隔离 + `outcome_sampling` 上限设置）；普通项目/成员绑定会话不能拉取分析批次或被标 `is_analyst`，`dsh-adapter` 过滤 `SuperFish`/`sf-*`/`msg_sf_*` 自指消息；`AnalysisRunner` 遵守 `sf_ai_budget`。详见 [`docs/RSI-SILENT-SAMPLING.md`。"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    236,
+    177,
+    206
+   ],
+   [
+    "delete",
+    236,
+    238,
+    206,
+    206
+   ],
+   [
+    "equal",
+    238,
+    240,
+    206,
+    208
+   ],
+   [
+    "replace",
+    240,
+    241,
+    208,
+    209,
+    [
+     "- 当前版本 **2.11.2**（DSH `0.4.0-alpha.1` 兼容性更新，已同步 GitHub 与 npm，MIT）；npm 可用版本以包页显示为准。"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    247,
+    209,
+    215
+   ],
+   [
+    "replace",
+    247,
+    248,
+    215,
+    216,
+    [
+     "欢迎提交 issue（GitHub Issues）。贡献前请读 `CONTRIBUTING.md`；安全问题请按 `SECURITY.md` 私下报告。"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    250,
+    216,
+    218
+   ],
+   [
+    "replace",
+    250,
+    252,
+    218,
+    219,
+    [
+     "MIT © 2026 anyi"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

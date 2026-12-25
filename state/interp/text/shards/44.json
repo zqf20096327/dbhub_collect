@@ -4005,5 +4005,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3d47492872c7": {
+  "identity": {
+   "one_liner": "为 AI 代理提供基于本地 SQLite 的持久决策记忆，通过 MCP 或 CLI 存取。",
+   "review": "Selvedge 是一个面向使用兼容编码代理的开发者的决策记忆工具：通过 MCP 或 CLI 记录技术决策的理由、被否决的方案及实体历史，存储在项目目录 .selvedge/ 下的本地 SQLite 数据库中，以函数、数据库列、API 路由或依赖为查询键供后续会话检索。仅能召回显式保存的记录，不验证其真实性；不要求托管账户，核心存取不调用 LLM，需 uv 与 Python 3.10–3.14。",
+   "highlights": [
+    "通过本地 stdio MCP 或 CLI 保存与检索决策记录，跨会话和工具共用同一 SQLite 存储",
+    "以函数、数据库列、API 路由、环境变量、依赖等实体为查询键，支持 changeset 标签和 Agent Trace 格式的导出导入",
+    "提供 setup 预设（claude-code、codex、copilot、cursor、gemini、windsurf）、Git post-commit 钩子、selvedge watch/doctor/status/diff 等检查与查询命令"
+   ],
+   "use_cases": [
+    "单人开发者在新会话中恢复此前会话中记录的决策理由与被否决方案",
+    "团队在不同编码工具之间传递同一项目内的已记录决策",
+    "在编辑前检索某实体（如表列、路由、依赖）的历史约束与回滚记录"
+   ]
+  },
+  "sha": "3d47492872c7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9837305ab59": {
+  "identity": {
+   "one_liner": "离线优先的 Markdown 笔记应用，支持 Android 与 Mac 间自托管端到端加密同步。",
+   "review": "Lilac Notes 是面向 Android 8+ 和 Apple silicon Mac 的离线 Markdown 笔记应用。笔记以 GitHub Flavored Markdown 文件存储，设备端用 AES-256-GCM 加密后经可选的自托管 relay 同步，配对通过二维码和数字码完成，冲突版本保留在同一笔记内供人工取舍。无账号要求；Windows 与 Linux 尚无构建。",
+   "highlights": [
+    "笔记以可读的 Markdown 文件存储，支持导出为 Markdown、纯文本、PDF、HTML 或 ZIP",
+    "设备端使用 AES-256-GCM 加密，支持二维码配对及冲突版本在笔记内审阅",
+    "支持置顶、排序、搜索、回收站 30 天恢复及 Mac/Android 快捷方式与小部件"
+   ],
+   "use_cases": [
+    "需在 Android 与 Mac 间离线记录并跨网络同步笔记",
+    "希望自托管 relay 交换加密笔记，不依赖第三方账号",
+    "需保持笔记为通用 Markdown 文件以便其他编辑器读取"
+   ]
+  },
+  "sha": "d9837305ab59",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e432295d04f3": {
+  "identity": {
+   "one_liner": "本地优先的 SQLite+Markdown 记忆引擎，配套 macOS 应用与 MCP 接入",
+   "review": "Raw Memory 将 AI 会话、剪贴板、浏览器阅读、语音等多源内容采集到本地 SQLite 索引和用户自有的 Markdown 库，并通过 CLI 与 7 工具的 Compact MCP 供 11 类 AI 工具调用，提供 T1/T2/T3 分级加密 Vault 与证据追溯机制。适用于需要在本地保存和跨代理复用上下文的 macOS 14+ 用户；注意接入托管模型时上下文可能发送至云服务商。",
+   "highlights": [
+    "支持 9 个增量 AI 聊天源、4 种导入格式，以及 Watch 语音、剪贴板、浏览器阅读等采集通道，可经 .rmplugin 插件扩展",
+    "检索采用 SQLite FTS5 混合 BM25+RRF，v0.3 基线 LongMemEval-S 检索 p50 约 1.93 ms；Vault 按记录使用 AES-256-GCM 加密并支持 Touch ID 审批",
+    "通过标准 MCP 或 CLI 接入 Claude Code、Cursor 等 11 个集成预设，暴露 recall_memory、remember 等 7 个工具"
+   ],
+   "use_cases": [
+    "在多个 AI 代理间复用本地会话与阅读上下文，生成带引用的摘要",
+    "需要将记忆与证据链接、追溯决策来源的长期项目协作",
+    "把 Obsidian 或 Markdown 文件夹绑定为可被代理检索的知识库"
+   ]
+  },
+  "sha": "e432295d04f3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

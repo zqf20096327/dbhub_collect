@@ -4075,5 +4075,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7c665addd70f": {
+  "identity": {
+   "one_liner": "基于 Apache Flink 的分布式实时与批量数据集成工具",
+   "review": "Flink CDC 是 Apache Flink 之上的数据集成工具，用于实时与批量数据的采集与同步，支持整库同步、分表同步、schema 演变和数据转换。它提供 YAML、SQL、DataStream 三层 API，配套多种 source 与 pipeline 连接器，需按 Flink 版本选择对应制品。",
+   "highlights": [
+    "提供 YAML（Pipeline）、SQL、DataStream 三层 API，YAML 文件可声明 source、sink、路由、转换与 schema 演变规则并通过 flink-cdc.sh 提交",
+    "Pipeline 连接器包含 Doris、Elasticsearch、Iceberg、Kafka、Paimon、StarRocks 等；SQL/DataStream source 连接器包含 MySQL、PostgreSQL、Oracle、MongoDB、TiDB 等",
+    "支持整库同步、分表同步、schema 演变与数据转换，README 给出各版本与 Flink 版本的兼容对照表"
+   ],
+   "use_cases": [
+    "将 MySQL 等数据库的变更数据以 CDC 方式同步到 Kafka、Paimon、Iceberg 等下游存储",
+    "通过 YAML 文件以声明式方式定义端到端数据管道，无需编写代码",
+    "在 Flink SQL 或自定义 Flink 流处理应用中以连接器形式接入数据库变更流"
+   ]
+  },
+  "sha": "7c665addd70f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a1c24167ace": {
+  "identity": {
+   "one_liner": "Rust 嵌入式时序数据库，进程内同步 API，支持内存或本地目录存储",
+   "review": "tsink 是嵌入 Rust 应用的时序数据库，用于存储传感器读数、指标或行情数据。数据可存内存或本地目录，通过名称、标签和时间范围查询。API 为同步式并运行在应用进程内；构建需 Rust 1.90 及以上和一个支持 Zstandard 的 C 编译器。版本升级至 1.x 需新建数据库目录并先导出导入样本。",
+   "highlights": [
+    "支持内存与本地目录两种存储方式，目录模式默认每批次同步并恢复已提交写入，时间戳默认为纳秒有符号整数",
+    "按系列（指标名加标签集）组织数据，支持批量写入多系列、downsample 窗口降采样、aggregate 聚合与 iter 流式读取稳定视图",
+    "提供 upsert、delete、replace_range 与 mask 等数据更正手段，以及 Sync/Periodic/NoWal 三档耐久性配置、保留策略、快照与统计接口"
+   ],
+   "use_cases": [
+    "在 Rust 应用内嵌存储传感器读数与设备指标数据",
+    "按标签子集查询和窗口聚合汇总监控指标数据",
+    "需要保留策略和本地备份校验的本地行情或时序数据管理"
+   ]
+  },
+  "sha": "6a1c24167ace",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fac5d11ac11": {
+  "identity": {
+   "one_liner": "自托管开源许可服务器：单 Go 二进制+内嵌 Nuxt 管理界面+PostgreSQL",
+   "review": "OpenLicensd 是一个自托管的许可密钥服务器，用于创建、管理和校验许可证，适合需要为自家软件做授权控制的软件团队。它以单个 Go 二进制发布并内嵌 Nuxt 管理界面，数据存储于 PostgreSQL，支持产品/策略模型、机器激活数限制、审计日志、OIDC SSO、API Token、Prometheus 指标，可选集成 Harbor 签发短期机器人凭证；密钥以 SHA-256 哈希存储。",
+   "highlights": [
+    "单个 Go 二进制包含 API 与内嵌 Nuxt 管理界面，数据存储于 PostgreSQL 并支持自动迁移",
+    "提供公开校验端点 /api/v1/validate，支持产品范围限定、机器指纹、宽限期与每许可证最大激活数；密钥以 SHA-256 哈希存储",
+    "提供 Helm Chart 部署、Prometheus 指标端点、审计日志与 Go 语言客户端 SDK，可选集成 Harbor 短期凭证与 OIDC SSO"
+   ],
+   "use_cases": [
+    "为发布的软件或 CLI 工具生成时间限制的许可密钥并进行在线校验",
+    "限制许可证的并发激活机器数量并跟踪校验使用情况",
+    "在启用 Harbor 集成后，向持有有效许可证的客户端分发短期镜像拉取凭证"
+   ]
+  },
+  "sha": "2fac5d11ac11",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac4ba53bfc71": {
+  "identity": {
+   "one_liner": "自托管开源 HRMS，以 Docker+PostgreSQL 管理员工、请假与绩效。",
+   "review": "一个部署在自有服务器上的 HR 管理系统，面向中小型团队，提供员工档案、请假审批、绩效评定（1-5 分）、公告板、CSV 导入导出和审计日志，含 HR_ADMIN 与 EMPLOYEE 两种角色。生产版 v1.0.2 需 4 GB 内存的 Docker 主机，main 分支为未发布版本，需 8 GB 内存并改用 Keycloak 登录。许可为 MITNC-1.0（source-available）。",
+   "highlights": [
+    "支持员工档案、请假审批、绩效评定、公告板与审计日志，数据可 CSV/JSON 导入导出",
+    "通过 MCP 在 /api/mcp 提供 AI 助手访问，默认关闭，用户级令牌只读、最长 90 天有效",
+    "生产部署基于 Docker Compose 与 PostgreSQL，Caddy 自动获取 TLS 证书"
+   ],
+   "use_cases": [
+    "中小型团队在自有服务器上管理员工记录与请假流程",
+    "从 CSV 批量导入既有员工数据并导出为 CSV/JSON",
+    "在组织批准的前提下，让 AI 助手以用户本人权限读取或处理 HR 数据"
+   ]
+  },
+  "sha": "ac4ba53bfc71",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d90a513dd194": {
+  "identity": {
+   "one_liner": "Django+React 框架，将通用代码打包为可升级包，供 AI 编码代理调用",
+   "review": "Karni 是面向 AI 编码代理的开源 Django+React 框架：登录、admin、权限、React 界面与游戏引擎以版本化包发布，代理只写领域逻辑，`karni check` 在代理手写框架自带代码时使构建失败。应用与游戏共用账号、角色与部署。限制：基准为 0.5.0 版小型任务，完整运行成本与耗时高于纯 Django+React。",
+   "highlights": [
+    "通过 karni.yaml 声明模型与访问规则，生成 REST API、admin、RBAC、React 界面、测试与演示数据",
+    "提供 karni upgrade 将项目迁移到新版本，karni check 在代理手写框架代码时使构建失败",
+    "包含 karni-game 与 @karni/game 游戏包，提供场景、输入、碰撞、存档、积分与货币服务端"
+   ],
+   "use_cases": [
+    "用 AI 编码代理从一行描述生成含登录、admin、测试的完整 Django+React 应用",
+    "构建网页游戏，复用引擎、存档、排行榜与玩家账户体系",
+    "团队维护多个 Django+React 项目，通过包升级统一获得上游修复"
+   ]
+  },
+  "sha": "d90a513dd194",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5834314ea45f": {
+  "identity": {
+   "one_liner": "AI 编码代理的持久化记忆 MCP 服务器，基于 SQLite/PostgreSQL 混合检索并支持弃答",
+   "review": "RE-call 为 Claude Code、Codex、OpenCode、Hermes 等代理提供跨会话的持久记忆，以 MCP 服务器形式运行，数据存于本地 SQLite 文件（Lite 版）或自建 PostgreSQL+pgvector。检索采用稠密向量与全文搜索的 RRF 融合，每条命中附带判定、置信度与可引用来源，无结果达标时弃答。 pip 安装，无需 Docker、账号或 API key；采用 AGPL-3.0，闭源商用需商业授权。",
+   "highlights": [
+    "混合检索结合稠密向量与全文搜索，用 RRF 融合排序；支持 supersedes 关系降权、valid_from/valid_until 有效期标记与 recall forget 删除",
+    "每次搜索返回 trusted/degraded/abstained 三种状态及原因，阈值在本机语料上校准；可选 judge 模块默认关闭",
+    "多代理共享同一存储，Lite 版写入记忆不调用 LLM，forget 会将已删除字节置零"
+   ],
+   "use_cases": [
+    "为 Claude Code 提供跨会话持久记忆，突破其 MEMORY.md 前 200 行/25KB 的加载限制",
+    "多个代理（Claude Code、Codex、OpenCode、Hermes）读写同一份项目决策记忆",
+    "团队自托管记忆服务：PostgreSQL + pgvector，HTTPS 服务并按成员分配访问令牌"
+   ]
+  },
+  "sha": "5834314ea45f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

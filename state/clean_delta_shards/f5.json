@@ -58080,5 +58080,830 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "a1358b859e1f+2": {
+  "fn": "ayanamislover/AyanamiTaskManager",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    4,
+    [
+     "AyanamiTaskManager logo",
+     " 绫波任务管理器 ",
+     " 让 Codex、Claude、Kimi 与每一次开发 Session，共享同一份可信项目事实。 ",
+     " Local-first tasks, handoffs and shared knowledge for AI agents on Windows. "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    4,
+    5
+   ],
+   [
+    "replace",
+    6,
+    12,
+    5,
+    9,
+    [
+     " Latest release",
+     " CI",
+     " Windows",
+     " AGPL-3.0-only"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    9,
+    10
+   ],
+   [
+    "replace",
+    13,
+    27,
+    10,
+    21,
+    [
+     " 下载最新版 ",
+     " ·",
+     " 用户指南",
+     " ·",
+     " Agent 接入",
+     " ·",
+     " 安全模型",
+     " ·",
+     " 排障",
+     " ·",
+     " English"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    21,
+    22
+   ],
+   [
+    "replace",
+    28,
+    29,
+    22,
+    23,
+    [
+     " ATM 项目页：目标、里程碑、健康度、进度，以及任务列表"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    23,
+    24
+   ],
+   [
+    "replace",
+    30,
+    39,
+    24,
+    25,
+    [
+     " 示例数据：结构取自真实项目，字面内容全部重写。用 <code>pnpm exec tsx scripts/render-readme-screenshot.ts</code> 复现。 "
+    ]
+   ],
+   [
+    "equal",
+    39,
+    49,
+    25,
+    35
+   ],
+   [
+    "replace",
+    49,
+    50,
+    35,
+    36,
+    [
+     "1. 从 Latest Release 把 `atm-setup.exe`、`atm-<版本>-win-x64.json`、`atm-<版本>-win-x64.zip` 下载到同一个文件夹，运行 `atm-setup.exe`。安装器从它所在的文件夹读取清单和安装包，只下载 `atm-setup.exe` 会报「没有找到安装包清单」。支持 Windows 10/11 x64；界面用系统自带的 WebView2 渲染，一般已经预装。不想安装就用 `AyanamiTaskManager-*-win-x64-portable.zip`。"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    53,
+    36,
+    39
+   ],
+   [
+    "replace",
+    53,
+    54,
+    39,
+    40,
+    [
+     " > 执行项目前先访问 ATM 工具，并阅读 `%LOCALAPPDATA%\\AyanamiTaskManager\\ATM_AGENT_GUIDE.md`；受管开发任务的计划、进度、证据和交接均通过 ATM 管理。"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    70,
+    40,
+    56
+   ],
+   [
+    "replace",
+    70,
+    76,
+    56,
+    62,
+    [
+     "|客户端|MCP 注册|规则与技能|",
+     "|--------------|---------------------------------------------|-----------------------------------------------|",
+     "|Codex|`~/.codex/config.toml`|`~/.codex/AGENTS.md`、`~/.codex/skills`|",
+     "|Claude Desktop|`%APPDATA%/Claude/claude_desktop_config.json`|`~/.claude/CLAUDE.md`、`~/.claude/skills`|",
+     "|Claude Code|由官方 `claude` CLI 注册|与 Claude Desktop 共用|",
+     "|Kimi Code|`~/.kimi-code/mcp.json`|`~/.kimi-code/AGENTS.md`、`~/.kimi-code/skills`|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    62,
+    63
+   ],
+   [
+    "replace",
+    77,
+    78,
+    63,
+    64,
+    [
+     "其他支持 MCP 的工具，例如 Antigravity、DSH（DeepSeek Harness），可以手动接入：添加一个 stdio MCP 服务，命令写 `%LOCALAPPDATA%\\AyanamiTaskManager\\current\\resources\\atm-mcp.exe`，参数写 `--profile core`；要用知识库，再加一个参数为 `--profile memory` 的服务。细节见 Agent 接入指南。"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    88,
+    64,
+    74
+   ],
+   [
+    "replace",
+    88,
+    92,
+    74,
+    78,
+    [
+     "|Profile|做什么|工具|",
+     "|--------|----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`core`|开工、找任务、拆任务、改状态、进度与记录、交接|`atm_begin`、`atm_brief`、`atm_task_list`、`atm_task_get`、`atm_task_create`、`atm_task_patch`、`atm_progress_add`、`atm_record`、`atm_end`|",
+     "|`memory`|搜索，以及跨项目共享的知识|`atm_search`、`atm_knowledge_search` → `atm_knowledge_get`、`atm_knowledge_save`|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    78,
+    79
+   ],
+   [
+    "replace",
+    93,
+    98,
+    79,
+    80,
+    [
+     "旧配置里的 `actions` profile 是 core 的别名，照常可用；`atm_delta`、`atm_feedback` 分别并入了 `atm_brief(since_seq)` 与 `atm_record(kind: \"ATM_FEEDBACK\")`，旧名仍能调用。完整规则见 Agent 接入指南 与 Agent Guide。"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    101,
+    80,
+    83
+   ],
+   [
+    "replace",
+    101,
+    102,
+    83,
+    84,
+    [
+     "> 由 `atm-http` 的工具表生成，逐项含义见 docs/generated/mcp-tool-contracts.md。重新生成：`ATM_DOCS_BLESS=1 cargo test -p atm-http --test docs`。"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    84,
+    85
+   ],
+   [
+    "replace",
+    103,
+    109,
+    85,
+    91,
+    [
+     "|指标|当前值|",
+     "|---|---:|",
+     "|MCP surface|v6|",
+     "|Profile 数|3|",
+     "|发布的工具（去重）|13|",
+     "|只收不发布的旧名（`atm_delta`、`atm_feedback`）|2|"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    91,
+    92
+   ],
+   [
+    "replace",
+    110,
+    119,
+    92,
+    97,
+    [
+     "|Profile|工具数|tools 字节|预算|余量|",
+     "|---|---:|---:|---:|---:|",
+     "|core|9|16,176 bytes|16,180 bytes|4 bytes|",
+     "|memory|4|4,709 bytes|9,728 bytes|5,019 bytes|",
+     "|actions|1|4,354 bytes|9,728 bytes|5,374 bytes|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    130,
+    97,
+    108
+   ],
+   [
+    "replace",
+    130,
+    131,
+    108,
+    109,
+    [
+     "细节见本地共享知识库。"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    134,
+    109,
+    112
+   ],
+   [
+    "replace",
+    134,
+    141,
+    112,
+    115,
+    [
+     " ATM 总览页：跨项目 KPI、等你处理清单、各项目健康度与最近变化",
+     "",
+     " 总览把所有受管项目的进行中、受阻、等待和在线 Agent 放在一屏。 "
+    ]
+   ],
+   [
+    "equal",
+    141,
+    147,
+    115,
+    121
+   ],
+   [
+    "replace",
+    147,
+    148,
+    121,
+    122,
+    [
+     "- **手机同步（可选，默认关闭）**：在手机上看任务、发任务，勾「交给 Claude」就自动领取开工。ATM 不内置任何服务器，需要你自建 atm-relay，内容端到端加密。见手机端部署与手机同步说明。"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    122,
+    123
+   ],
+   [
+    "replace",
+    149,
+    150,
+    123,
+    124,
+    [
+     "操作细节见用户指南，遇到问题看排障指南，便携版的差异见便携版说明。"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    155,
+    124,
+    129
+   ],
+   [
+    "replace",
+    155,
+    164,
+    129,
+    138,
+    [
+     "|项目|门禁线|实测|",
+     "|-----------------------|----------------|--------|",
+     "|装好后的程序目录|≤ 20 MiB|16.8 MiB|",
+     "|更新包|≤ 10 MiB|8.4 MiB|",
+     "|后台空闲内存（Private）|≤ 40 MiB|7.8 MiB|",
+     "|Agent 调用之后|≤ 60 MiB|9.2 MiB|",
+     "|冷启动到后台可用|≤ 500 ms|144 ms|",
+     "|冷启动到窗口出现|≤ 1200 ms|525 ms|",
+     "|反复关开窗口|不上涨超过 5 MiB|+0.8 MiB|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    174,
+    138,
+    148
+   ],
+   [
+    "replace",
+    174,
+    175,
+    148,
+    149,
+    [
+     "完整的威胁模型和非目标见本地安全模型。"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    149,
+    150
+   ],
+   [
+    "replace",
+    176,
+    182,
+    150,
+    151,
+    [
+     " AI Agents 经 MCP 连接本地动态 bridge，与桌面 UI（WebView2）、CLI 共用同一套应用服务，写入本地 SQLite"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    192,
+    151,
+    161
+   ],
+   [
+    "replace",
+    192,
+    193,
+    161,
+    162,
+    [
+     "任何一层的哈希对不上，流水线就停在那一层。源码测试、打包后运行、在干净环境里安装 / 升级 / 卸载 / 掉电恢复，是不同的证据，不能互相顶替。测试数量和实测值由当轮报告生成，旧版本的绿灯不会贴到新候选上。规则见发布检查表。"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    200,
+    162,
+    169
+   ],
+   [
+    "replace",
+    200,
+    209,
+    169,
+    178,
+    [
+     "|指标|ATM 自身开发|本机全部 33 个受管项目|",
+     "|-------------|-----------------------------|----------------------|",
+     "|工作项|1,229（1,061 完成 / 33 取消）|4,648（4,003 完成）|",
+     "|Agent Session|693，来自 348 个 Agent 身份|2,635|",
+     "|进度更新|1,819|6,050|",
+     "|长期记录|779|3,426|",
+     "|事件|11,464|40,114|",
+     "|独立复核结论|—|105|",
+     "|时间跨度|4 个月（8/7 – 12/8）|—|"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    217,
+    178,
+    186
+   ],
+   [
+    "replace",
+    217,
+    219,
+    186,
+    188,
+    [
+     "- **从 2.x**：先装 v3.5.0 并打开一次，让它把数据转换好，再装最新版。之后的版本不再转换 2.x 的数据，遇到时会停下说明，旧数据不动。",
+     "- **从 1.x**：先装 v2.0.0，再按上一条做。"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    221,
+    188,
+    190
+   ],
+   [
+    "replace",
+    221,
+    222,
+    190,
+    191,
+    [
+     "步骤见排障指南。"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    259,
+    191,
+    228
+   ],
+   [
+    "replace",
+    259,
+    260,
+    228,
+    229,
+    [
+     "欢迎提交问题、文档改进和经过验证的修复。开始前请读贡献指南和行为准则。安全问题请不要公开提 Issue，按安全策略私下报告。"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    262,
+    229,
+    231
+   ],
+   [
+    "replace",
+    262,
+    268,
+    231,
+    232,
+    [
+     "AyanamiTaskManager 以 GNU Affero General Public License v3.0 only 发布。logo 与视觉资产的来源见视觉资产来源；第三方依赖遵循各自的许可证。"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "974f3b3cebc2+2": {
+  "fn": "sarthouse/vagnora-erp",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "replace",
+    0,
+    2,
+    0,
+    1,
+    [
+     "Vagnora — ERP & MES Industrial"
+    ]
+   ],
+   [
+    "equal",
+    2,
+    3,
+    1,
+    2
+   ],
+   [
+    "replace",
+    3,
+    4,
+    2,
+    3,
+    [
+     " Idioma / Language: 🇪🇸 Español | 🇺🇸 English "
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    3,
+    4
+   ],
+   [
+    "replace",
+    5,
+    6,
+    4,
+    5,
+    [
+     " Vagnora ERP: sistema open source con MRP, MES, contabilidad y facturación ARCA para PyMEs argentinas "
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    5,
+    6
+   ],
+   [
+    "replace",
+    7,
+    15,
+    6,
+    12,
+    [
+     " En desarrollo",
+     " GPL-3.0",
+     " Node.js",
+     " SQLite Nativo",
+     " Zero Dependencies",
+     " ARCA / AFIP"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    12,
+    13
+   ],
+   [
+    "replace",
+    16,
+    20,
+    13,
+    16,
+    [
+     " <blockquote>",
+     " Nota: El proyecto se encuentra en desarrollo activo (v0.8.8) . Las funcionalidades y esquemas pueden evolucionar antes de alcanzar la versión <code>1.0</code>.",
+     " </blockquote>"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    30,
+    16,
+    26
+   ],
+   [
+    "replace",
+    30,
+    31,
+    26,
+    27,
+    [
+     "|Capa|Cómo está resuelta|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    27,
+    28
+   ],
+   [
+    "replace",
+    32,
+    37,
+    28,
+    33,
+    [
+     "|**Persistencia**|Modelos declarativos por módulo (`src/modules/<módulo>/models.js`) → `BaseRepository` empresa-scoped, auditoría y timestamps automáticos.|",
+     "|**Eventos**|`src/modules/domainEvents.js`: los hechos del negocio (venta confirmada, nómina liquidada, baja de caja…) disparan efectos (stock, asientos, comisiones, tareas) y avisos.|",
+     "|**Trabajo en segundo plano**|Worker compartido `dispatchWorkerService` (§4.1): colas `mail`, `crm_outbox`, `telegram_polling`, `meli_preguntas`, `notificaciones_salientes`, `webhooks_reintentos`, `woo_polling`, `meli_polling`, `suscripciones_billing` y `backups`, una corrida por base con guard anti-solape. Estado en `GET /api/sistema/worker-status` y en Configuración → Slack → «Cola y salud».|",
+     "|**Frontend**|Motores compartidos sobre metadata: `mountPageView`/`mountDetailView`/`mountViewSchema` (carcasa única), `renderDataTable`, `renderSpreadsheetTable`, `chartEngine`. Vistas declarativas como estándar (§16 de DEVELOPMENT_RULES).|",
+     "|**Tema visual**|Tokens semánticos en `public/styles/tokens.css` (modo claro y `[data-theme=\"dark\"]`); prohibido hex/rgba fuera de ese archivo (lo fuerza `npm run ui:audit`).|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    51,
+    33,
+    47
+   ],
+   [
+    "replace",
+    51,
+    59,
+    47,
+    55,
+    [
+     "- **Integraciones vigentes** (detalle operativo en la guía de Integraciones):",
+     " - **WooCommerce** y **Mercado Libre**: catálogo, precios, stock y pedidos con polling saliente; en MeLi además **preguntas y respuestas en la Bandeja del CRM** (cola `meli_preguntas`).",
+     " - **Mercado Pago**: extracto y pagos espejo (comisiones e impuestos por rubro), sin crear cobros automáticos.",
+     " - **WhatsApp/Meta**: webhook público opt-in con verificación de firma y atribución Click-to-WhatsApp (`ctwa_clid`); **Telegram**: envío saliente + polling `getUpdates` de respuestas.",
+     " - **Slack**: avisos salientes por evento (incluidos caso cerrado, pago MP en revisión y error de backup) con reglas, umbrales y plantillas editables, más comandos entrantes firmados HMAC `/vagnora stock|caja|pendientes` (Configuración → Slack).",
+     " - **Correo**: SMTP propio con plantillas, firmas y reintentos; **ARCA/AFIP**: WSAA/WSFE con CAE, QR fiscal y libros digitales.",
+     " - **REST API v1 + webhooks genéricos** firmados (Configuración → Integraciones y su documentación OpenAPI in-app).",
+     " - **Backups**: programados en cola, con copia a Drive o **S3 compatible cifrada** (`VGNBKP1\\0`), ensayo de restore verificable y tarjeta de salud/umbrales operativos."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    66,
+    55,
+    62
+   ],
+   [
+    "replace",
+    66,
+    72,
+    62,
+    63,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    76,
+    63,
+    67
+   ],
+   [
+    "replace",
+    76,
+    78,
+    67,
+    68,
+    [
+     " ⚙️ Variables de entorno principales "
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    68,
+    69
+   ],
+   [
+    "replace",
+    79,
+    80,
+    69,
+    70,
+    [
+     "|Variable|Descripción|Default|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    70,
+    71
+   ],
+   [
+    "replace",
+    81,
+    92,
+    71,
+    80,
+    [
+     "|`PORT`|Puerto HTTP|`3000`|",
+     "|`ALLOWED_HOSTS`|Hosts permitidos separados por coma (`*` en dev)|`localhost,127.0.0.1`|",
+     "|`SECRET_TOKEN`|Secreto HMAC para firma de cookies|*(cambiar en producción)*|",
+     "|`DB_MASTER_KEY`|Clave maestra del gestor de bases (`/bases-datos`)|*(cambiar en producción)*|",
+     "|`DEFAULT_DB`|Base SQLite por defecto en `DB_DIR/<nombre>.sqlite`|`database`|",
+     "|`DB_DIR`|Directorio de bases y XML AFIP (los tests se aíslan en `os.tmpdir()`)|`./db`|",
+     "|`DISPATCH_INTERVAL_MS`|Intervalo del worker compartido de despacho|`60000`|",
+     "|`COOKIE_SECURE`|`true` detrás de HTTPS|`false`|",
+     "|`LOG_LEVEL` / `LOG_CONSOLE` / `LOG_TO_FILE` / `LOG_DIR`|Nivel y destinos de log|`info` / `true` / `true` / `./logs`|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    95,
+    80,
+    83
+   ],
+   [
+    "replace",
+    95,
+    96,
+    83,
+    84,
+    [
+     "**Sitio publicado: https://sarthouse.github.io/vagnora-erp** — documentación Docsify con buscador, modo claro/oscuro y manual ilustrado (`https://sarthouse.github.io/vagnora-erp/#/MANUAL.md`)."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    84,
+    85
+   ],
+   [
+    "replace",
+    97,
+    98,
+    85,
+    86,
+    [
+     "|Documento|Qué cubre / cuándo leerlo|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    86,
+    87
+   ],
+   [
+    "replace",
+    99,
+    114,
+    87,
+    102,
+    [
+     "|Integraciones|**Empezar acá para configurar canales**: Telegram, WhatsApp/Meta, Mercado Libre, Slack, Woo/MP/AFIP y el worker compartido.|",
+     "|`docs/COMPLETADOS.md`|Changelog de lo ya entregado (una línea por ítem, con commits).|",
+     "|`docs/ROADMAP_Y_SPECS_PENDIENTES.md`|Trabajo pendiente y especificaciones accionables (numeración § estable).|",
+     "|`docs/DEVELOPMENT_RULES.md`|Fuente de verdad normativa: SSOT, ORM, ACID, POO, frontend, flujo git (`dev` → `main`).|",
+     "|`docs/ARQUITECTURA.md`|Arquitectura estructural, ciclo transaccional y SPA.|",
+     "|`docs/FLUJOS_FUNCIONALES.md`|Diagramas end-to-end, máquinas de estado y catálogo de eventos de dominio.|",
+     "|`docs/SPECS_TECNICAS.md`|Modelos, endpoints y contratos de motores UI.|",
+     "|`docs/COMPONENTES.md`|Catálogo de componentes UI reutilizables.|",
+     "|Tokens de diseño|Tokens semánticos, modo oscuro y auditores visuales.|",
+     "|Primera implementación · English|Puesta en marcha: primera venta cobrada y primera compra pagada.|",
+     "|Producción|Checklist de salida a producción, operación y backup/restore.|",
+     "|Manual de usuario|Guía ilustrada por módulo, con pasos y capturas reales.|",
+     "|Recorrido por módulos|Capacidades por área: ventas/POS, MRP y rutas de stock, tesorería y crédito, RRHH y kiosco, proyectos y legal.|",
+     "|Vagnora para tu industria|Propuestas por rubro: gráficas, calzado, servicios, textil y carpintería.|",
+     "|Resumen de versiones|Qué trae cada release, de la 0.1 a la actual.|"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    117,
+    102,
+    105
+   ],
+   [
+    "replace",
+    117,
+    118,
+    105,
+    106,
+    [
+     "Distribuido bajo licencia **GNU General Public License v3.0 (GPL-3.0)**. Ver LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

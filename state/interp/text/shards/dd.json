@@ -4015,5 +4015,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a6f3db0ced68": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源错误收集器，兼容 Airbrake/Sentry 上报端点",
+   "review": "Airbroke 是一个开源错误捕获服务，接收 Airbrake 兼容接口及 Sentry JavaScript SDK 格式的错误上报，数据存储于 PostgreSQL 15+。基于 Next.js 构建，提供 React 前端、OAuth 登录、AI 问答、cURL 复现与请求重放等功能。README 标明项目仍在活跃开发中，生产使用需自行评估；镜像启动不自动执行数据库迁移，需手动运行 Prisma migrate deploy。",
+   "highlights": [
+    "提供 Airbrake 兼容及 Sentry JavaScript SDK 兼容的 HTTP 收集端点",
+    "支持 cURL 命令生成、HTTP 请求重放、AI 问答及面向 LLM/agent 的 MCP API",
+    "支持 Docker 多架构镜像、Helm chart 及 Vercel/Render/Railway/Netlify/Heroku 等多种部署方式"
+   ],
+   "use_cases": [
+    "团队自托管错误收集与上报聚合，替代外部 SaaS 服务部署在自己的基础设施内",
+    "配合 Airbrake 或 Sentry JavaScript SDK 客户端，复用现有上报配置",
+    "集成 LLM/agent 工作流，通过 MCP API 读取和分析错误事件"
+   ]
+  },
+  "sha": "a6f3db0ced68",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a682d446ebb6": {
+  "identity": {
+   "one_liner": "基于 Rust/ratatui 的 Vikunja 终端客户端，本地 SQLite 存储配合后台同步。",
+   "review": "tui-do 是一个终端端 Vikunja 任务客户端，用 Rust 编写并使用 ratatui 构建界面。它将任务保存在本地 SQLite 存储中，在后台与服务器进行同步，因此读取和编辑操作无需服务器连接。写入操作采用乐观队列处理，被拒绝的更改会回滚。安装方式为单个二进制文件（Linux 静态链接，macOS 通过 Homebrew 获取，仅限 Apple Silicon）；首次使用需运行 `tui-do login` 并使用自托管服务器上的 Vikunja API 令牌。文档警告称同步会写入真实服务器，包括删除操作，并且撤销（undo）无法恢复已删除任务的评论或附件。",
+   "highlights": [
+    "本地 SQLite 存储在后台与服务器同步；读取和编辑支持离线进行",
+    "单行快速添加语法（任务、项目、标签、优先级、截止日期），通过 `tui-do add` 从 shell 或界面可用，并带有 `--dry-run` 和 `--tokens` 标志",
+    "支持撤销/重做、评论读取/写入、带模糊选择器的标签/优先级/项目、Markdown/纯文本/HTML 任务描述渲染、浅色和深色模式"
+   ],
+   "use_cases": [
+    "在无法稳定连接自托管 Vikunja 服务器的环境下管理任务（例如离线时的通勤或旅行）",
+    "在 tmux 或终端会话中查看和编辑 Vikunja 任务，无需离开终端",
+    "让脚本或 AI 代理通过 CLI（`tui-do add`，`--dry-run`）提交任务，并使用文档中记录的 `skills/tui-do/SKILL.md`"
+   ]
+  },
+  "sha": "a682d446ebb6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22edc3eddf1f": {
+  "identity": {
+   "one_liner": "带好友竞赛的打卡应用：每日习惯记录、周排行榜与共享挑战",
+   "review": "Compete 是一个以社交竞赛为核心的习惯追踪 Web 应用，基于 Next.js 16、React 19、TypeScript、Prisma 7 与 Neon 上的 PostgreSQL 构建，使用 Better Auth 做邮件密码登录。用户记录每日打卡，仅限补录今天和昨天；每周一重置的排行榜和共享挑战用于与好友比较。此外包含家庭健身模块（169 个动作、8 套计划）。项目标注为活跃开发中，社交与挑战功能目前本地运行，线上部署尚未完成。",
+   "highlights": [
+    "支持每日打卡、连续天数（streak）与 30 天完成率统计，分数由打卡数据实时计算而非存储于数据库",
+    "提供互为好友的周排行榜（每周一重置）、好友对比图和共享挑战，包含每日签到与排名表格",
+    "内置家庭健身模块：8 套 4 周计划、169 个 3D 图解动作、引导式训练与健身房专属排行榜"
+   ],
+   "use_cases": [
+    "个人日常习惯追踪，支持二值打卡或数值目标（如喝水杯数）、星期排程与私有习惯",
+    "与好友进行每周习惯完成度比较或共同参与限时共享挑战",
+    "无器械或使用哑铃、弹力带等简单器械的居家健身计划与训练记录"
+   ]
+  },
+  "sha": "22edc3eddf1f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f90bcdce14e1": {
+  "identity": {
+   "one_liner": "基于 RuoYi-Vue 的综合治税信息管理系统，覆盖招商、建设、土地、税务与审核业务。",
+   "review": "CITMS 是面向综合治税场景的开源信息管理系统，将招商、建设、土地、税务、审核环节纳入统一平台。技术栈为 Java 17 + Spring Boot + MyBatis-Plus + Vue 3，基于 RuoYi-Vue 4.8.3 框架扩展业务模块，采用单体架构，目标规模为约 200 并发、百万级数据。仓库含 sql 脚本、docs 文档与一键启停脚本。",
+   "highlights": [
+    "提供招商、建设、土地、税务、审核五大业务模块及基于 RuoYi-Vue 的用户、角色、菜单、日志等系统管理能力",
+    "包含 sql 数据库脚本、docs 产品与技术文档、start-all.sh/stop-all.sh 一键启停脚本",
+    "P0–P10 阶段已合并至 master，根目录提供 e2e_*_test.py 验收脚本"
+   ],
+   "use_cases": [
+    "综合治税业务场景中招商、建设项目、土地、涉税数据的统一维护与查询",
+    "需要审核流程、权限控制与操作留痕的政务类信息管理",
+    "基于 RuoYi-Vue 框架进行政务业务系统二次开发的参考实现"
+   ]
+  },
+  "sha": "f90bcdce14e1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

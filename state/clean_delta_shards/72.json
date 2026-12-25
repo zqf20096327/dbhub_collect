@@ -42941,5 +42941,2817 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "21affbf9b900+2": {
+  "fn": "alexfalkowski/go-service",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    6,
+    [
+     "Gopher",
+     "CircleCI",
+     "codecov",
+     "Go Report Card",
+     "Go Reference",
+     "Stability: Active"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    11,
+    6,
+    11
+   ],
+   [
+    "delete",
+    11,
+    13,
+    11,
+    11
+   ],
+   [
+    "equal",
+    13,
+    15,
+    11,
+    13
+   ],
+   [
+    "replace",
+    15,
+    16,
+    13,
+    14,
+    [
+     "Start a long-running service with `go-service-template` and a short-lived command or batch job with `go-client-template`. Both templates include a `main` package and command setup."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    25,
+    14,
+    23
+   ],
+   [
+    "delete",
+    25,
+    27,
+    23,
+    23
+   ],
+   [
+    "equal",
+    27,
+    29,
+    23,
+    25
+   ],
+   [
+    "replace",
+    29,
+    30,
+    25,
+    26,
+    [
+     "Go Service uses go-signal v2 for dependency injection and application lifecycle management. Import `github.com/alexfalkowski/go-signal/v2` as `signal`. Use `signal.Constructor` for dependencies your application provides and `signal.Register` for startup tasks such as registering routes."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    58,
+    26,
+    54
+   ],
+   [
+    "replace",
+    58,
+    72,
+    54,
+    55,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    86,
+    55,
+    69
+   ],
+   [
+    "delete",
+    86,
+    88,
+    69,
+    69
+   ],
+   [
+    "equal",
+    88,
+    91,
+    69,
+    72
+   ],
+   [
+    "delete",
+    91,
+    93,
+    72,
+    72
+   ],
+   [
+    "equal",
+    93,
+    101,
+    72,
+    80
+   ],
+   [
+    "delete",
+    101,
+    103,
+    80,
+    80
+   ],
+   [
+    "equal",
+    103,
+    123,
+    80,
+    100
+   ],
+   [
+    "replace",
+    123,
+    124,
+    100,
+    101,
+    [
+     " `\"<extension>:<base64-content>\"`"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    125,
+    101,
+    102
+   ],
+   [
+    "replace",
+    125,
+    126,
+    102,
+    103,
+    [
+     " Example format: `yaml:ZW52aXJvbm1lbnQ6IGRldmVsb3BtZW50Cg==`"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    103,
+    104
+   ],
+   [
+    "replace",
+    127,
+    128,
+    104,
+    105,
+    [
+     " Example commands:"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    141,
+    105,
+    118
+   ],
+   [
+    "replace",
+    141,
+    142,
+    118,
+    119,
+    [
+     " HJSON works the same way, for example `hjson:<base64-content>`."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    119,
+    120
+   ],
+   [
+    "replace",
+    143,
+    144,
+    120,
+    121,
+    [
+     " The repository helper `make kind=configs/config encode-config` uses GNU `base64 -w 0`; on macOS/BSD, use `base64 | tr -d '\\n'` for the equivalent single-line payload."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    149,
+    121,
+    126
+   ],
+   [
+    "replace",
+    149,
+    150,
+    126,
+    127,
+    [
+     " `<serviceName>.{yaml,hjson,toml,json}`"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    127,
+    128
+   ],
+   [
+    "replace",
+    151,
+    155,
+    128,
+    132,
+    [
+     " Default lookup checks extensions first (`.yaml`, `.hjson`, `.toml`, `.json`), and for each extension checks:",
+     " - executable directory",
+     " - `$XDG_CONFIG_HOME/<serviceName>/` (via `os.UserConfigDir()`)",
+     " - `/etc/<serviceName>/`"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    169,
+    132,
+    146
+   ],
+   [
+    "replace",
+    169,
+    188,
+    146,
+    147,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    199,
+    147,
+    158
+   ],
+   [
+    "delete",
+    199,
+    201,
+    158,
+    158
+   ],
+   [
+    "equal",
+    201,
+    221,
+    158,
+    178
+   ],
+   [
+    "delete",
+    221,
+    223,
+    178,
+    178
+   ],
+   [
+    "equal",
+    223,
+    232,
+    178,
+    187
+   ],
+   [
+    "delete",
+    232,
+    234,
+    187,
+    187
+   ],
+   [
+    "equal",
+    234,
+    247,
+    187,
+    200
+   ],
+   [
+    "replace",
+    247,
+    248,
+    200,
+    201,
+    [
+     "Both APIs use standard Zstandard frames. The streaming decoder reads self-contained `.zst` frames with windows up to 256 MB (256,000,000 bytes). See the Zstandard frame specification."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    251,
+    201,
+    204
+   ],
+   [
+    "replace",
+    251,
+    254,
+    204,
+    205,
+    [
+     "If you used `s2`, switch to `snappy` or `zstd`. Use an S2-compatible reader to convert any stored S2 blocks or streams you need to keep. Changing the cache compressor starts a fresh key namespace. See cache configuration."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    273,
+    205,
+    224
+   ],
+   [
+    "replace",
+    273,
+    278,
+    224,
+    227,
+    [
+     "> - HTTP media-type aliases such as `pb`, `proto`, `protobin`, `pbbin`, `pbtxt`, `prototxt`, `pbjson`, `octet-stream`, `plain`, and `yml` are resolved to the canonical kinds above by `net/http/content/unary` before they ever reach this registry. See HTTP content types.",
+     "> - `encoding/stream.Map` is a separate registry for streaming (multi-value) encoding — `json`, `msgpack`, `gob`, `yaml` — used by HTTP streaming (NDJSON), not by this single-value registry.",
+     "> - Not every kind in this registry is interchangeable for HTTP request-body decoding: `msgpack` and `gob` remain valid response codecs but are rejected as a request `Content-Type`. See HTTP content types."
+    ]
+   ],
+   [
+    "equal",
+    278,
+    283,
+    227,
+    232
+   ],
+   [
+    "replace",
+    283,
+    286,
+    232,
+    233,
+    [
+     "See docs/cache.md for the config shape, driver semantics, size/entry limits, key-namespace implications of `compressor`/`encoder`, and `Cache.Flush` behavior."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    291,
+    233,
+    238
+   ],
+   [
+    "replace",
+    291,
+    294,
+    238,
+    239,
+    [
+     "See docs/feature-flags.md for provider configuration and registration."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    299,
+    239,
+    244
+   ],
+   [
+    "replace",
+    299,
+    302,
+    244,
+    245,
+    [
+     "See docs/webhooks.md for the config shape, signing/verification behavior, `leeway`, idempotency guidance, and the CloudEvents structured-encoding requirement."
+    ]
+   ],
+   [
+    "equal",
+    302,
+    323,
+    245,
+    266
+   ],
+   [
+    "delete",
+    323,
+    325,
+    266,
+    266
+   ],
+   [
+    "equal",
+    325,
+    329,
+    266,
+    270
+   ],
+   [
+    "replace",
+    329,
+    330,
+    270,
+    271,
+    [
+     "- automemlimit"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    333,
+    271,
+    274
+   ],
+   [
+    "delete",
+    333,
+    335,
+    274,
+    274
+   ],
+   [
+    "equal",
+    335,
+    340,
+    274,
+    279
+   ],
+   [
+    "replace",
+    340,
+    343,
+    279,
+    280,
+    [
+     "See docs/sql.md for the config shape, reader/writer pool settings, DSN resolution, ping/health-check guidance, and dependencies."
+    ]
+   ],
+   [
+    "equal",
+    343,
+    346,
+    280,
+    283
+   ],
+   [
+    "replace",
+    346,
+    347,
+    283,
+    284,
+    [
+     "Health checks are based on go-health and expose Kubernetes-style `/<name>/healthz`, `/<name>/livez`, and `/<name>/readyz` endpoints, plus the standard gRPC `grpc.health.v1.Health` service when gRPC transport is enabled."
+    ]
+   ],
+   [
+    "equal",
+    347,
+    350,
+    284,
+    287
+   ],
+   [
+    "replace",
+    350,
+    353,
+    287,
+    288,
+    [
+     "See docs/health.md for endpoint behavior, checker wiring, and the gRPC health protocol."
+    ]
+   ],
+   [
+    "equal",
+    353,
+    358,
+    288,
+    293
+   ],
+   [
+    "replace",
+    358,
+    359,
+    293,
+    294,
+    [
+     "HTTP and gRPC automatically collect one operation summary when a logger is present. See Adopting operation logs for client wiring, application fields, background jobs and sampling checks."
+    ]
+   ],
+   [
+    "equal",
+    359,
+    360,
+    294,
+    295
+   ],
+   [
+    "replace",
+    360,
+    363,
+    295,
+    296,
+    [
+     "See docs/telemetry.md for the config shape, metadata, propagation, logging (JSON/text/tint/OTLP), metrics (Prometheus/OTLP, histogram buckets), tracing, libraries used, and dependencies."
+    ]
+   ],
+   [
+    "equal",
+    363,
+    366,
+    296,
+    299
+   ],
+   [
+    "replace",
+    366,
+    367,
+    299,
+    300,
+    [
+     "Set `transport.http.token.kind` and `transport.grpc.token.kind` independently to `jwt`, `paseto`, or `opaque`. Each transport has its own `token.opaque.tokens` registry. Select a token kind per HTTP route or gRPC method. See the gRPC migration guide for the replacement policy calls and required opaque registry."
+    ]
+   ],
+   [
+    "equal",
+    367,
+    371,
+    300,
+    304
+   ],
+   [
+    "replace",
+    371,
+    374,
+    304,
+    305,
+    [
+     "See docs/tokens.md for configuration examples, offline opaque token issuance, key rotation, and access control."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    379,
+    305,
+    310
+   ],
+   [
+    "replace",
+    379,
+    382,
+    310,
+    311,
+    [
+     "Use `limiter.paths` to set independent quotas for HTTP routes and gRPC methods. See docs/limiter.md for defaults, key semantics, and response headers/metadata."
+    ]
+   ],
+   [
+    "equal",
+    382,
+    401,
+    311,
+    330
+   ],
+   [
+    "delete",
+    401,
+    403,
+    330,
+    330
+   ],
+   [
+    "equal",
+    403,
+    407,
+    330,
+    334
+   ],
+   [
+    "replace",
+    407,
+    410,
+    334,
+    335,
+    [
+     "See docs/i18n.md for message files, catalog registration, language selection and MVC integration."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    415,
+    335,
+    340
+   ],
+   [
+    "replace",
+    415,
+    418,
+    340,
+    341,
+    [
+     "See docs/transport.md for server configuration and TLS, HTTP content types and streaming (NDJSON), route policy, route-miss and MVC error handling, forwarded-IP/reflection posture, and client-side circuit breakers and retries."
+    ]
+   ],
+   [
+    "equal",
+    418,
+    423,
+    341,
+    346
+   ],
+   [
+    "replace",
+    423,
+    426,
+    346,
+    347,
+    [
+     "See docs/crypto.md for the config shape, key format requirements, the `crypto.Message` encryption API, and dependencies."
+    ]
+   ],
+   [
+    "equal",
+    426,
+    431,
+    347,
+    352
+   ],
+   [
+    "replace",
+    431,
+    434,
+    352,
+    353,
+    [
+     "See docs/debug.md for the config shape, endpoint paths, and TLS setup."
+    ]
+   ],
+   [
+    "equal",
+    434,
+    437,
+    353,
+    356
+   ],
+   [
+    "replace",
+    437,
+    438,
+    356,
+    357,
+    [
+     "This repo generally follows the Uber Go Style Guide and uses a `bin/` git submodule for `make` targets; run `make help` to discover them."
+    ]
+   ],
+   [
+    "equal",
+    438,
+    439,
+    357,
+    358
+   ],
+   [
+    "replace",
+    439,
+    440,
+    358,
+    359,
+    [
+     "See docs/development.md for repo setup, development dependencies, tests, lint/format, security checks, benchmarks, fuzz tests, coverage reports, code generation, and architecture diagrams."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "b16d136f06aa+2": {
+  "fn": "culpritsql/culprit-sql-studio",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Culprit SQL Studio"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Culprit SQL Studio "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " Find database bottlenecks, with the evidence to fix them. ",
+     " A desktop app and CLI for database performance analysis on macOS, Linux and Windows."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    26,
+    7,
+    15,
+    [
+     " SQL Server",
+     " PostgreSQL",
+     " TimescaleDB",
+     " YugabyteDB",
+     " MySQL",
+     " MariaDB",
+     " ClickHouse",
+     " SQLite"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    15,
+    16
+   ],
+   [
+    "replace",
+    27,
+    39,
+    16,
+    20,
+    [
+     " MCP server",
+     " macOS, Linux and Windows",
+     " CI",
+     " MIT license"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    20,
+    21
+   ],
+   [
+    "replace",
+    40,
+    53,
+    21,
+    41,
+    [
+     " Download ·",
+     " Quick start ·",
+     " Features ·",
+     " Providers ·",
+     " Collector &amp; Fleet ·",
+     " Agents &amp; CI ·",
+     " Guide ",
+     " culpritsql.com ·",
+     " Live Fleet Demo ·",
+     " Live Plan &amp; .xel Analyzer",
+     "",
+     " English ·",
+     " 简体中文 ·",
+     " 日本語 ·",
+     " 한국어 ·",
+     " Русский ·",
+     " Deutsch ·",
+     " Español ·",
+     " Français ·",
+     " Português"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    41,
+    44
+   ],
+   [
+    "replace",
+    56,
+    60,
+    44,
+    45,
+    [
+     " Database dashboard with a timeline, ranked findings, expensive queries, waits and current activity"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    45,
+    48
+   ],
+   [
+    "replace",
+    63,
+    64,
+    48,
+    49,
+    [
+     "Download the desktop app or standalone CLI. In the app, add a connection or open a SQLite file to see its dashboard."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    75,
+    49,
+    60
+   ],
+   [
+    "replace",
+    75,
+    77,
+    60,
+    61,
+    [
+     " Try the interface with demo data "
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    61,
+    62
+   ],
+   [
+    "replace",
+    78,
+    79,
+    62,
+    63,
+    [
+     "The browser demo uses included snapshots and needs no database connection. Install Bun and the browser package build tools to enable the editor."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    91,
+    63,
+    75
+   ],
+   [
+    "delete",
+    91,
+    93,
+    75,
+    75
+   ],
+   [
+    "equal",
+    93,
+    95,
+    75,
+    77
+   ],
+   [
+    "replace",
+    95,
+    96,
+    77,
+    78,
+    [
+     "|Provider|Sources and capabilities|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    78,
+    79
+   ],
+   [
+    "replace",
+    97,
+    105,
+    79,
+    87,
+    [
+     "|**SQL Server / Azure SQL**|Query Store, plan cache, DMVs and retained deadlock events|",
+     "|**PostgreSQL / Amazon RDS**|`pg_stat_statements`, catalog/statistics views, EXPLAIN and hypothetical indexes through HypoPG|",
+     "|**TimescaleDB**|PostgreSQL sources plus hypertable sizes and managed/compressed chunks|",
+     "|**YugabyteDB**|Native YSQL/DocDB counters, DIST plans, sharding and scoped activity sources|",
+     "|**MySQL**|`performance_schema`, `sys`, EXPLAIN and the slow query log|",
+     "|**MariaDB**|Performance schema, slow log, user statistics, MariaDB plans and lock views|",
+     "|**ClickHouse**|Logged initial queries (`system.query_log`), MergeTree parts/merges, mutations, replication and `EXPLAIN PLAN`|",
+     "|**SQLite**|Read-only file inspection, `EXPLAIN QUERY PLAN` and framework query logs|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    87,
+    88
+   ],
+   [
+    "replace",
+    106,
+    107,
+    88,
+    89,
+    [
+     "Features depend on the engine, enabled sources and your login’s permissions. Missing sources appear with a reason and setup guidance. See Engine parity for the feature comparison and verified versions."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    114,
+    89,
+    96
+   ],
+   [
+    "replace",
+    114,
+    115,
+    96,
+    97,
+    [
+     "|Area|Examples of what Culprit checks|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    97,
+    98
+   ],
+   [
+    "replace",
+    116,
+    120,
+    98,
+    102,
+    [
+     "|Query performance|Expensive joins, plan regressions, parameter-sensitive plans, index-blocking type conversions, N+1 patterns, failures, timeouts and spills|",
+     "|Indexes and schema|Missing, unused, duplicate and overlapping indexes; unindexed foreign keys; partition hazards|",
+     "|Maintenance and capacity|Stale statistics, dead tuples, table bloat, large rows, sequence exhaustion and transaction-ID wraparound risk|",
+     "|Database health|Hot rows, table-lock escalation, storage latency, page checksum corruption, connection churn, replication lag and settings|"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    125,
+    102,
+    107
+   ],
+   [
+    "replace",
+    125,
+    129,
+    107,
+    108,
+    [
+     " A finding with query evidence, a relevant plan step, a suggested fix and verification steps"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    136,
+    108,
+    115
+   ],
+   [
+    "replace",
+    136,
+    140,
+    115,
+    116,
+    [
+     " Queries ranked by database time, with a selected query’s execution plan, insights and operator details"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    147,
+    116,
+    123
+   ],
+   [
+    "replace",
+    147,
+    151,
+    123,
+    124,
+    [
+     " A period comparison showing slower, new and improved queries with changes in database time and execution counts"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    154,
+    124,
+    127
+   ],
+   [
+    "replace",
+    154,
+    155,
+    127,
+    128,
+    [
+     "Paste, drop or open a plan or event capture from another tool—or inspect it in the browser at explain.culpritsql.com: SQL Server `.sqlplan` and `.xel`, PostgreSQL EXPLAIN text or JSON, YugabyteDB DIST output, MySQL/MariaDB plans or ClickHouse `EXPLAIN PLAN json=1`. Compare two versions with synchronized diagrams and highlighted changes in operators, access paths, row estimates and cost."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    158,
+    128,
+    131
+   ],
+   [
+    "replace",
+    158,
+    162,
+    131,
+    132,
+    [
+     " Two plans side by side with an explanation of their differences and highlighted changed operators"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    169,
+    132,
+    139
+   ],
+   [
+    "replace",
+    169,
+    173,
+    139,
+    140,
+    [
+     " Live sessions with an open transaction and the blocked sessions waiting behind it"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    176,
+    140,
+    143
+   ],
+   [
+    "replace",
+    176,
+    177,
+    143,
+    144,
+    [
+     "|Feature|What it includes|"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    144,
+    145
+   ],
+   [
+    "replace",
+    178,
+    190,
+    145,
+    157,
+    [
+     "|**Index advisor**|Workload-based index candidates, duplicate/overlapping/unused indexes, and the write cost of keeping them|",
+     "|**SQL editor**|Persistent tabs, schema-aware completion, saved queries, estimated and measured plans, and inline migration warnings with quick fixes|",
+     "|**Migration linter**|Offline checks against saved snapshots; supported DDL rewrites for concurrent or online operations|",
+     "|**Where time goes**|Wait categories connected to queries, plus a live sample to compare with the recorded workload|",
+     "|**Health signals**|Memory, compiles, connections, row locks, per-file storage latency, replication and cloud limits|",
+     "|**Schema explorer**|Table sizes, indexes and usage; compare columns, indexes, foreign keys, triggers, constraints and partition bounds across environments, with SQL to reconcile differences|",
+     "|**Connections**|Connection strings and imports from Azure Data Studio, VS Code, DBeaver and DataGrip|",
+     "|**Discovery and SSH**|Find Azure and AWS databases with your CLI login; connect through an SSH jump host|",
+     "|**Offline reports**|Saved scans, trends, historical comparisons and shared snapshots you can inspect without a database connection|",
+     "|**Archives**|Read-only incident, time-window and execution-plan investigation over published Azure Data Explorer (ADX) and ClickHouse telemetry warehouses|",
+     "|**Keyboard navigation**|A command palette (⌘K / Ctrl+K), view shortcuts, query tabs and actions|",
+     "|**Languages**|English, Simplified Chinese (简体中文), Japanese (日本語), Korean (한국어), Russian (Русский), German (Deutsch), Spanish (Español), French (Français) and Portuguese (Português)|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    201,
+    157,
+    168
+   ],
+   [
+    "replace",
+    201,
+    205,
+    168,
+    169,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    224,
+    169,
+    188
+   ],
+   [
+    "replace",
+    224,
+    225,
+    188,
+    189,
+    [
+     "- **Web console:** **fleet.culpritsql.com** (or self-host **culprit-fleet**)"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    228,
+    189,
+    192
+   ],
+   [
+    "replace",
+    228,
+    229,
+    192,
+    193,
+    [
+     "Collector &amp; warehouse architecture → · Kubernetes Helm chart →"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    253,
+    193,
+    217
+   ],
+   [
+    "replace",
+    253,
+    259,
+    217,
+    218,
+    [
+     " An agent query approval showing the exact SQL, connection, row and time limits, and controls to deny or run once"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    260,
+    218,
+    219
+   ],
+   [
+    "replace",
+    260,
+    261,
+    219,
+    220,
+    [
+     "Agent setup, permissions and audit details →"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    289,
+    220,
+    248
+   ],
+   [
+    "replace",
+    289,
+    290,
+    248,
+    249,
+    [
+     "Use a database login with the permissions your workflow needs. The safety guide and provider documentation explain the collection, planning and execution boundaries."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    293,
+    249,
+    252
+   ],
+   [
+    "replace",
+    293,
+    294,
+    252,
+    253,
+    [
+     "Culprit is built with Rust, Tauri and React. The app, CLI and MCP server share one analysis engine. Add custom checks or database providers through the Rust API without forking; language catalogs supply the user-facing text."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    253,
+    254
+   ],
+   [
+    "replace",
+    295,
+    297,
+    254,
+    255,
+    [
+     " Build from source "
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    255,
+    256
+   ],
+   [
+    "replace",
+    298,
+    299,
+    256,
+    257,
+    [
+     "Install Rust stable and Bun. Linux also needs the platform dependencies."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    304,
+    257,
+    262
+   ],
+   [
+    "replace",
+    304,
+    311,
+    262,
+    263,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    263,
+    264
+   ],
+   [
+    "delete",
+    312,
+    314,
+    264,
+    264
+   ],
+   [
+    "equal",
+    314,
+    317,
+    264,
+    267
+   ],
+   [
+    "replace",
+    317,
+    323,
+    267,
+    273,
+    [
+     "- **Guide:** every check and command, the agent setup, measured speed, safety details and how to extend Culprit",
+     "- **Collector and warehouses:** background collection, ADX and ClickHouse schemas, Azure Blob/S3 recovery and Culprit Fleet",
+     "- **Architecture:** the analysis pipeline, the evidence rules every check follows and the crate map",
+     "- **Design:** how the product behaves and why",
+     "- **Coding agents:** MCP tools, permissions, approvals and the audit log",
+     "- **Engine parity:** feature comparison, provider guides, setup and verified versions"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    273,
+    274
+   ],
+   [
+    "replace",
+    324,
+    325,
+    274,
+    275,
+    [
+     "Culprit is open source under the MIT license."
+    ]
+   ],
+   [
+    "equal",
+    325,
+    326,
+    275,
+    276
+   ],
+   [
+    "replace",
+    326,
+    332,
+    276,
+    277,
+    [
+     " Made for the people who get paged when the database is slow."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "58e1880e1152+2": {
+  "fn": "i-ramoss/Foodfy",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     ":heavy_check_mark: Foodfy"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " License MIT"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    20,
+    4,
+    9,
+    [
+     " Foodfy&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;",
+     " Tecnologias usadas&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;",
+     " Como usar&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;",
+     " Como contribuir&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;",
+     " Licença"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    24,
+    9,
+    13
+   ],
+   [
+    "replace",
+    24,
+    25,
+    13,
+    14,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    25,
+    49,
+    14,
+    38
+   ],
+   [
+    "insert",
+    49,
+    49,
+    38,
+    39,
+    [
+     "## :fork_and_knife: Gif - Sessão Pública do Foodfy: "
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    39,
+    40
+   ],
+   [
+    "replace",
+    50,
+    54,
+    40,
+    41,
+    [
+     " Public-Foodfy"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    56,
+    41,
+    43
+   ],
+   [
+    "delete",
+    56,
+    59,
+    43,
+    43
+   ],
+   [
+    "equal",
+    59,
+    60,
+    43,
+    44
+   ],
+   [
+    "insert",
+    60,
+    60,
+    44,
+    45,
+    [
+     " Private-Foodfy"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    74,
+    45,
+    59
+   ],
+   [
+    "replace",
+    74,
+    82,
+    59,
+    60,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    86,
+    60,
+    64
+   ],
+   [
+    "replace",
+    86,
+    87,
+    64,
+    65,
+    [
+     "Além do [PostgreSQL], instale o [Postbird][postbird] para gerenciamento e visualização do BD numa interface gráfica. "
+    ]
+   ],
+   [
+    "equal",
+    87,
+    125,
+    65,
+    103
+   ],
+   [
+    "replace",
+    125,
+    128,
+    103,
+    106,
+    [
+     "Após ligar o Postgres, abra o Postbird e crie um banco de dados, de nome foodfy. *O usuário e a senha do postgres devem ser informados no arquivo .env*. ",
+     "Quando conectado, crie um banco de dados com o nome de foodfy. Após isso, importe um arquivo .sql e utilize o que está na raiz deste repositório. ",
+     "Se não for possível realizar a importação, abra o arquivo sql e *copie toda a query* para a sessão de Query do Postbird e clique em Run Query "
+    ]
+   ],
+   [
+    "equal",
+    128,
+    135,
+    106,
+    113
+   ],
+   [
+    "replace",
+    135,
+    142,
+    113,
+    114,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    114,
+    115
+   ],
+   [
+    "delete",
+    143,
+    144,
+    115,
+    115
+   ],
+   [
+    "equal",
+    144,
+    147,
+    115,
+    118
+   ],
+   [
+    "replace",
+    147,
+    151,
+    118,
+    122,
+    [
+     "- Realize um fork;",
+     "- Crie uma branch com sua funcionalidade: `git checkout -b my-feature`;",
+     "- Envie as mudanças realizadas: `git commit -m 'feat: My new feature'`;",
+     "- Faça um push da sua branch: `git push origin my-feature`."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    159,
+    122,
+    130
+   ],
+   [
+    "delete",
+    159,
+    181,
+    130,
+    130
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "b6130a10361b+2": {
+  "fn": "m0hx65/The_Watcher3.0",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    10,
+    0,
+    8
+   ],
+   [
+    "replace",
+    10,
+    16,
+    8,
+    14,
+    [
+     "Python",
+     "FastAPI",
+     "Telegram",
+     "PostgreSQL",
+     "Docker",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    14,
+    15
+   ],
+   [
+    "replace",
+    17,
+    18,
+    15,
+    16,
+    [
+     "Quick Start · Features · Deploy to Render · Commands · HTTP API"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    16,
+    17
+   ],
+   [
+    "replace",
+    19,
+    20,
+    17,
+    18,
+    [
+     "The Watcher — live account card inside Telegram, with story status, highlights, and one-tap actions"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    26,
+    19,
+    20,
+    [
+     " *An account card, live in Telegram. Every feature is one tap away.* "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    38,
+    20,
+    32
+   ],
+   [
+    "delete",
+    38,
+    40,
+    32,
+    32
+   ],
+   [
+    "equal",
+    40,
+    42,
+    32,
+    34
+   ],
+   [
+    "replace",
+    42,
+    43,
+    34,
+    35,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    35,
+    36
+   ],
+   [
+    "replace",
+    44,
+    72,
+    36,
+    62,
+    [
+     "|🏠 **A fourth door: an old phone at home**|Instagram now hands the logged-out profile page — the one with the follower/following counts, bio and privacy flag — only to IPs it hasn't seen scraping. Render's and Cloudflare's are both bounced to the login page with a `429`; your home line, VPN or phone gets it every time (measured 2026-09-05). `tools/home_fetcher` is a small worker you run in Termux on an old Android phone (or on your PC): it **polls the bot** for pages to fetch and posts them back, so it needs no tunnel, no port, no root — it works behind carrier-grade NAT. The bot asks it only after its own attempt was refused and parses the same payload. Phone off? The sweep stays id-only for that run and says so.|",
+     "|🪪 **Every check asks by Instagram ID first**|On 2026-09-05 Instagram's username profile API started answering a **401 login wall** to anonymous clients from every network measured — residential ones included, even for `@instagram` — while the graphql route **by numeric id** kept answering through the Worker. Every check now opens with the id: the current username (so a renamed target is *found*, not lost), the avatar, story/live status and the highlight catalog. When the username route is refused, the reading is kept as **id-only** — live, partial, and labelled as such on the card and in the sweep summary: followers, bio and counts carry forward from the last full reading and are never guessed. A rename is persisted and announced even when the profile fetch after it is blocked, and a username that Instagram says no longer exists is reported, worded by what the id route said (renamed? deactivated? a glitch?).|",
+     "|🔗 **A renamed account is found again**|Both Instagram API routes that take a numeric id have refused anonymous callers since 2026-11-04, so a target that changed its username could only be reported as gone. Instagram's own link for an id, `instagram.com/uid/<id>`, still answers a logged-out visitor: it redirects to whatever the account is called now, private accounts included (measured 2026-12-21). When nothing can be read under the stored username, the check asks that link, takes the new name and reads the profile under it — one message, same entry, same history. The link gives a name and nothing else, so an account that is still called the same stays a failed check and is retried for its numbers. `/add` takes the link too.|",
+     "|🚪 **A second door that reads the right numbers**|When the API is blocked, the profile page is parsed for the payload it actually renders from — the same fields the API returns, including the privacy flag. The first version of this read the page's `og:` meta tags instead and was **withdrawn after one day**: on the very same response they said *677 Following* where the payload, the rendered page and the Instagram app all said **577**. Live is not the same as correct — the tags are a stale cache, and only the payload was ever checked against ground truth.|",
+     "|🕳 **A vanished account is told from a block**|For a username with no profile — renamed away from, deactivated, deleted — Instagram serves a logged-out visitor its *\"Profile isn't available\"* page with HTTP **200**, not a 404. The bot used to read that as a login wall: on 2026-11-10 a target that had vanished failed its checks as \"blocked\", with no word about why, and each try counted against the page door. The page names the route it was served for, so it is now read as what it is: the check reports the username as not found on the second miss running (and takes that back if the account answers again), and it is no strike against the door or the tunnel's exit. More than three different usernames in a row with no profile read between them is Instagram answering that way for everyone — and is treated as a refusal, so a bad day at Instagram cannot report every target missing.|",
+     "|🔬 **`/probe <user>`**|Tests every source against one account and reports which answer — the API, the ID route (by the stored numeric id), the ID link, the public page (with HTTP status and byte count), and the media downloader. Turns \"everything is 401ing\" into a specific, actionable answer in a few seconds, and logs the same at INFO.|",
+     "|🎬 **You always know where a story stands**|Every check reports each public account's story state — `@user — ⭕ NO STORY` included, the answer that used to be silence (indistinguishable from \"the bot never got there\"). It's still never sent on top of the media that already announced the same story, so one story is still one message. `STORY_STATUS_HEARTBEAT=false` goes back to change-only announcements.|",
+     "|🚦 **A guard that tells a throttle from an outage**|If some accounts answer, blocks mean a throttle: widen the gap, pause, carry on. If **nothing** answers, the gate is shut — the sweep stops immediately rather than spending hundreds of blocked requests proving it, and the summary says so instead of naming every account as a separate failure. The two routes are booked separately: a username door that refuses every lookup is closed for the rest of the sweep (the remaining accounts are checked by id only), and the gate counts as shut only when the id route is silent too.|",
+     "|🧵 **One thread per account**|In a Topics-enabled group, the bot gives every monitored account its own forum thread — that account's profile changes, story status, highlights, media, and went-dark alerts route to its thread, while sweeps and summaries stay in General. Enable with `TELEGRAM_FORUM_TOPICS=true` then **Status → 🧵 Sync topics**. Deleted-topic and non-forum cases fall back to General safely.|",
+     "|🎯 **Stakeout mode**|`/stakeout @user 2h` (or the 🎯 button) watches a single target on a tight loop for a set window, then auto-reverts to the normal schedule. Every tick is a full check — profile, posts, reels, stories, highlights — all through the edge proxy and 90s cache, with an interval floor that keeps it clear of Instagram's rate limits (no 401s). Survives restarts.|",
+     "|📊 **Activity rhythm**|`/rhythm @user` (or the 📊 button) charts *when* a target is active — an hour-of-day and day-of-week histogram built from everything the bot has caught, in your local time. Spot the windows they post in at a glance.|",
+     "|🌑 **Went-dark radar**|The sweep flags any account that posts nothing — no story, post, or reel — for N days (`DARK_RADAR_DAYS`, default 3), and announces the comeback when they return. `/darkradar` lists every target ranked by how long they've been quiet.|",
+     "|🛰 **Every Instagram call rides the edge**|Story/live status, highlight names, and `/add` by numeric ID now go through the same free Cloudflare Worker proxy as profile fetches — so they work flawlessly from cloud hosts whose IPs Instagram 401-blocks. Repeated lookups are served from a 90-second cache, and retry storms against blocked endpoints are gone.|",
+     "|🪶 **Featherweight database**|Each snapshot now stores ~300 bytes instead of Instagram's full 50–200 KB payload — ~99% smaller. A free 0.5 GB Postgres now lasts effectively forever.|",
+     "|🔄 **Full-coverage rechecks**|A manual recheck (🔄 button, `/recheck`, REST endpoint) now covers exactly what a scheduled sweep covers: profile diff, new posts & reels, story & live status, highlight catalog changes, and new story/highlight media delivery.|",
+     "|📦 **Bulk download — a whole account in one tap**|New home-menu button. Pick a monitored account or type any username, profile URL, or numeric ID, then tick exactly what you want — 📖 story, 🖼 photos, 🎬 reels, 👤 profile picture, and each highlight by name — or hit **⚡ Download EVERYTHING**. Live per-category progress, a final summary, and zero login, like everything else.|",
+     "|🔕 **Per-highlight tracking**|Choose exactly which highlights to follow, per account. Mute one, several, or all — muted highlights are skipped by the sweep's auto-download (and not even fetched), while manual downloads keep working. Unmuting resumes cleanly from now, without dumping everything posted in between.|",
+     "|🖼 **Post & reel auto-delivery**|Every sweep detects new posts/reels and sends the actual media to your chat — capped at 5 per sweep so a posting spree never floods you. First sweep baselines silently (no backlog dump).|",
+     "|🔓 **Went-public auto-grab**|The moment a monitored account flips from private to public, the sweep automatically delivers its backlog — posts, reels, highlights, and current story — instead of baselining it silently. Only media the chat hasn't already received is sent: the first flip delivers everything, and an account that keeps flipping private/public afterwards gets just what's new since the last grab, never the whole account again. A flip that turns up nothing new costs a single message, the profile change card, with no media and no follow-up. Retries on a later sweep if the source is briefly rate-limited. Toggle with `AUTO_GRAB_ON_PUBLIC` (default on).|",
+     "|⏸ **Pause / resume targets**|Freeze monitoring with one tap or `/pause` — history, snapshots, and the resolved Instagram ID are all preserved. Resume picks up exactly where it left off.|",
+     "|🔎 **Any public account, on demand**|`/story @user` and `/highlights @user` grab media from **any** public account — no need to monitor it. Also available as the **🔎 Any user** menu button.|",
+     "|⬇️ **Download-all highlights**|One button fetches every highlight of an account, full quality.|",
+     "|🎞 **Highlight media, each copy with its age**|Since saveinsta began refusing every highlight (2026-10-23), highlight media come from storynavigation.com — login-free, free, no captcha. It fetches a highlight from Instagram once and then serves that same copy for a day or more, without saying how old it is. So the bot works the age out — exactly when it saw the fetch happen, at most when the copy replaced one it had been served, unknown otherwise — and says it wherever the media is handed to you: *\"Source: storynavigation's copy from ~6 h ago. It re-reads a highlight about once a day, so anything added since is not in it.\"* An old copy is never passed off as this minute's, and an empty answer is a failure with its reason, never an empty highlight. `HIGHLIGHT_COPY_MAX_AGE` refuses old copies outright if you prefer that. Reels whose items could not be listed when they were first recorded get one quiet first listing, so nothing old arrives as new.|",
+     "|🔴 **Live & story status**|The account card shows `🔴 live now` / `🎬 has an active story` in real time — checked at the moment you open the card, not at the last sweep.|",
+     "|🖼 **Max-quality profile pictures**|Full-resolution avatars instead of the 320 px anonymous ceiling, with automatic fallback for accounts the high-res path can't reach.|",
+     "|⚡ **Faster everywhere**|Downloader tokens are cached, blocked endpoints fast-fail instead of timing out, and account cards render instantly.|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    81,
+    62,
+    71
+   ],
+   [
+    "replace",
+    81,
+    93,
+    71,
+    72,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    97,
+    72,
+    76
+   ],
+   [
+    "replace",
+    97,
+    98,
+    76,
+    77,
+    [
+     "1. **The numeric-id routes**, through a free Cloudflare Worker on edge IPs: the graphql reel query (current username, avatar, story/live status, highlight catalog) and, when it gives no answer, `users/<id>/info` (username and avatar). They know nothing about counts, bio or privacy, and the bot never pretends they do. The id is what an account *is* — it survives a rename — so a username that answers as a different id is not accepted as the monitored account. Since 2026-11-04 Instagram refuses both to anonymous callers (measured again 2026-11-11). What still turns an id into a username is Instagram's own link, `instagram.com/uid/<id>` (measured 2026-12-21), asked the way a page is rather than through the Worker: when nothing can be read under the stored username, a renamed account is found there and read under its new name in the same check. If the link is refused too, the account is reported as *username gone, current one not found*, and adding its new username by hand relinks the existing entry by id, with its history, instead of creating a second one. See the write-up."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    77,
+    78
+   ],
+   [
+    "replace",
+    99,
+    100,
+    78,
+    79,
+    [
+     "3. **The public profile page**, used only when the API answers 401/403 — fetched by this host first and, when `HOME_FETCH_TOKEN` is set, by a device of yours running `tools/home_fetcher` — an old phone in Termux or your PC, which polls the bot for work — since Instagram serves the page to your connection but bounces datacenter IPs to the login page. Parsed from the **Relay payload the page renders from** — not its `og:` meta tags, which are a stale cache that reported *677 Following* on a response whose payload, rendered HTML and app all said **577**. A page reading is marked *partial*: it carries the counts, name, bio and flags, and honestly does not know the reel/highlight counts."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    102,
+    79,
+    81
+   ],
+   [
+    "replace",
+    102,
+    103,
+    81,
+    82,
+    [
+     "> When every door is shut the bot reports the failure. It never presents old or uncertain data as current — and the rule the withdrawn `og:` parser bought the hard way is that **being live is not the same as being correct**. See the write-up."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    105,
+    82,
+    84
+   ],
+   [
+    "delete",
+    105,
+    107,
+    84,
+    84
+   ],
+   [
+    "equal",
+    107,
+    165,
+    84,
+    142
+   ],
+   [
+    "delete",
+    165,
+    167,
+    142,
+    142
+   ],
+   [
+    "equal",
+    167,
+    175,
+    142,
+    150
+   ],
+   [
+    "replace",
+    175,
+    187,
+    150,
+    151,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    190,
+    151,
+    154
+   ],
+   [
+    "delete",
+    190,
+    192,
+    154,
+    154
+   ],
+   [
+    "equal",
+    192,
+    199,
+    154,
+    161
+   ],
+   [
+    "replace",
+    199,
+    205,
+    161,
+    162,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    208,
+    162,
+    165
+   ],
+   [
+    "delete",
+    208,
+    210,
+    165,
+    165
+   ],
+   [
+    "equal",
+    210,
+    216,
+    165,
+    171
+   ],
+   [
+    "replace",
+    216,
+    220,
+    171,
+    175,
+    [
+     "2. Create a free **Neon** Postgres (free tier, no card, and",
+     " — unlike Render's free database — it doesn't expire). Copy its connection",
+     " string; it can be pasted in verbatim (the `postgres://` prefix and",
+     " `sslmode`/`channel_binding` params are normalized for asyncpg automatically)."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    175,
+    176
+   ],
+   [
+    "replace",
+    221,
+    223,
+    176,
+    178,
+    [
+     " - A Docker web service",
+     " - A 1 GB persistent disk at `/app/data` for stored profile pictures"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    225,
+    178,
+    180
+   ],
+   [
+    "replace",
+    225,
+    231,
+    180,
+    186,
+    [
+     "|Variable|Value|",
+     "|---|---|",
+     "|`TELEGRAM_BOT_TOKEN`|Token from @BotFather|",
+     "|`TELEGRAM_CHAT_ID`|Your chat or channel ID|",
+     "|`TELEGRAM_ADMIN_IDS`|Comma-separated Telegram user IDs (optional)|",
+     "|`DATABASE_URL`|Your Neon connection string|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    232,
+    186,
+    187
+   ],
+   [
+    "replace",
+    232,
+    233,
+    187,
+    188,
+    [
+     " `WEB_API_TOKEN` is auto-generated by Render."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    238,
+    188,
+    193
+   ],
+   [
+    "replace",
+    238,
+    240,
+    193,
+    195,
+    [
+     "> `scripts/migrate_db.py` — see the runbook at",
+     "> docs/2026-06-11-neon-db-migration.md."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    250,
+    195,
+    205
+   ],
+   [
+    "delete",
+    250,
+    252,
+    205,
+    205
+   ],
+   [
+    "equal",
+    252,
+    258,
+    205,
+    211
+   ],
+   [
+    "replace",
+    258,
+    259,
+    211,
+    212,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    260,
+    212,
+    213
+   ],
+   [
+    "replace",
+    260,
+    263,
+    213,
+    216,
+    [
+     "|`TELEGRAM_BOT_TOKEN`|Token from @BotFather|",
+     "|`TELEGRAM_CHAT_ID`|ID of the chat or channel that receives alerts|",
+     "|`DATABASE_URL`|PostgreSQL connection string — `postgres://`, `postgresql://`, and `postgresql+asyncpg://` are all accepted|"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    266,
+    216,
+    219
+   ],
+   [
+    "replace",
+    266,
+    267,
+    219,
+    220,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    220,
+    221
+   ],
+   [
+    "replace",
+    268,
+    272,
+    221,
+    225,
+    [
+     "|`TELEGRAM_ADMIN_IDS`|_(empty)_|Comma-separated user IDs allowed to use the bot. Empty = only the chats the bot reports to (`TELEGRAM_CHAT_ID` and the mirrors)|",
+     "|`TELEGRAM_WEBHOOK_URL`|_(empty)_|Public base URL for webhook registration. Auto-inferred from `RENDER_EXTERNAL_URL` on Render|",
+     "|`TELEGRAM_WEBHOOK_SECRET`|_(empty)_|Optional secret validated against Telegram's `X-Telegram-Bot-Api-Secret-Token` header|",
+     "|`TELEGRAM_WEBHOOK_PATH`|`/telegram/webhook`|Webhook path registered with Telegram and mounted by FastAPI|"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    275,
+    225,
+    228
+   ],
+   [
+    "replace",
+    275,
+    276,
+    228,
+    229,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    229,
+    230
+   ],
+   [
+    "replace",
+    277,
+    282,
+    230,
+    235,
+    [
+     "|`CHECK_INTERVAL`|`1800`|Seconds between full sweeps|",
+     "|`JITTER_SECONDS`|`120`|Maximum random seconds added to each interval|",
+     "|`MAX_CONCURRENT_FETCHES`|`3`|Max parallel profile fetches per sweep|",
+     "|`REQUEST_TIMEOUT`|`20`|Per-request timeout in seconds|",
+     "|`SWEEP_TIMEOUT_SECONDS`|`1500`|Hard cap on one sweep, after which it's abandoned so a hung connection can't block every later run. Must clear the paced sweep *plus* whatever the guard may legitimately spend waiting (pauses + retry budget), or it starts killing healthy sweeps mid-flight. Keep it well under `CHECK_INTERVAL`|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    287,
+    235,
+    240
+   ],
+   [
+    "replace",
+    287,
+    288,
+    240,
+    241,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    241,
+    242
+   ],
+   [
+    "replace",
+    289,
+    295,
+    242,
+    248,
+    [
+     "|`SWEEP_CONCURRENCY`|`1`|Accounts checked at once. `1` is the same request rhythm as a manual recheck, which is the pattern Instagram's anonymous gate answers reliably. Raise only if a sweep can't finish in time — every extra lane is a bigger burst|",
+     "|`SWEEP_STAGGER_MAX_SECONDS`|`12`|Ceiling on the gap between checks. The gap starts at 2s and widens by one step per consecutive block, relaxing back on success|",
+     "|`SWEEP_BREAKER_THRESHOLD`|`5`|Consecutive 401/403 blocks before the guard reacts. `0` disables the guard (adaptive pacing still runs)|",
+     "|`SWEEP_BREAKER_COOLDOWN_SECONDS`|`90`|How long the sweep pauses when blocks pile up *but some accounts are answering* — a throttle worth waiting out. `0` = defer immediately instead of pausing. When **nothing** is answering the sweep stops outright instead, since no pace helps a shut gate|",
+     "|`SWEEP_RETRY_ROUNDS`|`3`|Paced re-check rounds for blocked accounts after the sweep, each after a longer cooldown (30s, 60s, 120s). A block lands on a *request*, not an account, so a paced retry often goes through — this is what stops the summary reporting failures you can't reproduce by hand. `0` disables|",
+     "|`SWEEP_RETRY_BUDGET_SECONDS`|`300`|Shared wall-clock budget for those rounds, so a real outage can't stretch a sweep indefinitely|"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    298,
+    248,
+    251
+   ],
+   [
+    "replace",
+    298,
+    299,
+    251,
+    252,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    300,
+    252,
+    253
+   ],
+   [
+    "replace",
+    300,
+    307,
+    253,
+    260,
+    [
+     "|`STAKEOUT_DEFAULT_INTERVAL`|`180`|Seconds between checks during a stakeout|",
+     "|`STAKEOUT_MIN_INTERVAL`|`120`|Floor for the stakeout interval — kept above the 90s reel cache so every tick is fresh without risking 401s|",
+     "|`STAKEOUT_DEFAULT_DURATION`|`3600`|Default stakeout length in seconds when none is given|",
+     "|`STAKEOUT_MAX_DURATION`|`21600`|Hard cap (6 h) on a single stakeout|",
+     "|`DARK_RADAR_DAYS`|`3`|Flag a target after this many days with no story/post/reel. `0` disables the radar|",
+     "|`TELEGRAM_FORUM_TOPICS`|`false`|Give each account its own forum topic when the chat is a Topics-enabled group and the bot is admin with *Manage topics*. Global messages stay in General|",
+     "|`TELEGRAM_MIRROR_CHAT_IDS`|_(empty)_|Comma-separated extra chats that receive a flat copy of every notification — e.g. your DM, while `TELEGRAM_CHAT_ID` is the forum group. Mirrors never use topics|"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    310,
+    260,
+    263
+   ],
+   [
+    "replace",
+    310,
+    311,
+    263,
+    264,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    264,
+    265
+   ],
+   [
+    "replace",
+    312,
+    317,
+    265,
+    270,
+    [
+     "|`MEDIA_DIR`|`./data/media`|Directory for downloaded profile pictures|",
+     "|`SNAPSHOT_RETENTION_DAYS`|`30`|Days to keep account snapshots. `0` = keep forever|",
+     "|`NOTIFICATION_RETENTION_DAYS`|`90`|Days to keep notification logs|",
+     "|`RAW_RESPONSE_RETENTION_DAYS`|`7`|Days to keep raw Instagram API responses|",
+     "|`MEDIA_RETENTION_DAYS`|`14`|Days to keep downloaded story/post files. They were already delivered to Telegram and an on-demand request re-downloads, so this is a cache, not an archive. `0` = keep forever|"
+    ]
+   ],
+   [
+    "equal",
+    317,
+    320,
+    270,
+    273
+   ],
+   [
+    "replace",
+    320,
+    321,
+    273,
+    274,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    274,
+    275
+   ],
+   [
+    "replace",
+    322,
+    332,
+    275,
+    285,
+    [
+     "|`STORY_STATUS_HEARTBEAT`|`true`|Post a `HAS STORY` / `NO STORY` / `LIVE NOW` line on every check, so you always know where each public account stands — silence is never the answer. It is never sent on top of the media (or its text stand-in) that already announced the same story, so a check stays one message; private accounts never produce a line. `false` announces the status only when it **changes**. A manual recheck always answers, and every status is logged for the digest either way|",
+     "|`POST_SCAN_INTERVAL`|`1800`|How often to list a public account's grid when the post count can't be read. A **rising count** normally triggers post delivery, but the profile page carries no count — so while the username API is walled, the listing is the detector instead. `0` disables the fallback|",
+     "|`HIGHLIGHT_SCAN_INTERVAL`|`21600`|Seconds between full re-lists of every highlight reel's media. A reel only changes when its owner adds a story to it — and that story was already caught and delivered live minutes earlier. Reels new to the catalog are always listed immediately. `0` = re-list everything every sweep (~12× the traffic)|",
+     "|`HIGHLIGHT_COPY_MAX_AGE`|`0`|The oldest copy of a highlight storynavigation may serve, in seconds. It fetches a highlight once and serves that copy for a day or more, so nearly every answer is a stored one. `0` takes any copy and tells you how old it is. A number refuses a copy older than that, and one whose age nothing establishes — `900` is the original rule, under which a highlight could be downloaded only in the minutes after storynavigation's own daily fetch|",
+     "|`AUTO_GRAB_ON_PUBLIC`|`true`|When a monitored account flips private → public, deliver its backlog (only what the chat hasn't already received) instead of silently baselining it|",
+     "|`PHOTOS_AS_FILES`|`true`|Story, post and highlight photos go out as **files**: Telegram re-encodes anything sent as a photo, so the inline picture is its lossy copy; a file is the download byte-for-byte, with a preview, opening in the same viewer. Each photo's caption states its measured size (e.g. `1440×1800`). `false` sends inline photos|",
+     "|`FOLLOWER_ANOMALY_ABS_MIN`|`500`|A follower change is flagged only when it's large in **both** absolute and relative terms, so it never fires on a small account's noise or a big account's drift. Either value at `0` disables the alert|",
+     "|`FOLLOWER_ANOMALY_PCT_MIN`|`0.10`|The relative half of that test (10% of the prior count)|",
+     "|`DIGEST_HOUR`|`9`|Hour (UTC) at which a scheduled digest fires. The mode — off/daily/weekly — is set at runtime with `/digest`|",
+     "|`DIGEST_WEEKDAY`|`0`|Weekday for a weekly digest (0 = Monday)|"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    335,
+    285,
+    288
+   ],
+   [
+    "replace",
+    335,
+    336,
+    288,
+    289,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    337,
+    289,
+    290
+   ],
+   [
+    "replace",
+    337,
+    347,
+    290,
+    300,
+    [
+     "|`IG_SESSION_COOKIE`|_(empty)_|**Optional** — full cookie string from a logged-in browser session. The bot is fully functional without it; login-free is the default and recommended mode|",
+     "|`IG_PROXY_URL`|_(empty)_|Cloudflare Worker that proxies **all** Instagram API calls — profile fields, story/live status, highlight catalog, ID-to-username resolution. Strongly recommended on cloud hosts (preset in `render.yaml`); without it the bot makes direct requests, which datacenter IPs usually get 401-blocked on|",
+     "|`IG_PROXY_KEY`|_(empty)_|Access key for that Worker, sent as the `X-Watcher-Key` header on Worker requests only — never to Instagram. Must equal the Worker's `WATCHER_KEY` secret. Without it, the Worker answers anyone who has its URL. Generate one with `python -c \"import secrets; print(secrets.token_urlsafe(32))\"`|",
+     "|`HOME_FETCH_TOKEN`|—|Shared secret for `tools/home_fetcher`, the worker on your phone or PC that polls `/home-fetch/jobs` for profile pages to fetch. Same value in the worker's `home_fetcher.env`. Empty = the door is off|",
+     "|`LOG_HEALTH_CHECKS`|`false`|The host pings `/health` every few seconds and uvicorn logs each one — twelve lines a minute of \"still alive\". Passing checks are hidden; a **failing** one always logs. `true` shows them all|",
+     "|`KEEP_AWAKE_SECONDS`|`300`|Render's free plan sleeps after 15 idle minutes and the next tap waits ~1 minute for it to boot (its own health checks don't count). The bot asks its own public `/health` this often so it never sleeps (every 5 min: one failed ping still leaves the next inside the 15); only on Render (`RENDER_EXTERNAL_URL`, set by Render). Always-on fits the free plan's 750 hours a month for one service. `0` disables|",
+     "|`HOME_FETCH_BATTERY_ALERTS`|`50,20,10,5`|The worker reports its battery with every poll; these are the levels it may interrupt you at, each firing at most once per discharge. \"Charging again\" is announced once and re-arms them. Empty disables the alerts — the reading still shows on the **📱 Phone** button in `/status`|",
+     "|`USERNAME_API_RECHECK_SECONDS`|`43200`|How long a sweep's verdict that the username API is login-walled is remembered. While it holds, the next sweep knocks on that API once instead of `SWEEP_BREAKER_THRESHOLD` times, and manual checks skip it — the ID route and the page doors still run. Reopens the moment a knock answers|",
+     "|`IG_SWEEP_AUTH_ATTEMPTS`|`1`|How many times a sweep re-asks the Worker after a 401. One Worker call is already 6 upstream attempts, and a sweep multiplies every extra attempt by every account — that traffic is what keeps the gate shut, so the second chance is left to the retry rounds|",
+     "|`IG_MANUAL_AUTH_ATTEMPTS`|`3`|Same, for on-demand checks (Recheck, card open, `/story`). A repeat call may leave from a different Cloudflare colo, and the gate answers differently per colo — so it's a real second chance. One account with someone waiting is not what shuts the gate|"
+    ]
+   ],
+   [
+    "equal",
+    347,
+    352,
+    300,
+    305
+   ],
+   [
+    "replace",
+    352,
+    353,
+    305,
+    306,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    306,
+    307
+   ],
+   [
+    "replace",
+    354,
+    356,
+    307,
+    309,
+    [
+     "|`PROXY_URL`|_(empty)_|Outbound proxy for all requests (`http://...` or `socks5://...`). Overrides `HTTP_PROXY`/`HTTPS_PROXY`|",
+     "|`HTTP_PROXY` / `HTTPS_PROXY`|_(empty)_|Standard proxy env vars (used when `PROXY_URL` is unset)|"
+    ]
+   ],
+   [
+    "equal",
+    356,
+    359,
+    309,
+    312
+   ],
+   [
+    "replace",
+    359,
+    360,
+    312,
+    313,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    361,
+    313,
+    314
+   ],
+   [
+    "replace",
+    361,
+    366,
+    314,
+    317,
+    [
+     "|`WEB_API_TOKEN`|_(empty)_|Sent as the `X-API-Token` header. Required for `/status`, `/accounts`, `/sweep` and `/accounts/*/recheck`, which are all disabled while it is unset|",
+     "|`PORT`|`8000`|Web server port|",
+     "|`LOG_LEVEL`|`INFO`|Logging verbosity: `DEBUG`, `INFO`, `WARNING`, `ERROR`|"
+    ]
+   ],
+   [
+    "equal",
+    366,
+    369,
+    317,
+    320
+   ],
+   [
+    "replace",
+    369,
+    370,
+    320,
+    321,
+    [
+     "|Command|Description|"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    371,
+    321,
+    322
+   ],
+   [
+    "replace",
+    371,
+    396,
+    322,
+    347,
+    [
+     "|`/start` or `/menu`|Open the main inline menu|",
+     "|`/add <target>`|Start monitoring — accepts `@username`, `https://instagram.com/username`, a numeric Instagram ID, or an ID's `instagram.com/uid/<id>` link. Runs an immediate baseline fetch. Adding the new username of an account that was renamed relinks the existing entry by its Instagram ID (history kept, no duplicate)|",
+     "|`/addmedia <target>`|Like `/add`, but the account alerts only on its stories, posts and avatar (follower, bio and name changes stay quiet). Switches an account already monitored to that mode|",
+     "|`/remove <user>`|Stop monitoring and delete all stored history (`/rm` is an alias)|",
+     "|`/pause <user>`|Pause monitoring — the target and its full history stay in the database|",
+     "|`/resume <user>`|Resume a paused target exactly where it left off|",
+     "|`/list`|All monitored accounts with 🟢 / ⏸ state, last-check status, and failure count|",
+     "|`/recheck <user>`|Force an immediate check outside the schedule|",
+     "|`/stakeout <user> [duration]`|Watch one target on a tight loop for a window (e.g. `2h`), then auto-revert. Rate-limit-safe|",
+     "|`/unstakeout <user>`|End a stakeout early|",
+     "|`/rhythm <user>`|Posting-time histogram — when the target is active, by hour and weekday|",
+     "|`/darkradar`|List monitored accounts ranked by how long they've been silent|",
+     "|`/synctopics`|Create a forum topic per account (needs `TELEGRAM_FORUM_TOPICS=true` + a Topics group)|",
+     "|`/interval [value]`|Show or set the sweep interval — `30m`, `1h`, `1800s`, `1h30m`. No argument shows presets|",
+     "|`/status`|Global stats: accounts (+ paused / needs-attention), last & next sweep, digest mode, gone-dark count, active guards, and last-hour fetch health|",
+     "|`/history <user>`|Recent detected changes for a target|",
+     "|`/digest [off\\|daily\\|weekly]`|Show/preview or set the daily or weekly roll-up of all changes (no argument previews the recent window)|",
+     "|`/photo <user>`|Latest stored profile picture and its SHA-256 hash|",
+     "|`/fetchphoto <user>`|Download the current profile picture in max quality — works for any public account|",
+     "|`/story <user>`|Download any public user's **current story** — no monitoring required|",
+     "|`/highlights <user>`|List any public user's highlights with per-item download buttons|",
+     "|`/probe <user>`|Test every profile source against one account and report which answer — the API, the ID route, the ID link (which username `instagram.com/uid/<id>` leads to), the public page from this host and from the home fetcher (with status and byte count), and the media downloader. The fast way to tell a blocked gate from a broken route|",
+     "|`/kill`|Stop an in-progress on-demand download (story / highlights / posts / bulk). Already-sent media stays; the rest is skipped (`/stop` is an alias)|",
+     "|`/export`|Full notification history as CSV|",
+     "|`/help`|Command reference|"
+    ]
+   ],
+   [
+    "equal",
+    396,
+    410,
+    347,
+    361
+   ],
+   [
+    "replace",
+    410,
+    413,
+    361,
+    362,
+    [
+     "> General. Full guide: docs/telegram-forum-topics.md."
+    ]
+   ],
+   [
+    "equal",
+    413,
+    418,
+    362,
+    367
+   ],
+   [
+    "replace",
+    418,
+    419,
+    367,
+    368,
+    [
+     "|Method|Path|Auth|Description|"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    420,
+    368,
+    369
+   ],
+   [
+    "replace",
+    420,
+    426,
+    369,
+    375,
+    [
+     "|`GET`/`HEAD`|`/health`|None|Liveness probe — returns `{\"ok\":true}`|",
+     "|`GET`|`/ready`|None|Readiness probe — monitor and scheduler state, plus the deployed `commit`|",
+     "|`GET`|`/status`|Token|Stats: account counts, scheduler info, fetch health|",
+     "|`GET`|`/accounts`|Token|List all monitored accounts|",
+     "|`POST`|`/accounts/{username}/recheck`|Token|Force an immediate check for one account|",
+     "|`POST`|`/sweep`|Token|Trigger a full sweep across all active accounts|"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    432,
+    375,
+    381
+   ],
+   [
+    "delete",
+    432,
+    434,
+    381,
+    381
+   ],
+   [
+    "equal",
+    434,
+    438,
+    381,
+    385
+   ],
+   [
+    "replace",
+    438,
+    439,
+    385,
+    386,
+    [
+     "|Table|Description|"
+    ]
+   ],
+   [
+    "equal",
+    439,
+    440,
+    386,
+    387
+   ],
+   [
+    "replace",
+    440,
+    447,
+    387,
+    394,
+    [
+     "|`monitored_accounts`|One row per target: username, resolved Instagram ID, active/paused flag, last status, failure count|",
+     "|`account_snapshots`|One row per *changed* fetch: parsed profile fields, HTTP status, and a slim ~300-byte record (numeric id + what the reel query said) instead of Instagram's 50–200 KB payload. Identical repeat fetches are not stored|",
+     "|`profile_media_hashes`|One row per unique profile picture (SHA-256 + disk path), deduplicated across accounts|",
+     "|`notification_logs`|One row per dispatched change event: type, payload, delivery status|",
+     "|`seen_stories`|Delivery dedup for stories, highlight items, **and posts/reels** — each media item is sent exactly once|",
+     "|`stored_highlights`|Per-account highlight catalog (id + title) used to detect added/renamed/removed highlights, with the per-highlight `tracked` mute flag|",
+     "|`app_settings`|Key-value store for runtime-tunable config persisted across restarts|"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    449,
+    394,
+    396
+   ],
+   [
+    "delete",
+    449,
+    451,
+    396,
+    396
+   ],
+   [
+    "equal",
+    451,
+    458,
+    396,
+    403
+   ],
+   [
+    "replace",
+    458,
+    474,
+    403,
+    404,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    475,
+    404,
+    405
+   ],
+   [
+    "delete",
+    475,
+    477,
+    405,
+    405
+   ],
+   [
+    "equal",
+    477,
+    490,
+    405,
+    418
+   ],
+   [
+    "delete",
+    490,
+    492,
+    418,
+    418
+   ],
+   [
+    "equal",
+    492,
+    494,
+    418,
+    420
+   ],
+   [
+    "replace",
+    494,
+    495,
+    420,
+    421,
+    [
+     "|Component|Library|Version|"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    496,
+    421,
+    422
+   ],
+   [
+    "replace",
+    496,
+    510,
+    422,
+    434,
+    [
+     "|Web framework|FastAPI|0.115|",
+     "|ASGI server|Uvicorn|0.32|",
+     "|Instagram client|curl_cffi|0.15|",
+     "|HTTP client|httpx (HTTP/2)|0.28|",
+     "|Telegram|python-telegram-bot|21.9|",
+     "|Task scheduler|APScheduler|3.10|",
+     "|ORM|SQLAlchemy (async)|2.0|",
+     "|Database driver|asyncpg|0.30|",
+     "|Config|pydantic-settings|2.7|",
+     "|Retry|Tenacity|9.0|",
+     "|Logging|Loguru|0.7|",
+     "|Image processing|Pillow|11.0|"
+    ]
+   ],
+   [
+    "equal",
+    510,
+    518,
+    434,
+    442
+   ],
+   [
+    "delete",
+    518,
+    520,
+    442,
+    442
+   ],
+   [
+    "equal",
+    520,
+    522,
+    442,
+    444
+   ],
+   [
+    "replace",
+    522,
+    523,
+    444,
+    445,
+    [
+     "If The Watcher saves you time, **star the repo** — it's the easiest way to help others find it. Issues and PRs are welcome."
+    ]
+   ],
+   [
+    "equal",
+    523,
+    526,
+    445,
+    448
+   ],
+   [
+    "replace",
+    526,
+    527,
+    448,
+    449,
+    [
+     "MIT © 2026 Mohamad (m0hx65)"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

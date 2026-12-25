@@ -4006,5 +4006,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "19cb0d30ffb4": {
+  "identity": {
+   "one_liner": "按最低套餐价格排序的托管服务清单",
+   "review": "这是一个托管服务目录项目，收录 Web 平台、BaaS、容器、Serverless、Node.js、静态站点、WordPress 与 VPS 等类别的服务商，每类以表格列出最低套餐价、试用、免费额度和开源情况，并按最低价格排序。作者用四种徽标标注信任状态（如 ✅ 已验证、⛔️ 不推荐、🛑 已停运），未标注者表示未经验证。适用于需要在选型时对比各平台起步价格与免费额度的开发者。",
+   "highlights": [
+    "收录 Web 平台、BaaS、容器、Lambda、Node.js、静态站点、WordPress、VPS 八类托管服务的对比表格",
+    "每条目包含最低套餐价格、试用、免费额度、开源与否等字段，各分类按最低价格排序",
+    "使用 ✅/⚠️/⛔️/❌/🛑 徽标标注条目的验证与推荐状态"
+   ],
+   "use_cases": [
+    "为应用部署选型时对比各托管平台的最低价格与免费额度",
+    "查找支持免费套餐或试用额度的云与托管服务",
+    "查询某类托管（如容器、Serverless）有哪些可用平台及是否开源可自托管"
+   ]
+  },
+  "sha": "19cb0d30ffb4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87836380303e": {
+  "identity": {
+   "one_liner": "本地索引 Claude Code、Codex、OpenCode、Antigravity 会话历史的 Rust 应用，含桌面端、CLI 与 MCP server",
+   "review": "Cutokyo 通过各 harness 的 hooks 与本地 API 捕获编码代理会话，写入本地 SQLite 并提供全文搜索、原生会话恢复、MCP/技能配置清单管理及 token 与成本统计。供使用多个编码代理并需回查历史会话的开发者使用。数据仅存本地，默认不加密，需手动开启；目前为 0.x 预览版，macOS/Windows 安装包未经签名。",
+   "highlights": [
+    "通过 hooks、OpenTelemetry 与本地 API 捕获四个 harness 的会话，支持全文搜索并按 harness、项目或日期过滤",
+    "提供 CLI（--json 稳定输出）与 MCP server 只读工具，含 cutokyo_sql_query 对会话、消息与工具调用的临时 SQL 查询",
+    "统一管理跨四个 harness 的 MCP server、skill、hook、插件与指令文件，支持 sync、技能复制与 MCP 连通性检查"
+   ],
+   "use_cases": [
+    "回查并恢复特定历史编码代理会话（如定位某次迁移修复的原生会话并在原目录重启）",
+    "让编码代理通过 MCP server 搜索自身会话历史与 agent 指标",
+    "跨多个代理工具同步 MCP server、skill 与指令文件并排查采集健康状况"
+   ]
+  },
+  "sha": "87836380303e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6a20cda2fee": {
+  "identity": {
+   "one_liner": "基于 Express 与 Knex 的 Node.js API 后端起步项目模板",
+   "review": "这是一个用于开发 Node.js API 后端服务的起步模板，主要依赖 Express 和 Knex（连接 MySQL），并内置 Redis 与 Socket.io 支持文件（不需要时可在 package.json 中注释掉）。提供目录结构说明、示例 API（src/models 与 src/controllers）、config/env 下的环境配置文件，可通过 npm start 在 localhost:1337 运行，部署支持 pm2 集群模式，采用 MIT 许可证。",
+   "highlights": [
+    "主要依赖 Express 与 Knex，内置 MySQL 连接，可选支持 Redis 和 Socket.io（可在 package.json 中注释关闭）",
+    "提供 config/env 目录按环境（development.js/production.js）管理配置，附带示例 Model 与 Controller 文件供替换",
+    "支持 npm start 启动（默认端口 1337），文档给出 pm2 集群模式部署示例命令"
+   ],
+   "use_cases": [
+    "需要基于 Node.js + MySQL 快速搭建 API 后端项目的开发起点",
+    "需要包含 Redis 与 Socket.io 支持的 API 服务模板（按需启用）",
+    "使用 pm2 在 AWS、DigitalOcean 等平台以集群模式部署 Node.js API 服务"
+   ]
+  },
+  "sha": "e6a20cda2fee",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86e4611f9668": {
+  "identity": {
+   "one_liner": "Tidbit：基于 Python 标准库的个人记忆主页，随机闪卡回顾收藏条目与知识事实",
+   "review": "Tidbit 用于保存值得记住的内容（引言、学习笔记、想法等），保存时附来源并勾选“On home”后，条目会以随机闪卡形式与内置知识主题中的事实一起出现在主页。仅依赖 Python 标准库，无需安装依赖或构建步骤。数据存储在 Railway 挂载的 /data 卷或本地 ideas.db 中，登录由 TIDBIT_PASSWORD 环境变量控制。",
+   "highlights": [
+    "仅使用 Python 标准库，通过 python server.py --open 即可在本地运行，本地访问 http://localhost:5178 无需登录",
+    "内置知识主题（static/facts.json），可在 Knowledge 设置中选择哪些主题出现在主页",
+    "应用内提供备份功能，可下载包含全部条目的数据库文件；更改 TIDBIT_PASSWORD 会使所有已登录设备登出"
+   ],
+   "use_cases": [
+    "个人收藏引言、学习笔记和想法，并定期以随机闪卡形式回顾",
+    "通过 Railway 部署为可随时访问的私人主页，数据持久化在挂载卷中",
+    "在家庭网络内通过密码授权手机等其他设备访问本地服务"
+   ]
+  },
+  "sha": "86e4611f9668",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

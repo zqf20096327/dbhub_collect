@@ -3911,5 +3911,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2a54a8077ae2": {
+  "identity": {
+   "one_liner": "双向开源通信平台主应用，通过 Glific API 提供核心接口",
+   "review": "Glific 是一个双向通信平台的主应用程序，通过 Glific API 提供核心接口，基于 Elixir 构建，使用 GraphQL 和 PostgreSQL，通过 Gupshup 集成收发 WhatsApp 消息。README 主要面向开发者，给出本地开发环境搭建步骤，包括 asdf 安装 Erlang/Elixir、mkcert 生成 SSL 证书、配置 Gupshup 与 Oban 等外部服务。许可证为 AGPL v3。生产环境使用 Oban Pro 高级功能需购买许可证。",
+   "highlights": [
+    "提供 Glific API 作为平台核心接口，技术栈包含 Elixir、GraphQL 与 PostgreSQL",
+    "通过 Gupshup 平台以 API 集成方式发送和接收 WhatsApp 消息",
+    "使用 Oban 处理后台任务与定时任务，支持开源版 Oban 及 Oban Pro（生产环境高级功能需许可证）"
+   ],
+   "use_cases": [
+    "通过 WhatsApp 通道（经 Gupshup 集成）收发消息的双向通信场景",
+    "基于 Glific API 构建或接入上层应用的二次开发",
+    "开发者按 README 在本地搭建含 SSL 的开发环境并参与贡献"
+   ]
+  },
+  "sha": "2a54a8077ae2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88d30042d7b3": {
+  "identity": {
+   "one_liner": "Flow Steward 的 OceanBase 独立连接器，基于 MySQL 兼容接口读写数据",
+   "review": "该仓库提供 Flow Steward 的 OceanBase 扩展（版本 1.3.27），通过 MySQL 兼容端点实现数据集查询与工作流写入。数据集读取为只读，单次最多返回 100 行、480 KiB；execute_write 动作执行单条 INSERT/UPDATE/DELETE，参数与 SQL 分离绑定。不提供 Oracle 模式接口，SQL 支持受限子集，不含 schema 管理、事务脚本和触发器。提供 Linux AMD64 与 ARM64 两个独立安装包，配置需 host、port、database、user 及存于 secrets 的密码。",
+   "highlights": [
+    "数据集连接器支持连接测试、类型化表结构内省、保存 SQL、预览与执行，读取上限为 100 行 / 480 KiB",
+    "execute_write 工作流动作执行单条 INSERT/UPDATE/DELETE，使用命名参数与可选 param_schema，参数值经驱动绑定与 SQL 分离",
+    "保存的读取支持最多三个表源显式连接、列表达式、过滤、分组排序，语句级执行期限最长五秒；基于 Google MCP Toolbox（pinned v1.21.0）构建，分 AMD64/ARM64 包"
+   ],
+   "use_cases": [
+    "在 Flow Steward 工作流中以只读数据集查询 OceanBase 应用数据，为后续步骤提供查找与报表抽取",
+    "通过 execute_write 动作以参数化语句保存工作流输出或更新 OceanBase 中已有记录",
+    "需要 Linux AMD64/ARM64 独立安装、且仅涉及 MySQL 兼容模式的 OceanBase 接入场景"
+   ]
+  },
+  "sha": "88d30042d7b3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

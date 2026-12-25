@@ -3591,5 +3591,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "92b28ea199ef": {
+  "identity": {
+   "one_liner": ".NET 的 LINQ 数据库访问库，将 LINQ 表达式转换为 SQL 查询",
+   "review": "LINQ to DB 是一个面向 .NET 的数据库访问库，通过 LINQ 表达式（而非字符串拼接）访问数据库，支持 SQL Server、MySQL、PostgreSQL、ClickHouse、DB2、Firebird、Informix 等多种数据库。它不包含变更跟踪机制，映射可通过特性、Fluent 配置或按名称推断三种方式完成，POCO 类可由 linq2db.cli dotnet 工具生成。",
+   "highlights": [
+    "提供 CTE、窗口/分析函数、Bulk Copy/Insert、Merge API、显式 Join 语法等查询 API",
+    "支持通过 MappingAttribute、Fluent Mapping（MappingSchema）或按名称推断三种方式配置 POCO 映射",
+    "支持自定义 SQL 映射到静态函数的扩展方式，连接字符串可经构造函数、配置文件或 ILinqToDBSettings 提供者配置"
+   ],
+   "use_cases": [
+    "在 .NET/.NET Framework 项目中以类型安全 LINQ 表达式编写 SQL 查询",
+    "需要批量插入或使用 CTE、窗口函数、Merge 等数据库特性的场景",
+    "ASP.NET Core 项目（可通过 DI 容器注册 DataOptions）"
+   ]
+  },
+  "sha": "92b28ea199ef",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b044143a2174": {
+  "identity": {
+   "one_liner": "将多种数据文件加载进内存 SQLite 并用 SQL 查询的 Go 库",
+   "review": "filesql 是一个 Go 库，通过 database/sql 将 CSV、TSV、LTSV、JSON、JSONL、Parquet、XLSX、ACH、Fedwire 文件加载为无 cgo 的内存 SQLite 表，表名取自文件名。附带 prep 包做行清洗校验，sqly 交互式 shell。方言翻译仅覆盖声明子集且不能与自动保存组合使用，需 Go 1.26.12+。",
+   "highlights": [
+    "支持 CSV、TSV、LTSV、JSON、JSONL、Parquet、XLSX、ACH、Fedwire 九种格式，并提供 gz、bz2、xz、zst 等压缩封装",
+    "可用 WithDialect 以 MySQL、PostgreSQL、GoogleSQL 方言编写查询，运行前翻译为 SQLite，不支持的构造会报出位置",
+    "支持从路径、目录、io.Reader 和 embed.FS 读取，可将编辑结果通过 DumpDatabase 或自动保存写回，编码涵盖 UTF-8、Shift-JIS 等"
+   ],
+   "use_cases": [
+    "对多种格式的本地文件用 SQL 做连接查询与分析",
+    "在 Go 程序中借助 database/sql 生态工具（sqlc、GORM、sqlx 等）操作文件数据",
+    "ACH、Fedwire 等金融报文文件的结构化读取与入库"
+   ]
+  },
+  "sha": "b044143a2174",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed02b7d199ee": {
+  "identity": {
+   "one_liner": "自带精细权限控制的 AI 问数产品，兼作 MCP 数据库安全网关",
+   "review": "AgentSQL（智盾）是 Go 编写的自托管 AI 数据问答产品，提供自有 Web 工作台供团队提问、追问、生成图表和 BI 大屏，也可作为独立 MCP Server 安全网关部署，供外部 AI 客户端在授权范围内查询。查询按表、行、列权限执行，含越权阻断、结果脱敏和持久审计。支持 PostgreSQL 与 MySQL，模型实测覆盖 Qwen3-4B 与 DeepSeek。采用 Apache-2.0 许可。",
+   "highlights": [
+    "提供独立问数与独立 MCP 安全网关两种部署方式，员工与外部 AI 客户端各用身份授权，共用受控执行、脱敏与审计",
+    "实现表、行、列三级权限过滤，执行前检查 SQL 与对象权限，拒绝越权查询并按策略脱敏返回字段",
+    "提供 Linux amd64/arm64 签名安装包与多架构 Docker 镜像，支持断网 systemd 安装、升级与回滚"
+   ],
+   "use_cases": [
+    "团队通过自有 Web 页面向绑定数据源提问、生成图表和保存个人 BI 仪表板",
+    "为外部 AI Agent 配置 MCP 工具，使其在人员身份和角色权限范围内查询 MySQL/PostgreSQL",
+    "需要查询脱敏、临时密钥审批和可验签审计归档的企业数据问数场景"
+   ]
+  },
+  "sha": "ed02b7d199ee",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8af1ae22ca3": {
+  "identity": {
+   "one_liner": "基于写时复制（XFS reflink）的 SQL Server 数据库分支工具",
+   "review": "SqlBranch 是一个面向开发、测试和 AI Agent 的 SQL Server 数据库分支工具：一次性将备份恢复为镜像，之后每个分支作为写时复制克隆在秒级创建且几乎不占额外磁盘。它运行 SQL Server Developer 版容器，仅监听 127.0.0.1，README 明确标注仅限开发测试、不可用于生产，依赖 Docker 与 .NET 10 SDK，当前版本为 0.2 早期发布。",
+   "highlights": [
+    "分支为镜像文件的写时复制克隆（XFS reflink），50 GB 数据库创建分支约 0.4 秒、自占数据约 300 KB",
+    "支持从 .bak 备份、SQL 脚本（--from-scripts）构建镜像，BACPAC 与云备份 URL 为预览功能；镜像封存前可用 --post-script 执行脱敏脚本",
+    "提供 SqlBranch.Testing 包供测试使用，分支在 dispose 时删除，另有 GitHub Actions 集成；命令支持 --format json 与稳定退出码"
+   ],
+   "use_cases": [
+    "为每个开发者、Pull Request 或 CI 任务提供独立的可写全量数据库副本，用于集成测试和迁移验证",
+    "在真实规模数据上复现生产问题，而无需连接生产服务器（工具只使用备份文件）",
+    "为 AI Agent 提供可随意执行迁移和破坏性查询的沙箱分支，可 reset 或删除"
+   ]
+  },
+  "sha": "c8af1ae22ca3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

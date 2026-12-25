@@ -4266,5 +4266,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eaa1e026abba": {
+  "identity": {
+   "one_liner": "多租户 B2B 舆情智能与搜索引擎声誉管理平台",
+   "review": "SentiGuard 是一个多租户 B2B 平台，用于将合法获取的公开商业评价转化为结构化情感分析。后端为 FastAPI + PostgreSQL/Supabase + Redis/ARQ，前端为 React + TypeScript + Vite。通过 PostgreSQL RLS 实现租户隔离，摄入管道含 PII 正则与 SpaCy NER 脱敏，AI 生成回复须经人工审核。README 标明为演进中的 MVP，生产使用前需验证部署与安全控制，且未在 README 中授予许可证。",
+   "highlights": [
+    "多租户隔离基于 PostgreSQL RLS，配合 Supabase JWT 认证与租户配额检查",
+    "摄入管道提供 Regex 与可选 SpaCy NER 的 PII 脱敏，作者标识经 SHA-256 加盐哈希为稳定假名",
+    "采用 Transactional Outbox 与基于优先级的双队列工作池，含死信队列与 Tenacity 重试"
+   ],
+   "use_cases": [
+    "对客户授权的评价数据进行情感分类、主题提取与趋势分析",
+    "在人工审核流程下生成 AI 回复草稿用于声誉管理",
+    "需要租户隔离与 PII 最小化处理的 B2B 分析系统开发参考"
+   ]
+  },
+  "sha": "eaa1e026abba",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8fdf5d3ee32e": {
+  "identity": {
+   "one_liner": "以服务器为中心的团队运营管理系统，含任务、审批、RBAC、审计与离线安卓客户端",
+   "review": "该项目是围绕任务与审批流程的团队运营管理服务，规则集中在服务端核心（状态流转、可见性、审批策略），提供 Node.js API、单页 Web 界面和 Kotlin/Compose 安卓客户端；客户端改动经 Room 与 WorkManager 离线排队后重放至 API，写入带版本检查和审计记录。需 Node.js 22+、PostgreSQL 16 或 Docker Compose，安卓构建需 JDK 17 与 compile SDK 35。",
+   "highlights": [
+    "任务与审批的每次更新携带 version 字段，过期写入返回 409 而非覆盖新行",
+    "账号、部门、任务、审批等变更及被拒请求均写入含 actor、before/after 的审计行",
+    "安卓客户端离线变更在 Room 队列中缓存并通过 WorkManager 重放，遇到 409 冲突时从服务器重新加载"
+   ],
+   "use_cases": [
+    "需要任务审批流程、基于角色的权限控制和操作审计的团队运营管理",
+    "需要在网络不可用时离线记录操作、恢复后同步的移动端工作场景",
+    "自托管部署（Docker Compose 或本地 Node.js + PostgreSQL）且无需外部 S3/SMTP/OAuth 依赖的内部系统"
+   ]
+  },
+  "sha": "8fdf5d3ee32e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

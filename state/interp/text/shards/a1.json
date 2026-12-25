@@ -3961,5 +3961,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "829acccc3618": {
+  "identity": {
+   "one_liner": "ClickHouse 数据库备份工具，支持备份到 S3 兼容存储并恢复数据。",
+   "review": "ch-backup 是 Yandex 开源的 ClickHouse 备份工具，用 Python 编写，可将 MergeTree 系列表备份到 S3 兼容存储并从中恢复。它支持分片级去重（默认开启）、S3 重试与 SDK 配置，以及含 Keeper 元数据处理的多副本恢复方案。安装需通过 make build 生成 wheel 包后用 pip 或 uv tool install 安装。",
+   "highlights": [
+    "仅备份 MergeTree 引擎家族的表，这些表支持不停机的一致性数据快照",
+    "支持分片（part）粒度的去重，可通过配置文件控制并设定去重的起始时间",
+    "提供 ch-backup check 命令校验备份是否可完整恢复，可选 --deep 深度检查且不写入数据"
+   ],
+   "use_cases": [
+    "原始数据损坏后从 S3 兼容存储恢复 ClickHouse 表数据",
+    "管理多副本集群的备份恢复，在副本上使用 --schema-only 与 --parts-from-backup 加速恢复",
+    "无云存储场景下恢复本地分片，并对缺失的存储策略或磁盘做 Schema 适配"
+   ]
+  },
+  "sha": "829acccc3618",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "133843382733": {
+  "identity": {
+   "one_liner": "Rails gem，用纯 Ruby 经 ActiveRecord 连接生成确定性数据库 schema SQL",
+   "review": "BetterStructureSql 是一个 Rails gem，通过 ActiveRecord 连接读取数据库目录并输出结构 SQL，无需 pg_dump 等外部客户端二进制。支持 PostgreSQL（主目标）、MySQL/MariaDB 和 SQLite，安装需 bundle add 后运行生成器。提供单文件或按对象分目录两种输出，可选将 schema 版本存入数据库并附带 Web UI。仅转储 public schema 且不转储 grants。",
+   "highlights": [
+    "纯 Ruby 实现转储，不依赖 pg_dump、mysqldump 或 sqlite3 二进制；输出经转储-加载-再转储的字节级一致性测试",
+    "支持单文件或按表/视图/函数一文件的目录输出，提供 db:schema:verify、doctor、map、diff 等任务",
+    "可选将 schema 版本存入数据库，附 Web UI 列出版本、逐对象对比并标记丢数据的变更"
+   ],
+   "use_cases": [
+    "开发与 CI 环境中希望 schema 转储字节一致、无需安装数据库客户端工具的 Rails 项目",
+    "多人协作分支频繁改动迁移、structure.sql 合并冲突频繁的团队，可用分文件或合并驱动",
+    "需要在数据库中保留每次部署时的 schema 版本并可通过 Web UI 查看与对比的场景"
+   ]
+  },
+  "sha": "133843382733",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

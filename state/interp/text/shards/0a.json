@@ -3319,5 +3319,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f75dec946b81": {
+  "identity": {
+   "one_liner": "Clarity 团队维护的《命运2》实时数据数据库",
+   "review": "该仓库由 Clarity 团队提供、@StardustD2 管理维护，用于存放《命运2》的详细数据。README 包含数据使用与合作伙伴说明的指引，以及维护者、编辑者和前贡献者的提交记录，主要维护者提交量达两千余次。商业或合作用途需查阅其 Partnerships 页面确认条件。",
+   "highlights": [
+    "提供由 Clarity 团队整理的《命运2》详细数据",
+    "通过 Partnerships 页面说明数据使用方式及合作条件",
+    "记录维护者与编辑者的提交统计（如 @StardustD2 2452 次提交）"
+   ],
+   "use_cases": [
+    "需要读取《命运2》游戏数据的工具或应用开发",
+    "需要了解数据使用授权条件的数据使用者",
+    "查阅团队贡献记录的协作者"
+   ]
+  },
+  "sha": "f75dec946b81",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dfd4e5e075c5": {
+  "identity": {
+   "one_liner": "Go 从零实现的嵌入式关系数据库，含 B+树存储、SQL 与向量搜索",
+   "review": "SoldierDB 是一个不依赖第三方库、用 Go 编写的关系数据库，当前版本 0.2。它提供崩溃安全的页面存储、写时复制 B+树、快照事务、带索引与连接的 SQL 以及 HNSW 向量索引，可作为库被 Go、C、C++、Rust 调用，也可通过 shell 或 PostgreSQL 协议远程使用。README 明确指出它面向学习数据库原理，并提醒使用者不要存放无法承受丢失的数据。",
+   "highlights": [
+    "实现带 CRC32C 校验的 4096 字节页面存储、交替元页面提交和可选的组提交 WAL",
+    "支持事务快照：读者不等待，写者可串行或带冲突检测并发执行",
+    "SQL 层包含索引、连接、子查询、分组、参数与 EXPLAIN；向量索引与过滤条件可联合使用"
+   ],
+   "use_cases": [
+    "学习数据库内部实现（存储引擎、B+树、事务、恢复机制）",
+    "通过 psql 或 PostgreSQL 驱动在本地或网络环境中运行 SQL 查询",
+    "在应用中测试带过滤条件的向量搜索与 HNSW 索引"
+   ]
+  },
+  "sha": "dfd4e5e075c5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70d9f3c4ddff": {
+  "identity": {
+   "one_liner": "多 Minecraft 服务器间同步白名单、OP 与封禁列表的模组/插件",
+   "review": "Whitelist Sync 2 用于让多台 Minecraft 服务器共享白名单、OP、封禁玩家与封禁 IP 列表，通过自建 MySQL/PostgreSQL/SQLite 数据库或 Whitelist Sync Web（付费服务，含免费层）实现，采用轮询机制检测变更。支持 Fabric、NeoForge 及 Bukkit 系（Spigot、Paper、Purpur），Forge 支持已移除；不支持离线模式服务器。",
+   "highlights": [
+    "监听白名单、OP、封禁相关命令变更，并通过自建 MySQL、PostgreSQL、SQLite 数据库或 Whitelist Sync Web 服务同步到其他服务器",
+    "支持 Fabric、NeoForge 与 Bukkit 系（Spigot、Paper、Purpur 及分支）；提供 /wl sync、/wl push、/wl restart 等命令",
+    "轮询间隔可在配置文件中设定；Bukkit 通用插件覆盖 MC 1.7.10 至最新版本"
+   ],
+   "use_cases": [
+    "运营多台需要共享同一白名单的 Minecraft 服务器",
+    "需要在多服间同步 OP 列表或封禁玩家/IP（Web 方式）",
+    "希望将现有服务器名单迁移到统一数据库的服主"
+   ]
+  },
+  "sha": "70d9f3c4ddff",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd400606f740": {
+  "identity": {
+   "one_liner": "终端 YouTube 音乐播放器，yt-dlp 同步频道到 SQLite 本地曲库，经 mpv 流式播放",
+   "review": "tuitube 是运行于 Linux/macOS 的终端音乐播放器，用 yt-dlp 将精选 YouTube 音乐频道同步进本地 SQLite 库（含 FTS5 全文搜索），播放走 mpv，无需调用 API。提供收藏、播放列表、下载、两阶段死链清理与去重功能，并内置 MCP 服务器支持 11 个工具供脚本或 AI 客户端无界面控制。依赖 mpv 与 yt-dlp，使用 Unix socket 的 mpv IPC，不支持 Windows。",
+   "highlights": [
+    "本地 SQLite 曲库（FTS5 搜索，离线可用，预置 8000+ 曲目）",
+    "mpv 无界面播放与按需下载到 ~/Music/tuitube",
+    "内置 MCP 服务器，暴露 11 个工具控制播放、搜索、播放列表与频道同步"
+   ],
+   "use_cases": [
+    "离线浏览与流式收听精选 YouTube 音乐频道",
+    "通过脚本、自动化或 MCP 客户端（如 Claude）管理曲库和播放",
+    "需要定期同步频道、清理失效链接、合并重复曲目的长期曲库维护"
+   ]
+  },
+  "sha": "fd400606f740",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "918ba1a0688e": {
+  "identity": {
+   "one_liner": "本机多智能体共享任务板与笔记，基于 Turso/Postgres 存储，经租约领任务避免重复工作",
+   "review": "harbormaster 是单机上多个 AI 智能体共享笔记、领取任务的协调板，用租约机制避免两个智能体认领同一任务。含 Rust 库 crewlog（Turso/Postgres 双后端）、服务端二进制（回环 TCP + 换行分隔 JSON）和 MCP 服务器。项目处于 alpha 阶段，依赖 pre-release 的 Turso，数据库文件格式不保证跨版本兼容；许可证为 PolyForm 双许可，非 OSI 认证。",
+   "highlights": [
+    "tasks 表采用按版本认领（claim by version）的机制，避免多个智能体重复领任务；notes 表为 append-only",
+    "提供三个组件：crewlog 存储库（TursoStore 与 PgStore 两种后端）、harbormaster 服务端（单写入队列，回环 TCP 上应答换行分隔 JSON）、harbormaster-mcp（供 Claude Code 等 MCP 客户端接入）",
+    "SQL 一次性以 ? 占位符编写，再改写为 Postgres 的 $n 格式"
+   ],
+   "use_cases": [
+    "在同一台机器上运行多个智能体协作时，通过共享任务板分配和认领工作",
+    "Rust 框架开发者可将 crewlog 库嵌入自己的代码，实现共享笔记与安全任务认领",
+    "通过 MCP 配置将 Claude Code 等客户端连接到任务板进行读写"
+   ]
+  },
+  "sha": "918ba1a0688e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9600c1c13783": {
+  "identity": {
+   "one_liner": "集成终端、数据库客户端、API 调试与消息队列的 Electron 桌面开发者工具箱。",
+   "review": "YoLen 是一个桌面端开发者工具箱，将 SSH 终端（含 SFTP 与端口转发）、15 类数据库客户端、API 调试工具和 RabbitMQ/Kafka/RocketMQ 等消息队列集成在同一应用中，面向需要同时操作服务器、数据库与接口的开发者。其跨模块联动支持从终端日志提取参数复现 API 请求或将 ID 带入 SQL 控制台；DB/MQ 驱动不随包分发，首次使用时从 npm registry 按需下载并校验 sha512。",
+   "highlights": [
+    "支持 SSH/SFTP 终端、15 类数据库（含达梦 DM8、InfluxDB）、HTTP/WebSocket/SSE/GraphQL 等协议调试，以及 RabbitMQ/Kafka/ActiveMQ/RocketMQ 消息队列",
+    "提供跨模块联动：终端日志可提取 traceID/请求参数复现 API 请求，日志中的 ID 可带入 SQL 控制台并优先匹配同主机连接",
+    "DB/MQ 驱动不进安装包，首次使用时按需从 npm registry 下载（含 sha512 校验），支持官方源与国内镜像切换"
+   ],
+   "use_cases": [
+    "在同一桌面应用中管理 SSH 会话、浏览和编辑多种数据库，无需分别安装终端工具与各数据库客户端",
+    "排查线上问题时，从终端日志中提取 traceID 或参数，直接复现 API 请求或将 ID 用于 SQL 查询",
+    "连接与调试 RabbitMQ、Kafka、RocketMQ 等消息队列，包括消费预览与消费组位点管理"
+   ]
+  },
+  "sha": "9600c1c13783",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

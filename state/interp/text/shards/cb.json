@@ -3848,5 +3848,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "dbb5fc6d80b0": {
+  "identity": {
+   "one_liner": "基于 CodeIgniter 3 与 Bootstrap 4 的印尼语游戏门户网站",
+   "review": "GameINA 是 2020 年的一个学校项目，用 CodeIgniter 3 和 Bootstrap 4 搭建的印尼语游戏门户网站，包含按类别分类的免费浏览器游戏、用户/发布者登录、商店示例页面和后台管理面板。数据使用 MySQL/MariaDB，框架已包含在仓库中。README 指出该项目自 2026 年 12 月起已归档，内嵌的 21 个游戏中有 20 个已无法加载，且部署在公网上并不安全，仅建议用于本地学习。",
+   "highlights": [
+    "提供用户、发布者和管理员三种角色页面，含游戏提交表单与数据管理功能",
+    "内置 FPS、竞速、解谜、教育等九个游戏分类，免费游戏通过 iframe 嵌入外部站点",
+    "CodeIgniter 3.1.11 已包含在仓库中，无需 Composer，可通过 XAMPP 导入 SQL 后运行"
+   ],
+   "use_cases": [
+    "学习 CodeIgniter 3 的多角色（用户/发布者/管理员）Web 应用结构",
+    "作为 PHP + MySQL + Bootstrap 4 的课程项目或本地演示参考",
+    "需要印尼语界面的浏览器游戏门户原型搭建参考"
+   ]
+  },
+  "sha": "dbb5fc6d80b0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e484f3a4590f": {
+  "identity": {
+   "one_liner": ".NET 10 与 Go 微服务数字钱包概念验证，服务间仅经 Kafka 通信",
+   "review": "这是一个数字钱包参考架构概念验证：KYC、Wallet、Screening、Payout 等服务间仅通过 Kafka 通信，实现 saga 补偿、事务性 outbox/inbox 与三层幂等，采用 DDD、Clean Architecture 与 CQRS，部分服务用 Go 配 ClickHouse。README 明确说明它是可端到端运行的架构骨架而非成品，钱、银行卡网关、银行与制裁名单均为模拟。适合作为事件驱动模式的可运行示例研究。",
+   "highlights": [
+    "服务间仅通过 Kafka 通信，每层包含 saga 补偿、outbox/inbox 与幂等（请求 Idempotency-Key、消费去重、伙伴调用固定键）",
+    "KYC 客户事件溯源于 EventStoreDB，读模型分别使用 MongoDB、Elasticsearch 与 ClickHouse；Wallet 与 Accounting 实现复式记账与追加式总账",
+    "含 OpenTelemetry/Jaeger/Prometheus/Loki/Grafana 可观测性、Debezium CDC、六个案例的端到端测试与 k6 负载测试；一条 Docker Compose 命令启动"
+   ],
+   "use_cases": [
+    "学习事件驱动架构中 saga、outbox、幂等等模式在微服务中的落地方式",
+    "作为 DDD 与 Clean Architecture 在多服务代码组织上的参考结构",
+    "在本地搭建完整分布式钱包场景，用于测试与演示（含故障注入与扩缩容验证）"
+   ]
+  },
+  "sha": "e484f3a4590f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b84591d69e2": {
+  "identity": {
+   "one_liner": "离线优先的个人与企业开支追踪 PWA，数据存于浏览器 SQLite。",
+   "review": "Pancakemaker 是一款开源开支追踪应用，以 PWA 形式安装到移动或桌面设备，账本数据存储在浏览器内的 wa-sqlite/IndexedDB 中，可选通过邮箱登录开启云同步以在多设备使用。支持多币种、周期性支出、收据管理和 CSV/JSON 导入导出；收据自动读取需开启并会将文件发送给 Anthropic。用户也可在自己的 Cloudflare 账户上运行私有副本。",
+   "highlights": [
+    "离线优先：账本存于浏览器内 SQLite（wa-sqlite + IndexedDB），云同步为可选项",
+    "支持个人与企业账本分离、多币种、周期性支出、收据附件与 CSV/JSON 导入导出",
+    "可自托管：通过 npm run setup 在免费 Cloudflare 账户部署包含同步服务器与 D1 数据库的完整副本"
+   ],
+   "use_cases": [
+    "在手机或桌面离线记录日常个人消费并按面板分类管理",
+    "整理企业支出并生成含收据文件与汇率合计的 Tax Pack ZIP",
+    "在没有域名和邮件服务的 Cloudflare 账户上运行私有副本供多设备或家庭成员使用"
+   ]
+  },
+  "sha": "9b84591d69e2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdc05b8a979c": {
+  "identity": {
+   "one_liner": "适用于 DeepSeek Harness 的本地长期记忆插件，基于 SQLite 存储与混合检索",
+   "review": "LivingMemory 是面向 DeepSeek Harness 宿主的本地长期记忆插件，从对话中抽取事实、偏好、关系、计划与经历并存入本机 SQLite。召回融合 FTS5+jieba、向量余弦、知识图谱 PageRank 与时间衰减，可选 rerank，向量服务不可用时退化为本地关键词与图谱通道。需要 Node.js >=22.5 及支持 node:sqlite 与 FTS5 的环境，预构建包仅提供 Windows x64，其它系统需源码构建。看板无独立登录鉴权，适合单用户本机使用。",
+   "highlights": [
+    "混合检索融合 FTS5+jieba、向量余弦、知识图谱 Personalized PageRank、重要性与时间衰减，可追加 rerank",
+    "按会话提供启用/仅注入/禁用三态控制，并支持召回条数、token 预算、最低相关度与会话范围控制",
+    "提供 memory 与 memory_write 两个 Agent 工具，以及含 2D/3D 知识图谱、召回测试的 Web 看板"
+   ],
+   "use_cases": [
+    "为运行在 DeepSeek Harness 上的 Agent 对话提供跨会话记忆抽取与自动注入",
+    "需要在本机 SQLite 中管理记忆生命周期（强化、休眠、过期、合并）的个人部署",
+    "需浏览、编辑记忆并可视化知识图谱的单用户本地环境"
+   ]
+  },
+  "sha": "bdc05b8a979c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

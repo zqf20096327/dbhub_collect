@@ -4416,5 +4416,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f25d437fa0fc": {
+  "identity": {
+   "one_liner": "面向多数据库的 MCP 服务器，通过单一端点连接 AI 客户端与数据库",
+   "review": "DBHub 是 Bytebase 出品的 MCP 服务器，把 Claude Code、Codex、Cursor 等客户端通过一个端点连接到 PostgreSQL、MySQL、Oracle、ClickHouse、DuckDB 等多种数据库。默认提供查询 schema 和执行 SQL 两个工具，支持在 dbhub.toml 中配置多数据源、SSH 隧道、TLS、只读模式和查询限制。可通过 npx、Docker、MCP Bundle 运行，开发需 Node.js ≥ 22.5.0。",
+   "highlights": [
+    "提供 execute_sql、search_objects 等 MCP 工具，支持事务、安全控制与渐进式 schema 探索",
+    "支持在 dbhub.toml 中定义参数化自定义工具，配置多数据源、SSH 隧道、TLS 与查询限制",
+    "内置 Workbench 网页界面，可执行查询、运行自定义工具并查看请求追踪"
+   ],
+   "use_cases": [
+    "在编辑器中让 AI 客户端探索数据库 schema 并调试查询",
+    "以只读查询、行数限制和超时设置排查生产环境问题",
+    "将参数化报告暴露为自定义工具而不开放任意 SQL 权限"
+   ]
+  },
+  "sha": "f25d437fa0fc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d4092a7ad928": {
+  "identity": {
+   "one_liner": "自托管 AI 客服平台：将网站与文档经 RAG 转为可嵌入的客服代理。",
+   "review": "Basjoo 是一个自托管的 AI 客服平台，面向拥有自己网站和文档、希望在自有服务器上运行客服机器人的团队。它以 Go 单二进制服务为核心，嵌入 Vite SPA 管理台和聊天组件，默认检索栈仅依赖 SQLite，可选接入 Qdrant、无头浏览器爬取和 TEI 本地向量容器，均通过 Docker Compose 部署，无需 GPU。限制方面：脚本在全新 Ubuntu/Debian 主机上提供一键安装，其他发行版需预装 Docker Engine、Compose 插件、git 和 curl。",
+   "highlights": [
+    "每个知识库独立存在，支持 URL 爬取（单页/整站，含深度与页数上限）和文件上传（txt/md/html/pdf/docx/xlsx，单次最多 5 个文件、每个 20MB）",
+    "支持 13 家 LLM 提供商（OpenAI、Anthropic、Google Gemini、DeepSeek、OpenRouter 等），聊天通过 SSE 流式输出并带来源引用与首 token keepalive",
+    "无模型密钥时可启用 keyword 回退模式，由人工整理的 Q&A 对按关键词匹配应答，标记为 mode: \"scripted\""
+   ],
+   "use_cases": [
+    "在自有服务器上部署网站客服机器人，将文档与网页内容作为知识库供其检索应答",
+    "客服团队在控制台查看会话记录，必要时人工接管对话，并通过宏和附件处理访客请求",
+    "通过统计面板跟踪未回答问题与留资线索，将未回答问题整理为 Q&A 对完善知识库"
+   ]
+  },
+  "sha": "d4092a7ad928",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "423f2b6ab576": {
+  "identity": {
+   "one_liner": "基于字段探针的 Go 类型安全 ORM，查询错误在编译期检查",
+   "review": "ant 是一个面向 Go 的类型化 ORM，支持 PostgreSQL、MySQL、MariaDB、SQLite 和 SQL Server。它通过字段探针机制将结构体字段以指针形式嵌入查询，使列名拼写错误和类型不匹配在编译期被发现，无需代码生成和字符串。配套 antvet 分析器、N+1 检测测试和无条件 UPDATE 守卫。要求 Go 1.27 及以上，目前处于 1.0 之前的版本阶段。",
+   "highlights": [
+    "查询中的条件、关联、投影、聚合、子查询、CTE、窗口函数及 JSON 列内取值均由编译器检查",
+    "提供变更追踪、Upsert、MERGE、COPY、批量更新，以及阻止无条件 UPDATE/DELETE 的守卫",
+    "迁移为纯 SQL，可由 diff 从结构体生成、由 drift 与数据库比对；支持软删除、乐观并发、Prometheus 与 OpenTelemetry 集成"
+   ],
+   "use_cases": [
+    "希望在编译期捕获查询列名拼写或类型错误的 Go 数据库应用开发",
+    "需要在 CI 中检测 N+1 查询、未加条件的更新等数据库误用的团队",
+    "需要从结构体生成并校验纯 SQL 迁移文件的项目"
+   ]
+  },
+  "sha": "423f2b6ab576",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8d694c8e34b": {
+  "identity": {
+   "one_liner": "自托管邮件营销平台，通过用户自接的 SES/SMTP 等服务发信，基于 Docker 与 PostgreSQL 运行。",
+   "review": "Mailquilt 是开源邮件平台，用于新闻通讯、自动化与事务性邮件，本身只提供界面与发送逻辑，邮件经由用户自行接入的 SMTP、Amazon SES、SendGrid 等服务投递。运行依赖 Docker、PostgreSQL 及可选 S3 兼容存储，支持 amd64/arm64 镜像，核心采用 AGPLv3 许可，自托管时内置计费模块不生效。",
+   "highlights": [
+    "提供联系人、列表、标签、SQL 段、模板（MJML/HTML）与活动调度发送，含退信/投诉自动暂停等投递报告",
+    "提供事务消息 API、事件 Webhook 与可视化自动化流程构建器，支持基于角色的组织访问与作用域 API 密钥",
+    "发布带 Cosign 签名与 SPDX SBOM 证明的多架构镜像，支持 Compose 与 Coolify 部署"
+   ],
+   "use_cases": [
+    "在自有服务器上通过自选发送服务商管理新闻通讯与定时营销活动",
+    "通过 API 与自动化流程发送事务性邮件（验证、通知等）",
+    "从 Mailchimp、Sendy、listmonk 等平台迁移联系人列表并自托管管理"
+   ]
+  },
+  "sha": "b8d694c8e34b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

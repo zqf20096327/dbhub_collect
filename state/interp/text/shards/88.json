@@ -4099,5 +4099,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a1e81c068377": {
+  "identity": {
+   "one_liner": "基于 Go + Hertz 的开放 API 服务平台后端，含网关、计费与风控。",
+   "review": "该项目是开放 API 服务平台的后端实现，采用 DDD 分层架构，依赖 MySQL 8.0+（utf8mb4）与 Redis 5.0+，供需要将自有接口以统一入口对外提供并进行用户、套餐、支付管理的运营者使用。管理员账号无内置密码，部署时必须通过 INITIAL_ADMIN_PASSWORD 环境变量引导设置，使用公开占位口令会拒绝启动。",
+   "highlights": [
+    "提供 `/api/{apiCode}` 统一网关入口，按接口配置转发上游，支持参数校验、QPS 限制、缓存与按次计费",
+    "包含支付宝、微信支付、虎皮椒三种支付通道，含回调幂等与订单对账",
+    "提供 RBAC 权限、验证码（POW / GeeTest v4 / Cloudflare Turnstile）、调用日志风控与 `/healthz` `/readyz` 健康检查端点"
+   ],
+   "use_cases": [
+    "搭建需要统一入口转发上游 API 的开放接口服务",
+    "需要对接口调用按次计费、管理套餐与用户余额的平台运营",
+    "在原生 Linux 或宝塔面板环境中以 systemd / Supervisor / Nginx 反代方式部署的站点"
+   ]
+  },
+  "sha": "a1e81c068377",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

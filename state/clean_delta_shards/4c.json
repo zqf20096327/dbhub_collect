@@ -53592,5 +53592,1588 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "7c9c08907237+2": {
+  "fn": "hasirciogluhq/xdatabase-proxy",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "xdatabase-proxy banner"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    16,
+    3,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "Full documentation: https://hasirciogluhq.github.io/xdatabase-proxy/ (sources in docs/): getting started, per-database guides for PostgreSQL, Redis, ClickHouse and MongoDB/TLS, configuration, upgrading."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    17,
+    20
+   ],
+   [
+    "replace",
+    20,
+    28,
+    20,
+    28,
+    [
+     "|Database|`DATABASE_TYPE`|Routing|Status|",
+     "|---|---|---|---|",
+     "|PostgreSQL|`postgresql`|Login `user.deployment[.pool]`, TLS terminated by the proxy|✅ Supported|",
+     "|PostgreSQL-compatible: CockroachDB, YugabyteDB, TimescaleDB, Citus, Greenplum, QuestDB, CrateDB (Aurora/AlloyDB PostgreSQL need nothing special)|`postgresql` or the product name (`cockroachdb`, `yugabytedb`, `timescaledb`, `citus`, `greenplum`, `questdb`, `cratedb`)|Same as PostgreSQL|✅ Same code path. Wire handling is covered by tests; not yet run against the real products|",
+     "|Redis|`redis`|Login `user.deployment[.pool]` in `AUTH`/`HELLO … AUTH`, and/or TLS SNI passthrough|✅ Supported, e2e-tested with real Redis|",
+     "|ClickHouse (native protocol)|`clickhouse`|Login in the Hello packet, and/or TLS SNI passthrough|✅ Supported, e2e-tested with real ClickHouse|",
+     "|MongoDB, any TLS-first protocol|`mongodb`, `tls`|TLS SNI `deployment[.pool].your-domain`, passed through to the backend|✅ Supported, e2e-tested with real MongoDB 8 (passthrough and terminate)|",
+     "|MySQL / MariaDB|–|The server speaks first and the password scramble is bound to the backend|📋 Planned, hardest|"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "One proxy instance serves one `DATABASE_TYPE`. Which routing strategy (username or SNI) may reach a route is chosen by the cluster administrator with the Service label `xdatabase-proxy-routing: username | sni | all`; without it each type has a default. Details: Routing strategies."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    41,
+    30,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "Next up: MySQL / MariaDB (the hardest one, since the server speaks first and the password scramble is bound to the backend), then wider real-world testing of the PostgreSQL-compatible and ClickHouse paths. Ideas, bug reports and contributions are very welcome, see CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    45,
+    42,
+    45
+   ],
+   [
+    "replace",
+    45,
+    53,
+    45,
+    53,
+    [
+     "|Concern|Implementation|",
+     "|---|---|",
+     "|PostgreSQL wire protocol|Small bounded reader for the startup phase only; everything after it is copied untouched|",
+     "|Redis / ClickHouse login|Small bounded readers for the first `AUTH`/`HELLO` command and the native Hello packet|",
+     "|SNI|ClientHello peeked with `rustls`, then passed through or terminated|",
+     "|Kubernetes|`kube` watcher with a route index (no polling, O(1) lookup)|",
+     "|Logging|`tracing` (JSON)|",
+     "|TLS|`rustls` with `aws-lc-rs`, self-signed ECDSA P-256 generated on demand, TLS ≥ 1.2|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    58,
+    53,
+    58
+   ],
+   [
+    "replace",
+    58,
+    59,
+    58,
+    59,
+    [
+     "All manifests are Kustomize bases under `kubernetes/`:"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    59,
+    60
+   ],
+   [
+    "replace",
+    60,
+    67,
+    60,
+    67,
+    [
+     "|Path|What it deploys|",
+     "|---|---|",
+     "|`kubernetes/base`|Namespace, ServiceAccount, least-privilege RBAC (`list/watch services`, own TLS secret only)|",
+     "|`kubernetes/production/nodeport`|3-replica Deployment, `NodePort` Service (30432, `externalTrafficPolicy: Local`), PDB|",
+     "|`kubernetes/production/daemonset-hostport`|DaemonSet, one proxy per node on `hostPort 5432`, no Service hop|",
+     "|`kubernetes/development`|1 replica, debug logs, in-memory TLS, `-development` image|",
+     "|`kubernetes/test`|Throw-away PostgreSQL with the discovery labels|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    77,
+    67,
+    77
+   ],
+   [
+    "delete",
+    77,
+    78,
+    77,
+    77
+   ],
+   [
+    "equal",
+    78,
+    82,
+    77,
+    81
+   ],
+   [
+    "delete",
+    82,
+    83,
+    81,
+    81
+   ],
+   [
+    "equal",
+    83,
+    90,
+    81,
+    88
+   ],
+   [
+    "replace",
+    90,
+    98,
+    88,
+    96,
+    [
+     "|Label|Meaning|",
+     "|---|---|",
+     "|`xdatabase-proxy-enabled: \"true\"`|opt in|",
+     "|`xdatabase-proxy-database-type: postgresql`|protocol, must equal the proxy's `DATABASE_TYPE` (`postgresql`, `redis`, `clickhouse`, `mongodb`, `tls`)|",
+     "|`xdatabase-proxy-deployment-id: <id>`|routing key|",
+     "|`xdatabase-proxy-pooled: \"true\"`|pooled endpoint (default `false`)|",
+     "|`xdatabase-proxy-destination-port: <port or name>`|optional, defaults to the first port; a value matching no port is an error|",
+     "|`xdatabase-proxy-routing: username \\|sni \\|all`|optional, which strategies may reach the Service; default depends on the database type|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    103,
+    96,
+    101
+   ],
+   [
+    "replace",
+    103,
+    124,
+    101,
+    122,
+    [
+     "|Variable|Default|Description|",
+     "|---|---|---|",
+     "|`DATABASE_TYPE`|`postgresql`|`postgresql` (or a compatible product name), `redis`, `clickhouse`, `mongodb`, `tls`|",
+     "|`SNI_TLS_MODE`|`passthrough`|`passthrough` or `terminate` for SNI routes (not for `postgresql`); `terminate` needs `TLS_ENABLED=true`|",
+     "|`PROXY_START_PORT`|`5432`|Listener port|",
+     "|`HEALTH_SERVER_PORT`|`8080`|`/health` (liveness), `/ready` (readiness)|",
+     "|`DEBUG`|`false`|Debug logging|",
+     "|`MAX_CONNECTIONS`|`10000`|Concurrent client limit (`0` = unlimited)|",
+     "|`DIAL_TIMEOUT_SECONDS`|`5`|Backend resolve + dial timeout|",
+     "|`DISCOVERY_MODE`|auto|`static` if `STATIC_BACKENDS` is set, else `kubernetes`|",
+     "|`STATIC_BACKENDS`|–|`deployment[.pool]=host:port,…`|",
+     "|`WATCH_NAMESPACE`|all|Restrict discovery to one namespace (then a Role is enough)|",
+     "|`CLUSTER_DOMAIN`|`cluster.local`|Used to build service DNS names|",
+     "|`KUBECONFIG`, `KUBE_CONTEXT`|–|Kubernetes access outside a pod|",
+     "|`NAMESPACE`|pod namespace|Namespace of the TLS secret|",
+     "|`TLS_ENABLED`|`true`|Offer TLS to clients; forced off for `mongodb`/`tls` in passthrough mode|",
+     "|`TLS_MODE`|auto|`file` (if `TLS_CERT_FILE`), `kubernetes` (if `TLS_SECRET_NAME`), else `memory`|",
+     "|`TLS_CERT_FILE`, `TLS_KEY_FILE`|–|Certificate files|",
+     "|`TLS_SECRET_NAME`|–|`kubernetes.io/tls` Secret (created if missing)|",
+     "|`TLS_AUTO_GENERATE`|`true`|Generate a self-signed cert when none exists|",
+     "|`TLS_RENEWAL_THRESHOLD_DAYS`|`30`|Re-issue **our own** self-signed cert this long before expiry; certificates you provide are never replaced|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    133,
+    122,
+    131
+   ],
+   [
+    "replace",
+    133,
+    134,
+    131,
+    132,
+    [
+     "- Memory-safe Rust, `unsafe` is forbidden in this crate. The parsers of untrusted bytes are property tested with proptest and model checked with Kani."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    155,
+    132,
+    153
+   ],
+   [
+    "replace",
+    155,
+    156,
+    153,
+    154,
+    [
+     "`main` is the only long-lived branch, and release-please manages every release from it:"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    154,
+    155
+   ],
+   [
+    "replace",
+    157,
+    158,
+    155,
+    156,
+    [
+     "1. Pull requests with Conventional Commit messages (`fix:`, `feat:`, `feat!:`) are merged into `main`."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    161,
+    156,
+    159
+   ],
+   [
+    "replace",
+    161,
+    162,
+    159,
+    160,
+    [
+     "Details: docs/development.md."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    164,
+    160,
+    162
+   ],
+   [
+    "replace",
+    164,
+    166,
+    162,
+    163,
+    [
+     "Licensed under the Apache License 2.0, free for any use including commercial; no fees or revenue limits. Contributing: CONTRIBUTING.md. Conduct: CODE_OF_CONDUCT.md. Security: SECURITY.md. Help: SUPPORT.md. Issues: https://github.com/hasirciogluhq/xdatabase-proxy/issues"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "9b84591d69e2+2": {
+  "fn": "momentmaker/pancakemaker",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Open Pancakemaker · Try the demo · Read the changelog"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    20,
+    7,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "- **Connect your own AI.** Let an AI app such as Claude answer questions about your expenses and, if you allow it, add or change them and attach receipts. You can see and undo what it did in **AI activity**, and disconnect it at any time. It needs cloud sync, and the company that runs the AI can see what it reads. How to connect an AI app."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    59,
+    21,
+    59
+   ],
+   [
+    "replace",
+    59,
+    60,
+    59,
+    60,
+    [
+     "Setup logs you in to Cloudflare in your browser, creates everything and prints a sign-in link. Run `npm run doctor` to check on it, and `git pull && npm install && npm run setup` to update. SELF_HOSTING.md covers adding devices and family members, email sign-in, receipts (`--with-receipts`), the AI connection (`--with-ai`), custom domains, costs and troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    60,
+    63
+   ],
+   [
+    "replace",
+    63,
+    71,
+    63,
+    71,
+    [
+     "|Layer|Technology|",
+     "|------------------|---------------------------------------------------------------------|",
+     "|Frontend|React 19, React Router v7, Tailwind CSS v4, Recharts|",
+     "|Database (browser)|wa-sqlite with IndexedDB persistence|",
+     "|Backend|Cloudflare Workers, Hono.js, Cloudflare D1|",
+     "|Shared|TypeScript, Zod validation schemas|",
+     "|Build|Turborepo (npm workspaces), Vite, Vitest|",
+     "|Auth|Device codes and sign-in links; optional magic link emails via Resend|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    107,
+    71,
+    107
+   ],
+   [
+    "replace",
+    107,
+    136,
+    107,
+    108,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    172,
+    108,
+    144
+   ],
+   [
+    "replace",
+    172,
+    174,
+    144,
+    145,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "d456d306cdfc+2": {
+  "fn": "LlamaToaster/LlamaToaster",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "LlamaToaster"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    10,
+    2,
+    6,
+    [
+     " Try it at llamatoaster.com",
+     " Hosted instance status",
+     " License: MIT",
+     " = 22.22.2\">"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    16,
+    6,
+    12
+   ],
+   [
+    "replace",
+    16,
+    17,
+    12,
+    13,
+    [
+     " graphics card at all."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    13,
+    16
+   ],
+   [
+    "replace",
+    20,
+    21,
+    16,
+    17,
+    [
+     "it, finds the best llama.cpp settings for"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    25,
+    17,
+    21
+   ],
+   [
+    "replace",
+    25,
+    26,
+    21,
+    22,
+    [
+     "|What you want|Where|What it takes|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    22,
+    23
+   ],
+   [
+    "replace",
+    27,
+    30,
+    23,
+    26,
+    [
+     "|Check whether a model fits|**Fit Calculator** in your browser|Nothing: no install, no account|",
+     "|See it on every Hugging Face GGUF page|**Chrome extension**|One click to install, no account|",
+     "|Measure real speed and find the best settings|**llamatoaster.com** (closed beta), or your own server|An approved GitHub account and a worker on your machine. Your own server needs no approval|"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    33,
+    26,
+    29
+   ],
+   [
+    "replace",
+    33,
+    34,
+    29,
+    30,
+    [
+     "sign-in page for an invite."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    37,
+    30,
+    33
+   ],
+   [
+    "replace",
+    37,
+    38,
+    33,
+    34,
+    [
+     "|You're asking|Where you get the answer|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    34,
+    35
+   ],
+   [
+    "replace",
+    39,
+    44,
+    35,
+    40,
+    [
+     "|Will this model run on my machine? Is there enough memory?|**Will it fit?** on the Models page, without downloading the model|",
+     "|How many tokens per second will I really get, in prefill and in generation?|**New test**: a real `llama-server` run at the context you need|",
+     "|Which launch parameters should I use?|**New test**: a map of context against layers, flash attention on and off, every K/V cache type that works, CPU threads|",
+     "|How do I make it faster?|**New test**: your chosen configs measured next to the defaults. **Compare** and the AI assistant show what moved the number|",
+     "|How do I tune it for the way I use it?|**Serve** already profiles your real traffic. Tuning from that profile is in development|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    72,
+    40,
+    68
+   ],
+   [
+    "replace",
+    72,
+    82,
+    68,
+    78,
+    [
+     " llama.cpp ships a release for: CPU,",
+     " Vulkan, CUDA, ROCm, SYCL, OpenVINO, Metal. The newest builds are listed within",
+     " minutes of release and install with one click.",
+     "- **Any GGUF model on Hugging Face.**",
+     " Search, pick a quantization, download to the machine. Gated repos need `HF_TOKEN`",
+     " set on that machine. Around 4 million GGUF files are indexed by sha256, so a file is",
+     " identified by what it *is*, not by what it was renamed to, and a mirrored copy",
+     " doesn't turn into a second entry.",
+     "- **One command to install and run.** See below. Node.js and",
+     " the rest are handled for you."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    78,
+    79
+   ],
+   [
+    "replace",
+    83,
+    86,
+    79,
+    82,
+    [
+     " work and which will end in a silent fallback to the CPU. LlamaToaster tries all",
+     " 64 type pairs with flash attention on and off, and reads the answer from llama.cpp's",
+     " own scheduler. No weights are loaded, so each check takes about half a second."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    82,
+    83
+   ],
+   [
+    "replace",
+    87,
+    94,
+    83,
+    90,
+    [
+     " - **llama-fit**, built into llama.cpp, quickly and quite accurately places both",
+     " dense and MoE models: layers and experts.",
+     " - **No-spill**, LlamaToaster's own method, takes longer and needs the model on disk,",
+     " but squeezes out the last few percent. It puts as much as possible in VRAM, right",
+     " up to the point where data starts silently spilling out of VRAM into system",
+     " memory. Spill degrades performance with no crash and no error, so you'd otherwise",
+     " never know."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    90,
+    91
+   ],
+   [
+    "replace",
+    95,
+    99,
+    91,
+    95,
+    [
+     " (1 GiB by default), and real loads with real requests can confirm them at your",
+     " context, so you don't lose a session to a sudden OOM and have to restart. No-spill",
+     " trades that margin for speed by design, and memory that other apps take later is",
+     " outside LlamaToaster's control."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    95,
+    96
+   ],
+   [
+    "replace",
+    100,
+    101,
+    96,
+    97,
+    [
+     " parameter moved the needle and what to try next. It reads your own tests directly."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    122,
+    97,
+    118
+   ],
+   [
+    "replace",
+    122,
+    123,
+    118,
+    119,
+    [
+     "Here's what is collected."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    128,
+    119,
+    124
+   ],
+   [
+    "replace",
+    128,
+    129,
+    124,
+    125,
+    [
+     "llamatoaster.com, then run one command on the"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    131,
+    125,
+    127
+   ],
+   [
+    "replace",
+    131,
+    132,
+    127,
+    128,
+    [
+     "Running a worker):"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    138,
+    128,
+    134
+   ],
+   [
+    "replace",
+    138,
+    139,
+    134,
+    135,
+    [
+     "`worker/bootstrap.ps1` in this repo — the domain"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    157,
+    135,
+    153
+   ],
+   [
+    "replace",
+    157,
+    160,
+    153,
+    156,
+    [
+     " total RAM, OS platform and architecture, NVIDIA driver and CUDA version,",
+     " and the machine's hostname (it becomes the default display name — rename it",
+     " in the UI any time)."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    162,
+    156,
+    158
+   ],
+   [
+    "replace",
+    162,
+    164,
+    158,
+    160,
+    [
+     " counts, timings, status and endpoint, never its text. Prompts and answers stay",
+     " on that machine. Also the settings you save there, including a system prompt."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    160,
+    161
+   ],
+   [
+    "replace",
+    165,
+    168,
+    161,
+    164,
+    [
+     " account id, login and avatar. The OAuth scope requested is `read:user`",
+     " only — **not** `user:email`, and nothing that grants access to your",
+     " repositories."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    164,
+    165
+   ],
+   [
+    "replace",
+    169,
+    175,
+    165,
+    171,
+    [
+     " operator (superadmin) can view every account's tests (see \"Accounts &",
+     " multi-user\" below). Other users only ever see community aggregates with",
+     " contributor counts, never your name, account or hostname. An aggregate can",
+     " describe a single machine, so a rare GPU could be recognizable. Contributing is",
+     " on by default; the sign-in page says so, and you can turn it off in Settings",
+     " at any time."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    171,
+    172
+   ],
+   [
+    "replace",
+    176,
+    178,
+    172,
+    174,
+    [
+     " benchmark results and anything you type to it are sent to the operator's",
+     " configured AI provider as chat context."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    202,
+    174,
+    198
+   ],
+   [
+    "replace",
+    202,
+    203,
+    198,
+    199,
+    [
+     "`docs/ARCHITECTURE.md` covers the rest: the"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    249,
+    199,
+    245
+   ],
+   [
+    "replace",
+    249,
+    252,
+    245,
+    248,
+    [
+     " your VPS's Tailscale IP for a tailnet-only deployment with no reverse",
+     " proxy in front, or leave at `127.0.0.1` once nginx/Caddy is fronting the",
+     " app (see \"Deploying publicly\" below) — never `0.0.0.0` directly."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    255,
+    248,
+    251
+   ],
+   [
+    "replace",
+    255,
+    260,
+    251,
+    256,
+    [
+     " also on a private network (`BIND_HOST`); single-tenant, every machine and",
+     " run visible to whoever's using the dashboard (the original behavior).",
+     " `true`: GitHub sign-in required, every user sees only their own data. See",
+     " \"Accounts & multi-user\" below before turning this on. The server refuses to",
+     " start without a login when `PUBLIC_URL` or `ADMIN_PUBLIC_URL` is a public address."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    256,
+    257
+   ],
+   [
+    "replace",
+    261,
+    264,
+    257,
+    260,
+    [
+     " AI Assistant panel. Read from a `.env` file at the repo root (copy",
+     " `.env.example`) or the shell/systemd env — both work",
+     " identically. Without these the panel just reports \"not configured.\""
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    260,
+    261
+   ],
+   [
+    "replace",
+    265,
+    266,
+    261,
+    262,
+    [
+     "See `deploy/orchestrator.env.example` for"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    275,
+    262,
+    271
+   ],
+   [
+    "replace",
+    275,
+    276,
+    271,
+    272,
+    [
+     " OAuth Apps). Callback URL must be exactly `<PUBLIC_URL>/auth/github/callback`."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    272,
+    273
+   ],
+   [
+    "replace",
+    277,
+    278,
+    273,
+    274,
+    [
+     " `PUBLIC_URL` (your server's real origin, e.g. `https://llamatoaster.com`)."
+    ]
+   ],
+   [
+    "equal",
+    278,
+    279,
+    274,
+    275
+   ],
+   [
+    "replace",
+    279,
+    282,
+    275,
+    278,
+    [
+     " (`npm run allowlist -- add <github-login>`), plus superadmins. For open",
+     " sign-in with any GitHub account set `ALLOWLIST_ONLY=false`. Taking an account",
+     " off the list cuts off its browser sessions and its machines at once."
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    278,
+    279
+   ],
+   [
+    "replace",
+    283,
+    284,
+    279,
+    280,
+    [
+     " to `/login`."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    330,
+    280,
+    326
+   ],
+   [
+    "replace",
+    330,
+    332,
+    326,
+    328,
+    [
+     "(`.ps1` / `.sh`), served by",
+     "`server/src/routes/install.ts`. The"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    364,
+    328,
+    360
+   ],
+   [
+    "replace",
+    364,
+    372,
+    360,
+    368,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`toaster`|Start the worker (`toaster restart` is the same thing)|",
+     "|`toaster update`|Pull the latest code + dependencies, then start — stops with the real error (and doesn't start old code) if any step fails|",
+     "|`toaster reconnect`|Re-approve this machine after its session was revoked|",
+     "|`toaster logs`|Open (Windows) or list (macOS/Linux) the worker log folder|",
+     "|`toaster where`|Print the install folder|",
+     "|`toaster uninstall`|Remove the command, leaving the install untouched|"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    414,
+    368,
+    410
+   ],
+   [
+    "replace",
+    414,
+    416,
+    410,
+    412,
+    [
+     "`worker/setup-worker.ps1` /",
+     "`.sh` underneath only write `config.json` once —"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    434,
+    412,
+    430
+   ],
+   [
+    "replace",
+    434,
+    441,
+    430,
+    431,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    441,
+    486,
+    431,
+    476
+   ],
+   [
+    "replace",
+    486,
+    487,
+    476,
+    477,
+    [
+     "on the VPS itself, is covered in `docs/DEPLOYMENT.md`"
+    ]
+   ],
+   [
+    "equal",
+    487,
+    492,
+    477,
+    482
+   ],
+   [
+    "replace",
+    492,
+    495,
+    482,
+    485,
+    [
+     " progress) and recent tests. Nothing here is ever cross-tenant, even for a",
+     " superadmin — the cross-tenant view lives entirely on the separate admin",
+     " origin, if configured."
+    ]
+   ],
+   [
+    "equal",
+    495,
+    496,
+    485,
+    486
+   ],
+   [
+    "replace",
+    496,
+    499,
+    486,
+    489,
+    [
+     " or use the \"Search & download (Hugging Face)\" panel: search by model name, expand a",
+     " repo to see its quant files, pick a machine, download straight to its `model_dir`.",
+     " **Will it fit?** sizes any of those files on a chosen machine, downloaded or not."
+    ]
+   ],
+   [
+    "equal",
+    499,
+    500,
+    489,
+    490
+   ],
+   [
+    "replace",
+    500,
+    505,
+    490,
+    495,
+    [
+     " context you need, then work through four steps, each its own test: **Baseline**",
+     " (the model at that context, every layer on the GPU), **Find the best fit**",
+     " (llama-fit's map of context against layers, K/V cache detection, an optional",
+     " real-load no-spill check), **CPU threads**, and **Confirm** (your chosen configs",
+     " measured next to the baseline)."
+    ]
+   ],
+   [
+    "equal",
+    505,
+    506,
+    495,
+    496
+   ],
+   [
+    "replace",
+    506,
+    509,
+    496,
+    499,
+    [
+     " graphical controls (chip inputs for numeric fields, toggles for cache types/flash",
+     " attention, a repeats stepper), or open \"Advanced: raw JSON\" to edit/paste the",
+     " equivalent JSON directly, then trigger a single standalone test."
+    ]
+   ],
+   [
+    "equal",
+    509,
+    513,
+    499,
+    503
+   ],
+   [
+    "replace",
+    513,
+    514,
+    503,
+    504,
+    [
+     " Serving a model to agents."
+    ]
+   ],
+   [
+    "equal",
+    514,
+    515,
+    504,
+    505
+   ],
+   [
+    "replace",
+    515,
+    520,
+    505,
+    510,
+    [
+     " status, platform/backend, detected CPU/GPU/RAM (best-effort, informational), and",
+     " two separate lists — **Downloaded** (installed builds, active one marked, with",
+     " Activate/Delete) and **Available to install** (from GitHub, checked every few",
+     " minutes). Every action is a manual click — nothing downloads, switches, or",
+     " deletes on its own."
+    ]
+   ],
+   [
+    "equal",
+    520,
+    521,
+    510,
+    511
+   ],
+   [
+    "replace",
+    521,
+    522,
+    511,
+    512,
+    [
+     " above); bookmarkable, for enrolling a headless box you set up over SSH."
+    ]
+   ],
+   [
+    "equal",
+    522,
+    523,
+    512,
+    513
+   ],
+   [
+    "replace",
+    523,
+    525,
+    513,
+    515,
+    [
+     " active sessions (revoke individually or \"sign out everywhere else\"), and the",
+     " community-benchmarks sharing toggle."
+    ]
+   ],
+   [
+    "equal",
+    525,
+    527,
+    515,
+    517
+   ],
+   [
+    "replace",
+    527,
+    534,
+    517,
+    524,
+    [
+     " default). Chats with whatever OpenAI-compatible provider you configure via",
+     " `AI_API_KEY`/`AI_BASE_URL`/`AI_MODEL`, with your hardware, registered",
+     " models, and recent benchmark results automatically included as context, plus",
+     " live Hugging Face lookups and (when signed in) anonymised community",
+     " benchmark aggregates. Rate-limited per signed-in user (30/hour, 150/day)",
+     " and by a global daily cap across everyone, to protect the configured",
+     " provider's budget."
+    ]
+   ],
+   [
+    "equal",
+    534,
+    585,
+    524,
+    575
+   ],
+   [
+    "replace",
+    585,
+    586,
+    575,
+    576,
+    [
+     "A representative slice — `docs/API.md` has the full table."
+    ]
+   ],
+   [
+    "equal",
+    586,
+    590,
+    576,
+    580
+   ],
+   [
+    "replace",
+    590,
+    591,
+    580,
+    581,
+    [
+     "|Method|Path|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    591,
+    592,
+    581,
+    582
+   ],
+   [
+    "replace",
+    592,
+    598,
+    582,
+    588,
+    [
+     "|POST|`/api/tests/trigger`|Queue a sweep against one of your own machines|",
+     "|GET|`/api/tests`|list your own tests|",
+     "|GET|`/api/models`|list models|",
+     "|GET|`/api/workers`|list your own machines|",
+     "|GET|`/api/results/export`|json \\|csv \\|md|",
+     "|POST|`/api/ai/chat`|AI assistant (SSE streamed)|"
+    ]
+   ],
+   [
+    "equal",
+    598,
+    607,
+    588,
+    597
+   ],
+   [
+    "replace",
+    607,
+    608,
+    597,
+    598,
+    [
+     "in `docs/DEPLOYMENT.md`."
+    ]
+   ],
+   [
+    "equal",
+    608,
+    612,
+    598,
+    602
+   ],
+   [
+    "replace",
+    612,
+    614,
+    602,
+    604,
+    [
+     " (Windows GPU counters, `nvidia-smi`), whole-adapter otherwise. Each reading is",
+     " labelled with its source and accuracy."
+    ]
+   ],
+   [
+    "equal",
+    614,
+    615,
+    604,
+    605
+   ],
+   [
+    "replace",
+    615,
+    617,
+    605,
+    607,
+    [
+     " differently from one session to the next. Re-run it if the machine has changed",
+     " state. llama-fit's answer depends on free memory at that moment too."
+    ]
+   ],
+   [
+    "equal",
+    617,
+    618,
+    607,
+    608
+   ],
+   [
+    "replace",
+    618,
+    619,
+    608,
+    609,
+    [
+     " ext4, XFS, APFS, not FAT or exFAT)."
+    ]
+   ],
+   [
+    "equal",
+    619,
+    620,
+    609,
+    610
+   ],
+   [
+    "replace",
+    620,
+    622,
+    610,
+    612,
+    [
+     " written to make adding a second provider (e.g. Google) a config-map change,",
+     " not a rewrite, but none is wired up yet."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "659398d4c6dd+2": {
+  "fn": "MihaiPerju/pgclient",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "PgClient connected to a shop database tagged prod, with live metrics and a table of orders"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "**Download for Mac** · Intel Mac · Windows · Linux · Website"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    12,
+    7,
+    12
+   ],
+   [
+    "replace",
+    12,
+    17,
+    12,
+    17,
+    [
+     " docker compose -f compose.test.yaml up -d --wait # throwaway Postgres on :5435 for the tests",
+     " npm install && npm --prefix web install",
+     " npm run tauri dev # the desktop app",
+     " cargo test # the core",
+     " npm --prefix web test # the screens"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    29,
+    17,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     " pgclient-serve --open # or: cargo run --release -p pgclient-serve -- --open"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    55,
+    30,
+    55
+   ],
+   [
+    "replace",
+    55,
+    56,
+    55,
+    56,
+    [
+     " npm run tauri build # an app and installer for this machine, in target/release/bundle"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    56,
+    59
+   ],
+   [
+    "replace",
+    59,
+    60,
+    59,
+    60,
+    [
+     " git tag v0.2.0 && git push origin v0.2.0"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    64,
+    60,
+    64
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

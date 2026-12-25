@@ -4245,5 +4245,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ad3652f8d81d": {
+  "identity": {
+   "one_liner": "单文件嵌入式版本化数据库，支持分支、三方合并与精确向量搜索",
+   "review": "BloodDB 是一个以 Blood 语言（0.0.22，pre-alpha）从零编写的嵌入式单文件数据库（.bdb），提供自动版本历史、可写分支、字段级 diff、三方合并与 SIMD 精确余弦向量搜索，无服务器无守护进程。面向本地 AI 代理内存与本地状态管理场景，提供 CLI、C/Python 绑定、Node SDK、MCP 工具与离线 WASM。限制：单写者锁、明文存储、暂无 ANN 索引，v0.6.0 完整测试仅在 macOS arm64 上完成。",
+   "highlights": [
+    "支持分支创建、diff 预览、dry-run 合并与乐观并发控制（--if-head/--if-source），快照开销 O(1)",
+    "在一次原子 batch 中写入 JSON、文本、字节、f32 嵌入向量与有向边，可在任意分支或历史快照上执行精确余弦搜索与 BM25 搜索",
+    "提供 CLI、C/Python 绑定、Node ESM SDK、MCP stdio 服务与 WASM 离线页面，原生构建仅依赖 libSystem"
+   ],
+   "use_cases": [
+    "为 AI 代理提供可分支、可回滚的本地内存（snapshot→branch→atomic batch→diff→guarded merge 工作流）",
+    "需要版本历史、时间旅行恢复与历史快照查询的本地应用状态管理",
+    "通过 MCP 接入 Claude Code、Cursor、Codex 等客户端，让代理预览合并后再提交变更"
+   ]
+  },
+  "sha": "ad3652f8d81d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38b977e81ef1": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 Vue 3 的多域名自建邮局、IMAP 聚合客户端与 Agent 邮件接口。",
+   "review": "PrismMail 是面向个人与小团队的邮件管理系统：在已部署 Postfix 与 Dovecot 的 Linux 主机上管理多域名虚拟邮箱，同时通过 IMAP/SMTP 接入 Gmail、QQ 邮箱等第三方账户集中收发。后端为 FastAPI + SQLite（WAL 模式），前端为 Vue 3，提供 /api/agent/* REST 接口与原生 MCP 服务，用于邮件检索、验证码提取与发信，README 称单进程常驻内存约 60 MB。采用 MIT 许可证，支持环境变量配置。",
+   "highlights": [
+    "支持多域名虚拟邮局管理，自动生成 MX/SPF/DKIM/DMARC 解析记录，并同步维护 Postfix 与 Dovecot 映射文件",
+    "通过 /api/agent/* REST 接口与 MCP 服务支持邮件检索、OTP 验证码/Magic Link 提取、附件文本解析与发送邮件",
+    "内置四套前端主题，支持浅色/深色模式切换与移动端适配"
+   ],
+   "use_cases": [
+    "在自有域名 Linux 服务器上搭建多域名邮局并集中管理虚拟邮箱",
+    "将 Gmail、QQ 邮箱、163/126 等第三方邮箱聚合到同一工作台收发",
+    "为自动化脚本或 AI Agent 提供程序化邮件读取、验证码提取与发信接口"
+   ]
+  },
+  "sha": "38b977e81ef1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d92e2477e224": {
+  "identity": {
+   "one_liner": "给 coding agent 的本地优先长期记忆层，基于七层 SQLite 存储",
+   "review": "宏记忆为 coding agent 提供本地长期记忆：偏好、事实、决定、教训写入每工作区一份的 SQLite，按需召回避免整库注入上下文。支持 DSH 插件、MCP 宿主（npx 启动）与 CLI 三种入口，共用同一内核与数据。每条记忆保留来源、版本与取代链，注入与过滤可查账。需 Node.js ≥ 24；密码、令牌等敏感内容不应当作知识写入。",
+   "highlights": [
+    "提供 10 个统一 memory_* 工具与 1,279 字符常驻导航；本地检索 p50 2.9 ms（1,200 条冻结语料）",
+    "七层 SQLite 主库（soul/user/rules/fact/lesson/topic/project），每条记忆保留来源、版本与取代链，更新可回退",
+    "星图视图只读可重建，不存第二份正文；提供 memory_audit 只读体检与 redactMode 可选输出脱敏"
+   ],
+   "use_cases": [
+    "DSH、Codex、Claude Code、Cursor 等 MCP 宿主跨会话保留项目偏好、决定与教训",
+    "多宿主共用同一份本地记忆：DSH 插件、MCP、CLI 读取同一内核与数据",
+    "需要注入可查账与隐私边界管理的个人本地环境：默认数据留本机，管理面板只监听 127.0.0.1"
+   ]
+  },
+  "sha": "d92e2477e224",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb7412141195": {
+  "identity": {
+   "one_liner": "面向 MCP 客户端的 Telegram 只读服务器，本地 SQLite FTS5 索引消息",
+   "review": "tg-mcp 是一个 MCP 服务器，让 Claude Code、Cursor 等客户端搜索和读取用户 Telegram 账号的聊天与附件。默认只读，消息经 MTProto 读取并在本地用 SQLite FTS5 建索引，默认保留 90 天；提供 batch 批量调用以减少 token 用量，支持多账号、共享 HTTP 与聊天白名单限制。安装用 Bash/PowerShell 一条命令，登录需 my.telegram.org 的 API ID。",
+   "highlights": [
+    "提供 12 个工具，通过 batch 和字段选择（select）在一次 MCP 调用中返回多聊天的消息 ID 与正文",
+    "通过 MTProto 读取 Telegram，消息本地索引到 SQLite FTS5，默认保留 90 天",
+    "默认只读，可通过 TELEGRAM_ALLOWED_CHAT_IDS 限制访问范围，配置 read-only+draft 可保存草稿"
+   ],
+   "use_cases": [
+    "让 AI 代理跨多个 Telegram 聊天搜索历史消息、上下文和附件内容",
+    "限制代理可访问的聊天白名单，让其只读特定群组或私信",
+    "将语音消息转写（需 Telegram Premium 或配置语音服务）与视频帧提取供代理分析"
+   ]
+  },
+  "sha": "eb7412141195",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

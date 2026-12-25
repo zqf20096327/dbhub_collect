@@ -4167,5 +4167,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f4310ac0e17d": {
+  "identity": {
+   "one_liner": "纯 C# 编写的 Autodesk Revit MCP 服务器，供 AI 客户端读取与操作模型",
+   "review": "DraftCode Revit MCP 是一个用 C# 实现的 MCP 服务器，支持 Revit 2019–2027，通过 stdio 或命名管道让 Claude Desktop、Cursor 等 10 种 AI 客户端读取模型、创建构件、检查碰撞并在运行中的 Revit 会话内执行任意 C# 代码。提供 SQLite 快照（sync_db/query_sql）与分阶段写入（stage_sql→apply_changes）。需 Revit 正在运行，模型工具才可用；安装器仅写入 %LocalAppData%，MIT 许可。",
+   "highlights": [
+    "将活动 Revit 模型导出为本地 SQLite 快照，支持只读 SELECT/WITH 查询与分阶段变更应用（dryRun、工作共享检出保护、单一撤销）",
+    "在运行中的 Revit 会话内执行 C# 脚本，基于隔离的 AssemblyLoadContext（.NET 8）编译执行，并提供 revit_api_lookup API 内省",
+    "支持 2019–2027 多版本 Revit 并可按 PID 路由多实例，提供命令行直连模式与 35 个注册工具（默认 code 配置显示 21 个）"
+   ],
+   "use_cases": [
+    "让 MCP 客户端中的 AI 代理查询、批量修改模型参数或删除构件（经 staging 流程）",
+    "在不打开 Revit 的情况下用 inspect_model_file 读取 .rvt/.rfa 的版本与工作共享角色",
+    "通过 check_intersections 检查三维实体交叠并输出体积（m³）"
+   ]
+  },
+  "sha": "f4310ac0e17d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b23c384147df": {
+  "identity": {
+   "one_liner": "自托管的 ListenBrainz 兼容 scrobbling 服务器，用 PHP + 单个 SQLite 文件记录个人听歌历史。",
+   "review": "Earlog 是一个可自托管的 scrobbling 服务器，实现 ListenBrainz 协议，兼容现有 scrobbler；数据存于单个 SQLite 文件，可运行于 Docker 或普通 PHP 网页主机。它按日/月/年展示听歌记录，由 MusicBrainz 与 Cover Art Archive 在后台补全元数据，支持从 Last.fm、Spotify、Maloja 等服务导入历史，并支持单服务器多账户。",
+   "highlights": [
+    "实现 ListenBrainz 协议，兼容现有 scrobbler，包含 Now Playing 与可选的向 ListenBrainz 转发的中继功能",
+    "提供重命名、合并重复条目（可撤销）、指定版本/厂牌等数据整理功能，以及像素网格、聆听时钟等 14 种统计视图",
+    "支持从 Last.fm、ListenBrainz、Spotify、Maloja、Koito 或 Rockbox 播放器导入历史，并可随时导出全部数据"
+   ],
+   "use_cases": [
+    "将 scrobbler 指向自建服务器，替代或配合 Last.fm/ListenBrainz 记录听歌数据",
+    "从多个已有服务导入完整听歌历史，集中保存为个人音乐档案",
+    "在共享主机或树莓派/NAS 等低配置设备上部署，通过 Docker 或仅需 FTP 的普通 PHP 主机运行"
+   ]
+  },
+  "sha": "b23c384147df",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b914506eb61": {
+  "identity": {
+   "one_liner": "自托管短链接与流量分析系统，Go 微服务 + Redis 重定向 + SvelteKit 管理界面",
+   "review": "shrl.io 是一个自托管的 URL 短链接与流量分析系统，面向需要对链接数据拥有完全控制权的团队和个人。它由 Go 微服务（内部 API、公开认证服务、Redis 重定向器、分析 worker）加 PostgreSQL、Redis 和 SvelteKit 管理界面组成。短码由系统自动生成（4-12 位可配），访问分析异步写入 Redis 流批量聚合，不存储访客 IP，仅记录派生的地区与聚合计数；GeoIP 归属为可选配置。需通过 podman compose 部署预构建镜像。",
+   "highlights": [
+    "基于 Redis 的重定向路径，数据库不位于重定向热路径上；Visit 通过 Redis 流异步推送，由 worker 批量聚合",
+    "支持 referrer、设备、OS、浏览器、国家/地区/城市及六个 UTM 参数维度的分析，含每日时间序列、上一周期对比、双链接对比与 CSV 导出",
+    "提供基于密码账户、bearer token、API key、邀请码加入的团队共享机制，以及 QR 码生成（浏览器端生成，可下载 PNG）"
+   ],
+   "use_cases": [
+    "团队内部共享短链接管理，含个人链接与团队链接的权限分离",
+    "需要 UTM 活动维度分析的地域/渠道流量归因",
+    "使用 Docker/Podman 在自有基础设施上部署，且不存储访客 IP 的隐私场景"
+   ]
+  },
+  "sha": "6b914506eb61",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

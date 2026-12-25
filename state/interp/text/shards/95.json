@@ -4097,5 +4097,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c2e1381952c0": {
+  "identity": {
+   "one_liner": "基于 Ansible 自动化部署与管理高可用 PostgreSQL 集群的开源平台",
+   "review": "Autobase 是一个以 Ansible 为自动化核心的开源项目，用于在自有基础设施中部署和管理高可用 PostgreSQL 集群，自动化部署、故障切换、备份恢复、升级与扩缩等运维任务，支持通过 UI 平台、Ansible Collection 或 GitOps 三种方式使用。支持 PostgreSQL 12–19 及多种主流 Linux 发行版，MIT 协议开源。",
+   "highlights": [
+    "基于 Ansible 实现高可用 PostgreSQL 集群的部署、failover、备份恢复、升级与扩缩自动化",
+    "结合 Patroni 提供每个分片的复制、自动故障切换与备份恢复，并通过 PgDog（beta）实现分片统一端点、查询路由与连接池",
+    "支持 PostgreSQL 12–19 与 Debian/Ubuntu/CentOS Stream/Oracle/Rocky/AlmaLinux，x86_64 与 aarch64 架构"
+   ],
+   "use_cases": [
+    "在自有基础设施中搭建类 DBaaS 体验的托管式 PostgreSQL 平台",
+    "通过 Ansible 命令行或 GitOps CI/CD 管道自动化运维 PostgreSQL 集群",
+    "使用 PgDog 将多个独立高可用分片组合为分布式 PostgreSQL 以实现水平扩展"
+   ]
+  },
+  "sha": "c2e1381952c0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc13bcad0817": {
+  "identity": {
+   "one_liner": "将腾讯云 CloudBase 后端接入 AI 编码工具的集成层，含 Plugin、Skills 与 MCP。",
+   "review": "CloudBase AI Toolkit 是腾讯云面向 AI IDE 的工具集，通过 Plugin 安装 MCP Server、Agent Skills 与 Hooks，MCP 支持在对话中登录、操作数据库、云函数、存储与部署，覆盖 Web 与微信小程序场景。使用者需自备 CloudBase 环境及 Node.js v18.15.0+，README 提醒用户需自行确认 AI 提议的敏感操作。支持 OAuth 交互授权与静态密钥两种连接方式。",
+   "highlights": [
+    "通过 MCP 在对话中实现登录、数据增改、云函数与托管管理、日志读取等后端操作",
+    "提供 Web、小程序、数据库、认证等场景化 Agent Skills",
+    "支持远程 HTTP、OAuth 交互授权与静态密钥三种 MCP 连接模式"
+   ],
+   "use_cases": [
+    "在 AI IDE 中通过对话创建和管理数据库、云函数与静态托管",
+    "从 Supabase 迁移数据至 CloudBase PostgreSQL",
+    "构建含登录、数据库与权限的 Web 应用或微信小程序"
+   ]
+  },
+  "sha": "dc13bcad0817",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88f61f97b5ed": {
+  "identity": {
+   "one_liner": "本地运行的 AI 代理记忆层，集成 hooks、MCP 服务器与混合检索",
+   "review": "ClawMem 是一个完全本地运行的 AI 代理记忆层，面向 Claude Code、OpenClaw、Hermes 及任意 MCP 兼容客户端使用。它将 markdown 笔记与对话记录写入本地 SQLite 库，通过 BM25、向量检索、重排序等混合搜索生成上下文注入，并用本地 GGUF 模型从会话记录中提取决策与偏好。所有集成路径共享同一 vault。需 Bun 运行时，支持 Linux、macOS 与 Windows（推荐 WSL2），MIT 许可。",
+   "highlights": [
+    "混合检索架构：BM25、向量搜索、倒数排名融合、查询扩展与 cross-encoder 重排序",
+    "通过 Claude Code hooks、MCP 服务器、OpenClaw 插件或 Hermes MemoryProvider 插件集成，全部写入同一本地 SQLite vault",
+    "支持导入 Claude Code、ChatGPT、Claude.ai、Slack 等对话导出，保留作者时间用于排序与时间查询"
+   ],
+   "use_cases": [
+    "为 AI 编码代理在多次会话间持久化决策、偏好与交接记录",
+    "将已有的对话导出与 markdown 笔记挖掘为可检索的结构化记忆",
+    "多个代理运行时（Claude Code、OpenClaw、Hermes）共享同一项目记忆库"
+   ]
+  },
+  "sha": "88f61f97b5ed",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57402d608d9a": {
+  "identity": {
+   "one_liner": "用种子集版本化、一键重置和呼叫前健康检查管理演示环境的工具",
+   "review": "Greenroom 是一个面向销售工程师的演示环境管理工具，用 Go 编写。它把种子数据集作为代码版本化，提供一键重置到已知良好状态、并行预检依赖（TCP/TLS/HTTP/Postgres/MySQL/Docker/K8s/EC2）并给出 GREEN/AMBER/RED 状态。支持从模板创建环境、按客户品牌个性化种子数据，还能登记演示预约、记录复盘和需求缺口。二进制仅依赖两个数据库驱动，无 cgo。",
+   "highlights": [
+    "greenroom reset 按依赖类型执行重置策略（Postgres 模板克隆、schema 重建、容器快照恢复、K8s rollout 重启、EC2 重启或自定义脚本），并记录内容哈希指纹",
+    "greenroom check 并行探测 TCP 端口、TLS 过期、HTTP 端点、数据库、容器、K8s 工作负载和 EC2 状态检查，返回 GREEN/AMBER/RED 及对应退出码",
+    "门户调度器按间隔运行探针，提供 24 小时和 7 天运行时间记录，标记 autoHeal 的依赖可自动启动、重启或缩容"
+   ],
+   "use_cases": [
+    "销售演示前将共享环境重置到已知良好状态并做预检",
+    "通过预约将客户、环境、种子集和品牌套件绑定到时间段，呼叫前自动重置与检查",
+    "管理运行在 Docker、Kubernetes/EKS、EC2 或 SSH 主机上的演示环境运行状态"
+   ]
+  },
+  "sha": "57402d608d9a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9043e75306c5": {
+  "identity": {
+   "one_liner": "Django CI 迁移缓存工具，按迁移状态生成数据库转储避免重复迁移",
+   "review": "django-migrations-ci 是一个 Django 应用，通过 migrateci 命令执行迁移并将数据库状态保存为 migrateci-* 转储文件；若缓存已存在则直接加载，跳过完整迁移流程。面向在 CI 或本地反复运行测试的 Django 项目。需配合 --keepdb 或 pytest --reuse-db 使用；依赖 pg_dump/mysqldump 等客户端工具，Oracle 并行测试不支持。",
+   "highlights": [
+    "提供 migrateci 管理命令与 pytest-django 插件（--migrateci），支持 Django test 与 pytest-xdist 并行测试",
+    "支持通过 Django STORAGES 配置外部存储后端（如 S3），可复用部分迁移缓存，只运行新增迁移",
+    "支持 MySQL、PostgreSQL、SQLite3、Oracle，缓存深度 MIGRATECI_DEPTH 可配置"
+   ],
+   "use_cases": [
+    "CI 测试流水线中避免每次运行全部 Django 迁移",
+    "推送新迁移后复用已有缓存状态，仅执行增量迁移",
+    "本地开发中配合 --keepdb 复用测试数据库状态"
+   ]
+  },
+  "sha": "9043e75306c5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8dc3f3757d2": {
+  "identity": {
+   "one_liner": "基于 Elixir/OTP 的常驻 IRC bouncer，提供 REST API 与 irssi 风格 PWA 客户端",
+   "review": "grappa-irc 是一个 monorepo 项目，包含服务端 grappa 与客户端 cicchetto。服务端在服务器侧终结 IRC 协议，为每个 (user, network) 运行一个受监督的 OTP 进程，通过 REST 与 Phoenix Channels WebSocket 向客户端推送类型化 JSON；客户端不解析 IRC 协议。数据以 sqlite 存储 scrollback，认证通过 SASL 桥接 NickServ。目前为 Beta 阶段，IRCv3 下游监听 facade 尚在计划中，无推送通知基础设施。",
+   "highlights": [
+    "服务端终结 IRC 协议，客户端仅通过 REST 资源与 WebSocket 事件流交互，传输内容为类型化 JSON",
+    "每个 (user, network) 对应一个受监督的 GenServer 会话，崩溃隔离并由 supervisor 重启，scrollback 持久化于 sqlite",
+    "支持单容器部署、ghcr.io 多架构镜像（amd64/arm64）、.deb/AUR 打包，提供 bin/grappa 运维命令行"
+   ],
+   "use_cases": [
+    "在 VPS 上自托管常驻 IRC 网关，通过浏览器或手机主屏 PWA 访问频道与历史记录",
+    "需要客户端不解析 IRC、以 JSON API 消费消息与事件的接入方式",
+    "从 irssi/weechat/hexchat/goguma 等现有 IRC 客户端经 shottino --ircd 桥接连接 grappa"
+   ]
+  },
+  "sha": "b8dc3f3757d2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d856caf58a22": {
+  "identity": {
+   "one_liner": "IT 基础设施巡检系统：一键巡检 HTTP、MySQL/Redis/Doris、Linux 主机与中间件并产出报告",
+   "review": "IIMS 是以 Python 3.11+ 编写的自托管巡检系统，2.0.0 起仅保留 iims-server 服务端单一形态，数据存于 SQLite。它支持 HTTPS 应用、MySQL/Redis/Doris 数据库、Linux 主机及 Flink CDC/RocketMQ/K8s 中间件巡检，产出自包含 HTML 日报与 Excel 周报，并提供阈值告警、飞书/邮件通知与默认关闭的大模型解读。数据库类型新增需改代码，主机仅覆盖 Linux，系统只读不代改库。",
+   "highlights": [
+    "一键巡检 HTTPS 应用、MySQL/Redis/Doris、Linux 主机与 Flink CDC/RocketMQ/K8s 中间件，产出自包含 HTML 日报与 Excel 周报，可分享到飞书/微信",
+    "支持阈值型主动告警、飞书/SMTP 双通道通知、运维待办闭环与指标时序展示；大模型 AI 解读默认关闭，仅作解读层不参与判定",
+    "提供多用户与项目级角色隔离、密码+TOTP 组合鉴别（MFA）、三类全局职责分离与审批流；附只读 REST API 与 OpenAPI Token 认证"
+   ],
+   "use_cases": [
+    "定时巡检内网 HTTP 应用、数据库与 Linux 主机，生成日报/周报并推送飞书、微信或邮件",
+    "对主机磁盘/内存/CPU、数据库主从延迟、TLS 证书临期等指标做阈值告警与待办闭环",
+    "MySQL 数据库结构对比、慢 SQL 监控与 MySQL→TDSQL-C 每日数据对账场景"
+   ]
+  },
+  "sha": "d856caf58a22",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

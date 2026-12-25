@@ -4652,5 +4652,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d4f14a4ac2c7": {
+  "identity": {
+   "one_liner": "基于 Hono + React 19 + Drizzle ORM 的 pnpm monorepo 全栈后台管理系统",
+   "review": "该项目以 pnpm monorepo 组织，后端用 Hono + PostgreSQL + Redis 提供 API、SSR 与异步任务，前端用 React 19 + Vite + Semi Design 构建管理后台、会员门户与移动审批入口，shared 包统一前后端契约与 Zod 校验。面向需要后台管理系统的开发团队，覆盖认证授权、组织架构、工作流、CMS、支付、IoT 等模块；提供免后端 Demo 模式与 OpenAPI 文档，运行依赖 PostgreSQL 与 Redis，采用 MIT License。",
+   "highlights": [
+    "pnpm monorepo 结构，后端按 ZENITH_ROLES 拆为 api/worker 两种进程角色，可独立扩缩",
+    "认证支持 JWT 双 Token 续期、TOTP 多因素、OAuth2 及 OIDC/SAML/LDAP/AD 企业身份源，含可选多租户与 License 授权",
+    "提供 AGENTS.md 与项目 Skills，支持 AI 工具按 Schema→迁移→路由→页面→Mock 流程端到端生成代码"
+   ],
+   "use_cases": [
+    "需要认证授权、组织架构、权限控制等基础后台能力的管理系统开发",
+    "搭建含审批工作流、通知中心、文件存储、日志审计的内部业务平台",
+    "构建涉及 CMS、支付、会员体系、IoT 等多业务域的企业级后台"
+   ]
+  },
+  "sha": "d4f14a4ac2c7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d959b74e623": {
+  "identity": {
+   "one_liner": "基于 IGDB 数据的游戏信息数据库，以静态 JSON API 形式发布在 GitHub Pages。",
+   "review": "GameDB 从 IGDB 获取游戏、平台、角色、合集、系列与视频数据，通过 update-db 工作流定时更新，并以静态 JSON 文件发布到 GitHub Pages，视频元数据由 YouTube API 补充。数据主要供 LizardByte 项目（如 Sunshine）消费。搜索采用按名称前两字符分桶的轻量索引，支持区域化标题与 Steam/GOG 商店 ID 反向索引；游戏记录无 all.json 聚合文件，Epic 商店未被索引。",
+   "highlights": [
+    "提供游戏、平台、角色、合集、系列、视频等类别的 JSON 端点，数据定期自动更新",
+    "按名称前两个字母数字字符分桶的搜索索引，支持大小写、空格与标点无关的全局匹配",
+    "可选的区域化标题索引和基于 SHA-256 分片的 Steam/GOG 原生商店 ID 反向索引"
+   ],
+   "use_cases": [
+    "需要离线/静态方式查询游戏元数据的应用集成",
+    "通过 Steam 或 GOG 的原生 ID 定位候选游戏记录",
+    "在网页中实现游戏名称搜索并可选地展示区域化标题与封面"
+   ]
+  },
+  "sha": "3d959b74e623",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61094a283c08": {
+  "identity": {
+   "one_liner": "预装多种外数据包装器（FDW）扩展的 Postgres Docker 镜像集合",
+   "review": "该项目将 mysql_fdw、oracle_fdw、mongo_fdw 等多种 FDW 扩展编译打包进官方 Postgres 镜像，并提供包含全部 FDW 的 Datero 引擎镜像（含数据源连接 GUI 和 SQL 编辑器）。用户需通过 CREATE EXTENSION 启用扩展并配置外部数据源凭据后，方可在单条 SELECT 中访问异构数据源。镜像以容器形式分发，可在本地或云端运行。",
+   "highlights": [
+    "提供 9 种单一 FDW 镜像及包含全部 FDW 的 Datero 引擎镜像，覆盖 MySQL、Oracle、MongoDB、MSSQL、Redis、DuckDB 等数据源",
+    "通过 jdbc_fdw 可连接任何提供 JDBC 驱动的数据源，通过 duckdb_fdw 可用 SQL 查询 JSON、Excel、Parquet 等文件类型",
+    "提供按 <postgres版本>_fdw<fdw版本> 命名的镜像标签及各数据源的 Docker Compose 演示配置与测试脚本"
+   ],
+   "use_cases": [
+    "需要在 Postgres 中跨多个异构数据库（关系型或 NoSQL）执行联合 SQL 查询",
+    "需要数据虚拟化或反向 ETL 场景，从 Postgres 内访问外部数据源",
+    "需要快速搭建带 GUI 配置的本地或云端数据枢纽（Datero 引擎镜像）"
+   ]
+  },
+  "sha": "61094a283c08",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04c364b879e1": {
+  "identity": {
+   "one_liner": "纯 Java 实现的线程安全嵌入式键值存储库，采用受 LevelDB 启发的 LSM-tree 架构",
+   "review": "DataStore4J 是一个完全用 Java 编写的嵌入式键值存储库，采用受 LevelDB 启发的 LSM-tree 架构，面向需要在 Java 应用内嵌持久化 KV 存储的开发者。其核心机制包括写前日志（WAL）、内存映射文件配合 Arena 管理避免内存泄漏、LZ4 压缩。需 Java 22+，零配置嵌入使用。README 明确列出限制：compaction 期间崩溃可能导致数据库不一致、大键可能常驻内存、读取对象无 LRU 缓存管理。",
+   "highlights": [
+    "纯 Java 实现，默认无 JNI 或本地代码依赖；支持内存映射文件与 FileChannel 两种 I/O 方式",
+    "写前写入 WAL 日志后再刷写 memtable，并通过 Arena 管理内存映射文件的生命周期",
+    "提供 LZ4（纯 Java 或可选 JNI）与可选 Snappy 压缩，压缩格式一致可切换"
+   ],
+   "use_cases": [
+    "需要在 Java 应用中嵌入持久化键值存储的场景",
+    "使用 Maven/Gradle 引入依赖即可使用的项目（Maven Central 提供 io.github.theuntamed839:DataStore4J）",
+    "可接受当前已知限制（如 compaction 崩溃风险、无 LRU 读取缓存）的开发环境"
+   ]
+  },
+  "sha": "04c364b879e1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a02f0934080f": {
+  "identity": {
+   "one_liner": "Rust + Svelte 构建的 PostgreSQL 自托管 Web SQL 编辑器",
+   "review": "Rustgres 是一个以单个 Docker 镜像分发的 PostgreSQL Web 工作台，README 记录其压缩镜像约 4.3 MB。它提供 SQL 编辑、结果浏览、行内编辑（生成 SQL 后按事务应用）、CSV/JSON/JSONL 导入、外键关系图和历史记录统计。仅支持 Postgres 15–19，不支持事务模式连接池；本身不含 HTTPS，需置于代理之后。适合需要自托管轻量客户端访问 PostgreSQL 的开发者与运维人员。",
+   "highlights": [
+    "提供 SQL 编辑器，支持表/列/函数补全、格式化、Explain 执行计划，以及通过 pg_cancel 在 Postgres 侧取消运行中的语句",
+    "行编辑采用先预览生成的 UPDATE/DELETE 语句、再在单个事务中应用的方式；无 WHERE 的 UPDATE/DELETE、DROP、TRUNCATE 前会要求确认",
+    "支持 CSV/JSON/JSONL 文件导入、最多 60 张表的外键关系图、含筛选/置顶/重跑的历史记录，并提供 Ctrl+K 命令面板等键盘快捷键"
+   ],
+   "use_cases": [
+    "自托管环境中通过浏览器连接和浏览 PostgreSQL 15–19 数据库",
+    "在表格中修改数据并审阅生成的 SQL 后按事务提交",
+    "对 schema 绘制表与外键关系图，或检索/重跑过往查询记录"
+   ]
+  },
+  "sha": "a02f0934080f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

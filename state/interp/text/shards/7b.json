@@ -4585,5 +4585,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9830f8be3577": {
+  "identity": {
+   "one_liner": "自托管文件浏览器与媒体流平台，统一聚合 Google Drive、S3、WebDAV 等多存储源",
+   "review": "Zee-Index 是一个自托管文件浏览与媒体流平台，为 Google Drive、Dropbox、S3/R2/MinIO、WebDAV 和本地存储提供统一界面，支持浏览、搜索、分享与在线播放。面向需要自行部署文件门户的个人或团队，通过 docker compose 一键启动，依赖 PostgreSQL 16、Redis 7 与 Caddy，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "将 Google Drive（含共享盘）、本地磁盘、S3/R2/MinIO、WebDAV 和 Dropbox 各作为一个根目录接入统一文件浏览器",
+    "支持浏览器内视频流播放（字幕、续播）、音频、图片、PDF、代码、Markdown、EPUB、Office 文档和 ZIP 归档预览",
+    "分享链接可设置过期时间、使用次数上限、登录要求、禁止下载与水印，并支持管理员/编辑者/用户/访客四级角色、文件夹密码与 TOTP 两步验证"
+   ],
+   "use_cases": [
+    "自托管聚合多个云存储与本地磁盘，构建统一的文件浏览与搜索入口",
+    "通过带过期、水印、下载限制等选项的链接对外分享文件、文件夹或精选集合",
+    "搭建团队内部文件门户，按角色和邮箱粒度管理访问权限与审计日志"
+   ]
+  },
+  "sha": "9830f8be3577",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54ea6e931896": {
+  "identity": {
+   "one_liner": "面向内部员工的CRM知识与政策问答助手，采用离线ONNX RAG与确定性策略门控",
+   "review": "CKPA 是 SongNhat 内部 CRM 知识与政策助手，面向被授权员工，用于越南语流程检索并附条款原文引用。系统按 RFP Base Scope M 构建：FastAPI 模块化单体（6 个 Bounded Context + ai_gateway，56 个 API 端点）加 Next.js 15 前端，检索用离线 ONNX bi-encoder 加 BM25+/TF-IDF，策略检查（RBAC、Asia/Ho_Chi_Minh 时区生效日期、fail-closed）在应用层以确定性代码实现；不录入客户资料，不执行外部系统操作。安装通过 Docker Compose 启动 PostgreSQL 16 (pgvector) 与 Redis 7，前端运行于 :3000，API 于 :8000。",
+   "highlights": [
+    "提供带原文引用的越南语知识检索，结合 ONNX 离线语义向量、BM25+ 与 char-4gram TF-IDF 混合召回，pgvector 存储向量索引",
+    "在 LLM prompt 之外以确定性代码执行策略控制：RBAC/audience、7+2 状态策略生命周期、Asia/Ho_Chi_Minh 生效日期、6D 软范围、fail-closed（Hold 或 Owner Referral)",
+    "Constrained RAG 管线限制每次 ≤8 段落、6000 输入 token、900 输出 token、≤2 次 LLM 调用，仅在验证与源状态终检后返回 AnswerPackage，禁止流式输出；配套 Celery Worker/Beat 处理 CSV 批处理（≤500 行/批）、定时策略激活与快照过期检查"
+   ],
+   "use_cases": [
+    "内部员工用越南语查询业务流程与政策条款，需要附带原始条款引用与 Critical Fields 结构化输出",
+    "需要将权限、生效日期、版本状态等策略校验置于确定性代码而非 LLM 提示词的政策问答场景",
+    "检测数据缺失或条款冲突时保持回答（Hold）并转交政策负责人（Owner Referral）的合规流程"
+   ]
+  },
+  "sha": "54ea6e931896",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

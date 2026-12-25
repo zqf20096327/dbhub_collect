@@ -51905,5 +51905,1018 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "5a21a3fbe5aa+2": {
+  "fn": "Fozikio/cortex-engine",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "npm version",
+     "npm downloads",
+     "GitHub stars",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    9,
+    6,
+    9
+   ],
+   [
+    "replace",
+    9,
+    12,
+    9,
+    10,
+    [
+     " cortex-engine demo — init, explore, serve"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    14,
+    10,
+    12
+   ],
+   [
+    "replace",
+    14,
+    23,
+    12,
+    13,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    37,
+    13,
+    27
+   ],
+   [
+    "replace",
+    37,
+    39,
+    27,
+    29,
+    [
+     "- **Three storage backends** — local SQLite (default), cloud Firestore, and JSON file (backup/migration). All share one `CortexStore` interface — see docs/storage-backends.md",
+     "- **Atomic transactions** — `withTransaction(fn)` primitive composes multi-step writes. SQLite uses `BEGIN IMMEDIATE` with a per-store mutex; Firestore uses `runTransaction` with a write-routing proxy. See docs/concurrency.md"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    29,
+    30
+   ],
+   [
+    "replace",
+    40,
+    41,
+    30,
+    31,
+    [
+     "- **Typed tool catalogue** — every cognitive tool carries `category` + `whenToUse` + `doNotUse` metadata so LLMs disambiguate cleanly. Browse with `fozikio tools` or `GET /tools`. Auto-generated reference at docs/tools-reference.md"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    72,
+    31,
+    62
+   ],
+   [
+    "replace",
+    72,
+    73,
+    62,
+    63,
+    [
+     "|Module|Role|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    63,
+    64
+   ],
+   [
+    "replace",
+    74,
+    84,
+    64,
+    74,
+    [
+     "|`core`|Foundational types, config, and shared utilities|",
+     "|`engines`|Cognitive processing: memory consolidation, FSRS, graph traversal|",
+     "|`stores`|Persistence layer — SQLite (local), Firestore (cloud), JSON (backup/migration). All implement the shared `CortexStore` interface|",
+     "|`tools`|All 60 cognitive tool implementations (one file per tool)|",
+     "|`mcp`|MCP server, tool registry, and plugin loader|",
+     "|`cognitive`|Higher-order cognitive operations (dream, wander, validate)|",
+     "|`triggers`|Scheduled and event-driven triggers|",
+     "|`bridges`|Adapters for external services and APIs|",
+     "|`providers`|Embedding and LLM provider implementations|",
+     "|`bin`|Entry points: `serve.js` (HTTP + MCP), `cli.js` (admin CLI)|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    96,
+    74,
+    86
+   ],
+   [
+    "replace",
+    96,
+    97,
+    86,
+    87,
+    [
+     "See the **Quick Start** guide for the full 5-minute setup."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    106,
+    87,
+    96
+   ],
+   [
+    "replace",
+    106,
+    107,
+    96,
+    97,
+    [
+     "Each agent gets isolated memory via namespaces. See the **Architecture** section for details."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    97,
+    100
+   ],
+   [
+    "replace",
+    110,
+    111,
+    100,
+    101,
+    [
+     "The fastest path: open an AI agent in an empty directory and say *\"set up a cortex workspace.\"* The agent installs `@fozikio/cortex-engine`, runs `npx fozikio init`, reads the generated files, and is immediately productive. See the **Agent-First Setup** guide for the full walkthrough."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    114,
+    101,
+    104
+   ],
+   [
+    "replace",
+    114,
+    115,
+    104,
+    105,
+    [
+     "**No dashboard currently ships with the package.** Releases 1.0.0 through 1.2.1 bundled one; it stopped being included at 1.2.2 when publishing moved to CI, and it is not coming back in its old form — see #59 for what a replacement needs."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    129,
+    105,
+    119
+   ],
+   [
+    "replace",
+    129,
+    130,
+    119,
+    120,
+    [
+     "The previous UI's source is Fozikio/dashboard — a Vite/React build that still compiles, but predates the REST and CLI changes in 1.3.0 and 1.4.0 and has not been re-integrated."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    197,
+    120,
+    187
+   ],
+   [
+    "replace",
+    197,
+    201,
+    187,
+    188,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    222,
+    188,
+    209
+   ],
+   [
+    "replace",
+    222,
+    223,
+    209,
+    210,
+    [
+     "|Variable|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    224,
+    210,
+    211
+   ],
+   [
+    "replace",
+    224,
+    231,
+    211,
+    218,
+    [
+     "|`CORTEX_API_TOKEN`|Optional|Used by the `cortex-telemetry` hook to send retrieval feedback to the cortex API. Not required to run the MCP server.|",
+     "|`MOONSHOT_API_KEY`|Optional|Required when `llm: kimi` is set. Get one from platform.moonshot.cn.|",
+     "|`OPENAI_API_KEY`|Optional|Required when `llm: openai` is set, or when using any OpenAI-compatible provider without an explicit API key.|",
+     "|`CORTEX_STORE`|Optional|`sqlite` \\|`firestore`. Overrides the config file — meant for containers that ship no config.|",
+     "|`CORTEX_EMBED`|Optional|`built-in` \\|`ollama` \\|`vertex`. Same precedence as above.|",
+     "|`CORTEX_LLM`|Optional|`ollama` \\|`gemini` \\|`anthropic` \\|`openai` \\|`kimi`. Same precedence as above.|",
+     "|`CORTEX_SQLITE_PATH`|Optional|Path to the SQLite file, e.g. a mounted volume (`/data/cortex.db`).|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    232,
+    218,
+    219
+   ],
+   [
+    "replace",
+    232,
+    233,
+    219,
+    220,
+    [
+     "Additional variables are required depending on which providers you enable (Firestore, Vertex AI, etc.). See `docs/` for provider-specific configuration, and `docs/deploy-railway.md` for a hosted deployment with no Ollama — or use the one-click template: Deploy on Railway"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    240,
+    220,
+    227
+   ],
+   [
+    "replace",
+    240,
+    241,
+    227,
+    228,
+    [
+     "cortex-engine ships with Reflex rules — portable YAML-based guardrails that work across any agent runtime, not just Claude Code."
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    228,
+    229
+   ],
+   [
+    "replace",
+    242,
+    243,
+    229,
+    230,
+    [
+     "|Rule|Event|What It Does|"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    230,
+    231
+   ],
+   [
+    "replace",
+    244,
+    247,
+    231,
+    234,
+    [
+     "|`cognitive-grounding`|`prompt_submit`|Nudges the agent to call `query()` before evaluation, design, review, or creation work|",
+     "|`observe-first`|`file_write` / `file_edit`|Warns if writing to memory directories without calling `observe()` or `query()` first|",
+     "|`note-about-doing`|`prompt_submit`|Suggests capturing new threads of thought with `thread_create()`|"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    234,
+    235
+   ],
+   [
+    "replace",
+    248,
+    249,
+    235,
+    236,
+    [
+     "Rules live in `reflex-rules/` as standard Reflex YAML. They're portable — use them with Claude Code, Cursor, Codex, or any runtime with a Reflex adapter. See @fozikio/reflex for the full rule format and tier enforcement."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    258,
+    236,
+    245
+   ],
+   [
+    "replace",
+    258,
+    259,
+    245,
+    246,
+    [
+     "|Skill|When to Use|What It Provides|"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    260,
+    246,
+    247
+   ],
+   [
+    "replace",
+    260,
+    261,
+    247,
+    248,
+    [
+     "|`cortex-memory`|Query, record, and review work|Full memory workflow — query/observe patterns, belief tracking, memory-grounded code review, session patterns|"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    264,
+    248,
+    251
+   ],
+   [
+    "replace",
+    264,
+    265,
+    251,
+    252,
+    [
+     "|Agent|Description|"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    252,
+    253
+   ],
+   [
+    "replace",
+    266,
+    267,
+    253,
+    254,
+    [
+     "|`cortex-researcher`|Deep research agent that queries cortex before external sources, observes novel findings back into memory|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    278,
+    254,
+    265
+   ],
+   [
+    "replace",
+    278,
+    279,
+    265,
+    266,
+    [
+     "|Capability|Tools|"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    266,
+    267
+   ],
+   [
+    "replace",
+    280,
+    295,
+    267,
+    282,
+    [
+     "|**Memory**|`observe`, `query`, `recall`, `wander`, `wonder`, `forget`, `retrieve`, `context`, `feedback`, `query_cross`, `federated_query`|",
+     "|**Beliefs & Reasoning**|`believe`, `belief`, `contradict`, `speculate`, `validate`, `predict`|",
+     "|**Threads**|`thread_create`, `thread_update`, `thread_resolve`, `threads_list`|",
+     "|**Journaling**|`journal_write`, `journal_read`|",
+     "|**Identity**|`evolve`, `evolution_list`|",
+     "|**Social**|`social_read`, `social_update`, `social_draft`, `social_score`|",
+     "|**Graph**|`neighbors`, `suggest_links`, `suggest_tags`, `link`, `graph_report`|",
+     "|**Maintenance**|`dream`, `digest`, `reflect`, `abstract`, `find_duplicates`, `retrieval_audit`, `consolidation_status`|",
+     "|**Vitals**|`vitals_get`, `vitals_set`, `sleep_pressure`|",
+     "|**Reasoning**|`surface`, `ruminate`, `notice`, `intention`, `resolve`|",
+     "|**Content**|`content_create`, `content_list`, `content_update`|",
+     "|**Ops**|`ops_append`, `ops_query`, `ops_update`|",
+     "|**Goals**|`goal_set`|",
+     "|**Agents**|`agent_invoke`|",
+     "|**Stats**|`stats`, `query_explain`|"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    282,
+    283
+   ],
+   [
+    "replace",
+    296,
+    297,
+    283,
+    284,
+    [
+     "The plugin system is still available for custom extensions — see Plugin Docs."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    301,
+    284,
+    288
+   ],
+   [
+    "replace",
+    301,
+    312,
+    288,
+    299,
+    [
+     " - Quick Start — 5-minute setup",
+     " - Storage backends — SQLite vs Firestore vs JSON, migration paths",
+     " - Concurrency model — `withTransaction` contract, single-process invariant, SQLite vs Firestore semantics",
+     " - Tools reference — all 60 tools by category with when-to-use guidance (auto-generated)",
+     " - Multi-agent design — namespace isolation, bridges, federation",
+     " - Design specs — design documents from the v1.2.0 audit-driven refactor",
+     " - Agent-first setup — Workspace initialization walkthrough",
+     "- **Discussions** — Ask questions, share what you've built",
+     "- **Contributing** — How to contribute",
+     "- **Issues** — Open work and known gaps",
+     "- **Security** — Report vulnerabilities"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    314,
+    299,
+    301
+   ],
+   [
+    "replace",
+    314,
+    320,
+    301,
+    302,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    320,
+    322,
+    302,
+    304
+   ],
+   [
+    "replace",
+    322,
+    325,
+    304,
+    307,
+    [
+     "- @fozikio/reflex — Portable safety guardrails for agents. Rules as data, not code.",
+     "- sigil — Agent control surface (archived, no longer maintained).",
+     "- fozikio.com — Documentation and guides"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    327,
+    307,
+    309
+   ],
+   [
+    "replace",
+    327,
+    329,
+    309,
+    310,
+    [
+     "MIT — see LICENSE"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "133843382733+2": {
+  "fn": "sebyx07/better_structure_sql",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "CI",
+     "Gem Version",
+     "License",
+     "Maintained by developerz.ai",
+     "Docs"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    16,
+    7,
+    16
+   ],
+   [
+    "replace",
+    16,
+    45,
+    16,
+    17,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    53,
+    17,
+    25
+   ],
+   [
+    "replace",
+    53,
+    59,
+    25,
+    26,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    61,
+    26,
+    28
+   ],
+   [
+    "replace",
+    61,
+    62,
+    28,
+    29,
+    [
+     "Two tables, `accounts` and `invoices`, are more than 130 lines the first way and 50 the second. Both files in full: `pg_dump.sql`, `better_structure_sql.sql`."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    29,
+    32
+   ],
+   [
+    "replace",
+    65,
+    66,
+    32,
+    33,
+    [
+     "|With Rails' own `structure.sql`|With this gem|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    33,
+    34
+   ],
+   [
+    "replace",
+    67,
+    72,
+    34,
+    39,
+    [
+     "|Needs the database client on every developer machine and in CI, at least as new as the server|Pure Ruby over the connection the app already has|",
+     "|The dump follows the client: `pg_dump` 17 writes `SET transaction_timeout = 0`, which PostgreSQL 16 and older reject on load|Same schema, same bytes on every machine. Between major versions of the server only a few spellings differ|",
+     "|Two branches that each add a migration conflict in the file|One file per table, or a merge driver that merges the single file object by object|",
+     "|An outdated dump is noticed when it breaks someone|`db:schema:verify` fails CI and prints what differs|",
+     "|No record of what the schema was at a deploy|Optional schema versions in the database, with a web UI|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    83,
+    39,
+    50
+   ],
+   [
+    "replace",
+    83,
+    84,
+    50,
+    51,
+    [
+     "`db/structure.sql` is now written and loaded by this gem: `db:migrate`, `db:schema:dump`, `db:schema:load`, `db:prepare` and the test database all use it. MySQL needs `mysql2` or `trilogy` and SQLite needs `sqlite3` in your Gemfile. To try it next to your current dump first, or to come from `schema.rb`: Installation."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    100,
+    51,
+    67
+   ],
+   [
+    "replace",
+    100,
+    111,
+    67,
+    68,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    113,
+    68,
+    70
+   ],
+   [
+    "replace",
+    113,
+    114,
+    70,
+    71,
+    [
+     "The number is the load order. Details: Multi-file output. Every option: Configuration."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    117,
+    71,
+    74
+   ],
+   [
+    "replace",
+    117,
+    118,
+    74,
+    75,
+    [
+     "|Task|Does|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    75,
+    76
+   ],
+   [
+    "replace",
+    119,
+    125,
+    76,
+    82,
+    [
+     "|`db:schema:verify`|Fail when the committed dump and the database differ: CI guide|",
+     "|`db:schema:doctor`|Tell what a dump of your database leaves out|",
+     "|`db:schema:map`|Print the schema as one line per table, for new colleagues and coding agents|",
+     "|`db:schema:diff[3,5]`, `db:schema:history[users]`|Compare stored versions; follow one object through them|",
+     "|`db:schema:store`, `versions`, `cleanup`, `restore[ID]`|Keep schema versions in the database|",
+     "|`db:schema:dump_better`, `load_better`|Dump and load without replacing Rails' own tasks|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    82,
+    83
+   ],
+   [
+    "replace",
+    126,
+    127,
+    83,
+    84,
+    [
+     "Details, exit statuses, Ruby API and events: Usage."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    84,
+    87
+   ],
+   [
+    "replace",
+    130,
+    131,
+    87,
+    88,
+    [
+     "|Object|PostgreSQL|MySQL, MariaDB|SQLite|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    88,
+    89
+   ],
+   [
+    "replace",
+    132,
+    144,
+    89,
+    101,
+    [
+     "|Tables, columns, constraints, indexes, foreign keys|yes|yes|yes|",
+     "|Generated columns, partial and expression indexes|yes|yes, no partial indexes|yes|",
+     "|Partitions|yes|yes|-|",
+     "|Views, triggers|yes|yes|yes|",
+     "|Functions, procedures|yes, and aggregates|yes|-|",
+     "|Comments|yes|yes|-|",
+     "|Extensions, enum and other types, domains, materialized views|yes|-|-|",
+     "|Row level security, rules, collations, text search, extended statistics|yes|-|-|",
+     "|Sequences|yes|MariaDB|-|",
+     "|Scheduled events|-|yes|-|",
+     "|Virtual tables (FTS5, R-Tree)|-|-|yes|",
+     "|Applied migrations|yes|yes|yes|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    101,
+    102
+   ],
+   [
+    "replace",
+    145,
+    146,
+    102,
+    103,
+    [
+     "A dash means that the database has no such object, or keeps it inside the table. Everything in this table is round-trip tested, on the servers listed in `ci.yml`. The details per database: Database adapters."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    103,
+    104
+   ],
+   [
+    "replace",
+    147,
+    148,
+    104,
+    105,
+    [
+     "Only the PostgreSQL schema `public` is dumped, and grants never are: Known limits."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    163,
+    105,
+    120
+   ],
+   [
+    "replace",
+    163,
+    167,
+    120,
+    121,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    169,
+    121,
+    123
+   ],
+   [
+    "replace",
+    169,
+    170,
+    123,
+    124,
+    [
+     "The web UI lists versions, compares two of them object by object and marks changes that lose data. It shows your whole schema, so outside development and test it answers `403 Forbidden` until you say how access is controlled. Details: Schema versions, Web UI."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    173,
+    124,
+    127
+   ],
+   [
+    "replace",
+    173,
+    174,
+    127,
+    128,
+    [
+     "|Topic|Page|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    128,
+    129
+   ],
+   [
+    "replace",
+    175,
+    184,
+    129,
+    138,
+    [
+     "|Install, or move from `schema.rb`|Installation, From schema.rb|",
+     "|Upgrade|Upgrading, CHANGELOG|",
+     "|Options, tasks, Ruby API, events|Configuration, Usage|",
+     "|Drift check in CI|Guide|",
+     "|Large schemas and merge conflicts|Guide|",
+     "|What each database dumps, and what is left out|Database adapters, Known limits|",
+     "|Stored versions, web UI|Schema versions, Web UI|",
+     "|Tutorials|<https://sebyx07.github.io/better_structure_sql/>|",
+     "|Everything on one page, for coding agents|llms.txt|"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    201,
+    138,
+    155
+   ],
+   [
+    "replace",
+    201,
+    202,
+    155,
+    156,
+    [
+     "Pull requests: CONTRIBUTING.md. Working on the code: CLAUDE.md, Architecture, Testing. Vulnerabilities: SECURITY.md, privately."
+    ]
+   ],
+   [
+    "equal",
+    202,
+    203,
+    156,
+    157
+   ],
+   [
+    "replace",
+    203,
+    204,
+    157,
+    158,
+    [
+     "This project is maintained by developerz.ai: its agent triages issues, reviews every pull request, and merges its own and the dependency bots' when CI is green; a maintainer merges the rest. The policy is in `.dz/maintainer/maintainer.yml`. Breaking changes stay with the owner."
+    ]
+   ],
+   [
+    "equal",
+    204,
+    206,
+    158,
+    160
+   ],
+   [
+    "replace",
+    206,
+    208,
+    160,
+    161,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

@@ -4149,5 +4149,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3b4ab51348f3": {
+  "identity": {
+   "one_liner": "通过 DBeaver 已有连接让 AI 工具执行只读 SQL 的 MCP 服务器",
+   "review": "DBeaver MCP 是一个基于 Quarkus 的 MCP 服务器，让 Claude Code、Claude Desktop、Gemini CLI、Codex CLI 等 AI 工具复用 DBeaver 中已配置的连接、保存的凭据、驱动和 SSH 隧道，对数据库执行只读 SQL。每个语句经过词法、语法解析、只读事务、回滚与超时/行数限制四层防护。官方测试支持 PostgreSQL、Oracle、Firebird，其他数据库可通过 Groovy 脚本扩展。需在 DBeaver 中启用 Save password；SSH 主机密钥不校验。",
+   "highlights": [
+    "提供 list_available_connections 和 execute_read_only_query 两个工具，复用 DBeaver 的连接、保存的凭据、驱动与 SSH 隧道",
+    "每条语句经过词法守卫、语法解析、只读事务、回滚/超时/行数限制四层只读防护",
+    "官方测试支持 PostgreSQL 15+、Oracle 11g+、Firebird 2.5+，其他数据库可通过 dialect.groovy 脚本接入"
+   ],
+   "use_cases": [
+    "在 Claude Code、Claude Desktop、Gemini CLI、Codex CLI 等工具中查询 DBeaver 已配置的数据库",
+    "让 AI 以只读方式分析生产或本地数据库数据，且连接使用仅授予 SELECT 权限的数据库用户",
+    "通过 DBeaver 已保存的 SSH 隧道访问内网数据库"
+   ]
+  },
+  "sha": "3b4ab51348f3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9b7d8986990": {
+  "identity": {
+   "one_liner": "Rust 编写的个人 Agent Runtime，以状态机和 SQLite 持久化承载 agent 执行生命周期。",
+   "review": "octog 是一个用 Rust 编写的 Agent Runtime，负责 agent 运行的执行生命周期、权限、资源锁、人工审批、状态持久化与崩溃恢复。agent 能力来自可插拔引擎（ACP 引擎或直连模型的 ModelProviderEngine）。配置仅通过 OCTOG_* 环境变量，当前未发布预编译二进制，需从源码构建，且服务默认仅绑定回环地址、无认证与 TLS。",
+   "highlights": [
+    "支持 ACP 引擎（外部 agent 进程）与 ModelProviderEngine 两类引擎，通过环境变量为交互/后台双通道选择首选与回退引擎",
+    "任务状态、task_events 与 outbox 在单个 SQLite 事务中提交，事件按 event_id 幂等消费；崩溃后 Executing 记录转为 Unknown 并交由人工处理，不自动重试",
+    "提供 Task 生命周期 HTTP API、版本化 JSON Schema、Watchdog SSE 事件流、Inbox 通知与 octog-supervisor 有界升级回滚"
+   ],
+   "use_cases": [
+    "需要持久化任务状态、人工审批与崩溃恢复的 agent 运行托管",
+    "通过 ACP 接入 Claude Code、Codex CLI 等外部 agent 进程，或直接调用 OpenAI/OpenAI 兼容模型端点",
+    "本地单机部署中通过 HTTP API 管理任务生命周期并接收 Watchdog 超时事件"
+   ]
+  },
+  "sha": "d9b7d8986990",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

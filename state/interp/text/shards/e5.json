@@ -3824,5 +3824,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d456d306cdfc": {
+  "identity": {
+   "one_liner": "本地 llama.cpp 基准测试平台：在自己机器上跑测速，并共享结果数据库",
+   "review": "LlamaToaster 用于在自己 GPU/CPU 机器上基准测试 llama.cpp，回答 GGUF 模型能否在本地运行、实际 prefill/生成速度及启动参数如何设置。它只下载 GGUF 头（约 10-15 MB）即可用 llama-fit-params 判断内存适配，自动尝试 K/V 缓存量化组合，并将测试结果上传到共享数据库供自然语言查询。支持自托管，或以 worker 接入官方托管实例（封闭测试）。技术栈为 Fastify+SQLite 服务端、React 客户端、拉取式 worker。",
+   "highlights": [
+    "仅获取模型 GGUF 头并填充为稀疏文件，在本地运行 llama.cpp 的 llama-fit-params 判断模型是否适配当前内存",
+    "自动测试全部 64 组 K/V 缓存量化类型对（开/关 flash attention），每组约半秒且不加载权重",
+    "索引约 400 万个 GGUF 文件（按 sha256 键控），支持 Hugging Face 上的量化下载；跨 Windows/Linux/macOS，覆盖 CPU、Vulkan、CUDA、ROCm、SYCL、OpenVINO、Metal 后端"
+   ],
+   "use_cases": [
+    "下载大模型前判断其在本地机器的内存适配情况与实际推理速度",
+    "为特定硬件扫描 llama.cpp 启动参数（上下文×层数、flash attention、K/V 缓存类型、CPU 线程）",
+    "以 worker 接入共享结果库贡献数据，或完全自托管私有实例"
+   ]
+  },
+  "sha": "d456d306cdfc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c565ac8edef": {
+  "identity": {
+   "one_liner": "Shabad OS 的 monorepo，包含锡克经文展示、数据库与古木基文本工具",
+   "review": "该仓库集中开发 Shabad OS 的全部项目：面向 gurdwara、直播和电视频道的 Presenter，iOS/Android/Web 应用，锡克经文与 Panthic 文本数据库，以及古木基文本处理、字体、设计等包。经文内容只从数据库读取，应用离线可用。克隆时可用 sparse-checkout 跳过 database/collections 下 154k JSON 文件（600MB+）。",
+   "highlights": [
+    "包含 Presenter 应用、iOS/Android/Web 应用、经文数据库及古木基文本处理、字体等包",
+    "Gurbani 内容仅从数据库读取，应用支持完全离线运行",
+    "提供 sparse-checkout 方式跳过 600MB+ 的 collections 语料库"
+   ],
+   "use_cases": [
+    "gurdwara、直播与电视频道展示 Gurbani",
+    "需要锡克经文文本数据的开发用途",
+    "古木基文本处理（停顿、larivaar、发音、行类型）"
+   ]
+  },
+  "sha": "7c565ac8edef",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a27a1cccb3c": {
+  "identity": {
+   "one_liner": "基于单一 JSON 清单为多模块 SDK 构建执行 CI 门禁检查的工具",
+   "review": "build-board 是一个面向多模块 SDK/固件构建的 CI 门禁工具：用户在 JSON 清单中描述模块依赖与阈值，工具据此计算构建顺序与重建集合，检查覆盖率、SARIF 静态分析、ML 性能回退、许可证白名单和 SDK tag 固定，并生成静态页面、在 SQLite 记录快照、经只读 JSON API 提供查询。仅需 Python 3.10+ 与标准库，除 train 外不执行构建。",
+   "highlights": [
+    "从一个 JSON 清单计算多模块构建顺序（拓扑分层），并通过 git diff 映射变更文件到受影响模块，输出重建集合",
+    "支持多种门禁：最低行覆盖率（Cobertura XML/lcov）、SARIF/cppcheck/Klocwork/Parasoft XML 静态分析错误数上限、ML 推理 p50/p95/吞吐量相对基线的回归百分比、SPDX 许可证白名单、flash/RAM 尩预算、JUnit XML 测试结果",
+    "提供 record 命令将构建快照写入 SQLite，serve 启动只读 API（/api/latest、/api/history、/api/health），并生成静态构建页面；另有 train 命令在多 git 仓库上批量测试补丁组合并发布可回滚的签名 release"
+   ],
+   "use_cases": [
+    "多模块相互依赖的 SDK 或固件项目，需要在 CI 中确定构建顺序和变更后的重建范围",
+    "需要在流水线中加入覆盖率、静态分析、ML 模型性能回退或许可证合规的退出码门禁",
+    "需要保存构建历史快照并通过 JSON API 或静态页面查看各模块检查结果"
+   ]
+  },
+  "sha": "6a27a1cccb3c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

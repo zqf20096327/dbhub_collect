@@ -59162,5 +59162,1099 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "9010acf911fe+2": {
+  "fn": "Dicklesworthstone/frankensqlite",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "FrankenSQLite — a Frankenstein monster building a database engine at his workbench"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " FrankenSQLite "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " An independent ground-up Rust reimplementation of SQLite with page-level MVCC concurrent-writer support. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    17,
+    6,
+    9,
+    [
+     " License: MIT+Rider",
+     " Rust",
+     " unsafe only in VFS + C ABI"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    63,
+    9,
+    55
+   ],
+   [
+    "replace",
+    63,
+    64,
+    55,
+    56,
+    [
+     "|Feature|C SQLite|FrankenSQLite|"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    56,
+    57
+   ],
+   [
+    "replace",
+    65,
+    77,
+    57,
+    69,
+    [
+     "|Concurrent writers|1 (file-level lock)|Many by design (page-level MVCC with SSI); full concurrent-writer certification remains gated on the correctness gates below|",
+     "|Isolation level|SERIALIZABLE (by serializing)|SERIALIZABLE (SSI for concurrent mode)|",
+     "|Concurrent readers|Many (WAL; 5 read-mark slots by default)|Many (Compat: same 5 read-mark slots; Native: bounded by txn-slot capacity, no WAL-index cap)|",
+     "|Memory safety|Manual (C)|Core engine is safe Rust; `unsafe` is limited to `fsqlite-vfs` (mmap/shm) and the optional `fsqlite-c-api` shim (FFI)|",
+     "|Data races|Possible (careful C)|Prevented inside the Rust engine by ownership and type-system checks|",
+     "|File format|SQLite 3.x|SQLite 3.x layout; UTF-8 and UTF-16le/be text encodings are admitted for reads and writes, with parity verification deepest on the UTF-8 surface|",
+     "|Self-healing storage|No|Opt-in (`PRAGMA raptorq_repair_symbols = N`, default 0): native file-backed connections with a blocking pool generate WAL repair symbols asynchronously, and a writable open of an opted-in database repairs damaged WAL frames from them; the main database file is not covered|",
+     "|Page-level encryption|No (commercial SEE extension)|Built-in compatibility page-level encryption (XChaCha20-Poly1305 DEK/KEK, Argon2id, `<db>-key` sidecar, `PRAGMA key`/`hexkey`/`rekey`/`hexrekey` with O(1) KEK re-wrap); `fsqlite-c-api` has no `sqlite3_key`/`sqlite3_rekey` yet and Native ECS encrypt-then-code remains design-only|",
+     "|SQL dialect|Full|Large and growing subset; parser coverage exceeds full execution parity today|",
+     "|Extensions|FTS3/4/5, R-tree, JSON1, etc.|FTS5, JSON1, R-tree/geopoly, ICU, and misc (`generate_series`) wired in live engine; session is a library facade; FTS3/4 are helper-level only|",
+     "|Cross-process MVCC|No|Partial (shared-memory coordination, bounded by the measured harness scale)|",
+     "|Embedded, zero-config|Yes|Yes|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    69,
+    72
+   ],
+   [
+    "replace",
+    80,
+    81,
+    72,
+    73,
+    [
+     "The frankensqlite-mega-skill skill on Jeffrey's Skills.md teaches Claude Code, Codex and other coding"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    83,
+    73,
+    75
+   ],
+   [
+    "delete",
+    83,
+    85,
+    75,
+    75
+   ],
+   [
+    "equal",
+    85,
+    103,
+    75,
+    93
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "a02f0934080f+2": {
+  "fn": "ricardojvsoares/Rustgres",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    1,
+    [
+     "Rustgres"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    10,
+    1,
+    7
+   ],
+   [
+    "replace",
+    10,
+    11,
+    7,
+    8,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    8,
+    9
+   ],
+   [
+    "replace",
+    12,
+    16,
+    9,
+    10,
+    [
+     " Rustgres: the schema tree on the left, a query with its result on the right"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    10,
+    11
+   ],
+   [
+    "replace",
+    17,
+    18,
+    11,
+    12,
+    [
+     "|4.3 MB|0.17 s|277 KB|7 MB|"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    12,
+    13
+   ],
+   [
+    "replace",
+    19,
+    20,
+    13,
+    14,
+    [
+     "|compressed image|from start to ready|first page load, with fonts|memory while reading 1,000,000 rows|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    14,
+    15
+   ],
+   [
+    "replace",
+    21,
+    22,
+    15,
+    16,
+    [
+     "How these are measured. CI fails if they grow past their limits."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    16,
+    17
+   ],
+   [
+    "replace",
+    23,
+    27,
+    17,
+    21,
+    [
+     "Quick start · Connecting ·",
+     "Using it · Shortcuts ·",
+     "Settings · Your data ·",
+     "Security · Development"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    34,
+    21,
+    28
+   ],
+   [
+    "replace",
+    34,
+    35,
+    28,
+    29,
+    [
+     " million rows, or jump to the last one."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    29,
+    30
+   ],
+   [
+    "replace",
+    36,
+    37,
+    30,
+    31,
+    [
+     " statements, then apply them in one transaction."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    31,
+    32
+   ],
+   [
+    "replace",
+    38,
+    39,
+    32,
+    33,
+    [
+     " functions, formats SQL, and stops a running statement in Postgres itself."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    33,
+    34
+   ],
+   [
+    "replace",
+    40,
+    41,
+    34,
+    35,
+    [
+     " which queries are slow."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    35,
+    38
+   ],
+   [
+    "replace",
+    44,
+    45,
+    38,
+    39,
+    [
+     "A query over a million rows, a jump to the last one, then a price edited from the keyboard and reviewed as SQL"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    112,
+    39,
+    106
+   ],
+   [
+    "replace",
+    112,
+    116,
+    106,
+    107,
+    [
+     " A table with an edited cell and a deleted row, and a button to review 2 changes"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    107,
+    108
+   ],
+   [
+    "replace",
+    117,
+    121,
+    108,
+    109,
+    [
+     " The DELETE and UPDATE statements for these changes, with an Apply button"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    131,
+    109,
+    119
+   ],
+   [
+    "replace",
+    131,
+    135,
+    119,
+    120,
+    [
+     " A CSV file matched with the columns of a table, and a note that one value would be changed"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    142,
+    120,
+    127
+   ],
+   [
+    "replace",
+    142,
+    146,
+    127,
+    128,
+    [
+     " The menu of a table in the explorer"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    154,
+    128,
+    136
+   ],
+   [
+    "replace",
+    154,
+    158,
+    136,
+    137,
+    [
+     " Seven tables joined by lines that show their foreign keys"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    166,
+    137,
+    145
+   ],
+   [
+    "replace",
+    166,
+    170,
+    145,
+    146,
+    [
+     " The history, with filters for succeeded, failed, cancelled and pinned statements"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    146,
+    147
+   ],
+   [
+    "replace",
+    171,
+    175,
+    147,
+    148,
+    [
+     " Queries with their fastest, average and slowest run, and the recent runs of one of them"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    182,
+    148,
+    155
+   ],
+   [
+    "replace",
+    182,
+    186,
+    155,
+    156,
+    [
+     " The editor settings"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    192,
+    156,
+    162
+   ],
+   [
+    "replace",
+    192,
+    193,
+    162,
+    163,
+    [
+     "|Shortcut|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    163,
+    164
+   ],
+   [
+    "replace",
+    194,
+    210,
+    164,
+    180,
+    [
+     "|`Ctrl+K`|Find any command|",
+     "|`Ctrl+P`|Open a table by name|",
+     "|`Ctrl+Enter`|Run the selection, or the statement at the cursor|",
+     "|`Ctrl+Shift+Enter`|Run everything|",
+     "|`Esc`|Stop the running statement|",
+     "|`Ctrl+Shift+F`|Format|",
+     "|`Ctrl+S`|Save the query|",
+     "|`Ctrl+Space`|Ask for suggestions|",
+     "|`Alt+E`|Explain|",
+     "|`Alt+H`|Search the history|",
+     "|`Alt+N`, `Alt+W`|New tab, close tab|",
+     "|`Alt+B`, `Alt+J`|Show or hide the sidebar, the results|",
+     "|`Alt+Up`, `Alt+Down`|Sort by the selected column|",
+     "|`Ctrl+End`|Go to the last row|",
+     "|`Shift+F10`|Open the menu of the selected object|",
+     "|`Ctrl+,`|Settings|"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    213,
+    180,
+    183
+   ],
+   [
+    "replace",
+    213,
+    214,
+    183,
+    184,
+    [
+     "|Variable|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    184,
+    185
+   ],
+   [
+    "replace",
+    215,
+    222,
+    185,
+    192,
+    [
+     "|`RUSTGRES_PASSWORD`|none, required|The password to log in with|",
+     "|`RUSTGRES_PASSWORD_FILE`||A file that holds the password, instead of the variable above|",
+     "|`DATABASE_URL`||A connection that is always in the list|",
+     "|`RUSTGRES_KEY`|generated in `/data`|64 hexadecimal characters that encrypt saved database passwords. Create one with `openssl rand -hex 32`|",
+     "|`RUSTGRES_SECURE_COOKIE`|`false`|Set to `true` behind HTTPS|",
+     "|`RUSTGRES_PORT`|`8432`|The port inside the container|",
+     "|`RUSTGRES_DATA_DIR`|`/data`|Where data is stored|"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    253,
+    192,
+    223
+   ],
+   [
+    "replace",
+    253,
+    257,
+    223,
+    227,
+    [
+     " connections from this computer only. Rustgres itself does not speak HTTPS. To",
+     " reach it from elsewhere, put an HTTPS proxy in front of it and set",
+     " `RUSTGRES_SECURE_COOKIE=true`. If logging in then fails with \"Requests from",
+     " other sites are not allowed\", make the proxy pass on the `Host` header."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    227,
+    228
+   ],
+   [
+    "replace",
+    258,
+    261,
+    228,
+    231,
+    [
+     " passwords are encrypted, but anyone who copies the whole volume can decrypt",
+     " them, unless you supply `RUSTGRES_KEY` from somewhere else. If you lose the",
+     " key, you have to enter the passwords again."
+    ]
+   ],
+   [
+    "equal",
+    261,
+    262,
+    231,
+    232
+   ],
+   [
+    "replace",
+    262,
+    268,
+    232,
+    238,
+    [
+     " stored, and pinned ones are kept for longer. Rustgres replaces the password in",
+     " `PASSWORD '…'` and in connection strings with stars first, and does not run",
+     " such a statement again until you put the password back. It cannot recognise",
+     " other secrets, such as a key that you insert into a table. Open tabs and saved",
+     " queries are stored exactly as you wrote them. \"Clear history\" in `Ctrl+K`",
+     " deletes a connection's history."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    269,
+    238,
+    239
+   ],
+   [
+    "replace",
+    269,
+    270,
+    239,
+    240,
+    [
+     " Connect as a database role that may only read if it matters."
+    ]
+   ],
+   [
+    "equal",
+    270,
+    277,
+    240,
+    247
+   ],
+   [
+    "replace",
+    277,
+    282,
+    247,
+    252,
+    [
+     " you can scroll it. This delays vacuum, may use temporary disk space, and makes",
+     " `ALTER TABLE` and similar statements on that table wait. It ends when you run",
+     " something else in that tab, close the tab, or after 5 minutes without",
+     " scrolling. Schema changes that you run in Rustgres close such results",
+     " themselves. Other programs, such as a migration tool, have to wait."
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    252,
+    253
+   ],
+   [
+    "replace",
+    283,
+    284,
+    253,
+    254,
+    [
+     " only the work for the rows you have seen."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    285,
+    254,
+    255
+   ],
+   [
+    "replace",
+    285,
+    289,
+    255,
+    259,
+    [
+     " committed at once, as in `psql`. Rustgres goes by the function's volatility.",
+     " Postgres treats functions as `VOLATILE` unless they are declared otherwise, so",
+     " declare read-only ones `STABLE` to see the first rows of a large result",
+     " sooner. Functions called only through operators or casts are not noticed."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    290,
+    259,
+    260
+   ],
+   [
+    "replace",
+    290,
+    291,
+    260,
+    261,
+    [
+     " open transactions. The text of your tabs is kept."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    261,
+    262
+   ],
+   [
+    "replace",
+    292,
+    293,
+    262,
+    263,
+    [
+     " you opened."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    263,
+    264
+   ],
+   [
+    "replace",
+    294,
+    296,
+    264,
+    266,
+    [
+     " keys delete or clear the rows that refer to it. Rustgres names those tables",
+     " before you confirm."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    266,
+    267
+   ],
+   [
+    "replace",
+    297,
+    298,
+    267,
+    268,
+    [
+     " as used sequence numbers, are not undone."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    268,
+    269
+   ],
+   [
+    "replace",
+    299,
+    300,
+    269,
+    270,
+    [
+     " show their first 10,000 rows."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    306,
+    270,
+    276
+   ],
+   [
+    "replace",
+    306,
+    307,
+    276,
+    277,
+    [
+     "||Measured|Limit|"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    277,
+    278
+   ],
+   [
+    "replace",
+    308,
+    314,
+    278,
+    284,
+    [
+     "|Image, compressed|4.3 MB|20 MB|",
+     "|Start until ready|0.16 s|1 s|",
+     "|First page load, compressed|278 KB|300 KB|",
+     "|Memory when idle|3 MB|30 MB|",
+     "|Memory while reading 1,000,000 rows|7 MB|60 MB|",
+     "|Memory while importing 1,000,000 rows|16 MB|60 MB|"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    323,
+    284,
+    293
+   ],
+   [
+    "replace",
+    323,
+    334,
+    293,
+    294,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    342,
+    294,
+    302
+   ],
+   [
+    "replace",
+    342,
+    343,
+    302,
+    303,
+    [
+     "docs/brand/DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    343,
+    345,
+    303,
+    305
+   ],
+   [
+    "replace",
+    345,
+    347,
+    305,
+    307,
+    [
+     "`site/` is the website. docs/ARCHITECTURE.md explains how",
+     "they work, and docs/ROADMAP.md lists what is planned."
+    ]
+   ],
+   [
+    "equal",
+    347,
+    353,
+    307,
+    313
+   ],
+   [
+    "replace",
+    353,
+    358,
+    313,
+    314,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    359,
+    314,
+    315
+   ],
+   [
+    "replace",
+    359,
+    361,
+    315,
+    316,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "fb959a3765be+2": {
+  "fn": "rvcas/spatter",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Spatter "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Typed SQL query builder for Blood, built over Blood's `sql` service."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "**Documentation**"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    23,
+    7,
+    23
+   ],
+   [
+    "replace",
+    23,
+    65,
+    23,
+    24,
+    [
+     "…（42 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    69,
+    24,
+    28
+   ],
+   [
+    "replace",
+    69,
+    70,
+    28,
+    29,
+    [
+     "|Database|Module|Highlights|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    29,
+    30
+   ],
+   [
+    "replace",
+    71,
+    74,
+    30,
+    33,
+    [
+     "|**PostgreSQL**|`spatter.pg`|`$1` placeholders, schemas, `RETURNING`, `ON CONFLICT`, `DISTINCT ON`, `ILIKE`, `JSONB`, regex, `FOR UPDATE`|",
+     "|**MySQL**|`spatter.mysql`|Backticks, `?` placeholders, `INSERT IGNORE`, `ON DUPLICATE KEY UPDATE`, InnoDB foreign keys, `FOR UPDATE`|",
+     "|**SQLite**|`spatter.sqlite`|SQLite 3.35+ `STRICT`, `WITHOUT ROWID`, `AUTOINCREMENT`, `RETURNING`, `ON CONFLICT`, `INSERT OR IGNORE/REPLACE`|"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    33,
+    34
+   ],
+   [
+    "replace",
+    75,
+    76,
+    34,
+    35,
+    [
+     "Unsupported clauses for a dialect (such as `RETURNING` on MySQL or `FOR UPDATE` on SQLite) are rejected at compile time. See the full capability matrix, schema diffing & migrations, and the optional `spatter.cli` package."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    85,
+    35,
+    44
+   ],
+   [
+    "replace",
+    85,
+    86,
+    44,
+    45,
+    [
+     "Docs live in `docs/` (Astro + Nimbus):"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    92,
+    45,
+    51
+   ],
+   [
+    "delete",
+    92,
+    93,
+    51,
+    51
+   ],
+   [
+    "equal",
+    93,
+    94,
+    51,
+    52
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

@@ -4753,5 +4753,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a5f5e57b6270": {
+  "identity": {
+   "one_liner": "在 SQL 中运行 AI 函数的推理引擎，基于 Apache DataFusion。",
+   "review": "Quail 是一个面向 SQL 内 AI 函数的开源推理引擎，提供 Python 和 Rust API，支持对文本列进行过滤、连接、分类和信息抽取。引擎基于 Apache DataFusion 构建，联合优化查询执行与模型推理，实现自定义 KV 缓存管理、调度与批处理算法及共享前缀注意力的 GPU 内核。安装方式为 uv pip install quail-engine，采用 MIT 许可。",
+   "highlights": [
+    "提供 Python 与 Rust API，支持过滤、连接、分类、信息抽取等 AI 函数，可用于任意文本列",
+    "基于 Apache DataFusion 实现查询执行与模型推理的联合优化，包含自定义 KV 缓存管理、调度与批处理算法",
+    "针对共享前缀注意力实现专用 GPU 内核，并在执行中采用自适应推测解码草稿长度与自适应 KV 内存分配"
+   ],
+   "use_cases": [
+    "对客户评论等文本列执行 SQL 分类查询",
+    "分析 agent 轨迹，统计测试失败后编辑的文件类型",
+    "从整个文档中抽取信息并进行 SQL 过滤或连接操作"
+   ]
+  },
+  "sha": "a5f5e57b6270",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "32c1a0006e07": {
+  "identity": {
+   "one_liner": "面向 Oracle Fusion Cloud ERP 的只读 JDBC 驱动，经 BI Publisher 报表执行 SQL",
+   "review": "OFJDBC 是一个 MIT 许可的只读 JDBC 驱动，让用户通过 DBeaver、IntelliJ IDEA 等现有 SQL 客户端直接查询 Oracle Fusion 云环境，无需中间服务。查询经客户自行上传的 BI Publisher 报表执行，另提供 REST、RODS 模式和本地 DuckDB 工作区（DUCK）。安装需管理员先上传四个报表/数据模型文件，驱动需 Java 11+。附带的训练数据库为本地 DuckDB 文件，供无 Fusion 账号的用户练习。",
+   "highlights": [
+    "提供 FUSION、REST、RODS、DUCK、OFJDBC 等模式，支持本地表、视图、快照、DIFF 及 Parquet/CSV 导出",
+    "包含 HEALTH_CHECK、ESS_ERRORS、DIFF_FEATURES 等预置视图，以及 HELP、CHECK SETUP、SEARCH 等驱动命令",
+    "支持用户名密码、浏览器 SSO（MFA）和 OAuth 2.0 客户端凭证三种认证方式"
+   ],
+   "use_cases": [
+    "在 DBeaver 中查询 Fusion 表、排查导入失败和调度进程错误",
+    "对比 DEV 与 TEST 环境配置差异、追踪 Oracle Integration 运行记录",
+    "无 Fusion 账号时用本地 DuckDB 训练库练习 Fusion SQL（145 道练习题）"
+   ]
+  },
+  "sha": "32c1a0006e07",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6a204867952": {
+  "identity": {
+   "one_liner": "基于 Rust 与 SQLite 的只读 Git 仓库 Web 浏览界面",
+   "review": "GitView 用 view-index 将本地 Git 仓库历史同步进 SQLite，再由 view-webui 以无 JavaScript 的服务端渲染 HTML 展示树、blob、log、commit、diff、分支与标签视图。查询时沿预存的 last_commit_id 指针逐跳取路径历史，不读取 Git 对象；代价是数据库更大且每次推送后需重新同步。适合自托管只读浏览仓库的场景。",
+   "highlights": [
+    "部署为两个二进制加一个 SQLite 文件",
+    "提供树、blob、log、commit、diff、分支与标签视图，含语法高亮、Markdown 预览及 raw 文件与 patch 下载",
+    "路径历史在索引期预计算，查询按指针逐提交索引查找，不做树 diff 与 Git 对象读取"
+   ],
+   "use_cases": [
+    "自托管只读 Git 仓库浏览站点",
+    "需要快速查看文件路径历史的场景",
+    "配合 post-receive 钩子或定时器触发同步的只读镜像展示"
+   ]
+  },
+  "sha": "e6a204867952",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

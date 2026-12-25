@@ -56477,5 +56477,612 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "edd54c32bfe1+2": {
+  "fn": "3j27/sqlite2shell",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "replace",
+    3,
+    4,
+    3,
+    4,
+    [
+     "(affecting SQLite through 3.55.0). This repository contains minimal,"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    8,
+    4,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "> remote or unauthenticated exploit. The payloads depend on the specific"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "demo"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    18,
+    13,
+    18
+   ],
+   [
+    "replace",
+    18,
+    20,
+    18,
+    20,
+    [
+     " `fts5MergePrefixLists()` write 52 bytes (60 bytes on macOS) past a",
+     " 16384-byte merge output buffer."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    23,
+    21,
+    23,
+    [
+     " tcache poisoning. Crafted SQL then makes SQLite release a forged `Mem`",
+     " object whose destructor calls `system(\"/bin/sh\")`."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    23,
+    24
+   ],
+   [
+    "replace",
+    24,
+    26,
+    24,
+    26,
+    [
+     " `Fts5ExprNode`. The forged node eventually calls a code gadget that runs",
+     " `system(\"/bin/sh\")`."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    36,
+    26,
+    36
+   ],
+   [
+    "replace",
+    36,
+    38,
+    36,
+    38,
+    [
+     " at a random base address instead of a fixed one. Modern Linux and macOS",
+     " binaries are PIE by default."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    41,
+    39,
+    41,
+    [
+     " mitigation that randomizes where executables, libraries, heap, and stack",
+     " are mapped on every run."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    41,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     "enabled**. Each target handles this differently:"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    45,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "|Target|PIE / ASLR handling|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    47,
+    48
+   ],
+   [
+    "replace",
+    48,
+    51,
+    48,
+    51,
+    [
+     "|`cli-main/final/`|SQLite 3.53.0 is built from the unmodified sources as a **non-PIE** executable (`-fno-pie -no-pie`), and ASLR is disabled with `setarch -R`.|",
+     "|`stock-sys/`|The system `/usr/bin/sqlite3` 3.54.1 is PIE and is **not** rebuilt. `setarch -R` fixes the PIE load base at `0xaaaaaaaa0000`, and the payload calls a gadget at a fixed offset from that base.|",
+     "|`macos/`|The stock 3.53.0 CLI build is PIE. `lldb` sets `target.disable-aslr true` to fix the executable base (macOS arm64 ignores `-no_pie`). `MallocMaxMagazines=1` is also set to make the libmalloc layout deterministic.|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    53,
+    51,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     "interactive output-mode heap layout. The Linux runners additionally stage the"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    54,
+    55
+   ],
+   [
+    "replace",
+    55,
+    56,
+    55,
+    56,
+    [
+     "the database pathname length. **These are deliberate PoC relaxations:** with"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    67,
+    56,
+    67
+   ],
+   [
+    "replace",
+    67,
+    68,
+    67,
+    68,
+    [
+     " aarch64 PIE, stripped, FTS5 enabled"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    68,
+    69
+   ],
+   [
+    "replace",
+    69,
+    70,
+    69,
+    70,
+    [
+     " (`script`, `setarch`)"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    77,
+    70,
+    77
+   ],
+   [
+    "replace",
+    77,
+    79,
+    77,
+    79,
+    [
+     " overflow with AddressSanitizer, but shell execution was only achieved on the",
+     " stock 3.53.0 CLI build."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    79,
+    82
+   ],
+   [
+    "replace",
+    82,
+    83,
+    82,
+    83,
+    [
+     "|Directory|Target|Result|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    83,
+    84
+   ],
+   [
+    "replace",
+    84,
+    87,
+    84,
+    87,
+    [
+     "|`cli-main/final/`|SQLite 3.53.0 CLI built from unmodified sources (Linux aarch64, non-PIE, glibc)|`/bin/sh` via tcache poisoning -> `system@plt`|",
+     "|`stock-sys/`|Stock `/usr/bin/sqlite3` 3.54.1 (Linux aarch64 PIE, stripped)|`/bin/sh` via tcache poisoning -> system-call gadget|",
+     "|`macos/`|Stock SQLite 3.53.0 CLI built from unmodified sources (macOS 26.6.2 arm64)|`/bin/sh` via libmalloc class-16384 `Fts5ExprNode` forgery -> system gadget|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    94,
+    87,
+    94
+   ],
+   [
+    "replace",
+    94,
+    130,
+    94,
+    95,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    136,
+    95,
+    101
+   ],
+   [
+    "replace",
+    136,
+    137,
+    101,
+    102,
+    [
+     "Requires GCC and Python 3. This builds a non-PIE SQLite 3.53.0 CLI from the"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    174,
+    102,
+    139
+   ],
+   [
+    "replace",
+    174,
+    175,
+    139,
+    140,
+    [
+     "typed key by key, `id`, and `exit` followed by the crash. See"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    189,
+    140,
+    154
+   ],
+   [
+    "replace",
+    189,
+    190,
+    154,
+    155,
+    [
+     "layout. The process stops with `EXC_BAD_ACCESS` after the spawned shell exits."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    195,
+    155,
+    160
+   ],
+   [
+    "replace",
+    195,
+    196,
+    160,
+    161,
+    [
+     " conditions."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    161,
+    162
+   ],
+   [
+    "replace",
+    197,
+    198,
+    162,
+    163,
+    [
+     " notes."
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    163,
+    164
+   ],
+   [
+    "replace",
+    199,
+    200,
+    164,
+    165,
+    [
+     " demo end to end."
+    ]
+   ],
+   [
+    "equal",
+    200,
+    204,
+    165,
+    169
+   ],
+   [
+    "replace",
+    204,
+    205,
+    169,
+    170,
+    [
+     " `sqlite3.c`. The payload lives in the malicious database and the query."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    170,
+    171
+   ],
+   [
+    "replace",
+    206,
+    207,
+    171,
+    172,
+    [
+     " `exploit.sql` are included so the exploits can be run without rebuilding."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    172,
+    173
+   ],
+   [
+    "replace",
+    208,
+    210,
+    173,
+    175,
+    [
+     " length; the Linux `run.sh` scripts stage a copy under `/tmp` at the tuned",
+     " path length so they work from any checkout location."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    175,
+    176
+   ],
+   [
+    "replace",
+    211,
+    212,
+    176,
+    177,
+    [
+     " Python caches, and core dumps are ignored by `.gitignore`."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    216,
+    177,
+    181
+   ],
+   [
+    "replace",
+    216,
+    219,
+    181,
+    184,
+    [
+     " `fts5MergePrefixLists()`, reported by Qi Qin of depthfirst —",
+     " CVE record,",
+     " VulnCheck advisory."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    184,
+    185
+   ],
+   [
+    "replace",
+    220,
+    222,
+    185,
+    187,
+    [
+     " Heap buffer overflow in FTS5 prefix queries",
+     " (thread `e3053768...`)."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    187,
+    188
+   ],
+   [
+    "replace",
+    223,
+    225,
+    188,
+    190,
+    [
+     " sqlite/sqlite commit `2e21a28e`",
+     " (Fossil check-in `89c3edfb3a`, 2026-12-16)."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    226,
+    190,
+    191
+   ],
+   [
+    "replace",
+    226,
+    233,
+    191,
+    198,
+    [
+     " analysis:** Antonio Cheong (@acheong08) —",
+     " acheong08/CVE-2026-145459,",
+     " commit",
+     " `16e091bb893e4774978cec17f78cd9d754ec7283`.",
+     " That repository documents the CVE-2026-145459 MobileBackup path issue and",
+     " chains it with a separate FTS5 prefix-list overflow in",
+     " `fts5MergePrefixLists`."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    198,
+    199
+   ],
+   [
+    "replace",
+    234,
+    235,
+    199,
+    200,
+    [
+     " github.com/sqlite/sqlite."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

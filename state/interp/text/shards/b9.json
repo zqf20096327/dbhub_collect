@@ -4221,5 +4221,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b382bd8c691a": {
+  "identity": {
+   "one_liner": "自托管健身追踪应用，用 Go 后端记录力量训练、饮食与体重",
+   "review": "Lyftr 是一个自托管的健身追踪应用，将力量训练、饮食记录和体重数据保存在用户自己的服务器上。用户通过 Docker 部署服务，可使用 Web 端或 Android APK 访问，首个注册账号即拥有服务器。训练数据支持导出为 JSON/CSV，也可从 CSV 导入训练记录，采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "记录力量训练、饮食与体重三类数据，包含 800 多个带图示与说明的动作",
+    "支持休息计时、超级组、热身、有氧、计时组、RPE 与中途更换动作",
+    "数据可导出为 JSON 或 CSV，支持 CSV 导入训练记录；界面支持明暗主题、lb/kg 单位与英/西双语"
+   ],
+   "use_cases": [
+    "希望将训练、饮食与体重数据保存在自己服务器上的个人用户",
+    "通过 Web 浏览器与 Android 设备记录健身过程的使用者",
+    "在树莓派或家用服务器上以 Docker 部署自托管服务的场景"
+   ]
+  },
+  "sha": "b382bd8c691a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6231353e9d4": {
+  "identity": {
+   "one_liner": "通过 Agent 技能驱动的分析工程引擎，提供探索、转换、维护循环",
+   "review": "Dex 是 Exmergo 开发的引擎，通过安装到 Claude Code、Codex 等代理的技能（skills），连接数据库与数据仓库，代理据此探索数据、编写 dbt 模型与语义层（支持 dbt、Cube、Snowflake Semantic Views 等）。核心机制是引擎内强制执行安全护栏：源数据只读、构建仅在 dev 目标上运行、查询先报成本、变更以可审查的 diff 形式写入仓库，并以 JSON 信封返回结果。需在 PATH 安装 uv（0.13.4+），依赖本地 shell，不能在 claude.ai 聊天中运行。",
+   "highlights": [
+    "提供 explore/transform/maintain 三个技能：列画像与 PII 标记、Mermaid ER 图、模式漂移检测与可审查修复方案",
+    "查询防火墙（SELECT-only、成本上限）与 dev 目标构建，源数据保持只读",
+    "支持 Snowflake、BigQuery、Databricks、Redshift、Postgres、DuckDB、MotherDuck、ClickHouse 等连接器，含成本护栏"
+   ],
+   "use_cases": [
+    "用代理编写和维护 dbt 项目及语义层（dbt、SLayer、Cube、Snowflake Semantic Views、Databricks Metric Views 等）",
+    "模式、数据量、指标定义发生漂移时检测影响并审查建议的修改",
+    "无仓库/凭据的本地 DuckDB 演示环境学习或验证工作流"
+   ]
+  },
+  "sha": "d6231353e9d4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "baebeb846bc0": {
+  "identity": {
+   "one_liner": "基于 Zend Observer 的本地 PHP 运行时分析器，含 C++20 守护进程与 Web UI",
+   "review": "inspectord 是面向 PHP 8.4 的本地运行时性能分析工具，由 Zend 扩展（inspector.so）、epoll/SQLite 守护进程、CLI 分析器和零依赖 Web UI 组成。它通过 Zend Observer 钩子记录函数调用、PDO/MySQLi SQL 与同步/异步 cURL HTTP 事件，写入 .itrace 文件或经 Unix socket 发送至守护进程。支持 Linux x86_64/arm64，需 PHP 8.4 NTS 开发头文件与 C++20 编译器，经 make 构建，可分析 CLI 脚本或 PHP-FPM 应用。",
+   "highlights": [
+    "通过 Zend Observer 记录用户态调用、Fiber、PDO/MySQLi SQL 查询及 cURL 同步/异步 HTTP 事件，支持 DNS/TCP/TLS/TTFB 阶段计时",
+    "提供 17 条规则的瓶颈诊断引擎、请求前后对比（Compare）、火焰图/时间线/调用树视图，并可导出 Perfetto JSON",
+    "守护进程默认按 --max-traces 10000、--max-db-size 1G、--retention 24h 自动清理未固定的追踪数据；PHP 侧使用有界非阻塞 socket 写入，守护进程停止时 PHP worker 不阻塞"
+   ],
+   "use_cases": [
+    "本地开发中分析 PHP CLI 脚本或 PHP-FPM 应用（Laravel、Symfony、WordPress）的执行耗时、SQL 查询与出站 HTTP 调用",
+    "通过 inspector-dump CLI 离线检查 .itrace 文件或在 CI 中运行脚本化诊断",
+    "利用 Compare 功能对固定基线与目标请求做时长、内存、SQL、HTTP 的结构化差异分析"
+   ]
+  },
+  "sha": "baebeb846bc0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e973a324f549": {
+  "identity": {
+   "one_liner": "Blood 语言的类型化图工作流运行时，每步落盘可从崩溃恢复",
+   "review": "BloodGraph 是面向 Blood 语言的工作流运行时，受 LangGraph 启发，把普通函数连成图并由运行时逐步保存状态，使用文件或单个 SQLite 文件做检查点。它提供幂等重试键、人在回路暂停、并行扇出、子图、时间旅行分叉及构建期检查。项目处于 0.0.1 预发布阶段，API 无向后兼容承诺，需 Blood 0.0.20 且尚无正式发版，需固定 commit 依赖。",
+   "highlights": [
+    "持久化执行：磁盘保存器下每步保存后才启动下一步，进程被杀后可从保存点恢复",
+    "每步拥有稳定键以支持幂等重试，支持人在回路暂停、并行扇出限流、子图与从旧状态分叉新运行",
+    "构建期检查缺失路由、不可达节点、死端和无处理器步骤；提供 SVG/Mermaid 图生成与内存/文件/SQLite 三种保存器"
+   ],
+   "use_cases": [
+    "需要崩溃后从检查点恢复的长流程编排，如退款审批等待人工决策数天",
+    "多进程并发竞争同一运行的场景，依赖保存键去重",
+    "学习或实验 Blood 语言的类型化原生工作流模式（当前不可用于生产）"
+   ]
+  },
+  "sha": "e973a324f549",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

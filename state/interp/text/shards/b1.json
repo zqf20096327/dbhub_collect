@@ -4293,5 +4293,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5eea88add08b": {
+  "identity": {
+   "one_liner": "用户态运行的 Linux 可观测性守护进程，采集 /proc+PSI 遥测并做异常检测与进程调优",
+   "review": "CogniOS 是一个完全运行于用户空间的 AI 辅助 Linux 系统可观测性守护进程，无需内核补丁。它每秒采集 /proc 与 PSI 遥测并存入 SQLite WAL 数据库，包含 OS Doctor 异常诊断、FocusOS 工作负载分类与 nice 值动态调整（带回滚）、BlackBox 30 分钟滚动记录三个模块，适合希望在 Linux 桌面上追踪卡顿与崩溃原因的用户。LLM 解释依赖 Groq API，未配置时回退到确定性规则。",
+   "highlights": [
+    "每秒采集 /proc、PSI、vmstat 等系统级与进程级遥测，存入 SQLite WAL 数据库",
+    "Isolation Forest 按工作负载切换异常检测基线，配合 Groq/Gemini/Ollama LLM 或规则回退生成根因解释",
+    "BlackBox 维护 30 分钟环形缓冲，通过心跳与 journalctl 检测崩溃并重建因果事件链"
+   ],
+   "use_cases": [
+    "诊断笔记本或桌面系统变慢、CPU/内存异常占用的原因",
+    "系统崩溃或死机后回放崩溃前 30 分钟的系统事件时间线",
+    "前台编译、视频通话等场景下动态调整前后台进程 nice 优先级"
+   ]
+  },
+  "sha": "5eea88add08b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

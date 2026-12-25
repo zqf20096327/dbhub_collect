@@ -3836,5 +3836,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "886708a2cd50": {
+  "identity": {
+   "one_liner": "自托管备份软件，Web 控制台统一管理服务器、虚拟机、数据库与 Microsoft 365 备份",
+   "review": "BackupZit 是 AGPLv3 许可的开源自托管备份软件，通过一个 Web 控制台备份 Windows/Linux/macOS 机器、Proxmox VE/VMware ESXi/Hyper-V 虚拟机（含故障转移集群）、SQL Server/PostgreSQL/MySQL 数据库、NAS 共享和 Microsoft 365。控制台以 VM 镜像、脚本、Docker 或 TrueNAS SCALE 方式部署在 2 vCPU/2-4 GB 内存规格的小型 Linux 虚拟机上，数据经去重、压缩和 AES-256 加密后存储到 SFTP、S3 兼容存储、Azure Blob 等目标，支持不可变备份、裸机恢复与三种虚拟机格式间的跨平台还原。控制台界面提供 15 种语言。",
+   "highlights": [
+    "支持文件、整机磁盘、三种虚拟机（Proxmox VE/ESXi/Hyper-V）、数据库、NAS 共享与 Microsoft 365 备份，数据经去重、压缩与 AES-256 加密存储",
+    "支持通过 S3 Object Lock 或 hardened repository 实现不可变备份，包含勒索软件特征检测、自动恢复测试与防篡改审计日志",
+    "提供跨虚拟机平台还原（Hyper-V/Proxmox/VMware 互转）、从 VM 备份直接浏览恢复单文件（NTFS/ext/XFS/btrfs）及 REST API 与 Prometheus 指标"
+   ],
+   "use_cases": [
+    "企业或组织在自有网络内集中备份服务器、工作站、虚拟机与数据库，无需暴露互联网",
+    "需要裸机恢复或跨虚拟机平台迁移恢复的场景",
+    "需要对 Microsoft 365（Exchange/OneDrive/SharePoint）数据做本地备份与恢复的环境"
+   ]
+  },
+  "sha": "886708a2cd50",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1712fa64a1a5": {
+  "identity": {
+   "one_liner": "异步 Python 多智能体会话框架，内置 SQLite 持久化与渠道适配器",
+   "review": "chatflow-agent 是一个 async-first 的 Python 框架（当前 0.5.1 Beta），用于在 WhatsApp、Telegram、Webhook 和 CLI 渠道编排多智能体对话。核心依赖仅 pydantic 与 httpx，LLM 引擎经 httpx REST 调用，无需重量级 SDK。限制包括：无 token 流式输出、单轮单进程、不支持语音转写，WhatsApp 去重为 at-most-once 语义。",
+   "highlights": [
+    "核心仅依赖 pydantic 与 httpx，支持 Gemini、OpenAI、Claude、Grok、DeepSeek、Groq、Ollama、vLLM 八种引擎，可在同一多智能体系统中混用不同提供商",
+    "内置 WhatsApp（Meta Cloud API）、Telegram 与 CLI 渠道适配器，支持基于意图的智能体间自动移交与会话状态跨重启持久化",
+    "按会话 asyncio.Lock 串行化、中途失败时回滚历史与活跃智能体、WhatsApp 提供 wamid 去重与 HTTP 200 后台执行机制"
+   ],
+   "use_cases": [
+    "在 WhatsApp 或 Telegram 上部署多智能体对话机器人",
+    "接入本地模型（Ollama/vLLM）构建不依赖单一云端 LLM 的智能体应用",
+    "通过 CLI 或定时脚本运行同步单轮智能体任务"
+   ]
+  },
+  "sha": "1712fa64a1a5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38939232f28f": {
+  "identity": {
+   "one_liner": "在 AI 评审者与 AI 工作者之间搬运 PR 审查流程的 Windows 桌面工具",
+   "review": "GitKeeper 是一个运行在 Windows 上的桌面应用（Python/PySide6/QML），用于在 AI 评审模型与 AI 工作者之间传递 PR 审查信息：生成包含 issue、PR、CI 结果与 diff 的审查包，读取评审回复中的 VERDICT 行并回传工作者提示。它作为 Vibe-code-Architect 模板的配套工具，目前为 pre-alpha（v0.1.9），仅支持 Windows，通过 Releases 下载或以 `py -m gitkeeper` 运行源码。合并操作始终需用户手动点击。",
+   "highlights": [
+    "自动化审查中继：准备审查包（issue、PR、CI 结果、历史审查与 diff），读取 VERDICT 行并记录到 PR，CI 失败时生成修复提示（最多 3 次尝试，3 轮审查）",
+    "界面分为 Needs you / On its way / In progress / Finished today 四组，逐行显示 PR 所处步骤；提供 Windows 通知，可在 Settings 中关闭",
+    "仅支持 SHA-1（40 位）与 SHA-256（64 位）提交仓库；以 SQLite 存储状态，配置写入 config.toml，凭据存于 Windows Credential Manager"
+   ],
+   "use_cases": [
+    "使用一个强模型做评审者、多个较便宜的 AI 代理做工作者，在多轮 PR 审查流程中减少人工复制粘贴",
+    "需要人工控制合并、通过 GitHub required check（gitkeeper/review 状态）强制审查的仓库工作流",
+    "维护 Vibe-code-Architect 模板定义的规则与提示格式的个人开发者项目"
+   ]
+  },
+  "sha": "38939232f28f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

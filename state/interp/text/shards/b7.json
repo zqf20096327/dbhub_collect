@@ -3922,5 +3922,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fc5f14d378e0": {
+  "identity": {
+   "one_liner": "Rust 编写的 CDC 引擎，将数据库变更流式路由到多种下游系统",
+   "review": "DeltaForge 是用 Rust 实现的变更数据捕获引擎，从 MySQL、MariaDB、PostgreSQL 的 binlog/逻辑复制读取变更，经 JavaScript、Outbox、Flatten、Filter 等处理器处理后写入 Kafka、Redis、NATS、HTTP、S3、ClickHouse、Elasticsearch。配置以 YAML 描述 Pipeline，提供 Docker 镜像与 Helm Chart 部署，容器默认持久化 SQLite 状态并暴露 8080/9000 端口。项目处于活跃开发期，API 与配置语义可能变动，且当前镜像以 root 运行。",
+   "highlights": [
+    "支持 MySQL/MariaDB binlog（含 GTID）与 PostgreSQL pgoutput 逻辑复制，并提供初始快照与表粒度断点恢复",
+    "提供 JSON 事件载荷的自动 schema 推断与版本化、SHA-256 指纹变更检测，以及 JSON Schema 导出",
+    "支持 Native、Debezium、CloudEvents 三种信封格式，及 JSON/Avro（Confluent Schema Registry）编码，Kafka sink 使用事务生产者按批原子投递"
+   ],
+   "use_cases": [
+    "将 MySQL/PostgreSQL 数据库变更持续同步到 Kafka、Redis Stream 或 NATS JetStream 等消息系统",
+    "以 S3 Parquet（Hive 分区）或 ClickHouse/ES 表形式落地变更日志或当前状态镜像",
+    "实现事务性 Outbox 模式的微服务事件发布与基于 JavaScript UDF 的事件变换过滤"
+   ]
+  },
+  "sha": "fc5f14d378e0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c1e1e831937": {
+  "identity": {
+   "one_liner": "本地单用户权限网关，让 AI 代理通过 MCP 按授权规则调用连接器操作",
+   "review": "AIPermission 是运行在开发者本机的单用户权限网关，用于让 AI 代理（MCP 客户端）通过受控的连接器操作访问开发者自有系统，而无需向代理出示凭据。凭据存于加密本地数据库，每个 MCP 令牌只能使用被授权的目标/配置/动作组合，执行规则分为 blocked、approval_required、always_run 三档，并保留加密的历史与审计记录。项目为 pre-1.0，仅限本机运行（Docker 端口绑定 127.0.0.1），发布镜像目前仅支持 Linux AMD64。",
+   "highlights": [
+    "内置 ClickHouse、Docker、Kafka/Redpanda、Kubernetes、Mail、Postgres、RabbitMQ、Redis/Valkey、S3、SQL Server、SSH 连接器，共享同一套权限、审批、历史与审计流水线",
+    "凭据保存在加密本地数据库中，不通过 MCP 或 REST API 返回；每次令牌/权限/目标/凭据/动作变更会使挂起的审批请求失效",
+    "执行规则支持 blocked、approval_required、always_run 三种模式，权限可设为自动过期，MCP 全局启停开关作为额外运行时边界"
+   ],
+   "use_cases": [
+    "开发者希望 AI 代理以受限动作访问 Postgres、SQL Server、SSH 等本地或远程目标，凭据不暴露给代理",
+    "需要对 AI 发起的敏感操作执行人工审批，并保留加密的本地历史与审计记录",
+    "个人开发工作区中为 MCP 客户端（如 Codex）配置按令牌、按项目、按动作细分的连接器访问权限"
+   ]
+  },
+  "sha": "1c1e1e831937",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

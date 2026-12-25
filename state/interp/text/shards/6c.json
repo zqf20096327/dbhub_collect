@@ -4361,5 +4361,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b6e2d860d120": {
+  "identity": {
+   "one_liner": "基于 Rust 引擎的本地 agent 工作台，含审批、凭证与验证内核。",
+   "review": "Jeeves 是一个用 Rust 编写的本地 agent 引擎，提供编码工作台、后续提醒（Commitments）和模拟交接（Handoff）三类能力，同一内核负责审批、凭证记录与结果验证。可通过 cargo 从源码构建，支持浏览器、终端 TUI 和 Electron 桌面客户端；模型连接需自行在设置中配置。0.2.0 为源码发布，桌面应用需 Node.js 22.12+ 本地构建。文档提示默认 shell 以当前账户权限运行，不受信任的项目建议用虚拟机或容器隔离。",
+   "highlights": [
+    "提供浏览器、终端 TUI、Electron 桌面三种客户端，共享本地会话历史",
+    "支持 Check later 定时复查文件版本，本地服务重启后可补跑错过的检查",
+    "支持 MCP、多模型连接配置，脚本模式可用 --json 输出结果"
+   ],
+   "use_cases": [
+    "在本地项目中运行编码 agent 并审查命令执行与代码 diff",
+    "安排定时文件检查或提醒并在本地收件箱中查看结果",
+    "在 macOS 上模拟桌面操作交接，硬件操作保持锁定"
+   ]
+  },
+  "sha": "b6e2d860d120",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4eda1b436454": {
+  "identity": {
+   "one_liner": "基于 Rust 的多租户分布式任务队列与作业调度服务",
+   "review": "Spooled Backend 是一个用 Rust 编写的作业队列与任务调度服务，依赖 PostgreSQL 存储和 Redis 缓存，通过 REST（:8080）与 gRPC（:50051）双协议暴露接口，并提供 WebSocket/SSE 实时更新和仪表盘。面向需要分布式作业协调的团队，支持 Docker Compose 快速体验和生产部署，提供租户隔离、层级限额、死信队列、Stripe 计费集成等功能；注意其采用 at-least-once 语义，精确一次效果需自行使用幂等键。",
+   "highlights": [
+    "提供 REST 与 gRPC 双协议 API，支持 WebSocket/SSE 实时推送作业与队列状态更新",
+    "支持多租户组织隔离、Cron 定时任务（含时区）、DAG 作业依赖、死信队列与外发 webhook 重试",
+    "采用 lease + 重试的 at-least-once 处理，API 节点无状态，可水平扩展，并集成 Prometheus 指标与 Grafana 仪表盘"
+   ],
+   "use_cases": [
+    "分布式系统中的 webhook 队列与异步任务调度，含定时（Cron）与依赖编排场景",
+    "需要多租户隔离、按套餐限额及 Stripe 订阅计费的 SaaS 后端基础设施",
+    "自托管部署：通过 Docker Compose 运行生产栈（含自动 gRPC TLS 证书、Prometheus/Grafana 监控、备份脚本）"
+   ]
+  },
+  "sha": "4eda1b436454",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f8035d025e5": {
+  "identity": {
+   "one_liner": "基于公开数据的浏览器 3D 首尔地图，含探索与坦克战斗模式",
+   "review": "LocationQuest 是一个浏览器端 3D 城市项目，使用 Next.js、React、TypeScript 与 Three.js 构建，基于公共数据和 OpenStreetMap 等来源（共 156 种）生成首尔与京畿道广州的 3D 地图，提供自由浏览模式和坦克战斗（ARGOS）模式，无需登录即可在浏览器运行；地图与首屏无 DB 依赖，课程、登录与运营界面需 PostgreSQL。项目正处于调试与优化阶段。",
+   "highlights": [
+    "使用 Three.js 在浏览器中渲染首尔全域 3D 地图，含地形、建筑、道路、汉江与桥梁，支持早/正午/黄昏/夜晚时间与延时效果",
+    "基于 156 种公开数据源（公共数据门户、首尔开放数据广场、OpenStreetMap、V World 等）生成地图内容",
+    "支持键盘（方向键/WASD）与移动端触屏操控，含小地图、战斗日志、结算面板、武器库配件与交战规则设置"
+   ],
+   "use_cases": [
+    "在浏览器中自由浏览首尔或京畿道广州的 3D 城市地图",
+    "体验基于真实首尔街道布局的坦克战斗玩法（ARGOS 模式）",
+    "作为基于公开 GIS 数据构建浏览器 3D 城市地图的参考项目（作者允许 fork、clone 与参考）"
+   ]
+  },
+  "sha": "9f8035d025e5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2efb00d44e5a": {
+  "identity": {
+   "one_liner": "自托管的银行账户与交易聚合查看器，通过 SimpleFIN 同步数据",
+   "review": "这是一个用 Python、FastAPI、HTMX 和 SQLite 构建的自托管应用，将 SimpleFIN 等金融数据源聚合为统一的账户与交易视图，并以 uv 工作区管理代码。面向希望本地保存个人银行数据的用户。使用前需通过 SimpleFIN Bridge 等服务器获取 setup token；页面从本地 SQLite 数据库读取，后台按 SYNC_INTERVAL_MINUTES 周期同步；要求单实例运行，SECRET_KEY 一旦更改会使已存银行凭据失效。",
+   "highlights": [
+    "提供 Web 界面与 finance 命令行客户端，支持账户列表、后台定时同步与统一交易流",
+    "同步以单个数据库事务存储，失败或中断时保留此前数据；首次同步抓取 90 天历史，并从上次成功时间前两周重新抓取以捕获补录交易",
+    "内置安全机制：安全响应头、CSRF token 与 Origin/Sec-Fetch-Site 校验、按 IP/用户名多维度登录限流、拒绝指向私网地址的 setup token"
+   ],
+   "use_cases": [
+    "自托管环境中聚合多个银行账户的交易到一个页面查看",
+    "需要 Demo Bank 示例数据先试用 CLI 与界面的演示场景",
+    "部署在 Docker Compose 或反向代理（如 Cloudflare Tunnel）后的个人财务数据查看"
+   ]
+  },
+  "sha": "2efb00d44e5a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

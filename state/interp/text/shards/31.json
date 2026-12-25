@@ -3825,5 +3825,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5e9f1c6eda5e": {
+  "identity": {
+   "one_liner": "面向 JSON 与 XML 的开源双时态数据库，每次提交生成不可变修订版本",
+   "review": "SirixDB 是一个支持 JSON 与 XML 的双时态数据库，以 Java 嵌入式库或 REST 服务器形式运行。每次提交生成不可变修订，可查询历史状态、逐字段对比任意两个版本，并提供事务时间与有效时间两条时间线。当前版本为 1.0.0-beta，磁盘格式与公开 API 尚在向 1.0 稳定。",
+   "highlights": [
+    "每次提交生成不可变修订版本，可直接读取任意历史状态并逐字段对比任意两个修订",
+    "采用追加式存储与结构共享（copy-on-write 及默认 sliding-snapshot 页版本策略），页版本策略可按资源配置",
+    "提供可嵌入 Java 库、REST 服务器（fat JAR / Docker 镜像）、CLI 工具及 MCP 服务器"
+   ],
+   "use_cases": [
+    "需要查询数据历史状态或进行版本间差异对比的审计类场景",
+    "需要记录 AI 代理编辑并支持撤销变更的应用",
+    "Java 项目中以嵌入式库方式集成版本化文档存储"
+   ]
+  },
+  "sha": "5e9f1c6eda5e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30fa08d2b0cc": {
+  "identity": {
+   "one_liner": "自托管 IT 工单系统，单容器运行，集成 Snipe-IT 与 Microsoft Teams。",
+   "review": "这是一个基于 Node.js 的自托管 IT 服务台，提供工单队列、SLA 计时、工单合并、自助请求门户、报告及 REST API 等功能。面向地方政府、学校等小型 IT 团队，通过 Snipe-IT 查询人员与设备并挂载资产到工单，通过 Teams webhook 推送告警并支持在频道中 @HelpDesk 创建工单。数据存于单个 SQLite 文件，可选 AI 辅助功能默认关闭，且仅针对替代模型服务器做过测试。",
+   "highlights": [
+    "支持按优先级的首次响应与解决时限、工作时间日历、Pending 时暂停计时，并在风险或超时时通过 Teams 告警；可按类别、团队或部门配置差异化 SLA 策略",
+    "提供 Snipe-IT 集成（查询人员设备、附加资产到工单、回写备注）与 Teams 集成（Adaptive Card 告警、频道内 @HelpDesk 创建/查询工单），以及带 OpenAPI 描述的 REST API 和签名的出站 webhook",
+    "单容器加 SQLite 文件存储，无外部数据库依赖；完整栈含 Caddy 自动 HTTPS 与每夜备份容器，备份保留天数可配置"
+   ],
+   "use_cases": [
+    "小型 IT 团队（地方政府、学校等）搭建包含 SLA 计时与工单队列的内部服务台",
+    "已在用 Snipe-IT 管理资产、需要在工单中关联设备与维修记录的环境",
+    "使用 Microsoft Teams 的组织，希望通过频道机器人创建工单并接收告警"
+   ]
+  },
+  "sha": "30fa08d2b0cc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "225fe4176518": {
+  "identity": {
+   "one_liner": "基于 Bun、ElysiaJS 与 Drizzle ORM 的 B2B SaaS 多租户后端模板",
+   "review": "Bedest 是一个面向 B2B SaaS 后端的启动模板，技术栈为 Bun、ElysiaJS、Drizzle ORM 和 PostgreSQL。它内置数据库行级安全实现的多租户隔离、基于角色的访问控制、账户流程（会话/锁定/密码重置/邀请）、追加式审计日志、WebSocket 实时通知、S3/本地存储及健康探针、后台任务等运维组件。可复用代码位于独立包 bedest-core，代码为严格类型并使用 TypeBox 校验输入。",
+   "highlights": [
+    "通过 PostgreSQL 行级安全策略强制租户隔离，API 以非特权角色连接，查询需在 tenantScope 或 systemScope 事务中运行",
+    "提供 HttpOnly Cookie 会话（含刷新令牌轮换与复用检测）、账户锁定、密码重置、邮件邀请等账户功能",
+    "内置追加式审计日志（数据库层拒绝 UPDATE/DELETE）、WebSocket 通知、S3/MinIO 或本地磁盘存储及预签名上传"
+   ],
+   "use_cases": [
+    "需要多租户隔离的 B2B SaaS 后端项目",
+    "使用 Bun 与 ElysiaJS 技术栈的 TypeScript 后端开发",
+    "需要审计日志、实时通知、文件存储等内置能力的产品后端搭建"
+   ]
+  },
+  "sha": "225fe4176518",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12c6d5db31b1": {
+  "identity": {
+   "one_liner": "本地优先的智能体记忆库，基于单文件 SQLite 存储原子化声明并支持混合召回。",
+   "review": "ATLAS 是一个运行于本地 SQLite 文件的智能体记忆系统，将事实存为带来源、置信度与真实性标签的原子声明，通过 supersede 链与合并机制处理变更和重复，查询时使用 FTS5 与本地 bge-small 嵌入做混合召回。提供 CLI 与 Hermes 插件接入方式；抽取阶段可能调用外部 LLM，全量向量扫描规模约到 10 万级原子。",
+   "highlights": [
+    "原子声明带 source_ref、置信度与 veracity 标签（stated/tool/inferred/imported），事实变更通过 supersede 链保留可审计历史",
+    "召回采用 BM25（FTS5）+ 本地 bge-small 嵌入 + RRF 融合，explain=True 可展示各打分因子",
+    "包含 thoughts 主动召回、wiki 页面（引用原子 id）、recall 遥测与 JSONL 导出导入"
+   ],
+   "use_cases": [
+    "为具备记忆能力的 AI 智能体提供本地、离线的持久化事实存储与召回",
+    "需要事实可溯源、可审计的场景（修正、合并与审查队列工作流）",
+    "作为 Hermes 的 memory provider，通过 atlas_* 工具集成到既有网关"
+   ]
+  },
+  "sha": "12c6d5db31b1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

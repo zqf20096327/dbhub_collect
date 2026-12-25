@@ -4134,5 +4134,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9ee7f5129d03": {
+  "identity": {
+   "one_liner": "面向 AI 代理的双时态知识图谱存储，Rust 实现并支持 SHACL 写入校验",
+   "review": "Quipu 是一个面向 AI 代理及其运维者的受治理知识存储，将事实、决策与工作历史保存在同一图中，采用追加式双时态模型，可按事务时间回查历史状态。支持 RDF 数据、SPARQL 1.1 查询、SHACL 写入校验、OWL 推理、命名图谱与签名写入。可通过 CLI、REST、MCP、Rust 库、Python 客户端和 WebAssembly 使用，可离线运行，新服务器默认仅监听回环地址。",
+   "highlights": [
+    "支持 RDF 数据、SPARQL 1.1 查询及 OWL 推理层，推理器对未知答案明确报告而非猜测",
+    "事实追加写入且带双时态标记，可按事务查询任一历史时点的图状态；启用 shacl 特性后写入默认执行 SHACL 形状校验",
+    "提供 CLI、HTTP 服务器、MCP 服务器、Rust 库、Python 客户端与 WebAssembly 多种接入方式，支持 SSE/WebSocket 变更流和带隔离区验证的分享合并"
+   ],
+   "use_cases": [
+    "为 AI 代理提供带来源记录和历史版本的共享知识库，通过 MCP 接入 Claude Code、VS Code 等客户端",
+    "需要在写入时执行词汇约束（SHACL 形状）并区分拒绝规则与提示规则的治理场景",
+    "需要查询任意历史时点知识状态或通过变更流订阅图更新、避免轮询的场景"
+   ]
+  },
+  "sha": "9ee7f5129d03",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8367dfefe0db": {
+  "identity": {
+   "one_liner": "Rust CLI，为 AI 编码代理提供本地 SQLite 代码索引与 tree-sitter 符号图",
+   "review": "tokenix 是一个用 Rust 编写的命令行工具，在 AI 编码代理与代码仓库之间运行：它本地索引代码库（SQLite，按符号分块），构建 tree-sitter 符号图，并通过 534 个内置过滤器裁剪构建/测试日志等冗长输出。README 称可减少 40%-90% 的 LLM token。适用于使用 Claude Code、Codex、Copilot 等 AI 代理的开发者，支持 MCP。注意：不拦截 Read 原生读取，仓库过滤需通过 SHA-256 信任校验。",
+   "highlights": [
+    "提供本地 SQLite 代码索引与 tree-sitter 符号图，支持 symbols/callers/callees/flow/blast 等命令及 PageRank 重要性排序",
+    "提供 534 个内置确定性输出过滤器，保留错误与真实退出码，错误运行完整输出存至 ~/.tokenix/tee/ 并做凭据掩码",
+    "提供 install-hook 命令对接 Claude Code、OpenAI Codex、GitHub Copilot、Antigravity、OpenCode 及任意 MCP 客户端"
+   ],
+   "use_cases": [
+    "为 AI 编码代理生成带 token 预算的上下文包（tokenix pack --budget 8000）",
+    "在提交前分析 diff 的影响范围（tokenix blast，支持 mermaid/dot/json/html 输出）",
+    "裁剪 cargo test、terraform plan 等命令的冗长输出，同时保留失败信息供代理或脚本读取原始输出"
+   ]
+  },
+  "sha": "8367dfefe0db",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

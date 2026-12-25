@@ -4065,5 +4065,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "08829eb8662a": {
+  "identity": {
+   "one_liner": "自托管事务邮件 API 服务，基于 Bun+Elysia，单容器部署",
+   "review": "BunMail 是一个开发者可自行部署的事务性邮件 API 服务，通过 Docker 单容器运行，依赖 PostgreSQL，提供 REST API、Web 控制台、DKIM 签名、带重试的邮件队列、webhooks、模板、入站 SMTP 等功能。适合希望自己服务器发送事务邮件的开发者。README 说明送达率取决于发件域名信誉、IP 黑名单与 SPF/DKIM/DMARC 配置；生产模式要求先注册发件域名，控制台仅监听 127.0.0.1，需反向代理加 TLS 访问。",
+   "highlights": [
+    "提供 REST API、SMTP 提交入口与 Web 控制台，支持每域名 2048 位 DKIM 密钥自动生成与轮换、SPF/DKIM/DMARC 校验、Postgres 队列重试（临时故障最长 48 小时）及 HMAC 签名 webhooks",
+    "支持入站 SMTP 收信、批量发送（单请求最多 100 封）、定时发送（最长 30 天）、幂等键、模板变量替换、附件（默认总计 5MB）与软删除回收站",
+    "可选 REDIS_URL 在多副本间共享限流与队列租约恢复，单收件人邮件可携带 RFC 8058 一键退订链接"
+   ],
+   "use_cases": [
+    "在自己服务器上通过 API 或 SMTP 发送注册验证、通知等事务邮件",
+    "接收入站邮件并通过 webhooks 或控制台处理与回复",
+    "需要模板、定时发送、退订抑制列表与 DMARC 报告查看的发件运维场景"
+   ]
+  },
+  "sha": "08829eb8662a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fec961069761": {
+  "identity": {
+   "one_liner": "面向用户与 AI Agent 的共享任务看板，通过 MCP 实现双向同步",
+   "review": "Plandillo 是一个开源（MIT）任务看板，用户在浏览器中规划任务，AI Agent 通过 MCP、Code Mode 或 CLI 读写同一看板并勾选验收清单。采用 Go 编写，React UI 内嵌于单一二进制。本地模式用 Docker 单容器加 SQLite 运行，无需登录；自托管模式提供账号、私有工作区并支持 PostgreSQL。注意：本地模式无登录，本机能访问 localhost:7777 者均可查看看板。",
+   "highlights": [
+    "提供 MCP 服务端与 plandillo-cli，支持 Claude Code、Codex 等 Streamable HTTP 客户端接入同一看板",
+    "每条任务包含验收清单，Agent 勾选已验证项并留下说明后方可关闭任务；每个项目附带由 Agent 维护的 wiki",
+    "以 Go 实现为单一二进制，本地安装仅需一条 docker run 命令并含每日备份；自托管支持邀请注册、独立 MCP token 与 ARM64/树莓派镜像"
+   ],
+   "use_cases": [
+    "个人在本地运行看板，将任务交给 Claude Code 或 Codex 等 MCP 客户端执行并实时查看其更新",
+    "团队通过 Docker Compose 与 HTTPS 反向代理自托管，成员各自连接工作区内的 Agent",
+    "在终端脚本或 CI 中用 plandillo-cli 调用与 MCP 相同的工具接口"
+   ]
+  },
+  "sha": "fec961069761",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "246054d2dff7": {
+  "identity": {
+   "one_liner": "自托管 AI 商品摄影工作台，先规划拍摄方案再逐张生成商拍图",
+   "review": "映物 Studio 是一个自托管的 Web 工作台：上传一张商品图后，视觉模型识别商品特征并生成每张照片的拍摄方案，用户可在网页上编辑场景、画幅和光线后确认生成纯商品图或人物使用图。基于 React 19 + Express 5 + SQLite，通过 OpenAI 兼容接口调用视觉与生图模型，适合需要为电商或宣传素材生成商品图的个人和小团队；注意当前版本网页同时生成多张时后端可能退出，README 建议逐张生成。",
+   "highlights": [
+    "支持 7 种画幅（1:1 至 9:16）、1–8 张的拍摄数量，以及纯商品/人物使用/混合三类场景搭配",
+    "通过 OpenAI 兼容 Chat Completions 接口分别调用视觉模型与生图模型，可自定义 BASE_URL 和模型名",
+    "提供单张重试、PNG 单张下载、ZIP 打包导出和登录后最近 100 条拍摄记录查询"
+   ],
+   "use_cases": [
+    "为商品图生成多种画幅和场景的商拍成片，用于电商或宣传素材",
+    "需要先审核、修改拍摄方案再逐张生成整组图片的流程",
+    "通过 API 脚本化批量逐张生成并打包下载图片的任务"
+   ]
+  },
+  "sha": "246054d2dff7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

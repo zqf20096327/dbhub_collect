@@ -35244,5 +35244,948 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "6345da67a2a5+2": {
+  "fn": "M1r077/tf3-dashboard",
+  "clean_ver": "2",
+  "raw_lines": 9,
+  "ops": [
+   [
+    "equal",
+    0,
+    9,
+    0,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "**Get it:** mod on mod.io · companion program on the Releases page (Windows, Linux and macOS)."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "Overview"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    15,
+    13,
+    14,
+    [
+     " 中文简介 (Chinese summary) "
+    ]
+   ],
+   [
+    "equal",
+    15,
+    24,
+    14,
+    23
+   ],
+   [
+    "replace",
+    24,
+    26,
+    23,
+    25,
+    [
+     " 欢迎母语者补全：只需修改两个文本文件（见下方 \"Translating\"），通过 Pull Request、GitHub issue 或 mod.io 评论提交均可，",
+     " 我们会把你的名字加入致谢。"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    25,
+    26
+   ],
+   [
+    "replace",
+    27,
+    30,
+    26,
+    27,
+    [
+     "下载：模组在 mod.io，配套程序在 Releases。"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    35,
+    27,
+    32
+   ],
+   [
+    "replace",
+    35,
+    36,
+    32,
+    33,
+    [
+     "|Part|Where|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    33,
+    34
+   ],
+   [
+    "replace",
+    37,
+    39,
+    34,
+    36,
+    [
+     "|**Mod `Second Screen Dashboard`**|mod.io (in-game Mod Hub) or `mod/` in this repo|A Lua game script that writes a snapshot of the game state to `<userdata>/heightmaps/tf3dash_live.lua` every few seconds, and (if you enable it) executes commands written to `cmd.lua`. Uses only the official TF3 scripting API. Never modifies the savegame.|",
+     "|**Companion program (this repo)**|Your computer: Windows, Linux or macOS|`collector.py` watches `tf3dash_live.lua` / `tf3dash_slow_*.lua` and stores the history in a local SQLite database; `server.py` serves the dashboard at `http://127.0.0.1:8765/` in your browser. Python standard library only — the Windows release zip ships a bundled Python, Linux uses the system Python (3.10+), macOS needs Python 3.10+ installed once (see below); nothing else to install.|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    45,
+    36,
+    42
+   ],
+   [
+    "replace",
+    45,
+    48,
+    42,
+    45,
+    [
+     "1. **Mod** — in the game, open the Mod Hub, search *Second Screen Dashboard* (mod.io page), subscribe, then enable it in your",
+     " savegame's mod list (like any script mod — **subscribing is not enough, the mod must be ticked in the savegame**).",
+     " Or copy `mod/tf3_dashboard_export` to `<userdata>\\mods\\` (see docs/DETAILS.md)."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    45,
+    46
+   ],
+   [
+    "replace",
+    49,
+    53,
+    46,
+    50,
+    [
+     " Releases page, unzip anywhere **except a cloud-synced folder**",
+     " (OneDrive Desktop/Documents, Dropbox...): the history is a SQLite database and sync clients lock or duplicate it.",
+     " `C:\\TF3-Dashboard` or `D:\\Games\\TF3 Dashboard` are fine. Mod and companion are released together: mod revision 25",
+     " goes with companion 0.16.x (older pairs keep working, the newest features simply stay blank)."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    50,
+    51
+   ],
+   [
+    "replace",
+    54,
+    56,
+    51,
+    53,
+    [
+     " opens (collector | server) and your browser shows the dashboard. Put the browser on your second monitor,",
+     " press `F11`. Close the window to stop everything."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    68,
+    53,
+    65
+   ],
+   [
+    "replace",
+    68,
+    70,
+    65,
+    67,
+    [
+     " Releases page and unpack it outside a synced folder:",
+     " `tar -xzf TF3-Dashboard-<version>-linux.tar.gz -C ~` -> `~/TF3-Dashboard`."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    67,
+    68
+   ],
+   [
+    "replace",
+    71,
+    74,
+    68,
+    71,
+    [
+     " and server run in that terminal (lines prefixed `[collector]` / `[server]`) and your browser shows the dashboard.",
+     " Ctrl+C or closing the terminal stops everything. `run_dashboard.sh --install-desktop` adds a *TF3 Dashboard*",
+     " entry to the application menu."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    89,
+    71,
+    86
+   ],
+   [
+    "replace",
+    89,
+    94,
+    86,
+    91,
+    [
+     " build the game only lets mods write to a few userdata folders, and the old mod wrote to its own",
+     " `dashboard_export` folder; its log (`crash_dump\\stdout.txt`) repeats `saveUserdata failed: The directory you",
+     " trying to access is not available or invalid`. Update the mod to revision 9 (Mod Hub) and the companion to",
+     " 0.3.2: the export then lived in `towns_industries\\tf3dash_*.lua`, a folder the game allows (since revision 27:",
+     " `heightmaps`, see below). The checklist recognises this case;"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    91,
+    92
+   ],
+   [
+    "replace",
+    95,
+    96,
+    92,
+    93,
+    [
+     " profile): the checklist reads the game's own log (`crash_dump\\stdout.txt`) and shows the folder it uses (0.2.3+);"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    93,
+    95
+   ],
+   [
+    "replace",
+    98,
+    100,
+    95,
+    97,
+    [
+     " twice on the same database and says so (0.7.5+; before, both wrote and the history got holes). Close the",
+     " older window;"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    139,
+    97,
+    136
+   ],
+   [
+    "replace",
+    139,
+    144,
+    136,
+    141,
+    [
+     " - `Python 3.10` or higher (3.11, 3.12, 3.13...): good to go, skip to step 3.",
+     " - `Python 3.9.x` or lower: too old (3.9 is the version that comes with Apple's developer tools). Install a newer",
+     " one as below.",
+     " - A window offers to install the \"command line developer tools\", or `command not found`: no Python yet. Click",
+     " *Cancel* (those tools bring Python 3.9, too old) and install one as below."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    141,
+    142
+   ],
+   [
+    "replace",
+    145,
+    150,
+    142,
+    147,
+    [
+     " To install: download the **macOS 64-bit universal2 installer** from",
+     " python.org/downloads/macos (any 3.10 or newer, the latest is fine) and run",
+     " it — or, if you use Homebrew, `brew install python`. Then open a **new** Terminal window and check again:",
+     " `python3 --version` must now show 3.10 or higher. The dashboard also finds a python.org or Homebrew Python on its own",
+     " when an older `python3` comes first."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    147,
+    148
+   ],
+   [
+    "replace",
+    151,
+    155,
+    148,
+    152,
+    [
+     " Releases page and double-click it: Finder unpacks a",
+     " `TF3-Dashboard` folder. Move it somewhere **not synced to iCloud**: if *Desktop & Documents* sync is on in iCloud",
+     " settings, those two folders are synced and the history database must not live there. Your home folder",
+     " (e.g. `~/TF3-Dashboard`) is fine."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    152,
+    153
+   ],
+   [
+    "replace",
+    156,
+    158,
+    153,
+    155,
+    [
+     " window opens (collector and server, lines prefixed `[collector]` / `[server]`) and your browser shows the dashboard.",
+     " Close that window or press Ctrl+C to stop everything."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    155,
+    156
+   ],
+   [
+    "replace",
+    159,
+    164,
+    156,
+    161,
+    [
+     " The first time, macOS may refuse to open it because it was downloaded from the internet and is not signed",
+     " (\"cannot be opened\" / \"Apple could not verify\"). Right-click (or Control-click) `TF3 Dashboard.command` ▸ **Open** ▸",
+     " **Open**; on recent macOS versions, if there is no Open button, go to System Settings ▸ Privacy & Security and click",
+     " **Open Anyway**. This is needed once. Or start it from Terminal, which is not blocked:",
+     " `~/TF3-Dashboard/run_dashboard.sh`."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    172,
+    161,
+    169
+   ],
+   [
+    "replace",
+    172,
+    174,
+    169,
+    171,
+    [
+     " vehicles, wear (service first), most unhappy, busiest and least loaded lines, most and least profitable lines,",
+     " alerts with jump-to-entity."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    171,
+    172
+   ],
+   [
+    "replace",
+    175,
+    179,
+    172,
+    176,
+    [
+     " vehicle carries (mod revision 8): the cargo icons on board with counts, and what it was bought for. Filter by",
+     " type or cargo. H or the \"Horn\" button sounds the horn. **Age** of each vehicle (mod revision 34), as the game's line",
+     " window shows it. **Rolling stock**: every model in your consists with its count, cargo, last year on sale and oldest",
+     " consist; a click lists the consists holding it."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    176,
+    177
+   ],
+   [
+    "replace",
+    180,
+    183,
+    177,
+    180,
+    [
+     " 1-20 financial years** (Settings, 5 by default), headway, waiting passengers/cargo, transported per year, the game's rating, history, and the",
+     " **stop editor**: load mode, min/max waiting time, cargo filter (game icons), preferred and alternative terminals,",
+     " whole-line actions (including the horn of every vehicle)."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    180,
+    181
+   ],
+   [
+    "replace",
+    184,
+    196,
+    181,
+    193,
+    [
+     " the object (a vehicle: follow it). With mod revision 11 the map draws the savegame's **geography**: shaded relief,",
+     " sea, lakes and rivers, every road and track (bridges, tunnels), five map styles (gear button; mod revision 14 brings",
+     " the **full-resolution terrain**, 4 m, with a satellite look: rock where it is steep, meadows below), and lines are drawn",
+     " **along the network** (the real path of each vehicle, a predicted route until one has driven it). A **ruler** button measures as the crow flies, with the height difference and the distance the game actually pays (straight line + 8 x the climb, never the length of track), plus the distance by road and by rail over the existing network (dashed where nothing is built). **Cargo layers** (production / demand / stocks) draw the cargo icons next to each industry and town, dimmed by how far they are from their maximum; hovering shows the figures, and a vehicle shows what it carries. **Camera views**",
+     " (mod revision 7): save the game camera under a name and recall it with one click or Shift+1..9; a view can be",
+     " attached to a vehicle (revision 11: recalled = follow it again with the same framing). Views are kept",
+     " per savegame in `db\\camera_views.json`. **Travelling** (mod revision 10): smooth camera movements around a view",
+     " (orbit, dolly, flyover, sweep, spiral), the chain of all views, and on each line's sheet a **line tour** - one",
+     " flight over the line, its stops and where its vehicles are at that moment. The **Travellings** card keeps your",
+     " favourite ones per savegame (subject + settings, up to 20), editable and replayable with one click. Drop music",
+     " files in `music\\` and they play with the travellings (in the browser; never part of the release); the game's own",
+     " soundtrack is offered too, read straight from the game's `music.zip`."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    193,
+    194
+   ],
+   [
+    "replace",
+    197,
+    198,
+    194,
+    195,
+    [
+     " satisfaction, production / shipped per cargo, waiting items and overflow, all over time (14 days of history)."
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    195,
+    196
+   ],
+   [
+    "replace",
+    199,
+    201,
+    196,
+    198,
+    [
+     " months and years), and like the game the companion keeps **one timeline per save**: reloading an older savegame",
+     " removes what had been recorded beyond it."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    198,
+    199
+   ],
+   [
+    "replace",
+    202,
+    207,
+    199,
+    204,
+    [
+     " finance journal** (mod revision 13): the same table as the game's Finances window, by financial year, with every",
+     " line (running costs and maintenance by carrier, upkeep of roads, tracks, buildings, income, construction and",
+     " vehicle purchases), kept for the whole savegame, and a button that exports the lot as an Excel workbook - with the vehicle catalogue",
+     " (every model the game knows, mod revision 22: years, speed, power, capacity per cargo, lifespan, price) and the",
+     " income and costs of every line per financial year, with a pivot table and charts. Cards can be dragged and resized; the layout is saved per browser."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    204,
+    205
+   ],
+   [
+    "replace",
+    208,
+    210,
+    205,
+    207,
+    [
+     " card the income / running costs / balance per financial year over the whole game (the game itself shows 5 periods). Amounts",
+     " in the game's colours, blue and salmon. Table columns can be reordered by dragging their header."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    207,
+    208
+   ],
+   [
+    "replace",
+    211,
+    213,
+    208,
+    210,
+    [
+     " table (open lock) or is pinned beside it (closed lock); resizable, saved in the layout. Row buttons (camera,",
+     " select, follow) sit under the name, or beside it (Settings). Browser Back / Forward step through tabs and selections."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    210,
+    211
+   ],
+   [
+    "replace",
+    214,
+    215,
+    211,
+    212,
+    [
+     " header); kept per table and in the layout presets."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    212,
+    213
+   ],
+   [
+    "replace",
+    216,
+    218,
+    213,
+    215,
+    [
+     " portrait monitor) and your own; *Personal 1* always follows what you arrange. Copy a layout to the clipboard to share",
+     " it, paste one you were given."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    219,
+    215,
+    216
+   ],
+   [
+    "replace",
+    219,
+    220,
+    216,
+    217,
+    [
+     " the views, or the whole database at the next start."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    217,
+    218
+   ],
+   [
+    "replace",
+    221,
+    222,
+    218,
+    219,
+    [
+     " history, camera views and travellings go; the game's savegame file is never touched)."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    219,
+    220
+   ],
+   [
+    "replace",
+    223,
+    225,
+    220,
+    222,
+    [
+     " so, commands are off) so you can plan the next session on the couch. With several saves in the database, pick the",
+     " one to look at in Settings ▸ Savegames (\"View\"); the live game takes over again as soon as it writes."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    226,
+    222,
+    223
+   ],
+   [
+    "replace",
+    226,
+    227,
+    223,
+    224,
+    [
+     " bundled in the Windows release, or the `zstd` program; nothing is shown when no save matches)."
+    ]
+   ],
+   [
+    "equal",
+    227,
+    229,
+    224,
+    226
+   ],
+   [
+    "replace",
+    229,
+    235,
+    226,
+    232,
+    [
+     " can be turned off in Settings ▸ General). When GitHub holds a newer mod revision than the game runs (while mod.io approves",
+     " it), the bar offers **Install**: the companion downloads that revision's `tf3_dashboard_export-rev<N>.zip` from the",
+     " release, checks it (only files inside `tf3_dashboard_export/`, and `mod.json` must hold the announced revision) and puts it",
+     " in `<userdata>/mods/tf3_dashboard_export`, in place of the copy the game loads. The old folder is moved to the companion's",
+     " data folder (`mod_backup/`), not deleted. Only the mod folder is written; the savegame, the game files and the Mod Hub",
+     " subscription are not touched. The game uses the new copy at its next start."
+    ]
+   ],
+   [
+    "equal",
+    235,
+    272,
+    232,
+    269
+   ],
+   [
+    "replace",
+    272,
+    276,
+    269,
+    273,
+    [
+     " with a medium network, more on a slow PC or a big network). **If the game stutters at a regular rhythm after",
+     " enabling the mod**, open the mod settings in the savegame and raise the fast interval (5 or 10 s), the slow interval",
+     " (60 or 120 s); on very large networks disable the vehicle export. The defaults (2 s / 30 s) target a reasonably",
+     " recent PC."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    273,
+    274
+   ],
+   [
+    "replace",
+    277,
+    283,
+    274,
+    280,
+    [
+     " the mod took about 8 ms of a 60 ms frame; at **5 s / 60 s**, 3-4 ms. Most of the frame is the game's own simulation:",
+     " the mod is not where the lag comes from. On the browser side, the live map with 1200 vehicles cost about 1.7 CPU",
+     " cores, the other pages 0.2-0.3: switch the map off (round switch at the start of the Map toolbar) when you do not",
+     " look at it - this also pauses the game's map-only work - or minimise the dashboard (a hidden tab does not refresh).",
+     " Keep *Debug log* off. When you do not look at the second screen for a while, pause the costly parts in the",
+     " Dashboard window (game bar, mod revision 33+) instead of removing the mod from the save."
+    ]
+   ],
+   [
+    "equal",
+    283,
+    284,
+    280,
+    281
+   ],
+   [
+    "replace",
+    284,
+    287,
+    281,
+    284,
+    [
+     " each vehicle for 7 days) and one point per game day for lines, towns, stations and industries, kept for as long",
+     " as the save exists - like the game's own logbooks. It compacts itself once an hour, so it stays in the tens of",
+     " megabytes. Configurable, see `collector.py --help`."
+    ]
+   ],
+   [
+    "equal",
+    287,
+    288,
+    284,
+    285
+   ],
+   [
+    "replace",
+    288,
+    289,
+    285,
+    286,
+    [
+     " 60 fps with 300 vehicles, nothing on the game side. Off by default."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    290,
+    286,
+    287
+   ],
+   [
+    "replace",
+    290,
+    291,
+    287,
+    288,
+    [
+     " open in the same browser (a request must come from the dashboard's own page)."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    288,
+    289
+   ],
+   [
+    "replace",
+    292,
+    297,
+    289,
+    294,
+    [
+     " are not redistributed. The console shows the progress. Vehicles get two pictures: the small side view (72x40) for",
+     " lists and the medium one (208x112) for the whole train in the vehicle detail. The game also has a larger shop",
+     " picture (313x230), but it is not extracted on purpose: on the base game alone it takes about 490 MB and 48 s",
+     " instead of about 15 MB and 2 s (measured), and players with many vehicle mods would get much more. A full",
+     " extraction here (base game, DLCs and 697 mod vehicles) took 9 s and 34 MB for the medium pictures."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    304,
+    294,
+    301
+   ],
+   [
+    "replace",
+    304,
+    308,
+    301,
+    302,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    312,
+    302,
+    306
+   ],
+   [
+    "replace",
+    312,
+    316,
+    306,
+    310,
+    [
+     "- docs/DETAILS.md — full technical reference: the three parts, export files and schema, retention, savegames and backups, commands, publishing on mod.io, text encoding, SQL examples, alert codes.",
+     "- docs/API_CATALOGUE.md — what the Transport Fever 3 modding API allows, section by section: done, doable, risky, impossible. Start here before asking for a feature.",
+     "- docs/INTEGRATIONS.md — the rule for other mods (read their published data freely, ask before copying or writing), licences seen, candidates.",
+     "- docs/TF3_SETTINGS_LUA.md — unofficial reference of every key of the game's `settings.lua` (values, menu labels, hidden keys). Not about the dashboard; game knowledge gathered along the way."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    324,
+    310,
+    318
+   ],
+   [
+    "replace",
+    324,
+    328,
+    318,
+    322,
+    [
+     " the two-letter code (`es`, `ja`, ...), translate the right-hand sides; `{name}`-style placeholders stay as they are.",
+     " Add an `<option value=\"es\">Español</option>` in the `#lang` select of `dashboard/static/index.html`. For Chinese,",
+     " the `zh` block at the end of the file already exists: add the missing keys to it (any key not listed falls back",
+     " to English)."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    329,
+    322,
+    323
+   ],
+   [
+    "replace",
+    329,
+    330,
+    323,
+    324,
+    [
+     " the block name is the game's locale code (`zh_CN`, `es`, ...)."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    348,
+    324,
+    342
+   ],
+   [
+    "replace",
+    348,
+    351,
+    342,
+    345,
+    [
+     " (`0.1.x`) for fixes and small adjustments, minor (`0.x.0`) for new features, a new database schema or a dependency",
+     " on a newer mod revision. Every version is a git tag `v<version>` and a GitHub release with its archives, never rebuilt",
+     " afterwards."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    352,
+    345,
+    346
+   ],
+   [
+    "replace",
+    352,
+    353,
+    346,
+    347,
+    [
+     " `tf3_dashboard_export-rev<N>.zip` is attached to a release only when the revision changed."
+    ]
+   ],
+   [
+    "equal",
+    353,
+    355,
+    347,
+    349
+   ],
+   [
+    "replace",
+    355,
+    358,
+    349,
+    350,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    359,
+    350,
+    351
+   ],
+   [
+    "replace",
+    359,
+    362,
+    351,
+    352,
+    [
+     "GPL-3.0 — see LICENSE. Transport Fever 3 is a trademark of Urban Games; this project is not affiliated"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

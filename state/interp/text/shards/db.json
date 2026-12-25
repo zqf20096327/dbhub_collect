@@ -3603,5 +3603,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "be44e965813b": {
+  "identity": {
+   "one_liner": "为 Go XORM v1.4.3 提供华为云 GaussDB 连接适配的套件",
+   "review": "该套件让使用 XORM 的 Go 应用接入华为云 GaussDB，复用 PostgreSQL 方言并经 gaussdb-go 驱动连接，已验证集中式 A 模式与分布式 ORA 模式。适配层处理分布式建表语句、元数据和 DATE 转换，并提供事务内逐行 ID 回填、upsert 等辅助 API。要求 Go 1.25+，连接参数经环境变量注入。分布式场景下主键需包含分布键，收窄列、删列需显式迁移。",
+   "highlights": [
+    "复用 XORM PostgreSQL 方言，经 database/sql 和 gaussdb-go 驱动连接 GaussDB，支持集中式 A 模式与分布式 ORA 模式",
+    "提供 InsertWithIDs、InsertWithDates、GetWithDates、UpdateWithDates 等辅助 API，覆盖逐行 ID 回填与 DATE 读写",
+    "Sync2 覆盖建表、新增列和索引、VARCHAR 扩宽，元数据支持指定 schema 查询"
+   ],
+   "use_cases": [
+    "现有 XORM Go 应用迁移或接入 GaussDB",
+    "分布式 ORA 模式下需要 DATE 类型转换和逐行 ID 回填的场景",
+    "GaussDB 连接验证与实库兼容性测试"
+   ]
+  },
+  "sha": "be44e965813b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

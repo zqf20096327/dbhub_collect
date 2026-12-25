@@ -3945,5 +3945,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4f43ae5b6f3f": {
+  "identity": {
+   "one_liner": "自托管的中文写作与讨论小站：长文分版本发布，问答讨论为主。",
+   "review": "Rubbish 是一个可自行部署的公开写作与讨论站点，面向想认真记录'不够格写课题'问题的写作者。核心机制包括：长文分版本发布且修订记录可见、虚构内容需标记、注册后可提问/回答/关注，附带 197 条工具箱条目。技术栈为 FastAPI + React + PostgreSQL，含 Android 客户端，Docker Compose 与 Caddy 配置在仓库内，单台小型服务器即可运行。许可为 PolyForm Noncommercial 1.0.0，商用需另谈授权；Gitee 为当前发布线，GitHub 镜像可能滞后一个版本。",
+   "highlights": [
+    "长文支持多版本发布，每次修订及日期保持可见，虚构类内容需明确标记",
+    "提供 197 条工具箱条目，含 89 个免费法律资源、文献检索、写作工具、数据源与课程，每条标注费用或限制",
+    "FastAPI 后端 + React 前端 + PostgreSQL，仓库内含 Docker Compose 与 Caddy 配置及 Android 客户端"
+   ],
+   "use_cases": [
+    "部署个人写作社区，发布带修订版本的长文并接受读者回复讨论",
+    "记录非正式研究问题、失败实验或虚构写作，且需区分虚构与真实内容",
+    "需要自托管、低成本（单台小型服务器）运行的问答与作品发布站点"
+   ]
+  },
+  "sha": "4f43ae5b6f3f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d22a7fcfbbc7": {
+  "identity": {
+   "one_liner": "Erlang 数据库层，以 Ecto 风格提供 schema、changeset、查询构建、迁移与多租户。",
+   "review": "Kura 是面向 Erlang/OTP 的数据库层，将 schema 映射到 PostgreSQL 或 SQLite 表，通过 changeset 校验写入、以纯数据方式构建查询，并提供关联和迁移机制。运行时仅依赖 telemetry，经 kura_postgres 或 kura_sqlite 后端连接数据库；编译时由 rebar3_kura 从 schema 生成迁移文件。适合需要在纯 Erlang 项目中使用 Ecto 式数据访问结构的开发者。",
+   "highlights": [
+    "支持 PostgreSQL 与 SQLite 双后端，每个 repo 可选择后端，同一应用可同时运行两者",
+    "查询值以参数形式绑定，不写入 SQL 文本；{encrypted, Type} 字段支持 AES-256-GCM 加密、密钥轮换与等值查找的确定性模式",
+    "通过 schema 前缀或租户属性实现多租户，require_tenant 可使未限定租户的查询报错；每次查询产生 telemetry 事件，并支持 OpenTelemetry span 与敏感字段脱敏"
+   ],
+   "use_cases": [
+    "在纯 Erlang/OTP 应用中定义 schema、校验写入并生成迁移",
+    "需要多租户 schema 隔离或字段级静态加密的应用",
+    "同一应用同时访问 PostgreSQL 与 SQLite 的场景"
+   ]
+  },
+  "sha": "d22a7fcfbbc7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72caa33e0efa": {
+  "identity": {
+   "one_liner": "自托管组织知识图谱，将代码、文档、基础设施与责任关系索引为可查询、带证据的图谱。",
+   "review": "Eshu 用 Go 编写，将源码、Markdown/Confluence 文档、依赖、容器镜像、基础设施、事件等索引成图谱，通过 219 个只读 MCP 工具供 Claude、Cursor、VS Code 等客户端查询，每条答案附带 truth 标签与新鲜度状态。支持 Docker Compose 与 Helm/Kubernetes 部署；供应链相关采集器默认关闭，需通过环境变量与凭据启用。",
+   "highlights": [
+    "代码智能覆盖 20 种编程语言及 Terraform、Kubernetes、Helm 等基础设施格式，可查符号、调用链、导入与死代码候选",
+    "供应链追踪覆盖 13 个包生态，汇集 CISA KEV、FIRST EPSS、OSV、NVD 四类安全通告，并支持 SBOM 到镜像的关联",
+    "提供自托管 Console，包含 OIDC/SAML/GitHub SSO、TOTP MFA、RBAC 与审计日志"
+   ],
+   "use_cases": [
+    "向 AI 助手解释某个服务的来源、文档与部署证据，或将新工程师快速引入现有系统",
+    "追踪部署镜像中的漏洞包对应的源码与 Terraform 归属",
+    "变更前分析影响范围、共享依赖与直接/传递关系"
+   ]
+  },
+  "sha": "72caa33e0efa",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d2a50a0a32e": {
+  "identity": {
+   "one_liner": "运行于 DeepSeek Harness 的第二大脑插件：语料·记忆·知识库与受治理 AI 团队。",
+   "review": "SuperFish 是 DSH 宿主进程内的单进程插件（TypeScript），提供语料记录、记忆提炼、Markdown 知识库三层存储，以及带岗位花名册与 KR 治理的项目推进小组。数据以三个 SQLite 库落在本机 .dsh-data/superfish/，插件声明不上传数据。发布职能需人工签字，AI 只产出候选。前置依赖 DSH 0.3.0-rc.2 至 0.5.0 以下版本，通过 dsh plugin add 安装。",
+   "highlights": [
+    "三层存储：语料全量记录并支持中文 bigram FTS5 检索，记忆带来源引用与可见级别，知识库以真实 Markdown 文件保存并提供版本账本与回收站",
+    "项目推进小组基于真实 DSH 会话投递消息，含岗位花名册、KR 目标治理、巡检催办与跳数熔断机制",
+    "职能（sffunction@1）经 structure/size/replay/no_regression 四门校验后由人发布，支持版本回滚与熔断"
+   ],
+   "use_cases": [
+    "需要跨会话保留对话记录、结论与偏好的长期项目协作",
+    "由多个 BOT 分任 PM/Leader/成员岗位、按 KR 推进并验收交付物",
+    "在本地维护可版本化、可溯源的个人或团队知识库"
+   ]
+  },
+  "sha": "3d2a50a0a32e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

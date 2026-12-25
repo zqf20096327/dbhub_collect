@@ -4059,5 +4059,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b6bc8f0f7beb": {
+  "identity": {
+   "one_liner": "面向 AI 的单二进制数据库，同一记录上提供图、向量与聚合查询",
+   "review": "RushDB 是用 Rust 编写、Apache-2.0 许可的数据库，写入嵌套 JSON、CSV、SQL INSERT 或 Cypher 等格式后存储为带类型的图记录，同一批记录支持关系查询、向量/BM25 混合搜索和聚合。每次写入更新一个包含标签、字段与值的模式目录，代理可先读取目录再查询。通过 HTTP、PostgreSQL wire、Bolt、gRPC 或 MCP 连接。Windows 无原生支持，需 WSL 2 或 Docker。",
+   "highlights": [
+    "写入时自动推断类型并将嵌套对象转为关联记录，同时更新实时的模式目录（含精确计数与值列表）",
+    "同一记录上提供图遍历、向量（精确与 HNSW）、BM25 全文、混合搜索及 groupBy 聚合",
+    "单进程支持 HTTP、PostgreSQL wire、gRPC、Bolt 5.0 和 MCP 协议，含写前日志、事务、时间点恢复备份与读副本"
+   ],
+   "use_cases": [
+    "AI 代理记忆：按用户/代理/会话作用域存储记忆并链接来源记录",
+    "RAG 与企业知识库：多源数据按共享键自动关联，检索先过滤后混合排序",
+    "代理式数据分析：代理先读模式目录再用 SQL、Cypher 或聚合查询"
+   ]
+  },
+  "sha": "b6bc8f0f7beb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6788af88a067": {
+  "identity": {
+   "one_liner": "基于 Spark DataSourceV2 API 的 ClickHouse 连接器",
+   "review": "该项目为 Apache Spark 提供读写 ClickHouse 的连接器，基于 DataSourceV2 API 实现，发布于 Maven Central。0.5.0 起改用 ClickHouse 官方 Java Client，0.6.0 起 HTTP 为默认协议，0.8.0 移除 gRPC 并将 groupId 改为 com.clickhouse.spark。需 Java 8/17、Scala 2.12/2.13，适配 Spark 3.3–4.2。默认发送匿名使用统计，可通过配置关闭。",
+   "highlights": [
+    "基于 Apache Spark DataSourceV2 API 构建并在 Maven Central 发布",
+    "0.6.0 起默认使用 HTTP 协议，0.8.0 起移除 gRPC",
+    "支持 Spark 3.3/3.4/3.5/4.0/4.1/4.2，使用 Testcontainers 与 Docker Compose 做集成测试"
+   ],
+   "use_cases": [
+    "在 Spark 作业中读写 ClickHouse 数据",
+    "需要按 Spark/Scala 版本选择对应 connector 版本的场景",
+    "以 HTTP 协议连接多版本 ClickHouse Server 的集成场景"
+   ]
+  },
+  "sha": "6788af88a067",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ac4dee68f3e": {
+  "identity": {
+   "one_liner": "开源电话交换系统，由 AI 代理接听电话并在通话中执行工具，支持自托管",
+   "review": "DeskVoice 是一个可自托管的开源电话交换系统，AI 代理接听来电、在通话中执行工具、可请求人工批准并在挂断后继续任务。面向需要电话自动化的团队，通过 VPS 上一条命令安装，基于 Docker 部署，需自备 SIP 中继号码和 Gemini 或 OpenAI 语音密钥，采用 MIT 许可。技术栈包含 Asterisk、Next.js 与 Postgres。",
+   "highlights": [
+    "提供一行命令的安装脚本，自动检查环境、生成密钥、启动服务并创建首个用户，支持 Ubuntu 22.04+、Debian 12+、AlmaLinux 9+、Rocky Linux 9+ 及 x86_64/arm64 镜像",
+    "支持 OpenAI Realtime 和 Gemini Live 语音引擎，通话包含逐事件时间线、成本与逐轮次响应延迟记录，数据存储在本地数据库",
+    "内置模拟语音引擎，可在无 AI 密钥、无运营商的本地环境运行完整通话演示（pnpm demo，需 Docker 启动一次性 Postgres）"
+   ],
+   "use_cases": [
+    "在自有 VPS 上部署 AI 电话接听系统，通过 SIP 中继接入自有号码",
+    "通话中需要调用工具、人工审批、转接及挂断后任务处理的呼叫流程",
+    "在采购 SIP 中继前用模拟引擎本地体验完整通话流程"
+   ]
+  },
+  "sha": "9ac4dee68f3e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5be80ca14d14": {
+  "identity": {
+   "one_liner": "本地离线运行的 AI 记忆系统，含零丢失存档与知识图谱检索",
+   "review": "taOSmd 是一个框架无关的本地优先 AI 记忆系统，面向在 8 GB 以上内存设备（树莓派、迷你主机、笔记本等）上离线或隔离网络运行 LLM 代理的用户。其机制为：对话原文先进入仅追加存档，记忆检索数据由存档派生，且逐条校验抽取事实是否可被原文支持，不支持的事实不进入召回。需 Python 3.10+，通过 pip 或安装脚本部署，支持 RK3588 NPU 模型。",
+   "highlights": [
+    "零丢失存档：原文写入仅追加档案，不被覆盖或删除，检索层由存档派生",
+    "内置事实校验器，将抽取事实与源文本比对并报告不支持比例",
+    "混合检索与知识图谱，支持 ONNX 嵌入模型与 RK3588 NPU 加速"
+   ],
+   "use_cases": [
+    "在低内存边缘设备（树莓派 4B、Orange Pi 5 Plus 等）上为离线/隔离网络环境的 LLM 代理提供长期记忆",
+    "需保留对话原文以供审计与溯源的场景",
+    "同一框架下多个代理各自使用隔离记忆库的部署"
+   ]
+  },
+  "sha": "5be80ca14d14",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

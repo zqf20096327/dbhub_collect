@@ -3778,5 +3778,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f0a573446ff1": {
+  "identity": {
+   "one_liner": "自托管的数据库备份工具，提供PITR时点恢复与还原验证",
+   "review": "Databasus 是一个 Apache 2.0 许可的自托管备份工具，支持 PostgreSQL、MySQL、MariaDB、MongoDB、SQLite 及文件目录的定时备份。它通过物理备份（含 WAL 流式捕获实现 PITR）与逻辑备份，将备份写入本地或 S3、Azure Blob 等多种存储，并可在隔离容器中执行真实还原以验证备份可用性。提供 Web 界面（端口 4005），支持 AES-256-GCM 加密、GFS 保留策略、工作区角色与多渠道通知。可通过脚本、Docker、Docker Compose 或 Helm 部署；PostgreSQL 物理备份仅支持 17-19 版本。",
+   "highlights": [
+    "支持物理备份（全量+增量+WAL 流式）与逻辑备份，支持 Patroni/CNPG 主从切换后的 timeline 延续",
+    "通过启动数据库容器执行真实还原来验证备份，并输出逐表行数报告",
+    "支持本地、S3、Azure Blob、FTP/SFTP、Cloudflare R2 等多存储目的地，可同时写入多个存储"
+   ],
+   "use_cases": [
+    "需要对 PostgreSQL/MySQL/MongoDB 等数据库实施定时备份与 PITR 灾难恢复的运维团队",
+    "需要按 3-2-1-1-0 规则将备份分发到多个云端存储并定期验证可恢复性的场景",
+    "需要工作区、角色权限和审计日志的多团队自托管备份管理平台"
+   ]
+  },
+  "sha": "f0a573446ff1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81ad337842f7": {
+  "identity": {
+   "one_liner": "自托管的 GitHub 组织安全检查仪表盘，附带 Actions 缓存清理等维护任务。",
+   "review": "Clevis 是一个自托管控制面板，通过 GitHub API（GitHub App 安装或 legacy PAT）读取仓库与组织数据，提供总览、活动流、仓库浏览、协作者列表和安全评分。安全评分由六项核心检查（MFA、分支保护、secret 扫描、Dependabot、代码扫描、默认分支强制推送保护）及可选卫生检查计算得出。架构为 FastAPI 后端、Python worker（Postgres 任务队列）和 Next.js 前端三个可独立部署的服务，通过 Docker Compose 运行，许可证为 GPL v3。",
+   "highlights": [
+    "安全评分基于六项核心检查（MFA 强制、分支保护、secret 扫描、Dependabot 告警、代码扫描告警、默认分支 force-push 保护），每项检查带 pass/fail/error/not_applicable 状态与修复指引",
+    "特权维护任务（如清理 GitHub Actions 缓存）支持 dry-run，并记录到 append-only 审计日志；任务经 Fernet 加密后由 worker 通过 Postgres 队列（SELECT … FOR UPDATE SKIP LOCKED）处理，可多副本扩展",
+    "后端为 FastAPI + SQLAlchemy 2 + Alembic，前端为 Next.js 16 + React 19，路由级 JWT 认证与组织角色 RBAC，凭证以 Fernet 加密存储"
+   ],
+   "use_cases": [
+    "自托管监控 GitHub 组织的安全配置状态并跟踪评分变化",
+    "批量浏览和管理组织内仓库的活动流与协作者权限",
+    "执行带审计记录的特权维护操作，如清理 Actions 缓存"
+   ]
+  },
+  "sha": "81ad337842f7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f06fc5257f8": {
+  "identity": {
+   "one_liner": "基于 Tauri 的桌面数据库客户端，支持 PostgreSQL、MySQL、MongoDB、SQLite 和 CSV 查询。",
+   "review": "Brrr 是一个桌面数据库客户端，连接 PostgreSQL、MySQL、MongoDB 和 SQLite，并可用 SQL 查询 CSV 文件。它提供表浏览、多标签查询、结果导出 CSV、表格设计器和连接管理等功能。数据编辑依赖主键，MySQL 表编辑要求 InnoDB；MongoDB 命令无法中途停止。前端为 TypeScript，查询引擎为 Rust，通过 Tauri v2 打包，可下载预编译安装包或从源码构建。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MongoDB、SQLite 四种引擎，并可用 SQL 查询 CSV 文件",
+    "提供表格设计器（字段、索引、外键、触发器等）、SQL 预览、Schema 图和查询结果对比功能",
+    "支持 CSV 导入（单文件限 5 MiB、5000 行、256 列）和结果导出为 CSV"
+   ],
+   "use_cases": [
+    "在 macOS、Windows 或 Linux 桌面上统一管理多种数据库连接",
+    "浏览和编辑表数据、执行多语句查询并导出结果",
+    "导入 CSV 数据到 PostgreSQL 或 MySQL 表"
+   ]
+  },
+  "sha": "0f06fc5257f8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

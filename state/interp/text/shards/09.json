@@ -4439,5 +4439,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "509372f676a1": {
+  "identity": {
+   "one_liner": "自托管新闻监控器，用 LLM 判断信息是否为新以过滤通知",
+   "review": "Topic Watch 是一个自托管新闻监控工具，为个人用户提供按主题跟踪 RSS/新闻源的服务。它定期抓取文章并与每主题的知识状态（已知内容滚动摘要）对比，由 LLM 判定是否有新信息，仅在发现新内容时通过 Apprise 支持的通知渠道推送摘要和来源，否则保持静默。数据存于本地 SQLite，通过 LiteLLM 支持 OpenAI、Anthropic、Ollama 等多种 LLM。默认无内置认证，端口仅发布在 127.0.0.1，远程访问需自配带认证的反向代理。",
+   "highlights": [
+    "通过 LiteLLM 支持 OpenAI、Anthropic、Gemini、Groq、DeepSeek、Ollama 等多种 LLM 提供商，用户自带 API key",
+    "以每主题知识状态对比新文章实现新颖性检测，仅在有新信息时发送通知，并提供 1-5 级重要性评分与每主题阈值",
+    "支持自动新闻源（Bing News/Google News）、手动 RSS/Atom 订阅、可选 Exa AI 语义搜索，以及 10 分钟至 6 个月的每主题检查间隔"
+   ],
+   "use_cases": [
+    "自托管跟踪特定主题的新闻动态，过滤同一事件的重复报道，只接收真正的新信息",
+    "用 Ollama 本地模型运行，将监控数据保留在本地 SQLite 而不依赖外部托管服务",
+    "将监控结果推送到 Discord、Telegram、ntfy 等自有通知渠道，配合自定义 webhooks 做进一步处理"
+   ]
+  },
+  "sha": "509372f676a1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

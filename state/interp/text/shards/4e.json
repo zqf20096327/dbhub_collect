@@ -4464,5 +4464,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "83f95b925fb4": {
+  "identity": {
+   "one_liner": "LangGraph+FastAPI 的有状态 AI 代理 REST API 启动模板",
+   "review": "这是一个用 Python 编写的开源后端启动模板，将 LangGraph 代理图封装为 FastAPI REST 服务，提供 PostgreSQL/pgvector 持久化会话历史、API-key 认证与租户隔离、RAG 文档检索、SSE 流式输出、Alembic 迁移与 pytest 测试。代理行为集中于 state/nodes/tools/graph 四个文件供替换。不包含 UI、队列、计费等组件。适用于想把 LangGraph 原型部署为 REST API 的工程师。",
+   "highlights": [
+    "通过 OPENAI_BASE_URL 支持任何 OpenAI 兼容的模型服务器",
+    "pgvector 与 PostgreSQL 全文检索结合的按租户隔离的文档检索",
+    "可撤销的哈希存储 Bearer API key，含 admin/user 角色与租户隔离"
+   ],
+   "use_cases": [
+    "将 LangGraph 代理原型封装为带认证与会话历史的 REST API",
+    "构建基于自有文档的 RAG 问答助手或内部 copilot",
+    "作为多租户 AI SaaS 的后端起点"
+   ]
+  },
+  "sha": "83f95b925fb4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43b228bcb82c": {
+  "identity": {
+   "one_liner": "开源招聘 ATS 与 CRM，NestJS + Next.js，支持自托管与多租户",
+   "review": "RabbitHR 是面向招聘/猎头机构的 ATS 与 CRM，管理客户、职位、候选人、看板流程、面试、带电子签的 Offer 及共享邮箱。支持多租户运行、按组织品牌化的候选人自助门户，依赖 PostgreSQL、Redis 与 S3 兼容存储，可通过 Docker Compose 自托管，采用 AGPL-3.0 许可，网络服务形态的修改版本需开源。",
+   "highlights": [
+    "提供客户/联系人、职位、候选人库、可配置看板流程、面试调度与内置电子签 Offer",
+    "支持连接 Gmail/Outlook 的共享收件箱、候选人自助门户与公开招聘页面",
+    "多租户架构，支持基于角色的访问控制、自定义字段与审计日志"
+   ],
+   "use_cases": [
+    "猎头与人力派遣机构同时服务多个客户职位的招聘管理",
+    "需要自托管并掌控数据的招聘团队",
+    "以多租户 SaaS 方式向多家机构提供招聘系统"
+   ]
+  },
+  "sha": "43b228bcb82c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f7d5a3af8bdc": {
+  "identity": {
+   "one_liner": "自托管婚礼筹备工作区，用于报价比较、预算追踪与婚礼日排程。",
+   "review": "Thirteen Vendors 是一个自托管婚礼运营工作区，提供供应商目录、报价标准化计算、预算与付款追踪及婚礼日时间线排程。技术栈为 Next.js App Router、Better Auth、PostgreSQL 与 Drizzle ORM，定价与排程逻辑集中在 lib/engine.ts，价格以整数最小货币单位存储。支持工作区与活动访问控制、CSV 与日历导出，可通过 Docker Compose 本地运行。",
+   "highlights": [
+    "报价标准化：分项计算、修订历史，价格使用整数最小货币单位，百分比费用支持可配置舍入",
+    "时间线排程：检查依赖顺序、共享资源与时序约束，修正前可预览，含模糊夏令时处理",
+    "提供 CSV 与日历导出、可打印简报，以及工作区和活动级访问控制"
+   ],
+   "use_cases": [
+    "比较多个供应商报价并追踪预算分配与付款进度",
+    "制定含依赖检查的婚礼日时间线与协调任务清单",
+    "需要数据自托管的个人或策划团队部署婚礼筹备工具"
+   ]
+  },
+  "sha": "f7d5a3af8bdc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a1eb0e49dc7": {
+  "identity": {
+   "one_liner": "基于 Swift/Vapor 与 PostgreSQL 的多端即时通讯与音视频通话全栈系统",
+   "review": "ilMli 是一个在同一仓库内提供 IM 服务端、iOS/macOS、Android、Flutter 客户端与 Web 管理后台的全栈即时通讯系统。服务端以 Swift 6/Vapor 5 与 PostgreSQL 16 实现，实时链路采用 18 字节二进制帧头加 Protobuf 的 TCP/TLS 1.3 协议，音视频通话基于自托管 LiveKit。各端客户端以原生语言独立实现协议栈与 SQLite 本地投影，README 未提供部署与运行步骤的完整说明。",
+   "highlights": [
+    "服务端采用 Swift 6 / Vapor 5 与 PostgreSQL 16，实时连接运行于 TCP + TLS 1.3，使用 18 字节定长帧头与 Protobuf 载荷传输",
+    "覆盖 iOS/iPadOS/macOS（SwiftUI）、Android（Kotlin + Jetpack Compose）、Flutter 客户端与 React + TypeScript 管理后台，各端独立实现协议栈并使用 SQLite 本地同步投影",
+    "集成自托管 LiveKit 实现 1v1 实时音视频通话，支持 Simulcast 多档分辨率发布与通话信令状态机"
+   ],
+   "use_cases": [
+    "需要自建包含多端客户端与服务端的即时通讯系统时参考其协议与架构实现",
+    "需要即时通讯与 1v1 实时音视频通话能力的团队进行自托管部署",
+    "作为研究二进制实时协议、SQLite 本地投影与跨端一致实现的工程案例"
+   ]
+  },
+  "sha": "0a1eb0e49dc7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

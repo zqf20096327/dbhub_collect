@@ -4401,5 +4401,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cc54331f7953": {
+  "identity": {
+   "one_liner": "让 DuckDB 直接读写 SQLite 数据库文件的官方扩展",
+   "review": "该扩展通过 ATTACH 命令将 SQLite 文件挂载到 DuckDB，支持在查询时直接读取 SQLite 表，也可用标准 SQL 对其建表、插入、更新、删除。提供 sqlite_query 表函数执行原生 SQL，并支持可选的远程下推，将单库查询整体翻译为 SQLite 语句执行。适合需要在 SQL 分析环境中访问 SQLite 数据的用户。注意 COPY FROM DATABASE 会跳过触发器、排序规则等不可表示对象，且视图 SQL 不做翻译。",
+   "highlights": [
+    "通过 ATTACH 挂载 SQLite 文件，查询时直接读取底层数据，无需导入",
+    "支持 CREATE TABLE、INSERT、SELECT、UPDATE、DELETE、ALTER TABLE、事务等对 SQLite 文件的操作",
+    "提供 sqlite_query 表函数执行参数化的原生 SQL，支持 remote pushdown（默认关闭，需 SET sqlite_enable_remote_pushdown = true）"
+   ],
+   "use_cases": [
+    "用 DuckDB SQL 查询分析已有的 SQLite 数据库文件",
+    "在 SQLite 与 Parquet 等格式之间通过 COPY 相互导出/导入数据",
+    "将 DuckDB 侧的数据写入生成新的 SQLite 数据库文件"
+   ]
+  },
+  "sha": "cc54331f7953",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ac20e2fb947": {
+  "identity": {
+   "one_liner": "面向 LLM 的长期记忆后端，经网关在回复前按语境注入相关记忆",
+   "review": "Stiller Brain 是一个 Python/SQLite 实现的 LLM 长期记忆后端。AI 通过 MCP 工具写入与修改记忆，ST 网关（OpenAI 兼容接口）在新消息到达后、回复开始前按关键词、场景等线索挑选记忆注入上下文。提供自我定义、情感、学习、工具、规划等模块及版本回看。需网关或 MCP 接入能力，部署于 Windows/Linux，另有 Android 实验入口。",
+   "highlights": [
+    "提供 OpenAI 兼容网关接口与带认证的 Streamable HTTP MCP 工具两种接入方式，可连同一份数据",
+    "支持 AI 自写记忆、提醒与情绪词表，记忆保留原文与版本历史，可归档、改写与独立置顶",
+    "内置从聊天备份或旧记忆库（如 Ombre）迁入会话与记忆原文的迁移流程，支持按天或按事件整理"
+   ],
+   "use_cases": [
+    "为具备网关接入或 MCP 工具调用能力的模型与客户端部署长期记忆",
+    "需要跨会话延续话题、在回复前自动带入相关经历或计划的对话场景",
+    "从聊天备份或其他记忆库搬迁整理既有记忆原文"
+   ]
+  },
+  "sha": "3ac20e2fb947",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "abc6b4c2d4f8": {
+  "identity": {
+   "one_liner": "Swift 加密嵌入式数据库：Codable 结构体存 AES-256 加密文件",
+   "review": "BlazeDB 是一个运行在 Swift 应用进程内的嵌入式数据库，将 Codable 结构体写入本地 AES-256-GCM 加密文件，通过属性包装器驱动 SwiftUI 列表更新。支持 iOS、macOS、Linux 等平台，提供事务、写前日志崩溃恢复，并可通过 C 接口供 Go 等语言调用。单进程独占文件，密码丢失后数据无法恢复，尚未经过独立安全审计。",
+   "highlights": [
+    "以 AES-256-GCM 加密页存储记录，打开数据库必须提供密码",
+    "结构体即模式，提供事务、写前日志（WAL）崩溃恢复，并提供 blazedb 命令行工具打开和编辑同一文件",
+    "提供 C 接口供 Go 等语言使用；每次变更在 macOS 和 Linux 上运行超过 600 个测试"
+   ],
+   "use_cases": [
+    "存储设备本地的笔记、任务、日志、离线目录等结构化数据",
+    "需要在无服务器、无 SQL 的情况下加密存储数据的 Swift 应用",
+    "单个应用或单个后台服务独占拥有数据库文件（如 Go 任务执行器通过 C 接口在 Linux/Raspberry Pi 上使用）"
+   ]
+  },
+  "sha": "abc6b4c2d4f8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72be55e560dc": {
+  "identity": {
+   "one_liner": "纯 Object Pascal 实现的嵌入式关系数据库与块存储引擎体系",
+   "review": "ZDB2.0 是 Z 框架下用 Delphi/Free Pascal/Lazarus 编写的数据库仓库，包含块存储引擎、对象/层级存储、线程存储引擎、DataSet+SQL+脚本层、事务/备份/压缩、服务层与命令行工具，附 46 个演示工程。适用于需要在 Pascal 工具链中集成嵌入式存储与关系层的开发者。README 标明仅在 Windows x64 完成编译验证，Linux/macOS 与单元测试未验证，代码约 29.6 万行，GPL-3.0-or-later 分发。",
+   "highlights": [
+    "纯 Object Pascal 实现（99.8%），支持 Delphi 与 Lazarus/FPC 双编译器，包含 54 个核心源码文件与 46 个演示工程",
+    "提供块存储引擎、对象/层级存储、线程存储引擎、DataSet+SQL+脚本关系层、事务/备份/压缩与服务层（Server+认证+Catalog+Tier）",
+    "提供 Delphi 与 Lazarus 双版本组件包，注册 TZDB2DataSet 控件，并附命令行工具"
+   ],
+   "use_cases": [
+    "Delphi/Lazarus 应用中嵌入数据库与块存储能力",
+    "通过服务层构建带认证与 Catalog 的 C/S 数据服务",
+    "作为 Pascal 源码工程学习或二次开发的代码基座"
+   ]
+  },
+  "sha": "72be55e560dc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d114817e0de2": {
+  "identity": {
+   "one_liner": "AI 编码代理的 PDLC 工作流插件，以退出码而非模型自述判定各阶段完成",
+   "review": "pdlc-skills 将产品开发生命周期拆为 39 个命令，覆盖 PRD、技术设计、测试先行、实现、评审到发布部署，产物落盘于项目 docs/ 并按功能维护状态文件。面向在 Claude Code、Codex、Cursor 等支持 Agent Skills 标准的工具中使用 AI 写代码的开发者。核心机制是以脚本读取真实命令退出码生成 tests_pass 等检查项，状态推进须通过 pdlc-advance.sh 且带契约校验；附慢 SQL、EXPLAIN、死锁扫描与遗留项目只读体检。MIT 许可。",
+   "highlights": [
+    "提供 39 个命令覆盖需求到发布的 PDLC 全流程，每步产物写入 docs/ 并由按功能的状态文件记录进度",
+    "通过 pdlc-checks.sh 将测试、覆盖率、lint 命令的真实退出码映射为三态检查结果（无法运行为 null），pdlc-state-lint.sh 在每次状态写入后做契约校验",
+    "支持无人值守循环：需求与设计确定后由 bin/pdlc-loop.sh 并行驱动多功能的测试→实现→评审，各步独立进程，失败、无进展或超预算即停止，发布始终需人工确认"
+   ],
+   "use_cases": [
+    "用 AI 按需求→设计→测试先行→实现→评审的顺序开发功能或修复缺陷，每步有可 git diff 的落盘记录",
+    "对无文档存量项目做只读扫描，生成含文件行号的健康报告与逆向基线文档，不改动代码",
+    "排查 MySQL/PostgreSQL 的慢查询、EXPLAIN 问题、死锁与长事务，并在发布前生成覆盖红绿表的质量报告"
+   ]
+  },
+  "sha": "d114817e0de2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6896325b6560": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Workers 的多租户 SaaS 起始套件，含 Hono API、React UI 与 CLI。",
+   "review": "Rocketflare 是一个多租户 SaaS 模板项目，复制后可改造为内部工具或 B2B 产品。预置组织与登录、角色权限、后台任务、实时更新、文件存储、AI 聊天与 agent 及 CLI，以单个 Cloudflare Worker 运行并连接 Postgres，API/UI/CLI 共享 zod 契约。README 明确列出未包含计费、OCR 等能力，部署会创建付费资源。",
+   "highlights": [
+    "支持多组织共用一套 schema，角色以数据形式定义，提供邀请、审批、邮箱域名白名单等注册方式",
+    "AI 部分支持 Anthropic、OpenAI、Workers AI 或兼容 provider，按部署或按组织选择，含知识库、MCP server、消费上限与记录",
+    "提供 detach/bootstrap/install.sh 三种安装路径，附 Claude Code 技能（rf-adapt、rf-build 等）及 pnpm gate 质量门"
+   ],
+   "use_cases": [
+    "搭建需要组织隔离与角色权限的多租户 B2B SaaS 产品",
+    "为公司构建带 AI 聊天、agent 与文件存储的内部工具",
+    "以 Claude Code 或其他编码 agent 协作开发并管理的应用项目"
+   ]
+  },
+  "sha": "6896325b6560",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

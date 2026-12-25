@@ -3965,5 +3965,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "27c02820abfe": {
+  "identity": {
+   "one_liner": "本地 SQLite 存储的 OBD-II 故障码数据库，含 Python/Java/Android/TypeScript 封装",
+   "review": "该仓库提供一个离线 OBD-II 诊断故障码 SQLite 数据库及多语言封装，收录约 18,655 条定义、12,122 个唯一故障码，覆盖通用 SAE 定义与 32 个厂商特定码，查询按 P/B/C/U 四类组织。Python 端仅依赖标准库 sqlite3，Java 需自备 SQLite JDBC，Android 版将数据库置于 assets。适合需要在无远程 API 条件下查询故障码含义的车辆诊断工具开发者。",
+   "highlights": [
+    "内置约 3.1 MB SQLite 数据文件，离线查询 P/B/C/U 四类故障码",
+    "提供 Python、Java、Android、TypeScript 四种语言封装",
+    "Python 实现无外部运行时依赖，使用标准库 sqlite3"
+   ],
+   "use_cases": [
+    "离线车辆诊断工具中查询 OBD-II 故障码描述",
+    "车队管理或维修类应用中嵌入本地故障码数据库",
+    "Android 车载诊断应用集成故障码查询功能"
+   ]
+  },
+  "sha": "27c02820abfe",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c74bae78db2": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的全栈 TypeScript 框架，基于 Bun 单进程集成常用应用组件",
+   "review": "Vobase 是一个运行于 Bun 的全栈 TypeScript 框架，集成 Hono、Drizzle、PostgreSQL、better-auth、pg-boss 等组件，并提供 AI 代理运行时与 MCP 服务器。它采用固定模块结构，配合 .claude/skills 技能包与 check:shape 检查约束代码写入路径。注意：仓库已归档，不再维护，npm 包无更新与安全修复。",
+   "highlights": [
+    "在单个 Bun 进程中提供认证、PostgreSQL 数据访问、文件存储、后台任务（pg-boss）与实时推送（LISTEN/NOTIFY + SSE）",
+    "提供 AI 代理运行时（pi-agent-core + pi-ai）与同进程 MCP 服务器，模块含 agent.ts 槽位发布工具与 AGENTS.md 片段",
+    "模块注册 CLI 动词，check:shape 强制单一写入路径，技能包约定整数金额、状态机与事务内连续编号"
+   ],
+   "use_cases": [
+    "在 Claude Code、Cursor、Codex 等 AI 编码工具辅助下生成模块并搭建全栈应用",
+    "构建客服工单、CRM、内部工具、开票记账等需要审计日志与状态流转的业务系统",
+    "本地用 docker compose 启动 pgvector/pg17 Postgres 开发，生产切换到托管 PostgreSQL 并通过 Dockerfile 或 railway 部署"
+   ]
+  },
+  "sha": "1c74bae78db2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7fb63062da94": {
+  "identity": {
+   "one_liner": "基于数据库作队列的 Java 分布式任务调度器，注入即可用",
+   "review": "Ratchet 是 Apache-2.0 开源的 Java 分布式任务调度器，面向 Jakarta EE、Quarkus、Spring Boot 和 Micronaut 应用，用现有数据库（PostgreSQL、MySQL、Oracle、SQL Server、MongoDB）作为队列持久化执行后台任务、定时调度、批次与多步工作流。通过 CDI 注入使用，提供重试、熔断、死信队列等机制；当前版本 0.7.1-SNAPSHOT，API 尚在稳定化，标注 @Incubating 的接口可能在版本间变更。",
+   "highlights": [
+    "通过 CDI 注入 JobSchedulerService 即可提交任务，无需独立守护进程；支持条件分支工作流、批次、以及挂起等待外部信号恢复的任务",
+    "内建带退避的重试、熔断器和死信队列；五种 SQL 存储与 MongoDB 均通过可复用存储 TCK 验证，自定义存储可运行同一一致性套件",
+    "提供二十余个 SPI 扩展点（重试逻辑、轮询节奏、负载加密、指标输出等），可通过单个 CDI @Alternative bean 在部署时替换，默认实现可直接使用"
+   ],
+   "use_cases": [
+    "在 Jakarta EE 服务器（WildFly、Open Liberty、Payara、GlassFish）或 Quarkus/Spring Boot/Micronaut 应用内运行持久化后台任务与定时作业",
+    "需要多步工作流编排的场景，如风险评估后按结果条件分支自动审批或转入人工审核并等待信号恢复",
+    "跨集群运行持久任务，并复用已有的 PostgreSQL、MySQL、Oracle、SQL Server 或 MongoDB 作为存储，避免引入额外运行时组件"
+   ]
+  },
+  "sha": "7fb63062da94",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b26dfab3c591": {
+  "identity": {
+   "one_liner": "轻量级 PHP 框架，以显式 MVC 和 ActiveRecord ORM 服务中小型业务应用",
+   "review": "Pair 是面向 PHP/MySQL 中小型服务端渲染应用的框架，由 Viames Marino 维护，当前稳定版 4.5.1（MIT 协议）。它提供显式 MVC 响应、ActiveRecord 式 ORM、CRUD 与 OpenAPI 工具、认证/ACL、渐进增强（PWA、passkey），并附带面向编码代理的六项技能插件。运行需 PHP 8.4.1+、MySQL 8.0+、Composer 2.2+ 及 Apache mod_rewrite。",
+   "highlights": [
+    "提供显式控制器、不可变页面状态对象及页面/片段/JSON 等多种响应类型，路由形式为 /<module>/<action>/<params>",
+    "包含 ActiveRecord 持久化、CRUD 与 API 生成器、OpenAPI 契约工具，以及 CSRF、认证、ACL 和会话支持",
+    "附带面向编码代理（Codex、Claude Code、Cursor 等）的配套插件，提供六个覆盖模块、API、表单、迁移与 CRUD 的技能"
+   ],
+   "use_cases": [
+    "使用 PHP/MySQL 构建服务端渲染的中小型业务应用，无需前端构建工具链",
+    "通过 composer create-project 与浏览器安装器快速创建含认证、ACL、迁移和本地化的项目",
+    "在 AI 辅助开发流程中使用配套代理插件生成和审查模块、API 与 CRUD 代码"
+   ]
+  },
+  "sha": "b26dfab3c591",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30b8b41407e1": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的新闻广播演示应用，经 WebSocket 实时推送并统计点赞点踩",
+   "review": "该项目实现一个交互式新闻广播应用：用户通过 REST API 发布新闻，新闻写入 PostgreSQL 后经 RabbitMQ 广播，客户端通过 WebSocket 实时接收；用户点赞/点踩的反应经 Kafka 按新闻 ID 分区顺序处理并持久化，用于展示统计总数。应用由 Nginx 负载均衡，多实例经 Docker Compose 运行。适合学习 Spring Cloud Stream、WebSocket 与消息中间件组合使用的开发者。",
+   "highlights": [
+    "提供 POST /api/news 端点发布新闻，新闻经 RabbitMQ 广播并通过 WebSocket 实时推送到浏览器客户端",
+    "用户点赞/点踩反应通过 WebSocket 发送至 Kafka，按新闻 ID 分区顺序处理后存入 PostgreSQL，并提供查询统计的 REST 端点",
+    "附带的 Docker Compose 配置包含 Nginx、PostgreSQL、Kafka、RabbitMQ 及 Kafdrop、RabbitMQ UI 监控界面"
+   ],
+   "use_cases": [
+    "学习 Spring Boot 中 WebSocket、RabbitMQ、Kafka 与 PostgreSQL 的组合使用方式",
+    "演示 Nginx 负载均衡下多实例应用的实时消息广播与顺序消息处理",
+    "作为概念验证（PoC）项目，配套 Medium 文章讲解实现细节"
+   ]
+  },
+  "sha": "30b8b41407e1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

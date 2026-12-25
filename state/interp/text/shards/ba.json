@@ -4429,5 +4429,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e12b6e846eca": {
+  "identity": {
+   "one_liner": "为 TUI 编码助手提供本地持久记忆与知识库的插件",
+   "review": "total-recall 是面向 TUI 编码助手（Claude Code、Copilot CLI、OpenCode、Cline、Cursor 等）的记忆与知识库插件。它将修正、偏好、决策存入本地 SQLite，通过 MCP 或插件机制在会话间复用；数据默认本地存储，内置本地运行的嵌入模型，无需 API 密钥。需 Node.js 20+，Intel Mac 不受支持；团队可改用 Postgres 或 Cortex 后端。",
+   "highlights": [
+    "记忆按 warm/hot/cold 分层管理，结合关键词与向量检索，支持 pin 固定条目和 decay 衰减",
+    "支持 13 种以上接入方式，覆盖 Claude Code、Copilot CLI、Cursor、Gemini CLI、Zed 等 harness 与任意 MCP 客户端",
+    "默认数据本地存储（SQLite + 内置本地嵌入模型），可选 Postgres、Cortex 或远程嵌入器"
+   ],
+   "use_cases": [
+    "在多个 AI 编码工具间复用项目知识、编码偏好和历史决策",
+    "将本地文档目录导入知识库，供助手在相关问题时检索",
+    "团队通过共享 Postgres 或 Cortex 后端集中管理记忆数据"
+   ]
+  },
+  "sha": "e12b6e846eca",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "614a76f0c646": {
+  "identity": {
+   "one_liner": "基于 Go 与 MyGo 的原生桌面邮件客户端，零 CGO 构建，支持 macOS 与 Windows",
+   "review": "Plume 是一个开源（GPL-3.0）桌面邮件客户端，用纯 Go 零 CGO 构建，支持 macOS 与 Windows。它通过 IMAP/SMTP 收发邮件，支持 Gmail、Outlook/Microsoft 365（OAuth2）、QQ、163 等多账号统一管理，内置 IMAP IDLE 实时推送、SQLite 本地缓存与 FTS5 全文检索，并接入多家 AI 服务生成摘要与回复建议。开发需 Go 1.27+。",
+   "highlights": [
+    "支持 IMAP/SMTP 多账号收发，含 Gmail、Outlook（OAuth2 PKCE）、QQ、163、iCloud 等，提供 IMAP IDLE 实时推送及长连接降级方案",
+    "本地使用纯 Go SQLite（WAL + FTS5）缓存邮件与通讯录，凭据经 AES-256-GCM 加密存储；内置 DeepSeek、OpenAI、Ollama 等 AI 接口用于摘要与快捷回复",
+    "同一二进制内置 plume CLI，支持 status/sync/search/move 等整理命令，默认关闭并按三档权限开启，支持 --json、--dry-run 输出"
+   ],
+   "use_cases": [
+    "在 macOS 或 Windows 上统一管理多个 IMAP/SMTP 邮箱账号的日常收发与检索",
+    "需要在低配硬件或对内存占用敏感的场景运行常驻后台的邮件客户端",
+    "希望通过本地 CLI 命令与 AI 模型对邮件进行批量整理、生成摘要与回复建议"
+   ]
+  },
+  "sha": "614a76f0c646",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "766e0cbf908e": {
+  "identity": {
+   "one_liner": "用 Anthropic 的形式化验证语言 Rattle 重建 SQLite 的嵌入式数据库项目",
+   "review": "RattleSQL 使用 Rattle 语言重写 SQLite，目标是带证明的读、写与崩溃恢复。当前 v0.2.0 仅支持只读，CLI 及实验性 C、Python、Node.js 驱动可在不调用 SQLite 的情况下运行部分 SELECT 查询。项目提供 Linux x86-64 SDK 预览版，读取端要求 UTF-8 快照、回滚日志模式，不能锁文件或回放 WAL。",
+   "highlights": [
+    "v0.2.0 为只读版本，CLI 与实验性 C、Python、Node.js 驱动可运行 SELECT 子集且不调用 SQLite",
+    "对 1 到 9 字节行 ID 解码器的取值与长度正确性提供 Rattle 证明",
+    "附崩溃实验：写入中途终止后文件可通过日志与 SQLite 恢复数据"
+   ],
+   "use_cases": [
+    "研究形式化验证方法在数据库存储层中的应用",
+    "测试行 ID 变长编码解码行为与崩溃恢复流程",
+    "在 Linux x86-64 环境用 SDK 对样例数据库执行有限 SELECT 查询"
+   ]
+  },
+  "sha": "766e0cbf908e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

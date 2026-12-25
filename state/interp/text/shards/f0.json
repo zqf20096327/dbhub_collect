@@ -4210,5 +4210,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3f58593da086": {
+  "identity": {
+   "one_liner": "面向多品牌DMR电台的用户数据库，每30分钟自动生成",
+   "review": "该项目提供DMR用户ID数据库的BETA版本，包含322084条记录，支持Ailunce HD1、Anytone、Tytera MD-380/390/MD-2017及Pi-Star等设备格式。数据库每30分钟自动生成，新注册用户即时纳入，数据可能不完整；另保留条目较少的verified版本供对比。README提供Pi-Star通过SSH替换数据源的具体操作步骤。",
+   "highlights": [
+    "数据库每30分钟自动生成，新增DMR用户自动纳入",
+    "提供适配Ailunce、Anytone、Tytera、Pi-Star等多种格式的下载文件",
+    "同时提供BETA版与verified版，条目数在README中列出对比统计"
+   ],
+   "use_cases": [
+    "为Ailunce HD1、Anytone D868UV/D878UV等电台导入最新DMR用户数据库",
+    "通过SSH修改Pi-Star脚本，将DMRIds.dat数据源替换为本项目地址",
+    "需要显示最新注册DMR用户呼号信息的场景"
+   ]
+  },
+  "sha": "3f58593da086",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38c6089056c5": {
+  "identity": {
+   "one_liner": "以 SQLite 为核心的嵌入式数据库，支持记录、对象、向量与图",
+   "review": "Zova 是一个以 SQLite 为关系核心的嵌入式数据库，在本地 .zova 文件中提供记录、内容寻址对象、向量与图四类存储，支持 Rust、Python、Go、JavaScript/TypeScript、Zig 及 C ABI 接口。它内嵌 SQLite，无需系统安装，并提供迁移、备份、诊断等工具。注意 2.0.0-alpha.1 为预发布版本，API、ABI 与存储格式仍可能变化。",
+   "highlights": [
+    "提供记录、内容寻址对象（SHA-256 寻址、FastCDC 或 1 MiB 流式分块）、向量集合与命名图四类存储，保留 SQL 作为应用元数据的接口",
+    "提供显式迁移机制：format 9-15 数据库标记为迁移必需，迁移只写入新目标文件而不修改源文件",
+    "支持浏览器运行（zova-wasm，含 OPFS 持久化），并提供转换既有 SQLite 数据库到 .zova 格式的 API"
+   ],
+   "use_cases": [
+    "需要在本地文件中同时存储 SQL 表、大对象字节、向量与图关系数据的应用",
+    "已有 SQLite 数据库、希望在不改动源库的情况下增加对象、向量、备份与诊断能力的项目",
+    "需要通过多语言绑定（Rust/Python/Go/JS/C ABI）或在浏览器（WASM）中运行本地嵌入式存储的场景"
+   ]
+  },
+  "sha": "38c6089056c5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49492ce88d43": {
+  "identity": {
+   "one_liner": "开源个人学习平台，通过 MCP 由用户自选的 AI 智能体生成课程并管理学习进度",
+   "review": "Startodel 是面向有经验开发者的开源学习平台，不提供现成课程目录；用户接入自己使用的 AI 智能体（如 Claude、ChatGPT），由其通过 MCP 服务器生成 Track（主题图）、课程、测验与口头问答，平台负责掌握度分级和 Leitner 复习调度。技术栈为 Nuxt 4/Vue、PostgreSQL 与 Drizzle ORM，源码采用 MIT 许可，可通过单个 Docker 镜像自托管，界面支持英文和俄文。",
+   "highlights": [
+    "MCP 服务器提供 Track、Topic、Lesson、进度、复习与 Grill 等工具，支持 OAuth 或个人 MCP Token 连接，工具仅操作所有者数据",
+    "每个 Topic 有 0–4 的 Mastery 等级并采用 Leitner 复习时间表，Grill 要求约 15 道用自己的话回答的问题",
+    "登录支持邮箱一次性验证码、GitHub 与 Google OAuth；公开 Track 可通过 /t/<slug> 分享，学习者保留自己的进度"
+   ],
+   "use_cases": [
+    "有经验的开发者让已有 AI 智能体基于文档、最佳实践、面试题或 GitHub 仓库生成个性化学习路径",
+    "需要间隔复习和掌握度追踪的自学场景",
+    "分享自制学习 Track 并跟踪学习者进度，或自托管私有学习实例"
+   ]
+  },
+  "sha": "49492ce88d43",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94fafcacbded": {
+  "identity": {
+   "one_liner": "多语言后台管理系统后端，用六种语言实现芋道精简版接口契约",
+   "review": "该项目以芋道 Java 精简版 yudao-boot-mini 为接口契约，用 Rust、Go、Node.js、Python、.NET、PHP 六种语言各自实现系统管理与基础设施模块，沿用芋道 Vue 管理端界面。六个目录相互独立，各自管理依赖与构建。功能范围限于系统功能与基础设施两大模块，工作流、支付等业务系统不在范围内，仍需参考 Java 版。适用对象是需要以非 Java 语言对接芋道管理端的后端开发者。",
+   "highlights": [
+    "六种语言实现同一接口契约，各目录可独立运行，已实现功能附带单元测试与 HTTP E2E",
+    "支持 MySQL、PostgreSQL、MariaDB 及 TiDB、OceanBase、人大金仓、openGauss 等国内外数据库",
+    "内置租户管理、短信、文件服务、定时任务、WebSocket/SSE 推送等系统功能与基础设施模块"
+   ],
+   "use_cases": [
+    "团队希望用 Rust、Go、Python 等语言对接芋道 Vue3 管理端",
+    "需要多租户 SaaS 后台的用户、角色、菜单、租户权限管理",
+    "信创环境下需适配国产数据库与消息队列的后端系统搭建"
+   ]
+  },
+  "sha": "94fafcacbded",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1606355b52b6": {
+  "identity": {
+   "one_liner": "基于 Rust 存储引擎的 Flutter/Dart NoSQL 数据库，支持类型化表与键值盒。",
+   "review": "data_x 是面向 Flutter 与纯 Dart 应用的 NoSQL 数据库，存储引擎由 Rust 编写并作为 Dart native asset 打包。它提供带索引、关系和迁移的类型化表，以及无模式的键值 Box，通过 build_runner 生成编解码与查询代码。写入经由带校验和的 WAL，可选 AES-256-GCM 整页加密。要求 Dart ^3.14.0、Flutter >=3.50.3。",
+   "highlights": [
+    "提供 Tables（类型化实体、索引、关系、迁移）与 Boxes（键值/单对象）两种模型，共用一个文件与事务日志",
+    "所有写入经过链式校验和的 WAL，页面携带 CRC32 校验和，恢复时重放至最后一个有效提交",
+    "支持 AES-256-GCM 逐页加密（含键、索引与元数据），密钥存于 Keychain、Android Keystore、libsecret 或 DPAPI"
+   ],
+   "use_cases": [
+    "Flutter 应用的本地结构化数据存储，需要类型安全查询与实体关系加载",
+    "保存应用设置等单对象或无模式键值数据",
+    "需要对本地数据库文件整体加密的场景"
+   ]
+  },
+  "sha": "1606355b52b6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4173,5 +4173,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "dce1b38a6b55": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展，基于 BM25 的相关性排序全文检索，以 <@> 算子实现排序查询。",
+   "review": "pg_textsearch 是一个为 PostgreSQL 提供 BM25 相关性排序全文检索的 C 扩展，适用于需要在数据库内做文本排序检索的场景。它通过 bm25 索引类型和 `<@>` 排序算子返回按相关性排序的结果，支持多字段加权、布尔过滤、表达式/部分/分区索引，并使用 Block-Max WAND 执行 top-k 查询。需 PostgreSQL 17/18/19，且须加入 shared_preload_libraries 并重启服务。",
+   "highlights": [
+    "支持 BM25 排序，k1 与 b 参数可配置（默认 1.2 与 0.75）",
+    "支持多字段加权检索、tsquery 布尔过滤，以及表达式索引、部分索引",
+    "使用 Block-Max WAND 执行 top-k 查询，支持大表并行索引构建"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 中按 BM25 相关性排序检索文档/文章内容",
+    "多字段加权搜索（如标题权重高于正文）",
+    "多语言表按语言分别建索引检索，含配合 zhparser 的中文检索"
+   ]
+  },
+  "sha": "dce1b38a6b55",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c05d0557f34": {
+  "identity": {
+   "one_liner": "本地优先的 MCP 记忆服务器，聚合 AI 编程代理的会话记录并提供带作用域的检索",
+   "review": "Sephira 是用 Go 编写的本地记忆服务器，读取 Claude Code、Cursor、Antigravity 等编程代理已写入本地的会话文件，存入单个 SQLite 库，并通过 MCP stdio 或 HTTP 向客户端提供 search_memory、get_context、remember 工具。支持五级读取作用域、OAuth 2.1/OIDC 授权、SHA-256 哈希链审计与密钥脱敏；需注意部分适配器仅有合成数据测试。",
+   "highlights": [
+    "捕获 10 种代理工具的会话文件（JSONL/SQLite），数据不离开本机；MCP 服务器提供 search_memory、get_context、remember 三个工具，每次调用写入哈希链审计行",
+    "基于 FTS5 BM25 与本地嵌入模型（potion-base-8M）的混合检索，经 RRF 融合；内置密钥脱敏，在哈希、存储、索引前替换敏感凭证",
+    "支持 OAuth 2.1（动态客户端注册、PKCE S256、可撤销授权）、最小 OpenID Provider、作用域强制执行（越界请求返回 scope_denied 并记录）、负面上下文边界规则与多账户托管模式"
+   ],
+   "use_cases": [
+    "在多个 AI 编程代理间共享工作上下文，新会话通过 search_memory 检索其他代理的历史记录",
+    "需要对代理读取行为进行审计和授权控制的团队或个人（范围授权、可撤销、审计记录）",
+    "希望记忆数据保存在本地的场景——单二进制加单 SQLite 文件运行，无云依赖，或用同一二进制自建托管多账户服务"
+   ]
+  },
+  "sha": "5c05d0557f34",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a27792fce25": {
+  "identity": {
+   "one_liner": "面向编程 Agent 的本地会话记忆库，用 SQLite FTS5 与向量嵌入实现混合检索",
+   "review": "Memento 是一个为 OpenCode、Claude Code、Codex、agy 等编程 Agent 提供本地会话记忆的服务：以 Rust daemon 存储、索引会话片段，支持跨会话搜索决策、命令和变更文件，并在续接/切模型时用摘要替代完整历史。默认原生模式完全本地运行，无 Docker；存储后端仅 SQLite。Windows 无原生二进制，需经 WSL 运行。README 注明摘要不含文件原文，检索结果也不保证完整召回。",
+   "highlights": [
+    "默认原生模式完全本地运行（Rust daemon + SQLite FTS5 + Candle 嵌入），无需 Docker，存储后端仅 SQLite",
+    "支持跨会话搜索决策、命令与变更文件，并可为子代理提供父会话摘要",
+    "安装脚本校验 SHA-256，提供 memento setup/doctor/remove 命令；OpenCode 独享模型切换重写与本地零 token 压缩（默认 opt-in）"
+   ],
+   "use_cases": [
+    "在 OpenCode 中切换模型时以摘要加近期尾部替代全量重放，减少重复发送的输入 token",
+    "长时间中断后恢复会话，或开启空闲恢复压缩（idle-resume）以避免冷启动全量重放",
+    "跨会话/跨 Agent 查找此前的决策、命令输出与改动文件记录"
+   ]
+  },
+  "sha": "3a27792fce25",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

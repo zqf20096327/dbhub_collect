@@ -5005,5 +5005,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a822f2e77b32": {
+  "identity": {
+   "one_liner": "本地自包含的 SQL 注入训练靶场，含 72 个实验的电商模拟环境",
+   "review": "这是一个刻意含有 SQL 注入漏洞的本地训练平台，由电商商店（端口 8380）与训练面板（端口 8390）两个应用组成。实验覆盖 MySQL、PostgreSQL、SQLite 与 SQL Server 四种引擎，其中 49 个通过 REST、SOAP 和 GraphQL API 进行。每个实验运行在隔离数据库上，需 Docker Compose 运行，仅限本机或可信隔离网络使用。",
+   "highlights": [
+    "提供 72 个实验，分为 Beginner 至 Insane 五个难度，按引擎分布为 40 MySQL、17 PostgreSQL、7 SQLite、8 SQL Server（可选）",
+    "商店内嵌 REST、SOAP、GraphQL 四套 API 服务，49 个 API 类实验无需额外端口或容器",
+    "实验仅在应用行为达到目标时判定完成， academy 提供提示、通关步骤、进度追踪与本地外带回调日志"
+   ],
+   "use_cases": [
+    "本地学习与练习 SQL 注入，包括 WHERE、UNION、布尔/时间盲注、带外、二阶等类别",
+    "练习通过 REST、SOAP、GraphQL API 接口实施 SQL 注入的场景",
+    "在隔离实验网络中部署，供多人同时进行渗透测试训练"
+   ]
+  },
+  "sha": "a822f2e77b32",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a2f0c97d35a": {
+  "identity": {
+   "one_liner": "基于 Roslyn 和 ScriptDom 静态检查 EF Core/SQL 迁移风险的 .NET 工具",
+   "review": "SqlMigrationGuard 是一个用于检查 EF Core 与 SQL 迁移文件中可能导致生产表锁定或破坏零停机部署的风险的静态分析工具，面向使用 .NET 并在 CI 中管理数据库迁移的团队。它不连接数据库，通过 Roslyn 解析 C# 迁移代码、Microsoft ScriptDom 解析 T-SQL，并内置 PostgreSQL 语句扫描器，提供 20 条规则（SMG001–SMG020）。分发形式包括 Roslyn 分析器 NuGet 包、.NET 全局 CLI 工具、GitHub Action、Azure DevOps 集成和 MCP 服务器。限制：运行时拼接的 SQL 无法静态检查，PostgreSQL 扫描器并非完整解析器，不读取 DO $$ 块。",
+   "highlights": [
+    "支持 IDE（Roslyn 分析器 + CodeFix）、CLI、GitHub Action（PR 评论 + SARIF）、Azure DevOps 与 MCP 服务器五种接入方式，共含 20 条规则",
+    "提供 sqlguard baseline 命令，用 SHA-256 指纹对历史迁移生成 .sqlguard.baseline.json，仅检查新迁移",
+    "支持 .sqlguard.json 配置 dialect（sqlserver/postgresql/all）、engineEdition、protectedTables，以及 sqlguard-ignore 行内/文件级抑制"
+   ],
+   "use_cases": [
+    "在合并前检查 EF Core 迁移或 .sql 脚本中的 DROP TABLE、无 WHERE 的 UPDATE/DELETE、缺索引外键等风险",
+    "对含大量历史迁移的既有项目做一次性基线接入，使 CI 从第一天起只检查新增迁移",
+    "在 AI 编码代理中通过 MCP 工具扫描迁移片段或生成 Expand-Backfill-Contract 修复 SQL"
+   ]
+  },
+  "sha": "3a2f0c97d35a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -60431,5 +60431,1132 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "2dfe9068404b+2": {
+  "fn": "go-again/sqlite",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "gosqlite"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "**Website** &nbsp;·&nbsp; **Docs** &nbsp;·&nbsp; **Get started** &nbsp;·&nbsp; **API reference**"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "Go Reference"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    13,
+    8,
+    9,
+    [
+     "**The comprehensive, AI-ready, CGo-free SQLite stack for Go.** One module replaces `mattn/go-sqlite3` (registers as `\"sqlite3\"`), `modernc.org/sqlite` (`\"sqlite\"`), and the `glebarez/sqlite` gorm dialector — then adds first-class **typed** APIs for vector search, full-text search, encryption at rest, in-memory MVCC, hybrid ranking, a user-implementable VFS, a bounded page cache, and a catalog of loadable SQL extensions. Designed so that **migrating to CGo-free and adopting advanced SQLite features is a one-line change**, and so your **AI coding agent gets it right the first time** — the repo ships Agent Skills that teach assistants the real API. All pure Go."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    22,
+    9,
+    18
+   ],
+   [
+    "replace",
+    22,
+    23,
+    18,
+    19,
+    [
+     "Existing mattn / modernc / glebarez code keeps working after the import swap, apart from a few stricter checks the migration guide lists (a plain-path DSN carrying SQLite's own `cache=` / `mode=` parameters, for one, must become a `file:` URI); ncruces code needs a partial rewrite. The legacy `sql.Open(\"sqlite3\", \"file:...?_pragma=…\")` form is still accepted. Your ORM works too — LiteORM is built on this driver, the gorm dialector is a companion module (`gosqlite.org/gorm`), and xorm uses the driver as-is. See the **migration guide**."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    26,
+    19,
+    22
+   ],
+   [
+    "replace",
+    26,
+    27,
+    22,
+    23,
+    [
+     "- **🤖 AI / LLM-ready — your coding agent writes correct code on the first try.** The repo ships **Agent Skills**: task-scoped instructions (vector search, FTS5, the gorm dialector, LiteORM, custom VFS, migration, pitfalls) an AI assistant loads on demand, so it reaches for the *real* API instead of hallucinating one — drop `skills/` into your agent and the trial-and-error loop largely disappears. It's backed by structured, task-oriented docs (\"I want X → do Y\"), an `AGENTS.md` for agents working *in* the codebase, and `doc.go` on every package for pkg.go.dev. **This is the fastest way to build on SQLite with an AI pair-programmer.**"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    23,
+    28
+   ],
+   [
+    "replace",
+    32,
+    33,
+    28,
+    29,
+    [
+     "- **⚡ Advanced SQLite features without the DIY plumbing.** Typed vector + full-text search, hybrid ranking, sessions/changesets, custom Go FTS5 tokenizers — **typed and first-class** here, where every other Go SQLite driver makes you build them yourself (or doesn't offer them at all) — alongside encryption at rest with a tamper-evident, multi-recipient container, a writable custom VFS with WAL, and a bounded page cache. Want that search inside an ORM? LiteORM layers declarative `vec:` / `fts:` model tags on top of this driver — `AutoMigrate` provisions the sidecars, typed helpers return ranked results."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    29,
+    32
+   ],
+   [
+    "replace",
+    36,
+    40,
+    32,
+    36,
+    [
+     "- **gosqlite.com** — the documentation site. Start at **gosqlite.com/docs** (Getting started · Guides · Extensions).",
+     "- **pkg.go.dev/gosqlite.org** — the Go API reference.",
+     "- Browsing the repo directly? The same docs live under `docs/` — Getting started · Guides · Extensions.",
+     "- **`skills/`** — task recipes for AI agents *using* the package; **`AGENTS.md`** for agents *developing* it."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    45,
+    36,
+    41
+   ],
+   [
+    "replace",
+    45,
+    60,
+    41,
+    56,
+    [
+     "- **Vector search** — typed `vec.Table` over sqlite-vec: L2 / Cosine / L1 / Hamming, JSON + binary + quantized `int8` / `bit` encodings, metadata / partition / auxiliary columns, streaming `iter.Seq2` KNN, predicate pushdown.",
+     "- **Full-text search** — typed `fts.Index[K, V]` over FTS5: Porter / Unicode61 / Trigram tokenizers plus **custom Go tokenizers**, a Go query builder, BM25 ranking, snippet + highlight.",
+     "- **Hybrid search** — `fusion.RRF` combines `vec.KNN` and `fts.Search` rankings via Reciprocal Rank Fusion.",
+     "- **Encryption at rest** — pure-Go `vfs/crypto` (a separate module), Adiantum or AES-XTS-256, transparent page-level encryption of DB + journal + WAL + temp; `crypto.Open` for one-call typed-Config setup; Argon2id key derivation; per-IO observability. For **multiple recipients** (each opens with their own key, no shared secret), crash-safe key rotation, and **tamper-evident** storage (per-page integrity + a signed root), reach for `vfs/vault` — a container where compression and encryption are independent options.",
+     "- **Corruption detection** — pure-Go `vfs/cksm`, Fletcher-style trailer per page (compatible with SQLite's `cksumvfs`); stacks over `vfs/crypto` for checksummed, encrypted storage.",
+     "- **In-memory & embedded** — `vfs/mvcc` (snapshot isolation) and `vfs/memdb` (direct), plus `vfs.New(fs.FS)` / `vfs.NewReader` for `embed.FS` and raw-buffer databases.",
+     "- **User-implementable VFS** — back a writable database with arbitrary Go storage via `vfs.Register` + the `vfs.VFS` / `vfs.File` interfaces; WAL via the optional `vfs.ShmFile`; `vfs.Wrap` instrumentation.",
+     "- **Bounded page cache** — `pcache.InstallBoundedLRU(maxPages)` bounds SQLite's page-cache heap with hit / miss / eviction / live-page counters.",
+     "- **Loadable Go SQL extensions** under `ext/` — scalars / aggregates / collations (`regexp`, `uuid`, `hash`, `stats`, `unicode`, `fuzzy`, `decimal`, `money`, `time`, `eval`, …), virtual tables (`array`, `csv`, `lines`, `rtree`, `series`, …), stores (`bloom`, `spellfix1`), I/O (`blobio`, `fileio`) — many with a typed Go handle. Auto-register per conn or pool-wide.",
+     "- **Sessions / changesets** — record changes into a changeset/patchset, `ApplyChangeset` to a replica, `InvertChangeset`, `ConcatChangesets`. Offline sync, audit logs, replication — **no other pure-Go SQLite driver exposes this**.",
+     "- **Hooks, backup & introspection** — per-conn update / authorizer / commit / trace hooks, `Backup` + `Serialize`/`Deserialize`, column metadata + runtime telemetry, the `*FunctionContext` aux-data substrate.",
+     "- **Modern Go-typed Config** — `sqlite.Config{Path, Pragmas, …}` flows uniformly to raw `database/sql`, gorm, and `crypto.Open`; plus typed pragma enums and one-line open shortcuts.",
+     "- **sqlitex ergonomics** — `Save`, `Transaction`, `Execute`, scalar reads, and an `embed.FS` migration runner.",
+     "- **Blob storage** — pure-Go `blobstore` (a separate module) keeps a large, growable byte object (files, uploads, streamed content) as an `io.ReaderAt` / `io.WriterAt`, O(chunk) memory, with sparse holes, truncate, optional transparent per-object compression, and refcounted copy-on-write blocks for cheap clones, versions/snapshots, and optional dedup.",
+     "- **Secure compressed container** — pure-Go `vfs/vault` (a separate module), a block-structured container where **compression and encryption are independent options** (plain, compressed, encrypted, or both). `vault.Open` queries the database **in place** — a live, file-backed storage engine, durable per transaction, multi-connection (one process at a time), WAL-capable, that never writes a weaker form than configured to disk. On top of compression: single-key or **multi-recipient** encryption (each party opens with their own key, no shared secret), crash-safe key rotation, admin-only **membership enumeration** (`vault.Members`), **tamper-evident** storage (symmetric MAC or ed25519-signed root), optional **rollback resistance** via an external anchor, encrypted backups to a new path (`vault.Snapshot`), and space reclaim both offline (`Compact`) and online (`Trim`); a **segmented page directory** keeps each commit O(changed pages) so it stays flat as the image grows — plus `vault.OpenSnapshot` / `Pack` / `Unpack` for shipping. No other pure-Go SQLite driver ships this."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    56,
+    59
+   ],
+   [
+    "replace",
+    63,
+    64,
+    59,
+    60,
+    [
+     "Want declarative models on top of all this? **LiteORM** integrates with this driver more deeply than any other Go SQLite stack: its **vector, full-text, and hybrid (RRF) search** are built directly on this driver's `vec` / `fts` / `fusion` packages, and encryption rides on `vfs/crypto` — search isn't bolted on, it's the same engine."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    66,
+    60,
+    62
+   ],
+   [
+    "replace",
+    66,
+    67,
+    62,
+    63,
+    [
+     "- **Typed, ranked results.** `search.ForT.Vector / .FullText / .Hybrid` return your models in score order — no manual KNN SQL."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    63,
+    65
+   ],
+   [
+    "replace",
+    69,
+    70,
+    65,
+    66,
+    [
+     "It's a separate module (`liteorm.org`), so the gosqlite core stays dependency-free. Runnable examples live in the LiteORM repository; agent recipe: `skills/liteorm`. (For `gorm.io/gorm` specifically, the `gosqlite.org/gorm` dialector is the drop-in — it covers the dialector contract; ORM-level search is its domain.)"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    75,
+    66,
+    71
+   ],
+   [
+    "replace",
+    75,
+    76,
+    71,
+    72,
+    [
+     "|Capability|this|mattn|modernc|ncruces|glebarez|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    72,
+    73
+   ],
+   [
+    "replace",
+    77,
+    97,
+    73,
+    93,
+    [
+     "|Ships AI Agent Skills + task-oriented docs|✓|✗|✗|✗|✗|",
+     "|Whole stack (driver + vec + FTS5 + fusion + VFS + ext) in one module|✓|✗|✗|✗|✗|",
+     "|CGo-free|✓|✗|✓|✓ (wazero)|✓|",
+     "|Builds in distroless / `golang:alpine`, no `apk add`|✓|✗|✓|✓|✓|",
+     "|`database/sql` driver|✓|✓|✓|✓|✗ (gorm only)|",
+     "|Registers as both `\"sqlite\"` and `\"sqlite3\"`|✓|✗|✗|✗|n/a|",
+     "|Mattn-compat surface (hooks, `Backup`, `Serialize`, …)|✓|n/a|partial|partial|n/a|",
+     "|ORM with native vector / FTS / hybrid search (via LiteORM)|✓|✗|✗|✗|✗|",
+     "|CGo-free gorm dialector (companion module)|✓|✗|✗|✗|✓|",
+     "|Typed sqlite-vec API|✓|✗|✗|✗|✗|",
+     "|Typed FTS5 API + custom Go tokenizers|✓|✗|✗|✗|✗|",
+     "|Hybrid-search rank fusion|✓|✗|✗|✗|✗|",
+     "|Encryption-at-rest VFS|✓ (Adiantum + AES-XTS, one constructor)|✗|✓ (AES-XTS, no WAL)|✓ (two packages)|✗|",
+     "|Compressed-at-rest database (live, queried in place, pure Go)|✓|✗|✗|✗|✗|",
+     "|Page-checksum / in-memory / `fs.FS` VFSes|✓|✗|partial (in-memory, `fs.FS`)|✓|✗|",
+     "|User-implementable VFS (pure Go)|✓ (rollback-journal + WAL via `ShmFile`)|✗|✓ (WAL only with exclusive locking)|✓|✗|",
+     "|Bounded / observable page cache (pure Go)|✓|✗|✓|✗|✗|",
+     "|Changesets / session sync|✓|✗|✗|✗|✗|",
+     "|Loadable Go SQL extensions|catalog under `ext/`|math/regexp via build-tag|✗|similar catalog|✗|",
+     "|Hot UDF-row throughput|== modernc|fastest (CGo)|baseline|slowest (wazero)|== modernc|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    93,
+    94
+   ],
+   [
+    "replace",
+    98,
+    99,
+    94,
+    95,
+    [
+     "**Better here:** it's the only Go SQLite package that ships AI Agent Skills + task-oriented docs, so an AI assistant builds against it correctly without trial and error; one project ships the whole stack (driver + vec + FTS5 + fusion + cksm + VFSes + page cache + `ext/`, plus the `vfs/crypto`, `vfs/vault`, `blobstore`, and gorm companion modules) on one release cadence; one driver under two SQL names makes migration a one-line swap; typed vec/FTS5 are first-class where every other driver needs DIY plumbing; custom Go FTS5 tokenizers and the typed `sqlite.Config` are unique to this module; and LiteORM, built on this driver, is the only Go SQLite data layer with native vector / full-text / hybrid search wired straight in."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    95,
+    96
+   ],
+   [
+    "replace",
+    100,
+    101,
+    96,
+    97,
+    [
+     "**The trade-offs are narrow:** mattn's CGo binding is ~3% faster on hot per-row UDF paths (a few extra allocs/op on a no-op authorizer — invisible once you let SQL do the work); the support window tracks the two newest Go releases; and `vfs/crypto` is confidentiality-only (no SQLCipher on-disk format or per-page MAC). None is a dealbreaker for typical use; details in Performance."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    108,
+    97,
+    104
+   ],
+   [
+    "replace",
+    108,
+    118,
+    104,
+    105,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    120,
+    105,
+    107
+   ],
+   [
+    "replace",
+    120,
+    121,
+    107,
+    108,
+    [
+     "Plain `database/sql` works too: `sql.Open(\"sqlite\", \"file:app.db\")`. The full setup story — open shortcuts, the typed `Config`, typed pragma enums — is in **Configuration**; start-to-finish in **Getting started**."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    108,
+    111
+   ],
+   [
+    "replace",
+    124,
+    125,
+    111,
+    112,
+    [
+     "|Import path|What it gives you|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    112,
+    113
+   ],
+   [
+    "replace",
+    126,
+    139,
+    113,
+    126,
+    [
+     "|`gosqlite.org`|the driver (registers `\"sqlite\"` + `\"sqlite3\"`) + `Config` + hooks + backup/serialize|",
+     "|`gosqlite.org/gorm`|`gorm.Dialector` drop-in (glebarez / go-gorm) — **separate module**|",
+     "|`gosqlite.org/vec`|typed sqlite-vec `Table` (L2 / Cosine / L1 / Hamming, quantized encodings)|",
+     "|`gosqlite.org/fts`|typed FTS5 `Index[K, V]` + custom Go tokenizers|",
+     "|`gosqlite.org/fusion`|RRF rank-fusion helpers (combine vec + fts results)|",
+     "|`gosqlite.org/vfs` (+ `cksm`, `mvcc`, `memdb`)|`fs.FS`/`io.ReaderAt` adapters, the user-implementable VFS, checksums, in-memory|",
+     "|`gosqlite.org/vfs/crypto`|Adiantum / AES-XTS-256 encryption-at-rest VFS + `crypto.Open`, single raw key (confidentiality only) — **separate module**|",
+     "|`gosqlite.org/crypto/keyring`|wrap a database's data key for multiple recipients (SSH keys / passphrases / age) so several parties open one encrypted database — **separate module**|",
+     "|`gosqlite.org/pcache`|application-controlled bounded page cache|",
+     "|`gosqlite.org/sqlitex`|ergonomic `database/sql` helpers + `embed.FS` migrations|",
+     "|`gosqlite.org/blobstore`|large, growable byte objects as `io.ReaderAt`/`io.WriterAt` (files, uploads), optional compression, copy-on-write clones / versions / dedup — **separate module**|",
+     "|`gosqlite.org/vfs/vault`|a SQLite database in a block-structured container where **compression and encryption are independent options** (plain, compressed, encrypted, or both): multi-recipient keyslots, crash-safe key rotation, tamper-evident storage (symmetric MAC or ed25519-signed root), optional rollback resistance via an external anchor, and offline `Compact` to reclaim space — live & queried in place, durable per transaction (`vault.Open`), or a snapshot (`vault.OpenSnapshot`); plus `Pack` / `Unpack` — **separate module**|",
+     "|`gosqlite.org/ext/<name>` (+ `/auto`)|opt-in loadable Go extensions — see the catalog|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    142,
+    126,
+    129
+   ],
+   [
+    "replace",
+    142,
+    143,
+    129,
+    130,
+    [
+     "|Coming from|Change|"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    130,
+    131
+   ],
+   [
+    "replace",
+    144,
+    148,
+    131,
+    135,
+    [
+     "|`_ \"github.com/mattn/go-sqlite3\"`|→ `_ \"gosqlite.org\"`; `sql.Open(\"sqlite3\", ...)` keeps working|",
+     "|`_ \"modernc.org/sqlite\"`|→ `_ \"gosqlite.org\"`; `sql.Open(\"sqlite\", ...)` keeps working|",
+     "|`\"github.com/glebarez/sqlite\"` / `\"gorm.io/driver/sqlite\"`|→ `\"gosqlite.org/gorm\"`; `sqlite.Open(dsn)` keeps working|",
+     "|`ncruces/go-sqlite3`|partial — `database/sql` + `_pragma` DSNs swap cleanly; custom UDFs/types need a rewrite|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    135,
+    136
+   ],
+   [
+    "replace",
+    149,
+    150,
+    136,
+    137,
+    [
+     "Full per-package recipes, the `_*` DSN-flag table, and build-tag mapping: **Migrating**, **DSN flags**, **Build tags**. Runnable: `examples/migrating/`."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    137,
+    138
+   ],
+   [
+    "replace",
+    151,
+    152,
+    138,
+    139,
+    [
+     "The drop-in claim is **CI-enforced**: every push runs `gorm.io/gorm`'s full integration suite, plus vendored subsets of `mattn/go-sqlite3`'s and `modernc.org/sqlite`'s own test suites, against this module (with an xorm-compatibility lane alongside) — so compatibility is checked by tests upstream wrote, not by tests we wrote to flatter ourselves. Recipes and divergence tables: `dev/upstream/`."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    155,
+    139,
+    142
+   ],
+   [
+    "replace",
+    155,
+    156,
+    142,
+    143,
+    [
+     "Because SQLite is transpiled to Go (via `modernc.org/sqlite`) rather than C-bound, you get: builds in `golang:alpine` / distroless with no `apk add`; `GOOS=… GOARCH=… go build` cross-compilation that just works; clean `go test -race`; reproducible builds with no vendored amalgamation; and CI on providers that disallow CGo. The cost is a constant-factor gap on hot UDF/per-row paths — invisible for most applications. More in Getting started and Performance."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    159,
+    143,
+    146
+   ],
+   [
+    "replace",
+    159,
+    160,
+    146,
+    147,
+    [
+     "Runnable, smoke-tested programs under `examples/`, grouped by audience: `migrating/` (drop-in recipes), `getting-started/` (the modern on-ramp), `features/` (one per capability — search, VFS, the `ext/` catalog, hooks, sessions, …), plus standalone cross-module demos (`encrypted-blobstore/`, `vault-blobstore/`). `just example <name>` runs one; `just examples` smoke-tests all."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    163,
+    147,
+    150
+   ],
+   [
+    "replace",
+    163,
+    164,
+    150,
+    151,
+    [
+     "`just` recipes drive everything: `just` (build + test + lint), `just test`, `just test-race`, `just lint`, `just examples`, `just bench`, `just ci`. The underlying commands are vanilla `go test ./...` etc. Architecture, invariants, conventions, and where-to-look live in **`AGENTS.md`**; maintainer reference (coverage matrices, upstream-suite recipes, perf baselines) in `dev/`."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    167,
+    151,
+    154
+   ],
+   [
+    "replace",
+    167,
+    168,
+    154,
+    155,
+    [
+     "The two most recent Go releases (the pin lives in `go.mod`). The typed APIs use modern idioms freely and `gopls modernize` is enforced in CI. See Supported Go."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    170,
+    155,
+    157
+   ],
+   [
+    "replace",
+    170,
+    178,
+    157,
+    158,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    158,
+    159
+   ],
+   [
+    "replace",
+    179,
+    182,
+    159,
+    160,
+    [
+     "Apache 2.0. See LICENSE and NOTICE. This project incorporates work from modernc.org/sqlite (BSD-style; the Go wrapper layer is vendored with attribution), mattn/go-sqlite3 (MIT; a test subset is vendored to validate drop-in compatibility), glebarez/sqlite (MIT; the `gorm/` sub-package), and ncruces/go-sqlite3 (MIT; several `ext/` ports). Each is preserved under its original license — see the `LICENSE.*` files."
+    ]
+   ],
+   [
+    "equal",
+    182,
+    184,
+    160,
+    162
+   ],
+   [
+    "replace",
+    184,
+    190,
+    162,
+    168,
+    [
+     "- modernc.org/sqlite — Jan Mercl's pure-Go SQLite transpilation, without which this library would not exist.",
+     "- mattn/go-sqlite3 — the C-based driver whose API we mirror.",
+     "- glebarez/sqlite — the gorm dialector our gorm sub-package is ported from.",
+     "- ncruces/go-sqlite3 — Nuno Cruces's CGo-free (WASM/wazero) driver, whose loadable-extension lineup several `ext/` sub-packages are ported from.",
+     "- asg017/sqlite-vec — the vector-search extension bundled by `modernc.org/sqlite/vec` and re-exported here.",
+     "- zalgonoise/fts — the typed FTS5 wrapper shape we expanded on."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "b988b622a242+2": {
+  "fn": "X32Studio/self-loop",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    10,
+    [
+     "Release",
+     "Fast tests",
+     "20k soak tests",
+     "License: MITNC-1.0",
+     "Node.js",
+     "Dependencies"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    16,
+    10,
+    16
+   ],
+   [
+    "delete",
+    16,
+    18,
+    16,
+    16
+   ],
+   [
+    "equal",
+    18,
+    33,
+    16,
+    31
+   ],
+   [
+    "replace",
+    33,
+    34,
+    31,
+    32,
+    [
+     "The execution train tests, lockfile tests and cleanup tests exercise collateral clustering, merge-train isolation and anti-rot safeguards."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    73,
+    32,
+    71
+   ],
+   [
+    "delete",
+    73,
+    75,
+    71,
+    71
+   ],
+   [
+    "equal",
+    75,
+    79,
+    71,
+    75
+   ],
+   [
+    "replace",
+    79,
+    91,
+    75,
+    85,
+    [
+     "|Quantity or capability|What to check|Reproduce locally|",
+     "|:---|:---|:---|",
+     "|**1. Verification Throughput**|`self-loop status --json` reports receipt counts, median duration, flaky probes and OCC zero-retest admissions. Promotion reuses evidence for unchanged inputs.|`node --test test/seams-contracts.test.mjs`|",
+     "|**2. Intent Integrity**|`self-loop intent audit --json` verifies decision ledger integrity and reports live decisions with no bound probes or write fences.|`node --test test/seams-contracts.test.mjs`|",
+     "|**3. Contract Graph Width**|Frozen contract exports let consumers build alongside providers; `self-loop wave` reports parallel width and serial bottlenecks.|`node --test test/seams-contracts.test.mjs`|",
+     "|**4. Subtraction & Hygiene**|Claims can enforce `--subtract` / `--retire`, and `check --strict --docs --context` blocks architecture, domain, doc and context drift.|`node --test test/entropy-lifecycle.test.mjs test/cli-lifecycle-court.test.mjs`|",
+     "|Dependencies|Zero npm runtime dependencies. The kernel uses built-in `node:sqlite` and Git.|`cat package.json`|",
+     "|Fast suite|Fast unit and combat test suites covering train isolation, contracts, intent, CLI combat and anti-rot.|`npm test`|",
+     "|Soak suite|CI repeats the four steady-state checks at 20,000 rounds each to verify promotion history bounding, failed-attempt bounding, prefix stability and fixed-head evidence key retention.|`npm run test:soak`|",
+     "|Architecture, domains & context|Check import layers, `domains.json` boundaries, generated docs and context hygiene.|`./bin/self-loop check --repo . --strict --docs --context`|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    118,
+    85,
+    112
+   ],
+   [
+    "delete",
+    118,
+    120,
+    112,
+    112
+   ],
+   [
+    "equal",
+    120,
+    140,
+    112,
+    132
+   ],
+   [
+    "replace",
+    140,
+    141,
+    132,
+    133,
+    [
+     "- `self-loop intent audit --json` checks decision ledger integrity and lists any decision without bound probes or write fences. The CLI court exercises the complete workflow."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    152,
+    133,
+    144
+   ],
+   [
+    "delete",
+    152,
+    154,
+    144,
+    144
+   ],
+   [
+    "equal",
+    154,
+    162,
+    144,
+    152
+   ],
+   [
+    "replace",
+    162,
+    181,
+    152,
+    153,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    185,
+    153,
+    157
+   ],
+   [
+    "replace",
+    185,
+    186,
+    157,
+    158,
+    [
+     " CLI reference generated from the command registry "
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    158,
+    159
+   ],
+   [
+    "delete",
+    187,
+    191,
+    159,
+    159
+   ],
+   [
+    "equal",
+    191,
+    193,
+    159,
+    161
+   ],
+   [
+    "replace",
+    193,
+    194,
+    161,
+    162,
+    [
+     "- `self-loop claim add --id <id> --probes [--scope <f,..>] [--decisions <D,..>] [--allow-amend] [--subtract] [--retire <path[#sym],..>] [--bad <sha>] [--min-tokens <n>]` — Register or amend a behavioral claim"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    196,
+    162,
+    164
+   ],
+   [
+    "replace",
+    196,
+    197,
+    164,
+    165,
+    [
+     "- `self-loop intent [add|show|audit] [--id <D>] [--word <W>] [--text \"<t>\"] [--kind <k>] [--scope <f,..>] [--probes ] [--deny-writes <glob,..>] [--supersedes <D>]` — Record Owner directives, render NORTH_STAR.md & audit decision witnesses"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    203,
+    165,
+    171
+   ],
+   [
+    "replace",
+    203,
+    204,
+    171,
+    172,
+    [
+     "- `self-loop challenge --claim <id> --commit <sha> [--cmd \"<cmd>\"] [--pillar --evidence \"<file>:<line> <why>\"]` — Zero-veto adversarial challenge and four-pillars diff adjudication"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    214,
+    172,
+    182
+   ],
+   [
+    "delete",
+    214,
+    217,
+    182,
+    182
+   ],
+   [
+    "equal",
+    217,
+    220,
+    182,
+    185
+   ],
+   [
+    "replace",
+    220,
+    221,
+    185,
+    186,
+    [
+     "The kernel groups six import layers into four domains declared in `domains.json` plus the `src/cli.mjs` adapter. Run `./bin/self-loop check --repo . --strict --docs --context` to verify layers, domain boundaries, generated docs and context hygiene."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    186,
+    187
+   ],
+   [
+    "replace",
+    222,
+    228,
+    187,
+    193,
+    [
+     "|Layer|Modules|Responsibility|",
+     "|:---|:---|:---|",
+     "|**`L0` Foundation**|`src/schema.mjs`, `src/store.mjs`|Single multi-language lexer, canonical SHA-256 evidence keys, zero-veto types, `node:sqlite` WAL store, CAS frontiers, monotonic FSM|",
+     "|**`L1` Graph & Intent**|`src/graph.mjs`, `src/intent.mjs`, `src/pack.mjs`, `src/debt.mjs`|Multi-language import/export dependency cones, Owner-origin envelope filter, decision witness ledger, 70/30 holdout context packs, subtraction/clone gate & context hygiene|",
+     "|**`L2` Oracle & Matrix**|`src/probe.mjs`, `src/cluster.mjs`|Clean-index Git probe observer, content-addressed receipt cache, `Failure Matrix` root-cause clustering & collateral sweep|",
+     "|**`L3–L5` Train, Scheduler & CLI**|`src/train.mjs`, `src/runners.mjs`, `src/scheduler.mjs`, `src/cli.mjs`|Read/write-set `OCC` fast admission, ordered-prefix bisection and batch `ddmin` fault isolation, detached `git worktree` pool, batch dispatch/admit coordinator, `self-loop` CLI|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    193,
+    194
+   ],
+   [
+    "replace",
+    229,
+    232,
+    194,
+    195,
+    [
+     "The generated module export map is in `ARCHITECTURE.md` and the governing workflow is in `SKILL.md`."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    234,
+    195,
+    197
+   ],
+   [
+    "replace",
+    234,
+    236,
+    197,
+    198,
+    [
+     "Released under the MIT + NO CLAUDE License (MITNC-1.0)."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "d37a7dfcfe54+2": {
+  "fn": "CNife/dingtalk-reader-cli",
+  "clean_ver": "2",
+  "raw_lines": 11,
+  "ops": [
+   [
+    "equal",
+    0,
+    11,
+    0,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "- **AI Agent 友好**：统一输出紧凑的 TOON 格式，默认按字数截断长消息，并在输出中附带下一步命令建议，降低上下文占用。"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    18,
+    12,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "前往 GitHub Releases 下载对应平台的压缩包（支持 `linux` / `darwin` / `windows` × `amd64` / `arm64`），解压后将 `dingtalk-reader` 放入 `PATH` 即可。发布页附有 `checksums.txt` 与 GitHub build provenance 证明。"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    60,
+    19,
+    60
+   ],
+   [
+    "replace",
+    60,
+    72,
+    60,
+    61,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    80,
+    61,
+    69
+   ],
+   [
+    "replace",
+    80,
+    91,
+    69,
+    70,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    97,
+    70,
+    76
+   ],
+   [
+    "replace",
+    97,
+    98,
+    76,
+    77,
+    [
+     "|命令|用途|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    77,
+    78
+   ],
+   [
+    "replace",
+    99,
+    112,
+    78,
+    91,
+    [
+     "|`dingtalk-reader`|首页概览（快照摘要、未读与最近活跃会话）|",
+     "|`sync`|手动从本机钉钉同步最新消息到本地只读快照（`--force` 强制重建；查询命令默认自动按指纹同步）|",
+     "|`status`|查看快照路径、账号、同步时间与统计信息|",
+     "|`conversations [QUERY]`|列出会话，支持位置查询词或 `--keyword`、群类型、未读、待回复等筛选|",
+     "|`unread`|未读会话及最近未读消息正文速览|",
+     "|`messages [<cid>[,<cid>...]]`|读取单会话、多会话批量或跨会话消息流，支持 `--cid`、上下文跳转与按会话分组|",
+     "|`search <词...>`|全库搜索消息正文、引用、卡片、转发与附件描述（默认 AND，`--any` 为 OR）|",
+     "|`message <cid> <mid>` / `message <mid>`|查看单条消息完整详情、引用链（`--quote-chain`）与纯正文（`--body-only`）|",
+     "|`contacts [查询词...]`|按姓名、昵称、拼音、别名或 UID 查找联系人与共同群，支持多词批量核对|",
+     "|`members <cid>`|列出群成员、群昵称与发言次数|",
+     "|`schema [表名]`|查看只读快照的公开表结构、索引与查询示例|",
+     "|`sql \"<查询>\"`|对本地快照执行单条只读 `SELECT` / `WITH` 查询|",
+     "|`version` / `help`|查看版本（`-v` / `-V` / `--version`）与帮助|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    129,
+    91,
+    108
+   ],
+   [
+    "replace",
+    129,
+    135,
+    108,
+    109,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    143,
+    109,
+    117
+   ],
+   [
+    "replace",
+    143,
+    149,
+    117,
+    118,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    174,
+    118,
+    143
+   ],
+   [
+    "replace",
+    174,
+    179,
+    143,
+    148,
+    [
+     " - `--data DIR`（`DINGTALK_READER_DATA`）：自定义快照与数据目录，默认 `~/.local/share/dingtalk-reader-cli`（遵循 `XDG_DATA_HOME`）",
+     " - `--dingtalk-dir DIR`（`DINGTALK_DIR`）：手动指定钉钉账号目录",
+     " - `--uid UID`（`DINGTALK_UID`）：手动指定钉钉数字 UID",
+     " - `--verbose`：输出调试日志到 stderr",
+     " - `--no-sync`：跳过查询前自动同步，仅读取现有快照"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    228,
+    148,
+    197
+   ],
+   [
+    "replace",
+    228,
+    229,
+    197,
+    198,
+    [
+     "本项目采用 MIT 许可证 发布。"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    198,
+    199
+   ],
+   [
+    "replace",
+    230,
+    231,
+    199,
+    200,
+    [
+     "核心账号发现、解密、WAL 回放与消息读取实现派生自 dingtalk-agent（MIT，HEAD `79ea985`），详见 THIRD_PARTY_NOTICES.md。"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

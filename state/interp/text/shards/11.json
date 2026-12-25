@@ -4327,5 +4327,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ffe62a9657c6": {
+  "identity": {
+   "one_liner": "为 sqlite-utils 库在交互式使用中提供便利封装的 Python 库",
+   "review": "fastlite 是 sqlite-utils 的一个轻量封装库，为交互式 Python 环境（主要是 Jupyter/IPython）提供表与列的自动补全、用属性访问数据库结构、以 f-string 生成 SQL、按主键索引查询，以及用关键字参数动态建表。它依赖 fastcore，支持将表映射为 dataclass 或普通 Python 类，insert/update/upsert 可接受 dict、dataclass 或类实例；还可通过 xtra 字段过滤读写。动态 dataclass 在编辑器中无补全，需用 create_mod 导出模块。",
+   "highlights": [
+    "通过 db.t、table.c 属性及 Jupyter/IPython 自动补全访问表、列和视图",
+    "支持 dataclass 与普通类的双向映射，可用 create_mod 导出为静态模块供编辑器使用",
+    "提供 insert/update/upsert/delete 操作，接受 dict、dataclass 和类实例，支持多字段主键和 xtra 字段过滤"
+   ],
+   "use_cases": [
+    "在 Jupyter 中交互式浏览和查询 SQLite 数据库",
+    "用关键字参数或类定义快速建表并进行增删改查",
+    "将 SQLite 表结构导出为 Python dataclass 模块用于类型化开发"
+   ]
+  },
+  "sha": "ffe62a9657c6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb0be3968b60": {
+  "identity": {
+   "one_liner": "Windows 本地优先个人知识工作台，解析本机文档并返回可溯源检索证据。",
+   "review": "拾源（SourceLoom）是一款 Windows 桌面端个人知识工具，把散落本地的论文、报告、表格、邮件、扫描件等收集到一处，解析为可检索正文并保存副本（原件不动）。解析、OCR、全文检索默认在本机完成，PostgreSQL 内嵌数据库只监听 127.0.0.1；提问时返回所依据的原文片段与出处。大模型、语义检索等增强需自行配置，未配置时检索与证据功能仍可独立运行。",
+   "highlights": [
+    "内置离线 PP-OCRv6（RapidOCR）识别扫描件与图片，支持 PDF、DOCX、XLSX、邮件等显式格式清单，单文件上限 64 MB",
+    "基于 PostgreSQL 全文索引与 jieba 分词的三路召回（路径/文件名/正文），证据保留出处且可打开原文件核对",
+    "内置只读 MCP 服务与项目知识空间，支持 local_only 隐私策略拦截资料外发云端"
+   ],
+   "use_cases": [
+    "收集论文、报告、扫描件等本地散落文档并建立可检索的个人知识库",
+    "需要引用原文出处核对答案的资料查询与检索",
+    "通过 MCP 让本地 Agent 检索资料、读取证据与查询表格"
+   ]
+  },
+  "sha": "eb0be3968b60",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1358b859e1f": {
+  "identity": {
+   "one_liner": "本机优先的多 Agent 任务与上下文管理器，以本地 SQLite 存共享项目事实",
+   "review": "ATM 是一款面向 Windows 的本机任务管理桌面应用，用于在 Codex、Claude、Kimi 等多个 AI Agent 之间共享任务、进度、交接与知识。核心机制是把影响项目推进的事实写入本地 SQLite，Agent 通过 MCP（core/memory 两个 profile、13 个工具）、CLI 或本地 HTTP 读写同一份数据，开工时用 atm_begin 获取 brief 接续上下文。核心由 Rust 实现，界面用 WebView2 渲染，仅支持 Windows 10/11 x64，采用 AGPL-3.0-only 许可。",
+   "highlights": [
+    "桌面界面、MCP、CLI 和本地 HTTP 读写同一个本地 SQLite 数据库，服务只监听 loopback",
+    "提供 core（开工/任务/进度/交接）与 memory（搜索与跨项目知识库）两个 MCP profile，共发布 13 个工具",
+    "内置自动接入 Codex、Claude Desktop、Claude Code、Kimi Code 的配置安装，并带四个 Skill 与任务复核流程"
+   ],
+   "use_cases": [
+    "多 Agent 开发工作流中跨 Session 接续项目进度与交接",
+    "跨项目沉淀规范、接口约定等共享知识，供各 Agent 检索与引用",
+    "单机管理多项目的任务看板、里程碑与健康度，支持可选的手机端同步"
+   ]
+  },
+  "sha": "a1358b859e1f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e82aec4c4806": {
+  "identity": {
+   "one_liner": "基于 Turso 的自托管 SQL 数据库，主从复制并流式备份到 S3 对象存储",
+   "review": "Limebase 是构建在 Turso 之上的自托管 SQL 数据库。每个数据库由一个主节点将写入提交到持久卷，读副本跟随主节点，已提交的历史持续备份到 S3 兼容桶。客户端可用 Turso 或 libSQL SDK 连接，也可作为 Rust 库嵌入应用。README 记录：主节点磁盘丢失时，晚于副本与最近确认备份的写入可能丢失。",
+   "highlights": [
+    "支持单个主节点加多个读副本的拓扑，副本可从本地副本数据服务只读查询，主节点宕机时副本继续提供本地数据",
+    "将已提交更改持续流式备份到 S3 兼容对象存储桶，提供 limebase recover 命令按原始桶和加密密钥恢复主节点",
+    "可嵌入 Rust 使用（cargo add limebase），提供带 TTL 的 KV API，支持数据库加密与预编译语句缓存（每连接最多 64 条、约 512 KiB）"
+   ],
+   "use_cases": [
+    "为每个客户或项目按需分配独立命名数据库的多租户服务端",
+    "需要主从读写分离并将备份托管在自有 S3 兼容桶中的自托管部署",
+    "在 Rust 应用中内嵌带加密、复制与备份的 Turso 数据库"
+   ]
+  },
+  "sha": "e82aec4c4806",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

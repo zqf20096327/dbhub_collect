@@ -4163,5 +4163,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "969780b9a22e": {
+  "identity": {
+   "one_liner": "Sesame 密码管理器的 Go 服务端，含账户服务、门户与管理控制台",
+   "review": "该仓库包含 Sesame 的两个互不共享数据的服务端：usesesame.app 托管服务（Go API + 账户/管理门户，运行于 PostgreSQL）和可自托管的 sesame-server（单程序，SQLite + 浏览器控制台）。服务器设计为不接收保管库密码、加密密钥、TOTP 种子或未加密保管库；开启 Sync 时仅存储加密的同步快照、签名版本历史和设备列表。API 不自行迁移数据库，schema 过期时退出，由 migrate 服务先行执行。",
+   "highlights": [
+    "服务器不接收保管库密码、加密密钥、TOTP 种子或未加密保管库数据",
+    "支持 SQLite（自托管）和 PostgreSQL（托管服务）两种数据库，并提供 REST API、账户门户、管理门户和浏览器控制台",
+    "注册默认仅限邀请，迁移与 API 分离运行以避免多副本竞态"
+   ],
+   "use_cases": [
+    "自托管 Sesame 服务端以配对桌面端并可选同步加密保管库",
+    "本地运行托管服务栈进行开发与测试",
+    "管理邀请注册、账户与支持请求的托管服务运营"
+   ]
+  },
+  "sha": "969780b9a22e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e9cbf422fba": {
+  "identity": {
+   "one_liner": "macOS 看板应用，通过 MCP 连接 AI 代理并以 PostgreSQL 存储任务状态",
+   "review": "Nexo 是一款 macOS 看板应用（Apple Silicon），用于管理项目任务并让 AI 代理（如 Claude Code、Codex）通过 MCP 服务器与看板交互。PostgreSQL 记录任务状态、会话与历史，支持代理间的任务交接（handoff），并提供项目记忆笔记、GitHub 事件跟踪、token 消耗统计等功能。可自托管，也可连接自有 VPS。",
+   "highlights": [
+    "提供 MCP 服务器，暴露 get_brief、claim_next、handoff_task、search_memories 等工具供 AI 代理读写任务",
+    "任务状态与历史记录保存在 PostgreSQL，通过数据库锁防止两个会话同时认领同一卡片",
+    "支持从 GitHub API 读取 issue、commit 和 PR 时间线，并在卡片上显示 PR 检查状态"
+   ],
+   "use_cases": [
+    "团队中人与 AI 代理协作同一项目，需要跨会话保留任务上下文与交接记录",
+    "使用 Claude Code、Codex 等客户端的开发者，希望在会话开始/结束时自动注入项目上下文",
+    "需要自托管看板并跟踪任务周期、token 消耗与 GitHub 活动的个人或小团队"
+   ]
+  },
+  "sha": "5e9cbf422fba",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5946174848cc": {
+  "identity": {
+   "one_liner": "自托管的 RAG MCP 服务，基于 Qdrant 向量库与 SQLite 存储，供本地 AI 智能体使用。",
+   "review": "Ragmoss 是一个通过 MCP 协议为本地 AI 智能体（如 pi、Claude Code、Cursor）提供知识存取的自托管 RAG 服务。它以 SQLite 为事实来源（用户、令牌、文档、共享授权），Qdrant 存储向量，检索采用 dense + BM25 混合搜索并经 RRF 融合，支持按空间（space）分类、用户间共享确认、内容哈希去重，以及 PDF/DOCX 等多种格式文件导入。数据存于本地，不依赖云服务。",
+   "highlights": [
+    "支持 MCP 协议（FastMCP，流式 HTTP），提供 rag_store、rag_search 等工具，检索支持混合搜索（dense + BM25，RRF 融合）、纯 dense 或关键词模式",
+    "基于每用户 Bearer 令牌实现服务端可见性隔离，支持空间共享（需接收方确认）与共同所有权机制",
+    "文件导入支持 .txt、.md、.pdf（保留页码）、.docx、.odt、.html、.epub，嵌入服务可通过 URL 配置为 vLLM、TEI 或 Ollama"
+   ],
+   "use_cases": [
+    "本地运行 LLM、不希望知识数据存放于云服务的个人或团队",
+    "多个用户共用一台服务器、需要彼此数据隔离并按需共享文档的场景",
+    "通过 Docker Compose 自部署，为支持 MCP 的智能体（pi、Claude Code、Cursor 等）添加长期知识记忆"
+   ]
+  },
+  "sha": "5946174848cc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -50426,5 +50426,508 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "4c1adf8c215c+2": {
+  "fn": "ruderal2/automated-learning-detection-system",
+  "clean_ver": "2",
+  "raw_lines": 67,
+  "ops": [
+   [
+    "equal",
+    0,
+    67,
+    0,
+    67
+   ],
+   [
+    "replace",
+    67,
+    71,
+    67,
+    71,
+    [
+     " - 视觉模式：关键帧 + 窗口元数据；文本模式：仅窗口元数据（无 OCR 依赖）；纯本地模式：零云端。",
+     " - JSON 模式、严格 schema 校验、JSON 围栏剥离、一次降级重试、一次 JSON 修复。",
+     " - 401/402/403/404/429/5xx/超时错误映射、退避重试、15 分钟熔断、每日 token 预算。",
+     " - 上传前预览开关（逐段确认）、Key 只存 Windows DPAPI、日志/DB/导出均不落 Key。"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    85,
+    71,
+    85
+   ],
+   [
+    "delete",
+    85,
+    87,
+    85,
+    85
+   ],
+   [
+    "equal",
+    87,
+    92,
+    85,
+    90
+   ],
+   [
+    "replace",
+    92,
+    96,
+    90,
+    94,
+    [
+     " - 允许屏幕采集；",
+     " - 可选填 DeepSeek API Key 并测试连接；",
+     " - 勾选“关键帧/窗口元数据会发送给 DeepSeek”；",
+     " - 完成。应用会常驻托盘，关闭主窗口不会停止监测。"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    101,
+    94,
+    99
+   ],
+   [
+    "replace",
+    101,
+    102,
+    99,
+    100,
+    [
+     "|项|默认|说明|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    100,
+    101
+   ],
+   [
+    "replace",
+    103,
+    112,
+    101,
+    110,
+    [
+     "|Base URL|`https://api.deepseek.com`|强制 HTTPS；自定义地址同样强制 HTTPS|",
+     "|视觉模型|`deepseek-flash`|需账号支持图片输入；也可填其他兼容模型|",
+     "|文本模型|`deepseek-chat`|会话总结/日报/周报/JSON 修复|",
+     "|分析片段|300 秒|可改 180/300/600|",
+     "|关键帧|1152px / 2 张（均衡）|快速 896/1，清晰 1280/3|",
+     "|单次输出|520 tokens|上限 1200|",
+     "|超时|25 秒|连接/读取|",
+     "|重试|最多 4 次（含首次）|429/5xx/超时；401/402 不重试|",
+     "|每日预算|500,000 tokens|80% 提醒，100% 停云端 AI、不停采集|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    116,
+    110,
+    114
+   ],
+   [
+    "delete",
+    116,
+    118,
+    114,
+    114
+   ],
+   [
+    "equal",
+    118,
+    126,
+    114,
+    122
+   ],
+   [
+    "delete",
+    126,
+    128,
+    122,
+    122
+   ],
+   [
+    "equal",
+    128,
+    132,
+    122,
+    126
+   ],
+   [
+    "replace",
+    132,
+    133,
+    126,
+    127,
+    [
+     "|措施|位置|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    127,
+    128
+   ],
+   [
+    "replace",
+    134,
+    144,
+    128,
+    138,
+    [
+     "|不嵌入 WebEngine；PyInstaller 排除 QtWebEngine/QtQml/QtCharts 等|`StudyTrace.spec`|",
+     "|截图 worker 只保留一张压缩图；完成后立即释放|`services/capture.py`|",
+     "|画面近似不变只写元数据，不重复写图|`services/images.py`|",
+     "|关键帧落盘，按需读取；请求结束即释放 base64|`services/analysis.py`|",
+     "|QPixmapCache 上限 32MB；缩略图按显示尺寸解码|`app.py` / `ui/widgets.py`|",
+     "|SQLite `cache_size=-8192`（8MB）、WAL、`shrink_memory`|`db.py`|",
+     "|分析并发默认 2；图片预处理串行 1 线程；写库只在主线程|`services/analysis.py`|",
+     "|启动不预加载历史帧；列表/证据按需查询|`services/reports.py` / pages|",
+     "|每日 03:00 清理、磁盘 <1GB 暂停采集|`services/retention.py`|",
+     "|设置 → 诊断可清理 QPixmap/SQLite 缓存并回收对象|`ui/pages/settings.py`|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    147,
+    138,
+    141
+   ],
+   [
+    "replace",
+    147,
+    148,
+    141,
+    142,
+    [
+     "|措施|效果|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    142,
+    143
+   ],
+   [
+    "replace",
+    149,
+    156,
+    143,
+    150,
+    [
+     "|默认 1–2 张 1152px JPEG（q78）|比 3 张 1600px 少约 40–60% 上传量|",
+     "|提示词精简 + `max_tokens=520`|降低生成时间与跑偏概率|",
+     "|QNetworkAccessManager 连接复用 + 启动预热 `/models`|省去每次 TLS 握手|",
+     "|相同窗口+相同 phash 直接 `inherited`|静态 PPT/PDF 不重复调用|",
+     "|预算/熔断/指数退避|避免 429 风暴和无效重试|",
+     "|请求不阻塞 UI；只对片段做一次视觉判断|5 分钟粒度内并行 2 段|",
+     "|本地时长计算与统计|不等待模型即可看到采集/在屏数据|"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    167,
+    150,
+    161
+   ],
+   [
+    "delete",
+    167,
+    169,
+    161,
+    161
+   ],
+   [
+    "equal",
+    169,
+    175,
+    161,
+    167
+   ],
+   [
+    "replace",
+    175,
+    195,
+    167,
+    168,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    201,
+    168,
+    174
+   ],
+   [
+    "delete",
+    201,
+    203,
+    174,
+    174
+   ],
+   [
+    "equal",
+    203,
+    212,
+    174,
+    183
+   ],
+   [
+    "replace",
+    212,
+    217,
+    183,
+    184,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    234,
+    184,
+    201
+   ],
+   [
+    "delete",
+    234,
+    236,
+    201,
+    201
+   ],
+   [
+    "equal",
+    236,
+    242,
+    201,
+    207
+   ],
+   [
+    "replace",
+    242,
+    262,
+    207,
+    208,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    208,
+    209
+   ],
+   [
+    "delete",
+    263,
+    265,
+    209,
+    209
+   ],
+   [
+    "equal",
+    265,
+    312,
+    209,
+    256
+   ],
+   [
+    "delete",
+    312,
+    314,
+    256,
+    256
+   ],
+   [
+    "equal",
+    314,
+    321,
+    256,
+    263
+   ],
+   [
+    "delete",
+    321,
+    325,
+    263,
+    263
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "1813cb81e0ca+2": {
+  "fn": "cas1260/casSQL",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "Release",
+     "CI",
+     "Licença"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    11,
+    8,
+    9,
+    [
+     "> **Alpha / Beta.** Serve hoje para desenvolvimento, homologação, automação e cargas leves. **Não use como único lugar de dados que você não pode perder:** a recuperação foi testada com quedas do processo, mas não com corte físico de energia, e ainda há limites conhecidos. Leia as Limitações conhecidas antes de decidir."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    9,
+    12
+   ],
+   [
+    "replace",
+    14,
+    37,
+    12,
+    13,
+    [
+     "（目录 21 行略）"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    13,
+    16
+   ],
+   [
+    "replace",
+    40,
+    48,
+    16,
+    24,
+    [
+     "|||",
+     "|:---|:---|",
+     "|**Versão publicada**|`v0.2.1`, de 2026-12-24. Anterior: `v0.2.0`, de 2026-12-21|",
+     "|**Novo na `0.2.1`**|Versão de correções: gravações simultâneas, deadlock, cancelamento, recuperação após queda, `RESTORE`, busca por texto com índice, `JOIN` entre tipos diferentes e permissões. Traz a imagem Docker `webfinan/cassql`. Veja o que mudou.|",
+     "|**Testes da `0.2.1`**|931 testes Rust aprovados, 0 falhas e 13 ignorados; os três de cluster (sharding, reposição de nó e mTLS) rodaram à parte e passaram. Os 13 arquivos de teste da interface passaram. Clippy sem erros no Windows e no Linux. Com os executáveis do pacote Windows: SqlClient, ODBC 17 e 18, JDBC e bibliotecas SMO; 8 sessões gravando a mesma linha sem perder alteração; 12 cenários de queda do processo sem perder linha confirmada. Medido em 2026-12-24.|",
+     "|**Não testado na `0.2.1`**|Corte físico de energia, interface gráfica do SSMS e imagem Docker em servidor Linux real ou acessada de outro computador.|",
+     "|**Novo na `v0.1.1`**|Serviço nativo do Windows · `datetime2(7)` com precisão de 100 ns · `json` e `vector` binários no TDS · `RESTORE` de `.bak` do Microsoft SQL Server (parcial) · `FOR ATTACH` corrigido. Detalhes no `CHANGELOG.md`.|",
+     "|**Testes da `v0.1.1`**|466 passando, 0 falhas, 4 ignorados (dependem de arquivos reais do SQL Server). Clippy com `--all-targets -D warnings` sem avisos. Medido em 2026-12-04, no Windows x64.|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    52,
+    24,
+    28
+   ],
+   [
+    "replace",
+    52,
+    56,
+    28,
+    32,
+    [
+     " no caminho procedural e autenticação do Windows (SSPI sobre TLS, logins `FROM WINDOWS`). Veja as correções da auditoria e o `CHANGELOG.md`. |",
+     "|**Testes da `0.2.0`**|703 testes Rust e 313 JavaScript aprovados, 0 falhas e 13 testes Rust ignorados; três deles são E2E de cluster (sharding, reposição de nó e mTLS), que rodam à parte, em job manual ou noturno. Clippy sem erros em `--workspace --all-targets --locked -- -D warnings` no Windows, Linux e macOS, com Rust 1.100.1. O Cargo emite 14 avisos de manifesto: 4 campos e 10 dependências declarados e não usados. Biblioteca SMO 181.48.0: 43 de 43 cenários, contra o ZIP Windows candidato. Medido em 2026-12-20 e 2026-12-21.|",
+     "|**Não homologado na `0.2.0`**|Microsoft Entra em tenant real (só com emissor de teste), interface gráfica do SSMS 21/22, login sem `sysadmin` em cópia de dados real e Kerberos em domínio. Pacotes macOS sem assinatura nem notarização.|",
+     "|**Auditoria T-SQL**|462 comandos: 247 `PASS`, 76 `PARTIAL`, 0 `FAIL`, 131 `UNSUPPORTED`, 8 `DEPRECATED`. Feita em 2026-11-30, na `v0.1.0`, e **não repetida** na `v0.1.1` nem na `0.2.0`. Placar completo na Matriz de Compatibilidade.|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    32,
+    35
+   ],
+   [
+    "delete",
+    59,
+    61,
+    35,
+    35
+   ],
+   [
+    "equal",
+    61,
+    63,
+    35,
+    37
+   ],
+   [
+    "replace",
+    63,
+    64,
+    37,
+    38,
+    [
+     "Versão de correções, sem grandes recursos novos. O detalhe de cada item, os avisos e os limites estão no `CHANGELOG.md`."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    98,
+    38,
+    72
+   ],
+   [
+    "replace",
+    98,
+    99,
+    72,
+    73,
+    [
+     "- **`RESTORE`:** refaz"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

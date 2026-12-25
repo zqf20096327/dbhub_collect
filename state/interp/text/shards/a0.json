@@ -4246,5 +4246,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "efe43c1fd880": {
+  "identity": {
+   "one_liner": "基于 Node.js 的 oneM2M IoT 服务器平台（IN-CSE），以 REST API 提供资源服务",
+   "review": "Mobius 实现了 oneM2M 标准中的 IN-CSE 节点，用 Node.js 运行，资源存储在 MySQL 或 SQLite 中，并通过 REST API 提供注册、数据存储、发现、订阅和访问控制等操作。面向需要遵循 oneM2M 规范的物联网服务器部署者。主进程与 worker 分工，采用主从架构；升级时需按版本应用迁移脚本（如 031-cnt-hide），MySQL 路线需手动执行，SQLite 在下次启动时自动完成。",
+   "highlights": [
+    "实现 oneM2M IN-CSE，通过 REST API 提供 AE 注册、内容实例存储、发现、订阅与访问控制等操作",
+    "支持 MySQL 与 SQLite 两种存储后端，数据库层对上层模块隐藏具体后端差异",
+    "提供带账号体系的 Web 管理控制台（默认 127.0.0.1:7580），控制台写入以 AE 自身标识作为 originator 发送"
+   ],
+   "use_cases": [
+    "需要部署遵循 oneM2M 标准的 IoT 服务器（IN-CSE）的场景",
+    "设备通过 REST API 进行资源注册、数据存储与订阅通知的 IoT 平台搭建",
+    "需要通过管理控制台管理用户、AE 链接与访问控制策略的运维场景"
+   ]
+  },
+  "sha": "efe43c1fd880",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec89e9519f84": {
+  "identity": {
+   "one_liner": "面向 ARINC 424 航空导航数据的面向对象解析库",
+   "review": "该项目提供 ARINC 424 导航数据库的模型与读取器，将规范中的 132 字节定长字符串通过反射与运行时编译构建为对象模型，并在构建后建立实体间关联，解析时输出诊断信息和不匹配的跳过行。目标规范为 v23 并向后兼容至 v18，适合需要在 .NET 环境处理航空导航数据的开发者使用。",
+   "highlights": [
+    "通过反射与运行时编译将 132 字节定长字符串构建为面向对象实体模型",
+    "支持 Specification v23 并向后兼容 v18，可按 Supplement 版本生成解析元数据",
+    "解析时返回诊断信息（错误编码字段、缺失关联等）及不匹配实体类型的跳过行"
+   ],
+   "use_cases": [
+    "在 .NET 应用中读取 ARINC 424 格式的航空导航数据",
+    "构建基于实体关联关系的导航数据对象树",
+    "对真实世界 ARINC 424 数据进行解析与问题诊断测试"
+   ]
+  },
+  "sha": "ec89e9519f84",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af3fa2d06a7b": {
+  "identity": {
+   "one_liner": "本地优先的个人活动分析桌面工具，记录前台窗口与文件元数据并可接语言模型分析",
+   "review": "SelfAnalyst 是一款本地优先的个人活动分析桌面应用，记录前台应用、窗口标题、活动时间及文件元数据，用于回顾每日活动；可连接语言模型生成摘要、聊天问答和文档生成。桌面版目前仅提供 Windows 10/11 安装包，自带 Java 运行时；数据存于本地，活动数据须配置模型后才能生成摘要。",
+   "highlights": [
+    "记录前台应用、窗口标题与活动时间，文件采集限于文件系统元数据，不读取文件内容",
+    "可连接语言模型生成时段摘要，并在聊天中附带上下文提问；聊天支持 PNG/JPEG 图片（每轮 4 张、单张 5 MiB/20MP）",
+    "支持 MCP 服务器接入（工具审查与逐次确认）、内置邮件、长期记忆及可选 Langfuse 追踪"
+   ],
+   "use_cases": [
+    "回顾每日或半天的工作活动，通过时间线与摘要梳理工作历史",
+    "让模型整理跨天、跨应用的活动为项目与主题，并向其追问细节",
+    "让模型生成表格、文档、演示或 HTML/SVG 文件并保存下载"
+   ]
+  },
+  "sha": "af3fa2d06a7b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c08765acc0c": {
+  "identity": {
+   "one_liner": "基于 FastAPI 的 webhook 接收分发服务，含 API key 鉴权、防重放与审计日志",
+   "review": "这是一个用 Python 3.11+ 与 FastAPI 编写的 webhook 接收服务：验证 API key、时间戳与 nonce 以防重放，通过 SQLAlchemy 异步写入 SQLite 审计库，另提供 Excel 转 PDF 报告端点。部署走 Nginx 反代加 Docker Compose，Nginx 配置了按 IP 限速。适合需要集中接收、校验并留存 webhook 记录的团队自托管使用；nonce 缓存为内存实现，重启后不保留。",
+   "highlights": [
+    "通过 X-API-Key、X-Timestamp（默认 300 秒有效期）与 X-Nonce（至少 16 字符）实现请求鉴权与重放防护",
+    "以 SQLAlchemy + aiosqlite 异步将 webhook 载荷、状态与错误记录到 SQLite（data/webhook_audit.db）",
+    "用 Pandas 读取 .xlsx/.xls，经 Jinja2 模板与 WeasyPrint 生成 PDF 报告"
+   ],
+   "use_cases": [
+    "集中接收并审计第三方平台的 webhook 事件（如 lead.created、payment.succeeded、order.created）",
+    "上传 Excel 文件生成 PDF 报告",
+    "需要签名校验（X-Hub-Signature-256 / X-Signature）与统计端点的 webhook 网关场景"
+   ]
+  },
+  "sha": "5c08765acc0c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

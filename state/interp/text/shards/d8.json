@@ -4360,5 +4360,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c0bf1f6d09fa": {
+  "identity": {
+   "one_liner": "本地优先的 AI 简历工作台，数据不出本机，含反编造事实账本。",
+   "review": "ResumeForge 是一个本地运行的 AI 简历编辑器，覆盖从职位解析、匹配分析、简历生成到投递跟踪与模拟面试的流程。核心机制是将事实与措辞分离：生成内容逐条比对 Profile 库并给出反编造警告，正文含【待补】标记时阻断导出。支持 OpenAI、Anthropic 等 LLM 接入，无需账号注册。",
+   "highlights": [
+    "提供事实与措辞分离机制：生成内容与 Profile 库逐条比对，不匹配时给出反编造警告，含【待补】标记的文档被阻止导出并列出位置",
+    "简历工作台左侧排版设置、中间内容编辑、右侧 A4 精确预览三者联动，预览渲染导出 PDF 本身",
+    "Profile 库含 13 个内置板块，支持自定义板块与字段、Paper placement 与 Material only 投放选项，Plan 仅记录板块参与关系而不复制数据"
+   ],
+   "use_cases": [
+    "需要逐条核验 AI 生成简历内容与个人真实经历一致性的求职者",
+    "在同一界面集中管理多个职位解析、投递状态与面试复盘的求职流程",
+    "希望数据保存在本地、不注册账号使用简历工具的用户"
+   ]
+  },
+  "sha": "c0bf1f6d09fa",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9010acf911fe": {
+  "identity": {
+   "one_liner": "用 Rust 从零重写的 SQLite 引擎，支持页级 MVCC 并发写入",
+   "review": "该项目以 Rust 从头实现 SQLite 引擎，核心为安全代码，unsafe 仅限于 VFS 与 C ABI 两个 crate。它兼容标准 SQLite 3.x 文件格式，支持 UTF-8 与 UTF-16le/be 文本编码；页级 MVCC 使不同页的写事务可并发执行，提交阶段仍需协调。当前可运行路径为兼容模式，原生模式与自修复存储尚为部分实现。面向需要在嵌入式场景中尝试并发写入的用户。",
+   "highlights": [
+    "支持页级 MVCC 并发写入与可串行化快照隔离（SSI），默认开启安全写合并（PRAGMA fsqlite.write_merge = SAFE）",
+    "读取和写入标准 SQLite 3.x 文件，支持 UTF-8/UTF-16le/UTF-16be 编码，内置 FTS5、JSON1、R-tree/geopoly、ICU 等扩展",
+    "引擎主体为安全 Rust（unsafe_code = forbid），unsafe 仅存在于 fsqlite-vfs 和可选的 fsqlite-c-api；提供 XChaCha20-Poly1305 页级加密"
+   ],
+   "use_cases": [
+    "需要在嵌入式 SQLite 场景中尝试多个并发写入者的事务型应用",
+    "读取或写入现有标准 SQLite 数据库文件的 Rust 项目",
+    "需要页级加密（PRAGMA key/rekey）的本地存储场景"
+   ]
+  },
+  "sha": "9010acf911fe",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ff437175ad1": {
+  "identity": {
+   "one_liner": "XOOPS CMS 2.6.0 已归档实验分支，基于 PHP 与 Composer 构建，不再开发。",
+   "review": "本仓库为 XOOPS 内容管理系统 2.6.0 的归档代码，官方说明其为实验性质，从未发布稳定版，不再提供更新与安全修复。仓库只读保留历史，当前版本开发已移至 XOOPS/xoops 仓库。README 仍保留开发者安装参考：需 PHP 8.4+、MySQL 5.6 或等价 MariaDB，依赖 Composer 管理库。",
+   "highlights": [
+    "提供基于 Composer 的依赖安装流程（composer.json.dist 复制后运行 composer install）",
+    "要求 PHP 8.4 及以上、MySQL 5.6 或等价 MariaDB 的开发环境",
+    "仓库为只读归档，当前版本开发位于 XOOPS/xoops 仓库"
+   ],
+   "use_cases": [
+    "查阅 XOOPS 2.6 的历史代码与架构",
+    "参考其 Composer 依赖管理与安装流程",
+    "向 XOOPS/xoops 当前仓库提交问题或贡献代码"
+   ]
+  },
+  "sha": "3ff437175ad1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf723cdcb84c": {
+  "identity": {
+   "one_liner": "Elixir/OTP 持久化执行引擎，用 Postgres 日志实现工作流崩溃后重放续跑",
+   "review": "Continuum 是一个 Elixir 库，实现持久化工作流：函数中每个活动结果写入数据库日志，进程崩溃后新 VM 从头重放并跳过已完成步骤。运行于应用监督树内，数据存 PostgreSQL（单节点可用 SQLite）。README 说明工作流代码须确定性，编译期 AST 扫描拒绝非确定性调用，编辑进行中的工作流会触发 ReplayDriftError。支持 Elixir 1.19/1.20。",
+   "highlights": [
+    "通过 activity/signal/timer 等效果写日志并重放，工作流可在 BEAM 硬崩溃后从断点续跑",
+    "编译期 AST 扫描拒绝非确定性调用并给出替代提示，游标带结构化身份以检测重放漂移",
+    "提供 mix continuum.install/doctor/demo 等安装、检查与演示任务，含 Oban 执行器选项"
+   ],
+   "use_cases": [
+    "订单结账等多步外部调用（验证、扣款、发货）需要崩溃恢复的场景",
+    "需要等待外部信号或定时器再继续的长流程编排",
+    "已运行 Postgres（或单节点 SQLite）的 Elixir/OTP 应用，不想额外部署独立服务"
+   ]
+  },
+  "sha": "cf723cdcb84c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e7e40b0ac6a9": {
+  "identity": {
+   "one_liner": "基于 Rust + Tauri 的桌面端多引擎数据库管理工具，支持 140+ 数据库与云服务。",
+   "review": "DBine 是 AddLayer 开发的桌面数据库管理器，可在 Windows、macOS 和 Linux 上运行，连接 140+ 关系型、文档型、键值型、图、时序、搜索与向量数据库及云服务。它基于 Tauri 2 与 Rust 核心，UI 采用 Vue 3 + Element Plus，以 VS Code 风格工作台组织。核心能力包括连接树与缓存、SSH 隧道、云 IAM 登录、密钥管理器集成、SQL 编辑器与虚拟化结果网格；Apache 2.0 许可，可通过 Homebrew、winget、Flatpak 等方式安装。",
+   "highlights": [
+    "支持 140+ 数据库与云服务，覆盖关系、分析、文档、键值、图、时序、搜索和向量类型",
+    "集成密钥管理器（1Password、Vault、AWS Secrets Manager、Azure Key Vault 等）与云 IAM 登录（AWS IAM、Google Cloud IAM、Microsoft Entra ID）",
+    "提供 SSH 隧道（支持堡垒机链、ProxyJump）、只读连接模式，以及从 DBeaver、DbGate、DataGrip、Azure Data Studio、SSMS 导入连接"
+   ],
+   "use_cases": [
+    "需要在一个桌面应用中统一管理多种引擎连接的开发者与数据库管理员",
+    "需要通过 SSH 隧道或云 IAM 短期令牌连接托管数据库（RDS、Cloud SQL、Azure Database）的团队",
+    "需要查看数据库依赖血缘、比较模式、实时查看数据库查询活动（Profiler）的运维与分析场景"
+   ]
+  },
+  "sha": "e7e40b0ac6a9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "778ba5a74ea5": {
+  "identity": {
+   "one_liner": "面向GPS追踪企业的开源自托管ERP，含客户、设备、SIM卡与订阅计费",
+   "review": "FleetERP 是面向销售、安装和维护GPS追踪器企业的开源ERP，运行于自有服务器，采用 TypeScript 单仓库、Postgres 17 与 Redis 8，通过 Docker Compose 部署，官方说明 2GB 内存的服务器即可运行。它自身不做车辆追踪，而是管理追踪平台之外的业务数据：作业表单完成后可联动更新资产记录，并生成发票。",
+   "highlights": [
+    "包含客户、资产、SIM卡、安装作业表单、报价单、发票、付款与订阅计费模块，记录之间相互关联",
+    "订阅计费由每日 02:00 的定时任务生成到期发票，逾期发票可发送提醒邮件，PDF 文档可经自有 SMTP 发送",
+    "CSV 导入支持写前校验、重复引用检查与失败行下载修正；多工作区支持按对象授权的角色，SMTP 密码加密存储"
+   ],
+   "use_cases": [
+    "GPS追踪器经销商用其替代电子表格与记账工具，管理客户、设备、SIM卡库存与月度应收账款",
+    "安装团队通过手机端作业表单记录检查清单、照片与客户签名，并将可计费作业一步转为发票",
+    "需与 Wialon、Navixy、Traccar 等追踪平台并行部署，管理追踪业务周边的数据与账务"
+   ]
+  },
+  "sha": "778ba5a74ea5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

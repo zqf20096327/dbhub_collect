@@ -4146,5 +4146,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6ae184af67ff": {
+  "identity": {
+   "one_liner": "实现 gpodder API 的播客状态同步 HTTP 服务器，适配 AntennaPod",
+   "review": "podsync 是一个用 Rust 编写的播客同步服务器，实现 gpodder API 中使 AntennaPod 可用的子集，提供认证、设备、订阅和剧集四类接口。支持 SQL 数据库与纯文本文件两种后端，默认构建为文件模式，SQL 模式需启用 backend-sql 特性；SQL 后端基于 SQLite，使用 sqlx 离线模式构建。用户通过 scripts/add-user.sh 脚本创建。",
+   "highlights": [
+    "实现 gpodder API 的 auth、devices、subscriptions、episodes 四类端点，覆盖 AntennaPod 同步所需部分",
+    "提供 SQL（SQLite）与纯文本文件两种存储后端，通过 cargo feature 切换",
+    "通过 RUST_LOG 环境变量控制日志，包含 webserver 风格的请求日志"
+   ],
+   "use_cases": [
+    "自托管播客同步服务，供 AntennaPod 客户端同步订阅与播放状态",
+    "需要用 Unix 文本工具直接查看或操作同步数据的场景（文件后端）",
+    "基于 SQLite 存储的多用户播客状态同步部署"
+   ]
+  },
+  "sha": "6ae184af67ff",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

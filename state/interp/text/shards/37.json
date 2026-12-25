@@ -4155,5 +4155,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b6319705ea02": {
+  "identity": {
+   "one_liner": "Java 事务性发件箱库，同事务写库与事件，轮询转发到 Kafka",
+   "review": "Tandem 是实现事务性发件箱模式的 Java 库：应用在与领域变更相同的事务中向 outbox 表插入事件，由独立的 relay 轮询该表并以 at-least-once、按聚合保序的方式发布到 Kafka。依赖 PostgreSQL 与 Kafka，无需 CDC 或 Kafka Connect。提供 Spring Boot 自动配置、Admin API、tandem-cli 命令行工具及 Micrometer/OpenTelemetry 观测支持，需 Java 17+。当前 Maven Central 版本为 1.0，1.1 尚未发布。",
+   "highlights": [
+    "在同一数据库事务中写入领域变更与 outbox 事件行，由 relay 轮询发布到 Kafka，at-least-once 并保持 per-aggregate 顺序",
+    "提供 Spring Boot 自动配置、Admin API（查询、replay/discard、bucket/worker 管理）与 tandem-cli 命令行工具",
+    "内置 Micrometer 指标与 OpenTelemetry 追踪，仓库含多个可运行示例（含 Testcontainers、JPA、Spring Modulith）"
+   ],
+   "use_cases": [
+    "微服务中需要将 PostgreSQL 领域数据变更可靠发布到 Kafka 的事件驱动架构",
+    "希望避免自研发件箱实现或引入 CDC/Kafka Connect 基础设施的双写一致性场景",
+    "需要按聚合 ID 保持事件顺序并要求消费者幂等处理重复消息的系统"
+   ]
+  },
+  "sha": "b6319705ea02",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "485d095171f4": {
+  "identity": {
+   "one_liner": "Go 编写的自托管短链接服务，单二进制运行，每次跳转时校验钓鱼名单",
+   "review": "Redrx 是一个自托管 URL 短链接服务，用 Go 编写，以约 25 MB 的单个静态二进制发布，模板与资源内嵌。数据存储支持 PostgreSQL 或 SQLite，有 Redis 时可选启用。链接目标在创建时和每次点击时都会对照钓鱼名单检查，目的地变恶意的链接会自动失效。适合需要自行部署短链服务并附带点击分析与 GeoIP 统计的用户，部署支持 Docker Compose 或本地 go run（默认 SQLite）。",
+   "highlights": [
+    "支持自定义或随机短码、多目标轮换、按 iOS/Android 设备分流、密码保护（scrypt 哈希）及 start_at/end_at 调度与过期",
+    "提供点击分析（时间、国家、浏览器、平台、来源站点），IP 截断存储并支持 Do-Not-Track 与可选同意横幅",
+    "账户支持 TOTP 双因素与恢复码、哈希 API key；匿名创建经工作量证明门控；可生成带自定义颜色与 logo 的 PNG 二维码"
+   ],
+   "use_cases": [
+    "在自有服务器或 Docker 环境中部署短链接服务，使用 PostgreSQL 或 SQLite 存储",
+    "需要按国家/浏览器/平台维度统计点击，并以 MaxMind 账户获取国家级分析",
+    "需要链接调度/过期、设备分流跳转或生成定制样式二维码的链接管理场景"
+   ]
+  },
+  "sha": "485d095171f4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f5341992fc40": {
+  "identity": {
+   "one_liner": "确定性排盘内核驱动的八字/紫微/梅花研究与两师会诊全栈平台",
+   "review": "Augur 是基于 Nuxt 4、Vue 3、Hono 与 SQLite 的中文 Web 平台，使用本地确定性内核排子平八字、紫微斗数、梅花易数，由不同门派大师独立作答并附古籍引文，可断言收入应验簿供用户回填校准。收录 12 部公版古籍约 187 万字，支持检索与分章阅读；AI 会诊（Mastra）为可选模块，未配置模型密钥时以本地规则运行。",
+   "highlights": [
+    "提供八字、紫微、梅花三种排盘，盘面由 @augur/core 本地确定性内核计算",
+    "收录 12 部公版古籍全文约 187 万字，支持繁简归一检索与分章阅读",
+    "敏感数据（出生档案、报告、盘面）使用 AES-256-GCM 加密入库，安全网关前置检查并在阻断时不排盘、不写断言"
+   ],
+   "use_cases": [
+    "本地部署用于八字/紫微/梅花的确定性排盘与盘面保存",
+    "传统文化研究者检索与阅读 12 部公版古籍原文",
+    "对问事报告中的可验证断言进行到期回填与应验率追踪"
+   ]
+  },
+  "sha": "f5341992fc40",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

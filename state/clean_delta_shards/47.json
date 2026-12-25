@@ -58395,5 +58395,551 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "e82aec4c4806+2": {
+  "fn": "lilienblum/limebase",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Limebase. Turso, backed by your object storage."
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Limebase is a self-hosted SQL database built on top of Turso. Each database has a single primary that commits writes to a persistent volume. Read replicas follow the primary, while Limebase continuously backs up committed history to your S3-compatible bucket."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    9,
+    5,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "- **Fast reads and writes.** Turso's row-level MVCC lets transactions update different rows at the same time. Performance"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    12,
+    10,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "- **Easy to integrate.** Import a Turso database, connect with Turso or libSQL clients, or embed Limebase in Rust. Rust embedding"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    22,
+    13,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "The installer uses `~/.local/bin` for the current user and `/usr/local/bin` when run as root. You can also download an archive or use the signed Packslip manifest from GitHub Releases."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    30,
+    23,
+    30
+   ],
+   [
+    "replace",
+    30,
+    48,
+    30,
+    31,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    56,
+    31,
+    39
+   ],
+   [
+    "replace",
+    56,
+    60,
+    39,
+    40,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    64,
+    40,
+    44
+   ],
+   [
+    "replace",
+    64,
+    65,
+    44,
+    45,
+    [
+     "Install `unstorage` and use its HTTP driver to write a session with a 60-second TTL. Use `/kv/sessions-replica/` for read-only access on a replica. KV API"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    70,
+    45,
+    50
+   ],
+   [
+    "replace",
+    70,
+    82,
+    50,
+    51,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    88,
+    51,
+    57
+   ],
+   [
+    "replace",
+    88,
+    94,
+    57,
+    63,
+    [
+     "|Scenario|Writes|Reads at `/sql/<name>-replica/`|",
+     "|------------------------------------|------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|",
+     "|Primary process stops, disk survives|Pause until the primary reopens the same disk. Its acknowledged writes survive.|A healthy replica serves its verified local position.|",
+     "|Replica stops|Continue after the primary flushes locally. A returning replica fetches missing history.|Other healthy nodes, including the primary, serve reads.|",
+     "|Bucket goes offline|An activated primary keeps writing. A connected replica can still fetch new commits directly.|An installed replica serves locally. A new replica can seed from the reachable primary.|",
+     "|Primary disk is lost|Fence the old primary, then explicitly restore a replacement. Writes resume at the recovered position.|A surviving replica can serve its installed position. While the bucket is also offline, its stopped disk can seed the replacement.|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    63,
+    64
+   ],
+   [
+    "replace",
+    95,
+    96,
+    64,
+    65,
+    [
+     "Writes newer than both the surviving replica and the last confirmed backup can be lost with the primary disk. A replica that receives a request at `/sql/<name>/` forwards it to the database's configured primary. Recovery procedure"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    103,
+    65,
+    72
+   ],
+   [
+    "replace",
+    103,
+    111,
+    72,
+    80,
+    [
+     "|Database|Read client and method|Hot read rows/s|Read p95|",
+     "|--------------|---------------------------------------------------|--------------:|-------:|",
+     "|Limebase|`@libsql/client` · `execute()`|392,363|0.44 ms|",
+     "|Limebase|`@tursodatabase/serverless` · `all()`|282,092|0.88 ms|",
+     "|Limebase|`@tursodatabase/serverless` · `batch()`, one SELECT|450,118|0.39 ms|",
+     "|Embedded Turso|Rust · prepared query|1,274,609|0.12 ms|",
+     "|libSQL|`@libsql/client` · `execute()`|74,733|2.39 ms|",
+     "|PostgreSQL|Bun SQL · native protocol|858,728|0.21 ms|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    118,
+    80,
+    87
+   ],
+   [
+    "replace",
+    118,
+    124,
+    87,
+    93,
+    [
+     "|Database|Write client|Committed rows/s|Write p95|",
+     "|--------------|----------------|---------------:|--------:|",
+     "|Limebase|`@libsql/client`|18,267|12.75 ms|",
+     "|Embedded Turso|Rust|14,094|13.15 ms|",
+     "|libSQL|`@libsql/client`|8,277|18.40 ms|",
+     "|PostgreSQL|Bun SQL|7,303|26.81 ms|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    127,
+    93,
+    96
+   ],
+   [
+    "replace",
+    127,
+    129,
+    96,
+    97,
+    [
+     " Benchmark setup and raw trials "
+    ]
+   ],
+   [
+    "equal",
+    129,
+    146,
+    97,
+    114
+   ],
+   [
+    "replace",
+    146,
+    149,
+    114,
+    115,
+    [
+     "Rerun all three Limebase read benchmarks with `bun e2e/bench/reads.ts --limebase`. Cursor profile · Hot-read trials · Turso SDK read trials · Limebase and Turso writes · libSQL and PostgreSQL writes"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    158,
+    115,
+    124
+   ],
+   [
+    "replace",
+    158,
+    159,
+    124,
+    125,
+    [
+     "For a filesystem archive, pass its original `--archive-dir` to `recover`. Use the original `--storage-prefix` and `--database` if they were set. Add `--from-replica-dir` if a stopped replica may have newer commits. When the bucket is unavailable, add `--offline` to explicitly recover only what the replica installed. Once the replacement is ready, repoint the primary DNS name or update each replica's `--primary-url`. Storage format"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    162,
+    125,
+    128
+   ],
+   [
+    "replace",
+    162,
+    163,
+    128,
+    129,
+    [
+     "Open an encrypted Turso database with `Database::open(directory, key).await?`. Its Rust SQL methods and HTTP service share the primary's commit path. A configured cluster streams the same durable log to replicas and object storage. Storage and backup"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    193,
+    129,
+    159
+   ],
+   [
+    "replace",
+    193,
+    199,
+    159,
+    165,
+    [
+     "|Server flag|Environment variable|Default|",
+     "|---------------------|----------------------------|----------|",
+     "|`--max-value-bytes`|`LIMEBASE_MAX_VALUE_BYTES`|67108864|",
+     "|`--max-row-bytes`|`LIMEBASE_MAX_ROW_BYTES`|67108864|",
+     "|`--max-result-bytes`|`LIMEBASE_MAX_RESULT_BYTES`|67108864|",
+     "|`--statement-timeout`|`LIMEBASE_STATEMENT_TIMEOUT`|30 seconds|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    202,
+    165,
+    168
+   ],
+   [
+    "replace",
+    202,
+    203,
+    168,
+    169,
+    [
+     "`Session::execute` collects rows. `Session::execute_to` awaits a `sql::ResultRows` consumer for each row. A streaming consumer can read a report larger than the buffer limit while keeping each row within the limit. Run the example with `cargo run --locked -p limebase --example limited_sql`. See SQL execution limits for error codes, timing and memory accounting."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    230,
+    169,
+    196
+   ],
+   [
+    "replace",
+    230,
+    231,
+    196,
+    197,
+    [
+     "`limebase dump ./snapshot.db` writes a committed snapshot to a new, unencrypted Turso file. `limebase import ./snapshot.db --dir ./dev` replaces the selected standalone database, including its schema and rows. Stop the local server first. For an encrypted source, set `LIMEBASE_SOURCE_KEY` to the source's Base64 key. A database directory defaults to the destination key. Database transfers"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    236,
+    197,
+    202
+   ],
+   [
+    "replace",
+    236,
+    238,
+    202,
+    203,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "9a3e547767f9+2": {
+  "fn": "Ltochon/sqlserver-CVE-report",
+  "clean_ver": "2",
+  "raw_lines": 15,
+  "ops": [
+   [
+    "equal",
+    0,
+    15,
+    0,
+    15
+   ],
+   [
+    "replace",
+    15,
+    18,
+    15,
+    16,
+    [
+     " SQL Server CVE report for December 2026"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    30,
+    16,
+    28
+   ],
+   [
+    "replace",
+    30,
+    31,
+    28,
+    29,
+    [
+     "Install the module from the PowerShell Gallery:"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    51,
+    29,
+    49
+   ],
+   [
+    "replace",
+    51,
+    52,
+    49,
+    50,
+    [
+     "Download `Get-SqlServerCves.ps1` from the latest release and run it. It is a single file with the same options."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    85,
+    50,
+    83
+   ],
+   [
+    "replace",
+    85,
+    86,
+    83,
+    84,
+    [
+     "Everything comes from Microsoft's Security Update Guide API."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    97,
+    84,
+    95
+   ],
+   [
+    "replace",
+    97,
+    98,
+    95,
+    96,
+    [
+     "|Microsoft says|Patch|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    96,
+    97
+   ],
+   [
+    "replace",
+    99,
+    101,
+    97,
+    99,
+    [
+     "|Exploited, More Likely|as soon as possible|",
+     "|Less Likely, Unlikely|in the next maintenance window|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    117,
+    99,
+    115
+   ],
+   [
+    "replace",
+    117,
+    126,
+    115,
+    116,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    137,
+    116,
+    127
+   ],
+   [
+    "replace",
+    137,
+    140,
+    127,
+    128,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    128,
+    129
+   ],
+   [
+    "delete",
+    141,
+    142,
+    129,
+    129
+   ],
+   [
+    "equal",
+    142,
+    143,
+    129,
+    130
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

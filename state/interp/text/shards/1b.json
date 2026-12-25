@@ -4744,5 +4744,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b656c8e6bdb0": {
+  "identity": {
+   "one_liner": "pgBadger：解析 PostgreSQL 日志并生成含图表的 HTML 分析报告的 Perl 工具",
+   "review": "pgBadger 是一个 PostgreSQL 日志分析工具，读取 stderr、csvlog、syslog、jsonlog 等格式的日志文件，生成包含查询统计、连接、锁、检查点等内容的 HTML 报告。它以 Perl 脚本形式运行，支持多进程并行解析（-j/-J）、增量模式（-I 配合 --last-parsed）、按数据库/用户/客户端过滤，以及多种输出格式（text/html/bin/json，json 需安装 JSON::XS 模块）。适合需要从 PostgreSQL 日志生成离线分析报告的运维与 DBA 使用。",
+   "highlights": [
+    "支持 stderr、csvlog、syslog、jsonlog、pgbouncer、rds 等多种日志格式，可通过 -p 自定义 log_line_prefix",
+    "支持多进程并行解析（-j 单文件并行、-J 多文件并行）与基于 --last-parsed 的增量日志解析",
+    "报告可按用户、数据库、客户端、应用名、正则等条件过滤或排除，并可通过 --disable-* 系列选项裁剪报告模块"
+   ],
+   "use_cases": [
+    "对 PostgreSQL 日志进行离线解析，生成查询耗时直方图、慢查询、连接等统计报告",
+    "以增量模式按天/按周生成报告并设置保留周数（-R），用于持续跟踪日志中的错误与查询行为",
+    "通过过滤选项（--include-query、--exclude-db、watch-mode 等）针对特定数据库、用户或错误类型生成专项报告"
+   ]
+  },
+  "sha": "b656c8e6bdb0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

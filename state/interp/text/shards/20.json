@@ -3753,5 +3753,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ab59a838e7c6": {
+  "identity": {
+   "one_liner": "带离线同步与实时能力骨架的 Web 应用模板，基于 Postgres、OpenAPI 与 react-query。",
+   "review": "Cella 是一个 Web 应用模板，内置同步引擎以支持离线和实时场景，技术栈包含 Postgres、OpenAPI 与 react-query。README 标注其为 Prerelease，项目处于 v1 之前的阶段。官方要求通过 CLI `pnpm create @cellajs/cella` 创建应用而非克隆仓库，需 Node.js 26、pnpm 11 与 Docker。项目自 2026 年起大量使用 AI 辅助写代码，源码内以 `review:` 注释标记人工审查状态，README 记录约 3420 个文件中 353 个已完成审查。",
+   "highlights": [
+    "内置同步引擎，支持离线与实时功能",
+    "提供 CLI（pnpm create @cellajs/cella）生成应用，依赖 Node.js 26、pnpm 11 与 Docker",
+    "源码与文档以 review 注释标记人工审查状态，并在提交时盖章审查人与文件指纹"
+   ],
+   "use_cases": [
+    "从第一天即需要离线可用或实时数据同步的 Web 应用开发",
+    "基于 REST API 与 Postgres 的全栈项目起步模板",
+    "需要记录 AI 辅助代码人工审查进度的团队工程实践"
+   ]
+  },
+  "sha": "ab59a838e7c6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21affbf9b900": {
+  "identity": {
+   "one_liner": "用于构建 Go HTTP/gRPC 服务、CLI 客户端与批处理任务的服务框架",
+   "review": "go-service 是一个 Go 服务框架：应用提供处理器、业务逻辑与配置，框架负责启动、关闭和共享依赖管理。它通过 go-signal 实现依赖注入与生命周期控制，提供 module.Server/Client 模块包，支持 JSON/HJSON/TOML/YAML 配置及 env/file 来源。要求 Go 版本不低于 go.mod 声明，v2 升级 v3 需显式迁移源码。",
+   "highlights": [
+    "支持 HTTP、gRPC 服务及 MVC 路由，提供 server 与 client 两类模块包",
+    "配置支持 JSON/HJSON/TOML/YAML 四种格式，可从文件、环境变量或默认路径读取",
+    "secrets、DSN 等字段支持 env: 与 file: 源字符串，压缩支持 zstd 与 snappy"
+   ],
+   "use_cases": [
+    "构建长期运行的 HTTP/gRPC 后端服务",
+    "编写迁移、管理类命令行工具或短生命周期批处理任务",
+    "向现有 Go 模块中引入统一的生命周期与配置管理"
+   ]
+  },
+  "sha": "21affbf9b900",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "762ed082cb41": {
+  "identity": {
+   "one_liner": "自托管的多平台电商分析系统，聚合 Wildberries、Ozon、Яндекс Маркет 卖家数据至 ClickHouse",
+   "review": "BormoStats 是一个面向 Wildberries、Ozon 和 Яндекс Маркет 卖家的自托管分析系统，通过官方卖家 API 采集数据并存入自建服务器上的 ClickHouse 列式存储。它按 SKU 提供单位经济模型、P&L 与税务计算、库存估值、广告管理及 AI 评论回复等功能。技术栈为 Python/FastAPI、React 19、Celery 与 Redis，采用 Docker Compose 部署。对市场的写入操作默认处于 dry-run 模拟模式，需通过环境变量显式启用。",
+   "highlights": [
+    "支持三个市场平台统一数据模型，按平台、账户或 FBO/FBS/DBS 履约模式过滤",
+    "提供 SKU 级别的单位经济引擎、P&L、税务计算及基于历史快照（git-like）的任意时间点库存估值",
+    "包含自动调价器（考虑 Ozon 价格指数）、广告竞拍控制器，以及 AI/本地 llama.cpp 的评论回复草稿功能"
+   ],
+   "use_cases": [
+    "卖家希望在自有基础设施中聚合来自多个市场平台账户的销售、财务和库存数据",
+    "需要针对每个 SKU 的单位经济、税务场景（USN/OSSH/VAT）以及月度 P&L 计算",
+    "需要自动化价格管理和跨三个平台的广告活动竞价"
+   ]
+  },
+  "sha": "762ed082cb41",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "32a7a2371677": {
+  "identity": {
+   "one_liner": "自托管 RAG 检索后端：将文档转为带引用的可搜索段落，FastAPI + Postgres 实现",
+   "review": "Pagelore 是基于 FastAPI 与 PostgreSQL 的自托管检索服务，将文件、网页、S3 和文本解析、分块、嵌入后写入向量数据库，通过 REST API 或 MCP 返回带页码/章节引用的段落。它只做语义检索层，不用 LLM 生成答案；嵌入模型、向量库和重排器均可配置替换。知识图谱可用 GLiNER 或规则构建，不依赖 LLM。",
+   "highlights": [
+    "支持 24 种加载器与 266 种文件扩展名，含网页整站抓取、S3 同步及 ZIP/TAR 解压",
+    "提供向量、BM25 关键词与混合搜索，配 13 种重排器、small-to-big 父段落返回及元数据过滤",
+    "支持 9 种向量数据库、18 种嵌入提供方，内置评估（hit rate、MRR、nDCG 等）与按文档权限控制"
+   ],
+   "use_cases": [
+    "为聊天机器人或 AI 智能体提供自托管的带引用检索服务",
+    "通过 MCP 让 Claude、Cursor、VS Code 等工具搜索和添加文档",
+    "在企业内部数据上评估和对比不同检索配置（hit rate、MRR、nDCG 等）"
+   ]
+  },
+  "sha": "32a7a2371677",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "569e4232c55b": {
+  "identity": {
+   "one_liner": "自托管家庭食谱盒：拍照后由 AI 提取食材与步骤。",
+   "review": "Rezeptkiste 是一个自托管的家庭食谱管理应用，用 Gemini、Claude 等 AI 模型从照片、PDF、网页或文本中提取食材和步骤。面向想在自家服务器上共同管理食谱的家庭成员，支持邀请链接建号。技术栈为 SvelteKit + SQLite，用 Docker 运行，界面提供德语和英语，文档为德语，采用 Apache 2.0 许可证。使用时需注意识别内容会发送给所选 AI 服务商。",
+   "highlights": [
+    "支持从照片（含多页）、PDF、网页链接或粘贴文本生成食谱，可读取德文花体和旧手写字迹",
+    "提供份量换算（含旧式和美国单位）、步骤勾选、烹饪计时器、烘焙模式、剩余食材查找、周计划和购物清单等可开关的功能模块",
+    "支持食谱翻译至最多八种语言、PDF 导出、手机端作为 App 安装、PocketID（OpenID Connect）登录、Mealie 导入、JSON 批量导入导出、夜间备份及供 Home Assistant 等使用的 API 接口"
+   ],
+   "use_cases": [
+    "将家中手写卡片或食谱书页面数字化，并在服务器上长期保留原始照片",
+    "家庭成员通过邀请链接建立各自账户，共同查找、烹饪和补充食谱",
+    "在 NAS 或容器管理界面（Portainer、Synology、Unraid 等）上以单容器方式部署，用剩余食材检索匹配食谱"
+   ]
+  },
+  "sha": "569e4232c55b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

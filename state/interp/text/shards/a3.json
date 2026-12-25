@@ -3794,5 +3794,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ad4822ef386f": {
+  "identity": {
+   "one_liner": "自托管 OpenWrt 路由器观测面板，以 rootless Podman 容器运行",
+   "review": "面向在家运行 OpenWrt 路由器并配有常开 Linux 主机的用户。路由器上的 cron 脚本通过 HTTPS 将 DNS 日志、Wi-Fi 与状态数据发送到主机上的 rootless Podman 容器，存入 SQLite（默认保留 14 天），按 13 条固定规则生成带证据的告警。它不检查流量内容，也不主动拦截，主机离线期间数据不会补传。",
+   "highlights": [
+    "提供设备拓扑、每设备 DNS 历史检索、Wi-Fi 信号与频段变化、WireGuard 传输记录及 WAN 中断历史展示",
+    "内置 13 条可调阈值的告警规则，支持 webhook、ntfy、Discord、Slack 通知，告警可导出为 Markdown 提示词供外部 AI 助手使用",
+    "容器以 rootless、只读文件系统运行并丢弃全部 Linux capabilities，仪表盘默认仅监听 127.0.0.1，路由器经 HTTPS+令牌上传"
+   ],
+   "use_cases": [
+    "查看家庭网络中各设备接入的 Wi-Fi 频段/网口、DNS 查询记录及命中可疑域名的告警",
+    "监控路由器负载、内存、温度与 WAN 中断、网口降速等状况",
+    "配合 AI 助手分析告警证据并生成封禁域名的命令（由用户自行执行）"
+   ]
+  },
+  "sha": "ad4822ef386f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

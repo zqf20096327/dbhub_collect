@@ -4114,5 +4114,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4a73699e0d92": {
+  "identity": {
+   "one_liner": "基于 Docker Swarm 与 Traefik 的自托管 Web 控制面板，用于部署应用和数据库",
+   "review": "Opsifier 是安装在自有 Linux 服务器上的开源控制面板，通过 Web 界面从 Docker 镜像、Git 仓库、Dockerfile 或上传压缩包部署应用，并托管 Postgres、MySQL、MariaDB、MongoDB、Redis 数据库与 Compose 堆栈，涵盖域名 HTTPS、备份、日志与指标。底层由 Docker Swarm 运行负载、Traefik 路由流量，期望状态存于 SQLite。适合在自己服务器上部署和管理多个项目与多台服务器的开发者，采用 Apache 2.0 许可，目前处于 1.0 之前阶段。",
+   "highlights": [
+    "支持从一个面板管理多台服务器，服务器间提供加密私有网络，可将项目或单个服务连同数据迁移到另一台服务器",
+    "提供数据库与卷的定时备份到本地磁盘、SFTP、FTP、S3 兼容存储、Dropbox 或 Google Drive，并支持整机加密备份恢复到新服务器",
+    "提供命令行 opsifier push、MCP 服务器与 API，三者使用同一套权限；支持 Playwright 测试、Trivy 镜像漏洞检测和多渠道通知"
+   ],
+   "use_cases": [
+    "在自己控制的 Ubuntu/Debian 服务器上部署和管理 Web 应用与 Compose 堆栈",
+    "托管带定时备份与恢复流程的 Postgres、MySQL、MongoDB 等数据库",
+    "个人或小团队的多服务器 homelab 场景，需要域名 HTTPS、日志、指标与部署历史集中管理"
+   ]
+  },
+  "sha": "4a73699e0d92",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f74aff9e4d7": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理运行平台，以身份、沙箱与凭证代理机制管理代理。",
+   "review": "covey 是一个自托管平台，用于在企业内运行 Claude Code、Codex 等代理。控制平面为单个 Go 二进制加 PostgreSQL 存储状态，数据平面为每代理一个隔离容器（coveyd 守护进程）。代理具备独立身份、沙箱、凭证与任务积压，由 webhook、定时或人工唤醒。集成系统以插件模块实现，附公开 SDK。安装需 Docker 与 PostgreSQL，AGPL-3.0 协议，首个版本发布于 2026 年 8 月。",
+   "highlights": [
+    "每代理独立的容器沙箱、持久主目录与凭证，凭证按次短期代理发放，长期密钥不进入沙箱",
+    "守卫与审批在运行时之外集中强制执行，采用 fail-closed；提供运行录像、按代理与模型的成本统计及全局停止开关",
+    "支持可替换引擎（Claude Code、Codex、SevenCode、Seven AI）、基于 Markdown 与 pgvector 的可读记忆，目标系统以插件形式集成（Jira、GitLab、Zammad、MCP 等）"
+   ],
+   "use_cases": [
+    "自托管运行多个 AI 代理，处理支持工单、代码仓库任务或 QA 浏览测试等场景",
+    "需要对代理权限、审批与成本进行集中管控的团队",
+    "需要通过 webhook、定时任务或应用（Mac/Windows/iPhone/Android）与代理交互的操作方式"
+   ]
+  },
+  "sha": "0f74aff9e4d7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e39a44e9428": {
+  "identity": {
+   "one_liner": "单二进制自托管监控服务器，以依赖图聚合故障为单事件",
+   "review": "Epiak 是一个开源（Apache-2.0）的自托管监控系统，面向 homelab 与中型基础设施，监控 Linux/Windows 主机、Proxmox VE、Docker、网络及 Prometheus 指标。核心机制是依赖图驱动的",
+   "highlights": [
+    "服务器为单静态二进制，内置 Web 界面、时序与配置数据库，首启即提供 HTTPS；Linux agent 约 17 MB、内存约 20 MB",
+    "按依赖关系将一次故障合并为单一事件，原因由规则推断，并记录上次人工确认的修复方案",
+    "保留五年历史数据（按分级降采样，最值与可用性计数保持精确），支持 CSV/PDF 报告、状态页与加密备份"
+   ],
+   "use_cases": [
+    "homelab 或数百台主机的中型基础设施监控，运行在树莓派或 1 vCPU/512 MB 小机器上",
+    "通过 Proxmox VE、Coolify、windows_exporter 或任意 Prometheus exporter/remote write 采集现有环境指标",
+    "需要 Telegram/邮件/Slack 等通知渠道的值班告警，含路由规则、轮班与升级策略"
+   ]
+  },
+  "sha": "1e39a44e9428",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

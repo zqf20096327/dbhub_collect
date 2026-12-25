@@ -3988,5 +3988,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "25a803e81a33": {
+  "identity": {
+   "one_liner": "Erlang SQL 数据库抽象层，封装多数据库驱动并统一查询接口。",
+   "review": "SQL_Bridge 是一个 Erlang 库，在现有数据库驱动之上提供统一抽象层，支持 MySQL、PostgreSQL 和 SQLite，依赖 poolboy 管理连接池。它提供多样返回格式（列表、元组、proplist、dict、map）的查询 API，通过 lookup 配置实现单代码库连接不同数据库。需注意它不提供预编译语句，仅做安全的变量替换。",
+   "highlights": [
+    "支持 MySQL（mysql-otp）、PostgreSQL（epgsql）和 SQLite（esqlite）三种适配器，均使用 poolboy 连接池",
+    "提供多格式查询返回：列表、元组、proplist、dict、map，以及 fffr、qexists、field 等便捷函数",
+    "通过 lookup 配置项（原子或 {Module, Function} 元组）在运行时确定进程连接的数据库，支持单代码库多数据库场景"
+   ],
+   "use_cases": [
+    "Erlang 应用需要统一接口访问 MySQL、PostgreSQL 或 SQLite 数据库",
+    "单一代码库需按用户或 host header 连接不同数据库的多租户场景",
+    "需要以列表、元组、proplist、map 等多种 Erlang 数据结构接收查询结果的开发"
+   ]
+  },
+  "sha": "25a803e81a33",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1ea644b5875": {
+  "identity": {
+   "one_liner": "基于 Go 和 MyGo 原生 UI 构建的 BoltDB 数据库查看器",
+   "review": "BoltDB Viewer 是用 Go 与 MyGo 原生 UI 构建的 BoltDB 数据库查看工具，可浏览桶结构与键值内容。默认以只读方式打开文件，开启 Allow edits 后可删除键或桶；值以 Auto 模式打开，支持 JSON 语法高亮与图片缩略图预览。文本预览限 4 KiB，桶列表限 2000 条。",
+   "highlights": [
+    "支持展开桶层级浏览键值，值可按 Auto/Base64/raw text/hex/JSON 等模式查看，JSON 带语法高亮，PNG/JPEG/GIF 显示缩略图",
+    "支持按前缀跨嵌套桶搜索键名（结果限 500 条），并可分页查看全部键（每页 200 条）",
+    "文件默认只读，可开启编辑并删除键/桶；支持导出一致性数据库快照"
+   ],
+   "use_cases": [
+    "需要以图形界面查看和调试本地 BoltDB 数据库文件的 Go 开发者",
+    "需要导出数据库快照或保存键值内容的运维与数据检查场景",
+    "桌面与移动端（Android/iOS）查看 BoltDB 文件，移动端编辑临时副本后需导出保存"
+   ]
+  },
+  "sha": "d1ea644b5875",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4112,5 +4112,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "27957b63220d": {
+  "identity": {
+   "one_liner": "本地运行的 macOS 应用，将 Discord 交易帖转为受风控约束的 Alpaca 订单",
+   "review": "一款本地优先的 macOS 应用，读取 Discord 上的股票喊单帖，用大模型解析为具体订单，经账户级风控限额检查后提交 Alpaca 执行，数据存于本地 SQLite 并与券商对账。面向想在自设限额内跟单的个人交易者。当前为开发者预览版，未通过实盘资格验证，README 建议从 Alpaca 模拟账户开始，且需 Apple silicon Mac 与 macOS 26 及以上。",
+   "highlights": [
+    "模型解析帖文要求 ticker、价格与数量均出自原文，无法自行生成数字；复制买入前检查每日亏损、单笔、单标的与总敞口限额",
+    "每次复制买入按批次（lot）记录来源帖，可单独卖出任一批次；导师发布的止损会转为对应持仓的止损单",
+    "提供 CLI 与 MCP server，可读取运行状态、暂停或修改设置，任何可能产生交易的操作均以提案形式等待应用内批准"
+   ],
+   "use_cases": [
+    "在 Alpaca 模拟账户中验证跟单策略与限额设置",
+    "用多个账户分别跟随不同交易者，按各自完整仓位比例 sizing",
+    "通过 CLI 或编码代理以脚本方式配置、查询与暂停本地应用"
+   ]
+  },
+  "sha": "27957b63220d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8b4a314bda7": {
+  "identity": {
+   "one_liner": "基于 Laravel 9 与 Bootstrap 5 的餐厅网站，支持菜单展示与在线订座",
+   "review": "Restawrant 是一个餐厅网站项目，访客可浏览分类菜单并两步完成订座（填写信息、选择可用餐桌），管理员通过仪表板管理分类、菜单、餐桌和预订。基于 Laravel 9.4.1、PHP 8.1、Laravel Breeze 与 MySQL/MariaDB，公开页面为印尼语，MIT 许可。README 明确说明该项目已停止活跃开发，且未升级前不适合直接上线。",
+   "highlights": [
+    "访客可在 17:00–23:00、未来 7 天内预订餐桌，系统仅显示座位数足够且当日未被预订的桌子",
+    "管理员仪表板支持增删改分类、菜单、餐桌与预订，可上传图片，一个菜单可归入多个分类",
+    "安装无需 Node.js，构建后的 CSS/JS 已含于 public 目录；通过 php artisan migrate --seed 创建数据表与唯一的管理员账号"
+   ],
+   "use_cases": [
+    "餐厅需要展示菜单并接受在线订座",
+    "希望本地运行学习 Laravel 9 订座系统实现方式",
+    "需要在本地管理菜单、餐桌与预订记录"
+   ]
+  },
+  "sha": "d8b4a314bda7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9510c6ec034": {
+  "identity": {
+   "one_liner": "Go 编写的自托管网络分析与应用监控服务，数据存自有 PostgreSQL",
+   "review": "Supermetry 是一个开源自托管服务器，提供网络分析与 App 监控两类功能：统计访问者、页面浏览、转化、漏斗、热图、会话回放等，并兼容 Sentry SDK 接收错误报告与 OpenTelemetry 数据。仅依赖一个 Go 二进制和 PostgreSQL，通过 Docker Compose 安装，适合需要将分析数据保留在自己数据库中的网站与团队。不支持 Sentry 的会话回放、profiles 及旧问题导入。",
+   "highlights": [
+    "无 Cookie、不存原始 IP，使用约 48 小时后删除的随机日盐计数访客，遵循 Do Not Track 与 Global Privacy Control",
+    "支持未经修改的 Sentry SDK 错误接入、OTLP 日志/指标/追踪，并提供 REST API、MCP 端点、CSV 导出与 S3 定时导出",
+    "支持从 Google Analytics 4、Plausible、Matomo、Umami、Mixpanel、Amplitude 导入数据"
+   ],
+   "use_cases": [
+    "需要自托管、无 Cookie 网站访问统计与流量来源分析的站点",
+    "已在用 Sentry SDK 并希望将错误与追踪数据存入自有数据库的应用团队",
+    "需要从 Google Analytics 4、Plausible 等平台迁移历史数据的项目"
+   ]
+  },
+  "sha": "e9510c6ec034",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c9be6de7aca": {
+  "identity": {
+   "one_liner": "自托管的世界黑暗编年史 AI 说书人 Web 应用",
+   "review": "ShadowRealms AI 是一个用于运行《世界黑暗》编年史的 Web 应用，支持 Docker 或原生部署，语言模型在本机运行（经 llama-swap 或 LM Studio）。每个编年史可选 Classic（oWoD Revised）或 V5 规则，服务器计算骰池并生成骰卡。提供 Discord 风格聊天、语音朗读与录音转录（Piper、Whisper、tinyasr）、按版本的角色卡创建器与 PDF 导出，界面和说书人支持英语与希腊语。",
+   "highlights": [
+    "支持 Classic（oWoD Revised）与 V5 两版规则的骰池计算，骰卡由服务器投掷并发布",
+    "本地运行 LLM 并按角色分工（英语/希腊语说书人、翻译、分类器等），通过 ChromaDB 的 bge-m3 嵌入实现长期记忆与规则书检索",
+    "提供语音朗读、录音转录（含 CPU 转录方案 tinyasr）与英希实时翻译"
+   ],
+   "use_cases": [
+    "想要自托管、数据留在本机的世界黑暗跑团团",
+    "混合语言（英语/希腊语）玩家的远程编年史",
+    "需要按 Revised 或 V5 规则自动计算骰池和管理角色卡（含血仆卡与 PDF 导出）的团"
+   ]
+  },
+  "sha": "7c9be6de7aca",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ff635bec1ea": {
+  "identity": {
+   "one_liner": "本地索引并搜索多个 AI 编程代理 CLI 的会话记录，可恢复或转交会话",
+   "review": "Nekyia 是一个运行在终端的本地工具，为机器上的多个 AI 编程代理 CLI（如 Claude Code、Codex、opencode 等）建立会话索引，支持按记忆中的短语搜索、阅读对话记录，并可恢复原会话或以简报形式交给其他代理。索引使用 SQLite，本地运行，无需网络、API 密钥，不发送遥测。通过 npm 用 Bun 1.4+ 安装，运行 nek index 和 nek 启动；尚无编译好的独立二进制文件，需要 Bun 运行时。",
+   "highlights": [
+    "本地索引多个代理 CLI（Claude Code、Codex、opencode、Cursor、goose 等）的会话，无需网络和 API 密钥，不发送遥测",
+    "支持按短语搜索会话、阅读对话记录，并通过 claude --resume、codex resume 等命令恢复会话，或以简报启动新会话",
+    "提供 nek list/search/stats 等带 --json 输出的命令、bash/zsh/fish 补全，以及供编码代理调用的 nek skill（Claude Code 以插件形式安装）"
+   ],
+   "use_cases": [
+    "需要在本机查找某个 AI 代理的历史会话并继续该对话时",
+    "需要将先前的会话内容作为简报转交给另一个代理客户端时",
+    "需要在 shell 脚本或由编码代理程序化查询本地会话历史时"
+   ]
+  },
+  "sha": "7ff635bec1ea",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

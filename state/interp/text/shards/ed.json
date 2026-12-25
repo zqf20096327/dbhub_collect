@@ -3772,5 +3772,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0e7663c21fd9": {
+  "identity": {
+   "one_liner": "基于NestJS的微服务样板项目，融合Clean/Onion/DDD架构思想",
+   "review": "这是一个NestJS微服务API样板仓库，提供MongoDB与Postgres的通用Repository、CRUD、认证授权、Swagger文档、Docker运行等基础组件，并通过Pulumi以代码方式定义AWS（EKS、Karpenter、Argo CD）基础设施。架构融合Clean、Onion、DDD与六边形架构但未严格遵循任一，README明确记录了与经典模式的偏离及其理由。适用于需要此类架构起点与部署配套的Node.js/TypeScript开发者。",
+   "highlights": [
+    "提供MongoDB与Postgres通用Repository及CRUD、认证、授权、Swagger文档、错误处理等模块",
+    "基础设施即代码：使用Pulumi部署至AWS，包含EKS、Karpenter、Argo CD、健康检查、自动迁移、自动扩缩与监控",
+    "架构偏离有据可查：README以决策表和阈值表（Pragmatic Principle）记录与经典模式的差异及重审条件"
+   ],
+   "use_cases": [
+    "以Clean/Onion/DDD混合架构为起点的NestJS微服务项目初始化",
+    "需要代码定义的AWS EKS基础设施、GitOps交付与自动迁移的应用部署",
+    "学习该README所记录的架构决策及其偏离经典模式的理由与重审机制"
+   ]
+  },
+  "sha": "0e7663c21fd9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f7dac69cc0f": {
+  "identity": {
+   "one_liner": "本地 CLI，将五大零售商订单同步到 Monarch 预算并按比例分摊税额。",
+   "review": "itemize 是一个 MIT 许可的 Go CLI 工具，运行于终端或 cron，读取 Walmart、Costco、Amazon、Target 和 Home Depot 的订单，将其匹配到 Monarch 中已入账的交易，按行项拆分并按比例分摊税额，行项分类先走本地规则和 SQLite 缓存，仅未见过的商品调用 OpenAI/Claude 等 LLM。面向使用 Monarch 记账且在这些零售商消费的用户。会话凭据存于 OS keyring，发布版本带 SLSA/Cosign 校验，构建含匿名遥测，可用环境变量关闭。",
+   "highlights": [
+    "支持五家零售商：Walmart（含线上、自提/配送及关联店内购买）、Costco 仓储店内小票（含加油和即时返利）与线上订单、Amazon、Target（含 Target Circle 店内小票）、Home Depot，支持多账户与多收款/退款匹配",
+    "在 ±$0.01 与 ±5 天容差内匹配 Monarch 交易，按类别小计比例分摊税额使拆分合计等于银行入账金额，并附加逐行明细备注",
+    "分类先评估 config.yaml 中的确定性规则，再查 SQLite 缓存，最后调用 LLM；提供 -interactive/-review-low 内联审核、itemize learn 导入 Monarch 端修改，SQLite 记录已处理订单 ID 实现幂等"
+   ],
+   "use_cases": [
+    "在多个零售商（含 Costco 店内消费）购物并使用 Monarch 预算的用户，将订单逐行同步拆分到预算类别",
+    "通过 cron 定时自动同步零售订单到 Monarch，已处理订单自动跳过",
+    "希望在写入 Monarch 前人工审核拆分结果，或用本地 LLM/免费层完成分类而不配置付费 API 的用户"
+   ]
+  },
+  "sha": "0f7dac69cc0f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f82a5f2f2f4": {
+  "identity": {
+   "one_liner": "面向 Linux 的自托管静态网站托管面板，基于 Go 单二进制与 SQLite。",
+   "review": "ZeroStack 是一个运行于 Linux 的自托管静态网站托管面板，用于在自己的服务器上发布、管理和维护静态站点。它由一个 Go 编写的 control 进程、一个只读 origin 进程和 SQLite 文件组成，不包含 PHP、Node 运行时或数据库服务器，并通过已有的 Caddy 或 Traefik 反向代理提供域名与证书接入。项目面向代理公司，也适用于自由职业者、静态站点生成器用户等。当前稳定版为 v0.2.0，采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "支持以 ZIP、URL 或 Git 仓库发布站点为原子版本，可签名预览并从版本列表回滚",
+    "包含无 PHP 的联系表单功能，经 SMTP 或 Resend 送达，可选 Cloudflare Turnstile 校验",
+    "支持连接 R2 或 S3 兼容桶进行增量备份，可按站点或整体恢复，并提供站点到期提醒与旧编码（windows-125x、GBK 等）页面处理"
+   ],
+   "use_cases": [
+    "代理机构在同一面板中集中管理多个客户静态站点的域名、状态、续期与发布",
+    "将旧 ASP/IIS 站点导出为静态 HTML 后迁移，保留旧 URL 重定向与大小写链接处理",
+    "在 CI 或本地构建的 Astro/Hugo 等静态站点通过 Git 仓库发布，并保留历史版本以便回退"
+   ]
+  },
+  "sha": "6f82a5f2f2f4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

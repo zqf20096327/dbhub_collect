@@ -4259,5 +4259,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b988b622a242": {
+  "identity": {
+   "one_liner": "基于 node:sqlite 与 Git 的零依赖确定性内核，为多智能体编码提供收据化验证与合并调度。",
+   "review": "Self-Loop 是一个面向多智能体编码场景的 Node.js 内核，仅接受内核在干净隔离检出中生成的 Receipt 作为验证依据，代理自身的“通过”报告不能推进提交。它围绕四个量化指标组织机制，包含失败聚类、盲审、OCC 合并列车等模块。要求 Node.js >= 22.14.0 与 Git，无 npm 运行时依赖，通过 install.sh 安装 CLI 并向既有代理环境复制技能文件。",
+   "highlights": [
+    "零 npm 运行时依赖，内核基于内置 node:sqlite（WAL 模式）与 Git 的 read-tree/merge-tree/alternates 实现",
+    "内核以内容寻址 SHA-256 缓存 Receipt，对相同输入闭包复用证据，并自动隔离在相同输入上翻转结果的 flaky 探针",
+    "提供 OCC 零重测快落与红集二分推进的双指针合并列车（candidate/verified），支持 --wait-ci 轮询 GitHub Actions 并失败即止"
+   ],
+   "use_cases": [
+    "多个编码代理并行提交变更时，需要在干净检出中统一验证并调度合并",
+    "多代理长期迭代仓库需要检测重复实现、测试僵化与文档/架构漂移",
+    "需要对代理产出执行盲测（70/30 holdout）与可执行探针审查以识别硬编码特判"
+   ]
+  },
+  "sha": "b988b622a242",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

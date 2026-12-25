@@ -3758,5 +3758,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7a625200ac88": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展，基于 Raft 实现领导者选举、日志复制与集群协调。",
+   "review": "pgraft 是一个把 Raft 共识算法引入分布式 PostgreSQL 集群的扩展，由 C 层后台 worker 与 Go 层（桥接 etcd-io/raft）构成，提供自动领导者选举、复制日志和 etcd 兼容的 KV 存储，通过 SQL 管理与监控。支持 PG15–18，运行于 Linux 和 macOS。要求 shared_preload_libraries 预加载、各节点配置唯一的 pgraft.name 与一致的 initial_cluster 及密钥 token，写操作须在领导者上执行。",
+   "highlights": [
+    "通过后台 worker 在 PostgreSQL 内运行 Raft（etcd-io/raft），无需外部代理或依赖",
+    "提供 SQL 接口用于集群状态查询、KV 读写与动态成员增删",
+    "每个发布版本提供 PG15–18 的 DEB/RPM 包（amd64/arm64），节点间 Raft 流量可配置 TLS"
+   ],
+   "use_cases": [
+    "需要自动领导者选举与故障转移的多节点 PostgreSQL 集群",
+    "需要一个 Raft 复制的 etcd 兼容键值存储",
+    "在 PostgreSQL 内管理分布式共识与集群成员变更"
+   ]
+  },
+  "sha": "7a625200ac88",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57bd15a4e0a5": {
+  "identity": {
+   "one_liner": "本地优先的开源 AI 长篇写作桌面应用，含分层记忆与互动小说游戏本模式",
+   "review": "说书人是一个 MIT 协议开源的 AI 长篇写作工具，面向网文作者与互动小说爱好者，提供小说写作与第一人称游戏本两种模式。它采用 Electron/Next.js 技术栈，数据存储于本地单一 SQLite 文件，模型调用使用用户自带的 API Key。核心机制包括分层记忆（近章全文、远章摘要与压缩要点）、跨章一致性互审、世界书 15 类自动分类。AI 生成功能需配置 API Key，本地规则检查等功能离线可用；README 含成人向玩法描述。",
+   "highlights": [
+    "分层记忆引擎：近 4 章全文 + 近 3 章摘要 + 远章 AI 压缩，配 S/A/B/C 四级事件衰减",
+    "支持 TXT / Markdown / HTML / EPUB / DOCX 五种格式本地导出",
+    "数据写入本地 SQLite 单文件（./data/novelforge.db），提供 Windows 安装版与便携版桌面包"
+   ],
+   "use_cases": [
+    "用自带 Key 的 LLM 逐章起草百万字量级长篇小说，配合章纲审稿与跨章矛盾检测",
+    "将已成书的人物与势力转换为第一人称互动世界，进行 NPC 对话与剧情探索",
+    "导入原作文本解析人物与世界卡，进行同人创作或整本小说拆书分析"
+   ]
+  },
+  "sha": "57bd15a4e0a5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

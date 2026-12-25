@@ -3948,5 +3948,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3bd7a5bed1f4": {
+  "identity": {
+   "one_liner": "PocketBase 的社区分支，核心只加扩展钩子，其余皆为扩展",
+   "review": "PocketOne 是 PocketBase 的社区分支，跟踪上游且对核心改动保持最小（仅扩展钩子与生产 bug 修复），提供二进制内置扩展如 Litestream 时间点恢复、页面渲染、MCP、OAuth 2.1、多实例托管等，可通过 Homebrew 或脚本安装，`pocketone serve` 运行。核心通过上游测试套件验证；与 PocketBase 项目无官方关联。",
+   "highlights": [
+    "核心改动通过 PocketBase 原版测试套件，每次变更与每日运行，`core-changes` 分支可审计全部差异",
+    "内置 Litestream（72 小时内按秒恢复）、Pages、MCP、OAuth Server、LLM、WASM、Bulk Mail 等扩展，未启用的扩展无运行时开销",
+    "支持 multisite 配置下单进程（Pocker）或容器（Docker）托管多个实例，并提供社区扩展用于沙箱、邮件中继与多租户（部分为规划中）"
+   ],
+   "use_cases": [
+    "需要保持上游同步、同时以扩展形式叠加自定义功能的 PocketBase 使用者",
+    "单机托管多个实例、按主机名路由的多站点服务部署",
+    "开发原生桌面应用（Docker 构建）或面向 AI 代理暴露 MCP 与 llms.txt 的应用"
+   ]
+  },
+  "sha": "3bd7a5bed1f4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "377d9cf56be9": {
+  "identity": {
+   "one_liner": "通过官方 Skydive 让 AI 编码代理控制 Windows 桌面的 MCP 服务器与 CLI",
+   "review": "该项目提供 MCP 服务器（10 个工具）、CLI 和 Universal Skill 三种接入方式，使 Claude Code、Codex、Cursor、Antigravity 等代理能驱动官方 Windows Skydive.exe 执行桌面任务。核心机制包括约 37 KB 零依赖 C# Named Pipe 桥（无需管理员终端）、超时自动停止、只读访问本地 primary.sqlite3 获取任务回执。安装需运行 install.ps1 并附 21 项单元测试；仅支持 Windows 10/11，且依赖 OpenAI 官方 Skydive 存在。",
+   "highlights": [
+    "提供 10 工具 MCP 服务器（零依赖 Node.js stdio JSON-RPC 2.0）、Python CLI 与 Universal Skill 三种集成接口",
+    "run-task 流程内置自动停止泄漏的 voice_listening 会话、busy 拒绝重叠提交、硬超时（默认 60 秒）自动停止等守卫机制",
+    "以只读模式（?mode=ro）访问本地 primary.sqlite3，附带 taskId、taskState、replyText 等结构化回执；支持本地离线 STT 语音输入"
+   ],
+   "use_cases": [
+    "让 MCP 客户端代理在普通权限下通过官方 Skydive 执行 Windows 桌面自动化任务（如操作计算器）",
+    "需要以结构化回执核验任务执行结果与回复文本的自动化流程",
+    "在本地进行离线语音转文字并发送文本给 Skydive 的语音控制场景"
+   ]
+  },
+  "sha": "377d9cf56be9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

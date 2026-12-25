@@ -4263,5 +4263,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "04b674526d9c": {
+  "identity": {
+   "one_liner": "用 SQL 交互式查询 JSON 与 CSV 的终端 TUI 工具",
+   "review": "qo 是一个终端 TUI 工具，用于以 SQL 查询 JSON 和 CSV 数据。它基于 SQLite 语法，每个输入文件作为同名表，stdin 作为 tmp 表，支持查询模式直接输出结果或经 TUI 交互后写回 stdout 接入管道。适合需要在命令行处理结构化数据（日志、API 返回、表格文件）的开发者。无扩展名或扩展名不符时可用 -i 指定输入格式。",
+   "highlights": [
+    "支持从文件参数或 stdin 读取 JSON/CSV/TSV/PSV，输出 json、jsonl、csv、tsv、psv、table 等格式",
+    "SQL 引擎为 modernc.org/sqlite（纯 Go、免 CGO），支持 SQLite 内置函数及 json_extract() 查询嵌套 JSON",
+    "TUI 模式可接入管道，Esc 退出时将结果输出到 stdout；-q 可跳过 TUI 直接执行 SQL"
+   ],
+   "use_cases": [
+    "交互式过滤 API 返回的 JSON 后再交给 jq 等后续工具处理",
+    "用 SQL 过滤日志或按字段聚合 CSV 数据（如 SELECT ... WHERE / GROUP BY）",
+    "在 JSON、CSV、JSONL 等格式之间转换，或对多格式文件进行 JOIN"
+   ]
+  },
+  "sha": "04b674526d9c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7b8b1e0a5e9": {
+  "identity": {
+   "one_liner": "slacrawl 是将 Slack 工作区数据镜像到本地 SQLite 的命令行工具，提供全文搜索与终端浏览。",
+   "review": "slacrawl 将 Slack 工作区的消息、用户、线程等数据同步到本地 SQLite 数据库，基于 FTS5 实现全文搜索，并通过 TUI、结构化命令和只读 SQL 提供查询。数据获取来源包括 Slack API、桌面客户端本地缓存、MCP 连接器、外部 JSONL 适配器和 Slack 导出 ZIP。安装支持 Homebrew、GitHub Releases 二进制、Dockerfile 及 Go 1.27+ 源码构建，macOS 需 13 以上。增量同步有明确限制条件，线程覆盖在仅有 bot token 时为部分覆盖。",
+   "highlights": [
+    "支持五种数据导入来源：Slack API、桌面客户端缓存、MCP 连接器、外部 JSONL 适配器、Slack 导出 ZIP/目录",
+    "基于 SQLite FTS5 的全文搜索，含子串回退，同一归档可通过 TUI、结构化命令和只读 SQL 访问",
+    "命令支持 text/json/log 格式输出，云归档模式通过 GitHub 凭据换取会话并存于 OS keyring"
+   ],
+   "use_cases": [
+    "需要在本地以 SQL 和全文搜索方式查询 Slack 历史消息的团队或个人",
+    "希望将已有 Slack 导出文件（ZIP）导入为可检索归档的用户",
+    "需要从桌面客户端本地缓存恢复 Slack 数据的场景（macOS/Linux）"
+   ]
+  },
+  "sha": "a7b8b1e0a5e9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81424d452bd2": {
+  "identity": {
+   "one_liner": "将 JMdict 日语词典导入本地 SQLite 数据库的 Flutter 插件",
+   "review": "该插件是 JMdict/EDICT 词典项目的 Flutter 封装，供在 Flutter 应用中集成日语词典功能的开发者使用。它把 JMdict.gz（约 22 MB）从资源、文件或网络导入 SQLite 数据库（1.0.0 起经 Drift 访问，描述中的 ObjectBox 为旧版本方案），导入在后台 isolate 进行并可回报进度；仅限 dart:io 平台，不支持 web。使用须遵守 EDRDG 的 CC BY-SA 3.0 许可署名要求。",
+   "highlights": [
+    "支持按假名、罗马字、汉字、释义查询，关键字可混合文字书写（如 tabe物）",
+    "可按词性、领域、方言、释义语言、常用度过滤，按相关度/使用频率/读音排序并分页",
+    "导入时可只保留指定释义语言或仅常用词（全量库 96 MB，英语+常用词可降至 7 MB）"
+   ],
+   "use_cases": [
+    "Flutter 移动应用中内置离线日语词典查询功能",
+    "需要自定义检索（脚本混合关键字、词性过滤、分页）的日语学习类应用",
+    "希望控制存储体积、按需选择词典语言或词库子集的应用"
+   ]
+  },
+  "sha": "81424d452bd2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dba3611c5bea": {
+  "identity": {
+   "one_liner": "自托管的 AI 求职工作区，集职位追踪、简历定制与申请代填于一体。",
+   "review": "Naruvi 是一个自托管的 AI 求职工作区，提供职位保存、匹配度检查、基于已验证事实生成简历和求职信、邮件关联申请，以及在受控浏览器中代填公司申请表单（每次发送需用户确认）。数据存储于用户自己的 PostgreSQL 数据库，支持 Anthropic、OpenAI 兼容 API 或 Ollama 本地模型，通过引导式安装脚本或 Docker Compose 部署。项目处于活跃开发阶段，README 提示升级前需备份数据库与加密密钥，默认配置面向可信本地环境。",
+   "highlights": [
+    "提供申请看板、进度追踪、匹配度评分和按周统计的 Insights 视图",
+    "支持在实时预览中代填公司申请表单，CAPTCHA、登录和敏感问题由用户自行处理",
+    "提供浏览器扩展、REST API 和 MCP 服务器集成，可连接 Claude、Codex 或 Cursor"
+   ],
+   "use_cases": [
+    "求职者集中管理职位线索、申请进度与面试安排",
+    "基于个人已验证事实定制针对特定职位的简历与求职信",
+    "在企业官网申请流程中由 AI 预填表单并逐项确认提交"
+   ]
+  },
+  "sha": "dba3611c5bea",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

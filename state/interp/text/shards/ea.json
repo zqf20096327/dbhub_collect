@@ -4442,5 +4442,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ec123af8e3d8": {
+  "identity": {
+   "one_liner": "单命令行工具，通过命令行标志在数据库与平台之间复制数据，无需写代码",
+   "review": "ingestr 是一个命令行数据摄取工具，用户以 URI 指定源与目标、单条命令即可复制表数据。支持 append、merge、delete+insert 三种增量加载方式，并提供 Python SDK，可发送行、生成器和 DataFrame（经 Arrow IPC 流传输）。安装脚本或 pip 均可。许可证为 FSL 1.1，未来转为 Apache 2.0，不得用于构建竞争性摄取产品。",
+   "highlights": [
+    "支持数十种数据源与目标，含 Postgres、MySQL、MongoDB、BigQuery、Snowflake、DuckDB、Kafka、S3 及 SaaS 平台",
+    "支持 append、merge、delete+insert 三种增量加载模式；部分数据库源支持 CDC",
+    "提供 Python SDK，通过 Arrow IPC 流传输行、生成器和 DataFrame，支持 push 式上下文管理器与 mmap 传输"
+   ],
+   "use_cases": [
+    "在数据库与数据仓库（如 Postgres 到 BigQuery/Snowflake）之间复制表数据",
+    "从 Kafka、SQS 等消息源或 CSV/Parquet 等本地文件摄取数据",
+    "从 Stripe、Salesforce、Google Ads 等 SaaS 平台定期同步数据"
+   ]
+  },
+  "sha": "ec123af8e3d8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d6afa3bff69": {
+  "identity": {
+   "one_liner": "计算使用代理资源目录，以快照审查关联原始来源并导出 JSONL/SQLite 数据",
+   "review": "这是一个面向计算使用代理（computer-use agent）领域的资源目录，收录论文、GUI 模型、数据集、基准、框架和工具，并附 JSONL 数据、Hugging Face 镜像与 Atom 订阅。条目按审查状态分为 curated、awaiting review 和 discovered 三级，经第一方来源快照核验后相互关联。可通过 Python 脚本本地检索，也可克隆仓库或下载数据文件使用，适合需要按主题、平台或任务检索该领域文献与资产的研究者和开发者。",
+   "highlights": [
+    "收录 5,348 条经审查的资源、1,718 篇论文与综述，覆盖 web、桌面、Android、iOS、Windows、macOS、Linux 等平台",
+    "每条记录通过第一方来源快照审查，包含论文—代码—数据集—模型之间的关联；提供 llms.txt、目录 JSONL、SHA-256 校验清单、Atom 订阅与 Hugging Face 只读镜像",
+    "提供 Python 3.11+ 无依赖本地检索脚本，支持按类型、环境和审查状态过滤并输出 JSON"
+   ],
+   "use_cases": [
+    "为研究或综述检索计算机使用代理领域的论文、基准和数据集",
+    "为构建或评估 GUI 代理寻找模型检查点、框架、沙箱环境和评估工具",
+    "作为 RAG 数据源，下载带来源和审查状态的目录文档用于检索系统"
+   ]
+  },
+  "sha": "6d6afa3bff69",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89475e90334c": {
+  "identity": {
+   "one_liner": "自托管 AI 模型网关，兼容 OpenAI/Anthropic 接口并支持多渠道路由与按请求计费",
+   "review": "bit-api 是基于 Rust/Axum 与 Vue 构建的自托管 AI 网关与管理控制台，将多家模型服务聚合到同一地址，支持多渠道路由、在线试调、团队额度与按请求计费，数据存储支持 SQLite 和 PostgreSQL（16+）。适用于需要自建模型接入管理、为团队成员分配密钥和额度的场景。部署可用 Docker Compose 或源码运行；流式请求开始输出后网关不切换上游重放。",
+   "highlights": [
+    "提供 OpenAI 兼容（/v1/chat/completions、/v1/responses 等）与 Anthropic 兼容（/v1/messages）接口，并覆盖向量、图片视频生成、语音等端点",
+    "支持多渠道路由、按用户分组控制模型访问、为密钥设置模型范围/额度/有效期/来源 IP，按请求记录用量与结算",
+    "支持 Docker Compose 与 cargo 源码两种部署方式，默认 SQLite，可配置 PostgreSQL 16+"
+   ],
+   "use_cases": [
+    "团队需要统一地址接入多家模型服务并按成员分配密钥与额度",
+    "管理员需要在后台更换上游渠道、调整定价并核对请求级账单",
+    "需要自托管网关并通过调用日志追踪请求的渠道、延迟与用量来源"
+   ]
+  },
+  "sha": "89475e90334c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e8ab76e40fa": {
+  "identity": {
+   "one_liner": "面向频繁修订文档的维护优先知识引擎，摄入确定性、理解延迟至查询时",
+   "review": "DeltaRAG Studio 是 Deltropy 发布的开源（Apache-2.0）研究平台与参考实现，用于持续修订的文档知识库。核心机制：摄入阶段不使用生成模型，通过 BLAKE3 哈希复用未变更文本的向量，并将内容本体、引用位置、生效时间三者分离，配合双时态分区处理过期文本。技术栈为 FastAPI 与 React 19，提供 MCP 接口。README 明确其定位为研究平台而非通用企业产品，并披露了多跳问答较弱、重度版式变更下增量维护可能比全量重建更耗时等边界。",
+   "highlights": [
+    "增量摄入无需生成模型：Stage-0 页面跳过结合 BLAKE3 哈希与跨版本锚点对齐，未变更文本复用向量（示例中 60 个块复用 56 个，695ms 对比 5,234ms）",
+    "双时态三分区隔离（chunks_active/staged/history），支持 latest、point_in_time、timeline_diff 三种检索模式，过滤已失效或未生效文本",
+    "支持 MCP（Model Context Protocol），查询时重排序可选，混合检索包含 BM25 与向量，另提供工作区隔离与每工作区 RBAC"
+   ],
+   "use_cases": [
+    "持续修订的语料维护，如技术标准、法规、合同、工程规范、财报文件",
+    "需要历史审计与时间旅行检索的场景，如按时间点查询与跨版本差异对比",
+    "通过 MCP 将外部模型接入检索、或将本地文档增量更新接入知识库的开发研究场景"
+   ]
+  },
+  "sha": "5e8ab76e40fa",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

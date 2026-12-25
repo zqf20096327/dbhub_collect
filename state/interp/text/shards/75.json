@@ -4075,5 +4075,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "21208754b4a1": {
+  "identity": {
+   "one_liner": "面向 AI 代理的本地离线记忆层，双线程仿生架构基于 ONNX 与 SQLite WAL 实现。",
+   "review": "Mnemostroma 是一个本地运行的 AI 代理记忆层守护进程，用于自动捕获、压缩和检索会话中的决策与约束信息，面向使用 AI 编码代理或机器人开发的用户。核心机制为 Observer 异步写入、代理只读的双流架构，配合五层记忆模型和按使用频度逐级衰减的存储策略；默认纯内存运行（约 100MB RSS），由 PersistenceLayer 异步落盘至 SQLite WAL。需 Python 3.12+，安装后需下载约 300MB 模型。",
+   "highlights": [
+    "双流异步管线：Observer 侧车负责写入记忆，代理仅读取和执行，检索延迟约 20ms",
+    "五层记忆模型支持按时间/使用频度分级衰减，原理与决策持久、细节逐步淡化为 embedding",
+    "提供 MCP Server（stdio+SSE）、HTTP 读取适配器（:8762）、HTTPS 代理（:8764/:8767）与浏览器扩展多种接入方式"
+   ],
+   "use_cases": [
+    "为 Claude Code 等编码代理跨会话保留决策与上下文",
+    "机器人或边缘设备上需要低延迟本地记忆的认知模块",
+    "通过 MITM 代理选择性拦截已注册 API 主机以捕获会话数据"
+   ]
+  },
+  "sha": "21208754b4a1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10345ee0daa1": {
+  "identity": {
+   "one_liner": ".NET 确定性后台任务库，基于源生成器在编译期生成任务代码，运行时无反射。",
+   "review": "BackWave 是一个 .NET 后台任务框架：将任务定义为普通方法，由源生成器在编译期生成 payload、handler、wire format 与注册表，运行时不使用反射。通过 NuGet 包安装，提供 PostgreSQL、SQL Server、SQLite 存储适配器、Dashboard UI、基于虚拟时间的测试包与 OpenTelemetry 集成。基础包免费，Pro 包为商业授权（年收入低于 100 万美元可免费使用），采用 source available 许可。",
+   "highlights": [
+    "源生成器在编译期生成任务的 typed payload、handler、wire format 和注册表，运行时无反射",
+    "提供 Postgres、SqlServer、Sqlite 存储适配器及 EF Core 事务性入队集成",
+    "包含 Dashboard UI、基于虚拟时间的 Testing 包和 OpenTelemetry traces/metrics/logs 支持"
+   ],
+   "use_cases": [
+    "需要在 .NET 应用中运行后台任务、队列与 cron 调度",
+    "希望任务入队与数据库写入在同一事务中完成（EF Core）",
+    "在不依赖基础设施的情况下用虚拟时间测试任务行为"
+   ]
+  },
+  "sha": "10345ee0daa1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca3640f5726f": {
+  "identity": {
+   "one_liner": "面向小型应用的 SQLite 模式迁移与回滚工具包",
+   "review": "SQLite Migration Workbench 是一个面向维护小型应用 SQLite 数据库的开发者的模式迁移与回滚工具。README 将迁移定义为数据库结构之间的一次变更，并说明回滚用于撤销某次模式变更；同时提示回滚不能替代数据恢复，受影响数据需自行备份。分发方式为下载压缩包，压缩包密码为 123。",
+   "highlights": [
+    "支持管理 SQLite 模式迁移，迁移表示数据库结构之间的一次变更",
+    "提供回滚功能，用于撤销已执行的模式变更",
+    "以压缩包形式分发，解压密码为 123"
+   ],
+   "use_cases": [
+    "小型应用的 SQLite 数据模型随版本演进时的结构变更管理",
+    "需要撤销某次 SQLite 模式变更的回滚操作",
+    "维护 SQLite 数据库并希望以迁移方式记录结构变化的开发者工作流"
+   ]
+  },
+  "sha": "ca3640f5726f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

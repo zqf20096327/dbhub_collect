@@ -3831,5 +3831,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c498a633e409": {
+  "identity": {
+   "one_liner": "基于原生 TCP 协议的 ClickHouse 纯 Go 数据库驱动，支持泛型列式读写",
+   "review": "chconn 是一个纯 Go 实现的 ClickHouse 驱动，通过原生 TCP 协议通信，提供面向列与面向行两种读写模式、连接池（chpool）、LZ4/ZSTD 压缩、TLS 支持，并附带的 chgen 工具可从表结构生成 Go 模型与列样板代码。它面向需要在 Go 程序中直接访问 ClickHouse 的开发者，v3.1.0 要求 Go 1.27 或更新版本。",
+   "highlights": [
+    "使用 ClickHouse 原生 TCP 协议，纯 Go 实现，提供列式批量插入/读取与行式 Query/Scan 两种访问模式，并支持按字段名或位置映射到 Go 结构体",
+    "覆盖 ClickHouse 的多种数据类型，包括 UInt/Int 128/256、Decimal、DateTime64、Map、Tuple、Nested、JSON、Variant、Dynamic 及地理类型，Array/Nullable/LowCardinality 以泛型方法组合",
+    "内置连接池（chpool）、LZ4 与 ZSTD 压缩、六种 SSL 模式的 TLS 配置，以及 chgen 代码生成器，可从表结构生成列操作样板代码"
+   ],
+   "use_cases": [
+    "Go 应用中需要对 ClickHouse 进行大批量列式写入或按块流式读取数据",
+    "需要为 ClickHouse 表结构自动生成 Go 模型与列操作代码的工程化项目",
+    "通过原生协议直连 ClickHouse 并需要连接池、压缩或 TLS 配置的服务"
+   ]
+  },
+  "sha": "c498a633e409",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b83ac0f28d7b": {
+  "identity": {
+   "one_liner": "基于 ANTLR4 的 JVM SQL 静态解析库，提取九种方言的列级血缘",
+   "review": "LineSQL 是 Java 库和 CLI，通过 ANTLR4 语法树在无需执行查询、无需连接数据库的情况下解析 SQL，输出输入/输出表、列级血缘（columnLineage）及 WHERE、JOIN_ON 等列用途信息。适用于 Spark、Hive、Flink、StarRocks、MySQL、Oracle、SQL Server、PostgreSQL、OceanBase 九种方言。需 Java 8+ 运行环境；通配符在表结构未知时无法展开，且不验证运行时类型或计算行数。",
+   "highlights": [
+    "提供 Java API（parseSyntax/analyze/parse/parseScript）与 CLI 两种入口，输出结构化 JSON 结果",
+    "支持 Spark、Hive、Flink、StarRocks、MySQL、Oracle、SQL Server、PostgreSQL、OceanBase 九种方言，各配独立语法与分析规则",
+    "可复用语法树并接受目录元数据辅助解析限定不明确的列，Maven Central 提供 linesql-all 或按方言模块引入"
+   ],
+   "use_cases": [
+    "在数据工程流程中离线解析 SQL，生成列级血缘与表级依赖报告",
+    "校验 SQL 语法定义与方言覆盖场景（如多插入、时间连接、ON CONFLICT）",
+    "通过 columnUsages 字段定位过滤与连接条件中影响报表结果的隐含列"
+   ]
+  },
+  "sha": "b83ac0f28d7b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

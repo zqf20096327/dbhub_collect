@@ -4141,5 +4141,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1c702d2c8225": {
+  "identity": {
+   "one_liner": "基于 LangGraph 状态机的本地 MCP 多智能体编排服务器",
+   "review": "Konoha 是一个本地运行的 MCP 服务器，通过 60 个工具和 9 个分工角色（路由、探索、规划、实现、QA、文档等）为 AI 编码客户端提供有界检索与固定工作流。它以 SQLite FTS5 做技能索引，流程中设两道人工审批门。需要 Node.js >= 24（依赖 node:sqlite 的 FTS5），通过 npm 全局安装或从源码运行。",
+   "highlights": [
+    "提供 60 个 MCP 工具，包括 read_file_range、code_search、token_efficient_grep 等，返回结果均带文件与行号且有输出上限",
+    "工作流固定为路由、只读探索、规划、实现、QA、文档六个阶段，含两道人工审批门与最多 7 轮修复循环",
+    "通过 npm 全局安装、konoha init 配置客户端，支持 8 个 MCP 客户端；konoha doctor 和 konoha task list 可检查安装与任务状态"
+   ],
+   "use_cases": [
+    "AI 编码客户端在大型代码库中需要按行号有界读取文件、搜索符号索引而非整文件粘贴",
+    "前端改动需在本地 Chromium 中以 headed 模式运行 Playwright E2E 测试并保留 trace 与截图（CI=1 下保持 headless）",
+    "任务完成需输出 DOCX、PDF、XLSX、PPTX 等交付文档，或从 GitHub、Claude 等来源导入外部技能"
+   ]
+  },
+  "sha": "1c702d2c8225",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65509e7da861": {
+  "identity": {
+   "one_liner": "汇总多来源 CVE PoC 与漏洞情报的 JSON 索引仓库",
+   "review": "该仓库每日通过 GitHub Actions 聚合 CVEProject、Nuclei、Exploit-DB、Metasploit、CISA KEV 与 EPSS 等来源的漏洞数据，生成规范化、去重后的 JSON 索引（README 统计约 198,013 条 CVE，含 1,787 条 KEV 记录），每条附基于 KEV、EPSS、CVSS 等因素的 0-100 风险分。面向安全研究、渗透测试与威胁情报分析人员，可通过 curl 下载后用 jq 本地查询，无需 API 密钥。README 中的统计数字与风险评分为仓库自报数据，使用时需自行核实。",
+   "highlights": [
+    "每 24 小时聚合 cvelistV5、Nuclei 模板、Exploit-DB CSV、Metasploit 模块、Vulhub、CISA KEV 与 EPSS 数据",
+    "提供压缩 JSON 数据文件，可经 curl 下载后用 jq 等本地工具查询，不需要 API 密钥",
+    "包含 0-100 漏洞风险评分机制（综合 KEV、EPSS、CVSS、PoC 证据与时效性，评分规则见 docs/SCORING.md），采用 MIT 许可证"
+   ],
+   "use_cases": [
+    "根据 CVE 编号检索对应的公开 PoC、Nuclei 模板或 Exploit-DB 条目",
+    "结合 CISA KEV 与 EPSS 数据筛选在野利用风险较高的漏洞",
+    "将 JSON 数据接入自动化漏洞分析或威胁情报处理流程"
+   ]
+  },
+  "sha": "65509e7da861",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

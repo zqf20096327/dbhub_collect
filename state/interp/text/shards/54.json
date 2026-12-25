@@ -4294,5 +4294,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6aa3f662c34c": {
+  "identity": {
+   "one_liner": "本地优先的单二进制项目管理工具，含 CLI、Web UI 与 AI 代理技能",
+   "review": "Pad 是一个用 Go 编写的单二进制项目管理工具，数据存储在本机 SQLite，提供 CLI、localhost Web UI 和面向 AI 编码工具的 /pad 技能，支持 Claude Code、Cursor、Codex 等 7 种以上代理。内置任务、想法、计划等集合和自定义字段，代理操作在活动流中记录来源。可通过 Pad Cloud 同步，或通过 .deb/.rpm 包、Homebrew、源码编译和 Docker 镜像部署。",
+   "highlights": [
+    "单个二进制文件，本地 SQLite 存储，提供 CLI、Web UI（localhost:7777）和 iOS/Android 移动端",
+    "提供 /pad 技能供 AI 代理读写项目条目，支持 Claude Code、Cursor、Windsurf、Codex、OpenCode、GitHub Copilot、Amazon Q、JetBrains Junie",
+    "支持集合与自定义类型字段、触发式约定、可按 slug 调用的 playbook，代理写入按会话注册名归属"
+   ],
+   "use_cases": [
+    "开发者在终端和浏览器中管理个人或项目的任务、想法、计划与文档",
+    "让 AI 编码代理通过自然语言创建、更新任务并遵循项目约定与工作流",
+    "离线或自托管环境下运行项目看板，需要时可导出迁移至 Pad Cloud 同步"
+   ]
+  },
+  "sha": "6aa3f662c34c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d27d67997551": {
+  "identity": {
+   "one_liner": "基于 go-zero 与 React 的单仓库全栈微服务管理后台。",
+   "review": "该项目提供登录认证、RBAC 角色权限、部门级数据权限、操作审计与异步 CSV 导出等功能，采用 1 API + 5 RPC 架构，通过 Docker Compose 部署前后端、MySQL 和 Redis。功能模块如文件管理、AI 接入、多租户按需开启。需注意默认 admin 演示账号部署前应修改密码，AI 接入需额外配置 Dify 或 RAGFlow。",
+   "highlights": [
+    "通过 Docker Compose 一条命令启动前后端、MySQL 和 Redis，支持 linux/amd64",
+    "接口经 Casbin 鉴权，查询、修改、导出可分别授权，写入与导出范围可限定部门",
+    "支持接入 Dify 与 RAGFlow，复用现有账号与权限体系，记录调用状态与 Token 用量"
+   ],
+   "use_cases": [
+    "需要 RBAC 角色权限与部门级数据权限的微服务管理后台",
+    "为团队提供接入 Dify 对话、工作流和 RAGFlow 知识库的 AI 工作台",
+    "以 goctl 代码生成和设备管理示例为起点开发新业务模块"
+   ]
+  },
+  "sha": "d27d67997551",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dfa3f4995013": {
+  "identity": {
+   "one_liner": "开源自托管 PaaS，在自己服务器上部署应用与数据库。",
+   "review": "Servera 是用 Go 编写的自托管部署平台，包含控制平面、每台服务器上的 agent 和 React 仪表盘。通过一条命令安装在 Ubuntu 24.04/26.04（2GB 内存），支持从 Git、镜像、目录、Compose 文件部署应用及多种数据库。处于公开预览阶段，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "支持从 Git、镜像、文件夹、Compose 文件或模板部署应用，可运行 Postgres、MySQL、MariaDB、Redis、MongoDB、桶、函数与定时任务",
+    "提供数据库保留七天的删除恢复和任意时点回放功能，每周自动执行备份恢复测试",
+    "通过 MCP 供 Claude Code、Cursor 等 agent 部署，删除数据库等操作需人工确认"
+   ],
+   "use_cases": [
+    "在自有服务器上部署网站、API 及配套数据库和后台任务",
+    "从 Railway 迁移项目及其数据库到自托管环境",
+    "让 AI 编码 agent 通过 MCP 在需人工确认的流程下执行部署"
+   ]
+  },
+  "sha": "dfa3f4995013",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89182dfd3f63": {
+  "identity": {
+   "one_liner": "为 pgx v5 提供 OpenTelemetry 追踪与指标的 Go 埋点库",
+   "review": "pgxotel 是一个 Go 库，通过将 QueryTracer 附加到 pgx v5 的 ConnConfig 或 pgxpool.Config，为查询、批量、预编译、COPY 和连接生成 OpenTelemetry span 与耗时指标，并可经 RegisterPool 导出连接池指标。面向使用 pgx v5 并需接入 OTel 可观测性的开发者，通过 With* 选项配置属性开关与过滤器；敏感属性（SQL 文本、参数、PID）默认关闭。MIT 许可。",
+   "highlights": [
+    "实现 pgx 全部五个 tracer 接口（QueryTracer、BatchTracer、ConnectTracer、PrepareTracer、CopyFromTracer）",
+    "记录 db.client.operation.duration 直方图，并遵循 semconv/v1.40.0 语义约定",
+    "提供 With*/Accept*/Ignore* 选项用于属性开关、事件过滤与忽略错误配置；支持 -- name: 注释命名 span"
+   ],
+   "use_cases": [
+    "为基于 pgx v5 的 Go 服务接入 OpenTelemetry 分布式追踪",
+    "采集 PostgreSQL 查询耗时与连接池状态指标",
+    "需要对特定事件或 SQL 抑制 span 与指标的查询监控场景"
+   ]
+  },
+  "sha": "89182dfd3f63",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edd54c32bfe1": {
+  "identity": {
+   "one_liner": "CVE-2026-154740 SQLite FTS5 前缀合并堆溢出 PoC，演示 shell 执行",
+   "review": "该仓库复现 CVE-2026-154740——SQLite 3.55.0 及更早版本中 fts5MergePrefixLists() 的堆溢出，将恶意构造的 FTS5 数据库与 MATCH 查询转化为 /bin/sh 执行。面向漏洞研究人员，覆盖 Linux aarch64 与 macOS arm64 三个目标。限制：payload 含硬编码地址，需禁用 ASLR/PIE 并使用伪终端，官方已发布上游修复提交。",
+   "highlights": [
+    "针对未经修改的 SQLite 二进制文件，payload 存在于恶意数据库和查询中，不使用 load_extension 或 SQL 注入",
+    "包含 Linux non-PIE 构建、Linux 系统 /usr/bin/sqlite3 3.54.1、macOS 3.53.0 CLI 三个目标目录，各附 proof.txt 与演示录像",
+    "数据库构建脚本具有确定性，仓库附带预生成的 pwn.db 与 exploit.sql，可直接运行"
+   ],
+   "use_cases": [
+    "在隔离测试机或虚拟机上验证 FTS5 前缀合并溢出的可利用性",
+    "研究 glibc tcache poisoning 与 macOS libmalloc 堆伪造的利用链细节",
+    "核验已打补丁版本与受影响版本（≤3.55.0）的行为差异"
+   ]
+  },
+  "sha": "edd54c32bfe1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

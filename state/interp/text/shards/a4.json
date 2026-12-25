@@ -3714,5 +3714,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d5beb15ae82e": {
+  "identity": {
+   "one_liner": "单二进制自托管文档归档，OCR 识别后按编号目录自动归档",
+   "review": "Suchi 是一个自托管文档归档系统，将扫描件、邮件附件等整理进 Johnny.Decimal 风格的编号分类树，不确定的文档留在收件箱等待人工处理。技术栈为 Go + SQLite + 内容寻址存储，单二进制运行，无 Postgres/Redis 依赖。可导入 Paperless-ngx 导出。当前版本 v0.8.0，官方提示需备份整个归档并测试恢复。",
+   "highlights": [
+    "提供 OCR、全文检索、条码识别，支持加密 PDF、Office、OpenDocument、邮件等格式",
+    "通过浏览器、监视文件夹、IMAP 邮箱和 iOS/Android 配套应用采集文档，移动端支持离线排队",
+    "文本匹配规则先于可选模型（本地 Ollama/llama.cpp 或 OpenAI 兼容端点）运行，托管模型需显式确认"
+   ],
+   "use_cases": [
+    "个人或家庭文档（账单、报税文件等）的自动归档检索",
+    "自由职业者与小型团队的分类文档管理",
+    "从 Paperless-ngx 迁移或并行运行至切换完成"
+   ]
+  },
+  "sha": "d5beb15ae82e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "615be2dfce88": {
+  "identity": {
+   "one_liner": "基于 TypeScript 的跨平台键值数据库，采用追加式事务账本存储。",
+   "review": "这是发布于 JSR 的键值数据库库 @cross/kv，以纯 TypeScript 编写，可在 Node.js、Deno 与 Bun 中运行，另附命令行客户端 ckv。数据以单个追加式事务账本文件存储，通过内存索引实现 get/iterate/scan 等查询，内置 autoSync 机制支持多进程访问同一数据库。值支持 CBOR 可序列化类型（Map、Set、Date 等）， MIT 许可证。",
+   "highlights": [
+    "支持分层键与 {from, to} 中键范围查询，并提供 .watch() 实时变更回调",
+    "以追加式事务账本文件持久化，提供 vacuum 清理历史与原子事务接口",
+    "内置多进程同步机制，可配置 autoSync 与 syncIntervalMs，支持 .idx 索引缓存"
+   ],
+   "use_cases": [
+    "在 Node.js、Deno 或 Bun 应用中嵌入本地键值存储",
+    "多进程同时读写同一数据库文件的场景",
+    "需要按范围查询分层键或订阅数据变更通知的应用"
+   ]
+  },
+  "sha": "615be2dfce88",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ece38066c866": {
+  "identity": {
+   "one_liner": "基于 SvelteKit 与 Gemini 多模态 API 的垃圾分类与植物病害图像分析 Web 应用。",
+   "review": "SustainAI 是一个 SvelteKit Web 应用，通过 Gemini API 对垃圾与植物图像做结构化分析，输出分类、回收建议或病害护理信息，后端用硬编码 prompt 引导响应并做 JSON 结构校验。数据存于 PostgreSQL，经 Supabase/Vercel 部署。面向社区居民、垃圾银行用户、农民与学生。README 注明 AI 结果仅具指示性，价格与垃圾银行位置数据为演示用示例而非实时数据。",
+   "highlights": [
+    "提供 Waste Analyzer 与 Plant Disease Analyzer 两个模块，支持上传图片或直接拍照进行分析",
+    "后端按模块使用硬编码 prompt 引导 Gemini API 返回 JSON，并在返回前端前校验响应结构",
+    "包含五页 Dashboard（Overview、两个分析页、History、Setting），提供分析统计、价格折线图与垃圾类型饼图"
+   ],
+   "use_cases": [
+    "家庭垃圾分拣与分类处理参考",
+    "垃圾银行用户判断可回收投放的垃圾类型并查询参考价格与位置",
+    "农户对植物病虫害做早期迹象识别并获取护理与预防建议"
+   ]
+  },
+  "sha": "ece38066c866",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3215e8a90284": {
+  "identity": {
+   "one_liner": "自托管邮件服务器与 Webmail 客户端，内置 SMTP/IMAP、DKIM 与 DNS 校验。",
+   "review": "Zinq Mail 是 zinqmail.com 背后的开源代码，提供 Webmail、日历联系人、内置邮件服务器（SMTP、IMAP、CalDAV/CardDAV）和管理控制台，使用 Next.js 与 TypeScript 编写。核心采用 AGPL-3.0 许可，通过 Docker Compose 部署，支持 PostgreSQL 或 SQLite 存储；/ee 目录下的企业版文件则遵循单独的商业许可。",
+   "highlights": [
+    "内置邮件服务器：支持 SMTP 提交（465/587）、IMAP4rev1/2（993/143，含 IDLE 推送）、DKIM 签名及 SPF/DKIM/DMARC 入站验证",
+    "提供 Webmail（会话视图、搜索、标签、定时发送等）、日历与联系人，并通过 CalDAV/CardDAV 同步到手机和桌面应用",
+    "支持 Docker Compose 部署，数据存储可选 PostgreSQL 或 SQLite，消息附件可存本地磁盘、Backblaze B2 或 S3 兼容对象存储"
+   ],
+   "use_cases": [
+    "在自有域名上为团队运行自托管邮箱，替代按用户计费的托管邮件服务",
+    "通过可续传迁移功能从 Google Workspace、Microsoft 365、Zoho 或任意 IMAP 服务器导入邮件",
+    "本地开发或测试：使用 SQLite 与 npm run smtp/worker 快速运行邮件服务"
+   ]
+  },
+  "sha": "3215e8a90284",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

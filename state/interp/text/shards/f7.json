@@ -4376,5 +4376,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ee1893f82767": {
+  "identity": {
+   "one_liner": "AI 智能体记忆层：仅追加账本 + 带清单的上下文编译器 + MCP 服务器",
+   "review": "Lumind 是面向 AI 智能体的本地优先 TypeScript 记忆系统，核心为仅追加 SQLite 账本、按 token 预算打包并附带清单的上下文编译器，以及 MCP 服务器。写路径经策略门控（scope、TTL、PII 掩码），重复与矛盾记录进入人工复核队列而非自动合并。需 Node 24+，npm 发布为 lumind（0.2.1）。",
+   "highlights": [
+    "仅追加账本记录每次变更，支持版本、复核、检索日志导出（get、history、redact、health、export 等 SDK 接口）",
+    "上下文编译器按配额与位置打包，用 o200k 精确分词器执行 token 预算，每次读取返回含成本与取舍原因的清单",
+    "去重（精确哈希、MinHash、嵌入）与矛盾检测产生复核项；本地 ONNX MiniLM 嵌入，运行时不下载模型"
+   ],
+   "use_cases": [
+    "需要审计记忆变更来源与版本的智能体应用（如客服跨会话记忆）",
+    "受上下文窗口/token 成本约束、需要预算内打包并解释取舍的场景",
+    "去重与矛盾需人工复核确认、不允许自动合并或删除的记忆管理流程"
+   ]
+  },
+  "sha": "ee1893f82767",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

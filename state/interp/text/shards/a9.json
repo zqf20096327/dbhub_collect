@@ -4455,5 +4455,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5c3fbd84c1e3": {
+  "identity": {
+   "one_liner": "本地优先的多通道消息工作区，聚合 Google Messages、WhatsApp、Signal 收件箱",
+   "review": "OpenMessage 是一个本地运行的消息聚合工具，通过 mautrix/gmessages 协议库配对 Android 手机读取和发送 SMS/RCS，并以伴生设备方式链接 WhatsApp 和 Signal。提供 macOS 原生应用、localhost Web UI 和 MCP 接口三种使用方式，数据存于本地目录。Google 配对仅支持账号+emoji 确认（QR 已废弃），服务器 API 需控制令牌鉴权。",
+   "highlights": [
+    "支持读取/发送 SMS、RCS 及 WhatsApp、Signal 的文本、媒体、表情回应、定时发送",
+    "通过 stdio、Streamable HTTP 或 SSE 暴露 MCP 接口，可接入 Claude Code 等 MCP 客户端",
+    "带控制令牌鉴权的本地 HTTP API，支持队列发送、GIF 选择器、链接预览与联系人工作区"
+   ],
+   "use_cases": [
+    "在 Mac 或 Web UI 中统一管理多个消息通道的会话",
+    "让 MCP 客户端以工具形式访问本地消息收件箱",
+    "用 demo 模式生成不含真实消息的截图与录屏素材"
+   ]
+  },
+  "sha": "5c3fbd84c1e3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52febdda752b": {
+  "identity": {
+   "one_liner": "自托管的 AI 可见性与内容智能服务，以 MCP 服务器、HTTP API 和 CLI 三种方式运行",
+   "review": "Sleepwalker 用于检测品牌在 ChatGPT、Perplexity、Grok 和 Gemini 回答中的提及与引用情况，并提供页面序列化、趋势发现和内容评分。它通过各家官方 API 调用模型并开启网页搜索，使用用户自己的 API key。提供本地模式（仅 MCP 服务器，结果存 SQLite）和 Docker Compose 完整部署（含 PostgreSQL、定时任务、邮件告警），无网页界面。",
+   "highlights": [
+    "AI Visibility：通过官方 API 向 ChatGPT、Perplexity、Grok、Gemini 发送提示词，记录完整回答、引用来源、竞争对手和提及类型",
+    "Content Intelligence：页面序列化、话题趋势发现、内容深度与新鲜度评分及建议",
+    "完整部署含每日/每周定时测试、邮件告警、22 个 MCP 工具、bearer token 与可选 OAuth、基于余额的 credits 消费上限"
+   ],
+   "use_cases": [
+    "用 MCP 客户端（Claude Code、Claude Desktop、Cursor）让 agent 检查品牌在 AI 平台回答中的提及情况",
+    "通过 HTTP API 或 CLI 将 AI 可见性检查接入脚本或定时任务",
+    "分析目标话题下用户常问的问题，获取页面内容的评分与修改建议"
+   ]
+  },
+  "sha": "52febdda752b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8b743304be4": {
+  "identity": {
+   "one_liner": "Rust 单二进制自托管监控工具，含在线检查、心跳、事件告警与状态页",
+   "review": "Monita 是一个用 Rust 编写的自托管 SRE/监控工具，以单个二进制和 SQLite 文件运行于自有服务器。它提供网站/TCP/DNS/ping 监控、cron 心跳、事件管理与多渠道告警，并附公开状态页、工单、PDF 报告。要求 64 位 Linux 服务器（512 MB 内存），也可经 Docker 运行，默认监听 127.0.0.1:7466，HTTPS 需前置 Caddy 或 nginx。状态页支持英语和印尼语。",
+   "highlights": [
+    "监控项覆盖网站、TCP 端口、DNS、ping，间隔 30 秒至 5 分钟，并在 HTTPS 证书到期前发出警告",
+    "支持邮件、Slack、Google Chat、Discord、Telegram、ntfy、PagerDuty 告警，状态页展示 90 天在线率",
+    "内置角色、双因素登录、范围化 API 密钥，报告与事后分析可导出 PDF"
+   ],
+   "use_cases": [
+    "监控团队网站与计划任务，通过心跳检测 cron 作业未按时执行并自动开事件",
+    "对外发布公开状态页，展示 90 天在线率与更新公告",
+    "通过状态页或 API 收集带图片的 bug 工单，并生成周期报告"
+   ]
+  },
+  "sha": "f8b743304be4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6448482f9bb": {
+  "identity": {
+   "one_liner": "Rust 编写的搜索分析服务器，兼容 Elasticsearch 9 REST API",
+   "review": "Ryntar 是用 Rust 实现的开源搜索与分析服务器，实现 Elasticsearch 9 的 REST API，支持全文检索、聚合、地理查询、向量检索、ES|QL、快照与带副本的集群。默认不设凭证，需自行配置用户与 TLS；单机崩溃可能丢失最后一秒的写入。适合已有 Elasticsearch 客户端的应用通过更换地址接入，也可嵌入 Rust 程序。",
+   "highlights": [
+    "实现 Elasticsearch 9 REST API，支持 Go、Python、Java、JavaScript、PHP 客户端",
+    "提供全文检索、聚合、地理查询、向量检索、ES|QL、快照及带副本的集群功能",
+    "同一进程内可选支持 Redis 协议与面向 AI 代理的 MCP"
+   ],
+   "use_cases": [
+    "以更换客户端地址的方式接入现有 Elasticsearch 应用",
+    "在单进程内同时使用搜索、分析与 Redis 协议或 MCP 服务",
+    "将搜索服务器嵌入 Rust 程序或以小内存环境部署"
+   ]
+  },
+  "sha": "c6448482f9bb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84618ad6ad80": {
+  "identity": {
+   "one_liner": "用 .NET 11/C# 实现的单程序后端：SQLite 数据库、REST API、实时事件、认证、文件存储与管理界面",
+   "review": "SmrutiBase 是一个用 .NET 11 与 C# 编写的开源后端程序，将 SQLite 数据库、REST API、实时事件、用户认证、文件存储、日志、备份与管理界面打包在一个可执行文件中，面向 .NET 开发者与使用 PocketBase API 的用户。它实现 PocketBase 0.43 的 API 路由，可配合官方 PocketBase JS SDK 使用，支持 pb_hooks JavaScript 钩子与迁移目录，也可作为 NuGet 库用 C# 扩展。项目当前版本为 0.1.1，README 明确说明尚未可用于生产环境，数据可能丢失，且 1.0 前行为可能变化；HTTPS 需在前端放置反向代理。",
+   "highlights": [
+    "单个可执行程序提供 SQLite 数据库、REST API、实时事件、用户认证、文件存储、日志、备份与管理界面，兼容 PocketBase JS SDK 与 pb_hooks JavaScript 钩子",
+    "提供 Linux、macOS、Windows 的 x64/ARM64 预编译版本，并作为 NuGet 包支持用 C# 编写钩子、路由、迁移与定时任务后发布为原生可执行文件",
+    "仓库包含可复现的兼容性、基准、并发、前端与管理界面测试脚本，并附带供 AI 编码代理使用的 skills/smrutibase 技能文档"
+   ],
+   "use_cases": [
+    "用官方 PocketBase JS SDK 的前端（HTML、Angular、React、Vue、Svelte）在开发、原型或试用场景中运行一个 .NET 实现的后端",
+    ".NET 开发者用 C# 编写钩子、路由、迁移与定时任务，构建并发布为单个原生可执行文件的自托管后端服务",
+    "将现有 PocketBase 项目的 hooks 与 migrations 目录通过 --hooksDir/--migrationsDir 参数接入（pb_data 数据目录不可用）"
+   ]
+  },
+  "sha": "84618ad6ad80",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3711fcdb4f33": {
+  "identity": {
+   "one_liner": "GaussDB 智能体后端，基于 K8s 隔离环境与网关提供诊断、巡检与知识库",
+   "review": "这是 GaussDB 数据库智能体的后端项目，将 opencode 与 GaussDB/openGauss 诊断技能部署在 Kubernetes 上，按用户创建隔离 Pod 或池化槽位，状态存放于 NAS；网关负责身份认证、环境分配与反向代理。项目分 agent、gateway、frontend 等模块，与前端方在同一仓库协作，通过 diag/kbimport/inspect 三个技能包分支和发布页离线包交付。巡检形态仅支持 K8s 容器版，业务知识库包单独提供。",
+   "highlights": [
+    "提供网关接入，负责身份认证、环境分配与反向代理",
+    "每个用户一个隔离环境：按需建 Pod 或使用固定池化槽位，状态存于 NAS",
+    "包含诊断、知识库导入、巡检三类技能包分支，并经发布页提供离线交付包与镜像"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中部署 GaussDB/openGauss 诊断与巡检智能体服务",
+    "面向 DBA 场景的指标异常排查、SQL 与存储过程调优取证",
+    "通过告警平台或定时任务经接口触发自动巡检并留存报告"
+   ]
+  },
+  "sha": "3711fcdb4f33",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

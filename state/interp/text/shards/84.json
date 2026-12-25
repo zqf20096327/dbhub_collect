@@ -4294,5 +4294,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "841f1ea57224": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源后端平台，单个 Rust 二进制提供 REST、实时 API、认证与管理面板。",
+   "review": "slonbase 将 REST/实时 API、角色认证、文件存储、钩子与多项目管理面板打包进一个 Rust 二进制，每个集合对应一张真实的 PostgreSQL 表。可对接任意 PostgreSQL 15+ 实例，支持通过负载均衡横向扩展，并兼容 PocketBase SDK 与导入工具。适合需要在 PostgreSQL 上自托管后端服务的开发者。",
+   "highlights": [
+    "提供 REST 与 SSE 实时 API，表上触发器使所有写入（含 SQL 直写）均产生事件，订阅按规则过滤",
+    "支持密码、OAuth2（Google、GitHub、Microsoft、OIDC）、OTP 与 MFA 认证，文件可存磁盘或 S3 兼容存储",
+    "一个安装可托管多个隔离项目，各用独立数据库；多实例通过 PostgreSQL 共享状态，无粘性会话"
+   ],
+   "use_cases": [
+    "在自有服务器或托管平台（Render、Railway、Fly.io 等）自托管 BaaS 后端",
+    "已有 PocketBase 应用迁移到 PostgreSQL 存储，可使用 pb_hooks/pb_migrations 与导入命令",
+    "需要用 SQL 直接查询、备份（pg_dump）或复用现有 PostgreSQL 运维工具链的项目"
+   ]
+  },
+  "sha": "841f1ea57224",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c63a3463a4ec": {
+  "identity": {
+   "one_liner": "用 Claude 每日筛选并双语摘要 arXiv 论文与社区帖子的 Next.js 内容站",
+   "review": "该项目每日定时抓取 arXiv、Hacker News、Reddit、Hugging Face 内容，用 Claude Haiku 按评分规则筛选，再用单次 JSON 输出生成英/韩双语摘要页，经 RSS、邮件、Slack 分发。技术栈为 Next.js 15、React 19、Drizzle ORM，数据存 Turso，缓存用 Cloudflare R2。需自备 Turso 数据库与 Anthropic API key，运行会消耗 API 额度。",
+   "highlights": [
+    "每日最多筛选 2 篇论文与 10 条社区帖子，筛选结果缓存 15 天",
+    "同一 API 调用生成韩语和英语摘要，页面在 /en 与 /ko 下均存在",
+    "提供站点、RSS、邮件与 Slack 四种订阅方式，含 12 个主题页与搜索功能"
+   ],
+   "use_cases": [
+    "开发者每日跟踪少量 LLM 论文与社区讨论的筛选摘要",
+    "需要英韩双语的 AI 论文阅读渠道",
+    "自托管并定制筛选规则的论文日报流水线"
+   ]
+  },
+  "sha": "c63a3463a4ec",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "073b390b646f": {
+  "identity": {
+   "one_liner": "面向 MySQL/TiDB/PostgreSQL 的离线优先 SQL 审计引擎，提供 CLI 与 MCP 接口",
+   "review": "DeltaScope 是一个 SQL 审计引擎，支持 MySQL、TiDB、PostgreSQL（README 提及 ClickHouse）的 DDL/DML 语句审计，可在离线模式运行，也可连接数据库获取元数据。它提供 CLI、HTTP 与 MCP 接口，供需要在 CI/CD 流水线或 AI 工具中集成 SQL 审计的团队使用。关键机制包括规则预设（preset）加 YAML overrides 配置、coverage/evidence_gaps 证据契约，以及离线未验证时将 verdict 降级为 review 的处理方式。",
+   "highlights": [
+    "支持 CLI 命令审计单条 SQL、Goose/dbmate 格式迁移文件及有序迁移目录，可用 --git-diff 仅审计 PR 变更的迁移文件",
+    "输出格式包含 markdown、json、github-actions、github-summary、sarif 和 gitlab-codequality，并提供 GitHub Actions composite action",
+    "通过 npx 启动器安装 deltascope-mcp 二进制，可作为 MCP 服务器供 AI 工具调用，无需先安装 CLI"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中对迁移文件执行 SQL 审计并按 --fail-on 阈值阻断",
+    "将 SQL 审计能力以 MCP 服务器形式接入支持 MCP 的 AI 工具",
+    "离线环境下对 DDL/DML 变更进行规则检查（coverage.status=unverified 时提示证据缺口）"
+   ]
+  },
+  "sha": "073b390b646f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

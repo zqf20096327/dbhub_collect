@@ -4263,5 +4263,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "16565565a851": {
+  "identity": {
+   "one_liner": "Go 单进程个人博客系统，前端内嵌二进制，SQLite 存储可单文件运行",
+   "review": "izone 是一个个人博客系统，后端为 Go + Gin，数据库用 SQLite（纯 Go 驱动，无 CGO），公共前台基于 Vue 3，管理后台基于 React 18。前端构建产物内嵌进 Go 二进制，部署只需一个可执行文件或一个容器，首次启动自动建表并创建管理员。生产环境需自行通过反向代理提供 HTTPS。",
+   "highlights": [
+    "Go 单二进制运行，前端构建产物内嵌，SQLite 使用 WAL 及 FTS5 trigram 全文搜索，无 CGO 依赖",
+    "前台支持文章、分类、标签、专题、归档、便签、友链及 Markdown 渲染（代码高亮、Mermaid、TOC、图片灯箱）",
+    "提供访问令牌机制的 REST API、OpenAPI 文档及 MCP 服务（HTTP JSON-RPC 2.0，76 个工具）"
+   ],
+   "use_cases": [
+    "个人博客的容器化或单文件部署（Docker Hub 镜像 / docker compose / 单二进制）",
+    "需要 RSS、Sitemap、robots.txt 及亮暗主题响应式前台的个人内容站点",
+    "通过 API 或 MCP 工具对接外部写作与内容管理流程"
+   ]
+  },
+  "sha": "16565565a851",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63d8c99ab097": {
+  "identity": {
+   "one_liner": "面向分析型数据库的开源基准测试，含数据集、43 条查询与可复现脚本",
+   "review": "ClickBench 是 ClickHouse 维护的分析型数据库基准项目，覆盖点击流分析、Web 分析、日志与事件数据等负载。它提供来自真实流量的约 1 亿行匿名化数据集（CSV/TSV/JSONlines/Parquet 格式下载）、43 条查询及 shell 脚本形式的测试流程，可半自动化地在云虚拟机上复现数据加载、查询运行与结果收集。贡献者按目录规范添加各系统的 benchmark.sh、queries.sql 与结果 JSON；README 同时列明单表模型、串行执行等局限，结果需使用者自行解读。",
+   "highlights": [
+    "提供约 9999 万条记录的真实流量衍生数据集，支持 CSV、TSV、JSONlines、Parquet 多格式下载",
+    "工作负载包含 43 条查询，覆盖全表扫描、过滤扫描、索引查找及主要关系操作",
+    "测试流程以 shell 脚本文档化，覆盖安装、数据加载、运行与结果收集，支持半自动化复现"
+   ],
+   "use_cases": [
+    "为自管理或托管的分析型数据库生成可复现的性能数据",
+    "按贡献规范将新数据库系统或新硬件配置的结果纳入基准对比",
+    "在多种 EC2 机型上测试数据库在不同存储吞吐、CPU 核数与内存带宽条件下的表现"
+   ]
+  },
+  "sha": "63d8c99ab097",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4693caa00f8d": {
+  "identity": {
+   "one_liner": "基于 NATS 的 Postgres 与本地 SQLite/PGLite/DuckDB 双向同步引擎",
+   "review": "ZeBridge 用 Zig 编写，通过 NATS 在各设备的本地数据库副本与权威 PostgreSQL 之间同步数据：离线时写入排队于本地 outbox，重连后提交并由 PostgreSQL 裁决（含外键校验与冲突处理）。面向 B2B 多租户运营类应用（如车队、外勤），每客户组织为一个租户；README 说明不针对每用户单租户的 B2C 场景。可通过 Docker Compose 快速启动评估栈。",
+   "highlights": [
+    "支持本地优先模式：设备离线时写入进入本地 outbox 队列，重连后自动提交并追平变更",
+    "写入裁决由 PostgreSQL 完成，桥接端以最多 8 条并行通道应用写入，并提供同设备写入顺序控制（默认排序、after、independent）",
+    "客户端库提供 query/mutate/request/ingest 接口，支持浏览器端（@zebridge/client）与原生 libzb 绑定；设备通过一次性邀请码注册并自动续期凭证"
+   ],
+   "use_cases": [
+    "弱网或断网环境下仍需持续作业的多租户 B2B 应用（外勤团队、车队、站点）",
+    "需要租户隔离的协作编辑场景，多设备共享同一工作数据集",
+    "浏览器端直接查询本地副本，并通过 NATS 请求路由、分析等远程服务"
+   ]
+  },
+  "sha": "4693caa00f8d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bf2fabe4437": {
+  "identity": {
+   "one_liner": "自托管车队 GPS 追踪与行车记录仪视频服务器，支持 JT/T 808/1078 协议与 MCP。",
+   "review": "Routly 是面向车队 MDVR 行车记录仪的自托管 GPS 追踪与视频远程信息处理服务器（AGPL-3.0），支持 JT/T 808、JT/T 1078、T/JSATL12 协议及 Howen 录像机和 Teltonika 追踪器。单台 2GB 内存 VM 运行设备网关、Postgres、Web 控制台和含 52 个工具的 MCP 服务器。需静态公网 IPv4，README 自述项目处于早期，一键安装脚本的托管地址尚未上线，可暂用 Docker Compose 或源码构建。",
+   "highlights": [
+    "支持 JT/T 808、JT/T 1078、T/JSATL12（苏标）、Howen H-protocol 及 Teltonika Codec 8/8 Extended/16 设备接入",
+    "包含 Web 控制台、实时视频、报警片段、行程与报表，并提供 52 个工具的 MCP 服务器（HTTP 或 stdio）",
+    "保存驾驶员卡与车辆单元 .ddd 文件，读取 EU 根证书校验、到期提醒及 561/2006 指示性违规"
+   ],
+   "use_cases": [
+    "自托管管理 JT/T 808/1078 协议的 MDVR 行车记录仪车队",
+    "仅追踪无摄像头的 Teltonika GPS 追踪器车辆并与摄像头统一展示",
+    "按 EU 561/2006 管理驾驶员卡与车辆单元下载的到期检查"
+   ]
+  },
+  "sha": "7bf2fabe4437",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

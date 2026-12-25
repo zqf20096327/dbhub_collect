@@ -4116,5 +4116,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3380291b3ec2": {
+  "identity": {
+   "one_liner": "本地 AI API 网关，聚合多订阅与密钥供各类代理共享",
+   "review": "TPX 是基于 yetone/magpie 分支的本地 AI API 网关，在 127.0.0.1:9208 上以 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Gemini 协议接收请求并在其间转换。它将用户已有的订阅账号、API 密钥与本地模型汇入统一池，供 Claude Code、Codex 等代理通过改写自身配置使用。基于 Rust 与 Tauri 构建，配额耗尽时按路由组切换下一账号，可选隐私掩码在请求离开本机前替换密钥等敏感值。适合同时使用多个代理、多个供应商或多账号的用户。",
+   "highlights": [
+    "本地网关提供 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Gemini 四种协议并相互转换，含流式、工具调用与推理内容",
+    "支持订阅账号与 API 密钥聚合为账号池，配额耗尽时按路由组切换账号、模型或供应商",
+    "可选隐私掩码功能在本地替换提示中的密钥、令牌、邮箱等值，并在回复中还原；掩码映射仅存于内存"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理（Claude Code、Codex、Gemini CLI 等）共享同一批订阅或 API 密钥",
+    "某个账号配额耗尽时自动切换到同组其他账号或供应商，避免请求报错中断",
+    "希望在请求发出前在本机掩码密钥、令牌等敏感值的用户"
+   ]
+  },
+  "sha": "3380291b3ec2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74429a2a6428": {
+  "identity": {
+   "one_liner": "台湾中小学单校自架的排课与调代课系统，基于 OR-Tools CP-SAT 自动排课",
+   "review": "该系统面向台湾国小、国中、高中职教务教学组长，覆盖学期基础资料、配课、手动拖拽排课、自动排课、请假代课调课、通知与钟点统计等流程。采用 Docker Compose 部署六个容器（Vue 3 前端、FastAPI 后端、PostgreSQL 16、Redis 等），设计为单校自架、无多租户 SaaS。自动排课使用 OR-Tools CP-SAT 引擎，含硬约束 H1–H10 与软约束 S1–S8 加权，无解时以教务语言提示冲突。界面为繁体中文，授权为 AGPL-3.0。",
+   "highlights": [
+    "支持自动排课（OR-Tools CP-SAT，硬约束 H1–H10 + 软约束 S1–S8）与拖拉式手动排课、多草稿版本管理与发布",
+    "包含请假登记、代课推荐、调课验证、站内与 Email 通知、A4 公告打印及月结钟点统计（Excel）",
+    "课程表可导出 Excel/PDF（内嵌中文字体）/PNG，Docker Compose 一键部署，支持 x86-64 与 ARM64（NAS/树莓派）"
+   ],
+   "use_cases": [
+    "中小学教务处学期排课：建立学期、节次、教师/班级/科目/场地资料后进行配课与手动或自动排课",
+    "学期中请假代课与调课处理：登记请假、推荐代课人选、跨周调课并生成通知单与钟点统计",
+    "校内单机自架部署：一台 2 核/4GB 以上的主机或 NAS 运行，数据留存校内"
+   ]
+  },
+  "sha": "74429a2a6428",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "659398d4c6dd": {
+  "identity": {
+   "one_liner": "基于 Tauri 与 Rust 的 PostgreSQL 桌面客户端，提供 SQL 编辑、实时指标与执行计划查看。",
+   "review": "PgClient 是仅支持 PostgreSQL 的桌面客户端，采用 Tauri 和 Rust 构建，MIT 许可。核心以 crates/core 实现数据库交互，桌面外壳（src-tauri）与浏览器外壳（pgclient-serve）共享同一套命令。它从 ~/.pgclient/servers.json 读取服务器配置，支持 environment 标签着色、kubectl 端口转发隧道自动启停，以及基于外键的 join 条件补全。",
+   "highlights": [
+    "提供 SQL 编辑器的自动补全：从 from/join/on 触发表、列及基于外键的 join 条件建议",
+    "支持通过 ~/.pgclient/servers.json 声明式配置服务器，含 local/dev/staging/prod 环境标识与隧道管理",
+    "同一核心可运行于桌面（Tauri）和本机浏览器（pgclient-serve，仅监听 127.0.0.1 并使用 token 验证）两种外壳"
+   ],
+   "use_cases": [
+    "需要按环境（如 prod 红色标识）区分多个 Postgres 服务器并跟随外键浏览表关系的开发者",
+    "通过 kubectl port-forward 等隧道访问 Kubernetes 内数据库、希望隧道随应用自动启停的场景",
+    "在无密码文件中管理凭证（结合 ~/.pgpass）并在 macOS Keychain 存储密码的本地工作流"
+   ]
+  },
+  "sha": "659398d4c6dd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

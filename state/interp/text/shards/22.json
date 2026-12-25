@@ -4111,5 +4111,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6c6396136d72": {
+  "identity": {
+   "one_liner": "自托管的确定性夜间批处理分析引擎，用统计检测生成晨报。",
+   "review": "Othor AI 是一个可自托管的商业分析引擎，面向企业管理者。它以只读方式直连运营数据库，将业务模型编译为 SQL 物化指标，夜间运行统计检测器并输出带溯源链接的晨报。语言模型仅用于撰写文案，不参与数值计算；所有数值可复现并带来源标注。安装依赖 Docker，支持一条脚本命令本地启动。",
+   "highlights": [
+    "支持读取 9 种数据源（PostgreSQL、MySQL、Snowflake、BigQuery、Google Sheets 等），仅接受只读凭据并拒绝可写角色",
+    "内置 11 类统计检测器（变点、预测偏离、集中度、缺失记录等），p 值经 Benjamini–Hochberg 多重检验校正",
+    "夜间运行确定性可复现：依赖锁定、哈希链运行账本，othor replay 可逐字节重放任意一次运行"
+   ],
+   "use_cases": [
+    "企业需要每日自动扫描经营指标及其分解维度并输出汇总简报",
+    "数据需保留在自有环境、要求分析过程可审计可溯源的场景",
+    "希望在模型服务不可用时分析流程仍能完整运行的部署"
+   ]
+  },
+  "sha": "6c6396136d72",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b06e7234ffc": {
+  "identity": {
+   "one_liner": "自托管的任务记录系统，供人类与 AI 代理通过同一 API 读写项目状态。",
+   "review": "ArkeBraid 是一个自托管的系统记录（system of record），用于规划项目任务、记录决策与交接，让人类和 AI 代理通过同一 API 读写项目状态。它基于 TypeScript 和 PostgreSQL，提供 Docker Compose 本地部署，通过 MCP 为代理授予项目级作用域凭据，支持看板视图、任务依赖、追加式审计历史和版本化 JSON 导入导入。适用对象是需要在多个代理、会话和工具之间保留项目状态的团队。限制方面：它不启动或监督代理进程，不记录 CI 构建结果，本地示例配置仅供评估，生产部署需按运维手册配置 HTTPS 与备份。",
+   "highlights": [
+    "通过 MCP 为命名代理提供项目级作用域访问，提供 core/planning/full 工具配置档",
+    "任务认领采用持有者绑定的 generation fence，配合 If-Match 乐观版本控制与幂等键写入；任务活动历史为追加式（append-only）",
+    "支持任务提问与结构化交接回执、签名出站 webhook、GitHub PR/commit 关联、版本化 JSON 导出导入，以及 viewer/contributor/maintainer 三级子用户与 TOTP MFA 或 OIDC 登录"
+   ],
+   "use_cases": [
+    "多个 AI 代理与人类协作者共享同一份项目状态，跨会话接续未完成工作",
+    "工作交接与阻塞问题需要在任务上留下可追溯的问答与交接记录",
+    "自托管部署中需要通过 MCP、webhook 或 API 集成代理与外部工具的项目管理场景"
+   ]
+  },
+  "sha": "1b06e7234ffc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

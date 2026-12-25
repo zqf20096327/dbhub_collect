@@ -3863,5 +3863,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1077209cb200": {
+  "identity": {
+   "one_liner": "chDB 的 Go 绑定与 CLI，基于 ClickHouse 的进程内 SQL OLAP 引擎",
+   "review": "chdb-go 为 chDB 提供的 Go 语言绑定和命令行工具。开发者可通过 Go 库、database/sql 驱动或 CLI 使用该嵌入式 OLAP 引擎。支持运行时加载 libchdb 或将引擎嵌入二进制（lib/embedded 模块），并支持 named 参数绑定和基于对象存储（S3、R2、MinIO 等）的持久化。Windows 仅支持 x86_64 且需手动安装 libchdb。",
+   "highlights": [
+    "提供 Go API、database/sql 驱动和交互式/单次执行的 CLI 三种使用方式",
+    "支持通过 lib/embedded 空导入将引擎打包进二进制，或运行时按搜索顺序加载 libchdb",
+    "提供 chdb/durable 模块，将数据库状态以 checkpoint 加 WAL 形式存入自有对象存储"
+   ],
+   "use_cases": [
+    "在 Go 程序中通过 SQL 直接执行本地 OLAP 查询",
+    "需要自包含二进制或 FROM scratch 容器镜像的部署场景",
+    "通过 database/sql 驱动以多连接并发执行查询的数据处理程序"
+   ]
+  },
+  "sha": "1077209cb200",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7baa9b2b8ecb": {
+  "identity": {
+   "one_liner": "基于 LangGraph 的可自托管 CRAG 问答系统，实现检索-评估-生成-校验自纠闭环。",
+   "review": "DeepRAG 是基于 LangGraph 1.x 的 Corrective RAG 问答系统，把问答编排为检索→证据评估→生成→校验的状态机，证据不足时改写查询重检索。它面向希望自托管知识库问答的用户，提供 Web UI、REST API、MCP Server 和 CLI 四种接入方式。README 说明当前版本定位于单实例、单默认租户部署，公网开放前需按部署边界文档调整配置。",
+   "highlights": [
+    "CRAG 状态机包含 entry、pre_rewrite、retrieve、grade、generate、verify 六个节点，证据缺口触发查询改写，答案缺陷触发带反馈重生成，来源标记为 kb_grounded、fallback_unverified 等",
+    "检索链路为 BGE-M3 dense + Qdrant 原生 BM25 sparse，经加权 RRF 融合后由 BGE-Reranker-v2-M3 Cross-Encoder 重排",
+    "内置 golden 消融评测体系，含独立异模型 judge、不可答负样本与可断点续跑的评测器，trial 记录写入 docs/trials/"
+   ],
+   "use_cases": [
+    "自托管场景下对 PDF 文档库进行带页码引用的问答",
+    "通过 deeprag eval 子命令运行消融评测，对比检索或生成链路调整前后的指标",
+    "在 Claude Code / Cursor 等客户端中通过 MCP Server 的 kb_list、kb_search、kb_ask 工具接入知识库检索与问答"
+   ]
+  },
+  "sha": "7baa9b2b8ecb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9120ceb82a05": {
+  "identity": {
+   "one_liner": "为 Google Antigravity Desktop 提供编辑风主题、紧凑右键菜单与本地 SQLite Token 分析的注入包",
+   "review": "这是面向 Google Antigravity Desktop（2.34.0–2.43.0+，支持 macOS/Windows/Linux）的主题扩展包，包含 7 套编辑风配色、三层字体方案、紧凑上下文菜单、实时上下文窗口胶囊，以及基于 node:sqlite 的本地 Token 分析面板。安装依赖 Node.js ≥22.13.0，可通过 AI Agent 或 CLI 三条命令完成，个人配置存于用户目录且升级不覆盖。",
+   "highlights": [
+    "通过本地回环 CDP 注入前端渲染层，不修改 app.asar，不引入 npm 依赖",
+    "提供 7 套配色预设与 Follow System 明暗自动配对，字体模式可在 Anthropic 与 native 间切换",
+    "Token Analytics 以只读方式离线解析本地 SQLite 会话库，支持 26 周热力图、模型/配额池与子代理树视图"
+   ],
+   "use_cases": [
+    "希望为 Antigravity Desktop 更换编辑风界面与字体排版而不改动应用主体的用户",
+    "需要在 composer 下方实时查看上下文窗口进度、token/s 与 TTFT 的日常使用者",
+    "想在本地统计和分析会话 token 消耗、项目与场景分布的用户"
+   ]
+  },
+  "sha": "9120ceb82a05",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

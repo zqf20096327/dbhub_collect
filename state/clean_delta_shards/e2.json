@@ -42621,5 +42621,695 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "f5341992fc40+2": {
+  "fn": "badhope/augur",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    9,
+    4,
+    9,
+    [
+     "CI",
+     "Version",
+     "License",
+     "Nuxt",
+     "Mastra"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    22,
+    9,
+    22
+   ],
+   [
+    "delete",
+    22,
+    24,
+    22,
+    22
+   ],
+   [
+    "equal",
+    24,
+    26,
+    22,
+    24
+   ],
+   [
+    "replace",
+    26,
+    45,
+    24,
+    41,
+    [
+     "|路由|说明|",
+     "|---|---|",
+     "|`/`|首页：今日一卦、摇签入口、三师、核心流程、精选文章与典籍入口|",
+     "|`/divine`|问事：填写问题、领域与可选生辰，支持从已保存的加密出生档案一键带入；进入两师盲测会诊|",
+     "|`/oracle`|摇签小玩：16 支原创签文 + 梅花报数起卦，按问题主题与问法匹配签池并生成玄学口吻的「签落你事」回响、气机落点与可行一步；娱乐向、不登录、不存记录|",
+     "|`/reading/:id`|报告：盘面事实、两师回答、引文、应验断言、投票、AI 补充，附吸顶目录快速跳转；本人可生成/撤销只读分享链接（脱敏出生日期与时刻）|",
+     "|`/s/:token`|报告只读分享页：凭不可猜测令牌查看盘面、会诊与引文，不开放投票与修改|",
+     "|`/chart`|排盘工作台：八字 / 紫微 / 梅花，支持保存盘面与载入|",
+     "|`/library`、`/library/:book`、`/library/:book/:chapter`|典籍阅览室：十二部古籍检索与分章阅读|",
+     "|`/masters`|三师介绍与公开榜单（ELO + 威尔逊下界，样本不足明确标注）|",
+     "|`/articles`、`/articles/:slug`|方法论文章（7 篇原创，经内容门禁检查）|",
+     "|`/ledger`|应验簿：应验率与逾期概览、关键词搜索、状态筛选、按应验窗口/登记时间排序，以及命中 / 未中 / 说不清回填|",
+     "|`/me`|个人中心：问事记录、加密出生档案（可直接「用此档案问事」）、统计与账号|",
+     "|`/login`|邮箱密码注册 / 登录（Better Auth）|",
+     "|`/admin`|运营后台：用量、报告、安全命中、用户搜索与角色管理、审计日志|",
+     "|`/about`|平台定位、流程、架构与边界声明|",
+     "|`/robots.txt`、`/sitemap.xml`|搜索引擎抓取规则与站点地图（含静态页、文章、十二部典籍与章节）|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    52,
+    41,
+    48
+   ],
+   [
+    "replace",
+    52,
+    56,
+    48,
+    49,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    66,
+    49,
+    59
+   ],
+   [
+    "delete",
+    66,
+    68,
+    59,
+    59
+   ],
+   [
+    "equal",
+    68,
+    76,
+    59,
+    67
+   ],
+   [
+    "replace",
+    76,
+    87,
+    67,
+    68,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    106,
+    68,
+    87
+   ],
+   [
+    "replace",
+    106,
+    109,
+    87,
+    88,
+    [
+     "详细设计见 `docs/PLATFORM.md`。"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    112,
+    88,
+    91
+   ],
+   [
+    "replace",
+    112,
+    128,
+    91,
+    107,
+    [
+     "|变量|作用|默认 / 说明|",
+     "|---|---|---|",
+     "|`BETTER_AUTH_SECRET`|Better Auth 会话签名密钥|生产必须设置|",
+     "|`BETTER_AUTH_URL`|站点访问地址|`http://127.0.0.1:3000`|",
+     "|`AUGUR_ENCRYPTION_KEY`|敏感字段 AES-256-GCM 密钥|未设置时回退到 `BETTER_AUTH_SECRET`|",
+     "|`AUGUR_DB_PATH`|SQLite 文件路径|`<仓库根>/.data/augur.sqlite`|",
+     "|`AUGUR_PUBLIC_DIR`|静态资源与语料目录|`apps/web/public`|",
+     "|`AUGUR_ADMIN_EMAILS`|管理员邮箱（逗号分隔）|会话层自动提升为 admin|",
+     "|`AUGUR_AGENT_URL`|Web 调用 Agent 的地址|留空则 `/api/consult` 返回 503，平台仍用本地规则|",
+     "|`AUGUR_AGENT_HOST` / `AUGUR_AGENT_PORT`|Agent 监听地址与端口|`127.0.0.1` / `3100`|",
+     "|`NUXT_PUBLIC_SITE_URL`|站点对外规范地址，用于 canonical、OG、sitemap 与 robots|`https://augur.badhope.top`|",
+     "|`AUGUR_AGENT_MODEL`|Mastra 模型标识|留空时有 `DEEPSEEK_API_KEY` 用 `deepseek/deepseek-chat`，否则纯本地规则|",
+     "|`AUGUR_AGENT_BASE_URL`|OpenAI 兼容网关地址（填到 `/v1`）|与 `AUGUR_AGENT_API_KEY` 搭配使用；配置后强制走 `/chat/completions`|",
+     "|`AUGUR_AGENT_API_KEY`|网关分组令牌|也兼容 `OPENAI_API_KEY`；`AUGUR_` 变量优先|",
+     "|`AUGUR_AGENT_TIMEOUT_MS`|单次模型会诊超时|默认 `75000`，范围 `5000–120000`；Web 代理会额外多等 15 秒|",
+     "|`DEEPSEEK_API_KEY` 等|模型供应商密钥|仅配置模型时需要|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    107,
+    108
+   ],
+   [
+    "replace",
+    129,
+    132,
+    108,
+    109,
+    [
+     "完整示例见 `.env.example`。"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    164,
+    109,
+    141
+   ],
+   [
+    "delete",
+    164,
+    166,
+    141,
+    141
+   ],
+   [
+    "equal",
+    166,
+    173,
+    141,
+    148
+   ],
+   [
+    "replace",
+    173,
+    176,
+    148,
+    151,
+    [
+     " 1. `prepare-consult`：安全网关、选择两位不同门派大师、检索古籍片段；",
+     " 2. `compose-blind-match`：调用 `composeBlindMatch` 生成两师本地规则回答；",
+     " 3. `advisor-note`：若配置模型，补充 260 字以内的“会诊补充”；模型超时、空返回或报错时记录日志并回退本地结果。"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    151,
+    152
+   ],
+   [
+    "replace",
+    177,
+    180,
+    152,
+    155,
+    [
+     " - `GET /health` → 服务版本、当前模式（`local` / `mastra`）、模型名与是否配置自定义网关；",
+     " - `POST /api/consult` → 入参 `{ question, domain?, birth?, askedAt? }`，返回 `{ ok: true, data: { match, mode, model, passages, agentNote, engine } }`；",
+     " - 安全阻断返回 `422 { ok: false, code: 'SAFETY_BLOCK', message }`。"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    182,
+    155,
+    157
+   ],
+   [
+    "delete",
+    182,
+    184,
+    157,
+    157
+   ],
+   [
+    "equal",
+    184,
+    199,
+    157,
+    172
+   ],
+   [
+    "delete",
+    199,
+    201,
+    172,
+    172
+   ],
+   [
+    "equal",
+    201,
+    209,
+    172,
+    180
+   ],
+   [
+    "delete",
+    209,
+    211,
+    180,
+    180
+   ],
+   [
+    "equal",
+    211,
+    213,
+    180,
+    182
+   ],
+   [
+    "replace",
+    213,
+    217,
+    182,
+    186,
+    [
+     "- 平台设计文档",
+     "- 环境变量示例",
+     "- CI 工作流",
+     "- 版本发布"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "553845c52838+2": {
+  "fn": "varsqlinfo/varsql",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** | 한국어 | 日本語 | 中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    9,
+    3,
+    9
+   ],
+   [
+    "replace",
+    9,
+    13,
+    9,
+    10,
+    [
+     "VarSQL"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    28,
+    10,
+    25
+   ],
+   [
+    "replace",
+    28,
+    29,
+    25,
+    26,
+    [
+     "|Item|Version|"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    26,
+    27
+   ],
+   [
+    "replace",
+    30,
+    38,
+    27,
+    35,
+    [
+     "|Java|21|",
+     "|Gradle|8.14.4 (use the wrapper; no separate install)|",
+     "|Spring Boot|3.5.16 (Jakarta, Servlet 6)|",
+     "|Lombok|1.18.38|",
+     "|Node.js|20.19 or later, or 22.12 or later|",
+     "|pnpm|12.28.0|",
+     "|Frontend|React 19, TypeScript 5.9, Vite 8, Tailwind CSS 4|",
+     "|Deployment|Executable war (`java -jar`) or Tomcat 10.1 or later|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    57,
+    35,
+    54
+   ],
+   [
+    "replace",
+    57,
+    61,
+    54,
+    55,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    84,
+    55,
+    78
+   ],
+   [
+    "replace",
+    84,
+    85,
+    78,
+    79,
+    [
+     "|How it runs|Address|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    79,
+    80
+   ],
+   [
+    "replace",
+    86,
+    88,
+    80,
+    82,
+    [
+     "|war (frontend included)|<http://localhost:12345/varsql/app/>|",
+     "|Frontend dev server|<http://localhost:5334/varsql/app/>|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    107,
+    82,
+    101
+   ],
+   [
+    "replace",
+    107,
+    112,
+    101,
+    106,
+    [
+     "|File|Description|",
+     "|---|---|",
+     "|`varsql-<version>.zip`|VarSQL + start scripts. Unzip and run|",
+     "|`varsql-<version>.war`|The war only. Run with `java -jar`, or put it into `webapps` of your Tomcat 10.1 or later as `varsql.war`|",
+     "|`varsql-<version>.sha256`|Checksums of the two files above|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    121,
+    106,
+    115
+   ],
+   [
+    "replace",
+    121,
+    127,
+    115,
+    116,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    133,
+    116,
+    122
+   ],
+   [
+    "replace",
+    133,
+    137,
+    122,
+    123,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    141,
+    123,
+    127
+   ],
+   [
+    "replace",
+    141,
+    147,
+    127,
+    133,
+    [
+     "|Name|Description|",
+     "|---|---|",
+     "|`VARSQL_JAVA_HOME`|Folder where Java 21 or later is installed. If empty, `JAVA_HOME` is used, then `java` on `PATH`|",
+     "|`VARSQL_HOME`|Install path. If empty, `varsql-home` in the distribution folder|",
+     "|`VARSQL_PORT`|Port. Default `12345`|",
+     "|`VARSQL_JAVA_OPTS`|JVM options. Default `-Xms512m -Xmx2g`|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    158,
+    133,
+    144
+   ],
+   [
+    "replace",
+    158,
+    160,
+    144,
+    146,
+    [
+     " - Backend tests → frontend + war build → bundle with the start scripts and create the `v<version>` release",
+     " - Build the Docker image and push it to Docker Hub as `varsql/app:<version>` and `varsql/app:latest`"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    164,
+    146,
+    150
+   ],
+   [
+    "replace",
+    164,
+    169,
+    150,
+    155,
+    [
+     "|Name|Kind|Description|",
+     "|---|---|---|",
+     "|`DOCKERHUB_USERNAME`|secret|Docker Hub account|",
+     "|`DOCKERHUB_TOKEN`|secret|Docker Hub access token|",
+     "|`DOCKER_IMAGE`|variable (optional)|Image name. `varsql/app` if not set|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    203,
+    155,
+    189
+   ],
+   [
+    "replace",
+    203,
+    208,
+    189,
+    190,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    221,
+    190,
+    203
+   ],
+   [
+    "replace",
+    221,
+    225,
+    203,
+    204,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    237,
+    204,
+    216
+   ],
+   [
+    "replace",
+    237,
+    242,
+    216,
+    221,
+    [
+     "|Environment variable|Default|Description|",
+     "|---|---|---|",
+     "|`JAVA_OPTS`|`-Xms512m -Xmx1024m`|JVM options such as memory|",
+     "|`VARSQL_HOME`|`/usr/local/tomcat/resources`|Install path. Change the volume path together|",
+     "|`VARSQL_PORT`|`8080`|Port inside the container. If changed, match the right side of `-p`|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    261,
+    221,
+    240
+   ],
+   [
+    "replace",
+    261,
+    270,
+    240,
+    249,
+    [
+     "|Type|JDBC URL example|",
+     "|---|---|",
+     "|MySQL|`jdbc:mysql://localhost:3306/varsql`|",
+     "|MariaDB|`jdbc:mariadb://localhost:3306/varsql`|",
+     "|Oracle|`jdbc:oracle:thin:@localhost:1521/ORCLPDB1`|",
+     "|SQL Server|`jdbc:sqlserver://localhost:1433;databaseName=varsql;encrypt=false`|",
+     "|PostgreSQL|`jdbc:postgresql://localhost:5432/varsql`|",
+     "|CUBRID|`jdbc:cubrid:localhost:33000:varsql:::?charset=UTF-8`|",
+     "|Tibero|`jdbc:tibero:thin:@localhost:8629:tibero`|"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    273,
+    249,
+    252
+   ],
+   [
+    "replace",
+    273,
+    276,
+    252,
+    255,
+    [
+     " - Uploaded jars are stored in `jdbcDriver/meta` under the install path and loaded from there every time the server starts (with Docker they stay in the data volume).",
+     " - Only jars that contain the driver class of the chosen database are accepted (50MB per file, up to 5 at a time). Uploading is not possible after setup is finished.",
+     " - Before setup, jars can be uploaded without logging in, and uploaded jars are executed on the server. Finish setup right after starting the server, and do not expose a server that has not been set up to the outside."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    255,
+    256
+   ],
+   [
+    "replace",
+    277,
+    280,
+    256,
+    259,
+    [
+     " - Release distribution: the `app` folder (same place as `varsql.war`)",
+     " - Docker: `/opt/varsql/app` in the container (for example `-v /data/drivers/postgresql.jar:/opt/varsql/app/postgresql.jar`)",
+     " - When deployed to Tomcat: Tomcat's `lib`"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    287,
+    259,
+    266
+   ],
+   [
+    "replace",
+    287,
+    294,
+    266,
+    267,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

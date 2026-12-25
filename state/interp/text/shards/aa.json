@@ -4458,5 +4458,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "017e1a1e62e2": {
+  "identity": {
+   "one_liner": "电影、剧集与游戏主题曲数据库，通过 GitHub issue 无代码贡献与自动工作流维护",
+   "review": "ThemerrDB 存储影视与游戏对应的 YouTube 主题曲链接，数据按媒体类型和条目 ID 组织为 JSON 文件，可通过固定 URL 模式直接访问。贡献者无需克隆仓库，只需提交 issue，工作流自动处理并由审核者批准写入 database 分支。条目 ID 取自 IGDB、TheMovieDB 或 IMDb，因此使用前需先从这些数据库查询对应 ID；若条目缺少 IMDb ID 则不出现在 imdb 目录。每日 12:00 UTC 更新并部署到 GitHub Pages，同时分批校验 YouTube 视频可用性，结果记录在 unavailable_themes.json 与 youtube_theme_availability 字段中。适用于需要按媒体条目读取主题曲视频信息的项目。",
+   "highlights": [
+    "支持 games、game_collections、game_franchises、movies、movie_collections、tv_shows 六种媒体类型，分别通过 igdb、themoviedb、imdb 的条目 ID 访问",
+    "主题曲提交通过 GitHub issue 完成，工作流自动识别类型并校验 YouTube URL，每日 12:00 UTC 更新数据库并部署到 GitHub Pages",
+    "每日批量检查最多 50 个 YouTube 视频 ID 的可用性，返回视频 ID、状态、隐私属性、年龄限制、嵌入性与区域限制信息"
+   ],
+   "use_cases": [
+    "按媒体条目（电影/剧集/游戏）的第三方数据库 ID 查询对应主题曲视频的 JSON 数据",
+    "配合 YT-DLP、youtube_dl、ytdl-core、YoutubeExplode 等库提取主题曲音频供应用程序使用",
+    "通过 unavailable_themes.json 与可用性字段核查主题曲视频的在线状态与区域、年龄、嵌入限制"
+   ]
+  },
+  "sha": "017e1a1e62e2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62a997ba20ec": {
+  "identity": {
+   "one_liner": "Rust 编写的单文件嵌入式 SQL 数据库，采用 PAX-v4 列式压缩与向量化分析",
+   "review": "SquishDB 是用 Rust 编写的单文件嵌入式 SQL 数据库，将行存储进 16,384 行的列式页并为每列按页选择最小无损编码。面向需要嵌入式存储、SQLite 迁移和多语言绑定的本地分析场景。提供 CLI、Rust API（含 MVCC 的 SharedDatabase）以及 C ABI 多语言绑定，可从 CSV/TSV/Parquet 导入导出。当前为 alpha 版本，点更新/删除存在写放大，仅支持本地文件锁，不支持 NFS 等网络文件系统。",
+   "highlights": [
+    "以 16,384 行的 PAX-v4 列式页存储数据，按页为每列选择最小无损编码，支持整数、浮点、文本和 blob 的位精确往返读写",
+    "提供内置 migrate 命令，纯 Rust 实现从 SQLite 迁移并支持 --verify 逐行校验；SQSHDB04 旧文件打开时自动向前迁移",
+    "提供 CLI 与 C ABI 库（支持参数化 SQL 和批量 PAX 写入），并附带 Python、TypeScript/JS、Java、C#、Go、C/C++ 等多语言绑定及 wasm 构建"
+   ],
+   "use_cases": [
+    "嵌入式单文件数据归档、遥测与行情数据的本地存储与分析",
+    "对既有 SQLite 数据文件做压缩迁移并逐行校验",
+    "在 Rust 或多语言（Python/Java/Go 等）应用中以库形式嵌入 SQL 存储"
+   ]
+  },
+  "sha": "62a997ba20ec",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

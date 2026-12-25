@@ -4712,5 +4712,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "222423da5ce6": {
+  "identity": {
+   "one_liner": "用纯 SQL DDL 声明式管理 MySQL/PostgreSQL/SQLite/SQL Server 表结构的幂等工具",
+   "review": "sqldef 让用户维护一份完整的 schema.sql 期望状态文件，工具比对当前库与期望 schema 后生成并应用 ALTER 等 DDL，操作可重复执行。每种数据库有独立命令（mysqldef、psqldef、sqlite3def、mssqldef），连接参数仿照原生客户端，以单二进制分发。另支持离线模式比对两个 SQL 文件，以及用 @renamed 注解声明表/列/索引重命名。适合希望在 CI/CD 中以 SQL 文件驱动 schema 变更的团队；各引擎支持的变更类型存在差异，详见文档矩阵。",
+   "highlights": [
+    "通过 --export/--dry-run/--apply 完成导出、预览、应用 schema 变更的工作流，操作幂等可重复运行",
+    "支持离线模式，以 SQL 文件对比代替数据库连接，可用于 CI/CD 与 schema 校验",
+    "以单二进制发布，提供 GitHub Releases、Docker 镜像与 macOS Homebrew tap；另有 GitHub Actions 预览 action"
+   ],
+   "use_cases": [
+    "以单一 schema.sql 为准的声明式数据库 schema 管理",
+    "CI/CD 流水线中的 schema 变更预览与校验（含离线文件对比）",
+    "跨 MySQL/MariaDB/TiDB、PostgreSQL、SQLite3、SQL Server 多引擎的项目维护表结构"
+   ]
+  },
+  "sha": "222423da5ce6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da3175ef3c97": {
+  "identity": {
+   "one_liner": "基于 Deno/Web 标准的开源 SaaS 起步模板，内置账户、多租户、计费与运维栈",
+   "review": "Seed 是一个 MIT 许可的 SaaS 起步模板，以 monorepo 形式提供：注册含二次验证与第三方登录，组（group）作为唯一租户边界并带角色与邀请，按成员的 Stripe 计费，另有离线 SPA、独立管理后台和公开网站。技术栈基于 Hono、Preact、Postgres，服务器可在 Deno、Node 或 Bun 上运行，Docker Compose 编排 Traefik、Postgres、Valkey 与监控组件。适合想在写首个功能前先落地账户、租户与运维的产品开发者；README 明确说明不适用于 serverless 部署方式。",
+   "highlights": [
+    "支持邮箱密码、passkey、Google/GitHub 登录、邮件登录码、访客账户及验证器应用二次验证，会话可查看与终止",
+    "离线 SPA 将笔记与组数据缓存于 IndexedDB，写入带幂等键并在重连后发送，冲突显式呈现；该层位于单一路径下可整目录删除",
+    "内置 CQRS 总线与 outbox 事件表、HMAC 签名游标分页、同源变更校验，Garage S3 文件存储生成 AVIF/WebP 缩略图"
+   ],
+   "use_cases": [
+    "启动需要账户、租户与计费的多用户 Web 产品，复用已就绪的基础设施",
+    "需要九种语言（含 RTL 阿拉伯语）界面与通知（应用内、Web Push、Telegram）的产品",
+    "在自有 Linux 主机上以 Docker Compose 运行含监控的完整生产环境"
+   ]
+  },
+  "sha": "da3175ef3c97",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57e401eefdb7": {
+  "identity": {
+   "one_liner": "本地加密文档数据库，以单个加密 .rizz 文件存储 JSON 文档",
+   "review": "Rizzbase 是一个本地加密文档数据库，由 Go 引擎驱动，通过 Node.js/TypeScript、Python、Go SDK 存取 JSON 文档。V1 将数据存为单个 AES-256-GCM 加密的 .rizz 文件，本地使用无需账号或服务器；云同步等功能为独立的受限早accesses项目。需单独安装引擎；不支持 SQL、join，事务仅为有界批量 API，无恢复后门。适合个人离线加密数据场景。",
+   "highlights": [
+    "V1 以单个 .rizz 加密文件存储，采用 AES-256-GCM 与 PBKDF2（600,000 轮）；V2 预览支持分页加密存储",
+    "提供 Go、Node.js/TypeScript、Python SDK，支持时间序列集合（范围、最新、聚合、降采样、保留策略）与解密 JSON 快照导出",
+    "本地使用无需账号、服务器或网络服务；加密口令错误时拒绝访问，无恢复后门"
+   ],
+   "use_cases": [
+    "存储个人加密的离线 JSON 数据，如笔记、待办、日志、开销记录等示例应用所示",
+    "在同一项目文件中存储带时间戳的加密测量数据并进行聚合与降采样",
+    "需要本地文件式数据库但不需要 SQL/join，或希望自行持有加密副本备份的场景"
+   ]
+  },
+  "sha": "57e401eefdb7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3913,5 +3913,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49d53968ce49": {
+  "identity": {
+   "one_liner": "汽车品牌与车型免费数据库，提供 JSON/CSV 格式与 REST API。",
+   "review": "Cars Base 是一个收录乘用车品牌与车型的数据仓库，免费版本包含俄语/拉丁双语名称、品牌国家、年份区间、车型级别等字段，以 cars.json 和 cars.csv 两个文件发布，并提供无需技术参数的完整数据接口。仓库另列出扩展付费库（含车身类型、技术参数、图片，支持 XLSX、MySQL、PostgreSQL）及商用车与摩托车库。适合需要车辆品牌车型清单的 CRM、汽修服务等系统接入。",
+   "highlights": [
+    "免费版提供 cars.json 与 cars.csv 两种格式的品牌车型数据，字段含品牌中文名、国家、年份区间、车型级别等",
+    "提供 REST API 端点 api.cars-base.ru/full 获取全部品牌与车型",
+    "扩展库支持 JSON、CSV、XLSX、MySQL、PostgreSQL 格式，并提供面向 MCP 客户端的接入方式"
+   ],
+   "use_cases": [
+    "为 CRM 或汽修系统提供品牌与车型下拉数据",
+    "通过 REST API 拉取品牌车型清单",
+    "将 CSV/XLSX 数据导入 MySQL 或 PostgreSQL 用于车辆分类统计"
+   ]
+  },
+  "sha": "49d53968ce49",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e46657e89e53": {
+  "identity": {
+   "one_liner": "基于 Postgres 行级安全为 Prisma 实现角色访问控制的模块",
+   "review": "Yates 是配合 Prisma Client 与 PostgreSQL 使用的 RBAC 模块，利用 Postgres Row Level Security 在查询层自动应用访问策略。它通过 Prisma Client Extensions 拦截查询，setup 流程为每个能力创建 PG 角色并挂载策略。目标用户是使用 Prisma 7+ 与 Postgres 的 Node.js 项目；需注意 Prisma 中间件须在创建 Yates 客户端之前注册，且 getContext 需提供每请求的用户角色。",
+   "highlights": [
+    "通过 Prisma Client Extensions 拦截查询并自动应用 RLS 策略，客户端可作为 Prisma Client 的直接替换使用",
+    "setup/migrateYates 为每个模型生成 CRUD 能力，创建对应 PG 角色并应用行级安全策略",
+    "提供 findManyWritable 助手，在同事务内以 SELECT ... FOR NO KEY UPDATE 校验 SELECT 与 UPDATE 策略"
+   ],
+   "use_cases": [
+    "需要按用户角色控制 Postgres 行级读写权限的 Prisma 应用",
+    "需要先验证某行可更新再执行后续操作（如签署上传 URL）的场景",
+    "生产部署中需要将策略迁移与应用启动分离、以非变更方式校验清单的项目"
+   ]
+  },
+  "sha": "e46657e89e53",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4324038e04d1": {
+  "identity": {
+   "one_liner": "面向 Hive 与 Hive CE 的 Flutter 数据库可视化检视器组件",
+   "review": "这是一个 Flutter 包（hive_ui），为使用 Hive 或 Hive CE 存储的开发者提供嵌入式数据检视界面，支持浏览、搜索、排序、类型感知编辑、实时监听 box 变更及 JSON 导出。UI 按 840px 宽度阈值在桌面表格布局与移动卡片布局间切换，通过 pubspec.yaml 添加依赖并将 box 传入 HiveBoxesView 即可使用。要求 Dart >=3.5.0、Flutter >=3.24.0，采用 MIT 许可证。",
+   "highlights": [
+    "支持 package:hive、hive_flutter、hive_ce、hive_ce_flutter，并可通过 HiveUiBox.fromBox/custom 适配自定义存储",
+    "订阅 box.watch() 流实现实时刷新，提供 readOnly 模式及 Form/JSON 双模式的类型安全编辑对话框",
+    "纯 Flutter/Dart 实现，无 dart:io/dart:html 依赖，运行于 Android、iOS、Web（JS 与 WASM）、macOS、Windows、Linux"
+   ],
+   "use_cases": [
+    "在开发调试阶段浏览、搜索和编辑应用的 Hive/Hive CE 数据",
+    "以只读方式实时监听 box 变化或导出 box 数据为 JSON",
+    "需要一套同时适配桌面表格与移动卡片布局的检视界面的 Flutter 应用"
+   ]
+  },
+  "sha": "4324038e04d1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7583b79c1aa3": {
+  "identity": {
+   "one_liner": "Muse 平台 Space 源码导出：无限画布节点式 AI 图片/视频创作环境",
+   "review": "本仓库为 Muse 无限画布 Space 的源码导出，包含 React 前端、TypeScript 服务端 actions 与 drizzle 数据库迁移，实现图片/视频生成节点、3D 预演台与短剧 Agent 流程。它依赖 Muse 内部 SDK（@hatch/space-sdk），需在 Muse 环境内用 bun 构建运行；导出包排除了数据库、素材与密钥文件，独立运行未验证。",
+   "highlights": [
+    "提供无限画布节点式界面，支持图片与视频生成节点及外接 OpenAI 兼容等多家模型 API",
+    "包含 3D 预演台（建模与动画可传至画布）与短剧 Agent（四视图套图、场景图、逐镜视频、拼接）流程",
+    "代码按 client/、server/、drizzle/ 目录组织，使用 bun 执行 install、build 与 typecheck"
+   ],
+   "use_cases": [
+    "在 Muse 平台环境内构建和运行该无限画布创作 Space",
+    "参考节点式 AI 图片/视频生成流水线的实现方式",
+    "基于该源码进行二次开发或迁移（需自行补齐被排除的图片资源与内部依赖）"
+   ]
+  },
+  "sha": "7583b79c1aa3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

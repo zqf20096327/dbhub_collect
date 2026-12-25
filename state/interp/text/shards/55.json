@@ -4489,5 +4489,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b5c63e88ce84": {
+  "identity": {
+   "one_liner": "基于 GraphBLAS 稀疏矩阵的属性图数据库，以模块形式运行于 Valkey/Redis",
+   "review": "FalkorDB 是用 Rust 实现的图数据库模块，构建为 libfalkordb 加载到 Valkey/Redis 中运行，使用 GraphBLAS 稀疏矩阵存储图数据，以线性代数方式执行查询，支持属性图模型和 OpenCypher 查询语言。面向生成式 AI、知识图谱场景。默认 Docker 镜像捆绑 Valkey，Redis 旧数据目录需按迁移指南转换后复用。许可证为 SSPLv1 或 AGPLv3 双许可。",
+   "highlights": [
+    "以稀疏矩阵表示图的邻接矩阵，通过线性代数执行查询",
+    "支持属性图模型与 OpenCypher 查询语言（含私有扩展）",
+    "提供 Java、Python、Node.js、Rust、Go、C# 官方客户端库"
+   ],
+   "use_cases": [
+    "面向 LLM 的知识图谱与 GraphRAG 数据存储",
+    "Agent 记忆、云安全、欺诈检测等图数据查询场景",
+    "在 Valkey/Redis 生态中以模块方式扩展图查询能力"
+   ]
+  },
+  "sha": "b5c63e88ce84",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce63891e4c15": {
+  "identity": {
+   "one_liner": "面向中小学三个学段的AI智慧教学平台，FastAPI+React，可完全离线部署",
+   "review": "SmartKBS 是一个部署于单校的AI智慧教学平台，覆盖备课、课堂互动、练习考试、学情分析与系统管理五条主线，含题库、智能组卷、自动批改、课堂活动等56个功能分区。技术栈为 FastAPI 与 React 19 + TypeScript，支持 DashScope/DeepSeek/Ollama 三档引擎切换，数据存于本地 SQLite，可完全离线运行；采用 AGPL-3.0 许可证，提供 Windows 桌面版、源码包与 Git 克隆三种部署方式。",
+   "highlights": [
+    "提供题库管理、AI 生成题目、智能组卷、在线考试与作业自动批改功能",
+    "AI 接入统一服务，可在云端（DashScope/DeepSeek）与本地 Ollama 之间按云端/混合/本地三档切换，检索采用百炼知识库、本地文库、大模型三级降级并标注引用来源",
+    "学科、年级、班级、题型、称号与提示词模板由配置驱动，数据存储于三个 SQLite 库与本地目录，支持完全离线部署"
+   ],
+   "use_cases": [
+    "中小学整校私有化部署，含内网或断网的完全离线环境",
+    "教研组共用一套题库、进度与学情的单校场景",
+    "单教师轻量使用，通过 Windows 桌面版一键安装"
+   ]
+  },
+  "sha": "ce63891e4c15",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc4ec75e3c08": {
+  "identity": {
+   "one_liner": "以原生TDS协议连接SQL Server的DuckDB扩展，含目录集成与查询下推",
+   "review": "该扩展让DuckDB通过自实现的TDS协议直接读写SQL Server，不依赖ODBC/JDBC外部驱动，MIT协议、标注为实验性。支持ATTACH挂载、目录集成、过滤与远程下推、DML与事务、BCP批量加载，还能脱离SQL Server读取.bak备份文件。适用于已同时使用DuckDB与SQL Server的环境。需DuckDB 2.0与SQL Server 2019+；字符串比较遵循列的排序规则而非DuckDB语义。",
+   "highlights": [
+    "原生实现TDS协议，支持TLS（默认校验服务器证书）及TDS 8.0严格加密",
+    "提供目录集成、WHERE过滤下推、默认开启的远程下推（join/聚合/排序等在SQL Server执行），并支持INSERT/UPDATE/DELETE、CTAS与BCP批量加载",
+    "mssql_backup_info/backup_scan等函数可在无SQL Server的情况下直接读取.bak备份文件的元数据与表数据"
+   ],
+   "use_cases": [
+    "在DuckDB中直接查询和写入SQL Server库表，无需安装ODBC/JDBC驱动",
+    "将SQL Server的过滤、聚合、join等查询下推到服务端执行，仅回传结果",
+    "用DuckDB文件系统（本地/s3/https）检查.bak备份内容而无需恢复到SQL Server"
+   ]
+  },
+  "sha": "cc4ec75e3c08",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "654b676bd9a3": {
+  "identity": {
+   "one_liner": "基于 tree-sitter 与 SQLite/FTS5 的确定性代码知识图谱工具，含 CLI、MCP 服务与本地浏览器查看器。",
+   "review": "CodeGraph-Rust 将源码树解析为本地知识图谱：符号为节点，调用、导入、继承等关系为边，索引持久化为 SQLite，不经 AI/LLM 或向量检索，输出受字节级 golden fixture 约束。面向编码代理与开发者，通过 CLI、MCP 服务器（支持 Claude Code、Codex 等）和本地浏览器查看器提供搜索、callers/callees、影响分析等查询；支持增量同步，静态分析边界与语言覆盖详见 docs/languages.md。",
+   "highlights": [
+    "用 tree-sitter 提取符号与调用、导入、继承、引用等关系，持久化为 SQLite/FTS5 索引，无 AI/模型调用，输出字节稳定",
+    "提供 CLI、MCP 服务器与本地只读浏览器查看器三种访问方式，共享同一份索引；支持 sync 与 watcher 增量更新",
+    "安装脚本校验 SHA256SUMS 并支持 gh attestation 构建来源验证；提供 Linux/macOS/Windows 多平台预编译归档，可从 Git 用 cargo 安装"
+   ],
+   "use_cases": [
+    "为编码代理（经 MCP）提供符号搜索、callers/callees、影响分析等结构性查询",
+    "在修改共享符号前用 codegraph impact 评估影响面，或用 explore 梳理启动、配置等代码流程",
+    "在本地浏览器中并排查看某符号的调用者、源码与被调用者，以及调用路径和模块依赖图"
+   ]
+  },
+  "sha": "654b676bd9a3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

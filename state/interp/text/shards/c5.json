@@ -4567,5 +4567,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b4d46ea808a": {
+  "identity": {
+   "one_liner": "面向 .NET 的单文件加密 SQL 数据库，页级 AES-256-GCM 管理",
+   "review": "SharpCoreDB 是面向 .NET 11 的嵌入式 SQL 数据库，将数据存为单个 .scdb 文件，在托管代码中实现页级 AES-256-GCM 加密，提供 SQLite 兼容的 SQL 接口，并附 gRPC 与 PostgreSQL-wire 服务端组件。适合需要在托管环境使用加密存储、且可能从单进程扩展到网络部署的团队。注意每个托管数据库的写入按事务串行化，README 说明其并非面向高并发写入场景。",
+   "highlights": [
+    "单文件 .scdb 与目录两种存储布局，页级 AES-256-GCM 加密在托管代码实现，无原生 SQLCipher 依赖",
+    "SQL 支持 joins、CTE、窗口函数、触发器、RETURNING、ON CONFLICT，可切换 Native/SQLite/PostgreSQL/T-SQL 方言配置",
+    "可选扩展包覆盖 ADO.NET/EF Core/Dapper 访问、gRPC 与 PostgreSQL-wire 服务端、向量搜索、图与 GraphRAG、分析等模块"
+   ],
+   "use_cases": [
+    "需要数据落盘加密且不希望分发平台相关 SQLCipher 二进制的 .NET 应用",
+    "同一份数据文件需从嵌入式单进程模式过渡到 gRPC/PostgreSQL-wire 服务端模式的场景",
+    "需要向量搜索、图算法或 GraphRAG 能力的 .NET 数据处理项目"
+   ]
+  },
+  "sha": "2b4d46ea808a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c31cdeb15b4a": {
+  "identity": {
+   "one_liner": "本地运行的 Android 开发桌面工具，整合设备控制与 APK 分析",
+   "review": "DroidDesk 是一款面向 Android 开发者、测试人员和安全研究人员的桌面应用，将设备管理、APK 检查、权限与签名审计、屏幕镜像录制、Logcat 监控、离线密钥扫描和自动化冒烟测试整合在一起，并支持通过 4 步向导创建 AVD 模拟器。全部运行在开发者本机，状态存于本地 SQLite，无需账号和网络传输。支持 Windows、macOS 和 Linux，当前版本为 v1.0.3。",
+   "highlights": [
+    "提供 APK 拖放检查，包含包详情、activities、权限、证书和密钥扫描",
+    "支持物理设备（USB/Wi-Fi ADB）与本地 SDK 模拟器的统一管理及 60 FPS 屏幕镜像录制",
+    "安全扫描结果可导出为 JSON/CSV/Markdown/HTML/PDF 格式，密钥值保持掩码处理"
+   ],
+   "use_cases": [
+    "发布前对 APK 进行权限、签名与泄露密钥的离线审计",
+    "连接真机或模拟器执行自动化冒烟测试（安装、启动、崩溃观察、截图验证）",
+    "通过 Logcat 正则搜索和屏幕录制进行问题排查与测试记录"
+   ]
+  },
+  "sha": "c31cdeb15b4a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

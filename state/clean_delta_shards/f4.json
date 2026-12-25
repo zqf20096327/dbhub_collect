@@ -54608,5 +54608,2250 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "89ea4b6fe5cd+2": {
+  "fn": "bablsoft/accessflow",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "AccessFlow logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " AccessFlow "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " Open-source database, API &amp; deployment access governance platform ",
+     " A SQL, NoSQL, and API proxy — plus a CI/CD deployment gate — that puts review, approval, and audit between your team and production data, services, and releases."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    17,
+    7,
+    11,
+    [
+     " CI",
+     " Snyk Monitoring",
+     " License: Apache 2.0",
+     " Live site"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    11,
+    12
+   ],
+   [
+    "replace",
+    18,
+    25,
+    12,
+    17,
+    [
+     " Website ·",
+     " Live Docs ·",
+     " Changelog ·",
+     " Quick Start ·",
+     " Design Docs"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    27,
+    17,
+    19
+   ],
+   [
+    "delete",
+    27,
+    29,
+    19,
+    19
+   ],
+   [
+    "equal",
+    29,
+    39,
+    19,
+    29
+   ],
+   [
+    "delete",
+    39,
+    41,
+    29,
+    29
+   ],
+   [
+    "equal",
+    41,
+    45,
+    29,
+    33
+   ],
+   [
+    "replace",
+    45,
+    46,
+    33,
+    34,
+    [
+     "SQL editor"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    34,
+    37
+   ],
+   [
+    "replace",
+    49,
+    50,
+    37,
+    38,
+    [
+     "Review queue"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    53,
+    38,
+    41
+   ],
+   [
+    "replace",
+    53,
+    54,
+    41,
+    42,
+    [
+     "Query history"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    42,
+    45
+   ],
+   [
+    "replace",
+    57,
+    58,
+    45,
+    46,
+    [
+     "Configure a governed datasource"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    61,
+    46,
+    49
+   ],
+   [
+    "replace",
+    61,
+    64,
+    49,
+    50,
+    [
+     "> **More walkthroughs** — the Guides section carries step-by-step manuals for the setup tasks: your first governed query, adding a datasource, notifications and SMTP, users and roles, single sign-on, AI risk analysis, outbound API calls, gating a CI/CD pipeline, Terraform and the in-app help assistant — which, once enabled, answers all of the above from inside the app. Review plans, AI provider configuration, notification channels (Email, Slack, Discord, Telegram, Teams, PagerDuty, ServiceNow, Jira, webhooks), OAuth 2.0 / OIDC sign-in, SAML 2.0 SSO, users & invitations, and system SMTP each have their own reference chapter with screenshots on the public documentation site."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    72,
+    50,
+    58
+   ],
+   [
+    "replace",
+    72,
+    73,
+    58,
+    59,
+    [
+     "- **Deterministic SQL review rules (#860)** — a named rule catalog that judges every SQL query alongside the AI verdict and routing policies, and shows its findings **in the editor as you type**. Eighteen built-in rules derived from the parsed statement alone (missing `WHERE` on `UPDATE` / `DELETE`, an always-true `WHERE`, `SELECT *`, unbounded reads, cross joins, leading-wildcard `LIKE`, `DROP` / `TRUNCATE` / DDL, banned functions, protected tables by glob, DML outside a transaction, and risky migrations — a `NOT NULL` column added without a default, a PostgreSQL `CREATE INDEX` without `CONCURRENTLY`, an in-place column type change, `SET NOT NULL` on an existing column), each at an admin-set **`OFF` / `WARN` / `BLOCK`** severity configured per **environment** (`DEVELOPMENT` / `TEST` / `STAGING` / `PRODUCTION`, plus an organisation default). **`BLOCK` escalates, it never rejects**: a blocking finding suppresses every auto-approve path and sends the query to a human reviewer; a routing auto-reject still rejects. Evaluated synchronously at submission so findings exist even when AI analysis is off or fails, rendered in each reader's language on the query detail, review queue, break-glass retro-review and request-group detail; break-glass runs record findings but are never gated by them, and non-relational engines report *not applicable*. Admins can add **custom rules** of their own without code (v2.8, epic #1008) — composed from criteria over the parsed statement (statement type, tables and columns by pattern, functions called, missing clauses) or a bounded regular expression, tested against sample SQL before they are switched on, and configured per environment exactly like the built-ins; also manageable from Terraform. See `docs/19-sql-review.md`."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    92,
+    59,
+    78
+   ],
+   [
+    "replace",
+    92,
+    94,
+    78,
+    80,
+    [
+     "- **Langfuse integration** — optional, per-organization. Send a trace of every AI analysis (input SQL, structured output, model, token usage, latency) to Langfuse for LLM observability, and/or fetch analyzer prompts from Langfuse by name at runtime (prompt management) so you can iterate on prompts without redeploying. Best-effort and non-blocking — a Langfuse outage never affects query workflow.",
+     "- **In-app help assistant (#899)** — have a question about AccessFlow? Ask AccessFlow. A launcher in the app shell opens a chat panel that answers \"how do I submit a query for review?\", \"what does break-glass do?\", \"how do I connect Snowflake?\" from the product's **own documentation, bundled with the running build** — so a new user or an admin can start it locally, bind any AI configuration (a hosted provider or a local Ollama), and interrogate the application itself instead of the website. Answers cite the documentation sections they used as links the **server** resolves (the model only emits `[n]`). It is a **documentation reader, not a data surface**: no tools, no actions, no query, result, audit row, schema or datasource ever reaches the prompt — at most the current screen's label and the caller's permission names, and that is switchable off. With an embedding provider and vector store on the bound configuration the corpus is indexed per organization (kept invisible to the RAG knowledge base) and re-indexed on upgrade; without one — including Anthropic-only installs — a bundled quick reference answers, uncited. Conversations are private, retention-pruned, rate-limited per user and counted against the monthly AI token budget; remote corpus refresh is opt-in and `ACCESSFLOW_HELP_CORPUS_OFFLINE` pins an air-gapped install to what it shipped with. Guide: Ask the help assistant."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    123,
+    80,
+    109
+   ],
+   [
+    "replace",
+    123,
+    124,
+    109,
+    110,
+    [
+     "- **Network zones** — limit which datasources a user can see and act on by the client network the request comes from. Admins map IP ranges (CIDR) to datasource environments (development, staging, production, …) at `/admin/network-zones`; the client address is taken from `X-Forwarded-For` only when the request arrives through a configured trusted proxy, the longest matching range wins, and a datasource outside the caller's zone answers as not found on the datasource-scoped REST surface. Off by default; administrators are restricted too unless one toggle exempts them. Some surfaces (dashboards, behavior anomalies, attestation campaigns, …) are not covered yet, and a few views still show datasource names — see docs/07-security.md."
+    ]
+   ],
+   [
+    "equal",
+    124,
+    127,
+    110,
+    113
+   ],
+   [
+    "replace",
+    127,
+    128,
+    113,
+    114,
+    [
+     "- **Service accounts (non-human identities)** — CI pipelines, Terraform runs and AI agents get identities of their own instead of borrowing a person's key. A service account can never sign in interactively; it authenticates only with API keys an admin issues from the **Service accounts** page (shown once, rotated with a grace window so running jobs are not cut off, revoked instantly). Each account has its own role — **Read-only** by default — an MCP tool allow-list, per-minute / per-day request limits (every API key is rate-limited per identity: 429 + `Retry-After`, retried by every CI wrapper), and an activity view; service accounts are badged wherever people are listed. An account can name the person it acts *for* (`X-AccessFlow-On-Behalf-Of`, after that person consents): its permissions stay its own, the person is stamped on the submission and every audit row, and can no longer approve that submission. Accounts can also be declared in bootstrap config for GitOps. See `docs/22-service-accounts.md`."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    137,
+    114,
+    123
+   ],
+   [
+    "replace",
+    137,
+    140,
+    123,
+    126,
+    [
+     "- **API Access Governance (AF-500)** — govern outbound **API** calls (REST / SOAP / GraphQL / gRPC), not just databases. An admin registers an **API connector** (URL + auth + protocol + admin-defined default headers; secrets AES-256-GCM encrypted, or held in Vault / AWS Secrets Manager / Azure Key Vault as a secret reference) — including **OAuth2 with automatic token fetch, caching & refresh** (client-credentials / refresh-token / resource-owner password), so no bearer token is pasted by hand, and **mTLS client certificates**; secrets AccessFlow stores that pass a configurable age are flagged *Stale* (a reminder, never a block), and an admin replaces them with a one-step, audited **Rotate credentials** — uploads its schema (OpenAPI / WSDL / GraphQL SDL / gRPC proto, by paste, file upload, or URL fetch) which is parsed into a normalized operation catalog with read/write classification, and shares governed connectivity with the team via per-user permissions. A schema loaded from a URL can be re-checked on a schedule for **schema drift** (added, removed, changed, deprecated or reclassified operations, and the grants a removal affects), with nothing changing until an admin accepts the new revision (or, for a schema that opts in, automatically when the only change is new read operations), and a connector can opt into a **scheduled health check** that alerts admins once per outage. Users **compose calls like Postman** — query params, custom headers, raw / form-data / x-www-form-urlencoded / binary file bodies. Every call flows through the same machinery as a database query: AI risk scoring, attribute-based routing, multi-stage human approval (no self-approval), **connector-level response masking** (policies targeting a schema field, JSON path, XML/XPath, or regex — with a masking strategy and role / group / user reveal scoping) and **data-classification tags** (PII/PCI/PHI/GDPR/FINANCIAL/SENSITIVE that auto-derive a masking policy and raise the AI risk — AF-518), immutable response snapshots (downloadable in full), **paginated fetch** (one approved request collects every page of a list into a single masked result), **replay** of a finished call as a new governed submission and a **structural diff** of its response against the previous run (masked on both sides), W3C trace-context propagation (filterable by trace/span id), **dynamic variables** that compute a value per request and substitute it into headers, path, query or body via `{{name}}` placeholders — HMAC request signing, nonces, timestamps, idempotency keys — resolved *after* authentication so a signature can cover the freshly minted token, with opt-in per-request overrides for requesters who hold the grant (AF-613), **per-connector rate limits** (per minute and per day, with an optional per-user share — a standalone request over the limit is queued and runs on its own rather than failing, while a call inside a grouped request fails that step) and **cost attribution with a monthly call budget** and a usage report (reaching the budget alerts admins and can drive routing, but the budget never blocks a one-off call by itself), **routing policies** managed per connector in the UI or over REST (auto-approve, auto-reject, or require a set number of approvals by call type, verb, operation, AI risk or budget used — the way to turn a spent budget into a hard stop), break-glass, scheduled execution, and natural-language **text-to-API**. See `docs/17-api-governance.md`.",
+     "- **Deployment approval governance (epic AF-682)** — gate CI/CD **deployments** behind the same submit → AI → review → approve machinery. Admins define **deployment pipelines** (GitHub Actions, GitLab CI, Azure Pipelines, Jenkins, CircleCI, Bitbucket Pipelines, or generic) with ordered per-environment policies (required approvals, review-plan overrides, break-glass opt-in, a required ServiceNow / Jira change ticket) and per-user/per-group `can_trigger` / `can_break_glass` grants. A CI job triggers a deployment request over the REST API (API-key auth, idempotent on the CI run id), AI analyzes the release metadata, routing policies (environment / provider / version glob / risk / time window) can auto-approve, auto-reject or escalate, and the pipeline polls a **fail-closed deployment gate** until every approval is granted — with **freeze windows** (one-off or weekly recurring, `HOLD` or auto-`REJECT`), scheduled deploys, audited break-glass, post-deploy **outcome reporting** (success / failure / rollback) and a mandatory rollback retro-review. An environment can also **verify a release after it ships** — HTTP health checks and Prometheus queries sampled over a window after the pipeline reports success, flipping the deployment to failed (and notifying its approvers) when a check breaches, without ever rolling back on its own — and every CI wrapper can optionally wait for that verdict and fail the job. A deployment can also **ship the database changes it depends on**: the pipeline links the governed query requests (typically its migrations) to the deployment, the gate waits until each one has passed its own review, and on confirmation AccessFlow can run them in order — the first failure fails the deployment, with nothing rolled back. Native GitHub Action / GitLab CI / Azure Pipelines wrappers reduce the CI glue to one step, and the web UI ships the full surface: a deployment list + detail view (risk, approvals, releasability banner, outcome timeline), a reviewer queue with a rollback-review worklist, and pipeline administration incl. a copy-paste CI setup panel. Past the gate, AccessFlow tracks **which version is running where**: each environment carries free-form tags (customer / region / tier) and a current+previous version updated inside the execution and outcome transactions, surfaced as an org-wide **version matrix** with per-row drift (\"N versions / D days behind\" against the pipeline's newest successful release — read-time string comparison, no semver, no alerting), a per-environment deployment-history timeline, and drift badges on the deployment list and detail pages. **DORA metrics and approval-SLA reporting** close the loop: deployment frequency, lead time, change failure rate, time to restore, approval latency and timeout rate per pipeline and environment, computed at read time and shown on a `/deployment-metrics` page, exportable as a signed compliance report, while idle deployment reviews escalate to admins and nudge undecided reviewers (notify-only — escalation never widens who may approve). See docs/18-deployment-governance.md.",
+     "- **Schema change governance (epic #870)** — author a set of schema statements **once**, under a deployment pipeline, and promote it environment by environment (`dev → staging → prod`): an environment only receives a change set that already applied successfully on every lower environment bound to a database. Each statement is parsed with the target engine's own parser before it can be saved — data statements (`SELECT` / `INSERT` / `UPDATE` / `DELETE`) are refused, and a blocking SQL review rule refuses the save — and the list freezes, with a SHA-256 checksum, the moment it is first promoted. Promotion requires the DDL grant on the target datasource for everyone, **admins included**, is refused inside a freeze window, and runs as an ordered, reviewed request group. There is **no rollback**: statements run one by one, so a failure part-way leaves the environment `PARTIALLY_APPLIED`. An opt-in scheduled **schema drift** scan compares each environment against the previous one, a reference environment, or the snapshot taken after its last promotion — tables, columns and foreign keys, not indexes, constraints, defaults, views or type precision — and records findings to acknowledge; it never writes. See `docs/20-schema-change-governance.md`."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    143,
+    126,
+    129
+   ],
+   [
+    "replace",
+    143,
+    147,
+    129,
+    131,
+    [
+     "- **Release update hint (#836)** — every signed-in user sees the running version under the sidebar logo, and when a newer stable release exists it becomes a link straight to that release's entry on the public changelog. The check is one unauthenticated `GET` for a small static manifest, made at most once a day and off the request path — no install identifier, no telemetry — and `ACCESSFLOW_UPDATES_ENABLED=false` switches it off entirely for air-gapped installs.",
+     "- **Infrastructure as Code** — an official **Terraform / OpenTofu provider** (`bablsoft/accessflow`) and reusable **GitHub Actions** + **GitLab CI / Azure Pipelines templates** manage datasources, review plans, routing / row-security / masking policies, SQL review rulesets and custom rules, AI configs, and notification channels declaratively over the REST API. Pipelines authenticate with a **service-account API key** — issued from the Service accounts admin page, or declared in bootstrap config. See `docs/16-iac.md`."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    160,
+    131,
+    144
+   ],
+   [
+    "replace",
+    160,
+    163,
+    144,
+    145,
+    [
+     "For the full request flow, technology stack table, and component-level diagrams, see `docs/02-architecture.md`."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    166,
+    145,
+    148
+   ],
+   [
+    "replace",
+    166,
+    167,
+    148,
+    149,
+    [
+     "|Layer|Stack|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    149,
+    150
+   ],
+   [
+    "replace",
+    168,
+    182,
+    150,
+    164,
+    [
+     "|Backend runtime|Java 25, virtual threads|",
+     "|Backend framework|Spring Boot 4, Spring Modulith 2, Spring Security, Spring Data JPA, Spring AI 2.1|",
+     "|Internal database|PostgreSQL 18|",
+     "|Migrations|Flyway|",
+     "|Target databases|**SQL:** PostgreSQL, MySQL, MariaDB, Oracle, Microsoft SQL Server, ClickHouse via the declarative connector catalog (one-click driver install) — plus any JDBC-compatible engine via an admin-uploaded custom driver JAR. **NoSQL:** MongoDB, Couchbase, Redis, Apache Cassandra, ScyllaDB, Elasticsearch, OpenSearch, Amazon DynamoDB, and Neo4j (native engine plugins, installed on demand). **Cloud data warehouses:** Snowflake, Google BigQuery, and Databricks SQL (native-auth engine plugins, installed on demand)|",
+     "|Frontend|React 19, Vite 8, TypeScript 6, Ant Design 6, CodeMirror 6, Yjs (collaborative editing)|",
+     "|Server state|TanStack Query 5|",
+     "|Client state|Zustand 5|",
+     "|Cache & locks|Redis 8 (JWT refresh-token revocation, ShedLock locks for `@Scheduled` jobs)|",
+     "|AI backends|OpenAI, Anthropic, Ollama, any OpenAI-compatible endpoint, Hugging Face (Inference Providers router or local TGI) for analysis; OpenAI, Ollama, OpenAI-compatible, Hugging Face, Voyage AI for embeddings (admin-configurable per organization)|",
+     "|Auth|JWT RS256 + optional SAML 2.0 SSO and OAuth 2.0 / OIDC (Google, GitHub, GitHub Enterprise Server, Microsoft, GitLab, self-managed GitLab built in); SCIM 2.0 provisioning for IdP-driven user & group lifecycle|",
+     "|Observability|Micrometer Tracing + OpenTelemetry (OTLP export), Prometheus metrics (Actuator), pre-built Grafana dashboards, structured JSON logging|",
+     "|Deploy|Docker Compose, Helm 3|",
+     "|Infrastructure as Code|Official Terraform / OpenTofu provider (Go, terraform-plugin-framework) + reusable GitHub Actions and GitLab CI / Azure Pipelines templates (incl. a deployment-approval gate that can ship linked migration queries)|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    184,
+    164,
+    166
+   ],
+   [
+    "delete",
+    184,
+    186,
+    166,
+    166
+   ],
+   [
+    "equal",
+    186,
+    202,
+    166,
+    182
+   ],
+   [
+    "replace",
+    202,
+    203,
+    182,
+    183,
+    [
+     "> ⚠️ The root `docker-compose.yml` embeds **demo-only** JWT and encryption keys so it works out of the box. Do not point it at real customer data; for anything beyond evaluation, follow the production-style configuration in `docs/09-deployment.md`."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    227,
+    183,
+    207
+   ],
+   [
+    "replace",
+    227,
+    228,
+    207,
+    208,
+    [
+     "The API comes up on `http://localhost:8080` and the SPA on `http://localhost:5173`. Required environment variables (`DB_PASSWORD`, `ENCRYPTION_KEY`, `JWT_PRIVATE_KEY`, …) are documented in `docs/09-deployment.md` and the env-var table in `CLAUDE.md`."
+    ]
+   ],
+   [
+    "equal",
+    228,
+    239,
+    208,
+    219
+   ],
+   [
+    "replace",
+    239,
+    240,
+    219,
+    220,
+    [
+     "The running backend exposes its version at `GET /actuator/info` (`build.version`); the frontend shows it under the brand mark in the sidebar. Maintainers cut a release by running the `Release` workflow from the Actions tab with a semver `version` input — see `docs/09-deployment.md → Releases` for what the pipeline does."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    249,
+    220,
+    229
+   ],
+   [
+    "replace",
+    249,
+    253,
+    229,
+    230,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    262,
+    230,
+    239
+   ],
+   [
+    "replace",
+    262,
+    263,
+    239,
+    240,
+    [
+     "`docs/09-deployment.md → Bootstrap configuration`."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    264,
+    240,
+    241
+   ],
+   [
+    "replace",
+    264,
+    268,
+    241,
+    243,
+    [
+     "Full reference: `charts/accessflow/README.md`",
+     "and `docs/09-deployment.md`."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    275,
+    243,
+    250
+   ],
+   [
+    "replace",
+    275,
+    304,
+    250,
+    251,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    251,
+    252
+   ],
+   [
+    "delete",
+    305,
+    307,
+    252,
+    252
+   ],
+   [
+    "equal",
+    307,
+    310,
+    252,
+    255
+   ],
+   [
+    "replace",
+    310,
+    311,
+    255,
+    256,
+    [
+     "|File|Description|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    256,
+    257
+   ],
+   [
+    "replace",
+    312,
+    337,
+    257,
+    280,
+    [
+     "|`docs/01-overview.md`|Executive summary, problem statement, goals, non-goals|",
+     "|`docs/02-architecture.md`|System architecture, service descriptions, technology stack|",
+     "|`docs/03-data-model.md`|Entity schemas, columns, enums, indexes|",
+     "|`docs/04-api-spec.md`|REST endpoints, WebSocket events, payload examples|",
+     "|`docs/05-backend.md`|Modulith layout, proxy engine, workflow state machine, AI analyzer, scheduled jobs|",
+     "|`docs/06-frontend.md`|Frontend structure, routing, state management, SQL editor|",
+     "|`docs/07-security.md`|Auth, RBAC matrix, credential encryption, audit integrity|",
+     "|`docs/08-notifications.md`|Event types; Email, Slack, Webhook, Discord, Telegram, Microsoft Teams, PagerDuty, ServiceNow, and Jira channel config; ticketing bi-directional sync; signed payload schema|",
+     "|`docs/09-deployment.md`|Docker Compose, Helm, environment-variable reference|",
+     "|`docs/11-development.md`|Local setup, testing strategy, coding standards, Git workflow|",
+     "|`docs/12-roadmap.md`|v1.0 → v2.x milestone scope|",
+     "|`docs/13-mcp.md`|MCP server, identity-scoped API keys (personal or service-account), exposed tools|",
+     "|`docs/14-connectors.md`|Declarative connector catalog — manifests, install lifecycle, release artifacts|",
+     "|`docs/15-engine-sdk.md`|Engine-plugin SDK — authoring guide for native (non-JDBC) engines|",
+     "|`docs/16-iac.md`|Infrastructure as Code — Terraform/OpenTofu provider, CI Actions, authenticating pipelines with a service account, registry publishing|",
+     "|`docs/17-api-governance.md`|API Access Governance — govern outbound REST/SOAP/GraphQL/gRPC calls: connectors, schema ingestion, permissions, the submit → AI → review → execute pipeline, masking, dynamic variables, decision trace, replay and response diff, schema drift and connector health, rate limits and call budgets|",
+     "|`docs/18-deployment-governance.md`|Deployment Approval Governance — gate CI/CD deployments: pipelines, environments, trigger grants, the fail-closed gate, freeze windows, change tickets, break-glass, outcome reporting, post-deployment verification|",
+     "|`docs/19-sql-review.md`|Deterministic SQL Review Rules — the named rule catalog, per-environment `OFF` / `WARN` / `BLOCK` severity, ruleset resolution, the submission chokepoint (`BLOCK` escalates, never rejects), live editor lint, documented exemptions|",
+     "|`docs/20-schema-change-governance.md`|Schema Change Governance — governed DDL change sets authored once under a deployment pipeline: the \"not DML\" validation gate and what it admits, deterministic-SQL-review `BLOCK` refusing the save, freeze-on-promotion, the statements checksum, the statement cap, promotion along the environment ladder, and the scheduled schema drift job with its fidelity limits|",
+     "|`docs/21-aggregate-disclosure.md`|Aggregate Disclosure Guard (design) — what a minimum-group-size rule would and would not protect against, where it would be enforced, and why v1 detects aggregates over classified data rather than suppressing results|",
+     "|`docs/22-service-accounts.md`|Service Accounts — non-human identities for CI, IaC and AI agents: API-key-only sign-in, narrow roles, graced key rotation, the MCP tool allow-list, per-identity rate limits, on-behalf-of attribution that never widens permissions, declarative-vs-UI ownership|",
+     "|Integrations &amp; boundaries|Every way into AccessFlow (web UI, REST API, MCP, Terraform, CI, SCIM, SSO) and what it is not — no ODBC/JDBC/ADO.NET driver, no database wire protocol, no hosted edition|",
+     "|Changelog|Every stable release, newest first, one permanent link per version — what a self-hosted install's update hint opens|"
+    ]
+   ],
+   [
+    "equal",
+    337,
+    368,
+    280,
+    311
+   ],
+   [
+    "replace",
+    368,
+    372,
+    311,
+    312,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    374,
+    312,
+    314
+   ],
+   [
+    "replace",
+    374,
+    377,
+    314,
+    315,
+    [
+     "See `docs/11-development.md` for the full testing strategy and `CLAUDE.md` for the per-class coverage-parity rule."
+    ]
+   ],
+   [
+    "equal",
+    377,
+    379,
+    315,
+    317
+   ],
+   [
+    "replace",
+    379,
+    388,
+    317,
+    318,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    389,
+    318,
+    319
+   ],
+   [
+    "delete",
+    389,
+    390,
+    319,
+    319
+   ],
+   [
+    "equal",
+    390,
+    391,
+    319,
+    320
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "0d4b562a49da+2": {
+  "fn": "lxgczg/HappySunshine",
+  "clean_ver": "2",
+  "raw_lines": 14,
+  "ops": [
+   [
+    "equal",
+    0,
+    14,
+    0,
+    14
+   ],
+   [
+    "replace",
+    14,
+    16,
+    14,
+    16,
+    [
+     "HS Logo",
+     " HappySunshine数据库迁移工具是由C语言编写的多进程多线程程序，支持多种数据库之间的高效数据同步、数据离线（数据库宕机）抽取等，安装简便、简单配置即可使用，功能还在逐步完善中（其实是还在陆续补充新知识），有什么好的建议，大家可以在评论或私信告知。"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    19,
+    16,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "HS"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    43,
+    20,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "HS"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    88,
+    44,
+    88
+   ],
+   [
+    "replace",
+    88,
+    91,
+    88,
+    91,
+    [
+     "1 | 支持不可见数据抽取，对应误删、误改恢复场景。 | PG数据离线抽取功能。",
+     "2 | 支持range + multirange 全 12 种类型数据抽取。 | PG数据离线抽取功能。",
+     "3 | 修复时间戳、日期类型正负无穷解析错误BUG。 | PG数据离线抽取功能。"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    91,
+    92
+   ],
+   [
+    "replace",
+    92,
+    95,
+    92,
+    95,
+    [
+     "5 | 修复某些场景下解析pg_attribute字典表失败BUG。 | PG数据离线抽取功能。",
+     "6 | 部分数据类型解析逻辑优化。 | PG数据离线抽取功能。",
+     "7 | 用户体验大幅度优化。 | PG数据离线抽取功能。"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    98,
+    95,
+    98
+   ],
+   [
+    "replace",
+    98,
+    99,
+    98,
+    99,
+    [
+     "|序号|类别|功能模块|说明/备注|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    99,
+    100
+   ],
+   [
+    "replace",
+    100,
+    112,
+    100,
+    112,
+    [
+     "1\t|在线迁移| Gbase8a到8a数据迁移 | INSERT、LOAD方式迁移，表定义及其他暂不支持。 |",
+     "2\t| | PG到Gbase8a数据迁移 | INSERT方式迁移，表定义及其他暂不支持。 |",
+     "3\t| | PG到DM数据迁移 | INSERT方式迁移，表定义及其他暂不支持。 |",
+     "4\t| | 多线程并发加载单表数据 | |",
+     "5\t| | 多进程并发加载单表数据 | 源端库为PG，迁移表包含单一整型主键，进程数设置大于1时，支持此项。 |",
+     "6\t|离线抽取| PG 数据离线抽取支持表、模式、单库级 | 抽取底层数据文件数据落地为COPY文本。 |",
+     "7\t| | PG 59种数据类型离线抽取 | 59种数据类型、非易失默认值。具体类型见下文的支持列表。 |",
+     "8\t| | PG 普通表定义抽取59种数据类型、非空、非易失默认值。 | PG 序列定义、当前值抽取\t序列定义、序列当前值。 |",
+     "9\t| | PG 普通表单表并行解析 | |",
+     "10\t| | PG COPY语句生成 | |",
+     "11\t| | PG 支持版本14 | 验证版本为14.5、14.24、14.25，PG大版本一致情况下，小版本间底层存储无改动。|",
+     "12\t| | PG 误DELETE、UPDATE数据抽取。 | 不可见数据抽取。 |"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    219,
+    112,
+    219
+   ],
+   [
+    "replace",
+    219,
+    225,
+    219,
+    225,
+    [
+     "int4range |√",
+     "int8range |√",
+     "numrange |√",
+     "tsrange |√",
+     "tstzrange |√",
+     "daterange |√"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    259,
+    225,
+    259
+   ],
+   [
+    "replace",
+    259,
+    260,
+    259,
+    260,
+    [
+     "GITHUB-HappySunshine-release版下载地址"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    268,
+    260,
+    268
+   ],
+   [
+    "replace",
+    268,
+    271,
+    268,
+    271,
+    [
+     "4\t| 模式名 |指定模式名，'*'代表所有模式。",
+     "5\t| 表名 |指定表名，'*'代表所有表。",
+     "6\t| 线程数 |例如3，支持1 - N。"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    271,
+    272
+   ],
+   [
+    "replace",
+    272,
+    273,
+    272,
+    273,
+    [
+     "8\t| 日志级别 |建议为2，支持值如下： 0 : Error 1 : Warning 2 : Info 3 : Extra 4 : Trace"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    279,
+    273,
+    279
+   ],
+   [
+    "replace",
+    279,
+    281,
+    279,
+    281,
+    [
+     "3|Level|迁移级别。 1:表级迁移，SpecifiedTab生效。 2:库级迁移，MigrationDb、BlackList生效。",
+     "4|OsInfo|LOAD数据时使用。 样例：'工具所在操作系统IP;操作系统用户;操作系统用户密码;'长度同下方的数据库IP;数据库用户名;数据库用户密码;"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    283,
+    281,
+    283
+   ],
+   [
+    "replace",
+    283,
+    284,
+    283,
+    284,
+    [
+     "7|MigrationType|迁移类型，支持0、1、2。 0 : Gbase8a -> Gbase8a 1 : PostgreSql -> Gbase8a 2 : PostgreSql -> Dm"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    285,
+    284,
+    285
+   ],
+   [
+    "replace",
+    285,
+    289,
+    285,
+    289,
+    [
+     "9|ConnInfo|样例：'IP;数据库用户名;数据库用户密码;数据库名;数据库端口号;数据连接字符集;' 1、单个IP长度限制19，数据库IP地址。 2、单个用户名长度限制19，数据库用户名。 3、单个用户名密码长度限制29，数据库密码。 4、单个数据库名长度限制29，数据库名。 5、数据库端口。 6、长度限制9，数据库连接字符集，支持utf8和gbk，如果是达梦连接，需填写数字，对照表如下： （1）UTF8 1 （2）GBK 2 （3）BIG5 3 （4）ISO_8859_9 4 （5）EUC_JP 5 （6）EUC_KR 6 （7）KOI8R 7 （8）ISO_8859_1 8 （9）SQL_ASCII 9 （10）GB18030 10 （11）ISO_8859_11 11",
+     "10|MigrationDb|库级迁移参数，单个数据库名长度限制29，需要迁移的数据库名。 MigrationType为1的情况下，此为PG的模式名。",
+     "11|BlackList|库级迁移参数，支持128个表，黑名单，表名，长度限制参考Db。 和MigrationDb一起使用可以。",
+     "12|SpecifiedTab|（1）MigrationType为0的情况下，表级迁移参数,格式:'源端查询字段;源端库名;源端表名;源端过滤条件;目的端插入字段;目的端库名;目的端表名;' （2）MigrationType为1的情况下，表级迁移参数,格式:'源端查询字段;源端模式名;源端表名;源端过滤条件;目的端插入字段;目的端库名;目的端表名;' （3）如果没有特定条件，可以不写，但必须有分隔符，举例如下：';czg;testtab;;;zxj;NewTab;' 这样相当于testtab迁移到NewTab，没有任何特殊条件。 这个可以有多个标签，想迁移多少张表就写几个标签。"
+    ]
+   ],
+   [
+    "equal",
+    289,
+    323,
+    289,
+    323
+   ],
+   [
+    "replace",
+    323,
+    329,
+    323,
+    324,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    372,
+    324,
+    367
+   ],
+   [
+    "replace",
+    372,
+    377,
+    367,
+    368,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    384,
+    368,
+    375
+   ],
+   [
+    "replace",
+    384,
+    398,
+    375,
+    376,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    406,
+    376,
+    384
+   ],
+   [
+    "replace",
+    406,
+    473,
+    384,
+    385,
+    [
+     "…（67 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    474,
+    385,
+    386
+   ],
+   [
+    "replace",
+    474,
+    475,
+    386,
+    387,
+    [
+     "### （2）PostgreSql -> Gbase8a"
+    ]
+   ],
+   [
+    "equal",
+    475,
+    479,
+    387,
+    391
+   ],
+   [
+    "replace",
+    479,
+    546,
+    391,
+    392,
+    [
+     "…（67 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    546,
+    547,
+    392,
+    393
+   ],
+   [
+    "replace",
+    547,
+    548,
+    393,
+    394,
+    [
+     "### （3）PostgreSql -> Dm"
+    ]
+   ],
+   [
+    "equal",
+    548,
+    552,
+    394,
+    398
+   ],
+   [
+    "replace",
+    552,
+    619,
+    398,
+    399,
+    [
+     "…（67 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    619,
+    622,
+    399,
+    402
+   ],
+   [
+    "replace",
+    622,
+    623,
+    402,
+    403,
+    [
+     "和开源ETL工具Kettle进行对比测试。 由于本人测试条件有限（所有的数据库和工具都部署在一个虚机里），如果大家有条件可以在性能更好的环境下测试，迁移效率肯定会比下面的结果更好。"
+    ]
+   ],
+   [
+    "equal",
+    623,
+    626,
+    403,
+    406
+   ],
+   [
+    "replace",
+    626,
+    627,
+    406,
+    407,
+    [
+     "HappySunshine|43690（INSERT） 98304（LOAD）|43690|78643"
+    ]
+   ],
+   [
+    "equal",
+    627,
+    635,
+    407,
+    415
+   ],
+   [
+    "replace",
+    635,
+    647,
+    415,
+    416,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    647,
+    653,
+    416,
+    422
+   ],
+   [
+    "replace",
+    653,
+    665,
+    422,
+    423,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    665,
+    671,
+    423,
+    429
+   ],
+   [
+    "replace",
+    671,
+    683,
+    429,
+    430,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    683,
+    689,
+    430,
+    436
+   ],
+   [
+    "replace",
+    689,
+    700,
+    436,
+    437,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    700,
+    704,
+    437,
+    441
+   ],
+   [
+    "replace",
+    704,
+    705,
+    441,
+    442,
+    [
+     "INSERT"
+    ]
+   ],
+   [
+    "equal",
+    705,
+    706,
+    442,
+    443
+   ],
+   [
+    "replace",
+    706,
+    707,
+    443,
+    444,
+    [
+     "INSERT"
+    ]
+   ],
+   [
+    "equal",
+    707,
+    709,
+    444,
+    446
+   ],
+   [
+    "replace",
+    709,
+    710,
+    446,
+    447,
+    [
+     "INSERT"
+    ]
+   ],
+   [
+    "equal",
+    710,
+    711,
+    447,
+    448
+   ],
+   [
+    "replace",
+    711,
+    712,
+    448,
+    449,
+    [
+     "INSERT"
+    ]
+   ],
+   [
+    "equal",
+    712,
+    715,
+    449,
+    452
+   ],
+   [
+    "replace",
+    715,
+    717,
+    452,
+    454,
+    [
+     "INSERT",
+     "测试步骤大家可以参考之前写的博客《Kettle-学习-03-PostgreSql迁移至达梦DM》"
+    ]
+   ],
+   [
+    "equal",
+    717,
+    718,
+    454,
+    455
+   ],
+   [
+    "replace",
+    718,
+    720,
+    455,
+    457,
+    [
+     "INSERT",
+     "测试步骤大家可以参考之前写的博客《Kettle-学习-02-PostgreSql迁移至Gbase8a》"
+    ]
+   ],
+   [
+    "equal",
+    720,
+    721,
+    457,
+    458
+   ],
+   [
+    "replace",
+    721,
+    723,
+    458,
+    460,
+    [
+     "INSERT",
+     "测试步骤大家可以参考之前写的博客《Kettle-学习-01-Gbase8a迁移至Gbase8a》"
+    ]
+   ],
+   [
+    "equal",
+    723,
+    753,
+    460,
+    490
+   ],
+   [
+    "replace",
+    753,
+    760,
+    490,
+    491,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    760,
+    767,
+    491,
+    498
+   ],
+   [
+    "replace",
+    767,
+    773,
+    498,
+    499,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    773,
+    780,
+    499,
+    506
+   ],
+   [
+    "replace",
+    780,
+    788,
+    506,
+    507,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    788,
+    795,
+    507,
+    514
+   ],
+   [
+    "replace",
+    795,
+    806,
+    514,
+    515,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    806,
+    813,
+    515,
+    522
+   ],
+   [
+    "replace",
+    813,
+    832,
+    522,
+    523,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    832,
+    840,
+    523,
+    531
+   ],
+   [
+    "replace",
+    840,
+    847,
+    531,
+    532,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    847,
+    863,
+    532,
+    548
+   ],
+   [
+    "replace",
+    863,
+    891,
+    548,
+    549,
+    [
+     "…（28 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    891,
+    899,
+    549,
+    557
+   ],
+   [
+    "replace",
+    899,
+    927,
+    557,
+    558,
+    [
+     "…（28 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    927,
+    933,
+    558,
+    564
+   ],
+   [
+    "replace",
+    933,
+    935,
+    564,
+    566,
+    [
+     "单线程 |4.472\t|2.4",
+     "多线程（3线程）\t|1.830 |2.4"
+    ]
+   ],
+   [
+    "equal",
+    935,
+    939,
+    566,
+    570
+   ],
+   [
+    "replace",
+    939,
+    941,
+    570,
+    572,
+    [
+     "单线程 |1.273\t|3.6",
+     "多线程（3线程）\t|0.348 |3.6"
+    ]
+   ],
+   [
+    "equal",
+    941,
+    945,
+    572,
+    576
+   ],
+   [
+    "replace",
+    945,
+    947,
+    576,
+    578,
+    [
+     "Free\t|1、单表数据文件大小小于100MB。 2、线程数最多支持2。 3、免费使用一年，续期请联系作者。",
+     "Pro |功能上无限制，需相应许可请联系作者。"
+    ]
+   ],
+   [
+    "equal",
+    947,
+    953,
+    578,
+    584
+   ],
+   [
+    "replace",
+    953,
+    955,
+    584,
+    586,
+    [
+     "1\t|操作系统版本 |必要",
+     "2\t|CPU型号 |必要"
+    ]
+   ],
+   [
+    "equal",
+    955,
+    956,
+    586,
+    587
+   ],
+   [
+    "replace",
+    956,
+    961,
+    587,
+    592,
+    [
+     "4\t|数据库版本 |必要",
+     "5\t|问题 \\| 需求 |必要",
+     "6\t|Bug复现方法 |Bug必要",
+     "7\t|报错截图 |Bug必要",
+     "8\t|core文件 |Bug必要"
+    ]
+   ],
+   [
+    "equal",
+    961,
+    965,
+    592,
+    596
+   ],
+   [
+    "replace",
+    965,
+    969,
+    596,
+    600,
+    [
+     "WeChat | Ldqczgsun",
+     "Email | 2263143197@qq.com",
+     "CSDN Blog | 阳光九叶草LZL",
+     "QQ | 2263143197"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "0a1eb0e49dc7+2": {
+  "fn": "Yyilin001/ilMli",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**简体中文** | English"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    20,
+    8,
+    18,
+    [
+     "iOS / iPadOS",
+     "macOS",
+     "Android",
+     "Flutter",
+     "Admin Web",
+     "Backend",
+     "Protocol",
+     "PostgreSQL-4169E1?logo=postgresql&logoColor=white)",
+     "LiveKit",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    22,
+    18,
+    20
+   ],
+   [
+    "replace",
+    22,
+    49,
+    20,
+    21,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    51,
+    21,
+    23
+   ],
+   [
+    "replace",
+    51,
+    52,
+    23,
+    24,
+    [
+     "1. **单一协议合同，多端纯原生实现**：`Protocol/im_realtime/realtime.proto`（`protocol 1`）是全栈唯一线协议真源。Apple、Android 与 Flutter 各自以原生语言（Swift 6 / Kotlin 2.2 / Dart 3.14）实现完整客户端 SDK，避免跨语言桥接带来的内存拷贝、线程模型冲突、包体积膨胀与调试黑盒。"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    24,
+    27
+   ],
+   [
+    "replace",
+    55,
+    68,
+    27,
+    38,
+    [
+     "|架构层次|服务端 (`IMServer`)|Apple 原生 (`IMApp` · iOS / macOS)|Android 原生 (`compose-im`)|Flutter 跨平台 (`flutter-im`)|Web 管理后台 (`IMAdminWeb`)|",
+     "|---|---|---|---|---|---|",
+     "|**语言与运行时**|Swift 6.4.2（严格并发检查）|Swift 6.4.2（`@MainActor` / `actor`）|Kotlin 2.2 + Coroutines / Flow|Dart 3.14+ / Flutter Stable|TypeScript 7 + React 19 + Vite 8|",
+     "|**实时长连接传输**|SwiftNIO + BoringSSL TLS 1.3|`Network.framework` (`NWConnection`) 非阻塞状态流|Socket + TLS 1.3（API 26–28 Conscrypt / API 29+ 平台原生）|`SecureSocket` (TLS 1.3) + 异步帧解码流|—（纯管理控制面）|",
+     "|**HTTP / API 层**|Vapor 5 (`5.0.0-beta.7`)|`URLSession` + 端点预算调度器|`HttpURLConnection` / TLS 会话绑定|纯 Dart HTTP 客户端 + 路由白名单|同源 `fetch` + `__Host-` Cookie|",
+     "|**协议与帧压缩**|SwiftProtobuf + `IMCompression` (`zlib`)|SwiftProtobuf + `IMCompression`|Protobuf Java Lite + `:im-compression`|`protobuf` + `im_compression`|REST JSON (`X-IM-Admin: 1`)|",
+     "|**持久化与同步存储**|PostgreSQL 16 (`im-current-1` / `PostgresNIO`)|`IMClientKit` (`GRDB` SQLite WAL + Keychain)|`:im-client` (Android SQLite WAL + Keystore)|`im_client_kit` (`sqlite3` FFI WAL)|PostgreSQL `im_admin` / `im_compliance`|",
+     "|**本地全文子串搜索**|—（客户端本地检索，零服务端隐私索引暴露）|`MessageSubstringSearch`（character-gram FTS5）|`:message-substring-search`（SQLite FTS5）|`im_message_search`（SQLite FTS5）|管理审计与合规受控检索|",
+     "|**会话列表与消息列表引擎**|—|`RankedSortedMap` (Arena Treap + 120Hz 行级 `@Observable`) · 非翻转 `UICollectionView` / `NSTableView`|`PersistentList` `RoomSections` · 双游标归并 `LazyColumn` + `SettledScroll`|GC 友好顺序统计 Treap `ConversationIndex` · 自定义双向锚点 Sliver `im_chat_list`|Ant Design Table + UUID 游标分页|",
+     "|**媒体占位与分片流**|本地安全卷（固定 `fd`）/ 阿里云 OSS + ClamAV|`SwiftThumbHash` + `ProgressivePixelReveal` + `MediaRangeCore`|`:thumbhash` + `:progressive-pixel-reveal` (AGSL) + `:media-range-core` + Coil 3|`im_thumbhash` + `im_progressive_reveal` + `im_media_range`|合规原件保全锁定（Hold）|",
+     "|**实时音视频通话**|`CallControlService` + `LiveKitMediaProvider`|`LiveKit` Swift SDK + CallKit / 桌面悬浮来电|`livekit-android` + 前台通话服务 + `CallOverlay`|`livekit_client` + 原生通话音频通道桥接|24h 通话量与接通率监控|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    92,
+    38,
+    62
+   ],
+   [
+    "replace",
+    92,
+    93,
+    62,
+    63,
+    [
+     "- **超大群（`capacity_class = 'large'`）纯读扩散架构**：500 人以下普通群与私聊兼具房间日志与个人同步唤醒；超过 500 人的超大群自动采用**纯读扩散**——普通群消息对 `im.user_sync_log` **零写放大**，通过在线成员分段直推、`@提及` / `@all` 定向投递以及重连后批量 `RoomSyncStateBatch` / `RoomLatestVisibleBatch` 游标对账收敛，容量合同基线支持单群 `100,000` 成员（详见 `standard-100k.md`）。"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    96,
+    63,
+    66
+   ],
+   [
+    "replace",
+    96,
+    97,
+    66,
+    67,
+    [
+     "- **1 MiB 分块校验区间流与渐进像素揭示**：三端通过 `MediaRangeCore`（Swift 独立公开 SPM 包 `MediaRangeCore 1.0.0`、Kotlin `:media-range-core`、Dart `im_media_range`）合并重叠读取区间、计算缺失块并按 1 MiB 分块清单逐块校验 SHA-256；图片从 `ThumbHash` 占位平滑过渡至 `ProgressivePixelReveal` 渐进像素揭示着色器（Android API 33+ AGSL 着色器 / API 26–32 兼容回退），彻底消除大图加载闪烁与尺寸跳动。"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    101,
+    67,
+    71
+   ],
+   [
+    "replace",
+    101,
+    104,
+    71,
+    74,
+    [
+     " - **双端同时呼叫撞车（Glare）自动合并**：双方几乎同时向对方发起同类型呼叫时自动合并为同一通会话并直接签发入房凭据；",
+     " - **同账号多端秒级消铃**：任一登录设备接听或拒接后，同账号其余响铃设备立即收到 `CallDismissed` 停止响铃；",
+     " - **结构化通话记录落库**：通话结束自动向聊天时间线写入 `CallRecord` 消息，按主叫/被叫视角精准展示“已取消 / 对方已取消 / 已拒绝 / 对方未接听 / 通话时长 `mm:ss`”。"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    109,
+    74,
+    79
+   ],
+   [
+    "replace",
+    109,
+    116,
+    79,
+    84,
+    [
+     " - **核心指标与实时监控**：24 小时消息量、通话接通率、活跃物理媒体存储去重容量、网关在线人数，以及每 15 秒刷新的 PostgreSQL / Policy Owner / Account / Gateway TLS 协议握手 / Actor 集群健康探针；",
+     " - **用户、设备与封禁审计**：按 UUID / `@handle` / 昵称子串检索用户与设备，支持乐观版本校验的设备强制下线，支持 1 小时 / 1 天 / 7 天 / 30 天 / 永久封禁（自动撤销设备凭据并隐藏头像，后台每 15 秒扫描到期封禁并以 `admin:system.expiry` 自动解封），全部写操作先登记操作 ID 形成不可篡改审计日志。",
+     "- **三权分立合规调取与证据保全中心**（默认关闭，需独立反向代理密钥 `X-IM-Compliance-Gate` 与防重放个人 TOTP 动态码，详见 `IMAdminWeb/COMPLIANCE.md`）：",
+     " - 严格分离调查员（`investigator`）、审批员（`approver`，仅审批无正文查看权，服务端强拒自批）与审计员（`auditor`），且与普通后台管理员完全隔离；",
+     " - 支持最多 31 天时间窗受控检索，或勾选**“仅保全、不授予正文查看权”**按消息 UUID 锁定证据；保全通过数据库触发器与 `im.compliance_media_held(uuid)` 固定原件与历史修订，直到最后一份案件保全经审批解除前严禁任何清理任务物理删除。"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    125,
+    84,
+    93
+   ],
+   [
+    "replace",
+    125,
+    161,
+    93,
+    94,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    171,
+    94,
+    104
+   ],
+   [
+    "replace",
+    171,
+    181,
+    104,
+    105,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    183,
+    105,
+    107
+   ],
+   [
+    "replace",
+    183,
+    191,
+    107,
+    115,
+    [
+     "|字节偏移|字段|长度与类型|说明|",
+     "|---|---|---|---|",
+     "|`0..1`|`magic`|`2 Bytes` (`UInt16`)|固定魔数 `\"IM\"`（`0x494D`），前缀不匹配立即断开连接|",
+     "|`2`|`version`|`1 Byte` (`UInt8`)|线协议版本（仅首个 `ClientHello` 协商帧为 `0`，协商完成后固定为 `1`）|",
+     "|`3`|`flags`|`1 Byte` (`UInt8`)|位掩码：`0x01` 表示载荷经 RFC 1950 `zlib` 压缩（≥1 KiB 且压缩有效时启用）；`0x02` 表示 `GroupEventPage` 请求 ID 绑定；未知标志位直接拒绝|",
+     "|`4..5`|`command`|`2 Bytes` (`UInt16`)|命令码（握手/认证/心跳为 `1..6`，业务帧与 `Envelope.body` 字段号严格 1:1 交叉校验）|",
+     "|`6..13`|`request_id`|`8 Bytes` (`UInt64`)|客户端请求使用单调非零关联 ID；服务端主动推送帧固定为 `0`|",
+     "|`14..17`|`payload_len`|`4 Bytes` (`UInt32`)|紧随其后的 Protobuf 载荷字节长度（常规帧上限 `64 KiB`，幂等发送帧 `127..129` 上限 `1 MiB + 4 KiB` = `1,052,672 B`）|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    200,
+    115,
+    124
+   ],
+   [
+    "replace",
+    200,
+    224,
+    124,
+    125,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    237,
+    125,
+    138
+   ],
+   [
+    "delete",
+    237,
+    239,
+    138,
+    138
+   ],
+   [
+    "equal",
+    239,
+    247,
+    138,
+    146
+   ],
+   [
+    "replace",
+    247,
+    250,
+    146,
+    149,
+    [
+     "- **Apple 原生端（`IMApp` + 独立零依赖包 `RankedSortedMap`）**（详见 会话列表性能优化方案）：",
+     " - **Arena 顺序统计树（Order-Statistic Treap）**：以连续内存 `ContiguousArray<Node>` + `Int32` 下标 + `freeList` 复用槽位替代指针树节点，消除单节点堆分配与 ARC 开销；从 SQLite 有序集加载时走**单调栈笛卡尔树 $O(n)$ 线性时间构建**，单条跃升、置顶、删除与按排名随机访问均为 $O(\\log n)$（10 万会话规模下写操作较有序数组快 **5 ～ 7.7 倍**）。",
+     " - **后台 Actor 重排 + 结构与行内容解耦 + 120Hz 帧合并提交**：所有 Treap 更新与有序 ID 物化均在后台 `ConversationListIndexActor` 完成，主线程仅做 $O(1)$ 不可变集合引用交换；外层 `ForEach` 仅观察 `[RoomID]` 结构数组，`ConversationRowNodeStore` 仅对当前视口可见的 ~20 行按需挂载单行 `@Observable ConversationRowNode`。配合 80–120Hz `CADisplayLink` 按帧合并提交与**滚动排序冻结（`isOrderFrozen`）**，下滑浏览期间屏幕外会话无论如何高频更新，外层列表结构重算次数均为 **`structRevs = 0`**。在 **iPhone 17 Pro Max 真机 100,000 会话 + 1,000 条/秒持续写入**压测下实测帧率稳定在 **119.1 ～ 119.5 FPS（P95 帧耗时 `8.3 ms`）**。"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    251,
+    149,
+    150
+   ],
+   [
+    "replace",
+    251,
+    252,
+    150,
+    151,
+    [
+     " - 针对 Dart 分代追踪 GC 实现了单对象节点版**顺序统计 Treap**，支持 $O(n)$ 笛卡尔树重建、$O(\\log n + K)$ 视口区间切片，以及**单遍遍历原地更新判定 `replaceOrRemove`**——当会话摘要更新后新排序键仍严格位于其中序前驱与后继之间时，直接原地替换节点载荷并返回 `reordered = false`，避免无意义的树旋转与外层 Sliver 结构刷新。"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    253,
+    151,
+    152
+   ],
+   [
+    "replace",
+    253,
+    254,
+    152,
+    153,
+    [
+     " - 基于 `kotlinx.collections.immutable.PersistentList` 在每次收件箱快照提交时单遍惰性派生 `visible`（主收件箱）、`archived`（归档箱）与总未读数（无归档会话时零额外集合分配直接共享引用），配合稳定 `room.toString()` key 与不可变状态判等将 `LazyColumn` 重组收敛至实际变更行。"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    260,
+    153,
+    159
+   ],
+   [
+    "replace",
+    260,
+    262,
+    159,
+    161,
+    [
+     " - **非翻转（Non-Inverted）原生集合容器 + 纯 SwiftUI 行复用**：iOS / iPadOS 采用非翻转 **`UICollectionView` + `UIHostingConfiguration`**，macOS 采用非翻转 **`NSTableView` + `NSHostingView`**，双平台共享同一套纯 SwiftUI 气泡行视图与 **5 分支结构化差量更新策略（`ChatTimelineStructuralUpdate`）**，保留系统原生滚动条方向、VoiceOver 焦点顺序与桌面滚轮物理惯性。",
+     " - **滑动期前缀暂存（`ChatHistoryBuffer`）与几何锚点像素级补偿（`ChatReadingAnchor`）**：手指拖拽或惯性滑行期间到达的历史页先暂存于 `ChatHistoryBuffer`，绝不在滚动画帧中途插入打断手势；滚动静止瞬间，按仍可见消息行的实测坐标关系 `row.minY = anchor.y * (viewport.height - row.height)` 精确回填偏移——即使窗口头部插入历史页的同时裁剪了尾部远端消息，用户正在阅读的气泡依然纹丝不动。"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    161,
+    162
+   ],
+   [
+    "replace",
+    263,
+    265,
+    162,
+    164,
+    [
+     " - **对称中心锚点双 Sliver 视口（`BidirectionalChatListView` + 自定义渲染层 `ChatReadingRenderViewport` / `ChatReadingRenderSliver`）**：基于 `CustomScrollView(center: _centerKey, reverse: true)` 拆分正负向双 `ChatReadingSliver`，并记录最后一个已布局子节点的精确几何边缘，彻底消除行高估算误差。",
+     " - **$O(1)$ 精确跳转与负轴无感生长**：调用 `ChatListController.jumpToItem(key, alignment: 0.3)` 时直接将目标搜索命中消息提升为 `center` Sliver 原点，无需测量前置消息即可 $O(1)$ 精准落位；上翻阅读历史时自动锁定 `readingAnchor`，新到达的实时消息沿负轴 Sliver 自然向下延展并累加未读新消息气泡（`unseenNewerCount`）；键盘弹出、窗口缩放或视口上方消息因编辑/撤回改变高度时，`ChatReadingRenderViewport` 在布局阶段直接修正偏移保持顶部可见消息静止；消息不足一屏时自动切换顶对齐（`alignShortListToTop`）而非悬空贴底。"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    164,
+    165
+   ],
+   [
+    "replace",
+    266,
+    268,
+    165,
+    167,
+    [
+     " - **$O(N + M)$ 双游标时间线归并**：`chatTimeline()` 将倒序 `RoomMessage` 列表与权限/系统提示 `TimelineNotice` 列表按 `timelineSequence` 单遍线性归并为携带稳定 `key` 与 `contentType`（`message` / `removed` / `notice`）的密封 `ChatEntry` 列表，确保 `LazyColumn` 精确复用不同类型行的组合槽位。",
+     " - **阅读位置锚定恢复（`ReadingPosition` / `SettledScroll`）**：在加载更早分页、消息撤回/编辑及横竖屏配置变更时锁定当前可见锚点消息 ID 与像素偏移；多图网格与单图在布局阶段即按协议携带的原始宽高比锁定容器尺寸，配合 `ThumbHash` 与 `ProgressivePixelReveal` 实现图片加载全程零布局跳动。"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    271,
+    167,
+    170
+   ],
+   [
+    "replace",
+    271,
+    272,
+    170,
+    171,
+    [
+     "iOS、Android Compose 与 Flutter 共享同一套聊天输入底槽高度几何公式（`dockHeight = max(imeHeight, trayHeight + safeBottom)`）与单向非重入切换状态机（详见 `chat-dock-keyboard-sync.zh-CN.md`）："
+    ]
+   ],
+   [
+    "equal",
+    272,
+    279,
+    171,
+    178
+   ],
+   [
+    "delete",
+    279,
+    281,
+    178,
+    178
+   ],
+   [
+    "equal",
+    281,
+    287,
+    178,
+    184
+   ],
+   [
+    "replace",
+    287,
+    326,
+    184,
+    185,
+    [
+     "…（39 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    326,
+    327,
+    185,
+    186
+   ],
+   [
+    "delete",
+    327,
+    329,
+    186,
+    186
+   ],
+   [
+    "equal",
+    329,
+    334,
+    186,
+    191
+   ],
+   [
+    "replace",
+    334,
+    344,
+    191,
+    199,
+    [
+     "|组件|推荐开发环境|",
+     "|---|---|",
+     "|**本地一键后端栈**|Docker + Docker Compose v2（容器内自带 PostgreSQL 16、Nginx 与 Swift 6.4.2 运行环境）|",
+     "|**服务端原生编译**|Swift `6.4.2` + PostgreSQL 16 `libpq` + `pkg-config` + `protobuf-compiler`|",
+     "|**Apple 客户端 (`IMApp` / `IMAppMac`)**|macOS + Xcode `27.2`（Swift `6.4.2`，目标系统 iOS `18.0+` / macOS `15.0+`）|",
+     "|**Android 客户端 (`compose-im`)**|JDK `17` + Android SDK `API 36`（支持 `minSdk 26`）|",
+     "|**Flutter 客户端 (`flutter-im`)**|Flutter Stable（Dart `^3.14.0`）+ 本机 SQLite 动态库（供 Dart FFI 单测使用）|",
+     "|**Web 管理后台 (`IMAdminWeb`)**|Node.js `22+` / `24` + npm|"
+    ]
+   ],
+   [
+    "equal",
+    344,
+    359,
+    199,
+    214
+   ],
+   [
+    "delete",
+    359,
+    361,
+    214,
+    214
+   ],
+   [
+    "equal",
+    361,
+    408,
+    214,
+    261
+   ],
+   [
+    "replace",
+    408,
+    412,
+    261,
+    262,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    412,
+    415,
+    262,
+    265
+   ],
+   [
+    "delete",
+    415,
+    417,
+    265,
+    265
+   ],
+   [
+    "equal",
+    417,
+    432,
+    265,
+    280
+   ],
+   [
+    "replace",
+    432,
+    433,
+    280,
+    281,
+    [
+     "> **生产安全铁律**：线上部署 `IMAdminWeb` 与 `IMAdminServerApp` 时，必须在反向代理恢复严格的来源 IP / VPN 白名单（合规接口 `/admin/api/compliance/` 另须独立网关密钥与 TOTP 动态码），详见 `IMAdminWeb/README.md` 与 `IMAdminWeb/COMPLIANCE.md`。"
+    ]
+   ],
+   [
+    "equal",
+    433,
+    436,
+    281,
+    284
+   ],
+   [
+    "replace",
+    436,
+    439,
+    284,
+    285,
+    [
+     "按照 `deploy/livekit/README.md` 启动 LiveKit SFU 容器，并在服务端环境中注入 `IM_LIVEKIT_PUBLIC_URL`、`IM_LIVEKIT_INTERNAL_URL`、`IM_LIVEKIT_API_KEY` 与 `IM_LIVEKIT_API_SECRET` 即可开启三端 1080p 实时音视频通话。"
+    ]
+   ],
+   [
+    "equal",
+    439,
+    444,
+    285,
+    290
+   ],
+   [
+    "replace",
+    444,
+    450,
+    290,
+    296,
+    [
+     "|端 / 服务|本地覆盖文件（全部已加入 `.gitignore`）|命令行 / CI 覆盖方式|Release 构建保护机制|",
+     "|---|---|---|---|",
+     "|**Apple (`IMApp` / `IMAppMac`)**|`IMApp/Config/Local.xcconfig`|`xcodebuild IM_ACCOUNT_BASE_URL=...`|构建期脚本 `validate_network_configuration.sh` 强制拦截 `localhost`、裸 IP、HTTP 与未解析占位符|",
+     "|**Android (`compose-im`)**|`compose-im/local.properties`|`./gradlew -PIM_ACCOUNT_BASE_URL=...`|Release 默认无内置地址，未注入合法地址时登录按钮自动禁用|",
+     "|**Flutter (`flutter-im`)**|`flutter-im/app/config/env.local.json` `flutter-im/app/ios/Flutter/Local.xcconfig`|`--dart-define-from-file=...`|默认强制校验系统根证书（`IM_ALLOW_SELF_SIGNED_TLS=false`）|",
+     "|**服务端 (`IMServer` / `infra`)**|`infra/.env.local`（12 键严格校验）或部署环境变量|环境变量注入（参考 `IMServer/*.env.example`）|启动前强制执行配置完整性与 `SchemaReadiness` 157 张关系表 + 65 项契约检查，缺失即拒绝绑定端口|"
+    ]
+   ],
+   [
+    "equal",
+    450,
+    451,
+    296,
+    297
+   ],
+   [
+    "replace",
+    451,
+    454,
+    297,
+    298,
+    [
+     "完整字段说明参见 **客户端与服务端配置注入说明**。"
+    ]
+   ],
+   [
+    "equal",
+    454,
+    470,
+    298,
+    314
+   ],
+   [
+    "replace",
+    470,
+    503,
+    314,
+    315,
+    [
+     "…（33 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    503,
+    505,
+    315,
+    317
+   ],
+   [
+    "replace",
+    505,
+    506,
+    317,
+    318,
+    [
+     "### GitHub Actions 持续集成（`.github/workflows/verify.yml`）"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    516,
+    318,
+    328
+   ],
+   [
+    "delete",
+    516,
+    518,
+    328,
+    328
+   ],
+   [
+    "equal",
+    518,
+    520,
+    328,
+    330
+   ],
+   [
+    "replace",
+    520,
+    526,
+    330,
+    334,
+    [
+     "- **低基数 Prometheus 指标与容量告警**：服务端导出连接数、分片写入吞吐、跨房间合批直方图、同步与作者资料路由状态、数据库五类连接池压力及永久台账增长指标；`infra/observability/prometheus/` 提供完整的告警规则与 `promtool test rules` 回归用例（详见 可观测性说明）。",
+     "- **受控回环运维重放（`IMOperatorServerApp`）**：针对异常暂停的持久化后台任务或紧急单账号禁用，通过仅监听 `127.0.0.1` 的独立控制面进程原子写入重放审计证据并推进恢复（详见 运维重放手册 与 账户禁用手册）。",
+     "- **数据库逻辑恢复与物理 WAL 时间点恢复（PITR）**：仓库内置可重复执行的 `test_postgres_logical_restore.sh` 与 `test_postgres_pitr.py` 演练脚本，自动在隔离集群上验证基础物理备份、WAL 归档回放、目标时间点前后事务边界一致性与恢复后继续写入能力。",
+     "- **多网关在线水平扩容**：支持在不中断既有 Room Core 写入代次与活跃连接的前提下，通过 `prepare_room_actor_configuration.py --extend-from` 签发新节点 mTLS 凭据并热加载网关白名单。"
+    ]
+   ],
+   [
+    "equal",
+    526,
+    529,
+    334,
+    337
+   ],
+   [
+    "replace",
+    529,
+    530,
+    337,
+    338,
+    [
+     "本项目严格区分**“仓库内代码已实现并通过本机/容器自动化验证”**与**“正式商业生产环境上线批准”**：正式公网投产仍需外部闭环目标云环境拓扑与密钥托管、正式商用 APNs / Android 厂商离线推送凭据、跨机房长稳态混合负载容量压测报告及合规归档审批。所有未闭环外部事项均透明登记于 **当前实现与发布证据** 与 **开放风险登记表**。"
+    ]
+   ],
+   [
+    "equal",
+    530,
+    531,
+    338,
+    339
+   ],
+   [
+    "replace",
+    531,
+    539,
+    339,
+    345,
+    [
+     "|专题分类|核心文档入口|",
+     "|---|---|",
+     "|**总览与状态**|文档总入口 · 当前系统架构全景 · 当前实现与发布证据 · 配置注入说明|",
+     "|**跨端架构与专题方案**|会话列表 120Hz 性能优化方案 · 三端聊天底槽与键盘联动架构 · Actor 与 Protobuf 序列化边界 · Android 原生实施方案 · 1v1 LiveKit 通话设计 · 阿里云 OSS 与 ClamAV 方案 · 独立收藏快照设计|",
+     "|**服务端与基础设施运维**|IMServer 部署与扩容指南 · 基础设施与运维手册总入口 · ADR 架构决策登记册 · 十万成员超大群容量合同 · Mac 交叉编译 Linux Release 指南|",
+     "|**各客户端与后台子工程**|Apple 客户端 (`IMApp`) · Android 客户端 (`compose-im`) · Flutter 客户端 (`flutter-im`) · Web 管理后台 (`IMAdminWeb`) · 合规中心运行手册 · LiveKit SFU 部署|"
+    ]
+   ],
+   [
+    "equal",
+    539,
+    542,
+    345,
+    348
+   ],
+   [
+    "replace",
+    542,
+    543,
+    348,
+    349,
+    [
+     "本项目基于 MIT License 开源。各第三方依赖库沿用其上游仓库声明的开源许可证。"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

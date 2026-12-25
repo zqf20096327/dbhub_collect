@@ -4246,5 +4246,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5a1e6c303f9a": {
+  "identity": {
+   "one_liner": "Rust 编写的独立确定性 MVCC 核心库，用于构建事务型键值存储。",
+   "review": "nexir-mvcc 提供 MVCC 引擎原语：时间戳版本排序、两阶段 intent 事务、CAS 守护写、原子批次与增量 GC。它不包含网络、共识、持久化存储或查询执行，应用需自行实现 Backend trait 接入存储层，并自行负责各写入域的串行化与崩溃原子性测试。适用于在 Rust 中自建事务键值存储层的开发者。",
+   "highlights": [
+    "存储无关：状态通过 Backend trait 读写，引擎本身不拥有存储，时间戳为由调用方提供的 u128 逻辑时间戳",
+    "提供 prewrite/commit/abort 及 batch 版本的两阶段 intent 事务，以及绕过 intent 的 apply_direct_batch 与带 CAS 校验的 apply_guarded_batch 写路径",
+    "内置确定性增量 GC（支持游标恢复与工作预算）和只读的 per-key GC 计划，并导出无需 Cargo feature 的 Backend 一致性测试宏"
+   ],
+   "use_cases": [
+    "为自研键值数据库或复制状态机实现事务版本控制层",
+    "为已有存储引擎接入快照隔离语义的读写与条件写",
+    "验证自定义 Backend 是否满足 MVCC 逻辑契约（committed-only 后端可用专用一致性宏）"
+   ]
+  },
+  "sha": "5a1e6c303f9a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aeddb0482201": {
+  "identity": {
+   "one_liner": "基于 JavaFX 的跨平台多协议连接客户端，整合终端、文件、数据库与远程桌面。",
+   "review": "EasyShell 是一个跨平台（Windows/macOS/Linux）多协议客户端，将 SSH/Telnet/Mosh 等终端协议、SFTP/FTP/SMB/S3 等文件协议、MySQL/Redis 等数据源以及 RDP/VNC 远程桌面整合在同一窗口中，并集成 AI Agent、MCP 服务与 Skill 扩展。通过 Releases 页面获取发行版，历史文档见 legacy 分支。",
+   "highlights": [
+    "支持 36 类协议，覆盖终端（SSH、Telnet、Mosh、串口、IPMI 等）、文件（SFTP、FTP、SMB、WebDAV、S3）与远程桌面（RDP、VNC）",
+    "支持 MySQL、PostgreSQL、Oracle、SQL Server、MongoDB、达梦等多种数据库及 Redis、Valkey、ZooKeeper",
+    "内置 AI 能力：Agent 编排、MCP 服务与 Skill 扩展，支持自然语言查询数据与诊断；仿真终端集成服务监控、Docker、进程与配置编辑，支持分屏比对与导入导出"
+   ],
+   "use_cases": [
+    "需要在一处管理 SSH、SFTP、数据库、Redis 等多种连接的运维与开发场景",
+    "通过自然语言查询数据、诊断容器、读写文件的 AI 辅助操作场景",
+    "Windows、macOS、Linux 之间需要一致连接工具的多平台使用场景"
+   ]
+  },
+  "sha": "aeddb0482201",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f75767a85eb1": {
+  "identity": {
+   "one_liner": "开源本地优先的个人工作记忆层，采集记录入本机 SQLite 供 Agent 经 MCP/CLI 检索",
+   "review": "memlog 是面向个人开发者的本地工作记忆基础设施，将 AI 会话、Slack、Jira、会议录音等来源经白名单过滤后存入本机 SQLite，通过 MCP 服务、Prompt Hook、只读 JSON CLI 与本地 Web 控制台对外提供带时间来源的原始记录查询，不调用云端大模型。数据采集以定时轮询为主，非实时同步。支持 macOS 与 Windows，采用 MIT 许可。",
+   "highlights": [
+    "支持 MCP 服务、Prompt Hook、只读 JSON CLI 与本地 Web 控制台四种消费接口",
+    "数据源遵循插件协议，不改核心代码即可接入新来源",
+    "后台不调用云端大模型，采集与混合检索在本机运行"
+   ],
+   "use_cases": [
+    "在不同 Agent（Claude Code、Cursor、Codex）之间延续工作上下文",
+    "按票号、人、事、时间跨来源追溯原始记录",
+    "以插件协议接入自定义数据源或构建复盘类上层应用"
+   ]
+  },
+  "sha": "f75767a85eb1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

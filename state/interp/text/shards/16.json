@@ -4673,5 +4673,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b78c3b6e0dbc": {
+  "identity": {
+   "one_liner": "民国报纸数字化系统：抓取扫描件、OCR转录、切片编目并发布可检索史料网站",
+   "review": "该项目将 1911–1949 年民国报纸的高清扫描件自动转为可检索史料库与静态网站。面向历史研究者与数字人文使用者。流程为：双源 IIIF 抓取 12–50 MP 原图、本地 PaddleOCR-VL 转录竖排繁体、AI 双框切片、OpenCC 归一后写入 SQLite 与 Cloudflare D1 双端 FTS5 索引。OCR 结果未经全量人工校对，引用史实需核对原件。",
+   "highlights": [
+    "从中国国家图书馆与近代文献数据平台双源解析 IIIF Manifest 抓取 12–50 MP 扫描图，支持区间抓取与断点续传",
+    "本地 PaddleOCR-VL 逐版转录并落盘四点多边形坐标，OCR-Layout 坐标复用实现切片定位，README 记载 199 条切片中 96.5% 命中、67.3% 零视觉调用直出",
+    "本地 SQLite 与 Cloudflare D1 双端部署 CJK bigram FTS5 全文检索，按 event_date 跨日召回 1–7 天见报滞后的电讯"
+   ],
+   "use_cases": [
+    "按「今日减一百年」日更浏览民国报纸整版图文对照页面",
+    "跨日全文检索人名、地名、物价等历史信息，并可按报纸与 7 类体裁筛选",
+    "通过 Hugging Face 数据集加载结构化文章、整版 OCR 与历史舆图元数据用于研究"
+   ]
+  },
+  "sha": "b78c3b6e0dbc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8a0486693e7": {
+  "identity": {
+   "one_liner": "自托管的 AI 智能体长期记忆服务，基于 MCP 协议与内置 Postgres 实现。",
+   "review": "Teiresias 是一个自托管的智能体长期记忆服务，运行于本机的 Postgres 18（含 pgvector）。智能体自行决定写入内容，会话开始时通过 land/tend 两个工具调用读回自身状态；提供 twelve 个 MCP 工具、每 30 分钟运行的后台守护进程，以及只读仪表盘。面向使用 Claude Code、Codex、Cursor、ChatGPT 等支持 MCP 的应用的用户。支持 Windows/macOS/Linux，默认所有外发开关关闭；Claude Desktop 与 Claude.ai 目前无法连接。",
+   "highlights": [
+    "实现 MCP 服务器，内置带 pgvector 的 Postgres 18 与 Node 运行时，安装后无需另装数据库",
+    "提供 twelve 个 MCP 工具（land、remember、search、edit、carry 等），支持按词语检索，接入 Cloudflare 账户后可按语义检索",
+    "后台守护进程每 30 分钟处理记忆，提出记忆间关联供智能体接受或拒绝，未触达的记忆淡出但可恢复；每个 mind 使用独立数据库，仪表盘为只读"
+   ],
+   "use_cases": [
+    "为本地运行的 Claude Code、Codex、Cursor 等 MCP 客户端提供跨会话的记忆存储与读回",
+    "通过 OpenAI 隧道为 ChatGPT 接入自托管记忆",
+    "在本地保存多个相互隔离的智能体记忆（companion）并通过仪表盘查看"
+   ]
+  },
+  "sha": "e8a0486693e7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e6422197a93": {
+  "identity": {
+   "one_liner": "自托管的 KOReader 同步服务器，提供进度同步、阅读统计与 Web 面板",
+   "review": "该项目是一个面向标准 KOReader 的自托管服务器，实现 KOReader 同步协议的进度同步，并通过 KOReader 内置 WebDAV 云同步汇总各设备的阅读统计。电子阅读器端无需安装插件，只需将内置 Progress sync 指向该服务器地址。它以单一静态二进制或 Docker 镜像运行，内嵌 SQLite，另提供 Web 面板、书库与 OPDS 目录。采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "提供与 koreader-sync-server 相同 API 的进度同步，每台设备使用可单独吊销的独立密码",
+    "通过 KOReader 内置 WebDAV 云同步读取按书的时长、页数与会话统计，并跨设备合并",
+    "支持只读书库（FB2、EPUB、PDF 等）、FantLab/Open Library/Google Books 元数据、FB2 转 EPUB 及 OPDS 目录，面板支持 OIDC 登录"
+   ],
+   "use_cases": [
+    "在多台电子阅读器之间同步 KOReader 阅读进度",
+    "集中查看按书与时长的阅读统计和最近活动",
+    "通过 OPDS 目录向阅读器提供书库访问"
+   ]
+  },
+  "sha": "5e6422197a93",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

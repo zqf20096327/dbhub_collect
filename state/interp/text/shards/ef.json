@@ -4439,5 +4439,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "27435e6e1871": {
+  "identity": {
+   "one_liner": "运行在本地的 AI 编程代理记忆服务器，经 MCP 提供持久化检索。",
+   "review": "TAM 是一个面向 MCP 客户端（Claude Code、Codex CLI、Cursor 等）的开源记忆服务器，在本地以 SQLite 存储决策、方案与事实，检索融合 BM25、本地嵌入、模糊匹配和知识图谱并用本地交叉编码器重排。默认读写不调用 LLM，数据存于 ~/.tam/。安装需 Python 3.11+，首次启动下载约 370 MB 模型，也可经 Docker 或 npx 连接器运行。适合日常使用编程代理的开发者和需要可本地复现记忆基线的研究者。",
+   "highlights": [
+    "检索融合 BM25 全文、本地稠密嵌入、模糊匹配与知识图谱，经倒数排名融合后由本地交叉编码器重排，可用 MEMORY_CROSS_RERANK=off 关闭以降低延迟",
+    "事实可携带有效期区间（kg_add_fact / kg_at），单值事实的新值可使其旧值退役；默认配置在写入与检索时不调用 LLM",
+    "提供 74 个 MCP 工具，支持 Docker、npx 连接器、Claude Code 插件等多种安装通道，并可运行团队服务器（个人/部门/公司分区、角色与审计）"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex CLI、Cursor 等 MCP 客户端跨会话持久化项目决策、修复方案与约定",
+    "需要可离线、可重复测量的检索基准（LoCoMo、LongMemEval、BEAM）的本地记忆研究",
+    "多人共享记忆的团队服务器场景，使用 PostgreSQL 后端与分区存储"
+   ]
+  },
+  "sha": "27435e6e1871",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "afb8cf0b7349": {
+  "identity": {
+   "one_liner": "Go 泛型 Repository 库，统一封装 13 种数据存储引擎的 CRUD 访问接口",
+   "review": "tx7do/go-crud 是一个 Go 语言数据访问层工具库，基于 Go 1.24+ 泛型为 GORM、Ent、MongoDB、ClickHouse、Elasticsearch、Qdrant、Neo4j 等 13 种引擎提供统一的 Repository 接口。它通过 Protobuf 定义分页、过滤、排序契约，支持 28 种过滤操作符与三种分页模式，并包含 Redis 缓存、审计日志与行级数据权限模块，适合需要在多引擎间保持一致数据访问代码的 Go 后端项目。",
+   "highlights": [
+    "提供覆盖关系型、文档、OLAP、搜索、向量、图、时序、宽列 13 类引擎的泛型 Repository 接口，并通过 GORM/MongoDB/Cassandra 等模块兼容 TiDB、Oracle、达梦、ScyllaDB 等协议兼容引擎",
+    "基于 Protobuf 定义结构化过滤契约，包含 28 种操作符并支持 AND/OR 多层嵌套，同时提供 Page/Offset/Token 三种分页模式",
+    "内置 Cache-Aside 模式与 SingleFlight 防击穿的 Redis 缓存层，以及 Auditor 审计接口与 SELF/UNIT/USER/ALL/NONE 五级行级数据范围控制"
+   ],
+   "use_cases": [
+    "需要在多种数据引擎（如 MySQL、ClickHouse、Elasticsearch、Milvus）间使用统一 CRUD 接口的 Go 微服务项目",
+    "构建 RAG 或语义检索服务，通过 vector.Query 契约在 pgvector、Atlas、Elasticsearch、Qdrant 等引擎上执行跨引擎向量检索",
+    "需要 Protobuf 分页/过滤契约适配 gRPC 接口，或需要多租户行级隔离与审计日志的数据密集型后端"
+   ]
+  },
+  "sha": "afb8cf0b7349",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3de6e650f932": {
+  "identity": {
+   "one_liner": "GCP 批处理数据平台：Postgres→GCS→BigQuery，dbt 建模星型模型，Airflow 调度",
+   "review": "该项目将公开的 Olist 巴西电商数据集从 Postgres 源库经 Python 脚本抽取为 GCS 上的每日 Parquet 分区，再加载到 BigQuery，由 dbt Core 1.8 转换为 raw/staging/marts 三层星型模型，Airflow 以主 DAG 于 02:00 顺序触发三个子 DAG，Terraform 负责 GCS、BigQuery 与 IAM 的创建。每步幂等，支持按日期重跑覆盖；适合学习 ELT 数据仓库搭建的开发者。README 注明尚未在真实 GCP 项目上做过端到端验证。",
+   "highlights": [
+    "每个数据跳转对应一个 Python 脚本，可用 --date 单独手动运行；所有步骤幂等，重跑按日期覆盖 GCS 路径并以替换方式加载 BigQuery",
+    "dbt 构建三层模型：7 个 staging 视图、3 个 ephemeral 中间模型、8 张维度/事实表加 3 张 BI 服务表，dim_date 由日期脊柱生成",
+    "含 3 个 singular 测试对账（收入一致性、订单数对齐 raw、支付非负），Terraform 使用服务账号模拟而非长期密钥"
+   ],
+   "use_cases": [
+    "学习 GCP 上 Postgres→GCS→BigQuery 批处理 ELT 管道的搭建方式",
+    "复用 dbt 星型建模与分层（raw/staging/marts）仓库结构作为模板",
+    "基于 Terraform+Airflow+Docker Compose 的数据工程项目脚手架"
+   ]
+  },
+  "sha": "3de6e650f932",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

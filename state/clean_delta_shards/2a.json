@@ -48466,5 +48466,351 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "b83ac0f28d7b+2": {
+  "fn": "jarredhj0214/linesql",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "LineSQL — SQL parsing and column lineage for nine dialects"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**Run the example** · **Java API** · **Dialect coverage** · **Output reference** · **Contributing**"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "Solid arrows connect order fields to report values. Dashed arrows connect payment state and net amount to filters, and order keys to the join."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    18,
+    11,
+    18
+   ],
+   [
+    "replace",
+    18,
+    24,
+    18,
+    19,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    28,
+    19,
+    23
+   ],
+   [
+    "replace",
+    28,
+    29,
+    23,
+    24,
+    [
+     "With Java 8 or later, save the SQL above as `report.sql` and run these commands in the same directory. No Spark installation or database credentials are needed."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    36,
+    24,
+    31
+   ],
+   [
+    "replace",
+    36,
+    37,
+    31,
+    32,
+    [
+     "The CLI prints a JSON array with one result per statement. Here are the relevant fields from the complete output, with the `demo` schema omitted for readability."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    32,
+    33
+   ],
+   [
+    "replace",
+    38,
+    44,
+    33,
+    39,
+    [
+     "|Field|Target or clause|Source columns|",
+     "|---|---|---|",
+     "|`columnLineage`|`report.oid`|`orders.id`|",
+     "|`columnLineage`|`report.revenue`|`orders.gross`, `orders.discount`|",
+     "|`columnUsages`|`WHERE`|`orders.gross`, `orders.discount`, **`payments.state`**|",
+     "|`columnUsages`|`JOIN_ON`|`orders.id`, `payments.order_id`|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    39,
+    44
+   ],
+   [
+    "replace",
+    49,
+    53,
+    44,
+    48,
+    [
+     "Build",
+     "Maven Central",
+     "Java 8+",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    66,
+    48,
+    61
+   ],
+   [
+    "replace",
+    66,
+    67,
+    61,
+    62,
+    [
+     "LineSql.parseSyntax returns a ParsedSql tree. LineSql.analyze combines the tree with a ParseContext to produce a LineageResult."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    76,
+    62,
+    71
+   ],
+   [
+    "replace",
+    76,
+    101,
+    71,
+    72,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    107,
+    72,
+    78
+   ],
+   [
+    "replace",
+    107,
+    115,
+    78,
+    86,
+    [
+     "|Task|API|",
+     "|---|---|",
+     "|Check syntax in a known dialect|`LineSql.parseSyntax(sql, dialect)`|",
+     "|Resolve lineage with catalog metadata|`LineSql.analyze(tree, context)`|",
+     "|Parse and analyze in one call|`LineSql.parse(sql, dialect)`|",
+     "|Infer the dialect and analyze|`LineSql.parse(sql)`|",
+     "|Carry temporary views across statements|`LineSql.parseScript(script, dialect)`|",
+     "|Inspect a script before analysis|`LineSql.parseScriptSyntax(script, dialect)`, then `LineSql.analyzeScript(trees, context)`|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    120,
+    86,
+    91
+   ],
+   [
+    "replace",
+    120,
+    121,
+    91,
+    92,
+    [
+     "Each dialect has its own grammar and analysis rules. The examples below illustrate the scope of the regression suite. Follow the scenario guide for individual cases and the grammar matrix for gaps."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    92,
+    93
+   ],
+   [
+    "replace",
+    122,
+    133,
+    93,
+    104,
+    [
+     "|Dialect|Selected scenarios|",
+     "|---|---|",
+     "|Spark|CTEs, positional writes, correlated projections, windows|",
+     "|StarRocks|Temporary partitions, `FILES`, load mappings, table model clauses|",
+     "|Hive|Multi-insert, lateral views, partition writes|",
+     "|Flink|Temporal joins, window TVFs, pattern measures|",
+     "|MySQL|CTEs, DML, directional `JOIN USING` keys|",
+     "|PostgreSQL|`ON CONFLICT`, `RETURNING`, lateral joins, aggregate filters|",
+     "|Oracle|Recursive factoring, `JSON_TABLE`, `MATCH_RECOGNIZE`|",
+     "|SQL Server|Temporal reads, `OUTPUT`, `OPENJSON`, pivot and unpivot|",
+     "|OceanBase|MySQL and Oracle compatibility modes|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    138,
+    104,
+    109
+   ],
+   [
+    "replace",
+    138,
+    148,
+    109,
+    119,
+    [
+     "|Field|What to inspect|",
+     "|---|---|",
+     "|`version`|JSON model version, independent of the library release|",
+     "|`dialect`, `dialectConfidence`, `dialectDetectionReason`|Which parser ran and how it was selected|",
+     "|`statementType`|Statement category such as `SELECT` or `INSERT`|",
+     "|`inputTables`, `outputTables`|Physical inputs and affected tables|",
+     "|`columnLineage`|Target, physical sources and the projection expression|",
+     "|`columnUsages`|Roles such as `WHERE`, `JOIN_ON`, `GROUP_BY` and `ORDER_BY`|",
+     "|`referencedColumns`, `outputColumns`|Referenced and projected columns|",
+     "|`diagnostics`|Errors, warnings and reported gaps|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    164,
+    119,
+    135
+   ],
+   [
+    "replace",
+    164,
+    165,
+    135,
+    136,
+    [
+     "Build with JDK 11. The runtime target is Java 8. The architecture guide describes the design. Start with LineSql for the facade and SparkLineageVisitor for a dialect implementation."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    136,
+    137
+   ],
+   [
+    "replace",
+    166,
+    172,
+    137,
+    143,
+    [
+     "|Module|Responsibility|",
+     "|---|---|",
+     "|`linesql-core`|API, models, parser SPI, statement splitting, detection and diagnostics|",
+     "|`linesql-dialect-*`|Dialect-specific grammar and lineage analysis|",
+     "|`linesql-all`|Aggregate dependency for all bundled parsers|",
+     "|`linesql-cli`|Command-line interface and JSON serialization|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    174,
+    143,
+    145
+   ],
+   [
+    "replace",
+    174,
+    179,
+    145,
+    146,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    146,
+    147
+   ],
+   [
+    "replace",
+    180,
+    182,
+    147,
+    148,
+    [
+     "Apache License 2.0 · Third-party notices · License policy · Release notes"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

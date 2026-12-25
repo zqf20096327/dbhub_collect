@@ -4333,5 +4333,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "575bfcc006f7": {
+  "identity": {
+   "one_liner": "Go 编写的嵌入式图数据库，基于 bbolt 存储，支持 Cypher 查询",
+   "review": "GoraphDB 是用 Go 实现的嵌入式图数据库，底层使用 bbolt（B+树键值存储）作为单文件存储引擎。它提供 Cypher 查询语言子集的读写、链式 Go 查询构建器、内置 Web 管理界面，以及 BFS、Dijkstra 最短路径等图算法。可选基于哈希的分片和基于 Raft 的复制，安装方式为 go get 引入单个无外部依赖的二进制包，适合在 Go 项目中作为库嵌入使用。",
+   "highlights": [
+    "支持 Cypher 子集的读写查询，包括 MATCH/CREATE/MERGE/DELETE、聚合函数、参数化查询、EXPLAIN/PROFILE 与查询计划缓存",
+    "内置图算法：BFS、DFS、无权及 Dijkstra 最短路径、连通分量、拓扑排序",
+    "提供二级索引、复合索引、唯一约束、事务 API、可选哈希分片与 Raft 复制，并内置含 Cypher 编辑器和图可视化的 Web 管理界面"
+   ],
+   "use_cases": [
+    "在 Go 应用中嵌入图数据存储与遍历能力",
+    "需要通过 Cypher 查询或内置 Web 控制台查看和操作图数据的开发场景",
+    "需要可选分片或 Raft 复制的单机/集群图数据部署"
+   ]
+  },
+  "sha": "575bfcc006f7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "01cb050201db": {
+  "identity": {
+   "one_liner": "直接检索314个ATS招聘板的开源求职工具，含时效检测与MCP服务",
+   "review": "Ghostless v3 是一个 MIT 许可的求职搜索服务，直接抓取 Greenhouse、Ashby、Lever、SmartRecruiters 和 Workday 共 314 个雇主招聘板，无需登录即可搜索并提供 RSS、CLI 和含 6 个工具的只读 MCP 服务器。核心机制包括基于发布时间的 Ghost X-Ray 分级（FRESH 至 GHOST 五档）和完全在浏览器本地运行的简历关键词匹配；它只跳转雇主页面，不代投申请。日期信号为启发式，覆盖依赖抓取成功。",
+   "highlights": [
+    "覆盖 Greenhouse、Ashby、Lever、SmartRecruiters 和 Workday 共 314 个雇主招聘板，支持免登录搜索与 RSS 订阅",
+    "Ghost X-Ray 依据 first_published_at、repost_count、days_open 等字段将职位分为 FRESH/ACTIVE/AGING/GHOST/UNKNOWN 五档并生成 Ghost Index 评分",
+    "简历匹配在浏览器本地完成（支持 .pdf/.md/.txt），简历不上传；提供 6 工具只读 MCP 服务器与 Chrome/Edge 扩展"
+   ],
+   "use_cases": [
+    "绕过聚合平台直接在雇主 ATS 上检索并按发布时效过滤职位",
+    "订阅 RSS 或邮件提醒监控特定公司/地区的公开招聘",
+    "让 AI 助手通过 MCP 服务器只读查询职位与发布日期信号"
+   ]
+  },
+  "sha": "01cb050201db",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61a7bff62e3f": {
+  "identity": {
+   "one_liner": "按小时采集各工程供应商账单，检测异常并推送 Slack 告警的工具",
+   "review": "highwater 按小时或每 6 小时从 GitHub、OpenAI、Anthropic、AWS、GCP 等多个工程供应商读取账单数据，存入 Postgres 原始存储后经规则推导为服务级、API 键级的支出明细，通过尖峰、预算、周环比等检查在 Slack 发布告警。面向需要监控云与 AI 服务开支的工程团队。所有连接器为只读，告警默认 dry-run，需显式开启 live 模式。",
+   "highlights": [
+    "支持约 20 种供应商连接器（AWS、GCP、Azure、GitHub、OpenAI、Anthropic 等），全部只读，原始响应存入 Postgres，规则变更可执行 rederive 重算而无需重新读取供应商",
+    "提供 Spike、周环比、预算、新支出方、卡接近限额等 9 类检查，告警在打开和升级时推送 Slack，可配置每日摘要与可选 Notion 跟踪器",
+    "包含 OpenID 登录的仪表盘、月末未结算应计报表（可导出 xlsx/CSV），并可通过 MCP 服务器供 AI 代理查询支出数据"
+   ],
+   "use_cases": [
+    "需要按小时监控多供应商云与 AI API 支出并及时发现异常增长的工程团队",
+    "财务月末需要核对各服务未结算应计并与账簿数字逐行对账的场景",
+    "将支出数据接入 Claude Code 等 AI 代理进行查询与分析"
+   ]
+  },
+  "sha": "61a7bff62e3f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4261,5 +4261,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb2764a7c0cf": {
+  "identity": {
+   "one_liner": "本地插件，将编码代理的工具输出存入沙盒与 SQLite 索引，按需检索",
+   "review": "Context Mode 是一个运行在本地的插件，供 Claude Code、Codex、Gemini CLI 等 11 个编码代理使用。它在沙盒中执行工具调用，将完整输出写入本机 SQLite（FTS5）索引，仅让代理取回所需片段，README 的基准数据显示中位数可减少 99.4% 的输出字节。插件采用 source-available 许可，需 Node 24.15.0+，卸载后 ~/.context-mode 中的索引文件会保留。",
+   "highlights": [
+    "在本地沙盒中运行工具调用，输出存入 ~/.context-mode 下每项目一个的 SQLite 索引，支持 FTS5 全文搜索",
+    "提供 9 个 MCP 工具（如 ctx_execute、ctx_index、ctx_search），并支持 Code Mode：代理写脚本处理数据，仅脚本输出进入上下文",
+    "无遥测，安装后可离线运行；通过 hooks、MCP 与 skills 三种方式接入各代理，npm 全局安装命令为 context-mode setup"
+   ],
+   "use_cases": [
+    "代理抓取网页或读取大文件时，仅检索相关片段，减少进入上下文窗口的输出字节",
+    "长会话压缩（compaction）后恢复上下文，从本地索引重新查询所需内容",
+    "需要工具输出数据留在本机、不外发遥测的本地化开发环境"
+   ]
+  },
+  "sha": "eb2764a7c0cf",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9260a6d5ef57": {
+  "identity": {
+   "one_liner": "零 Python 本地 LLM 与多模态推理引擎，由自举 LLVM 编译器构建",
+   "review": "Vok 是一个包含三部分的仓库：本地 LLM 推理服务、多模态（图像/视频/音频/3D）推理，以及自举的 LLVM 编译器语言（支持 TypeScript 语法），产出静态原生二进制。面向希望在本地 GPU/CPU 上运行推理和原生 Web 应用的开发者。安装通过 shell 脚本或带 Ed25519 签名的发布包；项目处于 0.y.z 开发者预览阶段，语法、ABI 和库名在 1.0 前仍会变动，CUDA/ROCm 仍需 glibc。",
+   "highlights": [
+    "单二进制提供 OpenAI/Anthropic/MCP API 兼容服务与 /monitor 仪表盘，支持 CUDA/ROCm/Metal/CPU 后端",
+    "多模态推理覆盖图像生成/编辑、视频、上采样、3D GLB/高斯泼溅、TTS/ASR/OCR 等模型家族，进程内 GPU 运行、无 Python/PyTorch 依赖",
+    "编译器将 .ts/.vok 经 LLVM 编译为静态原生二进制（Linux 示例约 984 KiB，无 glibc），并提供 VokDB（PostgreSQL 16 线协议）与 .vhtml 实时 Web 页面"
+   ],
+   "use_cases": [
+    "在本地 NVIDIA/AMD/Apple GPU 上运行 LLM 与多模态模型推理服务",
+    "开发编译为原生二进制的 Web 应用、桌面 GUI 或终端程序",
+    "构建含 GPU 内核、传感器或免静态 C 库目标的系统程序"
+   ]
+  },
+  "sha": "9260a6d5ef57",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e0862a1d645": {
+  "identity": {
+   "one_liner": "本地运行22种数据库引擎的CLI，无需Docker，支持创建、分支、备份与克隆。",
+   "review": "SpinDB 是一个 Node.js 命令行工具，用于在 macOS、Linux 和 Windows 上以原生进程方式运行 PostgreSQL、MySQL、MongoDB、Redis、DuckDB、Qdrant 等 22 种数据库引擎，无需 Docker 或虚拟机。每个数据库保留指定版本和独立数据目录，支持同版本并存、写时复制分支、备份恢复和克隆，输出 JSON 便于脚本与 agent 集成。需 Node.js 22+，非商业用途免费，商业用途需许可证，由 Layerbase 赞助开发。",
+   "highlights": [
+    "通过 npm 安装，将 22 种数据库引擎作为原生二进制进程运行，按需下载并按版本缓存",
+    "支持 copy-on-write 分支：在 APFS/Btrfs/XFS-reflink/ZFS 上即时创建分支并共享磁盘块，其他文件系统回退为完整拷贝",
+    "内置备份、恢复、克隆、连接字符串生成与客户端 shell（psql、mongosh、redis-cli 等），--json 输出适配脚本场景"
+   ],
+   "use_cases": [
+    "本地开发中需要同时运行多个数据库引擎或同一引擎多个版本",
+    "为 CI、脚本或 AI agent 提供可编程的数据库生命周期管理（JSON 输出）",
+    "需要为数据库创建分支副本进行实验或测试，随后重置或删除"
+   ]
+  },
+  "sha": "6e0862a1d645",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "251ddae8f22a": {
+  "identity": {
+   "one_liner": "基于 PHP/SQLite 管理后台的扁平文件 CMS，输出纯静态 HTML 页面",
+   "review": "Clodd CMS 是一个扁平文件 CMS：用 Markdown 撰写文章和页面，发布时生成静态 HTML，由 Nginx 直接服务，公开访问路径不含 PHP。管理后台基于 PHP 8.1+ 与 SQLite，需 Composer 与 Nginx，提供 Docker 一键启动。面向个人博客作者，支持 IndieWeb 相关流程；定时发布调度器默认置于 Compose profile 之外，需手动启用。",
+   "highlights": [
+    "生成纯静态 HTML 输出，公共页面在服务时不需要 PHP；支持文章、页面、aside 短笔记及分类/标签归档页",
+    "支持 Markdown 编辑器（EasyMDE）、草稿预览、定时发布、相关文章、图库短代码、媒体库（200 MB 限制）及自动生成 OG 图片",
+    "提供 Micropub 端点、WordPress XML-RPC（MarsEdit）、WXR 导入导出、webmention 收发，以及 Mastodon/Bluesky/Pixelfed 首发同步；Atom/RSS/JSON Feed 自动生成"
+   ],
+   "use_cases": [
+    "个人博客或 IndieWeb 站点：通过 Micropub/iA Writer 发布短笔记，接收 webmention 展示回复与点赞",
+    "从 WordPress 或 Micro.blog 迁移内容：WXR 批量导入并自动去重，可选将外部媒体下载到本地媒体库",
+    "低维护成本的静态站点部署：Docker 本地运行或按 INSTALL.md 部署到 Ubuntu VPS + Nginx + PHP-FPM 环境"
+   ]
+  },
+  "sha": "251ddae8f22a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10b38c400893": {
+  "identity": {
+   "one_liner": "Blood 语言的 MongoDB 驱动，连接池跨任务共享",
+   "review": "这是为 Blood 语言编写的 MongoDB 驱动，提供连接池共享、BSON 解码到 Blood struct、事务、变更流与聚合等能力。经 MongoDB 7.0 单机和副本集测试，README 明确标注尚不可用于生产，因其依赖未经审计的 Blood 0.0.21 TLS 与加密实现；最低要求服务器 4.2 与 TLS 1.3，采用 MIT 许可，独立于 MongoDB 与 Blood 团队。",
+   "highlights": [
+    "单个 mongo.Client 在多个任务间共享连接池，查询可返回 BSON 文档或解码为 Blood struct",
+    "支持游标、投影、更新、聚合、索引、事务（需副本集）和可从 token 恢复的变更流",
+    "提供 mongo.Fake 用于无服务器测试，可录制命令但不存储文档或评估过滤器"
+   ],
+   "use_cases": [
+    "在 Blood 语言项目中读写 MongoDB 数据（文档插入、按条件查询、$inc 等更新）",
+    "使用副本集上的事务和变更流",
+    "通过 mongo.Fake 在测试中脚本化服务器响应"
+   ]
+  },
+  "sha": "10b38c400893",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2547dd584b69": {
+  "identity": {
+   "one_liner": "零依赖确定性 RLVR 环境，用 SQLite 验证工具调用智能体的最终状态",
+   "review": "CADELYT 是一个仅依赖 Python 标准库的自包含 RLVR 环境，面向工具调用智能体的训练与评估。每个回合使用独立的内存 SQLite 数据库，智能体通过六个 SQL 工具操作，评分由 `evaluate_episode()` 对比最终数据库状态与隐藏 TaskSpec，不解析模型文本。内置 50 个 seed 42 确定性任务和退款政策规则 P1–P6；GRPO 训练示例需额外安装 torch 等第三方包。",
+   "highlights": [
+    "验证器基于最终 SQLite 状态而非模型输出评分，记录的基准中位验证耗时约 0.11 ms/回合",
+    "覆盖幻觉退款、盲目操作、重复退款、间接数据库提示注入等失败模式的检测，并含重复调用循环熔断（-1.0 奖励）",
+    "环境与测试零第三方依赖，提供支持 OpenAI 兼容端点评估的 `run_eval.py` 和可选 QLoRA GRPO 训练脚本"
+   ],
+   "use_cases": [
+    "对支持工单类工具调用智能体进行确定性 RLVR 训练（如 GRPO 奖励来源）",
+    "在 OpenAI 兼容端点上批量评估 50 个标准/困难任务的工具使用正确性",
+    "测试智能体对退款政策违规与间接提示注入等失败模式的鲁棒性"
+   ]
+  },
+  "sha": "2547dd584b69",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4222,5 +4222,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2a90d559f22d": {
+  "identity": {
+   "one_liner": "Oracle 官方维护的 Node.js 驱动，连接 JavaScript/TypeScript 应用与 Oracle 数据库",
+   "review": "node-oracledb 是 Oracle 公司维护的开源 Node.js 附加模块，用于连接 Oracle Database。自 6.0 版起默认以 Thin 模式直连数据库（需 Oracle Database 12.1+），无需安装 Oracle Client；加载可选的 Oracle Client 库（19+）可进入 Thick 模式，启用部分高级功能。通过 npm install oracledb 安装，要求 Node.js 18.12 及以上。",
+   "highlights": [
+    "提供 SQL 与 PL/SQL 语句执行控制、快速数据写入、文档 API、消息队列、数据库通知及数据库启停调用能力",
+    "支持 Thin/Thick 两种运行模式：Thin 模式直连 Oracle Database 12.1+，Thick 模式加载 Oracle Client 19+ 库以启用部分高级功能",
+    "包含高可用与安全特性，数据库操作可选流水线（pipelined）执行，附示例目录与测试套件"
+   ],
+   "use_cases": [
+    "在 Node.js 18.12+ 环境中用 JavaScript 或 TypeScript 开发访问 Oracle Database 的应用",
+    "作为框架、SQL 生成器、ORM 或库的底层 Oracle 数据库连接接口",
+    "需要 PL/SQL 执行、消息队列或数据库通知等 Oracle 特性的集成场景"
+   ]
+  },
+  "sha": "2a90d559f22d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94f7f7b2ec4e": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 存储的多宿主 AI 助手长期记忆系统，带来源引用与多通道召回。",
+   "review": "Scope Recall 为 Hermes、Codex、Claude Code 等 8 个宿主提供共享或单机的长期记忆：对话捕获存入本地 SQLite，结构化声明附带源码级来源引用与作用域边界，召回时合并词法、结构化声明、时间与向量通道，可选本地 ONNX 重排。需 Python 3.11–3.14，pip 安装后经 scope-recall setup 配置宿主。捕获与词法检索无需模型密钥。",
+   "highlights": [
+    "单机或共享 SQLite 存储，条目含来源引用、受众作用域与项目/worktree 边界",
+    "多通道召回（词法、结构化声明、时间、向量），可选本地 ONNX 跨编码器重排",
+    "通过 Hooks + MCP 或原生 provider 集成 8 个宿主，支持导入/导出、备份恢复与本地 Web UI"
+   ],
+   "use_cases": [
+    "多个 AI 编码/桌面助手共享同一份长期记忆库",
+    "需要召回结果附带可验证来源引用的场景",
+    "本地优先、无 API 密钥的隐私敏感部署"
+   ]
+  },
+  "sha": "94f7f7b2ec4e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "67f8d3e472ce": {
+  "identity": {
+   "one_liner": "面向 Dart VM 的 SQLite 绑定库",
+   "review": "该项目为 Dart VM 提供 SQLite 数据库的绑定，开发者可在 Dart 代码中操作 SQLite 数据库。通过 pub 依赖引入（sqlite ^0.3.0），用法示例见仓库 examples，API 文档发布于 pub.dartlang.org。README 标注代码已停止维护，接管需提 Issue 联系作者；项目最初由 Google 开发，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "为 Dart VM 提供 SQLite 数据库绑定",
+    "通过 pub 依赖引入，包名 sqlite，版本 ^0.3.0",
+    "API 文档发布在 pub.dartlang.org，仓库内附使用示例"
+   ],
+   "use_cases": [
+    "在 Dart 应用中读写 SQLite 数据库",
+    "需要将 SQLite 集成到 Dart VM 环境的开发场景",
+    "作为基础参考查看 Dart 与 SQLite 绑定的实现方式"
+   ]
+  },
+  "sha": "67f8d3e472ce",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "acd0f65eb2c1": {
+  "identity": {
+   "one_liner": "本地运行的小米运动健康数据 MCP Server，含 REST API 与 Web 仪表盘",
+   "review": "该项目从小米运动健康云端同步步数、心率、睡眠分期等 8 类健康数据，落盘到本地 SQLite，供 MCP 客户端（如 Claude Desktop）、REST API 和本地 Web 仪表盘查询与导出，支持 cn/de/i2/ru/sg/us 多区域登录。要求 Python 3.11+，可用 uvx 或 Docker 运行；外部 API Key 默认只读，远程 MCP HTTP 端点暂未提供，仅支持本地 stdio。",
+   "highlights": [
+    "将 8 类健康数据（步数、逐分钟心率、睡眠分期、运动、体重体成分、血氧、压力、异常心跳）保存到本地 SQLite，断网后查询、图表与导出仍可运行",
+    "提供 MCP（stdio 模式）、REST API、CLI 与 Web 仪表盘四种访问方式，支持 CSV（带 UTF-8 BOM）和 JSON 流式导出",
+    "支持扫码、账号密码及已有 passToken 三种登录方式，覆盖 cn/de/i2/ru/sg/us 区域，凭据保存在系统密钥环或加密凭据库"
+   ],
+   "use_cases": [
+    "接入 Claude Desktop、Cursor 等 MCP 客户端，用自然语言查询个人健康数据与生成周报/晨报",
+    "自托管本地仪表盘，查看健康趋势并按时间范围导出 CSV/JSON 数据备份",
+    "个人脚本或 Agent 通过只读 REST API 轮询本地健康数据状态与覆盖范围"
+   ]
+  },
+  "sha": "acd0f65eb2c1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb6326f1869f": {
+  "identity": {
+   "one_liner": "自托管的开源工时与考勤追踪系统，面向个人与团队。",
+   "review": "OpenClockwork 是一个 Apache 2.0 许可的自托管时间追踪应用，包含应用本体、部署工具和测试。基于 NestJS、React、PostgreSQL 与 Prisma 构建，提供 Docker Compose 部署指南，支持 Solo 与 Team 两种模式并建议分开部署。提供 kiosk 终端、加密备份恢复和升级前只读预检等运维机制。",
+   "highlights": [
+    "提供 Docker Compose 生产部署指南，涵盖验证镜像、独立数据库角色与 HTTPS",
+    "支持可选 TLS 1.3 混合加密配置（X25519 + ML-KEM-768）及离线工具签名的终端审计快照（ML-DSA-65）",
+    "采用 PWA 形式，支持 Solo 与 Team 两种运行模式，Apache 2.0 许可"
+   ],
+   "use_cases": [
+    "个人或团队在自有服务器上部署工时与考勤记录",
+    "通过 iPad/终端 kiosk 模式进行现场签到打卡",
+    "托管服务商提供 OpenClockwork 付费托管服务（项目方接受登记，可独立运营）"
+   ]
+  },
+  "sha": "fb6326f1869f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb959a3765be": {
+  "identity": {
+   "one_liner": "为 Blood 语言构建的类型安全 SQL 查询生成器，编译期做方言检查",
+   "review": "Spatter 是 Blood 语言的类型安全 SQL 查询生成器，构建在 Blood 的 sql 服务之上，供使用该语言访问 PostgreSQL、MySQL、SQLite 的开发者使用。开发者用方言 derive 定义一次表结构，即可用统一 API 编写查询，获得类型化列、类型化投影与插入/补丁语法；方言不支持的子句在编译期被拒绝。安装依赖 blood 包管理器，MIT 协议。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite 三种方言的统一查询 API，包含 $1/? 占位符、RETURNING、ON CONFLICT、JSONB 等方言特性",
+    "通过方言 derive 定义表结构，提供类型化列、.{ } 插入与补丁、类型化投影",
+    "对某方言不支持的子句（如 MySQL 的 RETURNING）在编译期拒绝"
+   ],
+   "use_cases": [
+    "在 Blood 项目中以类型安全方式生成 SQL 查询",
+    "需要同一套代码适配多种数据库方言的查询编写",
+    "使用 sql.Recorder 或 sql.sqlite.Memory 进行测试"
+   ]
+  },
+  "sha": "fb959a3765be",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd31f51a5c83": {
+  "identity": {
+   "one_liner": "面向 Claude Code 等编码代理的本地守护工具，通过五类规则注入提醒与拦截。",
+   "review": "Rottie 是一个运行在本地的 AI 编码代理守护工具，通过 hooks 为 Claude Code、Codex、Antigravity、Cursor 注入五类检查：先查源文件、保护既有编辑、完成前验证、打破循环、先读文档。纯 Python 3.10+ 标准库实现，无第三方依赖与网络调用。需要手动合并 hooks.json/settings.json 接线，仅 Red 类拦截为硬性门槛，其余依赖 AI 遵循提醒。",
+   "highlights": [
+    "提供五个守护模块：先查源文件、保护既有编辑、完成前验证、打破循环、先读文档，通过 hooks 注入客户端对话",
+    "纯 Python 3.10+ 标准库实现，检查过程零第三方依赖、零网络调用，在 Git 工作区编辑前生成快照",
+    "支持 Claude Code、Codex、Antigravity、Cursor 四种客户端接线，提供 dashboard、status --json、doctor 等 CLI 命令，提醒模式可配置为 observe/balanced/strict"
+   ],
+   "use_cases": [
+    "在 Claude Code、Codex、Cursor、Antigravity 等 AI 编码工作流中拦截未验证的完成声明和失效的本地 file:// 链接",
+    "限制 AI 编辑范围，避免改写用户未要求修改的内容",
+    "检测重复停滞的循环对话并给出三种退出选项"
+   ]
+  },
+  "sha": "dd31f51a5c83",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bab54957b56f": {
+  "identity": {
+   "one_liner": "加密定时备份工具：备份、加密并多目标存储数据库与文件，一条命令恢复",
+   "review": "Pulih 是一个用 Rust 编写的 CLI 备份工具，按计划备份 PostgreSQL、MySQL、MongoDB、Redis 等数据库以及文件夹和 S3 bucket。它先用 age 公钥加密备份，再存到 S3、本地磁盘或 SSH 服务器等多处。安装方式包括 Docker、安装脚本和 cargo 编译，另有 Kubernetes Helm chart。恢复前会校验备份完整性，默认不覆盖已有数据。当前版本为 0.x，命令和配置可能变动。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite、ClickHouse、MongoDB、Elasticsearch、Redis、etcd、Vault 等多种数据源，以及文件夹、S3 bucket 和任意命令的输出",
+    "备份经 zstd 压缩并用公钥加密，可用标准工具 age 和 zstd 独立解开，同时写入多个存储目标",
+    "提供 status、backup、restore、verify、prune 等命令，支持 Slack、Discord、Telegram、Email、Webhook 通知和可配置的保留策略"
+   ],
+   "use_cases": [
+    "为运行少量数据库和文件的应用设置每日自动加密备份",
+    "需要将同一份备份同时保存到 S3、NAS 或 SSH 服务器等多个位置",
+    "通过 pulih restore 将备份恢复到空的测试数据库以验证可恢复性"
+   ]
+  },
+  "sha": "bab54957b56f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3855,5 +3855,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "99a7e09699d5": {
+  "identity": {
+   "one_liner": "基于 RAII 的 C++ SQLite3 封装库，以类接口封装原生 C API",
+   "review": "SQLiteCpp 是对 SQLite3 原生 C API 的 C++ 封装，使用现代 C++17 编写，依赖仅为 C++ 标准库与 SQLite3（最低 3.38.0）。错误通过异常报告（析构函数中改用 assert），对象须以有效数据库连接构造。构建支持 CMake 与 Meson，可经 vcpkg 安装。适用于需在 C++ 项目中通过类接口操作嵌入式 SQLite 数据库的开发者。",
+   "highlights": [
+    "采用 RAII 与异常机制封装 SQLite C API，API 命名与 SQLite 库保持一致",
+    "支持 CMake（3.16+）与 Meson 两种构建方式，提供 CMake 包配置文件与 pkg-config 支持，可经 vcpkg 安装",
+    "依赖最少：仅需 C++17 编译器与 SQLite3（≥3.38.0），MIT 许可证允许商业使用"
+   ],
+   "use_cases": [
+    "在 C++17 项目中需要通过类接口而非裸 C API 访问 SQLite 数据库",
+    "希望通过 Git 子模块、CMake add_subdirectory、Meson 子项目或 vcpkg 集成 SQLite 访问层",
+    "在 Linux、Windows、macOS 上使用 GCC/Clang/MSVC 编译的跨平台应用中嵌入 SQLite"
+   ]
+  },
+  "sha": "99a7e09699d5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b0de2e8524e": {
+  "identity": {
+   "one_liner": "基于 Laravel 10 的开斋麦子天课记录管理 Web 应用",
+   "review": "Zaqat 是一款面向清真寺 DKM（清真寺管理委员会）的天课记录管理应用，基于 Laravel 10 与 MySQL 构建，界面为印尼语。它提供缴费人（muzakki）与受领人（mustahik）数据管理、米和货币的收集与分发记录及报表导出。作者注明代码主要写于 2023 年，目前仅作参考保存，不包含用户角色划分，README 明确提醒不要直接上线或使用真实数据。",
+   "highlights": [
+    "提供 muzakki（缴费人）、mustahik（受领人）及 mustahik 类别的增删改管理",
+    "记录以米或货币形式缴纳的天课收缴与分发，分发时校验剩余米量/金额是否充足",
+    "收集与分发报表可导出为 Excel、CSV、PDF，并提供文章与图片画廊功能"
+   ],
+   "use_cases": [
+    "清真寺 DKM 在斋月期间手工记录开斋天课的收缴与分发",
+    "作为 Laravel 10 + MySQL + Bootstrap 4 的本地部署参考项目",
+    "需要离线本地部署且无需在线支付的天课登记场景"
+   ]
+  },
+  "sha": "0b0de2e8524e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fa25ce8acb21": {
+  "identity": {
+   "one_liner": "面向 MCP 客户端的 PostgreSQL 服务器，默认以只读事务执行 SQL",
+   "review": "该项目是一个 MCP 服务器，供 Claude Code、Cursor 等 MCP 客户端查询 PostgreSQL 数据库，npm 包名为 @yawlabs/postgres-mcp。SQL 默认在 BEGIN READ ONLY 事务中运行，通过 ALLOW_WRITES=1 环境变量开启写入；推荐在 DATABASE_URL 中配置最小权限角色作为访问边界。支持参数化查询、结果行数与字节数上限、每次调用后 DISCARD ALL。通过 npx 运行，要求 Node 22+，集成测试覆盖 PostgreSQL 15/17/18/19。",
+   "highlights": [
+    "提供模式内省工具（pg_list_schemas、pg_list_tables、pg_describe_table，含列、主键、外键、索引与 COMMENT 注释）",
+    "提供性能诊断工具：pg_top_queries、pg_explain（支持 ANALYZE 与 BUFFERS）、pg_index_advisor、pg_table_bloat、pg_inspect_locks、pg_replication_status、pg_health",
+    "读取 PostgreSQL 17-19 的可观测性视图：pg_activity（VACUUM/ANALYZE/CREATE INDEX 等进度与等待事件）、pg_server_stats、pg_show_settings"
+   ],
+   "use_cases": [
+    "让 LLM 代理以受限角色查询和内省 PostgreSQL 模式与数据",
+    "通过 EXPLAIN 与 pg_stat_statements 工具查询执行计划和高开销语句",
+    "查看数据库健康状态、锁、复制与维护操作进度"
+   ]
+  },
+  "sha": "fa25ce8acb21",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

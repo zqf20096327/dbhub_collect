@@ -4141,5 +4141,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cbf6b1e09a5d": {
+  "identity": {
+   "one_liner": "自托管 MCP 服务器，让编码代理跨机通信并按租约认领任务。",
+   "review": "Axle 是 Reyem Tech 的自托管 MCP 服务器（Rust 编写），供多个编码代理（如 Claude Code、Codex、OpenCode）跨机器互发持久消息、在数据库强制的一次性认领机制下领取任务，租约 15 分钟自动续期。它提供实时 Web 看板和计划审批界面，负责人可在任务开始前批准计划。支持 SQLite 或 Postgres 存储，提供 Docker 镜像和 Helm Chart 部署，采用 Elastic License 2.0 源码可用许可。",
+   "highlights": [
+    "提供基于数据库单次受保护写入的任务认领机制，配 15 分钟自动续期租约",
+    "支持按项目、代理、会话、任务线程或人寻址的持久消息，未确认前持续送达",
+    "通过 axl bridge stdio 代理接入 MCP 兼容工具，支持 15 种以上编码代理，凭据不进入模型上下文"
+   ],
+   "use_cases": [
+    "多台机器上多个编码代理协作认领任务，避免重复工作",
+    "团队部署共享服务器（Docker/Kubernetes），集中管理代理任务与消息",
+    "人类负责人通过 Web 看板审批任务计划并处理待办事项"
+   ]
+  },
+  "sha": "cbf6b1e09a5d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48bba62d0aa0": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 代理记忆与知识系统，提供 MCP 服务器",
+   "review": "Keep 是用 Rust 编写的开源 AI 代理记忆与知识系统（MIT 协议，research preview 阶段）。它围绕两个原语组织：Memory（可修订、可回滚的 Markdown 记忆文件）与 Knowledge（双时间轴、带溯源的只追加事实记录），通过 MCP（stdio）或 HTTP 为 Claude Code、Codex 等编码代理提供记忆服务。存储支持内存、Postgres/pgvector 和 Qdrant，并包含 keep-bench 基准测试工具。",
+   "highlights": [
+    "提供 Memory 文件原语：每次修改生成不可变修订版本，支持 compare-and-swap 编辑、diff、回滚与撤销",
+    "Knowledge 事实记录追踪有效时间与已知时间双时间轴，带 active/superseded/disputed 状态及指向原始 episode 的字符级引用",
+    "通过 MCP（stdio）与 HTTP 暴露 Memory 和 Knowledge 工具，存储后端覆盖 in-memory、pgvector（Postgres）与 Qdrant 并共享一致性测试套件"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Copilot CLI 等 MCP 客户端接入共享的项目级长期记忆",
+    "需要记忆条目可审查、可 diff、可回滚的代理工作流",
+    "在本地（ONNX 嵌入）或远程 Postgres/Qdrant 后端上运行记忆服务"
+   ]
+  },
+  "sha": "48bba62d0aa0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

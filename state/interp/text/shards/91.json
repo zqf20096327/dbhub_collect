@@ -4010,5 +4010,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "31ea6bada703": {
+  "identity": {
+   "one_liner": "纯 Go 的 SQLite database/sql 驱动，无需 CGO，内置 S3/R2 实时备份",
+   "review": "这是一个 Go 语言的 SQLite 驱动，兼容 database/sql 接口，可在 CGO_ENABLED=0 下编译。其实现方式是用 LLVM 将 SQLite 的 C 代码编译为 Go 汇编。驱动默认启用 WAL 模式，进程内写入按序排队并在 BEGIN 时获取写锁；提供将每次提交约一秒内复制到 S3、R2 或 MinIO 的功能，可用于恢复和回溯。README 注明项目处于 v0.3，API 在 v1 前可能变更。适合部署单二进制 Go 应用、希望构建流程中不含 C 编译器的开发者。",
+   "highlights": [
+    "在 CGO_ENABLED=0 下编译，构建与容器中不需要 C 编译器",
+    "兼容 Go database/sql 接口，打开数据库仅需 sqlite.Open",
+    "进程内并发写入按序排队、合并提交，超时默认 5 秒"
+   ],
+   "use_cases": [
+    "需要单静态二进制、scratch 镜像部署且数据存 SQLite 的 Go 应用",
+    "单 VPS 上运行并需要异地备份/灾难恢复的服务",
+    "需要消息持久化队列语义的后台任务场景（每次提交落盘后返回）"
+   ]
+  },
+  "sha": "31ea6bada703",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19792e966bf6": {
+  "identity": {
+   "one_liner": "基于 Node/Express/TypeScript 与 Supabase 认证的多租户 API 启动模板",
+   "review": "这是一个多租户后端 API 模板：一个应用服务多个独立工作区。技术栈为 Node.js、Express、TypeScript，用 Supabase 做注册登录与令牌刷新，数据经 Drizzle ORM 写入 Postgres。内置 admin/user 角色与 SuperAdmin 层级、邀请制入组、审计日志、按客户端地址的限流，并提供 /docs 的 OpenAPI 文档。请求链路固定为限流、令牌校验、账号状态、权限、输入校验五步，启动时检查路由合规。需要 Node 24（22.13+ 亦可）、Docker 运行 Postgres 和一个 Supabase 项目；项目独立，与 Supabase 无隶属关系。",
+   "highlights": [
+    "提供注册、登录、令牌刷新及 admin/user/SuperAdmin 三级角色权限，邀请须被接受后才能加入工作区",
+    "每个请求依序经过限流、令牌校验、账号状态检查、权限检查与输入校验，启动时对缺失中间件的路由报错",
+    "提供浏览器端 OpenAPI 文档（/docs）与测试体系：测试运行真实应用并连接真实 Postgres，每个测试文件独立建库迁移后销毁"
+   ],
+   "use_cases": [
+    "需要多工作区隔离、含角色权限与邀请机制的 SaaS 后端起点",
+    "需要审计日志、限流及标准化请求校验链路的 Express/TypeScript API 项目",
+    "基于 Supabase Auth 并通过 Docker 与 DigitalOcean 部署的后端服务搭建"
+   ]
+  },
+  "sha": "19792e966bf6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "553adadfca5d": {
+  "identity": {
+   "one_liner": "基于 Go 与 SQLite 的自托管联邦游戏记录日记",
+   "review": "LudusLog 是一个可自托管、支持 ActivityPub 联邦的视频游戏日记服务，用 Go 编写，嵌入 SQLite 数据库，服务端渲染 HTML 并配合 htmx 提供渐进增强。玩家可记录游玩状态、评分、评论、日志与列表，并在联邦宇宙中关注其他玩家。部署需编辑 config.toml 后运行迁移、建管理员账号并启动服务。",
+   "highlights": [
+    "单二进制 Go 程序嵌入 SQLite，所有样式、脚本本地化，无需 CDN 或外部服务",
+    "支持 ActivityPub 联邦：WebFinger、HTTP 签名、收件箱/发件箱、关注集合，可禁用或限白名单",
+    "包含 IGDB 元数据同步、Backloggd JSON/CSV 导入与 JSON/CSV 导出、SQLite 备份命令"
+   ],
+   "use_cases": [
+    "自托管个人游戏记录与评分站点",
+    "加入 fediverse 并跨实例关注其他玩家",
+    "从 Backloggd 迁移游戏库数据"
+   ]
+  },
+  "sha": "553adadfca5d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

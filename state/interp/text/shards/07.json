@@ -4324,5 +4324,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f6ebfbc595d2": {
+  "identity": {
+   "one_liner": "Golang 编写的单向实时 CDC 工具，支持 PII 掩码加密",
+   "review": "Sync 是用 Golang 实现的单向数据库同步工具，将 MongoDB、MySQL、MariaDB、PostgreSQL、Redis 的数据实时复制到独立实例或 GCS，面向需要在不开放生产库权限的前提下做分析、冷存储与灾备的团队。它通过 Change Streams、binlog、WAL/pgoutput、Redis Streams 捕获增量，提供 Web UI 管理任务，并对指定字段做掩码或加密。限制：Redis 中断后无法断点续传，需全量重同步。",
+   "highlights": [
+    "支持 MongoDB、MySQL、MariaDB、PostgreSQL、Redis 的初始全量与增量同步，同步包含索引",
+    "对指定记录、键或列提供单向加密或掩码处理",
+    "在状态文件中保存 resume token、binlog 位置、复制槽位置等，重启后从上次位置恢复"
+   ],
+   "use_cases": [
+    "为多个团队提供生产数据的独立分析副本，避免直连生产库",
+    "冷热存储分层，将旧数据同步至冷存储实例或 GCS",
+    "灾备场景下的备库数据同步，敏感字段经掩码或加密后写入目标库"
+   ]
+  },
+  "sha": "f6ebfbc595d2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f91e484a84e": {
+  "identity": {
+   "one_liner": "自托管的乐队歌本与演出准备应用，基于 ChordPro 格式管理歌曲与演出事务",
+   "review": "Gigboy 是一个面向乐队成员的 Web 应用，用于编写、组织和排练歌曲。它以 ChordPro 格式存储歌曲，通过 Docker Compose 部署在用户自己的机器、NAS 或 VPS 上，数据保存在本地 Postgres 数据库中。核心功能包括移调、个人变调夹设置、演出列表管理、浏览器内录音和打印导出；无公开自助注册，用户通过管理员生成的邀请链接加入。前端基于 React 18 + TypeScript，后端为 Express + Postgres。",
+   "highlights": [
+    "支持 ChordPro 渲染、按半音移调、个人变调夹设置，可从 ChordPro、OnSong、SongbookPro 及粘贴的和弦谱导入并转换为 ChordPro",
+    "提供演出/排练日历、成员出席统计、日历订阅链接、Concert Mode 演出视图、跨设备同屏同步，以及浏览器内录音与时间戳评论",
+    "支持整团数据 ZIP 导出与导入、PWA 离线使用、软删除 30 天恢复、保存快照与版本对比还原"
+   ],
+   "use_cases": [
+    "乐队共享歌曲库并维护演出 setlist、技术 rider、press kit 等演出准备材料",
+    "排练时在歌曲页直接录音、添加时间戳评论、以 50–90% 速度循环难点段落",
+    "在无网络环境下（如演出现场）离线访问歌曲、PDF 和录音等资料"
+   ]
+  },
+  "sha": "7f91e484a84e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e88f93fa4741": {
+  "identity": {
+   "one_liner": "Blood 语言的 ClickHouse 原生协议客户端库及终端工具 slaughter",
+   "review": "仓库包含两部分：slaughter 是面向终端的 ClickHouse 客户端，Slaughterhouse 是用 Blood 实现的驱动库，前者基于后者构建。工具面向人类运维与 AI 代理两类用户，提供 top、autopsy、diff、schema 等子命令；库通过 ClickHouse 原生协议通信（不用 HTTP 和 C 依赖），支持结构体映射行、小插入自动批处理和编译期检查的连接池。安装为单个约 3 MB 可执行文件，MIT 许可。",
+   "highlights": [
+    "使用 ClickHouse 原生协议实现，全部以 Blood 编写，不依赖 HTTP 或 C",
+    "提供 top、drain、autopsy、diff、schema 等子命令，支持列名自动补全和 CSV 插入",
+    "针对 AI 代理场景：支持只读连接及内存/时间/行数限制、截断查询结果、提供 SKILL.md 安装脚本"
+   ],
+   "use_cases": [
+    "在终端查看 ClickHouse 服务器状态、定位慢查询原因",
+    "为可运行命令的 AI 代理提供受约束的生产库访问",
+    "在 Blood 项目中读写 ClickHouse 数据（结构体行、批量插入、连接池）"
+   ]
+  },
+  "sha": "e88f93fa4741",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

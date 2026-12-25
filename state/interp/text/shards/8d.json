@@ -3720,5 +3720,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "52f6ee9f74a2": {
+  "identity": {
+   "one_liner": "面向 .NET 的类型化对象存储，以 C# 类为模式，通过 LINQ 访问关系后端",
+   "review": "RedBase 是一个 .NET 数据访问库，将 C# 类作为数据模式，把类型化对象存入 PostgreSQL、SQL Server 或 SQLite（含嵌入/离线、Blazor WebAssembly 与移动端）。它提供 LINQ 风格查询、树结构、聚合、窗口函数及属性缓存，无需迁移脚本，通过 SyncSchemeAsync 同步模式。安装方式为 NuGet 包（免费版与 Pro 版）加 AddRedb/AddRedbPro 注册，schema 可自动创建、显式调用、导出 SQL 脚本或用 CLI 工具初始化。适用于希望以纯 C# 类定义数据结构并直接持久化到关系数据库的 .NET 开发者；部分高级引擎功能（并行物化、变更跟踪等）位于 Pro 包中。",
+   "highlights": [
+    "模式以 C# 类定义，通过 SyncSchemeAsync 同步，无需独立迁移脚本",
+    "提供 LINQ 风格 API，内置 TreeQuery<T>() 树查询、聚合与窗口函数",
+    "支持 PostgreSQL、SQL Server、SQLite 三种后端，包含属性缓存与多节点并发初始化的 schema 锁机制"
+   ],
+   "use_cases": [
+    "需要将带属性的对象图（含树形结构、数组、字典）持久化到关系数据库的 .NET 应用",
+    "嵌入式或离线场景：通过 SQLite provider 在 Blazor WebAssembly 和移动端运行",
+    "多节点服务共享同一数据库、需在启动或运行时同步 schema 的部署"
+   ]
+  },
+  "sha": "52f6ee9f74a2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f3500cfc1f8a": {
+  "identity": {
+   "one_liner": "基于 MCP 的 AI 代理共享记忆服务器，单一 SQLite 文件本地存储双时间线事实与决策。",
+   "review": "MIRSAD 是为 AI 代理提供的共享记忆服务器，实现 MCP 协议，让多个 MCP 客户端（如 Claude Desktop、Cursor、Cline）读写同一份记忆。事实采用双时间线模型（有效期+记录时间），更新作废而非删除；决策作为一等单元存储理由、证据和被否方案；代理间冲突进入队列由所有者裁决，写入路径不使用 LLM。存储为单个 SQLite 文件（默认 ~/mirsad.db），零外部服务和 API 密钥。作者指出在单一维护良好的仓库场景下收益有限，适用于多代理无共享仓库的项目。",
+   "highlights": [
+    "双时间线事实：区分有效期与记录时间，被取代的事实作废但不删除，支持 why 查询追溯决策链条",
+    "跨代理冲突队列与认证机制：事实携带 source_agent、verified/hypothesis 声明及 append-only 认证，冲突由所有者裁决而非自动判定",
+    "写入路径零 LLM：确定性存储于单个 SQLite 文件，提供本地实时图谱查看页和 Markdown 导出，支持 Termux 运行"
+   ],
+   "use_cases": [
+    "多个 AI 代理/客户端协作同一项目但无共享仓库，需要共享事实与决策",
+    "长期项目中会话反复重新决定已定问题，需要决策日志及理由追溯",
+    "需要本地优先、无外部服务依赖的记忆存储（含通过 HTTP 暴露给手机端 Claude/ChatGPT 的场景）"
+   ]
+  },
+  "sha": "f3500cfc1f8a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9bc620a58d06": {
+  "identity": {
+   "one_liner": "自托管的便携工作数据库，以 SQLite 单文件存储并通过 MCP/REST/CLI 接入 AI 代理",
+   "review": "weave 是一个自托管的工作系统：空间包含表格，表格包含记录，记录之间通过双向关联连接，并支持查找、汇总、公式、工作流状态、自动化以及每条记录上的 Markdown 文档。数据存储为单个 SQLite 文件，由单个 Node 进程提供服务，可通过浏览器、REST API、CLI 或内置 MCP 服务器访问。需要 Node ≥ 22.16，运行时零依赖，无构建步骤；MIT 许可证。",
+   "highlights": [
+    "一个工作区即一个 SQLite 文件，由一个 Node 进程提供服务，零运行时依赖，无需构建步骤，可通过 git clone 运行",
+    "内置 MCP 服务器（默认列出 17 个工具，全部 66 个可启用），支持 Claude Code、Codex CLI、Cursor、Gemini CLI 等 stdio 客户端，同时提供 REST API 和 CLI 访问",
+    "支持撤销操作和版本化 Markdown 文档，记录之间具有双向关联、查找、汇总、公式、工作流状态和自动化功能"
+   ],
+   "use_cases": [
+    "将 Claude Code 等 AI 代理连接至结构化工作数据（表、记录、文档），通过 MCP 实现代理与浏览器访问相同的工作区",
+    "在小 VPS 或笔记本电脑上自托管工作管理（任务、看板、知识库），数据保持本地或由用户自有服务器上的 TLS/身份验证保护",
+    "通过 `weave build <spec.json>` 从规范定义生成工作区，或通过 `weave backup` 将加密的夜间备份发送至 weave 云端（仅限密文），实现跨实例的工作区迁移"
+   ]
+  },
+  "sha": "9bc620a58d06",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54323a0e884e": {
+  "identity": {
+   "one_liner": "本地 AI 对话记忆库：项目为书、任务为章，按页引用证据",
+   "review": "AI-Memory-Book 是一个本地 AI 对话记忆归档工具，用 Python 和 SQLite FTS5 实现。它将对话按“项目—章节—页”结构组织，支持英文和中文全文检索，并提供带页码引用的召回结果，可与 Codex、Claude Code、Gemini CLI 等客户端通过 MCP 连接。默认摄取与词法检索不调用模型，数据库不加密，通过安装脚本部署。",
+   "highlights": [
+    "以项目为书、任务为章、原始消息为页的结构存储对话，召回结果可按页 ID 回溯到原始轮次",
+    "支持英文与中文全文检索，默认摄取与词法搜索在本地运行且不调用模型",
+    "通过 MCP 绑定单个项目连接，一个 SQLite 归档可在 Codex、Claude Code、Gemini CLI 间共享"
+   ],
+   "use_cases": [
+    "在新会话中查找历史项目中的决策、更正与原始消息",
+    "需要多客户端共享同一份本地对话归档的代理记忆场景",
+    "需引用原始对话页作为证据来源的上下文检索"
+   ]
+  },
+  "sha": "54323a0e884e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3480,5 +3480,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "27284bf3d2fc": {
+  "identity": {
+   "one_liner": "BloodHound CE 下的内存图引擎，以 DAWGS 驱动形式加速图查询。",
+   "review": "BloodTrail 是运行在 BloodHound CE 之下的内存图引擎，以 DAWGS 驱动形式接入，用于缩短大型 Active Directory 环境中的路径与 Cypher 查询延迟。它通过 write-through 方式用 PostgreSQL 写入同步内存副本，无法精确回答的查询回退给 PostgreSQL。安装脚本会备份数据库与 compose 文件并提供 rollback 命令，仅支持 BloodHound v9.6.0 及以上。",
+   "highlights": [
+    "以 DAWGS 驱动接入，通过 database_switch 表选择，不修改 BloodHound 的采集、分析、API 与 UI",
+    "图数据以压缩稀疏行数组保存在内存副本中，写入先落 PostgreSQL 再以不可变增量同步到副本",
+    "安装 CLI 提供 install、status、verify、rollback 命令，含备份、Neo4j 到 PostgreSQL 迁移与校验和验证"
+   ],
+   "use_cases": [
+    "大型 Active Directory 环境下预置 shortest-path 查询超时的 BloodHound CE 部署",
+    "希望在普通硬件上运行 BloodHound 图查询的 docker compose 部署",
+    "需要可回滚、可验证方式替换 BloodHound 图驱动的运维场景"
+   ]
+  },
+  "sha": "27284bf3d2fc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

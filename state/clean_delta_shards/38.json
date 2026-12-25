@@ -63797,5 +63797,391 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "7594e67341bd+2": {
+  "fn": "ahmad18189/rbench",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "rbench: the Bench CLI for Frappe, rebuilt in Rust"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    9,
+    2,
+    4,
+    [
+     "`rbench` is a Rust replacement for the Bench command line that",
+     "manages Frappe sites. You type the commands you already know"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    15,
+    4,
+    10
+   ],
+   [
+    "replace",
+    15,
+    16,
+    10,
+    11,
+    [
+     "It is a preview for test machines. Read Status before trusting it with real data."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    11,
+    12
+   ],
+   [
+    "replace",
+    17,
+    18,
+    12,
+    13,
+    [
+     "rbench --help"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    13,
+    14
+   ],
+   [
+    "replace",
+    19,
+    22,
+    14,
+    17,
+    [
+     "Install · Start · Commands ·",
+     "Differences from Bench · Progress · Status ·",
+     "Manual"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    39,
+    17,
+    34
+   ],
+   [
+    "replace",
+    39,
+    40,
+    34,
+    35,
+    [
+     "differs from Bench, open an issue with"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    69,
+    35,
+    64
+   ],
+   [
+    "replace",
+    69,
+    70,
+    64,
+    65,
+    [
+     "rbench start"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    74,
+    65,
+    69
+   ],
+   [
+    "replace",
+    74,
+    89,
+    69,
+    84,
+    [
+     "|You want to|Command|",
+     "|---|---|",
+     "|Create a bench|`rbench init PATH`|",
+     "|Add an app to the bench|`rbench get-app URL`|",
+     "|Create a site|`rbench new-site NAME`|",
+     "|Install an app on a site|`rbench --site NAME install-app APP`|",
+     "|Run everything|`rbench start`|",
+     "|Restart after a change|`rbench restart` (or `--web` for the web process only)|",
+     "|See what an update would do|`rbench update --dry-run`|",
+     "|Update|`rbench update`|",
+     "|Continue or undo a failed update|`rbench update --resume`, `rbench update --rollback`|",
+     "|Migrate, back up, open a console|`rbench --site NAME migrate`, `backup`, `console`|",
+     "|Check the bench's health|`rbench self doctor`|",
+     "|Prepare production|`rbench setup production USER`|",
+     "|Turn on tab completion|`eval \"$(rbench self completion bash)\"` (or `zsh`)|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    95,
+    84,
+    90
+   ],
+   [
+    "replace",
+    95,
+    96,
+    90,
+    91,
+    [
+     "rbench self doctor"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    91,
+    93
+   ],
+   [
+    "replace",
+    98,
+    110,
+    93,
+    105,
+    [
+     "||Bench|rbench|",
+     "|---|---|---|",
+     "|An update fails before any site is migrated|stops, site left in maintenance mode|puts code, packages and config back by itself|",
+     "|An update fails during or after a migration|stops, no record of how far it got|keeps a journal: `--resume` or `--rollback`|",
+     "|Rolling back a migrated database|not offered|not automatic: rollback prints the `restore` command with the backup this update took|",
+     "|Uncommitted changes in an app|found after the backup has run|found before anything is changed|",
+     "|`sudo`|called by `restart`, `update`, `setup production`|never called; the root commands are printed for you|",
+     "|A command that is not supported||refused with the reason, never passed on silently|",
+     "|Mistyped site or option|Python error|a \"did you mean\" hint|",
+     "|Health of the bench itself||`rbench self doctor`|",
+     "|Two programs changing the config at once|a reader can see half a file (seen 2 times in 2,231 reads)|locked and replaced in one step; never seen half written|",
+     "|`init` on a folder that already has a bench|prints an error, exits 0|the same error, exits 1, so scripts see the failure|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    112,
+    105,
+    107
+   ],
+   [
+    "replace",
+    112,
+    114,
+    107,
+    109,
+    [
+     "in docs/cli-differences.md. Colours, banner and tagline can be changed:",
+     "see Change how it looks in the manual."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    130,
+    109,
+    125
+   ],
+   [
+    "replace",
+    130,
+    136,
+    125,
+    126,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    152,
+    126,
+    142
+   ],
+   [
+    "replace",
+    152,
+    157,
+    142,
+    147,
+    [
+     "||Requirements|",
+     "|---|---|",
+     "|Passed|CLI-01 to CLI-06 (the command line), ENV-01 to ENV-06 (benches, apps, packages, assets, config), BOT-01, BOT-02, BOT-04, BOT-06 (creating a site, in RFrappe), ARC-01 to ARC-05 (core ownership, package identity, process model, re-entry, failure mapping)|",
+     "|Recorded, not yet signed off|BOT-05 (site context; patch execution not covered)|",
+     "|Needs the new framework's runtime|BOT-03, ARC-06|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    147,
+    148
+   ],
+   [
+    "replace",
+    158,
+    160,
+    148,
+    150,
+    [
+     "Each result, with its run record, is in requirements/g1-results.md",
+     "and evidence/qa."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    150,
+    151
+   ],
+   [
+    "replace",
+    161,
+    172,
+    151,
+    162,
+    [
+     "|Area|Result so far|",
+     "|---|---|",
+     "|Bench's own commands|35 of 39 run; `install`, `renew-lets-encrypt`, `download-translations` and `src` are refused with a reason. `setup` has 11 of 24 subcommands; the other 13 are refused: 10 need root, and `env`, `socketio` and `manager` are not built yet|",
+     "|Framework and app commands|handed to Frappe unchanged; help matched stock Bench for all 99. Of 38 cases run on an ERPNext site, 32 were identical, 2 differed only in a memory address, and 4 were compared on exit status alone|",
+     "|`init` and `get-app`|every Bench option is accepted. The bench matched stock Bench on what was compared (layout, permissions, five generated files, git state, Python packages, and each tool opening the other's bench), not on every file. Of 46 steps run with the eleven extra options, 31 were the same and 15 differ on purpose, where stock Bench prompts or breaks|",
+     "|`start`, `restart`|an ERPNext site ran and answered the same probes as under `bench start`|",
+     "|`update`|journal, resume and rollback: 29 of 29 checks on two sites; 21 of 21 on a site with ERPNext, CRM and HRMS, including restore after a failed migration|",
+     "|ERPNext, CRM and HRMS together|installed and started with `rbench` only; one record saved per app. No business flows tested|",
+     "|Linux x86-64|emulated, and only the runs that need no database|",
+     "|Production setup|generated files match stock Bench; not run end to end on a server|",
+     "|Tests|103 unit and integration tests pass|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    162,
+    163
+   ],
+   [
+    "replace",
+    173,
+    174,
+    163,
+    164,
+    [
+     "The full account, with the evidence for each line, is in docs/status.md. The"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    164,
+    165
+   ],
+   [
+    "replace",
+    175,
+    176,
+    165,
+    166,
+    [
+     "matching stock installs are recorded in baseline."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    166,
+    167
+   ],
+   [
+    "replace",
+    177,
+    178,
+    167,
+    168,
+    [
+     "Found a problem? Open an issue."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    186,
+    168,
+    176
+   ],
+   [
+    "replace",
+    186,
+    188,
+    176,
+    178,
+    [
+     "docs/development.md. The Rust framework that runs under it is a separate",
+     "project, RFrappe (beta); docs/status.md says where both stand."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    190,
+    178,
+    180
+   ],
+   [
+    "replace",
+    190,
+    201,
+    180,
+    181,
+    [
+     "`rbench`'s own code is declared GPL-3.0-or-later; see LICENSE and `Cargo.toml`. Bench"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

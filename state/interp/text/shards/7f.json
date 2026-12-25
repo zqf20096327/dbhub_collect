@@ -3913,5 +3913,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "93fc59b3954f": {
+  "identity": {
+   "one_liner": "本地优先的轻量 issue 追踪器，单二进制+SQLite，通过 MCP 供编码代理调用。",
+   "review": "Lific 是一个本地优先的 issue 追踪器，代理通过 MCP 使用、用户通过浏览器使用。核心机制是带过期时间的原子认领：同一时间只有一个代理可持有某 issue，代理崩溃后认领到期，其他代理可接管；新会话通过 get_briefing 读取变更简报继续工作。它面向个人开发者及运行编码代理的工作流。单个约 25 MB 二进制内置 SQLite，无需 Docker 或独立数据库；代理能访问数据库文件时可以以用户身份操作，需注意限制。",
+   "highlights": [
+    "提供 34 个 MCP 工具，覆盖认领、计划、里程碑、评论、附件等操作，其名称与描述约 5,700 tokens",
+    "支持 GitHub、Linear、Jira、Beads 的问题导入，可重复运行以增量导入",
+    "默认每小时备份一次并保留最近 24 份，lific dump 可在服务器运行时导出数据库与附件"
+   ],
+   "use_cases": [
+    "多个编码代理（Claude Code、Codex 等）在同一项目队列中认领并协作处理 issue",
+    "不同 Git worktree 中的工具共享同一份位于 checkout 之外的 issue 队列",
+    "通过浏览器或手机 Inbox 审批代理提交的、等待人工处理的 issue"
+   ]
+  },
+  "sha": "93fc59b3954f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd1c13420d10": {
+  "identity": {
+   "one_liner": "Rust 单二进制 Tesla 数据记录器，兼容 TeslaMate 数据库与令牌格式",
+   "review": "该项目是 TeslaMate 的 Rust 重写替代实现，将 Elixir 运行时与 Grafana 容器合并为单个静态二进制，内置 25 个官方仪表盘的 Web 界面。它直接读取既有 TeslaMate PostgreSQL 数据库（PG 15–19，109 个 Ecto 迁移）和 AES.GCM.V1 加密令牌，无需重新登录。适用于已在运行 TeslaMate 或想自托管 Tesla 行程/充电数据记录的用户，需提供 PostgreSQL 与 ENCRYPTION_KEY。性能数字来自项目自测数据。",
+   "highlights": [
+    "单二进制运行，README 称空闲内存 4.1 MB，静态 Linux 二进制约 8.4–10 MB，使用 rustls 不依赖 OpenSSL",
+    "内置 25 个官方 TeslaMate 仪表盘（含胎压）及月度报告，支持导入自定义 Grafana JSON 仪表盘",
+    "兼容 TeslaMate PostgreSQL schema 与加密令牌，支持 GPX/CSV 导出、分时电价（TOU）地理围栏、MQTT/Home Assistant 状态"
+   ],
+   "use_cases": [
+    "在树莓派、NAS 或小内存 VPS 上自托管 Tesla 行程与充电数据记录",
+    "从现有 TeslaMate 数据库迁移并继续使用历史驾驶/充电数据，无需重新登录 Tesla 账户",
+    "与 Home Assistant 集成，通过 MQTT 或插件获取车辆实时状态"
+   ]
+  },
+  "sha": "dd1c13420d10",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd02ddff58e9": {
+  "identity": {
+   "one_liner": "达梦 DM8 数据库的 Laravel 驱动扩展包，实现 dm 连接与查询语法支持",
+   "review": "该包为 Laravel 提供 DM8 数据库连接驱动，基于 jackfinal/laravel-dm8 修改并完成 Laravel 10/11 适配。使用时通过 Composer 安装并在 config/database.php 中添加 dm 连接，支持 TNS、schema 前缀等配置。Eloquent 模型可继承普通 Model 或包内 DmEloquent 以支持序列与二进制字段。版本线需按 Laravel 版本区分：1.x 对应 Laravel 10/11，2.x（laravel-13 分支）对应 Laravel 13，安装 1.x 须显式指定 ^1.0。",
+   "highlights": [
+    "提供 Laravel 10.x/11.x（1.x，PHP ^8.1）与 Laravel 13.x（2.x，PHP ^8.5）两条版本线，按分支分别维护",
+    "包含 ServiceProvider、Connection、Query Grammar、QueryBuilder 与 Eloquent（DmEloquent）实现，支持二进制字段与自定义序列",
+    "Laravel 5.5+ 支持包自动发现，也可手动注册服务提供者；连接支持 TNS、DB_SCHEMA/prefix_schema 配置"
+   ],
+   "use_cases": [
+    "Laravel 项目需要连接达梦 DM8 数据库进行查询和 Eloquent 模型操作",
+    "Laravel 10/11 项目需安装 ^1.0 版本线，Laravel 13 项目使用 ^2.0",
+    "需要通过 DB_SCHEMA 配置解析未显式指定 schema 的表名"
+   ]
+  },
+  "sha": "dd02ddff58e9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

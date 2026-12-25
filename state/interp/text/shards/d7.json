@@ -4347,5 +4347,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6aec37e9adcc": {
+  "identity": {
+   "one_liner": "本地多邮箱收发与验证码聚合工具，Go 单文件后端加桌面端",
+   "review": "MailLite 是运行在本地的多邮箱管理与验证码聚合工具，面向自托管用户。服务端为约 16～17 MB 的纯 Go 单文件（无 CGO，内嵌 React 前端与 SQLite FTS5），支持 IMAP 与 Microsoft Graph 增量同步，凭据与邮件以 AES-256-GCM 加密存于本地；验证码由本地正则提取，README 声明不接入大模型 SDK、无遥测。服务默认监听 18888 端口并启用本机回环守卫。",
+   "highlights": [
+    "支持 IMAP、Microsoft Graph 及 Google/Microsoft 原生 OAuth2 自动续期，内置 FTS5 全文检索与 from:/to:/filename:/re: 等搜索算子",
+    "提供只读令牌 mht_* 与零正文子 Bot 令牌 mhb_* 的长轮询接码 API，支持 redact 剥离正文、after_id 防读旧码",
+    "提供 macOS/Windows/Linux Wails 桌面端、Docker 镜像（自动按 /data 属主降权）、TOTP 两步验证与 ForwardAuth SSO 接入"
+   ],
+   "use_cases": [
+    "聚合多邮箱收发与验证码提取，配合注册验码流程（含 NTFY/Bark/Telegram Bot 等通知渠道）",
+    "在 NAS/Docker 上自托管，通过桌面端 Remote 模式或反向代理访问",
+    "批量邮箱账号管理：多元组粘贴拆列、错峰批量验活与百号内联筛选"
+   ]
+  },
+  "sha": "6aec37e9adcc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc463cd4bfc8": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的自托管长期记忆服务，基于 PostgreSQL+pgvector 与 MCP",
+   "review": "Hipocampo 是一个为 Claude Code、Codex、Antigravity 等 Agent 提供共享长期记忆的自托管系统。各 Agent 通过 MCP 读写同一记忆库，检索同时按语义与文本进行，向量在本地用 BGE-M3 计算。包含 Web 面板、夜间自动整理器（只归档不删除）和手动备份。运行需 Docker Compose、Node.js 22+ 与约 10 GB 磁盘；README 提供了 CI 上 201 个问题的检索质量测试数据。",
+   "highlights": [
+    "提供 MCP 服务器与 API，在 PostgreSQL/pgvector 上同时按语义和文本检索记忆，向量由本地 BGE-M3 模型计算",
+    "包含 Web 面板（记忆、全局规则、健康、备份、安装页面，支持英/葡/西三语）与每晚自动归档和整理记忆的 curator",
+    "无 API key 时以本地模型运行（bge-reranker-v2-m3 重排）；可选配置 Claude Haiku 重排并生成上下文与关键词"
+   ],
+   "use_cases": [
+    "多个 Agent 跨会话、跨工具共享同一份长期记忆",
+    "在本地或自建服务器上保存记忆数据，不发送向量到外部",
+    "中英葡西多语言记忆的写入与检索（含跨语言查询场景）"
+   ]
+  },
+  "sha": "dc463cd4bfc8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

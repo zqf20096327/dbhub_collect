@@ -47451,5 +47451,3426 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "1ecafc2248de+2": {
+  "fn": "couchbase/mcp-server-couchbase",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Couchbase MCP Server is a self-hosted MCP Server that allows AI agents to connect to and interact with data in Couchbase Servers (whether hosted on Capella or self-managed) or Operational Insights Enterprise. It provides tools across categories including Cluster Health, Data Schema, Query, and more — with safety controls via read-only mode and fine-grained tool disabling. It supports both STDIO and Streamable HTTP transports with OAuth capabilities."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Couchbase MCP Server is distributed as a Python Package Index (PyPI) package and via Docker. Enterprise support for Couchbase MCP Server is available by licensing Couchbase AI Data Plane, which also entitles use and enterprise support of Couchbase Agent Memory and Couchbase Agent Catalog."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Docs License Python 3.11+ PyPI version [Install in Cursor][cursor-install-basic] Verified on MseeP Trust Score"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Full documentation: docs.couchbase.com/mcp-server"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    11,
+    9,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     " Couchbase Server MCP server"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    14,
+    12,
+    14
+   ],
+   [
+    "delete",
+    14,
+    16,
+    14,
+    14
+   ],
+   [
+    "equal",
+    16,
+    17,
+    14,
+    15
+   ],
+   [
+    "replace",
+    17,
+    46,
+    15,
+    16,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    16,
+    19
+   ],
+   [
+    "replace",
+    49,
+    50,
+    19,
+    20,
+    [
+     "- **Couchbase Server and Operational Insights** — the operational server connects to Couchbase Capella or a self-managed Couchbase Server cluster with the same configuration; the Operational Insights server connects to self-managed Operational Insights clusters."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    20,
+    21
+   ],
+   [
+    "replace",
+    51,
+    52,
+    21,
+    22,
+    [
+     "- **Production transports** — STDIO for local desktop clients, or Streamable HTTP with optional OAuth 2.1 (any JWKS-publishing IdP: Auth0, Okta, Keycloak, Entra, Cognito, …), health checks and audit logging for shared deployments. The operational server can also run multiple workers to use more CPU cores."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    64,
+    22,
+    34
+   ],
+   [
+    "replace",
+    64,
+    65,
+    34,
+    35,
+    [
+     "This package ships three MCP servers. Each one is started by its own subcommand, connects to a different kind of cluster, and has its own tools. Pick the one that matches your cluster, follow its section for setup and tools, then use Common Configuration for the settings both share. To use both, register each as a separate server in your MCP client."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    35,
+    36
+   ],
+   [
+    "replace",
+    66,
+    75,
+    36,
+    45,
+    [
+     "||Operational server|Operational Insights server|Agent Memory server (preview)|",
+     "|---|---|---|---|",
+     "|Use it with|A Couchbase cluster (Capella or self-managed)|A self-managed Operational Insights cluster (not available on Capella)|Couchbase Agent Memory (not connected yet)|",
+     "|Subcommand|`operational` (the default)|`operational-insights`|`agent-memory`|",
+     "|Connection string|`couchbase://` / `couchbases://`|**HTTP(S) URL**, e.g. `http://localhost:8095`|None yet|",
+     "|Credential variables|`CB_CONNECTION_STRING`, `CB_USERNAME`, …|`CB_OPERATIONAL_INSIGHTS_CONNECTION_STRING`, `CB_OPERATIONAL_INSIGHTS_USERNAME`, …|None yet|",
+     "|Tools|52 — cluster health, schema, KV, SQL++, indexes, full-text and vector search, query performance|13 — schema, SQL++ (sync and async), indexes, exports|None yet (only `get_server_configuration_status`)|",
+     "|Default HTTP port|`8000`|`8001`|`8002`|",
+     "|Default log file|`mcp_server.log`|`mcp_server_operational_insights.log`|`mcp_server_agent_memory.log`|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    84,
+    45,
+    54
+   ],
+   [
+    "replace",
+    84,
+    85,
+    54,
+    55,
+    [
+     "You need a running Couchbase cluster — the Capella free tier is the quickest way to get one (you can import a sample dataset) — and an MCP client. Add **one** of these configurations to your client (see Client Setup for where each client keeps it). If the client already has other servers, add `couchbase` to the existing `mcpServers` object."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    55,
+    56
+   ],
+   [
+    "replace",
+    86,
+    87,
+    56,
+    57,
+    [
+     "**From PyPI with uvx** (requires uv and Python 3.11+):"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    92,
+    57,
+    62
+   ],
+   [
+    "replace",
+    92,
+    102,
+    62,
+    63,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    110,
+    63,
+    71
+   ],
+   [
+    "replace",
+    110,
+    121,
+    71,
+    72,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    123,
+    72,
+    74
+   ],
+   [
+    "replace",
+    123,
+    125,
+    74,
+    75,
+    [
+     " From source "
+    ]
+   ],
+   [
+    "equal",
+    125,
+    134,
+    75,
+    84
+   ],
+   [
+    "replace",
+    134,
+    147,
+    84,
+    85,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    151,
+    85,
+    89
+   ],
+   [
+    "delete",
+    151,
+    153,
+    89,
+    89
+   ],
+   [
+    "equal",
+    153,
+    155,
+    89,
+    91
+   ],
+   [
+    "replace",
+    155,
+    156,
+    91,
+    92,
+    [
+     "Use **either** a username and password **or** a client certificate (mTLS). If both are set, the certificate is used. This applies to every tool, including those that call Couchbase's REST endpoints directly; mTLS needs a `couchbases://` connection string. The certificate must map to a Couchbase user with the roles the tool needs. Alternatively, the server can authenticate with a short-lived JWT from your identity provider instead of a password (see JWT authentication)."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    92,
+    93
+   ],
+   [
+    "replace",
+    157,
+    165,
+    93,
+    101,
+    [
+     "|Environment Variable|CLI Argument|Description|",
+     "|---|---|---|",
+     "|`CB_CONNECTION_STRING`|`--connection-string`|Connection string to the cluster. **Required**|",
+     "|`CB_USERNAME` / `CB_PASSWORD`|`--username` / `--password`|Basic authentication|",
+     "|`CB_CLIENT_CERT_PATH` / `CB_CLIENT_KEY_PATH`|`--client-cert-path` / `--client-key-path`|mTLS authentication. The key must be unencrypted; passphrase-protected keys are not supported|",
+     "|`CB_MCP_CLUSTER_JWT_*`|`--cluster-jwt-*`|JWT authentication with a token from your identity provider (see JWT authentication)|",
+     "|`CB_CA_CERT_PATH`|`--ca-cert-path`|Root certificate for a self-signed/untrusted server certificate (not needed for Capella)|",
+     "|`CB_TLS_DISABLE_X509_STRICT`|`--disable-x509-strict`|Turns off only the strict X.509 check of the server certificate for the REST-based tools. Strict checking is on by default; disabling it, **which is not advisable and is at your own risk**, is a short-term workaround (see Strict X.509 validation)|"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    101,
+    102
+   ],
+   [
+    "replace",
+    166,
+    168,
+    102,
+    103,
+    [
+     " mTLS example "
+    ]
+   ],
+   [
+    "equal",
+    168,
+    173,
+    103,
+    108
+   ],
+   [
+    "replace",
+    173,
+    183,
+    108,
+    109,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    109,
+    110
+   ],
+   [
+    "delete",
+    184,
+    186,
+    110,
+    110
+   ],
+   [
+    "equal",
+    186,
+    191,
+    110,
+    115
+   ],
+   [
+    "replace",
+    191,
+    198,
+    115,
+    122,
+    [
+     "|Environment Variable|CLI Argument|Description|",
+     "|---|---|---|",
+     "|`CB_MCP_CLUSTER_JWT_TOKEN_URL`|`--cluster-jwt-token-url`|Token endpoint of your identity provider. **Required**|",
+     "|`CB_MCP_CLUSTER_JWT_CLIENT_ID`|`--cluster-jwt-client-id`|Client id the server authenticates to the identity provider with. **Required**|",
+     "|`CB_MCP_CLUSTER_JWT_CLIENT_SECRET`|`--cluster-jwt-client-secret`|Secret for that client. **Required**. Use the environment variable rather than the flag, so the secret stays out of the process list and shell history|",
+     "|`CB_MCP_CLUSTER_JWT_AUDIENCE`|`--cluster-jwt-audience`|Audience the token is issued for. Must match an audience configured for this issuer in the cluster's JWT settings. **Required**|",
+     "|`CB_MCP_CLUSTER_JWT_SCOPE`|`--cluster-jwt-scope`|Scope to request with the token, for identity providers that need one. Optional|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    122,
+    123
+   ],
+   [
+    "replace",
+    199,
+    200,
+    123,
+    124,
+    [
+     "The same settings work in two modes. The server picks the mode from whether OAuth is on:"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    124,
+    125
+   ],
+   [
+    "replace",
+    201,
+    205,
+    125,
+    129,
+    [
+     "|OAuth|How the server gets the token|Who Couchbase sees|",
+     "|---|---|---|",
+     "|Off (stdio, or HTTP without OAuth)|`client_credentials` grant|One application identity for every call|",
+     "|On (HTTP with OAuth)|RFC 8693 token exchange of the caller's OAuth token|**Each calling user**, with their own Couchbase roles|"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    213,
+    129,
+    137
+   ],
+   [
+    "replace",
+    213,
+    215,
+    137,
+    138,
+    [
+     " JWT example (client credentials) "
+    ]
+   ],
+   [
+    "equal",
+    215,
+    220,
+    138,
+    143
+   ],
+   [
+    "replace",
+    220,
+    233,
+    143,
+    144,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    235,
+    144,
+    146
+   ],
+   [
+    "replace",
+    235,
+    238,
+    146,
+    147,
+    [
+     "For per-user identity, run with `--transport=http` and add the OAuth settings. The cluster JWT settings stay the same."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    252,
+    147,
+    161
+   ],
+   [
+    "replace",
+    252,
+    253,
+    161,
+    162,
+    [
+     "Write tools (marked ✏️) are **not loaded** while read-only mode is on, the default. Tools marked 🖥️ are self-managed only — they use admin REST endpoints that Capella does not expose, or (`discover_tool_input_values`) only serve reference data for a tool that does — so they need **self-managed Couchbase Server 7.6+** and are not registered on Capella connections."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    256,
+    162,
+    165
+   ],
+   [
+    "replace",
+    256,
+    268,
+    165,
+    177,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_server_configuration_status`|Server status and configuration without connecting to the cluster: read-only mode, disabled/confirmation-required tools, OAuth, metrics settings, logging and audit counters|",
+     "|`test_cluster_connection`|Check the cluster credentials by connecting to the cluster|",
+     "|`get_cluster_health_and_services`|Cluster health and running services, optionally filtered via `service_types`|",
+     "|`get_client_connectivity_report`|The SDK's cached connection diagnostics, without active network probing|",
+     "|`get_cluster_metrics` 🖥️|Cluster statistics over a historic time window (stats-range endpoint)|",
+     "|`get_cluster_tasks` 🖥️|Tasks running right now — rebalance, compaction, XDCR, index build. Needs `ro_admin`|",
+     "|`get_cluster_health_snapshot` 🖥️|Per-node health: service topology, membership, orchestrator and a health rollup. Needs `ro_admin`|",
+     "|`get_bucket_config` 🖥️|A bucket's (or every bucket's) configuration and live state — quotas, eviction, replicas, durability, storage, compaction. Needs `ro_admin`|",
+     "|`get_cluster_system_events` 🖥️|The system event log (config changes, failovers, rebalances, restarts), windowed with `since_time`. Needs Full Admin or Cluster Admin|",
+     "|`discover_tool_input_values` 🖥️|Look up exact input values other tools need (e.g. every metric name for `get_cluster_metrics`). Works offline|"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    271,
+    177,
+    180
+   ],
+   [
+    "replace",
+    271,
+    282,
+    180,
+    191,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_buckets_in_cluster`|List all buckets in the cluster|",
+     "|`get_scopes_in_bucket`|List all scopes in a bucket|",
+     "|`get_collections_in_scope`|List all collections in a scope (requires the Query service)|",
+     "|`get_scopes_and_collections_in_bucket`|List all scopes and collections in a bucket|",
+     "|`get_schema_for_collection`|Infer the structure of a collection|",
+     "|`create_scope` ✏️|Create a scope in a bucket (Server 7.6+ and Capella)|",
+     "|`create_collection` ✏️|Create a collection in an existing scope (Server 7.6+ and Capella)|",
+     "|`delete_scope` ✏️|Delete a scope and all its collections — permanent|",
+     "|`delete_collection` ✏️|Delete a collection and all its documents — permanent|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    285,
+    191,
+    194
+   ],
+   [
+    "replace",
+    285,
+    297,
+    194,
+    206,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_document_by_id`|Get a document by ID. Optionally takes `with_cas` to also return the document's revision, for a CAS-guarded write back|",
+     "|`lookup_subdocument`|Read specific paths, existence checks or counts without fetching the whole document|",
+     "|`document_exists_by_id`|Check whether a document exists without fetching its content; returns its CAS when it does|",
+     "|`upsert_document_by_id` ✏️|Upsert a document by ID|",
+     "|`insert_document_by_id` ✏️|Insert a new document (fails if it exists)|",
+     "|`replace_document_by_id` ✏️|Replace an existing document (fails if it doesn't exist)|",
+     "|`delete_document_by_id` ✏️|Delete a document by ID|",
+     "|`mutate_subdocument` ✏️|Modify paths in an existing document (upsert, insert, replace, remove, array ops, counters)|",
+     "|`touch_document_by_id` ✏️|Set or clear a document's expiry (TTL) without rewriting its content; returns the new CAS|",
+     "|`get_and_touch_document_by_id` ✏️|Get a document and set its expiry in one round trip; returns `{content, cas}`|"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    300,
+    206,
+    209
+   ],
+   [
+    "replace",
+    300,
+    311,
+    209,
+    220,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`run_sql_plus_plus_query`|Run a SQL++ query scoped to a bucket and scope — use collection names directly (`SELECT * FROM users`). Data-modifying statements are blocked in read-only mode|",
+     "|`explain_sql_plus_plus_query`|Generate and evaluate an EXPLAIN plan: metadata, extracted plan and findings|",
+     "|`get_index_advisor_recommendations`|Index Advisor recommendations for a SQL++ query|",
+     "|`list_indexes`|List indexes with definitions, filterable by bucket/scope/collection/name; flags vector indexes (`is_vector`, `vector_type`)|",
+     "|`get_index_stats` 🖥️|Per-index size, fragmentation, scan traffic and lag, per node — finds pressure and unused indexes|",
+     "|`create_query_index` ✏️|Create a scalar, Hyperscale vector or Composite vector GSI index (`index_type`). Deferred by default — follow with `build_index`|",
+     "|`create_index` ✏️|**Deprecated** — use `create_query_index`. Removed in 2.0|",
+     "|`build_index` ✏️|Build all deferred indexes on a collection|",
+     "|`drop_index` ✏️|Drop a GSI index (scalar or vector)|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    316,
+    220,
+    225
+   ],
+   [
+    "replace",
+    316,
+    323,
+    225,
+    232,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`list_search_indexes`|List Search indexes — cluster-level, per bucket, or per scope|",
+     "|`get_search_index_definition`|Full definition of one Search index (mappings, analyzers, plan params)|",
+     "|`run_search`|Run any non-vector FTS query from its raw JSON body; `explain=true` returns the execution plan|",
+     "|`upsert_search_index` ✏️|Create or update a Search index, including vector field mappings. Updates trigger a full rebuild — pass the current `uuid` to avoid clobbering concurrent changes|",
+     "|`drop_search_index` ✏️|Drop a Search index — permanent|"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    326,
+    232,
+    235
+   ],
+   [
+    "replace",
+    326,
+    327,
+    235,
+    236,
+    [
+     "Both tools embed plain query text with the model configured under Embedding Providers. Available on self-managed Couchbase Server and Capella."
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    236,
+    237
+   ],
+   [
+    "replace",
+    328,
+    332,
+    237,
+    241,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`run_vector_query`|Similarity search against a GSI vector index (Server 8.0+) via `APPROX_VECTOR_DISTANCE()`. The index is chosen automatically; supports a SQL++ `where` prefilter and Hyperscale tuning (`num_probes`, `rerank`, `top_n_scan`). Returns full documents|",
+     "|`run_vector_search`|Search-service vector search (Server 7.6+) against a named index. `scalar_query` makes it hybrid; `prefilter` narrows candidates first. Returns index-stored fields per hit|"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    335,
+    241,
+    244
+   ],
+   [
+    "replace",
+    335,
+    344,
+    244,
+    253,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_longest_running_queries`|Longest-running queries by average service time|",
+     "|`get_most_frequent_queries`|Most frequently executed queries|",
+     "|`get_queries_with_largest_response_sizes`|Queries with the largest response sizes|",
+     "|`get_queries_with_large_result_count`|Queries with the largest result counts|",
+     "|`get_queries_using_primary_index`|Queries using a primary index|",
+     "|`get_queries_not_using_covering_index`|Queries not using a covering index|",
+     "|`get_queries_not_selective`|Queries whose scans — secondary index, primary index or sequential — return far more documents than the final result|"
+    ]
+   ],
+   [
+    "equal",
+    344,
+    349,
+    253,
+    258
+   ],
+   [
+    "replace",
+    349,
+    354,
+    258,
+    263,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_cluster_query_vitals`|Query-engine health: request rate, active/queued requests, memory, GC, uptime. Needs `ro_admin`|",
+     "|`get_active_queries`|Queries executing right now across all query nodes. Needs `ro_admin`|",
+     "|`delete_active_query` ✏️|Cancel an in-flight query by request ID. Needs Full Admin or Cluster Admin|"
+    ]
+   ],
+   [
+    "equal",
+    354,
+    357,
+    263,
+    266
+   ],
+   [
+    "replace",
+    357,
+    358,
+    266,
+    267,
+    [
+     "The 🖥️ tools reach Couchbase through admin REST endpoints that Capella does not expose (the one exception, `discover_tool_input_values`, is withheld because it only serves a tool that needs them). When every host in `CB_CONNECTION_STRING` ends in `.cloud.couchbase.com`, the server does not register them and reports them alongside your own disabled tools in `get_server_configuration_status` and the startup log. SDK-based tools such as `get_cluster_health_and_services` and `get_client_connectivity_report` stay available."
+    ]
+   ],
+   [
+    "equal",
+    358,
+    359,
+    267,
+    268
+   ],
+   [
+    "replace",
+    359,
+    371,
+    268,
+    280,
+    [
+     "|Tool|Endpoint it needs|",
+     "|---|---|",
+     "|`get_cluster_metrics`|Management REST (`/pools/default/stats/range`)|",
+     "|`get_cluster_tasks`|Management REST (`/pools/default/tasks`)|",
+     "|`get_bucket_config`|Management REST (`/pools/default/buckets[/<name>]`)|",
+     "|`get_cluster_health_snapshot`|Management REST, plus per-node endpoints|",
+     "|`get_cluster_system_events`|Management REST (`/events`)|",
+     "|`get_index_stats`|Index Service REST (each indexer's `/api/v1/stats`)|",
+     "|`get_cluster_query_vitals`|Query service REST (`/admin/vitals`)|",
+     "|`get_active_queries`|Query service REST (`/admin/active_requests`)|",
+     "|`delete_active_query`|Query service REST (`DELETE /admin/active_requests/{id}`)|",
+     "|`discover_tool_input_values`|None (works offline), but it only serves `get_cluster_metrics`, which Capella lacks|"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    376,
+    280,
+    285
+   ],
+   [
+    "replace",
+    376,
+    383,
+    285,
+    292,
+    [
+     "|`CB_MCP_EMBEDDING_MODEL_PROVIDER`|Required|Optional|Notes|",
+     "|---|---|---|---|",
+     "|`capella`|`CB_MCP_EMBEDDING_MODEL_API_KEY`, `CB_MCP_EMBEDDING_MODEL`, `CB_MCP_EMBEDDING_MODEL_ENDPOINT`|—|Capella Model Service. `CB_MCP_EMBEDDING_MODEL_ENDPOINT` is your deployment's own URL (e.g. `https://<id>.ai.couchbase.com`) from Capella's AI Data Plane > Models|",
+     "|`openai`|`CB_MCP_EMBEDDING_MODEL_API_KEY`, `CB_MCP_EMBEDDING_MODEL`|`CB_MCP_EMBEDDING_MODEL_ENDPOINT`|Set the endpoint to use an OpenAI-compatible local server (Ollama, vLLM, LM Studio)|",
+     "|`cohere`|`CB_MCP_EMBEDDING_MODEL_API_KEY`, `CB_MCP_EMBEDDING_MODEL`|`CB_MCP_EMBEDDING_MODEL_ENDPOINT`||",
+     "|`voyage`|`CB_MCP_EMBEDDING_MODEL_API_KEY`, `CB_MCP_EMBEDDING_MODEL`|`CB_MCP_EMBEDDING_MODEL_ENDPOINT`||",
+     "|`bedrock`|`CB_MCP_EMBEDDING_MODEL`|`CB_MCP_EMBEDDING_MODEL_AWS_ACCESS_KEY_ID`, `CB_MCP_EMBEDDING_MODEL_AWS_SECRET_ACCESS_KEY`, `CB_MCP_EMBEDDING_MODEL_AWS_REGION`|Amazon Titan embedding models (e.g. `amazon.titan-embed-text-v2:0`) — the provider sends Titan's `inputText` request shape, so other Bedrock embedding models such as Cohere Embed are not supported yet. Omit credentials to use the default AWS chain. Needs the extra: `pip install couchbase-mcp-server[bedrock-embeddings]`|"
+    ]
+   ],
+   [
+    "equal",
+    383,
+    388,
+    292,
+    297
+   ],
+   [
+    "replace",
+    388,
+    393,
+    297,
+    298,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    393,
+    397,
+    298,
+    302
+   ],
+   [
+    "replace",
+    397,
+    399,
+    302,
+    303,
+    [
+     " Every environment variable and CLI flag for the <code>operational</code> server "
+    ]
+   ],
+   [
+    "equal",
+    399,
+    400,
+    303,
+    304
+   ],
+   [
+    "replace",
+    400,
+    401,
+    304,
+    305,
+    [
+     "The Operational Insights server accepts the same options, except that it has its own connection settings and no `CB_MCP_EMBEDDING_MODEL_*` or `CB_MCP_CLUSTER_JWT_*` options."
+    ]
+   ],
+   [
+    "equal",
+    401,
+    402,
+    305,
+    306
+   ],
+   [
+    "replace",
+    402,
+    470,
+    306,
+    372,
+    [
+     "|Environment Variable|CLI Argument|Description|Default|",
+     "|----------------------------|------------------------|-------------------------------------------------------------------------------------------|----------------------------------------|",
+     "|`CB_CONNECTION_STRING`|`--connection-string`|Connection string to the Couchbase cluster|**Required**|",
+     "|`CB_USERNAME`|`--username`|Username with access to required buckets for basic authentication|**Required (or Client Certificate and Key needed for mTLS)**|",
+     "|`CB_PASSWORD`|`--password`|Password for basic authentication|**Required (or Client Certificate and Key needed for mTLS)**|",
+     "|`CB_CLIENT_CERT_PATH`|`--client-cert-path`|Path to the client certificate file for mTLS authentication|**Required if using mTLS (or Username and Password required)**|",
+     "|`CB_CLIENT_KEY_PATH`|`--client-key-path`|Path to the client key file for mTLS authentication. Must be unencrypted; passphrase-protected keys are not supported|**Required if using mTLS (or Username and Password required)**|",
+     "|`CB_CA_CERT_PATH`|`--ca-cert-path`|Path to server root certificate for TLS if server is configured with a self-signed/untrusted certificate. This will not be required if you are connecting to Capella||",
+     "|`CB_TLS_DISABLE_X509_STRICT`|`--disable-x509-strict`|Turns off only the strict X.509 (RFC 5280) check of the server certificate for the REST-based tools; the chain and host name are still verified. **Setting it to `true` is not advisable and is at your own risk.** See Strict X.509 validation|`false`|",
+     "|`CB_MCP_CLUSTER_JWT_TOKEN_URL`|`--cluster-jwt-token-url`|Token endpoint of the identity provider. With the client id, secret and audience, makes the server authenticate to the cluster with a JWT instead of a password (see JWT authentication). Requires `couchbases://`|None|",
+     "|`CB_MCP_CLUSTER_JWT_CLIENT_ID`|`--cluster-jwt-client-id`|Client id the server authenticates to the identity provider with. Required for JWT authentication|None|",
+     "|`CB_MCP_CLUSTER_JWT_CLIENT_SECRET`|`--cluster-jwt-client-secret`|Secret for the client id. Required for JWT authentication. Prefer the environment variable over the flag|None|",
+     "|`CB_MCP_CLUSTER_JWT_AUDIENCE`|`--cluster-jwt-audience`|Audience the cluster token is issued for; must match an audience configured for the issuer in the cluster's JWT settings. Required for JWT authentication|None|",
+     "|`CB_MCP_CLUSTER_JWT_SCOPE`|`--cluster-jwt-scope`|Scope to request with the cluster token, for identity providers that need one|None|",
+     "|`CB_MCP_READ_ONLY_MODE`|`--read-only-mode`|Prevent all data modifications (KV, Query, scope/collection management, index management, and FTS index management). When enabled, write tools are not loaded.|`true`|",
+     "|`CB_MCP_TRANSPORT`|`--transport`|Transport mode: `stdio`, `http`|`stdio`|",
+     "|`CB_MCP_HOST`|`--host`|Host for the HTTP transport mode|`127.0.0.1`|",
+     "|`CB_MCP_PORT`|`--port`|Port for the HTTP transport mode|`8000`|",
+     "|`CB_MCP_WORKERS`|`--workers`|Number of server worker processes for the `http` transport. Values above 1 run in stateless HTTP mode (see Multiple Workers)|`1`|",
+     "|`CB_MCP_STATELESS_HTTP`|`--stateless-http`|Handle each HTTP request without per-session state. Only honored with `http`; cannot be combined with confirmation-required tools (see Multiple Workers)|`true` when workers > 1, otherwise `false`|",
+     "|`CB_MCP_ALLOWED_ORIGINS`|`--allowed-origins`|Comma-separated origins (`scheme://host[:port]`) allowed to call the `http`/`sse` endpoint; see Restricting browser origins. Unset, empty or `*` allows every origin|unset|",
+     "|`CB_MCP_ALLOWED_HOSTS`|`--allowed-hosts`|Comma-separated host names (no scheme or port) the `http`/`sse` endpoint may be reached by; see Restricting hosts. Unset, empty or `*` adds no restriction|unset|",
+     "|`CB_MCP_DISABLED_TOOLS`|`--disabled-tools`|Tools to disable (see Disabling Tools)|None|",
+     "|`CB_MCP_CONFIRMATION_REQUIRED_TOOLS`|`--confirmation-required-tools`|Tools that require explicit user confirmation before execution via MCP elicitation (see Requiring confirmation)|None|",
+     "|`CB_MCP_LOG_LEVEL`|`--log-level`|Logging level for the MCP server: `off`, `debug`, `info`, `warning`, `error` (see Logging)|`info`|",
+     "|`CB_MCP_LOG_SINKS`|`--log-sinks`|Comma-separated log destinations: `stderr`, `file`, or both (see Logging)|`stderr`|",
+     "|`CB_MCP_LOG_FILE`|`--log-file`|Base path for per-level log files (only used when the `file` sink is enabled)|`mcp_server.log`|",
+     "|`CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|`--log-rotation-max-size-mb`|Global maximum size **in MB** per log file before it rotates, inherited by every level unless overridden. `0` — or a value that cannot be used, such as a negative, `nan` or `inf` — is invalid and falls back to the default with a startup warning|`1` (1 MB)|",
+     "|`CB_MCP_LOG_MAX_BYTES`|`--log-max-bytes`|**Deprecated** — use `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` (MB). Global rotation size **in bytes**, still honored for backward compatibility; ignored when `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` is also set|Unset|",
+     "|`CB_MCP_LOG_ERROR_ROTATION_MAX_SIZE_MB`|`--log-error-rotation-max-size-mb`|Rotation size **in MB** for the ERROR log file; overrides `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` for ERROR|Inherits `CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|",
+     "|`CB_MCP_LOG_WARNING_ROTATION_MAX_SIZE_MB`|`--log-warning-rotation-max-size-mb`|Rotation size **in MB** for the WARNING log file; overrides `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` for WARNING|Inherits `CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|",
+     "|`CB_MCP_LOG_INFO_ROTATION_MAX_SIZE_MB`|`--log-info-rotation-max-size-mb`|Rotation size **in MB** for the INFO log file; overrides `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` for INFO|Inherits `CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|",
+     "|`CB_MCP_LOG_DEBUG_ROTATION_MAX_SIZE_MB`|`--log-debug-rotation-max-size-mb`|Rotation size **in MB** for the DEBUG log file; overrides `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` for DEBUG|Inherits `CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|",
+     "|`CB_MCP_LOG_RETENTION_BACKUP_COUNT`|`--log-retention-backup-count`|Rotated backup files kept per-level log file (excluding the live file), applied to every level unless overridden. `0` keeps only the live file (see Logging)|`1`|",
+     "|`CB_MCP_LOG_ERROR_RETENTION_BACKUP_COUNT`|`--log-error-retention-backup-count`|Rotated backups kept for the ERROR log file; overrides the global count for ERROR|Inherits `CB_MCP_LOG_RETENTION_BACKUP_COUNT`|",
+     "|`CB_MCP_LOG_WARNING_RETENTION_BACKUP_COUNT`|`--log-warning-retention-backup-count`|Rotated backups kept for the WARNING log file; overrides the global count for WARNING|Inherits `CB_MCP_LOG_RETENTION_BACKUP_COUNT`|",
+     "|`CB_MCP_LOG_INFO_RETENTION_BACKUP_COUNT`|`--log-info-retention-backup-count`|Rotated backups kept for the INFO log file; overrides the global count for INFO|Inherits `CB_MCP_LOG_RETENTION_BACKUP_COUNT`|",
+     "|`CB_MCP_LOG_DEBUG_RETENTION_BACKUP_COUNT`|`--log-debug-retention-backup-count`|Rotated backups kept for the DEBUG log file; overrides the global count for DEBUG|Inherits `CB_MCP_LOG_RETENTION_BACKUP_COUNT`|",
+     "|`CB_MCP_OAUTH_JWT_JWKS_URI`|`--oauth-jwks-uri`|JWKS endpoint of the identity provider used to verify bearer JWTs. Enables OAuth when set with the issuer and audience (see OAuth 2.1 Authorization)|None|",
+     "|`CB_MCP_OAUTH_JWT_ISSUER`|`--oauth-issuer`|Expected JWT `iss` claim. Required to enable OAuth|None|",
+     "|`CB_MCP_OAUTH_JWT_AUDIENCE`|`--oauth-audience`|Expected JWT `aud` claim. Required to enable OAuth|None|",
+     "|`CB_MCP_OAUTH_JWT_ALGORITHM`|`--oauth-algorithm`|JWT signing algorithm: one of `RS256/384/512`, `ES256/384/512`, `PS256/384/512`|`RS256`|",
+     "|`CB_MCP_OAUTH_MCP_BASE_URL`|`--oauth-mcp-base-url`|Public base URL of this server. When set, publishes RFC 9728 Protected Resource Metadata so PRM-aware clients can discover the IdP|None|",
+     "|`CB_MCP_OAUTH_SCOPE_READ_LABEL`|`--oauth-scope-read-label`|Override the OAuth scope label treated as 'read' access (advertised in PRM and matched against the token's `scope`/`scp` claim). Use when your IdP can't emit the canonical form|`couchbase-mcp:read`|",
+     "|`CB_MCP_OAUTH_SCOPE_WRITE_LABEL`|`--oauth-scope-write-label`|Override the OAuth scope label treated as 'write' access; same semantics as the read label|`couchbase-mcp:write`|",
+     "|`CB_MCP_AUDIT_LOG_ENABLED`|`--audit-log-enabled`|Enable audit logging — a separate sink from the `CB_MCP_LOG_*` operational logs, with a stable schema and its own retention (see Auditing)|`false`|",
+     "|`CB_MCP_AUDIT_LOG_SINKS`|`--audit-log-sinks`|Comma-separated audit destinations: `console`, `file`, or both. `console` writes to **stderr** — never stdout, which carries the JSON-RPC protocol on stdio|`console`|",
+     "|`CB_MCP_AUDIT_LOG_FILE_PATH`|`--audit-log-file-path`|Path to the audit log file. Required when `file` is in the sinks; the hostname and process id are inserted before the extension (`audit.log` → `audit.<host>.<pid>.log`)|None|",
+     "|`CB_MCP_AUDIT_LOG_ROTATION_MAX_SIZE_MB`|`--audit-log-rotation-max-size-mb`|Maximum size **in MB** the live audit file may reach before it rotates. `0` turns size-based rotation **off**|`10` (10 MB)|",
+     "|`CB_MCP_AUDIT_LOG_ROTATION_INTERVAL`|`--audit-log-rotation-interval`|Age the live audit file may reach before it rotates, as `<value><unit>` where the unit is `d` (24 hours) or `w` (7 days) — e.g. `1d`, `30d`, `8w`. `0` turns interval-based rotation **off**|`1d`|",
+     "|`CB_MCP_AUDIT_LOG_RETENTION_MAX_BACKUPS`|`--audit-log-retention-max-backups`|Rotated backups retained **per audit file**, excluding the live file. Backups are gzipped. `0` keeps none. This bounds one file, not the directory — see Auditing|`10`|",
+     "|`CB_MCP_AUDIT_LOG_TOOL_ARGS`|`--audit-log-tool-args`|Record tool argument values in the audit log. **Off by default** — there is no redaction in this release, so enabling it writes arguments verbatim, including full document bodies|`false`|",
+     "|`CB_MCP_AUDIT_LOG_DISABLED_EVENTS`|`--audit-log-disabled-events`|Audit events to suppress: comma-separated numeric event ids (e.g. `61490,61492`), or a file with one id per line. Only filterable events can be suppressed|None|",
+     "|`CB_MCP_OTEL_ENABLED`|`--otel-enabled`|Export OpenTelemetry metrics over OTLP (see Metrics). Overrides `OTEL_SDK_DISABLED`|`false`|",
+     "|`CB_MCP_OTEL_EXPORTER_OTLP_ENDPOINT`|`--otel-exporter-otlp-endpoint`|Collector base URL; `/v1/metrics` is appended. Overrides `OTEL_EXPORTER_OTLP_ENDPOINT`|`http://localhost:4318`|",
+     "|`CB_MCP_OTEL_EXPORTER_OTLP_HEADERS`|`--otel-exporter-otlp-headers`|Export request headers, `key1=value1,key2=value2` (typically an API key). Overrides `OTEL_EXPORTER_OTLP_HEADERS`. Never logged|None|",
+     "|`CB_MCP_OTEL_SERVICE_NAME`|`--otel-service-name`|The `service.name` of the exported metrics. Overrides `OTEL_SERVICE_NAME`|`couchbase-mcp-server`|",
+     "|`CB_MCP_OTEL_METRIC_EXPORT_INTERVAL`|`--otel-metric-export-interval`|Milliseconds between exports. Overrides `OTEL_METRIC_EXPORT_INTERVAL`|`60000`|",
+     "|`CB_MCP_OTEL_METRIC_EXPORT_TIMEOUT`|`--otel-metric-export-timeout`|Milliseconds allowed for one export. Overrides `OTEL_METRIC_EXPORT_TIMEOUT`|`30000`|",
+     "|`CB_MCP_EMBEDDING_MODEL_PROVIDER`|`--embedding-model-provider`|Embedding provider for `run_vector_query` / `run_vector_search`: one of `capella`, `openai`, `cohere`, `voyage`, `bedrock`. Unset disables both tools' embedding step until configured — see Embedding Provider Configuration|None|",
+     "|`CB_MCP_EMBEDDING_MODEL`|`--embedding-model`|Model name/ID for the configured embedding provider|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_API_KEY`|`--embedding-model-api-key`|API key for the configured provider. Not used by `bedrock` (uses the AWS credential chain / `CB_MCP_EMBEDDING_MODEL_AWS_*` instead)|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_ENDPOINT`|`--embedding-model-endpoint`|Base URL override (an OpenAI-compatible local server, or a Capella Model Service deployment's own URL — **required** when `CB_MCP_EMBEDDING_MODEL_PROVIDER=capella`)|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_AWS_ACCESS_KEY_ID`|`--embedding-model-aws-access-key-id`|AWS access key ID, `bedrock` provider only. Omit to use the default AWS credential chain|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_AWS_SECRET_ACCESS_KEY`|`--embedding-model-aws-secret-access-key`|AWS secret access key, `bedrock` provider only|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_AWS_REGION`|`--embedding-model-aws-region`|AWS region, `bedrock` provider only. Falls back to the AWS SDK's own region resolution if unset|None|"
+    ]
+   ],
+   [
+    "equal",
+    470,
+    473,
+    372,
+    375
+   ],
+   [
+    "replace",
+    473,
+    474,
+    375,
+    376,
+    [
+     "The `operational-insights` server connects to self-managed Operational Insights clusters. Operational Insights is a real-time analytical database (RT-OLAP) for real-time apps and operational intelligence. The server is **not available for Capella**. It uses the `couchbase-operational-insights` SDK. It runs as its own process, separate from the operational server."
+    ]
+   ],
+   [
+    "equal",
+    474,
+    486,
+    376,
+    388
+   ],
+   [
+    "replace",
+    486,
+    496,
+    388,
+    389,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    496,
+    504,
+    389,
+    397
+   ],
+   [
+    "replace",
+    504,
+    515,
+    397,
+    398,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    515,
+    517,
+    398,
+    400
+   ],
+   [
+    "replace",
+    517,
+    518,
+    400,
+    401,
+    [
+     "From source, use the operational source configuration with `operational-insights` as the last argument and the variables above."
+    ]
+   ],
+   [
+    "equal",
+    518,
+    521,
+    401,
+    404
+   ],
+   [
+    "replace",
+    521,
+    532,
+    404,
+    415,
+    [
+     "|Environment Variable|CLI Argument|Description|",
+     "|---|---|---|",
+     "|`CB_OPERATIONAL_INSIGHTS_CONNECTION_STRING`|`--connection-string`|Endpoint URL (HTTP/HTTPS). **Required**|",
+     "|`CB_OPERATIONAL_INSIGHTS_USERNAME`|`--username`|Username|",
+     "|`CB_OPERATIONAL_INSIGHTS_PASSWORD`|`--password`|Password|",
+     "|`CB_OPERATIONAL_INSIGHTS_CA_CERT_PATH`|`--ca-cert-path`|Root certificate (PEM) for a self-signed/untrusted server certificate|",
+     "|`CB_OPERATIONAL_INSIGHTS_CLIENT_CERT_PATH`|`--client-cert-path`|Client certificate for mTLS — PEM (with a key) or a PKCS#12 bundle (`.p12`/`.pfx`, no key). Requires an `https://` URL; overrides username/password|",
+     "|`CB_OPERATIONAL_INSIGHTS_CLIENT_KEY_PATH`|`--client-key-path`|Private key (PEM) for the client certificate. Leave unset for PKCS#12|",
+     "|`CB_OPERATIONAL_INSIGHTS_CLIENT_CERT_PASSWORD`|`--client-cert-password`|Password for an encrypted key or PKCS#12 bundle|",
+     "|`CB_MCP_OPERATIONAL_INSIGHTS_QUERY_RESULT_MAX_SIZE`|`--operational-insights-query-result-max-size`|Maximum query result size **in bytes**. Unset means no limit. When set, reading stops at the budget and the response reports `truncated: true`; a row that would overrun it is not returned. Values above 4 MiB (4194304) are clamped to 4 MiB, with a warning on stderr at startup|",
+     "|`CB_MCP_OPERATIONAL_INSIGHTS_ASYNC_QUERY_RESULT_TIMEOUT`|`--operational-insights-async-query-result-timeout`|Timeout **in seconds** for each async query request: starting the query, checking its status, fetching results, discarding and cancelling. For a fetch it covers the whole download, so a result that takes longer than this to read fails. Raise it for large results or slow links. Positive integer, default `30`, maximum `600`. Larger values are clamped to `600` with a warning; any other invalid value is logged as a warning and `30` is used|"
+    ]
+   ],
+   [
+    "equal",
+    532,
+    533,
+    415,
+    416
+   ],
+   [
+    "replace",
+    533,
+    534,
+    416,
+    417,
+    [
+     "All common configuration applies, with these differences from the operational server:"
+    ]
+   ],
+   [
+    "equal",
+    534,
+    541,
+    417,
+    424
+   ],
+   [
+    "replace",
+    541,
+    542,
+    424,
+    425,
+    [
+     "All names except `get_server_configuration_status` are prefixed `operational_insights_`, so both servers can be registered in one client without collisions. The write tool (marked ✏️) is **not loaded** while read-only mode is on, the default."
+    ]
+   ],
+   [
+    "equal",
+    542,
+    545,
+    425,
+    428
+   ],
+   [
+    "replace",
+    545,
+    548,
+    428,
+    431,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_server_configuration_status`|Same tool as on the operational server|"
+    ]
+   ],
+   [
+    "equal",
+    548,
+    551,
+    431,
+    434
+   ],
+   [
+    "replace",
+    551,
+    557,
+    434,
+    440,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`operational_insights_get_databases_in_cluster`|List databases|",
+     "|`operational_insights_get_scopes_in_database`|List scopes in a database|",
+     "|`operational_insights_get_collections_in_scope`|List collections (datasets) in a scope|",
+     "|`operational_insights_get_schema_for_collection`|Infer a collection's JSON schema by sampling|"
+    ]
+   ],
+   [
+    "equal",
+    557,
+    560,
+    440,
+    443
+   ],
+   [
+    "replace",
+    560,
+    570,
+    443,
+    453,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`operational_insights_list_indexes`|List secondary indexes from `System.Metadata.Index`|",
+     "|`operational_insights_explain_query`|EXPLAIN a SQL++ statement without running it|",
+     "|`operational_insights_run_query_sync`|Run SQL++ and return rows, up to the result size limit; can export instead. Read-only mode is enforced server-side|",
+     "|`operational_insights_run_query_async`|Start a long-running query and return a `query_handle` without waiting for rows; also preferred for large exports. Read-only mode is enforced server-side|",
+     "|`operational_insights_get_async_query_results`|Poll an async query; returns rows (or the export destination) when ready|",
+     "|`operational_insights_discard_async_query_results`|Free a finished async query's results|",
+     "|`operational_insights_cancel_async_query`|Stop a still-running async query (allowed in read-only mode)|",
+     "|`operational_insights_create_index` ✏️|Create a secondary index via `CREATE INDEX`|"
+    ]
+   ],
+   [
+    "equal",
+    570,
+    593,
+    453,
+    476
+   ],
+   [
+    "replace",
+    593,
+    594,
+    476,
+    477,
+    [
+     "The `agent-memory` server is the start of the Couchbase Agent Memory integration. It is a skeleton for now: it does not connect to Agent Memory, takes no Agent Memory credentials, and has no Agent Memory tools. The only tool it serves is `get_server_configuration_status`."
+    ]
+   ],
+   [
+    "equal",
+    594,
+    599,
+    477,
+    482
+   ],
+   [
+    "replace",
+    599,
+    600,
+    482,
+    483,
+    [
+     "- It accepts the shared options (transport, logging, OAuth, auditing, disabling tools) from Common Configuration, listens on port `8002` and logs to `mcp_server_agent_memory.log`."
+    ]
+   ],
+   [
+    "equal",
+    600,
+    601,
+    483,
+    484
+   ],
+   [
+    "replace",
+    601,
+    602,
+    484,
+    485,
+    [
+     "- Its audit events use their own block, `0x11000` (69632). See Auditing."
+    ]
+   ],
+   [
+    "equal",
+    602,
+    612,
+    485,
+    495
+   ],
+   [
+    "replace",
+    612,
+    614,
+    495,
+    497,
+    [
+     "- **Provide only the tools the agent needs, and disable the rest** — every loaded tool is something the LLM can call. Use read-only mode and `CB_MCP_DISABLED_TOOLS` to keep the tool list to the minimum.",
+     "- **Require confirmation for sensitive tools** that you keep — see Requiring confirmation."
+    ]
+   ],
+   [
+    "equal",
+    614,
+    641,
+    497,
+    524
+   ],
+   [
+    "replace",
+    641,
+    645,
+    524,
+    525,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    645,
+    658,
+    525,
+    538
+   ],
+   [
+    "replace",
+    658,
+    666,
+    538,
+    546,
+    [
+     "|Category|Tools|",
+     "|---|---|",
+     "|`cluster-setup-and-health`|`get_server_configuration_status`, `test_cluster_connection`, `get_cluster_health_and_services`, `get_client_connectivity_report`, `get_cluster_health_snapshot` 🖥️, `get_cluster_metrics` 🖥️, `get_cluster_tasks` 🖥️, `get_bucket_config` 🖥️, `get_cluster_system_events` 🖥️, `discover_tool_input_values` 🖥️, `get_cluster_query_vitals` 🖥️, `get_index_stats` 🖥️|",
+     "|`data-model-and-schema`|`get_buckets_in_cluster`, `get_scopes_in_bucket`, `get_collections_in_scope`, `get_scopes_and_collections_in_bucket`, `get_schema_for_collection`, `create_scope` ✏️, `create_collection` ✏️, `delete_scope` ✏️, `delete_collection` ✏️|",
+     "|`document-kv`|`get_document_by_id`, `lookup_subdocument`, `document_exists_by_id`, `upsert_document_by_id` ✏️, `insert_document_by_id` ✏️, `replace_document_by_id` ✏️, `delete_document_by_id` ✏️, `mutate_subdocument` ✏️, `touch_document_by_id` ✏️, `get_and_touch_document_by_id` ✏️|",
+     "|`query-and-index`|`run_sql_plus_plus_query`, `explain_sql_plus_plus_query`, `get_index_advisor_recommendations`, `list_indexes`, `run_vector_query`, `create_query_index` ✏️, `create_index` ✏️, `build_index` ✏️, `drop_index` ✏️, `get_active_queries` 🖥️, `delete_active_query` ✏️ 🖥️|",
+     "|`search`|`list_search_indexes`, `get_search_index_definition`, `run_search`, `run_vector_search`, `upsert_search_index` ✏️, `drop_search_index` ✏️|",
+     "|`query-performance`|`get_longest_running_queries`, `get_most_frequent_queries`, `get_queries_with_largest_response_sizes`, `get_queries_with_large_result_count`, `get_queries_using_primary_index`, `get_queries_not_using_covering_index`, `get_queries_not_selective`|"
+    ]
+   ],
+   [
+    "equal",
+    666,
+    669,
+    546,
+    549
+   ],
+   [
+    "replace",
+    669,
+    674,
+    549,
+    554,
+    [
+     "|Category|Tools|",
+     "|---|---|",
+     "|`cluster-setup-and-health`|`get_server_configuration_status`|",
+     "|`data-model-and-schema`|`operational_insights_get_databases_in_cluster`, `operational_insights_get_scopes_in_database`, `operational_insights_get_collections_in_scope`, `operational_insights_get_schema_for_collection`|",
+     "|`query-and-index`|`operational_insights_run_query_sync`, `operational_insights_run_query_async`, `operational_insights_get_async_query_results`, `operational_insights_discard_async_query_results`, `operational_insights_cancel_async_query`, `operational_insights_explain_query`, `operational_insights_list_indexes`, `operational_insights_create_index` ✏️|"
+    ]
+   ],
+   [
+    "equal",
+    674,
+    675,
+    554,
+    555
+   ],
+   [
+    "replace",
+    675,
+    676,
+    555,
+    556,
+    [
+     "A name that is neither a tool nor a category is ignored with a warning in the startup log that suggests close matches and lists the valid categories. Categories also work in `CB_MCP_CONFIRMATION_REQUIRED_TOOLS`."
+    ]
+   ],
+   [
+    "equal",
+    676,
+    677,
+    556,
+    557
+   ],
+   [
+    "replace",
+    677,
+    678,
+    557,
+    558,
+    [
+     "On Capella, the operational server also disables some admin tools automatically."
+    ]
+   ],
+   [
+    "equal",
+    678,
+    681,
+    558,
+    561
+   ],
+   [
+    "replace",
+    681,
+    682,
+    561,
+    562,
+    [
+     "`CB_MCP_CONFIRMATION_REQUIRED_TOOLS` asks the user to confirm before a listed tool runs, using MCP elicitation. It takes the same comma-separated or file formats as disabled tools:"
+    ]
+   ],
+   [
+    "equal",
+    682,
+    689,
+    562,
+    569
+   ],
+   [
+    "replace",
+    689,
+    690,
+    569,
+    570,
+    [
+     "- Confirmation needs an MCP session, so it cannot be combined with stateless HTTP (`CB_MCP_STATELESS_HTTP=true` or `CB_MCP_WORKERS` above 1). The server refuses to start with that combination. Behind a load balancer, confirmation needs sticky sessions — see Load balancers."
+    ]
+   ],
+   [
+    "equal",
+    690,
+    693,
+    570,
+    573
+   ],
+   [
+    "replace",
+    693,
+    697,
+    573,
+    577,
+    [
+     "|Transport|Use for|Endpoint|",
+     "|---|---|---|",
+     "|`stdio` (default)|One local client that launches the server as a subprocess|—|",
+     "|`http`|Several clients sharing one server; supports OAuth and health checks, and workers on the operational server|`http://<host>:<port>/mcp`|"
+    ]
+   ],
+   [
+    "equal",
+    697,
+    698,
+    577,
+    578
+   ],
+   [
+    "replace",
+    698,
+    699,
+    578,
+    579,
+    [
+     "Set the transport with `CB_MCP_TRANSPORT`, the bind address with `CB_MCP_HOST` (default `127.0.0.1`) and the port with `CB_MCP_PORT` (each server's default port when unset). Without OAuth, the HTTP endpoint is unauthenticated."
+    ]
+   ],
+   [
+    "equal",
+    699,
+    714,
+    579,
+    594
+   ],
+   [
+    "replace",
+    714,
+    718,
+    594,
+    595,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    718,
+    739,
+    595,
+    616
+   ],
+   [
+    "replace",
+    739,
+    740,
+    616,
+    617,
+    [
+     "This protects against web pages, not against other clients: any non-browser program can send any `Origin`, or none. It is not authentication; use OAuth for that."
+    ]
+   ],
+   [
+    "equal",
+    740,
+    756,
+    617,
+    633
+   ],
+   [
+    "replace",
+    756,
+    757,
+    633,
+    634,
+    [
+     "- Ignored with the `stdio` transport. Like `--allowed-origins`, this is not authentication; use OAuth for that."
+    ]
+   ],
+   [
+    "equal",
+    757,
+    763,
+    634,
+    640
+   ],
+   [
+    "replace",
+    763,
+    764,
+    640,
+    641,
+    [
+     "- Confirmation-required tools cannot be used."
+    ]
+   ],
+   [
+    "equal",
+    764,
+    770,
+    641,
+    647
+   ],
+   [
+    "replace",
+    770,
+    774,
+    647,
+    651,
+    [
+     "|Load balancer|Server setting|Confirmation-required tools|",
+     "|---|---|---|",
+     "|Sticky sessions, routed on the `Mcp-Session-Id` request header|One worker, stateful (the default)|Supported|",
+     "|No sticky sessions|`--stateless-http=true`|Not supported — the server refuses to start if they are configured|"
+    ]
+   ],
+   [
+    "equal",
+    774,
+    782,
+    651,
+    659
+   ],
+   [
+    "replace",
+    782,
+    783,
+    659,
+    660,
+    [
+     "In HTTP mode, `GET /health` returns `{\"status\": \"ok\", \"server\": \"<server>\"}` on the MCP port. It is a liveness check: it does not connect to the cluster (so a cluster outage doesn't restart healthy containers), needs no authentication even with OAuth enabled, and is served by every worker. See Docker for probe examples."
+    ]
+   ],
+   [
+    "equal",
+    783,
+    791,
+    660,
+    668
+   ],
+   [
+    "replace",
+    791,
+    792,
+    668,
+    669,
+    [
+     "- OAuth decides which tools a caller may use. What the caller may do in the cluster depends on the cluster credential: with a password, every call runs as that database user. With JWT authentication, the operational server exchanges the caller's token and reaches the cluster as that user."
+    ]
+   ],
+   [
+    "equal",
+    792,
+    797,
+    669,
+    674
+   ],
+   [
+    "replace",
+    797,
+    803,
+    674,
+    675,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    803,
+    805,
+    675,
+    677
+   ],
+   [
+    "replace",
+    805,
+    806,
+    677,
+    678,
+    [
+     "See the OAuth documentation for the operational server and the Operational Insights server for IdP setup."
+    ]
+   ],
+   [
+    "equal",
+    806,
+    821,
+    678,
+    693
+   ],
+   [
+    "replace",
+    821,
+    822,
+    693,
+    694,
+    [
+     "Your MCP client usually also captures the server's stderr — see Client Setup for where. Details: logging documentation for the operational server and the Operational Insights server."
+    ]
+   ],
+   [
+    "equal",
+    822,
+    843,
+    694,
+    715
+   ],
+   [
+    "replace",
+    843,
+    845,
+    715,
+    716,
+    [
+     " How auditing behaves "
+    ]
+   ],
+   [
+    "equal",
+    845,
+    856,
+    716,
+    727
+   ],
+   [
+    "delete",
+    856,
+    858,
+    727,
+    727
+   ],
+   [
+    "equal",
+    858,
+    860,
+    727,
+    729
+   ],
+   [
+    "replace",
+    860,
+    861,
+    729,
+    730,
+    [
+     "The server can export metrics over OpenTelemetry (OTLP over HTTP). It is **off by default**, and every server (operational, Operational Insights, Agent Memory) supports it."
+    ]
+   ],
+   [
+    "equal",
+    861,
+    881,
+    730,
+    750
+   ],
+   [
+    "replace",
+    881,
+    882,
+    750,
+    751,
+    [
+     "Each `CB_MCP_OTEL_*` setting is the standard OpenTelemetry variable with `CB_MCP_` in front (the on/off switch is the one exception). They are listed in the All Options table. When one is set it overrides the standard variable, and a warning is logged if the standard variable is set too. `CB_MCP_OTEL_ENABLED=true` also overrides `OTEL_SDK_DISABLED=true`. Everything else is configured with the standard variables, which the SDK reads itself."
+    ]
+   ],
+   [
+    "equal",
+    882,
+    883,
+    751,
+    752
+   ],
+   [
+    "replace",
+    883,
+    884,
+    752,
+    753,
+    [
+     "The standard environment variables that apply:"
+    ]
+   ],
+   [
+    "equal",
+    884,
+    885,
+    753,
+    754
+   ],
+   [
+    "replace",
+    885,
+    898,
+    754,
+    767,
+    [
+     "|Variable|Default|Purpose|",
+     "|---|---|---|",
+     "|`OTEL_EXPORTER_OTLP_ENDPOINT` (or `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT`)|`http://localhost:4318`|Collector address. `/v1/metrics` is appended to the generic one|",
+     "|`OTEL_EXPORTER_OTLP_HEADERS` (or `..._METRICS_HEADERS`)|none|Extra request headers, `key1=value1,key2=value2`. Typically an API key|",
+     "|`OTEL_EXPORTER_OTLP_COMPRESSION`|none|`gzip` or `none`|",
+     "|`OTEL_EXPORTER_OTLP_TIMEOUT`|`10` (seconds)|Timeout for one export, including retries|",
+     "|`OTEL_EXPORTER_OTLP_CERTIFICATE`, `..._CLIENT_CERTIFICATE`, `..._CLIENT_KEY`|none|TLS: server CA, and a client certificate and key for mTLS|",
+     "|`OTEL_METRIC_EXPORT_INTERVAL`|`60000` (ms)|Time between exports|",
+     "|`OTEL_METRIC_EXPORT_TIMEOUT`|`30000` (ms)|Maximum time to export one batch|",
+     "|`OTEL_SERVICE_NAME`|`couchbase-mcp-server`|The `service.name` resource attribute|",
+     "|`OTEL_RESOURCE_ATTRIBUTES`|none|Extra resource attributes, `key1=value1,key2=value2`|",
+     "|`OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE`|`cumulative`|`cumulative`, `delta` or `lowmemory` (a Python SDK variable, not in the specification)|",
+     "|`OTEL_SDK_DISABLED`|`false`|`true` turns every metric into a no-op, unless `CB_MCP_OTEL_ENABLED=true`|"
+    ]
+   ],
+   [
+    "equal",
+    898,
+    903,
+    767,
+    772
+   ],
+   [
+    "replace",
+    903,
+    912,
+    772,
+    781,
+    [
+     "|Metric|Type|Unit|Description|",
+     "|---|---|---|---|",
+     "|`couchbase.mcp.tool.call.duration`|Histogram|seconds (`s`)|Time taken by a tool call, from the server receiving it to the result or error, including any wait for a worker thread. Labels: `tool_name`, `status` (`error` when the call raised or returned `{\"status\": \"error\"}` or `{\"success\": false}`, else `success`), `category` (the tool's category, such as `document-kv`). The histogram's count gives the number of calls, split by `status`|",
+     "|`couchbase.mcp.tool.call.active`|UpDownCounter|calls (`{call}`)|Tool calls running right now in this process, including calls waiting for a worker thread. No labels, so it says how busy the process is, not which tools are running|",
+     "|`process.cpu.utilization`|Gauge|percent of one core (`%`)|CPU used by this process (all its threads), as a percentage of one core, averaged since the previous export. 100 means one core is saturated; above 100 means it is using more than one core. Not whole-machine CPU.|",
+     "|`process.memory.usage`|Gauge|bytes (`By`)|Physical memory held by this process (resident set size), in bytes. A steady climb over time points to a leak. Not whole-machine memory|",
+     "|`couchbase.mcp.thread_pool.thread.active`|Gauge|threads (`{thread}`)|Worker threads busy running tool calls right now in this process. Compare it with the thread pool limit (`--thread-pool-size`, default 40) to see whether the process is near it. Calls waiting for a free thread are not counted, and neither are async tools|",
+     "|`couchbase.mcp.caller.active`|Gauge|callers (`{caller}`)|Distinct OAuth callers active in the last export interval (`CB_MCP_OTEL_METRIC_EXPORT_INTERVAL`) on this process. A caller is active if it made at least one tool call between the previous export and this one. Needs OAuth: without it nothing is reported. Callers that only listed tools are not counted. It is per process, so on a `--workers` server the same user is counted once in each worker: read it per worker (`service.instance.id`), never add the workers together|",
+     "|`couchbase.mcp.data_source.connection.setup.duration`|Histogram|seconds (`s`)|Time taken to open a Couchbase connection: the whole `get_cluster` call that opens it, so with JWT authentication it includes the token request or exchange. Normally that is the server's one shared connection, opened on the first tool call, so one sample per process. With OAuth and per-user cluster tokens (token exchange) it is one connection per user, so each user's first call adds a sample. Calls that find an open connection (including a token renewal) and setups that fail are not recorded. No labels|"
+    ]
+   ],
+   [
+    "equal",
+    912,
+    913,
+    781,
+    782
+   ],
+   [
+    "replace",
+    913,
+    914,
+    782,
+    783,
+    [
+     "The code in backticks in the Unit column is the unit string sent with the metric, in UCUM notation (`MiBy` is mebibytes, 2^20 bytes). Your backend may show it as the word instead, for example `s` as seconds."
+    ]
+   ],
+   [
+    "equal",
+    914,
+    917,
+    783,
+    786
+   ],
+   [
+    "replace",
+    917,
+    918,
+    786,
+    787,
+    [
+     "Each client needs a server configuration from the operational or Operational Insights quick start in its own configuration location. The examples below use the operational server."
+    ]
+   ],
+   [
+    "equal",
+    918,
+    919,
+    787,
+    788
+   ],
+   [
+    "replace",
+    919,
+    921,
+    788,
+    789,
+    [
+     " Claude Desktop "
+    ]
+   ],
+   [
+    "equal",
+    921,
+    922,
+    789,
+    790
+   ],
+   [
+    "replace",
+    922,
+    925,
+    790,
+    793,
+    [
+     "1. Open the configuration file (see the MCP quickstart guide):",
+     " - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`",
+     " - Windows: `%APPDATA%\\Claude\\claude_desktop_config.json`"
+    ]
+   ],
+   [
+    "equal",
+    925,
+    927,
+    793,
+    795
+   ],
+   [
+    "replace",
+    927,
+    928,
+    795,
+    796,
+    [
+     "**Logs:** macOS `~/Library/Logs/Claude`, Windows `%APPDATA%\\Claude\\Logs`. See the MCP troubleshooting guide."
+    ]
+   ],
+   [
+    "equal",
+    928,
+    929,
+    796,
+    797
+   ],
+   [
+    "replace",
+    929,
+    930,
+    797,
+    798,
+    [
+     " Cursor "
+    ]
+   ],
+   [
+    "equal",
+    930,
+    931,
+    798,
+    799
+   ],
+   [
+    "replace",
+    931,
+    935,
+    799,
+    800,
+    [
+     "1. Go to **Cursor Settings > Tools & Integrations > MCP Tools** (see Cursor's MCP docs), or use the one-click [Install in Cursor][cursor-install-basic] link — then replace the placeholder connection string and credentials."
+    ]
+   ],
+   [
+    "equal",
+    935,
+    940,
+    800,
+    805
+   ],
+   [
+    "replace",
+    940,
+    941,
+    805,
+    806,
+    [
+     " Windsurf Editor "
+    ]
+   ],
+   [
+    "equal",
+    941,
+    942,
+    806,
+    807
+   ],
+   [
+    "replace",
+    942,
+    948,
+    807,
+    808,
+    [
+     "1. Open **Command Palette > Windsurf MCP Configuration Panel**, or **Windsurf Settings > Advanced > Cascade > Model Context Protocol (MCP) Servers** (see Windsurf's MCP docs)."
+    ]
+   ],
+   [
+    "equal",
+    948,
+    951,
+    808,
+    811
+   ],
+   [
+    "replace",
+    951,
+    952,
+    811,
+    812,
+    [
+     " VS Code "
+    ]
+   ],
+   [
+    "equal",
+    952,
+    953,
+    812,
+    813
+   ],
+   [
+    "replace",
+    953,
+    957,
+    813,
+    814,
+    [
+     "VS Code uses `servers` as the top-level key instead of `mcpServers`. Put the configuration in `.vscode/mcp.json` for a workspace, or run **MCP: Open User Configuration** for all workspaces (see VS Code's MCP docs):"
+    ]
+   ],
+   [
+    "equal",
+    957,
+    962,
+    814,
+    819
+   ],
+   [
+    "replace",
+    962,
+    972,
+    819,
+    820,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    972,
+    978,
+    820,
+    826
+   ],
+   [
+    "replace",
+    978,
+    979,
+    826,
+    827,
+    [
+     " JetBrains IDEs "
+    ]
+   ],
+   [
+    "equal",
+    979,
+    980,
+    827,
+    828
+   ],
+   [
+    "replace",
+    980,
+    984,
+    828,
+    829,
+    [
+     "1. Install the AI Assistant or Junie plugin."
+    ]
+   ],
+   [
+    "equal",
+    984,
+    989,
+    829,
+    834
+   ],
+   [
+    "delete",
+    989,
+    991,
+    834,
+    834
+   ],
+   [
+    "equal",
+    991,
+    993,
+    834,
+    836
+   ],
+   [
+    "replace",
+    993,
+    994,
+    836,
+    837,
+    [
+     "Prebuilt images are published to Docker Hub as `couchbase/mcp-server`, and the server is listed in the Docker MCP Catalog. Configure the container with the same environment variables as above. See the Docker Hub page (DOCKER.md) for tags, volumes and health-check examples."
+    ]
+   ],
+   [
+    "equal",
+    994,
+    1001,
+    837,
+    844
+   ],
+   [
+    "replace",
+    1001,
+    1006,
+    844,
+    845,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1006,
+    1008,
+    845,
+    847
+   ],
+   [
+    "replace",
+    1008,
+    1010,
+    847,
+    849,
+    [
+     "- If Couchbase runs on your host machine, use `couchbase://host.docker.internal` as the connection string (see Docker networking). Use `--network=<your_network>` to join another container's network.",
+     "- Append `operational-insights` instead of `operational` to run the Operational Insights server (port `8001`)."
+    ]
+   ],
+   [
+    "equal",
+    1010,
+    1011,
+    849,
+    850
+   ],
+   [
+    "replace",
+    1011,
+    1013,
+    850,
+    851,
+    [
+     " Building the image from source "
+    ]
+   ],
+   [
+    "equal",
+    1013,
+    1029,
+    851,
+    867
+   ],
+   [
+    "delete",
+    1029,
+    1031,
+    867,
+    867
+   ],
+   [
+    "equal",
+    1031,
+    1033,
+    867,
+    869
+   ],
+   [
+    "replace",
+    1033,
+    1034,
+    869,
+    870,
+    [
+     "For full guides, see the troubleshooting documentation for the operational server and the Operational Insights server, and the security guidelines for the operational server and the Operational Insights server. Quick checks:"
+    ]
+   ],
+   [
+    "equal",
+    1034,
+    1036,
+    870,
+    872
+   ],
+   [
+    "replace",
+    1036,
+    1037,
+    872,
+    873,
+    [
+     "- For Capella, make sure the cluster allows connections from the machine running the server."
+    ]
+   ],
+   [
+    "equal",
+    1037,
+    1040,
+    873,
+    876
+   ],
+   [
+    "replace",
+    1040,
+    1041,
+    876,
+    877,
+    [
+     "- Call `get_server_configuration_status` to see the configuration the server actually resolved, and check your client's logs (see Client Setup)."
+    ]
+   ],
+   [
+    "equal",
+    1041,
+    1044,
+    877,
+    880
+   ],
+   [
+    "replace",
+    1044,
+    1045,
+    880,
+    881,
+    [
+     "**How do I connect Claude Desktop to Couchbase?** Add the quick start configuration to `claude_desktop_config.json` and restart Claude Desktop — see Client Setup."
+    ]
+   ],
+   [
+    "equal",
+    1045,
+    1046,
+    881,
+    882
+   ],
+   [
+    "replace",
+    1046,
+    1047,
+    882,
+    883,
+    [
+     "**Can I use this with Couchbase Capella?** Yes, with the operational server: the same configuration works for Capella and self-managed clusters, though a few admin tools are only available on self-managed clusters (see Tools). The Operational Insights server is for self-managed Operational Insights clusters only."
+    ]
+   ],
+   [
+    "equal",
+    1047,
+    1048,
+    883,
+    884
+   ],
+   [
+    "replace",
+    1048,
+    1049,
+    884,
+    885,
+    [
+     "**Is it safe to let an AI agent write to my database?** By default, no write tools are loaded and modifying SQL++ is blocked. If you enable writes, you can still disable individual tools or require confirmation — but your Couchbase user's RBAC permissions remain the real security boundary. See Safety Controls."
+    ]
+   ],
+   [
+    "equal",
+    1049,
+    1052,
+    885,
+    888
+   ],
+   [
+    "replace",
+    1052,
+    1053,
+    888,
+    889,
+    [
+     "**STDIO or Streamable HTTP?** STDIO for a single local client. Streamable HTTP to share one server between clients, with OAuth. See Transports."
+    ]
+   ],
+   [
+    "equal",
+    1053,
+    1054,
+    889,
+    890
+   ],
+   [
+    "replace",
+    1054,
+    1055,
+    890,
+    891,
+    [
+     "**Is this officially supported by Couchbase?** Yes, with a Couchbase AI Data Plane license. Without one, Couchbase engineers help on a best-effort basis through GitHub issues. See Support Policy."
+    ]
+   ],
+   [
+    "equal",
+    1055,
+    1057,
+    891,
+    893
+   ],
+   [
+    "replace",
+    1057,
+    1076,
+    893,
+    894,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1076,
+    1080,
+    894,
+    898
+   ],
+   [
+    "replace",
+    1080,
+    1081,
+    898,
+    899,
+    [
+     "This product automatically collects usage and performance data (such as product name and version) and browser information (such as IP address) (collectively, \"Usage Data\"). Couchbase uses Usage Data, along with other data you may provide to Couchbase (such as your user name or email address), to develop and improve our products as well as inform our sales and marketing programs. We do not access or collect any data you store in Couchbase products. We use Usage Data to understand aggregate usage patterns and make our products more useful to you. For more information on how Couchbase collects, protects, and processes information, please refer to the Couchbase Privacy Policy viewable at https://www.couchbase.com/privacy-policy."
+    ]
+   ],
+   [
+    "equal",
+    1081,
+    1092,
+    899,
+    910
+   ],
+   [
+    "replace",
+    1092,
+    1094,
+    910,
+    912,
+    [
+     "- **Community use** — report bugs, ask questions and request features by opening a GitHub issue. Couchbase engineers monitor the repository and respond on a best-effort basis, with no response-time commitment. The Couchbase support portal cannot help with community use.",
+     "- **Enterprise support** — available by licensing Couchbase AI Data Plane, which also covers Couchbase Agent Memory and Couchbase Agent Catalog. Licensed customers get help through their usual Couchbase Support channels."
+    ]
+   ],
+   [
+    "equal",
+    1094,
+    1096,
+    912,
+    914
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "0b5cb30954fe+2": {
+  "fn": "gauchitodev/ClaudIA",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Bender entrando por una puerta, con el texto «ClaudIA llegando al grupo»"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Bot de WhatsApp con personalidad propia, desarrollado a medida para un grupo de amigos de Uruguay. Es mi primer proyecto de programación (@gauchitodev), en el cual me ayudaron @carlosplanchon y @nicolasgutierrezdev. Tomé como punto de partida SawBot-MD, de @martinezanthony (quien también ayudó)."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "A su vez, SawBot-MD está basado en GataBot-MD."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "La lista completa de comandos, con lo que hace cada uno, está en docs/comandos.md: se genera desde el menú del bot, así que es la misma que muestra `.menu`. En resumen:"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    26,
+    13,
+    26
+   ],
+   [
+    "replace",
+    26,
+    28,
+    26,
+    28,
+    [
+     "- **Juegos**: trivia (y trivias relámpago que salen solas), acertijos, banderas, ordenar palabras, ahorcado, ta-te-ti, 4 en línea (aporte de @gabriel10lg200) y la batalla de aura (`.aura @persona`: el grupo vota cinco minutos y el que gana suma aura del mes, que no son UruCoins). Los de ingenio dan premio en UruCoins, con tope por día. Los de preguntas (trivia, banderas, acertijos y ordenar palabras) esperan unos minutos entre ronda y ronda mientras el grupo charla, según lo que charla ese mismo grupo, salvo en su horario de juegos.",
+     "- **Casino** con UruCoins: ruleta europea, tragamonedas, blackjack, mines, póker Texas Hold'em entre los del grupo (las cartas se piden por privado con `.cartas`), carrera de caballos, duelos y peleas por turnos, lotería semanal y mercados de apuestas sobre eventos reales. Sigue partidos del Uruguayo, la Libertadores, la Sudamericana y la selección (`.partidos`): abre sola los mercados de los de Peñarol y Nacional en los grupos donde un admin lo prende (`.mercadosauto on`; viene apagado), un admin abre el de cualquier otro (`.evento partido N`), y los resuelve sola cuando terminan, a los 90 minutos o según quién pasa. `.apuestas` muestra las disponibles; `.apuestas 7` trae una tarjeta, y se apuesta respondiéndola con `.apostar Nacional 20`. Los avisos de apertura y recordatorio también se pueden responder: cada apuesta tiene su propia tarjeta, con «Resultado a los 90 minutos» o «Quién clasifica». Sin responder, `.apostar 7 Nacional 20` usa el número de la apuesta; `.jugar`, `.mercados` y `.mercado` siguen funcionando. Las cuotas cambian hasta el cierre y el cobro incluye lo apostado. Unas tres horas antes de que cierren las apuestas de cualquier mercado, lo vuelve a mostrar en el grupo con el pozo y lo que paga cada opción. Topes por jugada, y si el bot se apaga o se reinicia devuelve lo que estaba en juego (salvo que Android lo mate de golpe). La idea inicial fue de @libeelula."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    41,
+    28,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "- **El backup de cada grupo**: `.backupgrupo`, de quien creó el grupo (si ya no está en él, de cualquiera de sus admins de WhatsApp), le manda por privado un archivo con todo lo que el bot guarda de ese grupo y nada de ningún otro, sin pasar por el dueño del bot. Con `.backupgrupo semanal on` se lo manda solo una vez por semana, y cuando el bot se va de un grupo (con `.leave`, o porque lo sacan) se lo deja antes por privado. Por privado, los dos comandos le andan a quien maneja un grupo aunque el dueño del bot haya cerrado los privados (`.antiprivado`) o lo haya baneado. Con `.restaurargrupo`, respondiendo a ese archivo por privado, esa misma persona deja todo lo del grupo como estaba ese día: el bot le dice qué trae, le manda antes un backup de cómo está ahora y lo carga con `.restaurargrupo confirmar`. Con `.restaurargrupo en` lo carga en otro grupo suyo (uno nuevo al que el grupo se mudó, por ejemplo), al que pasa lo que se muda de un grupo a otro: las stats, el pueblo, los antecedentes, la configuración, lo que el bot sabe y lo que cada uno eligió. Qué lleva está en Privacidad."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    50,
+    42,
+    50
+   ],
+   [
+    "replace",
+    50,
+    51,
+    50,
+    51,
+    [
+     "- **Útiles**: clima, traductor, RAE, stickers (y los del grupo: los junta, los mira una vez y los manda con criterio, con `.stickerazar` o contestando), códigos QR (`.qr`) y morse (`.morse`), calculadora con porcentajes (`.calc`), recordatorios, versículos de la Biblia (`.versiculo Levítico 18:22`), `.ping` para saber si está prendida, y la batería del teléfono con `.bat`, con aviso al owner por privado cuando se queda sin carga (aporte de @Daniel-Nalerio; necesita Termux:API)."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    66,
+    51,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     "- **A qué proveedor**: todo va primero a Gemini y, si falla, a los respaldos que tengan key (Groq, OpenRouter, NVIDIA, Cerebras), salvo los audios, las fotos, la búsqueda de «¿Es verdad?», la iniciativa, el diario, el repaso de lo que sabe de cada uno y `.ia`, que son solo de Gemini (si contesta un respaldo, contesta sin haber escuchado el audio ni visto la foto, y lo sabe). Cada proveedor tiene sus condiciones. En el plan gratis de Gemini, Google usa lo que se le manda para mejorar sus productos, y en el pago no (precios de la API). En OpenRouter, la configuración de privacidad de la cuenta permite no mandar nada a proveedores que entrenan con los datos, con un ajuste para los modelos gratis y otro para los pagos; si un modelo se queda sin proveedor, el respaldo sigue con el siguiente."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    75,
+    67,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "Node.js 22 o más nuevo · Baileys · better-sqlite3 · Gemini, con respaldo en Groq, OpenRouter, NVIDIA y Cerebras · yt-dlp · ffmpeg"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    87,
+    76,
+    87
+   ],
+   [
+    "replace",
+    87,
+    88,
+    87,
+    88,
+    [
+     "- Una **API key de Gemini** (gratis en Google AI Studio). Sin ella el bot anda, pero no charla. Con la gratis anda todo menos la búsqueda de «¿Es verdad?», y Google usa lo que se le manda para mejorar sus productos (ver Privacidad)."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    126,
+    88,
+    126
+   ],
+   [
+    "replace",
+    126,
+    127,
+    126,
+    127,
+    [
+     "Baileys 7.2 dice aceptar better-sqlite3 solo hasta la 12, y lo usa nada más para una forma de guardar la sesión que el bot no usa. Con la 13 sus propias pruebas pasan igual, y está pedido que la acepte (#3217). Mientras tanto, `package.json` le indica a npm que Baileys use la del bot (`overrides`): sin eso npm se niega a instalar."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    182,
+    127,
+    182
+   ],
+   [
+    "replace",
+    182,
+    183,
+    182,
+    183,
+    [
+     " y darle permiso de ejecución con `chmod +x ~/.termux/boot/arrancar`."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    198,
+    183,
+    198
+   ],
+   [
+    "replace",
+    198,
+    199,
+    198,
+    199,
+    [
+     "O desde WhatsApp: un owner le escribe `.actualizar` y el bot hace lo mismo que cuando lo pide una colmena (ver Colmena). Trae el código nuevo solo si es un avance limpio y no hay archivos del código cambiados a mano (`git status` dice cuáles), y si cambian los paquetes, antes los instala con `npm ci` en una carpeta aparte: si eso falla, sigue como estaba. Los instala igual, aunque no haya código nuevo, si los que tiene no son los que pide `package-lock.json`, que es lo que pasa cuando el código se actualiza sin `npm ci`. Después se reinicia, y cuando vuelve avisa en ese mismo chat en qué versión quedó. Para reiniciarlo sin actualizar, un owner le escribe `.reiniciar`: si hay una actualización en curso, espera a que termine, y también avisa cuando vuelve."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    202,
+    199,
+    202
+   ],
+   [
+    "replace",
+    202,
+    203,
+    202,
+    203,
+    [
+     "Baileys le abre una sesión nueva al teléfono de una persona cada vez que vuelve a pedirle a WhatsApp sus dispositivos, que al enviar es cada cinco minutos. Las sesiones se apilan y se dañan: a esa gente los mensajes del bot le pueden quedar en «Esperando el mensaje», y el bot puede dejar de leer lo que mandan (`Bad MAC` en el log). Hasta la 7.0 lo hacía con todos (#2901). Desde la 7.2.1 ya no lo hace cuando pregunta por el número de alguien, como en un chat privado. Pero en los grupos que van por LID pregunta por la LID de cada uno, y la 7.2.4, la que usa el bot, la toma cada vez como nueva y lo sigue haciendo: así sale con lo que WhatsApp contesta según #2901, aunque contra WhatsApp mismo no se probó."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    274,
+    203,
+    274
+   ],
+   [
+    "replace",
+    274,
+    275,
+    274,
+    275,
+    [
+     "`npm run comandos` vuelve a generar docs/comandos.md desde el menú del bot (`lib/menu.js` y `lib/menu-ventas.js`). Si se toca una línea del menú y no se regenera la guía, un test lo avisa."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    299,
+    275,
+    299
+   ],
+   [
+    "replace",
+    299,
+    304,
+    299,
+    302,
+    [
+     " Bender como Solaire de Dark Souls, con los brazos en alto al sol",
+     " Bender leyendo un papel frente a una multitud",
+     " Bender como la estampa del Sagrado Corazón"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    302,
+    303
+   ],
+   [
+    "replace",
+    305,
+    306,
+    303,
+    304,
+    [
+     " Imágenes por @TheShrekMaster. "
+    ]
+   ],
+   [
+    "equal",
+    306,
+    309,
+    304,
+    307
+   ],
+   [
+    "replace",
+    309,
+    312,
+    307,
+    308,
+    [
+     " Retrato de una mujer de pelo corto hecha de código verde brillante, estilo Matrix, dentro de un círculo sobre un fondo de caracteres que caen"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    315,
+    308,
+    311
+   ],
+   [
+    "replace",
+    315,
+    317,
+    311,
+    313,
+    [
+     "- ClaudIA-CS1.6, de @NicolasBentancur: plugin de Counter-Strike 1.6 (AMX Mod X) basado conceptualmente en este proyecto. Lleva a Claudia al chat del juego, con IA, economía en URU Coins, casino y ajedrez en la ventana MOTD.",
+     "- ClaudIA-Minecraft, de @gauchitodev: plugin de Paper más un servicio en Node que importa la personalidad, la IA, la trivia, el clima y la RAE de este repo. Lleva a Claudia al chat de un server de Minecraft Java, con música de YouTube que suena para todos sin mods, UruCoins propias y un lobby para elegir mapas."
+    ]
+   ],
+   [
+    "equal",
+    317,
+    322,
+    313,
+    318
+   ],
+   [
+    "replace",
+    322,
+    323,
+    318,
+    319,
+    [
+     "Las imágenes de `assets/` en las que aparece Bender, de *Futurama*, incluido el banner, las hizo @TheShrekMaster. No están cubiertas por la licencia MIT del código: los derechos de las imágenes son de su autor y los del personaje, de sus respectivos propietarios."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "fa25ce8acb21+2": {
+  "fn": "YawLabs/postgres-mcp",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Add to Yaw MCP"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    8,
+    6,
+    8,
+    [
+     "npm version",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    11,
+    8,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "Built and maintained by Yaw Labs."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    12,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "0.16 adds the PostgreSQL 17-19 observability surface the server did not read yet, and closes three defects. Full detail in the CHANGELOG."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    22,
+    16,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "- **Fixes:** `pg_index_advisor` schema-qualifies `pg_stat_statements` (it failed 42P01 when the extension lived off `search_path`); `pg_inspect_locks` / `pg_replication_status` round their duration and lag seconds instead of a `numeric(10, 2)` cast that overflowed at ~3.2 years; the README now has a Tailscale section and registry metadata declares `DATABASE_URL`."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    26,
+    23,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "0.14 is a hardening release: the read-only paths refuse more, results and run time are bounded, and the server checks the role it was given. Full detail in the CHANGELOG."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    27,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "- **Read-only paths refuse statements that step around `BEGIN READ ONLY`** -- `SET`, `DO`, `CALL`, `COPY`, `VACUUM` and more by leading keyword, plus direct calls to functions such as `set_config` and `dblink*` (the full list). `pg_index_advisor` runs the same check on its workload."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    31,
+    29,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "- **Startup role check.** The server prints a `WARNING` on stderr for each way the `DATABASE_URL` role reaches past read-only, and the banner no longer says \"read-only\". See Configuring access."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    32,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "**Coming from 0.13.x?** 0.14.0 has four breaking changes. On read-only paths the statements and functions above now fail instead of running. A result over `POSTGRES_MAX_RESULT_BYTES` fails rather than returning (raise the variable if you need more). Session state set by one call -- a `SET search_path`, a temp table, a prepared statement -- is gone by the next, even with `POSTGRES_POOL_MAX=1`; put settings on the role or in `DATABASE_URL`. And text that scripts may match on changed: the startup banner, the audit `sql` of a plain `pg_explain` (now `EXPLAIN (COSTS ON) ...`), and the redacted `sqlKeyword` of a statement behind a leading comment (its first word, where it used to be `UNKNOWN`). Details in the 0.14.0 changelog entry."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    38,
+    35,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "**Added in 0.12 and still current:** `pg_index_advisor`, opt-in audit logging, an `outputSchema` and `structuredContent` on every tool (alongside the unchanged text block), and both MCP protocol eras (the legacy 2025 revisions and 2026-07-28)."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    39,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "**Coming from 0.10.x?** 0.11.0 has three breaking changes: `pg_seq_scan_tables`, `pg_unused_indexes` and `pg_top_queries` return an envelope (read `data.rows` where you used to read `data`), `pg_explain` with `analyze: true` emits `BUFFERS` (pass `buffers: false` for the old output), and Node 22 is the floor. Details in the 0.11.0 changelog entry."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    41,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     "Anthropic's reference Postgres MCP server, `@modelcontextprotocol/server-postgres`, was archived in May 2025 and marked deprecated on npm in July 2025. Anthropic has not shipped a replacement. Despite the deprecation, the last published version (v0.6.2) is still pulled more than 100,000 times per week (npm download counts, November 2026) - a lot of agents are pointed at an unmaintained package."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    45,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "That unmaintained package also has a known, publicly documented stacked-query SQL injection (Datadog Security Labs) that bypasses its `BEGIN READ ONLY` wrapper with input like `COMMIT; DROP SCHEMA public CASCADE;`. It has never been patched at npm."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    50,
+    47,
+    50
+   ],
+   [
+    "replace",
+    50,
+    51,
+    50,
+    51,
+    [
+     "- `@zeddotdev/postgres-context-server` - Zed's fork, primarily a security patch on the original shape."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    58,
+    51,
+    58
+   ],
+   [
+    "replace",
+    58,
+    61,
+    58,
+    61,
+    [
+     "- **Read-only transactions by default, with an unconditional read-only tool too** - `pg_query` runs user SQL in a `BEGIN READ ONLY` transaction, so postgres itself blocks ordinary writes; opt in to writes with `ALLOW_WRITES=1`. `pg_readonly` stays in that transaction regardless of `ALLOW_WRITES`. Read-only paths also refuse statements that step around the transaction. None of this contains a privileged role, so hosts that gate tools individually should auto-allow `pg_readonly` only with a least-privilege role (details).",
+     "- **Role-based access as the primary control** - the recommended posture is to use a least-privileged postgres role in `DATABASE_URL` (e.g. one with `GRANT pg_read_all_data`); postgres itself then enforces the boundary, no env var needed. See Configuring access.",
+     "- **Extended query protocol for all user SQL** - `pg_query` sends user input with `queryMode: 'extended'`, which restricts each request to a single statement. This closes the stacked-query injection class (`COMMIT; DROP SCHEMA x CASCADE;`) that defeated the reference server's `BEGIN READ ONLY` wrapper. Integration test asserts the rejection."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    74,
+    61,
+    74
+   ],
+   [
+    "replace",
+    74,
+    75,
+    74,
+    75,
+    [
+     "- **Tests run locally, against real servers.** `npm test` is unit + stubbed-pool; `npm run test:integration` runs against PostgreSQL 15, 17, 18 and 19 with `POSTGRES_MCP_INTEGRATION=1` and a disposable `DATABASE_URL` (see Development). The release script runs lint, typecheck, the full suite and the integration matrix before it tags."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    75,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "- **The security boundary is named, not implied.** The README says what this server cannot enforce, the startup role check warns on stderr, and the read-only paths refuse the statement shapes that step around `BEGIN READ ONLY` rather than claiming to be a sandbox."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    89,
+    77,
+    89
+   ],
+   [
+    "replace",
+    89,
+    97,
+    89,
+    90,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    105,
+    90,
+    98
+   ],
+   [
+    "replace",
+    105,
+    113,
+    98,
+    99,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    155,
+    99,
+    141
+   ],
+   [
+    "replace",
+    155,
+    159,
+    141,
+    142,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    161,
+    142,
+    144
+   ],
+   [
+    "replace",
+    161,
+    162,
+    144,
+    145,
+    [
+     "**What this server cannot enforce.** Its checks are guard rails for a well-meaning agent, not a sandbox:"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    181,
+    145,
+    164
+   ],
+   [
+    "replace",
+    181,
+    182,
+    164,
+    165,
+    [
+     "**Per-tool gating in the host:**"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    192,
+    165,
+    175
+   ],
+   [
+    "replace",
+    192,
+    193,
+    175,
+    176,
+    [
+     "> **What `READ ONLY` does and does not cover.** A `BEGIN READ ONLY` transaction blocks writes through *this session* -- INSERT/UPDATE/DELETE, DDL, `nextval`/`setval`. It does not stop effects outside it. On read-only paths the server therefore refuses `SET`, `RESET`, `DO`, `CALL`, `PREPARE`, `EXECUTE`, `DEALLOCATE`, `LOAD`, `DISCARD`, `COPY`, `LOCK`, `VACUUM`, `ANALYZE`, `CLUSTER`, `REPACK` (PostgreSQL 19), `REINDEX`, `CHECKPOINT`, `LISTEN`, `UNLISTEN`, `NOTIFY`, cursor commands and transaction control by leading keyword, plus direct calls to `dblink*`, `set_config`, `pg_terminate_backend`, `pg_cancel_backend`, server-file and configuration functions (`pg_read_file`, `pg_read_binary_file`, `pg_ls_dir`, `pg_stat_file`, `pg_reload_conf`, `pg_rotate_logfile`), WAL functions (`pg_switch_wal`, `pg_create_restore_point`, `pg_logical_emit_message`, `pg_log_standby_snapshot`), the backup functions (`pg_backup_start`, `pg_backup_stop`, and the PostgreSQL 14 names `pg_start_backup`, `pg_stop_backup`: a backup stays open on the pooled connection), `pg_promote`, `pg_wal_replay_pause`/`pg_wal_replay_resume`, statistics resets (`pg_stat_reset*`, `pg_stat_statements_reset`), the replication-slot functions that create, copy, drop, advance, sync or consume a slot (`pg_create_*_replication_slot`, `pg_copy_*_replication_slot`, `pg_drop_replication_slot`, `pg_replication_slot_advance`, `pg_sync_replication_slots`, `pg_logical_slot_get_changes`, `pg_logical_slot_get_binary_changes`; the `pg_replication_slots` view and the `peek` functions stay readable), `pg_replication_origin_advance` and `pg_replication_origin_session_setup` (creating or dropping an origin is transactional, so those stay callable), `lo_import`/`lo_export`, and the functions that run SQL passed as text: `query_to_xml*`, `ts_stat`/`ts_rewrite`, `crosstab`/`crosstab2`-`crosstab4`, `connectby` and `xpath_table`. A name counts as a call when `(` follows it and also when it follows a dot, since PostgreSQL runs `(arg).fn` as `fn(arg)`: a qualified column that happens to carry one of these names (`t.dblink_exec`) is refused too; write it without the qualifier. A `U&\"...\"` identifier is refused when it is called that way or carries a `UESCAPE` clause, because its escapes can spell any name. Those checks are cheap and bypassable (what they cannot do), and with `ALLOW_WRITES=1` `pg_query` skips them. **The role is the control that bounds this tool.**"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    221,
+    176,
+    204
+   ],
+   [
+    "replace",
+    221,
+    222,
+    204,
+    205,
+    [
+     "|Tool|Description|"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    205,
+    206
+   ],
+   [
+    "replace",
+    223,
+    249,
+    206,
+    232,
+    [
+     "|`pg_readonly`|Run one SQL statement inside `BEGIN READ ONLY`, regardless of `ALLOW_WRITES`, refusing statements that step around the transaction. The recommended tool for read access. Auto-allow it only with a least-privilege role (why).|",
+     "|`pg_query`|Run a SQL query. Writes gated by the role in `DATABASE_URL` first, `ALLOW_WRITES` second. Supports parameterized queries via `params`. Every call runs inside a transaction, so statements PostgreSQL refuses in a transaction block (`VACUUM`, `CREATE INDEX CONCURRENTLY`, `REINDEX CONCURRENTLY`, `CREATE DATABASE`, `ALTER SYSTEM`) cannot run through it even with `ALLOW_WRITES=1`; use `psql` or a migration tool. Result fields include `dataTypeName` (e.g. `int4`, `jsonb`) alongside `dataTypeID`.|",
+     "|`pg_list_schemas`|List non-system schemas.|",
+     "|`pg_list_tables`|List tables (and optionally views) in a schema with estimated row counts. Paginated via `limit`/`offset`.|",
+     "|`pg_describe_table`|Kind, table `comment` and column `comment` (from `obj_description` / `col_description`; null when none), columns, PK, outgoing FKs, incoming FKs (`referenced_by`), CHECK / UNIQUE / EXCLUDE constraints, indexes, and partition parent/children for a relation. Generated and identity columns are flagged (`generated`, `identity`, `generation_expression`) so an agent doesn't try to write to them. Constraints carry `validated`, plus `enforced` / `has_period` on PG18+.|",
+     "|`pg_list_views`|List views and materialized views in a schema, including their SQL definitions.|",
+     "|`pg_list_functions`|List functions, procedures, and aggregates in a schema with signatures and return types.|",
+     "|`pg_list_extensions`|List installed extensions (pgvector, postgis, pg_stat_statements, etc.) with versions.|",
+     "|`pg_search_columns`|Find columns by name pattern across all user schemas. Case-insensitive, supports SQL LIKE wildcards.|",
+     "|`pg_explain`|`EXPLAIN` or `EXPLAIN ANALYZE` for a SQL statement. Text or JSON output. Planner options: `buffers` (on by default with `analyze`), `settings`, `verbose`, `wal`, `costs`, `timing`, plus `generic_plan` (PG16+, plan a parameterized query with no values) and `memory` / `serialize` (PG17+). Optional `hypothetical_indexes` (requires the HypoPG extension) lets you ask \"what would the plan be with these indexes?\" without creating them on disk. HypoPG only affects a plain `EXPLAIN`: under `analyze: true` the plan would be the real one, so the tool rejects the combination; `costs: false` works with them. **Note:** with `ALLOW_WRITES=1`, `analyze: true` runs the statement without the read-only keyword guard, inside an always-rolled-back transaction.|",
+     "|`pg_index_advisor`|Recommend indexes for a workload and prove each one pays for itself first. Takes `statements` you pass or the top N from `pg_stat_statements`, harvests candidate columns from what the **planner** reports as filters / join keys / sort keys (no SQL parser - every token is intersected with the real `pg_attribute` column list), then costs each candidate with HypoPG hypothetical indexes and keeps only what measurably lowers estimated cost. Greedy and bounded via `max_candidates` / `max_explains`, so a big workload cannot run away; `budget_exhausted` flags a truncated search. Returns the `CREATE INDEX` (plus a `CONCURRENTLY` form), cost before/after, which statements each index helps, and the estimated size. **PG18-aware:** PG18 added B-tree skip scan, so a multi-column index whose leading column is never filtered is no longer useless - that classic prune is gated on the server version rather than applied blindly. Requires HypoPG; indexes are session-scoped and reset on every exit path.|",
+     "|`pg_health`|Server version, database size, connections against `max_connections`, active queries with wait events and transaction age, `pg_stat_database` rollup (deadlocks, temp files, cache hit ratio), table count.|",
+     "|`pg_top_queries`|Top N queries by total/mean execution time. Requires the `pg_stat_statements` extension, in any schema. Query text is normalized, with constants shown as `$1`, `$2`, .... Returns `stats_reset` (from `pg_stat_statements_info`, a different clock from the other stats tools) and `dealloc` on extension 1.9+ - a non-zero `dealloc` means entries were evicted past `pg_stat_statements.max`, so the ranking is drawn from an incomplete population.|",
+     "|`pg_seq_scan_tables`|Tables with heavy sequential scans - missing-index candidates. Returns the `stats_reset` window alongside the rows, since the counters mean nothing without it. `last_seq_scan` / `last_idx_scan` on PG16+.|",
+     "|`pg_unused_indexes`|Indexes with low scan counts - drop candidates. Every unique index (whether or not a PRIMARY KEY or UNIQUE constraint stands behind it, partial ones included) and every index that backs an EXCLUDE constraint is left out: they stay load-bearing at zero scans. Also returns `stats_reset`: a recently reset counter makes every index look unused, which is how a load-bearing index gets dropped. `last_idx_scan` on PG16+.|",
+     "|`pg_io_stats`|I/O observability: `pg_stat_io` read/write/extend/fsync counts, bytes and times per backend type and context (PG16+), plus in-flight async I/O handles from `pg_aios` and the active `io_method` (PG18+).|",
+     "|`pg_inspect_locks`|Who is blocking whom right now (blocked PID, blocker PID, lock type, queries).|",
+     "|`pg_list_roles`|Database roles with login/superuser/createdb flags and group memberships.|",
+     "|`pg_table_privileges`|Who has SELECT/INSERT/UPDATE/DELETE/etc. on a table or whole schema.|",
+     "|`pg_table_bloat`|Tables with high dead-tuple ratios - VACUUM candidates.|",
+     "|`pg_replication_status`|Replication slots, connected replicas, current WAL position, and this server's WAL receiver (upstream status on a replica).|",
+     "|`pg_advisor`|Rolled-up DBA lints in one call: sequence-exhaustion candidates (each sequence, ascending or descending, against the bound it is heading for, narrowed to the owning column's range when a `smallint` or `integer` column owns it -- the pre-PG10 SERIAL case; sequences the role cannot read are counted in `_warnings`), wraparound risk for both counters (per-database and per-table `age(relfrozenxid)` against `autovacuum_freeze_max_age`, and `mxid_age(relminmxid)` against `autovacuum_multixact_freeze_max_age` -- a lock-heavy workload can exhaust multixacts while xids look healthy; `triggered_by` says which), tables without a primary key, and (configurable) public tables with RLS disabled. The \"what should I be looking at?\" starting point.|",
+     "|`pg_kill`|Cancel a running query or terminate a backend connection. Requires `ALLOW_WRITES=1`.|",
+     "|`pg_show_settings`|PostgreSQL configuration diagnostics: `pg_settings` rows (value, unit, source, sourcefile / sourceline, `pending_restart`, context, bounds, enum values), matched by an ILIKE `pattern` on the GUC name (optionally only non-default), ordered by name and capped at `limit` (default 200; `truncated: true` when the cap cut rows -- PG19 has ~420 settings, so the default alone does not show every GUC), plus `file_errors` (rejected lines from `pg_file_settings`) and `hba_errors` (rejected lines from `pg_hba_file_rules`) when non-empty. `hba_errors[].rule_number` / `file_name` are PG16+ only (absent below 16).|",
+     "|`pg_activity`|Live progress of maintenance in flight, from every `pg_stat_progress_*` view (vacuum, analyze, create_index, cluster, copy, base_backup, plus `repack` on PG19+ only -- absent below 19), with version-gated columns (`max_dead_tuple_bytes` etc. on PG17+, `delay_time` on PG18+, `mode` / `started_by` / `backup_type` on PG19+), plus a `waits` summary of sessions waiting grouped by wait event (idle and idle-in-transaction sessions, and background workers, excluded), with `pg_wait_events` descriptions on PG17+.|",
+     "|`pg_server_stats`|Cluster-wide statistics, PG17+: `pg_stat_checkpointer` (PG18+ adds `num_done` / `slru_written`), and on PG19+ `pg_stat_lock`, `pg_stat_recovery` and `pg_stat_autovacuum_scores` (per-table autovacuum scores ordered by score). The PG19-only keys are absent below 19 rather than empty. Requires PostgreSQL 17+.|"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    254,
+    232,
+    237
+   ],
+   [
+    "replace",
+    254,
+    255,
+    237,
+    238,
+    [
+     "|Variable|Default|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    238,
+    239
+   ],
+   [
+    "replace",
+    256,
+    275,
+    239,
+    258,
+    [
+     "|`DATABASE_URL`|(required)|PostgreSQL connection string.|",
+     "|`ALLOW_WRITES`|unset|Secondary write gate for `pg_query`, `pg_explain` ANALYZE-of-writes, and `pg_kill`. Set to `1` or `true` (case-insensitive) to lift the `BEGIN READ ONLY` wrapper on the first two and let `pg_kill` run. `0`, `false`, `off` or an empty value stay read-only quietly; anything else stays read-only with one warning on stderr. The role in `DATABASE_URL` is the primary control - see Configuring access. Does not affect `pg_readonly`, which is unconditional.|",
+     "|`POSTGRES_STATEMENT_TIMEOUT_MS`|`30000`|Per-statement timeout, sent as the startup GUC `statement_timeout`. An integer from 1 to 2147483647; a fractional value (pg's `parseInt` would read `0.5` as 0, no timeout at all), or one below 1 or above 2147483647 (which makes every connect fail), warns on stderr and falls back to the default.|",
+     "|`POSTGRES_LOCK_TIMEOUT_MS`|unset (server default)|Optional startup GUC `lock_timeout` in ms: an integer from 0 (disabled) to 2147483647. Unset leaves the server default; a set-but-unusable value warns on stderr and also leaves the server default.|",
+     "|`POSTGRES_IDLE_IN_TRANSACTION_TIMEOUT_MS`|unset (server default)|Optional startup GUC `idle_in_transaction_session_timeout` in ms: an integer from 0 (disabled) to 2147483647. Unset leaves the server default; a set-but-unusable value warns on stderr and also leaves the server default.|",
+     "|`POSTGRES_CONNECTION_TIMEOUT_MS`|`10000`|TCP connect timeout. Without this, a dead host hangs until the OS gives up (~2 minutes). An empty, non-numeric, zero or negative value warns and falls back to the default; a value above `2147483647`, the largest delay Node's timers accept, warns and is capped at `2147483647`.|",
+     "|`POSTGRES_MAX_ROWS`|`1000`|Cap on rows returned by `pg_query`. A fraction is rounded down; a value that is empty, non-numeric or below 1 after rounding warns on stderr and falls back to the default.|",
+     "|`POSTGRES_MAX_RESULT_BYTES`|`16777216` (16 MiB)|Most bytes one statement's result may send to this process. Over it the call **fails** (it is not truncated), the transaction rolls back and the connection closes. Counted on the socket, so it also bounds `... RETURNING`, `EXPLAIN`, `SHOW` and very wide rows. The count includes the cursor wrapper's own protocol traffic (`SAVEPOINT`/`DECLARE`/`FETCH`/`CLOSE`), a few KB past the row bytes, so size a very tight cap with that allowance. At most `2147483647` (2 GiB); a larger value warns and falls back to the default.|",
+     "|`POSTGRES_QUERY_DEADLINE_MS`|statement timeout + `5000`, at most `2147483647`|Client-side limit on one SQL call. Backstop for a statement that outlives `statement_timeout`, such as a function catching `query_canceled`: the backend is terminated from a separate connection and the call fails. At most `2147483647`, the largest delay Node's timers accept; a larger value warns and falls back to the default.|",
+     "|`POSTGRES_POOL_MAX`|`5`|Max pool connections. Set to `1` for single-threaded backends (pglite-socket, PgBouncer transaction mode). A fraction is rounded down; a value that is empty, non-numeric or below 1 after rounding warns on stderr and falls back to the default. After every SQL call the connection runs `DISCARD ALL`, so prepared statements, advisory locks, temp tables and session settings do not carry over. Behind PgBouncer in transaction mode that can reach a different backend; set `server_reset_query = DISCARD ALL` and `server_reset_query_always = 1` there (reasoned from PgBouncer's documentation, not tested).|",
+     "|`POSTGRES_SSL_REJECT_UNAUTHORIZED`|unset|Set to `false` (or `0`; case-insensitive) to skip TLS cert verification (for managed DBs using private-CA certs). Connection is still encrypted. When set to a recognized value (`0`/`false`/`1`/`true`) it takes precedence over the SSL query parameters in `DATABASE_URL` (`sslmode`, `ssl`, `sslrootcert`, `sslcert`, `sslkey`, `sslnegotiation`, `uselibpqcompat`): those parameters are stripped from the URL passed to pg, and the override is warned about once on stderr. Unset or unrecognized leaves `DATABASE_URL` untouched.|",
+     "|`POSTGRES_APPLICATION_NAME`|`postgres-mcp`|Value reported in `pg_stat_activity.application_name`, so agent traffic is identifiable to whoever is watching the database. An `application_name` in `DATABASE_URL` takes precedence over this.|",
+     "|`POSTGRES_AUDIT_LOG`|unset (off)|`1`, `true` or `stderr` turns on the audit log, one JSON line per audited statement, written to stderr unless `POSTGRES_AUDIT_LOG_FILE` is also set. `0`, `false` or `off` is the explicit off. Case-insensitive. Any other value stops the server at startup, including an empty or whitespace-only one. See Audit logging.|",
+     "|`POSTGRES_AUDIT_LOG_FILE`|unset|Append the audit lines to this file instead of stderr. Setting it alone turns auditing on. The server refuses to start if the value is empty, if the file cannot be opened, or if `POSTGRES_AUDIT_LOG` is explicitly off.|",
+     "|`POSTGRES_AUDIT_REDACT`|unset (off)|`1` or `true` logs each statement's first keyword plus a SHA-256 of its text instead of the SQL. `0`, `false` or `off` is the explicit off: full SQL is logged. Does not turn auditing on by itself. Any other value stops the server at startup, including an empty or whitespace-only one, even with auditing off.|",
+     "|`POSTGRES_MCP_RUNTIME`|`auto`|Which JS runtime executes the server: `auto` (the newest oam at 0.29.0 or newer, else Node), `oam` (the same, but exit with an error instead of falling back to Node), `node` (always Node -- launched with `oam run`, it hands off to Node on `PATH`; refused when `POSTGRES_MCP_SANDBOX` is on). Case-insensitive; any other value behaves like `auto`. See Runtime.|",
+     "|`OAM_BIN`|unset|Path to an `oam` binary to use in preference to discovery, when it is 0.29.0 or newer. If it does not exist, is older, or will not run, the launcher says so on stderr and carries on with discovery.|",
+     "|`POSTGRES_REQUIRE_APPROVAL`|unset (off)|`1` or `true` marks the three state-changing tools (`pg_query`, `pg_explain`, `pg_kill`) with `_meta[\"anthropic/requiresUserInteraction\"] = true` in `tools/list`, so a client that honors the key prompts even when an allow-rule matches. `0`, `false`, `off` or an empty value leave it off quietly; any other value leaves it off with one warning on stderr. Case-insensitive. Passed through the sandbox. See Per-tool gating in the host.|",
+     "|`POSTGRES_MCP_SANDBOX`|unset (off)|`1` or `true` runs the server under oam's `--permission` sandbox: filesystem and child processes denied, and TCP connections limited to the one host and port the pg driver connects to -- from `DATABASE_URL` (its `host=` and `port=` parameters win), else `PGHOST`/`PGPORT`, else `localhost:5432`, the driver's own order. `0`, `false` or `off` is the explicit off. Case-insensitive. Any other value stops the launcher at startup, including an empty or whitespace-only one: that is usually an `env` entry such as `\"POSTGRES_MCP_SANDBOX\": \"${SANDBOX}\"` whose variable is unset where your MCP client runs, and reading it as unset would run the server without the sandbox. Only a variable that is not set at all counts as unset. The sandbox never turns itself off quietly: when it cannot be applied -- `POSTGRES_MCP_RUNTIME=node`, no usable oam 0.29.0 or newer, an oam that fails to launch, or a database endpoint it cannot pin to one TCP host and port (a Unix socket, several hosts, a port outside 1-65535, a host that is not a plain DNS name or IP address, a `DATABASE_URL` that is not a readable `postgres://` URL) -- the launcher exits with a message naming the fix. With `DATABASE_URL` unset the server gets no network access at all and its tools report the missing variable. Per oam's changelog, `--permission` did not cover all of `fs` and `child_process` until 0.9.1, and the port grant was not exact until 0.15.0. oam does not gate DNS: sandboxed code can send DNS queries to any server it names (`dns.setServers`), so the sandbox limits which database the server can reach but is not an exfiltration boundary. A `--permission` or `--allow-*` flag in an inherited `NODE_OPTIONS` is removed from the sandboxed oam's environment, and that removal is the only guard: oam's list flags there add their entries to the ones the launcher passes on the command line instead of yielding to them, so one left in place would widen the grant. The file audit sink cannot open under the sandbox; use the stderr sink. Only the launcher (the package's `postgres-mcp` bin) applies the sandbox: the server started any other way -- `node dist/index.js`, `npm start`, an `oam compile` binary -- refuses to start while the variable is set to anything but an explicit off. See Troubleshooting.|"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    284,
+    258,
+    267
+   ],
+   [
+    "replace",
+    284,
+    285,
+    267,
+    268,
+    [
+     "|Server|What it adds|"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    286,
+    268,
+    269
+   ],
+   [
+    "replace",
+    286,
+    290,
+    269,
+    273,
+    [
+     "|PG16+|`last_idx_scan` / `last_seq_scan` in the stats tools (index/table staleness rather than a bare counter), `pg_explain` `generic_plan`, `pg_show_settings` `hba_errors[].rule_number` / `file_name` (from `pg_hba_file_rules`)|",
+     "|PG17+|`pg_explain` `memory` and `serialize`; `pg_server_stats` (`pg_stat_checkpointer`); `pg_activity` wait-event `description` from `pg_wait_events`, and the byte-based `pg_stat_progress_vacuum` counters (`max_dead_tuple_bytes` / `dead_tuple_bytes` / `num_dead_item_ids` / `indexes_total` / `indexes_processed`) replace the PG15-16 tuple columns; `tuples_skipped` in `pg_stat_progress_copy`|",
+     "|PG18+|Generated-column form (`stored` vs `virtual`), NOT NULL constraint validity, `conenforced` / `conperiod` constraint metadata in `pg_describe_table`, `relallfrozen` freeze coverage in `pg_advisor`. `BUFFERS` is on by default with `EXPLAIN ANALYZE` server-side; `pg_server_stats` checkpointer `num_done` / `slru_written`; `delay_time` in `pg_activity` vacuum / analyze|",
+     "|PG19+|Per-relation `stats_reset` in `pg_table_bloat`; `pg_server_stats` sections `lock` / `recovery` / `autovacuum_scores`; `pg_activity` `progress.repack` (`pg_stat_progress_repack`), vacuum `mode` / `started_by`, analyze `started_by`, base-backup `backup_type`. On PG19 `standard_conforming_strings` is always on, so the startup check's warning about it cannot fire|"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    295,
+    273,
+    278
+   ],
+   [
+    "replace",
+    295,
+    296,
+    278,
+    279,
+    [
+     "The published `postgres-mcp` command is a small launcher that prefers the newest oam runtime it can find and falls back to Node."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    299,
+    279,
+    282
+   ],
+   [
+    "replace",
+    299,
+    300,
+    282,
+    283,
+    [
+     "**Which oam.** Only oam 0.29.0 or newer -- the latest release -- is used. The launcher looks in the installed locations (`$OAM_INSTALL_DIR` when it is set, then `%LOCALAPPDATA%\\oam\\bin` and `~/.oam/bin` on Windows, `~/.oam/bin` elsewhere) and on `PATH`, asks every `oam` it finds for its version, and runs the newest; on a tie the installed copy wins. An older oam is passed over. On Windows only `oam.exe` counts; an `oam.cmd` / `oam.bat` shim is never run. The passed-over binaries and any shim are named on stderr only when no usable oam is found -- when a newer oam runs, nothing is printed about them. The fix printed then fits what was found: `oam self-update` for an oam that is too old, a check of the binary for one that would not run, and an install from oamjs.org only when there was no oam at all. An `OAM_BIN` that cannot be used is always named whenever the launcher looks for an oam, even when a newer one then runs. When a host launches the command with `oam run` on oam 0.29.0 or newer, the server runs inside that oam with no second one -- except when `POSTGRES_MCP_SANDBOX` is on, which needs a freshly launched oam and exits with an error when none can be launched. A host oam older than 0.29.0 never serves the server itself: it hands off to the newest usable oam, else (without the sandbox) to Node on `PATH`, else exits with an error."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    305,
+    283,
+    288
+   ],
+   [
+    "replace",
+    305,
+    306,
+    288,
+    289,
+    [
+     "|path|startup|"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    307,
+    289,
+    290
+   ],
+   [
+    "replace",
+    307,
+    312,
+    290,
+    295,
+    [
+     "|standalone binary (`oam compile`)|298ms|",
+     "|`oam run dist/index.js`|306ms|",
+     "|`node dist/index.js`|358ms|",
+     "|launcher -> Node (in-process)|370ms|",
+     "|launcher -> oam (spawn)|409ms|"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    323,
+    295,
+    306
+   ],
+   [
+    "replace",
+    323,
+    332,
+    306,
+    307,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    379,
+    307,
+    354
+   ],
+   [
+    "replace",
+    379,
+    380,
+    354,
+    355,
+    [
+     "MagicDNS names (`*.ts.net`) are plain ASCII DNS names, so the oam sandbox accepts them as-is when `POSTGRES_MCP_SANDBOX=1` pins the connection to one host and port. The sandbox does not gate DNS, so it limits which host the server can dial, not which names it can resolve."
+    ]
+   ],
+   [
+    "equal",
+    380,
+    387,
+    355,
+    362
+   ],
+   [
+    "replace",
+    387,
+    393,
+    362,
+    363,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    393,
+    395,
+    363,
+    365
+   ],
+   [
+    "replace",
+    395,
+    396,
+    365,
+    366,
+    [
+     "That ACL is the network half of the boundary; the role in `DATABASE_URL` (Configuring access) is still the database half. For diagnosing the tailnet itself (devices, ACLs, DNS), the separate `@yawlabs/tailscale-mcp` server exposes the Tailscale admin API."
+    ]
+   ],
+   [
+    "equal",
+    396,
+    415,
+    366,
+    385
+   ],
+   [
+    "replace",
+    415,
+    416,
+    385,
+    386,
+    [
+     "|Field|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    417,
+    386,
+    387
+   ],
+   [
+    "replace",
+    417,
+    427,
+    387,
+    397,
+    [
+     "|`ts`|ISO 8601 time the line was written, just after the statement finished.|",
+     "|`tool`|The MCP tool that issued the statement. Absent only when the server's query functions are called outside a tool handler, e.g. when embedding it in-process.|",
+     "|`source`|`user` for SQL passed to `pg_query`, `pg_readonly` or `pg_explain`. `internal` for everything else: the server's own catalog queries (one `pg_describe_table` call writes several), `pg_kill`'s signal call (the server writes that statement; the agent supplies only the pid), and every statement `pg_index_advisor` runs -- including workload SQL passed in its `statements`. Filtering on `user` does not show all agent-supplied SQL, and it does not show `pg_kill` calls: filter on `tool` for those. A kill sent as SQL (`SELECT pg_terminate_backend(...)` through a tool that takes SQL) is an ordinary `user` line under that tool's name.|",
+     "|`sql`|The statement text as sent. For `pg_explain` that is the composed statement: `EXPLAIN (COSTS ON) SELECT ...`, or `EXPLAIN (ANALYZE, BUFFERS) SELECT ...` with options.|",
+     "|`sqlKeyword`, `sqlSha256`|Replace `sql` when `POSTGRES_AUDIT_REDACT` is on: the first run of letters after any leading whitespace, comments or `(`, uppercased (`UNKNOWN` when anything else comes first), and a hex SHA-256 of the full text. **The keyword is a grouping label, not a classification of what the statement did:** a CTE that deletes logs `WITH`, `SELECT some_function()` logs `SELECT` whatever the function changed, and every `pg_explain` line logs `EXPLAIN`.|",
+     "|`params`|How many bound parameters were passed. The count, never the values.|",
+     "|`ms`|Wall-clock milliseconds for the audited step, not server execution time. A `user` line runs from the connection checkout to the statement's completion, so it includes waiting for a pooled connection, the `BEGIN`, `pg_explain`'s hypothetical-index setup, and the row-cap cursor's round trips; `internal` lines can include waiting for a pool connection or behind the same call's other catalog queries.|",
+     "|`rows`|`null` on failure. Otherwise the count postgres reported, or the rows returned when it reports none (`SET` logs `0`). A capped `SELECT` reports at most `POSTGRES_MAX_ROWS` + 1, the extra row being how truncation is detected; statements that cannot use the cursor (`EXPLAIN`, `SHOW`, `... RETURNING`) report their full count even when the response is truncated.|",
+     "|`ok`|Whether the statement ran and succeeded. `false` also covers a statement that was never sent because the call failed first -- the connection was refused, `BEGIN` failed, or `pg_explain` could not create a hypothetical index -- and the line then carries that failure's code; PostgreSQL's own log has no record of such a statement. For a `pg_query` write under `ALLOW_WRITES=1` the `COMMIT` is part of the statement's step, so a write whose commit fails (a deferred constraint, a serialization failure) reads `false` with that error's code; read-only paths always roll back. `ok` also says nothing about side effects: it means the statement returned without error, not that it was harmless or read-only.|",
+     "|`sqlstate`|Only when `ok` is `false` and the error carries a code. Usually a five-character SQLSTATE such as `42P01`, but a failed connection records a Node error code instead (`ECONNREFUSED`, `ENOTFOUND`); a connect timeout records none, and neither does a missing `DATABASE_URL`. This server's own refusals use `PGMCP_BLOCKED` (a read-only statement check; the statement was never sent), `PGMCP_RESULT_TOO_LARGE`, `PGMCP_DEADLINE`, and `PGMCP_CANCELLED` (the MCP client cancelled the request while the statement was in flight).|"
+    ]
+   ],
+   [
+    "equal",
+    427,
+    430,
+    397,
+    400
+   ],
+   [
+    "replace",
+    430,
+    431,
+    400,
+    401,
+    [
+     "**Values are parsed strictly.** A value outside the accepted sets in the Configuration table -- `yes`, `on`, `hash` -- stops the server at startup instead of reading as off, even for `POSTGRES_AUDIT_REDACT` with auditing off. An audit control that quietly disabled itself would be worse than none. Case and surrounding whitespace are ignored. A variable that is set but empty, or only whitespace, stops the server too: that is usually an `env` entry such as `\"POSTGRES_AUDIT_REDACT\": \"${AUDIT_REDACT}\"` whose variable is unset where your MCP client runs (on Windows, variables from a bash or WSL profile do not reach a server launched via `cmd`), and reading it as unset would log full SQL. Only a variable that is not set at all counts as unset, so to leave either flag off, remove it from the `env` block or set it to `0`."
+    ]
+   ],
+   [
+    "equal",
+    431,
+    459,
+    401,
+    429
+   ],
+   [
+    "replace",
+    459,
+    460,
+    429,
+    430,
+    [
+     "**`Blocked in read-only mode: ...`** - The statement or function is refused on read-only paths (list). Rewrite it as a plain read; put settings on the role (`ALTER ROLE ... SET ...`) or in `DATABASE_URL`, since session state does not carry between calls. On `pg_index_advisor`, a blocked row read from `pg_stat_statements` is skipped with a `_warnings` entry and the call still succeeds -- you cannot rewrite a row the database recorded, so no action is needed."
+    ]
+   ],
+   [
+    "equal",
+    460,
+    467,
+    430,
+    437
+   ],
+   [
+    "replace",
+    467,
+    468,
+    437,
+    438,
+    [
+     "**`Write blocked: this server is in read-only mode`** - You asked the agent to write via `pg_query` but `ALLOW_WRITES` is not set. Either add `ALLOW_WRITES=1` to the `env` block of `.mcp.json` and restart your MCP client (dev/test DBs), or - cleaner for production - use a role with `INSERT/UPDATE/DELETE` grants in `DATABASE_URL` and keep `ALLOW_WRITES` unset. See Configuring access. Note that `pg_readonly` always rejects writes; if you want writes, the call has to go through `pg_query`."
+    ]
+   ],
+   [
+    "equal",
+    468,
+    469,
+    438,
+    439
+   ],
+   [
+    "replace",
+    469,
+    470,
+    439,
+    440,
+    [
+     "**`Error: [postgres-mcp] POSTGRES_AUDIT_...` or `Error: [postgres-mcp] audit log file ... could not be opened for append` at startup** - An audit variable is misconfigured, and the server exits with a stack trace rather than guess. The `Error:` line says which case you hit: an unrecognized value (it lists the accepted ones), a variable that is set but empty (usually an unexpanded variable in the MCP config -- remove it from the `env` block, or give it a real value: `0` or `1` for the two flags, a path for the file), a file set while `POSTGRES_AUDIT_LOG` is off, or the OS error from opening the file -- `ENOENT` usually means its directory does not exist, and `Access to this API has been restricted` means `POSTGRES_MCP_SANDBOX=1`. See Audit logging."
+    ]
+   ],
+   [
+    "equal",
+    470,
+    524,
+    440,
+    494
+   ],
+   [
+    "delete",
+    524,
+    525,
+    494,
+    494
+   ],
+   [
+    "equal",
+    525,
+    526,
+    494,
+    495
+   ],
+   [
+    "delete",
+    526,
+    528,
+    495,
+    495
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

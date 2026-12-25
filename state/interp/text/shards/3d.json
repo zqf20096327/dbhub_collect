@@ -4896,5 +4896,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "952f4d515042": {
+  "identity": {
+   "one_liner": "对 Claude Code 会话历史做按项目语义检索的 CLI 索引工具",
+   "review": "session-indexer 是一个 Go 编写的 CLI 工具，将 Claude Code 的 JSONL 会话转录解析入库到项目内 `.claude/sessions.db`（SQLite），检索时用 Ollama 的 bge-m3 向量做语义搜索，Ollama 不可用时回退 FTS5 BM25。另含 distill/facts 事实提取层、浏览命令与检索评估（make eval）。面向单机单人使用，数据库不进 git，可由 JSONL 幂等重建。",
+   "highlights": [
+    "支持 mine 子命令幂等地把 JSONL 转录写入 SQLite，未嵌入的块可用 embed 回填",
+    "检索支持 bge-m3 余弦相似度，并在 Ollama 不可用时自动回退到 FTS5 BM25",
+    "提供 distill/facts 事实提取层（带 --context-cap/--batch 成本参数）及 make eval 基于 LoCoMo 的检索评估"
+   ],
+   "use_cases": [
+    "间隔一段时间后按语义查找某项目中过往会话讨论过的决定或内容",
+    "需要无查询浏览会话库（sessions/list/show）或从事实追溯回原文",
+    "在本机复现检索质量评估（Recall@k、MRR）或调优 Ollama 调用成本"
+   ]
+  },
+  "sha": "952f4d515042",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9dfa078888c": {
+  "identity": {
+   "one_liner": "为 SQLite FTS5 提供 Lindera 分词器的 C ABI 加载扩展",
+   "review": "lindera-sqlite 是一个以 C ABI 形式发布的 SQLite 可加载扩展，向 FTS5 暴露名为 lindera_tokenizer 的分词函数，用于在全文检索中处理中文、日文和韩文。可使用各平台预编译包，或通过 make build 自行构建并按需嵌入 IPADIC、ko-dic、CC-CEDICT、Jieba 等词典；依赖 SQLite 3.20.0 及以上且启用 FTS5。词典与配置文件由 LINDERA_CONFIG_FILE 或建表参数指定。",
+   "highlights": [
+    "以 SQLite 可加载扩展形式提供 FTS5 自定义分词器 lindera_tokenizer，支持中文、日文、韩文全文检索",
+    "支持通过 FEATURES 构建选项嵌入 IPADIC、UniDic、JUMAN、ko-dic、CC-CEDICT、Jieba 等词典，或使用外部下载的词典目录",
+    "提供 japanese_dependency 依存关系过滤器，可将句子按文节分组并记录依存信息，用于生成词对进行排序检索"
+   ],
+   "use_cases": [
+    "需要在中国/日/韩语文本上使用 SQLite FTS5 建立全文索引的应用",
+    "以 rusqlite 链接进 Rust 应用二进制的嵌入式 SQLite 场景，或在浏览器中运行 SQLite WASM 的场景",
+    "希望利用日文依存词对（如『頭痛>治す』）自定义搜索排序的项目"
+   ]
+  },
+  "sha": "a9dfa078888c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b4106c9bbe48": {
+  "identity": {
+   "one_liner": "AdonisJS v7 的事务性 Outbox 与后台任务引擎，任务行与业务数据同事务写入 Postgres",
+   "review": "adonis-outbox 是面向 AdonisJS v7 + Postgres（Drizzle 或 Lucid）的事务性 Outbox 库：任务作为数据库行与业务数据在同一事务中写入，worker 通过 FOR UPDATE SKIP LOCKED 认领任务并使用带令牌的租约。支持 VineJS/Zod 等标准 Schema 校验、开关暂停队列、定时任务、DeliveryRunner 与 Inbox 幂等处理。需要 Node.js 24。安装用 node ace add adonis-outbox。",
+   "highlights": [
+    "任务在业务事务内记录，提交即生效、回滚即消失；类型从配置推导，禁止无事务调用（E_OUTBOX_TRANSACTION_REQUIRED）",
+    "多 worker 以 FOR UPDATE SKIP LOCKED 认领任务，每个认领含令牌与租约，支持心跳续租、重试阶梯与 serialKey 串行执行",
+    "提供开关机制按类型暂停队列、内置时钟自动重排任务，以及 DeliveryRunner/OutboxInbox 处理邮件、webhook 的发送与接收幂等"
+   ],
+   "use_cases": [
+    "订单、发票等业务提交后需可靠触发的后台处理（发邮件、调外部服务）",
+    "接收第三方 webhook 并保证同一事件只处理一次",
+    "需要按资源串行执行、定时重跑或运维期间暂停某类任务的应用"
+   ]
+  },
+  "sha": "b4106c9bbe48",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

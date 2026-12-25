@@ -3715,5 +3715,70 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9a5fa26f2375": {
+  "identity": {
+   "one_liner": "基于 CodeIgniter 3 的面向印尼高中在线视频学习网站。",
+   "review": "Learnify 是一个针对印度尼西亚 SMA/SMK 学校（10-12年级）的电子学习网站，教师上传视频课程，学生按班级和科目观看。它包含三种账户角色（学生、教师、管理员），使用 CodeIgniter 3、MySQL 和 Bootstrap 4 构建。该项目于 2020 年因疫情远程学习而创建，目前已归档；README 指出它缺少访问检查，且部分数据库代码不安全，因此应仅部署在本地机器上供学习使用。",
+   "highlights": [
+    "提供三种角色账户：学生可观看视频并通过 Disqus 评论，教师可上传 mp4/mkv 视频课程，管理员可通过 Stisla 后台面板管理学生、教师和课程数据",
+    "涵盖五个预设科目（数学、科学、印尼语、英语、伊斯兰宗教教育）的三个年级（10-12）",
+    "捆绑 CodeIgniter 3.1.11，无需 Composer；支持 MySQL/MariaDB，并通过导入 SQL 文件进行设置"
+   ],
+   "use_cases": [
+    "供学生或教师通过学生、教师和管理员角色，按班级和科目观看视频课程",
+    "本地部署示例：需要 Apache (mod_rewrite)、MySQL/MariaDB、PHP 7.4、64MB 上传限制，以及导入 database/learnify.sql"
+   ]
+  },
+  "sha": "9a5fa26f2375",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "244338d5092a": {
+  "identity": {
+   "one_liner": "面向AI代理的代码搜索MCP服务器，tree-sitter解析源码并建SQLite索引",
+   "review": "code-index-mcp 是一个 Rust 编写的 MCP 服务器，用 tree-sitter 解析源码生成语法树，将函数、调用图和元数据存入 SQLite，供 Claude Code、Cursor 等 MCP 客户端查询。除 14 种通用语言外，它专门解析 1C:Предприятие 8.3 的 Конфигуратор 和 EDT 导出（BSL）。以单个二进制发行，Windows/Linux/macOS 均有预编译包，也提供 npm 安装和 Cargo 源码构建（Rust 1.77+）。需后台守护进程构建索引，服务器仅读取索引。",
+   "highlights": [
+    "提供 32 个 MCP 工具（含 1C 支持的 bsl-indexer 构建为 43 个），全部只读并带 readOnlyHint，支持函数/类全文搜索、符号查找、调用图查询",
+    "通过 tree-sitter 支持 14 种语言的 AST 解析，并解析 1C（BSL、OneScript）导出，包括元数据、表单、权限和调用图",
+    "单个二进制文件分发，索引存于 SQLite；支持 HTTP 与 stdio 两种接入方式，HTTP 默认仅监听 127.0.0.1"
+   ],
+   "use_cases": [
+    "为 AI 编码代理提供对本地或远程代码库的索引化查询，替代逐文件遍历",
+    "对 1C:Предприятие 8.3 配置导出（Конфигуратор/EDT）进行函数、元数据和调用关系的检索",
+    "通过 deploy/ 下的 Docker 或 systemd 方案为团队部署共享代码索引服务"
+   ]
+  },
+  "sha": "244338d5092a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70a2b348f04d": {
+  "identity": {
+   "one_liner": "面向生产事故的取证式 AI Copilot：粘贴告警，只读代理采集指标/日志/部署/runbook，返回带引用的诊断",
+   "review": "该项目提供一个事故诊断代理：输入生产告警后，以只读方式采集 Prometheus 指标、Loki 日志、部署历史与 runbook，输出可能原因、严重度、缓解步骤与事后复盘草稿，每条事实声明附带证据引用，引用未通过自动校验时诊断会被修正或拒绝输出。提供 Web、CLI（sre 命令）与 MCP 三种使用方式，需 Node.js 22+；调查自身事故需配置 DEEPSEEK_API_KEY，也支持 OpenAI、Anthropic 或本地 Ollama 模型。作者在 README 中记录了评测方法与已知局限，包括尚未有真实事故的实测结果。",
+   "highlights": [
+    "只读代理采集 Prometheus/Loki/部署/runbook 证据，输出带引用的诊断、缓解步骤与事后复盘草稿，引用未通过存在性与数值匹配校验时诊断被修正或拒绝输出",
+    "提供 Web 界面、CLI（sre investigate/analyze）与两个 MCP 服务器（本地指标日志、Web 端事故数据）三种接入方式；模型只能从预配置指标中选取并只能提供字面搜索文本，不生成 PromQL/LogQL",
+    "附带盲评与重复运行的 LLM 评测方法，并在已知局限中记录了同族模型评审偏置（约 +0.24）、每格 3 次的小样本重复、尚无真实事故结果等事项"
+   ],
+   "use_cases": [
+    "on-call 工程师收到 Datadog/PagerDuty/Sentry 告警后，通过 Web、CLI 或 MCP 客户端获取带证据引用的原因排查与缓解步骤",
+    "团队将 Prometheus/Loki 遥测接入 telemetry.config.json，对自有服务执行自定义事故调查或本地 vLLM 服务器的卡死检测",
+    "通过 sre mcp 让 Claude Code 等 MCP 客户端直接读取已配置的指标与日志，由客户端模型执行调查而无需额外模型密钥"
+   ]
+  },
+  "sha": "70a2b348f04d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

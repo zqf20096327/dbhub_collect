@@ -4075,5 +4075,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a52b9b48e616": {
+  "identity": {
+   "one_liner": "基于 Graftcode 的产品定价管理应用，含自然语言驱动的 ClickHouse 分析看板。",
+   "review": "ShelfPrice 是一个产品管理与定价应用，提供需求预测、价格优化、登录与权限管理，以及通过自然语言提示生成分析看板的功能（数据存于 ClickHouse，约 10M 行销售数据）。它同时演示了 Graftcode 的集成方式：业务逻辑放入与框架无关的服务类，React 客户端通过生成的类型化 Graft 包直接调用后端方法，FastAPI 仅作薄包装保留 REST。运行方式为 docker compose 启动 Postgres、ClickHouse 和 Gateway；提示看板需配置 ANTHROPIC_API_KEY，无密钥时生成/优化功能不可用，其余功能仍可运行。",
+   "highlights": [
+    "客户端通过生成的类型化 Graft 包直接调用后端方法，同时保留薄包装的 REST API；Gateway 将方法暴露为 MCP 工具并提供 Vision 网页界面",
+    "提示式分析看板：Claude 仅生成包含 SQL 的计划，服务端经 SQL 校验（仅允许单条 SELECT、限制行数）后执行，查询以只读 ClickHouse 用户运行并受时间/内存/行数约束",
+    "数据加载脚本基于 numbers() 生成约 10M 行销售数据，包含价格漂移、价格弹性、促销和季节性因素"
+   ],
+   "use_cases": [
+    "演示或研究如何将 Python 服务层通过 Graftcode 暴露给多语言客户端及 AI 代理",
+    "需要登录、权限管理和产品定价/需求预测功能的内部产品管理场景",
+    "让业务人员用自然语言查询 ClickHouse 中的大规模销售数据并保存、共享看板"
+   ]
+  },
+  "sha": "a52b9b48e616",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a21a3fbe5aa": {
+  "identity": {
+   "one_liner": "为 AI 智能体提供跨会话持久记忆的 MCP 认知引擎",
+   "review": "cortex-engine 是一个面向 AI 智能体的持久记忆层，以相互关联的节点存储观察、信念、问题与假设，并通过 MCP 协议提供 60 个认知工具。它基于 TypeScript，默认使用本地 SQLite 存储，也支持 Firestore 与 JSON 后端，嵌入与 LLM 提供商可插拔。适用于 Claude Code、Cursor 等 MCP 兼容客户端，通过 npm 安装并使用 fozikio CLI 启动。",
+   "highlights": [
+    "通过 MCP 服务器提供 60 个认知工具（query、observe、believe、dream、goal_set 等），兼容各类 MCP 客户端",
+    "提供三种存储后端（SQLite/Firestore/JSON），共享同一 CortexStore 接口，并包含可在后端间迁移数据的命令行工具",
+    "嵌入与 LLM 提供商均可插拔，默认不依赖外部服务；REST 服务包含定时安全认证与工具黑名单等防护机制"
+   ],
+   "use_cases": [
+    "为需要跨会话保留观察、信念与目标的智能体构建持久记忆层",
+    "在同一主机上运行多个智能体并为其分配命名空间隔离的记忆",
+    "本地开发时使用 Ollama 离线运行语义记忆，或部署为 Cloud Run/Firestore 云服务"
+   ]
+  },
+  "sha": "5a21a3fbe5aa",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

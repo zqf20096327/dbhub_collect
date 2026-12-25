@@ -4001,5 +4001,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "815672bc4bf6": {
+  "identity": {
+   "one_liner": "通过 HTTPS 将云端 AI 客户端桥接到本地仓库的 MCP 网关",
+   "review": "GemBridge 是一个 Python 编写的本地 MCP 网关，让 Gemini Web、Claude Web 等云端 AI 客户端通过 HTTPS 读取、编辑本地仓库。核心机制包括 OAuth 2.1 与 2 分钟一次性配对码、预修改快照回滚、三档权限配置热切换，以及聚合本地 stdio 与远程 HTTP 服务器的 MCP Hub。要求 Python 3.11+ 及 HTTPS 隧道端点，文档明确其防护栏不构成多租户隔离。",
+   "highlights": [
+    "提供原生远程 MCP 端点 /mcp 与只读 /mcp/ro，支持 OAuth 2.1、PKCE 和 2 分钟一次性配对码",
+    "提供 power/standard/readonly 三档权限配置，可在本地 /ui 控制台实时切换，写入前自动生成快照并支持一键回滚",
+    "内置 MCP Hub，可聚合本地 stdio 服务器与远程 HTTP MCP，支持 --hub-only 无文件夹路由模式和多设备联邦挂载"
+   ],
+   "use_cases": [
+    "让 Gemini Web、Claude Web 等云端客户端在本地仓库上执行读取、编辑、测试等任务",
+    "通过隔离 Git worktree 派发多代理任务并由独立 AI 交叉审阅 diff 后合并",
+    "将分散的本地 stdio 与远程 MCP 服务器统一聚合到单一端点供 IDE 或 CLI 客户端调用"
+   ]
+  },
+  "sha": "815672bc4bf6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d3a2d14ef5c": {
+  "identity": {
+   "one_liner": "本地优先的个人 AI 计算系统：多主机控制台、三栏工作台与 SQLite FTS5 跨会话记忆",
+   "review": "SymHost 是一个由四个 Python/Node.js 模块组成的个人 AI 系统仓库：ai-town 提供多主机硬件遥测控制台与原生 SwiftUI iOS 26 客户端，agy-suite 提供浏览器三栏并发会话工作台，palimpsest 基于 SQLite FTS5 索引 Claude Code、Codex CLI、Antigravity 的历史会话实现本地检索，ai-token-ledger 统计本地 token 消耗。面向希望在本地运行多智能体工作流的开发者，仅需 Python 3.9+ 与 Node.js 20+，运行时零 pip/npm 依赖，MIT 协议。",
+   "highlights": [
+    "三栏 Web 工作台（:8889）在同一浏览器视图中展示工作区会话、任务流与代码 diff、20+ 并发子智能体",
+    "palimpsest 单文件 Python 引擎剥离工具调用 JSON，对用户提示与助手结论建 FTS5+CJK bigram 索引，宣称 sub-10ms 本地检索，可注册为本地检索技能供新会话调用",
+    "iOS 客户端为原生 SwiftUI，含 Liquid Glass 控件、Live Activities、灵动岛操作审批，支持个人 Apple ID 签名与离线演示模式"
+   ],
+   "use_cases": [
+    "在 macOS/Windows/Linux 本地或多机/NAS 拓扑中集中监控硬件、端口与服务遥测",
+    "跨 Claude Code、Codex CLI 等多个 CLI 工具检索历史工程决策与结论",
+    "按 Input/Output/Cache 分桶对多智能体会话转录去重并结合官方价格统计 token 花费"
+   ]
+  },
+  "sha": "9d3a2d14ef5c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "251293121a3d": {
+  "identity": {
+   "one_liner": "在编码代理编辑前提供团队审查经验的简报与检查工具",
+   "review": "Rigour 是一个 CLI 与 PR 机器人，在编码代理（Claude Code、Codex、Cursor）编辑前生成简报，内容来自团队书面规则、历史修复和审查经验，并在推送前运行可证明性检查，可将修复提交转化为可复用检查项。数据存储在团队自有的 Postgres。内置检查在本机运行，无需 API key；经验教训默认只提示不阻断，是否保留由人决定。",
+   "highlights": [
+    "为 Claude Code、Codex、Cursor 在任务开始和每次首次编辑前生成简报，并附来源引用",
+    "在推送前运行可证明性检查（如不存在包的导入），report-only 模式下仍会阻止添加真实凭据的推送",
+    "将修复提交或审查评论转为 lesson，经团队 Postgres 共享，提升为阻断规则需人工确认"
+   ],
+   "use_cases": [
+    "团队希望把历史修复与审查规则传递给编码代理，避免重复犯错",
+    "推送前在本机运行不需要模型 key 的检查与类型校验、相关测试",
+    "通过 GitHub PR 机器人和 git pre-push hook 覆盖各类代理及终端工作流"
+   ]
+  },
+  "sha": "251293121a3d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82500afaa08c": {
+  "identity": {
+   "one_liner": "用 Rust 编写的层次模型数据库，以树形结构存储聚合数据，兼容 IMS DL/I",
+   "review": "OliviaDB 是一个层次模型数据库，将每个客户、订单或保单作为一棵树存于磁盘，支持可序列化 ACID 事务、字段级访问控制、内置 MCP 服务器与代理记忆，并为 IMS DL/I 程序提供兼容接口，另可通过 PostgreSQL 协议以 SQL 读取。采用 Rust 编写，Apache-2.0 开源单节点版，企业版提供高可用、IMS Fast Path/HALDB 等特性。适用于需要按聚合读取、AI 代理受控访问及迁移主机 IMS 应用的场景。",
+   "highlights": [
+    "每个聚合（如客户及其子记录）存储为一个 key range，可单次调用读取整棵记录树",
+    "所有写入为可序列化 ACID 事务，支持跨聚合的原子提交",
+    "提供字段级访问配置（含掩码）、内置 MCP 服务器与代理记忆，兼容 IMS DL/I（CBLTDLI）程序，并通过 PostgreSQL 协议提供 SQL 读取"
+   ],
+   "use_cases": [
+    "按聚合读取和修改完整业务对象（如客户及其账户、交易）的服务端应用",
+    "需要字段级权限控制的 AI 代理数据访问场景",
+    "将针对 IMS DL/I 编写的 COBOL/PL/I 程序接入新数据库"
+   ]
+  },
+  "sha": "82500afaa08c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4340,5 +4340,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "45f77d4587f6": {
+  "identity": {
+   "one_liner": "基于表访问方法框架的 PostgreSQL 云原生存储引擎扩展",
+   "review": "OrioleDB 是 PostgreSQL 的存储引擎扩展，基于表访问方法框架实现，以 CREATE EXTENSION 方式加载并通过 USING orioledb 创建表。它采用 UNDO 日志、行级 WAL、无锁页读取等机制，需配合指定 commit 的补丁版 PostgreSQL 编译，目前为公测状态，官方不建议用于生产环境。",
+   "highlights": [
+    "实现 UNDO 日志与页合并机制，默认使用 64 位事务标识符",
+    "实现行级 WAL 日志并支持并行回放，采用写时复制检查点",
+    "以 PostgreSQL 扩展形式安装，通过 CREATE TABLE ... USING orioledb 使用；提供 amd64 与 arm64v8 架构的 Docker 镜像"
+   ],
+   "use_cases": [
+    "对 PostgreSQL 存储层进行实验、测试与基准评估",
+    "研究表访问方法框架下的存储引擎扩展开发",
+    "搭建基于 ICU、C、POSIX 或 PG17+ 内置排序规则的测试环境"
+   ]
+  },
+  "sha": "45f77d4587f6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1eba491731c": {
+  "identity": {
+   "one_liner": "本地运行的照片分析与选片引擎，按 9 个维度打分并提供网页画廊管理。",
+   "review": "Facet 是一个本地照片分析与选片（culling）引擎：扫描本地文件夹，为每张照片按 9 个维度（美学、构图、人脸清晰度等）打分，并通过内置网页画廊支持筛选、语义搜索、人脸识别、连拍/闭眼检测和自动选片。全部计算在本机运行，无需云端、账号或 API 密钥；GPU 自动检测且可选，也可纯 CPU 运行。技术栈为 Python + FastAPI + Angular。",
+   "highlights": [
+    "支持 9 维度照片评分（美学、构图、人脸质量、眼睛清晰度、曝光等）及 30+ 内容分类的加权评分",
+    "提供连拍检测、闭眼检测、相似照片分组、感知哈希去重等选片能力，并支持终端自动选片命令",
+    "支持人脸识别与人物聚类管理、自然语言语义搜索、地图/时间线浏览，以及 CSV/JSON 分数导出"
+   ],
+   "use_cases": [
+    "摄影师拍摄后的批量选片与整理（连拍、相似照片筛选，支持体育/婚礼/演唱会等题材预设）",
+    "本地照片库的浏览检索：语义搜索、按人脸/镜头/日期筛选、地图与时间线浏览",
+    "向客户分享相册进行选片校对（client proofing），或将相册导出为静态 HTML 画廊"
+   ]
+  },
+  "sha": "e1eba491731c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5dabdfc5e13": {
+  "identity": {
+   "one_liner": "面向 GaussDB/openGauss C++ 内核的已知 Bug 变体排查 Skill",
+   "review": "该工具以已知 Bug 的 commit、diff 或代码位置为输入，用纯 Python 3 标准库加 git 检索内核中同类遗漏错误，并输出含排查清单的中文报告，可选导出 SARIF 2.1.0。面向 GaussDB/openGauss 内核开发者，可安装到 Claude Code 等多种 AI 工具；不依赖第三方包，内置 17 组模块清单和 18 条内核事实，支持通过环境变量共享团队数据目录。",
+   "highlights": [
+    "支持 --commit、--diff、--location 三种输入方式，可在补丁修复前或修复后使用",
+    "纯 Python 3 标准库与 git 实现，无第三方依赖，自带 17 组模块清单和 18 条内核事实",
+    "报告导出可选 SARIF 2.1.0 格式，脚本先核对行号再由独立复核任务从 7 个角度复查"
+   ],
+   "use_cases": [
+    "根据已修复 commit 或待合入 patch 排查内核中同类变体 Bug",
+    "补丁尚未编写时按已定位的代码位置开展排查",
+    "通过内置 bootstrap_domain.py 脚本生成模块清单，将工具迁移到公司内部 GaussDB 仓库"
+   ]
+  },
+  "sha": "e5dabdfc5e13",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

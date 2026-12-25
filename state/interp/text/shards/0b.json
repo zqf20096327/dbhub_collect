@@ -3892,5 +3892,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "710fa7332f74": {
+  "identity": {
+   "one_liner": "FastAPI+React19 单仓库管理后台基座，含行级权限、审批流与MCP AI接入",
+   "review": "一个包含后端、Web管理端、Electron桌面与Expo移动端的pnpm+turbo monorepo，提供登录认证、RBAC行级数据权限、审批工作流、文件存储、消息通知、定时任务等基础模块。支持PostgreSQL/SQL Server/MySQL三种数据库，前后端契约由OpenAPI生成，CI运行1600+真实环境测试。适合作为新管理系统的起步代码基座。",
+   "highlights": [
+    "权限体系包含菜单、按钮及基于模型列的行级数据范围，角色决定可见数据行",
+    "MCP工具调用以登录用户身份经短期委托JWT执行，写操作需网页确认并记录审计",
+    "支持本地磁盘与S3兼容存储的秒传、分块并行及断点续传上传"
+   ],
+   "use_cases": [
+    "以FastAPI+React技术栈启动新的后台管理系统开发",
+    "需要部门级数据隔离与审批流程的企业内部系统",
+    "希望通过MCP让外部AI代理受限访问后台能力的场景"
+   ]
+  },
+  "sha": "710fa7332f74",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13a3609b09e6": {
+  "identity": {
+   "one_liner": "自托管密钥分享服务，浏览器端 AES-256-GCM 加密，密钥存于链接 #fragment",
+   "review": "repass 是一个用 Go 编写的自托管密钥与文件分享服务：文本和文件（默认最大 100 MB）在浏览器或 CLI 端用 AES-256-GCM 加密后上传，密钥只通过链接的 #fragment 传递，服务器仅存密文，使用 SQLite 和本地磁盘，以单个二进制运行。提供一次性链接、到期时间、附加密码（Argon2id，10 次错误即销毁）、密钥请求、OIDC 登录、审计日志、webhook 和 Prometheus 指标，面向需要自行部署密钥分享服务的团队或个人。限制包括仅支持单实例运行和不支持断点续传。",
+   "highlights": [
+    "浏览器或 CLI 在上传前用 AES-256-GCM 加密，密钥仅存在于链接 #fragment，服务器存储不可解密的密文",
+    "支持文本和最大 100 MB 的文件、一次性或到期读取（1 小时至自定义最长 30 天）、附加密码、链接与密钥分离传输，以及由创建者管理的状态页与销毁按钮",
+    "单个二进制部署，内置 SQLite 和本地磁盘存储，支持 OIDC 登录、API token、邮件通知、签名 webhook、JSON 审计日志、Prometheus 指标、速率限制及内置 TLS / ACME 证书"
+   ],
+   "use_cases": [
+    "通过一次性链接向他人发送口令、密钥或敏感文件，附加密码并设置到期时间",
+    "发起密钥请求：向对方发送链接，对方将答案加密到你的密钥后回传",
+    "在企业内自托管部署，配合 OIDC 登录、审计日志与 webhook 事件对接现有系统"
+   ]
+  },
+  "sha": "13a3609b09e6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f98a4fe8466": {
+  "identity": {
+   "one_liner": "本地多智能体协调中枢，基于 SQLite 提供 CLI、MCP 与 Web 控制台",
+   "review": "Agent Board 是一个本地运行的多智能体协调工具，提供资源锁、共享任务和消息功能，通过 CLI、stdio/HTTP MCP 与 Web 控制台访问，数据存储于 SQLite（WAL 模式、BEGIN IMMEDIATE 原子锁），并支持按项目作用域划分。服务器无身份验证，仅做 Host/Origin 等请求检查，适合本机场景使用。可通过 Docker、Docker Hub 镜像或直接运行 web_server.py 启动，采用 MIT 许可证。",
+   "highlights": [
+    "提供资源锁、共享任务、消息与事件（events.jsonl 镜像），使用 SQLite WAL 模式与 BEGIN IMMEDIATE 实现原子锁和任务认领，支持 TTL 过期与按 agent 的广播读取跟踪",
+    "支持 HTTP MCP 端点（POST /mcp）、stdio MCP 服务器和 CLI（board.py），hooks/ 目录连接 Claude Code、Antigravity 和 OpenCode",
+    "所有数据按 project 作用域划分，支持 Docker 容器部署（绑定 127.0.0.1:8787，持久化卷 agent_board_data），依赖 Python 标准库与 SQLite"
+   ],
+   "use_cases": [
+    "多个编码型智能体在同一台机器上协作，需要共享任务列表、交接工作并感知彼此更新",
+    "多个仓库共享物理设备（如模拟器），可通过 --project global 管理硬件资源锁",
+    "通过 MCP 客户端（如 Claude Code）或 CLI 直接读写本地协调数据，无需额外服务依赖"
+   ]
+  },
+  "sha": "3f98a4fe8466",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7eb55c86f7d2": {
+  "identity": {
+   "one_liner": "为多个编码代理提供共享本地记忆的 MCP 服务器",
+   "review": "agent-ctx 在本机维护一份供多个编码代理（如 Claude Code、Kiro、Codex）共享的记忆，记录交接、规则与任务状态，并通过 slash 命令与 MCP 工具读写。安装需 curl 脚本或 Node 22.16+ 的 npx。适用于在多代理间切换继续同一项目的开发者；安全漏洞需私下报告至仓库 Security 标签。",
+   "highlights": [
+    "以本地 stdio 方式运行 MCP 服务器，提供 recall、checkpoint、handoff、rule、event 五个工具和一个 prompt",
+    "提供 status、continue、save、mirror 等斜杠命令，可在各代理中使用",
+    "支持将记忆镜像到私有仓库或同步文件夹，卸载时保留记忆数据"
+   ],
+   "use_cases": [
+    "一个代理达到用量上限后，另一个代理读取交接记录继续未完成的任务",
+    "跨 Claude Code、Codex 等多个代理集中管理项目规则与任务状态",
+    "将代理记忆备份到私有仓库或同步目录"
+   ]
+  },
+  "sha": "7eb55c86f7d2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

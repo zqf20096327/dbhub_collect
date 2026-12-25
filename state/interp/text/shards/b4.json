@@ -4823,5 +4823,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "09ecf253fe00": {
+  "identity": {
+   "one_liner": "VS Code 中的 SQLite 数据库查看与编辑扩展，提供原生与 WebAssembly 双后端。",
+   "review": "SQLite Explorer 是一款 VS Code 扩展，用于打开、浏览和编辑 SQLite 数据库文件，支持 .sqlite、.db、.gpkg 等多种格式。核心功能包括表格数据浏览、行内编辑、SQL 查询工作区、CSV/JSON 导入导出以及 BLOB 内容检查。它采用双后端架构：桌面环境使用原生 SQLite（基于 txiki.js），浏览器或受限环境使用 sql.js（WebAssembly），原生后端失败时会自动切换到 WASM，因此也能在 vscode.dev 及 SSH/WSL/容器等远程开发场景中运行。查询工作区有明确限制：仅支持只读 SELECT/CTE，不提供任意写脚本入口，写入需通过界面编辑操作完成。",
+   "highlights": [
+    "提供双后端运行方式：桌面使用原生 SQLite，浏览器与远程环境使用 sql.js WASM，原生后端失败时自动回退到 WASM",
+    "支持行内单元格编辑、行列增删、批量更新、WITHOUT ROWID 表编辑，以及覆盖全部操作的撤销/重做",
+    "SQL 工作区支持运行只读 SELECT/CTE 与 Explain Query Plan，查询文本和参数各限 65,536 字符、最多 100 个参数、结果上限 1,000 行"
+   ],
+   "use_cases": [
+    "在 VS Code 中直接打开并检查本地 SQLite 数据库文件的表结构与数据",
+    "通过图形界面完成行内编辑、行/列增删、BLOB 预览与替换等数据库维护操作",
+    "在 vscode.dev 或 SSH/WSL/容器等远程开发环境中浏览和编辑 SQLite 数据库"
+   ]
+  },
+  "sha": "09ecf253fe00",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6740ec784fa8": {
+  "identity": {
+   "one_liner": "自托管理想汽车数据记录器，经 livis 通道采集数据并存 SQLite",
+   "review": "LiAuto-Mate 是一个自托管的数据记录项目，用于读取理想汽车的车况、行车、充电等信息。使用者需自备本人理想账号与车辆，通过 Docker 单容器部署，Web 看板密码登录，数据存入 SQLite 单文件，并经 `/mcp` 端点向 Agent 提供只读查询。项目仅做信息获取，不含车控功能；依赖非官方接口，README 注明存在风控与封号的剩余风险。",
+   "highlights": [
+    "纯 Python HTTP 走 livis 通道独立会话采集，采用四态感知轮询，数据经会话推导写入 SQLite（WAL），凭据以 AES-GCM 加密存储",
+    "内置六页 Web 看板，包含行程能耗、充电月度统计、geofence 管理、整库/CSV 导出等功能",
+    "同端口提供 MCP 只读查询接口，注册车况、行车轨迹、充电能耗、OTA、系统健康等多类查询工具"
+   ],
+   "use_cases": [
+    "本人车辆数据的长期本地记录与看板查看",
+    "通过 MCP 让本地 Agent 只读查询车况、行程与充电记录",
+    "在 NAS 或 x86 主机上以单容器方式自托管运行"
+   ]
+  },
+  "sha": "6740ec784fa8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

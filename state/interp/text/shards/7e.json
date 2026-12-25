@@ -4965,5 +4965,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ffdb9912bbb3": {
+  "identity": {
+   "one_liner": "chDB 嵌入式 SQL 引擎的实验性 Rust FFI 绑定库",
+   "review": "chdb-rust 为嵌入式 SQL 引擎 chDB（由 ClickHouse 驱动）提供 Rust FFI 绑定，支持无状态查询、持久化会话、参数化查询、流式读写及 Arrow 格式输入输出。构建时自动下载 libchdb，也可通过环境变量链接已有引擎。项目标注为实验性、API 不稳定；每进程只能运行一个引擎实例，Windows 不支持静态链接。",
+   "highlights": [
+    "支持无状态查询与带持久化存储的会话，提供 JSON、CSV、TabSeparated 等多种输出格式",
+    "通过 Arrow C Data Interface 支持查询结果流式输出、Arrow 批量写入及 RecordBatch 流",
+    "构建时自动下载 libchdb，并支持通过 CHDB_LIB_DIR/CHDB_INCLUDE_DIR 链接已有引擎，可选静态或动态链接"
+   ],
+   "use_cases": [
+    "在 Rust 应用中嵌入 ClickHouse 兼容的 SQL 引擎，执行本地分析查询",
+    "处理大型结果集或批量插入数据，需要流式读取与恒定内存的场景",
+    "以 Arrow RecordBatch 与 SQL 引擎交互的数据处理管线"
+   ]
+  },
+  "sha": "ffdb9912bbb3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "793660f1ed48": {
+  "identity": {
+   "one_liner": "Rust 实现的 AI 持久化记忆层，提供 MCP 服务器、HTTP API 与 CLI 三种访问方式",
+   "review": "ai-memory 是 Apache-2.0 协议的开源项目，为支持 MCP 的 AI 助手与代理提供持久化记忆存储，兼容 SQLite 与 PostgreSQL 两种后端（后者配合 Apache AGE 与 pgvector）。单二进制分发，覆盖本地单机到多节点联邦两类部署形态。README 中多项安全与测试指标为项目自评，未经独立审计。",
+   "highlights": [
+    "提供 MCP 服务器、HTTP API 与 CLI 三种接口，单个 Rust 二进制同时覆盖 SQLite 本地与 PostgreSQL 联邦两种部署拓扑",
+    "SQLite 后端内置 FTS5 与 HNSW，支持可选 SQLCipher 加密与按记录加密擦除；PostgreSQL 后端组合 Apache AGE 与 pgvector",
+    "发布渠道包含 GitHub Releases（含 CycloneDX SBOM）、crates.io、npm、PyPI、Homebrew、COPR 与 GHCR Docker"
+   ],
+   "use_cases": [
+    "为 Claude、ChatGPT、Cursor 等支持 MCP 的 AI 客户端接入持久化记忆",
+    "在笔记本或离线/隔离环境的单机端点上运行本地优先的 MCP 记忆服务",
+    "为自主 AI 代理提供可通过 llms.txt 自主完成安装的机器可读部署路径"
+   ]
+  },
+  "sha": "793660f1ed48",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4443f210de9": {
+  "identity": {
+   "one_liner": "基于 Symfony 与 Doctrine 的自托管 PHP 相册程序",
+   "review": "Phyxo 是一个用 PHP 8.4+ 编写的自托管网络相册，用户可上传图片、按相册和标签组织内容并控制访问权限。它构建于 Symfony 和 Doctrine 之上，支持 MySQL/MariaDB、PostgreSQL 与 SQLite，提供浏览器安装器与命令行安装两种方式。适合希望在自己服务器上管理图片并需要 REST API 与权限体系的场景。",
+   "highlights": [
+    "支持相册与子相册、标签、按拍摄/发布日期的日历视图、搜索，以及缩略图和多尺寸图片按需生成",
+    "提供私有相册与隐私级别，权限可按用户和按用户组配置；含批量管理器、评论、评分、收藏、RSS",
+    "内置位于 /api 的 REST API，支持个人令牌认证、访客身份规则，并提供 /admin/api 文档与 OpenAPI 描述"
+   ],
+   "use_cases": [
+    "在自己控制的服务器或网页空间上自托管图片库",
+    "需要通过脚本或外部应用以令牌方式程序化访问相册数据",
+    "通过主题与插件机制定制外观与功能"
+   ]
+  },
+  "sha": "f4443f210de9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a2221482607": {
+  "identity": {
+   "one_liner": "开发者免费工具清单，收录55个工具并自动检测在线状态",
+   "review": "一个面向开发者和 Vibe Coder 的免费/免费额度工具目录，按 AI 编码代理、云托管、数据库、DevOps、安全等类别整理 55 个工具，标注用途、定价模式与在线状态。仓库通过 GitHub Actions 每晚自动检测各工具站点可用性（状态码<500 为在线），采用 MIT 许可，接受 PR 与 Issue 贡献。",
+   "highlights": [
+    "收录 55 个工具，覆盖 AI 编码 IDE/代理、云托管、数据库与后端、API 测试、监控、安全等 16 个类别",
+    "每个工具条目标注用途、定价模式（Free Tier/Open Source/Freemium/BYOK 等）与在线状态",
+    "通过 GitHub Actions 每晚自动检测工具链接可用性，以 🟢/🔴 标记在线与离线状态"
+   ],
+   "use_cases": [
+    "查找带免费额度或开源许可的开发工具，如 Supabase、Vercel、Neon、Uptime Kuma 等",
+    "了解各 AI 编码工具（Cursor、Cline、Claude Code、Aider 等）的定价与状态对比列表",
+    "需要某个类别的候选工具清单时按目录浏览，如数据库、托管、安全、自托管场景"
+   ]
+  },
+  "sha": "3a2221482607",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a8085fe93c7": {
+  "identity": {
+   "one_liner": "面向 Gemini Desktop 的 macOS 主机命令执行 MCP 服务器",
+   "review": "agy-bus 是一个运行于 macOS 的 MCP Stdio 服务器，让 Gemini Desktop 能在主机环境执行 shell 命令（如 pytest、npm、gh 等），面向需要在真实 PATH、网络、SSH、Keychain 下运行测试与构建的开发者。它由轻量 MCP 桥与单实例 LaunchAgent Worker 组成，任务持久化于 SQLite，通过异步等待与 request_id 幂等重试应对客户端 20 秒超时与重连；命令以 macOS 用户权限运行，无沙箱限制。安装通过 install.sh 脚本完成。",
+   "highlights": [
+    "命令经单实例 LaunchAgent Worker 执行，任务持久化于 SQLite WAL，支持断连后的状态恢复与 request_id 幂等重试",
+    "命令通过 /bin/bash -c 运行，采用三层确定性环境（Homebrew PATH、有界登录探测、项目本地 .venv/node_modules/.bin）",
+    "提供 6 个 MCP 工具，输出按行分页读取，日志限定 10 MiB 并保留 14 天/至少 50 个任务"
+   ],
+   "use_cases": [
+    "在 Gemini Desktop 中运行需要主机 PATH、网络或凭据的测试、构建与 lint 命令",
+    "长时间运行的命令在 MCP 超时或重连后查询状态、读取输出并避免重复执行",
+    "在多个 Git worktree 间并发执行命令（同根串行、跨根并行）"
+   ]
+  },
+  "sha": "5a8085fe93c7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

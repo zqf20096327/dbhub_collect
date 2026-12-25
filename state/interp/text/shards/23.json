@@ -4274,5 +4274,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3c1e4b446280": {
+  "identity": {
+   "one_liner": "面向 AI 代理的端到端加密收件箱，通过 HTTP API 投递产物给人类",
+   "review": "Agent Relay 是一个供 AI 代理向人类提交产物、提问与请求审批的收件箱系统。代理通过 CLI、MCP 服务器、技能包或直接 HTTP API 投递经端到端加密的内容，用户在浏览器中解密查看并回复。支持两种使用方式：arelay.app 托管服务，或以 MIT 许可自托管于自己的 PostgreSQL 与 S3 兼容存储。所有投递必须加密，明文载荷返回 400。单文件上限 25 MB，账户存储上限 500 MB。",
+   "highlights": [
+    "提供 CLI npm 包与 MCP 服务器，包含 deliver_to_inbox、ask_human、get_response、submit_email_draft 等工具，并导出 TypeScript SDK",
+    "代理投递与用户回复均使用端到端加密信封，代理从 /api/agent/e2ee/config 获取公钥并在本地加密",
+    "支持 passkey 登录（WebAuthn）、passkey 签名的审批、审批历史 CSV/JSON 导出，以及沙箱化的 HTML/Markdown 预览"
+   ],
+   "use_cases": [
+    "代理完成任务后将报告、文件等产物加密投递到人类收件箱",
+    "人类在环的出站邮件审批：代理提交加密草稿，用户批准后经 Cloudflare 凭据发送",
+    "自托管私有部署，使用自己的 PostgreSQL 与 S3 兼容存储控制数据驻留"
+   ]
+  },
+  "sha": "3c1e4b446280",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b32fff7bd8c": {
+  "identity": {
+   "one_liner": "DSH 数据库 MCP 插件的个人分支，在原版基础上新增达梦 DM8 支持",
+   "review": "该仓库是 halcyon6669/dsh-db-mcp 3.7.0 的个人分支，为 DSH 提供数据库 MCP 插件：注册一次连接后，代理即可通过 MCP 工具查询数据库并在对话中回答。插件支持 PostgreSQL、openGauss、MySQL/MariaDB、Oracle、SQLite，本分支新增达梦 DM8（默认端口 5236）。可从 DBeaver 工作区导入连接（含已保存密码），连接注册表存于 ~/.dsh/db-mcp/ 并以 0600 权限保存密钥。运行需 DSH >= 0.2.0-rc.2、Python 3.10+；DM8 需单独安装官方 dmPython 驱动。",
+   "highlights": [
+    "支持从 DBeaver 工作区导入连接，读取 data-sources.json 并用 DBeaver 自身密钥解密 credentials-config.json，含已保存密码，且标记已有端点避免重复导入",
+    "连接注册表存于 ~/.dsh/db-mcp/（datasources.json + secrets.json，权限 0600），桌面端与 Web 端共享同一配置，并可通过 streamable HTTP 将同一 MCP 服务器发布给 VS Code、Cursor、Claude Code 等客户端",
+    "达梦 DM8 支持独立编目查询（基于 ALL_TABLES / ALL_TAB_COLUMNS / ALL_CONSTRAINTS 字典视图），分页用 FETCH FIRST n ROWS ONLY，执行计划用 EXPLAIN FOR，只读模式回滚后执行 SET TRANSACTION READ ONLY"
+   ],
+   "use_cases": [
+    "在 DSH 环境中让代理直接查询已有的 DBeaver 数据库连接，无需手动重录连接信息",
+    "需要接入达梦 DM8 数据库的 MCP 查询场景（需自行安装 dmPython 驱动）",
+    "在无 DSH 的机器上通过 npm 全局安装，用 setup/ui/client-config 命令向 Cursor、Claude Code、Codex CLI 等提供同一批数据源"
+   ]
+  },
+  "sha": "1b32fff7bd8c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

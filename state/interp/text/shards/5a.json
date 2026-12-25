@@ -3619,5 +3619,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8b1ec6ed2a4e": {
+  "identity": {
+   "one_liner": "自托管的个人数据令牌化保险库，通过 API 存储加密的 PII 记录",
+   "review": "Databunker 是一个用 Go 编写的自托管个人数据存储与令牌化工具，通过 REST API 接收 PII/PHI/KYC 等敏感记录，返回 UUID 令牌供应用引用，数据以 AES-256 加密存储，支持基于哈希索引的查询。它提供同意管理、审计日志及 GDPR 数据主体权利（访问、删除、可携带等）接口，后端支持 MySQL 和 PostgreSQL，可通过 Docker 容器部署。信用卡令牌化等企业功能在其 Pro 版本中提供。",
+   "highlights": [
+    "生成 UUID 令牌替代应用数据库中的敏感数据，通过哈希索引支持查询",
+    "提供 REST API（含 OpenAPI 规范）、Node.js SDK，并支持 express-session 会话存储与 Passport.js",
+    "内置同意管理、审计日志，并提供 GDPR 数据主体权利（访问、更正、删除、可携带）操作接口"
+   ],
+   "use_cases": [
+    "将用户档案等个人数据从主数据库中分离存储，应用侧仅持有令牌",
+    "需要响应 GDPR/CCPA 数据主体请求（访问、删除、可携带）的业务",
+    "医疗或金融服务中对患者/客户记录的加密存储与审计追踪"
+   ]
+  },
+  "sha": "8b1ec6ed2a4e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a25b7830049": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 React 的会议纪要工具，将转录或录音转为摘要与行动项。",
+   "review": "MeetMind.AI 是一个网页端 AI 会议助手，接收会议转录文本或录音，生成摘要、议题、决策、会议氛围及含负责人、截止日期与优先级的行动项。前端用 React + Vite，后端为 FastAPI，支持 SQLite/PostgreSQL。AI 调用按 Gemini→Groq→OpenRouter 顺序回退，输出经 Pydantic 模式校验；无 API 密钥时以演示模式运行，仅显示标注的固定样例数据。",
+   "highlights": [
+    "支持浏览器录音或文件上传，转录带说话人标签，并从转录文本统计各说话人发言时长",
+    "提供 Gemini、Groq、OpenRouter 三级提供商回退，长转录分段分析后合并，输出经 Pydantic 模式校验",
+    "行动项可导出至 Slack、CSV、.ics 或 Google Calendar，支持英语与印尼语界面及 AI 输出"
+   ],
+   "use_cases": [
+    "将会议录音或转录文本整理为结构化摘要、决策记录与行动项清单",
+    "向 AI 提问会议内容并获取流式回答，或查看各说话人发言时长",
+    "将行动项同步导出到 Slack、日历或 CSV 进行后续跟进"
+   ]
+  },
+  "sha": "8a25b7830049",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "916731dcb2a5": {
+  "identity": {
+   "one_liner": "用纯 SQL 声明式 schema 生成上下行迁移文件的 SQLite/PostgreSQL 迁移工具",
+   "review": "UncutSQL 让开发者以 CREATE TABLE 等纯 SQL 文件描述目标数据库结构，通过 generate 对比 lock 文件生成 up/down 迁移 SQL 及 SHA-256 摘要链，apply 前校验实际 schema 是否漂移。面向使用 SQLite 与 PostgreSQL 18 的 Node.js（≥22.19）团队，同时可生成 Kysely 类型、Effect SQL 模型和 Zod schema。项目处于 0.x 阶段，命令与文件格式仍可能变动。",
+   "highlights": [
+    "根据 schema 文件与 lock 文件的差异生成 up/down 两个纯 SQL 迁移文件，generate 离线运行，无需连接数据库",
+    "删除表或列时要求通过决策文件人工确认，类型变更与回滚在可能导致数据丢失或截断时停止迁移",
+    "迁移链以 SHA-256 摘要串联，verify 可检出被修改、缺失或乱序的文件；可生成 Kysely 类型、Effect SQL 模型与 Zod schema"
+   ],
+   "use_cases": [
+    "希望以纯 SQL 而非 DSL 或 ORM 管理 SQLite/PostgreSQL schema 并在代码评审中审阅迁移的团队",
+    "需要在 CI 中离线生成迁移并通过摘要校验防止迁移文件被篡改的流程",
+    "需要从同一 schema 生成带主外键品牌类型及列约束检查的 TypeScript 数据访问代码的项目"
+   ]
+  },
+  "sha": "916731dcb2a5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

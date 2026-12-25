@@ -51643,5 +51643,1402 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "41f44de3aade+2": {
+  "fn": "osvaldoandrade/ledgerdb",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "This README is the project front door. The wiki at github.com/osvaldoandrade/ledgerdb/wiki is the deep reference; this file aims to get you installed, get you writing your first document, and point you at the right wiki page for the next step."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "The sections below are arranged to be read top to bottom on a first pass. The \"Quick paths\" table is a shortcut for readers who already know what they want. The **Install** section explains the three supported install paths — the curl install script, the npm package, and `go install` — and what each one actually does. The **Quickstart** section walks through `ledgerdb init`, `collection apply`, `doc put`, `doc get`, and the optional `index watch` long-running process, with prose between commands explaining what is happening on disk. The **Architecture at a glance** section sketches the smart-client / dumb-storage split and links to the wiki's Architecture Overview for the deep version. The **Wiki and documentation** section is the map into the project wiki, which is the single source of truth for design, operations, and reference documentation. The **Release cadence** section is the contract: when do you get a new minor, where does it land, and what does the pre-v1.0 caveat mean for breakage. The **License** and **Contributing** sections are pointers to the governance documents."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    11,
+    14
+   ],
+   [
+    "replace",
+    14,
+    29,
+    14,
+    29,
+    [
+     "|Intent|Start here|",
+     "|---|---|",
+     "|I want to install LedgerDB|Install|",
+     "|I want to write my first document|Quickstart|",
+     "|I want SQL queries over my documents|Run `ledgerdb index watch` (see Quickstart) and read Run With Sidecar Index|",
+     "|I want multiple writers via git remotes|Run Distributed|",
+     "|I want a container|Run In Docker|",
+     "|I want to understand the architecture|Architecture Overview|",
+     "|I want the full CLI reference|SDK CLI Reference|",
+     "|I want to embed LedgerDB in a Go service|Go SDK|",
+     "|I want to call LedgerDB from Node|TypeScript SDK|",
+     "|I want to tune throughput|Tuning Knobs|",
+     "|I want the v1.0 stability contract|v1.0 Contract|",
+     "|I want to keep a workspace healthy for years|Operating LedgerDB over the years and Maintenance Runbook|",
+     "|I read the repository or sidecar directly|Storage Contract|"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    40,
+    29,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "The script is the canonical install path on macOS, Linux, and Windows-via-Git-Bash. It fetches the source at `LEDGERDB_REF` (default `main`), builds the CLI with your local Go toolchain (Go and git must be installed), stamps the version into the binary, and copies it into the first writable directory on `PATH`. If you want a prebuilt, checksummed binary instead, download it from the GitHub Releases page (each release ships `SHA256SUMS.txt`) or use the npm package below. The script honours a handful of environment variables for non-default deployments: `LEDGERDB_REF` selects a git ref other than `main` (useful for pinning to a specific tag), `LEDGERDB_BIN_DIR` overrides the install directory, `LEDGERDB_BIN_NAME` renames the binary, and `LEDGERDB_PKG` selects a Go package other than the default `./cmd/ledgerdb`. The script itself lives at `install.sh` in this repository; read it before piping to `sh` if your environment requires that."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    48,
+    41,
+    48
+   ],
+   [
+    "replace",
+    48,
+    49,
+    48,
+    49,
+    [
+     "The npm package at `@osvaldoandrade/ledgerdb` is the same binary wrapped in a postinstall download script and a TypeScript shim. After the package installs, `npx ledgerdb` and `ledgerdb` (when installed with `-g`) both resolve to the downloaded binary. The npm path is also how the TypeScript SDK gets its CLI dependency: the SDK shells out to the binary the postinstall script downloaded. Two environment knobs are relevant. `LEDGERDB_BIN` points the wrapper at a preinstalled binary and skips the download. `LEDGERDB_SKIP_DOWNLOAD=1` does the same in CI environments where the download path is blocked. The wrapper source and the postinstall script live in `npm/` in this repository."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    77,
+    49,
+    77
+   ],
+   [
+    "replace",
+    77,
+    78,
+    77,
+    78,
+    [
+     "Each file of a release after v0.3.0 comes with signed SLSA build provenance. Through Sigstore, GitHub signs a statement that `release.yml` built the file from the release tag, and keeps that statement with the repository. The commands below fail unless the file is byte for byte what that workflow built from that tag. Replace `vX.Y.Z` with the release you downloaded:"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    84,
+    78,
+    84
+   ],
+   [
+    "replace",
+    84,
+    85,
+    84,
+    85,
+    [
+     "Without the GitHub CLI, check the same provenance with cosign and the release's `provenance.sigstore.json`:"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    95,
+    85,
+    95
+   ],
+   [
+    "replace",
+    95,
+    96,
+    95,
+    96,
+    [
+     "- **npm.** The package is published through npm trusted publishing, with no long-lived token, and carries npm provenance from `npm-publish.yml`. In a project that installs it, `npm audit signatures` checks the registry signature and the provenance. The binary that its postinstall downloads, `bin/ledgerdb-bin` (`.exe` on Windows) in the package directory, is the release file. The postinstall checks it against `SHA256SUMS.txt`, and `gh attestation verify` accepts it too."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    107,
+    96,
+    107
+   ],
+   [
+    "replace",
+    107,
+    108,
+    107,
+    108,
+    [
+     "`init` creates a bare git repository at the path you give it and writes its manifest, `db.yaml`, into the repository directory. git does not version `db.yaml`: `ledgerdb clone` recreates it from the documents. The manifest names the deployment, fixes the on-disk **layout** (`sharded` spreads documents across two levels of hex-prefix directories so no single directory grows past ~256 entries; `flat` keeps everything in one directory and is fine for collections under ten thousand documents), and fixes the **history mode** (`append` preserves every revision and is the right default for any audit-bound workload; `amend` replaces each document's transaction and makes every commit a new root, so only the latest state of each document remains reachable; such commits never fast-forward a remote, so today `amend` suits only repositories that do not sync). Both choices are properties of the repository and survive every subsequent operation. The on-disk layout and the history-mode semantics are documented in detail at Storage Layout and History Modes."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    111,
+    108,
+    111
+   ],
+   [
+    "replace",
+    111,
+    112,
+    111,
+    112,
+    [
+     "Run these commands from the directory containing `ledgerdb.git` and this repository's sample `schemas/task.json`. The schema declares the task fields used below: `title`, `status`, `assignee`, and `priority`. If you installed only the binary, create `schemas/task.json` first; `ledgerdb schema scaffold tasks --minimal --output ./schemas/task.json` creates a starter object schema."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    121,
+    112,
+    121
+   ],
+   [
+    "replace",
+    121,
+    122,
+    121,
+    122,
+    [
+     "`collection apply` creates (or updates) the collection definition at `ledgerdb.git/collections/tasks/`, writing `schema.json` and `indexes.json`. The `--schema` file must exist before you apply it. Pass `--repo ./ledgerdb.git` on subsequent commands too: the default is the current directory (`.`), and `init --repo` does not change that default. `--sync=false` keeps this example local. The SQLite sidecar creates expression indexes on the declared JSON fields; composite indexes and unique constraints are supported — see Indexing for the syntax."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    134,
+    122,
+    134
+   ],
+   [
+    "replace",
+    134,
+    135,
+    134,
+    135,
+    [
+     "Each `doc put` canonicalizes the JSON payload, serializes it into a TxV3 protobuf blob, writes the blob into the git object database, updates the relevant state-tree paths, and commits the result against `refs/heads/main` using compare-and-swap. If another writer raced you and won the CAS, the command retries with exponential backoff (up to five attempts in all; see Tuning Knobs for the knobs). `doc get` reads the latest state directly from the state tree. `doc patch` applies an RFC 6902 JSON patch and writes a new transaction whose parent is the previous one — the chain is what makes the ledger verifiable. `doc log` walks that chain and prints every revision of the document. The TxV3 wire format and the on-disk layout are documented at TxV3 Format and Git Object Layout."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    135,
+    136
+   ],
+   [
+    "replace",
+    136,
+    137,
+    136,
+    137,
+    [
+     "By default, `doc put` and `doc patch` synchronize with `origin`: before the write they fast-forward `main` to the remote when that is safe (local commits are never discarded), and after the write they run the same integration as `ledgerdb sync` (replay on top of the remote if it moved, then push). A conflict is reported with exit code 4 and the conflicting documents; the local write stays committed and preserved. Pass `--sync=false` (or set `LEDGERDB_AUTO_SYNC=false`) to keep everything local; this is the right choice on a laptop with no remote configured. Commit signing is opt-in via `--sign` or `LEDGERDB_GIT_SIGN=1`, and follows your local git signing configuration — see Integrity and Verification for what signing actually buys you."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    155,
+    137,
+    155
+   ],
+   [
+    "replace",
+    155,
+    156,
+    155,
+    156,
+    [
+     "The default mode (`--mode state`) reads from the state tree and applies only the documents that actually changed since the last pass, which is O(changes) rather than O(history). The other mode, the meaning of `--fast`, `--batch-docs` and `--batch-commits`, and the tradeoff between replication lag and SQLite fsync cost are documented in Run With Sidecar Index and on Tuning Knobs. The full SQLite schema and the rules for what is and is not a stable column are at SQLite Schema."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    159,
+    156,
+    159
+   ],
+   [
+    "replace",
+    159,
+    160,
+    159,
+    160,
+    [
+     "For interactive exploration, `ledgerdb repl --repo ./ledgerdb.git` opens a session in which each line is a `ledgerdb` subcommand without the `ledgerdb` prefix, run against the same repository (`--repo` and `--json` carry over): `doc get tasks task_0001`, `doc log tasks task_0001`, or `query explain \"<sql>\"` to inspect the SQLite query plan against your indexes. The REPL does not run SQL itself; query the sidecar with the Go SDK or any SQLite client. The REPL is documented at REPL and Query Explain."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    160,
+    161
+   ],
+   [
+    "replace",
+    161,
+    162,
+    161,
+    162,
+    [
+     "This is the entire happy path. Every other command — `integrity verify`, `inspect blob`, `maintenance gc`, `maintenance snapshot`, `backup`, `restore`, `truncate` — is documented in the SDK CLI Reference."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    165,
+    162,
+    165
+   ],
+   [
+    "replace",
+    165,
+    166,
+    165,
+    166,
+    [
+     "LedgerDB is meant to be run by small teams for a long time without a database administrator. Five habits keep a workspace fast and recoverable as it ages; each maps to one command. The full routine, with thresholds and incident playbooks, is in the wiki page Ops: Maintenance Runbook."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    191,
+    166,
+    191
+   ],
+   [
+    "replace",
+    191,
+    192,
+    191,
+    192,
+    [
+     "Capacity numbers come from the scale harness in `bench/scale`, which generates repositories with the measured team workload for one month, one year or three years and runs nightly in CI."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    201,
+    192,
+    201
+   ],
+   [
+    "replace",
+    201,
+    213,
+    201,
+    202,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    215,
+    202,
+    204
+   ],
+   [
+    "replace",
+    215,
+    216,
+    204,
+    205,
+    [
+     "The deep version of this diagram — including the state tree, the manifest, the integrity chain, and the failure semantics under concurrent writers — is at Architecture Overview."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    205,
+    206
+   ],
+   [
+    "replace",
+    217,
+    218,
+    206,
+    207,
+    [
+     "A note on what LedgerDB is **not**. There is no LedgerDB server. There is no gRPC API surface. There is no built-in raft or paxos. \"Replication\" in LedgerDB means \"git remotes.\" If you want strict multi-writer linearizability you put the writes through a single instance; if you want eventual consistency you give every replica a remote and let them push and pull. The wiki page Replication is explicit about what the resulting consistency model is."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    221,
+    207,
+    210
+   ],
+   [
+    "replace",
+    221,
+    222,
+    210,
+    211,
+    [
+     "The wiki at github.com/osvaldoandrade/ledgerdb/wiki is the single source of truth for design, operations, and reference documentation. It is organised into eight sections, each with an overview page and a set of topical pages. The wiki Home is the entry point; the Quick paths table above is the same table the wiki Home uses, abbreviated for the README."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    225,
+    211,
+    214
+   ],
+   [
+    "replace",
+    225,
+    232,
+    214,
+    221,
+    [
+     "- v1.0 Contract — the explicit list of surfaces v1.0 will freeze (TxV3 wire format, CLI command surface, public Go SDK types, manifest schema) and the surfaces that remain mutable (everything under `internal/`, the SQLite sidecar schema, log message strings).",
+     "- Tuning Knobs — the field guide for tuning throughput: when to choose sharded vs. flat layout, the cost of signing, the `index watch` interval / jitter / batch trade, snapshot policy, and the CAS retry policy.",
+     "- Deprecation Policy — how surfaces are removed: deprecation warnings first, then removal on the next minor (pre-v1.0) or the next major (post-v1.0).",
+     "- PITR — point-in-time recovery using the immutable history.",
+     "- Replication and HA — the practical patterns for multi-writer replication on top of git remotes.",
+     "- Alerts — the recommended Prometheus alerts for an `index watch` deployment.",
+     "- Blobs — the planned binary-blob design layered on `git-lfs`."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    233,
+    221,
+    222
+   ],
+   [
+    "replace",
+    233,
+    234,
+    222,
+    223,
+    [
+     "Design decisions are recorded as ADR pages in the wiki (for example ADR: Pack reader and one pack per write and ADR: History Compaction). The storage surfaces that external readers depend on are frozen in Storage Contract. Check the open GitHub issues before opening a feature request to see whether someone is already on it."
+    ]
+   ],
+   [
+    "equal",
+    234,
+    239,
+    223,
+    228
+   ],
+   [
+    "replace",
+    239,
+    240,
+    228,
+    229,
+    [
+     "Releases are cut deliberately: pushing a `vX.Y.Z` tag (or running the release workflow manually, which tags the next patch version) runs the full test suite, builds every platform with the version stamped into the binary, publishes the GitHub Release with `SHA256SUMS.txt`, an SBOM per binary and signed provenance, and publishes the npm package. Merging to `main` does **not** release; every pull request runs the CI workflow (build, vet, lint, race-enabled tests, shell tests, govulncheck) and the performance gate first. The gate (`.github/workflows/bench.yml`) runs the benchmarks of `bench/gate.conf` on the pull request and on its base on one runner, and fails when the pull request makes LedgerDB significantly slower; every night the same comparison runs between `main` and the latest release, so small slowdowns cannot add up between releases. Every week, `vulnerabilities.yml` scans `main` and the binaries of the latest release with govulncheck. It also checks that releases are built with the newest patch of a supported Go release. Dependabot proposes dependency updates, which go through the same checks as any other pull request. Changes that touch a surface listed in the Storage Contract are called out in `CHANGELOG.md`."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    229,
+    230
+   ],
+   [
+    "replace",
+    241,
+    242,
+    230,
+    231,
+    [
+     "Releases are produced by `.github/workflows/release.yml`, always on the release tag. A manual run on `main` only pushes the next patch tag and starts the workflow again on it. The steps are:"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    231,
+    232
+   ],
+   [
+    "replace",
+    243,
+    244,
+    232,
+    233,
+    [
+     "1. A job without write access runs the tests, then `scripts/release-build.sh`. The script builds the CLI for every supported platform and writes `SHA256SUMS.txt` and a CycloneDX SBOM per binary. CI runs the same script on every pull request."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    233,
+    234
+   ],
+   [
+    "replace",
+    245,
+    246,
+    234,
+    235,
+    [
+     "3. The workflow then starts `.github/workflows/npm-publish.yml` on the tag. It publishes the npm package `@osvaldoandrade/ledgerdb` through npm trusted publishing, with npm provenance and no npm token, so that the `npm install -g` install path stays current with each tag."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    235,
+    236
+   ],
+   [
+    "replace",
+    247,
+    248,
+    236,
+    237,
+    [
+     "The npm package carries no binary: on install it downloads the one for its platform from the GitHub Release and checks it against `SHA256SUMS.txt`. A failed npm publish can therefore be retried on its own, without rebuilding the release: run `gh workflow run npm-publish.yml --ref vX.Y.Z`. Verifying a release shows how to check the provenance, checksums, SBOMs and npm package. The install script (`install.sh`) builds from source and does not use releases."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    237,
+    238
+   ],
+   [
+    "replace",
+    249,
+    250,
+    238,
+    239,
+    [
+     "The pre-v1.0 caveat applies while the series is still `0.x`: minor releases may include breaking changes. When they do, the release notes call them out explicitly and link migration guidance, and the change goes through the deprecation flow on Deprecation Policy wherever feasible. v1.0 Contract is the canonical statement of what v1.0 will freeze and what stays mutable. Once v1.0 is tagged, LedgerDB adopts strict semantic versioning — major bumps for any change to a frozen surface, minor bumps for additive changes, patch bumps for behaviour-preserving fixes."
+    ]
+   ],
+   [
+    "equal",
+    250,
+    252,
+    239,
+    241
+   ],
+   [
+    "replace",
+    252,
+    255,
+    241,
+    242,
+    [
+     "LedgerDB is licensed under the terms in `LICENSE` at the repository root."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    242,
+    243
+   ],
+   [
+    "replace",
+    256,
+    263,
+    243,
+    244,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "9120ceb82a05+2": {
+  "fn": "Anarcadia/chuanban-antigravity-theme",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "> **Language Editions**: **English Lightweight Edition (Current)** · 简体中文完整汉化版 (`chuanban-antigravity-theme-patch`)"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "delete",
+    10,
+    12,
+    10,
+    10
+   ],
+   [
+    "equal",
+    12,
+    15,
+    10,
+    13
+   ],
+   [
+    "replace",
+    15,
+    16,
+    13,
+    14,
+    [
+     " - Switch instantly in **Settings → Appearance** across **`[ A Original | ✳️ Absolutely! | MO Morandi | 🌱 Meadow Inkstone | 🌲 Forest Night | 📖 Warm Dark | 🌙 Dark ]`** plus an independent **`Follow System`** light/dark auto-pairing toggle and Windows 11 `TitleBarOverlay` synchronization:"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    14,
+    15
+   ],
+   [
+    "replace",
+    17,
+    39,
+    15,
+    26,
+    [
+     " Meadow Inkstone light skin preview",
+     " <code>🌱</code> Meadow Inkstone (<code>meadow</code>) — Imperceptible <code>256×256</code> lossless opaque limestone canvas (<code>#FAFBF9</code>) paired with an inkstone outer shell (<code>#E9EDE9</code>), <code>1px</code> forest-green composer, sans-serif prose, and crisp zero-ink-bleed rendering on Windows DirectWrite. ",
+     "",
+     " Forest Night dark skin preview",
+     " <code>🌲</code> Forest Night (<code>forest-night</code>) — Warm pine-charcoal dark canvas (<code>#181B18</code>) with moss-slate opaque surfaces (<code>#202420</code>), botanical green accents, sans-serif prose, and zero <code>backdrop-filter</code> blur. ",
+     "",
+     " Morandi Mineral default light skin preview",
+     " <code>MO</code> Morandi Mineral (<code>morandi</code> · Default ) — Warm Xuan-paper canvas paired with a linen sidebar, editorial <code>Anthropic Serif</code> prose, and a single-layer <code>2px</code> Slate-Mineral composer border. ",
+     "",
+     " Absolutely! warm white skin preview",
+     " <code>✳️</code> Absolutely! (<code>absolutely</code>) — Claude-inspired crisp warm-ivory paper paired with an oat sidebar, terracotta wax-seal composer border, and terracotta primary accents. "
+    ]
+   ],
+   [
+    "equal",
+    39,
+    41,
+    26,
+    28
+   ],
+   [
+    "replace",
+    41,
+    44,
+    28,
+    31,
+    [
+     " - **UI Controls**: Native variable `Google Sans Flex` with optical weight balancing.",
+     " - **Chat & Markdown Prose**: `Anthropic Serif` for long-form reading comfort (or native sans-serif via `\"fontMode\": \"native\"`).",
+     " - **Code, Inline File Pills & Composer**: `Anthropic Mono`."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    46,
+    31,
+    33
+   ],
+   [
+    "replace",
+    46,
+    48,
+    33,
+    35,
+    [
+     " - Replaces jarring OS-native context menus in chat, code blocks, links, images, file pills, and the composer with theme-matched compact cards (`Shift + Right-Click` always passes through to the native menu).",
+     " - Automatically detects genuinely installed external IDEs on disk (`VS Code`, `Cursor`, `Windsurf`, `Zed`, `JetBrains IDEs`, `Sublime Text`) and safely opens local `.html / .pdf / .svg` previews in your default browser."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    50,
+    35,
+    37
+   ],
+   [
+    "replace",
+    50,
+    52,
+    37,
+    39,
+    [
+     " - Real-time context window progress bar, token/s speed, TTFT, and cache hit tooltip right below the composer (including split panes & `/btw` side tabs; auto-hides on Remote SSH when no local DB exists).",
+     " - **Settings → Local Extensions → Token Analytics**: Local-only SQLite attribution across 26-week activity heatmaps, models/quota pools, scenarios, projects, and expandable subagent trees."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    54,
+    39,
+    41
+   ],
+   [
+    "replace",
+    54,
+    58,
+    41,
+    43,
+    [
+     " - Injects CSS styles exclusively into the frontend rendering layer via local loopback (`127.0.0.1`) CDP without unpacking or modifying `app.asar`, fully preserving official client digital signatures and OS notarization.",
+     " - Built-in Token Analytics and the live metrics capsule strictly parse local on-disk SQLite session databases offline in read-only mode (`node:sqlite`), without reading system keychains or OAuth credentials, calling Google's internal private quota endpoints (such as `retrieveUserQuotaSummary`; on-demand quota queries in both the sidebar quota card and Token Analytics strictly invoke the official first-party `agy usage --json` CLI on manual click, with zero background polling and a 1-click full unload toggle in Appearance settings), or spoofing client identity headers (`User-Agent` / `clientInfo`), and without involving any CDP chat-flow automation, network proxy interception, multi-account switching, or cross-tool directory scanning (Note: while pure frontend runtime rendering-layer injection involves no network requests or credential interaction, it remains an unendorsed local modification gray area under literal client Terms of Service and is not zero-risk; supports one-command complete uninstallation and lossless restoration at any time)."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    72,
+    43,
+    57
+   ],
+   [
+    "replace",
+    72,
+    78,
+    57,
+    58,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    58,
+    59
+   ],
+   [
+    "delete",
+    79,
+    81,
+    59,
+    59
+   ],
+   [
+    "equal",
+    81,
+    90,
+    59,
+    68
+   ],
+   [
+    "delete",
+    90,
+    92,
+    68,
+    68
+   ],
+   [
+    "equal",
+    92,
+    94,
+    68,
+    70
+   ],
+   [
+    "replace",
+    94,
+    109,
+    70,
+    85,
+    [
+     "1. **Amark — Built-in AI Collaborative Markdown Editor** — `Anarcadia/Amark-antigravity-editor` *(Recommended during initial onboarding)*",
+     " - **Why `SKILL.md` recommends it by default**: Fills Antigravity's gap for a native in-app document editor (open via **`+` → Amark** in the right auxiliary pane or by clicking any `.md` link in chat). Supports highlighting sentences to ask directly or branch a new chat, one-click translation, one-click Unicode / Markdown / Obsidian formatting optimization, deep CJK typography polish, and live day/night + multi-skin sync with this theme. Maintained independently with zero code bundling and in-panel 1-click updates.",
+     " - **When to skip or uninstall**: If you do not need an in-app editor (preferring external tools like Obsidian, VS Code, or Typora) or want to keep memory usage and background processes as light as possible, simply skip it during onboarding — or disable/remove `~/.gemini/config/plugins/amark/` anytime without affecting the theme patch.",
+     "2. **Sidebar \"Recent (15)\" Time-Grouped View & Collapsed Project Badges** — `wysxxx/antigravity-sidebar-enhance` (by @wysxxx) *(Optional `user/` add-on)*",
+     " - Adds a zero-height bell toggle in the Projects header to switch in-place to a single-line **Active / Today / Yesterday / Earlier** Recent view (with full native hover/context actions), plus aggregated pending/running/unread badges on collapsed project folders and independent switches in **Settings → Appearance**.",
+     " - **Install / Uninstall**: Clone the repo and run `node install.mjs install --json` (or `node install.mjs uninstall --json`).",
+     "3. **Model-Pool Quota Pace Prediction, Cache-Drop Diagnostics & CNY Exchange Rate** — `shixiaogaoya/chuanban-antigravity-diag` (by @shixiaogaoya)",
+     " - Native `2.37.0+` Sidecar UI plugin (`/pane` + `/global`) offering live `5h / weekly` model-pool quota pace prediction, local SQLite cache-drop & `step_type = 23` compaction diagnostics, and 24h USD/CNY conversion. *(Note: live quota prediction queries the host frontend's `retrieveUserQuotaSummary` via local CDP, which carries a different risk boundary from the built-in zero-network offline `Token Analytics` plugin.)*",
+     " - **Install / Uninstall**: Clone the repo and run `node install.mjs install --json` (or `node install.mjs uninstall --json`).",
+     "4. **VS Code Classic Quiet Light Soft-White Theme** — `GuyunLuke/antigravity-quiet-light-theme` (by @GuyunLuke) *(Optional `user/` + native plugin theme)*",
+     " - Brings VS Code's classic Quiet Light palette (`#F5F5F5` canvas, `#EDEDF5` lavender sidebar, `#FFFFFF` cards, `#705697` violet accent & classic syntax highlights) via an independent **`QL` Quiet Light** toggle in **Settings → Appearance** plus a standalone native theme plugin (`~/.gemini/config/plugins/quiet-light-theme/`). Pure static CSS/JSON with zero network requests and zero `core/` modifications (MIT, retaining upstream Microsoft/Ian Beck notices).",
+     " - **Install / Uninstall**: Clone the repo and run `node install.mjs install --json` (or `node install.mjs uninstall --json`).",
+     "5. **agy-orch: A native board for working with multiple agents** (repository, by @linziyanleo)",
+     " - Stay in Antigravity while Codex, Claude Code, Pi, or another local CLI agent reviews a plan, checks your code, or makes a scoped fix in a separate Git worktree. Follow tasks, findings, and results in one native board, full-width or alongside your chat.",
+     " - Optional and independently maintained. The board follows the theme’s light and dark modes without requiring or modifying the theme patch. See the installation guide and security notes."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    114,
+    85,
+    90
+   ],
+   [
+    "replace",
+    114,
+    115,
+    90,
+    91,
+    [
+     "- **Built-in Sidebar Quota Card** — Adapted and integrated from @ghang's `ghang/ghang-antigravity-local-ui`. The zero-polling edition (powered by official `agy usage --json`: syncs once on client startup with a `90s` cooldown, then queries on click/hover by default, plus an optional usage-gated smart auto-refresh toggle) is built directly into **Settings → Appearance** with no external install needed. If you specifically want 60s background auto-polling or top-bar pool capsules, see the upstream repo's opt-in `quota-bar-pro` module (at your own risk)."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    117,
+    91,
+    93
+   ],
+   [
+    "replace",
+    117,
+    119,
+    93,
+    94,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "61a7bff62e3f+2": {
+  "fn": "CopilotKit/highwater",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "highwater"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    12,
+    1,
+    6
+   ],
+   [
+    "replace",
+    12,
+    13,
+    6,
+    7,
+    [
+     "Website: highwater.copilotkit.dev"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    7,
+    8
+   ],
+   [
+    "replace",
+    14,
+    15,
+    8,
+    9,
+    [
+     "Using an AI agent? Point it at AGENTS.md."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    9,
+    10
+   ],
+   [
+    "replace",
+    16,
+    17,
+    10,
+    11,
+    [
+     "highwater"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    28,
+    11,
+    22
+   ],
+   [
+    "replace",
+    28,
+    29,
+    22,
+    23,
+    [
+     "dashboard"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    23,
+    24
+   ],
+   [
+    "replace",
+    30,
+    31,
+    24,
+    25,
+    [
+     "alerts"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    25,
+    28
+   ],
+   [
+    "replace",
+    34,
+    35,
+    28,
+    29,
+    [
+     "|Type|Reads|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    29,
+    30
+   ],
+   [
+    "replace",
+    36,
+    60,
+    30,
+    54,
+    [
+     "|`aws-cost-explorer`|AWS Cost Explorer, by account and SKU|",
+     "|`gcp-billing`|Google Cloud billing export in BigQuery, by project, service and SKU|",
+     "|`azure-cost`|Azure Cost Management, by resource group, service and meter|",
+     "|`github`|GitHub billing usage (Actions minutes, storage and more), by repo and runner type|",
+     "|`depot`|Depot builds, cache and plan, priced at your plan's rates|",
+     "|`datadog`|Datadog estimated and historical cost, by product|",
+     "|`vercel`|Vercel billing charges, by project and product|",
+     "|`neon`|Neon consumption, by project and metric, priced at your plan's list price|",
+     "|`railway`|Railway usage by project, service and environment, plus invoices|",
+     "|`cloudflare`|Cloudflare billable usage, subscriptions and billing history, by zone and service|",
+     "|`expo`|Expo (EAS) builds and plan, by project|",
+     "|`posthog`|PostHog billed spend, by project and product|",
+     "|`langsmith`|LangSmith spend from its billed dollar meters, split by workspace and project by trace and deployment counts|",
+     "|`openai`|OpenAI costs, by project, API key and model|",
+     "|`anthropic`|Anthropic Admin API cost, by API key and model|",
+     "|`openrouter`|OpenRouter credit spend, by API key and model|",
+     "|`xai`|xAI API spend, by API key and usage line (model and token type), from the Management API|",
+     "|`elevenlabs`|ElevenLabs overage (usage-based billing) added each day, from daily snapshots of the subscription; the plan fee stays a card charge|",
+     "|`claude-code`|Claude Code usage pushed over OpenTelemetry (OTLP/HTTP metrics) to `POST /otlp/v1/metrics`, by person and model; reported usage, never added to totals|",
+     "|`brex`|Brex card charges, cards, limits and declines (a card ledger)|",
+     "|`plaid`|**Experimental, needs testers.** Card charges and cards from linked accounts through the Plaid Transactions API (a card ledger; no MCC, cardholders or declines). See docs/connectors.md|",
+     "|`ramp`|**Experimental, needs testers.** Ramp card charges, refunds, cards, cardholders and declines (a card ledger). See docs/connectors.md|",
+     "|`mercury`|**Experimental, needs testers.** Mercury debit and credit card charges, cards and cardholders through the Mercury API (a card ledger; no declines). See docs/connectors.md|",
+     "|`billing-mail`|Billing notices in a Gmail mailbox (invoices, failed payments, past due)|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    54,
+    57
+   ],
+   [
+    "replace",
+    63,
+    64,
+    57,
+    58,
+    [
+     "Every connector is read-only. The credentials each one needs and their minimum scope are in docs/reference.md."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    67,
+    58,
+    61
+   ],
+   [
+    "replace",
+    67,
+    68,
+    61,
+    62,
+    [
+     "Each member's Claude Code can push its own usage (cost and tokens, by person and model) to highwater over OpenTelemetry. The Claude Team service page then shows it by person and model (per-person rows for admins only), next to the billed Team extra usage. It is reported usage and never adds to spend totals. You need a hosted install that members can reach, an ingest key, a push database login, and five Claude Code env vars on each machine (or in managed settings). Setup for the server and each client: docs/claude-code.md."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    71,
+    62,
+    65
+   ],
+   [
+    "replace",
+    71,
+    72,
+    65,
+    66,
+    [
+     "With `web.mcp.enabled`, highwater serves an MCP server at `<public_url>/mcp` (OAuth 2.1, docs/reference.md). The skill in skills/highwater/SKILL.md tells an agent how to connect to it, which tool answers what, and how to read the dollars. It works with any deployment: set `HIGHWATER_MCP_URL` to your server's `/mcp` URL."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    92,
+    66,
+    86
+   ],
+   [
+    "replace",
+    92,
+    93,
+    86,
+    87,
+    [
+     "The step-by-step guide, shared helpers, test rules and worked examples: docs/connectors.md."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    96,
+    87,
+    90
+   ],
+   [
+    "replace",
+    96,
+    97,
+    90,
+    91,
+    [
+     "|Check|Fires when|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    91,
+    92
+   ],
+   [
+    "replace",
+    98,
+    107,
+    92,
+    101,
+    [
+     "|Spike|A day is over 2.5x the median of the last 28 unflagged days and at least $250 above it ($100 for a single contributor). URGENT (5x) and CRITICAL (10x) also need $250 and $500 over that median|",
+     "|Week over week|The last 7 days are over 1.5x the 7 before and $500 higher|",
+     "|Month running over|Month to date plus the 7-day pace passes 1.25x the budget, or last month, by $500|",
+     "|Budget|Month to date reaches 80% or 100% of a budget, with an optional daily line|",
+     "|New spender|A repo, runner type, account or card first seen at least 7 days after history began passes $50 in a day within 30 days|",
+     "|Payment problem|A failed, declined or past-due billing notice|",
+     "|Card near limit|A card at 80% or 95% of its limit|",
+     "|Stale source|No good read for twice a source's normal interval|",
+     "|Paying an account we can't see|A card charge to a vendor that highwater reads matches no purchase or bill in that vendor account|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    101,
+    104
+   ],
+   [
+    "replace",
+    110,
+    111,
+    104,
+    105,
+    [
+     "Every threshold is a default under `checks:` in the config. Alerts stay in dry-run (logged, not posted) until you set `alerts.live: true` or `HIGHWATER_LIVE=true`. The first live run posts one summary instead of one message per alert already open. When each alert closes, and how people acknowledge, re-baseline or close one, is in docs/reference.md."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    127,
+    105,
+    121
+   ],
+   [
+    "replace",
+    127,
+    128,
+    121,
+    122,
+    [
+     "|`HIGHWATER_CLOUDFLARE`|What the web service does|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    122,
+    123
+   ],
+   [
+    "replace",
+    129,
+    132,
+    123,
+    126,
+    [
+     "|unset, empty or `0`|Nothing: exactly as without it. `CF-Connecting-IP` is never read|",
+     "|`1`|A request without the right `X-Origin-Auth` gets 403 `forbidden`|",
+     "|`log`|Watch only: such a request is served as usual and logged as it would be refused (`would_block`). Use it to check the Cloudflare setup before `1`|"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    162,
+    126,
+    156
+   ],
+   [
+    "replace",
+    162,
+    163,
+    156,
+    157,
+    [
+     "|Service|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    157,
+    158
+   ],
+   [
+    "replace",
+    164,
+    168,
+    158,
+    162,
+    [
+     "|`postgres`|Postgres 18, data in the `pgdata` volume. Not published on the host|",
+     "|`migrate`|`migrate` once, then exits. The collector and the dashboard start after it succeeds|",
+     "|`collector`|`collect` every hour (`HIGHWATER_COLLECT_INTERVAL` seconds). A failed run is logged and tried again at the next interval|",
+     "|`web`|The dashboard, `/livez` and `/healthz`, on `127.0.0.1:8080` only (`HIGHWATER_PORT`)|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    184,
+    162,
+    178
+   ],
+   [
+    "replace",
+    184,
+    189,
+    178,
+    179,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    191,
+    179,
+    181
+   ],
+   [
+    "replace",
+    191,
+    192,
+    181,
+    182,
+    [
+     "Create a Google OAuth client (type \"Web application\") with the redirect URI `<public_url>/auth/callback`, and put its id and secret in `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` in `.env`. Set `WEB_SESSION_SECRET` to at least 32 random characters (`openssl rand -base64 48`). On a real host, use its https address as `public_url`, drop the `cookie` line, and follow docs/deploy.md: one database login per role, backups, going live."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    201,
+    182,
+    191
+   ],
+   [
+    "replace",
+    201,
+    206,
+    191,
+    192,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    232,
+    192,
+    218
+   ],
+   [
+    "replace",
+    232,
+    233,
+    218,
+    219,
+    [
+     "In production, pin a release by digest (`ghcr.io/copilotkit/highwater:<version>@sha256:...`). To build the image yourself: `docker build -t highwater .`. Releases and their notes: CHANGELOG.md."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    238,
+    219,
+    224
+   ],
+   [
+    "replace",
+    238,
+    239,
+    224,
+    225,
+    [
+     "One YAML file, `config/highwater.yaml` by default, or the path in `HIGHWATER_CONFIG`. It holds only the **names** of environment variables, never secret values. `config/highwater.example.yaml` is a complete example with invented values: start from it."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    225,
+    226
+   ],
+   [
+    "replace",
+    240,
+    241,
+    226,
+    227,
+    [
+     "|Key|What|"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    227,
+    228
+   ],
+   [
+    "replace",
+    242,
+    255,
+    228,
+    241,
+    [
+     "|`version`|Required, must be `1`|",
+     "|`org`|Name, time zone, currency|",
+     "|`storage`|The env var that holds the Postgres URL|",
+     "|`collect`|How far back a first read goes: `backfill_from` (a date, or `max`: each connector's history limit, the default) or `backfill_days`; accounts to exclude by name|",
+     "|`connectors`|One block per source: `type`, `enabled`, `auth` (env var names) and the source's own options|",
+     "|`services`|What you pay for: name, vendor, category, cost type, owner, primary connector, which contributor kinds to check|",
+     "|`taxonomy`|Extra service categories and their groups|",
+     "|`people`, `contributors`|Owners, for attribution. A person's Slack id is how `alerts.mentions` and routes mention them; a contributor rule's `slack_id` mentions nobody|",
+     "|`budgets`|Monthly budgets and daily warn lines, by service or category|",
+     "|`checks`|Thresholds for every check, and `unseen_account.enabled`|",
+     "|`alerts`|`live`, the default route, who a new or raised CRITICAL alert mentions (`mentions`), how recent a found alert must be to post (`notify_window_days`)|",
+     "|`outputs`|Slack channels (webhook env vars) and a bot token for the digest chart (`bot_token_env`: `files:write`, `channels:read`, `groups:read`), Notion, digest time and `chart`, heartbeat|",
+     "|`web`|Public URL and sign-in: provider, allowed domains, `authorized_users`, `authorized_admins`|"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    241,
+    242
+   ],
+   [
+    "replace",
+    256,
+    257,
+    242,
+    243,
+    [
+     "`npm run highwater -- config print` shows the resolved config. The full reference, every command and every log event: docs/reference.md."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    267,
+    243,
+    253
+   ],
+   [
+    "replace",
+    267,
+    268,
+    253,
+    254,
+    [
+     "The full guide (database logins, sign-in setup, going live, monitoring, minimum credential scopes, and Railway as one worked example): docs/deploy.md."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    270,
+    254,
+    256
+   ],
+   [
+    "replace",
+    270,
+    273,
+    256,
+    257,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    257,
+    258
+   ],
+   [
+    "replace",
+    274,
+    282,
+    258,
+    259,
+    [
+     "highwater is source-available under the Elastic License 2.0 (ELv2) with an **Additional Use Grant** and an **Additional Limitation**."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

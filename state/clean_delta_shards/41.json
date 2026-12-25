@@ -41196,5 +41196,4709 @@
    ]
   ],
   "at": "2026-12-23"
+ },
+ "31ea6bada703+2": {
+  "fn": "liustack/sqlite",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "SQLite driver for Go "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " The fastest cgo-free SQLite driver out there, fully compatible with Go's <code>database/sql</code>. Real-time backup to Cloudflare R2 built in keeps your app stable and reliable on a single VPS. Concurrent writes wait their turn, so <code>database is locked</code> means real overload, never bad luck. "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    8,
+    [
+     " English · 简体中文 ·",
+     " Benchmarks ·",
+     " How it works ·",
+     " Principles"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    8,
+    9
+   ],
+   [
+    "replace",
+    11,
+    20,
+    9,
+    16,
+    [
+     " Go Reference",
+     " test",
+     " License: MIT",
+     " Follow @liustack on X",
+     " CGO off",
+     " Not backed by Y Combinator",
+     " Users unknown"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    27,
+    16,
+    23
+   ],
+   [
+    "replace",
+    27,
+    35,
+    23,
+    31,
+    [
+     "|The worry|Measured|",
+     "|:--|:--|",
+     "|`database is locked`|256 goroutines writing for 30 s: 0 locked, mattn 269 (how)|",
+     "|One writer at a time|64 goroutines, `synchronous=FULL`: 54,149 writes/s, mattn 804 (group commit)|",
+     "|Data on one machine|Every commit is in R2 about a second later. A new machine goes on where the old one stopped, and if a deploy deletes the wrong rows, a copy from just before it is one call away (replication)|",
+     "|Background jobs need Redis or RabbitMQ|Every message on the disk before the call returns: 64 goroutines publish 31,785 a second, a RabbitMQ quorum queue 17,809, and take 15,458 against its 18,976 (queue)|",
+     "|PostgreSQL is faster|Reading one row by key: 3.8 µs, PostgreSQL through pgx 51 µs. Writes on the disk before the call returns are about even, 48,700 a second against 29,500 with 64 goroutines (compared)|",
+     "|cgo|No cgo, no C compiler, and reading one row by key takes 3.83 µs, mattn (cgo) 7.36 µs (benchmarks)|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    40,
+    31,
+    36
+   ],
+   [
+    "replace",
+    40,
+    41,
+    36,
+    37,
+    [
+     "While building Tifa, I wanted every app to deploy as one Go binary copied to a small VPS. The data had to live in SQLite, and CGO had to stay off, or there goes cross-compiling and the `scratch` image."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    48,
+    37,
+    44
+   ],
+   [
+    "delete",
+    48,
+    49,
+    44,
+    44
+   ],
+   [
+    "equal",
+    49,
+    51,
+    44,
+    46
+   ],
+   [
+    "replace",
+    51,
+    65,
+    46,
+    59,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row|23.0 µs|22.7 µs|25.7 µs|23.6 µs|",
+     "|Insert 1000 rows in a transaction|**1.44 ms**|1.60 ms|2.13 ms|1.81 ms|",
+     "|Read one row by key|**3.86 µs**|7.34 µs|9.24 µs|7.02 µs|",
+     "|Read 100k rows|**34.5 ms**|82.4 ms|76.4 ms|54.0 ms|",
+     "|Join and group|2.84 ms|2.83 ms|4.77 ms|4.75 ms|",
+     "|Find a user with 400 comments|**471 µs**|859 µs|1.10 ms|821 µs|",
+     "|Read 100 rows of 200 KB text|8.93 ms|8.15 ms|9.09 ms|9.11 ms|",
+     "|Read by key, 4 threads|**1.33 µs**|2.03 µs|3.44 µs|2.05 µs|",
+     "|Insert, 8 goroutines at once|**9.80 µs**|21.8 µs|25.6 µs|23.1 µs|",
+     "|Insert, 64 goroutines at once|**3.25 µs**|22.2 µs|28.6 µs|27.4 µs|",
+     "|Insert, 64 goroutines, `synchronous=FULL`|**28.3 µs**|3.87 ms|9.18 ms|1.34 ms|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    59,
+    60
+   ],
+   [
+    "delete",
+    66,
+    67,
+    60,
+    60
+   ],
+   [
+    "equal",
+    67,
+    69,
+    60,
+    62
+   ],
+   [
+    "replace",
+    69,
+    82,
+    62,
+    74,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row|6.11 µs|5.89 µs|7.22 µs|6.94 µs|",
+     "|Insert 1000 rows in a transaction|**473 µs**|546 µs|731 µs|560 µs|",
+     "|Read one row by key|**1.10 µs**|1.94 µs|2.78 µs|2.04 µs|",
+     "|Read 100k rows|**13.8 ms**|29.5 ms|29.7 ms|20.4 ms|",
+     "|Join and group|1.26 ms|**1.12 ms**|2.61 ms|1.84 ms|",
+     "|Find a user with 400 comments|**203 µs**|366 µs|556 µs|340 µs|",
+     "|Read 100 rows of 200 KB text|3.54 ms|**3.34 ms**|3.76 ms|3.61 ms|",
+     "|Read by key, 10 threads|**1.10 µs**|1.47 µs|1.70 µs|2.32 µs|",
+     "|Insert, 8 goroutines at once|**3.07 µs**|6.67 µs|7.85 µs|40.5 µs|",
+     "|Insert, 64 goroutines at once|**1.16 µs**|9.48 µs|4.83 ms|80.7 µs|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    74,
+    77
+   ],
+   [
+    "delete",
+    85,
+    86,
+    77,
+    77
+   ],
+   [
+    "equal",
+    86,
+    90,
+    77,
+    81
+   ],
+   [
+    "replace",
+    90,
+    101,
+    81,
+    92,
+    [
+     "|Benchmark|SQLite(C)|liustack/sqlite(direct)|liustack/sqlite(database/sql)|mattn(database/sql)|",
+     "|:--|--:|--:|--:|--:|",
+     "|1 thread, each reads one row by key|194k reads/s ±1%|**389k reads/s** ±1%|298k reads/s ±1%|107k reads/s ±1%|",
+     "|8 threads, each reads one row by key|1294k reads/s ±11%|1341k reads/s ±5%|1060k reads/s ±10%|492k reads/s ±8%|",
+     "|64 threads, each reads one row by key|1117k reads/s ±10%|**1368k reads/s** ±6%|980k reads/s ±4%|495k reads/s ±7%|",
+     "|1 thread, each reads one row by key, whole file in cache|246k reads/s ±2%|**828k reads/s** ±4%|523k reads/s ±3%|122k reads/s ±1%|",
+     "|8 threads, each reads one row by key, whole file in cache|1776k reads/s ±1%|**2536k reads/s** ±6%|1463k reads/s ±15%|530k reads/s ±7%|",
+     "|64 threads, each reads one row by key, whole file in cache|1496k reads/s ±10%|**2239k reads/s** ±8%|1431k reads/s ±12%|370k reads/s ±5%|",
+     "|8 threads read as above while 8 others write|1243k reads/s ±11%|1135k reads/s ±8%|714k reads/s ±10%|176k reads/s ±4%|",
+     "|8 threads, each inserts one row, while 8 others read|2290 writes/s ±23%|16661 writes/s ±10%|**29007 writes/s** ±10%|16224 writes/s ±6%|",
+     "|64 threads, each inserts one row, `synchronous=FULL`|886 writes/s ±6%|59754 writes/s ±2%|59569 writes/s ±3%|905 writes/s ±8%|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    92,
+    93
+   ],
+   [
+    "replace",
+    102,
+    105,
+    93,
+    94,
+    [
+     "Where another driver still wins: work that stays inside SQLite (the join), where this driver runs the same C but as Go assembly, and reading large text values. Why reads and many writers are faster, the versions of each driver, and how to run it all again are in docs/performance/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    125,
+    94,
+    114
+   ],
+   [
+    "replace",
+    125,
+    140,
+    114,
+    115,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    142,
+    115,
+    117
+   ],
+   [
+    "replace",
+    142,
+    143,
+    117,
+    118,
+    [
+     " SQLite on its own starts a transaction as a reader, and its first write fails at once with `database is locked` when another connection holds the write lock or has committed since it read. A longer timeout does not help. `_txlock=deferred` in the name of the database gives that back."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    145,
+    118,
+    120
+   ],
+   [
+    "replace",
+    145,
+    146,
+    120,
+    121,
+    [
+     "When it can still come, and what to do then: database is locked."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    121,
+    122
+   ],
+   [
+    "delete",
+    147,
+    148,
+    122,
+    122
+   ],
+   [
+    "equal",
+    148,
+    152,
+    122,
+    126
+   ],
+   [
+    "replace",
+    152,
+    159,
+    126,
+    133,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row, 64 goroutines at once|19.3 ms|4.77 s|4.23 s|81.1 ms|",
+     "|Transactions, 64 goroutines, `_txlock=immediate`|20.8 ms|4.73 s|3.23 s|174 ms|",
+     "|Transactions, 64 goroutines, immediate, 2 ms of work in each|159 ms|5.01 s, 42 locked|5.01 s, 91 locked|1.74 s|",
+     "|Transactions, 64 goroutines, immediate, `synchronous=FULL`|90.3 ms|5.01 s, 272 locked|5.01 s, 258 locked|4.24 s|",
+     "|Transactions, 256 goroutines, immediate, 1 ms of work in each|316 ms|5.01 s, 254 locked|5.07 s, 207 locked|4.54 s, 1 locked|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    133,
+    134
+   ],
+   [
+    "replace",
+    160,
+    163,
+    134,
+    135,
+    [
+     "A transaction here reads two rows and updates them, and the work inside it holds the write lock. The cases, the median and the writes per second are in docs/performance/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    174,
+    135,
+    146
+   ],
+   [
+    "replace",
+    174,
+    179,
+    146,
+    147,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    192,
+    147,
+    160
+   ],
+   [
+    "replace",
+    192,
+    193,
+    160,
+    161,
+    [
+     "Settings, earlier states, moving to another machine, how far behind the copy is, and its limits: Replication."
+    ]
+   ],
+   [
+    "equal",
+    193,
+    202,
+    161,
+    170
+   ],
+   [
+    "replace",
+    202,
+    213,
+    170,
+    171,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    217,
+    171,
+    175
+   ],
+   [
+    "replace",
+    217,
+    218,
+    175,
+    176,
+    [
+     "- **RabbitMQ's speed at the same safety, not faster everywhere.** More single publishes, and about as many takes with few consumers. With 100 messages held per consumer on both sides, RabbitMQ empties a backlog 1.4 to 4 times as fast, and this queue moves a steady flow 1.4 to 2.2 times as fast (compared)."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    220,
+    176,
+    178
+   ],
+   [
+    "replace",
+    220,
+    221,
+    178,
+    179,
+    [
+     "Subscriptions, dead messages, what the queue keeps and its limits: A queue in the database."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    230,
+    179,
+    188
+   ],
+   [
+    "replace",
+    230,
+    231,
+    188,
+    189,
+    [
+     "A patch release of Go works the day it comes out, and it is tested that day. Only a new minor release (Go 1.28 next, Go ships one in February and one in August) stops the build until it is checked. Checking starts at its first release candidate, and a patch release of the driver lets it build within 1 to 2 days of Go's release. To build before then, `-tags sqlite_anygo` builds anyway, at your own risk. See Go versions for why."
+    ]
+   ],
+   [
+    "equal",
+    231,
+    233,
+    189,
+    191
+   ],
+   [
+    "delete",
+    233,
+    234,
+    191,
+    191
+   ],
+   [
+    "equal",
+    234,
+    245,
+    191,
+    202
+   ],
+   [
+    "replace",
+    245,
+    247,
+    202,
+    204,
+    [
+     "- **WAL mode**, so readers and the writer do not wait for each other. The mode stays in the file, and the latest commits are in `app.db-wal` beside it: a copy of `app.db` alone can miss them, so back up with `VACUUM INTO` or the backup built in. A file that cannot be converted, as one in a directory that cannot be written, opens in the mode it has. Every program that opens the file must run on the same machine, so WAL is not for a file on a network disk: `_pragma=journal_mode(delete)` keeps SQLite's rollback journal.",
+     "- **`BEGIN IMMEDIATE`**, so a transaction waits its turn for the write lock (see Concurrent writes without `database is locked`). Start a transaction that only reads with `sql.TxOptions{ReadOnly: true}`."
+    ]
+   ],
+   [
+    "equal",
+    247,
+    257,
+    204,
+    214
+   ],
+   [
+    "replace",
+    257,
+    265,
+    214,
+    215,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    269,
+    215,
+    219
+   ],
+   [
+    "replace",
+    269,
+    270,
+    219,
+    220,
+    [
+     "The name is a file, `:memory:` or a SQLite URI. To choose otherwise, say so in the name: `_pragma=name(value)` runs a PRAGMA on every new connection (`file:app.db?_pragma=synchronous(NORMAL)`, or `_pragma=journal_mode(delete)` for a rollback journal), and `_txlock=deferred` starts transactions as SQLite does. What you set on `db` afterwards holds too: writes that come at the same time are committed together only when each has a connection, so a program with more than 128 goroutines writing at once writes more with a larger pool (`db.SetMaxOpenConns(256)` and `db.SetMaxIdleConns(256)`), at 2 MB more for each connection that reads. The rest is on pkg.go.dev."
+    ]
+   ],
+   [
+    "equal",
+    270,
+    273,
+    220,
+    223
+   ],
+   [
+    "replace",
+    273,
+    274,
+    223,
+    224,
+    [
+     "An error from SQLite is a `*sqlite.Error`. `errors.As` gets it, and `Code()` and `ExtendedCode()` give its result code, as `sqlite.BUSY` or `sqlite.CONSTRAINT_UNIQUE`."
+    ]
+   ],
+   [
+    "equal",
+    274,
+    287,
+    224,
+    237
+   ],
+   [
+    "replace",
+    287,
+    288,
+    237,
+    238,
+    [
+     "Common functions come ready in packages under `ext/`: `regexp` (the `REGEXP` operator, `regexp_like`, `regexp_substr`, `regexp_replace`), `uuid`, `hash` (md5, sha1, sha256, sha512, crc32), `stats` (variance and standard deviation), `unicode` (upper and lower case and a case-blind collation for every script), `csv` (a CSV file as a table), `series` (`generate_series`) and `vec` (vector distances, to find the rows nearest to an embedding). Each is one option, and `sqlite.Join` hands several over as one:"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    293,
+    238,
+    243
+   ],
+   [
+    "replace",
+    293,
+    294,
+    243,
+    244,
+    [
+     "Full-text search (FTS5, with the tokenizer `multilingual1` for every language, `chinese1` for Chinese cut into words with a dictionary, and package `search`), the spatial index (R*Tree), the math functions and `median` and `percentile` (percentile) are built in, with nothing to import. The math functions give the same bits on every target."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    299,
+    244,
+    249
+   ],
+   [
+    "replace",
+    299,
+    300,
+    249,
+    250,
+    [
+     "For SQL your program did not write, from an LLM, an agent or a user, open the file a second time with SQLite's own controls as options: `sqlite.WithLimit` (no `ATTACH`, for one), `sqlite.WithAuthorizer`, `sqlite.WithDefensive`, and `sqlite.WithInit` for your setup before they hold. They are SQLite's interfaces, and the driver promises nothing about security with them. Running SQL from an LLM or a user shows the setup, what each option does and costs, what SQLite leaves open, and what to put around it."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    304,
+    250,
+    254
+   ],
+   [
+    "replace",
+    304,
+    305,
+    254,
+    255,
+    [
+     "- **Many writers stop waiting on each other.** When goroutines write at the same time, the driver runs their autocommit `INSERT`, `UPDATE` and `DELETE` statements as one transaction and commits once. Each call still gets its own error, `LastInsertId` and `RowsAffected`, and returns only after the commit, so nothing is less durable. When one statement fails so badly that SQLite rolls back the whole transaction (an IO error, `ON CONFLICT ROLLBACK`, a context that ends while it runs), the statements merged before it fail with `ABORT_ROLLBACK`, and none runs twice. Transactions you open yourself are never merged. The rules"
+    ]
+   ],
+   [
+    "equal",
+    305,
+    307,
+    255,
+    257
+   ],
+   [
+    "replace",
+    307,
+    308,
+    257,
+    258,
+    [
+     "- **Real-time backup is built in.** Every commit reaches S3, R2 or MinIO about a second later, from inside your program. See Real-time backup to S3."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    311,
+    258,
+    261
+   ],
+   [
+    "replace",
+    311,
+    312,
+    261,
+    262,
+    [
+     "- **Tifa builds on it.** Apps made with `tifa new`, from Tifa, the full-stack Go framework, keep their data in this driver."
+    ]
+   ],
+   [
+    "equal",
+    312,
+    315,
+    262,
+    265
+   ],
+   [
+    "replace",
+    315,
+    316,
+    265,
+    266,
+    [
+     "- **The numbers show where it loses.** The tables above keep the rows where another driver is faster, and docs/performance/benchmarks.md says how each run was taken and what else ran on the machine."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    320,
+    266,
+    270
+   ],
+   [
+    "replace",
+    320,
+    321,
+    270,
+    271,
+    [
+     "- No loadable extensions: SQLite is built without `load_extension`, as the engine is Go assembly with nothing to load a C library into. Built in instead: JSON, FTS5 (full-text search, with a tokenizer for every language and one for Chinese with a dictionary), R*Tree, the math functions and `median` and `percentile`, all compiled into the engine. The packages of `ext/` add regexp, uuid, hash, stats, unicode, csv, series and vec, and `sqlite.WithFunction` adds functions of your own in Go (Use)."
+    ]
+   ],
+   [
+    "equal",
+    321,
+    327,
+    271,
+    277
+   ],
+   [
+    "replace",
+    327,
+    355,
+    277,
+    305,
+    [
+     "|Doc|Read it when|",
+     "|:--|:--|",
+     "|Overview|You are new to the driver and want to know what it is, how to open a database and which doc to read first|",
+     "|Running SQLite in production: what this driver promises|You want to know what the driver promises, what it cannot, and what it will not trade for speed|",
+     "|Go SQLite driver benchmarks: mattn, modernc, ncruces|You want the full numbers, or to run them on your machine|",
+     "|SQLite vs PostgreSQL performance, measured from Go|You are choosing between SQLite and PostgreSQL for a Go program and want to know which is faster for your workload|",
+     "|Pure Go SQLite without cgo: how this driver is built|You want to know how C becomes Go assembly, or how group commit works|",
+     "|database is locked|A write got `database is locked`, or you want to know how to write transactions so that none does|",
+     "|Migrations without locked errors|You are about to change the schema or backfill data of a database a server is using, and want to know what holds the write lock and for how long|",
+     "|SQLite full-text search in Chinese, Japanese, Korean and other languages|You want a search box that finds what people type, in any language|",
+     "|Open a SQLite database from the command line|You want to look at or fix the database of a running server, with sqlite3's commands, no \"database is locked\" and the replica kept|",
+     "|When one SQLite file can't keep up with your writes|Your writes are getting close to what one file takes, and you want to know what limits them and whether more files would help|",
+     "|SQLite -wal file keeps growing: why, and how to keep it small|The `-wal` file is large or keeps growing, or your program holds reads open for long|",
+     "|Concurrent writes to SQLite in Go: group commit|You want to know which concurrent writes merge, and what error each gets when one fails|",
+     "|Statement cache|You want to know which statements the driver keeps for you, and why a kept one never reads something stale|",
+     "|Back up SQLite to S3 or Cloudflare R2 from a Go program, and restore it|You want a copy of the database in S3, R2 or MinIO, or to restore one|",
+     "|A job queue in SQLite for Go: background jobs without Redis|You want emails and webhooks sent in the background, tried again when they fail, and none lost when the process dies|",
+     "|The queue beside RabbitMQ, BullMQ and honker|You want to know whether a queue in the database is enough, with no RabbitMQ and no Redis|",
+     "|Realtime updates and change notifications with SQLite|A page, a dashboard or a cache should change the moment a row is committed, also when another process or the sqlite3 shell wrote it|",
+     "|Keep a search index or cache in step with a table|Each committed change reaches your code, also from other processes and the sqlite3 shell, and none is lost while your program is down|",
+     "|Laravel for Go|You build a Laravel for Go app on SQLite and want this driver and its queue in it|",
+     "|When every core is busy|A read or a write waits tens of milliseconds or more now and then, or you run on one core or two|",
+     "|Running SQL from an LLM or a user|Your program runs SQL that an LLM, an agent or a user wrote, or opens a file a user uploaded|",
+     "|Monitor SQLite in a Go program|You want a status page or metrics that show how the database is doing: commits, waits, errors, the WAL, memory, queues and the replica|",
+     "|Find the slow SQL queries in a Go SQLite program|Your program is slow and you want to know which SQL makes it slow, and whether that SQL works or waits|",
+     "|Upstream|You want to know which SQLite it is, or how it moves to a new one|",
+     "|Changelog|You want to know what a release changed before you upgrade|",
+     "|Testing, Commits|You are about to change the code|"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    358,
+    305,
+    308
+   ],
+   [
+    "replace",
+    358,
+    359,
+    308,
+    309,
+    [
+     "Issues are welcome any time: open one. Tell us what you built, where it hurt, and what should come next. What changes in the driver and what comes next are shared on X: **@liustack**."
+    ]
+   ],
+   [
+    "equal",
+    359,
+    361,
+    309,
+    311
+   ],
+   [
+    "replace",
+    361,
+    369,
+    311,
+    312,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    369,
+    370,
+    312,
+    313
+   ],
+   [
+    "replace",
+    370,
+    379,
+    313,
+    314,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    384,
+    314,
+    319
+   ],
+   [
+    "replace",
+    384,
+    388,
+    319,
+    320,
+    [
+     "MIT for the code of this repository. SQLite is in the public domain, and musl's code keeps its MIT license. NOTICE.md says which license covers which path."
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "52f6ee9f74a2+2": {
+  "fn": "redbase-app/redb",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    16,
+    10,
+    16,
+    [
+     "NuGet",
+     "Downloads",
+     "License: Apache 2.0",
+     ".NET",
+     "Website",
+     "Website RU"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    20,
+    17,
+    20,
+    [
+     "**Contents:** Why RedBase · Quick Start · Packages ·",
+     "Installation · Capabilities · Architecture ·",
+     "How It Compares · Pro · Documentation · License"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    24,
+    21,
+    22,
+    [
+     "Upgrading from an earlier version: see UPGRADING.md and CHANGELOG.md."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    27,
+    22,
+    25
+   ],
+   [
+    "replace",
+    27,
+    28,
+    25,
+    26,
+    [
+     "|Problem|EF Core / Dapper|RedBase|"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    26,
+    27
+   ],
+   [
+    "replace",
+    29,
+    35,
+    27,
+    33,
+    [
+     "|28 related tables|40+ Include/ThenInclude, 200 lines of config|`LoadAsync<T>(id)` — 1 line, full object graph|",
+     "|Add a field|Create migration, update DbContext, deploy|Add property to C# class, done|",
+     "|Tree structures|Manual recursive CTEs, no reusable API|Built-in `TreeQuery<T>()` with CTE, depth, ancestors|",
+     "|Dynamic schema|Pain. EF doesn't support it|Native. Schema = C# class. `SyncSchemeAsync()`|",
+     "|Learn curve|DbContext, Fluent API, migrations, conventions|One interface: `IRedbService`. One attribute: `[RedbScheme]`|",
+     "|Forgot Include?|Runtime crash or silent null|Impossible — Props are always loaded|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    40,
+    33,
+    38
+   ],
+   [
+    "replace",
+    40,
+    41,
+    38,
+    39,
+    [
+     "The examples project runs each task through redb and through an EF Core 10 twin that reads the same data from ordinary relational tables: the Employee class unfolded into 41 tables by `redb flat`, standard EF Core API, split queries, whole objects returned on both sides. Over the 98 tasks EF Core can do without raw SQL, redb Pro on PostgreSQL took 189 ms on average (median 114 ms), 160 ms on a repeated call and 154 ms with its built-in cache; EF Core took 703 ms (median 910 ms) and 730 ms on a repeated call. Both ran from the same client against the same PostgreSQL 18 server (Ryzen 5 5500U, 38 GB RAM, NVMe) over Wi-Fi; SQLite is a local file on the client (Ryzen 7 260, 32 GB RAM). In the load-by-id example EF Core sends 62 statements where redb sends 9, and every statement is a round trip to the database server. The figures show the order of magnitude, not a guarantee. Every example with its time and statement count is on the results page; the code and the steps to repeat the run are in redb.Examples."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    39,
+    40
+   ],
+   [
+    "replace",
+    42,
+    43,
+    40,
+    41,
+    [
+     "Average and median time per example"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    41,
+    44
+   ],
+   [
+    "replace",
+    46,
+    47,
+    44,
+    45,
+    [
+     "Seeding 100 000 objects"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    49,
+    45,
+    47
+   ],
+   [
+    "delete",
+    49,
+    51,
+    47,
+    47
+   ],
+   [
+    "equal",
+    51,
+    58,
+    47,
+    54
+   ],
+   [
+    "replace",
+    58,
+    107,
+    54,
+    55,
+    [
+     "…（49 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    118,
+    55,
+    66
+   ],
+   [
+    "replace",
+    118,
+    121,
+    66,
+    67,
+    [
+     "Other templates: `redb-app`, `redb-worker`, `redb-razor`, `redb-blazor`, `redb-bff`, `redb-chat` (see redb.Templates)."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    67,
+    70
+   ],
+   [
+    "replace",
+    124,
+    125,
+    70,
+    71,
+    [
+     "|Package|NuGet|Description|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    71,
+    72
+   ],
+   [
+    "replace",
+    126,
+    139,
+    72,
+    83,
+    [
+     "|`redb.Core`|NuGet|Core abstractions, query builder, LINQ provider|",
+     "|`redb.Postgres`|NuGet|PostgreSQL provider (free, Apache 2.0)|",
+     "|`redb.MSSql`|NuGet|Microsoft SQL Server provider (free, Apache 2.0)|",
+     "|`redb.SQLite`|NuGet|SQLite provider (free, Apache 2.0) — embedded/offline, native loadable extension|",
+     "|`redb.Core.Pro`|NuGet|Pro engine: SQL built in C#, parallel materialization, change tracking, data migrations|",
+     "|`redb.Postgres.Pro`|NuGet|PostgreSQL Pro provider with optimized query generation|",
+     "|`redb.MSSql.Pro`|NuGet|MSSQL Pro provider with optimized query generation|",
+     "|`redb.SQLite.Pro`|NuGet|SQLite Pro provider — pure C# (no native extension): Blazor WebAssembly & mobile|",
+     "|`redb.Export`|NuGet|Database export/import: `.redb` files (JSONL/ZIP) for backup and moves between PostgreSQL, SQL Server and SQLite|",
+     "|`redb.CLI`|NuGet|`redb` command line tool: `init`, `schema`, `export`, `import`, `flat`|",
+     "|`redb.Templates`|NuGet|`dotnet new` project templates|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    146,
+    83,
+    90
+   ],
+   [
+    "replace",
+    146,
+    154,
+    90,
+    91,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    164,
+    91,
+    101
+   ],
+   [
+    "replace",
+    164,
+    186,
+    101,
+    102,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    243,
+    102,
+    159
+   ],
+   [
+    "replace",
+    243,
+    247,
+    159,
+    160,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    316,
+    160,
+    229
+   ],
+   [
+    "replace",
+    316,
+    323,
+    229,
+    236,
+    [
+     "- PostgreSQL: `redb.Postgres/sql/maintenance/free_value_indexes.sql`,",
+     " `psql -d <database> -f free_value_indexes.sql`, outside a transaction (it builds `CONCURRENTLY`, reads and writes go on).",
+     "- SQL Server: `redb.MSSql/sql/maintenance/free_value_indexes.sql`,",
+     " `sqlcmd -S <server> -d <database> -i free_value_indexes.sql`. Writes to `_values` wait while an index is built; on",
+     " Enterprise, Developer and Azure SQL add `WITH (ONLINE = ON)` to each `CREATE`.",
+     "- SQLite: `redb.SQLite/sql/maintenance/free_value_indexes.sql`,",
+     " `sqlite3 <file> < free_value_indexes.sql`, with the application stopped or idle."
+    ]
+   ],
+   [
+    "equal",
+    323,
+    336,
+    236,
+    249
+   ],
+   [
+    "replace",
+    336,
+    342,
+    249,
+    255,
+    [
+     " `_values` are built while every object id of the load sits in one block; objects saved later get ids beyond the",
+     " block of value ids that follows it. `_objects` refreshes its statistics by itself long before `_values` reaches its",
+     " own threshold, the two then disagree, and queries over a whole scheme can take a nested-loops plan that runs five to",
+     " ten times slower. In our test a grouping went from 89 ms to 840 ms once a few hundred new objects were saved and the",
+     " statistics of `_objects` were refreshed, and back to 109 ms after `UPDATE STATISTICS _values`, which took 3 seconds on",
+     " 8.4 million rows."
+    ]
+   ],
+   [
+    "equal",
+    342,
+    343,
+    255,
+    256
+   ],
+   [
+    "replace",
+    343,
+    346,
+    256,
+    259,
+    [
+     " limit from `MaintenanceAnalysisLimit` (default 1000): a bounded sample that is fast but gives rough counts per field.",
+     " For a full pass set `MaintenanceAnalysisLimit = 0` before the call, or run `PRAGMA analysis_limit = 0; ANALYZE;`",
+     " yourself; in our test that took 6 seconds on a 2.45 GB file."
+    ]
+   ],
+   [
+    "equal",
+    346,
+    347,
+    259,
+    260
+   ],
+   [
+    "replace",
+    347,
+    352,
+    260,
+    265,
+    [
+     " time. After a bulk load run `ANALYZE` (or `AnalyzeAsync`) right away rather than wait for it.",
+     " A new database is the other case: its small tables stay below autovacuum's threshold (50 rows plus 10 %) for a long",
+     " time and have no statistics at all. While `_objects` or `_values` has none, Pro runs each query with nested loops off",
+     " and checks the state every 30 seconds, which costs two extra round trips per query; a lookup by object id is exempt.",
+     " Run `AnalyzeAsync()` once after the first data is in, and the extra round trips stop."
+    ]
+   ],
+   [
+    "equal",
+    352,
+    368,
+    265,
+    281
+   ],
+   [
+    "replace",
+    368,
+    370,
+    281,
+    283,
+    [
+     " a shared library, so it must be linked into the runtime at build time. Install the workload and, for",
+     " Debug runs, enable the relink explicitly:"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    377,
+    283,
+    290
+   ],
+   [
+    "replace",
+    377,
+    378,
+    290,
+    291,
+    [
+     " Without it the app builds against the stock runtime and fails in the browser, not at compile time."
+    ]
+   ],
+   [
+    "equal",
+    378,
+    380,
+    291,
+    293
+   ],
+   [
+    "replace",
+    380,
+    381,
+    293,
+    294,
+    [
+     " initialization never runs:"
+    ]
+   ],
+   [
+    "equal",
+    381,
+    391,
+    294,
+    304
+   ],
+   [
+    "replace",
+    391,
+    395,
+    304,
+    306,
+    [
+     " is gone on reload. Persisting it (IDBFS + `syncfs`, a copy into IndexedDB/Cache API, or OPFS) is",
+     " application-level work — RedBase does not provide it."
+    ]
+   ],
+   [
+    "equal",
+    395,
+    400,
+    306,
+    311
+   ],
+   [
+    "replace",
+    400,
+    401,
+    311,
+    312,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    401,
+    402,
+    312,
+    313
+   ],
+   [
+    "replace",
+    402,
+    410,
+    313,
+    321,
+    [
+     "|Save single object|`SaveAsync(obj)`|Create or update|",
+     "|Load by ID|`LoadAsync<T>(id)`|Returns `RedbObject<T>` with Props|",
+     "|Bulk insert|`AddNewObjectsAsync(objects)`|New objects in bulk (COPY on PostgreSQL) instead of one INSERT each; a nested new object keeps the `ParentId` it carries, as in `SaveAsync`; `BulkInsertTimeout` sets how long one bulk load may run|",
+     "|Batch save|`SaveAsync(IEnumerable<IRedbObject>)`|Save multiple objects at once|",
+     "|Delete|`DeleteAsync(obj or id)`, `DeleteAsync(ids)`|Single or batch delete|",
+     "|Delete in the background|`SoftDeleteAsync(...)`, `DeleteWithPurgeAsync(ids)`|Move to trash, purge in batches|",
+     "|Unique keys|`ValueUnique`, `[RedbUnique]`|Enforced by the database, see UNIQUE_KEYS.md|",
+     "|Load-modify-save|`LoadAsync` → modify → `SaveAsync`|Standard update pattern|"
+    ]
+   ],
+   [
+    "equal",
+    410,
+    419,
+    321,
+    330
+   ],
+   [
+    "replace",
+    419,
+    454,
+    330,
+    331,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    454,
+    466,
+    331,
+    343
+   ],
+   [
+    "replace",
+    466,
+    512,
+    343,
+    344,
+    [
+     "…（46 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    512,
+    518,
+    344,
+    350
+   ],
+   [
+    "replace",
+    518,
+    519,
+    350,
+    351,
+    [
+     "|Feature|Example|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    519,
+    520,
+    351,
+    352
+   ],
+   [
+    "replace",
+    520,
+    527,
+    352,
+    359,
+    [
+     "|Comparison|`.Where(e => e.Salary > 75000)`|`>`, `<`, `>=`, `<=`, `==`, `!=`|",
+     "|AND / OR / NOT|`.Where(e => e.Age >= 30 && e.Salary > 70000)`|SQL logic: see Fields without a value|",
+     "|Chained Where|`.Where(...).Where(...)`|Multiple calls = AND|",
+     "|WhereIn|`.WhereIn(e => e.Department, values)`|SQL `IN (...)` clause|",
+     "|Nullable fields|`.Where(e => e.Code == null)`|IS NULL / IS NOT NULL|",
+     "|Base field filters|`.WhereRedb(o => o.DateCreate.Year == 2025)`|Filter on `_objects` table fields directly|",
+     "|WhereInRedb|`.WhereInRedb(x => x.Id, ids)`|IN on base fields — direct|"
+    ]
+   ],
+   [
+    "equal",
+    527,
+    535,
+    359,
+    367
+   ],
+   [
+    "replace",
+    535,
+    536,
+    367,
+    368,
+    [
+     " `!list.Contains(p.F)`."
+    ]
+   ],
+   [
+    "equal",
+    536,
+    537,
+    368,
+    369
+   ],
+   [
+    "replace",
+    537,
+    538,
+    369,
+    370,
+    [
+     " `!list.Contains(p.F) || p.F == null`."
+    ]
+   ],
+   [
+    "equal",
+    538,
+    539,
+    370,
+    371
+   ],
+   [
+    "replace",
+    539,
+    540,
+    371,
+    372,
+    [
+     " add `|| p.F == null`."
+    ]
+   ],
+   [
+    "equal",
+    540,
+    542,
+    372,
+    374
+   ],
+   [
+    "replace",
+    542,
+    543,
+    374,
+    375,
+    [
+     " a field without a value; in C# the negation would be true."
+    ]
+   ],
+   [
+    "equal",
+    543,
+    544,
+    375,
+    376
+   ],
+   [
+    "replace",
+    544,
+    545,
+    376,
+    377,
+    [
+     " `!(p.Status.Id == id)` or `!ids.Contains(p.Status.Id)`, also returns the objects without a list item."
+    ]
+   ],
+   [
+    "equal",
+    545,
+    563,
+    377,
+    395
+   ],
+   [
+    "replace",
+    563,
+    564,
+    395,
+    396,
+    [
+     "See **DATETIME.md** for the full type table, the precision differences between"
+    ]
+   ],
+   [
+    "equal",
+    564,
+    566,
+    396,
+    398
+   ],
+   [
+    "replace",
+    566,
+    567,
+    398,
+    399,
+    [
+     "|Feature|Example|"
+    ]
+   ],
+   [
+    "equal",
+    567,
+    568,
+    399,
+    400
+   ],
+   [
+    "replace",
+    568,
+    573,
+    400,
+    405,
+    [
+     "|Comparison|`.Where(e => e.HireDate >= cutoffDate)`|",
+     "|Range|`.Where(e => e.HireDate >= start && e.HireDate < end)`|",
+     "|Extract parts|`.WhereRedb(o => o.DateCreate.Year == 2025)`|",
+     "|Ordering|`.OrderBy(e => e.HireDate)`|",
+     "|`DateOnly` / `TimeOnly` / `TimeSpan`|comparison, range and ordering on all three (`TimeOnly` and `TimeSpan` as their `Ticks`)|"
+    ]
+   ],
+   [
+    "equal",
+    573,
+    576,
+    405,
+    408
+   ],
+   [
+    "replace",
+    576,
+    577,
+    408,
+    409,
+    [
+     "|Feature|Example|SQL|"
+    ]
+   ],
+   [
+    "equal",
+    577,
+    578,
+    409,
+    410
+   ],
+   [
+    "replace",
+    578,
+    584,
+    410,
+    416,
+    [
+     "|Contains|`.Where(e => e.Name.Contains(\"Smith\"))`|`LIKE '%Smith%'`|",
+     "|StartsWith|`.Where(e => e.Name.StartsWith(\"John\"))`|`LIKE 'John%'`|",
+     "|Case-insensitive|`.Contains(\"smith\", StringComparison.OrdinalIgnoreCase)`|`ILIKE`|",
+     "|Case-insensitive, **non-English text**|needs `c.StringCollation = \"und-x-icu\"` — see below|`(col COLLATE \"und-x-icu\") ILIKE`|",
+     "|ToLower / ToUpper|`.Where(e => e.Name.ToLower().Contains(\"s\"))`|`LOWER()`|",
+     "|Trim + Length|`.Where(e => e.Name.Trim().Length > 3)`|`TRIM()`, `LENGTH()`|"
+    ]
+   ],
+   [
+    "equal",
+    584,
+    594,
+    416,
+    426
+   ],
+   [
+    "replace",
+    594,
+    595,
+    426,
+    427,
+    [
+     "> Read **COLLATION.md** before switching it on."
+    ]
+   ],
+   [
+    "equal",
+    595,
+    608,
+    427,
+    440
+   ],
+   [
+    "replace",
+    608,
+    609,
+    440,
+    441,
+    [
+     "> ON _values USING gin ((_String COLLATE \"und-x-icu\") gin_trgm_ops) WHERE _String IS NOT NULL;"
+    ]
+   ],
+   [
+    "equal",
+    609,
+    611,
+    441,
+    443
+   ],
+   [
+    "replace",
+    611,
+    612,
+    443,
+    444,
+    [
+     "> `redb.Postgres/sql/maintenance/string_collation_index.sql`"
+    ]
+   ],
+   [
+    "equal",
+    612,
+    618,
+    444,
+    450
+   ],
+   [
+    "replace",
+    618,
+    619,
+    450,
+    451,
+    [
+     "|Feature|Example|"
+    ]
+   ],
+   [
+    "equal",
+    619,
+    620,
+    451,
+    452
+   ],
+   [
+    "replace",
+    620,
+    622,
+    452,
+    454,
+    [
+     "|Nested class field|`.Where(e => e.HomeAddress!.City == \"London\")`|",
+     "|Deep nesting (3+ levels)|`.Where(e => e.HomeAddress!.Building!.Floor > 10)`|"
+    ]
+   ],
+   [
+    "equal",
+    622,
+    625,
+    454,
+    457
+   ],
+   [
+    "replace",
+    625,
+    626,
+    457,
+    458,
+    [
+     "|Feature|Example|"
+    ]
+   ],
+   [
+    "equal",
+    626,
+    627,
+    458,
+    459
+   ],
+   [
+    "replace",
+    627,
+    634,
+    459,
+    466,
+    [
+     "|Contains element|`.Where(e => e.Skills.Contains(\"C#\"))`|",
+     "|Contains any (OR)|`.Where(e => e.Skills.Contains(\"C#\") \\|\\|e.Skills.Contains(\"Python\"))`|",
+     "|Contains all (AND)|`.Where(e => e.Skills.Contains(\"C#\") && e.Skills.Contains(\"SQL\"))`|",
+     "|Exclude element|`.Where(e => e.Skills.Contains(\"C#\") && !e.Skills.Contains(\"intern\"))`|",
+     "|Mixed with scalars|`.Where(e => e.Age > 30 && e.Skills.Contains(\"C#\"))`|",
+     "|Condition on an element of a class array (Pro)|`.Where(e => e.Contacts!.Any(c => c.Type == \"email\" && c.IsVerified))`|",
+     "|Element by index (Pro)|`.Where(e => e.SkillLevels![0] == 5)`, `.Where(e => e.Contacts![0].Value == email)`|"
+    ]
+   ],
+   [
+    "equal",
+    634,
+    637,
+    466,
+    469
+   ],
+   [
+    "replace",
+    637,
+    638,
+    469,
+    470,
+    [
+     "without a value (see Fields without a value). Refused with `NotSupportedException`: an"
+    ]
+   ],
+   [
+    "equal",
+    638,
+    647,
+    470,
+    479
+   ],
+   [
+    "replace",
+    647,
+    648,
+    479,
+    480,
+    [
+     "|Feature|Example|"
+    ]
+   ],
+   [
+    "equal",
+    648,
+    649,
+    480,
+    481
+   ],
+   [
+    "replace",
+    649,
+    653,
+    481,
+    485,
+    [
+     "|ContainsKey|`.Where(e => e.PhoneDirectory!.ContainsKey(\"desk\"))`|",
+     "|Indexer filter|`.Where(e => e.BonusByYear![2023] > 6000)`|",
+     "|Nested class in value|`.Where(e => e.OfficeLocations![\"HQ\"].City == \"NY\")`|",
+     "|Tuple key|`.Where(e => e.PerformanceReviews![reviewKey] == \"Excellent\")`|"
+    ]
+   ],
+   [
+    "equal",
+    653,
+    659,
+    485,
+    491
+   ],
+   [
+    "replace",
+    659,
+    660,
+    491,
+    492,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    660,
+    661,
+    492,
+    493
+   ],
+   [
+    "replace",
+    661,
+    668,
+    493,
+    500,
+    [
+     "|Select fields|`.Select(x => new { x.Props.FirstName, x.Props.Salary })`|Server-side projection, fetches only selected columns|",
+     "|Distinct|`.Distinct()`|Pro: one object per Props hash|",
+     "|DistinctBy|`.DistinctBy(x => x.Field)`, `.DistinctByRedb(x => x.Name)`|One object per key; in Pro with `OrderBy` (the key first), `Skip`/`Take`, and `CountAsync` counting the keys|",
+     "|OrderBy|`.OrderBy(e => e.Salary)`, `.OrderByDescending(...)`|Ascending / descending|",
+     "|ThenBy|`.ThenBy(...)`, `.ThenByDescending(...)`|Multi-field sorting|",
+     "|Skip / Take|`.Skip(10).Take(10)`|Pagination|",
+     "|FirstOrDefault|`.FirstOrDefaultAsync()`|Single result or null|"
+    ]
+   ],
+   [
+    "equal",
+    668,
+    671,
+    500,
+    503
+   ],
+   [
+    "replace",
+    671,
+    672,
+    503,
+    504,
+    [
+     "|Feature|API|"
+    ]
+   ],
+   [
+    "equal",
+    672,
+    673,
+    504,
+    505
+   ],
+   [
+    "replace",
+    673,
+    676,
+    505,
+    508,
+    [
+     "|Count|`.CountAsync()`|",
+     "|Any|`.AnyAsync()`, `.AnyAsync(predicate)`|",
+     "|All|`.AllAsync(predicate)`|"
+    ]
+   ],
+   [
+    "equal",
+    676,
+    679,
+    508,
+    511
+   ],
+   [
+    "replace",
+    679,
+    680,
+    511,
+    512,
+    [
+     "|Feature|Example|SQL|"
+    ]
+   ],
+   [
+    "equal",
+    680,
+    681,
+    512,
+    513
+   ],
+   [
+    "replace",
+    681,
+    685,
+    513,
+    517,
+    [
+     "|Arithmetic in Where|`.Where(e => e.Salary * 12 > 1_000_000)`|Inline `*`, `/`, `+`, `-`|",
+     "|Multi-field formulas|`.Where(e => e.Age * 1000 + e.Salary > 120_000)`|Combined expressions|",
+     "|Math.Abs|`.Where(e => Math.Abs(e.Age - 35) <= 5)`|`ABS()`|",
+     "|Arbitrary SQL function|`Sql.Function<T>(\"COALESCE\", e.Age, 0)`|Any SQL function by name|"
+    ]
+   ],
+   [
+    "equal",
+    685,
+    688,
+    517,
+    520
+   ],
+   [
+    "replace",
+    688,
+    689,
+    520,
+    521,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    689,
+    690,
+    521,
+    522
+   ],
+   [
+    "replace",
+    690,
+    697,
+    522,
+    529,
+    [
+     "|Sum|`.SumAsync(e => e.Salary)`|Server-side `SUM`|",
+     "|Average|`.AverageAsync(e => e.Age)`|Server-side `AVG`|",
+     "|Min / Max|`.MinAsync(e => e.Salary)`, `.MaxAsync(...)`|Server-side `MIN` / `MAX`|",
+     "|Batch aggregation|`.AggregateAsync(x => new { Agg.Sum(...), Agg.Average(...), Agg.Count() })`|Multiple aggregations in one query|",
+     "|Filtered aggregation|`.Where(...).SumAsync(...)`|Filter before aggregating|",
+     "|Base-field aggregation|`.SumRedbAsync(x => x.Id)`, `.MinRedbAsync(x => x.DateCreate)`|Aggregate on `_objects` fields — direct|",
+     "|Array element aggregation|`Agg.Sum(x.Props.SkillLevels.Select(s => s))`|Sum all array elements|"
+    ]
+   ],
+   [
+    "equal",
+    697,
+    700,
+    529,
+    532
+   ],
+   [
+    "replace",
+    700,
+    701,
+    532,
+    533,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    701,
+    702,
+    533,
+    534
+   ],
+   [
+    "replace",
+    702,
+    714,
+    534,
+    546,
+    [
+     "|Group by field|`.GroupBy(x => x.Department).SelectAsync(g => new { g.Key, Agg.Sum(g, x => x.Salary) })`|Server-side GROUP BY|",
+     "|Filter + group|`.Where(...).GroupBy(...)`|WHERE before GROUP BY|",
+     "|Composite key|`.GroupBy(x => new { x.Department, x.Position })`|Multi-field grouping|",
+     "|Group by base field|`.GroupByRedb(x => x.OwnerId)`|GROUP BY on `_objects` — direct|",
+     "|Whole list or dictionary|`.GroupBy(x => x.Tags)`, `.OrderBy(x => x.Tags)`, `.DistinctBy(x => x.Codes)`|Pro: one key for the whole collection; `g.Key` is the collection itself (`List<T>`, `T[]`, `Dictionary<K,V>`)|",
+     "|Group by array element|`.GroupByArray(e => e.Contacts!, c => c.Type)`|Expands arrays into groups|",
+     "|Inner array|`.GroupByArray(e => e.Contacts!.SelectMany(c => c.Metadata!), m => m.Label)`|Groups the elements of an array inside an element|",
+     "|Array of simple values|`.GroupByArray(e => e.Skills!, s => s)`, `.GroupByArray(e => e.Address!.Building!.Amenities!, a => a)`|The element itself is the key; `Agg.Sum(g, x => x)` sums it|",
+     "|Field of a class in the element|`.GroupByArray(e => e.Items!, i => i.Place!.City)`|Nested classes of the element|",
+     "|Conditional count|`Agg.Count(g, c => c.IsVerified && c.Type == \"email\")`|In `SelectAsync` and `Having`, for `GroupBy` and `GroupByArray`|",
+     "|Window over array groups|`.GroupByArray(...).WithWindow(w => w.OrderBy(g => g.Key))`|Same windows as `GroupBy(...).WithWindow(...)`|",
+     "|SQL of an array grouping|`.GroupByArray(...).ToSqlStringAsync(g => ...)`|The statement that runs|"
+    ]
+   ],
+   [
+    "equal",
+    714,
+    729,
+    546,
+    561
+   ],
+   [
+    "replace",
+    729,
+    730,
+    561,
+    562,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    730,
+    731,
+    562,
+    563
+   ],
+   [
+    "replace",
+    731,
+    742,
+    563,
+    574,
+    [
+     "|ROW_NUMBER|`Win.RowNumber()`|Rank within partition|",
+     "|RANK / DENSE_RANK|`Win.Rank()`, `Win.DenseRank()`|Ranking with/without gaps|",
+     "|Running sum|`Win.Sum(x.Props.Salary)`|Cumulative aggregation|",
+     "|LAG / LEAD|`Win.Lag(x.Props.Salary)`, `Win.Lead(...)`|Previous / next row values|",
+     "|FIRST_VALUE / LAST_VALUE|`Win.FirstValue(...)`, `Win.LastValue(...)`|Boundary values in partition|",
+     "|NTILE|`Win.Ntile(4)`|Divide into equal buckets|",
+     "|Custom frame|`.Frame(Frame.Rows(3))`|Sliding window: `ROWS BETWEEN N PRECEDING AND CURRENT ROW`|",
+     "|Partition by base field|`.PartitionByRedb(x => x.SchemeId)`|Direct, no Props join|",
+     "|Filter + window|`.Where(...).WithWindow(...)`|Pre-filter before windowing|",
+     "|Page of a window|`.OrderBy(...).Skip(20).Take(10).WithWindow(...)`|Pro, flat and tree queries: the window over the whole filtered set, the page returned|",
+     "|GroupBy + window|`.GroupBy(...).WithWindow(...).SelectAsync(...)`|Rank aggregated groups|"
+    ]
+   ],
+   [
+    "equal",
+    742,
+    753,
+    574,
+    585
+   ],
+   [
+    "replace",
+    753,
+    754,
+    585,
+    586,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    754,
+    755,
+    586,
+    587
+   ],
+   [
+    "replace",
+    755,
+    777,
+    587,
+    609,
+    [
+     "|Create child|`CreateChildAsync(child, parent)`|`child` is a `TreeRedbObject<T>`|",
+     "|Bulk create|`AddNewObjectsAsync(treeObjects)`|Batch insert with pre-assigned IDs|",
+     "|Load tree|`LoadTreeAsync<T>(root, maxDepth)`|Full hierarchy with depth limit|",
+     "|Get children|`GetChildrenAsync<T>(parent)`|Direct children only|",
+     "|Get descendants|`GetDescendantsAsync<T>(node)`|All descendants recursively|",
+     "|Path to root|`GetPathToRootAsync<T>(node)`|Breadcrumb trail|",
+     "|Move subtree|`MoveObjectAsync(node, newParent)`|Reparent node and its subtree|",
+     "|Tree LINQ queries|`TreeQuery<T>().Where(...).OrderBy(...)`|Full LINQ on tree|",
+     "|Filter roots|`.WhereRoots()`|Root nodes only|",
+     "|Filter leaves|`.WhereLeaves()`|Leaf nodes only|",
+     "|Filter by level|`.WhereLevel(2)`|Nodes at specific depth|",
+     "|Children / descendants of a node|`.WhereChildrenOf(node)`, `.WhereDescendantsOf(node, maxDepth)`|Several tree filters in one query all apply|",
+     "|Scoped subtree query|`TreeQuery<T>(rootId, maxDepth)`|Query within a subtree|",
+     "|Multiple roots|`TreeQuery<T>(rootIds, maxDepth)`|Query across subtrees|",
+     "|Ancestor filter|`.WhereHasAncestor<T>(a => a.Budget > 500000)`|Filter by ancestor properties|",
+     "|Descendant filter|`.WhereHasDescendant<T>(d => d.Budget > 100000)`|Filter by descendant properties|",
+     "|Relationship check|`node.IsDescendantOfAsync<T>(ancestor, redb)`|Extension method, without loading the tree|",
+     "|DFS / BFS traversal|`.DepthFirstTraversal()`, `.BreadthFirstTraversal()`|In-memory traversal|",
+     "|Tree materialization|`.ToTreeListAsync()`, `.ToRootListAsync()`, `.ToFlatListAsync()`|Parent chains, recursive children, or flat|",
+     "|Tree stats|`TreeCollection<T>.GetStats()`|Depth, leaf count, max width|",
+     "|Aggregation on trees|`TreeQuery<T>().GroupBy(...)`, `.WithWindow(...)`|GroupBy and window functions in tree context|",
+     "|Existence|`TreeQuery<T>(root).AnyAsync(...)`|Pro stops at the first matching node|"
+    ]
+   ],
+   [
+    "equal",
+    777,
+    782,
+    609,
+    614
+   ],
+   [
+    "replace",
+    782,
+    783,
+    614,
+    615,
+    [
+     "|Feature|API|"
+    ]
+   ],
+   [
+    "equal",
+    783,
+    784,
+    615,
+    616
+   ],
+   [
+    "replace",
+    784,
+    794,
+    616,
+    626,
+    [
+     "|Create list|`RedbList.Create(name, alias)`|",
+     "|Add items|`ListProvider.AddItemsAsync(list, values, aliases)`|",
+     "|Get by name|`ListProvider.GetListByNameAsync(name)`|",
+     "|Item with linked object|`RedbListItem(list, value, alias, linkedObject)`|",
+     "|Store in Props|`Props.Status = listItem` (single), `Props.Roles = listItems` (array)|",
+     "|Filter by item value|`.Where(p => p.Status!.Value == \"Active\")`|",
+     "|Filter by item identity|`.Where(p => p.Status == activeItem)`|",
+     "|WhereIn on item values|`.WhereIn(p => p.Status!.Value, values)`|",
+     "|Any in item array|`.Where(p => p.Roles!.Any(r => r.Value == \"Admin\"))`|",
+     "|No item with a value|`.Where(p => !p.Roles!.Any(r => r.Value == \"Admin\"))` (an empty or missing list included)|"
+    ]
+   ],
+   [
+    "equal",
+    794,
+    802,
+    626,
+    634
+   ],
+   [
+    "replace",
+    802,
+    803,
+    634,
+    635,
+    [
+     "|Feature|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    803,
+    804,
+    635,
+    636
+   ],
+   [
+    "replace",
+    804,
+    811,
+    636,
+    643,
+    [
+     "|Export entire DB|`ExportService` — streams all schemes, objects, values, users, roles, permissions|",
+     "|Export filtered|Export only selected schemes by ID|",
+     "|Import|`ImportService` — streaming JSONL, bulk-insert batches|",
+     "|Compression|Optional ZIP wrapping (auto-detected on import)|",
+     "|Cross-platform|Export from PostgreSQL → Import to MSSQL (and vice versa)|",
+     "|Dry run|Preview statistics without writing|",
+     "|CLI|`redb export` / `redb import` commands|"
+    ]
+   ],
+   [
+    "equal",
+    811,
+    829,
+    643,
+    661
+   ],
+   [
+    "replace",
+    829,
+    830,
+    661,
+    662,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    830,
+    831,
+    662,
+    663
+   ],
+   [
+    "replace",
+    831,
+    842,
+    663,
+    674,
+    [
+     "|Create user|`UserProvider.CreateUserAsync(request)`|Login, password, name, email, phone|",
+     "|Authenticate|`UserProvider.ValidateUserAsync(login, password)`|Returns `IRedbUser?`, bcrypt by default (`IPasswordHasher`); legacy SHA256 + salt hashes keep verifying and rehash on the next password change|",
+     "|Change password|`UserProvider.ChangePasswordAsync(user, current, new)`|Verifies the current password first|",
+     "|Enable / disable|`UserProvider.EnableUserAsync(user)`, `DisableUserAsync(user)`|Soft disable|",
+     "|Search users|`UserProvider.GetUsersAsync(criteria)`|Filter by login, email, role, date range|",
+     "|Create role|`RoleProvider.CreateRoleAsync(request)`|Named role with optional description|",
+     "|Assign role|`RoleProvider.AssignUserToRoleAsync(user, role)`|Many-to-many|",
+     "|Grant permission|`GrantPermissionAsync(user or role, obj, actions)`, `CreatePermissionAsync(request)`|Per-object or per-scheme, CRUD flags|",
+     "|Check permission|`CanUserSelectObject(obj)`|Select / Insert / Update / Delete|",
+     "|Effective permissions|`GetEffectivePermissionsAsync(user, obj)`|Resolved from user + role inheritance|",
+     "|Security context|`SetCurrentUser(user)`, `CreateSystemContext()`|Ambient via `AsyncLocal`, disposable elevation|"
+    ]
+   ],
+   [
+    "equal",
+    842,
+    847,
+    674,
+    679
+   ],
+   [
+    "replace",
+    847,
+    857,
+    679,
+    680,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    857,
+    863,
+    680,
+    686
+   ],
+   [
+    "replace",
+    863,
+    864,
+    686,
+    687,
+    [
+     "|Source|How|Order|"
+    ]
+   ],
+   [
+    "equal",
+    864,
+    865,
+    687,
+    688
+   ],
+   [
+    "replace",
+    865,
+    867,
+    688,
+    690,
+    [
+     "|DI|`services.AddSingleton<IRedbSaveInterceptor, MyAudit>()`|first, in registration order|",
+     "|Run time|`IRedbSaveInterceptorRegistry.Add(interceptor)` returns an `IDisposable`|after DI, in subscription order|"
+    ]
+   ],
+   [
+    "equal",
+    867,
+    900,
+    690,
+    723
+   ],
+   [
+    "replace",
+    900,
+    908,
+    723,
+    724,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    908,
+    922,
+    724,
+    738
+   ],
+   [
+    "delete",
+    922,
+    924,
+    738,
+    738
+   ],
+   [
+    "equal",
+    924,
+    930,
+    738,
+    744
+   ],
+   [
+    "replace",
+    930,
+    944,
+    744,
+    745,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    944,
+    950,
+    745,
+    751
+   ],
+   [
+    "replace",
+    950,
+    957,
+    751,
+    752,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    957,
+    982,
+    752,
+    777
+   ],
+   [
+    "replace",
+    982,
+    983,
+    777,
+    778,
+    [
+     "|Class version against the database|The sync|A save|"
+    ]
+   ],
+   [
+    "equal",
+    983,
+    984,
+    778,
+    779
+   ],
+   [
+    "replace",
+    984,
+    987,
+    779,
+    782,
+    [
+     "|higher|deletes the structures the class no longer declares, converts changed types, records the version|as usual|",
+     "|equal (also: no `Version`, which is 0)|adds what the class lacks; keeps removed fields and old types, with a warning|keeps the fields it does not know|",
+     "|lower (an older build next to a newer one)|changes nothing, with a warning|refused with `RedbPropsClassOlderException`|"
+    ]
+   ],
+   [
+    "equal",
+    987,
+    1007,
+    782,
+    802
+   ],
+   [
+    "replace",
+    1007,
+    1009,
+    802,
+    804,
+    [
+     " under a nested class or a collection the old class knows cannot be kept when the old build replaces that part: that",
+     " save is refused with `RedbPropsClassOlderException`, naming the fields."
+    ]
+   ],
+   [
+    "equal",
+    1009,
+    1010,
+    804,
+    805
+   ],
+   [
+    "replace",
+    1010,
+    1012,
+    805,
+    807,
+    [
+     " changes nothing and its saves of that scheme are refused, so it cannot write the old shape over the new one. Upgrade",
+     " the old nodes, or route the writes of that scheme to the new ones, until the rollout ends."
+    ]
+   ],
+   [
+    "equal",
+    1012,
+    1018,
+    807,
+    813
+   ],
+   [
+    "replace",
+    1018,
+    1019,
+    813,
+    814,
+    [
+     " Unix seconds."
+    ]
+   ],
+   [
+    "equal",
+    1019,
+    1020,
+    814,
+    815
+   ],
+   [
+    "replace",
+    1020,
+    1021,
+    815,
+    816,
+    [
+     " meaning: the change is refused with `RedbTypeMigrationException` while the property holds values."
+    ]
+   ],
+   [
+    "equal",
+    1021,
+    1022,
+    816,
+    817
+   ],
+   [
+    "replace",
+    1022,
+    1023,
+    817,
+    818,
+    [
+     " `01:00:00`."
+    ]
+   ],
+   [
+    "equal",
+    1023,
+    1024,
+    818,
+    819
+   ],
+   [
+    "replace",
+    1024,
+    1025,
+    819,
+    820,
+    [
+     " naming the keys, when a stored key does not read as the new key type or reads as other text."
+    ]
+   ],
+   [
+    "equal",
+    1025,
+    1036,
+    820,
+    831
+   ],
+   [
+    "replace",
+    1036,
+    1046,
+    831,
+    832,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1046,
+    1050,
+    832,
+    836
+   ],
+   [
+    "replace",
+    1050,
+    1051,
+    836,
+    837,
+    [
+     " renames a database at any point of the chain."
+    ]
+   ],
+   [
+    "equal",
+    1051,
+    1052,
+    837,
+    838
+   ],
+   [
+    "replace",
+    1052,
+    1053,
+    838,
+    839,
+    [
+     " nothing: each may hold values, and picking one would lose the other."
+    ]
+   ],
+   [
+    "equal",
+    1053,
+    1055,
+    839,
+    841
+   ],
+   [
+    "replace",
+    1055,
+    1058,
+    841,
+    844,
+    [
+     " its sync with `RedbRenameConflictException`, instead of adding `Title` again and deleting `Heading`. Nodes of",
+     " packages older than this feature do not know the column: upgrade the packages first, or roll out the rename with",
+     " `DefaultStrictDeleteExtra = false`."
+    ]
+   ],
+   [
+    "equal",
+    1058,
+    1059,
+    844,
+    845
+   ],
+   [
+    "replace",
+    1059,
+    1063,
+    845,
+    849,
+    [
+     " property in the object hash, so the hashes stored before the rename stay valid after it. A start whose class lost",
+     " the attribute, or declares another first name than the history in `_renamed_from`, stops with",
+     " `RedbRenameConflictException`. The one case the check cannot see: a database created directly with the renamed",
+     " class has no history yet."
+    ]
+   ],
+   [
+    "equal",
+    1063,
+    1064,
+    849,
+    850
+   ],
+   [
+    "replace",
+    1064,
+    1066,
+    850,
+    852,
+    [
+     " a new `Title` is allowed. While the database still stores `Title` and not `Heading`, such a class is refused at",
+     " start, since the stored `Title` could belong to either property; apply the rename first."
+    ]
+   ],
+   [
+    "equal",
+    1066,
+    1067,
+    852,
+    853
+   ],
+   [
+    "replace",
+    1067,
+    1068,
+    853,
+    854,
+    [
+     " `Right`): the start refuses it. Swap through a temporary name, one deployment per rename."
+    ]
+   ],
+   [
+    "equal",
+    1068,
+    1081,
+    854,
+    867
+   ],
+   [
+    "replace",
+    1081,
+    1082,
+    867,
+    868,
+    [
+     "The .NET libraries keep caches of their own over the types they handled; System.Text.Json does not support unloadable assemblies otherwise (dotnet/runtime#65323). On every unload redb therefore calls `ClearCache` of the hot reload handlers (`MetadataUpdateHandler`) of all loaded assemblies, as `dotnet watch` does: System.Text.Json, TypeDescriptor and the others. A failing handler is logged as a warning and the rest still run. The price is cold caches in those libraries once per unload."
+    ]
+   ],
+   [
+    "equal",
+    1082,
+    1084,
+    868,
+    870
+   ],
+   [
+    "delete",
+    1084,
+    1086,
+    870,
+    870
+   ],
+   [
+    "equal",
+    1086,
+    1095,
+    870,
+    879
+   ],
+   [
+    "replace",
+    1095,
+    1105,
+    879,
+    880,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1105,
+    1109,
+    880,
+    884
+   ],
+   [
+    "replace",
+    1109,
+    1110,
+    884,
+    885,
+    [
+     "|Aspect|MongoDB/CosmosDB|RedBase|"
+    ]
+   ],
+   [
+    "equal",
+    1110,
+    1111,
+    885,
+    886
+   ],
+   [
+    "replace",
+    1111,
+    1118,
+    886,
+    891,
+    [
+     "|Type safety|`dynamic`, `BsonDocument`|`RedbObject<T>` — full IntelliSense|",
+     "|LINQ support|Partial|Full (Where, GroupBy, Window, Aggregation)|",
+     "|Transactions|Limited|Full ACID|",
+     "|Referential integrity|None|Built-in|",
+     "|Vendor lock-in|Yes|No (PostgreSQL / SQL Server / SQLite)|"
+    ]
+   ],
+   [
+    "equal",
+    1118,
+    1126,
+    891,
+    899
+   ],
+   [
+    "replace",
+    1126,
+    1129,
+    899,
+    902,
+    [
+     " aggregate without pivoting every object of the scheme; `using (redb.WithQueryPlanner(false)) { ... }` switches it",
+     " for one block of code without touching concurrent requests (it holds for the queries run inside the block, tasks",
+     " started there included; on Free it changes nothing);"
+    ]
+   ],
+   [
+    "equal",
+    1129,
+    1133,
+    902,
+    906
+   ],
+   [
+    "replace",
+    1133,
+    1134,
+    906,
+    907,
+    [
+     " faster `DistinctBy` over trees."
+    ]
+   ],
+   [
+    "equal",
+    1134,
+    1135,
+    907,
+    908
+   ],
+   [
+    "replace",
+    1135,
+    1136,
+    908,
+    909,
+    [
+     "See README-PRO.md."
+    ]
+   ],
+   [
+    "equal",
+    1136,
+    1139,
+    909,
+    912
+   ],
+   [
+    "replace",
+    1139,
+    1142,
+    912,
+    913,
+    [
+     "**Need the Pro sources?** Larger companies that require them — for a security audit, source escrow, or to build in-house — can ask, and we hand them over. Write to redbase.app."
+    ]
+   ],
+   [
+    "equal",
+    1142,
+    1145,
+    913,
+    916
+   ],
+   [
+    "replace",
+    1145,
+    1146,
+    916,
+    917,
+    [
+     "|Resource|Link|"
+    ]
+   ],
+   [
+    "equal",
+    1146,
+    1147,
+    917,
+    918
+   ],
+   [
+    "replace",
+    1147,
+    1163,
+    918,
+    932,
+    [
+     "|Website & Docs (EN)|redbase.app|",
+     "|Website & Docs (RU)|redb.ru|",
+     "|API Reference|redbase-app.github.io/redb|",
+     "|Architecture|redbase.app/architecture|",
+     "|Quick Start|redbase.app/quickstart|",
+     "|Examples|redb.Examples|",
+     "|Pro edition|README-PRO.md|",
+     "|Upgrading|UPGRADING.md: what to check and change for a new version|",
+     "|Changelog|CHANGELOG.md|",
+     "|Dates and times|DATETIME.md|",
+     "|Case-insensitive search|COLLATION.md|",
+     "|Unique keys|UNIQUE_KEYS.md|",
+     "|Command line tool|redb.CLI|",
+     "|NuGet|nuget.org/packages/redb.Core|"
+    ]
+   ],
+   [
+    "equal",
+    1163,
+    1165,
+    932,
+    934
+   ],
+   [
+    "delete",
+    1165,
+    1166,
+    934,
+    934
+   ],
+   [
+    "equal",
+    1166,
+    1167,
+    934,
+    935
+   ],
+   [
+    "delete",
+    1167,
+    1172,
+    935,
+    935
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "2ec6ef571e16+2": {
+  "fn": "enudler/nudlers",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "Nudlers"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    1,
+    2
+   ],
+   [
+    "replace",
+    8,
+    11,
+    2,
+    3,
+    [
+     " Your Personal Finance Command Center for Israeli Banking "
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    3,
+    4
+   ],
+   [
+    "replace",
+    12,
+    17,
+    4,
+    5,
+    [
+     " Automatically aggregate, categorize, and analyze your finances from all Israeli banks and credit cards in one beautiful dashboard. "
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    5,
+    6
+   ],
+   [
+    "replace",
+    18,
+    25,
+    6,
+    7,
+    [
+     " Self-hosted · Source available · Hebrew &amp; English (RTL) · Local-only by design"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    7,
+    8
+   ],
+   [
+    "replace",
+    26,
+    27,
+    8,
+    13,
+    [
+     " Website •",
+     " Features •",
+     " Quick Start •",
+     " Banks & Cards •",
+     " AI Integration"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    13,
+    18
+   ],
+   [
+    "replace",
+    32,
+    33,
+    18,
+    19,
+    [
+     "|The Problem|The Nudlers Solution|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    19,
+    20
+   ],
+   [
+    "replace",
+    34,
+    42,
+    20,
+    26,
+    [
+     "|Scattered data across 5+ apps|One unified dashboard|",
+     "|Manual transaction logging|Automatic daily sync|",
+     "|Forgotten subscriptions and silent price hikes|Insights inbox flags them automatically|",
+     "|No cross-bank insights|AI-powered analysis|",
+     "|Time wasted on categorization|Smart auto-categorization|",
+     "|Missed budget alerts|WhatsApp notifications|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    105,
+    26,
+    89
+   ],
+   [
+    "replace",
+    105,
+    110,
+    89,
+    90,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    112,
+    90,
+    92
+   ],
+   [
+    "replace",
+    112,
+    113,
+    92,
+    93,
+    [
+     "Running the development server (`npm run dev`)? Use port `6969` instead of `3000`. **For remote/hosted instances**, replace `localhost:3000` with your server URL (see MCP Setup for details)."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    124,
+    93,
+    104
+   ],
+   [
+    "replace",
+    124,
+    125,
+    104,
+    105,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    125,
+    169,
+    105,
+    149
+   ],
+   [
+    "replace",
+    169,
+    201,
+    149,
+    150,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    218,
+    150,
+    167
+   ],
+   [
+    "replace",
+    218,
+    219,
+    167,
+    168,
+    [
+     "|Variable|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    168,
+    169
+   ],
+   [
+    "replace",
+    220,
+    223,
+    169,
+    172,
+    [
+     "|`PASSKEY_ENCRYPTION_SECRET`|Production|**Required if using passkeys in production.** A stable secret used to encrypt the vault passphrase stored in the database. Generate with `openssl rand -base64 32`. **Must never change** — rotating it invalidates all registered passkeys.|",
+     "|`WEBAUTHN_RP_ID`|Production|WebAuthn Relying Party ID. Defaults to `localhost`. **Must be set to your domain** (e.g. `nudlers.example.com`) when running behind a reverse proxy or over HTTPS.|",
+     "|`WEBAUTHN_ORIGIN`|Production|WebAuthn expected origin. Defaults to the address of the incoming request (e.g. `http://localhost:3000` with Docker, `http://localhost:6969` with `npm run dev`). **Must be set to your full app URL** (e.g. `https://nudlers.example.com`) when running behind a reverse proxy or over HTTPS. Without this, passkey registration/login will fail with an origin mismatch error. An `https` value also adds Unlock / Open buttons to the Telegram vault-locked message (WhatsApp gets the unlock link as a line); without it the message is plain text.|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    228,
+    172,
+    177
+   ],
+   [
+    "replace",
+    228,
+    229,
+    177,
+    178,
+    [
+     "|Mode|Target Hardware|RAM Usage|"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    178,
+    179
+   ],
+   [
+    "replace",
+    230,
+    234,
+    179,
+    181,
+    [
+     "|**Normal**|Servers, PCs|2GB+|",
+     "|**Low**|Synology NAS, QNAP, Raspberry Pi|512MB+|"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    238,
+    181,
+    185
+   ],
+   [
+    "replace",
+    238,
+    239,
+    185,
+    186,
+    [
+     "|||||"
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    186,
+    187
+   ],
+   [
+    "replace",
+    240,
+    244,
+    187,
+    191,
+    [
+     "|**Hapoalim**|**Leumi**|**Mizrahi Tefahot**|**Discount**|",
+     "|**FIBI**|**Yahav**|**Otsar Hahayal**|**Beinleumi**|",
+     "|**Massad**|**Union**|**Jerusalem**|**Pepper**|",
+     "|**OneZero**||||"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    248,
+    191,
+    195
+   ],
+   [
+    "replace",
+    248,
+    249,
+    195,
+    196,
+    [
+     "|||||"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    196,
+    197
+   ],
+   [
+    "replace",
+    250,
+    253,
+    197,
+    198,
+    [
+     "|**Visa Cal**|**Max (Leumi Card)**|**Isracard**|**American Express**|"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    267,
+    198,
+    212
+   ],
+   [
+    "replace",
+    267,
+    274,
+    212,
+    213,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    278,
+    213,
+    217
+   ],
+   [
+    "replace",
+    278,
+    279,
+    217,
+    218,
+    [
+     "> **Security:** Nudlers has no login of its own. Anyone who can reach its port can read your transactions and account details and change your data. The Docker port is therefore published on `127.0.0.1` only. To use it from other devices, put it behind something that authenticates (a VPN, or a reverse proxy such as Cloudflare Access), or set `NUDLERS_BIND=0.0.0.0` in `.env` on a network where you trust every device. See Access control."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    290,
+    218,
+    229
+   ],
+   [
+    "replace",
+    290,
+    298,
+    229,
+    230,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    308,
+    230,
+    240
+   ],
+   [
+    "replace",
+    308,
+    315,
+    240,
+    241,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    316,
+    241,
+    242
+   ],
+   [
+    "delete",
+    316,
+    318,
+    242,
+    242
+   ],
+   [
+    "equal",
+    318,
+    323,
+    242,
+    247
+   ],
+   [
+    "replace",
+    323,
+    324,
+    247,
+    248,
+    [
+     "|Variable|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    325,
+    248,
+    249
+   ],
+   [
+    "replace",
+    325,
+    336,
+    249,
+    260,
+    [
+     "|`NUDLERS_DB_USER`|✅|PostgreSQL username|",
+     "|`NUDLERS_DB_HOST`|✅|Database host (`nudlers-db` for Docker)|",
+     "|`NUDLERS_DB_NAME`|✅|Database name|",
+     "|`NUDLERS_DB_PASSWORD`|✅|Database password|",
+     "|`NUDLERS_DB_PORT`||Database port (default: `5432`)|",
+     "|`RESOURCE_MODE`||`normal` or `low` (default: `normal`)|",
+     "|`NUDLERS_BIND`||Address the Docker port is published on (default: `127.0.0.1`)|",
+     "|`NUDLERS_API_TOKEN`||When set, every `/api` request needs this bearer token or a Cloudflare Access JWT|",
+     "|`NUDLERS_API_URL`||Where the MCP tools reach the app's own API (default: `http://localhost:$PORT/api`)|",
+     "|`MCP_ALLOW_WRITES`||`false` hides the MCP tool that adds transactions (default: `true`)|",
+     "|`MCP_ALLOWED_HOSTS`||Comma-separated host names the MCP endpoint answers to|"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    355,
+    260,
+    279
+   ],
+   [
+    "replace",
+    355,
+    356,
+    279,
+    280,
+    [
+     "|Category|Settings|"
+    ]
+   ],
+   [
+    "equal",
+    356,
+    357,
+    280,
+    281
+   ],
+   [
+    "replace",
+    357,
+    366,
+    281,
+    288,
+    [
+     "|**Language**|Hebrew or English (RTL flips automatically)|",
+     "|**Sync**|Enable/disable, sync hour, days to fetch|",
+     "|**Display**|Currency, date format, billing cycle start day|",
+     "|**Scraper**|Timeout, show browser (debugging), category fetching|",
+     "|**AI**|Provider base URL, API key, model slug|",
+     "|**WhatsApp**|Enable summary, send hour, recipients, summary mode, restart-locked notification|",
+     "|**Vault**|Passphrase, passkeys, change-passphrase|"
+    ]
+   ],
+   [
+    "equal",
+    366,
+    398,
+    288,
+    320
+   ],
+   [
+    "replace",
+    398,
+    403,
+    320,
+    321,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    403,
+    413,
+    321,
+    331
+   ],
+   [
+    "replace",
+    413,
+    418,
+    331,
+    332,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    418,
+    428,
+    332,
+    342
+   ],
+   [
+    "replace",
+    428,
+    433,
+    342,
+    343,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    433,
+    443,
+    343,
+    353
+   ],
+   [
+    "replace",
+    443,
+    448,
+    353,
+    354,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    448,
+    482,
+    354,
+    388
+   ],
+   [
+    "replace",
+    482,
+    483,
+    388,
+    389,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    483,
+    484,
+    389,
+    390
+   ],
+   [
+    "replace",
+    484,
+    486,
+    390,
+    392,
+    [
+     "|`CF_ACCESS_AUD`|The Access application's audience (AUD) tag. When set, every MCP request must carry a valid `Cf-Access-Jwt-Assertion`. A client that connects directly, without Cloudflare, needs `NUDLERS_API_TOKEN` as a bearer token. The rest of the API stays open unless `NUDLERS_API_TOKEN` is set.|",
+     "|`CF_ACCESS_TEAM_DOMAIN`|Your Access team domain, e.g. `yourteam.cloudflareaccess.com`.|"
+    ]
+   ],
+   [
+    "equal",
+    486,
+    491,
+    392,
+    397
+   ],
+   [
+    "replace",
+    491,
+    492,
+    397,
+    398,
+    [
+     "|Tool|Description|"
+    ]
+   ],
+   [
+    "equal",
+    492,
+    493,
+    398,
+    399
+   ],
+   [
+    "replace",
+    493,
+    505,
+    399,
+    411,
+    [
+     "|`get_monthly_summary`|Get financial summary by vendor with income, expenses, and net balance|",
+     "|`get_category_expenses`|Get all transactions for a specific category|",
+     "|`get_category_breakdown`|Get spending breakdown by category with percentages|",
+     "|`get_all_categories`|List all spending categories in the system|",
+     "|`search_transactions`|Search transactions by description, vendor, or category|",
+     "|`get_all_transactions`|Get all transactions for a time period|",
+     "|`get_budgets`|Get budget vs actual spending comparison|",
+     "|`get_recurring_payments`|List subscriptions and installment payments|",
+     "|`get_balance_projection`|Get daily balance projection for the next 30 days|",
+     "|`get_sync_status`|Check sync status for all connected accounts|",
+     "|`list_accounts`|List all configured bank accounts and credit cards|",
+     "|`add_manual_expense`|Add a manual expense or income transaction|"
+    ]
+   ],
+   [
+    "equal",
+    505,
+    554,
+    411,
+    460
+   ],
+   [
+    "delete",
+    554,
+    556,
+    460,
+    460
+   ],
+   [
+    "equal",
+    556,
+    564,
+    460,
+    468
+   ],
+   [
+    "replace",
+    564,
+    580,
+    468,
+    469,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    580,
+    586,
+    469,
+    475
+   ],
+   [
+    "delete",
+    586,
+    588,
+    475,
+    475
+   ],
+   [
+    "equal",
+    588,
+    611,
+    475,
+    498
+   ],
+   [
+    "replace",
+    611,
+    620,
+    498,
+    499,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    620,
+    621,
+    499,
+    500
+   ],
+   [
+    "delete",
+    621,
+    623,
+    500,
+    500
+   ],
+   [
+    "equal",
+    623,
+    648,
+    500,
+    525
+   ],
+   [
+    "delete",
+    648,
+    650,
+    525,
+    525
+   ],
+   [
+    "equal",
+    650,
+    656,
+    525,
+    531
+   ],
+   [
+    "replace",
+    656,
+    674,
+    531,
+    532,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    674,
+    678,
+    532,
+    536
+   ],
+   [
+    "replace",
+    678,
+    679,
+    536,
+    537,
+    [
+     "|Layer|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    679,
+    680,
+    537,
+    538
+   ],
+   [
+    "replace",
+    680,
+    690,
+    538,
+    546,
+    [
+     "|**Framework**|Next.js 16 (Pages Router)|",
+     "|**Language**|TypeScript|",
+     "|**Database**|PostgreSQL 16|",
+     "|**UI**|Material-UI v6, CSS Variables|",
+     "|**Scraping**|israeli-bank-scrapers, Puppeteer|",
+     "|**AI**|OpenAI-compatible (OpenRouter default), MCP SDK|",
+     "|**Messaging**|Baileys (WhatsApp), Telegram Bot API|",
+     "|**Testing**|Vitest, Playwright|"
+    ]
+   ],
+   [
+    "equal",
+    690,
+    697,
+    546,
+    553
+   ],
+   [
+    "replace",
+    697,
+    710,
+    553,
+    554,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    710,
+    711,
+    554,
+    555
+   ],
+   [
+    "delete",
+    711,
+    713,
+    555,
+    555
+   ],
+   [
+    "equal",
+    713,
+    735,
+    555,
+    577
+   ],
+   [
+    "delete",
+    735,
+    737,
+    577,
+    577
+   ],
+   [
+    "equal",
+    737,
+    743,
+    577,
+    583
+   ],
+   [
+    "replace",
+    743,
+    746,
+    583,
+    584,
+    [
+     "See LICENSE for full terms."
+    ]
+   ],
+   [
+    "equal",
+    746,
+    749,
+    584,
+    587
+   ],
+   [
+    "replace",
+    749,
+    752,
+    587,
+    590,
+    [
+     "- **Bank Scraping**: israeli-bank-scrapers",
+     "- **UI Framework**: Material-UI",
+     "- **WhatsApp Integration**: Baileys"
+    ]
+   ],
+   [
+    "equal",
+    752,
+    753,
+    590,
+    591
+   ],
+   [
+    "replace",
+    753,
+    754,
+    591,
+    592,
+    [
+     " Take control of your Israeli finances. "
+    ]
+   ],
+   [
+    "equal",
+    754,
+    755,
+    592,
+    593
+   ],
+   [
+    "replace",
+    755,
+    762,
+    593,
+    596,
+    [
+     " nudlers.com •",
+     " Star on GitHub •",
+     " Report Issues"
+    ]
+   ]
+  ],
+  "at": "2026-12-24"
+ },
+ "4e929a6fee5b+2": {
+  "fn": "RonnyWeiss/APEX-Material-BI-Dashboard",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# APEX-Material-BI-Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Screenshot"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    31,
+    3,
+    31
+   ],
+   [
+    "delete",
+    31,
+    32,
+    31,
+    31
+   ],
+   [
+    "equal",
+    32,
+    33,
+    31,
+    32
+   ],
+   [
+    "delete",
+    33,
+    44,
+    32,
+    32
+   ],
+   [
+    "equal",
+    44,
+    84,
+    32,
+    72
+   ],
+   [
+    "replace",
+    84,
+    85,
+    72,
+    73,
+    [
+     "|Region attribute|What it holds|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    73,
+    74
+   ],
+   [
+    "replace",
+    86,
+    100,
+    74,
+    88,
+    [
+     "|`configJSON` (required)|the dashboard-wide settings — the root of the tables below|",
+     "|`Charts configJSON`|the chart settings — the `d3JSchart` section below|",
+     "|`Clock ConfigJSON`|the clock settings — the `clockOptions` section below|",
+     "|`Map ConfigJSON`|the map settings — the `mapOptions` section below|",
+     "|`Calendar ConfigJSON`|the calendar settings — the `calendarOptions` section below|",
+     "|`Table ConfigJSON`|the table settings — the `table` section below|",
+     "|`Sanitizer configJSON`|the DOMPurify options used when the `sanitizer` keyword is selected in **Advanced Features** (empty = engine defaults)|",
+     "|`Advanced Features`|opt-in feature keywords: **Sanitizer** (`sanitizer`) activates DOMPurify sanitization of every HTML-bearing field; **Download Unleash RTE Images in HTML Items** (`inlineimagesdownload`) activates resolving Unleash-RTE images in HTML items; **Short Notes** (`note`) activates the note editor (without it, note items show the error message)|",
+     "|`Data Loading`|load all items on start, per-item async via PL/SQL function, or hybrid|",
+     "|`PL/SQL Block for async Loading of Data`|the server-side function that returns the data of async items|",
+     "|`PL/SQL Block for Saving Short Notes`|the server-side handler behind the note item's save button|",
+     "|`PL/SQL Block for download Unleash RTE Images in HTML Items`|server-side block resolving Unleash RTE images referenced by HTML items|",
+     "|`Items2Submit (Only non SSP)`|page items your application submits when loading inline images (non-SSP pages only, APEX restriction)|",
+     "|`When Error occured`|message shown when an item errors (check the browser console for details)|"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    107,
+    88,
+    95
+   ],
+   [
+    "replace",
+    107,
+    111,
+    95,
+    96,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    119,
+    96,
+    104
+   ],
+   [
+    "replace",
+    119,
+    131,
+    104,
+    105,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    137,
+    105,
+    111
+   ],
+   [
+    "replace",
+    137,
+    138,
+    111,
+    112,
+    [
+     "|Setting|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    112,
+    113
+   ],
+   [
+    "replace",
+    139,
+    163,
+    113,
+    137,
+    [
+     "|`title.color`|text|`\"#ff0000\"`, `\"inherit\"`|Text color of every item title|",
+     "|`title.backColor`|text|`\"transparent\"`|Background color behind every item title|",
+     "|`title.icon`|text|`\"fa-calendar\"`|Icon shown before every item title (decorative)|",
+     "|`title.iconColor`|text|`\"#ffcb3d\"`|Color of the title icon (decorative)|",
+     "|`optionsLink.color`|text|`\"#ff0000\"`|Text color of the bottom corner link of every item|",
+     "|`optionsLink.backColor`|text|`\"transparent\"`|Background of that link|",
+     "|`optionsLink.icon`|text|`\"fa-cog\"`|Icon of that link|",
+     "|`optionsLinkTop.color`|text|`\"#ff0000\"`|Text color of the top corner link of every item|",
+     "|`optionsLinkTop.backColor`|text|`\"transparent\"`|Background of that link|",
+     "|`optionsLinkTop.icon`|text|`\"fa-cog\"`|Icon of that link|",
+     "|`height`|number|`385`|Default item height in pixels|",
+     "|`colSpan`|number|`3`|Default item width: how many grid columns an item spans (1–12)|",
+     "|`sizeCorrection`|number|`0`|Pixels subtracted from every item height|",
+     "|`backColor`|text|`\"transparent\"`|Default background color of an item card|",
+     "|`color`|text|`\"inherit\"`|Default text color of an item card|",
+     "|`boxShadow`|boolean|`0`|Drop shadow on the item card|",
+     "|`itemClasses`|text|`\"my-class\"`|A CSS class added to every item card, so you can style items from your application|",
+     "|`isSortable`|boolean|`0`|Allow drag-and-drop reordering of the items — arrow keys reorder the focused item while sorting is enabled (RTL-aware), the order persists from the `sortorder` event|",
+     "|`footprint`|boolean|`1`|Show the plug-in credit line under the dashboard|",
+     "|`refresh`|number|`30`|Refresh the whole dashboard every N seconds; `0` switches auto-refresh off|",
+     "|`items2Submit`|text|`\"chart1,clock1\"`|Comma-separated item IDs your application reads back for its own save logic|",
+     "|`items2SubmitImg`|text|`\"html1\"`|Same, for items with inline images|",
+     "|`errorMessage`|text|`\"Error occured\"`|Message shown when an item fails|",
+     "|`noDataMessage`|text|`\"No data found\"`|Message shown when an item delivers no rows|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    168,
+    137,
+    142
+   ],
+   [
+    "replace",
+    168,
+    169,
+    142,
+    143,
+    [
+     "|Setting|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    143,
+    144
+   ],
+   [
+    "replace",
+    170,
+    198,
+    144,
+    172,
+    [
+     "|`itemID`|text|`\"area-chart1\"`|Stable name of the item; your application can use it to refresh one single item|",
+     "|`itemType`|text|`\"chart\"`|What the item shows: `chart`, `clock`, `map`, `calendar`, `calendarheatmap`, `table`, `list`, `badge`, `card`, `html`, `note`|",
+     "|`title`|text|`\"Event Calendar\"`|The item title|",
+     "|`titleColor`|text|`\"#ff0000\"`|Title text color|",
+     "|`titleBackColor`|text|`\"transparent\"`|Background behind the title|",
+     "|`titleIcon`|text|`\"fa-calendar\"`|Title icon (decorative)|",
+     "|`titleIconColor`|text|`\"#ffcb3d\"`|Color of the title icon (decorative)|",
+     "|`subText1`|text|`\"last refresh: #date#\"`|First optional line under the title|",
+     "|`subText2`|text|`\"UTC-02:00\"`|Second optional line under the title|",
+     "|`backColor`, `color`, `boxShadow`, `itemClasses`|mixed|see dashboard-wide settings|This item's card background, text color, shadow and extra CSS class|",
+     "|`colSpan`|number|`3`|This item's width: grid columns it spans (1–12)|",
+     "|`height`|number|`385`|This item's height in pixels|",
+     "|`sizeCorrection`|number|`0`|Pixels subtracted from this item's height|",
+     "|`isMarked`|boolean|`1`|Highlight this item card|",
+     "|`oversize`|boolean|`0`|Marks the item as oversized; the item adjusts its content box|",
+     "|`isAsync`|boolean|`1`|Fetch this item's data separately via your AJAX callback|",
+     "|`refresh`|number|`30`|Auto-refresh just this item every N seconds|",
+     "|`optionsLink`|text|`\"#\"`|This item's bottom corner link target|",
+     "|`optionsLinkColor`|text|`\"#ff0000\"`|Its text color|",
+     "|`optionsLinkBackColor`|text|`\"transparent\"`|Its background|",
+     "|`optionsLinkIcon`|text|`\"fa-cog\"`|Its icon|",
+     "|`optionsLinkTop`|text|`\"#\"`|This item's top corner link target|",
+     "|`optionsLinkTopColor`|text|`\"#ff0000\"`|Its text color|",
+     "|`optionsLinkTopBackColor`|text|`\"transparent\"`|Its background|",
+     "|`optionsLinkTopIcon`|text|`\"fa-cog\"`|Its icon|",
+     "|`noSanitize`|boolean|`0`|Take this item's HTML as-is instead of escaping it — only for content you control|",
+     "|`itemConfig`|object|see the per-type tables below|This item's settings|",
+     "|`itemData`|array / object|see the data table below|This item's data|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    205,
+    172,
+    179
+   ],
+   [
+    "replace",
+    205,
+    206,
+    179,
+    180,
+    [
+     "|Setting (region `d3JSchart`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    207,
+    180,
+    181
+   ],
+   [
+    "replace",
+    207,
+    218,
+    181,
+    192,
+    [
+     "|—|`type`|text|`area-spline`, `area-line`, `area-step`, `area-spline-range`, `area-line-range`, `area-step-range`, `line`, `spline`, `step`, `bar`, `scatter`, `pie`, `donut`, `gauge`, `polar`, `radar`, `treemap`, `funnel`, `bubble`, `candlestick`, `boxplot`, `bullet`, `heatmap`, `sankey`|The kind of chart that is drawn|",
+     "|`chartTitle`|`chartTitle`|text|`null`|Title drawn inside the chart|",
+     "|`background`|`background`|text|`null`|Background of the plot area|",
+     "|`transitionDuration`|`transitionDuration`|number|`2000`|Animation length in milliseconds when new data arrives|",
+     "|`renderCanvas`|`renderCanvas`|boolean|`1`|Draw axis charts on canvas (massively faster for a lot of values); pie, donut, gauge, polar, radar and treemap always use SVG|",
+     "|`rotateAxis`|`rotateAxis`|boolean|`0`|Swap the x and y axes|",
+     "|`showDataPoints`|`showDataPoints`|boolean|`1`|Show a dot for every point on line-type charts|",
+     "|`showAbsoluteValues`|`showAbsoluteValues`|boolean|`0`|Show absolute values on pie, donut and gauge charts|",
+     "|`threshold`|`threshold`|number|`0.1`|Hide the labels of pie, donut and gauge segments smaller than this share|",
+     "|`axisLabelPosition`|`axisLabelPosition`|text|`inner1`, `inner2`, `inner3`, `outer1`, `outer2`, `outer3`|Where the axis titles sit: inner = close to the plot, outer = outside it|",
+     "|`autoPaddingMargin`|`autoPaddingMargin`|number|`10`|Extra breathing room added to the automatically computed padding|"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    223,
+    192,
+    197
+   ],
+   [
+    "replace",
+    223,
+    224,
+    197,
+    198,
+    [
+     "|Setting (region `d3JSchart.padding`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    198,
+    199
+   ],
+   [
+    "replace",
+    225,
+    229,
+    199,
+    203,
+    [
+     "|`padding.bottom`|`paddingBottom`|number|`40`, `null`|Padding below the plot (room for x labels)|",
+     "|`padding.left`|`paddingLeft`|number|`40`, `null`|Padding left of the plot|",
+     "|`padding.right`|`paddingRight`|number|`40`, `null`|Padding right of the plot|",
+     "|`padding.top`|`paddingTop`|number|`40`, `null`|Padding above the plot|"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    234,
+    203,
+    208
+   ],
+   [
+    "replace",
+    234,
+    235,
+    208,
+    209,
+    [
+     "|Setting (region `d3JSchart.gauge`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    236,
+    209,
+    210
+   ],
+   [
+    "replace",
+    236,
+    244,
+    210,
+    218,
+    [
+     "|`gauge.min`|`gaugeMin`|number|`0`|Lowest value of the gauge|",
+     "|`gauge.max`|`gaugeMax`|number|`100`|Highest value of the gauge|",
+     "|`gauge.type`|`gaugeType`|text|`single`, `multi`|One arc or several concentric arcs|",
+     "|`gauge.width`|`gaugeWidth`|number|`null`|Thickness of the gauge arc|",
+     "|`gauge.arcMinWidth`|`gaugeArcMinWidth`|number|`null`|Minimum thickness of multi-gauge arcs|",
+     "|`gauge.fullCircle`|`gaugeFullCircle`|boolean|`0`|Draw the gauge as a full circle instead of a half arc|",
+     "|`gauge.title`|`gaugeTitle`|text|`null`|Label in the center of the gauge|",
+     "|`gauge.axisLabels`|`gaugeAxisLabels`|boolean|`1`|Show the tick labels under the gauge|"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    247,
+    218,
+    221
+   ],
+   [
+    "replace",
+    247,
+    248,
+    221,
+    222,
+    [
+     "|Setting (region `d3JSchart`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    222,
+    223
+   ],
+   [
+    "replace",
+    249,
+    256,
+    223,
+    230,
+    [
+     "|`grid.x`|`gridX`|boolean|`1`|Grid lines for the x axis|",
+     "|`grid.y`|`gridY`|boolean|`1`|Grid lines for the y axis|",
+     "|`legend.show`|`legendShow`|boolean|`1`|Legend on/off (the demo catalog suppresses it for gauge, treemap, heatmap and sankey — their marks are value-/flow-colored, not series-colored)|",
+     "|`legend.position`|`legendPosition`|text|`bottom`, `right`, `inset`|Where the legend sits (pie and donut read best on the right)|",
+     "|`line.step`|`lineStep`|text|`step`, `step-after`, `step-before`|The stair shape of step and area-step charts|",
+     "|`tooltip.show`|`tooltipShow`|boolean|`1`|Tooltip on/off|",
+     "|`tooltip.grouped`|`tooltipGrouped`|boolean|`0`|Grouped shows all series values of one point in a single tooltip|"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    259,
+    230,
+    233
+   ],
+   [
+    "replace",
+    259,
+    260,
+    233,
+    234,
+    [
+     "|Setting (region `d3JSchart`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    234,
+    235
+   ],
+   [
+    "replace",
+    261,
+    273,
+    235,
+    247,
+    [
+     "|`x.show`|`xShow`|boolean|`1`|X axis visible? (arc-family charts have no x geometry, so the band stays hidden for them)|",
+     "|`x.label`|`xLabel`|text|`\"Month\"`|Title of the x axis|",
+     "|`x.type`|`xType`|text|`indexed`, `category`, `timeseries`|Where the tick values come from: `indexed` generates its own, `category` takes the data values, `timeseries` reads dates|",
+     "|`x.timeFormat`|`xTimeFormat`|text|`\"ts iso\"`|Time format of a `timeseries` x axis (JavaScript notation)|",
+     "|`x.axisHeight`|`xAxisHeight`|number|`40`|Reserved height of the x axis band|",
+     "|`x.tick.cutAfter`|`xTickCutAfter`|number|`10`|Maximum length of a tick label before it is cut|",
+     "|`x.tick.maxNumber`|`xTickMaxNumber`|number|`12`|Maximum number of x ticks|",
+     "|`x.tick.rotation`|`xTickRotation`|number|`45`|Rotation of the tick labels in degrees|",
+     "|`x.tick.autoRotate`|`xTickAutoRotate`|boolean|`1`|Rotate tick labels automatically depending on length and chart size|",
+     "|`x.tick.multiline`|`xTickMultiline`|boolean|`0`|Show tick labels on one or several lines|",
+     "|`x.tick.fit`|`xTickFit`|boolean|`1`|Position ticks according to their x value|",
+     "|`x.tick.timeFormat`|`xTickTimeFormat`|text|`\"%m-%d %H:%M\"`|Time format of the ticks of a `timeseries` x axis|"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    276,
+    247,
+    250
+   ],
+   [
+    "replace",
+    276,
+    277,
+    250,
+    251,
+    [
+     "|Setting (region `d3JSchart`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    251,
+    252
+   ],
+   [
+    "replace",
+    278,
+    288,
+    252,
+    262,
+    [
+     "|`y.label`|`yLabel`|text|`\"Y Axis\"`|Title of the y axis|",
+     "|`y.min`, `y.max`|`yMin`, `yMax`|number|`0`, `300`|Value range of the y axis|",
+     "|`y.log`|`yLog`|boolean|`0`|Logarithmic y axis|",
+     "|`y.unit`|`yUnit`|text|`\"%\"`|Unit suffix appended to the y labels|",
+     "|`y.tick.maxNumber`|`yTickMaxNumber`|number|`10`|Maximum number of y ticks|",
+     "|`y2.label`|`y2Label`|text|`\"Y2 Axis\"`|Title of the second y axis — a series joins it with `\"yAxis\": \"y2\"`|",
+     "|`y2.min`, `y2.max`|`y2Min`, `y2Max`|number|`0`, `100`|Value range of the second y axis|",
+     "|`y2.log`|`y2Log`|boolean|`0`|Logarithmic second y axis|",
+     "|`y2.unit`|`y2Unit`|text|`\"%\"`|Unit suffix of the second y axis|",
+     "|`y2.tick.maxNumber`|`y2TickMaxNumber`|number|`10`|Maximum number of y2 ticks|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    291,
+    262,
+    265
+   ],
+   [
+    "replace",
+    291,
+    292,
+    265,
+    266,
+    [
+     "|Setting (region `d3JSchart.zoom`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    266,
+    267
+   ],
+   [
+    "replace",
+    293,
+    296,
+    267,
+    270,
+    [
+     "|`zoom.enabled`|`zoomEnabled`|boolean|`1`|Allow zooming the chart|",
+     "|`zoom.type`|`zoomType`|text|`subchart`, `scroll`, `drag`|How the user zooms: a subchart below, the scroll wheel, or a drag selection|",
+     "|`zoom.rescale`|`zoomRescale`|boolean|`0`|Re-fit the y axis while zooming|"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    303,
+    270,
+    277
+   ],
+   [
+    "replace",
+    303,
+    304,
+    277,
+    278,
+    [
+     "|Entry field|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    278,
+    279
+   ],
+   [
+    "replace",
+    305,
+    311,
+    279,
+    285,
+    [
+     "|`start` / `end`|text or number|`\"Val 1\"`, `3`|Band boundaries. On a category x axis (`x.type: category`) use the category values — the engine converts them to their category position, and the band covers the categories from `start` to `end` (both inclusive); on an indexed x axis use numbers.|",
+     "|`status`|text|`warning`, `danger`, `info`, `success`|Semantic band color — maps to the theme's status colors (`--ut-status-*`, see \"Theme variables\"). Ignored when `class` is set.|",
+     "|`class`|text|`\"my-band\"`|Raw CSS class for a custom fill — the escape hatch when the four status colors don't fit; the chart renders as SVG whenever regions are configured, so any page CSS can reach the band.|",
+     "|`opacity`|number|`0.1`|Band fill opacity (default: the theme's region fill opacity).|",
+     "|`label`|object|`{\"text\": \"Warning\", \"rotate\": true, \"color\": \"#b71c1c\"}`|Optional band label (billboard region label: `text`, `text.color`, `rotate`, …). The engine centers the label inside its band by default (fills `center: \"x\"` when only `text` is given — billboard would otherwise anchor it at the band's left edge, colliding with the y-axis title); an explicit `center`/`x`/`y` wins.|",
+     "|`axis`|text|`x`, `y`|Axis the band spans (default `x`).|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    318,
+    285,
+    292
+   ],
+   [
+    "replace",
+    318,
+    319,
+    292,
+    293,
+    [
+     "|Setting (region `d3JSchart`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    319,
+    320,
+    293,
+    294
+   ],
+   [
+    "replace",
+    320,
+    323,
+    294,
+    297,
+    [
+     "|`target`|`target`|number or number[]|`150`, `[120, 140, 160]`|A number draws one horizontal line; an array draws one tick per x category|",
+     "|`targetColor`|`targetColor`|text|`\"#d9534f\"`, `null`|Marker colour; `null`/empty resolves the theme's status danger colour (`--ut-status-danger`) at draw time|",
+     "|`targetLabel`|`targetLabel`|text|`\"Target\"`|Label at the right end of the line (single-number shape only)|"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    330,
+    297,
+    304
+   ],
+   [
+    "replace",
+    330,
+    331,
+    304,
+    305,
+    [
+     "|Setting (region `clockOptions`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    332,
+    305,
+    306
+   ],
+   [
+    "replace",
+    332,
+    354,
+    306,
+    328,
+    [
+     "|—|`startDate`|date|`\"2021-04-13T17:19:53\"`|Fix the clock to a point in time; leave empty for the live client time|",
+     "|—|`label`|text|`\"#date#\"`|The label at the top of the clock; `#date#` is replaced by the formatted date|",
+     "|—|`label2`|text|`\"UTC-02:00\"`|The label at the bottom of the clock|",
+     "|—|`dateFormat`|text|`\"DD.Mon.YYYY\"`|Format used by the `#date#` placeholder|",
+     "|`shadows`|`shadows`|boolean|`1`|Drop shadows on hands and circle|",
+     "|`label.labelColor`|`labelColor`|text|`\"#ff0000\"`|Color of the top label|",
+     "|`label.labelColor2`|`labelColor2`|text|`\"#ff0000\"`|Color of the bottom label|",
+     "|`hour.labelColor`|`hourLabelColor`|text|`\"#ff0000\"`|Color of the hours label|",
+     "|`hour.tickColor`|`hourTickColor`|text|`\"#ff0000\"`|Color of the hourly ticks|",
+     "|`second.label`|`secondLabel`|boolean|`0`|Show a label for the seconds|",
+     "|`second.labelColor`|`secondLabelColor`|text|`\"#ff0000\"`|Color of the seconds label|",
+     "|`second.tickColor`|`secondTickColor`|text|`\"transparent\"`|Color of the seconds ticks|",
+     "|`hands.color`|`handColor`|text|`\"#ff0000\"`|Base color of the hands|",
+     "|`hands.hourColor`|`hourHandColor`|text|`\"#ff0000\"`|Color of the hour hand|",
+     "|`hands.minuteColor`|`minuteHandColor`|text|`\"#ff0000\"`|Color of the minute hand|",
+     "|`hands.secondColor`|`secondHandColor`|text|`\"#ff0000\"`|Color of the second hand|",
+     "|`hands.coverSize`|`handsCoverSize`|number|`1`|Size of the cover in the center of the clock|",
+     "|`hands.coverFillColor`|`handCoverFillColor`|text|`\"#000\"`|Fill of that cover|",
+     "|`hands.coverStrokeColor`|`handCoverStrokeColor`|text|`\"transparent\"`|Border of that cover|",
+     "|`circle.width`|`circleWidth`|number|`5`|Thickness of the outer circle|",
+     "|`circle.color`|`circleColor`|text|`\"#fff\"`|Border color of the outer circle|",
+     "|`circle.fillColor`|`circleFillColor`|text|`\"#fff\"`|Fill of the outer circle|"
+    ]
+   ],
+   [
+    "equal",
+    354,
+    359,
+    328,
+    333
+   ],
+   [
+    "replace",
+    359,
+    360,
+    333,
+    334,
+    [
+     "|Setting (region `mapOptions`)|Per-item name|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    361,
+    334,
+    335
+   ],
+   [
+    "replace",
+    361,
+    379,
+    335,
+    353,
+    [
+     "|`tour.enabled`|`tourEnabled`|boolean|`1`|Slowly rotate the globe|",
+     "|`tour.direction`|`tourDirection`|text|`left`, `right`|Rotation direction of the globe|",
+     "|`tour.speed`|`tourSpeed`|number|`2`|Rotation speed|",
+     "|`tour.start`|`tourStart`|number|`-30`|Starting rotation angle|",
+     "|`tour.shadowEffect`|`tourShadowEffect`|boolean|`1`|Shadow effect while rotating|",
+     "|`circles.color`|`circlesColor`|text|`\"#ff0000\"`|Default color of the point circles (per-row values override)|",
+     "|`circles.radius`|`circlesRadius`|number|`5`|Default radius of the point circles|",
+     "|`circles.opacity`|`circlesOpacity`|number|`0.8`|Default opacity of the point circles|",
+     "|`circles.opacityHover`|`circlesOpacityHover`|number|`0.65`|Opacity while hovering a circle|",
+     "|`circles.shadows`|`circlesShadows`|boolean|`0`|Shadow effect on the circles|",
+     "|`map.centerLongitude`|`mapCenterLongitude`|number|`8`|Longitude the projection starts centered on|",
+     "|`map.centerLatitude`|`mapCenterLatitude`|number|`50`|Latitude the projection starts centered on|",
+     "|`map.initialZoom`|`mapInitialZoom`|number|`1`|Starting zoom level|",
+     "|`map.zoomEnabled`|`mapZoomEnabled`|boolean|`1`|Whether the user may zoom the map|",
+     "|`map.color`|`mapColor`|text|`\"#1976d2\"`|Fill color of the countries|",
+     "|`map.stroke`|`mapStroke`|text|`\"#fff\"`|Border color of the countries|",
+     "|`map.strokeWidth`|`mapStrokeWidth`|text|`\"0.5px\"`|Border width of the countries|",
+     "|`map.shadows`|`mapShadows`|boolean|`1`|Shadow effect on the map|"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    384,
+    353,
+    358
+   ],
+   [
+    "replace",
+    384,
+    385,
+    358,
+    359,
+    [
+     "|Setting|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    386,
+    359,
+    360
+   ],
+   [
+    "replace",
+    386,
+    391,
+    360,
+    365,
+    [
+     "|`eventLimitPerDay`|number|`2`|Events shown per day before the \"+n more\" submenu|",
+     "|`viewType`|text|`dayGridMonth`, `dayGridWeek`, `timeGridWeek`, `listWeek`, `listMonth`, `listDay`|The calendar view: month table, week columns, time grid, or list views|",
+     "|`displayTime`|boolean|`1`|Show times, not only dates|",
+     "|`hours12`|boolean|`0`|12-hour or 24-hour display|",
+     "|`timeGridStartTime`|text|`\"06:00:00\"`|Where the time grid is scrolled to|"
+    ]
+   ],
+   [
+    "equal",
+    391,
+    396,
+    365,
+    370
+   ],
+   [
+    "replace",
+    396,
+    397,
+    370,
+    371,
+    [
+     "|Setting (region `table`)|Type|Possible values / example|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    398,
+    371,
+    372
+   ],
+   [
+    "replace",
+    398,
+    415,
+    372,
+    389,
+    [
+     "|`header.text`|text|`\"Column\"`|Header cell text (required per column)|",
+     "|`header.background`|text|`\"#eee\"`|Header cell background|",
+     "|`header.color`|text|`\"#000\"`|Header cell text color|",
+     "|`header.textAlign`|text|`left`, `center`, `right`|Header cell text alignment|",
+     "|`header.border`|text|`\"1px solid #ccc\"`|Header cell border|",
+     "|`cells.background`|text|`null`|Background of every body cell|",
+     "|`cells.color`|text|`null`|Text color of every body cell|",
+     "|`cells.textAlign`|text|`left`, `center`, `right`|Text alignment of every body cell|",
+     "|`cells.border`|text|`null`|Border of every body cell|",
+     "|`evenRow.background`|text|`null`|Background of the even body rows|",
+     "|`evenRow.color`|text|`null`|Text color of the even body rows|",
+     "|`evenRow.textAlign`|text|`left`, `center`, `right`|Text alignment of the even body rows|",
+     "|`evenRow.borderBottom`|text|`null`|Bottom border of the even body rows|",
+     "|`oddRow.background`|text|`null`|Background of the odd body rows|",
+     "|`oddRow.color`|text|`null`|Text color of the odd body rows|",
+     "|`oddRow.textAlign`|text|`left`, `center`, `right`|Text alignment of the odd body rows|",
+     "|`oddRow.borderBottom`|text|`null`|Bottom border of the odd body rows|"
+    ]
+   ],
+   [
+    "equal",
+    415,
+    422,
+    389,
+    396
+   ],
+   [
+    "replace",
+    422,
+    423,
+    396,
+    397,
+    [
+     "|`itemType`|Shape|Fields per row / object|"
+    ]
+   ],
+   [
+    "equal",
+    423,
+    424,
+    397,
+    398
+   ],
+   [
+    "replace",
+    424,
+    435,
+    398,
+    409,
+    [
+     "|`chart`|list of series|`seriesID` (required, names the series), `label`, `type`/`yAxis` (`y` or `y2`), `x` values (required), `y` values (required); candlestick adds `open`/`high`/`low`/`close`, area-range adds `high`/`mid`/`low`, bubble adds `z` (radius), boxplot adds the boxValues-prefixed flat quintile keys `boxValuesMin`/`boxValuesP25`/`boxValuesMedian`/`boxValuesP75`/`boxValuesP95`/`boxValuesMax` (the engine assembles them per cell); heatmap/sankey use the plain scalar shape — one row per y-category (seriesID) / source node, `x` = category / target node; optional `color`, `link`, `linkTarget`, `tooltip`, and the data-borne target fields `target`/`targetColor` (per-row reference values — see \"Chart — targets\")|",
+     "|`calendar`|list of events|`title`, `start`, `end` (required); optional `color`, `textColor`, `link`, `linkTarget`, `details` (tooltip text)|",
+     "|`map`|list of points|`radius`, `latitude`, `longitude`; optional `color`, `tooltip`, `link`, `linkTarget`|",
+     "|`calendarheatmap`|list of days|`date` (ISO), `value` (drives the color scale); optional `color`, `link`, `linkTarget`, `tooltip`|",
+     "|`table`|object `{header, data}`|`header`: one entry per column (`text` required, plus `background`, `color`, `textAlign`, `border`); `data`: the rows, each cell with the same fields|",
+     "|`list`|list of rows|`title`, `text`; grouping via `group`, `groupColor`, `groupBackColor`; icon via `icon`/`iconText`/`iconColor`/`iconBackColor`; `link`, `linkTarget`|",
+     "|`badge`|list of KPI badges|`title`, `titleColor`, `icon`, `iconColor`, `value`, `valueColor`, `link`, `linkTarget`|",
+     "|`card`|list of cards|`icon`/`iconText`/`iconColor`/`iconBackColor`, `value`, `valueSmall`, `footer`, `link`, `linkTarget`|",
+     "|`html`|list of frames (slideshow)|`html` (required), `duration` (seconds until the next frame)|",
+     "|`note`|object|`text` — the note editor content|",
+     "|`clock`|not used|the clock's content travels via the settings above (`startDate`, `label`, `label2`)|"
+    ]
+   ],
+   [
+    "equal",
+    435,
+    444,
+    409,
+    418
+   ],
+   [
+    "replace",
+    444,
+    445,
+    418,
+    419,
+    [
+     "|Variable|Harness default (bridge.css)|What it controls|"
+    ]
+   ],
+   [
+    "equal",
+    445,
+    446,
+    419,
+    420
+   ],
+   [
+    "replace",
+    446,
+    452,
+    420,
+    426,
+    [
+     "|`--ut-component-background-color`|`#fff`|Item card background; also the halo stroke behind billboard axis/legend text so labels stay readable over the card|",
+     "|`--ut-component-text-default-color`|`#000`|Item card text color; billboard axis, tick and legend label fill|",
+     "|`--ut-component-border-color`|`rgba(0,0,0,.075)`|Item card border; table header/body cell borders; the clock's outer ring|",
+     "|`--ut-component-border-radius`|`12px`|Item card corner rounding (and the marked-item flag corner, billboard tooltip); `--a-button-border-radius` derives from it for the corner options links|",
+     "|`--ut-component-border-width`|`0px`|Item card border width — the col box contract: the item element subtracts this from its content height so every col lands exactly on its declared min-height|",
+     "|`--ut-component-box-shadow`|`0 1.5rem 3rem -1.5rem rgba(0,0,0,0.3)`|Item card drop shadow; billboard tooltip shadow|"
+    ]
+   ],
+   [
+    "equal",
+    452,
+    455,
+    426,
+    429
+   ],
+   [
+    "replace",
+    455,
+    456,
+    429,
+    430,
+    [
+     "|Variable|Harness default (bridge.css)|What it controls|"
+    ]
+   ],
+   [
+    "equal",
+    456,
+    457,
+    430,
+    431
+   ],
+   [
+    "replace",
+    457,
+    462,
+    431,
+    436,
+    [
+     "|`--ut-text-subheading-xs-font-size` / `-font-weight` / `-line-height`|`1rem` / `700` / `1.25rem`|Item title (`.bida-item-title-text`)|",
+     "|`--ut-text-body-xs-font-size` / `-line-height`|`.75rem` / `1rem`|HTML item body, chart tooltip, note editor body, engine tooltip (`.rw-tooltip`)|",
+     "|`--ut-text-body-sm-font-size` / `-line-height`|`.875rem` / `1rem`|List item title, table cells, note ` `|",
+     "|`--ut-text-body-lg-font-size` / `-line-height`|`1.125rem` / `1.5rem`|Note ` `|",
+     "|`--ut-base-font-size` / `--ut-base-line-height`|`1rem` / `1.25rem`|Theme base-metric tokens, defined for completeness — dashboard body text inherits the host page's font, so these matter mainly on host pages that consume UT tokens|"
+    ]
+   ],
+   [
+    "equal",
+    462,
+    465,
+    436,
+    439
+   ],
+   [
+    "replace",
+    465,
+    466,
+    439,
+    440,
+    [
+     "|Variable|Harness default (bridge.css)|What it controls|"
+    ]
+   ],
+   [
+    "equal",
+    466,
+    467,
+    440,
+    441
+   ],
+   [
+    "replace",
+    467,
+    473,
+    441,
+    447,
+    [
+     "|`--a-base-font-family`|system font stack|SVG text in charts and the clock labels|",
+     "|`--u-color-1` … `--u-color-10` (+ `--u-color-N-contrast`)|Iris palette|The multi-series chart color pattern (the engine wraps series indices modulo 10 onto the palette); badge default icon color|",
+     "|`--ut-palette-primary`|`#00688c`|Hover tint of card/list/table rows and the keyboard focus ring; default fill of map point circles, uncolored calendar events and list group headers|",
+     "|`--ut-body-nav-background-color` / `--ut-body-nav-text-color`|`#302d2a` / `#fff`|The theme's navbar color pair — the dashboard reuses it for the billboard tooltip body/header and the engine tooltip background|",
+     "|`--ut-body-text-color`|`#212121`|Clock label fill; billboard gauge min/max arcs and button glyphs|",
+     "|`--a-button-border-radius` (and the `--a-button-*` family)|derived from `--ut-component-border-radius`|Corner rounding of the item corner options links; the `.t-Button` rules in bridge.css (harness navbar buttons) consume the rest of the family (background, hover, border, font size, padding)|"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    476,
+    447,
+    450
+   ],
+   [
+    "replace",
+    476,
+    477,
+    450,
+    451,
+    [
+     "|Variable|Harness default (bridge.css)|What it controls|"
+    ]
+   ],
+   [
+    "equal",
+    477,
+    478,
+    451,
+    452
+   ],
+   [
+    "replace",
+    478,
+    482,
+    452,
+    456,
+    [
+     "|`--ut-status-warning`|`#d59e00`|Fill of chart region bands with `status: \"warning\"` (`.bida-chart-region--warning`, `css/items/charts.css`)|",
+     "|`--ut-status-danger`|`#b71c1c`|Fill of chart region bands with `status: \"danger\"`|",
+     "|`--ut-status-info`|`#4ea5d9`|Fill of chart region bands with `status: \"info\"`|",
+     "|`--ut-status-success`|`#248347`|Fill of chart region bands with `status: \"success\"`|"
+    ]
+   ],
+   [
+    "equal",
+    482,
+    488,
+    456,
+    462
+   ]
+  ],
+  "at": "2026-12-24"
  }
 }

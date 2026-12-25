@@ -3791,5 +3791,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1a6325e5f420": {
+  "identity": {
+   "one_liner": "面向自有软件发布的开源防御型 MCP 服务与 CLI，对抗 AI 逆向工程代理",
+   "review": "BLA 是一个开源防御工具，包含 MCP 服务器和 CLI，针对 JS/TS、Electron ASAR、WASM、Python、原生二进制、SQLite、GGUF/Safetensors、Android DEX 等格式，运行 audit→protect→verify 流程对 AI 逆向代理提高分析成本。适合需将业务逻辑发布到用户可控设备的开发者。README 明确说明它不提供白盒密码学保密性，也不阻止调高预算的_retry_；仅限对自有或授权软件使用。",
+   "highlights": [
+    "支持通过 npx 运行 harden 命令，自动发现 dist/、.asar、.wasm、.sqlite、.safetensors 等构建产物，默认 --apply 仅覆盖已识别的构建输出文件而不改动源码",
+    "提供 MCP 工具链（bla_weave_plan、bla_verify_weave、bla_harden、bla_verify 等）供编码代理编排闭环防御流程，并可用 setup/doctor 命令注册和验证握手",
+    "提供 Vite/Rollup/Webpack/esbuild 打包插件，在打包阶段处理 JS chunk 并以 VLQ v3 honey SourceMaps 替换 SourceMaps"
+   ],
+   "use_cases": [
+    "需要将含业务逻辑的 JS/TS、Electron 或 Python 构建产物发布到用户可控设备，并能在发布前对加固后的版本运行测试的场景",
+    "已接入 MCP 的编码代理工作流中，通过提示词让代理自动执行加固、预览、确认与测试的闭环流程",
+    "发布前需检测调试器（CDN/Frida 等）附着、加固 Electron V1 Fuses，或打包时替换 SourceMaps 的 CI/打包流程"
+   ]
+  },
+  "sha": "1a6325e5f420",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aa1e391e5a9d": {
+  "identity": {
+   "one_liner": "自托管安全图谱，基于 ClickHouse 统一云、代码与身份上下文",
+   "review": "Vulngraph 是一个 Apache-2.0 的自托管安全图谱系统，将云资源、权限、代码仓库与软件的连接关系、安全发现和变更历史存入 ClickHouse，在内存中做图遍历。供产品安全、云安全和检测响应团队使用；内置 Web UI 与只读 Cypher，外部代理通过 MCP 连接，修复提案需人工批准。运行需 Docker Compose v2.24+ 和约 6 GB 内存。",
+   "highlights": [
+    "连接 AWS、GCP、Azure、Oracle Cloud、Kubernetes、GitHub、Cloudflare、Okta 和 Google Workspace，提供约 950 项检查并映射 CIS Benchmarks 与 AWS FSBP",
+    "提供 MCP 端点，支持 OAuth 或 API key 连接代理，可限制其可用工具与云账号，修复提案需人工批准后才执行",
+    "通过 GitHub webhooks、CloudTrail 写入、EC2 安全组变更等事件触发刷新图谱；库存、图查询与确定性评分不产生 LLM 推理费用"
+   ],
+   "use_cases": [
+    "追踪代码仓库与暴露工作负载之间的关联，识别攻击路径",
+    "调查云环境身份与访问路径，按暴露度和影响范围排序发现项",
+    "为接入 MCP 的代理提供只读安全证据，由人工审批代理提出的修复方案"
+   ]
+  },
+  "sha": "aa1e391e5a9d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e11838642872": {
+  "identity": {
+   "one_liner": "基于125M销售行的超市需求预测与补货项目，含dbt数仓与FastAPI应用",
+   "review": "Shelfcast使用厄瓜多尔连锁超市54家门店1.25亿行销售数据，生成未来两周的逐店逐品销售预测并转换为订单建议，同时用LightGBM分类器标记可能的销量激增日。数据链路包含Python摄取、dbt数仓、Databricks特征表，最终通过FastAPI提供页面与JSON API。项目自称已完结，原始数据未包含在仓库中，需按说明自行下载。",
+   "highlights": [
+    "dbt数仓包含staging、intermediate、marts三层共18个模型和49个数据测试，同一dbt项目可在PostgreSQL和Databricks两平台运行",
+    "最终预测模型为LightGBM（Tweedie目标，19个特征），经Optuna调参，模型经MLflow registry版本化，批量评分写入PostgreSQL serving schema",
+    "附带Power BI报表（3页，含按城市的行级安全）和FastAPI应用，以Docker镜像发布，GitHub Actions在每次推送时运行29个测试"
+   ],
+   "use_cases": [
+    "零售连锁场景下按门店×单品×日期粒度的需求预测与订货量计算",
+    "学习以真实大数据量为对象的ELT流程、dbt数仓分层与数据质量核查",
+    "参考覆盖摄取、特征工程、训练、MLflow追踪到API服务的端到端MLOps流水线实现"
+   ]
+  },
+  "sha": "e11838642872",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4069,5 +4069,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0c3c7e94576c": {
+  "identity": {
+   "one_liner": "自托管的运行时数据治理层，对41+数据源实施行级安全、列掩码与MCP管控。",
+   "review": "Classifyre 以 Apache-2.0 许可自托管部署（Docker/Kubernetes/OpenShift），在自建查询与治理层内对跨源数据实施行过滤、列掩码和受限字段硬阻断，并把跨源 SQL 或既有 dbt/Databricks/Snowflake/Spark 表封装为符合 Bitol ODPS v1.1 与 ODCS v3.2 的 Data Product。数据无需迁移或重写管道；通过 PostgreSQL 兼容的 TLS 网关（端口 5433）向 Power BI、Excel、Tableau 等 ODBC 客户端提供访问，并提供 13 个基于个人令牌的 MCP 工具供 AI 代理按登录用户 IdP 权限查询。",
+   "highlights": [
+    "支持 41 个内置连接器加 Python 自定义连接器 SDK，覆盖数据库、湖仓、NoSQL、SaaS 等 42 种源类型",
+    "提供行级安全、五种列掩码（redacted/last four/salted hash/empty/hidden）与 Restricted 字段硬阻断，不复制不迁移数据",
+    "以 Bitol ODPS v1.1 + ODCS v3.2 格式导入导出 Data Product，内置正则、Python、本地 CPU AI 与私有 LLM 的 PII/密钥检测"
+   ],
+   "use_cases": [
+    "为 Power BI、Excel、Tableau、DBeaver 等客户端提供带掩码与行过滤的实时只读访问",
+    "让 Claude、ChatGPT、Copilot、Cursor 等 AI 代理通过个人令牌 MCP 工具在用户自身权限下查询受治理数据",
+    "需 GDPR 等欧洲合规要求、可气隙部署的自托管数据治理场景"
+   ]
+  },
+  "sha": "0c3c7e94576c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b6bb6947e91": {
+  "identity": {
+   "one_liner": "基于 Ollama 与 PyTorch 的本地模型观察与单变量对照实验桌面工作台",
+   "review": "Latent Lab 是一个 Windows 桌面应用，用于本地观察 AI 模型推理耗时与训练过程。它把 Ollama 推理的三段耗时、PyTorch 训练的损失与梯度曲线、逐层激活探针数据放在同一界面，以「研究问题」为中心组织实验，通过冻结配置与事件流落盘支持单变量对照核验。适合在本地跑模型并想留存实验记录的个人使用者；训练在子进程中执行，界面与运行相互隔离。",
+   "highlights": [
+    "将 Ollama 推理耗时拆分为模型加载、处理输入、生成输出三段，并区分服务端原生报告与客户端测得指标",
+    "PyTorch 训练任务在独立子进程中运行，实时采集损失、梯度范数、各层梯度热力图与关键步骤快照，边跑边追加写入本地文件",
+    "支持单变量批量串行扫参（2–12 组候选值）及导出含 SHA-256 校验清单的自包含 .zip 实验包"
+   ],
+   "use_cases": [
+    "对照短文与长文输入在本地模型上的推理耗时分布",
+    "观察字符级 Transformer 训练中学习率等参数变化时的损失、梯度与注意力演化",
+    "以单变量方式扫过一组参数并生成敏感度汇总与可分享的研究报告"
+   ]
+  },
+  "sha": "7b6bb6947e91",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

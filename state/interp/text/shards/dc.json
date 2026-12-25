@@ -3793,5 +3793,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c58a4fe3e5fe": {
+  "identity": {
+   "one_liner": "基于 Effect v4 的 monorepo，构建带引用溯源的 IP 律师文档工作台",
+   "review": "beep-effect 是一个公开的 Effect v4 monorepo，用于开发 Prose-to-Proof——面向单人知识产权执业者的引用溯源工作台：文档输入后由模型提出候选论断，引用片段须复现原文，并经律师批准后写入实践记忆。代码主要由编码代理编写，人负责运营，所有变更通过 CI 门禁（覆盖率、安全扫描、JSDoc 棘轮等）合入 main，代理工具调用采用默认拒绝授权并记录在哈希链式追加日志中。运行需 Bun 环境，依赖约 200 个包。",
+   "highlights": [
+    "引用溯源机制：模型提出的引文片段须复现原文才能跨过边界，机器输出无引用权威",
+    "代理执行采用默认拒绝授权，每次裁决（含拒绝）写入哈希链式、仅追加的执行记录",
+    "领域代码全量使用 Effect v4：无 async/await 与 try/catch，错误为类型化值，Schema 作为形状与持久化的单一来源"
+   ],
+   "use_cases": [
+    "单人知识产权执业中处理 office actions、matters、claims、deadlines 等文档并生成带精确来源的候选论断",
+    "通过本地只读 MCP 服务器（apps/practice-kg-mcp）让 Claude Desktop 查询本地实践图谱",
+    "研究以代理编写代码、人在 CI 门禁与审查约束下运营的 monorepo 工程实践形态"
+   ]
+  },
+  "sha": "c58a4fe3e5fe",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "326681bd9930": {
+  "identity": {
+   "one_liner": "面向 Windows 的本地音乐播放器，管理曲库、歌词、封面与 ID3 标签",
+   "review": "CHOREA（χορεία）是一个基于 Python 的 Windows 桌面音乐播放器，包含本地曲库、同步歌词、封面搜索与元数据编辑功能。它读取文件中的实际标签与内嵌封面，写入标签时不改动音频字节，并在每次修改前生成 .bak 备份。数据存于 %LOCALAPPDATA% 下的 SQLite 数据库，需 Windows 10/11，可通过 PowerShell 脚本、压缩包或源码安装。",
+   "highlights": [
+    "提供增量扫描的本地曲库，按磁盘目录结构展示，支持按歌词内容搜索与虚拟列表渲染",
+    "从 LRCLIB 自动查找 LRC 同步歌词，支持逐行高亮、点击跳转时间戳及手动编辑",
+    "写入标签时仅修改标签与封面字段，音频数据逐字节复制，修改前自动生成 .bak 备份"
+   ],
+   "use_cases": [
+    "在 Windows 上按文件夹结构管理大量本地音乐文件并批量编辑 ID3 标签",
+    "为歌曲匹配并手动编辑带时间戳的 LRC 歌词",
+    "需要保留原始音频、修改标签前有备份机制的音乐文件整理"
+   ]
+  },
+  "sha": "326681bd9930",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

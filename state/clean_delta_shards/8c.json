@@ -58935,5 +58935,987 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "48bba62d0aa0+2": {
+  "fn": "TulipFarm/keep",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Keep: memory your agents can"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    16,
+    2,
+    12,
+    [
+     " Release",
+     " CI",
+     " Image",
+     " Container image: ghcr.io/tulipfarm/keep",
+     " Crates.io: keep-rs",
+     " License: MIT",
+     " Written in Rust",
+     " MCP server",
+     " Status: research preview",
+     " GitHub stars"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    12,
+    13
+   ],
+   [
+    "replace",
+    17,
+    24,
+    13,
+    18,
+    [
+     " Website ·",
+     " Docs ·",
+     " GitHub ·",
+     " Issues ·",
+     " TulipFarm"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    35,
+    18,
+    29
+   ],
+   [
+    "replace",
+    35,
+    38,
+    29,
+    32,
+    [
+     " of every session (preferences, standing instructions, project conventions).",
+     " Every change is an immutable revision with compare-and-swap and",
+     " non-overlapping merges, so memory can be reviewed, diffed and rolled back."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    32,
+    33
+   ],
+   [
+    "replace",
+    39,
+    41,
+    33,
+    35,
+    [
+     " facts derived from it, searchable on demand. Facts keep their provenance and",
+     " validity over time instead of being silently overwritten."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    45,
+    35,
+    39
+   ],
+   [
+    "replace",
+    45,
+    48,
+    39,
+    42,
+    [
+     " state (`keep-memory`) stays separate from append-only episodic history",
+     " (`keep-knowledge`). Memory files round-trip byte for byte with stable entry",
+     " identities, revision history, and safe undo."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    42,
+    43
+   ],
+   [
+    "replace",
+    49,
+    53,
+    43,
+    47,
+    [
+     " time* (when it was true in the world) and *known time* (when Keep learned or",
+     " stopped believing it), with explicit `active`, `superseded`, and `disputed`",
+     " states, deterministic contradiction handling, and exact character-span",
+     " citations back to the source episode."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    47,
+    48
+   ],
+   [
+    "replace",
+    54,
+    60,
+    48,
+    54,
+    [
+     " untrusted data in single-line JSON blocks to defend against prompt injection,",
+     " and export refuses agent-instruction filenames (`AGENTS.md`, `CLAUDE.md`,",
+     " `.github/`) by default. Retrieval and the book index enforce partition",
+     " permissions before ranking (and replay supersession under source allowlists).",
+     " Forgetting removes content across revisions, trash, receipts, and vectors,",
+     " recording a content-free erasure journal that replays after backup restores."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    54,
+    55
+   ],
+   [
+    "replace",
+    61,
+    65,
+    55,
+    59,
+    [
+     " enforces preregistered SHA-256-pinned manifests, sealed holdouts, equal-token",
+     " baselines (`bm25-6k`, `dense-6k`), length-only fit masks, calibrated judges,",
+     " and explicit error/unavailable states that are never dropped from",
+     " denominators."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    59,
+    60
+   ],
+   [
+    "replace",
+    66,
+    69,
+    60,
+    63,
+    [
+     " shared conformance suites across `in-memory`, `pgvector`, and `Qdrant`,",
+     " constant-time scoped token auth, TLS by default for remote databases,",
+     " bounded local ONNX CPU controls, and content-addressed vector reuse."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    78,
+    63,
+    72
+   ],
+   [
+    "replace",
+    78,
+    79,
+    72,
+    73,
+    [
+     "The agent follows install.md: it checks"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    93,
+    73,
+    87
+   ],
+   [
+    "replace",
+    93,
+    96,
+    87,
+    90,
+    [
+     "from the latest release. See",
+     "Connecting coding agents for the manual steps. On",
+     "a small or shared host, CPU use lists the settings"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    108,
+    90,
+    102
+   ],
+   [
+    "replace",
+    108,
+    121,
+    102,
+    115,
+    [
+     "|Crate|Purpose|",
+     "|---|---|",
+     "|`keep-core`|Domain types for Memory files, revisions, episodes and facts; content hashing|",
+     "|`keep-providers`|Chat, embedding and tokenizer traits; deterministic mock providers; an OpenAI-compatible client that refuses to dispatch unless explicitly allowed; budget caps|",
+     "|`keep-store`|Lexical (BM25) and vector index contracts with in-memory implementations|",
+     "|`keep-postgres`|pgvector adapter|",
+     "|`keep-qdrant`|Qdrant adapter|",
+     "|`keep-memory`|The Memory primitive: lossless Markdown entries, revisions, compare-and-swap edits, trash, undo, forget, context assembly, export and import|",
+     "|`keep-ledger`|Postgres storage for Memory, with its own migrations|",
+     "|`keep-knowledge`|The Knowledge primitive: bi-temporal facts with evidence, hybrid search, a permission-safe book index and forgetting. See docs/knowledge.md|",
+     "|`keep-bench`|The benchmark harness library and `keep-bench` CLI|",
+     "|`keep-server`|The `keep` binary: Memory and Knowledge for coding agents over MCP (stdio) and HTTP. See docs/server.md|",
+     "|`keep-rs`|Standalone Rust HTTP client SDK (`keep-rs` on crates.io) for `keep serve`: typed Memory, Knowledge, scoped clients and error handling. See crates/keep-rs/README.md|"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    115,
+    118
+   ],
+   [
+    "replace",
+    124,
+    125,
+    118,
+    119,
+    [
+     "docs/memory.md for how Memory works."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    176,
+    119,
+    170
+   ],
+   [
+    "replace",
+    176,
+    177,
+    170,
+    171,
+    [
+     "confirmation; see docs/benchmarks/running-g0.md."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    191,
+    171,
+    185
+   ],
+   [
+    "replace",
+    191,
+    192,
+    185,
+    186,
+    [
+     "see docs/benchmarks/running-g2.md."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    202,
+    186,
+    196
+   ],
+   [
+    "replace",
+    202,
+    203,
+    196,
+    197,
+    [
+     "Run with Docker Compose."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    210,
+    197,
+    204
+   ],
+   [
+    "replace",
+    210,
+    211,
+    204,
+    205,
+    [
+     "through `keep mcp --server`. The installer does this for"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    223,
+    205,
+    217
+   ],
+   [
+    "replace",
+    223,
+    224,
+    217,
+    218,
+    [
+     "allowlists. Each release publishes a container image at"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    218,
+    219
+   ],
+   [
+    "replace",
+    225,
+    226,
+    219,
+    220,
+    [
+     "docs/server.md covers storage, scopes, the tool list,"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    228,
+    220,
+    222
+   ],
+   [
+    "replace",
+    228,
+    229,
+    222,
+    223,
+    [
+     "See docs/benchmarks/methodology.md for how"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    236,
+    223,
+    230
+   ],
+   [
+    "replace",
+    236,
+    241,
+    230,
+    235,
+    [
+     "|Language|Package|Docs|",
+     "|---|---|---|",
+     "|Rust|`keep-rs`|crates/keep-rs/README.md|",
+     "|TypeScript|`@tulipfarm/keep-sdk`|sdks/typescript/README.md|",
+     "|Python|`keep-sdk`|sdks/python/README.md|"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    252,
+    235,
+    246
+   ],
+   [
+    "replace",
+    252,
+    267,
+    246,
+    247,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    269,
+    247,
+    249
+   ],
+   [
+    "replace",
+    269,
+    270,
+    249,
+    250,
+    [
+     "See crates/keep-rs/README.md for full usage and"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    275,
+    250,
+    255
+   ],
+   [
+    "replace",
+    275,
+    277,
+    255,
+    257,
+    [
+     "Actions. You need the GitHub CLI and, for a",
+     "preview of the version and notes, git-cliff."
+    ]
+   ],
+   [
+    "equal",
+    277,
+    285,
+    257,
+    265
+   ],
+   [
+    "replace",
+    285,
+    286,
+    265,
+    266,
+    [
+     "Release workflow. That workflow:"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    266,
+    267
+   ],
+   [
+    "replace",
+    287,
+    289,
+    267,
+    269,
+    [
+     "1. Writes CHANGELOG.md and the Cargo version in a release",
+     " commit."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    290,
+    269,
+    270
+   ],
+   [
+    "replace",
+    290,
+    292,
+    270,
+    272,
+    [
+     " commit for `linux/amd64` and `linux/arm64`, tagged `X.Y.Z`, `X.Y` and",
+     " `latest`."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    272,
+    273
+   ],
+   [
+    "replace",
+    293,
+    294,
+    273,
+    274,
+    [
+     " the GitHub release."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    314,
+    274,
+    294
+   ],
+   [
+    "replace",
+    314,
+    318,
+    294,
+    298,
+    [
+     "- Releases: GitHub releases, CHANGELOG.md, container image",
+     "- Install: install.md (for agents), install.sh",
+     "- Docs: Server, Memory, Knowledge, Benchmark methodology",
+     "- SDKs: Rust (`keep-rs`), TypeScript (`@tulipfarm/keep-sdk`), Python (`keep-sdk`)"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    320,
+    298,
+    300
+   ],
+   [
+    "replace",
+    320,
+    327,
+    300,
+    301,
+    [
+     "MIT. See LICENSE. Benchmark datasets have their own"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    329,
+    301,
+    303
+   ],
+   [
+    "replace",
+    329,
+    337,
+    303,
+    304,
+    [
+     " <a href=\"https://tulipfarm.ai\">"
+    ]
+   ],
+   [
+    "equal",
+    337,
+    338,
+    304,
+    305
+   ],
+   [
+    "replace",
+    338,
+    344,
+    305,
+    315,
+    [
+     " TulipFarm — Build and run business operations with agents",
+     "",
+     " </a>",
+     "",
+     "|Project|Description|",
+     "|---|---|",
+     "|**TulipFarm**|Open-source workspace for business operations with agents, records, knowledge & workflows|",
+     "|**Huntsman**|Self-hosted Go + Lightpanda web scraper with Firecrawl-compatible API & MCP server|",
+     "|**Spawnbox**|Self-hosted microVM sandboxes (Firecracker & gVisor) for AI agents, written in Rust|",
+     "|**Sprõut**|Accessible React 19 + Base UI + Tailwind CSS 4 component library|"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "d7844ab00cf0+2": {
+  "fn": "BryanPinheiro77/acelera-news",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "Acelera News"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    8,
+    2,
+    3,
+    [
+     " Acelera News "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    3,
+    4
+   ],
+   [
+    "replace",
+    9,
+    13,
+    4,
+    6,
+    [
+     " Technology news and research from Brazil and around the world, ",
+     " with original sources always within reach."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    6,
+    7
+   ],
+   [
+    "replace",
+    14,
+    21,
+    7,
+    12,
+    [
+     " CI on main",
+     " Go 1.26",
+     " Next.js 16",
+     " PostgreSQL 18",
+     " MIT license"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    12,
+    13
+   ],
+   [
+    "replace",
+    22,
+    31,
+    13,
+    18,
+    [
+     " Run locally ·",
+     " Current capabilities ·",
+     " Roadmap ·",
+     " Documentation ·",
+     " Contribute"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    35,
+    18,
+    22
+   ],
+   [
+    "replace",
+    35,
+    36,
+    22,
+    23,
+    [
+     "> **Live at aceleranews.com.br.** Collection, evidence checking, automatic publication, AI-written texts and translations run in production under persistent attempt and dollar budgets. Contradicted stories and operational or budget failures stay withheld; a qualifying outlet story without independent confirmation is published credited to its outlet. Sections below may describe earlier boundaries; see docs/HANDOFF.md for the current status."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    23,
+    26
+   ],
+   [
+    "replace",
+    39,
+    49,
+    26,
+    36,
+    [
+     "|Area|Implemented|Runtime boundary|",
+     "|---|---|---|",
+     "|Reading|Landing, News at `/feed`, Papers at `/papers`, topic pages at `/topics/{id}` and internal reading at `/articles/{id}`. Responsive cards, a mobile editorial list and reading-position restoration on return.|Public queries return only evidence-passed, published content. Returning to the feed checks the loaded range again, so withdrawn articles stay absent.|",
+     "|Discovery|Go/PostgreSQL topic and type filters, multiple topics per article, date-ordered pagination with cursors bound to the selected filters (the legacy API mode keeps ID order).|Story topics come from the AI extraction step of evidence checking; primary papers take topics from their metadata.|",
+     "|Reader preferences|System/light/dark themes; Portuguese, English and Spanish interface dictionaries; language cookie and per-article tab-memory overrides.|Feed titles/summaries are translated into the three locales and AI-written texts are written per language; the original stays available and labeled.|",
+     "|In-page updates|Visible-tab polling every 60 seconds, with a notice to apply new results while preserving the loaded reading window.|Safe application-release updates and reading-state preservation remain separate design work.|",
+     "|Sources and papers|Bounded RSS/Atom news collection, arXiv papers (daily cap), SBC journal papers and CISA KEV security advisories, with idempotent storage. arXiv and SBC papers are read from HTML or PDF; PDF text extraction runs in an isolated, resource-limited process.|Only admitted sources are collected. Titles, summaries, abstracts and advisory records are stored; full text fetched to write a text is processed temporarily and not stored.|",
+     "|Verification and publication|Live DeepSeek extraction, web evidence search and assessment, immutable verification history and atomic publication/correction/withdrawal.|Contradicted stories and operational or budget failures stay withheld; qualifying stories without confirmation are credited to their outlet. A passing check is not proof of truth.|",
+     "|Translation and AI|AI-written news texts and paper/advisory explanations with credited pages and a copy guard; title/summary and text translations; persistent attempt/dollar budgets.|Paid calls run only within the approved daily/monthly budgets and price review window.|",
+     "|Newsletter|AI-assessed weekly ranking; local consent/confirmation, unsubscribe, retention, Portuguese edition and single-attempt delivery continuation.|Real mail, automatic scheduling and provider execution remain disabled. The delivery continuation awaits independent review and CI; see the contract.|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    36,
+    37
+   ],
+   [
+    "replace",
+    50,
+    51,
+    37,
+    38,
+    [
+     "The public roadmap tracks what comes next: automatic publication, background translations, optional accounts, topic interests, a personalized feed, notifications and an assistant that starts with the published Acelera News catalog. These are planned capabilities."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    76,
+    38,
+    63
+   ],
+   [
+    "replace",
+    76,
+    77,
+    63,
+    64,
+    [
+     "The browser never receives database or provider credentials. Original source links, languages, dates and provenance are preserved. Internal reading starts with admitted summaries; research abstracts have a separate permission. External content is untrusted data, and missing evidence withholds publication. See the architecture, verification contract and source boundaries."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    121,
+    64,
+    108
+   ],
+   [
+    "replace",
+    121,
+    127,
+    108,
+    114,
+    [
+     "|Open locally|Purpose|",
+     "|---|---|",
+     "|Landing|Project introduction|",
+     "|News / Papers|Publication-filtered reading; initially empty|",
+     "|Visual preview|Development-only fictional content for exploring the interface|",
+     "|Liveness / Readiness|Process health / PostgreSQL availability|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    114,
+    115
+   ],
+   [
+    "replace",
+    128,
+    129,
+    115,
+    116,
+    [
+     "Optional InfoQ collection uses the environment loaded in the API terminal: `make collect-dry-run` fetches without database writes; `make collect` persists admitted metadata as withheld candidates. Neither starts a schedule or enables publication. See backend operation before collecting."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    152,
+    116,
+    139
+   ],
+   [
+    "replace",
+    152,
+    153,
+    139,
+    140,
+    [
+     "Replace the placeholders with disposable test-database settings. The tests create and remove random isolated schemas. Without `TEST_DATABASE_URL`, database tests skip; that is not database validation. Opt-in browser regressions live in the web tests directory; each harness documents its local server/fixture requirements and stays separate from the default Node test command."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    140,
+    141
+   ],
+   [
+    "replace",
+    154,
+    155,
+    141,
+    142,
+    [
+     "The CI workflow runs Go, PostgreSQL, frontend and browser jobs on pull requests and pushes to `main`. It includes static analysis, dependency audits and coverage reports. Playwright runs the reading flows in Chromium, Firefox and WebKit against a production Next.js build and a Go API backed by disposable PostgreSQL. The mobile reader test includes automated accessibility checks with axe. See the CI guide for local browser setup and proposed branch protection."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    158,
+    142,
+    145
+   ],
+   [
+    "replace",
+    158,
+    168,
+    145,
+    155,
+    [
+     "|Start here|Read more|",
+     "|---|---|",
+     "|Product and work to pick up|Product brief · Public roadmap · Open issues|",
+     "|System design|Architecture · Decision records|",
+     "|Operations|Deploy runbook · Incident playbook · Pipeline report|",
+     "|Backend and reading|API operation · Discovery · Internal reading|",
+     "|Sources and research|Source registry · arXiv integration · CVE source research|",
+     "|AI and translation|Evidence contract · Translation storage · Generation · Quality evaluation · Provider budgets|",
+     "|Interface and identity|Design system · Language preferences · Fluid UI evaluation · Open Graph|",
+     "|Continuing a contribution|Contributing · Delivery handoff · Agent instructions|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    155,
+    156
+   ],
+   [
+    "replace",
+    169,
+    171,
+    156,
+    157,
+    [
+     " Brand assets and sharing metadata "
+    ]
+   ],
+   [
+    "equal",
+    171,
+    181,
+    157,
+    167
+   ],
+   [
+    "replace",
+    181,
+    184,
+    167,
+    168,
+    [
+     "Fonts retain their bundled licenses. The mint editorial cover belongs to the landing; the 3D publication artwork is used for Open Graph. Set `SITE_URL` in the web build environment when a real deployment origin is approved; its current fallback is localhost. See sharing composition and provenance."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    187,
+    168,
+    171
+   ],
+   [
+    "replace",
+    187,
+    188,
+    171,
+    172,
+    [
+     "Start with an open issue. Check its current state, accepted decisions, dependencies and acceptance criteria before writing code; leave a comment to coordinate with other contributors. Some tasks begin with a Proposed ADR rather than implementation."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    189,
+    172,
+    173
+   ],
+   [
+    "replace",
+    189,
+    190,
+    173,
+    174,
+    [
+     "Keep changes on an issue-scoped branch, group related code/docs/tests into coherent commits, and open a pull request. Go owns business rules; Next.js presents them. Write code and documentation in English; discussion can be in Portuguese. Follow the contribution guide, code of conduct and security reporting policy."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    192,
+    174,
+    176
+   ],
+   [
+    "replace",
+    192,
+    194,
+    176,
+    177,
+    [
+     "Code and documentation use the MIT license. Third-party articles, fonts and community assets retain their own rights. Acelera News is a community project with no official AceleraDev endorsement."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

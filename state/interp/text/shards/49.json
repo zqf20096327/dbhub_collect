@@ -4039,5 +4039,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3d63533b8194": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的开源跨平台数据库客户端与 SQL 编辑器",
+   "review": "FluxDB 是一个 Rust + GPUI 编写的桌面数据库客户端，无需 Electron/JVM/WebView，提供 MySQL、PostgreSQL、SQLite、Redis、MongoDB 等多种数据库的连接管理、SQL 编辑、数据编辑、结构比较与备份。README 称其启动约一秒、空闲内存约 135 MB（附基准数据与脚本于 bench-results/）。安装提供 macOS DMG、Windows 安装包与 Debian 系 deb；macOS 目前为 ad-hoc 签名且未公证，Linux ARM64 与 AppImage 等包暂不可用。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQL Server、Oracle、TiDB、MariaDB、SQLite、ClickHouse、MongoDB、Redis 等多种数据源的查询、编辑与结构管理",
+    "SQL 编辑器提供基于 schema 的补全、格式化、历史记录、分屏窗格与命令面板",
+    "包含结构比较与数据同步、mysqldump/pg_dump 等原生存份路径及内置逻辑备份、每列生成器的测试数据生成、HTTP/WebSocket 调试工作台，AI Agent 对破坏性语句需用户审批"
+   ],
+   "use_cases": [
+    "需要在单一桌面应用中连接并管理多种数据库（含 Redis、MongoDB）的开发者或 DBA",
+    "进行跨引擎的表结构比较、数据同步与备份/恢复操作",
+    "在本地打开并查询 CSV、Parquet、Excel、JSON 等文件（通过内置 DuckDB 连接器，部分格式只读）"
+   ]
+  },
+  "sha": "3d63533b8194",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98f577f03faf": {
+  "identity": {
+   "one_liner": "双语（阿拉伯语RTL/英语LTR）多行业B2B CRM，React前端+经认证的PostgreSQL API",
+   "review": "AqarCode CRM 是面向B2B销售与运营团队的客户关系管理系统，管理公司、联系人、商机、活动与跟进，支持表格导入和竞品情报。默认阿拉伯语RTL界面并做了阿文字符归一化搜索。架构上浏览器不直连PostgreSQL，所有记录经带Firebase ID令牌校验的服务端API读写。需自备PostgreSQL（如Neon）与Firebase项目，依赖Node.js 24.15+/26.x 和 pnpm。",
+   "highlights": [
+    "支持CSV、多工作表XLSX及通过服务端代理的Google Sheets导入，含映射模板、去重处理、错误报告与撤销",
+    "提供阿语感知搜索，归一化alef变体、taa marbuta、变音符号、tatweel及阿拉伯-印度数字",
+    "API路由要求已验证的Firebase ID令牌并实施工作区隔离，SQL全部参数化且表/列名经服务端allow-list解析"
+   ],
+   "use_cases": [
+    "管理跨行业B2B客户资料、商机管线与跟进活动的团队工作区",
+    "导入电子表格数据并处理重复记录的批量数据迁移",
+    "竞品目录维护与经人工审核将发现转为商机的市场情报流程"
+   ]
+  },
+  "sha": "98f577f03faf",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aad5c878c02d": {
+  "identity": {
+   "one_liner": "自托管的 OpenTelemetry/LLM agent 轨迹数据库，单二进制 Rust 实现，消息去重存储",
+   "review": "NightsWatchDB 是一个用 Rust 编写的自托管数据库，通过 OTLP gRPC 和 OpenTelemetry Arrow 接收轨迹、日志、指标与性能剖析数据，重点面向 LLM 和 agent 轨迹场景。它将同一 trace 的 span 相邻存储，并对重复消息只存一份。目前处于早期开发状态，监听器无认证与 TLS，也不支持 PromQL；数据可存本地磁盘或对象存储。",
+   "highlights": [
+    "通过 OTLP gRPC 接收 traces、logs、metrics、profiles，前三者另支持 OpenTelemetry Arrow",
+    "同一 trace 的 span 相邻存放，重复消息文本只存储一次，并提供基于去重消息的全文索引",
+    "提供只读 PostgreSQL wire protocol 端点，可由 psql、DBeaver、Grafana 用 SQL 查询；支持按语义约定新旧属性名互查"
+   ],
+   "use_cases": [
+    "自托管存储与查询 LLM/agent 轨迹及 token 统计、消息全文搜索",
+    "以 PostgreSQL 客户端或 Grafana 通过 SQL 查询 OpenTelemetry 指标、日志与轨迹",
+    "为已有 trace 事后附加评分与标注，如评估结果记录"
+   ]
+  },
+  "sha": "aad5c878c02d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f6c6ed5364c": {
+  "identity": {
+   "one_liner": "Rust 编写的 GPU 加速原生打字测试桌面应用，基于 Vulkan 渲染，无 webview。",
+   "review": "Pace 是一款面向 Linux x86_64 的原生打字测试桌面应用，用 Rust 与 Rune 编写，通过 Vulkan 渲染、不使用 webview。它提供单词/限时模式、标点与数字修饰符、内置英语词典、本地 SQLite 统计与 CSV 导出，配置与数据路径沿用 pace-vala，可继承已有历史记录。目前仅支持 Wayland，X11 未测试，macOS 与 Windows 为计划中的目标。",
+   "highlights": [
+    "GPU 加速打字画布：三行滚动布局、亚像素排版、平滑光标移动，支持 Line/Block/Underline 光标样式",
+    "提供 10/25/50/100 词与 15/30/60/120 秒模式，含标点、数字修饰符、最低准确率阈值及 English 200/1k/5k/10k 内置词典",
+    "统计存储于本地 SQLite，支持 52 周热力图、个人最佳、WPM 图表、CSV 导出，Results 界面按 p 可针对错词练习"
+   ],
+   "use_cases": [
+    "Linux（Wayland）桌面用户进行键盘盲打练习与 WPM 训练",
+    "希望数据本地存储、通过 colors.ini 配合 pywal/matugen 等壁纸主题工具定制外观的用户",
+    "从 pace-vala 迁移、需保留既有配置与测试历史的用户"
+   ]
+  },
+  "sha": "1f6c6ed5364c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97d396917393": {
+  "identity": {
+   "one_liner": "本地运行的 AI 训练数据生产工作台，从种子问答扩写、核验、人工复核到导出",
+   "review": "Seed Studio 是一个本地运行（默认仅监听本机）的训练数据生产工具，基于 FastAPI + SQLite，前端为原生 JavaScript 模块。用户输入种子问答与业务事实，经扩写、多层去重、事实编号溯源校验后人工复核，按场景配额补产并导出 CSV/Alpaca JSON。支持 OpenAI 兼容接口与可选 Dify 工作流，免 API Key 即可用内置物流客服示例体验。",
+   "highlights": [
+    "支持种子问答扩写，可配置业务事实、禁用词、语气与长度，按场景配额扣减并补产",
+    "提供文本近似与可选向量语义多层去重、按编号的事实溯源校验及人工复核（对照、抽检、改判）",
+    "可导出 CSV、Alpaca JSON、淘汰报告与评测集，质量报告汇总淘汰分布、Token 用量与成本估算"
+   ],
+   "use_cases": [
+    "为客服等领域生产带业务事实约束的训练问答对（instruction/input/output）",
+    "对 LLM 生成样本进行去重、事实核验与人工抽检后再导出交付",
+    "通过预置 24 条评测集对照历史审核结论，演示审核质量评测方法"
+   ]
+  },
+  "sha": "97d396917393",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

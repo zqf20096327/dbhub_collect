@@ -4177,5 +4177,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b2809ce191c3": {
+  "identity": {
+   "one_liner": "面向编码代理的自托管上下文服务器，将记忆与代码符号链接并检测失效",
+   "review": "ClickHouse Loom 是开源（Apache-2.0）的自托管 MCP 服务器，为 Claude Code、Codex、Cursor 等 MCP 客户端提供符号链接的持久记忆、代码索引、文档搜索与运行记录。其机制是将 lesson 链接到 AST 定义，代码重命名或移动后自动追踪并标记 changed/moved/missing 等状态。数据存于 ClickHouse，可经 MCP、HTTP、Python 或 TypeScript 访问。README 注明这不是 ClickHouse 官方支持的产品；Cursor 插件因无 hooks 不在编辑前展示 lesson。",
+   "highlights": [
+    "提供与代码符号链接的记忆：代码重命名或移动时链接可跟随定义，失效链接标记为 moved、changed、unresolved 或 missing",
+    "提供代码索引（定义、调用方与变更影响）、带引用的文档搜索（含 PDF/.docx/.pptx 转换）与决策、运行历史",
+    "支持 Loom Lite 本地运行（内嵌 chDB 与 Keeper，无需 Docker）以及 Docker/Kubernetes 团队部署，含命名空间、角色与令牌的多用户模式"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor 等编码代理提供跨会话共享的持久记忆",
+    "多代理协作场景下共享记忆、任务收件箱与决策记录",
+    "软件工厂流程中在代码评审前对代码链接的记忆做失效复查"
+   ]
+  },
+  "sha": "b2809ce191c3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ddf798e42a95": {
+  "identity": {
+   "one_liner": "Linux 服务器自托管安全监控：Agent 经 HTTPS 上报事件，Hub 集中告警",
+   "review": "SecWatch 由中央 Hub 与各节点 Agent 组成，Agent 采集登录、提权、关键文件、端口、容器和资源状态并经 HTTPS 上报，Hub 以单容器运行，提供存储、关联分析、告警与仪表盘。面向需要自托管监控多台 Linux 服务器（Debian/Ubuntu，RHEL 9/10 为 beta）的管理员。只检测告警，不拦截 IP 或执行修复。",
+   "highlights": [
+    "Agent 仅向 Hub 发起单向连接，不监听端口、不接收远程命令、无需 SSH 凭据",
+    "跨节点比对 SSH 登录源 IP 与失败尝试并升级为 critical，告警可经 Telegram 双向处置",
+    "检测特权容器、宿主根挂载、可疑进程、监听端口变化及磁盘/阵列故障"
+   ],
+   "use_cases": [
+    "集中监控多台 Linux 服务器的登录、提权与新开端口等安全事件",
+    "追踪 Docker 容器的特权配置、异常退出与重启循环",
+    "结合磁盘、内存、RAID/ZFS/Btrfs 与 SMART 状态进行系统健康告警"
+   ]
+  },
+  "sha": "ddf798e42a95",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

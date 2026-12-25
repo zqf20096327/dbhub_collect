@@ -4303,5 +4303,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6db5133bda56": {
+  "identity": {
+   "one_liner": "Terraform 兼容的 IaC 引擎，按资源粒度加锁，支持并行 apply。",
+   "review": "oxid 是一个运行 Terraform/OpenTofu .tf 配置的 IaC 引擎，使用相同的 provider，单二进制运行。状态存于 SQLite 或 PostgreSQL，apply 仅锁定所改资源，多 agent 或团队可对同一状态并行操作。限制：处于 1.0 之前的版本（稳定版 0.11.0），暂不支持 WinRM 连接和模块源中的变量，仅支持 macOS 与 Linux，provisioner 会执行配置中的命令，需信任所运行的配置。",
+   "highlights": [
+    "状态存储于 SQLite 或 PostgreSQL，apply 按资源粒度加锁，不同资源上的并行 apply 可同时进行，同一资源上的重复 apply 会被拒绝并提示持有者",
+    "保存的 plan 所引用的状态在生成后发生变化时拒绝 apply；每个资源记录写入它的 git commit，缺少同事提交的分支 plan 无法删除或回退该资源",
+    "支持使用口令或 KMS 密钥在客户端加密 state 中的密钥；通过 oxid query 查询谁在何时做了什么更改"
+   ],
+   "use_cases": [
+    "多个 AI agent 同时修改基础设施，需避免相互阻塞和覆盖",
+    "从 Terraform/OpenTofu 迁移：oxid init 可只读导入本地、S3、GCS、HTTP、pg 或 HCP Terraform 的既有状态",
+    "团队协作场景需要 SQL 查询变更历史与运行记录（谁、原因、机器、git commit）"
+   ]
+  },
+  "sha": "6db5133bda56",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e953f7fac04": {
+  "identity": {
+   "one_liner": "自托管工作区，含页面、数据库、消息、邮件与 MCP 服务器。",
+   "review": "Leafdesk 是一个可自托管的开源工作区，包含块编辑器页面、数据库、团队消息和个人邮箱（Gmail、Microsoft 365、IMAP/SMTP）四个模块，支持实时协作编辑与离线使用。它内置 MCP 服务器，AI 助手经 OAuth 2.1 授权后可读取和编辑工作区内容。AGPL-3.0 许可，数据存于用户的 PostgreSQL，Docker 部署或用桌面应用本地运行。",
+   "highlights": [
+    "数据库行即页面，支持表格、看板、日历、时间线等十余种视图，以及关联、公式、汇总和仪表盘",
+    "内置 MCP 服务器，Claude 等 AI 助手通过 OAuth 2.1 授权后可搜索、读取和编辑工作区",
+    "支持导入 Notion、Obsidian、Confluence 等多种来源，并可与 Jira、GitHub PR、PostgreSQL 表、Google Sheets 等保持同步"
+   ],
+   "use_cases": [
+    "团队自托管知识库与协作工作区，替代在外部云服务上存放页面、任务和消息",
+    "将邮箱与数据库记录关联的工作场景，如客户跟进序列和邮件摘要",
+    "接入 AI 助手的本地工作区，经审批后让 AI 读取、编辑页面和操作数据库行"
+   ]
+  },
+  "sha": "3e953f7fac04",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4317,5 +4317,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0d4b562a49da": {
+  "identity": {
+   "one_liner": "C语言编写的多进程多线程数据库迁移工具，支持PG、达梦、Gbase8a。",
+   "review": "HappySunshine是一个用C语言实现的数据迁移工具，由管理者进程和N个执行者进程组成，每个执行进程包含一个生产者线程和N个消费者线程，通过共享内存任务队列调度。提供两种能力：一是在线迁移，支持Gbase8a到Gbase8a（INSERT/LOAD）、PG到Gbase8a、PG到DM（INSERT），表定义暂不支持；二是PG数据离线抽取，直接解析PG数据文件（验证版本14），落地为COPY文本，支持59种数据类型，含误删误改数据的不可见数据抽取。适用于PG向国产数据库迁移及数据库宕机后数据抢救场景。运行于X86 CentOS环境，需配置glibc 2.22以上。",
+   "highlights": [
+    "在线迁移采用管理者进程+执行者进程架构，执行进程内含生产者线程与N个消费者线程，含共享内存任务队列；PG源端表含单一整型主键且进程数大于1时支持单表数据自动拆分为N份并发加载",
+    "PG离线抽取直接解析pg_class、pg_attribute等字典表与数据文件，支持表、模式、单库三级抽取，59种数据类型落地为COPY文本，并生成序列定义、表定义、COPY语句，支持可见与不可见数据抽取",
+    "迁移方式按数据量自动选择LOAD或INSERT（SwitchNums阈值），配置文件支持表级/库级迁移、黑名单、过滤条件及多表标签"
+   ],
+   "use_cases": [
+    "PG数据库宕机或误DELETE/UPDATE后的数据离线抽取恢复",
+    "PG数据向Gbase8a或达梦数据库的在线迁移",
+    "Gbase8a到Gbase8a之间的数据迁移，需LOAD快速装载时"
+   ]
+  },
+  "sha": "0d4b562a49da",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

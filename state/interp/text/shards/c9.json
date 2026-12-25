@@ -3792,5 +3792,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c08472b316ff": {
+  "identity": {
+   "one_liner": "开源跨平台数据库巡检运维平台，含 839 条规则与 AI 辅助诊断",
+   "review": "RaccoonX（原 DBCheck）是基于 Python 的开源数据库巡检与运维平台，面向 DBA、数据库工程师、DevOps 与基础设施团队，支持连接、巡检、生成报告的流程。它支持 22 类数据库（含 MySQL、PostgreSQL、Oracle、DM8、TiDB 等）与 839 条巡检规则，可自动生成 Word 报告，通过 Docker Compose 部署，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "支持 22 类数据库与数据系统，内置 839 条巡检规则，可自动生成 Word 巡检报告",
+    "提供慢查询分析、锁诊断、索引健康、配置基线比对、历史趋势分析等巡检能力",
+    "支持本地 Ollama 或云端 API 的 AI 辅助诊断、RAG 知识库、MCP Server（12 个工具）与 Cron 定时巡检"
+   ],
+   "use_cases": [
+    "对多类型混合数据库环境执行批量巡检并生成报告",
+    "分析慢 SQL 执行计划、阻塞链、死锁与索引缺失/冗余问题",
+    "通过定时任务与 Email/Webhook 通知实现周期性巡检与服务器资源检查"
+   ]
+  },
+  "sha": "c08472b316ff",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "219ba038cd65": {
+  "identity": {
+   "one_liner": "单 Go 二进制 + SQLite 的自托管预约排期系统，内置 API 与 MCP 服务",
+   "review": "Calnode 是一个自托管的 Calendly 风格预约系统，以单个 Go 静态二进制加内嵌 SQLite 数据库运行，无需 Redis 或 Postgres。它提供 REST API（88 个端点）、HMAC 签名 webhook 和内置 MCP 服务器，供代理执行预约操作；可选 LiveKit 视频会议、录制与 AI 笔记。角色分为 owner/admin/member 三级，需自行部署并备份加密密钥文件。",
+   "highlights": [
+    "提供单容器部署（docker run 即启动），数据存于 ./data，使用 Litestream 做数据库复制备份",
+    "REST API 与 MCP 服务器调用相同内部服务，MCP 支持 stdio 和 Streamable HTTP 两种传输及 OAuth 2.1 授权",
+    "支持 Google Calendar、Microsoft 365、CalDAV 日历的 native free/busy 冲突检查，及固定/轮询/集体/优先级四种团队路由"
+   ],
+   "use_cases": [
+    "个人或团队在小型 VPS 上自托管预约页面，安排会议并同步日历忙闲",
+    "通过 MCP/REST API 让 AI 代理代用户查找空档并创建、改期、取消预约",
+    "在预约页面或嵌入组件中通过 API 传递 UTM 等元数据供 CRM 使用"
+   ]
+  },
+  "sha": "219ba038cd65",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c1adf8c215c": {
+  "identity": {
+   "one_liner": "Windows 桌面学习检测应用，屏幕采样识别学习/娱乐并统计时长",
+   "review": "学迹 StudyTrace 是运行于 Windows x64 的 PySide6 桌面应用，按 30 秒间隔采集当前活动窗口截图，通过本地规则或 DeepSeek 模型分类学习/娱乐片段，在 SQLite 中统计时长、生成报告并按间隔复习题目。支持纯本地模式（不发送云端数据）、隐私打码、每日 token 预算限制。不读取键盘、剪贴板、摄像头，不请求管理员权限。提供 PyInstaller 打包的便携目录，无安装器。",
+   "highlights": [
+    "支持纯本地模式：无 API Key 时用本地规则分类娱乐/社交并生成回顾题，片段留队列待配置后补跑",
+    "隐私方面使用 Windows DPAPI 存储 Key、本地 OCR 打码、dHash 画面去重，明确不读取键盘/剪贴板/摄像头",
+    "云端调用包含 JSON schema 校验、退避重试、15 分钟熔断和每日 50 万 token 预算"
+   ],
+   "use_cases": [
+    "Windows 用户想自动记录各软件的使用时长并区分学习与娱乐",
+    "需要本地优先、可脱离云端运行的时间统计与每日回顾题生成",
+    "希望用间隔复习（3/7/14/30 天）管理知识点笔记和错题"
+   ]
+  },
+  "sha": "4c1adf8c215c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef62a9480382": {
+  "identity": {
+   "one_liner": "基于 Flask+SQLite 的多用户文件收集与分享 Web 应用，专为飞牛 fnOS 封装。",
+   "review": "该项目为飞牛 fnOS 提供文件收集与分享服务：管理员创建收集链接，每个链接生成上传页与只读分享页，两者各有独立通行证、有效期和自定义短链接 ID。支持 TUS 协议断点续传（0.01-64 GB）、Office/PDF/媒体文件本地预览。仅提供 .fpk 格式，不支持 Docker 部署，需在安装向导中配置账号、密码与监听端口（默认 5557）。",
+   "highlights": [
+    "每个链接生成收集页与分享页，分别支持密码通行证或空通行证（公开访问）、独立有效期与 3-32 位自定义 slug",
+    "支持 TUS 协议断点续传上传，单文件上限可设 0.01-64 GB；Office 文档经 OnlyOffice WASM、PDF 经 PDF.js 在浏览器本地渲染预览",
+    "提供邀请码注册的多用户体系、按上传者分文件夹存储与配额，内置 CSRF 保护、登录/通行证验证频率限制及危险文件拦截"
+   ],
+   "use_cases": [
+    "在飞牛 fnOS NAS 上部署，通过收集链接向团队成员或学生收取文件",
+    "向外部人员分发资料，使用分享页（只读浏览与下载）配合密码或公开通行证",
+    "需要作业/素材汇总并按上传者分文件夹归档，且要求预览在本机离线完成、不依赖第三方服务"
+   ]
+  },
+  "sha": "ef62a9480382",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d73ec3c81ea4": {
+  "identity": {
+   "one_liner": "基于 Laravel 8 的印尼语 SPP 学费记录网站，分三种角色。",
+   "review": "Sppie 是 2021 年为印尼 SMK UJIKOM 考试编写的学费记录网站，使用 Laravel 8、MySQL、Stisla 与 Bootstrap 构建。提供管理员、工作人员、学生三个角色的独立仪表盘，学费由管理员或工作人员手工记录，不含在线支付功能。仓库已归档为只读，README 明确提示因角色检查与输入验证不足，仅供本地学习使用。",
+   "highlights": [
+    "提供管理员、工作人员、学生三种角色及各自仪表盘，管理员可增删改学生、工作人员、班级数据并记录缴费",
+    "支持将表格导出为 Excel、CSV、PDF 或直接打印；另有首页、关于、FAQ、联系等公开页面",
+    "通过 composer install、配置 .env、migrate --seed 与 php artisan serve 在本地运行，无需 Node.js"
+   ],
+   "use_cases": [
+    "作为 Laravel 8 + Stisla + DataTables 的本地学习与教学参考项目",
+    "用于阅读或 fork 以了解多角色（admin/petugas/siswa）后台系统的实现方式",
+    "仅在本机离线记录学费场景下运行，不适合部署到公网服务器"
+   ]
+  },
+  "sha": "d73ec3c81ea4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

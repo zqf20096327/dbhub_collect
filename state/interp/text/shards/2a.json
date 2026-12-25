@@ -3673,5 +3673,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "53eeac6f9dd7": {
+  "identity": {
+   "one_liner": "OpenAI 兼容 API 的本地语义缓存代理，通过裁决模型判定改写问题并复用答案。",
+   "review": "MorrowCache 是运行在本地的 OpenAI 兼容聊天 API 代理，客户端只需修改 baseURL 即可接入。命中时不再调用上游模型，未命中或裁决器不可用时照常转发（fail open）。采用「候选短名单 + 裁决模型」两段机制而非纯相似度阈值；工具调用响应只返回、从不存储。使用 Node 22.5+，存储用内置 node:sqlite（单进程，仅支持单副本）。可通过 npm、Docker 或 Claude Code 插件部署，默认裁决器 Jev 需 OpenRouter key，也可选 Kev/Laya 等本地裁决器。",
+   "highlights": [
+    "支持精确匹配与裁决模型确认两种命中路径，响应头 X-Jevcache 标注 HIT/MISS/BYPASS 及命中层级",
+    "仅存储最终文本回复，含 tool_calls 的响应永远不存储不重放；请求按命名空间隔离",
+    "提供 Agent Turn Cache（同一前缀对话且末条消息同义时可复用）、流式命中重放，以及 judge 超时/出错时直接转发上游的 fail-open 行为"
+   ],
+   "use_cases": [
+    "为调用 OpenAI 兼容 API 的应用缓存改写后重复问题的回答",
+    "为编码代理/智能体重试相同步骤时复用最终答案，同时保证工具调用真实执行",
+    "通过 /stats 面板查看命中率与响应头调试缓存行为"
+   ]
+  },
+  "sha": "53eeac6f9dd7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5cd4a7c9ec6f": {
+  "identity": {
+   "one_liner": "Go+Rust+SQLite 构建的 DNS 情报与防御安全仪表盘",
+   "review": "DNS Sentinel v2 提供 DNS 记录查询（15 种类型）、SPF/DMARC/DKIM/CAA/DNSSEC 检查及 0-100 姿态评分、域名监控变更告警和离线 PCAP 分析，通过 Web 仪表盘呈现，原 CLI 保留。适用于需要评估自有域名邮件/DNS 配置的蓝队人员。后端为 Go 1.21+，PCAP 解析由 Rust worker 完成，数据存于本地 SQLite。README 声明仅限授权使用，评分为启发式而非漏洞评估。",
+   "highlights": [
+    "支持 15 种 DNS 记录类型查询及 2-8 个解析器并发传播检查",
+    "提供 SPF/DMARC/DKIM/CAA/DNSSEC 检查、带公式说明的 0-100 评分及 HTML/JSON/CSV 报告导出",
+    "PCAP 分析由 Rust worker 离线解析，结果流式写入磁盘，前端无 Node 依赖可离线运行"
+   ],
+   "use_cases": [
+    "评估自有域名的邮件安全配置（SPF/DMARC/DKIM/CAA/DNSSEC）",
+    "按间隔监控域名 DNS 记录变更并通过 webhook 接收告警",
+    "离线解析网络抓包文件中的 DNS 查询与响应记录"
+   ]
+  },
+  "sha": "5cd4a7c9ec6f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7aed80a553ae": {
+  "identity": {
+   "one_liner": "离线 Android 应用，用于计算每月实际可支配金额",
+   "review": "Holgura 是一款无网络权限的 Android 应用，通过导入 Santander 银行流水或手动记录支出，计算扣除固定支出和储蓄后本月剩余可用金额及每日可花额度。数据仅存于设备本地，支持备份导出导入。采用 PolyForm Noncommercial 许可，仅限非商业用途；当前 v0.2.1 处于测试阶段，银行导入暂只支持 Santander。",
+   "highlights": [
+    "应用不申请互联网权限，数据仅存储在设备私有存储中，不包含账户、服务器或分析组件",
+    "支持导入 Santander 银行导出的 Excel 流水，检测重复项并与手动记录合并，余额不符时提示",
+    "提供固定支出自动生成、储蓄转账识别、月度储蓄历史、数据备份导出/导入及明暗主题"
+   ],
+   "use_cases": [
+    "追踪工资卡月度可用余额并获取每日可花额度参考",
+    "记录现金支出等不经过银行的项目并与银行流水合并",
+    "在无网络环境下本地管理个人收支与储蓄记录"
+   ]
+  },
+  "sha": "7aed80a553ae",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
