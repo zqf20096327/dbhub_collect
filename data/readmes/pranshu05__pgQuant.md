@@ -21,6 +21,7 @@ pgQuant is a PostgreSQL extension written in Rust with `pgrx` that brings quanti
 
 **Risk** ([docs/risk.md](docs/risk.md))
 - Value at Risk and expected shortfall: historical (`pgquant_var_historical`, `pgquant_es_historical`), Gaussian (`pgquant_var_gaussian`, `pgquant_es_gaussian`), Student-t (`pgquant_var_t`, `pgquant_es_t`), and Cornish-Fisher with skew and excess kurtosis (`pgquant_var_cf`, `pgquant_es_cf`).
+- Gaussian VaR and ES of a portfolio from its weights and a covariance matrix (`pgquant_portfolio_var_es`).
 - Rolling VaR and ES over a window (`pgquant_rolling_var_es`) and VaR backtesting (`pgquant_var_backtest`).
 - Drawdown and risk-adjusted ratios: `pgquant_max_drawdown`, `pgquant_drawdown_stats`, `pgquant_calmar`, `pgquant_sharpe`, `pgquant_sortino`, `pgquant_alpha`, `pgquant_beta`, `pgquant_tracking_error`, `pgquant_information_ratio`.
 
@@ -163,7 +164,7 @@ Every function is exported under both the `pgquant_` and the `pgq_` prefix (`pgq
 
 Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the workflow: discuss larger changes in an issue first, add both Rust unit tests and `#[pg_test]` integration tests, and update `docs/` alongside the code. The [Code of Conduct](CODE_OF_CONDUCT.md) applies to all project spaces.
 
-pgQuant is a [KWoC](https://kwoc.kossiitkgp.org/) 2026 project. If you want an issue, comment on it and wait for it to be assigned before you start; keep one open issue at a time, including during KWoC.
+If you want an issue, comment on it and wait for it to be assigned before you start; keep one open issue at a time.
 
 ## Community
 

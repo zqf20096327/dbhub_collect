@@ -1,0 +1,414 @@
+# Klyro
+
+A C++26 Roblox-style platform with a REST backend and an OpenGL desktop client.
+
+## Features
+
+- User registration and secure token-based login
+- User profiles and admin roles
+- Game creation, discovery, visits, and server assignment
+- Shared server-backed game rooms with live multiplayer avatar presence
+- Asset moderation, inventory, purchasing, and balances
+- Friend requests and friendships
+- Groups and membership
+- Direct/group chat messages
+- Moderation reports and admin resolution
+- Admin-reviewed anti-cheat event reports with auditable warnings, chat/game restrictions, and bans
+- C++20 REST API with a Linux Docker deployment and SQLite persistence
+- SQLite persistence
+- OpenGL 3D desktop client with first-person controls
+- Integrated Studio editor for scene parts, transforms, local/cloud projects, and play-testing
+- KlyroScript, a bounded Lua-inspired language for building and changing scene parts
+- Roblox-style Klyro homepage with navigation, sidebar, recommended game cards, and click-to-launch games
+- Five-point game ratings, favorites, and report buttons on dashboard game rows, plus player and game reports for moderator review
+- Interactive desktop pages for messaging, friends, avatar colors, inventory and groups
+- Account system with login, signup, logout, profile, inventory, friends, groups, messages, economy, and game discovery API support
+- Windows sign-in sessions are encrypted with DPAPI and restored on the next launch
+- Calibri-compatible Carlito UI font bundled with the desktop client
+- Windows builds launch directly into the GUI without a command prompt window
+- Windows artifacts include a portable folder and a native, self-contained `Klyro-Setup.exe` installer
+- Installed Windows clients check GitHub Releases at startup and show a branded progress window while downloading updates
+- Pull requests build the Windows client; semantic releases reuse that build workflow to produce Windows release assets without a duplicate push-triggered build
+- CMake builds for the backend and Windows client
+
+## Build
+
+### Backend
+
+The backend is a C++20 service using SQLite, OpenSSL, cpp-httplib, and nlohmann-json.
+The Docker image applies the SQL migrations on startup and stores the database and
+uploaded assets under `/data`.
+
+```bash
+docker compose -f server/compose.yaml pull
+docker compose -f server/compose.yaml up -d
+curl http://127.0.0.1:8080/health
+```
+
+For a direct CMake build, install CMake, a C++20 compiler, pkg-config, SQLite3,
+OpenSSL, cpp-httplib, and nlohmann-json, then run:
+
+```bash
+cmake -S server -B build/server -DCMAKE_BUILD_TYPE=Release
+cmake --build build/server --parallel
+./build/server/klyro-backend --host 0.0.0.0 --port 8080 \
+  --database data/klyro.sqlite --migrations server/migrations \
+  --asset-directory data/assets --web-directory server/web
+```
+
+In production, terminate TLS at a reverse proxy and set `PUBLIC_BASE_URL` to
+the public HTTPS origin. Set `DEVICE_ID_HMAC_SECRET` to a private random value
+of 32-4096 characters for opt-in device reports. Do not expose the container's
+plain HTTP port directly to the public internet.
+
+### Windows client
+
+The client fetches its API origin from [`server-url.txt`](server-url.txt) over
+HTTPS from the repository's `main` branch at startup. It currently points to
+the Klyro Railway site. For local development, set `KLYRO_API_URL` to override
+the GitHub-hosted value:
+
+```powershell
+$env:KLYRO_API_URL="http://127.0.0.1:8080"
+.\build\client\klyro-client.exe
+```
+
+64-bit MSVC builds include the bundled UltimateAntiCheat library. Other
+client toolchains omit it. Windows build output includes the UAC source, license,
+and bundled detection lists alongside the executable.
+
+While a game launches, the dashboard shows whether it is loading a Studio project,
+joining the game server, or starting anti-cheat protection. If a stage takes longer
+than 30 seconds, the status warns that launch remains blocked; protected games do
+not start until anti-cheat initialization succeeds.
+
+Install CMake, Visual C++, and vcpkg. With vcpkg as an environment-wide toolchain:
+
+```powershell
+vcpkg install glfw3:x64-windows-static glm:x64-windows-static cgltf:x64-windows-static stb:x64-windows-static 'cpp-httplib[openssl,brotli]:x64-windows-static' nlohmann-json:x64-windows-static openssl:x64-windows-static
+cmake -S client -B build/client `
+  -G "NMake Makefiles" `
+  -DCMAKE_BUILD_TYPE=Release `
+  -DVCPKG_TARGET_TRIPLET=x64-windows-static `
+  -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded `
+  -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+cmake --build build/client --config Release
+.\build\client\klyro-client.exe
+```
+
+The Windows CMake build also produces `build/client/Klyro-Setup.exe`, a native Klyro installer that embeds the client and its assets. It offers a selectable install location, optional shortcuts, per-user installation, and an uninstall entry without an external installer framework.
+
+The client loads assets from `client/assets`. Create that directory and add the expected `Shaders`, `Models`, and `Textures` folders when running custom assets.
+
+## Conventional Commits and semantic releases
+
+The repository includes a dependency-free custom GitHub Action at
+`.github/actions/conventional-release`. It has three modes: `validate-pr`
+checks every commit through GitHub's API, `prepare-release` analyses commits
+since the latest reachable version tag, and `publish-release` creates the tag
+and GitHub Release with notes generated from the trusted checked-out history.
+The semantic-release workflow uploads the two expected Windows artifacts using
+the GitHub CLI. It does not use
+semantic-release, release-please, or another release automation package.
+
+Commit headers use `type(scope)!: description`; the scope and breaking marker
+are optional unless configured otherwise. For example:
+
+```text
+feat: add user authentication
+fix(api): resolve timeout
+feat(ui)!: redesign the dashboard API
+docs: update installation instructions
+```
+
+Default allowed types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`,
+`test`, `build`, `ci`, `chore`, and `revert`. `feat` creates a minor release,
+`fix` and `perf` create patch releases, and a `!` marker or `BREAKING CHANGE:`
+footer creates a major release. The highest bump in the release range wins.
+Documentation, chores, tests, refactors, and CI-only changes do not trigger a
+release or appear in release notes by default. The `initial-version` is the
+baseline before the first automated release; the first release increments that
+baseline according to its commits.
+
+`Validate Conventional Commits` runs for opened, synchronized, reopened, and
+ready-for-review pull requests. It checks out the PR's trusted base revision
+and reads PR commit metadata through the GitHub API; it does not check out or
+execute PR code. Invalid headers fail the check with the commit hash,
+offending header, and correction guidance. Merge commits are excluded from
+validation; each individual commit must still use an allowed header.
+In **Settings > Rules > Rulesets**, target the release branch, enable required
+status checks, and select the exact `Validate Conventional Commits` check to
+prevent merging invalid PRs. The working workflow examples are
+`.github/workflows/commit-validation.yml` and
+`.github/workflows/semantic-release.yml`.
+
+The `Publish semantic release` workflow runs on pushes to the configured
+release branch and skips other branches. By default that branch is `main`; set
+the repository Actions variable `RELEASE_BRANCH` to change it. This push-based
+trigger avoids requiring the restricted `pull_request_target` event. The
+workflow finds the latest reachable `vX.Y.Z` tag, validates the commits since
+that tag, calculates the next version, generates dated notes with commit hashes
+and associated PR links, builds the Windows client with the new version
+embedded, and publishes `Klyro-Setup.exe` and `Klyro-windows-x64.zip`. Release
+runs are serialized to avoid concurrent duplicate versions.
+
+To reuse the action from another workflow in this repository, check out a
+trusted revision and invoke the relevant mode:
+
+```yaml
+name: Validate Conventional Commits
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/conventional-release
+        with:
+          mode: validate-pr
+          token: ${{ github.token }}
+          pull-request-number: ${{ github.event.pull_request.number }}
+          release-branch: main
+          initial-version: 1.0.0
+          tag-prefix: v
+          allowed-types: feat,fix,docs,style,refactor,perf,test,build,ci,chore,revert
+          scopes-required: "false"
+          breaking-changes: "true"
+          generate-changelog: "true"
+          create-release: "true"
+```
+
+`validate-pr` requires `pull-request-number`; `prepare-release` requires a
+full `target-sha` and a full-history checkout, then exposes only `next-version`
+and `release-needed`. `publish-release` requires the target SHA and prepared
+version, and generates its release notes directly from the checked-out commit
+history instead of passing notes through workflow outputs. Reusable workflows
+should upload their own explicit, trusted artifact paths after publication;
+the repository workflow uploads `Klyro-Setup.exe` and
+`Klyro-windows-x64.zip` and skips assets already present so failed uploads can
+be retried safely.
+`create-release: "false"` still creates the version tag but does not publish a
+GitHub Release. The publish workflow needs `contents: write`; validation needs
+only `contents: read` and `pull-requests: read`. Configure repository Actions
+permissions to allow the workflow token to create releases, and protect the
+release branch with pull requests and the validation check.
+
+## API
+
+| Area | Methods |
+|---|---|
+| Health/docs | `GET /health`, `GET /api/v1` |
+| Authentication | `POST /api/v1/auth/signup`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `POST /api/v1/auth/logout-all`, `POST /api/v1/auth/change-password` |
+| Users | `GET /api/v1/users`, `GET/PATCH /api/v1/users/:id`, `GET /api/v1/users/me` |
+| Games | `GET/POST /api/v1/games`, `GET/PATCH/DELETE /api/v1/games/:id`, `POST /api/v1/games/:id/visit`, `POST /api/v1/games/:id/join`, `POST /api/v1/games/:id/sync`, `POST /api/v1/games/:id/leave` |
+| Studio projects | `GET/PUT /api/v1/games/:id/project` |
+| Assets | `GET/POST /api/v1/assets`, `POST /api/v1/assets/:id/upload`, `POST /api/v1/assets/:id/purchase`, `GET /assets/:key` |
+| Friends | `GET /api/v1/friends`, `GET /api/v1/friends/requests`, `POST /api/v1/friends/:id`, `POST /api/v1/friends/:id/accept` |
+| Groups | `GET/POST /api/v1/groups`, `POST /api/v1/groups/:id/join` |
+| Messages | `GET/POST /api/v1/messages` |
+| Economy | `GET /api/v1/economy` |
+| Moderation | `POST /api/v1/reports`, `GET /api/v1/admin/reports`, `POST /api/v1/admin/reports/resolve` |
+| Anti-cheat | `POST /api/v1/anticheat/events`, `POST /api/v1/anticheat/device-id`, `GET /api/v1/admin/anticheat/events`, `GET /api/v1/admin/anticheat/devices`, `POST /api/v1/admin/anticheat/events/:id/review` |
+| Sanctions | `GET /api/v1/moderation/me`, `GET/POST /api/v1/admin/moderation/actions`, `POST /api/v1/admin/moderation/actions/:id/revoke` |
+
+Anti-cheat event reports are client-submitted and treated as untrusted evidence; they do not
+automatically sanction accounts. Admins can review or dismiss reports, then issue warnings,
+chat restrictions, game-visit restrictions, or bans. Sanctions can be permanent or set with
+`durationHours` (1-8760). Active bans revoke sessions and prevent login; chat/game restrictions
+are enforced by their corresponding API endpoints.
+
+Game listings and shared room membership/player presence are stored on the configured
+server. Desktop clients exchange position and avatar updates through the room API; the
+client still simulates movement and collision, so this is not an authoritative simulation
+and does not provide server-verified movement-cheat detection. The Windows client submits
+only generic UAC detection codes;
+process names, PIDs, addresses, and evidence strings are not sent. The UAC TCP service,
+runtime downloads, kernel driver, and administrator requirement remain disabled.
+
+At protected-game launch, the client asks whether to report an optional device identifier.
+UAC's identifier consists of the Windows account name and a system-volume serial number.
+Only after explicit opt-in is the value sent to the configured API, and the client requires
+HTTPS for this request. The server HMACs it with `DEVICE_ID_HMAC_SECRET` and persists only
+the keyed hash; admins can view hashes at `GET /api/v1/admin/anticheat/devices`. Declining
+still allows detection reports and does not block the game. The choice is kept only until
+the client exits.
+
+UAC's runtime prevention techniques activate on the first protected-game launch and
+remain in effect until the client exits because the upstream changes cannot be safely
+reversed; detection monitoring also remains active until exit. The upstream TLS
+callback's thread-start patch remains disabled because it runs before game launch and
+relies on an undocumented Windows stack offset.
+
+The C++ server preserves the existing API contracts, including the shared
+`join`, `sync`, and `leave` game-room endpoints used for multiplayer presence.
+It runs the ordered SQL migrations in `server/migrations` before accepting
+requests. Uploaded files live in the persistent `/data/assets` directory.
+
+UltimateAntiCheat by AlSch092 is included under AGPL-3.0 at the pinned revision documented
+in [its integration notes](client/ThirdParty/UltimateAntiCheat/KLYRO_INTEGRATION.md).
+The upstream source and license are retained in the client tree and included in Windows
+build output. Preserve its attribution and license when redistributing; Klyro-specific
+client source is available in this repository.
+
+Anti-cheat event request:
+
+```json
+{
+  "eventType": "suspicious_movement",
+  "details": "Optional client-provided context",
+  "gameId": 12
+}
+```
+
+Admin sanctions use `POST /api/v1/admin/moderation/actions` with `targetUserId`, `action`
+(`warning`, `chat_restriction`, `game_restriction`, or `ban`), and a required `reason`.
+`durationHours` is optional; omit it or set it to `null` for a permanent action.
+Review an event with `POST /api/v1/admin/anticheat/events/:id/review` and
+`{"status":"confirmed"}` or `{"status":"dismissed"}`. Revoke a sanction with
+`POST /api/v1/admin/moderation/actions/:id/revoke`.
+
+Authenticated endpoints require:
+
+```text
+Authorization: Bearer <token>
+```
+
+Profile updates accept `avatarColor` values `blue`, `purple`, `green`, or `red`.
+
+## Klyro Studio
+
+Open **STUDIO** from the client sidebar to edit a project. The top-down X/Z scene
+view supports adding parts, spawn points, and damage hazards; selecting and
+dragging objects; and adjusting position, size, Y rotation, and color in
+Properties. Ctrl+Z/Y undo and redo scene edits, while Ctrl+C/V copies and pastes
+the selected object. Explorer scrolls through the scene objects. Project files are saved under
+`Documents/KlyroStudio` as `.klyro.json` files. **PUBLISH** creates or updates a
+server-hosted Studio game; **LOAD CLOUD** reloads its saved scene. Use **CREATE
+> MY GAMES > EDIT** to open an owned published Studio project.
+
+**PLAY TEST** runs a local preview until the project is published. For a
+published project, it saves the current scene and starts a shared multiplayer
+room. All players load the same saved scene and run its deterministic startup
+script locally; the room service synchronizes player presence and positions,
+not scene edits or authoritative physics.
+
+KlyroScript has a deliberately small, non-Turing-complete command set. Scripts
+run locally with statement, part-count, output, and input-size limits; they have
+no filesystem, network, or operating-system access:
+
+```text
+print("Welcome")
+part("Platform", 0, 0, 0, 8, 1, 8)
+move("Platform", 2, 0, 0)
+resize("Platform", 10, 1, 8)
+rotate("Platform", 0, 15, 0)
+color("Platform", 0.2, 0.7, 0.4)
+```
+
+`print` takes one string. `part` takes a name, position (x/y/z), and size
+(x/y/z); `move`, `resize`, `rotate`, and `color` take an object name followed by
+three numbers. `set` and `add` assign and update numeric variables, which can be
+used in numeric arguments; `printVar` prints a variable. `function`, `end`, and
+`call` define and run named groups of statements. `spawn` marks an object as a
+spawn point, and `hazard` makes it damage players on contact (damage 1–100):
+
+```text
+set("width", 8)
+part("Platform", 0, 0, 0, width, 1, 8)
+hazard("Platform", 25)
+function("welcome")
+print("Watch your step")
+end()
+after(3, "welcome")
+onTouch("Platform", "welcome")
+```
+
+Lines beginning with `--` are comments. Script execution is transactional:
+errors leave the project unchanged. Recursion, variable count, and expanded
+statement count are bounded. `after(seconds, "function")` schedules a bounded
+one-shot callback, and `onTouch("object", "function")` calls a function when the
+player first touches that object during a local play test. Event callbacks can
+change the local preview scene and print to chat; they do not synchronize
+runtime edits to other players.
+
+The client **Settings** page stores camera sensitivity, field of view,
+shift-lock preference, and movement/jump/sprint key bindings in the user's
+settings directory. These controls are local to the client.
+
+## Linux Docker deployment
+
+The Docker Compose service runs the published native C++ API image and landing
+page, applies migrations at startup, and persists the database and uploaded
+assets in a named volume. The Railway deployment serves the site at
+<https://klyro-production-10d25636.up.railway.app>; its homepage lists public
+games through the same-origin API, and `/compare` describes current Roblox and
+Klyro features. The service listens on Railway's injected
+`PORT` (and falls back to 8080 locally). Set `PUBLIC_BASE_URL` to the Railway
+HTTPS origin. The public `server-url.txt` selects the API trusted by desktop
+clients, so protect changes to the default branch.
+
+After a successful push to `main`, the C++ backend workflow publishes the image
+to GitHub Container Registry as
+`ghcr.io/klyrox101010/klyro-backend:latest` and
+`ghcr.io/klyrox101010/klyro-backend:sha-<commit>`. Pull the latest image with:
+
+```bash
+docker pull ghcr.io/klyrox101010/klyro-backend:latest
+```
+
+The Compose service uses this published image. Make the `klyro-backend` package
+public in GitHub Packages so the server and its updater can pull it without
+registry credentials.
+
+### Automatic updates on Linux
+
+The provided systemd timer checks GHCR every five minutes and updates only the
+API service when a new `latest` image is available. The Docker daemon and Compose
+plugin must be installed. Clone the repository to `/opt/klyro`, configure the
+Compose environment in `/opt/klyro/server/.env`, then install and enable the
+timer:
+
+```bash
+sudo git clone https://github.com/klyroX101010/Klyro.git /opt/klyro
+sudo install -m 0644 /opt/klyro/server/systemd/klyro-update.service /etc/systemd/system/
+sudo install -m 0644 /opt/klyro/server/systemd/klyro-update.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now klyro-update.timer
+sudo systemctl start klyro-update.service
+systemctl list-timers klyro-update.timer
+```
+
+For example, `/opt/klyro/server/.env` can contain:
+
+```dotenv
+PUBLIC_BASE_URL=https://api.example.com
+DEVICE_ID_HMAC_SECRET=replace-with-a-private-random-secret
+KLYRO_PORT=8080
+```
+
+Keep `.env` private (`chmod 600`). The timer pulls the image and runs Compose
+with `--no-build`; persistent database and uploaded assets remain in the named
+volume. Check update logs with `journalctl -u klyro-update.service`.
+
+For optional device identifier reports, provide `DEVICE_ID_HMAC_SECRET` in the
+deployment environment (never commit it). The client only submits those reports
+when explicitly opted in and the API URL uses HTTPS.
+
+## Contributing and Community
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Accessibility statement](ACCESSIBILITY.md)
+- [License](LICENSE)

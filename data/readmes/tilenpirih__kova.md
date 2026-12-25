@@ -141,6 +141,16 @@ itself.</sub>
 </tr>
 <tr>
 <td width="50%" align="center">
+<img src="docs/media/review.webp" width="100%" alt="A comment thread under a changed line"><br/>
+<sub><b>Review</b> &middot; threads under the lines they are about, sent one at a time or as one review.</sub>
+</td>
+<td width="50%" align="center">
+<img src="docs/media/checks.webp" width="100%" alt="A CI run's jobs, steps and log"><br/>
+<sub><b>CI</b> &middot; GitHub Actions workflows on your own runners: each job's steps and their log, live.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
 <img src="docs/media/board.webp" width="100%" alt="A repository's kanban board"><br/>
 <sub><b>Board</b> &middot; drag cards between columns, with labels, people and time spent against the
 estimate.</sub>
@@ -194,59 +204,59 @@ board columns that snap. Installable as an app.</sub></td>
 
 ### Code
 
-| Capability    | Detail                                                                                                                                                           |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **File tree** | The whole repository at a commit, virtualized and searchable; 4,000 files load in about 25 ms                                                                    |
-| **Files**     | Highlighted, line links (`#L10-L20`), blame, history, raw and download, images; READMEs rendered with highlighted code blocks                                    |
-| **History**   | Commits grouped by day; a commit's changed files as a tree beside all its diffs, split or unified; comments on its lines                                         |
-| **Refs**      | Branches and tags with ahead/behind, archives to download, releases with files and download counts                                                               |
-| **Search**    | ⌘K for files, branches, repositories and pages; code search per repository (`git grep`)                                                                          |
-| **Editing**   | Edit, create, upload, rename, move and delete files, by the tree's context menu or dragging in it; one commit, to the branch or to a new one with a pull request |
+| Capability    | Detail                                                                                                                                                                                                                                                                                                                                                            |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **File tree** | The whole repository at a commit, virtualized and searchable; 4,000 files load in about 25 ms                                                                                                                                                                                                                                                                     |
+| **Files**     | Highlighted, line links (`#L10-L20`) and permalinks, blame (past the commits in `.git-blame-ignore-revs`), history, raw and download, images, videos, sounds and PDFs; READMEs and other Markdown rendered, with Mermaid diagrams, math, footnotes and a menu of their headings; Jupyter notebooks as pages, CSV files as tables; the repository's license, named |
+| **History**   | Commits grouped by day, searched by word, SHA or author; a file's across renames; a commit's changed files as a tree beside all its diffs, split or unified; comments on its lines; signed ones (SSH, GPG) verified; the branches and tags one is in, cherry-picked or reverted in the browser; insights: commits a week and who made them                        |
+| **Refs**      | Branches and tags with ahead/behind, renamed or compared (any two branches, tags or commits), archives to download, releases with files, download counts and notes written from what was merged; merged branches cleared at once                                                                                                                                  |
+| **Search**    | ⌘K for files, branches, issues, repositories, people and settings; code search in one repository or all you can see (`git grep`), only in the files you name with `path:`                                                                                                                                                                                         |
+| **Editing**   | Edit, create, upload, rename, move and delete files, by the tree's context menu or dragging in it; one commit, to the branch or to a new one with a pull request                                                                                                                                                                                                  |
 
 ### Pull requests
 
-| Capability             | Detail                                                                                                                                                                     |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Compare**            | Any two branches, or a fork's (`owner:branch`): commits, files, whether it merges cleanly                                                                                  |
-| **Review**             | Approve or ask for changes; line comments in threads, resolved when done; ` ```suggestion ` blocks applied with a click; pending reviews sent at once; files marked viewed |
-| **Merge**              | Merge, squash or rebase without a worktree (`merge-tree`, `commit-tree`, `replay`); the branch moves only if nobody pushed meanwhile                                       |
-| **Conflicts**          | Resolved in the browser, each conflict kept from one side or both, then one merge of the base into the head branch; binary files still locally                             |
-| **Forks**              | Your own copy under you or an organization, hardlinked so it takes no room until it changes; its pull requests follow its pushes                                           |
-| **Protected branches** | Who may push and merge, approvals needed, force-push and deletion, patterns like `release/*`, required status checks; enforced on HTTP and SSH pushes alike                |
+| Capability             | Detail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Compare**            | Any two branches, or a fork's (`owner:branch`): commits, files, whether it merges cleanly; a push answers with the link that opens the pull request, and makes a repository that isn't there                                                                                                                                                                                                                                                                                              |
+| **Review**             | Approve or ask for changes; line comments in threads, resolved when done; ` ```suggestion ` blocks applied with a click, or several as one commit; pending reviews sent at once; files marked viewed, and all changes or only those since your last review; changes of spaces hidden at a click, generated files (lock files, `linguist-generated`) folded; changed pictures side by side or swiped; reviewers asked, by you or by `CODEOWNERS`; a review of someone who's away dismissed |
+| **Merge**              | Merge, squash or rebase without a worktree (`merge-tree`, `commit-tree`, `replay`); the branch moves only if nobody pushed meanwhile; or set it to merge by itself once its approvals and checks are in; a branch behind its base brought up to date from the page; which of these, and whether the branch goes with it, is the repository's to say; the commit's message yours to change                                                                                                 |
+| **Conflicts**          | Resolved in the browser, each conflict kept from one side or both, then one merge of the base into the head branch; binary files still locally                                                                                                                                                                                                                                                                                                                                            |
+| **Forks**              | Your own copy under you or an organization, hardlinked so it takes no room until it changes; its pull requests follow its pushes, and their CI runs without secrets, once someone who can write allows it                                                                                                                                                                                                                                                                                 |
+| **Protected branches** | Who may push and merge, approvals needed (again after a push, code owners' too), threads resolved, up to date with the base, force-push and deletion, patterns like `release/*`, required status checks; protected tags; enforced on HTTP and SSH pushes alike                                                                                                                                                                                                                            |
 
 ### Issues, boards and time
 
-| Capability       | Detail                                                                                                                                                                  |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Issues**       | Markdown with a toolbar, task lists and a preview; labels, milestones, several assignees, @mentions, pictures pasted or dropped in                                      |
-| **Boards**       | A kanban board per repository and one per organization across its repositories; drag and drop that works by touch too; columns load as they scroll, for years of issues |
-| **Time**         | A stopwatch per person (in the header too), time typed in as from–to or a duration, estimates against time spent                                                        |
-| **Reports**      | This or last week or month, the last 30 days, this year; by person, issue, repository or day; an hourly rate; CSV; filters in the URL to bookmark                       |
-| **From commits** | "Fixes #12" in a commit closes the issue once it reaches the default branch                                                                                             |
+| Capability       | Detail                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Issues**       | Markdown with a toolbar, task lists, suggestions for @ and #, and a preview; labels, milestones, due dates (told the day before), several assignees, reactions, pictures and videos pasted or dropped in; templates and forms (GitHub's); blocked by others, confidential, repeating, pinned; conversations locked, spam deleted; many changed at once |
+| **Boards**       | A kanban board per repository and one per organization across its repositories; drag and drop that works by touch too; columns load as they scroll, for years of issues                                                                                                                                                                                |
+| **Time**         | A stopwatch per person (in the header too), time typed in as from–to or a duration, estimates against time spent                                                                                                                                                                                                                                       |
+| **Reports**      | This or last week or month, the last 30 days, this year; by person, issue, repository or day; an hourly rate; CSV; filters in the URL to bookmark                                                                                                                                                                                                      |
+| **From commits** | "Fixes #12" in a commit closes the issue once it reaches the default branch                                                                                                                                                                                                                                                                            |
 
 ### People and hosting
 
-| Capability       | Detail                                                                                                                                          |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Git**          | Clone, fetch and push over HTTPS (protocol v2, partial clones) and SSH, with a password, a personal access token or an SSH key; Git LFS on both |
-| **People**       | Users and organizations with teams, a members' base role, collaborators (read, write, maintain, admin), invites by email, accounts turned off   |
-| **Sign-in**      | Passwords, two-factor codes (TOTP), passkeys, LDAP, sign-in with GitHub, Google or any OpenID Connect provider; sessions to see and sign out    |
-| **Repositories** | Create, import from a URL, keep an import as a pull mirror, push mirrors to GitHub or anywhere, rename, transfer, archive, star, topics         |
-| **Admin**        | The site's name, logo and theme; users and invites; repositories by size with Optimize (`git gc`); bare repos found on disk to adopt; audit log |
+| Capability       | Detail                                                                                                                                                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Git**          | Clone, fetch and push over HTTPS (protocol v2, partial clones) and SSH, with a password, an access token (everything, repositories only or reading only; until a day) or an SSH key; deploy keys and tokens for a repository or an organization; Git LFS on both, from the browser and with imports too |
+| **People**       | Users and organizations with teams, a members' base role, collaborators (read, write, maintain, admin), invites by email, accounts turned off                                                                                                                                                           |
+| **Sign-in**      | Passwords, two-factor codes (TOTP), passkeys, LDAP, sign-in with GitHub, Google or any OpenID Connect provider; two-factor required of everyone or of admins if you say so; sessions to see and sign out; the password again before another way in; an email when one changes                           |
+| **Repositories** | Create, from a template or with an import from a URL; migrate from GitHub, GitLab, Gitea, Forgejo or another Kova; keep an import as a pull mirror, push mirrors to GitHub or anywhere; rename, transfer, archive, star, topics                                                                         |
+| **Admin**        | The site's name, logo and theme; who may sign up, an announcement on every page; users and invites; repositories by size with Optimize (`git gc`); bare repos found on disk to adopt; audit log                                                                                                         |
 
 ### Around it
 
-| Capability          | Detail                                                                                                                                                |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Activity**        | A feed of what happened in the repositories you watch, and on each profile                                                                            |
-| **Notifications**   | An inbox for mentions, assignments and news in what you opened, commented on or watch, and email if you want it                                       |
-| **Webhooks**        | GitHub's JSON and headers (Gitea's too), signed, with a delivery log and redelivery; or chat messages for Slack, Mattermost, Rocket.Chat and Discord  |
-| **CI**              | GitHub Actions workflows run by act_runner or Forgejo's runner: matrices, needs, secrets, artifacts, logs live, re-runs, schedules; results as checks |
-| **Commit statuses** | GitHub's API for an outside CI to report to; shown on pull requests, commits and commit lists                                                         |
-| **Wiki**            | Per repository, markdown pages with `[[links]]` and history, a git repository of its own to clone and push                                            |
-| **API**             | The JSON API the pages use, described as OpenAPI at `/api/openapi.json` ([docs/api.md](docs/api.md))                                                  |
-| **AI assistants**   | An MCP server at `/api/mcp`: Claude Code, Cursor and the like read and work on issues and pull requests as you, with a token                          |
-| **Your way**        | English or Slovenian; light, dark or as the device; eleven themes; your time zone and date and time formats                                           |
+| Capability          | Detail                                                                                                                                                                                                                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Activity**        | A feed of what happened in the repositories you watch, and on each profile, with a calendar of the year; Atom feeds of a repository's releases and commits                                                                                                       |
+| **Notifications**   | An inbox for mentions (yours or your team's, `@acme/backend`), assignments and news in what you opened, commented on or watch, filtered by reason or repository, and email if you want it                                                                        |
+| **Webhooks**        | GitHub's JSON and headers (Gitea's too), signed, for pushes, issues, pull requests, releases and CI runs of a repository or a whole organization, with a delivery log and redelivery; or chat messages for Slack, Mattermost, Rocket.Chat and Discord            |
+| **CI**              | GitHub Actions workflows run by act_runner or Forgejo's runner: matrices, needs, secrets (a repository's or a whole organization's), artifacts, logs live and in colour, re-runs, schedules, `concurrency` groups; results as checks, and a badge for the README |
+| **Commit statuses** | GitHub's API for an outside CI to report to; shown on pull requests, commits and commit lists                                                                                                                                                                    |
+| **Wiki**            | Per repository, markdown pages with `[[links]]` and history, a git repository of its own to clone and push                                                                                                                                                       |
+| **API**             | The JSON API the pages use, described as OpenAPI at `/api/openapi.json` ([docs/api.md](docs/api.md))                                                                                                                                                             |
+| **AI assistants**   | An MCP server at `/api/mcp`: Claude Code, Cursor and the like read code, CI logs, issues and pull requests, and write, review and merge as you, with a token                                                                                                     |
+| **Your way**        | English or Slovenian; light, dark or as the device; eleven themes; your time zone and date and time formats; keyboard shortcuts (`?` lists them)                                                                                                                 |
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
@@ -336,12 +346,17 @@ docker run -d --name kova-runner --restart unless-stopped \
   gitea/act_runner:latest
 ```
 
-Workflows start on `push` (branch, tag and path filters), `pull_request` (opened, synchronize, reopened),
-`workflow_dispatch` ("Run workflow" in the Actions tab, with its inputs) and `schedule` (cron, in UTC, from the default
-branch). Matrices, `needs` and job `if: always()` work;
-`uses:` actions come from GitHub; the job's token (`github.token`) clones and pushes its repository. Secrets and variables are in
-repository Settings. Each job's result is a commit status, so pull requests show it and a protected branch can require
-it. Not yet: organization-wide secrets.
+Workflows start on `push` (branch, tag and path filters), `pull_request` (opened, synchronize, reopened, and
+ready_for_review and closed where asked for), `release` (once it's published), `workflow_dispatch` ("Run workflow" in
+the Actions tab, with its inputs) and `schedule` (cron, in UTC, from the default branch). Matrices, `needs` and job
+`if: always()` work, and so do `run-name` and `concurrency`, a workflow's or a job's: one of a group at a time, the
+newest waiting for it or, with `cancel-in-progress`, taking its place. `uses:` actions come from GitHub; the job's token
+(`github.token`) clones and pushes its repository. Secrets and variables are in repository Settings. Each job's result
+is a commit status, so pull requests show it and a protected branch can require it. An organization has secrets and
+variables too, for every repository in it and its subgroups; the nearest one of a name wins.
+
+A pull request from a fork runs only once someone with write access allows it (on the pull request or the run, again
+after each push), without secrets or variables and with a token that only reads.
 
 Artifacts (`upload-artifact`, `download-artifact`) are kept with the run and listed on its page for a download, 90 days
 at most. v3 works as it is; the official v4 refuses any host but GitHub's, so use a fork that speaks Gitea's protocol:
@@ -353,7 +368,7 @@ at most. v3 works as it is; the official v4 refuses any host but GitHub's, so us
 
 An outside CI (Woodpecker, Drone, Jenkins …) works too: it learns about pushes and pull requests from a webhook
 (repository Settings → Webhooks: GitHub's JSON and headers, signed with `X-Hub-Signature-256`) and reports back as
-GitHub's commit statuses, with a personal access token (your Settings → Tokens) of someone with write access:
+GitHub's commit statuses, with an access token (Settings → Tokens, for repositories only) of someone with write access:
 
 ```sh
 curl -X POST https://git.example.com/api/repos/acme/website/statuses/$SHA \
@@ -375,9 +390,11 @@ also shows this line ready to paste):
 claude mcp add --transport http kova https://git.example.com/api/mcp --header "Authorization: Bearer $TOKEN"
 ```
 
-The assistant can then list and read issues and pull requests (with their diffs), open and change issues, comment,
-open pull requests and review them, as you and with your access. Notifications and webhooks go out as when you do it
-in the browser.
+The assistant can then read and search code, commits, branches, issues and pull requests (with their diffs) and CI runs
+with their logs; open and change issues, comment, commit files without a clone, open pull requests, review and merge
+them, as you and with your access. Notifications and webhooks go out as when you do it
+in the browser. With a token made for reading only it is offered the tools that look, and nothing it sends changes
+anything.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
@@ -428,15 +445,17 @@ closed: the board and the lists as a long-running project has them. Every accoun
 Open the demo at `127.0.0.1`, not `localhost`: browsers share cookies between ports of one host, so signing in on one
 server would sign you out of the other.
 
-A video tour of all of it, on the same data: `scripts/demo-video/env.sh record` builds the current code, seeds a folder
-of its own, runs it on :3003 and records every chapter with Playwright (`scripts/demo-video/.work/out/kova-tour.mp4`,
-captions in a band under it); `env.sh pretty` composes the film with HyperFrames (`kova-tour-hf.mp4`, 1080p or `RES=4k`,
-and its chapters for a YouTube description): pages turned sideways, a narrator reading the captions (Kokoro, offline;
-`VOICE=` picks another) over a quiet bed of music, clicks and keys you hear. `env.sh trailer` cuts a one-minute trailer
-to a track's beat from the same clips and short takes made for it (`takes.mjs`, `devices.mjs`): `kova-trailer-blue.mp4`,
-or `CUT=blue-side`. The music is CC BY (Jamendo, incompetech.com): the credit lines are written beside each film. It needs
-ffmpeg, Chromium, uv (for the voice's Python), git-lfs and Docker (the tour's CI runs on act_runner); `data-demo/` and
-the dev servers stay untouched.
+A video tour of all of it, on the same data: `scripts/demo-video/env.sh record` builds the current code, seeds a
+folder of its own, runs it on :3003 and records every chapter with Playwright
+(`scripts/demo-video/.work/out/kova-tour.mp4`, captions in a band under it); `env.sh pretty` composes the film with
+HyperFrames (`kova-tour-hf.mp4`, 1080p or `RES=4k`, and its chapters for a YouTube description): pages turned
+sideways, a narrator reading the captions (Kokoro, offline; `VOICE=` picks another) over a quiet bed of music, clicks
+and keys you hear. The trailer follows one bug from its issue to its release, cut to a track's beat, between a room at
+night and the same one in the morning (modelled in Blender, `room/`): `env.sh build`, then
+`node scripts/demo-video/journey.mjs` records it (with real CI) and `CUT=home env.sh trailer` composes it; earlier cuts
+are in `cuts/`. `journey.mjs shots` takes this README's screenshots. The music is CC BY (Jamendo, incompetech.com): the
+credit lines are written beside each film. It needs ffmpeg, Chromium, uv (for the voice's Python), git-lfs and Docker
+(the tour's CI runs on act_runner); `data-demo/` and the dev servers stay untouched.
 
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
@@ -479,7 +498,8 @@ push.
 - **UI:** Vuetify 4, UnoCSS, [trees][trees] for the file tree, [diffs][diffs] for code and diffs (Shiki), Pinia
 - **Git:** the `git` CLI, spawned
 - **Database:** SQLite through Node's built-in `node:sqlite`, plain SQL, no ORM
-- **SSH:** an embedded `ssh2` server, keys straight from the database
+- **SSH:** an embedded `ssh2` server, keys straight from the database, with a small patch
+  ([patches/](patches/ssh2.patch)) for the post-quantum key exchange today's OpenSSH asks for
 
 **Repo layout**
 
@@ -524,6 +544,7 @@ Node's own test runner, no framework:
 
 ```sh
 pnpm test        # node:test over test/*.test.ts
+pnpm test:e2e    # e2e/, against the built server (pnpm build first)
 pnpm lint
 pnpm typecheck
 ```
@@ -534,13 +555,18 @@ merges, conflicts and rebases without a worktree, branch patterns and the pre-re
 files without a worktree, imports from public addresses only. The others cover two-factor codes against the RFC's
 test vectors, suggestion blocks, chat messages for webhooks, durations as people type them, and the themes.
 
+`e2e/` starts the built server on an empty data folder and uses it as people and programs do: it asks every endpoint as
+a stranger and as someone who may only read, tries to get a change into a protected branch without its approval, runs
+CI through a stand-in runner (a fork's too, which must get no secrets), and clones and pushes with the real git over
+HTTP and SSH. `KOVA_WORKERS=4 pnpm test:e2e` does it all on four workers.
+
 <p align="right"><a href="#readme-top">&#9650; back to top</a></p>
 
 ## FAQ
 
 **How is it different from Gitea or Forgejo?**
 Same idea, a light forge you host yourself. Kova spends its effort on the UI, and has boards and time tracking built
-in. It measures lighter too: a third of their memory idle, and git/git pushes in a third of the time
+in. It measures lighter too: under two thirds of their memory idle, and git/git pushes in about a quarter of the time
 ([the comparison](https://kova.tilenpirih.com/compare)). Gitea and Forgejo have years in production and package
 registries.
 
@@ -549,8 +575,11 @@ Yes, on runners you add (act_runner or Forgejo's runner, in Docker on any machin
 checks on commits and pull requests ([CI](#ci)). An outside CI that listens to webhooks works too.
 
 **Can I move my repositories in, or out?**
-Yes. Import from a URL (with a token for a private one), or copy bare repos into the data folder and adopt them. Out is the same: they are
-plain git, and a push mirror keeps a copy elsewhere up to date. Git LFS objects sit in each repo's `lfs/` folder. Issues and pull requests live in `app.db`, which any SQLite tool reads; there is no exporter yet.
+Yes. Migrate from GitHub, GitLab, Gitea, Forgejo or another Kova (issues, pull requests, labels, milestones and
+releases too), import from a URL (with a token for a private one), or copy bare repos into the data folder and adopt
+them. Out is the same: they are plain git, and a push mirror keeps a copy elsewhere up to date, Git LFS files too.
+Everything that isn't git (issues, pull requests, comments, tracked time, releases) downloads as one file of JSON lines
+from the repository's settings ([what's in it](docs/api.md#an-export)), and `app.db` opens in any SQLite tool.
 
 **Why SQLite and not Postgres?**
 One file next to the repositories, through Node's built-in `node:sqlite`: no server, no native module, nothing to
@@ -558,9 +587,9 @@ tune. Running on several nodes is not a goal.
 
 **Will it scale to my company?**
 If one machine is enough, very likely, and one machine goes a long way. On 4 cores with the git/git repository, one
-Kova process served 49 of its heaviest pages a second (about 490 people reading code at the same moment) in under
-300 MB of RAM; by GitLab's own sizing that's the traffic of some 11,000 users. `KOVA_WORKERS=4` puts every core to
-work: twice the pages, ~13,000 by that yardstick. Those are a synthetic test's ceilings, so leave room;
+Kova process served 40 of its heaviest pages a second (about 400 people reading code at the same moment) in under
+300 MB of RAM; by GitLab's own sizing that's the traffic of some 8,500 users. `KOVA_WORKERS=4` puts every core to
+work: nearly twice the pages, ~12,500 by that yardstick. Those are a synthetic test's ceilings, so leave room;
 [docs/deploy.md](docs/deploy.md#more-people-workers) has the table and how they were measured. What Kova doesn't do:
 several machines behind a load balancer, SAML (OpenID Connect covers Keycloak, Entra and Authentik), runner
 fleets, package registries. That's GitLab's ground.

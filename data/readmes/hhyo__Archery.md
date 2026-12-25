@@ -44,9 +44,7 @@
 | TDengine   | √ | √  | √  | × | × | × | √ | × | × | × |
 | MQTT       | √ | ×  | √  | × | × | × | × | × | × | × |
 | RabbitMQ   | × | ×  | √  | × | × | × | × | × | × | × |
-| IoTDB      | √ | ×  | ×  | × | × | × | × | × | × | × |
-
-> IoTDB 通过原生客户端（默认端口 6667）支持 2.0.x Table 模型的只读 SQL 查询：支持 SHOW DATABASES、SHOW TABLES、SHOW DEVICES FROM、DESC/DESCRIBE 元数据命令，以及单条 SELECT 查询（FROM/JOIN 直接引用表或 库.表，支持 JOIN ... ON、CROSS JOIN 和逗号连接，WHERE 中可使用一层单表子查询）；支持按库配置查询权限与行数限制、按字段配置数据脱敏。暂不支持 CTE、派生表、集合查询、带括号的 JOIN、JOIN ... USING、表函数和 COLUMNS(...) 等写法。
+| IoTDB      | √ | √  | √  | × | × | × | × | × | × | × |
 
 
 快速开始
@@ -99,7 +97,7 @@ pytest -q sql common sql_api
 - Redis Connector [redis-py](https://github.com/andymccurdy/redis-py)
 - PostgreSQL Connector [psycopg2](https://github.com/psycopg/psycopg2)
 - Oracle Connector [cx_Oracle](https://github.com/oracle/python-cx_Oracle)
-- MongoDB Connector [pymongo](https://github.com/mongodb/mongo-python-driver)
+- MongoDB Connector [pymongo](https://github.com/mongodb/mongo-python-driver)（需要 MongoDB 4.4 或更高版本）
 - Phoenix Connector [phoenixdb](https://github.com/lalinsky/python-phoenixdb)
 - ODPS Connector [pyodps](https://github.com/aliyun/aliyun-odps-python-sdk)
 - ClickHouse Connector [clickhouse-driver](https://github.com/mymarilyn/clickhouse-driver)

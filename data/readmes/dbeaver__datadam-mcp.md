@@ -29,6 +29,11 @@ Choose a client, review the server address, and sign in to DataDam when prompted
 **ChatGPT:** Open [Plugins](https://chatgpt.com/plugins), select **+** → **Add custom MCP server**, and enter `DataDam` as the name.
 Paste the URL below, choose OAuth, and select **Create as a plugin**. Install the plugin and select it with `@` in a new chat.
 
+**Google Gemini:** Open [Connected Apps](https://gemini.google.com/apps) on your computer. Under **Custom apps**, paste the URL below, select **Next**, and follow the sign-in prompts.
+If you don't see **Custom apps**, check [Google's availability requirements](https://support.google.com/gemini/answer/17209137).
+
+**Gemini CLI:** [Install the DataDam extension](docs/clients.md#gemini-cli) with one command.
+
 ### Server URL
 
 ```text

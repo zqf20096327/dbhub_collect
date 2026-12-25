@@ -59,6 +59,10 @@ Check the gateway with `muse-app status` and stop it with `muse-app stop`.
 user-triggered (`muse-app update`), but the dashboard/status may make a passive
 npm version check at most once an hour and show a notice when a newer release
 is available. Set `MUSE_APP_NO_UPDATE_CHECK=1` to disable those passive checks.
+Opening the dashboard's Update now prompt shows the target release notes first;
+if the target is newer than the installed changelog, the gateway fetches that
+version's `CHANGELOG.md` from GitHub on demand (no account, machine, or usage
+data).
 
 ## Choose an integration
 
@@ -74,7 +78,11 @@ Pick one path to start; you can add the others later.
 | Use Muse in OpenBot, Hermes, or another OpenAI-compatible app | **Gateway** | Keep the gateway running with `muse-app`, point the app at `http://127.0.0.1:18765/v1`, and select model `muse-spark-1.3` |
 
 All integrations share one core and account database, so connecting an account
-once in the setup wizard is enough; no integration needs a separate login. Pi
+once in the setup wizard is enough; no integration needs a separate login.
+Standalone native installs (Pi, OpenCode, MCP/Antigravity) also import a
+signed-in local browser session automatically on first use and save it to that
+database; in Pi, `/login` does the same import explicitly, with a paste
+fallback. Pi
 and OpenCode run natively without a gateway, and Antigravity and other MCP
 clients spawn the MCP server on demand. Only OpenAI-compatible clients need the
 gateway to stay running. When overriding the data directory, use the same
@@ -176,6 +184,10 @@ back, but every request runs on the same upstream agent.
 - Tool calls and structured output are validated locally; invalid replies
   trigger up to 2 repair prompts before an error is returned
 - Malformed tool envelopes never leak to the user as raw text
+- If Muse answers with its canned "can't help you with this request right
+  now" sentence, the turn is retried up to 2 times in the same side chat
+  (streaming holds the sentence back until the retry settles); if it
+  persists, the sentence is returned as final text
 
 ### Multimodal inputs
 
@@ -251,8 +263,11 @@ to sign in, then import automatically, with a paste fallback.
 
 The cookie is saved in `~/.config/muse-app/muse-app.db` (mode `0600` where
 the platform supports it), and that saved login is then detected
-automatically by every command; browser sign-in alone is not read outside
-the login/import step. `muse-app logout` removes the saved
+automatically by every command. Native frontends (Pi, OpenCode,
+MCP/Antigravity) import a signed-in local browser session the same way on
+first use when no saved login exists, validating it with Muse before saving;
+set `MUSE_APP_NO_BROWSER_COOKIE=1` to disable browser import.
+`muse-app logout` removes the saved
 cookie; browser stores themselves are never modified. Add more accounts in the
 dashboard under Accounts → Add account.
 

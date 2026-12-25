@@ -31,12 +31,12 @@ For Ecto, see [xqlite_ecto3](https://github.com/dimitarvp/xqlite_ecto3), the ada
 ```elixir
 def deps do
   [
-    {:xqlite, "~> 0.16.0"}
+    {:xqlite, "~> 0.17.0"}
   ]
 end
 ```
 
-xqlite is pre-1.0, so its minor version carries breaking changes, and `~> 0.16.0` takes patch releases only. Each release of the Ecto adapter, xqlite_ecto3, pins one xqlite minor series, and its README names that series.
+xqlite is pre-1.0, so its minor version carries breaking changes, and `~> 0.17.0` takes patch releases only. Each release of the Ecto adapter, xqlite_ecto3, pins one xqlite minor series, and its README names that series.
 
 Precompiled binaries cover macOS (ARM and x86_64), Linux (ARM and x86_64 on glibc and musl, RISC-V on glibc) and Windows (x86_64), so these platforms need no Rust toolchain. The binaries are built for NIF version 2.17, which came with OTP 26 ([erl_nif.h](https://github.com/erlang/otp/blob/master/erts/emulator/beam/erl_nif.h)), so they load on OTP 26 or newer. xqlite needs Elixir 1.18 or newer and is tested from OTP 27 on: CI runs the tests on Linux, macOS and Windows with Elixir 1.18 on OTP 27, Elixir 1.19 on OTP 27 and 28, and Elixir 1.20 on OTP 27 to 29.
 
@@ -93,7 +93,7 @@ The examples below assume an open `conn` with this `users` table.
 - **Diagnostics**: `explain_analyze/4`, `connection_stats/1` (SQLite's `sqlite3_db_status` counters), `compile_options/1`, `sqlite_version/0`, `autocommit/1`, `txn_state/2`, `changes/1`, `total_changes/1` and `last_insert_rowid/1`.
 - **Results**: `Xqlite.Result` implements the `Table.Reader` protocol of the [table](https://hex.pm/packages/table) package, so [Explorer](https://hexdocs.pm/explorer/Explorer.DataFrame.html#new/2) and [Kino](https://hexdocs.pm/kino/Kino.DataTable.html#new/2) take a result as it is.
 
-Errors are `{:error, reason}` tuples whose `reason` is an atom or a pair `{tag, payload}`. A payload with several facts is a map whose keys name them, such as `{:constraint_violation, %{kind: :constraint_unique, table: ..., columns: [...], ...}}` or `{:read_only_database, %{code: 8, message: ...}}`. `:code` is SQLite's result code, in its extended form where SQLite has one; `:sqlite_failure`, an error xqlite does not classify, has the primary code in `:code` and the extended one in `:extended_code`. `:message` is SQLite's own text, at times with xqlite's words around it, or xqlite's where SQLite gave none. The `Xqlite.error_reason` type lists 98 typed reason variants, including twelve SQLite constraint subtypes plus a generic fallback. Match on the tags and keys, not on message text.
+Errors are `{:error, reason}` tuples whose `reason` is an atom or a pair `{tag, payload}`. A payload with several facts is a map whose keys name them, such as `{:constraint_violation, %{kind: :constraint_unique, table: ..., columns: [...], ...}}` or `{:read_only_database, %{code: 8, message: ...}}`. `:code` is SQLite's result code, in its extended form where SQLite has one; `:sqlite_failure`, an error xqlite does not classify, has the primary code in `:code` and the extended one in `:extended_code`. `:message` is SQLite's own text, at times with xqlite's words around it, or xqlite's where SQLite gave none; in `:cannot_allocate_stack` it is the operating system's. The `Xqlite.error_reason` type lists 100 typed reason variants, including twelve SQLite constraint subtypes plus a generic fallback. Match on the tags and keys, not on message text.
 
 ## Guides
 
@@ -302,7 +302,7 @@ Currently: SQLite 3.55.0. `Xqlite.sqlite_version/0` returns the version at runti
 They are separate packages with separate native libraries. Do not open the same database file through both. xqlite links its own copy of SQLite, so the VM then holds two copies, and SQLite warns that two copies in one process can corrupt a database they both open, through POSIX advisory locks ([How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html), "Multiple copies of SQLite linked into the same application").
 
 **Is the API stable?**
-xqlite is pre-1.0, so its minor version carries breaking changes. Pin `~> 0.16.0`, and read the [CHANGELOG](CHANGELOG.md) before you move to the next minor version. Report bugs and surprises as [GitHub issues](https://github.com/dimitarvp/xqlite/issues).
+xqlite is pre-1.0, so its minor version carries breaking changes. Pin `~> 0.17.0`, and read the [CHANGELOG](CHANGELOG.md) before you move to the next minor version. Report bugs and surprises as [GitHub issues](https://github.com/dimitarvp/xqlite/issues).
 
 **Does xqlite support telemetry and OpenTelemetry?**
 Yes, through `:telemetry`, switched on at compile time in your `config/config.exs`:

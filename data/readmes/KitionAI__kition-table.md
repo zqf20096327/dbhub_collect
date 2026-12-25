@@ -176,7 +176,7 @@ is run. The agent's guide is [agent/guide.md](agent/guide.md).
 
 ## Maturity
 
-Version 0.2.6 (`kit.json`, changes in [CHANGELOG.md](CHANGELOG.md)); KHP 202612, conformance level `agent-ready`.
+Version 0.2.2026122601 (`kit.json`, changes in [CHANGELOG.md](CHANGELOG.md)); KHP 202612, conformance level `agent-ready`.
 
 The feature catalogue (`features.yaml`) lists every feature with its status and the cases that
 prove it; known gaps are in [docs/gaps.md](docs/gaps.md).
@@ -205,7 +205,7 @@ Kition is the open pro suite for AI: 16 kits, editors that people and AI agents 
 | Kit Harness Protocol (KHP) | The open protocol between a kit and its host | [GitHub](https://github.com/kitharness/kitharness) · [kitharness.org](https://kitharness.org) |
 | Kition Tessera | The design system for kits | [GitHub](https://github.com/KitionAI/kition-tessera) · [tessera.kition.ai](https://tessera.kition.ai) |
 | Kition Universe | A 3D map of the kits and what they make | [GitHub](https://github.com/KitionAI/kition-universe) · [universe.kition.ai](https://universe.kition.ai) |
-| Kition Fonts | The open fonts the editors use | [GitHub](https://github.com/KitionAI/kition-fonts) |
+| Kition Resources | The open fonts and the recordings of instruments the editors use | [GitHub](https://github.com/KitionAI/kition-resources) |
 
 | Product line | Kits |
 | --- | --- |

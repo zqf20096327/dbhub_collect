@@ -4,7 +4,7 @@
   "commit_90d": 40,
   "rel_ver": "wasp-v0.27-template",
   "rel_pub": "2026-12-23",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -85,9 +85,9 @@
  "gajus/slonik": {
   "commit_7d": 18,
   "commit_90d": 34,
-  "rel_ver": "slonik@49.17.2",
-  "rel_pub": "2026-12-23",
-  "rel_days": 1,
+  "rel_ver": "slonik@49.18.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -96,7 +96,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 58,
-  "enriched_at": "20261223",
+  "enriched_at": "20261225",
   "lang": {
    "TypeScript": 98,
    "JavaScript": 2,
@@ -106,10 +106,50 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261223",
-   "release": "20261223",
+   "release": "20261225",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "slonik@49.18.0",
+    "d": "2026-12-25",
+    "n": "- [`7dcdbcf`](https://github.com/gajus/slonik/commit/7dcdbcfe27824a3521d8bbed9e7bef07113013c6) Thanks [@gajus](https://github.com/gajus)! - support declaring a pool using `await using`, e.g. `await using pool = await createPool(\"postgres://\")`. The pool is ended when the scope that declares it exits, including when it exits because of an error.\n- [`bd55710`](https://github.com/gajus/slonik/commit/bd5571059544f7851cc1be2b13b3c11b6138ca0e) Thanks [@gajus](https://github.com/gajus)! - accept `sslmode=verify-fu"
+   },
+   {
+    "t": "slonik-sql-tag-raw@49.18.0",
+    "d": "2026-12-25",
+    "n": "### Minor Changes\n\n- [`0a7e5f1`](https://github.com/gajus/slonik/commit/0a7e5f139951cbe7eda62dc23e8c11f57fceecca) Thanks [@gajus](https://github.com/gajus)! - allow upper-case letters and digits in the names of `raw` parameters, e.g. `raw(\"SELECT :userId, :address1\", { address1, userId })`. Previously, only the part of the name that consists of lower-case letters and underscores was matched, e.g. `:userId` failed with \"Named parameter reference does not have a matching value.\" or, if there was a value named"
+   },
+   {
+    "t": "@slonik/utilities@49.18.0",
+    "d": "2026-12-25",
+    "n": "- [`bd55710`](https://github.com/gajus/slonik/commit/bd5571059544f7851cc1be2b13b3c11b6138ca0e) Thanks [@gajus](https://github.com/gajus)! - accept `sslmode=verify-full` in the connection URI, e.g. `postgres://user@db.example.com/app?sslmode=verify-full`. It is equivalent to `sslmode=require`, which already verifies the certificate of the server, including its host name. Previously, a connection URI with this mode was rejected with a `ZodError`."
+   },
+   {
+    "t": "@slonik/types@49.18.0",
+    "d": "2026-12-25",
+    "n": "- [`bd55710`](https://github.com/gajus/slonik/commit/bd5571059544f7851cc1be2b13b3c11b6138ca0e) Thanks [@gajus](https://github.com/gajus)! - accept `sslmode=verify-full` in the connection URI, e.g. `postgres://user@db.example.com/app?sslmode=verify-full`. It is equivalent to `sslmode=require`, which already verifies the certificate of the server, including its host name. Previously, a connection URI with this mode was rejected with a `ZodError`."
+   },
+   {
+    "t": "@slonik/sql-tag@49.18.0",
+    "d": "2026-12-25",
+    "n": "### Patch Changes\n\n- [`8c649de`](https://github.com/gajus/slonik/commit/8c649de150afbc8b1b8932be267a11be60c005c8) Thanks [@gajus](https://github.com/gajus)! - describe the API in the editor: the query methods (what they return, and which errors they throw), the interceptor methods, the `sql` helpers and the errors now have a description, which editors show when you hover over them and in the autocomplete list.\n\n- Updated dependencies [[`8c649de`](https://github.com/gajus/slonik/commit/8c649de150afbc8b1b8932"
+   },
+   {
+    "t": "@slonik/pg-driver@49.18.0",
+    "d": "2026-12-25",
+    "n": "- [`4acb150`](https://github.com/gajus/slonik/commit/4acb150ebef20ee402f3417a1377a8044e374db4) Thanks [@gajus](https://github.com/gajus)! - add `@types/pg` as a dependency. Without it, TypeScript did not know the type of the `DatabaseError` that `@slonik/pg-driver` exports, e.g. `if (error.cause instanceof DatabaseError) console.log(error.cause.code)` failed with \"Property 'code' does not exist on type 'Error'\", unless the project had `@types/pg` installed.\n- [`bd55710`](https://github.com/gajus/slonik/comm"
+   },
+   {
+    "t": "@slonik/errors@49.18.0",
+    "d": "2026-12-25",
+    "n": "### Patch Changes\n\n- [`8c649de`](https://github.com/gajus/slonik/commit/8c649de150afbc8b1b8932be267a11be60c005c8) Thanks [@gajus](https://github.com/gajus)! - describe the API in the editor: the query methods (what they return, and which errors they throw), the interceptor methods, the `sql` helpers and the errors now have a description, which editors show when you hover over them and in the autocomplete list.\n\n- Updated dependencies [[`8c649de`](https://github.com/gajus/slonik/commit/8c649de150afbc8b1b8932"
+   },
+   {
+    "t": "@slonik/driver@49.18.0",
+    "d": "2026-12-25",
+    "n": "### Patch Changes\n\n- Updated dependencies [[`8c649de`](https://github.com/gajus/slonik/commit/8c649de150afbc8b1b8932be267a11be60c005c8), [`bd55710`](https://github.com/gajus/slonik/commit/bd5571059544f7851cc1be2b13b3c11b6138ca0e)]:\n  - @slonik/types@49.18.0\n  - @slonik/utilities@49.18.0"
+   },
    {
     "t": "slonik@49.17.2",
     "d": "2026-12-23",
@@ -119,66 +159,26 @@
     "t": "slonik@49.17.1",
     "d": "2026-12-23",
     "n": "### Patch Changes\n\n- Updated dependencies []:\n  - @slonik/driver@49.17.1\n  - @slonik/errors@49.17.1\n  - @slonik/pg-driver@49.17.1\n  - @slonik/sql-tag@49.17.1\n  - @slonik/utilities@49.17.1"
-   },
-   {
-    "t": "slonik@49.17.0",
-    "d": "2026-12-23",
-    "n": "- [#838](https://github.com/gajus/slonik/pull/838) [`5904c7a`](https://github.com/gajus/slonik/commit/5904c7a9a2cd26ed53675d63c0e04dc51c4b7442) Thanks [@gajus](https://github.com/gajus)! - add `signal` and `statementTimeout` options to every query method, e.g. `pool.any(query, { signal: request.signal, statementTimeout: 600_000 })`. `statementTimeout` overrides the timeout of the pool for that query, and `socketTimeout` allows for it. `signal` cancels the query when it is aborted: a query that waits for a c"
-   },
-   {
-    "t": "slonik@49.16.1",
-    "d": "2026-12-23",
-    "n": "### Patch Changes\n\n- [#834](https://github.com/gajus/slonik/pull/834) [`eef8398`](https://github.com/gajus/slonik/commit/eef8398712a685d5109ac1c80f075a80e0639fa6) Thanks [@inj-src](https://github.com/inj-src)! - fix: the pool no longer exceeds `maxPoolSize` when `acquire` evicts idle connections that are older than `maximumConnectionAge` and `minPoolSize` makes the pool replace them.\n\n- Updated dependencies []:\n  - @slonik/driver@49.16.1\n  - @slonik/errors@49.16.1\n  - @slonik/pg-driver@49.16.1\n  - @slonik/s"
-   },
-   {
-    "t": "slonik-sql-tag-raw@49.17.2",
-    "d": "2026-12-23",
-    "n": "### Patch Changes\n\n- [`ff2a6f7`](https://github.com/gajus/slonik/commit/ff2a6f7f2f1997e9e3d755ebbf0a80d1b2887504) Thanks [@gajus](https://github.com/gajus)! - fix: `raw` always throws when a value of a positional parameter is missing. The parameter positions were compared as strings, so if a query had ten or more parameters (e.g. `$1` to `$10` with nine values), then the missing value could be sent to PostgreSQL as `NULL` instead.\n\n- Updated dependencies []:\n  - @slonik/sql-tag@49.17.2"
-   },
-   {
-    "t": "slonik-sql-tag-raw@49.17.1",
-    "d": "2026-12-23",
-    "n": "### Patch Changes\n\n- [#840](https://github.com/gajus/slonik/pull/840) [`6b3b3e1`](https://github.com/gajus/slonik/commit/6b3b3e18eb5e7e07be5ffa601341d239df197a39) Thanks [@imeerkhurram](https://github.com/imeerkhurram)! - fix: `raw` no longer throws when the query starts with a named parameter, e.g. `raw(\":foo, :bar\", { bar: \"BAR\", foo: \"FOO\" })`.\n\n- Updated dependencies []:\n  - @slonik/sql-tag@49.17.1"
-   },
-   {
-    "t": "slonik-sql-tag-raw@49.17.0",
-    "d": "2026-12-23",
-    "n": "### Patch Changes\n\n- Updated dependencies []:\n  - @slonik/sql-tag@49.17.0"
-   },
-   {
-    "t": "slonik-sql-tag-raw@49.16.1",
-    "d": "2026-12-23",
-    "n": "### Patch Changes\n\n- Updated dependencies []:\n  - @slonik/sql-tag@49.16.1"
-   },
-   {
-    "t": "@slonik/utilities@49.17.2",
-    "d": "2026-12-23",
-    "n": "### Patch Changes\n\n- Updated dependencies []:\n  - @slonik/errors@49.17.2\n  - @slonik/types@49.17.2"
-   },
-   {
-    "t": "@slonik/utilities@49.17.1",
-    "d": "2026-12-23",
-    "n": "### Patch Changes\n\n- Updated dependencies []:\n  - @slonik/errors@49.17.1\n  - @slonik/types@49.17.1"
    }
   ],
   "etag": {
-   "release": "W/\"7396d1374693009cebc0296ef84a2049634c26e79c1aabbd2013ef5fb056df40\"",
+   "release": "W/\"351743bf5b7f6b0c9d669df24632026db15de836797023025c18f1bb2d1fe82c\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
    "2026-12-23",
    "2026-12-23",
    "2026-12-23",
@@ -203,7 +203,7 @@
   "commit_90d": 1,
   "rel_ver": "v0.5.14",
   "rel_pub": "2025-04-22",
-  "rel_days": 611,
+  "rel_days": 612,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -247,8 +247,8 @@
   }
  },
  "morphik-org/morphik-core": {
-  "commit_7d": 3,
-  "commit_90d": 28,
+  "commit_7d": 0,
+  "commit_90d": 24,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -256,7 +256,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 18,
-  "enriched_at": "20261220",
+  "enriched_at": "20261225",
   "lang": {
    "Python": 66,
    "TypeScript": 23,
@@ -266,12 +266,12 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261202"
   },
   "etag": {
-   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "release": "\"0e3b43528acb5204b0bf60546e1a47b723ff8c64fcb747d1aac1dfae8c3466a5\"",
    "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   },
   "rel_dates": [],
@@ -282,7 +282,7 @@
   "commit_90d": 1217,
   "rel_ver": "v4.0.0-next.166",
   "rel_pub": "2026-12-23",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 30,
   "rel_pre": true,
   "rel_none": false,
@@ -291,7 +291,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 176,
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "lang": {
    "TypeScript": 92,
    "Go": 6,
@@ -302,7 +302,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261223",
-   "release": "20261224",
+   "release": "20261225",
    "security": "20261126"
   },
   "rel_notes": [
@@ -358,7 +358,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"8d18897681a5f137b3a63fa6a84e8c2c1a56596dd5b10d8aaec5b09980a41418\"",
+   "release": "W/\"d7f8a941e644f1c638a6458797521e2b4557cec5da33eb0350b7f903f51958e6\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -399,7 +399,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 91,
+  "rel_days": 92,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -449,7 +449,7 @@
   "commit_7d": 1,
   "rel_ver": "v0.48.5",
   "rel_pub": "2026-03-26",
-  "rel_days": 273,
+  "rel_days": 274,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -498,7 +498,7 @@
   "commit_7d": 23,
   "rel_ver": "v2.1.1",
   "rel_pub": "2026-12-02",
-  "rel_days": 22,
+  "rel_days": 23,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -581,7 +581,7 @@
   "commit_7d": 0,
   "rel_ver": "housewatch-0.1.9",
   "rel_pub": "2024-06-04",
-  "rel_days": 933,
+  "rel_days": 934,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -604,7 +604,7 @@
   "commit_7d": 0,
   "rel_ver": "1.9.5",
   "rel_pub": "2023-04-17",
-  "rel_days": 1347,
+  "rel_days": 1348,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -638,7 +638,7 @@
   "commit_7d": 30,
   "rel_ver": "v14.5.0",
   "rel_pub": "2026-12-20",
-  "rel_days": 4,
+  "rel_days": 5,
   "rel_n90": 14,
   "rel_pre": false,
   "rel_none": false,
@@ -749,7 +749,7 @@
   "commit_7d": 0,
   "rel_ver": "1.11.0",
   "rel_pub": "2025-12-21",
-  "rel_days": 368,
+  "rel_days": 369,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -821,7 +821,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.1",
   "rel_pub": "2023-03-20",
-  "rel_days": 1375,
+  "rel_days": 1376,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -941,7 +941,7 @@
    "security": "20261206"
   },
   "rel_pub": "2026-12-14",
-  "rel_days": 10,
+  "rel_days": 11,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_notes": [
@@ -1038,7 +1038,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.1-beta",
   "rel_pub": "2022-10-09",
-  "rel_days": 1537,
+  "rel_days": 1538,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1059,7 +1059,7 @@
   "commit_7d": 0,
   "rel_ver": "2.0.2",
   "rel_pub": "2017-09-27",
-  "rel_days": 3375,
+  "rel_days": 3376,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1082,7 +1082,7 @@
   "commit_7d": 0,
   "rel_ver": "database",
   "rel_pub": "2025-12-19",
-  "rel_days": 370,
+  "rel_days": 371,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1120,7 +1120,7 @@
   "commit_7d": 19,
   "rel_ver": "v0.6.7",
   "rel_pub": "2026-12-22",
-  "rel_days": 2,
+  "rel_days": 3,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -1230,7 +1230,7 @@
   "commit_7d": 0,
   "rel_ver": "1.3.0",
   "rel_pub": "2017-05-02",
-  "rel_days": 3523,
+  "rel_days": 3524,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1269,7 +1269,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-04-18",
-  "rel_days": 1346,
+  "rel_days": 1347,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1290,7 +1290,7 @@
   "commit_7d": 0,
   "rel_ver": "0.15.0",
   "rel_pub": "2026-06-18",
-  "rel_days": 189,
+  "rel_days": 190,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1324,7 +1324,7 @@
  "devlive-community/dameng-connector": {
   "rel_ver": "2026.0.0",
   "rel_pub": "2026-08-17",
-  "rel_days": 129,
+  "rel_days": 130,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1361,7 +1361,7 @@
  "vapor/fluent-mysql-driver": {
   "rel_ver": "4.8.0",
   "rel_pub": "2025-08-26",
-  "rel_days": 485,
+  "rel_days": 486,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1391,7 +1391,7 @@
  "witnet/witnet-solidity-bridge": {
   "rel_ver": "3.2.3",
   "rel_pub": "2026-03-19",
-  "rel_days": 280,
+  "rel_days": 281,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1458,7 +1458,7 @@
  "kaiso/relmongo": {
   "rel_ver": "v4.0.0",
   "rel_pub": "2024-03-21",
-  "rel_days": 1008,
+  "rel_days": 1009,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1520,7 +1520,7 @@
  "uclapi/uclapi": {
   "rel_ver": "1.4.16",
   "rel_pub": "2026-05-06",
-  "rel_days": 232,
+  "rel_days": 233,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1569,7 +1569,7 @@
  "PnX-SI/GeoNature-atlas": {
   "rel_ver": "2.0.0",
   "rel_pub": "2026-06-12",
-  "rel_days": 195,
+  "rel_days": 196,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1702,7 +1702,7 @@
  "RohanNagar/thunder": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2021-08-13",
-  "rel_days": 1959,
+  "rel_days": 1960,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1723,7 +1723,7 @@
  "viartemev/ktor-flyway-feature": {
   "rel_ver": "v1.2.1",
   "rel_pub": "2020-12-30",
-  "rel_days": 2185,
+  "rel_days": 2186,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1755,7 +1755,7 @@
  "or-abdillh/stock-app": {
   "rel_ver": "v.1.0.0.0",
   "rel_pub": "2021-10-31",
-  "rel_days": 1880,
+  "rel_days": 1881,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1775,7 +1775,7 @@
  "go-graphite/graphite-ch-optimizer": {
   "rel_ver": "v1.3.0",
   "rel_pub": "2024-12-19",
-  "rel_days": 735,
+  "rel_days": 736,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1795,7 +1795,7 @@
  "ordo-pink/ordo": {
   "rel_ver": "0.6.0",
   "rel_pub": "2024-02-15",
-  "rel_days": 1043,
+  "rel_days": 1044,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1832,7 +1832,7 @@
  "turbot/steampipe-plugin-net": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-10-13",
-  "rel_days": 437,
+  "rel_days": 438,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1895,7 +1895,7 @@
  "alecxcode/edm": {
   "rel_ver": "v2.2.0",
   "rel_pub": "2023-04-30",
-  "rel_days": 1334,
+  "rel_days": 1335,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1929,7 +1929,7 @@
  "tiagofilipe12/pATLAS": {
   "rel_ver": "1.6.1",
   "rel_pub": "2018-10-29",
-  "rel_days": 2978,
+  "rel_days": 2979,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1949,7 +1949,7 @@
  "canonical/microcloud-cluster-manager": {
   "rel_ver": "0.9",
   "rel_pub": "2026-03-24",
-  "rel_days": 275,
+  "rel_days": 276,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2002,7 +2002,7 @@
  "Pigmice2733/peregrine-backend": {
   "rel_ver": "v3.1.2",
   "rel_pub": "2019-10-06",
-  "rel_days": 2636,
+  "rel_days": 2637,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2116,7 +2116,7 @@
  "walkindude/gosymdb": {
   "rel_ver": "v0.1.3",
   "rel_pub": "2026-04-26",
-  "rel_days": 242,
+  "rel_days": 243,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2201,7 +2201,7 @@
  "Jathon-yang/go-wxsqlite3": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-03-05",
-  "rel_days": 1755,
+  "rel_days": 1756,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2249,7 +2249,7 @@
  "practicalli/clojure-web-services": {
   "rel_ver": "2026-08-22",
   "rel_pub": "2026-08-22",
-  "rel_days": 124,
+  "rel_days": 125,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2267,7 +2267,7 @@
  "halinkeji/qwscrm": {
   "rel_ver": "1.0.3",
   "rel_pub": "2022-11-08",
-  "rel_days": 1507,
+  "rel_days": 1508,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2367,7 +2367,7 @@
  "tuhinpal/cash_compass": {
   "rel_ver": "v0.1.3",
   "rel_pub": "2024-03-17",
-  "rel_days": 1012,
+  "rel_days": 1013,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2454,7 +2454,7 @@
  "smartcontractkit/hello_chainlink": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2018-03-14",
-  "rel_days": 3207,
+  "rel_days": 3208,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2485,7 +2485,7 @@
  "oracle/coherence-py-client": {
   "rel_ver": "v2.0.4",
   "rel_pub": "2025-07-08",
-  "rel_days": 534,
+  "rel_days": 535,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2505,7 +2505,7 @@
  "aminsamadzadeh/Simorgh": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2020-11-09",
-  "rel_days": 2236,
+  "rel_days": 2237,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2522,7 +2522,7 @@
  "jrfrigat/Weir": {
   "rel_ver": "v1.10.0",
   "rel_pub": "2026-09-13",
-  "rel_days": 102,
+  "rel_days": 103,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2583,7 +2583,7 @@
  "kasoir/urbac": {
   "rel_ver": "1.0.0",
   "rel_pub": "2026-08-03",
-  "rel_days": 143,
+  "rel_days": 144,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2681,7 +2681,7 @@
  "huaweicloud-samples/database-gaussdb-flink-connector-jdbc": {
   "rel_ver": "v0.1.0-hcs-cdc23-transparent-multi-write.20261218.2",
   "rel_pub": "2026-12-23",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -2759,7 +2759,7 @@
  "gxc/gaussdb-ro-mcp": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 64,
+  "rel_days": 65,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2784,7 +2784,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.2",
   "rel_pub": "2016-02-24",
-  "rel_days": 3956,
+  "rel_days": 3957,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2875,7 +2875,7 @@
  "flavorjones/sqlean-ruby": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2024-11-26",
-  "rel_days": 758,
+  "rel_days": 759,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2963,7 +2963,7 @@
  "artalis-io/hull": {
   "rel_ver": "v0.15.0",
   "rel_pub": "2026-09-20",
-  "rel_days": 95,
+  "rel_days": 96,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3085,7 +3085,7 @@
  "guanhan01/Yutu-Toolbox": {
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-09-26",
-  "rel_days": 89,
+  "rel_days": 90,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3197,7 +3197,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.1",
   "rel_pub": "2026-08-31",
-  "rel_days": 115,
+  "rel_days": 116,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3254,7 +3254,7 @@
   "commit_7d": 2,
   "rel_ver": "v10.4.0",
   "rel_pub": "2026-12-11",
-  "rel_days": 13,
+  "rel_days": 14,
   "rel_n90": 16,
   "rel_pre": false,
   "rel_none": false,
@@ -3736,7 +3736,7 @@
  "sebastianhutter/local-rag": {
   "rel_ver": "v0.20.0",
   "rel_pub": "2026-09-23",
-  "rel_days": 92,
+  "rel_days": 93,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3821,7 +3821,7 @@
  "iktakahiro/calendarpit": {
   "rel_ver": "v0.9.4",
   "rel_pub": "2026-10-19",
-  "rel_days": 66,
+  "rel_days": 67,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -3962,7 +3962,7 @@
   },
   "rel_ver": "v1.4.1",
   "rel_pub": "2026-11-11",
-  "rel_days": 43,
+  "rel_days": 44,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -4080,7 +4080,7 @@
   },
   "rel_ver": "v0.0.1+414de9491d8f373f829b634d3fe3bbbe0f587ac5",
   "rel_pub": "2026-03-20",
-  "rel_days": 279,
+  "rel_days": 280,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -4229,7 +4229,7 @@
   },
   "rel_ver": "v6.0.0-beta.1",
   "rel_pub": "2026-11-29",
-  "rel_days": 25,
+  "rel_days": 26,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4297,7 +4297,7 @@
   },
   "rel_ver": "v0.6.1",
   "rel_pub": "2026-12-18",
-  "rel_days": 6,
+  "rel_days": 7,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -4408,7 +4408,7 @@
   },
   "rel_ver": "v1.72.1",
   "rel_pub": "2026-12-13",
-  "rel_days": 11,
+  "rel_days": 12,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -4525,7 +4525,7 @@
   },
   "rel_ver": "v0.1.10",
   "rel_pub": "2026-12-22",
-  "rel_days": 2,
+  "rel_days": 3,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -4611,6 +4611,46 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "sumamakhan761/tryinstance": {
+  "etag": {
+   "release": "W/\"8007de798bccf3548505b394b82facccbe7051b36ff1bde4d4fb418da855da32\"",
+   "security": "\"0e3b43528acb5204b0bf60546e1a47b723ff8c64fcb747d1aac1dfae8c3466a5\""
+  },
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 24,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-01"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-01",
+    "n": "**Full Changelog**: https://github.com/sumamakhan761/tryinstance/commits/v1.0.0"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 18,
+  "lang": {
+   "TypeScript": 100,
+   "CSS": 0,
+   "Dockerfile": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

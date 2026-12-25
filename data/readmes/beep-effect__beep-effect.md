@@ -29,33 +29,26 @@ write its code.
   heavy-tier admission, coverage regression, property laws, a JSDoc ratchet,
   secrets and security scans, SAST
   ([`.github/workflows/check.yml`](.github/workflows/check.yml)). Ratchets
-  only tighten ([`goals/quality-gate-ratchets/`](goals/quality-gate-ratchets/README.md)).
+  only tighten.
   In October 2026 that let 900+ agent-authored PRs merge to `main`, up from
   217 in July, while the median PR got smaller.
 - **Review findings block the merge.** Every actionable finding, from a bot
   reviewer or a human, any severity, is fixed in the PR before it lands, and
   whoever merges re-reads the review threads first ([`AGENTS.md`](AGENTS.md)).
-- **Agents get default-deny authority.** A tool call needs a grant, and every
-  verdict, including a refusal, lands in a hash-chained, append-only record
-  ([`goals/agent-execution-authority/`](goals/agent-execution-authority/README.md)).
 - **Machine output has zero citation authority.** A quote crosses only when
   the proposed span reproduces the source
   ([`docs/product/citation-grounding.md`](docs/product/citation-grounding.md)).
-- **Tenancy and audit are schema, not convention.** Tenant scope is a typed,
-  indexed capability that product entities compose, next to actor and source
-  columns ([`EntityKit.ts`](packages/shared/domain/src/entity/EntityKit.ts)).
 - **Third-party SDKs live only in drivers.** Retries, rate limits and error
   translation stop at that boundary; the domain never imports a vendor
-  ([`03-driver-boundaries.md`](standards/architecture/03-driver-boundaries.md),
-  56 driver packages so far).
+  ([`03-driver-boundaries.md`](standards/architecture/03-driver-boundaries.md)).
 - **Errors are typed and translated at every boundary**, so an API client or an
   MCP tool never sees a stack trace or somebody else's identifier
   ([`09-errors-across-boundaries.md`](standards/architecture/09-errors-across-boundaries.md)).
 - **A read-only MCP server over the practice graph**, with tool declarations in
   use-cases and only the process in the app
   ([`apps/practice-kg-mcp`](apps/practice-kg-mcp/README.md)).
-- Scale, for what it is worth: about 200 packages, 280+ goal packets, 3,400+
-  test files, one maintainer.
+- Scale, for what it is worth: about 110 packages, 2,500+ test files, one
+  maintainer.
 
 ---
 
@@ -76,12 +69,8 @@ The first user is not a persona. He is my dad. His archive is the seed. His
 daily use is the standard. Agents propose; he approves; the record only keeps
 what survived. That loop is the product strategy, not a footnote.
 
-The full vision, in human and in schema:
-
-- [`docs/PROSE_TO_PROOF_VISION.md`](docs/PROSE_TO_PROOF_VISION.md)
-- [`docs/PROSE_TO_PROOF_FOR_TOM.md`](docs/PROSE_TO_PROOF_FOR_TOM.md)
-- [`docs/product/prose-to-proof.md`](docs/product/prose-to-proof.md)
-- [`goals/agentic-professional-runtime/`](goals/agentic-professional-runtime/)
+The product spec is
+[`docs/product/prose-to-proof.md`](docs/product/prose-to-proof.md).
 
 ```txt
 document in
@@ -100,9 +89,8 @@ Only proof gets you across.
 
 - **Not a chatbot with a gavel emoji.** A confident model is not an attorney.
 - **Not a vault upload.** Practice files and the local store stay in the
-  attorney's control. The desktop calls a configured model provider (Anthropic
-  today) for chat turns and extraction when a key is present. That is an
-  explicit, configured egress, not a silent sync.
+  attorney's control. Text reaches a model provider only when that provider
+  is configured. That is an explicit egress, not a silent sync.
 - **Not an autonomous lawyer.** Legal advice, filings, and anything a client
   sees wait behind an explicit approval gate.
 - **Not a replacement for email, billing, docketing, or the USPTO.** Those
@@ -121,7 +109,6 @@ Honest status, not a launch deck.
 
 | Surface | What it actually is |
 | --- | --- |
-| [`apps/professional-desktop`](apps/professional-desktop) | Tauri workbench. Today a local chat shell on PGlite. Becoming the document portal. |
 | [`apps/practice-kg-mcp`](apps/practice-kg-mcp) | Read-only local MCP server over a portable practice graph. First-user front: Claude Desktop asks the archive; the corpus never enters this repo. |
 | [`apps/oip-web`](apps/oip-web) | Public site for Oppold IP Law. Decoupled from the first-user metric. |
 
@@ -157,9 +144,8 @@ matter have to fail before merge, not in a retrospective.
 
 It has compile errors.
 
-Tenant scope is a typed, indexed capability product entities compose, not a
-column someone hand-rolls. If a third-party contract is violated, the schema
-throws. The backlog stays small because the states I can encode do not merge.
+If a third-party contract is violated, the schema throws. The backlog stays
+small because the states I can encode do not merge.
 
 Every type constraint is a promise that a mistake I have already made stays
 made once.
@@ -169,9 +155,6 @@ made once.
 - **Matter walls.** A matter wall is authorization at every access path, not
   a graph name. Cross-matter reads for conflict checks are a specific, bounded
   question under an explicit grant, not "the model has context."
-- **Workspace as data.** Panels, splits, and documents are schema values, so
-  an agent arranges the desk through the same kernel the mouse uses. See
-  [`docs/product/workspace-substrate.md`](docs/product/workspace-substrate.md).
 
 ---
 
@@ -216,9 +199,7 @@ and the [reference workspace runbook](docs/runbooks/reference-workspace.md).
 
 ## The recursion
 
-There is a `goals/` directory. There is an `explorations/` directory. There
-is a nightly `research/` routine that proposes, and does not silently become
-the plan.
+There is a `goals/` directory. There is an `explorations/` directory.
 
 I use agents to write packets for agents to implement. The agent researches.
 The agent writes the plan. The agent executes. The agent reflects. The
@@ -226,13 +207,12 @@ reflection improves the next packet.
 
 ```txt
 explorations/   fuzzy front end
-goals/          the things we actually committed to
-research/       machine intel. It proposes; it does not append itself
+goals/          the things we actually committed to, deleted once done
 ```
 
 If this concerns you, remember: the alternative was me doing it manually at
-2am. I do not trust the agents either. That is what the gates, the authority
-record and review on every PR are for.
+2am. I do not trust the agents either. That is what the gates and review on
+every PR are for.
 
 Shipping that recursion without lying to git is
 [`bun run beep yeet`](packages/tooling/tool/cli/README.md). Feature branch.
@@ -248,14 +228,14 @@ read, and the onboarding doc, not a four-command fantasy.
 ```bash
 bun install
 bun run beep yeet verify          # the real quality bar
-bun run beep architecture         # the generator surface
+bun run beep create-package --help # how a workspace package starts
 ```
 
 Dev servers go through portless hostnames, never raw `localhost:3000`:
 
 ```bash
 # examples, see each app's package.json
-# http://professional-desktop.beep.localhost:1355
+# http://beep-effect-web.beep.localhost:1355
 # http://oip-web.beep.localhost:1355
 ```
 
@@ -263,9 +243,7 @@ If something does not work, it is probably Docker. It is always Docker.
 
 Newcomers who came for the *shape* of the monorepo, not the product: start at
 [`standards/architecture/13-onboarding-the-minimum-viable-slice.md`](standards/architecture/13-onboarding-the-minimum-viable-slice.md).
-The executable architecture proof lives in `packages/architecture-lab/*` with
-the `apps/architecture-lab-proof` harness. Binding law:
-[`standards/ARCHITECTURE.md`](standards/ARCHITECTURE.md).
+Binding law: [`standards/ARCHITECTURE.md`](standards/ARCHITECTURE.md).
 
 ---
 

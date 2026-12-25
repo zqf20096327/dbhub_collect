@@ -98,10 +98,16 @@ client/                # Type-only Eden Treaty client (imports `type App`)
 Every error has the same body:
 
 ```json
-{ "error": "Bad Request", "message": "Validation failed", "details": [{ "field": "email", "message": "Expected string to match 'email' format" }] }
+{ "error": "Bad Request", "code": "VALIDATION_FAILED", "message": "Validation failed", "details": [{ "field": "email", "message": "Expected string to match 'email' format" }] }
 ```
 
-`error` is the HTTP reason phrase, `message` an optional explanation and `details` the invalid fields of a validation error. Throw HTTP errors with `UtilHttp.fail(status, message?, details?)`; the global `ErrorHandler` maps everything else (unknown routes, malformed bodies, Postgres errors such as `23505` → 409, `23503` → 400, `22001` → 400) to the same shape. Unexpected errors answer `{ "error": "Internal Server Error", "requestId": "…" }` only — the `requestId` matches the access log line. Clients get the type as `IApiError`.
+`error` is the HTTP reason phrase, `code` a stable identifier, `message` an optional English explanation and `details` the invalid fields of a validation error. Throw HTTP errors with `UtilHttp.fail(status, message?, details?)`, or with `{ code, message? }` in place of the message; the global `ErrorHandler` maps everything else (unknown routes, malformed bodies, Postgres errors such as `23505` → 409, `23503` → 400, `22001` → 400) to the same shape. Unexpected errors answer `{ "error": "Internal Server Error", "code": "INTERNAL_SERVER_ERROR", "requestId": "…" }` only — the `requestId` matches the access log line. Clients get the type as `IApiError`.
+
+Branch on `code` and translate by it, never by `message`, whose wording may change. The template's codes are in `EErrorCode` (`src/common/enums/`); an error without one of its own gets the reason phrase of its status (`404` → `NOT_FOUND`). Keep your application's codes in an enum of your own, so that updates of the template do not conflict:
+
+```ts
+throw UtilHttp.fail(409, { code: "SLOT_TAKEN", message: "The slot is taken" });
+```
 
 ### Status codes and guards
 
@@ -120,13 +126,25 @@ Every error has the same body:
 
 `WsManager` keeps one registry entry per connection. `ServiceNotification` persists events and pushes them to a user or a tenant topic; with `REDIS_URL` the push is published so every node delivers it. A socket closes with `4001` when its access token expires (the client refreshes and reconnects) and with `1008` when its session is revoked. Notifications are best-effort: a failed push never fails the calling request.
 
+To tell users about something, from a request or from a job:
+
+```ts
+await ServiceNotification.create(c, {
+  event: "invoice.paid",
+  payload: { invoiceId },
+  to: [ownerId], // or "tenant": one broadcast for everyone
+});
+```
+
+Users who are deleted, not active yet or in another tenant are skipped. Open clients receive `{ event: "notification.created", payload }`, where `payload` is an item of `GET /notifications`. Inside your own transaction use `createInTx`, and `push` its result after the commit.
+
 ### Storage
 
-`StorageManager` uses S3 (any S3-compatible store; `S3_FORCE_PATH_STYLE=true` for MinIO) when the `S3_*` credentials are set, otherwise `LOCAL_STORAGE_PATH`. Uploads are checked against `STORAGE_ALLOWED_TYPES` and `STORAGE_MAX_BYTES`; downloads are streamed from the provider (never buffered). Files are served with `X-Content-Type-Options: nosniff`, a sandboxing CSP and `Cross-Origin-Resource-Policy: same-site`; only JPEG/PNG/WebP/PDF and MP4/WebM are shown inline.
+`StorageManager` uses S3 (any S3-compatible store; `S3_FORCE_PATH_STYLE=true` for MinIO) when the `S3_*` credentials are set, otherwise `LOCAL_STORAGE_PATH`. Uploads are checked against `STORAGE_ALLOWED_TYPES` and `STORAGE_MAX_BYTES` (`STORAGE_PRESIGN_MAX_BYTES` for presigned ones); downloads are streamed from the provider (never buffered). Files are served with `X-Content-Type-Options: nosniff`, a sandboxing CSP and `Cross-Origin-Resource-Policy: same-site`; only JPEG/PNG/WebP/PDF and MP4/WebM are shown inline.
 
 Presigned uploads: `POST /storage/presign-upload` (signs type and size) → client `PUT`s the file to the URL → `POST /storage/:id/complete` checks size and type and makes the file `READY`. Files that are never completed are removed after 24 hours; soft-deleted files are purged after `STORAGE_PURGE_AFTER_DAYS`.
 
-**Videos** are opt-in: add `video/mp4` (and/or `video/webm`) to `STORAGE_ALLOWED_TYPES` and raise `STORAGE_MAX_BYTES` and `MAX_REQUEST_BODY_BYTES`. File responses answer single `Range` requests with `206 Partial Content`, so players can seek.
+**Videos** are opt-in: add `video/mp4` (and/or `video/webm`) to `STORAGE_ALLOWED_TYPES`. With S3, raise only `STORAGE_PRESIGN_MAX_BYTES` and upload with a presigned URL: the file never passes through the API, so its body limit can stay small. For direct uploads raise `STORAGE_MAX_BYTES` and `MAX_REQUEST_BODY_BYTES`. File responses answer single `Range` requests with `206 Partial Content`, so players can seek.
 
 **Public files.** Files need a session (`/storage/:id/view`, `/storage/:id/download`) unless they are marked public: send `isPublic=true` with the upload, or `PATCH /storage/:id` `{ "isPublic": true }` later (uploader or ADMIN). Visitors then load them from `GET /api/v1/public/files/:id`, on any site. Browsers and CDNs may cache them for five minutes, so a file made private or deleted can stay visible that long.
 
@@ -176,7 +194,7 @@ Frontends resolve their host name to a tenant with `GET /api/v1/public/resolve` 
 
 ## Quick Start
 
-Requirements: Bun **1.3.14** or newer (1.3.14 is pinned in the Dockerfile and CI and matches `bedest-core`'s `engines.bun`) and PostgreSQL 16. When you upgrade Bun, re-pin the Dockerfile and CI together.
+Requirements: Bun **1.4.5** or newer (pinned in the Dockerfile and CI) and PostgreSQL 16. Bun 1.3 reads a whole download into memory when the client is slow. When you upgrade Bun, re-pin the Dockerfile and CI together.
 
 ```bash
 bun install
@@ -244,7 +262,8 @@ The server validates its environment once at start (`EnvManager`, schema `VEnv`)
 | `SMTP_SECURE` | no | `false` | TLS from the first byte (port 465); `false` uses STARTTLS when offered. |
 | `LOCAL_STORAGE_PATH` | no | — | Local storage folder (used when S3 is not configured). |
 | `STORAGE_ALLOWED_TYPES` | no | `image/jpeg,image/png,image/webp,application/pdf` | MIME allowlist for uploads and presigned uploads. |
-| `STORAGE_MAX_BYTES` | no | `5242880` | Largest stored file. |
+| `STORAGE_MAX_BYTES` | no | `5242880` | Largest file of a direct upload. |
+| `STORAGE_PRESIGN_MAX_BYTES` | no | `STORAGE_MAX_BYTES` | Largest file of a presigned upload; independent of `MAX_REQUEST_BODY_BYTES`, at most `2147483647`. |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_BUCKET` | no | — | S3 storage (all but the endpoint required to enable it). |
 | `S3_FORCE_PATH_STYLE` | no | `false` | Path-style URLs (MinIO); `false` = virtual-hosted (AWS). |
 | `JOBS_ENABLED` | no | `true` | Run the background jobs on this node. |
@@ -300,7 +319,7 @@ docker compose up -d
 ```
 
 * **Build.** `bun run build` bundles the server (`dist/index.js`), the migration runner (`dist/migrate.js`) and the role provisioning (`dist/provision-roles.js`) with `bun build`; it does not produce a standalone executable. `bun run start` runs `dist/index.js` with `NODE_ENV=production`.
-* **Migrations.** Never on server start: run `bun run db:migrate:prod` (or `dist/migrate.js`) as the schema owner before starting a new version. Committed migrations are never edited.
+* **Migrations.** Never on server start: run `bun run db:migrate:prod` (or `dist/migrate.js`) as the schema owner before starting a new version. Committed migrations are never edited. The runner fails when a migration is older than the newest applied one, which drizzle would skip silently. This happens when an update of this template brings migrations into a project that has its own: keep the project's `drizzle/meta`, run `bun run db:generate --name <reason>` (with `--custom` if it finds no change), put the template's SQL into the generated file and delete the template's `.sql` files.
 * **Health checks.** `GET /api/health/live` (process up) and `GET /api/health/ready` (database, Redis when configured, storage; `503` while shutting down or when a dependency fails). Point the orchestrator's liveness and readiness probes at them.
 * **Shutdown.** On `SIGTERM`/`SIGINT` the server reports not-ready, stops accepting connections, closes sockets, stops the jobs and closes Redis and the database within `SHUTDOWN_TIMEOUT_MS`.
 * **Replicas.** Configure `REDIS_URL` so rate limits, invalidations and WebSocket events are shared; jobs are safe on every node (advisory lock), or set `JOBS_ENABLED=false` on extra replicas.
@@ -369,7 +388,7 @@ This release changes behaviour and configuration. Before deploying:
 3. **Provision the database roles** (`ProvisionRoles`), point `DATABASE_USER` at the new runtime login and `DATABASE_MIGRATION_*` at the schema owner, then run the migrations as the owner. They add RLS forcing, append-only audit logs, new columns and tables, and clean up data where needed (duplicate e-mails soft-deleted, cross-tenant file references cleared, orphan sessions deleted).
 4. **Redact old audit rows**: `bun run src/scripts/audit/RedactAuditLogs.ts`, then with `--apply`; rotate any password that may have been stored in clear.
 5. **Update clients**:
-   * Error bodies are always `{ error, message?, details?, requestId? }`.
+   * Error bodies are always `{ error, code, message?, details?, requestId? }`.
    * `POST /auth/refresh` returns `{ success: true }`; tokens only travel in cookies. The refresh cookie moved to `Path=/api/v1/auth; SameSite=Strict`, and tokens need `iss`/`aud`/`typ`: every user signs in once after the deploy.
    * Plan checks answer `403 PLAN_UPGRADE_REQUIRED` instead of `426`.
    * New passwords need 12–128 characters.

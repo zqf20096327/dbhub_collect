@@ -187,7 +187,7 @@ Routes, scopes, events, requests, jobs and settings are written from the code by
 | :-- | :-- |
 | Keycloak, realm as code | Users, roles, clients, flows, authorization services and seed users live in `keycloak/realm-modular-monolith.json`. Compose, tests and production start import the same file. Clients only talk to this API. |
 | Two login schemes | Phone + SMS OTP for end users, email + password with email verification for staff. `identityScheme.json` picks which self-service registration and login routes exist (`PhoneNumber` or `Email`). |
-| Fine-grained permissions | Endpoints declare `.RequireScope(KeycloakScopes.X.Y)`. The API asks Keycloak for a `resource#scope` decision with the caller's token and caches it per token. An administration read asks `-view-all`, its owner twin `-view-own`; one right is held by a realm role policy (`store-owner`). A test keeps code and realm in sync. |
+| Fine-grained permissions | Endpoints declare `.RequireScope(KeycloakScopes.X.Y)`, or `.RequireAnyScope(...)` where one of several is enough. The API asks Keycloak for a `resource#scope` decision with the caller's token and caches it per token. An administration read asks `-view-all`, its owner twin `-view-own`; one right is held by a realm role policy (`store-owner`). A test keeps code and realm in sync. |
 | Sessions and devices | Every login binds a device and client. Users can list their sessions, revoke one or revoke all. Access tokens live 5 minutes and refresh tokens rotate. |
 | Token reuse defence | Replaying a rotated refresh token revokes the whole user session and sends the user a security alert push. |
 | Machine callers | A client-credentials sample (`ci-integration`) shows service-to-service access through a service account policy. |
@@ -197,7 +197,7 @@ Routes, scopes, events, requests, jobs and settings are written from the code by
 
 | Capability | What you get |
 | :-- | :-- |
-| EF Core 10 on PostgreSQL | One `DbContext` per module, queries tagged with `TagWith`, unique-violation mapping through `EntityFrameworkCore.Exceptions`. |
+| EF Core 10 on PostgreSQL | One `DbContext` per module, queries tagged with their call site, unique-violation mapping through `EntityFrameworkCore.Exceptions`. |
 | Multilingual full-text search | Per-row authored language, generated `tsvector` columns with GIN indexes, accent folding, relevance ranking. See [`docs/full-text-search.md`](docs/full-text-search.md). |
 | Trigram and pattern indexes | `HasTrigramIndex` and `HasPatternIndex` plus `LikePattern.Contains` and `LikePattern.StartsWith` for names, codes and barcodes a user types a fragment of. |
 | Automatic audit trail | Every domain event an aggregate raises is stored in `AuditLog` (type, version, payload, actor) in the same transaction. A retention job prunes it (90 days by default, per-schema overrides) and history endpoints page it with a keyset cursor. |

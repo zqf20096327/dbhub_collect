@@ -31,6 +31,10 @@ under test before the Folly, uClibc-ng and Zig runs. For Folly we ran
 `-i aor-simd,folly` to check the two implementations on the same buffers.
 We kept the original AOR results.
 
+## See also
+
+[FOSDEM 2026 presentation](https://presentations.clickhouse.com/2026-fosdem-memcpy/) | [Video](https://www.youtube.com/watch?v=rPX-3UrFiF4)
+
 ## What is compared
 
 | Name | What it is | x86_64 | aarch64 |
@@ -138,14 +142,24 @@ reading past the first difference, and `memcmp` returning the difference of the 
 
 ## Reading the page
 
+[Compare glibc and musl `memcpy` at 16 KiB and 32 KiB](https://libcbench.clickhouse.com/guide/)
+for a worked example with links to the aligned and misaligned tests.
+
 Pick the architecture, the CPUs, libraries, ISA levels, one function, sizes and the metric. Each implementation
 gets a bar showing the geometric mean of `(value + c) / (best + c)` over the selected
 points. The best value comes from the selected implementations with complete coverage.
 The offset `c` is 0.1 ns, 0.5 cycles or 0.5 instructions. A score of ×1.00 means fastest
 everywhere before rounding. An implementation that lacks a selected point (a machine with four cores when 16 threads are
 selected) is listed as not ranked instead of being penalized. Below the bars are the table of every test
-point and the correctness matrix. The selection is kept in the URL, so a view can be shared
-as a link.
+point and the correctness matrix.
+
+- Right-click a filter or hold Shift, Ctrl or Command while clicking to select only that value.
+  Hover over a library, CPU, architecture or ISA level to highlight its rows and columns.
+- Use the checkboxes in **Detailed Comparison** to include individual test points in the
+  ranking. Unchecked points stay visible. The header checkbox sets all displayed points.
+- Click a bar's date (or the measured value for a single point) to open its result record.
+  Use **Copy link** to share a comparison and the browser's Back and Forward buttons to
+  revisit previous selections.
 
 ## Add your machine
 

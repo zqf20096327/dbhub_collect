@@ -7,8 +7,10 @@ A curated collection of some ready-to-use Docker Compose starter templates for l
 | Template | Description | Ports |
 | --- | --- | --- |
 | [`postgres-pgadmin`](./postgres-pgadmin) | PostgreSQL 16 database + pgAdmin 4 web UI | `5432`, `5050` |
+| [`node-express-postgres`](./node-express-postgres) | Node.js (Express) API + PostgreSQL 16 database with healthchecks | `3000`, `5432` |
 | [`fastapi-starter`](./fastapi-starter) | Minimal Python FastAPI REST API with hot reload | `8000` |
 | [`nginx-static-site`](./nginx-static-site) | Lightweight Nginx Alpine web server for static sites & WebGL | `8080` |
+| [`django-postgresql`](./django-postgresql) | Minimal Django 5.1 web app with PostgreSQL 16 database | `8000` |
 
 ## Start
 

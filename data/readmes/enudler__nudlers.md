@@ -37,7 +37,7 @@ Managing finances across multiple Israeli banks and credit cards is a nightmare.
 | Forgotten subscriptions and silent price hikes | Insights inbox flags them automatically |
 | No cross-bank insights | AI-powered analysis |
 | Time wasted on categorization | Smart auto-categorization |
-| Missed budget alerts | WhatsApp notifications |
+| Budget overruns noticed too late | Forecast in the budget view and budget status in the daily WhatsApp summary |
 
 ---
 
@@ -119,9 +119,11 @@ Now your AI assistant can query your finances, search transactions, and add manu
 Set budgets by category and track them in real-time.
 
 - **Visual Progress Bars** — See budget consumption at a glance
-- **Burndown Charts** — Daily spending vs. ideal pace visualization
-- **Historical Comparison** — Compare this month to previous months
-- **Overspend Alerts** — Get notified before you exceed limits
+- **Left per Day** — What remains of each budget, divided over the days left in the month or billing cycle
+- **Period-End Forecast** — Spent so far plus the typical (median) spend in the rest of the last 3 periods; needs those 3 periods of history and starts on day 7
+- **Over-Budget Marks** — Categories and totals that are over budget, or expected to pass it, are marked in the budget view
+
+Budgets cover card and manual transactions, not bank-account debits.
  
 ### 📈 Smart Balance Projection
 
@@ -731,7 +733,11 @@ npm run build
 npm start
 ```
 
-Database migrations run automatically on startup.
+Database migrations run automatically on startup. Back up your database before upgrading.
+
+Two identical purchases on the same day are both kept for Visa Cal, Max, Isracard, Amex and One Zero, which give each purchase its own reference. For all other banks they are still counted as one. Purchases that were merged before upgrading are generally not recovered.
+
+Do not roll back to a version older than the Isracard date fix ([#148](https://github.com/enudler/nudlers/pull/148)): it would import recent Isracard transactions a second time.
 
 ---
 

@@ -12,7 +12,7 @@ Use Node.js 24 or later and install the service:
 npm install -g @jadchene/mcp-database-service
 ```
 
-Save the configuration below as `databases.json` and replace the connection details. Use the absolute path to that file when adding the service.
+Save the configuration below as `databases.json` and replace the connection details. Run `mcp-database-service --config ./databases.json --check-config` to validate it without connecting to a database. Use the absolute file path when adding the service.
 
 Codex:
 
@@ -156,13 +156,15 @@ Redis supports GET, HGETALL, SCAN, and connectivity checks.
 
 Call `connect` with a `databaseKey`, reuse the returned `sessionId` for subsequent operations, and call `disconnect` when finished. Variables, temporary tables, the current schema, and transactions persist within that session.
 
-Run same-session operations sequentially. Reconnect after idle expiry, connection loss, or a service restart. If a write times out or loses its connection, check the result before retrying.
+Run operations sequentially within a session. Call `connect` again if the session expires, the connection drops, the service restarts, or you cancel a running operation. If a write times out or is interrupted, verify the outcome before retrying.
 
 Start SQL transactions with native SQL through `execute_statement`; use `commit_transaction`, `rollback_transaction`, and `get_transaction_status` to manage them. Queries do not automatically commit or roll back transactions. `execute_script` uses the current transaction by default; use `useTransaction: true` for a script-owned transaction without an existing transaction or transaction-control statements in the script. DDL follows the database's own commit rules.
 
 ## Writes and Approval
 
-Set the target's `readonly` to `false` to allow writes. Statements, scripts, and non-empty transaction commits require a client that supports interactive approval; rollback does not require approval.
+Set `readonly` to `false` to allow writes. Non-query statements, scripts, and commits of non-empty transactions require interactive approval from the client.
+
+Outside a script, you can roll back the current transaction or roll back to a savepoint without approval. Rolling back a PostgreSQL prepared transaction or an Oracle distributed transaction still requires approval.
 
 Optional `codexAutoReview: true` allows compatible Codex clients to review operations automatically. `dangerMode: true` overrides readonly and skips approval. Both are disabled by default; database account permissions still apply.
 
@@ -193,7 +195,7 @@ mcp-database-service --config ./config/databases.json --web --web-port 3102
 Open the printed URL. Alternatively, add `"web": { "enabled": true, "port": 3102 }` to your existing configuration.
 
 - CLI overrides the file: `--web` enables, `--no-web` disables; with neither, `web.enabled` applies and defaults to false. A port alone does not enable Web.
-- Click Save configuration to write the original file and reload it. External edits trigger a conflict; reload failures are reported separately.
+- Select **保存配置** (Save) to update the file and apply changes. External edits trigger a conflict. If the file was saved but failed to load, fix the cause and select **重试应用配置** (Retry applying configuration).
 - Runtime information shows listener settings and the configuration file location. Web enablement and port are read-only in the UI; change the file or startup arguments and restart.
 - Web stops with the process. If Web fails to start, a warning is logged and MCP continues running. Change the port and restart to resolve a port conflict.
 

@@ -22,7 +22,7 @@ Files, mail, live metrics, Docker Compose stacks, browser terminals, NAS-style p
 [![Clones in the last 14 days](https://raw.githubusercontent.com/Enricko/RAST/repo-stats/clones.svg)](#project-activity)
 [![Repository views in the last 14 days](https://raw.githubusercontent.com/Enricko/RAST/repo-stats/views.svg)](#project-activity)
 
-[Website](https://runrast.com) · [Quick Start](#quick-start) · [Features](#what-you-get) · [Documentation](#documentation) · [Changelog](CHANGELOG.md) · [Support](#support) · [Report an Issue](https://github.com/Enricko/RAST/issues/new/choose)
+[Website](https://runrast.com) · [Live demo](https://runrast.com/demo/) · [Quick Start](#quick-start) · [Features](#what-you-get) · [Documentation](#documentation) · [Changelog](CHANGELOG.md) · [Support](#support) · [Report an Issue](https://github.com/Enricko/RAST/issues/new/choose)
 
 </div>
 
@@ -40,8 +40,25 @@ Files, mail, live metrics, Docker Compose stacks, browser terminals, NAS-style p
 - **A real desktop in the browser** — windows, taskbar, pinned apps, a phone layout, light and dark themes, wallpapers, and every window kept in sync live across tabs and devices.
 - **NAS-grade access control** — groups, shared-folder and app rules, per-user overrides with an **Effective Access** inspector, live revocation and a full activity log.
 - **An AI assistant that works in your apps** — **RAST AI** chats with the models you connect, uses your files, a browser and the server's tools, and writes in your own WordCraft window while you watch and edit.
-- **Extensible with App Center** — verified language runtimes (Python, Go, Node.js, Rust, Java, .NET, Bun, Zig and more), RAST AI, and web apps such as **WordCraft** and **PdfCraft**, all opening and saving your RAST files.
+- **Extensible with App Center** — verified language runtimes (Python, Go, Node.js, Rust, Java, .NET, Bun, Zig and more), **RAST AI**, **RAST Browser**, **RAST DB Studio**, and web apps such as **WordCraft** and **PdfCraft**, which open and save your RAST files.
 - **Security-first defaults** — no default password, Argon2id, 2-factor sign-in, an isolated Docker worker, firewall and fail2ban tools in Control Panel, and signed build provenance on every release.
+
+---
+
+## How RAST compares
+
+RAST is a self-hosted web desktop for one Linux server and the people who use it. Other tools are better at other jobs:
+
+| You want | Take |
+| --- | --- |
+| A desktop in the browser for a server that several people use | **RAST** |
+| One-click Docker apps at home | [CasaOS](https://runrast.com/compare/casaos/) |
+| To administer disks, services and virtual machines | [Cockpit](https://runrast.com/compare/cockpit/) |
+| Forms for BIND, Apache, Samba and other services | [Webmin](https://runrast.com/compare/webmin/) |
+| Containers on many hosts, or Kubernetes | [Portainer](https://runrast.com/compare/portainer/) |
+| One NAS device with disks and system from one maker | [Synology DSM](https://runrast.com/compare/synology-dsm/) |
+
+Each link leads to RAST and that tool side by side, with when to choose which. The name is short for Resource Administration & Storage Toolkit: it has nothing to do with the RAST allergy test or the RAST genome annotation service.
 
 ---
 
@@ -51,7 +68,7 @@ Files, mail, live metrics, Docker Compose stacks, browser terminals, NAS-style p
 
 | App | What it does |
 | --- | --- |
-| **File Station** | Browse, upload (also very large files), download (folders as a zip), unzip, share with expiring links, rename, copy, move, preview and restore files in your home and shared folders, with quotas and **Open with**. Administrators (and accounts they allow) also open the **Server** location: the server's own folders, as root, with every change in Activity Logs. |
+| **File Station** | Browse, upload (whole folders and very large files), download (folders as a zip), zip and unzip, share with expiring links, rename, copy, move, preview (videos and music too) and restore files in your home and shared folders, with quotas and **Open with**. Administrators (and accounts they allow) also open the **Server** location: the server's own folders, as root, with every change in Activity Logs. |
 | **Notepad** | Plain text in tabs, like Windows Notepad: notes, settings (`/etc`, `.env`, nginx, files without an extension), logs up to 4 MB and quick code changes, with find and replace, go to line, zoom, and the file's own line endings. A double-click in File Station opens text here; it follows changes made elsewhere and keeps unsaved text in the browser. See [Notepad](docs/USER-GUIDE.md#notepad). |
 | **Mail** | Email on your own domain in a Gmail-like window: an address per account, shared addresses for teams, Cloudflare, SMTP, IMAP, webhooks or RAST's own mail server on port 25. See [Mail](docs/MAIL.md). |
 | **Applications** | One launcher for every app an account may open; pin apps to the desktop or the taskbar. |
@@ -71,8 +88,10 @@ Files, mail, live metrics, Docker Compose stacks, browser terminals, NAS-style p
 | App | What it does |
 | --- | --- |
 | **RAST AI** | An AI assistant for every account: 26 model providers (API keys or plan sign-ins, several accounts each with round robin), agents and skills, memory between chats, files and artifacts, a sandboxed web browser, GitHub, usage limits per account, and group spaces. It works inside apps: in **WordCraft** it writes in your own window while you watch and edit, and its work goes on when your browser closes. |
+| **RAST Browser** | A web browser in a RAST window: tabs, search, favorites, files to save, full screen, and video with sound. The browser you are in draws the pages, and the server passes their connections on. Links in RAST's apps open in it, and administrators also reach the programs on this server's `localhost`, wherever they are. Needs RAST 0.15.2 and two web addresses, which an administrator chooses the first time it opens. |
+| **RAST DB Studio** | PostgreSQL, MySQL, MariaDB and SQLite in one window: each account's own databases and, for administrators, this server's and other servers'. SQL editors with completion and query plans, a query builder, rows to edit, ER diagrams, a comparison of two databases that writes the migration, CSV, JSON and SQL import, and backups and restores. |
 | **WordCraft** · **PdfCraft** | Word-style documents and PDFs in a desktop window. They open and save your RAST files, save by themselves (**AutoSave**), and WordCraft gets Word's and Google Docs' fonts. |
-| **Runtimes** | Python, PHP, Go, Node.js, Rust, Java (Temurin), Kotlin, C/C++, Zig, .NET, Bun, Deno, Flutter/Dart, Composer, CMake, Gradle and Maven, each in several versions, on every account's `PATH`. |
+| **Runtimes** | Python, PHP, Go, Node.js, Rust, Java (Temurin), Kotlin, C/C++, Zig, .NET, Bun, Deno, Flutter/Dart, Composer, CMake, Gradle and Maven, each in several versions, on every account's `PATH`, and PostgreSQL. |
 
 Everything updates live: one authenticated event stream per tab keeps files, apps, containers, backups, logs and settings current, including changes made outside RAST.
 
@@ -136,7 +155,7 @@ curl -fsSL https://github.com/Enricko/RAST/releases/latest/download/install.sh \
 
 </details>
 
-The installer creates the `rast` service account, `/etc/rast/`, `/var/lib/rast/` and `/srv/rast/`, installs `rast.service`, and listens on `127.0.0.1:8720`. [Installation](docs/INSTALL.md) covers reverse proxies, flags and pinning; [Getting started](docs/USER-GUIDE.md#getting-started) covers your first sign-in.
+The installer creates the `rast` service account, `/etc/rast/`, `/var/lib/rast/` and `/srv/rast/`, installs `rast.service`, and listens on `127.0.0.1:8720`. The [install guide on runrast.com](https://runrast.com/install/) shows every step up to HTTPS; [Installation](docs/INSTALL.md) covers reverse proxies, flags and pinning; [Getting started](docs/USER-GUIDE.md#getting-started) covers your first sign-in.
 
 **Updating:** Control Panel → **Update** (administrators get a notification when a release is out), or `sudo rast update`. Back up first — see [Operations](docs/OPERATIONS.md#updates).
 
@@ -206,6 +225,18 @@ The badges at the top combine live GitHub stats with daily GitHub Traffic snapsh
 - **Clones (14 days)** and **Repository views (14 days):** GitHub Traffic's rolling counts (not telemetry from RAST servers), saved daily by GitHub Actions to the `repo-stats` branch.
 
 See [Repository stats](docs/REPO-STATS.md) for setup and exact definitions.
+
+---
+
+## Contributors
+
+Thank you to the people who make RAST better:
+
+| Who | Contribution |
+| --- | --- |
+| **Ugur Celik** ([@ucsurf](https://github.com/ucsurf)) | Security: found and privately reported a gap in the access rules for share links, with a suggested fix |
+
+Found a security issue? [Report it privately](SECURITY.md#reporting-a-vulnerability). Reports that lead to a fix are credited here, in the security policy and in the release notes, unless you prefer to stay anonymous. To send code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 

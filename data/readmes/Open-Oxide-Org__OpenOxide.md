@@ -40,7 +40,6 @@ flowchart LR
         S --- X
     end
 
-    X -- "mTLS gRPC (direct)" --> H
     X -- "mTLS gRPC (dial-out tunnel :7443)" --> H
     X -. "SSH (russh) bootstrap / fallback" .-> H
 
@@ -65,9 +64,9 @@ flowchart LR
 | `crates/builder` | Typed build and deploy plans |
 | `crates/dns` | DNS provider clients |
 
-**Transports.** `ServerExecutor` (`src/services/server_executor.rs`) is the single place that decides how a command reaches a server. A live host carries `exec`, `exec_stream`, `upload` and `shell` over gRPC. A host behind NAT dials the panel's tunnel listener; a reachable host can be dialed through the server's `grpc_endpoint`. Otherwise the same calls run over SSH. Deployments, the Traefik proxy and the browser terminal all use it.
+**Transports.** `ServerExecutor` (`src/services/server_executor.rs`) is the single place that decides how a command reaches a server. A live host carries `exec`, `exec_stream`, `upload` and `shell` over gRPC. Every host dials the panel's tunnel listener, so it needs no inbound agent port. Without a live link the same calls run over SSH. Deployments, the Traefik proxy and the browser terminal all use it.
 
-**Agent lifecycle.** "Setup Server" installs Docker, uploads the published binary (SHA-256 verified) and starts the `openoxide-host` service. Upgrades keep the previous binary as `*.prev` and roll back automatically if the new build does not start or reconnect; `laravel agent:rollback <server>` does it by hand. The server needs systemd.
+**Agent lifecycle.** "Setup Server" installs Docker, uploads the published binary (SHA-256 verified) and starts the `openoxide-host` service. Upgrades keep the previous binary as `*.prev` and roll back automatically if the new build does not start or reconnect; `openoxide agent:rollback <server>` does it by hand. The server needs systemd.
 
 ## Features
 
@@ -96,6 +95,30 @@ flowchart LR
 
 ![Right-click menu on the architecture canvas opening logs and a terminal](docs/screenshots/architecture-rightclick-demo.gif)
 *Right-clicking a service on the canvas to open its logs or a terminal.*
+
+## Run it locally
+
+To work on OpenOxide. To run it on a server, use the [one-line install](#one-line-install).
+
+**Native** (Linux). You need [Rust 1.99+ via rustup](https://rustup.rs), Node.js 22.18+ or 24.11+, and a C compiler (`build-essential` on Debian/Ubuntu, `gcc` on Fedora).
+
+```sh
+git clone https://github.com/Open-Oxide-Org/openoxide.git && cd openoxide
+just setup   # checks tools, creates .env, installs, compiles, migrates
+just dev     # panel, queue workers, scheduler, Reverb and Vite with live reload
+```
+
+[`just`](https://github.com/casey/just) is optional: `npm run setup && npm run dev` does the same, and `just` alone lists the other recipes.
+
+Open the printed URL (default <http://localhost:8000>) and register. The first account is the admin. The first compile takes several minutes. Setup is safe to re-run and never overwrites a filled-in `.env`; if something fails, run `npm run doctor`. Docker is needed only to deploy apps and to run the container tests.
+
+**Docker** (also the way to go on macOS, where the native build is untested). You need Docker with Compose, plus npm for the shortcut:
+
+```sh
+npm run dev:docker   # no npm install needed; open http://127.0.0.1:18000
+```
+
+The command creates `.env`, `node_modules/`, `target/`, `storage/` and `public/` as your user before Docker can create them as root. It leaves `.env` empty, which `npm run setup` treats as missing if you switch to the native path later. The dev stack publishes its ports on all interfaces with well-known development credentials; on an untrusted network set `OPENOXIDE_DEV_BIND=127.0.0.1`. `OPENOXIDE_DEV_CPUS` and `OPENOXIDE_DEV_MEMORY` cap the container (no limit by default).
 
 ## Quick Start
 
@@ -145,6 +168,30 @@ Key `.env` / Compose variables:
 - Data (database, `storage/`, and the `agent-ca/` certificate authority) lives in the `openoxide_storage` volume. `docker compose down` keeps it; `docker compose down -v` deletes it.
 - Logs: `docker compose logs -f`. Stop: `docker compose stop`. Update: use the dashboard or re-run the installer. `docker compose pull && docker compose up -d` also works, except after a dashboard update, which pins a local `openoxide-managed` image that cannot be pulled; re-running the installer removes the pin.
 
+## Command line
+
+The installer adds `openoxide`, which runs inside whichever install (Swarm, Compose or systemd) is on the machine:
+
+```sh
+openoxide reset-password [email]   # new password for that account (default: the panel owner)
+openoxide reset-password you@example.com --prompt
+openoxide user:list
+openoxide server:list
+openoxide status
+openoxide version
+openoxide logs -f
+```
+
+Without the wrapper, run the command in the panel itself:
+
+```sh
+docker exec -it "$(docker ps -q --filter label=com.docker.swarm.service.name=openoxide-panel_panel | head -n1)" openoxide-entrypoint reset-password you@example.com
+docker compose -f compose.yml exec panel openoxide-entrypoint reset-password you@example.com
+sudo sh -c 'cd /opt/openoxide && ./openoxide-laravel reset-password you@example.com'
+```
+
+Removing OpenOxide? Also delete `/usr/local/bin/openoxide`.
+
 ## Updates
 
 The sidebar shows the running version and an **Update** badge when a newer stable release is published. The panel admin (the first registered user, or `OPENOXIDE_CURRENT_HOST_OWNER_ID`) opens it, reads the changelog and clicks **Update Now**. The updater runs outside the panel (its own systemd unit, or a Docker sidecar), so it survives the restart. It verifies the release, backs up the database, migrates, checks health and rolls back if the new panel is not healthy. The panel is read-only until that check passes. Connected agents are then updated, each with its own result.
@@ -181,13 +228,9 @@ To rotate the key, put the new public key in `deploy/release.pub` and publish on
 
 ## Development & Building `openoxide-host`
 
-Live-reload dev container (web server, queue worker, scheduler, Vite):
+For the native and Docker dev setups, see [Run it locally](#run-it-locally).
 
-```sh
-docker compose -f compose.dev.yml up   # panel on http://127.0.0.1:18000
-```
-
-Build the static host agent and the WASM monitor (needs `rustup target add x86_64-unknown-linux-musl wasm32-unknown-unknown` and a C compiler):
+Build the static host agent and the WASM monitor (needs `rustup target add x86_64-unknown-linux-musl wasm32-unknown-unknown` and either `musl-gcc` or `zig`):
 
 ```sh
 scripts/build-host.sh [x86_64|aarch64] [--publish]
@@ -213,7 +256,7 @@ Tests live in `tests/` and in separate `*_test.rs` files (wired via `#[cfg(test)
 ## Security (mTLS)
 
 - Panel and hosts authenticate with mTLS; the panel runs its own certificate authority (`agent-ca/` in the storage volume).
-- The host token is `{server_id}.{secret}`, compared in constant time. Rotate it with `laravel agent:token <server>`.
+- The host token is `{server_id}.{secret}`, compared in constant time. Rotate it with `openoxide agent:token <server>`.
 - The host enforces an exec allow-list (`EXEC_ALLOWED_PROGRAMS` in `crates/agent_grpc/src/lib.rs`) covering 17 binaries: `docker`, `git`, `mkdir`, `test`, `tee`, `tar`, `unzip`, `rm`, `env`, `nixpacks`, `railpack`, `pack`, `rclone`, `openssl`, `install`, `dd`, and `mv`. No shell is invoked; `crates/host_runner/src/capabilities/exec.rs` restricts subcommands, flags, argument forms, writable path prefixes (rejecting symlinks on `install`/`dd`/`mv`), `env` wrappers (validating the wrapped program and blocking variables such as `LD_*`, `GIT_*`, `DOCKER_*`, `PATH`, `HOME`, `SHELL`, `BASH_ENV`, `ENV`, and `IFS`), and upload roots.
 - The service runs as root, so the host token and the browser terminal give root on the server. The terminal is on by default; set `OPENOXIDE_AGENT_ALLOW_SHELL=false` to turn it off.
 - Remote operations use typed builders rather than interpolated shell strings.

@@ -173,46 +173,73 @@ flowchart LR
 
 ```
 mall/
-├── db/                           # 数据库 SQL（初始化 / 导出）
-├── img/                          # 图片资源目录
-│   └── readme/                   # README 页面截图
+├── db/
+│   └── mall.sql                       # 全量建表 + 种子数据，中间件首启时自动导入
+├── img/
+│   └── readme/                        # README 引用的页面截图
+├── docs/
+│   ├── note/                          # 智能客服系列技术笔记
+│   └── tutorial/                      # 《Spring Boot 商城实战》系列教程
 ├── docker/
-│   └── local/                    # 本地开发编排（docker-compose.yml，一键拉起 MySQL/Redis/RabbitMQ/ES）
-├── mall-server/                  # 后端服务（Spring Boot 3）
+│   └── local/
+│       └── docker-compose.yml         # 本地中间件编排：MySQL 8 / Redis 7 / RabbitMQ / Elasticsearch
+│
+├── mall-server/                       # 后端服务，Spring Boot 3.2.5，端口 8800
 │   ├── src/main/java/com/qiujie/
-│   │   ├── controller/           # 接口层（admin/ 管理端、portal/ 门户端）
-│   │   ├── service/              # 业务层
-│   │   ├── mapper/               # 数据层（MyBatis-Plus）
-│   │   ├── entity/ dto/ vo/ enums/   # 实体 / 传输对象 / 枚举
-│   │   ├── config/               # Sa-Token、Redis、RabbitMQ、OSS 等配置
-│   │   ├── mq/                   # 消息监听（秒杀下单、订单超时取消）
-│   │   ├── interceptor/          # 限流拦截器
-│   │   ├── job/                  # 定时任务（ES 增量同步）
-│   │   └── util/                 # Redis 工具、缓存客户端、布隆过滤器等
-│   └── src/main/resources/       # 配置文件与 Mapper XML
-├── mall-admin/                   # 管理后台前端（Vue 3，端口 3002）
-│   ├── src/api/                  # 接口封装
-│   ├── src/stores/               # Pinia 状态管理
-│   ├── src/router/               # 路由
-│   ├── src/views/                # 页面（商品 / 订单 / 用户 / 分类 / 秒杀 / 看板）
-│   └── src/components/           # 公共组件
-├── mall-portal/                  # 用户门户前端（Vue 3，端口 3001）
-│   ├── src/api/                  # 接口封装
-│   ├── src/stores/               # Pinia 状态管理
-│   ├── src/router/               # 路由
-│   ├── src/views/                # 页面（首页 / 商品 / 秒杀 / 购物车 / 订单等）
-│   └── src/components/           # 公共组件（客服弹窗 CustomerModal 等）
-└── mall-customer/                # 多 Agent 智能客服（Python FastAPI，端口 8000）
-    ├── agent/                    # LangGraph 工作流：节点文件与节点名同名，graph.py 负责编排
-    ├── api/                      # FastAPI 入口与 SSE 协议编码
-    ├── knowledge_base/           # 初始电商政策文档（历史种子，线上知识库以 MySQL + Qdrant 为准）
-    ├── eval/                     # RAG 检索评测（42 条用例，hit@3 与空召回准确率）
-    ├── memory/                   # 工作记忆与短期记忆（Redis checkpoint）
-    ├── document/                 # 上传文档处理流水线：解析 → 清洗 → 分块
-    ├── retrieval/                # 混合检索（向量+BM25→RRF→rerank→阈值）与 rerank 客户端
-    ├── storage/                  # Qdrant 存储与 embedding 封装
-    ├── tools/                    # MCP 客户端（建单、订单查询、知识库回写经 /mcp 工具调用）
-    └── tracing/                  # OpenTelemetry 全链路追踪
+│   │   ├── MallApplication.java       # 启动类
+│   │   ├── controller/
+│   │   │   ├── admin/                 # 管理端接口（/admin）：商品、订单、用户、分类、秒杀、工单、知识库
+│   │   │   └── portal/                # 门户端接口（/portal）：认证、购物车、下单、秒杀、客服中继
+│   │   ├── service/  impl/            # 业务逻辑：service/ 为接口，impl/ 为实现
+│   │   ├── mapper/                    # MyBatis-Plus Mapper，多表 SQL 由 resources/mapper/*.xml 提供
+│   │   ├── entity/                    # 数据库实体，@TableName 映射表名
+│   │   ├── dto/  vo/                  # 入参（*Request）与出参（*VO）
+│   │   ├── enums/                     # 业务枚举，MyBatis-Plus 自动映射
+│   │   ├── cache/                     # 多级缓存封装：逻辑过期防击穿、商品 ID 集合防穿透、销量榜聚合
+│   │   ├── es/                        # Elasticsearch：商品文档模型、检索仓库、启动初始化与增量同步任务
+│   │   ├── mq/                        # RabbitMQ 消费者：秒杀异步下单、订单超时取消，及对应消息体
+│   │   ├── config/                    # Sa-Token、Redis 前缀序列化、RabbitMQ 拓扑、MCP 工具端点、Swagger 等
+│   │   ├── interceptor/               # 注解限流拦截器、MCP 内部 Token 校验
+│   │   ├── client/                    # 调用 Python 知识库管理服务的 HTTP 客户端
+│   │   ├── common/                    # 统一响应体、Redis Key 常量、SSE 帧封装、Key 前缀序列化器
+│   │   ├── annotation/                # @RateLimit 限流、@ExcelColumn 表格列映射
+│   │   ├── exception/                 # 业务异常与全局异常处理器（统一映射为业务码）
+│   │   └── util/                      # 验证码、设备识别（同端互踢）、Excel 导入导出
+│   └── src/main/resources/
+│       ├── application*.yml           # 三层配置：通用占位符 / 本地开发 / 生产
+│       └── mapper/                    # 手写 SQL 的 XML 映射
+│
+├── mall-admin/                        # 管理后台，Vue 3.4 + Element Plus，端口 3002
+│   └── src/
+│       ├── api/                       # 按业务域拆分的接口封装，统一走 /admin-api 代理
+│       ├── views/                     # 页面：看板、商品、订单、用户、分类、秒杀、工单、知识库管理
+│       ├── stores/modules/            # Pinia：登录态、用户、菜单、标签页、枚举字典
+│       ├── components/                # 布局骨架：侧边栏、顶栏、标签页
+│       ├── composables/               # 组合式函数（图片地址拼装等）
+│       ├── router/                    # 路由表与登录守卫
+│       ├── styles/                    # 全局样式与 Element Plus 变量覆盖
+│       └── utils/                     # Axios 封装、Token 读写
+│
+├── mall-portal/                       # 用户门户，Vue 3.4 + Element Plus，端口 3001
+│   └── src/
+│       ├── api/                       # 认证、商品、购物车、订单、客服接口封装，走 /portal-api 代理
+│       ├── views/                     # 页面：首页、商品列表/详情、搜索、秒杀、购物车、结算、订单、个人中心
+│       ├── components/                # 业务组件：客服悬浮窗、支付弹窗、商品卡片、步骤条等
+│       ├── stores/                    # Pinia：登录态、用户信息
+│       ├── router/                    # 路由表与登录守卫
+│       └── utils/                     # Axios 封装、Token 读写
+│
+└── mall-customer/                     # 多 Agent 智能客服，FastAPI，端口 8000，独立进程
+    ├── agent/                         # LangGraph 工作流：graph.py 负责编排，其余文件名与节点名一一对应
+    ├── api/                           # FastAPI 入口、SSE 协议编码、知识库管理接口
+    ├── retrieval/                     # 混合检索链：FAQ 短路 → 向量/BM25 双路召回 → RRF → 精排 → 阈值
+    ├── storage/                       # Qdrant 双向量存储（dense + sparse）、embedding 封装
+    ├── document/                      # 上传文档流水线：解析（扫描件走 OCR）→ 清洗 → 分块
+    ├── memory/                        # 工作记忆（进程内）、短期记忆（Redis checkpoint）
+    ├── tools/                         # MCP 客户端，经 /mcp 调用建单与订单查询工具
+    ├── tracing/                       # OpenTelemetry 链路上报
+    ├── eval/                          # 离线评测：task/ compliance/ rag/ 三模块，各自含 cases.json 与 run.py
+    └── knowledge_base/                # 政策文档种子（25 篇），线上知识库以 MySQL + Qdrant 为准
 ```
 
 ## 本地启动

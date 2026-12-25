@@ -11,31 +11,31 @@ Nanocell executes agent workloads across **two tiers** over a single transaction
 ![Nanocell Architecture](./assets/architecture.jpg)
 
 - **L1 — Local Runtime (In-Process & WASI 0.3)**: Runs a forked [Brush](https://github.com/reubeno/brush) Bash 5 shell and 90+ pure-Rust WASI 0.3 CLI tools (`coreutils`, `rg`/`grep`, `sed`, `awk`, `jq`, `find`, `tar`, `curl`, `wget`, `xh`, `git`, plus direct in-process `node`/`python3`) on [Wasmtime](https://github.com/bytecodealliance/wasmtime) with Cranelift AOT caching — sub-millisecond pipelines with zero Docker or VM boot.
-- **PTC & WIT Components (Built into L1)**: Runs Programmatic Tool Calling in-process via [QuickJS-NG](https://quickjs-ng.github.io/quickjs/) + [Oxc](https://oxc.rs/) (TS/JS) and [Monty](https://github.com/pydantic/monty) (Python 3), with built-in stdlib, policy-guarded HTTP (`fetch`/`axios`/`requests`), and progressive tool discovery (`ptc.*`). Invokes MCP/host tools as well as typed **WASI 0.3 WIT components** (such as [`@nanocell/toolbox-office`](./packages/toolbox-office) for PDF/Office) directly over the shared VFS.
+- **PTC & WIT Components (Built into L1)**: Runs Programmatic Tool Calling in-process via [QuickJS-NG](https://quickjs-ng.github.io/quickjs/) + [Oxc](https://oxc.rs/) (TS/JS) and [Monty](https://github.com/pydantic/monty) (Python 3), with built-in stdlib, policy-guarded HTTP (`fetch`/`axios`/`requests`), and progressive tool discovery (`ptc.*`). Invokes MCP/host tools as well as typed **WASI 0.3 WIT components** (such as [`@nanocell/toolbox-office`](https://github.com/nanocell-labs/wasi-toolbox/tree/main/packages/toolbox-office) for PDF/Office) directly over the shared VFS.
 - **L2 — Optional OS Fallback**: Lazily escalates Linux-specific workloads to [unkernel](https://github.com/pithings/unkernel) (Wasm-Linux with cached Debian/Alpine/BusyBox images via `@nanocell/runtime-wasm-os`) or a **Native OS Sandbox** (macOS Seatbelt / Linux `bwrap`), sharing the same workspace and network policy. Omit it for a pure zero-VM L1 deployment.
-- **Transactional SQLite POSIX VFS & Security Layer**: Embedded [SQLite](https://www.sqlite.org/) POSIX filesystem with CAS deduplication, instant snapshots/rollback, Copy-on-Write host mounts, ephemeral `/tmp`, virtual `/dev/*`, uniform `rw`/`ro`/`deny` path rules, and domain/CIDR network policies — accessible from Node.js (`@nanocell/core`), the CLI, and a cross-language [C-ABI v2 FFI](./docs/ffi-abi-v2.md) library.
+- **Transactional SQLite POSIX VFS & Security Layer**: Embedded [SQLite](https://www.sqlite.org/) POSIX filesystem with CAS deduplication, instant snapshots/rollback, Copy-on-Write host mounts, ephemeral `/tmp`, virtual `/dev/*`, uniform `rw`/`ro`/`deny` path rules, and domain/CIDR network policies — accessible from Node.js (`@nanocell/core`), the CLI, and a cross-language [C-ABI v4 FFI](./docs/ffi-abi-v4.md) library.
 
 ## Agent Harnesses & Integrations
 
-Nanocell ships first-party adapters for popular AI agent frameworks and harnesses:
+First-party adapters and plugins for popular AI agent frameworks live in dedicated companion repositories under `nanocell-labs`:
 
-- **Vercel AI SDK & `bash-tool` ([`@nanocell/ai-sdk`](./harnesses/ai-sdk))** — Drop-in local, containerless upgrade to `just-bash` (981/981 `just-bash` conformance + 90+ Rust WASI CLI tools, in-process QuickJS/Monty PTC, SQLite CoW snapshots, and optional Linux fallback). Supports both **`bash-tool`** (AI SDK v6 & v7) and **`@ai-sdk/tool-bash` / `@ai-sdk/harness`** (AI SDK v7 `Experimental_SandboxSession` / `HarnessV1NetworkSandboxSession`):
+- **Vercel AI SDK & `bash-tool` ([`@nanocell/ai-sdk`](https://github.com/nanocell-labs/nanocell-integrations/tree/main/packages/ai-sdk))** — Drop-in local, containerless upgrade to `just-bash` (981/981 `just-bash` conformance + 90+ Rust WASI CLI tools, in-process QuickJS/Monty PTC, SQLite CoW snapshots, and optional Linux fallback). Supports both **`bash-tool`** (AI SDK v6 & v7) and **`@ai-sdk/tool-bash` / `@ai-sdk/harness`** (AI SDK v7 `Experimental_SandboxSession` / `HarnessV1NetworkSandboxSession`):
   ```ts
   // With `bash-tool` (AI SDK v6 & v7)
   import { createBashTool } from 'bash-tool';
   import { createBashToolSandbox } from '@nanocell/ai-sdk';
 
-  await using sandbox = createBashToolSandbox({ l3: false });
+  await using sandbox = createBashToolSandbox({ os: false });
   const { tools } = await createBashTool({ sandbox, files: { 'data.json': '{"items":[3,1,2]}\n' } });
 
   // With `@ai-sdk/tool-bash` & `@ai-sdk/harness` (AI SDK v7)
   import { createBashTool as createAiSdkBashTool } from '@ai-sdk/tool-bash';
   import { createNanocellSandboxSession } from '@nanocell/ai-sdk';
 
-  await using session = await createNanocellSandboxSession({ l3: false });
+  await using session = await createNanocellSandboxSession({ os: false });
   const bash = createAiSdkBashTool(); // pass `experimental_sandbox: session.restricted()`
   ```
-- **DeepSeek Harness / DSH ([`@nanocell/dsh-nanocell`](./harnesses/dsh))** — Cordis plugin providing a consistent cross-platform Linux Bash environment (macOS, Linux, and Windows) and policy-guarded sandboxed filesystem for DeepSeek Harness, with 3-layer CoW/RO mount isolation, default read-only skill mounts (`~/.agents`, `~/.dsh/skills`, `~/.dsh/preset-skills`), browse-only `/host` discovery, interactive host-access grants, and live plugin hot-swap (built on [`@nanocell/harness-runtime`](./harnesses/runtime)). Its `ptcRuntime` executes PTC programs in the in-process QuickJS runtime under `PolicyVfs` with namespaced `PtcToolBus` bindings, read-only `~/nanocell/tools/*.d.ts` stubs, and built-in `fetch`/`axios`. On Node.js 24+, its optional dependency installs `@nanocell/runtime-wasm-os` (`unkernel`) automatically. See [`DEVELOPMENT.md`](./harnesses/dsh/DEVELOPMENT.md) for the local hot-reload loop.
+- **DeepSeek Harness / DSH ([`@nanocell/dsh-nanocell`](https://github.com/nanocell-labs/dsh-nanocell))** — Cordis plugin providing a consistent cross-platform Linux Bash environment (macOS, Linux, and Windows) and policy-guarded sandboxed filesystem for DeepSeek Harness, with 3-layer CoW/RO mount isolation, default read-only skill mounts (`~/.agents`, `~/.dsh/skills`, `~/.dsh/preset-skills`), browse-only `/host` discovery, interactive host-access grants, and live plugin hot-swap (built on [`@nanocell/harness-runtime`](https://github.com/nanocell-labs/nanocell-integrations/tree/main/packages/harness-runtime)). Its `ptcRuntime` executes PTC programs in the in-process QuickJS runtime under `PolicyVfs` with namespaced `PtcToolBus` bindings, read-only `~/nanocell/tools/*.d.ts` stubs, and built-in `fetch`/`axios`. On Node.js 24+, its optional dependency installs `@nanocell/runtime-wasm-os` (`unkernel`) automatically.
 
 ## Quickstart (SDK)
 

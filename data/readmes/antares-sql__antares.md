@@ -44,8 +44,10 @@ Antares is still under active development and new features arrive with every rel
 
 ### Data and queries
 
-- Browse and edit table data, and jump to the row a foreign key points to.
+- Browse and edit table data, review the changes and their SQL before saving them, and jump to the row a foreign key points to.
+- Import CSV, JSON and Parquet files into a table, or create a new table from a file.
 - Query editor with formatting and autocompletion that knows your schema: run the whole script, the selected text or just the query under the cursor.
+- See the plan of a query as a tree with its costliest steps marked, and compare it with the previous one.
 - Turn query results into charts, and save them as images or together with the query.
 - Open and save `.sql` files directly from query tabs.
 - Copy or export results as JSON, CSV, Markdown, PHP array or SQL INSERT statements.
@@ -222,6 +224,8 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
     </tr>
     <tr>
       <td align="center"><a href="https://devlion.co/"><img src="https://avatars.githubusercontent.com/u/23627990?v=4?s=100" width="100px;" alt="Kiril Goldenshteyn"/><br /><sub><b>Kiril Goldenshteyn</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=kirildevlion" title="Code">💻</a></td>
+      <td align="center"><a href="https://github.com/DaniilPak"><img src="https://avatars.githubusercontent.com/u/101089638?v=4?s=100" width="100px;" alt="I'am"/><br /><sub><b>I'am</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=DaniilPak" title="Code">💻</a></td>
+      <td align="center"><a href="https://alanchan-io.github.io/"><img src="https://avatars.githubusercontent.com/u/296804560?v=4?s=100" width="100px;" alt="Alan Chan"/><br /><sub><b>Alan Chan</b></sub></a><br /><a href="#translation-alanchan-io" title="Translation">🌍</a></td>
     </tr>
   </tbody>
 </table>

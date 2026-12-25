@@ -3,12 +3,13 @@
 > 先算事实，再谈选择。
 
 [![CI](https://github.com/badhope/augur/actions/workflows/ci.yml/badge.svg)](https://github.com/badhope/augur/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.0.7-c0392b)](https://github.com/badhope/augur/releases/tag/v0.0.7)
+[![Version](https://img.shields.io/badge/version-0.1.0-c0392b)](https://github.com/badhope/augur/releases/tag/v0.1.0)
 [![License](https://img.shields.io/badge/license-MIT-2c6e49)](LICENSE)
 [![Nuxt](https://img.shields.io/badge/Nuxt-4.x-00DC82)](https://nuxt.com)
 [![Mastra](https://img.shields.io/badge/Agent-Mastra-111827)](https://mastra.ai)
+[![StarBridge 星桥 · 本站帮点](https://starbridge.badhope.top/badge/5.svg)](https://starbridge.badhope.top/p/badhope/augur)
 
-**当前版本：** `0.0.7` · **运行环境：** Node.js ≥ 22.5 · **当前状态：** 已上线（https://augur.badhope.top）
+**当前版本：** `0.1.0` · **运行环境：** Node.js ≥ 22.5 · **当前状态：** 已上线（https://augur.badhope.top）
 
 Augur 是一个**独立 Web 平台**。名字取自古罗马的“观兆者、占卜师”，对应平台观象问事、先算事实的定位；它不是社交软件里的机器人插件，也不只是一个 AI 聊天壳。平台以传统文化研究为底座：
 
@@ -16,9 +17,15 @@ Augur 是一个**独立 Web 平台**。名字取自古罗马的“观兆者、�
 - 让不同门派基于自己的体系与古籍分别作答，保留**分歧与可核引文**；
 - 把报告中的可验证断言收进**应验簿**，到期由用户回填，长期校准三师榜单；
 - 收录 **12 部公版古籍全文（约 187 万字）**，支持繁简归一检索与章节阅读；
-- AI 会诊（Mastra）只是**可替换模块**（`apps/agent`），未配置模型密钥时全站使用本地规则照常运行。
+- 建有 **可回查的知识库（13 条术语词条、6 大分类）**：白话解释、抓住三点、常见误读，每条古籍引文都能回到原文核对；
+- AI 会诊（Mastra）只是**可替换模块**（`apps/agent`），未配置模型密钥时全站使用本地规则照常运行；
+- **默认引擎离线可用**：历法四柱、紫微斗数、梅花易数与古籍引文均由本机确定性算法给出；首页「今日一卦」同步展示当日年/月/日干支与日主五行，**关于页**说明默认算法边界；
+- **引必有用**：古籍引文只列本次盘面实际检索到或断语实际用到的原文；用不到的典籍不挂名、不凑数，没有匹配时整段引文隐藏；
+- **多级导航与全站速查**：顶部四组下拉导航（问占 / 排盘 / 典籍 / 手记）+ 频道内吸顶二级栏 + 移动端目录抽屉；支持 `/` 或 `⌘K` 唤起命令面板，跨页面、知识词条、十二部典籍与文章即时搜索；典籍按六门学问分类并可切换书目/全文检索视图，文章与三师页支持分类计数与视图页签；
+- **Agent harness**：主模型超时/异常/空返回时按配置顺序回退备用模型，单轮限制工具调用步数；每次会诊记录 traceId、尝试链、工具调用与 Token，后台与报告页可观测，全部失败时无感降级本地规则。
+- **交互打磨**：导航下拉支持悬停展开、首次点击固定、再次点击收起，组间切换不再残留双面板，页面滚动自动收起；命令面板与移动抽屉支持 Tab 焦点循环与关闭后焦点归位；移动端「目录」带文字、全屏速查右上角明确关闭、触控目标提升到 40px；排盘页去掉重复二级栏；长标题自动平衡换行。
 
-当前版本：`0.0.7`。仓库只保留 Augur 平台代码，旧版实现、旧静态站和旧发布均已移除。正式入口为 **https://augur.badhope.top**：应用与 SQLite 运行在腾讯云轻量应用服务器，香港节点做 TLS 终结与反代；裸 IP `http://119.29.75.145` 保留为应急入口。
+当前版本：`0.1.0`。仓库只保留 Augur 平台代码，旧版实现、旧静态站和旧发布均已移除。正式入口为 **https://augur.badhope.top**：应用与 SQLite 运行在腾讯云轻量应用服务器，香港节点做 TLS 终结与反代；裸 IP `http://119.29.75.145` 保留为应急入口。
 
 ---
 
@@ -29,18 +36,19 @@ Augur 是一个**独立 Web 平台**。名字取自古罗马的“观兆者、�
 | `/` | 首页：今日一卦、摇签入口、三师、核心流程、精选文章与典籍入口 |
 | `/divine` | 问事：填写问题、领域与可选生辰，支持从已保存的加密出生档案一键带入；进入两师盲测会诊 |
 | `/oracle` | 摇签小玩：16 支原创签文 + 梅花报数起卦，按问题主题与问法匹配签池并生成玄学口吻的「签落你事」回响、气机落点与可行一步；娱乐向、不登录、不存记录 |
-| `/reading/:id` | 报告：盘面事实、两师回答、引文、应验断言、投票、AI 补充，附吸顶目录快速跳转；本人可生成/撤销只读分享链接（脱敏出生日期与时刻） |
+| `/reading/:id` | 报告：盘面速览、两师页签（断语/行动建议/可验断言 + 折叠盘面事实与古籍）、双栏引文、大字号应验断言、投票、AI 会诊补充，附吸顶目录快速跳转；本人可生成/撤销只读分享链接（脱敏出生日期与时刻） |
 | `/s/:token` | 报告只读分享页：凭不可猜测令牌查看盘面、会诊与引文，不开放投票与修改 |
-| `/chart` | 排盘工作台：八字 / 紫微 / 梅花，支持保存盘面与载入 |
-| `/library`、`/library/:book`、`/library/:book/:chapter` | 典籍阅览室：十二部古籍检索与分章阅读 |
+| `/chart` | 排盘工作台：八字 / 紫微 / 梅花，三个入口可用 `?tab=bazi|ziwei|meihua` 直达并同步到导航；支持保存盘面与载入 |
+| `/library`、`/library/:book`、`/library/:book/:chapter` | 典籍阅览室：书目总览与全文检索双视图；按子平/紫微/易占/三式/相法/医理六门分类，支持书目筛选、热门检索词与分章阅读；检索按书目均衡展示，结果附带知识库相关词条 |
+| `/knowledge`、`/knowledge/:slug` | 知识库：13 条可回查术语词条、6 大分类、白话解释、三点要点、常见误读与古籍原文，支持分类与关键词筛选 |
 | `/masters` | 三师介绍与公开榜单（ELO + 威尔逊下界，样本不足明确标注） |
 | `/articles`、`/articles/:slug` | 方法论文章（7 篇原创，经内容门禁检查） |
 | `/ledger` | 应验簿：应验率与逾期概览、关键词搜索、状态筛选、按应验窗口/登记时间排序，以及命中 / 未中 / 说不清回填 |
-| `/me` | 个人中心：问事记录、加密出生档案（可直接「用此档案问事」）、统计与账号 |
+| `/me` | 个人中心：问事记录搜索、领域筛选、排序与只读分享管理，加密出生档案（可直接「用此档案问事」）、统计与账号 |
 | `/login` | 邮箱密码注册 / 登录（Better Auth） |
-| `/admin` | 运营后台：用量、报告、安全命中、用户搜索与角色管理、审计日志 |
+| `/admin` | 运营后台：用量、报告、安全命中、Agent harness 运行观测（成功率、回退/降级、P95 耗时、模型尝试与最近链路）、用户搜索与角色管理、审计日志 |
 | `/about` | 平台定位、流程、架构与边界声明 |
-| `/robots.txt`、`/sitemap.xml` | 搜索引擎抓取规则与站点地图（含静态页、文章、十二部典籍与章节） |
+| `/robots.txt`、`/sitemap.xml` | 搜索引擎抓取规则与站点地图（含静态页、文章、知识库词条、十二部典籍与章节） |
 
 ---
 
@@ -124,7 +132,11 @@ node apps/agent/dist/server.mjs
 | `AUGUR_AGENT_MODEL` | Mastra 模型标识 | 留空时有 `DEEPSEEK_API_KEY` 用 `deepseek/deepseek-chat`，否则纯本地规则 |
 | `AUGUR_AGENT_BASE_URL` | OpenAI 兼容网关地址（填到 `/v1`） | 与 `AUGUR_AGENT_API_KEY` 搭配使用；配置后强制走 `/chat/completions` |
 | `AUGUR_AGENT_API_KEY` | 网关分组令牌 | 也兼容 `OPENAI_API_KEY`；`AUGUR_` 变量优先 |
-| `AUGUR_AGENT_TIMEOUT_MS` | 单次模型会诊超时 | 默认 `75000`，范围 `5000–120000`；Web 代理会额外多等 15 秒 |
+| `AUGUR_AGENT_TIMEOUT_MS` | 单次模型会诊总预算 | 默认 `75000`，范围 `5000–120000`；Web 代理会额外多等 15 秒 |
+| `AUGUR_AGENT_FALLBACK_MODELS` | 备用模型列表 | 逗号/空格分隔，按顺序回退，最多 4 个候选（含主模型）；未配置主模型时不启用 |
+| `AUGUR_AGENT_ATTEMPT_TIMEOUT_MS` | 单候选尝试超时 | 不填时按候选数均分总预算；范围 `5000–60000` 且不超过总预算 |
+| `AUGUR_AGENT_MAX_STEPS` | 单轮模型工具调用步数 | 默认 `3`，范围 `1–6` |
+| `AUGUR_AGENT_METRICS_MAX` | 进程内 harness 观测保留条数 | 默认 `200`，范围 `10–2000`；不存问题原文与用户身份 |
 | `DEEPSEEK_API_KEY` 等 | 模型供应商密钥 | 仅配置模型时需要 |
 
 完整示例见 [`.env.example`](./.env.example)。
@@ -135,9 +147,10 @@ node apps/agent/dist/server.mjs
 
 ```bash
 npm run typecheck        # core / shared / db / agent / web 全部类型检查
-npm run test             # core（276+ 用例）+ web 单元测试 + agent（HTTP/工作流/模型配置用例）
+npm run test             # core 281 + web 单元测试 + agent 26（HTTP/工作流/模型配置/harness/metrics 用例）
+npm run eval -w @augur/agent # Agent harness 离线评测：安全拦截、契约、超时回退、空返回回退、全失败降级（7 例）
 npm run check:content    # 文章内容门禁：字数 ≥ 900、至少 3 个二级标题、禁用绝对承诺/恐吓词、边界说明、行动建议
-npm run check:boundaries # 架构/安全门禁：禁止 IM 机器人回流、客户端越权、硬编码密钥、绕过安全网关、版本号 0.0.x
+npm run check:boundaries # 架构/安全门禁：禁止 IM 机器人回流、客户端越权、硬编码密钥、绕过安全网关、版本号 MAJOR.MINOR.PATCH 三段式
 npm run check            # typecheck + boundaries + test + content + build 一条龙
 ```
 
@@ -158,7 +171,7 @@ npm run check            # typecheck + boundaries + test + content + build 一�
 - 源码不得含常见密钥形态（`sk-`、`ghp_`、`AKIA`、私钥头）；
 - `createReading`、Agent HTTP 入口、Mastra 工作流必须包含 `checkSafety` / `isBlocking`，问事 POST 必须走 `createReading`；
 - 页面必须含中文内容、标题为中文、`html lang="zh-CN"`；
-- 所有 workspace 版本号匹配 `0.0.x`，且不得提交 `.env`；
+- 所有 workspace 版本号匹配 `MAJOR.MINOR.PATCH`（当前 `0.1.0`），且不得提交 `.env`；
 - Agent 模块不得依赖 `@augur/db` / `better-sqlite3` / `drizzle-orm` / Web 内部代码；
 - 公版语料 manifest 至少 12 部、150 万字。
 
@@ -168,16 +181,22 @@ npm run check            # typecheck + boundaries + test + content + build 一�
 
 `apps/agent` 是一个独立 Hono 服务，内置 Mastra：
 
-- `src/tools.ts`：`baziTool`、`ziweiTool`、`meihuaTool`、`corpusTool`，全部调用 `@augur/core` 确定性函数；
-- `src/agents.ts`：配置模型后创建 `augur-advisor` Agent；未配置时返回 `null`，不阻塞接口；支持 OpenAI 兼容网关（`AUGUR_AGENT_BASE_URL` + `AUGUR_AGENT_API_KEY`），并强制使用 Chat Completions 兼容免费模型线路；
+- `src/tools.ts`：`baziTool`、`ziweiTool`、`meihuaTool`、`corpusTool`，全部调用 `@augur/core` 确定性函数；`listConsultToolIds()` 暴露已注册工具列表；
+- `src/agents.ts`：配置模型后创建 `augur-advisor` Agent；未配置时返回 `null`，不阻塞接口；支持 OpenAI 兼容网关（`AUGUR_AGENT_BASE_URL` + `AUGUR_AGENT_API_KEY`），并强制使用 Chat Completions 兼容免费模型线路；`resolveAdvisorModelPlan` 解析主模型 + 备用模型（去重、最多 4 个），`resolveAttemptTimeoutMs` 按候选数均分总预算，`resolveAgentMaxSteps` 约束工具步数；
+- `src/harness.ts`：纯函数 harness 层。`runAdvisorHarness` 按候选顺序尝试，每次尝试带独立 AbortController 与超时，记录 `success / timeout / error / empty`；首个非空结果即返回，`fallbackUsed` 标记是否用过备用；全部失败返回 `mode: 'local'`、`degraded: true`，不抛异常；`summarizeAgentOutput` 从 Mastra 返回值中提取文本、工具名、工具错误、步数与 Token；
+- `src/metrics.ts`：进程内环形观测（默认 200 条，不存问题原文与用户身份），聚合成功率、回退/降级次数、平均与 P95 耗时、各模型尝试结果、工具使用次数与最近运行摘要；
 - `src/workflow.ts`：Mastra Workflow，三步：
   1. `prepare-consult`：安全网关、选择两位不同门派大师、检索古籍片段；
   2. `compose-blind-match`：调用 `composeBlindMatch` 生成两师本地规则回答；
-  3. `advisor-note`：若配置模型，补充 260 字以内的“会诊补充”；模型超时、空返回或报错时记录日志并回退本地结果。
+  3. `advisor-note`：若配置模型，补充 3 条、150 字以内的“会诊补充”；模型超时、空返回、报错或全部候选失败时回退本地结果；每次输出带 `harness` 字段（traceId、durationMs、configuredModels、attempts、fallbackUsed、degraded、toolCalls、toolErrors、steps、tokens、passageCount），工作流结束后写入观测；
+- `src/evals.ts` / `src/eval.ts`：离线评测集（`npm run eval -w @augur/agent`），覆盖安全拦截、非法输入、本地契约、有生辰两师、主模型超时切备用、空返回切备用、全部失败降级，共 7 例；
 - HTTP：
-  - `GET /health` → 服务版本、当前模式（`local` / `mastra`）、模型名与是否配置自定义网关；
-  - `POST /api/consult` → 入参 `{ question, domain?, birth?, askedAt? }`，返回 `{ ok: true, data: { match, mode, model, passages, agentNote, engine } }`；
+  - `GET /health` → 服务版本、当前模式（`local` / `mastra`）、主模型名、`models` 候选列表、`fallbackCount`、`tools` 工具 ID、`maxSteps` 与是否配置自定义网关；
+  - `GET /api/harness/metrics` → 聚合观测、`modelPlan`、`tools`、`maxSteps` 与版本；
+  - `POST /api/consult` → 入参 `{ question, domain?, birth?, askedAt? }`，返回 `{ ok: true, data: { match, mode, model, passages, agentNote, engine, harness } }`；
   - 安全阻断返回 `422 { ok: false, code: 'SAFETY_BLOCK', message }`。
+
+Web 端 `/api/consult` 只是可选代理：只有配置 `AUGUR_AGENT_URL` 才转发，默认 90 秒超时（跟随 `AUGUR_AGENT_TIMEOUT_MS` 再宽限 15 秒）；Agent 不可用时返回 503/502/504 并明确提示“继续使用本地模式”，不影响主问事流程。报告页会展示模型生成的 `agentNote`、本次核对到的古籍片段与一行 harness 摘要（整理用时、尝试次数、回退/降级、工具调用与 Token）。运营后台通过 `GET /api/admin/agent-harness` 读取观测面板，Agent 未配置或不可达时显示原因而不报错。
 
 Web 端 `/api/consult` 只是可选代理：只有配置 `AUGUR_AGENT_URL` 才转发，默认 90 秒超时（跟随 `AUGUR_AGENT_TIMEOUT_MS` 再宽限 15 秒）；Agent 不可用时返回 503/502/504 并明确提示“继续使用本地模式”，不影响主问事流程。报告页会展示模型生成的 `agentNote` 与本次核对到的古籍片段。
 

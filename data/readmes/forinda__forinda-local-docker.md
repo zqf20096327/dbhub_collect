@@ -76,12 +76,16 @@ Every service except Portainer carries `profiles: [manual]` so they're excluded 
 | Jaeger UI | 4632 | Trace viewer |
 | ClamAV | 4633 | Antivirus daemon (clamd) — on the shared stack's 46xx range |
 | ICD-11 API | 4634 | WHO ICD-11 classification API + coding tool / browser |
+| SeaweedFS S3 API | 4635 | S3-compatible object storage |
+| SeaweedFS Admin | 4636 | SeaweedFS admin UI |
+| Windows VM | 8006 / 3389 / 2222 | Screen in the browser / Remote Desktop / SSH |
 
 ## Web UIs
 
 - Portainer: `http://localhost:4602`
 - Adminer: `http://localhost:4609`
 - MinIO Console: `http://localhost:4611`
+- SeaweedFS Admin: `http://localhost:4636` (login: `<BASE_USER>` / `<BASE_PASSWORD>`)
 - pgAdmin: `http://localhost:4614` (login: `<BASE_USER>@admin.com` / `<BASE_PASSWORD>`)
 - Mongo Express: `http://localhost:4615`
 - RedisInsight: `http://localhost:4616`
@@ -198,6 +202,56 @@ const s3 = new S3Client({
 ```
 
 Console UI: `http://localhost:4611`
+
+---
+
+### SeaweedFS (S3-compatible storage)
+
+```sh
+docker compose up -d seaweedfs
+```
+
+The same AWS SDK settings as MinIO, on another port:
+
+| Setting | Value |
+|---------|-------|
+| Endpoint | `http://localhost:4635` |
+| Access Key | `<BASE_USER>` |
+| Secret Key | `<BASE_PASSWORD>` |
+| Region | `us-east-1` |
+| Force Path Style | `true` |
+
+Admin UI: `http://localhost:4636`
+
+Both ports answer on this machine only. SeaweedFS is on its own network, `seaweedfs_network`, not `shared_network`,
+because containers beside it can reach its files without a login. An app container that needs it joins that network and
+uses `http://seaweedfs:8333`.
+
+SeaweedFS creates a missing bucket on the first write, so a mistyped bucket name isn't an error.
+
+---
+
+### Windows VM (testing on Windows)
+
+Needs Linux with KVM (`/dev/kvm`) and about 8 GB of free memory. Its disk grows up to 64 GB.
+
+```sh
+docker compose up -d windows     # start; the first start downloads and installs Windows (20-40 minutes)
+docker compose stop windows      # shut down; Windows and its files stay
+docker compose rm -sf windows    # remove the container; Windows still stays
+```
+
+Screen: `http://localhost:8006` (log in with `<BASE_USER>` / `<BASE_PASSWORD>`). SSH: `ssh -p 2222 <user>@localhost`.
+
+| Variable in `.env` | Default | Description |
+|---|---|---|
+| `WINDOWS_DIR` | `./windows` | Folder with `storage/` (the VM's disk) and `oem/` (your own `install.bat`, run once after the install; SSH works only if it sets up an SSH server). Not in git |
+| `WIN_RAM` / `WIN_CPUS` | `8G` / `4` | Memory and CPU cores |
+| `WIN_VERSION` / `WIN_DISK` | `11l` / `64G` | Used by the first install only |
+
+A new install uses `<BASE_USER>` / `<BASE_PASSWORD>`. An existing disk keeps the account it was installed with.
+
+To free the disk, remove the container, then delete `storage/`. That deletes Windows and everything in it.
 
 ---
 

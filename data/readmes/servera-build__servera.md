@@ -17,6 +17,9 @@ curl -fsSL https://get.servera.build | sudo bash
 [The Mac app](https://github.com/servera-build/ios/releases/latest/download/Servera.dmg) (macOS 26)
 turns your Mac into one, and with a free Cloudflare account it opens your apps to everyone.
 
+And on your phone: [Servera for iPhone and iPad](https://apps.apple.com/app/id6848118140), on the App Store.
+It tells you when something breaks.
+
 ## Go ahead. Break it.
 
 - **Ship a broken version.** Servera [opens your pages on it first](docs/guides/first-visitor.md). When one fails, visitors keep the version before.
@@ -25,14 +28,15 @@ turns your Mac into one, and with a free Cloudflare account it opens your apps t
 - **Let an agent loose.** Claude Code, Cursor and others [deploy here over MCP](docs/guides/agents.md), and have to ask you:
   deleting a database [waits for a person's yes](docs/guides/ask-first.md).
 - **Pull the plug.** The [standby](docs/guides/high-availability.md) takes over: 37 seconds, the median of 189 takeovers in a
-  [72-hour test](docs/guides/high-availability.md#measured). Three servers, and a beta: you turn it on.
+  [72-hour test](docs/guides/high-availability.md#measured). It needs three servers, and you turn it on.
 
 It runs apps from Git, an image, a folder, a Compose file or a [template](https://servera.build/templates/),
 and Postgres, MySQL, MariaDB, Redis, MongoDB, buckets, functions and cron jobs.
 
 Every week a test [restores your database backups](docs/guides/backups.md#test-restores). A
 project [moves in from Railway](docs/guides/import-from-railway.md), with its databases. A real Mac app.
-[Drop a folder on it](docs/guides/drop-a-folder.md) and it deploys. No meter, no paid tier.
+[Drop a folder on it](docs/guides/drop-a-folder.md) and it deploys. An [extension](docs/guides/extensions.md), of
+yours or somebody else's, adds a page to Servera and does only what you let it: a beta. No meter, no paid tier.
 
 [Site](https://servera.build) · [Documentation](https://docs.servera.build) ·
 [AI agents](docs/guides/agents.md) · [Changelog](CHANGELOG.md) ·
@@ -63,8 +67,8 @@ make test    # unit tests
 | [`scripts`](scripts) | The installer, the upgrade and the end-to-end tests |
 | [`docs`](docs) | The guides, the [decisions](docs/adr/README.md), the [security model](docs/architecture/security.md), the [roadmap](docs/ROADMAP.md) |
 
-The iPhone and Mac apps are in [servera-build/ios](https://github.com/servera-build/ios), the Android app
-is in [servera-build/android](https://github.com/servera-build/android), and one for Windows begins in
+The iPhone and Mac apps are in [servera-build/ios](https://github.com/servera-build/ios), the Android app is
+in [servera-build/android](https://github.com/servera-build/android), and one for Windows begins in
 [servera-build/windows](https://github.com/servera-build/windows). The last two are not released yet.
 
 Before a change, read [CONTRIBUTING.md](CONTRIBUTING.md), and for anything on screen

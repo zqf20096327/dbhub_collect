@@ -34,7 +34,7 @@ und DATEV-Export. Auf deinem Server, ohne Kosten pro Kopf.
 > [!NOTE]
 > Das Image liegt auf Docker Hub (`tristanteu/soll`) und unter `ghcr.io/speicherstadt/soll`, die Änderungen je Version
 > stehen beim [neuesten Release](https://github.com/Speicherstadt/soll/releases/latest). Was bis Soll 1.0
-> noch offen ist, steht in der [Bauliste](BAULISTE.md).
+> noch offen ist, steht in den [Issues](https://github.com/Speicherstadt/soll/issues).
 
 ## Warum Soll?
 
@@ -59,18 +59,18 @@ Kurz je Bereich; alle Details stehen auf der verlinkten Seite der [Dokumentation
 | Bereich | Was Soll kann |
 |---|---|
 | ⏱️ [Stempeln](https://soll.work/stempeln.html) | Kommen, Pause und Gehen im Browser oder als PWA auf dem Handy (auch offline mit signierter Warteschlange), Nachtrag und Korrektur mit Pflichtgrund, Tag und Woche je Person mit Soll, Ist und Saldo |
-| 📱 [Terminal](https://soll.work/terminal.html) | Geteiltes Android-Tablet am Eingang mit PIN, QR-Code oder NFC-Karte, auch ohne Netz |
-| ⚖️ [Prüfung](https://soll.work/pruefung.html) · [Bereitschaft](https://soll.work/bereitschaft.html) · [Nacht & Sonntag](https://soll.work/nacht-sonntag.html) | Tägliche Prüfung nach [Regelwerk](https://soll.work/regeln.html), [Mindestlohn & Minijob](https://soll.work/mindestlohn.html), [JArbSchG & MuSchG](https://soll.work/jugend-mutterschutz.html) und [Feiertagen](https://soll.work/feiertage.html) je Bundesland |
+| 📱 [Terminal](https://soll.work/terminal.html) | Geteiltes Android-Tablet am Eingang mit PIN, QR-Code oder NFC-Karte, oder ein PC mit USB-Leser für Transponder; auch ohne Netz |
+| ⚖️ [Prüfung](https://soll.work/pruefung.html) · [Bereitschaft](https://soll.work/bereitschaft.html) · [Nacht & Sonntag](https://soll.work/nacht-sonntag.html) | Tägliche Prüfung von Höchstarbeitszeit, Pausen und Ruhezeit nach [Regelwerk](https://soll.work/regeln.html); beim Einplanen auch Nacht, Sonntag, [Mindestlohn & Minijob](https://soll.work/mindestlohn.html), [JArbSchG & MuSchG](https://soll.work/jugend-mutterschutz.html) und [Feiertagen](https://soll.work/feiertage.html) je Bundesland |
 | 🌴 [Abwesenheiten](https://soll.work/abwesenheiten.html) · [Konten](https://soll.work/konten.html) | Urlaub mit Verfallshinweis (EuGH / BAG), Krankmeldung und eAU-Frist, Kinderkrankentage, Überstundenkonto und Teamkalender |
 | 📅 [Dienstplan](https://soll.work/dienstplan.html) | Schichtvorlagen, Bedarf je Rolle, Feiertage am Standort, Arbeitszeitprüfung bereits beim Einplanen, Entwurf und Veröffentlichung, Schichttausch, Soll aus dem Plan und iCal-Kalender-Feed |
-| 💼 [Projektzeit](https://soll.work/projektzeit.html) | Kunden, Aufträge mit Budgetwarnung und Farbe, Tätigkeiten, Stundensätze, Stoppuhr mit Vorschlägen aus früheren Notizen, Nachtrag mit Dauer und aus Lücken der gestempelten Zeit, Auswertung nach Zeitraum, Kunde und Auftrag mit Diagramm, CSV und PDF, Auslastung, Stundennachweis-PDF mit Unterschrift und Übergabe an [Haben](https://github.com/Speicherstadt/haben) |
+| 💼 [Projektzeit](https://soll.work/projektzeit.html) | Kunden, Aufträge mit Budgetwarnung und Farbe, Tätigkeiten, Stundensätze, Stoppuhr (am Handy gleich unter dem Stempelknopf, ohne Arbeitszeit mit der laufenden Woche) mit Vorschlägen aus früheren Notizen, Nachtrag mit Dauer und aus Lücken der gestempelten Zeit, Auswertung nach Zeitraum, Kunde und Auftrag mit Diagramm, CSV und PDF, Auslastung (ohne Beschäftigte die eigenen gebuchten Stunden), Stundennachweis-PDF mit Unterschrift und Übergabe an [Haben](https://github.com/Speicherstadt/haben) |
 | 🔒 [Monatsabschluss](https://soll.work/monatsabschluss.html) · [Prüfexport](https://soll.work/pruefexport.html) | Bestätigung durch Beschäftigte, Abschluss durch den Betrieb, einzeln oder für mehrere Personen zusammen aus einer Liste, Stundenzettel-PDF mit Prüfwert und Prüfseite, [Verfahrensdokumentation](https://soll.work/verfahrensdokumentation.html) nach GoBD |
 | 💶 [DATEV-Lohnexport](https://soll.work/datev.html) | Bewegungsdaten für LODAS und Lohn und Gehalt mit [steuerfreien Zuschlägen nach § 3b EStG](https://soll.work/zuschlaege.html) aus abgeschlossenen Monaten |
 | 🛡️ [Datenschutz](https://soll.work/loeschkonzept.html) | [Infoblatt für Beschäftigte](https://soll.work/infoblatt.html), [Vorlage Betriebsvereinbarung](https://soll.work/betriebsvereinbarung.html), automatische Aussonderung abgelaufener Monate und DSGVO-Auskunft |
 
 Außerdem: [Erinnerungen](https://soll.work/erinnerungen.html) per Web Push und E-Mail bei fehlender Stempelung,
 fälliger Pause, offenem Monat oder fehlender Bescheinigung;
-[Anmeldung](https://soll.work/anmeldung.html) mit Passkey, Passwort oder OpenID Connect und Einladungslinks;
+[Anmeldung](https://soll.work/anmeldung.html) mit Passkey oder Passwort, Einladungslinks, Rollen und Austritt;
 [Einrichtung](https://soll.work/einrichtung.html) in sechs Sprachen (`de`, `en`, `tr`, `pl`, `uk`, `ar` von rechts
 nach links); versionierte [REST-API](https://soll.work/api.html) mit OpenAPI und schreibgeschützter MCP-Server für
 KI-Assistenten.
@@ -195,7 +195,7 @@ in [AGENTS.md](AGENTS.md).
 
 Fehler und Ideen gern als [Issue](https://github.com/Speicherstadt/soll/issues). Programmieren musst du dafür nicht:
 Fehler melden, die Doku korrigieren und neue Versionen testen hilft genauso. Wer mitbauen will, sucht sich eine Aufgabe
-in den offenen Issues oder in der [Bauliste](BAULISTE.md), ein Punkt je Pull Request. Was vor einem Pull Request laufen
+in den offenen Issues, ein Thema je Pull Request. Was vor einem Pull Request laufen
 muss und was er enthält, steht unter [Mitwirken](https://soll.work/mitwirken.html).
 
 ---

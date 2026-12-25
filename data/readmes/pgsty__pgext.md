@@ -23,27 +23,26 @@ and integrations that still use it.
 
 ## The catalog today
 
-Catalog snapshot for **2026-12-16**. [PGEXT 1.11.2 release notes and upgrade instructions](releases/v1.11.2.md).
+Catalog snapshot for **2026-12-25**. [PGEXT 1.11.3 release notes and upgrade instructions](releases/v1.11.3.md).
 
 | Layer | Current scope |
 | --- | --- |
-| Extension directory | **2,956** entries, including packaged, source, and provider-specific extensions |
-| Packaged directory entries | **637** marked `packaged`, including PostgreSQL contrib and retained entries |
-| Package matrix | **466** distinct package families across **37,280** recorded target slots (33,965 available, 0 missing, 3,315 not applicable) |
+| Extension directory | **2,975** entries, including packaged, source, and provider-specific extensions |
+| Packaged directory entries | **638** marked `packaged`, including PostgreSQL contrib and retained entries |
+| Package matrix | **467** distinct package families across **37,360** recorded target slots (34,037 available, 0 missing, 3,323 not applicable) |
 | Categories | **16**, covering spatial data, vectors, search, analytics, operations, security, and more |
 | PostgreSQL targets | **15, 16, 17, 18, 19** |
 | Linux targets | **16** OS/architecture combinations: EL 8/9/10, Debian 12/13, Ubuntu 22.04/24.04/26.04; `x86_64` and `aarch64` |
 
-PostgreSQL 18 remains the default for generated configurations and build-tool
-installation. Standard PostgreSQL extension builds target PG15–18 on EL8
-and PG15–19 on EL9, EL10, Debian, and Ubuntu. IvorySQL has its own kernel
-and ships its PG19 package on both EL8 architectures.
+PGEXT 1.11.3 defaults to PostgreSQL 19 for generated configurations and
+`pgext env tool`. The catalog retains EL8 records for PostgreSQL 15–18.
+The 14 maintained build targets cover EL9/10, Debian and Ubuntu on both architectures.
 Stable PGDG 19 APT and YUM (EL9/EL10) repositories are enabled by default.
 
 The broad directory lives in [`pgext.universe`](db/universe.csv); the packaged
 baseline lives in [`pgext.extension`](db/extension.csv). The latter has
-637 records. Of these, 73 are PostgreSQL contrib modules. The remaining
-extensions belong to 466 independent package families. The homepage
+638 records. Of these, 73 are PostgreSQL contrib modules. The remaining
+extensions belong to 467 independent package families. The homepage
 uses Universe's `packaged` flag, while its package and slot totals come from
 the active `pgext.pkg` matrix. A package can provide several extensions;
 matrix slots include missing and unsupported combinations, not just successful
@@ -80,7 +79,7 @@ package, from the [releases](https://github.com/pgsty/pgext/releases), and put
 To build from source, use Go 1.27.5.
 
 ```bash
-git clone --branch v1.11.2 --depth 1 https://github.com/pgsty/pgext.git
+git clone --branch v1.11.3 --depth 1 https://github.com/pgsty/pgext.git
 cd pgext
 make build
 ./pgext --version
@@ -90,37 +89,39 @@ For a source build, use `./pgext` in the examples below.
 
 ## Build extensions
 
-Build natively on EL 8/9/10, Debian 12/13, or Ubuntu 22.04/24.04/26.04,
-on `amd64` or `arm64` (EL 8 supports PG15–18; EL 9/10, Debian, and Ubuntu support PG15–19). Inside the Linux host or container, prepare the
-environment once (root or sudo is needed for system package operations):
+Build PG15–19 extensions on EL 9/10, Debian 12/13, or Ubuntu 22.04/24.04/26.04
+on `amd64` or `arm64`. Prepare the environment once inside the Linux host or
+container. System package operations require root or sudo.
 
 ```bash
 pgext env
 pgext env repo
-pgext env tool --pg 18
+pgext env tool --pg 19
 pgext env spec
 
 # For Rust/pgrx extensions; select the recipe's cargo-pgrx version:
 pgext env rust
-pgext env pgrx --pg 18            # defaults to cargo-pgrx 0.20.1
+pgext env pgrx --pg 19            # defaults to cargo-pgrx 0.20.1
 ```
 
 Then run the complete pipeline or its individual stages:
 
 ```bash
-pgext pkg pgvector --pg 18
+pgext pkg pgvector --pg 19
 
-pgext get pgvector --pg 18
-pgext dep pgvector --pg 18
-pgext mak pgvector --pg 18
+pgext get pgvector --pg 19
+pgext dep pgvector --pg 19
+pgext mak pgvector --pg 19
 ```
 
 `make` is the command name; `m`, `mk`, and `mak` are aliases. Examples use
 `mak`. It builds and verifies packages from prepared inputs; `pkg` runs
 `get → dep → mak` and stops on failure. Both preserve debug packages by default.
-Use `--pg 17,18` for multiple majors; omitting it selects installed majors
-supported by the recipe within PG15–19. Extension names such as `vector`
-also resolve to their source package (`pgvector`).
+Use `--pg 18,19` for multiple majors. For regular extension builds, omitting
+it selects installed majors supported by the recipe within PG15–19.
+Extension names such as `vector` resolve to their source package (`pgvector`).
+For IvorySQL, `pgext pkg ivorysql-contrib` defaults to PG19. Use
+`--pg 18` for IvorySQL 5.7 or `--pg 18,19` to build both bundles.
 
 Build commands choose metadata from `--catalog`, then
 `$XDG_CONFIG_HOME/pgext/extension.csv` (normally `~/.config/pgext/extension.csv`),
@@ -135,7 +136,7 @@ Preview a build without downloading, installing, or compiling. This also
 works on macOS with a local recipe checkout:
 
 ```bash
-pgext pkg vector --pg 18 --plan --platform u24.arm64 \
+pgext pkg vector --pg 19 --plan --platform u24.arm64 \
   --spec-dir ../deb/debbuild --json
 ```
 
@@ -187,11 +188,11 @@ a role that can create the `pgext` schema. Initialization loads the catalog
 shipped with the binary, downloads repository indexes, and builds the package
 matrix. The English and Chinese usage guides ship in the source checkout.
 Run the following commands from the root of the matching checkout (for this
-release, `v1.11.2`), or point `PGEXT_SOURCE_DIR` at that directory.
+release, `v1.11.3`), or point `PGEXT_SOURCE_DIR` at that directory.
 
 ```bash
-createdb data
-export PGURL='postgres:///data'
+createdb pgext
+export PGURL='postgres:///pgext'
 
 pgext init
 pgext doc load --dry-run
@@ -210,28 +211,38 @@ For slow links or unattended jobs, `pgext init`, `fetch`, and `reload` accept
 `--fetch-timeout 5m`. The limit applies to each HTTP request through the end
 of the download. The default of zero keeps the request duration unlimited.
 
-`PGURL` selects the database. To override it and listen on port 8080, use
-`pgext serve --db` with the connection string of the existing database.
+Starting with v1.11.3, the default catalog is the local `pgext` database,
+equivalent to `psql pgext`. If your catalog uses the previous default, set
+`PGURL=postgres:///data` in your shell, scripts and service environment. The global
+`-d, --database` flag overrides `PGURL`. The subcommand options
+`serve --db`, `doc load --pgurl` and `doc dump --pgurl` take precedence over
+both. To listen on port 8080 with an explicit connection string, run
 
 ```bash
-pgext serve --db 'postgresql://postgres@%2Ftmp:5432/data' --listen :8080
+pgext serve --db 'postgresql://postgres@%2Ftmp:5432/pgext' --listen :8080
 ```
 
-## Upgrade from v1.11.0 or v1.11.1
+## Upgrade from v1.11.x
 
-The schema is unchanged. The bundled catalog now lists `pg_pinecone` as
-packaged, changing its Universe ID from `102285` to `1995`. Follow the
-[v1.11.2 refresh steps](releases/v1.11.2.md#refresh-a-standalone-catalog)
-to update both catalogs, the guides and any GitHub cache.
+Back up the catalog and run `pgext schema` before starting the new server.
+It resolves 17 known package naming conflicts and enforces a single lead
+extension per package. API clients using bootstrap format `b37` should group
+entries by `pkg` and use `lead_ext` to identify the lead.
+
+Existing IDs are unchanged from v1.11.2. The new `kyber` entry has ID
+`2845`. If you are upgrading from v1.11.0 or v1.11.1,
+update references to `pg_pinecone` from `102285` to `1995`. Follow the
+[v1.11.3 refresh steps](releases/v1.11.3.md#refresh-a-standalone-catalog)
+to update the catalogs, guides and package matrix.
 
 ## Upgrade package ordering from v1.10.0
 
 For a full catalog refresh on v1.9.2 or v1.10.0, apply the
 [three-ID migration](releases/v1.11.0.md#upgrade-the-standalone-catalog)
-before loading Universe. Use the v1.11.2 binary and matching source checkout.
+before loading Universe. Use the v1.11.3 binary and matching source checkout.
 
-To keep your existing catalog and only upgrade package ordering, back up
-the database and verify `PGURL`. Run the **v1.11.2** binary as the schema
+To keep your existing catalog and upgrade package grouping and ordering, back up
+the database and verify `PGURL`. Run the **v1.11.3** binary as the schema
 owner before starting the new web service.
 
 ```bash
@@ -241,8 +252,9 @@ psql "$PGURL" -X -c 'SELECT current_database(), current_user' &&
   pgext parse -d "$PGURL"
 ```
 
-`pgext schema` installs the native RPM and Debian version functions and
-refreshes the two repository views in place. Omit `--force` to preserve data.
+`pgext schema` updates the legacy package groups, installs the native RPM and
+Debian version functions and refreshes the two repository views in place.
+Omit `--force` to preserve data.
 `pgext parse` rebuilds the binary and availability tables with RPM epochs
 from the repository cache. If the cache is missing or incomplete, use
 `pgext reload` to fetch it first. A standalone `recap` cannot recover lost
@@ -272,12 +284,12 @@ pgext bin <name> -p 18 -o el9  # show binary packages and download URLs
 
 pgext env                    # inspect the build environment (no database)
 pgext env repo               # alias for `pgext repo set` (prepare builder repositories)
-pgext env tool --pg 18       # install build tools and PostgreSQL development files
+pgext env tool               # install build tools and PG19 development files by default
 pgext env spec               # install or update RPM/DEB recipes
 pgext get <name>             # download source inputs
-pgext dep <name> --pg 18     # install recipe dependencies
-pgext mak <name> --pg 18     # build and verify packages from prepared inputs
-pgext pkg <name> --pg 18     # get → dep → mak
+pgext dep <name> --pg 19     # install recipe dependencies
+pgext mak <name> --pg 19     # build and verify packages from prepared inputs
+pgext pkg <name> --pg 19     # get → dep → mak
 
 pgext gen site                # refresh the standalone Hugo catalog
 pgext gen conf                # refresh Pigsty roles/node_id/vars for all active platforms
@@ -296,8 +308,8 @@ Use `pgext matrix` for package availability and `pgext pkg` for the build
 pipeline. See the [1.8 upgrade notes](https://github.com/pgsty/pgext/blob/v1.8.0/docs/releases/v1.8.0.md) for repository
 migration, the API field changes, and optional cleanup of the legacy SQL view.
 
-`pgext info` queries the 637 packaged entries. The web catalog and
-`GET /api/v1/ext/{name}` cover all 2,956 entries, including `pg_ngt`.
+`pgext info` queries the 638 packaged entries. The web catalog and
+`GET /api/v1/ext/{name}` cover all 2,975 entries, including `pg_ngt`.
 
 ## Development
 
@@ -310,7 +322,12 @@ make build                    # build the pgext binary
 
 ### Check Pigsty and PIG package aliases
 
-`pgext gen conf` and the final step of `pgext gen all` write to `~/pigsty/roles/node_id/vars` by default. Use the current source and a temporary directory to preview changes. With `PGURL` set to the catalog database and sibling Pigsty and PIG checkouts, run the following from the PGEXT checkout.
+Extension categories such as `pgsql-stat` use the default major's package list.
+For a PG18 cluster, set `pg_version: 18` and replace `pgsql-stat` with
+`pg18-stat` wherever it appears in `pg_extensions` or `repo_extra_packages`.
+Changing `pg_version` alone updates package names but keeps the same extensions.
+
+`pgext gen conf` and the final step of `pgext gen all` write to `~/pigsty/roles/node_id/vars` by default. Use the current source and a temporary directory to preview changes. With the local `pgext` catalog (or `PGURL` set) and sibling Pigsty and PIG checkouts, run the following from the PGEXT checkout.
 
 ```bash
 go run . status
@@ -341,7 +358,7 @@ Use `pgext gen site` for the current catalog. The legacy Python generators
 `bin/gen-ext.py`, `bin/ext-index.py`, `bin/list-cate.py`, `bin/list-lang.py`
 and `bin/list-license.py` target older page layouts and are deprecated.
 
-Generation reads the database selected by `-d, --database` or `PGURL`. Usage guides come from the pgext source checkout. From another directory the CLI uses `~/pgsty/pgext`. Set `PGEXT_SOURCE_DIR` to select a different checkout. Page generators also accept `--stub-dir`. Use `make build` or `make dev` in the site checkout to render or preview the resulting tree.
+Generation reads the local `pgext` database by default. Override it with `-d, --database` or `PGURL`. Usage guides come from the pgext source checkout. From another directory the CLI uses `~/pgsty/pgext`. Set `PGEXT_SOURCE_DIR` to select a different checkout. Page generators also accept `--stub-dir`. Use `make build` or `make dev` in the site checkout to render or preview the resulting tree.
 
 Edit the English and Chinese RPM/DEB release notes in `~/pgsty/pgext.cloud/content/release/`. Run `python3 bin/changelog.py` to regenerate `db/changelog.csv` from those notes. The script accepts the same `-D, --dir` and `PGEXT_SITE_DIR` site-root overrides.
 

@@ -277,7 +277,7 @@ format.
 
 | Agent | Install | Integration | Guide |
 |---|---|---|---|
-| **Claude Code** | `tokenix install-hook --tool claude-code` | `PreToolUse` + `PostToolUse` hooks in `settings.json` | [docs/agents/claude-code.md](docs/agents/claude-code.md) |
+| **Claude Code** | `tokenix install-hook --tool claude-code` | `PreToolUse` hook in `settings.json` | [docs/agents/claude-code.md](docs/agents/claude-code.md) |
 | **OpenAI Codex CLI** | `tokenix install-hook --tool codex` | `PreToolUse` + `PostToolUse` hooks + `tx-read`/`tx-symbols` helpers | [docs/agents/codex.md](docs/agents/codex.md) |
 | **GitHub Copilot** | `tokenix install-hook --tool copilot` | `PreToolUse` + `PostToolUse` hooks; `--local` commits them to `.github/` | [docs/agents/copilot.md](docs/agents/copilot.md) |
 | **Antigravity** | `tokenix install-hook --tool antigravity` | Native plugin | [docs/agents/antigravity.md](docs/agents/antigravity.md) |
@@ -333,6 +333,8 @@ open a UI.
 <td><img src=".github/prints/pack.png" alt="Pack tab" /></td>
 </tr>
 </table>
+
+<sub>Drawn by the real dashboard over this repository. <code>./scripts/readme-prints.sh</code> redraws all of them.</sub>
 
 ---
 
@@ -419,7 +421,7 @@ has the full evidence review.
 | `tokenix install-hook` / `remove-hook` | Install or remove agent hooks and instructions (default `--tool all`) |
 | `tokenix install-binary` | Copy the running executable to a per-user bin dir and put it on PATH |
 | `tokenix update` | Check for, install, or toggle automatic updates from GitHub releases (`--check`, `--auto`, `--enable-auto`, `--disable-auto`) |
-| `tokenix doctor` | Diagnose the install: filter inventory, filter config and recording state |
+| `tokenix doctor` | Diagnose the install: filter inventory, filter config and recording state. `--fix` sets aside (`.toml.bak`) your copies of bundled filters whose rules cannot compile, so the bundled version applies again |
 | `tokenix gain` | Tokens removed, split by source (command filters vs Grep cap), holdout control counts, and session shape. Dollar estimates only with `--cost-estimate` / `--economics` |
 | `tokenix discover` | Replay current filters over past agent output: recoverable savings plus uncovered commands (`--agent`, `--top`, `--json`) |
 | `tokenix facts [PATH]` | Environment facts this repo's sessions keep rediscovering by failing at them (`pytest` not on PATH, `python -m pytest` works). Needs the failure in 3 sessions; retires when the bare tool works again. Report only: `--md` prints lines to paste into `AGENTS.md` / `CLAUDE.md` (`--min-sessions`, `--since-days`, `--agent`, `--all-projects`, `--json`) |
@@ -429,7 +431,6 @@ has the full evidence review.
 | `tokenix tokenmap` | Directory tree weighted by token count, heaviest paths first (`--format html`) |
 | `tokenix benchmark` | Reproducible token-reduction benchmark, vanilla vs tokenix (`--json`) |
 | `tokenix filter list\|active\|generate\|record\|verify\|explain` | Browse, generate, record, golden-test, and explain (filter resolution + optional sample preview) output filters |
-
 | `tokenix prompt-audit` | Audit MCP/tool token weight across agents (`--agent`, `--recommend`, `--profile-impact`, `--json`) |
 | `tokenix session-audit` | Health check: index, hook events, MCP/tool weight, cache hygiene |
 | `tokenix conversation-audit` | Scan local conversation histories for token-waste patterns (`--generate` prints ready-to-run filter commands) |
@@ -563,7 +564,7 @@ embedded golden cases**, and CI also enforces the rules below.
   final frame while CRLF (`\r\n`) line endings are left intact.
 - **Never worse.** A filtered result never costs more bytes than the raw output.
 - **Every regex compiles.** An invalid pattern would silently disable its rule;
-  CI fails on one in a bundled filter, and `tokenix doctor` lists them in yours.
+  CI fails on one in a bundled filter, and `tokenix doctor` lists them in yours (`--fix` sets aside a broken copy of a bundled one).
 - **stderr is opt-in per filter** (`filter_stderr = true`). The cargo filters set it,
   because rustc writes every diagnostic there. `block_caps` then keeps each
   warning's message and location and drops its snippet; errors keep theirs.
@@ -698,7 +699,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). `./scripts/verify.sh` runs every CI gate
 locally, in CI order: fmt, clippy, unit, golden and end-to-end tests, release build
 and the homologation scripts. It never
 touches your real `~/.tokenix`. New filters need at least two golden cases, and
-[`AGENTS.md`](AGENTS.md) lists the engine rules a change must not break.
+[`AGENTS.md`](AGENTS.md) lists the engine rules a change must not break;
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) explains them.
 
 ## 📄 License
 

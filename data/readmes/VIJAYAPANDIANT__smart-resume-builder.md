@@ -9,7 +9,7 @@
 
 ---
 
-**Smart Resume Builder** is a full-stack, production-ready web application that enables users to **build professional resumes, check ATS compatibility using AI, and export polished PDFs instantly**. It features a live preview builder, Gemini-powered resume scoring, JWT authentication, and a personal dashboard — all built with a modern tech stack and designed for a premium user experience. Deployed on **Vercel**.
+**Smart Resume Builder** is a full-stack web application that enables job seekers to **build professional resumes with live preview, evaluate ATS compatibility using Google Gemini 2.5 Flash, tailor applications to specific job descriptions, and export print-ready PDFs**. Built with **React 18**, **Express.js**, **PostgreSQL (`pg`)**, and the **Google GenAI SDK (`@google/genai`)**, and deployed on **Vercel**.
 
 ---
 
@@ -17,118 +17,170 @@
 
 1. [Overview](#-overview)
 2. [Live Demo](#-live-demo)
-3. [Features](#-features)
-4. [How It Works](#-how-it-works)
-5. [Tech Stack](#-tech-stack)
-6. [Project Structure](#-project-structure)
-7. [Getting Started](#-getting-started)
-8. [Environment Variables](#-environment-variables)
-9. [API Reference](#-api-reference)
-10. [Deployment Guide](#-deployment-guide)
-11. [Contributing](#-contributing)
-12. [License](#-license)
+3. [Screenshots](#-screenshots)
+4. [Features](#-features)
+5. [How ATS Scoring Works](#-how-ats-scoring-works)
+6. [Architecture Diagram](#-architecture-diagram)
+7. [Tech Stack](#-tech-stack)
+8. [Project Structure](#-project-structure)
+9. [Getting Started](#-getting-started)
+10. [Environment Variables](#-environment-variables)
+11. [API Reference](#-api-reference)
+12. [Deployment Guide](#-deployment-guide)
+13. [Limitations & Disclaimers](#-limitations--disclaimers)
+14. [Contributing](#-contributing)
 
 ---
 
 ## 🔍 Overview
 
-**Smart Resume Builder** gives job seekers a complete edge. Users sign up, build their resume with a guided form and **live side-by-side preview**, save it to their personal dashboard, and then run it through an **AI-powered ATS Checker** that uses Google Gemini 2.5 Flash to return a score, strengths, weaknesses, and specific improvement recommendations. Resumes can be exported to print-ready multi-page PDFs at any time.
+**Smart Resume Builder** brings resume authoring, management, and AI-assisted feedback into a single workflow:
+
+- **Build & Preview**: Author multi-step resumes (Template selection, Personal Info, Education, Experience, Skills, and Projects) with a side-by-side live preview across 5 templates (`modern`, `minimal`, `professional`, `creative`, `executive`).
+- **Import with AI**: Upload an image of an existing resume to pre-fill form sections automatically using Gemini Vision.
+- **Analyze ATS Compatibility**: Upload a resume image to receive an estimated ATS score (`0–100`), summary, strengths, weaknesses, and actionable recommendations.
+- **Tailor for Roles**: Match a saved resume against a target job description to view matching keywords, keyword gaps, bullet-point tips, and a tailored cover letter.
+- **Manage & Export**: Store resumes in PostgreSQL behind JWT authentication and export PDFs client-side using `html2pdf.js`.
 
 ---
 
 ## 🌐 Live Demo
 
 > 🚀 **[View the Live App on Vercel →](https://smart-resume-builder-a1ej.vercel.app)**
+>
+> 📦 **Repository:** [github.com/VIJAYAPANDIANT/Smart-Resume-Builder](https://github.com/VIJAYAPANDIANT/Smart-Resume-Builder)
+
+---
+
+## 📸 Screenshots
+
+### Landing Page
+*Hero page (`Home.jsx`) introducing the builder, AI suggestions, ATS optimization, and PDF templates. (Note: in `frontend/src/App.jsx`, `/` currently redirects to `/login` by default.)*
+
+![Landing Page](docs/screenshots/landing-page.png)
+
+### Personal Dashboard
+*Manage saved resumes, inspect stored ATS scores, quick-download PDFs, delete drafts, or jump back into editing.*
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Resume Builder (Split-Screen Editor)
+*Guided 6-step form editor paired with real-time updates on the right pane.*
+
+![Resume Builder](docs/screenshots/resume-builder.png)
+
+### Live Preview
+*High-fidelity live template rendering with instant PDF export controls.*
+
+![Live Preview](docs/screenshots/live-preview.png)
+
+### AI ATS Analysis
+*ATS Checker results showing the estimated score gauge, profile summary, strengths, weaknesses, and recommendations.*
+
+![ATS Analysis](docs/screenshots/ats-analysis.png)
 
 ---
 
 ## ✨ Features
 
-### 1. 📝 Interactive Resume Builder
-- Guided multi-section form: Personal Info, Work Experience, Education, and Skills.
-- **Real-time live preview** pane that updates as you type.
-- Create new resumes or edit existing ones from your dashboard (`/builder/:id`).
+### 1. 📝 Interactive Resume Builder (`/builder`, `/builder/:id`)
+- **6-Step Guided Workflow**: Template, Personal Info, Education, Experience, Skills, and Projects.
+- **5 Built-in Templates**: `modern`, `minimal`, `professional`, `creative`, and `executive`.
+- **Real-Time Live Preview**: Side-by-side preview updates immediately as you type.
+- **Magic AI Import**: Upload an image of an existing resume (`POST /api/ai/parse`) to extract structured JSON fields directly into the form.
 
-### 2. 🤖 AI-Powered ATS Checker
-- Upload an image/screenshot of any resume.
-- Powered by **Google Gemini 2.5 Flash API** — analyzes layout, keywords, and formatting.
-- Returns an **ATS score (0–100)** with color-coded rating: Excellent / Good / Needs Work.
-- Detailed breakdown of **Strengths**, **Weaknesses**, and **Recommendations**.
+### 2. 🤖 AI-Powered ATS Checker (`/ats-checker`)
+- Upload an image/screenshot of any resume (`image/*`).
+- Analyzed by **Google Gemini 2.5 Flash** (`@google/genai`).
+- Returns an **ATS score (0–100)** with color-coded rating (**Excellent** `>= 80`, **Good** `60–79`, **Needs Work** `< 60`) plus **Strengths**, **Weaknesses**, and **Recommendations**.
 
-### 3. 🖨️ Multi-Page PDF Export
-- Export your finished resume as a high-quality PDF.
-- Smart pagination via `html2pdf.js` — content never gets clipped across pages.
+### 3. 🎯 AI Job Tailor (`/job-tailor`)
+- Select any saved resume and paste a target job title, company name, and job description.
+- Returns a **Job Match Score (`0–100%`)**, **Matching Skills & Keywords**, **Missing Keywords (Gaps)**, **Resume Tailoring Recommendations**, and a **Generated Cover Letter** with one-click copy.
 
-### 4. 🎨 Modern, Responsive UI
-- Built with **Tailwind CSS** with glassmorphism card components.
-- Full **Dark Mode / Light Mode** toggle powered by `ThemeContext`.
-- Smooth animated transitions using **Framer Motion**.
+### 4. 🖨️ PDF Export
+- Export resumes directly from the **Live Preview** pane or via quick-download on the **Dashboard** using `html2pdf.js`.
 
-### 5. 🔐 Secure Authentication
-- Full JWT-based stateless auth (register → login → protected routes).
-- Passwords hashed with **bcryptjs**.
-- `PrivateRoute` guard redirects unauthenticated users to `/login`.
-- Protected pages: Dashboard, Builder, ATS Checker.
-- Public pages: Home, Login, Register, Help.
+### 5. 🎨 Responsive UI & Dark Mode
+- Styled with **Tailwind CSS** (`glass` cards and custom gradient controls).
+- Persistent **Light / Dark Mode** toggle via `ThemeContext`.
+- Smooth page and step transitions powered by **Framer Motion**.
 
-### 6. 🗂️ Personal Dashboard
-- View all your saved resumes in one place.
-- One-click edit or delete for any resume.
-- Quick-launch button to jump into the Resume Builder.
+### 6. 🔐 JWT Authentication & Personal Dashboard (`/dashboard`)
+- Stateless JWT authentication (`x-auth-token` header, 7-day expiry) with passwords hashed via **bcryptjs** (12 salt rounds).
+- `PrivateRoute` protects `/dashboard`, `/builder`, `/builder/:id`, `/ats-checker`, and `/job-tailor`.
+- Public routes: `/login`, `/register`, `/help` (with `/` currently redirecting to `/login` in `App.jsx`).
 
-### 7. 💬 Help Center
-- Comprehensive guide covering AI Resume Building and ATS Checking workflows.
-- Direct **WhatsApp** and **Email** support buttons for instant assistance.
+### 7. 💬 Help Center (`/help`)
+- Guides for building resumes, ATS optimization, and direct WhatsApp & Email support links.
 
 ---
 
-## ⚙️ How It Works
+## 🧠 How ATS Scoring Works
 
+This application uses **both image-based multimodal analysis and structured text analysis**, depending on which feature you use:
+
+| Feature / Endpoint | Input Type | How Gemini Evaluates It |
+|---|---|---|
+| **ATS Checker UI** (`/ats-checker` → `POST /api/ai/analyze-ats-image`) | **Uploaded resume image** (`image/*` via Multer memory buffer) | **Both visual layout + extracted text:** Gemini 2.5 Flash receives the base64 image (`inlineData`), extracts the text from the image, and simultaneously evaluates visual layout/ATS readability (e.g., multi-column traps, blocking icons), content quality (quantified achievements, action verbs), and section coverage to produce a `0–100` score and feedback. |
+| **Magic AI Import** (`Builder` → `POST /api/ai/parse`) | **Uploaded resume image** (`image/*`) | Gemini 2.5 Flash Vision extracts text from the image and maps it into structured resume JSON (`personalInfo`, `education`, `experience`, `skills`, `projects`). |
+| **AI Job Tailor** (`/job-tailor` → `POST /api/ai/tailor`) | **Structured resume text (JSON)** from PostgreSQL + job description | Gemini compares your saved resume text against the target job description to calculate a `matchScore` (`0–100`), matching keywords, missing keyword gaps, edit tips, and a cover letter. |
+| **Keyword ATS Score API** (`POST /api/ai/ats-score`) | **Structured resume text (JSON)** + `targetKeywords[]` | Backend API endpoint that scores structured resume JSON against a target keyword list (`0–100`) with a brief explanation. |
+
+> **Summary:** The interactive **ATS Checker page** analyzes **uploaded resume images** by performing text extraction and visual layout inspection together via Gemini 2.5 Flash Vision, whereas **AI Job Tailor** and `/api/ai/ats-score` analyze **structured text (JSON)** data directly.
+
+---
+
+## 🏗️ Architecture Diagram
+
+```mermaid
+flowchart LR
+    U["User Browser"] --> R["React 18 Frontend (Vite + Tailwind CSS)"]
+    R -->|"PDF Export (Client-Side)"| PDF["html2pdf.js"]
+    R -->|"REST API + x-auth-token JWT (Axios)"| E["Express.js API Server (backend/server.js & api/index.js)"]
+    E -->|"Auth & Ownership Checks"| MW["JWT Middleware (auth.js) + bcryptjs"]
+    E -->|"Memory Image Upload"| M["Multer (memoryStorage)"]
+    E -->|"SQL Pool (pg)"| DB[("PostgreSQL Database (users & resumes JSONB)")]
+    E -->|"Multimodal Vision & Text Prompts (@google/genai)"| G["Google Gemini 2.5 Flash API"]
+    M -->|"Base64 Image Buffer"| G
 ```
-User Registers / Logs In (JWT issued)
-          │
-          ▼
-    Resume Builder  ──────────────────────────────┐
-    (Form + Live Preview)                         │
-          │                                       │
-          ▼                                       ▼
-  Save Resume to PostgreSQL DB       ATS Checker (Upload Image)
-          │                                       │
-          ▼                                       ▼
-   Dashboard (Manage Resumes)    Gemini 2.5 Flash API → Score + Feedback
-          │
-          ▼
-  Export Resume as PDF (html2pdf.js)
-```
+
+### Request Flow
+1. **React (`frontend/src/services/api.js`)** attaches the stored JWT token in the `x-auth-token` header and sends requests to **Express (`VITE_API_BASE_URL`)**.
+2. **Express (`backend/server.js`)** applies `cors`, `helmet`, `morgan`, lazy PostgreSQL pool initialization (`initDb`), and routes requests to `/api/auth`, `/api/resumes`, or `/api/ai`.
+3. **PostgreSQL (`pg`)** stores user credentials (`users`) and structured resume documents (`resumes` with `JSONB` columns for `personalInfo`, `education`, `experience`, `skills`, `projects`, and `aiSuggestions`).
+4. **Google Gemini 2.5 Flash (`@google/genai`)** handles multimodal image analysis (`/analyze-ats-image`, `/parse`) and text-based reasoning (`/tailor`, `/suggestions`, `/ats-score`).
 
 ---
 
 ## 💻 Tech Stack
 
-### Frontend
+### Frontend (`frontend/package.json`)
 | Technology | Version | Purpose |
 |---|---|---|
-| **React** | 18 | UI Framework (via Vite) |
-| **Tailwind CSS** | v3 | Styling & Design System |
-| **Framer Motion** | latest | Animations & Transitions |
-| **Lucide React** | latest | Icon Library |
-| **html2pdf.js** | latest | PDF Generation & Export |
-| **React Router DOM** | v6 | Client-Side Routing |
-| **Axios** | latest | HTTP Client |
+| **React** | `^18.3.1` | UI Framework |
+| **Vite** | `^5.3.1` | Bundler & Dev Server |
+| **Tailwind CSS** | `^3.4.4` | Utility-First Styling & Dark Mode |
+| **Framer Motion** | `^11.2.10` | Animations & Transitions |
+| **Lucide React** | `^0.395.0` | Icon Library |
+| **html2pdf.js** | `^0.10.1` | Client-Side PDF Export |
+| **React Router DOM** | `^6.23.1` | Client-Side Routing & `PrivateRoute` Guards |
+| **Axios** | `^1.7.2` | HTTP Client with JWT Request Interceptor |
 
-### Backend
+### Backend (`backend/package.json`)
 | Technology | Version | Purpose |
 |---|---|---|
-| **Node.js** | v18+ | Runtime Environment |
-| **Express.js** | 4.x | Web Server & REST API |
-| **PostgreSQL** (`pg`) | 8.x | Database Connection Pool |
-| **Google GenAI SDK** (`@google/genai`) | 1.x | AI Gemini 2.5 Flash Resume Analysis |
-| **Multer** | 2.x | Multipart Image Upload |
-| **jsonwebtoken** | 9.x | JWT Authentication |
-| **bcryptjs** | 2.x | Password Hashing |
-| **Helmet** | 7.x | HTTP Security Headers |
-| **Morgan** | 1.x | HTTP Request Logging |
-| **dotenv** | 16.x | Environment Variable Loader |
+| **Node.js** | `>=18` | Runtime Environment |
+| **Express.js** | `^4.19.2` | Web Server & REST API |
+| **PostgreSQL (`pg`)** | `^8.21.0` | PostgreSQL Connection Pool & Queries |
+| **Google GenAI SDK (`@google/genai`)** | `^1.46.0` | Google Gemini 2.5 Flash Integration |
+| **Multer** | `^2.1.1` | In-Memory Multipart Image Upload |
+| **jsonwebtoken** | `^9.0.2` | JWT Token Signing & Verification |
+| **bcryptjs** | `^2.4.3` | Password Hashing |
+| **Helmet** | `^7.1.0` | HTTP Security Headers |
+| **Morgan** | `^1.10.0` | HTTP Request Logging |
+| **CORS** | `^2.8.5` | Cross-Origin Resource Sharing |
+| **dotenv** | `^16.4.5` | Environment Variable Loader |
 
 ---
 
@@ -136,47 +188,60 @@ User Registers / Logs In (JWT issued)
 
 ```text
 📦 Smart-Resume-Builder/
+├── 📁 api/
+│   ├── 📄 index.js                # Vercel serverless entry point exporting Express app
+│   └── 📄 test.js                 # Standalone Vercel health check handler
 ├── 📁 backend/                    # Express.js API Server
 │   ├── 📁 config/
-│   │   └── 📄 db.js               # Supabase Client Initialization
+│   │   └── 📄 db.js               # PostgreSQL connection pool (pg) & schema auto-initialization
 │   ├── 📁 controllers/
-│   │   ├── 📄 authController.js   # Register & Login logic
-│   │   ├── 📄 resumeController.js # Resume CRUD operations
-│   │   └── 📄 aiController.js     # OpenAI ATS analysis
+│   │   ├── 📄 authController.js   # Register, Login, and authenticated user profile logic
+│   │   ├── 📄 resumeController.js # Resume CRUD operations via PostgreSQL models
+│   │   └── 📄 aiController.js     # Google Gemini 2.5 Flash handlers (ATS, parse, tailor, suggestions)
 │   ├── 📁 middleware/
-│   │   └── 📄 authMiddleware.js   # JWT verification middleware
-│   ├── 📁 models/                 # DB query helpers (User, Resume)
+│   │   └── 📄 auth.js             # JWT verification middleware (reads x-auth-token)
+│   ├── 📁 models/
+│   │   ├── 📄 User.js             # PostgreSQL User queries & bcrypt password helpers
+│   │   └── 📄 Resume.js           # PostgreSQL Resume CRUD queries
 │   ├── 📁 routes/
-│   │   ├── 📄 authRoutes.js       # POST /api/auth/register, /login
-│   │   ├── 📄 resumeRoutes.js     # GET/POST/DELETE /api/resumes
-│   │   └── 📄 aiRoutes.js         # POST /api/ai/analyze-ats-image
-│   ├── 📄 schema.sql              # Supabase database schema
-│   └── 📄 server.js               # Entry point (Express app setup)
-│
+│   │   ├── 📄 authRoutes.js       # POST /api/auth/register, /login & GET /api/auth/user
+│   │   ├── 📄 resumeRoutes.js     # GET/POST/PUT/DELETE /api/resumes
+│   │   └── 📄 aiRoutes.js         # POST /api/ai/suggestions, /ats-score, /analyze-ats-image, /parse, /tailor
+│   ├── 📄 package.json            # Backend dependencies (pg, @google/genai, express, etc.)
+│   ├── 📄 schema.sql              # PostgreSQL DDL schema (users & resumes tables)
+│   ├── 📄 server.js               # Express app setup, middleware, and server startup
+│   └── 📄 vercel.json             # Vercel serverless deployment configuration for backend
+├── 📁 docs/
+│   └── 📁 screenshots/            # UI screenshots embedded in README.md
 ├── 📁 frontend/                   # React 18 + Vite UI
-│   ├── 📁 public/                 # Static assets
 │   ├── 📁 src/
 │   │   ├── 📁 components/
-│   │   │   ├── 📄 Navbar.jsx      # Top navigation bar
-│   │   │   └── 📄 ResumePreview.jsx # Live resume preview pane
+│   │   │   ├── 📄 Navbar.jsx      # Sticky top navigation bar & dark mode toggle
+│   │   │   └── 📄 ResumePreview.jsx # Live multi-template resume preview & PDF export
 │   │   ├── 📁 context/
-│   │   │   ├── 📄 AuthContext.jsx # Global auth state & JWT storage
-│   │   │   └── 📄 ThemeContext.jsx# Dark / Light mode toggle
+│   │   │   ├── 📄 AuthContext.jsx # Auth state, JWT persistence, login/register/logout
+│   │   │   └── 📄 ThemeContext.jsx# Light / Dark mode context
 │   │   ├── 📁 pages/
-│   │   │   ├── 📄 Home.jsx        # Landing page (public)
+│   │   │   ├── 📄 Home.jsx        # Landing page component
 │   │   │   ├── 📄 Login.jsx       # Login form (public)
 │   │   │   ├── 📄 Register.jsx    # Registration form (public)
-│   │   │   ├── 📄 Dashboard.jsx   # Saved resumes list (protected)
-│   │   │   ├── 📄 Builder.jsx     # Resume form + live preview (protected)
-│   │   │   ├── 📄 ATSChecker.jsx  # AI ATS score page (protected)
-│   │   │   └── 📄 Help.jsx        # Help center (public)
+│   │   │   ├── 📄 Dashboard.jsx   # Saved resumes dashboard (protected)
+│   │   │   ├── 📄 Builder.jsx     # 6-step resume builder + live preview (protected)
+│   │   │   ├── 📄 ATSChecker.jsx  # Image-based AI ATS checker (protected)
+│   │   │   ├── 📄 JobTailor.jsx   # Job match analysis & cover letter generator (protected)
+│   │   │   └── 📄 Help.jsx        # Help center & support links (public)
 │   │   ├── 📁 services/
-│   │   │   └── 📄 api.js          # Axios instance with base URL & JWT header
-│   │   ├── 📄 App.jsx             # Route definitions (PrivateRoute guard)
-│   │   └── 📄 index.css           # Tailwind directives & custom layers
-│   ├── 📄 vercel.json             # Vercel deployment & SPA rewrite config
-│   └── 📄 vite.config.js          # Vite bundler settings
-│
+│   │   │   └── 📄 api.js          # Axios instance configured with VITE_API_BASE_URL & x-auth-token
+│   │   ├── 📄 App.jsx             # React Router routes & PrivateRoute guards
+│   │   ├── 📄 index.css           # Tailwind CSS layers & custom utility classes
+│   │   └── 📄 main.jsx            # React DOM entry point
+│   ├── 📄 .env.development        # Local API URL (http://localhost:8001/api)
+│   ├── 📄 package.json            # Frontend dependencies
+│   ├── 📄 tailwind.config.js      # Tailwind CSS configuration & primary palette
+│   ├── 📄 vercel.json             # Frontend Vercel build configuration
+│   └── 📄 vite.config.js          # Vite configuration
+├── 📄 package.json                # Root start script
+├── 📄 vercel.json                 # Root Vercel rewrites (/api/* -> api/index.js)
 └── 📄 README.md
 ```
 
@@ -186,14 +251,14 @@ User Registers / Logs In (JWT issued)
 
 ### Prerequisites
 - **Node.js v18+** installed
-- A **Google Gemini API Key** ([get yours from Google AI Studio](https://aistudio.google.com/))
-- A **PostgreSQL database** (local instance or cloud database from Neon, Supabase, etc.)
+- A **Google Gemini API Key** ([get one from Google AI Studio](https://aistudio.google.com/))
+- A **PostgreSQL database** (local PostgreSQL instance or hosted Postgres such as Neon, Render, or Supabase PostgreSQL)
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/smart-resume-builder.git
-cd smart-resume-builder
+git clone https://github.com/VIJAYAPANDIANT/Smart-Resume-Builder.git
+cd Smart-Resume-Builder
 ```
 
 ### 2. Backend Setup
@@ -203,13 +268,16 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in the `backend/` folder (see [Environment Variables](#-environment-variables)), then:
+Create a `.env` file in `backend/` (see [Environment Variables](#-environment-variables)), then start the API server:
 
 ```bash
 npm start
-# ✅ Server starts on http://localhost:8001
-# ✅ PostgreSQL Database Connected Successfully
+# PostgreSQL Database Connected Successfully
+# Database tables verified/initialized successfully.
+# Server started on port 8001
 ```
+
+On startup, `backend/config/db.js` automatically runs `backend/schema.sql` (`CREATE TABLE IF NOT EXISTS ...`) to ensure the `users` and `resumes` tables exist.
 
 ### 3. Frontend Setup
 
@@ -219,16 +287,16 @@ Open a **new terminal**:
 cd frontend
 npm install
 npm run dev
-# ✅ App starts on http://localhost:5173
+# App starts on http://localhost:5173
 ```
 
-Open your browser at **[http://localhost:5173](http://localhost:5173)** to use the app.
+`frontend/.env.development` already configures `VITE_API_BASE_URL=http://localhost:8001/api` for local development. Open **[http://localhost:5173](http://localhost:5173)** in your browser.
 
 ---
 
 ## 🔑 Environment Variables
 
-Create a `.env` file in the `backend/` directory:
+### Backend (`backend/.env`)
 
 ```env
 # Server Port
@@ -237,36 +305,52 @@ PORT=8001
 # Authentication — use a long, random secret string
 JWT_SECRET=your_super_secret_jwt_key_here
 
-# Gemini API Key — required for AI features
+# Google Gemini API Key — required for all AI endpoints
 GEMINI_API_KEY=your_gemini_api_key_here
 
-# PostgreSQL Database Connection URL
-DATABASE_URL=postgresql://username:password@localhost:5432/database
+# PostgreSQL Connection String
+DATABASE_URL=postgresql://username:password@localhost:5432/postgres
 ```
 
-> ⚠️ **Never commit your `.env` file.** Ensure it is listed in `.gitignore`.
+### Frontend (`frontend/.env` / `frontend/.env.development`)
+
+```env
+# Development (frontend/.env.development)
+VITE_API_BASE_URL=http://localhost:8001/api
+
+# Production (frontend/.env or Vercel dashboard)
+VITE_API_BASE_URL=https://your-backend-api.example.com/api
+```
+
+> ⚠️ **Never commit `.env` files containing real secrets.** All `.env*` files are excluded in `.gitignore` (except the local dev template `.env.development`).
 
 ---
 
 ## 📡 API Reference
 
 All protected routes require the header:
-```
+```text
 x-auth-token: <your_jwt_token>
 ```
+
+### Health Check
+| Method | Endpoint | Auth | Description |
+|--------|----------|:----:|-------------|
+| `GET` | `/api/health` | ❌ | Verify API server uptime |
 
 ### 🔐 Auth — `/api/auth`
 
 | Method | Endpoint | Auth | Body | Description |
-|--------|----------|------|------|-------------|
-| `POST` | `/api/auth/register` | ❌ | `{ name, email, password }` | Register a new user |
-| `POST` | `/api/auth/login` | ❌ | `{ email, password }` | Login, returns JWT token |
+|--------|----------|:----:|------|-------------|
+| `POST` | `/api/auth/register` | ❌ | `{ email, password }` | Register a new user and return JWT (`{ token }`) |
+| `POST` | `/api/auth/login` | ❌ | `{ email, password }` | Authenticate user and return JWT (`{ token }`) |
+| `GET` | `/api/auth/user` | ✅ | *None* | Get the authenticated user's profile (`id`, `email`) |
 
 ### 📄 Resumes — `/api/resumes`
 
 | Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| `GET` | `/api/resumes` | ✅ | Get all resumes for the logged-in user |
+|--------|----------|:----:|-------------|
+| `GET` | `/api/resumes` | ✅ | Get all resumes for the logged-in user (sorted by `updatedAt` desc) |
 | `POST` | `/api/resumes` | ✅ | Save a new resume |
 | `GET` | `/api/resumes/:id` | ✅ | Get a single resume by ID |
 | `PUT` | `/api/resumes/:id` | ✅ | Update an existing resume |
@@ -274,23 +358,30 @@ x-auth-token: <your_jwt_token>
 
 ### 🤖 AI — `/api/ai`
 
-| Method | Endpoint | Auth | Body | Description |
-|--------|----------|------|------|-------------|
-| `POST` | `/api/ai/suggestions` | ✅ | `{ resumeData }` | Analyze resume text data and return 5-7 improvement suggestions |
-| `POST` | `/api/ai/ats-score` | ✅ | `{ resumeData, targetKeywords: [] }` | Calculate ATS match score against keywords |
-| `POST` | `/api/ai/analyze-ats-image` | ✅ | `FormData: { resumeImage: File }` | Analyze a resume screenshot/image for ATS score & feedback |
-| `POST` | `/api/ai/parse` | ✅ | `FormData: { resumeImage: File }` | Extract structural JSON resume data from a resume image |
-| `POST` | `/api/ai/tailor` | ✅ | `{ resumeId, jobDescription, jobTitle, companyName }` | Tailor resume for job and generate matching cover letter |
+| Method | Endpoint | Auth | Body / Payload | Description |
+|--------|----------|:----:|----------------|-------------|
+| `POST` | `/api/ai/suggestions` | ✅ | `{ resumeData }` | Analyze structured resume JSON and return 5–7 improvement suggestions |
+| `POST` | `/api/ai/ats-score` | ✅ | `{ resumeData, targetKeywords: [] }` | Score structured resume JSON against target keywords (`{ score, explanation }`) |
+| `POST` | `/api/ai/analyze-ats-image` | ✅ | `FormData: { resumeImage: File }` | Analyze an uploaded resume image via Gemini Vision for ATS score, summary, and feedback |
+| `POST` | `/api/ai/parse` | ✅ | `FormData: { resumeImage: File }` | Extract structured JSON resume fields from an uploaded resume image |
+| `POST` | `/api/ai/tailor` | ✅ | `{ resumeId, jobDescription, jobTitle, companyName }` | Compare a saved resume against a job listing and return match score, gaps, tips, and cover letter |
 
-**Example `/api/ai/analyze-ats-image` Response:**
+**Example `POST /api/ai/analyze-ats-image` Response:**
 ```json
 {
-  "score": 78,
-  "summary": "A strong resume with good structure, but missing key technical keywords.",
+  "score": 86,
+  "summary": "Strong, well-structured engineering resume with clear impact metrics and readable hierarchy.",
   "feedback": {
-    "strengths": ["Clean layout", "Quantified achievements"],
-    "weaknesses": ["Missing technical skills section"],
-    "recommendations": ["Add a Skills section with relevant technologies"]
+    "strengths": [
+      "Clean single-column content hierarchy that automated parsers can extract accurately.",
+      "Quantified engineering impact across experience bullets."
+    ],
+    "weaknesses": [
+      "Two-column sidebar layout in decorative templates may reorder text in legacy ATS parsers."
+    ],
+    "recommendations": [
+      "Add specific testing and cloud keywords matching target job listings."
+    ]
   }
 }
 ```
@@ -300,19 +391,29 @@ x-auth-token: <your_jwt_token>
 ## ☁️ Deployment Guide
 
 ### Frontend → Vercel
+1. Push your fork/repository to GitHub.
+2. In [Vercel](https://vercel.com), import `VIJAYAPANDIANT/Smart-Resume-Builder` (or your fork).
+3. Set **Root Directory** to `frontend`.
+4. Add the environment variable `VITE_API_BASE_URL` pointing to your deployed backend `/api` URL.
+5. Deploy (`npx vite build`, output directory `dist`).
 
-1. Push your project to a **GitHub Repository**.
-2. Ensure `node_modules` is in `.gitignore`.
-3. Go to [vercel.com](https://vercel.com) → **Import** your repository.
-4. Set **Root Directory** to `frontend`.
-5. Add the environment variable `VITE_API_BASE_URL` pointing to your deployed backend API URL (e.g. `https://your-backend.onrender.com/api`).
-6. Vercel will auto-detect Vite and run `npm run build`.
+### Backend → Vercel Serverless or Render / Railway
+- **Option A — Vercel (`backend/vercel.json` or root `vercel.json` via `api/index.js`)**:
+  - Set `JWT_SECRET`, `GEMINI_API_KEY`, and `DATABASE_URL` in the Vercel project environment variables.
+- **Option B — Render / Railway (`backend/` as Root Directory)**:
+  - Build command: `npm install`
+  - Start command: `node server.js`
+  - Set `PORT`, `JWT_SECRET`, `GEMINI_API_KEY`, and `DATABASE_URL`.
 
-### Backend → Render / Railway
+---
 
-1. Deploy the `backend/` folder as a **Node.js Web Service**.
-2. Set all environment variables (`PORT`, `JWT_SECRET`, `GEMINI_API_KEY`, `DATABASE_URL`) in the dashboard.
-3. Set the **Start Command** to: `node server.js`
+## ⚠️ Limitations & Disclaimers
+
+- **ATS Scores Are Estimates, Not Guarantees:** All ATS scores (`0–100`) and job match percentages are **AI-generated estimates** produced by Google Gemini 2.5 Flash. They are **not guarantees** of actual performance, parsing behavior, keyword ranking, or shortlisting outcomes in real-world Applicant Tracking Systems (such as Workday, Greenhouse, Lever, Taleo, or iCIMS).
+- **LLM Output Variability:** Because analysis relies on generative AI, numerical scores and phrasing may vary slightly across repeated runs on the same resume.
+- **Image-Only Upload for ATS Checker & AI Import:** `/ats-checker` and Magic AI Import (`/api/ai/parse`) currently accept image files (`image/*`) via `FormData`; resumes saved as `.pdf` or `.docx` must be converted or screenshotted as an image before uploading to those tools.
+- **Review AI Content Before Submitting:** Always verify AI-extracted resume details, tailoring suggestions, and generated cover letters for accuracy before sending job applications.
+- **Document Export Support:** PDF export is active via `html2pdf.js`. The DOCX download button in `ResumePreview.jsx` is currently a UI placeholder without an export handler wired.
 
 ---
 
@@ -320,14 +421,12 @@ x-auth-token: <your_jwt_token>
 
 Contributions, issues, and feature requests are welcome!
 
-1. Fork the repository
-2. Create your branch: `git checkout -b feature/my-feature`
-3. Commit your changes: `git commit -m 'Add my feature'`
-4. Push to the branch: `git push origin feature/my-feature`
-5. Open a **Pull Request**
+1. Fork the repository: [VIJAYAPANDIANT/Smart-Resume-Builder](https://github.com/VIJAYAPANDIANT/Smart-Resume-Builder)
+2. Create your feature branch: `git checkout -b feature/my-feature`
+3. Commit your changes: `git commit -m "Add my feature"`
+4. Push to your branch: `git push origin feature/my-feature`
+5. Open a [Pull Request](https://github.com/VIJAYAPANDIANT/Smart-Resume-Builder/pulls) or report bugs in [Issues](https://github.com/VIJAYAPANDIANT/Smart-Resume-Builder/issues)
 
 ---
 
 > *"Your resume is not just a document — it's the blueprint of your professional journey. Build it with purpose, design it with care, and let it open the doors to your future."*
->
-> **Build your future today. 🚀**

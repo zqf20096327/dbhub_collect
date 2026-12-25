@@ -114,6 +114,7 @@ flowchart LR
 ## Documentation & Governance
 
 - **Product & Architecture:** [Master PDD v3.1](docs/product/PDD.md) | [Product Vision](docs/product/PRODUCT_VISION.md) | [Roadmap](docs/product/ROADMAP.md) | [Non-Goals](docs/product/NON_GOALS.md) | [Architecture](docs/architecture/ARCHITECTURE.md)
+- **Operations:** [Homelab guide](docs/ops/HOMELAB.md) | [Troubleshooting](docs/ops/TROUBLESHOOTING.md) | [Release process](docs/ops/RELEASE_PROCESS.md)
 - **License:** Apache License 2.0 (free self-hosting, no artificial feature gates)
 - **Contributions:** See [CONTRIBUTING.md](CONTRIBUTING.md) (comment on an issue to claim it first)
 - **Code Owners:** `@anveshna25`, `@Inkesk-Dozing`, `@Kush05Bhardwaj` (`.github/CODEOWNERS`)

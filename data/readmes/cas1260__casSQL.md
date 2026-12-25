@@ -4,6 +4,8 @@
 [![CI](https://github.com/cas1260/casSQL/actions/workflows/ci.yml/badge.svg)](https://github.com/cas1260/casSQL/actions/workflows/ci.yml)
 [![Licença](https://img.shields.io/github/license/cas1260/casSQL)](LICENSE)
 
+**Português** | [English](README.en.md)
+
 **Banco de dados relacional escrito em Rust que fala o protocolo e a linguagem do Microsoft SQL Server.** SSMS, DBeaver, `sqlcmd` e os drivers ODBC, JDBC e .NET conectam nele sem driver próprio: o casSQL implementa o **MS-TDS 7.4 / 8.0**, o **T-SQL**, armazenamento próprio com **WAL** e **MVCC**, backup em **`.bak`**, **RBAC** e **SQL Agent**. Acompanha o **cas Management Studio** (`casstudio`), ferramenta gráfica no estilo do SSMS, e instaladores para Windows, macOS e Linux.
 
 > **Alpha / Beta.** Serve hoje para desenvolvimento, homologação, automação e cargas leves. **Não use como único lugar de dados que você não pode perder:** a recuperação foi testada com quedas do processo, mas não com corte físico de energia, e ainda há limites conhecidos. Leia as [Limitações conhecidas](#limitações-conhecidas) antes de decidir.
@@ -46,11 +48,11 @@
 | **Não testado na `0.2.1`** | Corte físico de energia, interface gráfica do SSMS e imagem Docker em servidor Linux real ou acessada de outro computador. |
 | **Novo na `v0.1.1`** | Serviço nativo do Windows · `datetime2(7)` com precisão de 100 ns · `json` e `vector` binários no TDS · `RESTORE` de `.bak` do Microsoft SQL Server (parcial) · `FOR ATTACH` corrigido. Detalhes no [`CHANGELOG.md`](CHANGELOG.md). |
 | **Testes da `v0.1.1`** | 466 passando, 0 falhas, 4 ignorados (dependem de arquivos reais do SQL Server). Clippy com `--all-targets -D warnings` sem avisos. Medido em 2026-12-04, no Windows x64. |
-| **Novo na `0.2.0`** | Servidor anunciado como SQL Server 2025 RTM (`17.0.1000.7`, nível 170): `REGEXP_*`, funções fuzzy, `BASE64_*`, `UNISTR`, `\|\|`, `PRODUCT`, `JSON_*AGG`, conferência de permissões
+| **Novo na `0.2.0`** | Servidor anunciado como SQL Server 2025 RTM (`17.0.1000.7`, nível 170): `REGEXP_*`, funções fuzzy, `BASE64_*`, `UNISTR`, `\|\|`, `PRODUCT
 
 [...截断...]
 
- no caminho procedural e [autenticação do Windows](#autenticação-do-windows) (SSPI sobre TLS, logins `FROM WINDOWS`). Veja as [correções da auditoria](#correções-da-auditoria) e o [`CHANGELOG.md`](CHANGELOG.md). |
+`, `JSON_*AGG`, conferência de permissões no caminho procedural e [autenticação do Windows](#autenticação-do-windows) (SSPI sobre TLS, logins `FROM WINDOWS`). Veja as [correções da auditoria](#correções-da-auditoria) e o [`CHANGELOG.md`](CHANGELOG.md). |
 | **Testes da `0.2.0`** | 703 testes Rust e 313 JavaScript aprovados, 0 falhas e 13 testes Rust ignorados; três deles são E2E de cluster (sharding, reposição de nó e mTLS), que rodam à parte, em job manual ou noturno. Clippy sem erros em `--workspace --all-targets --locked -- -D warnings` no Windows, Linux e macOS, com Rust 1.100.1. O Cargo emite 14 avisos de manifesto: 4 campos e 10 dependências declarados e não usados. Biblioteca SMO 181.48.0: 43 de 43 cenários, contra o ZIP Windows candidato. Medido em 2026-12-20 e 2026-12-21. |
 | **Não homologado na `0.2.0`** | Microsoft Entra em tenant real (só com emissor de teste), interface gráfica do SSMS 21/22, login sem `sysadmin` em cópia de dados real e Kerberos em domínio. Pacotes macOS sem assinatura nem notarização. |
 | **Auditoria T-SQL** | 462 comandos: 247 `PASS`, 76 `PARTIAL`, 0 `FAIL`, 131 `UNSUPPORTED`, 8 `DEPRECATED`. Feita em 2026-11-30, na `v0.1.0`, e **não repetida** na `v0.1.1` nem na `0.2.0`. Placar completo na [Matriz de Compatibilidade](docs/MATRIZ_COMPATIBILIDADE.md). |
@@ -95,5 +97,4 @@ Versão de correções, sem grandes recursos novos. O detalhe de cada item, os a
 
 ### Backup, queda e parada
 
-- **Recuperação depois de uma queda:** corrigidos casos de linhas perdidas, duplicadas ou ilegíveis e de servidor que não abria.
-- **`RESTORE`:** refaz 
+- **Recuperação depois de uma queda:** corrigidos casos de linhas perdidas, duplicadas ou ilegíveis e de servid

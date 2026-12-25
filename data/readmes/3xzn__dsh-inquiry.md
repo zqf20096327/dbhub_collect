@@ -10,8 +10,8 @@
 
 Inquiry adds a learning mode, a shared local library and a learning view to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). **Inquiry builds its recording, search and visualization tools around a local database designed for questions, answers and the process of understanding.** It explores what it would take for an AI to **learn how to study a particular subject with you**. You might change fields, rephrase the question or put it aside for months. When you come back, you should be able to recover the part that was worth pursuing.
 
-[![Version 1.6.1](https://img.shields.io/badge/version-1.6.1-126555)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/tests-916-126555)](.github/workflows/ci.yml)
+[![Version 1.6.2](https://img.shields.io/badge/version-1.6.2-126555)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/tests-931-126555)](.github/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-354b49)](LICENSE)
 
 [Why Inquiry](#why-inquiry) · [Who it helps](#who-it-helps) · [What counts as understanding](#what-counts-as-understanding) · [How it works](#how-it-works) · [Install](#install) · [Tool reference](#tool-reference)
@@ -148,15 +148,13 @@ The earlier [math exploration](docs/EXAMPLE-graph.en.md) grouped 19 questions in
 
 Requires [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) ≥ 0.2.3-alpha.4 and host Node.js ≥ 22.13 (`node:sqlite`). **English and Chinese.** The view follows DSH. Restart after switching languages to refresh the protocol and tools.
 
-Install directly in DSH.
+**Markets** · Search dsh-market, DSH Market Pro or [dshfind](https://dshfind.com/en/plugins/3xzn/dsh-inquiry) for `dsh-inquiry` by **3xzn**.
 
-- **Plugins** → **Add plugin** → enter `github:3xzn/dsh-inquiry` → **Install**.
-- Or ask a Standard agent. *Use `plugin_manager` `install_bundle` with `target` `github:3xzn/dsh-inquiry`, then check Inquiry is enabled.*
-- For a local clone, enter its absolute path.
+**dsh-Go 2.3.0** · On your chat host, open **Plugin Market → Community → DSH Market Pro** or **dshfind**. Search `dsh-inquiry` and tap **Install**. With a native bridge, use **Inquiry → Recent** or **Inquiry · Review** on a reply.
 
-Click **Enable now** or restart DSH if prompted. Start a session in **求索模式 · Inquiry**.
+**Manual** · **Plugins → Add plugin** → `github:3xzn/dsh-inquiry` or an absolute local path → **Install**.
 
-On dsh-Go, choose **Inquiry · Review** on a reply or open **Inquiry → Recent**. Mark each explanation, undo a choice or rate the whole reply.
+Enable, restart if prompted and start a new **求索模式 · Inquiry** session.
 
 [dsh-Go](docs/GO.en.md) · [Installation help and settings](docs/GUIDE.en.md) · [Implementation](docs/DESIGN.md) · [Changelog](CHANGELOG.md)
 
@@ -194,6 +192,6 @@ Ask in your own words. See the [DSH agent manual](docs/AGENT.en.md) and [compani
 
 Recovering an earlier question is one step toward better teaching. Will a useful hint turn into a habit the AI applies everywhere? Can it recognize exactly where a technique stops working in a new field? How should it respond when someone wants to pursue the origin of a concept with an exam just days away? These questions need evidence from actual use.
 
-Run `npm test` for ten suites with 916 checks in total. Browser and installed-host checks run separately. Redacted counterexamples, reproducible bugs and proposals for other ways to learn are welcome.
+Run `npm test` for ten suites with 931 checks in total. Browser and installed-host checks run separately. Redacted counterexamples, reproducible bugs and proposals for other ways to learn are welcome.
 
 [Author's statement (Chinese)](docs/INTENT.md) · [Data and tools](docs/DETAIL.en.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

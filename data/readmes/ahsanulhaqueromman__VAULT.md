@@ -233,9 +233,17 @@ Re-take them with <a href="docs/screenshots/capture.py">docs/screenshots/capture
   a time limit is selected. Forever disables both the age limit and the row limit.
 
 ### Configuration secrets
-- Passwords, enable secrets, SNMP communities, RADIUS / TACACS+ / IKE keys and private keys are hidden from
-  non-administrators in configuration views, comparisons, downloads, ZIPs, change reports and Config search;
-  administrators still get the raw file
+- Signed-in Viewer, Operator and Administrator accounts can view original saved configuration files, including
+  sensitive values. Assign portal access only to trusted staff. Viewers cannot use configuration download
+  endpoints. Operators retain masked exports, comparisons, change reports and Config search; administrators
+  retain full exports. RADIUS account management permissions are unchanged.
+- New configuration snapshots (including staging files) are authenticated-encrypted on disk with a
+  derived snapshot key. Preserve `secret.key` and any `secret.key.old` as recovery keys. Legacy
+  snapshots remain readable and are **not automatically rewritten**. The portal decrypts files for
+  authorized views, reports and exports. Exported configurations are plaintext; secure them separately.
+  This protects isolated backup files, not a compromised running host that can access its key.
+  Do not roll back to an older release that cannot read encrypted snapshots without first securing
+  a recoverable copy of the new data.
 
 **Supported platforms**
 
@@ -269,7 +277,8 @@ Re-take them with <a href="docs/screenshots/capture.py">docs/screenshots/capture
 ### RADIUS / AAA
 - Device login accounts with three access levels: **super-admin**, **read-write**, **read-only**, mapped
   per vendor (Cisco privilege, Huawei level, Juniper class, MikroTik group, Fortinet profile)
-- Limit a user to specific devices or to a device type; new devices of that type are covered automatically
+- Limit a user to specific devices or to a device type. New devices of that type are covered automatically.
+  New users start with no device access. Select **All devices** explicitly for unrestricted login.
 - **Deactivate / Activate** a user from its Action menu: a deactivated user cannot log in to any device (a
   `Auth-Type := Reject` row in `radcheck`), keeps its password, level and devices, and is shown faded with a
   **Deactivated** badge; both are audited. If FreeRADIUS still accepts a deactivated user, Users shows a warning
@@ -366,7 +375,7 @@ RADIUS / AAA, User Management and System Settings are for administrators; see [R
 
 | Role | Can do |
 |---|---|
-| **Viewer** | See devices, backups, reports, jobs and logs; cannot change anything or open saved configurations |
+| **Viewer** | See devices, full saved configurations, reports, jobs and logs; cannot modify or download configuration backups |
 | **Operator** | Viewer rights, plus edit devices and run backups. Adding devices and changing their addresses require an administrator in live inventory mode. Saved logins are for administrators. |
 | **Administrator** | Everything, including deleting, RADIUS / AAA, users and settings |
 
@@ -738,6 +747,10 @@ The history of changes is the Git log (`git log --oneline`).
 For problems, see **[docs/operations/TROUBLESHOOTING.md](docs/operations/TROUBLESHOOTING.md)**.
 
 ### Disaster-recovery backup
+
+Set `DBMS_DR_GPG_RECIPIENT` to the fingerprint of an existing recovery public key in root's GPG keyring.
+Keep the private key off this server. Check existing scheduled jobs before upgrading. Without a recipient,
+the job exits before creating any dumps unless you explicitly pass `--allow-plaintext` for protected storage.
 
 ```bash
 sudo bash /opt/vault/deploy/maintenance/backup_vault.sh            # add --with-configs to include saved configurations

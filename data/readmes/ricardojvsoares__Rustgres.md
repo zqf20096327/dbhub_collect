@@ -125,9 +125,10 @@ it. Nothing changes before you choose **Apply**.
 **Import a file** in the menu of a table or schema adds the rows of a CSV, JSON
 or JSONL file to a table. You can also drop a file on an open table. Match the
 columns, and choose what happens to rows that are there already: keep them,
-update or keep those with the same key, or delete them all first. Values that do
-not fit are marked before you import. You see the SQL first, and if anything
-fails, nothing changes.
+update or keep those with the same key, or delete them all first. Choose **New
+table…** to create the table from the file, with names and types that you can
+change. Values that do not fit are marked before you import. You see the SQL
+first, and if anything fails, nothing changes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/import-dark.png">
@@ -144,6 +145,8 @@ names, refresh only that object, and drop it after seeing the exact statement.
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-dark.png">
   <img alt="The menu of a table in the explorer" src="docs/images/menu-light.png">
 </picture>
+
+In Settings → General, turn on **Group tables by prefix** to put tables sharing a prefix before the first underscore into folders within their schema. Single tables stay in the list. All table names stay intact.
 
 ### Diagrams
 
@@ -215,7 +218,7 @@ On a Mac, use `Cmd` instead of `Ctrl`. The full list is under **Settings**,
 |---|---|---|
 | `RUSTGRES_PASSWORD` | none, required | The password to log in with |
 | `RUSTGRES_PASSWORD_FILE` | | A file that holds the password, instead of the variable above |
-| `DATABASE_URL` | | A connection that is always in the list |
+| `DATABASE_URL` | | A connection that is always in the list. In a password, write `@` as `%40`, `/` as `%2F` and `?` as `%3F` |
 | `RUSTGRES_KEY` | generated in `/data` | 64 hexadecimal characters that encrypt saved database passwords. Create one with `openssl rand -hex 32` |
 | `RUSTGRES_SECURE_COOKIE` | `false` | Set to `true` behind HTTPS |
 | `RUSTGRES_PORT` | `8432` | The port inside the container |
@@ -255,6 +258,8 @@ it: `sudo chown 10001:10001 <folder>`.
   reach it from elsewhere, put an HTTPS proxy in front of it and set
   `RUSTGRES_SECURE_COOKIE=true`. If logging in then fails with "Requests from
   other sites are not allowed", make the proxy pass on the `Host` header.
+  With nginx, also set `proxy_http_version 1.1`. Most versions use HTTP/1.0
+  otherwise, where an export that fails midway looks like a whole file.
 - **The generated key is stored beside what it protects.** Saved database
   passwords are encrypted, but anyone who copies the whole volume can decrypt
   them, unless you supply `RUSTGRES_KEY` from somewhere else. If you lose the

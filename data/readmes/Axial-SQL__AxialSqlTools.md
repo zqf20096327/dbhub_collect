@@ -1,5 +1,9 @@
 # Axial SQL Tools | SQL Server Management Studio 22 Productivity Add-in
 
+> **Check out my other projects**<br>
+> [**Iseberg**](https://github.com/Axial-SQL/Iseberg) - Write and debug PowerShell 7 scripts.<br>
+> [**Axial SQL CLR Toolkit**](https://github.com/Axial-SQL/AxialSqlClrToolkit) - Send HTML email and check disk space from T-SQL.
+
 Axial SQL Tools is an open-source productivity extension for SQL Server Management Studio (SSMS) 22. The project began in 2016 as a practical response to everyday SQL Server workflow friction and has grown into a community-supported tool maintained by contributors who use SSMS in real production environments.
 
 The goal is straightforward: make common SSMS tasks faster, clearer, and less repetitive. Axial SQL Tools focuses on small, useful improvements such as clearer query status indicators, richer grid export options, query templates, formatting helpers, quick search, schema comparison, and other utilities that help database engineers stay in flow.
@@ -72,6 +76,8 @@ The extension includes a query library compiled over time with ideas and best pr
 
 ## Installation
 
+**Release signing.** I sign the official VSIX package and the included `AxialSqlTools.dll` with my personal [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/overview) profile. The publisher name is **Alexey Bochkov**.
+
 To install the add-in, choose one of the following options:
 
 1. **Compile from Source:** If you prefer to compile the tool from source code, please ensure you are using Visual Studio 2026 for compatibility. The build process will automatically copy all necessary files into the SSMS extension folder, and you will be ready to use it.
@@ -84,6 +90,8 @@ After installation and an SSMS restart, the **Axial SQL Tools** toolbar will app
 ## Contributing
 
 Axial SQL Tools is maintained as an open-source project, and community participation is encouraged. Contributions can include bug reports, feature ideas, documentation improvements, query library additions, testing, and code changes.
+
+**AI-assisted development.** I use AI for every update to Axial SQL Tools. I encourage you to use AI to review your code, too. Let AI help with the implementation so you can spend more time designing useful features and testing how they work in SSMS.
 
 Maintainers can use the [release and gallery publishing guide](.github/RELEASING.md) to prepare signed releases and publish them to both extension galleries.
 

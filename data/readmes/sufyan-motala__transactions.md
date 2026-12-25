@@ -146,13 +146,27 @@ An account that appears later, such as one of a bank you add at the provider, ge
 its first 90 days too: the sync that first sees it makes a second request. If that
 request fails, the account is added by a later sync instead.
 
+If a provider rejects a connection's credentials, for example because you revoked its
+access, connect again with a new setup token. If the new connection has an account in
+common with one whose credentials no longer work, it continues that one, keeping its
+history and which of its banks and accounts are hidden, instead of showing everything
+twice. This is checked at each sync during the first day; if it only succeeds at a later
+one, an account that either connection was showing by then stays shown. Accounts that the new token
+doesn't cover keep their history but stop updating; if it covers one later, that account's
+last 90 days are fetched again. A connection that still works is
+never replaced, so connecting the same accounts twice does show them twice. If several
+connections to an account have stopped working, only one is continued: the one
+that synced last, leaving out hidden ones if another shows the account. Disconnect the others.
+
 If a sync fails, the previous data stays visible and the problem is shown on the
 **Settings** page.
 
 A sync is stored in a single database transaction, so a sync that fails or is
 interrupted part-way leaves the previous accounts and transactions untouched. A
 problem with one account or bank is shown on **Settings** while the rest is
-still stored. Fetching a link is limited to 5 minutes. Requests that fail
+still stored. Storing runs in a separate thread, one sync at a time, so pages keep
+loading while a large sync is stored; saving a change may wait a few seconds for
+it. Fetching a link is limited to 5 minutes. Requests that fail
 transiently (timeouts, connection errors, HTTP 5xx) are retried twice, after 2
 and 10 seconds, or after the server's `Retry-After` if that is 30 seconds or
 less. Rejected credentials, payment required and rate-limit (HTTP 429) responses
@@ -388,13 +402,13 @@ in the `transaction_data` volume (the image sets `XDG_DATA_HOME=/data`); outside
 Docker it is `transactions.db` in `$XDG_DATA_HOME/transactions-web`, or wherever
 `DATABASE_URL` points.
 
-The database runs in WAL mode with foreign keys enforced, and uses the
-defaults for `synchronous` (`FULL`) and `busy_timeout` (5 seconds, from Python's
-`sqlite3`). In WAL mode, recent commits live in `transactions.db-wal` until a
-checkpoint, so **never copy a running app's `transactions.db` with plain `cp`,
-`docker cp` or a volume snapshot**: you get a file that is missing recent
-writes, or a torn one. Take an online backup instead, which is consistent while
-the app keeps running, with the bundled `transactions-web-backup` command:
+The database runs in WAL mode with foreign keys enforced, a `busy_timeout` of 30
+seconds and the default for `synchronous` (`FULL`). In WAL mode, recent commits
+live in `transactions.db-wal` until a checkpoint, so **never copy a running
+app's `transactions.db` with plain `cp`, `docker cp` or a volume snapshot**: you
+get a file that is missing recent writes, or a torn one. Take an online backup
+instead, which is consistent while the app keeps running, with the bundled
+`transactions-web-backup` command:
 
 ```bash
 docker compose exec web transactions-web-backup /data/transactions-web/backup.db

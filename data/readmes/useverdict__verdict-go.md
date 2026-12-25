@@ -170,7 +170,9 @@ Routing single-resource checks through `Authorize` and `Enforce` gives your appl
 
 ## Generate a typed Go client
 
-Start with `NewAuthorizationClient` when you want zero code generation and runtime policy compilation. Step up to `go tool verdict-gen` when you want typed entity and action methods, reviewable `sql/*.gen.sql` diffs in git, generated `fake<pkg>` test doubles, and production binaries that import only the lightweight `verdict/aot` execution runtime without bundling the policy compiler.
+Start with `NewAuthorizationClient` when you want zero code generation and runtime policy compilation. Step up to `go tool verdict-gen` when you want typed entity and action methods, reviewable `sql/*.gen.sql` diffs in git, generated `fake<pkg>` test doubles, and production binaries that use the lightweight `verdict/aot` runtime without bundling the policy compiler.
+
+Import `useverdict.dev/go/verdict/types` when writing helpers that share decision hooks, SQL fragments, or errors across dynamic and generated clients.
 
 Pin the generator and runtime together in your Go module:
 
@@ -295,9 +297,13 @@ sql:
       out: "gen/"
 ```
 
+Set `sql.lint.recursive-in-subquery: error` in `verdict.gen.yaml` to catch generated `WITH RECURSIVE` clauses inside `IN` or `NOT IN` subqueries. Some SQL parsers, including sqlc, cannot parse this shape; hoist the CTE or use `correlated => true` to produce a compatible query.
+
 Run `go tool verdict-gen`, point `sqlc`'s `queries` setting at `gen/`, then run `sqlc generate`. This example produces `gen/list.gen.sql`, which you can also embed and execute directly with `pgx` or `database/sql`. To name a single output explicitly, set `out` to a `.gen.sql` file matching one source. Run `go tool verdict-gen --check` in CI to catch drift; a single `verdict.gen.yaml` can declare both `go:` and `sql:` targets. Diagnostics report exact `file:line:col` locations.
 
 `verdict.is_authorized` expands to a boolean expression for row filters, joins, and capability projections (such as `AS can_edit` on already-filtered rows). With one outer column, Verdict defaults to a set-based semi-join check. Set `correlated => true` to emit an `EXISTS` check against the current row, and pass two outer columns (for example, `verdict.is_authorized(User(u.id), 'push', Device(d.id))`) for automatic two-column correlation in fan-out joins.
+
+Pass `bypass_when => sqlc.arg(is_sudo)::boolean` to `verdict.is_authorized` to allow the row when a SQL boolean expression is true; otherwise the policy predicate applies. The option also works with `correlated => true`. `verdict.authorized_ids` returns an ID set and does not accept `bypass_when`.
 
 `verdict.authorized_ids` expands to a one-column subquery of distinct IDs. Use a bare entity type in the slot to project, then use the subquery with `IN` or join to it as `permitted(id)`:
 

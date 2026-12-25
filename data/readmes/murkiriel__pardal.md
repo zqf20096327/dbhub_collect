@@ -160,7 +160,8 @@ preenchido.
 **Limites (CSV):** `lat,lng,limit_kmh,source,estimated,limit_low_kmh,direction_deg`. Cada ponto
 marca o limite naquele lugar da via; o valor vale até o próximo ponto. Onde há dado oficial
 (placas das concessões federais, velocidade regulamentada das ruas do Rio de Janeiro e de São
-Paulo), ele substitui o do OpenStreetMap naquele trecho.
+Paulo), ele substitui o do OpenStreetMap naquele trecho. As placas de 40 km/h ou menos das concessões ficam de
+fora: conferidas nos radares, quase nunca são o limite da pista (`gerador/FONTES.md`, "Placas da ANTT").
 
 | Coluna | Significado |
 |---|---|
@@ -212,10 +213,10 @@ um local com várias infrações vira uma linha por infração. `kind`: `BUS_LAN
 (conversão proibida), `NO_U_TURN` (retorno proibido), `MANDATORY_TURN` (conversão obrigatória), `STOP_ON_CROSSWALK` (parada
 sobre a faixa de pedestres), `ROAD_ROTATION` (rodízio), `TRUCK_RESTRICTION` (restrição de caminhão: zona, faixa ou peso),
 `CHARTER_RESTRICTION` (zona de restrição de fretados), `MOTORCYCLE_RESTRICTION` (restrição a motocicletas) ou `OTHER`.
-`source`: `CET-SP:CAM` (São Paulo), `BHTRANS:CAM` (Belo Horizonte) ou `CURITIBA:CAM`, um código próprio por fonte, nunca o
-do radar do mesmo órgão. `active`: só entram locais em operação, então é sempre `1` (a coluna acompanha o `radares.csv`). O
+`source`: `CET-SP:CAM` (São Paulo), `BHTRANS:CAM` (Belo Horizonte), `CURITIBA:CAM` ou `SANTO-ANDRE:CAM`, um código próprio por fonte,
+nunca o do radar do mesmo órgão. `active`: só entram locais em operação, então é sempre `1` (a coluna acompanha o `radares.csv`). O
 mesmo local pode estar nos dois arquivos, no `radares.csv` por um tipo de infração e aqui por outro. Só São Paulo, Belo
-Horizonte e Curitiba publicam esses locais com coordenada; para os demais estados o arquivo não existe. No `catalogo.json`,
+Horizonte, Curitiba e Santo André publicam esses locais com coordenada; para os demais estados o arquivo não existe. No `catalogo.json`,
 a entrada `enforcement_cameras` (pacote no schema 11).
 
 **Contornos dos estados (`brasil/ufs.geojson`):** `FeatureCollection` com uma feição por UF (`properties`: `uf`, `name`;
@@ -364,7 +365,9 @@ seção Formato.
 
 **Como sei se um radar ainda funciona?** A coluna `active` usa a situação informada pela
 ANTT e pelos DERs, nas rodovias federais a validade da aferição no Inmetro e, na cidade de São
-Paulo, os locais que a CET desativou.
+Paulo, os locais que a CET desativou. De Juiz de Fora, cujo cadastro é antigo, só entra o radar com a
+aferição do Inmetro em dia; de Santo André, fica de fora o que só tem aferição vencida. De Joinville, cujos estudos técnicos dizem onde o aparelho é
+instalado e não se ele ainda opera, só entra o que o Inmetro confirma no mesmo endereço.
 
 **O que é um radar com fonte `INMETRO`?** O Inmetro registra todo medidor de velocidade aferido
 do país, com a velocidade e a validade da aferição, mas sem coordenada: só o endereço. Quando o
@@ -403,11 +406,14 @@ fontes e manter a mesma licença em bases derivadas.
   em `position_accuracy_m`.
 - **Limite estimado** (`estimated=1`) é a regra geral do Código de Trânsito para o tipo de via, não a placa, e só
   existe na rede principal.
-- **Câmeras de outras infrações** só em SP, MG e PR (São Paulo, Belo Horizonte e Curitiba publicam os locais com
+- **Câmeras de outras infrações** só em SP, MG e PR (São Paulo, Belo Horizonte, Curitiba e Santo André publicam os locais com
   coordenada); **pedágios sem preço**.
 - **O repositório pode estar até uma semana atrás** da release mais nova; o `limites_trechos.csv` e o banco SQLite só
   existem na release.
 - **Fonte fora do ar** fica com a última leitura boa; a data do dado de cada fonte está em `source_dates`.
+- **Correções à mão** ([`gerador/correcoes.csv`](gerador/correcoes.csv), vazio hoje): um radar conferido no local ou num documento
+  do órgão pode sair ou trocar de limite, situação, sentido ou tipo. O `source` continua o da fonte, e a correção deixa de
+  valer quando a fonte muda.
 
 ## Geração e reprodutibilidade
 
@@ -432,7 +438,8 @@ o que tinha na edição anterior), e as outras seguem normalmente. A data do dad
 campo `source_dates` do `catalogo.json`, e a data de cada pacote, no campo `built_at`.
 
 Se uma geração agendada falhar, a release anterior continua no ar e fica aberta uma
-[issue](https://github.com/Murkiriel/pardal/issues) "Geração falhando" até a próxima passar.
+[issue](https://github.com/Murkiriel/pardal/issues) "Geração falhando" até a próxima passar. Se a geração
+nem rodar, um segundo workflow (`vigia.yml`) abre a issue "Publicação parada" depois de 3 dias sem release nova.
 
 **Só a geração corrente é reproduzível.** O código, o Python 3.12, as dependências (todas, transitivas incluídas, com
 versão exata e hash: `gerador/requirements.in` → `gerador/requirements.txt`, instaladas com
@@ -467,8 +474,8 @@ O **código** (pastas `gerador/` e `scripts/`) é **MIT** ([`gerador/LICENSE`](g
 | DNIT — Condições do Pavimento (ICM) | Os km com panela ruim ou péssima do levantamento mais novo, postos na rodovia pelo SNV | Dado aberto governamental |
 | ANTT — Radar | Radares das concessões federais, com situação e sentido | CC-BY |
 | ANTT — Sinalização | Placas de velocidade máxima das concessões federais, por sentido | CC-BY |
-| Inmetro — PSIE, medidores de velocidade | Situação da aferição (ativo/inativo) e, nas rodovias federais e nas estaduais de SP (DER-SP), o limite do radar que não trazia nenhum; nos medidores com endereço urbano, a confirmação do radar, o limite e os radares que nenhuma outra fonte tem | Creative Commons |
-| DER-SP / Artesp | Radares das rodovias estaduais, com o sentido fiscalizado | Dado aberto governamental |
+| Inmetro — PSIE, medidores de velocidade | Situação da aferição (ativo/inativo) e, nas rodovias federais e nas estaduais de SP (DER-SP), o limite do radar que não tinha nenhum na fonte dele; nos medidores com endereço urbano, a confirmação do radar, o limite e os radares que nenhuma outra fonte tem | Creative Commons |
+| DER-SP / Artesp | Radares das rodovias estaduais, com o sentido fiscalizado e o limite (o da lista da página "Localização de radares" do DER) | Dado aberto governamental; a página "Localização de radares" não declara licença |
 | Goinfra (DER-GO) — lista de equipamentos de fiscalização eletrônica ativos | Radares fixos e lombadas eletrônicas das rodovias estaduais de Goiás, com limite e o sentido fiscalizado (PDF da página "Relatório de equipamentos de monitoramento") | Sem licença escrita: publicação oficial da Goinfra, sem termo de reuso (ver `gerador/FONTES.md`) |
 | DER-PE | Lombadas e redutores eletrônicos (limite 40 ou 60 km/h) e equipamentos mistos das rodovias estaduais de Pernambuco, em duas listas do site do DER | Dado aberto governamental |
 | DER-SE, AGETO-TO, Detran-MA, SEINFRA-BA | Radares e lombadas eletrônicas das rodovias estaduais de Sergipe, Tocantins, Maranhão e Bahia, com limite | Dado aberto governamental |
@@ -486,6 +493,9 @@ O **código** (pastas `gerador/` e `scripts/`) é **MIT** ([`gerador/LICENSE`](g
 | Transalvador (Salvador) | Radares fixos, com limite (mapa de equipamentos da Transalvador) | Dado aberto municipal |
 | SEMTRAN (Porto Velho) | Radares fixos, com a validade da aferição (planilha publicada pela SEMTRAN) | Dado aberto municipal |
 | Prefeitura de Mogi das Cruzes (Secretaria de Mobilidade Urbana) | Radares fixos, lombadas eletrônicas e detectores de avanço de sinal, com limite e situação (lista do portal de dados abertos) | Dado aberto municipal (o portal não declara licença) |
+| Prefeitura de Juiz de Fora (Secretaria de Mobilidade Urbana) | Radares fixos e mistos, com limite, do servidor de mapas da cidade; só os que o Inmetro confirma no mesmo endereço e sentido | Dado público do órgão (o servidor não declara licença) |
+| Prefeitura de Santo André (Semob, Observatório da Mobilidade) | Radares fixos, lombadas eletrônicas e detectores de avanço de sinal, com limite, e os locais de parada sobre a faixa e restrição de caminhões (lista em PDF); o radar de velocidade sem aferição do Inmetro em dia fica de fora | Dado público do órgão (a página não declara licença) |
+| Prefeitura de Joinville (Detrans) | Radares, lombadas eletrônicas e radares semafóricos, com limite, dos estudos técnicos (um PDF por local); só os que o Inmetro confirma no mesmo endereço | Dado público do órgão (a página não declara licença) |
 
 ## Projetos irmãos
 

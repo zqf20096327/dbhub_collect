@@ -108,14 +108,14 @@ It checks cancellation, partial exports, run ownership, recovery, and message
 ordering without downloading models or running inference. It does not replace
 real-browser rendering or model-runtime validation.
 
+### Companion skill
+
+The [fw skill](https://jeffreys-skills.md/skills/fw?utm_source=github&utm_campaign=franken_whisper) on Jeffrey's Skills.md teaches Claude Code, Codex and other coding
+agents to transcribe with fw: choosing models, telling speakers apart and reading its robot output.
+It needs a paid subscription; fw works without it.
+
 ---
 
 ## The Problem
 
-Speech-to-text pipelines are fragmented. Existing stacks combine `whisper.cpp` for speed, `insanely-fast-whisper` for GPU batching, and Python diarization systems for speaker attribution. Each has its own CLI, output format, error handling, and deployment story. Orchestrating them from scripts means parsing inconsistent stdout, handling timeouts manually, killing zombie subprocesses, and losing all run history when something crashes.
-
-Agent workflows make the problem worse. Modern LLM agents need **structured**, **streaming**, **machine-readable** output, not human-oriented terminal decorations that break the moment they touch `jq`, pipes, or SSH.
-
-## The Solution
-
-`franken_whisper` is a
+Speech-to-text pipelines are fragmented. Existing stacks combine `whisper.cpp` for speed, `insanely-fast-whisper` for GPU batching, and Python diarization systems for speaker attribution. Each has its own CLI, output format, error handling, and deployment story. Orchestrating them from scripts means parsing inconsistent stdout, handling timeouts manually

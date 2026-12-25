@@ -1,7 +1,7 @@
-# Radinus 3.5.0
+# Radinus 3.5.1
 
 Radinus is free software (GNU GPL v3 or later) for managing personal finances.
-Version 3.5.0 is a cross-platform rewrite (macOS first) of Radinus 1.9.3, a
+Version 3.5.1 is a cross-platform rewrite (macOS first) of Radinus 1.9.3, a
 Windows/WinDev application, by the same author.
 
 - **Author:** Fabrice Garcia
@@ -63,7 +63,8 @@ validated by the author on his own machine.
 
 ## Contributing
 
-This repository is currently private and under the sole direction of its
-author. No external contributions are accepted at this stage. The rules the
+The code of Radinus is public, under the GPL v3 or later. The project remains
+under the sole direction of its author, and no external contributions are
+accepted at this stage. The rules the
 code is written under are in `CONTRIBUTING.md` — read them before changing
 anything, including six months from now.

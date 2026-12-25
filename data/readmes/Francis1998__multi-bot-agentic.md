@@ -1,6 +1,7 @@
 # multi-bot-agentic
 
 [![ci](https://github.com/Francis1998/multi-bot-agentic/actions/workflows/ci.yml/badge.svg)](https://github.com/Francis1998/multi-bot-agentic/actions/workflows/ci.yml)
+[![Security Scan](https://github.com/Francis1998/multi-bot-agentic/actions/workflows/security.yml/badge.svg)](https://github.com/Francis1998/multi-bot-agentic/actions/workflows/security.yml)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB)](pyproject.toml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![MCP 2026-07-28 + legacy](https://img.shields.io/badge/MCP-2026--07--28%20%2B%20legacy-6E56CF)](docs/guides/MCP_TOOLS_GUIDE.md)
@@ -135,8 +136,8 @@ log, so `replay` shows it and a `fork` reuses it after the store has changed
 | `gemini` | `GeminiAdapter` | `gemini-3.8-flash` | Gemini `generateContent` API and `GEMINI_API_KEY` |
 | `kimi` | `KimiAdapter` | `kimi-k3.1-pro` | Moonshot Chat Completions endpoint and `KIMI_API_KEY` |
 
-The [provider catalogs](docs/CONFIGURATION.md#current-model-stack) checked on 2026-12-22 include GPT-6.3 Astra,
-Claude Opus 5.6 and Sonnet 5.6, Gemini 4 Carbon, and Kimi K3.1 Pro. These choices don't change the
+The [provider catalogs](docs/CONFIGURATION.md#current-model-stack) checked by 2026-12-24 include GPT-6.3 Astra,
+Claude Opus 5.6 and Sonnet 5.6, Gemini Helium and Gemini 4 Carbon, and Kimi K3.1 Pro. These choices don't change the
 [adapter defaults](src/multi_bot_agentic/config.py) or guarantee access. The demo and CI need no vendor accounts.
 
 Set `CLAUDE_CODE_COMMAND="claude -p --model claude-sonnet-5-6 --output-format json"` to select a version and
@@ -206,7 +207,7 @@ examples/guardrails/     guardrails files (and a custom check) used by the guard
 scripts/                 check, demo, and GIF rendering scripts
 migrations/              sqlite schema scaffold
 docs/                    architecture, safety, configuration, quickstart, guides, catalogs, use cases
-.github/workflows/       CI for lint, format, typecheck, tests, demo smoke
+.github/workflows/       CI for lint, format, typecheck, tests, demo smoke; weekly and per-PR security scan
 ```
 
 ## Verification
@@ -217,9 +218,16 @@ pytest (including the [actual demo script](tests/test_portfolio_agentic_contract
 smokes for replay, trace, fork, approval, schema correction, usage limits, long-term memory (recall across runs
 and a fork that reuses a recorded read), and guardrails. No live LLM calls.
 
+The [security scan](.github/workflows/security.yml) runs on every pull request to `main`, on `main` itself, and every
+Monday. It checks the installed packages for known vulnerabilities with `pip-audit` and the source with
+`bandit -r src -ll` (medium severity and higher). To run the source check locally:
+`pip install bandit && bandit -r src -ll`.
+
 ## Contributing
 
-- Run `scripts/check.sh` before pushing. It's exactly what CI runs.
+- Run `scripts/check.sh` before pushing. It's exactly what the `ci` workflow runs.
+- Fix what the security scan reports. For a false positive, add `# nosec BXXX` with that one rule id and the reason
+  next to the flagged line; never skip a rule or a file.
 - **New advisor, guard, or limiter entries go in [`docs/ADVISOR_CATALOG.md`](docs/ADVISOR_CATALOG.md), not in
   this README.** Use a `### ClassName` heading, a demo GIF, a one-paragraph summary, and a guide link.
 - New built-in tools need four things: registration in `build_default_tools()`, an entry in the

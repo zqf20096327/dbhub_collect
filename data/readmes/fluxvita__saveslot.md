@@ -10,6 +10,7 @@
 [![npm](https://img.shields.io/npm/v/@fluxvita/saveslot)](https://www.npmjs.com/package/@fluxvita/saveslot)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![node](https://img.shields.io/node/v/@fluxvita/saveslot)](https://www.npmjs.com/package/@fluxvita/saveslot)
+[![SaveSlot hosted MCP connector on Glama](https://glama.ai/mcp/connectors/ai.saveslot/saveslot/badges/score.svg)](https://glama.ai/mcp/connectors/ai.saveslot/saveslot)
 [![saveslot MCP server on Glama](https://glama.ai/mcp/servers/FluxVita/saveslot/badges/score.svg)](https://glama.ai/mcp/servers/FluxVita/saveslot)
 
 <p>
@@ -46,6 +47,8 @@ Use ChatGPT, Claude, and your favorite AI tools to manage customers, track order
 
 ### Option 1 · Local-first CLI (embedded PGlite)
 
+> **Requirements:** macOS or Linux (glibc; musl/Alpine not supported yet) with Node `>=24.22.1 <25` or `>=26.12.1`. For server mode, other hosts, headless scripts, or installing from source, see [`docs/guide/11-deployment.md`](docs/guide/11-deployment.md) and [`docs/spec/06-cli.md`](docs/spec/06-cli.md) §3 (which also covers `EACCES` from `npm install -g` on Linux).
+
 ```sh
 npm install -g @fluxvita/saveslot
 saveslot setup      # pick the running template; connects local agents such as Claude Code and Codex
@@ -55,9 +58,7 @@ Then tell your agent:
 
 > I ran 5 km this morning in 28 minutes, felt easy.
 
-If your agent asks whether it may use saveslot's tools, allow it. The run is now stored as a structured row with your exact words as evidence—ask any other connected agent about it, or run `saveslot query health.runs`.
-
-> **Requirements:** macOS or Linux (glibc; musl/Alpine not supported yet) with Node `>=24.22.1 <25` or `>=26.12.1`. For server mode, other hosts, headless scripts, or installing from source, see [`docs/guide/11-deployment.md`](docs/guide/11-deployment.md) and [`docs/spec/06-cli.md`](docs/spec/06-cli.md) §3 (which also covers `EACCES` from `npm install -g` on Linux).
+If your agent asks whether it may use saveslot's tools, allow it. The run is now stored as a structured row with your exact words as evidence—ask any other connected agent about it, or run `saveslot record read health.runs`. To see the words a row came from, run `saveslot history show health.runs <row ID> --sources`.
 
 ### Option 2 · SaveSlot Cloud (hosted server mode)
 
@@ -142,6 +143,7 @@ Both English (`docs/`) and Chinese (`docs/zh-CN/`) editions are maintained in lo
 - **New to saveslot:** [`docs/guide/`](docs/guide/README.md) — problem, walkthrough, concepts, and architecture.
 - **Connecting an agent or app:** [Integration guide](docs/integration/README.md).
 - **Exact rules & contracts:** [`docs/spec/`](docs/spec/README.md).
+- **Runnable examples:** [`examples/`](examples/) — local MCP workflows for invoice reconciliation and two-phase external actions.
 
 ## Getting help and contributing
 

@@ -2,8 +2,8 @@
  "thedotmack/claude-mem": {
   "commit_7d": 383,
   "commit_90d": 3385,
-  "rel_ver": "v17.20.4",
-  "rel_pub": "2026-12-24",
+  "rel_ver": "v17.20.8",
+  "rel_pub": "2026-12-25",
   "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 143,
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "lang": {
    "TypeScript": 46,
    "JavaScript": 40,
@@ -24,10 +24,30 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261223",
-   "release": "20261224",
+   "release": "20261225",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v17.20.8",
+    "d": "2026-12-25",
+    "n": "### A stuck worker is replaced right away\n\n- **claude-mem no longer goes quiet after it ends a stuck worker.** It ended the worker, then took the one it had just killed for a running worker and didn't start a new one. Nothing was saved until something else started a worker. The replacement now starts straight away. (#8131, reported and traced by @Mingbling1 in #8128)\n\n### Codex\n\n- After a restart, a Codex subagent's tool calls stay with the project it had moved to, instead of going back to the one it starte"
+   },
+   {
+    "t": "v17.20.7",
+    "d": "2026-12-25",
+    "n": "- The index is built once, on the first event saved after updating. That took about a second on a 2 GB test database."
+   },
+   {
+    "t": "v17.20.6",
+    "d": "2026-12-25",
+    "n": "### Saving keeps up on a busy Windows PC\n\n- **claude-mem no longer starts git for every event.** The worker looked up the project of each event by starting git and waiting for it. On a busy Windows PC those waits piled up, hooks gave up and events were not saved. It now asks git once per folder and asks again when the folder's repository changes. My Work also opens with far fewer git starts. (#8122 by @LuckVd, reported by @Gekkeloetje in #8121 and @Lamona1226 in #8119)\n\n### Setup uploads nothing unless you "
+   },
+   {
+    "t": "v17.20.5",
+    "d": "2026-12-25",
+    "n": "### claude-mem no longer stops other programs\n\n- **Stopping, restarting or updating claude-mem could close an unrelated program.** After a reboot or a crash, claude-mem still had the process numbers of its old helpers on file. If your system had since given one of those numbers to another program, claude-mem stopped that program, on Windows together with everything it had started. It now checks when a process started, and leaves alone any that started after its own record was written. (#8077, reported by @d"
+   },
    {
     "t": "v17.20.4",
     "d": "2026-12-24",
@@ -57,33 +77,17 @@
     "t": "v17.20.1",
     "d": "2026-12-23",
     "n": "### Search Claude-Mem before looking elsewhere\n\n- **Start with past work, even for an ordinary lookup.** Claude-Mem now asks connected agents to check memory before searching code, files, apps, the web or another memory system. Agents review the index, check the timeline around relevant hits and read only selected records. They can continue if memory is unavailable or has no relevant hits, and should verify current facts against live sources. (#7805)\n- **Carry the rule across agents.** Shared MCP instructio"
-   },
-   {
-    "t": "v17.18.1",
-    "d": "2026-12-21",
-    "n": "### Memory capture reliability\n\n- `npx claude-mem doctor` now distinguishes intentionally disabled capture from a refused observer login, even when the worker answers health checks. It gives targeted repair advice without printing the provider response. (#7640)\n- Session startup skips a redundant probe when the worker version already matches and readiness is confirmed. This leaves more time for the first prompt to reach the worker. (#7641)\n- Claude stream authentication refusals now use the existing access-"
-   },
-   {
-    "t": "v17.18.0",
-    "d": "2026-12-21",
-    "n": "### Follow a question back to the evidence\n\n- **MemSearch can reuse what it learns from a follow-up.** Start with search, timeline and selected observations as usual. If a deployment note says a rollout succeeded but leaves out which service timed out, ask for a local re-observation. The focused TITANS observer checks existing notes and can revisit the relevant archived text, including turns that never produced a note. It searches the combined findings again and reports which saved notes it considered, whic"
-   },
-   {
-    "t": "v17.16.1",
-    "d": "2026-12-20",
-    "n": "## Starting a Cloud Sync trial connects this computer in the same step\n\n- **Choosing the free Cloud Sync trial on the setup page now brings this computer along** (#7548 by @thedotmack). Since 17.3.1 the trial opened in a separate tab, and you had to come back to setup and press Connect your device afterwards; most people stopped in between. Now the installer opens the trial with this computer attached: start the trial, type the code the setup page shows when cmem.ai asks, and this computer syncs.\n  - The tr"
-   },
-   {
-    "t": "v17.16.0",
-    "d": "2026-12-20",
-    "n": "## A Cloud Sync status line at the top of every session\n\n- **Every session now opens with one line about Cloud Sync** (#7516 by @thedotmack), where the free-trial pitch used to be. It shows whether sync is on, how many memories and computers you have, and when this computer last synced.\n  - **On a Cloud Sync trial**, the line shows the days left. Without a saved card it links to https://cmem.ai/add-card, where you can add one for $0 today.\n  - **When sync is behind or stuck**, the line says how many records"
    }
   ],
   "etag": {
-   "release": "W/\"4230b81e7803862873b839d09c86232aec7568e453f6d7d8617ece7c861e33e1\"",
+   "release": "W/\"0a0f387690d884e2bfe504c00c473b4527e81f244d358785f64212f6eccde835\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-25",
    "2026-12-24",
    "2026-12-24",
    "2026-12-24",
@@ -109,11 +113,7 @@
    "2026-12-15",
    "2026-12-14",
    "2026-12-14",
-   "2026-12-13",
-   "2026-12-12",
-   "2026-12-12",
-   "2026-12-11",
-   "2026-12-11"
+   "2026-12-13"
   ]
  },
  "porsager/postgres": {
@@ -121,7 +121,7 @@
   "commit_90d": 177,
   "rel_ver": "v4.3.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 16,
+  "rel_days": 17,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -227,7 +227,7 @@
   "commit_90d": 6334,
   "rel_ver": "26.2.1.16",
   "rel_pub": "2026-11-20",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -236,7 +236,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 233,
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "lang": {
    "C++": 53,
    "C": 25,
@@ -247,7 +247,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261223",
-   "release": "20261224",
+   "release": "20261225",
    "security": "20261126"
   },
   "rel_notes": [
@@ -273,7 +273,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"4a41587f89d66a4b8a120f2be872c78267836d25819f8b76fa89b3682cbc3ba8\"",
+   "release": "W/\"07e92170bf61189e032dcdf6616baa1f160d9e6d7ad1cca338096c3f638d5a39\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -285,7 +285,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.5.41",
   "rel_pub": "2025-07-11",
-  "rel_days": 531,
+  "rel_days": 532,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -391,7 +391,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.0",
   "rel_pub": "2023-09-06",
-  "rel_days": 1205,
+  "rel_days": 1206,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -440,7 +440,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.2.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 50,
+  "rel_days": 51,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -587,7 +587,7 @@
   ],
   "rel_n90": 1,
   "rel_pub": "2026-11-16",
-  "rel_days": 38,
+  "rel_days": 39,
   "rel_pre": true,
   "rel_notes": [
    {
@@ -664,7 +664,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.9",
   "rel_pub": "2025-03-19",
-  "rel_days": 645,
+  "rel_days": 646,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -683,7 +683,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.2",
   "rel_pub": "2017-08-05",
-  "rel_days": 3428,
+  "rel_days": 3429,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -750,7 +750,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-04-02",
-  "rel_days": 266,
+  "rel_days": 267,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -771,7 +771,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-10-18",
-  "rel_days": 1163,
+  "rel_days": 1164,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -806,7 +806,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.9",
   "rel_pub": "2023-11-08",
-  "rel_days": 1142,
+  "rel_days": 1143,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -849,7 +849,7 @@
  "simonw/markdown-to-sqlite": {
   "rel_ver": "1.0",
   "rel_pub": "2021-06-13",
-  "rel_days": 2020,
+  "rel_days": 2021,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -897,7 +897,7 @@
  "kkrisz1/staruml-reverse-db": {
   "rel_ver": "v2.1.8",
   "rel_pub": "2023-08-27",
-  "rel_days": 1215,
+  "rel_days": 1216,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -915,7 +915,7 @@
  "dan-kimani/mysql-mongo-etl": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2020-03-29",
-  "rel_days": 2461,
+  "rel_days": 2462,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -948,7 +948,7 @@
  "truenormis/savvy": {
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 107,
+  "rel_days": 108,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -982,7 +982,7 @@
  "daobab-projects/daobab-core": {
   "rel_ver": "Daobab",
   "rel_pub": "2023-11-29",
-  "rel_days": 1121,
+  "rel_days": 1122,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1090,7 +1090,7 @@
  "tikv/migration": {
   "rel_ver": "br-v1.0.2",
   "rel_pub": "2025-04-17",
-  "rel_days": 616,
+  "rel_days": 617,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1159,7 +1159,7 @@
  "epost/purescript-node-postgres": {
   "rel_ver": "v4.1.0",
   "rel_pub": "2017-12-16",
-  "rel_days": 3295,
+  "rel_days": 3296,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1178,7 +1178,7 @@
  "go-fries/fries": {
   "rel_ver": "v4.2.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 101,
+  "rel_days": 102,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1225,7 +1225,7 @@
  "majiayu000/remem": {
   "rel_ver": "v0.6.98",
   "rel_pub": "2026-09-27",
-  "rel_days": 88,
+  "rel_days": 89,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1246,7 +1246,7 @@
  "datreant/MDSynthesis": {
   "rel_ver": "0.6.1",
   "rel_pub": "2016-05-17",
-  "rel_days": 3873,
+  "rel_days": 3874,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1450,7 +1450,7 @@
  "kowala-tech/kcoin": {
   "rel_ver": "3.0.0",
   "rel_pub": "2018-10-04",
-  "rel_days": 3003,
+  "rel_days": 3004,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1561,7 +1561,7 @@
  "elky84/light": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-01-02",
-  "rel_days": 1817,
+  "rel_days": 1818,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1594,7 +1594,7 @@
  "oracle-quickstart/oci-elastic": {
   "rel_ver": "v2.0",
   "rel_pub": "2022-02-01",
-  "rel_days": 1787,
+  "rel_days": 1788,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1612,7 +1612,7 @@
  "nativeapptemplate/nativeapptemplateapi": {
   "rel_ver": "v1.0.0-with-nfc",
   "rel_pub": "2026-04-23",
-  "rel_days": 245,
+  "rel_days": 246,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1633,7 +1633,7 @@
  "ozankasikci/global-agent-memory": {
   "rel_ver": "v0.1.7",
   "rel_pub": "2026-08-31",
-  "rel_days": 115,
+  "rel_days": 116,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1667,7 +1667,7 @@
  "Dani3lSun/apex-plugin-videoplayer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2016-02-24",
-  "rel_days": 3956,
+  "rel_days": 3957,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1710,7 +1710,7 @@
  "claranet/ansible-role-patroni": {
   "rel_ver": "1.1.0",
   "rel_pub": "2026-07-24",
-  "rel_days": 153,
+  "rel_days": 154,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1729,7 +1729,7 @@
  "HenryJi529/OpenMorningstar": {
   "rel_ver": "v0.2.14",
   "rel_pub": "2024-03-04",
-  "rel_days": 1025,
+  "rel_days": 1026,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1794,7 +1794,7 @@
  "oceanbase/spark-connector-oceanbase": {
   "rel_ver": "v1.5",
   "rel_pub": "2026-07-22",
-  "rel_days": 155,
+  "rel_days": 156,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1818,7 +1818,7 @@
  "gz08/database": {
   "rel_ver": "v1.0-final",
   "rel_pub": "2026-06-20",
-  "rel_days": 187,
+  "rel_days": 188,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1841,7 +1841,7 @@
  "huaweicloud-samples/database-dify-gaussdb": {
   "rel_ver": "v1.16.1-gaussdb",
   "rel_pub": "2026-08-15",
-  "rel_days": 131,
+  "rel_days": 132,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1912,7 +1912,7 @@
  "Linuxndroid/WhatsApp-Viewer": {
   "rel_ver": "v.1.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 427,
+  "rel_days": 428,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1963,7 +1963,7 @@
   "commit_7d": 0,
   "rel_ver": "flink-connector-jdbc-dameng_20250331_(适用于v3.3及以上版本)",
   "rel_pub": "2025-03-31",
-  "rel_days": 633,
+  "rel_days": 634,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2880,7 +2880,7 @@
    "release": "W/\"de54dc0cc6d3b27c3ccf64f8d1f05ecb2a3df52a84adecab9b63f9029696e153\""
   },
   "rel_pub": "2026-12-15",
-  "rel_days": 9,
+  "rel_days": 10,
   "rel_n90": 24,
   "rel_pre": false,
   "rel_dates": [
@@ -3152,7 +3152,7 @@
   },
   "rel_ver": "v2.12.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 44,
+  "rel_days": 45,
   "rel_n90": 17,
   "rel_pre": false,
   "rel_none": false,
@@ -3281,7 +3281,7 @@
   },
   "rel_ver": "@tidblink/server@0.6.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 21,
+  "rel_days": 22,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3595,7 +3595,7 @@
   },
   "rel_ver": "v0.0.1-alpha.9",
   "rel_pub": "2026-11-19",
-  "rel_days": 35,
+  "rel_days": 36,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -3678,7 +3678,7 @@
   },
   "rel_ver": "v0.9.37",
   "rel_pub": "2026-11-19",
-  "rel_days": 35,
+  "rel_days": 36,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3744,7 +3744,7 @@
   },
   "rel_ver": "v1.6.0",
   "rel_pub": "2025-07-06",
-  "rel_days": 536,
+  "rel_days": 537,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4011,7 +4011,7 @@
   },
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-12-06",
-  "rel_days": 18,
+  "rel_days": 19,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4058,7 +4058,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 16,
+  "rel_days": 17,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4154,7 +4154,7 @@
   },
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-12-20",
-  "rel_days": 4,
+  "rel_days": 5,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -4243,6 +4243,7 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
-  }
+  },
+  "rel_n90": 0
  }
 }

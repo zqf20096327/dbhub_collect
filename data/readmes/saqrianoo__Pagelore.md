@@ -692,7 +692,7 @@ The response also has:
 | `query` or `vector` | Text embedded with the collection's model, or a vector from that same model. The keyword and hybrid modes need `query`; hybrid also takes `vector` instead of embedding the query. |
 | `top_k` | Results to return (1-100, default 5) |
 | `score_threshold` | Drop results scoring below it (the scale depends on the mode) |
-| `filters` | `metadata` (see [Metadata and versions](#metadata-and-versions)), `sources` (`upload`, `text`, `url`, `s3`), `external_ids`, `document_ids`, `exclude_document_ids`, `file_extensions`, `created_after` / `created_before` (upload time), `page_from` / `page_to` (chunks without page numbers are left out) |
+| `filters` | `metadata` (see [Metadata and versions](#metadata-and-versions)), `sources` (`upload`, `text`, `url`, `s3`), `external_ids`, `folder` (the documents whose `external_id` is a path below it), `document_ids`, `exclude_document_ids`, `file_extensions`, `created_after` / `created_before` (upload time), `page_from` / `page_to` (chunks without page numbers are left out) |
 | `neighbors` | Add `context`: each result with this many chunks before and after it, merged without repeating overlaps (0-10) |
 | `diversity` | 0 ranks by score only. Higher values trade relevance for variety (maximal marginal relevance, 0-1). |
 | `max_per_document` | At most this many results from one document |
@@ -1134,7 +1134,7 @@ them. These are the main groups:
 |---|---|
 | Authentication | `AUTH_ENABLED`, `ADMIN_API_KEY` |
 | MCP server | `MCP_ENABLED`, `MCP_ALLOWED_HOSTS` |
-| Vector DB | `VECTOR_DB_BACKEND`, `VECTOR_DB_URL`, `VECTOR_DB_API_KEY`, `VECTOR_DB_PATH`, `VECTOR_DB_DISTANCE_METHOD`, `QDRANT_HNSW_EF` |
+| Vector DB | `VECTOR_DB_BACKEND`, `VECTOR_DB_URL`, `VECTOR_DB_API_KEY`, `VECTOR_DB_PATH`, `VECTOR_DB_DISTANCE_METHOD`, `QDRANT_HNSW_EF`, `QDRANT_QUANTIZATION_BITS` |
 | Embeddings | `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL`, `EMBEDDING_API_KEY`, `EMBEDDING_URL`, `EMBEDDING_DIMENSIONS`, `EMBEDDING_QUERY_PREFIX` / `EMBEDDING_DOCUMENT_PREFIX` |
 | Reranker | `RERANKER_PROVIDER`, `RERANKER_MODEL`, `RERANKER_API_KEY`, `RERANKER_URL`, `RERANK_BY_DEFAULT` |
 | LLM | `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_URL`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS`, `LLM_STRUCTURED_OUTPUT`, `LLM_CONCURRENCY`, `LLM_CONTEXT_MAX_DOCUMENT_CHARS` |

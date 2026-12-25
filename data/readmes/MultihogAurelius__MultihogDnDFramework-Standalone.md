@@ -1,8 +1,10 @@
+[![Join the Multihog Discord](https://img.shields.io/badge/Join%20the%20Multihog%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/df66uFQYU6)
+
+Check out the most recent developments in the devblogs in [Discussions](https://github.com/MultihogAurelius/MultihogDnDFramework-Standalone/discussions).
+
 # Multihog D&D Framework
 
 *A Systemic Multi-Agent RPG Engine*
-
-[Join the Multihog Discord](https://discord.gg/df66uFQYU6)
 
 Multihog D&D Framework is back better than ever and this time on its own fork, with a large refactor to use SQLite as the storage layer.
 
@@ -28,8 +30,6 @@ https://github.com/user-attachments/assets/d60295d1-c54d-44da-9702-b6c27e6232d0
   <em>The main UI. Player character and one party member.</em>
 </p>
 
-
-
 ---
 
 ## Components
@@ -47,24 +47,15 @@ The primary components are:
 ---
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/e3c50006-da61-4243-a631-ee4b88fd7dfb" width="100%" alt="Combat in progress" />
-  <br>
-  <em>All the various agents</em>
-</p>
-
-
----
-
-<p align="center">
   <img src="https://github.com/user-attachments/assets/54876e76-99f8-498a-8e17-e107bfe6e347" width="100%" alt="Combat in progress" />
   <br>
-  <em>Non-combat scene; the node graph map is on the right</em>
+  <em>Non-combat scene.</em>
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9d7303bf-1a1a-4309-b5f8-5a2d78e026e2" width="100%" alt="Combat in progress" />
+<img width="1919" height="982" alt="image" src="https://github.com/user-attachments/assets/06fab024-0773-4210-9058-7c44016cc94a" />
   <br>
-  <em>Some combat in progress</em>
+  <em>Like a minimal UI? Just minimize the Multihog UI and forget about it entirely.</em>
 </p>
 
 ---
@@ -95,6 +86,14 @@ The primary components are:
 ---
 
 <p align="center">
+<img width="773" height="796" alt="combat" src="https://github.com/user-attachments/assets/ffffe35c-c744-4692-931a-37a8245cda44" />
+  <br>
+  <em>Combat situation. Combat is not a rigid series of Attack™ but LLM-driven and flexible. Here is an example of a speech ability being used in combat.</em>
+</p>
+
+---
+
+<p align="center">
   <img src="https://github.com/user-attachments/assets/ea7d9ff2-9c32-4a81-9c28-d4f11a7e26f7" width="60%" alt="Map Evolution in progress" />
   <br>
   <em>What is even Map Evolution? Well, this screenshot illustrates it quite well!</em>
@@ -115,19 +114,13 @@ The primary components are:
 
 ### API support
 
-Multihog supports only OpenAI-compatible endpoints. If you want support for a non-OpenAI-compatible endpoint, such as Anthropic's native API, please open a pull request with the necessary changes. Support for other APIs depends on me having the time and inclination to keep up with them, and even then isn't guaranteed.
+Multihog is committed only to OpenAI-compatible endpoints. Support for other APIs depends on me having the time and inclination to keep up with them (though with all likelihood I'll end up keeping up with them anyway because I'm obsessed.)
 
 ### Updates
 
 The app automatically prompts you about updates when it launches.
 
 Use the in-app update prompt, or stop Multihog and run `git pull --ff-only origin` before restarting. On Windows, `UpdateAndStart.bat` also pulls and starts the app.
-
-Pushes to `main` get a `multihog-vYEAR.MONTH.COUNT` tag on GitHub by default. The year and month come from the push date in UTC, and the count is the workflow run number. Include `[skip version]` in the head commit message to skip tagging that push. The app displays the version tag for its running commit. Untagged checkouts and source archives display the package baseline, `2026.12.18`.
-
-### Memo and map history storage
-
-The extension stores memo and dungeon-map histories as compressed files in SillyTavern's `data/<user>/user/files/` directory. When older histories remain in `settings.json`, a startup popup offers to migrate them; you can defer and use **General & Visuals → Core & Branching → Check and migrate memo/map histories** later. The process keeps a small file reference and checksum in `settings.json`. It uses SillyTavern's built-in file API and needs no server plugin or download step. The internal files appear as disabled attachments and are managed by the extension.
 
 ## Usage Guide
 
@@ -146,26 +139,11 @@ The extension stores memo and dungeon-map histories as compressed files in Silly
 
 ---
 
-<div align="center">
-  <figure>
-    <img width="1918" height="982" alt="Screenshot 2026-06-18 195917" src="https://github.com/user-attachments/assets/e7e9e81d-0cfd-44a1-9a94-61e72d046d5a" />
-    <em>Some pre-dungeon recruitment in a World of Warcraft scenario</em>
-  </figure>
-</div>
-
-<div align="center">
-  <figure>
-    <img width="1918" height="982" alt="Screenshot 2026-06-18 195917" src="https://github.com/user-attachments/assets/6ad4aaca-0d28-4948-a33e-682a02e86791" />
-    <em>A rough-looking situation in the same run</em>
-  </figure>
-</div>
-
-<div align="center">
-  <figure>
-    <img width="1918" height="982" alt="Screenshot 2026-06-18 195917" src="https://github.com/user-attachments/assets/e229e61c-c667-4471-ba44-02adc3836c3f" />
-    <em>A pyrrhic victory — the novice mage saves the day</em>
-  </figure>
-</div>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e3c50006-da61-4243-a631-ee4b88fd7dfb" width="60%" alt="Combat in progress" />
+  <br>
+  <em>All the various agents</em>
+</p>
 
 ---
 

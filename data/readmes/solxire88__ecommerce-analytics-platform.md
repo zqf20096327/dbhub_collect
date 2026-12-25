@@ -81,7 +81,7 @@ Every step is idempotent. Rerunning a date overwrites the same GCS path, and the
 | `raw_olist` | `load_gcs_to_bq.py` | 1:1 copy of the 8 source tables. Never edited. |
 | `stg_olist` | dbt (views) | 7 models: renamed, typed, timestamps converted from epoch nanoseconds |
 | *(intermediate)* | dbt (ephemeral) | 3 models compiled into the marts as CTEs. No `int_olist` tables are created. |
-| `mart_olist` | dbt (tables) | 8 core dimension and fact tables, plus 3 serving tables for BI |
+| `mart_olist` | dbt (tables) | 8 core dimension and fact tables, plus 8 serving tables for BI |
 
 ## dbt lineage
 
@@ -125,9 +125,21 @@ flowchart LR
   fact_orders --> mart_product_performance:::srv
   fact_order_items --> mart_product_performance
   dim_product --> mart_product_performance
+  fact_orders --> mart_orders:::srv
+  dim_customer --> mart_orders
+  fact_order_items --> mart_orders
+  fact_reviews --> mart_orders
+  mart_orders --> mart_order_items:::srv
+  fact_order_items --> mart_order_items
+  dim_product --> mart_order_items
+  dim_seller --> mart_order_items
+  mart_orders --> mart_payments:::srv
+  fact_payments --> mart_payments
+  mart_order_items --> mart_seller_scorecard:::srv
+  mart_orders --> mart_customer_cohorts:::srv
 ```
 
-`dim_date` is generated from a date spine, not from source data. Three singular tests reconcile the marts: `assert_revenue_consistency`, `assert_orders_count_matches_raw` and `assert_payments_not_negative`.
+`dim_date` is generated from a date spine, not from source data. Four singular tests check the marts: `assert_revenue_consistency`, `assert_orders_count_matches_raw`, `assert_payments_not_negative` and `assert_dashboard_marts_reconcile`.
 
 ## Repository layout
 
@@ -141,6 +153,7 @@ ecommerce-analytics-platform/
 │                         load_csv_to_postgres, check_connections
 ├── transformation/
 │   └── dbt/              models/ (staging, intermediate, marts), macros, tests, analyses
+├── bi/                   Metabase dashboards defined in code
 ├── database/             init_schema.sql for the source Postgres
 ├── requirements/         base, airflow and dbt pins kept apart so they do not collide
 ├── ops/                  GCP setup, environment validation, local environment setup
@@ -157,6 +170,17 @@ Why it is laid out this way:
 - **Folder equals dbt layer.** `dbt_project.yml` sets materialization and dataset per folder, so where a model lives decides how it is built.
 
 ## Getting started
+
+**No GCP account?** Build and test all dbt models locally on DuckDB:
+
+```bash
+# Olist CSVs in data/raw_csv/, inside a virtual environment
+make local-install && make local-load
+cp transformation/dbt/profiles.yml.example transformation/dbt/profiles.yml
+make local-build
+```
+
+To run the models on real BigQuery without a credit card, use the sandbox path. Both are in [docs/guides/setup.md](docs/guides/setup.md). The steps below are the full cloud path.
 
 Prerequisites: Docker with Compose, Python 3.11, a GCP project, Terraform 1.6+, and the Olist CSVs from Kaggle in `data/raw_csv/`.
 
@@ -193,6 +217,14 @@ Run a single dbt test with `dbt test --select <test_name> --profiles-dir .`.
 - **Service-account impersonation in Terraform.** No long-lived key is needed for infrastructure changes.
 - **Separate `olist_dbt` stages for staging and marts.** A failing staging test stops the run before marts are rebuilt.
 
+## Screenshots
+
+Seven Metabase dashboards, one per audience. This is the executive overview:
+
+![Executive overview dashboard](docs/images/dashboard.png)
+
+The other six, the Airflow DAGs and dbt lineage are in [docs/screenshots.md](docs/screenshots.md).
+
 ## Status
 
 | Area | State |
@@ -202,8 +234,10 @@ Run a single dbt test with `dbt test --select <test_name> --profiles-dir .`.
 | Staging, core and serving models for all 8 source tables, with schema and singular tests | Implemented |
 | Python tests, DAG import tests, GitHub Actions CI | Implemented |
 | Docs: architecture, data dictionary, ADRs, runbooks, setup guides | Implemented |
-| End-to-end run against a live GCP project | Not verified yet |
-| Great Expectations, Airbyte, Metabase dashboards | Planned. Not in the repo yet |
+| Postgres → Parquet → BigQuery raw, then dbt models and tests (BigQuery sandbox) | Verified |
+| Cloud Storage load, Airflow DAGs and Terraform against a live GCP project | Not verified yet |
+| [Metabase dashboards](bi/metabase/README.md) on the BigQuery marts, built from code | Implemented |
+| Great Expectations, Airbyte | Planned. Not in the repo yet |
 | Alerting, incremental models | Not started |
 
 ## Notes

@@ -13,14 +13,6 @@
 [![Install Vok](https://img.shields.io/badge/install-native%20CLI-6361ce)](https://vok.sh/docs/quickstart)
 [![VokBench Leaderboard](https://img.shields.io/badge/VokBench-measured%20runs-10b981)](https://bench.vok.sh)
 
-<br>
-
-<a href="https://youtu.be/SxB13uQ-HUg">
-  <img src="docs/images/demo-rtx5090.webp" alt="1.0x real-time Vok /monitor capture: 32 concurrent agents streaming Qwen4-35B-A3B on a single RTX 5090, recorded with the package before 2026-12-23" width="880">
-</a>
-
-<sub><b>1.0× real-time capture</b> of Vok's built-in <code>/monitor</code> serving 32 concurrent agents on 1× RTX 5090 (Qwen4-35B-A3B, 204K KV pool, single native binary, zero Python), recorded with the all-FP4 package that was replaced on 2026-12-23; the current one is slower and answers better. Watch full 1.0× demos: <a href="https://youtu.be/SxB13uQ-HUg">Multi-GPU &amp; 32-agent showcase ↗</a> · <a href="https://youtu.be/voowf4LJP5M">256 concurrent agents ↗</a>.</sub>
-
 </div>
 
 ## Quick start (60 seconds)
@@ -50,7 +42,7 @@ vok models                      # list models that fit your RAM / VRAM
 
 Runs **25+ native multimodal model families** in-process on GPU (CUDA / ROCm / Metal) with **zero Python, zero PyTorch, and zero ComfyUI**:
 - **Supported models:** `h3-image`, `flux3-klein`, `z-image-turbo`, `krea2-turbo` (image & edit/inpaint/outpaint) · `h3` (video with sound) · `vosr2`, `cutout` (upscale & alpha cutout) · `pixal3d`, `resplat`, `mira-scene` (3D GLB/rigging & Gaussian splats) · `omnivoice`, `zonos3-mini`, `nemotron-asr` (voice cloning, TTS & ASR) · `acestep`, `stableaudio3`, `paddleocr-vl-1.6`.
-- **Speed advantage:** tensors stay on GPU end-to-end with **1–11 s** pinned host RAM weight paging; moving a 243-frame 2× video upscale off ComfyUI over HTTP + `libx264` (**34.3 s**) onto Vok's in-process GPU tensor → NVIDIA VSR → NVENC pipeline cut it to **2.39 s**.
+- **On the GPU from end to end:** a video upscale goes from the GPU tensor through NVIDIA VSR to NVENC in one process, and idle weights wait in pinned host RAM.
 
 ```sh
 vok ai image "red fox in snow, 35mm film" --model h3-image --size 1024x1024 --out fox.png
@@ -141,11 +133,12 @@ Giz Inc. runs [giz.ai](https://giz.ai) on Vok every day (17-GPU inference fleet,
 | Install Vok and run a first program | [Quickstart](docs/quickstart.md) |
 | Learn the platform in order | [Learn](docs/learning.md) |
 | Build a native program | [Language guide](docs/guides/language.md) · [Command line](docs/guides/command-line.md) · [Declarative CLIs](docs/guides/cli.md) · [Editors](docs/guides/editors.md) · [Debugging](docs/guides/debugging.md) · [Packages](docs/guides/packages.md) · [Performance](docs/guides/performance.md) |
-| Build a web application | [VokApp guide](docs/guides/app.md) · [Routing](docs/guides/app-routing.md) · [Forms](docs/guides/app-forms.md) · [Live views](docs/guides/app-live.md) · [Access](docs/guides/app-access.md) · [Deploy](docs/guides/app-deploy.md) · [Design screens](docs/guides/design.md) · [Content & Blog CMS](docs/guides/content.md) · [Social & Community](docs/guides/social.md) · [Accounts and sign-in](docs/guides/auth.md) · [VHTML reference](docs/reference/vhtml.md) |
+| Build a web application | [VokApp guide](docs/guides/app.md) · [Routing](docs/guides/app-routing.md) · [Forms](docs/guides/app-forms.md) · [Live views](docs/guides/app-live.md) · [Access](docs/guides/app-access.md) · [Deploy](docs/guides/app-deploy.md) · [Design screens](docs/guides/design.md) · [Content & Blog CMS](docs/guides/content.md) · [Social & Community](docs/guides/social.md) · [Accounts and sign-in](docs/guides/auth.md) · [Admission](docs/guides/admission.md) · [VHTML reference](docs/reference/vhtml.md) |
 | Run apps as native GUI windows or terminal TUIs | [Desktop windows and terminal UIs](docs/guides/desktop-and-tui.md) |
 | Use built-in PDF, XLSX, glTF, QUIC, WebRTC, and codecs | [Formats and protocols](docs/guides/formats-and-protocols.md) · [`vok codec`](docs/guides/command-line.md#generate-json-codecs) |
 | Model and access application data | [Model your data](docs/guides/model.md) · [Data access](docs/guides/data-access.md) |
 | Run and operate the VokDB server | [VokDB server guide](docs/guides/vokdb-server.md) |
+| Update to Vok 0.6.0 | [What can break, and how to find it](docs/guides/update-0-6-0.md) |
 | Use GPUs, sensors, and freestanding targets | [Hardware](docs/guides/hardware.md) · [Freestanding CPUs](docs/guides/hardware.md#freestanding-cpus) |
 | Use JavaScript, Python, C or C++ | [Language interop](docs/guides/javascript-python.md) · [C and C++](docs/guides/c-cpp.md) |
 | Run language models or browse docs on vok.sh | [Vok Inference](https://vok.sh/inference) · [Vok docs](https://vok.sh/docs) |

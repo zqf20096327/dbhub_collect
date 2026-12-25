@@ -11,14 +11,26 @@
 <p align="center"><strong>The Godot you know. More power to build, playtest, and ship.</strong><br>
 <strong>Godot의 강점은 그대로. 게임 제작부터 출시까지 더 강력하게.</strong></p>
 
+<p align="center"><strong>We’re actively researching and improving C# on the web in Godot.</strong><br>
+<strong>Godot에서 C# 게임을 더 빠르고 가볍게 실행하기 위해 런타임과 엔진을 함께 연구하고 개선하고 있어요.</strong><br>
+<a href="patches/dotnet-web-runtimes.md">Mono Web · 웹 성능 측정 기록</a></p>
+
 <p align="center"><a href="https://yangvil-godot-csharp.deuklab.workers.dev"><strong>▶ Play YangVil in your browser · 브라우저에서 바로 플레이</strong></a></p>
 <p align="center"><a href="ENHANCED_HISTORY.md#installers">Install · 설치</a> · <a href="GDX.md">GDX</a> · <a href="BUILDING.md">Build</a> · <a href="https://github.com/joygram/godot-enhanced/releases">Downloads · 다운로드</a></p>
+
+<p align="center">
+  <a href="doc/gdx-ui.md"><img src="enhanced/gdx-ui-deuki.png" width="29%" alt="Deuki introduces GDX UI by DeukLab · 득랩의 GDX UI를 소개하는 득이"></a>
+  &nbsp;&nbsp;
+  <a href="doc/gdx-yangvil.md"><img src="enhanced/gdx-yangvil-inspect.png" width="54.5%" alt="YangVil UI inspection illustration · 냥빌의 상점 버튼을 114 × 104로 측정한 예시"></a>
+</p>
+
+<p align="center"><a href="doc/gdx-yangvil.md">냥빌 C#으로 GDX 실습</a> · <a href="doc/gdx-yangvil.md#english">Hands-on GDX with YangVil</a> · <a href="https://github.com/joygram/yangvil-godot-csharp">Game source · 게임 소스</a></p>
 
 <a id="english"></a>
 
 ## Why Godot Enhanced?
 
-**New in 1.3.0 · Extract measured component specs, review CSS usage and verify text fit and tween samples across screens and languages.** Open GDX UI with **Ctrl + Shift + F12**. [Open the GDX UI manual](doc/gdx-ui.md#english)
+**GDX UI · Extract measured component specs, review CSS usage and verify text fit and tween samples across screens and languages.** Open GDX UI with **Ctrl + Shift + F12**. [Open the GDX UI manual](doc/gdx-ui.md#english)
 
 **Start with what makes Godot great.** Compose a game from reusable scenes and nodes. Write gameplay in GDScript or C#. Open the [engine source](BUILDING.md) and change how it works.
 
@@ -57,6 +69,11 @@ Godot Enhanced pairs **Godot 4.8** with **GDX**, a toolkit that lets Codex and C
 **[YangVil](https://github.com/joygram/yangvil-godot-csharp)** moved from Unity to Enhanced with changes to **9 of 702 lines** of C# game rules for save serialization. All 28 images and 26 data tables carried over. [Play the port](https://yangvil-godot-csharp.deuklab.workers.dev)
 
 In the [0.3.0 comparison](ENHANCED_HISTORY.md), Enhanced C# transferred **12.2 MB** versus **21.8 MB** for Unity WebGL. Unity reached the first screen sooner, **3.10 s** versus **4.44 s**. These are medians of three uncached runs of this game.
+
+**GE 1.6 C# Web uses Mono only.** Single-threaded and multithreaded templates are available for Debug and Release builds. CoreCLR Web work is paused. [Binding benchmarks and runtime comparison](patches/dotnet-binding-audit.md)
+
+Standalone browser tests reproduced a gap in string comparison and hashing without Godot. [Runtime measurements](patches/dotnet-web-runtimes.md#runtime-isolation) · [Research TODO](TODO.md)
+
 
 For GDScript, choose [built-in SQLite](patches/sqlite-module.md) or dynamic linking for GDExtension. Both offer single-threaded and multi-threaded builds. [Choose a template](#export-a-web-game)
 
@@ -100,6 +117,23 @@ One [0.1.6 test](ENHANCED_HISTORY.md) reduced the engine’s `.side.wasm` transf
 
 ## GDX UI
 
+### Measure a real C# game in six commands
+
+Use Git, Node.js 22+, .NET 11 and a desktop with graphics. [YangVil](https://github.com/joygram/yangvil-godot-csharp) creates its UI in C# under one boot scene. Run the exercise from a directory where you want to keep the example.
+
+```sh
+git clone https://github.com/joygram/yangvil-godot-csharp.git
+cd yangvil-godot-csharp
+npm run setup
+npm run build
+npm run import
+npm run ui:lesson
+```
+
+The lesson measures **five screens and three popups**. Find `ui_menu_shop` in `village.json` under the printed review directory. The exercise temporarily changes the measured height in a copy from 104 to 43, checks the 44-unit minimum, then restores 104. It leaves player saves untouched.
+
+[Edit the menu and verify the change](doc/gdx-yangvil.md#english) · [Download the tested example](https://github.com/joygram/yangvil-godot-csharp/archive/0b420b486afc6cb86ae3792307927423bb4eeb80.zip)
+
 ### One theme change. Every registered screen.
 
 What happens to a long item name when the frame gets thicker? Pick the control with **Ctrl + Shift + F11**, trace its theme role, and compare real game renders before changing the default.
@@ -135,17 +169,19 @@ Four bands repeat independently around a fixed crest. The agent can show you bot
 
 ## Install
 
-[Experimental C# web downloads](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.0.1)
+**GE 1.5.0** ships Mono on .NET 11 with SQLite and four C# web templates. Choose Release for performance tests. Use the single-thread build for hosts without cross-origin isolation. Use the multithread build for workloads that can run in parallel. The SDK is `Godot.NET.Sdk/4.8.0-ge.1.5.0`. [Browser benchmarks and memory](patches/mono-1.5.0.csv) · [Runtime research](patches/dotnet-web-runtimes.md)
+
+[Experimental C# web downloads](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.5.0)
 
 This guide follows `main`. [Build from source](BUILDING.md) for the latest UI tools. Release packages vary by version.
 
 Node.js 22+ · Desktop debug builds for gameplay control · Chrome or Edge for UI conversion
 
-> **Enhanced 1.0.1 · Godot 4.8 stable**
-> [Web templates](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.0.1) · [Desktop editors + GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.0.1)
+> **Godot 4.8 stable · Editor, GDX, web templates and C# kit 1.5.0**
+> [Web templates](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.5.0) · [Desktop editors + GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.5.0)
 
 - **For GDX on main** — clone the repository and follow the [toolchain guide](BUILDING.md). Run the following commands in the source directory. Installation adds the GDX command and agent skills.
-- **For a published editor** — choose a [release](https://github.com/joygram/godot-enhanced/releases) or use the [platform installers](ENHANCED_HISTORY.md#installers). The editor, templates, C# kit and bundled GDX share [one Enhanced version](BUILDING.md#버전-기준). Small fixes and refinements bump the patch version, even when only the editor, GDX CLI or bundled skills change.
+- **For a published editor** — choose a [release](https://github.com/joygram/godot-enhanced/releases) or use the [platform installers](ENHANCED_HISTORY.md#installers). Use matching 1.5.0 editors and templates. For C# projects, use the [1.5.0 .NET kit](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.5.0). [Release policy](BUILDING.md#버전-기준)
 
 ```sh
 npm run doctor
@@ -160,7 +196,7 @@ For web exports, use `npm run local` to build and install the editor with all fo
 
 ## Export a web game
 
-All four variants are available in [Web templates 1.0.1](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.0.1).
+All four variants are available in [Web templates 1.5.0](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.5.0).
 
 Install the matching editor and web templates, add a Web preset, then choose the template that matches your project. The default static build includes [SQLite](patches/sqlite-module.md).
 
@@ -175,7 +211,7 @@ Release labels describe each variant. The table shows the downloaded filename su
 
 ## 왜 Godot Enhanced인가?
 
-**1.3.0 신규 기능 · 실사용 부품 규격과 CSS 사용처를 추출하고 화면과 언어별로 글자 잘림과 트윈 재생을 검증해요.** 게임에서 **Ctrl + Shift + F12**로 GDX UI를 열어요. [GDX UI 사용 가이드](doc/gdx-ui.md#korean)
+**GDX UI · 실사용 부품 규격과 CSS 사용처를 추출하고 화면과 언어별로 글자 잘림과 트윈 재생을 검증해요.** 게임에서 **Ctrl + Shift + F12**로 GDX UI를 열어요. [GDX UI 사용 가이드](doc/gdx-ui.md#korean)
 
 **Godot의 매력은 작은 씬을 조립해 큰 게임을 만드는 자유에 있어요.** 노드와 씬을 재사용하고, GDScript나 C#으로 게임 규칙을 짜고, 필요하면 [엔진 소스](BUILDING.md)까지 직접 바꿀 수 있어요.
 
@@ -214,6 +250,11 @@ Godot Enhanced는 **Godot 4.8**에 게임 제작과 플레이 검증 도구 **GD
 **[YangVil](https://github.com/joygram/yangvil-godot-csharp)**을 Unity에서 Enhanced로 옮길 때 C# 게임 규칙 702줄 중 저장 직렬화 관련 **9줄**을 수정했어요. 이미지 28개와 데이터 테이블 26개는 그대로 썼어요. [브라우저에서 플레이](https://yangvil-godot-csharp.deuklab.workers.dev)
 
 [0.3.0 당시 측정](ENHANCED_HISTORY.md)에서 전송량은 Enhanced C# **12.2 MB**, Unity WebGL **21.8 MB**였어요. 첫 화면까지는 각각 **4.44초**, **3.10초**로 Unity가 빨랐어요. 같은 게임을 캐시 없이 세 번 실행한 중앙값이에요.
+
+**GE 1.6 C# 웹 빌드는 Mono만 사용해요.** 단일·멀티스레드 각각 Debug와 Release를 지원해요. CoreCLR 웹은 개발과 배포를 보류했어요. [바인딩 최적화와 런타임 비교 결과](patches/dotnet-binding-audit.md)
+
+Godot 없이 같은 DLL을 브라우저에서 실행해도 문자열 비교와 해싱에서 성능 차이가 나타났어요. [런타임 단독 측정](patches/dotnet-web-runtimes.md#runtime-isolation) · [연구 TODO](TODO.md)
+
 
 ## 엔진 기능
 
@@ -258,6 +299,23 @@ boot_splash/scene="res://boot/boot_scene.tscn"
 
 ## GDX UI 제작
 
+### 냥빌 C# 게임으로 첫 화면 검사하기
+
+Git, Node.js 22 이상, .NET 11 SDK와 그래픽 환경을 준비하세요. [공개 냥빌](https://github.com/joygram/yangvil-godot-csharp)은 부트 씬 하나에서 C#으로 화면을 만들어요. 예제를 내려받을 폴더에서 다음 명령을 실행하세요.
+
+```sh
+git clone https://github.com/joygram/yangvil-godot-csharp.git
+cd yangvil-godot-csharp
+npm run setup
+npm run build
+npm run import
+npm run ui:lesson
+```
+
+**화면 5개와 팝업 3개**를 검사해요. 콘솔에 표시된 검토 폴더의 `village.json`에서 `ui_menu_shop`을 찾아보세요. 실습은 측정값 사본에서 버튼 높이를 104에서 43으로 줄여 최소 크기 44 위반을 확인하고 104로 복구해요. 플레이 저장 파일은 읽거나 쓰지 않아요.
+
+[메뉴 높이를 직접 바꾸고 재검증하기](doc/gdx-yangvil.md) · [검증한 예제 ZIP](https://github.com/joygram/yangvil-godot-csharp/archive/0b420b486afc6cb86ae3792307927423bb4eeb80.zip)
+
 ### 테마 하나를 바꾸면 어떤 화면까지 달라질까요?
 
 창틀을 두껍게 바꿨을 때 긴 아이템 이름도 끝까지 보일까요? **Ctrl + Shift + F11**로 게임에서 요소를 선택하고, 연결된 테마 역할을 찾은 뒤 실제 화면으로 비교해요.
@@ -295,11 +353,13 @@ Left · HTML design　/　Right · Godot scene<br>
 
 ## 설치와 배포
 
-[실험용 C# 웹 배포본](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.0.1)
+**GE 1.5.0**은 .NET 11 Mono, SQLite와 C# 웹 템플릿 4종을 제공해요. 성능은 Release로 측정하세요. 교차 출처 격리를 지원하지 않는 호스트에는 단일 스레드가 적합해요. 병렬 작업이 많은 게임은 멀티스레드로 비교하세요. SDK는 `Godot.NET.Sdk/4.8.0-ge.1.5.0`이에요. [브라우저 성능과 메모리 측정](patches/mono-1.5.0.csv) · [런타임 연구](patches/dotnet-web-runtimes.md)
 
-[편집기와 GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.0.1) · [웹 템플릿](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.0.1) · [최신 소스 빌드](BUILDING.md) · [템플릿 선택](#웹-내보내기)
+[실험용 C# 웹 배포본](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.5.0)
 
-최신 UI 제작 기능은 `main` 소스를 기준으로 설명해요. 편집기, 템플릿, C# 키트와 번들 GDX는 [Enhanced 버전 하나](BUILDING.md#버전-기준)를 함께 사용해요. 편집기, GDX CLI, 기본 스킬 중 하나만 소폭 개선해도 배포할 때 패치 버전을 올려요. GDX에는 Node.js 22 이상, 플레이 제어에는 데스크톱 디버그 빌드, HTML 변환에는 Chrome 또는 Edge가 필요해요.
+[편집기와 GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.5.0) · [웹 템플릿](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.5.0) · [최신 소스 빌드](BUILDING.md) · [템플릿 선택](#웹-내보내기)
+
+최신 UI 제작 기능은 `main` 소스를 기준으로 설명해요. GE 1.5.0의 편집기, GDX, 웹 템플릿과 C# 키트는 같은 커밋에서 빌드했어요. [배포 버전 기준](BUILDING.md#버전-기준) GDX에는 Node.js 22 이상, 플레이 제어에는 데스크톱 디버그 빌드, HTML 변환에는 Chrome 또는 Edge가 필요해요.
 
 [빌드 도구 설정](BUILDING.md)을 마친 뒤 저장소 루트에서 실행하세요. [플랫폼별 설치 프로그램](ENHANCED_HISTORY.md#installers)도 제공해요.
 
@@ -314,7 +374,7 @@ gdx --help
 
 ## 웹 내보내기
 
-[웹 템플릿 1.0.1](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.0.1)에서 네 종류 모두 받을 수 있어요.
+[웹 템플릿 1.5.0](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.5.0)에서 네 종류 모두 받을 수 있어요.
 
 배포 페이지에서 기능과 스레드 방식을 고른 뒤, 아래 표의 파일명 끝부분으로 다운로드한 ZIP을 확인하세요.
 

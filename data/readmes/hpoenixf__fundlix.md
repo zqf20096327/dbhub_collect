@@ -10,7 +10,7 @@
 
 If you paused saving for three months, would your cash cover living costs? **[Calculate your own cash buffer](https://hpoenixf.com/fundlix/try/#household-trial)**. No installation, account or model key. Your numbers stay in the browser; this is a calculation, not a hosted Agent session.
 
-[Inspect a fund comparison](https://hpoenixf.com/fundlix/try/#fund-vs-benchmark) · [Self-host the Workspace](#try-workspace) · [Product guide](https://hpoenixf.com/fundlix/) · [Latest release](https://github.com/hpoenixf/fundlix/releases/latest) · [Find a starter task](https://github.com/hpoenixf/fundlix/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20no%3Aassignee)
+[Inspect a fund comparison](https://hpoenixf.com/fundlix/try/#fund-vs-benchmark) · [Self-host the Workspace](#try-workspace) · [Product guide](https://hpoenixf.com/fundlix/) · [Developer docs](https://fundlix.net/developers/agent/) · [Latest release](https://github.com/hpoenixf/fundlix/releases/latest) · [Find a starter task](https://github.com/hpoenixf/fundlix/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22%20no%3Aassignee)
 
 <a id="quickstart"></a>
 ## Quickstart
@@ -97,7 +97,7 @@ Without Docker, [prepare PostgreSQL](docs/local-gui.md#start), then run `npm run
 <a id="module-map"></a>
 ## What is here, and how far does it go?
 
-**Reviewed version: v2.2.1** · [Modules, source & evidence](docs/module-status.md) · [Interactive map](https://hpoenixf.com/fundlix-article/en/open-etf-agent#module-map) · [Full matrix](docs/assets/module-map.svg) · [Six-layer article](https://github.com/hpoenixf/fundlix-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md) · [Version evidence](docs/verification/README.md)
+**Reviewed version: v2.2.2** · [Modules, source & evidence](docs/module-status.md) · [Interactive map](https://hpoenixf.com/fundlix-article/en/fundlix#module-map) · [Full matrix](docs/assets/module-map.svg) · [Six-layer article](https://github.com/hpoenixf/fundlix-article/blob/249f0b866f9446f33b57f186fbc6d35b5d82c119/articles/open-etf-agent-v010-system-design.md) · [Version evidence](docs/verification/README.md)
 
 These six layers map the public implementation, not a completion percentage.
 <!-- module-map:end -->
@@ -108,9 +108,9 @@ These six layers map the public implementation, not a completion percentage.
 
 **Three recent GitHub releases**
 
+- **[v2.2.2](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.2) · Clearer workspace, receipt-backed memory import, household ledger and evidence views.** [Scope and verification](docs/handoffs/v2.2.2-release-preflight.md)
 - **[v2.2.1](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.1) · Natural research tools, owner-scoped memory, authorized linked originals and clearer scheduled intent.** [Scope and verification](docs/handoffs/v2.2.1-release-preflight.md)
 - **[v2.2.0](https://github.com/hpoenixf/fundlix/releases/tag/v2.2.0) · Plan household cash flow and retirement changes, recover original research actions and trace authorized evidence.** [Scope and verification](docs/handoffs/v2.2.0-release-preflight.md)
-- **[v2.1.2](https://github.com/hpoenixf/fundlix/releases/tag/v2.1.2) · Freeze risk-based 10/20/30-question evaluation plans and preserve exact release evidence.** [Scope and verification](docs/handoffs/v2.1.2-release-preflight.md)
 
 GitHub releases cover the open-source project; hosted environments roll out separately.
 

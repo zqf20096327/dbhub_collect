@@ -2,23 +2,49 @@
 
 # AnchorWiki
 
-> **한국어** | [English](docs/i18n/README.en.md) | [日本語](docs/i18n/README.ja.md) | [简体中文](docs/i18n/README.zh-CN.md) | [Español](docs/i18n/README.es.md) | [Deutsch](docs/i18n/README.de.md)
+> **한국어** | [English](docs/i18n/README.en.md) | [日本語](docs/i18n/README.ja.md) | [简体中文](docs/i18n/README.zh-CN.md) | [Español](docs/i18n/README.es.md) | [Deutsch](docs/i18n/README.de.md) · [문서 사이트](https://ko-itbuddy.github.io/anchorwiki/)
 
-"이 버튼을 누르면 어느 테이블이 바뀌지?", "환불 기간은 어디서 검사하지?"
+AI 에이전트는 대화가 초기화되거나 요약될 때마다 어제 정한 결정을 잊고, 비슷한 이름을 추측으로 이어 틀린 답을 내며, 같은 실수로 밤새 토큰을 태웁니다. 사람이 관리하는 위키는 다음 날부터 낡고, 클라우드 AI 코드 위키에는 사내 비공개 저장소를 올리기 어렵습니다.
 
-AnchorWiki는 여러 저장소의 코드와 팀 문서를 한곳에 모아 이런 질문에 답합니다. 답마다 파일 이름, 줄 번호, 커밋이 붙어서 바로 열어 확인할 수 있습니다. 확인되지 않은 내용에는 `미확인`이라고 적습니다.
+**AnchorWiki**는 **내 컴퓨터 안에서 정적 분석으로 여러 저장소의 코드·문서·티켓·화면·작업 일지를 하나로 잇고, 모든 답에 `파일:줄 번호·커밋 해시`를 걸어 주는 로컬 KAG 지식 베이스**입니다. 서버도, 벡터 DB도, 별도 API 키도 없습니다. 확인되지 않은 말에는 반드시 `미확인`이라고 적습니다.
 
-- **화면에서 테이블까지 잇습니다.** 화면 코드의 요청이 어느 서버의 어느 함수로 가고, 그 함수가 어느 테이블을 읽고 쓰는지 단계마다 근거를 붙여 보여 줍니다.
-- **모르면 비워 둡니다.** 이름이 비슷하다고 잇지 않습니다. 못 이은 곳은 이유와 함께 목록으로 냅니다.
-- **원본이 바뀌면 알려 줍니다.** 내용이 바뀐 근거는 표에서 빼고, 기록할 때와 지금의 내용을 따로 나란히 보여 줍니다.
-- **내 컴퓨터에서 돕니다.** 따로 띄울 서버도, 벡터 DB도, API 키도 없습니다. 지식은 SQL 텍스트 파일로 Git에 저장해 팀이 함께 씁니다.
-- **밖으로 나가는 것:** AnchorWiki 프로그램은 코드를 밖으로 보내지 않습니다. 단, AI 에이전트로 묻거나 빈 곳을 채우면 에이전트가 읽은 내용(질문, 근거, 열어 본 코드)이 그 AI 회사로 전송되며, 그 제품의 약관을 따릅니다. 네트워크는 원본 저장소의 `git fetch`, uv와 `anc install`의 내려받기, Figma·Confluence·Jira 연결에 씁니다. `answer.py`, `query.py`, `map.py`, `check.py`는 AI를 쓰지 않습니다.
+## 60초 시작 — AI 플러그인으로 바로 쓰기 (권장)
 
-Claude Code, Codex CLI, Antigravity, Gemini CLI에서 평소 말로 물어도 되고, 명령으로 직접 물어도 됩니다. 팀에 이미 지식 베이스가 있고 묻기만 한다면 [기존 팀 지식 베이스에 합류하기](docs/guide/start-a-team-kb.md#기존-팀-지식-베이스에-합류하기)부터 보세요.
+저장소마다 AnchorWiki를 clone할 필요가 없습니다. 에이전트에 플러그인을 한 번만 설치하면 어느 프로젝트 폴더에서나 평소 말로 묻고, 교훈을 남기고, 변경 영향을 확인할 수 있습니다.
 
-## 5분 안에 해 보기
+```sh
+# Claude Code
+claude plugin marketplace add ko-itbuddy/anchorwiki
+claude plugin install anchorwiki@anchorwiki-marketplace
 
-[Git](https://git-scm.com/)과 [uv](https://docs.astral.sh/uv/)만 있으면 됩니다. Python 3.11은 없으면 uv가 내려받습니다.
+# Codex CLI
+codex plugin marketplace add ko-itbuddy/anchorwiki
+codex plugin add anchorwiki@anchorwiki-marketplace
+
+# Antigravity (agy) · Gemini CLI (압축을 푼 폴더 경로)
+agy plugin install <폴더>
+gemini extensions install <폴더>
+
+# 파서 패키지 1회 준비
+anc install parsers --yes
+```
+
+자세한 설정과 주의점은 [AI 플러그인으로 설치하기](docs/guide/install.md#ai-플러그인으로-설치하기)에 있습니다.
+
+**터미널 한 줄 설치 (macOS · Linux CLI)**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ko-itbuddy/anchorwiki/main/install.sh | sh
+```
+
+Windows는 현재 `git clone` + `uv`를 사용합니다. AI에게 설치를 맡기려면:
+
+```text
+https://github.com/ko-itbuddy/anchorwiki 를 현재 폴더에 clone 하고, `uv run scripts/install.py --verify` 를 실행해 검증 결과를 한국어로 알려줘.
+```
+
+<details>
+<summary><b>AI 없이 내장 쇼핑몰 예제로 5분 체험 · 실제 5단 출력 보기</b></summary>
 
 ```bash
 git clone https://github.com/ko-itbuddy/anchorwiki.git
@@ -27,19 +53,7 @@ uv run scripts/install.py --verify
 uv run scripts/answer.py --kb examples/shop/kb "환불 가능 기간은 어디서 검사해?"
 ```
 
-`install.py --verify`는 실행 환경과 예제를 검사만 합니다. uv가 이 폴더 안에 `.venv`를 만드는 것 말고는 아무것도 설치하지 않고, 에이전트 설정도 바꾸지 않습니다.
-
-AI 에이전트도 이 `anchorwiki` 폴더에서 열면 바로 물어볼 수 있습니다. 다른 폴더에서도 쓰려면 [플러그인으로 설치](docs/reference.md#플러그인으로-설치하기)하세요.
-
-AI에게 설치를 맡기려면 아래 문장을 그대로 붙여 넣으세요.
-
-```text
-https://github.com/ko-itbuddy/anchorwiki 를 현재 폴더에 clone 하고, `uv run scripts/install.py --verify` 를 실행해 검증 결과를 한국어로 알려줘.
-```
-
-### 도구가 먼저 찾아 보여 줍니다
-
-`examples/shop`은 지어낸 쇼핑몰입니다. 위에서 실행한 `answer.py`는 AI를 쓰지 않습니다. 프로그램이 질문에 맞는 기록과 원문을 찾아 다섯 부분으로 보여 줍니다. 아래는 그 명령의 실제 출력입니다. 길어서 `…`이 있는 곳은 줄였습니다.
+`examples/shop`은 지어낸 쇼핑몰입니다. `answer.py`는 AI를 쓰지 않고 아래 다섯 부분으로 근거와 원문을 돌려줍니다(`…`는 긴 줄을 줄인 표시).
 
 ````text
 ## 1. 핵심 결과 (DB Query Summary)
@@ -47,9 +61,11 @@ https://github.com/ko-itbuddy/anchorwiki 를 현재 폴더에 clone 하고, `uv 
 - 조회 건수: 근거 사실 **16건**, 관계 경로 **20건**, …
 …
 ## 2. 근거 명세표 (Provenance Table)
+모든 행 · 2026-12-21 또는 그 이전부터 이 저장소에 있음 · …
+…
 | 신뢰도 | ID (타입) | 출처 (Repo/Space) | 위치 (파일:라인/조항/노드) | 원본 링크 | 버전·커밋 해시 | 요약 |
 …
-| `[confirmed:model]` | `fn.shop-code/refunds.py::check_refund_window` (function) | `shop-code` | `refunds.py:12-14` | - | `git:e50ad5b5f4f6 …` … | Allow refunds only within 7 days after payment. … |
+| `[confirmed:model]` | `fn.shop-code/refunds.py::check_refund_window` (function) | `shop-code` | `refunds.py:12-14` | - | `git:e50ad5b5f4f6 …` | Allow refunds only within 7 days after payment. … |
 …
 ## 3. 관계 경로 (Cross-Repo / Graph Edges)
 …
@@ -66,96 +82,106 @@ https://github.com/ko-itbuddy/anchorwiki 를 현재 폴더에 clone 하고, `uv 
 …
 ````
 
-표 한 줄에 얼마나 믿을 수 있는지, 이름, 저장소, 파일과 줄 번호, 커밋, 요약이 들어 있습니다. 4번에는 그 자리에 적힌 코드나 글이 그대로 나옵니다. `[confirmed:model]`은 다른 AI가 검토해 통과시켰고 사람은 보지 않았다는 뜻입니다.
+AI 에이전트는 이 결과를 읽어 신뢰도 표시(`[confirmed:model]`, `[heuristic:미확인]`)와 `파일:줄·커밋`을 그대로 옮겨 답합니다. 형식 검사는 `anc answer --validate-file <파일> --against <출력>`으로 할 수 있습니다.
 
-### AI는 이것을 읽고 정해진 형식으로 답합니다
+</details>
 
-같은 질문을 Claude Code에 했을 때 실제로 받은 답입니다(Claude Sonnet 5.6, 2026년 12월 23일). 여기서도 `…`이 있는 곳만 줄였습니다. AI의 답은 물을 때마다 문장이 달라집니다.
+## 핵심 1 · 화면에서 테이블까지 정적 근거 · 영향 추적 · 위키 간 연결
 
-> 환불 가능 기간은 `shop-code`의 `check_refund_window` 함수(`refunds.py:12-14`)에서 검사합니다. 결제 후 7일 이내면 통과합니다.
->
-> | 신뢰도 | ID (타입) | 출처 | 위치 | 버전·커밋 | 내용 |
-> |---|---|---|---|---|---|
-> | `[confirmed:model]` | `fn.shop-code/refunds.py::check_refund_window` (function) | `shop-code` | `refunds.py:12-14` | `git:e50ad5b5f4f6 blob:9edfa2a3b61c` | 결제 후 7일 이내에만 환불 허용 |
-> | `[confirmed:model]` | `rule.refund_window` (policy_rule) | `shop-docs` | `refund-policy.md#환불 정책 > 환불 가능 기간:1` | `sha:60920e4d2671` | 환불 정책 원문 |
-> | `[heuristic:미확인]` | `fn.shop-code/refunds.py::request_refund` (function) | `shop-code` | `refunds.py:24-29` | `git:fe6f574d64b9 blob:9edfa2a3b61c` | 위 검사를 호출하는 환불 처리 |
->
-> …
->
-> **주의할 점**
-> - `check_refund_window`가 `rule.refund_window`를 구현한다는 **연결 자체**는 `[heuristic:미확인]`입니다. …
-> - …
+```sh
+anc answer "check_refund_window 지우면 어디가 깨져?"
+anc answer "orders 테이블 바꾸면 뭐 봐야 해?"
+anc map --follow orders.receiver_name
+anc answer "orders.receiver_name 이 비면 어디서 문제가 돼?"
+anc answer --every-kb "환불 규정이 뭐야?"
+anc link add rule.refund_api team-docs rule.refund_policy --rel refers_to
+```
 
-AI는 답할 때 이렇게 하라는 지침을 받습니다.
+- **화면 → API → 함수 → 테이블 연결:** 요청이 어느 서버의 어느 함수를 거쳐 어떤 테이블을 읽고 쓰는지 단계마다 근거를 겁니다.
+- **멀티홉 영향(`1b`) · `CRUD` · `NULL` 흐름(`1c`):** 지우거나 바꾸면 닿는 화면·API·예약 작업·큐와 열이 빌 때의 전파 경로까지 정적으로 추적합니다.
+- **추측 금지 & 변경 즉시 감지(`4b`):** 이름이 비슷하다고 잇지 않고 못 이은 곳은 `gap`으로 남깁니다. 원본이 바뀌면 AI 호출 0회로 SHA-256을 대조해 옛 내용과 지금 내용을 나란히 보여 줍니다.
+- **위키 간 연결 (`anc link`):** 상대 위키 원문을 복사하지 않고 고유 `kb.id`로 `refers_to`/`same_as` 연결을 관리하며, `C20_links`가 `same`·`changed`·`gone`·`unchecked` 상태를 감시합니다. GitHub·GitLab·사내 Git이 섞이거나 이름이 겹쳐도 `--as <별칭>`으로 충돌 없이 잇습니다.
+- **외부 도구 & 보안 경계:** Figma·Confluence·Jira를 함께 잇습니다. AnchorWiki 프로그램 자체는 코드를 외부로 보내지 않으며, AI 에이전트로 질문할 때만 읽은 내용이 그 AI 제공사 약관을 따라 전송됩니다.
 
-- 신뢰도 표시는 도구가 보여 준 그대로 옮깁니다.
-- 근거마다 파일과 줄 번호, 커밋이나 문서 버전을 적습니다.
-- 근거가 없는 말에는 `미확인`이라고 적습니다.
-- 기록이 없으면 지어내지 않고 없다고 말합니다.
+## 핵심 2 · 틀린 길로 밤새지 않는 자가 발전 루프 (`anc log`)
 
-근거를 찾아 보여 주는 것은 프로그램이고, 이 형식은 AI에게 지침으로 시키는 것입니다. **AI가 지침을 지켰는지 저절로 검사하지는 않습니다.** 저장한 답은 `answer.py --validate-file <파일>`로 형식을 볼 수 있습니다. `--against`로 도구의 결과까지 주면 표시와 버전도 비교합니다. 문장의 내용이 맞는지는 이 검사로 알 수 없으니, 중요한 답은 적힌 파일과 줄을 열어 비교하세요.
+**잘못된 방향으로 밤새 수십만 토큰을 태우는 것보다, 시작 전 0.5초·수백 토큰으로 맞는 길을 짚고 가는 편이 훨씬 싸고 빠릅니다.**
 
-각 부분의 자세한 설명은 [물어보기](docs/guide/ask.md#명령으로-묻기)에, 표시의 뜻은 [답에 붙는 표시 읽기](docs/guide/badges.md)에 있습니다.
+| 교훈 없이 작업할 때 | `anc log` 자가 발전 루프와 함께할 때 |
+|---|---|
+| 1. 토큰을 아낀다며 지난 실수를 안 보고 바로 착수 | 1. 시작 전 `anc log lessons --files <수정 파일>` **0.5초·수백 토큰** 호출 |
+| 2. 이미 겪었던 환경·예외 함정을 다시 밟음 | 2. **지금 만지는 파일에 걸린 교훈 최대 3줄**만 정확히 주입 |
+| 3. 틀린 가설로 밤새 돌며 시간·토큰을 날리고 원복 | 3. 첫 턴부터 맞는 방향으로 진행해 재작업 차단 |
+
+```sh
+anc log learn "중복 웹훅으로 결제가 두 번 잡혔다" "결제 웹훅은 멱등성 키를 먼저 검사한다" \
+  --project pay --when "결제 웹훅을 고칠 때" --files src/pay/webhook.py
+anc log lessons --files src/pay/webhook.py
+anc log add done "[pay] 결제 타임아웃 재시도 조건 정리"
+anc log ask --when 7d
+anc log share <id> --to @team-lessons
+```
+
+시키지 않아도 수정 요청·반복 실패를 즉시 기록하고, 적은 세션이 스스로 확정하지 못하도록 독립 검토를 거치며, 교훈을 적은 뒤 코드가 바뀌면 낡았다고 경고합니다. 기존 확정 교훈을 덮어쓰지 않고 `--corrects`로 제안합니다. 자세한 내용: [작업 일지와 교훈](docs/work-log.md)
+
+## 다른 위키·코드 지식 도구와 비교
+
+| 비교 항목 | 수동 팀 위키<br>(Notion · Confluence) | 클라우드 AI 위키<br>(DeepWiki류) | 벡터 코드 검색 · RAG<br>(임베딩 DB) | 로컬 마크다운 기억<br>(`CLAUDE.md` · Obsidian) | **AnchorWiki**<br>(정적 KAG + Git SQL) |
+|---|---|---|---|---|---|
+| **실행 위치·보안** | 클라우드 서버 | 외부 업로드 필요 | 임베딩 API·벡터 DB | 내 컴퓨터 | **100% 로컬** (서버·벡터 DB·API 키 0개) |
+| **화면→API→DB 추적** | 수동 작성 | AI 설명 문장 | 비슷한 조각만 검색 | 추적 없음 | **멀티홉 영향·`CRUD`·`NULL` 정적 확정** |
+| **근거·환각 통제** | 수동 링크 | 추측 혼재 가능 | "근처" 청크 제시 | 프롬프트 의존 | **`파일:줄·커밋` 고정 + `미확인`/`gap` 분리** |
+| **변경 다음 날 신선도** | 즉시 낡음 | 재색인 전 옛 설명 | 구/신 청크 혼재 | 직접 수정 전까지 유지 | **AI 0회 SHA-256 비교·옛/새 나란히 대조** |
+| **다중 레포·티켓·화면** | 문서만 분리 | 단일 레포 중심 | 코드 청크 위주 | 폴더 메모 위주 | **다중 Git + Figma·Confluence·Jira 통합** |
+| **교훈·자가 발전** | 수동 정리 | 없음 | 없음 | 파일 비대화·토큰 급증 | **`anc log` 파일별 3줄 호출·유통기한 경고** |
+
+**정직한 선택 기준**
+- **잘 맞는 곳:** 여러 저장소·정책 문서·티켓을 AI 에이전트와 매일 정확히 조회하고 검증하는 팀.
+- **다른 도구가 나은 곳:** 비개발 직군용 자유 서사 포털은 Notion·Confluence, 공개 오픈소스 훑어보기는 클라우드 AI 위키가 편합니다. 미지원 언어·동적 SQL은 추측하지 않고 `gap`/`모름`으로 남깁니다.
 
 ## 하고 싶은 일별 안내
 
-1~5번은 순서대로 이어지며, 지어낸 서점을 예로 씁니다. 지식 베이스를 만드는 사람은 차례대로 따라 하세요. 묻기만 하는 사람은 [합류하기](docs/guide/start-a-team-kb.md#기존-팀-지식-베이스에-합류하기), [물어보기](docs/guide/ask.md), [답에 붙는 표시 읽기](docs/guide/badges.md)만 보면 됩니다.
+1. [팀 지식 베이스 시작하기](docs/guide/start-a-team-kb.md) · 2. [저장소 연결·지도 그리기](docs/guide/connect-repositories.md) · 3. [빈 곳 채우기](docs/guide/fill-gaps.md) · 4. [물어보기](docs/guide/ask.md) · 5. [바뀐 뒤에 맞추기](docs/guide/update.md)
+6. [답에 붙는 표시 읽기](docs/guide/badges.md) · 7. [다른 도구에서 옮겨 오기](docs/guide/import-items.md) · 8. [위키 나누기 vs 하나로 묶기](docs/guide/one-wiki-or-many.md)
+9. [작업 일지와 교훈](docs/work-log.md) · 10. [회사 환경·Git 서비스별 보안 설정](docs/guide/company-security.md) · 11. [대용량 파일·클라우드 저장소 (git-annex · S3 · NCP · Drive)](docs/guide/large-files.md)
 
-1. [팀 지식 베이스 시작하기](docs/guide/start-a-team-kb.md)
-2. [저장소를 연결하고 지도 그리기](docs/guide/connect-repositories.md)
-3. [빈 곳 채우기](docs/guide/fill-gaps.md)
-4. [물어보기](docs/guide/ask.md)
-5. [바뀐 뒤에 맞추기](docs/guide/update.md)
-6. [답에 붙는 표시 읽기](docs/guide/badges.md)
+더 자세한 규격: [자세한 설정](docs/reference.md) · [아키텍처](docs/architecture.md) · [RAG vs CAG vs KAG](docs/rag-vs-cag-vs-kag.md) · [변경 기록](CHANGELOG.md) · [기여하기](CONTRIBUTING.md)
 
-## 필요한 것
+<details>
+<summary><b>필요한 것 · 언어 서버 · 검증 범위</b></summary>
 
 | 하려는 일 | 필요한 것 |
 |---|---|
-| 문서와 코드를 모아 묻기 | Git, uv, Python 3.11 이상 |
-| 지도 그리기 | 위의 것과, 코드에 쓴 언어의 분석 프로그램(언어 서버) |
-| 빈 곳 채우기 | 위의 것과, Claude Code 같은 AI 에이전트 |
+| 문서·코드 모아 묻기 | Git, uv, Python 3.11 이상 |
+| 지도 그리기 | 위 항목 + 언어별 언어 서버 (`anc install <이름> --yes`) |
 
-언어 서버는 지도를 그릴 때만 필요합니다. `uv run scripts/anc.py install <설치 이름>`은 출처와 크기를 먼저 보여 주고, `--yes`를 붙여야 내려받습니다.
-
-| 읽을 코드 | 설치 이름 | 설치된 크기 | 먼저 있어야 하는 것 |
+| 읽을 코드 | 설치 이름 | 크기 | 선행 조건 |
 |---|---|---|---|
-| TypeScript·JavaScript | `typescript` | 26 MB | Node 20 이상 |
-| Java | `java` | 51 MB(내려받는 크기) | Java 21 이상 |
-| Spring | `spring`과 `java` 둘 다 | `spring` 88 MB(내려받는 크기) | Java 21 이상 |
-| PHP·Laravel | `php` | 117 MB | Node. 이 서버(Intelephense)는 오픈소스가 아닙니다. 사용 조건은 패키지의 `LICENSE.txt`를 보세요 |
-| Vue | `vue` | 48 MB | Node |
-| Angular | `angular` | 53 MB | Node 22.22.3 이상의 22, 24.15 이상의 24, 또는 26 이상 |
-| Python | `python` | 19 MB | Node |
+| TypeScript·JavaScript | `typescript` | 26 MB | Node 20+ |
+| Java / Spring | `java` (51 MB) · `spring` (88 MB) | 내려받기 기준 | Java 21+ |
+| PHP·Laravel | `php` | 4.8 MB | PHP 8.2+ (`mbstring`, `posix`, `tokenizer`; Windows는 파서만 사용) |
+| Vue / Angular / Python | `vue` (48 MB) · `angular` (53 MB) · `python` (19 MB) | 설치 크기 | Node (`angular`는 22.22.3+, 24.15+, 26+) |
 
-메모리는 Java 쪽이 가장 많이 씁니다. 공개 예제 두 개(Spring 서버와 Angular 화면, 코드 파일 335개)의 지도를 처음 그릴 때 43.5초가 걸렸고 메모리를 약 1.7 GB까지 썼습니다. 12코어, 메모리 36 GB인 Mac에서 한 번 잰 값입니다. 바뀐 것이 없으면 다시 그리는 데 1.4초, 질문 하나에 1초쯤 걸렸습니다.
+- **공개 실제 코드로 확인:** TS/Angular → Spring·Laravel 연결, FastAPI·NestJS·Express API, 함수 호출, Java/Laravel/Python 테이블 접근, MySQL·PostgreSQL DDL.
+- **지어낸 예제로만 확인:** Django·SQLAlchemy·Prisma·TypeORM, TS 내 SQL, 큐(RabbitMQ·Kafka·SQS), React Native, OWASP Noir 연동.
+- **측정 요약:** 함수-테이블 연결 251개 오탐 0개, 빈 곳 채우기 57개 중 53개 응답(정답 대조 오답 0개·4개 보류), 고의 오답 10개 중 확정 0개(표본이 작아 완전 무오류를 뜻하진 않음). Kotlin·Go·C# 및 동적 SQL은 아직 읽지 못합니다.
 
-1.0.0 전의 새 버전은 macOS에서 자동 시험을 모두 통과해야 냅니다. Windows와 Linux에서도 쓰도록 만들지만, 버전마다 시험하지는 않습니다. 1.0.0부터는 세 운영체제에서 모두 통과해야 냅니다. 큰 회사 저장소에서 얼마나 걸리는지는 아직 재지 못했습니다.
+</details>
 
-## 어디까지 확인했나
+<details>
+<summary><b>막혔을 때 (종료코드 4 · 사내 인증서 · Windows UTF-8 · hooks)</b></summary>
 
-| | 읽는 것 |
-|---|---|
-| **공개된 실제 코드로 확인** | 화면(TypeScript, Angular)의 요청과 Spring·Laravel 서버의 연결 · 저장소 안의 함수 호출(Vue 템플릿과 React 이벤트 포함) · Java(JDBC, JPA, Spring Data, MyBatis)와 Laravel(Eloquent)이 읽고 쓰는 테이블 · Python 코드 속 SQL · MySQL과 PostgreSQL 테이블 정의 |
-| **지어낸 예제로만 시험** | Django, Flask-SQLAlchemy, SQLAlchemy, Prisma, TypeORM의 테이블 · TypeScript 코드 속 SQL · Spring과 Laravel 서버가 다른 서버를 부르는 HTTP 요청 · RabbitMQ, Kafka, Laravel 작업 큐 |
+- **종료코드 `4`:** 원격 저장소를 확인하지 못해 멈춘 것입니다. 접속을 확인하거나 `git was not started`가 나오면 [처음 여는 폴더](docs/reference.md#처음-여는-폴더와-받은-kb)를 보세요.
+- **`check.py`가 `empty input`으로 실패:** 새 위키에서는 정상입니다.
+- **`UnknownIssuer` 오류:** 사내 보안 프록시 환경입니다. 명령 앞에 `UV_SYSTEM_CERTS=1`(PowerShell: `$env:UV_SYSTEM_CERTS = "1"`)을 붙이고, `anc install parsers` 실패 시 `--system-certificates`를 쓰세요. 언어 서버는 `SSL_CERT_FILE` / `NODE_EXTRA_CA_CERTS`에 사내 PEM 경로를 지정합니다.
+- **Windows PowerShell 한글 깨짐:** `[Console]::OutputEncoding = [Text.Encoding]::UTF8`을 실행하세요.
+- **`map.py` 언어 서버 누락:** `anc install <이름> --yes`로 설치하세요.
+- **`build.py` 중단:** `kb.db` 직접 수정이 감지된 것입니다. 버려도 되면 `build.py --discard-db-changes`를 실행하세요.
 
-**함수와 테이블의 연결:** 공개 예제에서 251개를 찾았습니다. AnchorWiki를 개발하는 AI 에이전트가 코드와 대조했고, 틀린 연결은 없었습니다. 빠뜨린 연결은 세지 않았습니다.
+</details>
 
-**AI가 채운 빈 곳:** 공개 예제 일곱 개의 빈 곳 57개를 AI에게 맡겼습니다. AI는 53개에 답하고 4개는 근거가 모자라 비워 두었습니다. 53개를 미리 정해 둔 정답과 비교하니 틀린 것은 0개였습니다. 다만 53개는 적어서 오류가 없다고 단정할 수 없습니다. 실제 오류율이 5.5%쯤이어도 53개가 모두 맞을 수 있습니다. 5.5%는 측정값이 아닙니다. 57개는 무작위로 뽑지 않고 예제마다 목록 앞에서부터 골랐습니다. 이 빈 곳들은 이전 버전에서 60개로 한 번 시험했던 것과 같습니다. 그 뒤 AI에게 주는 지침을 고쳤으니 처음 보는 문제로 시험한 결과는 아닙니다. 57개인 것은 새 버전의 목록에서 빈 곳 몇 개가 빠졌기 때문입니다.
-
-**틀린 행을 거르는 검토:** 일부러 넣은 틀린 행 10개 중 확정된 것은 없었습니다. AI 검토가 9개를 걸러 냈고, 하나는 근거가 모자라 보류했습니다. 보류한 하나는 주소가 두 서버에 똑같이 맞는 경우인데, 사람이 확인해야만 확정됩니다. 이전 버전에서는 이 경우 하나를 놓쳤습니다(12개 중 11개). 10개는 적은 수라 틀린 행이 통과하지 않는다고 단정할 수는 없습니다.
-
-아직 읽지 못하는 것도 있습니다. 지도는 지금 TypeScript, JavaScript, Vue, Angular 템플릿, Java, PHP, Python을 읽습니다. Kotlin, Go, C# 같은 다른 언어 파일은 읽지 않은 파일로 셉니다. 실행 중에 만들어지는 SQL과 주소, Knex·Sequelize·Drizzle 같은 쿼리 도구도 아직 읽지 못합니다. 그래서 답에 근거가 없어도 그런 기능이 없다는 뜻은 아닙니다. 읽을 수 있는 언어와 도구는 차근차근 늘려 갈 계획입니다.
-
-## 막혔을 때
-
-- **종료코드 `4`:** 원격 저장소를 확인하지 못했습니다. 오래된 내용으로 답하는 대신 멈춘 것입니다. 메시지에 나온 저장소에 접속되는지 보고 다시 실행하세요. `git was not started`나 `names places outside its own repository`가 나오면 [처음 여는 폴더](docs/reference.md#처음-여는-폴더와-받은-kb)를 보세요.
-- **`check.py`가 `empty input`으로 실패:** 새 지식 베이스에서는 정상입니다. 아직 비어 있는 항목을 알려 주는 것입니다.
-- **`UnknownIssuer` 오류:** 회사 보안 프로그램이 통신을 검사하는 환경입니다. 명령 앞에 `UV_SYSTEM_CERTS=1`을 붙이세요. Windows PowerShell에서는 먼저 `$env:UV_SYSTEM_CERTS = "1"`을 실행합니다.
-- **`map.py`가 언어 서버가 없다며 멈춤:** 메시지에 나온 `anc install ...`은 `uv run scripts/anc.py install ...`로 바꿔 실행하세요. 방법은 [지도 그리기](docs/guide/connect-repositories.md)에 있습니다.
-- **`build.py`가 멈춤:** 누가 `kb.db`를 직접 고쳤습니다. 메시지에 나온 복사본을 확인하세요. 버려도 되는 내용이면 `build.py --discard-db-changes`를 실행합니다.
-
-## 어떻게 저장되나
+<details>
+<summary><b>어떻게 저장되나 (Git SQL + 로컬 SQLite)</b></summary>
 
 <!-- tables: written by tests/draw_tables.py -->
 
@@ -207,62 +233,10 @@ erDiagram
 
 <!-- /tables -->
 
-사실 하나가 `node` 한 줄이고, 사실과 사실의 관계가 `edge` 한 줄입니다. 둘 다 `evidence`에 근거를 답니다. 그림에는 `node` 쪽 선만 그렸습니다. 근거에는 파일, 줄 번호, 원문의 해시가 있어서 원본이 바뀌면 알 수 있습니다. `review`는 확인한 결과를, `row_time`은 언제 적고 고쳤는지를 담습니다.
+원본은 Git에 저장하는 `dumps/*.sql` 텍스트이고, 검색용 `kb.db`(SQLite)는 각 컴퓨터에서 이 파일로 다시 만듭니다. 원문 전체는 Git에 올라가지 않으며 위치·해시·요약만 공유됩니다.
 
-원본은 Git에 함께 올리는 SQL 텍스트 파일입니다. 검색에 쓰는 SQLite 파일은 거기서 만들어 냅니다. 모든 테이블과 열은 [테이블 구조](docs/reference.md#테이블-구조와-바꿔-쓰기)에 있습니다.
+</details>
 
-## 기본으로 읽는 것과 다른 도구 연결하기
+## 면책 · 라이선스
 
-Git 저장소의 코드, 문서, 법령·규정, 논문, 웹 페이지 저장본을 읽습니다. Figma, Confluence, Jira에서 가져오는 연결 부품도 들어 있습니다. 다른 도구를 연결하는 방법은 [자세한 설정과 규격](docs/reference.md#다른-도구-연결하기)에 있습니다.
-
-## 함께 쓰면 좋은 도구
-
-[JAO](https://github.com/ysu7120-lab/Jev-Agent-auto-Orchestration)는 요청을 보고 어느 AI 모델에 얼마나 깊이 맡길지 정하는 Claude Code 플러그인입니다. MIT 라이선스로 공개돼 있습니다. AnchorWiki는 답의 근거를 찾고, JAO는 그 일을 할 모델을 고릅니다. 맡은 일이 달라서 함께 쓸 수 있습니다. Claude Code에서 이렇게 설치합니다.
-
-```
-/plugin install jao-orchestrator --marketplace ysu7120-lab/Jev-Agent-auto-Orchestration
-```
-
-AnchorWiki는 JAO 없이도 똑같이 동작하며, JAO를 저절로 설치하지 않습니다.
-
-- **키 없이 쓸 때:** JAO는 TypeSafe에 아무것도 보내지 않습니다. Claude Code에 들어 있는 분류기를 쓰며, 권하거나 생각의 깊이를 올리기만 합니다. 회사 자료를 다룬다면 이렇게 쓰세요.
-- **TypeSafe 키를 넣을 때:** 요청 문장과 직전 요청 몇 개(각각 160자까지)가 TypeSafe 서버로 갑니다. "그렇게 해" 같은 짧은 승인에는 AI가 바로 앞에 한 답의 끝 300자도 함께 갑니다. 그 답에는 지식 베이스의 내용이 들어 있을 수 있습니다. 따로 켜는 기능은 더 많이 보냅니다. 전체 목록은 [JAO의 설명](https://github.com/ysu7120-lab/Jev-Agent-auto-Orchestration/blob/main/plugins/jao-orchestrator/README.md#privacy)에 있습니다.
-- **확인한 것:** AnchorWiki 0.4.0과 JAO 0.13.0을 키 없이 함께 켜고 `examples/shop`에 물었습니다. 같은 질문에는 JAO가 있든 없든 같은 근거가 나왔고, `kb-reader`가 쓰는 모델도 바뀌지 않았습니다. 키를 넣은 상태는 확인하지 않았습니다.
-
-## 더 읽을 것
-
-- [자세한 설정과 규격](docs/reference.md): 에이전트별 파일과 모델, 동기화 설정, 테이블 구조, Figma·Confluence·Jira
-- [구조 설명](docs/architecture.md) · [구조 그림](docs/diagrams/kag-architecture.html) · [테이블 그림](docs/reference.md#테이블-구조와-바꿔-쓰기) · [외부 자료 규격](docs/conventions.md)
-- [변경 기록](CHANGELOG.md) · [기여 가이드](CONTRIBUTING.md) · [보안 문제 알리기](SECURITY.md)
-
-앞으로 할 일은 지식 지도를 눈으로 보는 데스크톱 프로그램(Rust), 연결 부품 추가(Notion, Linear, GitLab), 번역 확충입니다.
-
-## AnchorWiki를 만든 이유
-
-RAG는 비슷해 보이는 조각을 가져다 그럴듯하게 지어내곤 했습니다. 자료를 통째로 넣는 CAG는 자료가 늘수록 비용도 늘었습니다. 애써 모은 지식이 정해진 형식 없이 저장되는 것도 싫었습니다.
-
-2026년 8월부터 연구하고 있습니다. 여러 방법을 써 보다 보니 [KAG(지식 증강 생성)](https://github.com/openspg/kag)와 비슷해졌습니다. 그래서 KAG의 장점을 가져와 현재 위키 기능에 추가하였습니다. 실제로 쓰면서 좋았던 점을 모아 만듭니다.
-
-지식은 정해진 형식에 맞아야 저장되고, 답에는 어디서 온 말인지 붙습니다. 확인되지 않은 것은 "미확인"이라고 적습니다.
-
-일은 정적 분석 도구가 먼저 합니다. 바뀐 것을 가려내고 필요한 것을 찾아 두면, AI는 그 결과를 읽고 설명합니다.
-
-앞으로 성능은 높이고, 토큰 소모량과 할루시네이션(AI가 사실이 아닌 답을 지어내는 것)은 계속해서 줄여 나갈 계획입니다.
-
-RAG, CAG와 어떻게 다른지는 [비교 문서](docs/rag-vs-cag-vs-kag.md)에 있습니다. 이전 이름은 KAG Wiki Harness입니다.
-
-## 면책
-
-AnchorWiki는 있는 그대로 제공합니다. 지식 베이스에는 등록한 문서의 본문과 Python 코드가 조각으로 나뉘어 그대로 들어갑니다. 다른 언어의 코드에서도 이름, 테이블과 컬럼의 설명, 서버 주소 같은 내용이 들어갑니다([무엇이 들어가는지](docs/guide/start-a-team-kb.md#2-저장소에-무엇이-올라가는지-알아-두기)). 비밀번호나 키로 알아본 값이 든 조각은 빼지만 모두 알아보지는 못하고, 이름이나 연락처, 그 밖의 기밀은 가려내지 않습니다. 무엇을 넣고 누구에게 보여 줄지는 사용하는 사람이 정하고 책임집니다. 공개 저장소로 올리는 것을 막는 검사는 실수를 줄여 줄 뿐, 유출을 막는다고 보장하지 않습니다.
-
-기밀 유출을 포함해 AnchorWiki를 써서 생긴 손해에 대해, 만든 사람은 법이 허용하는 범위에서 책임지지 않습니다. 정확한 조건은 [LICENSE](LICENSE)의 "No Liability"를 따릅니다.
-
-## 라이선스
-
-- 본 저장소 라이선스: **[Elastic License 2.0](LICENSE)**. 회사에서 업무에 쓰는 것을 포함해 무료로 쓰고, 고치고, 다른 사람에게 줄 수 있습니다. 소스는 공개되어 있지만 오픈소스 라이선스는 아닙니다. 정확한 조건은 `LICENSE` 파일을 따릅니다.
-  - **클라우드 서비스로 제공할 수 없습니다.** AnchorWiki를 다른 사람에게 호스팅 서비스나 관리형 서비스로 제공하려면 유료 라이선스가 필요합니다. GitHub에서 [ko-itbuddy](https://github.com/ko-itbuddy)에게 문의하세요.
-  - **다른 사람에게 줄 때:** 라이선스를 함께 주고, 저작권과 라이선스 표시를 그대로 둡니다. 고쳤다면 고쳤다고 적습니다.
-  - **Anthropic, PBC와 그 계열사:** 유료 라이선스가 필요합니다.
-- 함께 쓰는 도구의 라이선스: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
-
-[![Star History Chart](https://api.star-history.com/svg?repos=ko-itbuddy/anchorwiki&type=Date)](https://star-history.com/#ko-itbuddy/anchorwiki&Date)
+AnchorWiki는 있는 그대로 제공됩니다. 비밀값 탐지는 완벽하지 않으므로 공개 범위(`visibility`)와 보안 설정은 사용자가 직접 확인해야 합니다([보안 문제 알리기](SECURITY.md)). 라이선스는 **[Elastic License 2.0](LICENSE)** 입니다(업무·사내 무료 사용·수정·배포 가능, 호스팅/클라우드 서비스 제공 및 Anthropic, PBC와 계열사는 유료 라이선스 필요 · [제3자 라이선스](THIRD_PARTY_LICENSES.md)).

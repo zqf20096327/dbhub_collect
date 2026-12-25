@@ -104,15 +104,17 @@ flowchart LR
     scraper["scraper<br/>NestJS"]
   end
 
+  api --> mail(["Email"])
+  worker --> mail
+  worker --> services(["NBU rates,<br/>Google Translation"])
   redis -->|"scrape"| scraper
   scraper -->|"ingest"| redis
-  scraper --> platforms(["Course platforms"])
-  worker --> services(["NBU rates,<br/>Google Translation"])
-  worker --> mail(["Email"])
-  api --> mail
+  scraper --> platforms(["Coursera, edX, EdEra,<br/>Projector, Diia.Osvita"])
+  scraper --> proxy["Proxy with<br/>a Ukrainian address"]
+  proxy --> proxied(["Udemy, Prometheus"])
 ```
 
-The scraper talks to the core only through two Redis queues over a private network. It has no access to PostgreSQL or Elasticsearch, so it runs on its own server.
+The scraper talks to the core only through two Redis queues over a private network. It has no access to PostgreSQL or Elasticsearch, and its Redis user can use only those queues and the consoles of its runs, so it runs on its own server.
 
 1. **Start.** The core puts a job in the `scrape` queue, on schedule or when an admin clicks "Run now".
 2. **Scrape.** The scraper reads the course list and the course pages, then sends courses in batches to the `ingest` queue.
@@ -120,16 +122,36 @@ The scraper talks to the core only through two Redis queues over a private netwo
 4. **Decide.** The catalog changes only after the whole run succeeds. Too many errors, an empty list or a list ten times shorter than the catalog rejects the run.
 5. **Publish.** The worker updates the catalog, the price history and the search index, then sends price-drop emails and translates new texts.
 
+Monitoring stands beside it on the core server (Prometheus here is the monitoring tool, not the course platform of the same name):
+
+```mermaid
+flowchart LR
+  admin(["Owner"]) -->|"SSH tunnel"| grafana["Grafana"]
+
+  subgraph monitoring["Monitoring, closed from outside"]
+    grafana --> metrics[("Prometheus<br/>metrics")]
+    grafana --> loki[("Loki<br/>logs")]
+    alloy["Alloy"] --> loki
+  end
+
+  metrics --> apps["api, worker"]
+  metrics --> node["node-exporter<br/>the server, containers"]
+  alloy --> journal[("system journal<br/>container logs")]
+  worker["worker"] -->|"email about failures"| admin
+  uptime["Google Cloud<br/>uptime check"] -->|"/health"| site["the site"]
+  uptime -->|"email about failures"| admin
+```
+
 ### Stack
 
-| Part           | Technologies                                                                                     |
-| -------------- | ------------------------------------------------------------------------------------------------ |
-| Site           | Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4                              |
-| API and worker | NestJS 12, TypeORM 1, BullMQ 6                                                                   |
-| Scraper        | NestJS 12, a custom HTTP engine, zod                                                             |
-| Data           | PostgreSQL 19, Elasticsearch 9 with a Ukrainian analyzer, Redis 8                                |
-| Tooling        | TypeScript 6, pnpm workspaces, Vitest, Playwright, oxlint, ESLint, knip, Prettier, prek          |
-| Infrastructure | Docker Compose, Caddy, OpenTofu and Ansible on Google Cloud, Prometheus, Grafana, GitHub Actions |
+| Part           | Technologies                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| Site           | Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4                                    |
+| API and worker | NestJS 12, TypeORM 1, BullMQ 6                                                                         |
+| Scraper        | NestJS 12, a custom HTTP engine, zod                                                                   |
+| Data           | PostgreSQL 19, Elasticsearch 9 with a Ukrainian analyzer, Redis 8                                      |
+| Tooling        | TypeScript 6, pnpm workspaces, Vitest, Playwright, oxlint, ESLint, knip, Prettier, prek                |
+| Infrastructure | Docker Compose, Caddy, OpenTofu and Ansible on Google Cloud, Prometheus, Loki, Grafana, GitHub Actions |
 
 ## Project structure
 
@@ -158,7 +180,7 @@ coursehub/
 │   │   ├── src/
 │   │   │   ├── adapters/       one folder per platform, plus a fixture adapter for demo data
 │   │   │   └── engine/         HTTP client, robots.txt, adaptive pace, statistics, raw archive
-│   │   └── scripts/            what platforms allow from the current IP
+│   │   └── scripts/            what platforms allow from the current IP, raw responses of a run
 │   └── web/                    Next.js site and admin panel
 │       └── src/
 │           ├── app/[lang]/     every page, in both languages
@@ -174,15 +196,15 @@ coursehub/
 │   ├── ansible/                server setup and deployment
 │   ├── caddy/                  reverse proxy
 │   ├── elasticsearch/          image with the Ukrainian analyzer
-│   ├── monitoring/             Prometheus settings, Grafana dashboards
+│   ├── monitoring/             Prometheus, Loki and Alloy settings, Grafana dashboards
 │   ├── postgres/               the site's database role, moving to a new major version
 │   └── tofu/                   Google Cloud: network, servers, snapshots, monitoring
 ├── scripts/                    checks for the git hooks and CI
-├── .github/                    CI, Scorecard, Dependabot, README screenshots
+├── .github/                    CI, CodeQL, Scorecard, Dependabot, README screenshots
 ├── Dockerfile                  api, scraper and web images (one file, three targets)
 ├── compose.yaml                local PostgreSQL, Redis, Elasticsearch and Mailpit
 ├── compose.prod.yaml           core server
-├── compose.monitoring.yaml     Prometheus and Grafana beside it
+├── compose.monitoring.yaml     Prometheus, Loki and Grafana beside it
 └── compose.scraper.yaml        scraper server
 ```
 
@@ -253,21 +275,21 @@ pnpm infra:down            # stop the containers; the data stays in the volumes
 
 <br>
 
-| Platform    | Where the data comes from                                                                                                  | What it gives                                                  |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Coursera    | topic pages from the sitemap (popular courses) and schema.org `Course` on the course page                                  | rating, level, syllabus, instructors, type of access           |
-| Udemy       | the JSON of category pages and course details that the site itself reads                                                   | price and discount for Ukraine (via a proxy), rating, students |
-| edX         | the sitemap (largest topics) and schema.org `Course` on the course page                                                    | certificate price, schedule, university, instructors           |
-| Projector   | the Next.js data of the catalog page and course pages                                                                      | prices in hryvnias, start date                                 |
-| Diia.Osvita | the Nuxt state of the catalog and series pages (read as data, never executed)                                              | topic, syllabus, experts, duration from ECTS credits           |
-| EdEra       | the public course list of its LMS (the whole catalog in two requests) and topics from its WordPress site, matched by title | prices in hryvnias, duration, number of students, certificate  |
-| Prometheus  | the Open edX course list, each course's page on the site and PLUS bundle prices from the public WooCommerce Store API      | topic, duration, language, prices in hryvnias, start date      |
+| Platform    | Where the data comes from                                                                                                  | What it gives                                                                                 |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Coursera    | topic pages from the sitemap (popular courses) and schema.org `Course` on the course page                                  | rating, level, syllabus, instructors, type of access                                          |
+| Udemy       | the JSON of category pages and course details that the site itself reads                                                   | price and discount for Ukraine (via a proxy), rating, students                                |
+| edX         | the sitemap (largest topics) and schema.org `Course` on the course page                                                    | certificate price, schedule, university, instructors; the language is detected from the texts |
+| Projector   | the Next.js data of the catalog page and course pages                                                                      | prices in hryvnias, start date                                                                |
+| Diia.Osvita | the Nuxt state of the catalog and series pages (read as data, never executed)                                              | topic, syllabus, experts, duration from ECTS credits                                          |
+| EdEra       | the public course list of its LMS (the whole catalog in two requests) and topics from its WordPress site, matched by title | prices in hryvnias, duration, number of students, certificate                                 |
+| Prometheus  | the Open edX course list, each course's page on the site and PLUS bundle prices from the public WooCommerce Store API      | topic, duration, language, prices in hryvnias, start date                                     |
 
 The bot introduces itself as `CourseHubBot` and links to the site's `/bot` page. That page explains what the bot reads, how fast, and how to block it. Every adapter uses the same engine (`apps/scraper/src/engine`):
 
 - robots.txt as defined by RFC 9309, `Crawl-delay` included;
 - one request at a time per host, with an adaptive pause: never below the source's minimum or `Crawl-delay`, and longer when responses slow down;
-- redirects that go through the new host's own robots.txt and pace;
+- redirects that go through the new host's own robots.txt and pace, and never to an internal address;
 - growing pauses between retries of temporary errors, and support for `Retry-After`. A challenge page or a block (401, 403, Cloudflare) stops the source as "Blocked", a status separate from errors;
 - a request budget for every run and checks of the data format (zod). A changed format stops the run instead of damaging the catalog;
 - statistics for every run in the admin panel: requests by status, pause per host, most common errors, how many courses have each field;
@@ -286,6 +308,8 @@ A platform's first successful live run removes its demo courses. `pnpm demo:prun
 <br>
 
 An error in one course (no title, an unknown currency, a duplicate in the list) is recorded for that course and does not stop the run; the stop-loss decides about the run as a whole. A course missing from three successful runs in a row is hidden as stale, not deleted. It can still be opened by its link and from saved courses, marked as no longer tracked. Runs that could not read the whole course list mark no course as missing.
+
+When a field (the price, the language, the rating) disappears from many courses of a platform at once, the source has changed, not the courses. The catalog then keeps the known values, the run names the field, and the owner gets an email.
 
 If a platform has more courses than the source's limit, the catalog holds its current first N courses. A course that falls outside the limit is hidden in the same way, and the run's message names both possible reasons.
 
@@ -366,7 +390,7 @@ Guests can search and compare. Signing in is needed only to follow a price: a di
 - **Sessions.** An access JWT (15 minutes) and a refresh JWT are stored in `httpOnly`, `SameSite=Lax` cookies. With "Remember me" the refresh token lasts 30 days; otherwise until the browser closes, for a day at most. Every renewal issues a new pair, and Redis remembers used refresh tokens. If a used token appears again after a 30-second window for parallel requests, it may have been stolen, so all of the user's sessions end. Signing out revokes the session's refresh token. Changing or resetting the password ends all other sessions. After a revocation, an access token that is still valid works for at most 15 more minutes.
 - **Passwords.** Stored only as bcrypt hashes (cost 12, up to 72 bytes, which is 36 Cyrillic letters). A reset token works once, for one hour, and is stored as a hash.
 - **Requests from other sites.** Requests that change data are rejected by their `Sec-Fetch-Site` and `Origin` headers, on top of `SameSite=Lax`.
-- **Rate limits.** Every API route accepts 120 requests a minute from one IP address. Stricter limits cover sign-up and sign-in (10), password resets (3), and password changes and account deletion (5, also counted per account). The site's own server-side rendering is not counted.
+- **Rate limits.** Every API route accepts 120 requests a minute from one IP address. Stricter limits cover sign-up and sign-in (10), password resets (3), and password changes and account deletion (5, also counted per account). From any number of IP addresses, one account accepts 50 sign-in attempts an hour, and one mailbox gets a reset letter at most every 5 minutes and 5 a day. The site's own server-side rendering is not counted.
 - **Headers.** Pages have a Content-Security-Policy that allows resources from the site itself only.
 
 </details>
@@ -398,9 +422,9 @@ The admin panel (`/ua/admin`, `/en/admin`) has:
 - a console for every run, updated every second while it goes on: each request with its status, time, size and pause, each course read, every batch, the core's price conversions and how the run closed. Both the scraper and the core write it to a Redis stream per run (the last 2,000 lines, kept for 7 days); the page words it in its own language;
 - mapping of unmapped categories.
 
-Every 15 minutes the worker looks for failed, blocked or missing scheduled runs, a silent scraper, course lists that stay incomplete, full disks, old backups and outdated exchange rates. It emails problems to `ALERT_EMAIL`: a one-off problem once, a lasting one once a day. If the address is empty, problems are only logged. An uptime check in Google Cloud watches the site and its certificate from outside.
+Every 15 minutes the worker looks for failed, blocked or missing scheduled runs, a silent scraper, course lists that stay incomplete, fields a platform has stopped giving, full disks, old backups and outdated exchange rates. It emails problems to `ALERT_EMAIL`: a one-off problem once, a lasting one once a day. If the address is empty, problems are only logged. An uptime check in Google Cloud watches the site and its certificate from outside.
 
-Prometheus and Grafana keep the history: three dashboards show the servers and containers, the API and the queues, and the sources, including the share of courses that have each field, so a field a platform stops giving stands out at once. Neither is public. Grafana listens only on the server's own address `127.0.0.1` and is opened through an SSH tunnel; it can reach Prometheus and nothing else, and Prometheus can reach only the metrics, not the database, the cache or the internet. Metrics hold route patterns (`/api/courses/:id`), never addresses, search queries or anything about visitors.
+Prometheus and Grafana keep the history: dashboards show the servers and containers, the API and the queues, and the sources, including the share of courses that have each field, so a field a platform stops giving stands out at once. The containers' logs are beside the graphs: Alloy reads them from the system journal and Loki keeps them for 13 days, searchable by container, level and text. None of it is public. Grafana listens only on the server's own address `127.0.0.1` and is opened through an SSH tunnel; it can reach Prometheus and Loki but not the site's services, and Prometheus can reach only the metrics, not the database, the cache or the internet. Metrics hold route patterns (`/api/courses/:id`), never addresses, search queries or anything about visitors.
 
 </details>
 
@@ -415,7 +439,7 @@ Prometheus and Grafana keep the history: three dashboards show the servers and c
 
 ## Deployment
 
-There are two Docker Compose stacks on two servers, connected only by Redis over a private network (the cloud provider's internal network, Tailscale or WireGuard). Application containers run without root or Linux capabilities, on a read-only file system.
+There are two Docker Compose stacks on two servers, connected only by Redis over a private network (the cloud provider's internal network, Tailscale or WireGuard). Application containers run without root or Linux capabilities, on a read-only file system. The site can reach only the API; the database, Redis and Elasticsearch are on an internal network without access to the internet.
 
 The project's servers are created with OpenTofu and configured with Ansible; see [`infra/README.md`](infra/README.md) (in Ukrainian). Ansible deploys a commit only after its CI has passed. The stacks can also be started by hand.
 
@@ -438,11 +462,11 @@ docker compose -f compose.prod.yaml run --rm api node dist/cli/search-reindex.js
 docker compose -f compose.prod.yaml run --rm api node dist/cli/make-admin.js <email>
 ```
 
-- **Secrets.** Generate the PostgreSQL and Redis passwords with `openssl rand -hex 32`. They go into connection URLs as they are, and the `/` found in base64 breaks a URL. The site has its own database role without rights over the server; the superuser's password is only for the server and the backups. The API and the scraper check these URLs at startup. In production the API also refuses weak or identical JWT secrets. `APP_URL` is built from `DOMAIN`.
+- **Secrets.** Generate the PostgreSQL and Redis passwords with `openssl rand -hex 32`. They go into connection URLs as they are, and the `/` found in base64 breaks a URL. The site has its own database role without rights over the server; the superuser's password is only for the server and the backups. Redis has two passwords: `REDIS_PASSWORD` for the core and `REDIS_SCRAPER_PASSWORD` for the scraper, whose rights are in `infra/redis/scraper.acl`. The API and the scraper check these URLs at startup. In production the API also refuses weak or identical JWT secrets. `APP_URL` is built from `DOMAIN`.
 - **TLS and migrations.** Caddy gets a certificate for `DOMAIN` and adds HSTS and basic security headers. A one-off `migrate` service applies migrations before `api` and `worker` start.
 - **Backups.** Every night at 00:30 UTC `backup` runs `pg_dump` into `./backups` and keeps the dumps for 7 days. Each dump is first written to a `.tmp` file, so a failed one never replaces a good one; failures appear in `docker compose -f compose.prod.yaml logs backup`. Dumps are stored on the same disk as the database, so copy them off the server. In the project's cloud, a disk snapshot taken half an hour later does this, and `ansible-playbook jobs.yml --tags restore-test` checks that the newest dump can be restored.
-- **Logs and memory.** Containers log to the system journal, so logs survive a new deployment. Ansible limits the journal to 1 GB and 14 days; without it, set the limits in `journald.conf`. Every service has a memory limit.
-- **Monitoring.** Point an uptime monitor at `https://<domain>/health`. `docker compose ps` shows the health checks of `api` and `web`. For graphs, run `docker compose -f compose.monitoring.yaml up -d` after the main stack, open a tunnel with `ssh -N -L 3001:127.0.0.1:3001 <server>` and go to `http://localhost:3001` (user `admin`, password `GRAFANA_ADMIN_PASSWORD`). The use of each container comes from a small service that Ansible installs (`infra/ansible/roles/coursehub_monitoring`).
+- **Logs and memory.** Containers log to the system journal, so logs survive a new deployment. Ansible limits the journal to 1 GB and 13 days; without it, set the limits in `journald.conf`. Every service has a memory limit.
+- **Monitoring.** Point an uptime monitor at `https://<domain>/health`. `docker compose -f compose.prod.yaml ps` shows which services are healthy. For graphs and logs, run `docker compose -f compose.monitoring.yaml up -d` after the main stack (its limits add up to 1.6 GB of memory, so take a server with 8 GB), open a tunnel with `ssh -N -L 3001:127.0.0.1:3001 <server>` and go to `http://localhost:3001` (user `admin`, password `GRAFANA_ADMIN_PASSWORD`). The use of each container comes from a small service that Ansible installs (`infra/ansible/roles/coursehub_monitoring`). Logs are read from `/var/log/journal`; if the `systemd-journal` group of the server is not 999, set `JOURNAL_GID`.
 - **Updates.** Run `git pull && docker compose -f compose.prod.yaml up -d --build`. Building the images takes 1–2 GB of memory, so a 4 GB server needs 2–4 GB of swap. A new major version of PostgreSQL does not open the old one's data: build the images, run `infra/postgres/upgrade.sh`, then `up`. The script copies the data into the new version, compares every table and keeps the old data; on a failure the site starts again as it was.
 
 </details>
@@ -453,7 +477,7 @@ docker compose -f compose.prod.yaml run --rm api node dist/cli/make-admin.js <em
 <br>
 
 ```bash
-cp .env.scraper.example .env         # REDIS_URL: the Redis password and the core server's private IP
+cp .env.scraper.example .env         # REDIS_URL: REDIS_SCRAPER_PASSWORD and the core server's private IP
 docker compose -f compose.scraper.yaml up -d --build
 ```
 
@@ -464,8 +488,8 @@ On the core server set `REDIS_PUBLISH` to its private IP, never to a public inte
 ## Quality
 
 - **Tests.** Unit tests cover the logic, and integration tests run on real PostgreSQL, Elasticsearch and Redis, with HTTP tests of the whole API. Adapters are tested on saved page samples, without the network. Property-based tests ([fast-check](https://fast-check.dev)) feed thousands of generated inputs to the code that handles what comes from outside: robots.txt rules, the course normalizer and the redirect after login. Browser tests ([Playwright](https://playwright.dev)) run the built site against the built API on a seeded database: search, course pages, 404 statuses, the language and theme switches, signing up from the save button, the saved list and deleting the account. On twelve pages in both themes, the 404 included, they also run the WCAG 2.2 AA checks of [axe](https://github.com/dequelabs/axe-core), and every test fails on a script error in the page. CI measures the coverage of every package, shows it in the run's summary and fails when it drops below the floor set for each.
-- **CI.** GitHub Actions checks known vulnerabilities, formatting, lint (with type information: floating promises, unsafe `any`, misused async callbacks, conditions that can never change), unused files, exports and dependencies ([knip](https://knip.dev)) and strict types, where a read from an array or a record may find nothing (`noUncheckedIndexedAccess`), then runs the tests, the build, the migration check and the browser tests, and builds the three Docker images. It also checks the Dockerfile, the Compose files and the infrastructure code. The first job finds what has changed and runs only the checks needed; changes only to Markdown files or README screenshots run nothing else.
-- **Security scanning.** CodeQL analyses the code and the workflows with the extended security queries, GitHub secret scanning blocks a push with a secret, Dependabot watches for vulnerable dependencies, SonarQube Cloud checks reliability, security and maintainability on every push, and OpenSSF Scorecard rates the repository's supply-chain practices (both badges above). Vulnerabilities are reported privately, as [SECURITY.md](SECURITY.md) describes.
+- **CI.** GitHub Actions checks known vulnerabilities, formatting, lint (with type information: floating promises, unsafe `any`, misused async callbacks, conditions that can never change), unused files, exports and dependencies ([knip](https://knip.dev)) and strict types, where a read from an array or a record may find nothing (`noUncheckedIndexedAccess`), then runs the tests, the build, the migration check and the browser tests, and builds the three Docker images. It also checks the Dockerfile, the Compose files and the infrastructure code. The first job finds what has changed and runs only the checks needed, side by side; changes only to Markdown files or README screenshots run nothing else. On `main`, CI also puts the production images into a private registry, and the project's servers run exactly those: each image is named after the content it is built from, so it is built once, and CI signs in with GitHub's own short-lived token instead of a stored key (`infra/tofu/images.tf`).
+- **Security scanning.** CodeQL analyses the code and the workflows with the extended security queries, GitHub secret scanning blocks a push with a secret, Dependabot watches for vulnerable dependencies, trivy scans the production images every week, SonarQube Cloud checks reliability, security and maintainability on every push, and OpenSSF Scorecard rates the repository's supply-chain practices (both badges above). Vulnerabilities are reported privately, as [SECURITY.md](SECURITY.md) describes.
 - **Dependencies.** Actions and images are pinned by SHA or digest. Dependabot proposes updates once a month, after the releases are at least a week old; security fixes come at once.
 - **Git hooks.** Before each commit, prek checks formatting, lint, types, secrets and the commit message.
 

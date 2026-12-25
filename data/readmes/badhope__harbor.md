@@ -1,88 +1,68 @@
-# Harbor
+# Harbor · 内容港
 
-**English** · [简体中文](README.zh-CN.md)
+Harbor 是一个面向内容运营与自动发布的智能体平台：把选题、写作、配图、审核、发布和互动拆成可编排的任务，交给带技能、记忆和沙箱的 Agent 持续执行。
 
-A self-hosted publishing hub for people who write in more than one place.
-Write a piece once, send it to the platforms you already use, and keep every copy in sync.
-Accounts, drafts and history stay on your machine.
+本项目基于 ByteDance 开源的 [DeerFlow 2.0](https://github.com/bytedance/deer-flow)（MIT）重构而来，保留了其 Agent 运行时、定时调度、技能系统、沙箱与多渠道接入能力，并逐步替换为 Harbor 品牌、国内平台适配与内容发布能力。原始版权声明见 [LICENSE](LICENSE)。
 
-[![CI](https://github.com/badhope/harbor/actions/workflows/ci.yml/badge.svg)](https://github.com/badhope/harbor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+## 当前能力
 
-![Harbor walkthrough](docs/screenshots/harbor-demo.gif)
+- **Agent 运行时**：Python 3.12 + LangGraph，支持主子 Agent、工具调用、上下文压缩与长期记忆。
+- **技能系统**：`skills/public/` 下内置深度研究、数据分析、图表、图片/PPT/视频生成、前端设计，以及 `cnblogs-publish`（博客园发布/更新/上传图片）等技能，可继续扩展。
+- **定时任务**：支持 once / cron / interval，任务与运行记录持久化，服务重启后可恢复。
+- **沙箱与 MCP**：本地/远程沙箱隔离执行代码；MCP 支持 stdio、SSE、HTTP。
+- **IM 渠道**：飞书、企业微信、钉钉、QQ、微信等国内渠道。
+- **浏览器控制**：可选 Playwright 浏览器工具组，包含 Workspace Browser Live 画面与操作入口，用于需要页面登录态的发布、采集和互动场景。
+- **部署**：Docker Compose 与 Helm，默认只绑定 `127.0.0.1`。
 
-*Animated walkthrough. [Open the MP4](docs/screenshots/harbor-demo.mp4) if the GIF does not play.*
-
-## Why Harbor
-
-- **One draft, many places.** Write in Markdown, choose the platforms that fit the piece, and publish from one rail that shows what each platform can actually do.
-- **Edit once, update everywhere.** Where the platform supports it, a published copy is updated in place instead of being posted again.
-- **Stop when a platform stops you.** CAPTCHA, risk control or an expired session pauses the task, tells you what happened, and resumes where it stopped.
-- **Local by default.** Accounts, cookies and drafts live on the machine running Harbor. No hosted account and no telemetry.
-- **Yours to adjust.** A content profile holds your voice, posting windows and engagement limits. Every platform has an SOP you can read, edit or reset.
-- **Optional AI, not a requirement.** AI drafting, review and MCP access are there when you want them; the publishing flow works without them.
-
-## A closer look
-
-![Content profile](docs/screenshots/09-profile.png)
-
-*A content profile: writing direction, voice, quotas, posting windows, and a personal SOP for each platform.*
-
-![Platform accounts](docs/screenshots/10-platforms.png)
-
-*Platform accounts: browser logins for sites that need them, credential forms for API-based sites.*
-
-## Quick start
-
-Requires Python 3.11+, [uv](https://docs.astral.sh/uv/), Node 20+ and pnpm.
+## 快速开始
 
 ```bash
 git clone https://github.com/badhope/harbor.git
 cd harbor
-
-# Terminal 1 — backend
-cd backed
-uv sync
-uv run uvicorn app.factory:create_app --factory --host 127.0.0.1 --port 8000 --reload
-
-# Terminal 2 — frontend
-cd web
-pnpm install
-pnpm dev            # http://127.0.0.1:5173
+make setup          # 交互式生成 config.yaml 与 .env
 ```
 
-Open <http://127.0.0.1:5173>. The dev server proxies `/api` to port 8000.
-
-The first launch opens a three-step setup: create a profile, connect platforms, copy the MCP config. The same profile and SOP files can be created from the CLI:
+Docker 启动（推荐）：
 
 ```bash
-uv run --project backed python -m backed.cli init --name demo --platforms juejin,csdn
+make docker-init    # 首次或沙箱镜像更新时执行
+make docker-start
 ```
 
-## Platform support
+本地开发：
 
-Adapters ship for Zhihu, Juejin, CSDN, Bilibili, Cnblogs, Toutiao, OSChina, SegmentFault, 51CTO, MetaWeblog blogs (WordPress/Typecho), WeChat Official Accounts, GitHub Pages, Dev.to, Telegraph and Xiaohongshu.
+```bash
+make check          # 检查 Node.js 22+、pnpm、uv、nginx
+make install
+make dev
+```
 
-Browser-login platforms store their session in a local profile. API platforms take credentials in *Settings → Platform accounts → Configure credentials*; the key is written locally and shown only as a mask. See [PLATFORM_CONNECTION.md](PLATFORM_CONNECTION.md) for the field list and CLI equivalents.
+启动后打开 <http://localhost:2026>。
 
-> Login happens on the machine running Harbor, never inside an AI client's browser. An MCP client can read status and publish, but cannot log in for you.
+更多配置与部署说明见 [docs/guide/configuration.md](docs/guide/configuration.md) 和 [docs/guide/deployment.md](docs/guide/deployment.md)。对外暴露服务前请先读 [docs/guide/security.md](docs/guide/security.md)。
 
-## Documentation
+## 目录
 
-Start at [docs/README.md](docs/README.md). The short list:
+- `backend/`：Gateway、调度器、IM 渠道，以及 `packages/harness/harbor/` Agent harness
+- `frontend/`：Next.js 16 + React 19 工作台与落地页
+- `skills/public/`：内置技能
+- `docker/`、`deploy/helm/harbor/`：部署文件
+- `docs/`：使用与开发文档
+- `scripts/`：启动、检查与维护脚本
 
-- [Login and sessions](docs/guides/login.md)
-- [MCP clients](docs/guides/mcp-clients.md)
-- [Platform connections](PLATFORM_CONNECTION.md)
-- [Architecture](docs/architecture/ARCHITECTURE.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Audit reports](docs/audit/AUDIT.md)
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+## 开发校验
 
-## Acknowledgements
+```bash
+cd backend && make test && make test-blocking-io
+cd backend && make lint
+cd frontend && pnpm check && pnpm test
+make check-agent-guidance
+```
 
-Harbor stands on open-source work. The MCP servers, libraries and tools it uses are listed in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
+## 演进方向
+
+内容发布适配器、审核门禁、媒体本地化与互动工作流正在从旧 Harbor 迁移到本仓库；发布步骤默认只使用平台自带图床或接口，不把 Git 仓库当图床或备份盘。当前已落地 `skills/public/cnblogs-publish`，通过博客园新版后台接口完成文章/随笔发布、完整字段设置（摘要、slug、标签、合集、题图、AIGC、RSS、评论、首页显示等）、博客园图床上传、发布后复检与更新；默认发「文章」，需要博客园首页候选区/网站分类时显式使用 `--type post` 发「随笔」。
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT。基于 DeerFlow 的原始版权与许可声明保留在 [LICENSE](LICENSE) 中。

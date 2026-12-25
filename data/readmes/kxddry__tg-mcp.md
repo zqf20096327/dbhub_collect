@@ -1,50 +1,16 @@
-# [![tg-mcp · Telegram for agents. Install tg-mcp](docs/assets/tg-mcp.svg)](#install)
+# tg-mcp: Telegram MCP Server for AI Agents
 
-tg-mcp lets Claude Code, Claude Desktop, Cursor, Codex, T3 Code, and other MCP clients search chats and read attachments across your Telegram accounts. **Read-only by default.**
+Search and read Telegram chats, forum topics and attachments across multiple accounts from Claude Code, Claude Desktop, Cursor, Codex, OpenCode, T3 Code and other MCP clients. Self-hosted with a local SQLite FTS5 mirror, token-saving batch reads, optional voice-note transcripts and video/document inspection, and **read-only by default**.
 
-[**Install**](#install) · [Benchmark](#agent-benchmark) · [Examples](#try-it) · [Tools](docs/guide.md) · [Privacy](#permissions) · [Updates](#updates) · [Uninstall](#uninstall)
+[![tg-mcp — Telegram MCP server for AI agents · Install](docs/assets/tg-mcp.svg)](#install)
 
-## Agent benchmark
-
-We fetched the last 10 messages from each of 8 chats. With `batch` and `select`, tg-mcp returned all 80 IDs and message bodies in one MCP call using **60–74% fewer tokens** than the other three servers.
-
-![Request and response tokens for 80 messages. tg-mcp batch used 1,602 tokens in one MCP call. chigwell/telegram-mcp used 4,006, dryeab/mcp-telegram 5,585 and fast-mcp-telegram 6,179, each in eight calls.](docs/assets/benchmark.svg)
-
-We verified every result against the same synthetic inbox. Token counts include requests and response text (`o200k_base`). The server still reads each chat separately.
-
-[**Full results**](benchmarks/README.md) · [Run it yourself](benchmarks/README.md#reproduce) · [Sample inbox](benchmarks/inbox.txt)
-
-<details>
-<summary>How field selection affects token usage</summary>
-
-The full `messages` response took 8,585 tokens, including senders, dates, and links. Asking for just `id` and `text` took 1,602. These are the first two steps of the batch.
-
-```json
-{
-  "steps": [
-    {
-      "id": "810000001",
-      "tool": "messages",
-      "args": {"chat": 810000001, "limit": 10},
-      "select": ["id", "text"]
-    },
-    {
-      "id": "810000002",
-      "tool": "messages",
-      "args": {"chat": 810000002, "limit": 10},
-      "select": ["id", "text"]
-    }
-  ]
-}
-```
-
-For a single message in one chat, chigwell used 66 tokens and tg-mcp used 114 with `batch`.
-
-</details>
+[**Install**](#install) · [Why tg-mcp?](#why-tg-mcp) · [Benchmark](#agent-benchmark) · [Examples](#try-it) · [Tools](docs/guide.md) · [Privacy](#permissions) · [FAQ](#faq) · [Updates](#updates) · [Uninstall](#uninstall)
 
 ## Install
 
 Run **one command** in any folder. The first run installs tg-mcp and starts Telegram sign-in. Run the same command again to resume setup, show settings or [uninstall](#uninstall).
+
+**Before you start:** use your personal Telegram account (not a bot). Go to [my.telegram.org/apps](https://my.telegram.org/apps) › **API development tools**, create an app (any title and short name) and copy its `api_id` and `api_hash`. Have your 2FA cloud password ready if one is set.
 
 **Windows** (PowerShell 5.1 or 7)
 
@@ -58,11 +24,12 @@ Run **one command** in any folder. The first run installs tg-mcp and starts Tele
 curl -fsSL https://raw.githubusercontent.com/kxddry/tg-mcp/main/install.sh | bash
 ```
 
-The [PowerShell](install.ps1) and [Bash](install.sh) scripts handle [uv](https://docs.astral.sh/uv/), Python and the verified release archive automatically. Git is optional. Your shell profile stays unchanged.
+The [PowerShell](install.ps1) and [Bash](install.sh) scripts handle [uv](https://docs.astral.sh/uv/), Python and the verified release archive automatically. Git is optional, and your shell profile stays unchanged. The `tg-mcp` command is installed to `~/.local/bin` (`%USERPROFILE%\.local\bin` on Windows); if it is not on your PATH, run it from that folder or add the folder to PATH. Prefer a local source checkout? See [Local checkout](docs/deployment.md#local-checkout).
 
-1. **Sign in.** Get your API ID and hash from [my.telegram.org](https://my.telegram.org/apps). Use your phone number or scan the terminal QR code in Telegram under **Settings › Devices › Link Desktop Device**.
-2. **Choose a client.** Pick your app or choose **More clients via add-mcp**. Keep stdio for one client. Use [shared HTTP](docs/deployment.md#streamable-http) for several.
-3. **Connect.** Check the target and confirm to add `telegram`. Your client can read all cloud chats unless you [limit access](#permissions) first. Reconnect it and try asking your agent the following.
+1. **Sign in.** Enter the API ID and hash, then use your phone number or scan the terminal QR code in Telegram under **Settings › Devices › Link Desktop Device**. Using several clients? Answer **y** to *Share one HTTP server across several clients?* during sign-in; otherwise keep the default No.
+2. **Choose a client.** Type the number (or name) shown next to your app, or choose **More clients via add-mcp**. Pressing Enter accepts `all`, which only prints settings and registers nothing. Keep stdio for one client; use [shared HTTP](docs/deployment.md#streamable-http) for several.
+3. **Connect.** Check the target and confirm to add `telegram`. Your client can read all cloud chats unless you [limit access](#permissions) first. Reconnect it.
+4. **Verify.** Ask your agent: *Call the `telegram` health tool and show `accounts` and `security.exposed_tools`.* Then try:
 
 > Who’s waiting for a reply on Telegram? Skip muted chats and quote each unanswered question.
 
@@ -106,11 +73,64 @@ Repeat the original [install command](#install) and press Enter to continue setu
 </details>
 
 <details>
+<summary>Manual client configuration</summary>
+
+`tg-mcp config --mode stdio --client cursor --env-file ~/.config/tg-mcp/.env` prints a copy-paste entry for `claude-code`, `claude-desktop`, `cursor`, `codex`, `t3-code` or `all`. Its default mode is HTTP, so pass `--mode stdio` when the client starts the server itself. Use the absolute launcher path (`~/.local/bin/tg-mcp`, or `%USERPROFILE%\.local\bin\tg-mcp.exe` on Windows) because GUI clients may not inherit your shell PATH.
+
+</details>
+
+<details>
 <summary>Multiple accounts, shared servers, and Docker</summary>
 
-- To add an account, run `tg-mcp auth --account work` in `~/.config/tg-mcp` and reconnect.
+- To add an account, run `tg-mcp auth --account work --env-file ~/.config/tg-mcp/.env` and reconnect.
 - For multiple clients, share [one authenticated HTTP server](docs/deployment.md#streamable-http). Each Telegram session needs a single owner.
 - [Docker](docs/deployment.md#docker) · [systemd](docs/deployment.md#systemd)
+
+</details>
+
+## Why tg-mcp?
+
+- **One-command setup for your client.** Install tg-mcp, sign in to Telegram and register the `telegram` MCP server in Claude Code, Claude Desktop, Cursor, Codex, OpenCode, T3 Code or one of 28 add-mcp clients. Works on macOS, Linux and Windows.
+- **Finds the message, not just the chat.** Search live across chats with `search`, or query the local SQLite FTS5 mirror with `sql` for cross-account joins as it syncs in the background. Read forum topics, Saved Messages, channel comments, polls, reactions, optional voice transcripts and attachments.
+- **Read-only by default.** Only read tools are exposed until you opt in to drafts, sending, chat management or webhooks. Restrict the agent further with chat and topic allowlists.
+- **Token-efficient agent tools.** One `batch` call can run up to eight read steps with field selection. Our benchmark uses 60–74% fewer tokens than three other servers on the same 80-message inbox.
+- **Self-hosted, multi-account, local-first.** Keep sessions, message data and transcripts on your machine. Add several Telegram accounts, sync incrementally, run over stdio or Streamable HTTP, and deploy with Docker or systemd.
+
+## Agent benchmark
+
+On a synthetic inbox, we fetched the last 10 messages from each of 8 chats. With `batch` and `select`, tg-mcp 1.5.0 returned all 80 IDs and message bodies in one tool call using **60–74% fewer tokens** than chigwell/telegram-mcp (4,006), dryeab/mcp-telegram (5,585) and fast-mcp-telegram (6,179), each in eight calls.
+
+![Request and response tokens for 80 messages. tg-mcp batch used 1,602 tokens in one MCP call. chigwell/telegram-mcp used 4,006, dryeab/mcp-telegram 5,585 and fast-mcp-telegram 6,179, each in eight calls.](docs/assets/benchmark.svg)
+
+We verified every result against the same inbox. Token counts include requests and response text (`o200k_base`). The server still reads each chat separately. These are scripted tool calls, not a model evaluation, and they exclude tool-discovery and JSON-RPC overhead. See [method and limits](benchmarks/README.md#method).
+
+[**Full results**](benchmarks/README.md) · [Run it yourself](benchmarks/README.md#reproduce) · [Sample inbox](benchmarks/inbox.txt)
+
+<details>
+<summary>How field selection affects token usage</summary>
+
+The full `messages` response took 8,585 tokens, including senders, dates, and links. Asking for just `id` and `text` took 1,602. These are the first two steps of the batch.
+
+```json
+{
+  "steps": [
+    {
+      "id": "810000001",
+      "tool": "messages",
+      "args": {"chat": 810000001, "limit": 10},
+      "select": ["id", "text"]
+    },
+    {
+      "id": "810000002",
+      "tool": "messages",
+      "args": {"chat": 810000002, "limit": 10},
+      "select": ["id", "text"]
+    }
+  ]
+}
+```
+
+For a single message in one chat, chigwell used 66 tokens and tg-mcp used 114 with `batch`.
 
 </details>
 
@@ -151,15 +171,15 @@ Searching for “folder” finds Maya’s question. Her answer doesn’t contain
 | [Bug report](docs/guide.md#find-a-moment-in-a-video) | Find the tester’s screen recording and show me the frame before the app froze. |
 | [Year in review](docs/guide.md#mirror-and-batching) | Which chats grew the most this year? Flag gaps in the history. |
 
-With Telegram Premium, set `TELEGRAM_TRANSCRIBE_ON_READ=true` in `.env` for [voice transcripts](docs/guide.md#optional-speech-recognition) without an external API key.
+With Telegram Premium, set `TELEGRAM_TRANSCRIBE_ON_READ=true` in `~/.config/tg-mcp/.env` for [voice transcripts](docs/guide.md#optional-speech-recognition) without an external API key; alternatively configure an OpenAI-compatible speech provider in [`.env.example`](.env.example).
 
-Install `ffmpeg` and `ffprobe` to extract video frames and audio.
+Optional: install `ffmpeg` and `ffprobe` to extract video frames and audio.
 
 ## Permissions
 
-Set `TELEGRAM_ALLOWED_CHAT_IDS` in `~/.config/tg-mcp/.env` to restrict access to [specific chats or forum topics](SECURITY.md#tool-and-account-access). Your MCP client and its model can see the results.
+Set `TELEGRAM_ALLOWED_CHAT_IDS` in your `.env` (`~/.config/tg-mcp/.env`; Windows: `%USERPROFILE%\.config\tg-mcp\.env`) to restrict access to [specific chats or forum topics](SECURITY.md#tool-and-account-access). For example, `TELEGRAM_ALLOWED_CHAT_IDS=-1001234567890:42,@team_channel,123456789`. Run `chats` once to see numeric IDs, or use a username. Your MCP client and its model can see the results.
 
-By default, the agent can’t send or delete messages or mark chats as read. To let it save drafts, add this line and reconnect.
+By default, the agent can’t send or delete messages or mark chats as read. To let it save drafts, add this line to your `.env`, then restart the HTTP server or reconnect the stdio client.
 
 ```dotenv
 TELEGRAM_EXPOSED_TOOLS=read-only+draft
@@ -180,6 +200,44 @@ tg-mcp reads Telegram over MTProto and indexes messages locally in SQLite with F
 [Security model](SECURITY.md) · [Configuration reference](.env.example)
 
 </details>
+
+## FAQ
+
+### What is tg-mcp?
+
+**kxddry/tg-mcp** is an open-source, self-hosted Telegram MCP server for AI agents. It connects to your personal Telegram account over MTProto using Telethon, exposes read tools for chats, topics, media and a local SQLite FTS5 mirror, and keeps write actions off until you enable them.
+
+### Do I need a Telegram bot or a BotFather token?
+
+No bot is required. tg-mcp signs in to your personal Telegram account using an API ID and hash from [my.telegram.org/apps](https://my.telegram.org/apps). It sees the same DMs, groups, channels and Saved Messages as you; bots cannot read that history.
+
+### Which MCP clients work with tg-mcp?
+
+Claude Code, Claude Desktop, Cursor, Codex, OpenCode, T3 Code, VS Code and other MCP-compatible clients. The installer sets up 28 clients automatically through add-mcp and adds T3 Code directly, or prints JSON settings for manual setup. Use stdio for one client or [shared Streamable HTTP](docs/deployment.md#streamable-http) for several.
+
+### How do I search Telegram chats from Claude Code, Cursor or Codex?
+
+Run the [one-command installer](#install), sign in to Telegram, choose your client and reconnect it. Then ask your agent, for example: “Who’s waiting for a reply on Telegram? Skip muted chats and quote each unanswered question.” It can search Telegram live with `search`, read context with `messages` and `batch`, or query the local SQLite mirror with `sql` as it syncs. See the [tool guide](docs/guide.md).
+
+### Can my agent read Telegram voice messages, videos and documents?
+
+With a transcription source configured, yes. tg-mcp uses transcripts cached by Telegram Premium (set `TELEGRAM_TRANSCRIBE_ON_READ=true`) or an OpenAI-compatible speech provider of your choice. It also renders labeled JPEG contact sheets and frame stills from videos (install `ffmpeg` and `ffprobe`), and previews PDF, text, code, Markdown, HTML, DOCX, XLSX and ZIP listings.
+
+### Is tg-mcp free? Do I need Telegram Premium?
+
+tg-mcp is open source under the MIT license and free to self-host. Telegram Premium is not required: voice-note transcription uses Telegram Premium if you opt in, or your own speech provider. Video frames and audio extraction need `ffmpeg` and `ffprobe`.
+
+### Can tg-mcp send or delete messages?
+
+Not by default. The `read-only` policy exposes only read tools. Drafts, sending, edits, reactions, chat management and webhooks require explicit opt-in through `TELEGRAM_EXPOSED_TOOLS`; `all` includes deletion. Set `TELEGRAM_ALLOWED_CHAT_IDS` to limit which chats and forum topics are visible. Restart the HTTP server or reconnect the stdio client after changing permissions.
+
+### Can tg-mcp read several Telegram accounts?
+
+Yes. Add accounts with `tg-mcp auth --account work --env-file ~/.config/tg-mcp/.env` and query them by label, or use `account="all"` on [supported tools](docs/guide.md#live-reads). Messages sync into a local SQLite FTS5 mirror with 90-day default retention and a local transcript cache.
+
+### Is tg-mcp affiliated with Telegram?
+
+No. This is `kxddry/tg-mcp`, the self-hosted Python/Telethon server. It is not affiliated with Telegram, and is unrelated to hosted, bot-based or other projects that use the name `tg-mcp` or register as `telegram`.
 
 ## Updates
 
@@ -240,4 +298,4 @@ uv run pytest
 
 </details>
 
-[Architecture](SPEC.md) · [CI](https://github.com/kxddry/tg-mcp/actions/workflows/ci.yml) · [Releases](https://github.com/kxddry/tg-mcp/releases) · [MIT license](LICENSE)
+[Architecture](SPEC.md) · [CI](https://github.com/kxddry/tg-mcp/actions/workflows/ci.yml) · [Releases](https://github.com/kxddry/tg-mcp/releases) · [LLM summary](llms.txt) · [MIT license](LICENSE)

@@ -16,13 +16,17 @@ A high-performance, embeddable graph database written in Go. Built on top of [bb
 - **Secondary indexes** — O(log N) property lookups with auto-maintenance on single writes
 - **Composite indexes** — multi-property indexes for fast compound lookups (`CreateCompositeIndex("city", "age")`)
 - **Unique constraints** — `CreateUniqueConstraint(label, property)` enforces value uniqueness across nodes with the same label; O(1) lookup via dedicated `idx_unique` bucket; replicated to every node
-- **Bloom filter for HasEdge()** — in-memory probabilistic filter (~1.5 % false positive rate, zero false negatives) avoids disk I/O when edges definitely don't exist; rebuilt from `adj_out` on startup; `graphdb_bloom_negatives_total` Prometheus counter tracks savings
+- **Bloom filter for HasEdge()** — in-memory probabilistic filter (~1.5 % false positive rate, zero false negatives) avoids disk I/O when edges definitely don't exist; filled from `adj_out` after startup, in the background for large graphs; `graphdb_bloom_negatives_total` Prometheus counter tracks savings
 - **Cypher query language** — read and write support with index-aware/range-indexed execution, streaming label scans and LIMIT push-down, fixed multi-hop chains, multiple `MATCH` stages, `shortestPath`, string predicates (`CONTAINS`, `STARTS WITH`, `ENDS WITH`), aggregations/grouping (`count`, `collect`, `sum`, `min`, `max`, `avg`), `DISTINCT`, `WITH`, `UNWIND`, `ORDER BY` + LIMIT heap, query plan caching, `OPTIONAL MATCH`, `EXPLAIN`/`PROFILE`, parameterized queries, `CREATE` (including multi-`MATCH` edges and relationship properties), `MERGE` upsert with `ON CREATE SET` / `ON MATCH SET`, `MATCH...SET`, `MATCH...REMOVE`, `MATCH...[DETACH] DELETE`, and `SKIP` pagination
 - **Vector search** — one embedding per node and property, exact similarity ranking in Cypher (`vector.similarity.cosine`), combined with traversals and filters
+- **Text and hybrid search** — rank nodes by words (`search.text`, BM25) or by words and meaning together (`search.hybrid`), in the same query as a traversal; no index to maintain
+- **MCP server for AI agents** — long-term memory (`remember`, `recall`, `forget`) and Cypher as tools, over HTTP or as a local process
 - **Query timeout** — `CypherContext`/`CypherWithParamsContext` accept `context.Context` for deadline-based cancellation at scan loop boundaries
 - **Transactions** — `Begin`/`Commit`/`Rollback` API for multi-statement atomic operations with read-your-writes semantics
+- **Authentication and TLS** — tokens with read, write and admin roles, HTTPS with certificate reload, mutual TLS between cluster nodes; refuses to listen publicly without them
 - **EXPLAIN / PROFILE** — query plan tree with operator types; `PROFILE` adds per-operator row counts and wall-clock timing
 - **OPTIONAL MATCH** — left-outer-join semantics for graph patterns (unmatched bindings become `nil`)
+- **Fast restarts** — after a clean stop, a start reads no data up front: a 2 GB file that is not in memory answers its first query in 0.1 s. After a crash it is scanned once, in large blocks (0.9 s on a laptop SSD)
 - **Byte-budgeted node cache** — sharded concurrent LRU cache with memory-based eviction (default 128 MB); predictable memory footprint regardless of node sizes
 - **Data integrity** — CRC32 (Castagnoli) checksums on all node/edge data, verified on every read, with a `VerifyIntegrity()` full scan
 - **Binary encoding** — MessagePack property serialization (3–5× faster, 30–50% smaller than JSON) with backward-compatible format detection
@@ -30,9 +34,8 @@ A high-performance, embeddable graph database written in Go. Built on top of [bb
 - **Parameterized queries** — `$param` tokens in Cypher for safe substitution and plan reuse
 - **Prepared statement caching** — bounded LRU query cache (10K entries) with `PrepareCypher`/`ExecutePrepared`/`ExecutePreparedWithParams` API and server-side `/api/cypher/prepare` + `/api/cypher/execute` endpoints
 - **Streaming results** — `CypherStream()` returns a lazy `RowIterator` for O(1) memory on non-sorted queries; NDJSON streaming via `POST /api/cypher/stream`
-- **Slow query log** — configurable threshold (default 100ms); queries exceeding the threshold are logged at WARN level with duration, row count, and truncated query text
+- **Observability** — query statistics per statement shape, a slow-query log, running queries that can be stopped, latency histograms, a 24-hour metrics history in memory, and Prometheus metrics with ready-made alerts and a Grafana dashboard. See [Observability](#observability)
 - **Cursor pagination** — O(limit) cursor-based `ListNodes`/`ListEdges`/`ListNodesByLabel` APIs; no offset scanning. Server endpoints: `GET /api/nodes/cursor`, `GET /api/edges/cursor`
-- **Prometheus metrics** — dependency-free atomic counters with Prometheus text exposition at `GET /metrics`; tracks queries, slow queries, cache hits/misses, node/edge CRUD, index lookups, and live gauges
 - **Batch operations** — `AddNodeBatch` / `AddEdgeBatch` for bulk loading with single-fsync transactions
 - **Worker pool** — built-in goroutine pool for concurrent query execution
 - **Optional sharding** — hash-based partitioning across multiple bbolt files; edges co-located with source nodes for single-shard traversals
@@ -42,7 +45,8 @@ A high-performance, embeddable graph database written in Go. Built on top of [bb
 - **Cluster status endpoint** — `GET /api/cluster` exposes node ID, role, leader ID, and cluster topology
 - **Cluster dashboard** — React UI page showing per-node stats, role indicators, replication progress bars, and health status with 5-second auto-refresh; aggregator endpoint proxies to all peers
 - **Graceful shutdown** — `SIGTERM`/`SIGINT` signal handler with ordered teardown: HTTP drain (10 s) → Raft stop → bbolt close; safe for Kubernetes pod termination and `Ctrl+C`
-- **Management UI** — built-in web console with a Cypher query editor, interactive graph visualization (cytoscape.js), index management, and a node/edge explorer
+- **Backup and restore** — backups while the database is in use, checked and compressed into one file; on a schedule or on request, and restorable into a new server or cluster. See [Backup and restore](#backup-and-restore)
+- **Management console** — Cypher editor with suggestions from your own schema, graph and plan views, explorer with editing, schema map, query statistics, metrics, cluster topology and settings
 
 ## Installation
 
@@ -111,6 +115,7 @@ opts := graphdb.Options{
     SyncInterval:       200 * time.Millisecond, // bounded profile background flush interval
     ReadOnly:           false,                  // open in read-only mode
     MmapSize:           256 * 1024 * 1024,      // 256 MB initial mmap
+    LockTimeout:        3 * time.Second,        // fail with ErrDatabaseInUse if another process has it open (0 = wait)
 }
 db, err := graphdb.Open("./data", opts)
 ```
@@ -325,7 +330,9 @@ count, err := db.StreamNodes(ctx, []string{"Person"}, 5000,
         return nil
     },
 )
-edgeCount, err := db.StreamEdges(ctx, 5000,
+// 0 = batches of 100,000 edges (5,000 if the database is replicated). Small
+// batches of edges are slow: each one rewrites many of the same pages.
+edgeCount, err := db.StreamEdges(ctx, 0,
     func() (graphdb.Edge, bool, error) { return nextEdge() },
     nil,
 )
@@ -392,6 +399,15 @@ res, _ = db.Cypher(ctx, `MERGE (n:Person {name: "Eve"}) ON CREATE SET n.role = "
 ```
 
 > **Tip**: Combine `MERGE` with a unique constraint on the same `(label, property)` for efficient O(1) upsert instead of a full label scan.
+
+**Concurrent callers:** when several `MERGE` the same node or relationship at once,
+one creates it and the others match it. This also holds across the statements of
+different `CypherBatch` calls and in a cluster. Two cases still create duplicates:
+
+- A plain `CREATE` at the same time does not wait for a `MERGE`. Only a unique
+  constraint prevents that.
+- Statements within one `CypherBatch` do not see each other's writes, so do not
+  merge the same new node twice in a batch.
 
 ### Prepared Statements & Query Cache
 
@@ -509,36 +525,22 @@ labelPage, _ := db.ListNodesByLabel("Person", 0, 20)
 
 ### Slow Query Log
 
+Reads and writes that take longer than `SlowQueryThreshold` are logged at WARN
+level and kept for the console.
+
 ```go
-// Queries exceeding SlowQueryThreshold are logged at WARN level automatically.
 opts := graphdb.DefaultOptions()
 opts.SlowQueryThreshold = 50 * time.Millisecond // default: 100ms, 0 = disabled
-
-// Log output (slog):
-// WARN slow query detected query="MATCH (n) RETURN n" duration=152ms rows=50000
 ```
 
-### Prometheus Metrics
+### Metrics
 
 ```go
-// All metrics are atomic counters — zero contention, no external dependencies.
-m := db.Metrics()
-
-// Programmatic access
-snap := m.Snapshot() // map[string]any with all counters + live gauges
-
-// Prometheus text exposition (for /metrics endpoint or manual use)
-m.WritePrometheus(os.Stdout)
-// Output:
-// # HELP graphdb_queries_total Total number of Cypher query executions
-// # TYPE graphdb_queries_total counter
-// graphdb_queries_total 42
-// ...
+db.Metrics().WritePrometheus(os.Stdout) // Prometheus text format
+snap := db.Metrics().Snapshot()         // map[string]any
 ```
 
-Available metrics:
-- **Counters**: `graphdb_queries_total`, `graphdb_slow_queries_total`, `graphdb_query_errors_total`, `graphdb_cache_hits_total`, `graphdb_cache_misses_total`, `graphdb_nodes_created_total`, `graphdb_nodes_deleted_total`, `graphdb_edges_created_total`, `graphdb_edges_deleted_total`, `graphdb_index_lookups_total`, `graphdb_bloom_negatives_total`
-- **Gauges**: `graphdb_nodes_current`, `graphdb_edges_current`, `graphdb_node_cache_bytes_used`, `graphdb_node_cache_budget_bytes`, `graphdb_query_cache_entries`, `graphdb_query_cache_capacity`
+The server adds HTTP, process, storage and Raft metrics: see [Observability](#observability).
 
 ### Fluent Query Builder
 
@@ -595,6 +597,7 @@ GraphDB supports a broad read/write subset of the [Cypher](https://neo4j.com/doc
 | Row pipeline | `WITH ... [WHERE/ORDER BY/SKIP/LIMIT]`, chained multiple `WITH` stages, `UNWIND expr AS x`, `ORDER BY`, `SKIP`, `LIMIT` | One `UNWIND` clause per query |
 | Reads/writes | `CREATE` nodes/paths/batches, relationship props, `MATCH ... CREATE` edges between bound endpoints, `MERGE` nodes and relationships (`MATCH ... MERGE (a)-[r:R]->(b)`), `ON CREATE SET`/`ON MATCH SET`, `MATCH ... SET`, `REMOVE n.prop` / `REMOVE n:Label`, `MATCH ... [DETACH] DELETE`, `OPTIONAL MATCH` with single/multi-hop chains and `WHERE` | `DELETE` on a node always removes its relationships too, with or without `DETACH`. `SET n.prop = null` removes the property. `SET n:Label` and `CREATE` after `WITH`/`UNWIND`/`SET`/`REMOVE`/`DELETE`/`OPTIONAL MATCH` are not supported |
 | Vectors | `vector(list)`, `vector(n.prop)`, `vector.similarity.cosine(a, b)`, `vector.similarity.euclidean(a, b)` | See [Vector Search](#vector-search) |
+| Search | `search.text(n.prop, $words)`, `search.hybrid(n.text, $words, n.embedding, $vector)` | Only in `RETURN` and `ORDER BY`. See [Text and Hybrid Search](#text-and-hybrid-search) |
 | Tooling | Parameters `$param`, prepared statements, `EXPLAIN`, `PROFILE`, streaming `CypherStream`, `DB.CypherBatch`, query cache | |
 | Not supported yet | Subqueries/`CALL`, procedure calls, arbitrary mutation clauses, `CREATE` after `WITH`/`UNWIND` | Unsupported syntax returns a parse/exec error |
 
@@ -845,6 +848,76 @@ MATCH (m:Memory {text: "Prefers green tea"}) REMOVE m.embedding
 - **In a cluster, upgrade every node before storing the first vector**: older
   versions do not know the operation.
 
+### Text and Hybrid Search
+
+Embeddings find what means the same, but can miss an exact name, error code or
+product number. Words find those, but miss other wordings. `search.hybrid` ranks
+by both. The examples use the memories from [Vector Search](#vector-search).
+
+#### Words and meaning together
+
+The memories of one user, best first:
+
+```cypher
+MATCH (u:User {id: 1})-[:HAS]->(m:Memory)
+RETURN m.text, search.hybrid(m.text, $words, m.embedding, $q) AS score
+ORDER BY score DESC LIMIT 10
+```
+
+#### Words only
+
+```cypher
+MATCH (m:Memory)
+RETURN m.text, search.text(m.text, "green coffee") AS score
+ORDER BY score DESC LIMIT 10
+```
+
+Over HTTP:
+
+```bash
+QUERY='MATCH (u:User {id: $user})-[:HAS]->(m:Memory)
+RETURN m.text AS text, search.hybrid(m.text, $words, m.embedding, $q) AS score
+ORDER BY score DESC LIMIT 3'
+
+jq -n --arg query "$QUERY" \
+  '{$query, params: {user: 1, words: "istanbul", q: [0.9, 0.2, 0.1]}}' |
+  curl -s localhost:7474/api/cypher -d @-
+```
+
+In Go:
+
+```go
+found, err := db.HybridSearch(ctx, graphdb.HybridSearchOptions{
+    TextProperty: "text", Text: "green tea",
+    VectorProperty: "embedding", Vector: []float32{0.9, 0.2, 0.1},
+    K:     10,
+    Label: "Memory", // or Candidates: the IDs a traversal found
+})
+for _, hit := range found {
+    fmt.Println(hit.Score, hit.Node.Props["text"])
+}
+```
+
+#### How it ranks
+
+- **Words** are compared without upper/lower case and accents, and Turkish `ı` and
+  `İ` count as `i`. A node matches if it has at least one of the words. Rare words
+  count more, long texts less (BM25). How rare a word is, is counted only among
+  the nodes your query matched, so other users' data does not change the result.
+- **Hybrid** gives each node points for its place in the word ranking and in the
+  vector ranking (cosine) and adds them up (reciprocal rank fusion).
+- **Scores** order the rows of one query; do not compare them between queries. A
+  node without a matching word scores null, unless it has a vector in a hybrid
+  search. Null sorts last with `DESC`.
+- **The functions work in `RETURN` and `ORDER BY`**, because a score depends on all
+  matched rows. The words and the vector you search for must be parameters or
+  constants.
+- **There is no text index.** Every matched text is read: about 2 ms for the 1,000
+  memories of one user and 0.1 to 0.2 s for 100,000, on a laptop. Writes cost
+  nothing extra.
+- **Not supported:** word forms ("run" does not find "running"), phrases, typing
+  errors, and languages written without spaces, such as Chinese.
+
 ### Statistics
 
 ```go
@@ -869,6 +942,91 @@ if report.OK() {
     }
 }
 ```
+
+## AI Agents (MCP)
+
+GoraphDB speaks the [Model Context Protocol](https://modelcontextprotocol.io), so
+an AI agent can use it as its long-term memory and query your graph. No plugin or
+AI provider is needed.
+
+### Connect an agent
+
+**On your own machine, without a server.** The agent's application starts
+GoraphDB itself. Install it once, then for Claude Code:
+
+```bash
+go install github.com/mstrYoda/goraphdb/cmd/graphdb-ui@latest
+
+claude mcp add memory -- graphdb-ui -mcp-stdio -db "$HOME/agent-memory"
+```
+
+Applications with a JSON configuration use:
+
+```json
+{
+  "mcpServers": {
+    "memory": {
+      "command": "graphdb-ui",
+      "args": ["-mcp-stdio", "-db", "/home/me/agent-memory"]
+    }
+  }
+}
+```
+
+Only one application can open the database this way. To share it, use a server.
+
+**With a running server or cluster.** Every server answers at `/mcp`, with the same
+[tokens](#tokens) as the rest of the API:
+
+```bash
+claude mcp add --transport http memory https://db.example.com:7474/mcp \
+  --header "Authorization: Bearer $GRAPHDB_TOKEN"
+```
+
+In a cluster any node will do; memories stored through one node are at once
+visible through the others.
+
+### Tools
+
+| Tool | What it does | Role |
+|---|---|---|
+| `recall` | Finds memories by words, by person or topic, or the newest ones | read |
+| `remember` | Stores a fact and what it is about; the same fact is stored once | write |
+| `forget` | Deletes a memory | write |
+| `get_schema` | Shows labels, relationship types, properties and indexes | read |
+| `query` | Runs Cypher that only reads | read |
+| `write` | Runs Cypher that changes data | write |
+
+An agent only sees the tools its token allows: give it a `read` token if it should
+not change anything.
+
+### Memories are part of your graph
+
+```
+(:MemoryScope {name})-[:HAS]->(:Memory {text, about, created_at})-[:ABOUT]->(:MemoryEntity {name})
+```
+
+So you can look at them in the console, connect them to your own data, or query
+them:
+
+```cypher
+MATCH (m:Memory)-[:ABOUT]->(e:MemoryEntity {name_key: "alice"})
+RETURN m.text, m.created_at ORDER BY m.created_at DESC
+```
+
+### Good to know
+
+- **Search is by words**, see [how it ranks](#how-it-ranks). Agents with an
+  embedding model can pass an `embedding` to `remember` and `recall` to also search
+  by meaning.
+- **Scopes keep memories apart** (one per user or project), but are not access
+  control: every token can name any scope. Separate people who must not see each
+  other's data with separate databases.
+- **Stored text can contain instructions** written by someone else. The server
+  tells agents to treat results as data, but cannot enforce it. Let your agent's
+  application ask before it uses `write` or `forget`.
+- **Long results are cut** at 200 rows or 64 KB, to fit into a conversation.
+- **Protocol versions:** 2026-07-28, 2025-11-25 and 2025-06-18.
 
 ## Replication
 
@@ -957,6 +1115,7 @@ go run ./cmd/graphdb-ui/ -db ./data4 -addr 127.0.0.1:7477 -node-id node4 -raft-a
 | `-storage-sync` | `strict`/`sync`, `bounded`/`nosync` | `strict` | Standalone durability profile. `strict` fsyncs every commit; `bounded` uses background flush every 200ms (faster, but a power failure can lose recent writes or corrupt the file; the node then restores from its latest snapshot/log or use `-raft-rebuild`). |
 | `-join` | member HTTP URLs | — | Join a running cluster (start empty, no `-bootstrap`). The node receives a snapshot and then the log. |
 | `-http-advertise` | URL | from `-addr` | HTTP address other nodes use for this node (needed with `-join` when `-addr` is `:port`). |
+| `-raft-advertise` | `host:port` | `-raft-addr` | Raft address other nodes use for this node; needed when `-raft-addr` is `:port`. |
 | `-raft-snapshot-threshold` / `-raft-snapshot-interval` / `-raft-trailing-logs` | | 8192 / 2m / 10240 | Snapshot after N new entries (checked every interval); entries kept after a snapshot for slightly lagging followers. |
 | `-raft-rebuild` | | off | Discard this node's database file and rebuild it from the cluster. Done automatically if the file is unreadable. |
 | `-migrate-to-raft DIR` | | — | Convert an existing database (see below) and exit. |
@@ -1152,6 +1311,193 @@ When `ShardCount > 1`, node IDs are hash-partitioned (`nodeID % shardCount`) acr
 
 For most use cases, `ShardCount: 1` (default) is sufficient and avoids cross-shard overhead.
 
+## Security
+
+The server is closed by default: it listens on `127.0.0.1:7474`, and it refuses
+to start on any other address until you give it tokens (or say `-auth off`).
+Using GoraphDB as a Go library is not affected; it opens no port.
+
+### Tokens
+
+```bash
+# Prints a new token once, and the token file entry for it (only a hash):
+graphdb-ui -new-token my-app:write
+
+# tokens.json: {"tokens": [{"name": "my-app", "role": "write", "sha256": "…"}]}
+graphdb-ui -db ./my-data.db -addr :7474 -auth-file tokens.json \
+  -tls-cert server.crt -tls-key server.key
+
+curl https://db.example.com:7474/api/cypher -H "Authorization: Bearer $TOKEN" \
+  -d '{"query": "MATCH (n) RETURN n LIMIT 10"}'
+```
+
+| Role | May do |
+|---|---|
+| `read` | Read queries, nodes, edges, statistics, metrics, cluster status |
+| `write` | `read`, plus change data, indexes and constraints |
+| `admin` | `write`, plus backups, cluster membership, snapshots, compaction, settings, and query texts (statistics, slow and running queries, which it can also stop) |
+
+A `read` token cannot write through any Cypher endpoint: the query engine
+itself refuses. Add or revoke tokens by editing the file; the change applies
+within a second. Only `GET /api/health` and the console's static files need no
+token. In Go:
+
+```go
+client := goraphdb.New("https://db.example.com:7474", goraphdb.WithBearerToken(token))
+```
+
+### Securing a cluster
+
+Tokens protect the HTTP port. The Raft port needs certificates, or anyone who
+reaches it could join the conversation:
+
+```bash
+graphdb-ui -new-cluster-certs ./certs -hosts node1.example,node2.example,node3.example
+openssl rand -hex 32 > cluster-secret        # the same file on every node
+
+graphdb-ui ... -raft-addr :7000 -raft-advertise node1.example:7000 \
+  -auth-file tokens.json -cluster-token-file cluster-secret \
+  -cluster-ca certs/ca.crt -cluster-cert certs/node1.example.crt -cluster-key certs/node1.example.key
+```
+
+Every node needs the same token file. Turning cluster certificates on or off
+requires stopping all nodes: nodes with and without them cannot talk.
+
+### Flags
+
+| Flag | Meaning |
+|---|---|
+| `-auth-file FILE` | Require a token from this file on every request |
+| `-auth off` | Allow a public address without tokens. Anyone who reaches it can read and change everything |
+| `-tls-cert`, `-tls-key` | Serve HTTPS. Renewed files are picked up without a restart |
+| `-tls-ca FILE` | Extra CA to trust when this node calls other nodes |
+| `-cluster-ca`, `-cluster-cert`, `-cluster-key` | Mutual TLS for Raft (and gRPC in WAL mode) |
+| `-cluster-tls off` | Allow a public Raft address without certificates, for example inside a private network |
+| `-cluster-token-file FILE` | Secret the nodes present to each other; required in a cluster with `-auth-file` |
+| `-cors-origins LIST` | Other web origins that may call the API from a browser. By default only the console's own |
+
+**Upgrading:** a server that used the default `:7474` or another public address
+must now be given `-auth-file` or `-auth off`. Browser apps on another origin
+need `-cors-origins`.
+
+## Backup and restore
+
+A backup is one compressed file with everything: data, indexes, constraints and
+vectors, as of one moment. Reads and writes continue while it is made.
+
+### Make backups
+
+```bash
+# On a schedule: checks each file after writing it, and keeps the last 7
+graphdb-ui -db ./my-data.db -backup-dir /backups -backup-every 24h -backup-keep 7
+
+# On request (admin token)
+curl --fail -H "Authorization: Bearer $TOKEN" -o my.gdbackup https://db.example.com:7474/api/backup
+graphdb-ui -verify-backup my.gdbackup
+```
+
+The console's **Settings** page can download one too. In a cluster, any node
+answers and the backup has every write that was confirmed before the request.
+With `-backup-dir`, a node backs up its own copy, so one or two nodes with it
+are enough.
+
+Keep backups on another disk or machine, and protect them like the database:
+they are not encrypted.
+
+### Restore
+
+Restoring always creates a new database and never overwrites one. It checks
+every record before the database appears.
+
+```bash
+graphdb-ui -restore my.gdbackup -db ./restored.db
+```
+
+It prints the command to start the new database. Use the `-shards` number it
+shows, which is that of the original.
+
+To rebuild a cluster, restore on one node and let the others join it empty:
+
+```bash
+graphdb-ui -restore my.gdbackup -db ./node1 -node-id node1 -raft-addr 10.0.0.1:7000 -addr 10.0.0.1:7474
+graphdb-ui -db ./node1 -node-id node1 -raft-addr 10.0.0.1:7000 -addr 10.0.0.1:7474 ...
+graphdb-ui -db ./node2 -node-id node2 -raft-addr 10.0.0.2:7000 -addr 10.0.0.2:7474 -join http://10.0.0.1:7474 ...
+```
+
+A backup with several shards has to become a standalone database first; then
+convert it with `-migrate-to-raft`.
+
+### In Go
+
+```go
+info, err := db.Backup(ctx, w)                   // to any io.Writer
+info, err := db.BackupToFile(ctx, "my.gdbackup") // and checks the file
+info, err := graphdb.Restore(r, "./restored.db", graphdb.RestoreOptions{})
+
+err := client.Backup(ctx, w) // SDK: from a running server
+```
+
+### Good to know
+
+- What was written after the last backup is lost if you restore it. In a cluster, the loss of a minority of nodes needs no restore.
+- Test your backups: restore one into a scratch directory now and then.
+- `graphdb_backup_last_success_timestamp_seconds` and the `GoraphDBBackupOverdue` alert tell you when backups stop working. So does the console.
+- There is no recovery to a point between two backups yet.
+
+## Observability
+
+Always on, and cheap: in our load test (16 clients) reads and writes were as
+fast as before, within the noise of the measurement.
+
+| You want to know | Look at |
+|---|---|
+| Is it healthy? | Console **Overview**, `GET /api/health` |
+| Which statements cost the most? | Console **Queries**, `GET /api/queries/stats`. Statements that differ only in their values count as one |
+| What runs now, and how do I stop it? | Console **Queries → Running**, `GET /api/queries/running`, `DELETE /api/queries/running/{id}` |
+| Which queries were slow, and who sent them? | Console **Queries → Slow queries**, `GET /api/slow-queries`, the log |
+| How did it change over time? | Console **Metrics**: every 5 s for an hour, every minute for a day, in memory. For longer, Prometheus |
+
+In a cluster these are per node: add `?node=node2` to ask another one.
+
+### Prometheus and Grafana
+
+```yaml
+scrape_configs:
+  - job_name: goraphdb
+    authorization: { credentials_file: /etc/prometheus/goraphdb-token }  # a read token
+    static_configs: [{ targets: ["db.example.com:7474"] }]
+```
+
+- `deployment/monitoring/alerts.yml`: ten alert rules, such as no leader, a replica that falls behind, or no recent backup
+- `deployment/k8s/operator/config/monitoring/grafana-dashboard.json`: import it in Grafana
+
+The most useful metrics:
+
+| Metric | Meaning |
+|---|---|
+| `graphdb_query_duration_seconds{kind}` | Read and write latency (histogram) |
+| `graphdb_query_errors_total`, `graphdb_slow_queries_total` | Failed and slow statements |
+| `graphdb_http_requests_total{route,code}` | HTTP requests by route and status class |
+| `graphdb_log_sync_duration_seconds` | How long the disk takes to make a commit durable |
+| `graphdb_checkpoint_wait_seconds` | Time that writers waited for a checkpoint |
+| `graphdb_storage_file_bytes`, `graphdb_storage_free_bytes` | Database size, and unused space in it |
+| `graphdb_raft_has_leader`, `graphdb_raft_apply_lag` | Cluster health, and entries left to apply |
+| `graphdb_auth_refused_total` | Requests refused for a missing token or role |
+| `graphdb_backup_last_success_timestamp_seconds` | When the newest backup was made (with `-backup-dir`) |
+
+### Logs
+
+| Flag | Meaning |
+|---|---|
+| `-log-format json` | One JSON object per line. Default: `text` |
+| `-log-level LEVEL` | `debug` (includes every request), `info`, `warn` or `error` |
+| `-slow-query-ms N` | Slow-query threshold, 0 = off. Default: 100 |
+
+The level and the threshold can also be changed while the server runs, in the
+console's **Settings** or with `PUT /api/settings`. Requests that carry a W3C
+`traceparent` header have its trace ID in their log lines. Membership, index,
+settings and similar changes are logged with the token's name.
+
 ## Management UI
 
 GraphDB ships with a built-in web-based management console for exploring your data visually.
@@ -1192,13 +1538,21 @@ npm run deploy                              # build + deploy to goraphdb.com (Cl
 
 | Page | What it does |
 |---|---|
-| **Query** (`/query`) | Cypher editor with syntax highlighting (`⌘/Ctrl+Enter` to run). Results as a table, an interactive graph (hover to highlight neighbors, click to inspect properties, zoom/fit controls) or raw JSON. Example queries and history. |
-| **Explorer** (`/explorer`) | Paginated node list; click a node to see its properties and its neighborhood as a graph. |
-| **Indexes** (`/indexes`) | Create, drop and rebuild property indexes. |
-| **Overview** (`/dashboard`) | Node, relationship and shard counts, disk size, active indexes and cluster role. |
-| **Cluster** (`/cluster`) | Per-node role, health, stats and replication progress, refreshed automatically. |
-| **Metrics** (`/monitoring`) | Live query, cache, slow-query and error charts from the node's metrics. (The Prometheus endpoint itself is `/metrics`.) |
-| **Slow queries** (`/slow-queries`) | Queries over the slow-query threshold, with duration and row counts. |
+| **Overview** (`/dashboard`) | Health with what to do about problems, throughput, latency, size, and the statements that take the most time |
+| **Queries** (`/queries`) | Statistics per statement, running queries (with a stop button) and slow queries |
+| **Metrics** (`/monitoring`) | Charts of queries, storage, memory and Raft for up to 24 hours, each also as a table |
+| **Cluster** (`/cluster`) | Topology, how many nodes may still fail, state of each node, add and remove nodes, snapshot |
+| **Editor** (`/query`) | Cypher with suggestions, parameters, `EXPLAIN`/`PROFILE` as a tree, results as table, graph or JSON, CSV and JSON export, saved queries and history. `⌘/Ctrl+Enter` runs |
+| **Explorer** (`/explorer`) | Browse by label, follow relationships, create, edit, connect and delete |
+| **Schema** (`/schema`) | Map of labels and relationship types, properties, vectors, indexes and constraints |
+| **Settings** (`/settings`) | Access, slow-query threshold, log level, compaction, backups |
+
+`⌘/Ctrl+K` searches pages, labels and saved queries. With `-auth-file` the
+console asks for a token, keeps it in the browser tab only, and shows what its
+role may do.
+
+Tests: `cd ui && npm test` for the logic, and `node test/console.mjs` (after
+`npm run build`; needs Chrome and Go) for the whole console against real servers.
 
 ### REST API
 
@@ -1406,7 +1760,7 @@ go test -bench=. -benchmem # benchmarks
 ## Roadmap
 
 ### Phase 1 — Foundation
-- [ ] **Hot Backup / Restore** — consistent snapshot using bbolt's built-in `WriteTo`, zero downtime
+- [x] **Hot Backup / Restore** — consistent backup without stopping writes, scheduled or on request; restore into a new server or cluster
 - [x] **Write-Ahead Log (WAL)** — append-only segmented log (64 MB segments, CRC32, msgpack) with WALReader tailing support
 - [x] **Write Cypher** — `CREATE`, `MERGE` (upsert) support in the Cypher engine
 - [x] **Prometheus Metrics** — atomic counters with Prometheus text exposition
@@ -1424,7 +1778,7 @@ go test -bench=. -benchmem # benchmarks
 - [x] **Cluster Status Endpoint** — `GET /api/cluster` for topology introspection (node ID, role, leader)
 - [ ] **Point-in-Time Recovery** — replay WAL from a backup snapshot to restore data to any past timestamp
 - [ ] **Change Data Capture (CDC)** — streaming API for external consumers to subscribe to graph mutations in real time
-- [ ] **Authentication & TLS** — user/password auth and encrypted connections for network-exposed deployments
+- [x] **Authentication & TLS** — access tokens with roles, HTTPS, mutual TLS between nodes
 
 ### Phase 3 — Distributed Cluster
 - [x] ~~**gRPC Inter-Node Protocol**~~ — `StreamWAL` RPC of the deprecated WAL mode; Raft mode uses the Raft TCP transport
@@ -1438,7 +1792,7 @@ go test -bench=. -benchmem # benchmarks
 ### Phase 4 — Production Hardening
 - [ ] **Range Indexes** — B+tree range scans for numerical/date properties (`WHERE n.age > 25` without full scan)
 - [ ] **Graph Partitioning** — smarter shard placement (METIS/Fennel) to minimize cross-shard edges
-- [x] **Bloom Filters** — in-memory probabilistic filter for fast `HasEdge()` checks (~1.5% FPR, zero false negatives); rebuilt from `adj_out` on startup; ~1 byte per edge
+- [x] **Bloom Filters** — in-memory probabilistic filter for fast `HasEdge()` checks (~1.5% FPR, zero false negatives); filled from `adj_out` after startup; ~1 byte per edge
 - [x] **Unique Constraints** — `CreateUniqueConstraint(label, property)` with O(1) lookup via `idx_unique` bucket; enforced on all write paths and inside the Raft state machine; Cypher `MERGE` uses constraints for efficient upsert
 - [x] **Query Timeout & Cancellation** — context-based cancellation for long-running queries
 - [x] **Graceful Shutdown** — SIGTERM/SIGINT handler with ordered teardown: HTTP drain (10s) → Raft stop → bbolt close

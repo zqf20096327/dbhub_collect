@@ -67,17 +67,20 @@ on the extension/PostGIS schemas and `EXECUTE` on the installed API.
 
 ### Upgrade from earlier versions
 
-Upgrade PostgreSQL to a supported minor version and install the matching 0.0.9
+Upgrade PostgreSQL to a supported minor version and install the matching 0.1.0
 package. Reconnect to the database, then run:
 
 ```sql
-ALTER EXTENSION pg_eviltransform UPDATE TO '0.0.9';
+ALTER EXTENSION pg_eviltransform UPDATE TO '0.1.0';
 ```
 
-Version 0.0.9 fixes cached geometry bounds that could reject valid spatial
-matches. Recompute stored custom-transform results from the original geometries,
-refresh affected materialized views, and rebuild expression indexes using these transforms. Updating the
-library alone does not repair previously stored results or index entries.
+Upgrades from 0.0.8 or earlier fix cached geometry bounds that could reject
+valid spatial matches; upgrades from 0.0.9 or earlier also tighten the China
+region check to separated latitude-band rectangles covering Mainland China,
+Hong Kong, Macau, and Taiwan. Recompute stored custom-transform results from
+the original geometries, refresh affected materialized views, and rebuild
+expression indexes using these transforms. Updating the library alone does not
+repair previously stored results or index entries.
 
 ## Usage
 
@@ -118,8 +121,11 @@ zones require their own explicit EPSG codes.
 
 An explicit `from_proj` overrides the geometry's SRID without first converting
 its coordinates, just as in PostGIS. Custom transforms preserve Z/M ordinates;
-outside the China bounding box (72.004-137.8347 E, 0.8293-55.8271 N), native
-GCJ02/BD09 steps leave X/Y unchanged. Text aliases ignore case and surrounding spaces.
+outside the China region (Mainland China, Hong Kong, Macau, and Taiwan,
+represented as direct-indexed `0.0625`-degree latitude-band rectangles
+excluding neighboring countries and overseas regions), native GCJ02/BD09
+transforms leave X/Y unchanged while updating the SRID. Text aliases ignore
+case and surrounding spaces.
 All overloads resolve PostGIS in its owning schema; callers can use qualified
 extension functions with a restricted `search_path`.
 

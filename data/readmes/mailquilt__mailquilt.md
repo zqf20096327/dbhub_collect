@@ -2,11 +2,11 @@
 
 Mailquilt is an open-source email platform for newsletters, automations and transactional email. It provides the interface and logic; every email is delivered through a sending service you connect yourself, such as your own SMTP server.
 
-It runs anywhere Docker runs, backed by Postgres and optional S3-compatible object storage.
+It runs anywhere Docker runs, backed by Postgres with built-in local disk image storage (and optional S3-compatible object storage).
 
 ## Status
 
-**v0.8.0** is Mailquilt's latest open-source release (horizontal scaling with `api`/`worker` runtime split, optional Redis backend, PgBouncer & `compose.cloud.yaml`, async `preparing` snapshotting for large Campaigns, OTLP/Prometheus metrics, bounded retention pruning, and broad Postgres/delivery performance work on Bun 1.5). See [CHANGELOG.md](CHANGELOG.md) for release notes and [ROADMAP.md](ROADMAP.md) for what comes next.
+**v0.8.1** is Mailquilt's latest open-source release (zero-config local disk image storage with built-in S3 migration, post-v0.8.0 security, database, billing, runtime, and dashboard hardening on top of horizontal scaling with `api`/`worker` runtime split, optional Redis backend, PgBouncer & `compose.cloud.yaml`, async `preparing` snapshotting, and OTLP/Prometheus metrics on Bun 1.5). See [CHANGELOG.md](CHANGELOG.md) for release notes and [ROADMAP.md](ROADMAP.md) for what comes next.
 
 What works today:
 
@@ -15,10 +15,10 @@ What works today:
 - Contacts (detail pages, email editing, manual Subscription actions, safe deletion, append-only consent logs, per-Contact GDPR JSON exports, typed custom fields), Lists (detail pages, double opt-in, hosted signup forms), flat Tags with bulk actions, live-SQL Segments (including Event predicates), and Suppressions.
 - Switcher file-export importers for Mailchimp (ZIP/CSV), Kit, Substack, Sendy, listmonk, and standard CSV, plus built-in address checks (MX, throwaway domains, role addresses, signup typo hints) and optional BYO ZeroBounce, MillionVerifier, or Bouncer verification with 90-day result reuse.
 - Sending Domains with live DKIM and DMARC verification, guided Tracking Domain CNAME verification (with 1-click Cloudflare DNS push and Caddy on-demand TLS support), plus native Provider Connections for Amazon SES (1-click CloudFormation + SNS webhooks), Mailgun (US/EU + HMAC webhooks), Postmark (Broadcast/Transactional streams + webhooks), SendGrid (Email API v3 + ECDSA Event Webhooks), and SMTP (one-click presets including Cloudflare Email, Resend, Brevo, and Microsoft 365, synchronous `5xx` bounce classification, optional IMAP DSN/ARF bounce polling with VERP, and signed feedback webhooks).
-- Visual, MJML, and raw HTML Templates with S3-compatible image uploads.
+- Visual, MJML, and raw HTML Templates with built-in local disk or S3-compatible image uploads.
 - Campaigns targeting Lists and Segments (with exclusions), duplication, immediate or time-zone scheduled sends, Sample-first sending and automatic bounce/complaint pause guardrails, pause/resume/cancel, unsubscribe and preference-center public pages, open/click tracking, delivery reports, and per-link click reporting.
 - Contact Events API (`evt_…`), Incoming Webhooks (`whk_…`) with HMAC presets (Typeform, Tally, Cal.com, Calendly, custom) and visual JSON-path mapping, priority Transactional Messages API (`trx_…`), and Core Automations (`aut_…`) with an acyclic visual flowchart builder, immutable versions, and Run reporting.
-- Priority `pg-boss` sending queues (`send-transactional`, `send-automation`, `send-campaign-scale`, `send-campaign`) with bounded 4-batch sliding-window Campaign dispatch, plus hosted-only Billing Accounts (`bac_…`), Creem billing, monthly send-volume metering, and GDPR DPA/subprocessor pages (completely bypassed when self-hosted).
+- Priority `pg-boss` sending queues (`send-transactional`, `send-automation`, `send-campaign-scale`, `send-campaign`) with bounded sliding-window Campaign dispatch (4 batches on the standard lane, 12 on the hosted Scale lane), plus hosted-only Billing Accounts (`bac_…`), Creem billing, monthly send-volume metering, and GDPR DPA/subprocessor pages (completely bypassed when self-hosted).
 
 Next up in Phase 2b (post-launch expansion): Contact timelines, additional native Provider adapters (Resend, Brevo), outbound webhooks, public web archive, TypeScript SDK, and ecosystem plugins.
 
@@ -29,8 +29,8 @@ You need Docker with Compose. [compose.yaml](compose.yaml) runs the published mu
 Download [compose.yaml](compose.yaml) and create a `.env` file next to it:
 
 ```sh
-# Pin a release tag such as 0.8.0 in production (defaults to latest, Bun JIT;
-# append -aot such as latest-aot / 0.8.0-aot for the experimental low-RAM AOT image)
+# Pin a release tag such as 0.8.1 in production (defaults to latest, Bun JIT;
+# append -aot such as latest-aot / 0.8.1-aot for the experimental low-RAM AOT image)
 MAILQUILT_VERSION=latest
 # At least 32 random characters: openssl rand -base64 32
 AUTH_SECRET=
@@ -60,7 +60,7 @@ Set `CLIENT_IP_HEADER` to `X-Real-IP` behind Coolify's Traefik proxy, or `CF-Con
 
 ### Verify a release
 
-Each tagged release publishes multi-arch images to `ghcr.io/mailquilt/mailquilt` with BuildKit OCI SBOM/provenance attestations, keyless [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) signatures, and per-architecture SPDX SBOMs (`mailquilt-<tag>-linux-{amd64,arm64}.spdx.json` with `.sigstore.json` bundles and `SHA256SUMS`) on the GitHub Release.
+Each tagged release publishes multi-arch images to `ghcr.io/mailquilt/mailquilt` with BuildKit OCI SBOM/provenance attestations, keyless [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) signatures, and per-architecture SPDX SBOMs (`mailquilt-<tag>-linux-{amd64,arm64}.spdx.json` and `mailquilt-<tag>-aot-linux-{amd64,arm64}.spdx.json` with `.sigstore.json` bundles, plus `SHA256SUMS` and `SHA256SUMS.sigstore.json`) on the GitHub Release.
 
 Verify an image digest:
 

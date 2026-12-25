@@ -45,7 +45,7 @@ Set-Location .\EmberDuel
 | :---: | :---: |
 | ![卷轴地图上的战斗、物资点与分岔路线](evidence/raid-map.png) | ![训练场中的战士狂怒流派及练习牌组](evidence/forms-practice.png) |
 | **搜索物资，管理威胁** | **回到营地，整理收藏** |
-| ![搜索书架、药箱和贵族柜](evidence/salvage-room.png) | ![按职业和等级筛选收藏卡牌](evidence/library.png) |
+| ![物资搜寻界面，六个容器中强开保险箱会增加 15 点威胁](evidence/treasure-room.png) | ![按职业和等级筛选收藏卡牌](evidence/library.png) |
 
 战斗中按数字键出牌，按 **空格** 结束回合。按 **D** 查看本局牌组，按 **Esc** 返回。第一次出发可以参考 [第一次远征](docs/gameplay.md#第一次远征)。
 

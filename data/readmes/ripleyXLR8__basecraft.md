@@ -331,8 +331,8 @@ pages, run it on XWayland: `env -u WAYLAND_DISPLAY basecraft`.
 so tools and AI agents can read the results directly. Nothing is written to disk unless
 you pass `-o <out.fmp12>` or `--in-place`; without them, writes are dry runs.
 `--in-place` writes the file it opened as FileMaker does: only the pages that
-changed, in place (like FileMaker, with no journal: a crash in the middle of a
-write can leave it half written). `--whole-file` writes it as a whole new file
+changed, in place (a `.basecraft-journal` file stands next to it during the
+write, so that a crash is undone at the next opening). `--whole-file` writes it as a whole new file
 instead. A file left open by a crash is checked when opened (lines appended to
 `Recuperer.log` next to it) and refused when the check finds damage: use
 `recover`. The app saves in place too; `in_place_saves=false` in its settings
@@ -575,10 +575,14 @@ these files (`<v>` is the version), with a `SHA256SUMS.txt` to check them:
 | macOS (Apple silicon and Intel) | `basecraft-<v>-macos-universal.dmg` |
 | Linux x86_64, aarch64 | `basecraft-<v>-linux-<arch>.deb`, `.AppImage`, `.tar.gz` |
 
+This is an early test version: open copies of your files, never the originals.
+
 Every package holds the app (`basecraft`) and the command line (`basecraft-cli`).
 The builds are not signed: Windows SmartScreen and macOS Gatekeeper warn on first
-launch (on macOS, Control-click the app › Open). On Linux the AppImage and the
-tar.gz need WebKitGTK 4.1 installed (see [Web viewers](#web-viewers)). The web
+launch: on Windows, More info › Run anyway; on macOS, System Settings › Privacy &
+Security › Open Anyway. The Linux builds need Ubuntu 24.04 or as recent a system
+(glibc 2.39); the AppImage and the tar.gz also need WebKitGTK 4.1 (see
+[Web viewers](#web-viewers)) and `libxkbcommon-x11`. The web
 version needs no install.
 
 ## Try it

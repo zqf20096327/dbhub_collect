@@ -85,6 +85,16 @@ is installed; if slate was added before it, undo that with `claude mcp remove --
 - Issues: an inbox in front of each board. An agent or a script reports a problem to any project (`file_issue`,
   `slate issue`, or a POST); repeats add to its count, and nothing reaches the board until you accept it as a card,
   close it as a duplicate or dismiss it.
+- Threads: an agent that stops leaves a handoff on the card (done, left, watch out, branch and commit), and the next one
+  to pick it up gets it without asking. Questions stay open until answered, and those for you are listed on Home, in
+  every project, and on the project's Overview; the sidebar counts them. The page, `slate thread`, MCP (`post_message`) and HTTP all read and write them.
+- Reviews: several agents review the same commit at once, each without seeing what the others found until it has filed.
+  The one that fixes gets every open finding in one call and marks each fixed, declined or a duplicate. The card shows
+  whether the latest commit is reviewed, and moving it to Done with findings open says so (`slate review`,
+  `start_review`, HTTP).
+- Waiting: an agent can wait on a card until another one hands off, answers or files its review (`slate wait`, `wait_for_item`,
+  HTTP). It is off until you allow it on that card, for a set number of wake-ups, so two agents cannot go round in circles.
+  In Claude Code, run as a background command, it resumes the session when it ends.
 - Artifacts: documents, sheets, drawings, design boards and small web pages an agent writes into the project (a plan,
   a comparison table, a diagram, logo ideas, a dashboard), shown on their own page and updated there as the agent rewrites them. You can edit
   them too, and every revision is kept. Artifacts that belong to no repository go in your personal space (`ME-A1`),
@@ -294,6 +304,24 @@ slate issues accept <issue> [--status <col>] [--top | --after <item> | --before 
                                    make it an item
 slate issues duplicate <issue> <item>
 slate issues dismiss|reopen <issue>
+slate thread [item]                what agents and you left on an item
+slate thread note|ask [item] <text>|- [--by <who>]
+slate thread handoff [item] --done <text> --left <text> [--watch-out <text>] [--branch <name>] [--commit <sha>]
+                                   for whoever takes it up next
+slate thread resolve <question> [<answer>]
+slate thread rm <message>
+slate review [item] [--all]        the reviews of an item's work, with the findings still open
+slate review start [item] [--pr <pr>] [--commit <sha>]
+slate review file [<review> | <item>] --clear | --changes [--summary <text>|-] [--findings <file.json>|-]
+             [--finding '<high|medium|low> [<file>[:<line>]] - <what goes wrong>']...
+slate review fixed|declined|duplicate|reopen <finding>... [--commit <sha>] [--reason <text>] [--of <finding>]
+slate review show|rm <review>
+slate wait [item] [--for <kinds>] [--after <n>] [--as <who>] [--minutes <n>]
+                                   until a handoff, question, answer or review arrives; exits with 3 when none did
+slate wait allow [item] [--wakes <n>]
+slate wait off [item]              waiting is off until you allow it
+slate questions [--workspace <workspace>] [--project <project>]
+                                   the open questions waiting for you, in every project, one workspace's or one project
 slate edit [item] [--title <t>] [--details <text> | --details-file <file>|-] [--milestone <m>|none]
            [--priority 0-3] [--tags a,b] [--expect <revision>]
                                    change only the fields given

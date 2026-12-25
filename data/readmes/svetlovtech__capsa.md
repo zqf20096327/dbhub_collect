@@ -12,7 +12,7 @@ New here? [QUICKSTART.md](QUICKSTART.md): ten minutes from the install to the fi
 
 ## What capsa is
 
-**capsa** is a personal memory and knowledge base for AI agents, over one PostgreSQL database you run yourself: nothing is hosted but the database. It is for one person or a small team and their agents, not a service for many. An agent searches it by meaning and by words, reads a concept whole, writes it under a version check and stores what it learns while the session lives. All of it goes over the Model Context Protocol: Streamable HTTP at `/mcp`, or stdio through `capsa mcp`. The components are drawn in [docs/design.md](docs/design.md#the-components).
+**capsa** is a personal memory and knowledge base for AI agents, over one PostgreSQL instance you run yourself: nothing is hosted but the database. It is for one person or a small team and their agents, not a service for many. An agent searches it by meaning and by words, reads a concept whole, writes it under a version check and stores what it learns while the session lives. All of it goes over the Model Context Protocol: Streamable HTTP at `/mcp`, or stdio through `capsa mcp`. The components are drawn in [docs/design.md](docs/design.md#the-components).
 
 The terms are in [the glossary](docs/glossary.md).
 
@@ -26,15 +26,15 @@ Four things a reader can check:
 
 - **Files.** A bundle is a directory of [OKF](https://okf.md) Markdown: typed concepts with YAML frontmatter and links. `capsa import` takes the directory in, and `capsa export` gives the same files back, byte for byte. Each concept's file comes back as it was stored; `index.md` is made again from the bundle's record, without the prose an imported one may have had, and `log.md` is not written. **capsa is the store**: an agent writes a concept, a task and a task's note into it with its tools, and never a file to import later; `capsa import` is a way in once and `capsa export` a way out.
 - **No model in retrieval.** A search costs one embeddings call and a sort. A raw note becomes a concept by the agent's own work and its own tokens. No model stands between a note and its store; capsa records the decision.
-- **One binary, one database.** OKF Markdown bundles live in one PostgreSQL database — the concepts, the vectors and the words in it, where others run one store for each. `docker compose up -d` runs both, `capsa init` or the setup skill installs them, and one token connects an agent.
-- **Discipline.** Typed concepts and a linter of 62 rules. An audit feed lists every write (`memory_changes`), and no answer is larger than its budget (`CAPSA_MCP_MAX_RESULT_BYTES`).
+- **One binary, one instance.** OKF Markdown bundles live in one PostgreSQL instance — the concepts, the vectors and the words in it: a base made from now on in a database of its own by default, and a base made before in the home database until `capsa migrate-bases` moves it — where others run one store for each. `docker compose up -d` runs both, `capsa init` or the setup skill installs them, and one token connects an agent.
+- **Discipline.** Typed concepts and a linter of 63 rules. An audit feed lists every write (`memory_changes`), and no answer is larger than its budget (`CAPSA_MCP_MAX_RESULT_BYTES`).
 
 
-An agent's first steps are in the skills under [`skills/`](skills/). `capsa-setup` installs capsa. `capsa-resume` says where the work stood at the start of a session; `capsa-checkpoint` writes where it stands into the bundl
+An agent's first steps are in the skills under [`skills/`](skills/). `capsa-set
 
 [...截断...]
 
-e while the session lives; [`capsa-curate`](skills/capsa-curate/SKILL.md) tidies a bundle, its plan first and a write after the user's yes.
+up` installs capsa. `capsa-resume` says where the work stood at the start of a session; `capsa-checkpoint` writes where it stands into the bundle while the session lives; [`capsa-curate`](skills/capsa-curate/SKILL.md) tidies a bundle, its plan first and a write after the user's yes.
 
 To have an agent install capsa, give it [llms-install.md](llms-install.md): one page, from the install to the first search. A web chat that fetches the repository starts at [llms.txt](llms.txt): what capsa is, and what it is not.
 
@@ -56,9 +56,4 @@ capsa init --docker --bundle ~/kb --slug kb --client opencode --apply
 
 `capsa init` makes the console's login and two tokens (`admin` and `agent`, shown once), imports the directory and hands the agent's token to the client — `opencode` above; [the other clients](#connect-an-mcp-client) take the same flags. Word search works immediately; an [embeddings endpoint](#embeddings) adds search by meaning. OpenCode reads the token from its environment: set `CAPSA_TOKEN` to the agent's token before you ask. Ask your assistant something the example holds. To save a new decision, ask it to store it. Notes live as Markdown files in your own database.
 
-From the sources the way is a clone: the same two services, and the [weekend field guide](site/example/), a larger example bundle. The compose file reads the database's password, `CAPSA_DATABASE_PASSWORD`, from the shell's environment or the clone's `.env` and refuses to start without it.
-
-```bash
-git clone https://github.com/svetlovtech/capsa.git
-cd capsa
-docker compose up -d --wai
+From the sources the way is a clone: the same two services, and the [weekend field guide](site/example/), a larger example bundle. The compose file reads the database's password, `CAPSA_DATABASE_PASSWORD`, from the shell's environment or the

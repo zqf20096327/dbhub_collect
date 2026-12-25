@@ -26,7 +26,7 @@ If you mainly need unencrypted SQLite on a single process, SQLite remains the sm
 ## Quick start
 
 ```bash
-dotnet add package SharpCoreDB --version 2.3.17
+dotnet add package SharpCoreDB --version 2.3.20
 ```
 
 ```csharp
@@ -103,18 +103,15 @@ Each package has its own `README.md` and `NuGet.README.md` under `src/`.
 
 ## Current release
 
-**v2.3.17 (2026-12-24)** — the .NET 11 / C# 15 line on `master`.
+**v2.3.20 (2026-12-25)** — the .NET 11 / C# 15 line on `master`.
 
-The **schema and metadata contract** release (issue #874) plus a PostgreSQL-wire catalog pass:
+A patch on top of the concurrent-writers release:
 
-- **Schemas end to end** — `TableInfo.Schema`/`LocalName`, `CREATE SCHEMA`/`DROP SCHEMA`, and schema-qualified tables, views, indexes, sequences and procedures on both storage layouts, in `information_schema`, in `pg_catalog` and over gRPC.
-- **Sequences and identity columns** — `CREATE SEQUENCE`, `NEXT VALUE FOR`, `information_schema.sequences`, `GENERATED … AS IDENTITY` with `START WITH`/`INCREMENT BY`, and computed/identity column metadata (`ColumnInfo.IsGenerated`, …); `ALTER TABLE … ADD [CONSTRAINT name] UNIQUE | PRIMARY KEY | FOREIGN KEY` and `DROP CONSTRAINT` on both layouts.
-- **PostgreSQL wire** — catalog columns in their PostgreSQL types, `pg_sequences`/`pg_sequence`, `CALL name(args)` with a PostgreSQL-shaped `pg_get_functiondef`, honest index access methods, schema-qualified objects in their schema, hex `'\x0102ff'::bytea` literals, `RETURNING *` on a schema-qualified INSERT, and result columns typed from the schema (joins and aggregates included).
-- **Single-file storage durability** — a queued block write is pending until its bytes are committed, the raw write stream takes the storage lock, a no-op VACUUM returns its page, corruption is reported instead of self-healed, and a raw/delta write clears the Compressed flag (#899, #903–#906).
-- **EF Core provider** — culture-invariant SQL literals (`2.5`, never `2,5` on an `nl-NL` machine) and generated columns left to the database.
-- **`SharpCoreDB.Server`** — the embedded WebAdmin portal is removed; the management UI lives in [SCDMS](https://github.com/MPCoreDeveloper/SCDMS).
+- **Multi-writer from the ADO.NET provider** — `ConcurrencyMode` is a connection-string option (`SingleWriter` default, `MultiWriter`), carried into `DatabaseConfig`; the connection pools key it, so a single-writer and a multi-writer handle of one path never share an instance. A `.scdb` path opened as `MultiWriter` is refused with `NotSupportedException` (issue #917).
+- **A multi-writer database records its layout** — `mvcc.layout` is written beside the store, and a single-writer open of a multi-writer directory is refused with an `InvalidOperationException` naming `ConcurrencyMode.MultiWriter` instead of reporting an empty database (requirement R-CW, phase 4 readiness).
+- **Single-file flush race** — a write queued while a flush is in its tail is persisted by that flush: the pending flag is raised after the enqueue, and a flush clears it only when the queue is empty and the registry holds nothing dirty, re-draining anything that arrived meanwhile. Pinned in a fixed order by `SingleFileWriteQueueFlushTests` (issue #921).
 
-See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for the full record and [`ROADMAP.md`](ROADMAP.md) for direction.
+See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for the full record and [`ROADMAP.md`](ROADMAP.md) for direction. The previous release, **v2.3.18 (2026-12-25)**, was the concurrent-writers release (requirement R-CW, issue #917) with the PostgreSQL-wire feature pass, temporal and queue fixes.
 
 The v2.0 line remains parked on the `release/v2.0` branch for net10.0 consumers.
 

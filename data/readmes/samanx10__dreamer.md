@@ -178,7 +178,7 @@ This is not a tutorial project with renamed variables. It handles the problems t
 
 ### Deployment Engine
 
-- **Auto-detects framework** from `package.json` — React (CRA/Vite), Vue, Svelte, Next.js (static export vs SSR), Express, Fastify, plain HTML. No config file required.
+- **Auto-detects framework** from `package.json` — React (CRA/Vite), Vue, Svelte, Next.js (static export vs SSR), Express, Fastify, plain HTML. No config file required. A repository without a `package.json` or a build script is served as it is.
 - **Two infrastructure paths** based on detection:
   - Static apps → uploaded to MinIO, streamed by the reverse proxy. No running container at rest.
   - Dynamic apps → a long-lived Docker container on the private compose network, routed by hostname through nginx → reverse-proxy.
@@ -191,6 +191,9 @@ This is not a tutorial project with renamed variables. It handles the problems t
 - **Live build logs** stream from the build container → Redis pub/sub → Socket.IO → browser as they happen, with sequence numbers for correct ordering and gapless replay.
 - **Dual delivery**: Redis pub/sub for < 100ms latency while the build is active; PostgreSQL as durable storage for replay after the fact. If you refresh mid-build, logs replay from the DB with no gaps.
 - **State timeline** on every deployment — shows exactly how long was spent queued, building, uploading, and starting, with timestamps on each transition. Pulled from an append-only `DeploymentStateTransition` table.
+- **Runtime logs** of a dynamic app, read from its Docker container. They go away when the container is replaced.
+- **Metrics** per project: requests, errors, p50 and p95 response time, site health for the last 30 minutes, and the busiest paths.
+- **Notifications** when a deployment goes live or fails: the bell in the dashboard, Slack, Discord, or a signed webhook with retries and a delivery log. [Docs](docs/notifications/README.md).
 - **Full-text search** across build logs via PostgreSQL `tsvector` index. Find every deployment where `MODULE_NOT_FOUND` appeared without scanning rows.
 
 ### Scale-to-Zero
@@ -210,6 +213,8 @@ Container cold start depends on image size. Smaller images (alpine base, multi-s
 - **BullMQ queue** between HTTP handler and build dispatch — `/deploy` returns `202 Accepted` in under 5ms, never blocks. Configurable concurrency (default: 3 simultaneous builds) and rate limit (default: 10 builds/minute platform-wide).
 - **Bull Board** at `/admin/queues` — live dashboard showing pending, active, completed, and failed build jobs. Useful for debugging stuck deployments.
 - **GitHub webhook auto-deploy** — HMAC-verified, delivery logged, duplicate-deployment guard (won't queue if a build is already in progress for the same project).
+- **API tokens and the `dreamer` CLI** — deploy, follow build logs and pull environment variables from a terminal or a script, with only the permissions you choose. [Docs](docs/api/cli.md).
+- **Templates and a Deploy button** — start from a React, Vue, Svelte or static Next.js template (set `TEMPLATE_REPO_OWNER`), or open a public repository from a button in its README. The button only works for people who can reach and sign in to your instance. [Docs](docs/projects/README.md#starting-from-a-template).
 - **Session management** — users can view all active sessions with device, IP, and last-seen time, and revoke any of them individually. Password change invalidates all sessions.
 - **Audit log** — every sensitive action (login, env var reveal, project delete, deployment stop) recorded with user ID, IP, and timestamp.
 - **Dual execution engine** — `DEPLOYMENT_ENVIRONMENT=cloud` routes to cloud; `DEPLOYMENT_ENVIRONMENT=bare_metal` routes to local Docker + NGINX. Both implement the same `ExecutionEngine` interface; the BullMQ worker has zero knowledge of the environment.
@@ -226,6 +231,8 @@ dreamer/
 ├── build-engine/         # Per-build container: clone → detect → install/build → upload / docker build
 ├── reverse-proxy/        # Hostname router: MinIO stream (static) vs app container (dynamic) + metrics
 ├── frontend/             # Next.js dashboard
+├── cli/                  # dreamer-local: starts and stops Dreamer on your own machine
+├── dreamer-cli/          # dreamer: deploys projects from the terminal
 ├── nginx/templates/      # Edge routing template: *.DOMAIN → reverse-proxy, optional webhook route
 ├── scripts/              # TLS cert renewal + install helpers
 ├── docs/                 # Architecture, auth, deployments, framework-detection docs
@@ -289,6 +296,10 @@ sudo ./install.sh --domain yourdomain.com --cloudflare-token YOUR_CF_TOKEN
 
 sudo docker compose --env-file .env.deploy up -d --build
 ```
+
+On your own computer, without a domain: `node cli/bin/dreamer-local.js up` ([guide](docs/LOCAL-MODE.md)).
+
+To update an existing install, follow [Day-2 operations](docs/SELF-HOSTING.md#day-2-operations). Migrations are a separate command there.
 
 ---
 

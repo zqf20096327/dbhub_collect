@@ -80,23 +80,45 @@ for further details.
 
 # <a name="build"></a>Building
 
+## Native platform support
+
+The native client and applications using its SDK require C++17 or later.
+
+| Platform | Runtime targets | SDK toolchains |
+| --- | --- | --- |
+| Linux | Oracle Linux and RHEL 8.10, 9, and 10 on x86-64 and AArch64, with current OS updates | GCC Toolset 15 on 8.10, system GCC 11 on 9, and system GCC 14 on 10 |
+| Windows | Windows 11 x64 on serviced releases, and Windows Server 2022 and 2025 x64 | Visual Studio 2022 17.14 (MSVC v143) and a serviced Visual Studio 2026 release (MSVC v145) |
+| macOS | Sequoia 15, Tahoe 26, and Golden Gate 27 on Apple silicon, with current OS updates | Xcode 27 with Apple Clang, building on macOS Tahoe 26.6 or later |
+
+The Windows x86 build remains available for existing 32-bit consumers pending
+retirement. Solaris, 32-bit Linux, Intel macOS, and macOS 14 and earlier are
+outside the new release matrix. GCC 4.8, stock GCC 8, Visual Studio 2019 and
+earlier, and Xcode 15 and 16 are retired as SDK toolchains.
+
+For releases, build each Linux architecture on Oracle Linux 8.10 with
+`gcc-toolset-15` enabled. Verify that the same binary loads and an SDK consumer
+runs with the stock `glibc` and `libstdc++` on each supported OS line. On Windows,
+build release binaries with MSVC v143 and build SDK consumers with both MSVC
+toolsets. On macOS, use Xcode 27 and the build's macOS 15.0 deployment target,
+then run the release binary on macOS 15, 26, and 27.
+
 ## Prerequisites
 
-1. A supported hardware platform and C++ compiler. See [Supported Environments for Coherence C++ Client](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/install/installing-client-distribution.html#GUID-49C698DD-D34A-416D-A71C-566C32824CEA).
-1. Oracle Java 8 JDK
-1. Apache Ant version 1.7.0 or later
-1. [Ant-Contrib](http://ant-contrib.sourceforge.net/) version 1.0b3
-1. Ant-Contrib [cpptasks](http://ant-contrib.sourceforge.net/cpptasks/index.html) version 1.0b4
+1. A platform and C++17 compiler from the [native platform matrix](#native-platform-support).
+1. Java 21 JDK
+1. Apache Ant 1.10.18 or later in the 1.10 series
+1. [Ant-Contrib](https://central.sonatype.com/artifact/ant-contrib/ant-contrib/1.0b3) version 1.0b3
+1. Ant-Contrib [cpptasks](https://central.sonatype.com/artifact/ant-contrib/cpptasks/1.0b5) version 1.0b5
 
 ## Building the shared library
 
 The Coherence for C++ build system is based on Ant. To build Coherence for C++:
 
 1. Clone this repository
-1. Download Apache Ant version 1.7.0 or later and install it at `tools/internal/common/ant`
+1. Download Apache Ant and install it at `tools/internal/common/ant`
 1. Download ant-contrib-1.0b3.jar and install it at `tools/internal/common/ant-contrib/lib`
-1. Download cpptasks-1.0b4.jar and install it at `tools/internal/common/ant-contrib/lib`
-1. Set the `JAVA_HOME` environment variable to point to the Oracle JDK 8 home
+1. Download cpptasks-1.0b5.jar and install it at `tools/internal/common/ant-contrib/lib`
+1. Set `JAVA_HOME` to your Java 21 JDK
 1. `cd bin`
 1. On unix flavor platforms source `cfglocal.sh` from a bash shell (e.g. `. cfglocal.sh`).  On windows open a Visual Studio native tools command prompt and run `cfgwindows.cmd`
 1. `cd ../prj/coherence`
@@ -123,7 +145,7 @@ retrieved to illustrate the permanence of the data.
 
 Sanka is a command line tool which can be used to run the `main` method on Coherence C++ classes
 
-1. Set the `JAVA_HOME` environment variable to point to the Oracle JDK 8 home
+1. Set `JAVA_HOME` to your Java 21 JDK
 1. `cd bin`
 1. On unix flavor platforms source `cfglocal.sh` from a bash shell (e.g. `. cfglocal.sh`).  On windows open a Visual Studio native tools command prompt and run `cfgwindows.cmd`
 1. `cd ../prj/sanka`
@@ -276,16 +298,16 @@ int main()
 
 Compile `HelloCoherence.cpp` using the Coherence for C++ header files and shared library:
 
-Using GCC on Linux and macOS:
+Using GCC on Linux or Apple Clang on macOS:
 
 ```shell script
-g++ -Idist/14.1.2.0.0b0/include -lcoherence -L dist/14.1.2.0.0b0/lib -o HelloCoherence HelloCoherence.cpp
+g++ -std=c++17 -Idist/14.1.2.0.0b0/include HelloCoherence.cpp -Ldist/14.1.2.0.0b0/lib -lcoherence -o HelloCoherence
 ```
 
 From a Visual Studio native tools command prompt on Windows:
 
 ```shell script
-cl -Idist\14.1.2.0.0b0\include dist\14.1.2.0.0b0\lib\coherence.lib -o HelloCoherence HelloCoherence.cpp
+cl /std:c++17 /Zc:__cplusplus /EHsc /Idist\14.1.2.0.0b0\include HelloCoherence.cpp dist\14.1.2.0.0b0\lib\coherence.lib /Fe:HelloCoherence.exe
 ```
 
 ## Start a Coherence server
@@ -325,21 +347,20 @@ Coherence for C++ has unit and functional tests to validate builds and code chan
 ## Prerequisites
 
 1. The Coherence for C++ shared library see [Building](#build)
-1. [Perl](https://www.perl.org/)
-1. Download [CxxTest](https://cxxtest.com/) version 3.10.1 and install it at `tools/internal/common/cxxtest`
-1. Comment out the `-Werror` flag in `prj/build-import.xml`
-(e.g. `<!-- compilerarg if="cc.g++" value="-Werror"/ -->`) as CxxTest source
-files will produce warnings when compiling with GCC
+1. [Python 3](https://www.python.org/) on `PATH`. Use `-Dcxxtest.python=/path/to/python` to select a different executable.
+1. Extract [CxxTest 4.4](https://github.com/CxxTest/cxxtest/tree/4.4) to `tools/internal/common/cxxtest` so the generator is at `cxxtest/bin/cxxtestgen`.
+
+The functional test build uses Apache Ivy to retrieve Coherence CE `27.01-SNAPSHOT` from Sonatype's Maven Central snapshot repository.
 
 ## Building and running the tests
 
-1. Set the `JAVA_HOME` environment variable to point to the Oracle JDK 8 home
+1. Set `JAVA_HOME` to your Java 21 JDK
 1. `cd bin`
 1. On unix flavor platforms source `cfglocal.sh` from a bash shell (e.g. `. cfglocal.sh`).  On windows open a Visual Studio native tools command prompt and run `cfgwindows.cmd`
 
 ```shell script
 cd ../prj/tests/unit (or cd ../prj/tests/functional)
-ant -Dbuild.type=release build test
+ant -Dbuild.type=release -Dextra=-Wno-error build test
 ```
 
 # Contributing

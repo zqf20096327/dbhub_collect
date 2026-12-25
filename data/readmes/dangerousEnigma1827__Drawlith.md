@@ -37,7 +37,8 @@ Shapes, arrows that stay attached, freehand with pen pressure, text, images, fra
 library, with Excalidraw's hand-drawn look or clean lines. Drawlith adds sticky notes (`N`), text
 boxes (`B`), shapes that grow with the text you type in them, list shortcuts, code blocks with
 syntax highlighting, an outline of everything on the board, find on board (`Ctrl+F`), a command
-palette (`Ctrl+/`) and a present mode that shows each frame full screen.
+palette (`Ctrl+/`) and a present mode that shows each frame full screen. Boards open where their content
+begins, or at a starting view you choose for each page.
 
 <img src="docs/screenshots/properties.webp" alt="A selected sticky note with the style bar and the properties panel" width="100%">
 
@@ -66,7 +67,8 @@ Deleting a link removes everyone who joined through it.
   with preview and restore.
 - **Trash:** restore or delete for good; items are purged automatically after 30 days.
 - **Offline:** every change is written to IndexedDB first. The save indicator always tells you
-  the truth: *Saved*, *Saved on this device*, *Offline* or an error.
+  the truth: *Saved*, *Saved on this device*, *Offline*, *Reconnecting* or *Not saved*. Press it when
+  something is wrong to try again or download a copy.
 - **Import and export:** open `.excalidraw` files; export PNG, SVG, JSON or a PDF with one page
   per frame.
 - **Dark by default, with a light theme** one click away; keyboard shortcuts throughout, and screen-reader announcements for

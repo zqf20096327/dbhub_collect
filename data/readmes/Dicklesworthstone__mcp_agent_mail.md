@@ -12,6 +12,12 @@ Think of it as asynchronous email + directory + change-intent signaling for your
 
 Status: Maintenance mode. This Python implementation is superseded by the Rust rewrite and is no longer actively developed; new installs should use [mcp_agent_mail_rust](https://github.com/Dicklesworthstone/mcp_agent_mail_rust). The original design is captured in detail in `docs/planning/project_idea_and_guide.md` (start with the original prompt at the top of that file).
 
+### Companion skill
+
+The [agent-mail skill](https://jeffreys-skills.md/skills/agent-mail?utm_source=github&utm_campaign=mcp_agent_mail) on Jeffrey's Skills.md teaches Claude Code, Codex and other coding
+agents to coordinate through Agent Mail: file reservations, messages, inboxes and threads. It follows the Rust version.
+It needs a paid subscription; Agent Mail works without it.
+
 ## Why this exists
 
 Modern projects often run multiple coding agents at once (backend, frontend, scripts, infra). Without a shared coordination fabric, agents:
@@ -46,12 +52,12 @@ Watch the full 23-minute walkthrough (https://youtu.be/68VVcqMEDrs?si=pCm6AiJAnd
 
 One disciplined hour of GPT-5 Codex—when it isn’t waiting on human prompts—often produces 10–20 “human hours” of work because the agents reason and type at machine speed. Agent Mail multiplies that advantage in two layers:
 
-1. **Base OSS server:** Git-backed mailboxes, advisory file reservations, Typer CLI helpers, and searchable archives keep independent agents aligned without babysitting. Every instruction, lease, and attachment is auditable.
-2. **Companion stack (commercial):** The iOS app + host automation can provision, pair, and steer heterogeneous fleets (Claude Code, Codex, Gemini CLI, Factory Droid, etc.) fro
+1. **Base OSS serv
 
 [...截断...]
 
-m your phone using customizable Message Stacks, Human Overseer broadcasts, Beads awareness, and plan editing tools—no manual tmux choreography required. The automation closes the loop by scheduling prompts, honoring Limited Mode, and enforcing Double-Arm confirmations for destructive work.
+er:** Git-backed mailboxes, advisory file reservations, Typer CLI helpers, and searchable archives keep independent agents aligned without babysitting. Every instruction, lease, and attachment is auditable.
+2. **Companion stack (commercial):** The iOS app + host automation can provision, pair, and steer heterogeneous fleets (Claude Code, Codex, Gemini CLI, Factory Droid, etc.) from your phone using customizable Message Stacks, Human Overseer broadcasts, Beads awareness, and plan editing tools—no manual tmux choreography required. The automation closes the loop by scheduling prompts, honoring Limited Mode, and enforcing Double-Arm confirmations for destructive work.
 
 Result: you invest 1–2 hours of human supervision, but dozens of agent-hours execute in parallel with clear audit trails and conflict-avoidance baked in.
 
@@ -105,13 +111,4 @@ am
 That's it! The `am` alias (added to your `.zshrc` or `.bashrc` during installation) automatically:
 1. Changes to the MCP Agent Mail directory
 2. Runs the server startup script (which uses `uv run` to handle the virtual environment)
-3. Loads your saved bearer token from `.env` and starts the HTTP server
-
-**Note:** If you just ran the installer, open a new terminal or run `source ~/.zshrc` (or `source ~/.bashrc`) to load the alias.
-
-**Port conflicts?** Use `--port` to specify a different port (default: 8765):
-
-Install with custom port:
-
-```bash
-curl -fsSL "https://raw.githubusercontent.com/Dicklesworthstone/mcp_agent_mail/main/scripts/install.sh?$(date +%s)" | bas
+3. Loads your saved bearer token from `.env` and starts

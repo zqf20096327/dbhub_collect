@@ -157,12 +157,12 @@ Read: [Stop using Knex.js](https://medium.com/@gajus/bf410349856c)
   - [Debugging](#debugging)
     - [Logging](#logging)
     - [Capture stack trace](#capture-stack-trace)
+    - [Tracing](#tracing)
   - [Syntax Highlighting](#syntax-highlighting)
-    - [Atom Syntax Highlighting Plugin](#atom-syntax-highlighting-plugin)
     - [VS Code Syntax Highlighting Extension](#vs-code-syntax-highlighting-extension)
 
 ## About Slonik
 
 ### Battle-Tested
 
-Slonik began as a collection of utilities designed for working with [`node-postgres`](https://github.com/brianc/node-postgres). It continues to use `node-postgres` driver as it provides a robust foundation for 
+Slonik began as a collection of utilities designed for working with [`node-postgres`](https://github.com/brianc/node-postgres). It continues to use `node-postgres` driver as it provides a robust foundation for interacting with PostgreSQL. However, what once 

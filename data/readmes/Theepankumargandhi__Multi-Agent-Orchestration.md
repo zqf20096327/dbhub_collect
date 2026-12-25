@@ -146,6 +146,7 @@ deletes accounts, chats and uploads.
 | `GROQ_API_KEY` / `OPENAI_API_KEY` | – | At least one is required. |
 | `GROUNDING_VERIFICATION_ENABLED` | `true` in `.env.example` | Check claims before release. While on, answers from evidence stream sentence by sentence, each shown once its sources support it. |
 | `GROUNDING_MEANING_CHECK` | `false` | Add a small local model that compares meanings to the claim check. First run `python scripts/download_meaning_model.py` (about 96 MB). See [results](docs/grounding-verification.md#optional-meaning-check). |
+| `GROUNDING_SECOND_LOOK` | `false` | When the check deletes sentences from a document answer, search again for them and retry once. One extra model call when it runs. See [results](docs/grounding-verification.md#second-look). |
 | `EVIDENCE_QUALITY_ENABLED` | `false` | Drop duplicate, stale, injected or conflicting web evidence; web answers then need 2+ independent sources. |
 | `GRAPH_WEB_HITL_ENABLED` | `true` | Ask before each web search. |
 | `TAVILY_API_KEY` | – | Search with [Tavily](https://tavily.com) (free tier: 1,000 searches a month) instead of the free DuckDuckGo-library backends, which often return nothing or only news. Without it, or if Tavily fails, the free backends are used. |
@@ -196,7 +197,9 @@ A live smoke test against Groq is opt-in:
 
 - The grounding check is a deterministic heuristic, not an entailment model. It misses paraphrased
   opposites outside its word lists, unit conversions other than bytes to MB and GB, implicit
-  negation, and sentences whose subject is only a pronoun ("It is disabled by default"). Measured results are in
+  negation, and sentences whose subject is only a pronoun ("It is disabled by default"). It checks
+  that a figure belongs to the same period ("2 cents" is not "2 cents a month"), but not that it
+  belongs to the same thing. Measured results are in
   [docs/grounding-verification.md](docs/grounding-verification.md).
 - The offline gates test logic with authored cases. Answer accuracy is measured separately on 50
   questions; scoring is strict keyword matching, and results vary by a question or two between runs.
