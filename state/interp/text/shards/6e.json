@@ -4219,5 +4219,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bad6de212674": {
+  "identity": {
+   "one_liner": "基于 Rust + GPUI 的原生桌面客户端，用于管理多种数据库、消息队列与集群服务。",
+   "review": "Kestrel 是一个原生 Rust 桌面应用，提供 PostgreSQL、SQL Server、MongoDB、Redis、RabbitMQ、Kubernetes、MinIO/S3、Jenkins 的统一管理界面。通过 cargo 安装或下载 Windows/macOS/Linux 预编译二进制运行，支持 --demo 模式在无真实服务时试用。默认使用系统密钥环存储密钥，包含只读模式与生产写入确认机制，采用 MIT/Apache-2.0 双许可。",
+   "highlights": [
+    "提供 SQL 控制台、ER 图、多结果标签页、MongoDB 管道、Redis 键浏览器、K8s 日志与内嵌终端等服务能力",
+    "支持 OS 密钥环存储、硬只读模式、生产写入确认，以及从 DataGrip 和 DBeaver 本地导入连接配置",
+    "编译为单一原生二进制，使用 rustls + ring TLS 栈，无 OpenSSL、Electron 或 JVM 运行时依赖"
+   ],
+   "use_cases": [
+    "在同一桌面客户端中查看和管理多种数据库与消息队列连接",
+    "浏览 Kubernetes 资源、Pod 日志并通过内嵌终端操作集群",
+    "预览 MinIO/S3 桶内文件并执行上传下载"
+   ]
+  },
+  "sha": "bad6de212674",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "992d3fb47ee9": {
+  "identity": {
+   "one_liner": "GCP 批处理数据平台：Postgres 经 GCS 到 BigQuery，dbt 建模，Airflow 编排",
+   "review": "该平台将巴西电商 Olist 公开数据集从 Postgres 源库经 GCS（每日 Parquet 分区快照）加载到 BigQuery，用 dbt Core 构建星型模型（raw/staging/marts 三层），Airflow 主 DAG 于每日 02:00 依序触发三个子 DAG，Terraform 管理云资源。每步幂等，含四个 singular 测试。适合数据工程学习者复现 ELT 流程；GCS 实际加载、Airflow 与 Terraform 对真实 GCP 项目尚未验证。",
+   "highlights": [
+    "数据流为 Postgres → GCS（按 ingestion_date 分区的每日 Parquet 快照）→ BigQuery，各步骤幂等，重跑覆盖同路径且替换表",
+    "dbt 构建 7 个 staging 视图、8 个维度/事实表加 8 个 BI serving 表，含 4 个 singular 测试；无 GCP 时可在 DuckDB 本地运行全部模型",
+    "Airflow 2.10 主 DAG 定时触发三个子 DAG 并按序等待，Terraform 采用服务账号模拟而非长期密钥"
+   ],
+   "use_cases": [
+    "学习或复现基于 GCP 的 Postgres→GCS→BigQuery ELT 批处理管道搭建",
+    "以 Olist 电商数据为实例练习 dbt 星型模型与数据测试",
+    "在本地 DuckDB 上无云账号地构建和测试 dbt 模型"
+   ]
+  },
+  "sha": "992d3fb47ee9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

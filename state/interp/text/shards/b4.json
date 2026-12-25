@@ -4867,5 +4867,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "42854111cc62": {
+  "identity": {
+   "one_liner": "自托管 PostgreSQL 上的 AI 代理个人记忆与知识库，经 MCP 提供服务",
+   "review": "capsa 是面向个人或小团队的 AI 代理记忆库，将 OKF Markdown 概念存于用户自跑的单个 PostgreSQL 实例，通过 MCP（HTTP /mcp 或 stdio）供代理读写。检索含一次 embeddings 调用与排序，无模型介入存储过程；支持版本检查写入、审计 feed、63 规则 linter。Obsidian vault 可整包导入；文件文本由格式读取器提取，不含 OCR。",
+   "highlights": [
+    "以 OKF Markdown 概念（含 YAML frontmatter 与链接）为单位存储，capsa import/export 支持文件字节级往返",
+    "检索按语义（embeddings）与按词（BM25）进行，存储与检索路径中无 LLM 调用",
+    "经 MCP 服务：Streamable HTTP 于 /mcp，或经 capsa mcp 走 stdio；写入经版本检查并记录于 memory_changes 审计 feed"
+   ],
+   "use_cases": [
+    "让编码代理在会话间保存与找回项目决策，不同代理可连同一知识库并引用来源笔记",
+    "将现有 Obsidian vault 以目录形式一次性导入，作为代理可检索的知识底座",
+    "自托管存储 HTML/TXT/DOCX/XLSX 等文件的文本（PDF 由外部命令读取），扫描件仅存原件、由操作者的 OCR 工具另行写入文本"
+   ]
+  },
+  "sha": "42854111cc62",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "92ff465f12be": {
+  "identity": {
+   "one_liner": "Windows 下的 WiFi 感知仪表盘，基于 RSSI 与 ESP32 CSI 实现实时运动检测。",
+   "review": "WiWave 是面向 Windows 的开源 WiFi 传感应用：默认从 Windows Native Wi-Fi API 以约 10Hz 读取 RSSI，与静默基线对比生成变化分数；接入 ESP32 后可采集 CSI 幅度数据。技术栈为 FastAPI + React + Three.js，数据存 SQLite。它不检测或识别人，只报告信号变化；ESP32 物理验证仍在路线图中。",
+   "highlights": [
+    "支持双数据源：Windows Native Wi-Fi API 的 RSSI（约10样本/秒）与 ESP32 串口 CSI 幅度数据",
+    "内置滚动 30 秒 Welch 频谱分析、带持续/静默阈值的鲁棒统计检测器（中位数+MAD）及可导出 JSON 的事件日志",
+    "本地优先架构：SQLite 存储，无云端依赖，提供 REST/WS API 及标签化 CSI 试验的应用内分析"
+   ],
+   "use_cases": [
+    "在无摄像头的场景下监测房间无线电环境的信号变化",
+    "ESP32 CSI 数据采集与标签化无线传感研究实验",
+    "验证笔记本电脑 Wi-Fi 硬件上运动检测的精度与召回率"
+   ]
+  },
+  "sha": "92ff465f12be",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

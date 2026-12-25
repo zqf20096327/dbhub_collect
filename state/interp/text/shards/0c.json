@@ -4474,5 +4474,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "40d9551d0ba8": {
+  "identity": {
+   "one_liner": "面向 .NET 的 ORM 持久化框架，自动生成并维护数据库模型",
+   "review": "DataObjects.Net 是 .NET 平台上的对象关系映射与持久化框架，允许开发者用 C#、Visual Basic 或 F# 定义持久化对象与业务逻辑，通过 LINQ 查询检索数据。与许多 ORM 不同，其数据库模型由框架自动生成和维护。支持 SQL Server、PostgreSQL、MySQL、Oracle、Firebird、SQLite 等数据库，主包与各数据库提供程序分开安装。README 提示使用批量写入的提供程序需升级至已修复实体保存问题的版本（6.0.12、7.0.4、7.1.1、7.2.0）。",
+   "highlights": [
+    "支持在 C#、VB、F# 中定义持久化对象，并通过 LINQ 查询检索数据",
+    "数据库模型由框架自动生成和维护",
+    "支持 MS SQL Server、Azure SQL、Oracle、PostgreSQL、MySQL、Firebird、SQLite，提供独立 NuGet 提供程序包及 BulkOperations、Localization 等扩展"
+   ],
+   "use_cases": [
+    "需要在多种 SQL 数据库上运行持久化层的 .NET 应用",
+    "希望由框架自动生成和维护数据库模型的 ORM 项目",
+    "需要批量操作、本地化、log4net 日志等扩展能力的项目"
+   ]
+  },
+  "sha": "40d9551d0ba8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bc67383f427": {
+  "identity": {
+   "one_liner": "汇总巴西测速雷达与道路限速数据的开放数据集，提供多种格式离线下载",
+   "review": "Pardal 将 DNIT、ANTT、Inmetro、各州 DER 及 OpenStreetMap 等多个来源的测速雷达（固定、区间、闯红灯）和道路限速数据整合为统一格式，提供 CSV、GeoJSON、KML、GPX 及分州 SQLite 数据库下载，每日生成 release。适用于开发预警类应用或离线查询的开发者。README 注明非官方来源，数据可能过期或有误，且雷达方向字段约八成为空、无法区分双向或未知。",
+   "highlights": [
+    "提供 CSV、GeoJSON、KML、GPX 及分州 SQLite 格式，含全国与分州数据集，每日生成 release 并附 catalogo.json 索引与 SHA256 校验文件",
+    "雷达 CSV 包含类型（FIXED/SECTION/RED_LIGHT）、限速值、来源（多来源以 + 合并标记）、active 状态及 direction_deg 方向字段",
+    "附带 scripts/to_geojson.py，可将任意 CSV 转换为 GeoJSON，仅需 Python 3.8+，支持流式处理大文件"
+   ],
+   "use_cases": [
+    "为导航或雷达预警应用按州下载并校验所需数据文件",
+    "在 Google Earth、GPS 设备或导航应用中导入活跃雷达点位",
+    "将限速与雷达数据转换为 GeoJSON 用于地理信息分析"
+   ]
+  },
+  "sha": "7bc67383f427",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b485f587871d": {
+  "identity": {
+   "one_liner": "为 Claude Code/Codex/Gemini CLI 提供本地会话记录检索的 CLI，基于 SQLite FTS5 与本地语义向量。",
+   "review": "crispy-recall 读取 Claude Code、Codex 和 Gemini CLI 生成的 JSONL 会话日志，建本地 SQLite 索引，用 FTS5 关键词与 Nomic Embed Text v1.5 本地嵌入做混合检索，通过安装的 skill 让 agent 按需搜索过往对话；支持 hub-satellite 多机共享（实验性），仅索引用户与助手对话文本，排除工具输出与隐藏思考，git blame/commit 归因仅覆盖 Claude Code 与 Codex 记录。",
+   "highlights": [
+    "用 SQLite FTS5 关键词检索与本地运行的 Nomic Embed Text v1.5 语义嵌入结合，经排序融合输出结果",
+    "通过 recall install 为检测到的 Claude Code/Codex/Gemini CLI 配置生命周期钩子与 recall skill，自动索引既有 JSONL 会话日志",
+    "支持按 session UUID 定位到匹配消息阅读，以及 --commit/--blame 基于结构化编辑记录的对话归因查询"
+   ],
+   "use_cases": [
+    "让 agent 在新会话中检索旧会话的决策、未完成工作或此前讨论过的方案，减少重复诊断",
+    "在更换措辞或按 session ID 续接旧对话时，从索引读取相关片段而不必回放完整原始记录",
+    "通过 git blame 行号或 commit 反查产生该改动的会话及其讨论过的取舍与被否决方案"
+   ]
+  },
+  "sha": "b485f587871d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

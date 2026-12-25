@@ -4094,5 +4094,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "66db51bd7bf0": {
+  "identity": {
+   "one_liner": "基于 PHP 与 MySQL/PostgreSQL/SQLite 的轻量级博客引擎，采用 Feathers 扩展机制",
+   "review": "Chyrp 是一个自托管博客引擎，运行于 PHP 8.3+，支持 MySQL/MariaDB、PostgreSQL 和 SQLite 三种数据库。内容通过 Feathers（帖子类型）系统发布，内置 Text、Photo、Video 等 8 种类型；功能通过模块、主题和本地化扩展。安装只需上传文件并运行 install.php，也支持 Composer 创建项目。需 Apache 的 mod_rewrite 或 nginx 配置以启用简洁 URL。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、SQLite 三种数据库，MySQL 下以 utf8mb4 存储 4 字节字符",
+    "内置 Feathers 帖子类型系统（Text、Photo、Quote、Link、Video、Audio、Chat、File）与 18 个模块（含 Sitemap、Markdown、Cacher、WordPress 导入等）",
+    "提供多语言本地化（.mo 文件）、主题预览机制，以及含 DDEV 配置的本地开发环境与示例数据填充脚本"
+   ],
+   "use_cases": [
+    "自托管个人博客或 tumblelog（短内容混合博客）",
+    "需要在多种数据库后端（MySQL/PostgreSQL/SQLite）之间部署或切换的站点",
+    "通过 feathers/modules/themes 四类扩展定制功能与外观的博客站点"
+   ]
+  },
+  "sha": "66db51bd7bf0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6eda9b5ab41": {
+  "identity": {
+   "one_liner": "本地优先的开源记账应用，数据存于浏览器，可同步与自托管。",
+   "review": "Pancakemaker 是一个开源记账工具，用于记录个人与商业支出。账本默认保存在浏览器中，无需注册即可使用，登录邮箱后可开启同步，也可在免费 Cloudflare 账户上自托管。它支持收据拍照或邮件转发录入、多币种、CSV 导入导出，并提供含业务支出与收据的 Tax Pack 打包导出。注意：同步数据并非端到端加密，邮件收据功能在自托管副本中不可用。",
+   "highlights": [
+    "本地优先运行，账本存于浏览器，支持 PWA 安装；同步与收据功能为可选项",
+    "支持多币种记账、周期性支出、按标签（Lenses）跨类目汇总，可导出 CSV/JSON 与 .pancake 备份文件",
+    "提供自托管部署脚本（需 git、Node 22.12+ 与 Cloudflare 账户），支持接入外部 AI 应用读取或编辑账本，AI 操作可逐条查看并在 90 天内批量撤销"
+   ],
+   "use_cases": [
+    "自由职业者或小型业务记录个人与商业支出，年度结账并生成给会计的 Tax Pack",
+    "希望数据本地保存、离线可用，或在自有 Cloudflare 账户上运行私有副本的用户",
+    "通过接入 AI 应用以自然语言查询账本或批量导入收据与 CSV 交易记录"
+   ]
+  },
+  "sha": "e6eda9b5ab41",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad118cefdfb6": {
+  "identity": {
+   "one_liner": "基于 SQLite FTS5 的本地持久化语义记忆与 MCP 记忆服务",
+   "review": "mnemosyne-hermes 是一个零外部依赖的本地优先 AI 代理记忆系统，核心为标准库实现的 mnemosyne_lite，同时作为 Hermes 原生记忆提供者（provider id 为 mnemosyne）和独立 CLI/MCP stdio 服务器运行。数据存于单个 SQLite schema v4 数据库，含 FTS5+BM25 全文索引、可选 int8 向量表；内置捕获时密钥脱敏、过期时间、纠正优先级等守卫，读取路径零写入。需 Python 3.11+，支持 BEAM 数据库只读迁移，安装脚本含卸载与备份任务。",
+   "highlights": [
+    "单一 stdlib 核心同时支持 Hermes 记忆提供者与独立 CLI/MCP stdio 服务器两种形态",
+    "4 张核心表的 SQLite schema v4：FTS5+BM25 全文检索、recall_keys 过滤、懒创建的 int8 向量 BLOB 表",
+    "内置密钥脱敏、边界感知拒答、显式时间过期、纠正优先级，读取路径零数据库写入"
+   ],
+   "use_cases": [
+    "为 Hermes、Claude Code 等 MCP 兼容个人 AI 代理提供本地持久化记忆",
+    "通过 MCP stdio 服务器向任意 MCP 客户端暴露记忆搜索/写入/预取工具",
+    "从旧版 mnemosyne-memory BEAM 数据库迁移存量记忆数据"
+   ]
+  },
+  "sha": "ad118cefdfb6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7436736640a1": {
+  "identity": {
+   "one_liner": "单目录嵌入式 Rust 记忆引擎，为 AI Agent 提供带 MVCC 版本管理与 MCP 服务的数据存储",
+   "review": "MemoryH 是一个面向 AI Agent 长期记忆的嵌入式存储引擎，提供 Node.js、Python、Rust 三种 SDK 和内置 MCP Server（支持 stdio 与 HTTP）。数据存于单一本地目录，通过 Put/Replace/Retract 原子操作实现版本化与审计历史。基础模式仅支持关键词检索，完整语义检索与重排需启用 engine 功能并部署本地模型（ONNX 约 725 MiB 或 Apple Silicon MLX 约 2.2 GiB）或接入 OpenAI 兼容 API。同一数据目录同一时刻仅允许一个进程持有。",
+   "highlights": [
+    "提供 memory_remember、memory_recall、memory_put、memory_replace、memory_retract、memory_audit 等 9 个内置 MCP 工具，支持通过 expected_id 进行 MVCC 原子替换与带审计历史的 retract",
+    "混合检索（BM25/关键词 + 向量召回 + 证据重排），支持 namespace 与 tags 范围限定，同一数据目录同一时刻仅允许一个进程持有",
+    "提供 Node.js、Python、Rust 三种 SDK 预编译产物（macOS/Linux，arm64 与 x64），安装无需 Rust 工具链；README 报告 LongMemEval-S 95.2% 与 LoCoMo 94.81%（Apple M4 16 GiB 实测）"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Windsurf、Codex 等 MCP 客户端接入本地 Agent 记忆存储",
+    "多个本地 Agent 通过 Streamable HTTP 共享同一记忆库（REST/HTTP 模式）",
+    "在 Node.js/Python/Rust 应用中进程内嵌入使用，无需部署外部数据库服务"
+   ]
+  },
+  "sha": "7436736640a1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

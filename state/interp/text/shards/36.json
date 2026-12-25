@@ -4105,5 +4105,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e7fbc9510c5b": {
+  "identity": {
+   "one_liner": "嵌入编码代理的数据问答技能，只读访问数据库并按已保存指标定义回答业务问题",
+   "review": "dataStack 是一组 Claude Code 技能，用于以自然语言向数据库提问或评估查询改动对指标的影响。它通过 /ds-connect 检查数据库访问为只读、每条查询默认请求用户确认，答案附带所用指标定义；Metric Lock 将批准的指标定义写入 .datastack/metrics/ 下文件供新会话复用。README 注明当前仅支持通过 Supabase MCP 只读模式访问的 Supabase/Postgres，Snowflake、BigQuery 等为计划项，且测试基于作者自建的虚构数据库、样本量小。",
+   "highlights": [
+    "提供 /ds-investigate、/ds-connect、/ds-review-change 等技能：数据提问、连接检查与查询改动评审",
+    "Metric Lock 机制将指标定义保存为 .datastack/metrics/<name>.md 文件，新会话按指示从该定义出发回答",
+    "写入层防护：技能被指示只读、修复建议仅以文本输出、通过 hook 阻止读取 .env 等敏感文件并有对应测试"
+   ],
+   "use_cases": [
+    "在合并前评审 SQL 改动，输出改动前后指标数值对比及与已保存定义的偏离情况",
+    "在 Claude Code 中以自然语言向 Supabase/Postgres 数据库提问业务指标并获取所用定义",
+    "为团队固定常用指标的计算口径，避免不同会话对同一指标产生不同读法"
+   ]
+  },
+  "sha": "e7fbc9510c5b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

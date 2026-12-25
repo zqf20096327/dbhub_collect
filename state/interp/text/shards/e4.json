@@ -4167,5 +4167,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "de52f5b38415": {
+  "identity": {
+   "one_liner": "面向餐厅与酒店的 POS 收银与 CRM 服务，Rust 本地内核加订单流转",
+   "review": "Fartuk Resto 是面向咖啡馆、餐厅和酒店的服务系统：餐饮端提供直订网站、顾客 CRM 和 Fartuk POS 收银，酒店端提供二维码服务目录与客房送餐。收银内核用 Rust 编写并使用 PostgreSQL，订单数据存储在店内本地，支持收银、厨房队列与出餐三个界面共享同一订单。接入需联系作者并提供菜单或服务清单。",
+   "highlights": [
+    "POS 内核以 Rust 编写并使用 PostgreSQL，订单存储在门店本地，收银时无需等待云端响应",
+    "收银、厨房队列与出餐界面共享同一订单号，支持堂食开台、分单结账与外带/配送",
+    "酒店端通过房间内二维码提供服务目录、客房送餐与员工工作台"
+   ],
+   "use_cases": [
+    "单店餐厅或咖啡馆需同时处理堂食、自取与配送订单",
+    "咖啡店需设置回头客奖励或个性化促销",
+    "酒店需提供客房送餐、泡汤预约等增值服务目录，客房预订仍留在原有 PMS"
+   ]
+  },
+  "sha": "de52f5b38415",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f092f28790b9": {
+  "identity": {
+   "one_liner": "面向 Desktop Chat 4.x 的本地聊天存档解密与检索 MCP 服务器",
+   "review": "ChatVault MCP 是一个运行在 macOS 与 Windows（Phase 1）上的本地 MCP 服务器，用于读取 Desktop Chat 4.x 客户端的 SQLCipher 4 加密数据库，提供聊天、联系人、朋友圈、收藏的存档检索，支持 FTS5 加向量的混合搜索、多账号隔离、HTML/CSV 等导出，并通过 FastMCP 提供 48/38 个工具与 REST API。出站发送默认关闭，需配置 iLink Bot 桥接并受允许列表与配额限制。密钥提取依赖 Full Disk Access 或 LLDB 等本地权限。",
+   "highlights": [
+    "提供纯 Python 的 SQLCipher 4 解密器，读取本地多分片聊天库、.dat 媒体、sns.db 与 favorite.db，并支持 kqueue 增量同步与 SQLite FTS5 + 本地向量嵌入的混合搜索",
+    "提供 48 个 FastMCP 工具（--core-only 为 38 个）、MCP Resources/Prompts、SSE 推送（:8301）与 bearer 认证的 REST API（:8300），统一 fail-closed privacy_scope 排除机制",
+    "支持多账号运行时隔离（独立配置、快照目录与守护进程，inode 校验拒绝交叉快照）与受控出站发送（允许列表、配额、断路器、send-queue 审批）"
+   ],
+   "use_cases": [
+    "在本地对 Desktop Chat 4.x 聊天记录进行解密存档、时间线检索与混合搜索，并通过 MCP 供 Claude Desktop/Cursor 等 AI 客户端调用",
+    "需要备份导出 HTML 报告、Obsidian/CSV/JSONL 文件，或对 .dat 图片做 OCR、语音消息转写（本地 Whisper）等媒体处理",
+    "运行多个桌面客户端账号时需要各账号独立的同步守护进程与隔离的 MCP 实例，或需通过官方 iLink Bot 进行带审批队列的 1:1 出站回复"
+   ]
+  },
+  "sha": "f092f28790b9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40a4197c7d2d": {
+  "identity": {
+   "one_liner": "基于 JunimoServer 的星露谷专服中文 Web 管理面板",
+   "review": "Anxi Panel 是围绕 JunimoServer 构建的星露谷物语专用服务器管理面板，使用 Go、React、SQLite 与 Docker Compose 构建。它将 Docker 部署、Steam 登录验证、服务器启停、存档备份恢复、SMAPI Mod 管理等操作整合为中文 Web 界面，通过一键脚本部署后访问 8090 端口使用。底层由 JunimoServer 运行真实游戏客户端作为虚拟房主，需挂载 Docker Socket，仅支持 x86_64 的 Linux/NAS/WSL2 环境，采用 AGPL-3.0+ 许可。",
+   "highlights": [
+    "提供引导式安装、Steam 认证、服务器启停、存档上传/切换/备份恢复、SMAPI Mod 上传删除及多用户权限隔离等 Web 管理功能",
+    "通过一键部署脚本在 Linux、NAS 或 WSL2 + Docker Desktop 环境安装，安装脚本可自动尝试多个镜像源，并提供健康检查、支持包导出与 Web 一键升级",
+    "按 GameDriver 架构隔离游戏逻辑，Stardew 相关能力集中于 stardew_junimo driver，复用 JunimoServer 的 Docker 运行能力"
+   ],
+   "use_cases": [
+    "为朋友联机搭建常驻星露谷服务器，通过 IP 直连进入同一农场，无需真人房主手动开游戏",
+    "需要通过网页管理存档备份、Mod 更新和玩家状态，减少 SSH 与容器命令操作",
+    "在国内网络环境部署，希望安装脚本自动选择可用镜像源加速下载"
+   ]
+  },
+  "sha": "40a4197c7d2d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "31c7318b770b": {
+  "identity": {
+   "one_liner": "自托管 AI 模型网关，兼容 OpenAI/Anthropic 接口并管理团队计费",
+   "review": "bit-api 用 Rust 与 Axum 实现网关，Vue 实现控制台，把多个上游模型服务接入同一地址，客户端沿用原有模型名调用。管理员可配置渠道路由、定价与额度，密钥按用户分组控制模型范围。数据库默认 SQLite，可切换 PostgreSQL 16+；首次启动自动创建管理员账号，支持 Docker Compose 或源码运行。",
+   "highlights": [
+    "提供 OpenAI 兼容（/v1/chat/completions、/v1/responses、/v1/embeddings、/v1/images、/v1/audio）与 Anthropic 兼容（/v1/messages）接口",
+    "支持多渠道接入、模型路由、按用户分组分配额度、按请求计费并通过 X-Request-Id 查询结算记录",
+    "提供模型广场在线试调、调用日志 CSV 导出（单次最多 10,000 条）及插件商城接入供应商"
+   ],
+   "use_cases": [
+    "团队内部统一管理多个上游模型渠道与成员密钥额度",
+    "替换现有 OpenAI/Anthropic 客户端的服务地址而不改动客户端代码",
+    "需要按用户或密钥维度记录用量与核对账单的自托管部署"
+   ]
+  },
+  "sha": "31c7318b770b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

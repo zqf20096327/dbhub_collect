@@ -4659,5 +4659,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b0e45b56ad1b": {
+  "identity": {
+   "one_liner": "面向生产环境的 Python LLM 智能体运行时，提供预算控制与 SQLite 暂停恢复",
+   "review": "Arcana 是一个 Python 编写的 LLM 智能体运行时，设计上将策略交由 LLM、由运行时强制执行预算、上下文上限、权限与子进程隔离等边界。核心机制包括发送请求前的 USD/token 预算预检、基于 SQLite 的跨进程暂停恢复、L0–L3 上下文压缩与分页 recall、MCP 工具沙箱。支持 Claude、OpenAI、Gemini、DeepSeek、Kimi、MiniMax、GLM、Ollama 八种提供方，通过 pip 安装，附 21 个示例脚本，其中两个无需 API key 即可运行。",
+   "highlights": [
+    "发送请求前执行 USD/token 预算预检，支持 on_budget_exceeded=\"pause\" 配合 SQLiteStorageBackend 实现跨进程恢复",
+    "内置 L0–L3 上下文压缩、超大工具输出的离窗逐字存储与分页 recall(ref, offset, limit)",
+    "提供 PermissionPolicy、GuardrailDecision、凭据剥离的 SubprocessBackend 及 MCP 子进程回滚"
+   ],
+   "use_cases": [
+    "需要硬性成本/token 上限且预算耗尽时可暂停并跨进程恢复的长时运行智能体",
+    "需在多家模型提供方之间切换并统一工具调用、缓存计费的多提供方应用",
+    "读取大体积工具输出（200KB+）且受上下文窗口限制、需无损取回完整内容的场景"
+   ]
+  },
+  "sha": "b0e45b56ad1b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ece89efcaf6": {
+  "identity": {
+   "one_liner": "本地离线运行的AI记忆系统，含零损失存档、知识图谱与混合检索",
+   "review": "taOSmd 是一个面向本地/离线环境的 AI 智能体记忆系统，要求 8GB+ 内存与 Python 3.10+，可在树莓派、迷你主机等设备运行。其机制为：对话原文先写入只增不删的存档，再从中抽取事实并与源文本核对，无法支撑的事实被排除在召回之外；支持知识图谱与混合检索，多智能体通过 agent 标签隔离。面向需离线、低成本硬件或多机部署的智能体开发者。",
+   "highlights": [
+    "原文写入 append-only 存档，检索层派生自存档且不覆盖原文件，每个抽取事实与源文本核验，无支撑事实不计入召回",
+    "提供 pip 安装、setup.sh 一键引导、agent 自动安装提示三种路径，支持 RK3588 NPU 的 RKLLM 模型下载",
+    "框架无关，通过 agent_rules() 注入各框架的每轮规则块，支持 per-agent 隔离与 MCP 服务器扩展"
+   ],
+   "use_cases": [
+    "离线或隔离网络环境下为本地 LLM 智能体提供长期记忆",
+    "在树莓派、迷你主机、旧笔记本等 8GB 内存级别设备上运行记忆层",
+    "多智能体共用一套记忆服务，按 agent 标签实现索引隔离"
+   ]
+  },
+  "sha": "0ece89efcaf6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "065ae818db74": {
+  "identity": {
+   "one_liner": "在标普500股票上并排运行三种量化策略的自动化模拟交易系统",
+   "review": "该项目在S&P 500股票池上以1万美元初始资金并行运行三个模拟组合：12-1月动量因子、XGBoost多周期集成与60日序列LSTM。每笔成交计入Git账本，含5bps滑点模型与止损、回撤控制等风控；由GitHub Actions与AWS Lambda每日自动执行，并提供Streamlit仪表盘展示净值与持仓。适合量化策略实验与MLOps流程学习。",
+   "highlights": [
+    "三策略并排运行：12-1月动量（月度调仓）、XGBoost多周期集成与60日LSTM（每日调仓），共享BaseStrategy接口与注册工厂",
+    "模拟成交计入Git账本，含每边5bps滑点模型、FIFO成本核算及15%止损、组合回撤分级控制等风控",
+    "三段式自动化流水线：SQLite行情缓存同步S3、AWS Lambda按EventBridge计划推理、GitHub Actions刷新README快照与Streamlit仪表盘"
+   ],
+   "use_cases": [
+    "对比观察不同类型量化策略（因子/梯度提升/序列神经网络）在同一股票池上的模拟运行",
+    "学习基于GitHub Actions、Lambda、EventBridge与S3的MLOps部署与定时流水线搭建",
+    "本地通过Docker或Streamlit复现运行与查看回测、风控流程"
+   ]
+  },
+  "sha": "065ae818db74",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "41dfb9d16f5a": {
+  "identity": {
+   "one_liner": "基于 marimo Host Protocol 的本地多运行时响应式数据工作区",
+   "review": "mori 是一个本地数据工作区，通过 marimo 主机协议（响应式 Python 笔记本 marimo 的线协议）对外提供多种运行时的文档服务。支持 DuckDB、SQLite、JavaScript、Lua、Malloy、Hurl、R 和 Python 等引擎在同一个依赖图中混合使用，单元格间可传递标量与 Apache Arrow 表。项目定位为实验性质，面向构建响应式文档的人和编码代理。通过 pixi 安装，支持 MCP 协议接入代理。",
+   "highlights": [
+    "支持在一个复合 .mori 文档中混合 DuckDB、SQLite、JavaScript、Lua、Malloy、Hurl、R、Python 等引擎，单元格共享一个依赖图并跨运行时传递标量与 Apache Arrow 表",
+    "Web 应用可在最多三个并排窗格（Notebook、Canvas、Graph、Database 等）中查看同一文档，所有窗格跟随同一实时事件流与单元格选择",
+    "通过 mori mcp 以 stdio 或 Streamable HTTP 暴露 MCP 工具，编码代理可读取主机指南、编辑并运行单元格、将单元格或画布渲染为 PNG"
+   ],
+   "use_cases": [
+    "在本地对 DuckDB、SQLite 数据库及 CSV、JSON、Parquet 文件构建响应式 SQL 文档",
+    "让编码代理通过 MCP 协议连接并操作运行中的响应式文档",
+    "在复合文档中组合多个引擎（SQL、JavaScript、Python、R 等）并用 Canvas 视图检查跨引擎依赖"
+   ]
+  },
+  "sha": "41dfb9d16f5a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

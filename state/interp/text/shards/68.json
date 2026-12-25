@@ -4393,5 +4393,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "13323640910a": {
+  "identity": {
+   "one_liner": "面向 SQL 数据库的隐私优先 MCP 服务器，在服务端对敏感数据脱敏后输出给 AI 客户端。",
+   "review": "dbmcp 是一个 MCP 服务器，为 AI 客户端提供 MySQL、MariaDB、PostgreSQL 和 SQLite 的数据访问。默认开启脱敏：查询结果中的邮箱、电话、卡号等在服务端被替换为一致性键控令牌，AI 客户端看不到原始值，但仍可计数、分组和连接。默认只读，提供 objects/read/write/explain 四个 MCP 工具，支持 stdio 与 HTTP 传输、SSH 隧道及多数据源。",
+   "highlights": [
+    "内置 51 种数据类型检测（含校验位验证），脱敏在服务器内完成，可选本地模型识别姓名、地名、公司名",
+    "列规则可跟随数据流经别名、表达式、视图、CTE、join、union 等路径；无法证明安全的语句在执行前被拒绝",
+    "默认只读，支持 stdio 与 HTTP 传输、SSH 隧道、多数据源进程及分层配置（环境变量/env 文件/YAML）"
+   ],
+   "use_cases": [
+    "让 Claude Desktop、Cursor、Claude Code 等 MCP 客户端查询含敏感信息的生产或业务数据库",
+    "需要向 AI 助手暴露数据但不得泄漏邮箱、证件号、API 密钥等内容的场景",
+    "通过 SSH 堡垒机或单进程多数据源方式管理多套数据库连接"
+   ]
+  },
+  "sha": "13323640910a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d99e23c61f9": {
+  "identity": {
+   "one_liner": "sing-box 服务端管理面板，单二进制 + SQLite 存储，一条命令部署",
+   "review": "CantaBox 是一个自托管的 sing-box 服务端管理面板，面向需要在服务器上部署和管理代理入站与多用户的运维者。它以单二进制或 Docker Compose 方式部署，使用 SQLite 存储，提供入站/用户管理、订阅分发（Clash Meta、sing-box、v2ray、CantaBox 四种格式）、证书自动签发和 API。配置变更前运行 sing-box check 校验，失败时自动回滚。默认监听 9527 端口，首次登录须修改默认凭据。采用 GPL-3.0 许可证。",
+   "highlights": [
+    "支持 VLESS (Reality)、VMess、Trojan、Hysteria2、TUIC、AnyTLS、Naive、Snell 等协议，以及 WebSocket、HTTPUpgrade、gRPC 传输与多路复用",
+    "提供按用户的流量配额、到期时间与每月重置，配额用尽或到期自动暂停，恢复后自动启用",
+    "证书自动申请与续签（HTTP-01 / Cloudflare DNS-01，支持泛域名），支持上传自有证书"
+   ],
+   "use_cases": [
+    "在单台服务器上部署 sing-box 并管理多个用户账号、流量配额与到期时间",
+    "为 Clash Meta、sing-box、v2ray 等客户端分发订阅链接、二维码和订阅页",
+    "通过 OpenAPI 接口（带 API Token）读取流量数据或编写自动化脚本"
+   ]
+  },
+  "sha": "6d99e23c61f9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc89a8544575": {
+  "identity": {
+   "one_liner": "自托管邮件营销平台，通过用户自接的 SES/SMTP 等服务发信",
+   "review": "Mailquilt 是一个开源（AGPLv3）邮件平台，覆盖新闻邮件、自动化流程和事务性邮件，提供界面与发送逻辑，但邮件投递需自行接入 Amazon SES、SMTP 或 Cloudflare Email 等服务商。适合需要自托管邮件营销系统的团队。部署基于 Docker Compose 与 PostgreSQL，通过首次运行向导创建管理员，注册默认仅限邀请。",
+   "highlights": [
+    "支持连接 Amazon SES、Mailgun、Postmark、SendGrid 及 SMTP 等发送服务，包含 DKIM/DMARC 验证与退信处理",
+    "提供联系人管理、双重复核订阅、可视化模板（MJML/HTML）、定时群发及打开/点击跟踪",
+    "基于 pg-boss 的优先级发送队列，运行于 Docker 加 PostgreSQL，支持 amd64/arm64 多架构镜像"
+   ],
+   "use_cases": [
+    "自行托管新闻邮件与营销活动的团队",
+    "结合 Contacts/Events API 与自动化流程构建邮件触达流程",
+    "通过事务性消息 API 发送账户通知类邮件"
+   ]
+  },
+  "sha": "fc89a8544575",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

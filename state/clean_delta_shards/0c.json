@@ -54202,5 +54202,1340 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "6f392ef7921c+2": {
+  "fn": "Theepankumargandhi/Multi-Agent-Orchestration",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    15,
+    6,
+    15
+   ],
+   [
+    "replace",
+    15,
+    17,
+    15,
+    17,
+    [
+     " hybrid retrieval (vector + BM25, fused with reciprocal-rank fusion). Each citation is a chip:",
+     " click it to read the cited page under the answer."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     " that pauses for your approval first. Answers include links to the pages used."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    22,
+    20,
+    22,
+    [
+     " pages it never retrieved, and catches claims that contradict their source (numbers, negation,",
+     " opposite words). See docs/grounding-verification.md."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    28,
+    23,
+    28,
+    [
+     " into **Check an answer** and each sentence comes back as supported, not in your documents, or",
+     " contradicted, with the page that decides it and a copy of the answer with only the supported",
+     " sentences. No language model is involved, so a check is free and gives the same result every",
+     " time. The same check is available to Claude Desktop, Claude Code or Cursor through the MCP",
+     " server; see docs/mcp-server.md."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    31,
+    28,
+    31
+   ],
+   [
+    "replace",
+    31,
+    33,
+    31,
+    33,
+    [
+     " Follow-ups such as \"and in 2024?\" or \"is it enabled by default?\" are rewritten from the",
+     " conversation into a standalone question before searching."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    45,
+    33,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     "with a React UI. Details: docs/architecture/agent_runtime_flow.md."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    46,
+    49
+   ],
+   [
+    "replace",
+    49,
+    50,
+    49,
+    50,
+    [
+     "You need Python 3.11+, Node 22.12+ and a free Groq API key"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    56,
+    50,
+    56
+   ],
+   [
+    "replace",
+    56,
+    61,
+    56,
+    57,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    84,
+    57,
+    80
+   ],
+   [
+    "delete",
+    84,
+    85,
+    80,
+    80
+   ],
+   [
+    "equal",
+    85,
+    95,
+    80,
+    90
+   ],
+   [
+    "delete",
+    95,
+    96,
+    90,
+    90
+   ],
+   [
+    "equal",
+    96,
+    131,
+    90,
+    125
+   ],
+   [
+    "replace",
+    131,
+    132,
+    125,
+    126,
+    [
+     "1. Create a Hugging Face account and a token with write access."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    133,
+    126,
+    127
+   ],
+   [
+    "replace",
+    133,
+    134,
+    127,
+    128,
+    [
+     " variable to `<your-username>/citeright` (Settings → Secrets and variables → Actions)."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    136,
+    128,
+    130
+   ],
+   [
+    "replace",
+    136,
+    137,
+    130,
+    131,
+    [
+     " rebuilds and restarts."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    143,
+    131,
+    137
+   ],
+   [
+    "replace",
+    143,
+    144,
+    137,
+    138,
+    [
+     "|Variable|Default|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    138,
+    139
+   ],
+   [
+    "replace",
+    145,
+    157,
+    139,
+    151,
+    [
+     "|`GROQ_API_KEY` / `OPENAI_API_KEY`|–|At least one is required.|",
+     "|`GROUNDING_VERIFICATION_ENABLED`|`true` in `.env.example`|Check claims before release. While on, answers from evidence stream sentence by sentence, each shown once its sources support it.|",
+     "|`GROUNDING_MEANING_CHECK`|`false`|Add a small local model that compares meanings to the claim check. First run `python scripts/download_meaning_model.py` (about 96 MB). See results.|",
+     "|`GROUNDING_SECOND_LOOK`|`false`|When the check deletes sentences from a document answer, search again for them and retry once. One extra model call when it runs. See results.|",
+     "|`EVIDENCE_QUALITY_ENABLED`|`false`|Drop duplicate, stale, injected or conflicting web evidence; web answers then need 2+ independent sources.|",
+     "|`GRAPH_WEB_HITL_ENABLED`|`true`|Ask before each web search.|",
+     "|`TAVILY_API_KEY`|–|Search with Tavily (free tier: 1,000 searches a month) instead of the free DuckDuckGo-library backends, which often return nothing or only news. Without it, or if Tavily fails, the free backends are used.|",
+     "|`RAG_EMBEDDING_BACKEND`|`local`|`local` (free, on your machine) or `openai`. Each has its own index; an index built with `openai` needs it set to stay visible.|",
+     "|`AGENT_MEMORY_ENABLED`|`false`|Opt-in long-term memory per user.|",
+     "|`MAX_UPLOAD_BYTES`|`10485760`|Largest file accepted by **Upload a document** (other requests keep `MAX_REQUEST_BYTES`).|",
+     "|`DEMO_MODE`|`false`|Public-demo limits: `DEMO_QUESTIONS_PER_HOUR` per account (15), `DEMO_QUESTIONS_PER_DAY` for everyone (300), `DEMO_MAX_DOCUMENTS` per account (3).|",
+     "|`WEB_DIR`|–|Serve the built UI from the API's port, with the API under `/api` (used by the demo image).|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    151,
+    152
+   ],
+   [
+    "replace",
+    158,
+    159,
+    152,
+    153,
+    [
+     "Everything else is documented in .env.example."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    170,
+    153,
+    164
+   ],
+   [
+    "replace",
+    170,
+    171,
+    164,
+    165,
+    [
+     "|Gate|What it checks|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    165,
+    166
+   ],
+   [
+    "replace",
+    172,
+    177,
+    166,
+    171,
+    [
+     "|`evals.run_offline_evals`|Router picks the right path on the routing benchmark (≥ 95%).|",
+     "|`evals.run_experiments`|Same benchmark through the experiment runner, against a keyword baseline.|",
+     "|`evals.grounding_evaluation`|14 cases: supported, unsupported, fabricated citations, contradictions, repair.|",
+     "|`evals.evidence_quality_evaluation`|Prompt injection, duplicates, stale and conflicting evidence.|",
+     "|`evals.memory_evaluation`|Tenant isolation, memory poisoning, deletion.|"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    183,
+    171,
+    177
+   ],
+   [
+    "replace",
+    183,
+    184,
+    177,
+    178,
+    [
+     "docs/answer-evaluation.md."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    198,
+    178,
+    192
+   ],
+   [
+    "replace",
+    198,
+    203,
+    192,
+    197,
+    [
+     " opposites outside its word lists, unit conversions other than bytes to MB and GB, implicit",
+     " negation, and sentences whose subject is only a pronoun (\"It is disabled by default\"). It checks",
+     " that a figure belongs to the same period (\"2 cents\" is not \"2 cents a month\"), but not that it",
+     " belongs to the same thing. Measured results are in",
+     " docs/grounding-verification.md."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    197,
+    198
+   ],
+   [
+    "replace",
+    204,
+    205,
+    198,
+    199,
+    [
+     " questions; scoring is strict keyword matching, and results vary by a question or two between runs."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    199,
+    200
+   ],
+   [
+    "replace",
+    206,
+    207,
+    200,
+    201,
+    [
+     " check, so answers no longer wait."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    201,
+    202
+   ],
+   [
+    "replace",
+    208,
+    210,
+    202,
+    204,
+    [
+     " unpredictably; questions about recent events get the weakest results. Factual questions",
+     " search web pages before news, and other backends are tried when the first returns nothing."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    213,
+    204,
+    207
+   ],
+   [
+    "replace",
+    213,
+    214,
+    207,
+    208,
+    [
+     "|Path|Contents|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    208,
+    209
+   ],
+   [
+    "replace",
+    215,
+    223,
+    209,
+    217,
+    [
+     "|`agent/`|LangGraph agent, retrieval, grounding, safety, memory, tools|",
+     "|`run_mcp.py`, `agent/citeright_mcp.py`|CiteRight as an MCP server|",
+     "|`service/`|FastAPI app: auth, streaming, approvals, conversation store|",
+     "|`frontend/`|React UI|",
+     "|`evals/`|Offline evaluation gates and datasets|",
+     "|`scripts/ingestion/`|Document ingestion|",
+     "|`client/`, `schema/`|Python client and shared request/response models|",
+     "|`docs/`|Architecture, grounding, evidence quality, memory, security|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    228,
+    217,
+    222
+   ],
+   [
+    "delete",
+    228,
+    229,
+    222,
+    222
+   ],
+   [
+    "equal",
+    229,
+    230,
+    222,
+    223
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "d920872b3abf+2": {
+  "fn": "ek33450505/claude-agent-team",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "CAST — a local-first, data-integrity control plane for Claude Code"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " CAST "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " A governance control plane for Claude Code. ",
+     " Claude Code keeps a transcript. CAST keeps a record — and then uses it."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    19,
+    7,
+    13,
+    [
+     " BATS Tests",
+     " Version",
+     " Agents",
+     " Tests",
+     " License",
+     " Claude Code plugin"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    13,
+    14
+   ],
+   [
+    "replace",
+    20,
+    28,
+    14,
+    18,
+    [
+     " Quick Start ·",
+     " Architecture ·",
+     " Agent Roster ·",
+     " Changelog"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    32,
+    18,
+    22
+   ],
+   [
+    "replace",
+    32,
+    33,
+    22,
+    23,
+    [
+     "`~/.claude/cast.db`: 46 typed tables that CAST provisions (a long-lived database"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    35,
+    23,
+    25
+   ],
+   [
+    "replace",
+    35,
+    36,
+    25,
+    26,
+    [
+     " 27 specialist agents that plan, implement, review, test and commit."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    41,
+    26,
+    31
+   ],
+   [
+    "replace",
+    41,
+    42,
+    31,
+    32,
+    [
+     "See docs/known-limitations.md."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    47,
+    32,
+    37
+   ],
+   [
+    "replace",
+    47,
+    59,
+    37,
+    38,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    64,
+    38,
+    43
+   ],
+   [
+    "replace",
+    64,
+    65,
+    43,
+    44,
+    [
+     "> **Status.** Latest release **v10.13.0** (2026-12-25). Released history: CHANGELOG.md."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    77,
+    44,
+    56
+   ],
+   [
+    "replace",
+    77,
+    82,
+    56,
+    57,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    105,
+    57,
+    80
+   ],
+   [
+    "replace",
+    105,
+    112,
+    80,
+    81,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    119,
+    81,
+    88
+   ],
+   [
+    "replace",
+    119,
+    120,
+    88,
+    89,
+    [
+     "|Native feature|What Claude Code gives you|What CAST adds|"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    89,
+    90
+   ],
+   [
+    "replace",
+    121,
+    129,
+    90,
+    98,
+    [
+     "|Hooks|Lifecycle events delivered as JSON to your commands, and `onFailure: \"block\"` (Claude Code 2.1.295+): a guard hook that crashes, cannot start or times out blocks the tool call.|Recorders that write typed rows to `cast.db`, an injection path back into the next turn, and guards that block before a tool call lands. CAST adopted native `onFailure` and deleted its own Bash guard watchdogs.|",
+     "|Subagents|Markdown agent definitions with their own tools and model.|A 27 -agent roster with model tiering (Haiku 16 / Sonnet 10 / Opus 1), a typed Handoff/Status contract, truncation detection.|",
+     "|Settings & permissions|Allow/deny rules and layered settings files.|Path-tier command guards glob rules cannot express; agent edits to CAST's runtime and project settings denied; a `ConfigChange` guard blocks hot-reloaded `env`/`disableAllHooks`.|",
+     "|Sandbox|An OS-level boundary for Bash.|Guards that do not depend on it; for users who enable it, write-denies on git-executed paths and `git`, `docker`, `bq`, `osascript` removed from `excludedCommands`.|",
+     "|Plan mode|Plan-then-act in a single session.|Native plan mode is the default; the `planner` and `/orchestrate` chain is reserved for multi-agent work.|",
+     "|Skills & plugins|On-demand instruction bundles and a distribution format.|Rules moved into on-demand skills; dual-ship as a native plugin alongside `install.sh`.|",
+     "|MCP|A standard way to expose tools and data.|`cast mcp serve` exposes the record read-only.|",
+     "|OpenTelemetry monitoring|Usage and cost metrics and events, exported to your collector.|A local typed record joined across dispatches, reviews and commits, queryable with `cast ask` and `cast cost`, plus a pre-dispatch estimate from `cast predict`.|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    132,
+    98,
+    101
+   ],
+   [
+    "replace",
+    132,
+    134,
+    101,
+    103,
+    [
+     "docs/known-limitations.md and",
+     "docs/architecture/enforcement-awareness-split.md."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    171,
+    103,
+    140
+   ],
+   [
+    "replace",
+    171,
+    172,
+    140,
+    141,
+    [
+     "**Recoverability.** The record replicates via Litestream to"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    178,
+    141,
+    147
+   ],
+   [
+    "replace",
+    178,
+    179,
+    147,
+    148,
+    [
+     "claude-code-router) are opt-in."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    184,
+    148,
+    153
+   ],
+   [
+    "replace",
+    184,
+    186,
+    153,
+    155,
+    [
+     "- Required: `git`, `python3`, the `sqlite3` CLI, and Claude Code 2.1.295 or later (CAST's guard hooks rely on its `onFailure: \"block\"`). macOS ships python3 and sqlite3; on Debian/Ubuntu: `sudo apt-get install git python3 sqlite3`.",
+     "- Optional: bats-core ≥ 1.10 (only to run CAST's own tests; see Testing), Litestream (database replication), and `python3-venv` on Debian/Ubuntu (used by `cast dash`; falls back to system Python)."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    214,
+    155,
+    183
+   ],
+   [
+    "replace",
+    214,
+    215,
+    183,
+    184,
+    [
+     "`bash scripts/gen-plugin.sh --with-extras dist/cast-plugin`. A full `install.sh` carries all 27 ."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    219,
+    184,
+    188
+   ],
+   [
+    "replace",
+    219,
+    220,
+    188,
+    189,
+    [
+     "Then run `cast status` to verify, and follow **the 5-minute tutorial** to"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    224,
+    189,
+    193
+   ],
+   [
+    "replace",
+    224,
+    225,
+    193,
+    194,
+    [
+     "`cast` is one binary with **42 subcommands** (`grep -cE '^ [a-z-]+\\)' bin/cast`), grouped by what they do"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    227,
+    194,
+    196
+   ],
+   [
+    "replace",
+    227,
+    228,
+    196,
+    197,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    197,
+    198
+   ],
+   [
+    "replace",
+    229,
+    234,
+    198,
+    203,
+    [
+     "|**Query the record**|`ask` · `predict` · `incidents` · `review` · `cost` · `budget` · `files` · `agents --usage`|",
+     "|**Enforce**|`doctor` · `integrity` · `db-contract` · `provenance` · `ledger`|",
+     "|**Run agents**|`dispatch` · `parallel` · `batch` · `exec` · `feature` · `test` · `eval`|",
+     "|**Operate**|`status` · `dash` · `hooks` · `routines` · `migrate` · `backup` · `restore` · `tidy` · `clean`|",
+     "|**Extend**|`new-agent` · `init-repo` · `rules` · `stack` · `memory` · `mcp` · `cheap` · `install-completions`|"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    237,
+    203,
+    206
+   ],
+   [
+    "replace",
+    237,
+    238,
+    206,
+    207,
+    [
+     " `qwen2.5:7b`). Opt-in and per-session; `claude` still uses the API."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    248,
+    207,
+    217
+   ],
+   [
+    "replace",
+    248,
+    251,
+    217,
+    218,
+    [
+     " CAST control-plane request lifecycle"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    218,
+    219
+   ],
+   [
+    "replace",
+    252,
+    253,
+    219,
+    220,
+    [
+     "Full guide: **docs/architecture/ARCHITECTURE.md**."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    256,
+    220,
+    223
+   ],
+   [
+    "replace",
+    256,
+    257,
+    223,
+    224,
+    [
+     " 27 core specialists, each a markdown file in `~/.claude/agents/` with YAML frontmatter"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    267,
+    224,
+    234
+   ],
+   [
+    "replace",
+    267,
+    268,
+    234,
+    235,
+    [
+     "**docs/agents/AGENT-ROSTER.md**."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    276,
+    235,
+    243
+   ],
+   [
+    "replace",
+    276,
+    277,
+    243,
+    244,
+    [
+     "→ **SessionEnd** (memory sync, resume scaffold). Write your own: **docs/hooks/authoring-guide.md**."
+    ]
+   ],
+   [
+    "equal",
+    277,
+    282,
+    244,
+    249
+   ],
+   [
+    "replace",
+    282,
+    283,
+    249,
+    250,
+    [
+     " 46 typed tables cover sessions, agent runs, routing events, quality gates,"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    288,
+    250,
+    255
+   ],
+   [
+    "replace",
+    288,
+    291,
+    255,
+    258,
+    [
+     "**claude-code-dashboard** (React 19 + Vite + Express)",
+     "and **Cast Desktop** (Tauri 2 native macOS app with an embedded",
+     "PTY terminal). See docs/observability/OBSERVABILITY.md."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    298,
+    258,
+    265
+   ],
+   [
+    "replace",
+    298,
+    299,
+    265,
+    266,
+    [
+     " 259 BATS test files ( 4954 test cases) cover hooks, migrations,"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    311,
+    266,
+    278
+   ],
+   [
+    "replace",
+    311,
+    312,
+    278,
+    279,
+    [
+     "`npm install -g bats` on Debian/Ubuntu); see docs/compatibility.md. CI covers macOS"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    341,
+    279,
+    308
+   ],
+   [
+    "replace",
+    341,
+    342,
+    308,
+    309,
+    [
+     "that would have happened anyway. See docs/TOKEN-OPTIMIZATION.md."
+    ]
+   ],
+   [
+    "equal",
+    342,
+    346,
+    309,
+    313
+   ],
+   [
+    "replace",
+    346,
+    347,
+    313,
+    314,
+    [
+     " (for example `claude --bare`) bypasses the guards and recorders."
+    ]
+   ],
+   [
+    "equal",
+    347,
+    349,
+    314,
+    316
+   ],
+   [
+    "replace",
+    349,
+    350,
+    316,
+    317,
+    [
+     " block every Bash call. A guard hook that cannot start or times out still blocks."
+    ]
+   ],
+   [
+    "equal",
+    350,
+    351,
+    317,
+    318
+   ],
+   [
+    "replace",
+    351,
+    352,
+    318,
+    319,
+    [
+     " crashed or timed-out guard hook."
+    ]
+   ],
+   [
+    "equal",
+    352,
+    353,
+    319,
+    320
+   ],
+   [
+    "replace",
+    353,
+    355,
+    320,
+    322,
+    [
+     " On Linux, backups still go to `~/Library/Application Support/cast` (no XDG path yet), and no backup job is",
+     " scheduled, so run `cast backup` yourself."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    356,
+    322,
+    323
+   ],
+   [
+    "replace",
+    356,
+    357,
+    323,
+    324,
+    [
+     "Full list, with what still holds in each case: docs/known-limitations.md."
+    ]
+   ],
+   [
+    "equal",
+    357,
+    360,
+    324,
+    327
+   ],
+   [
+    "replace",
+    360,
+    361,
+    327,
+    328,
+    [
+     "|Guide|What's in it|"
+    ]
+   ],
+   [
+    "equal",
+    361,
+    362,
+    328,
+    329
+   ],
+   [
+    "replace",
+    362,
+    372,
+    329,
+    339,
+    [
+     "|Tutorial|Install, verify, run your first gated dispatch|",
+     "|Architecture|Control plane, enforcement, data-integrity stack, evals|",
+     "|Agent Roster|All 27 agents with model tiers and scope|",
+     "|Backups & Recovery|Litestream, off-radius snapshots, `cast integrity`|",
+     "|Hook Authoring|Write, test and install custom hooks|",
+     "|Observability|cast.db schema and the dashboards|",
+     "|Routines|Scheduled agent jobs — briefings, cost reports, integrity monitor|",
+     "|Compatibility|Claude Code version requirements and known breakages|",
+     "|Known Limitations|What CAST cannot do, and why|",
+     "|Full Docs Index|Everything, with one-line descriptions|"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    373,
+    339,
+    340
+   ],
+   [
+    "replace",
+    373,
+    374,
+    340,
+    341,
+    [
+     "CAST ships 14 slash commands and 15 on-demand skills."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    380,
+    341,
+    347
+   ],
+   [
+    "replace",
+    380,
+    382,
+    347,
+    348,
+    [
+     "|Tier|Repos|"
+    ]
+   ],
+   [
+    "equal",
+    382,
+    383,
+    348,
+    349
+   ],
+   [
+    "replace",
+    383,
+    387,
+    349,
+    352,
+    [
+     "|Observability|claude-code-dashboard, cast-desktop|",
+     "|Record extractions|cast-mcp, cast-ledger, cast-predict|",
+     "|Tooling|cast-memory, cast-doctor, cast-time, cast-claudes_journal|"
+    ]
+   ],
+   [
+    "equal",
+    387,
+    388,
+    352,
+    353
+   ],
+   [
+    "replace",
+    388,
+    389,
+    353,
+    354,
+    [
+     "Full table and install commands: **docs/ecosystem.md**."
+    ]
+   ],
+   [
+    "equal",
+    389,
+    391,
+    354,
+    356
+   ],
+   [
+    "replace",
+    391,
+    398,
+    356,
+    357,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    357,
+    358
+   ],
+   [
+    "replace",
+    399,
+    405,
+    358,
+    359,
+    [
+     "MIT — see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

@@ -53672,5 +53672,1128 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "3f0c9521ae5c+2": {
+  "fn": "hohphu8/inspectord",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    8,
+    [
+     "Release",
+     "CI",
+     "License: MIT",
+     "PHP 8.4",
+     "C++20",
+     "Platform"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    19,
+    8,
+    19
+   ],
+   [
+    "replace",
+    19,
+    25,
+    19,
+    20,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    72,
+    20,
+    67
+   ],
+   [
+    "replace",
+    72,
+    83,
+    67,
+    68,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    118,
+    68,
+    103
+   ],
+   [
+    "replace",
+    118,
+    129,
+    103,
+    104,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    133,
+    104,
+    108
+   ],
+   [
+    "replace",
+    133,
+    134,
+    108,
+    109,
+    [
+     "|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    109,
+    110
+   ],
+   [
+    "replace",
+    135,
+    149,
+    110,
+    124,
+    [
+     "|`GET /api/health`|Daemon health check and stored trace count|",
+     "|`GET /api/storage`|Storage usage, retention policy, and auto-cleanup stats|",
+     "|`POST /api/storage/cleanup`|Run retention cleanup, incremental vacuum, and WAL checkpoint|",
+     "|`GET /api/traces?limit=50&uri=...&pinned=1&triggered=1&errors=1&redis=1&trace_id=...`|List recent trace summaries (optional URI, pinned, triggered, error, Redis, and W3C trace ID filters)|",
+     "|`GET /api/distributed/{trace_id}`|Cross-service W3C distributed trace waterfall and span linkage|",
+     "|`GET /api/traces/{id}`|Full trace detail (symbols, nodes, hotspots, SQL, HTTP, Redis, errors)|",
+     "|`POST /api/traces/{id}/pin`|Pin a trace so auto-cleanup and default Clear preserve it|",
+     "|`DELETE /api/traces/{id}/pin`|Unpin a trace|",
+     "|`GET /api/traces/{id}/diagnosis`|On-demand 24-rule bottleneck diagnosis JSON|",
+     "|`GET /api/traces/{id}/chrome-trace`|Perfetto / Chrome Trace JSON export|",
+     "|`GET /api/compare?base=A&target=B`|Structured diff of functions, SQL, HTTP, Redis, errors, and Insights|",
+     "|`GET /api/trends?window=1h&endpoint=...&sort=p95`|Aggregated `p50`/`p95`/`p99` latency, time-series buckets, endpoint rollups, and top SQL/HTTP/Redis offenders|",
+     "|`GET /api/events`|Server-Sent Events stream for live trace and storage updates|",
+     "|`DELETE /api/traces[?include_pinned=1]`|Clear unpinned traces by default (pass `?include_pinned=1` to delete pinned traces too)|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    152,
+    124,
+    127
+   ],
+   [
+    "replace",
+    152,
+    153,
+    127,
+    128,
+    [
+     "Starting with CK19, `inspectord` automatically cleans up unpinned traces using `--max-traces 10000`, `--max-db-size 1G`, `--retention 24h`, and `--cleanup-interval 30s`. If you are upgrading from `v0.1.0` and want unbounded storage, pass `0` for any limit you want to disable (for example, `--max-traces 0 --max-db-size 0 --retention 0`) or pin important traces. See docs/ck19.md for details."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    156,
+    128,
+    131
+   ],
+   [
+    "replace",
+    156,
+    157,
+    131,
+    132,
+    [
+     "|Directive|Default|Scope|Description|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    132,
+    133
+   ],
+   [
+    "replace",
+    158,
+    182,
+    133,
+    157,
+    [
+     "|`inspector.enabled`|`0`|`SYSTEM`|Enable event recording and Zend Observer registration|",
+     "|`inspector.mode`|`always_on`|`SYSTEM`|`always_on`, `deep`, or `observer_only`|",
+     "|`inspector.memory_enabled`|`0`|`SYSTEM`|Opt-in per-span Zend memory snapshot capture (`int64_t` side buffer)|",
+     "|`inspector.socket`|`/tmp/php-inspector.sock`|`SYSTEM \\|PERDIR`|Daemon Unix socket path (empty disables socket send)|",
+     "|`inspector.socket_timeout_ms`|`10`|`SYSTEM \\|PERDIR`|Bounded non-blocking send timeout in ms (`1..5000`)|",
+     "|`inspector.trace_dir`|`\"\"`|`SYSTEM \\|PERDIR`|Output directory for `.itrace` files (empty disables file dump)|",
+     "|`inspector.buffer_capacity`|`65536`|`SYSTEM`|Pre-allocated event slots per worker (16 bytes each)|",
+     "|`inspector.trigger_mode`|`auto`|`SYSTEM \\|PERDIR`|`auto`, `always`, `conditional`, or `on_demand`|",
+     "|`inspector.trigger_header`|`X-Inspector-Profile`|`SYSTEM \\|PERDIR`|HTTP header name for on-demand trigger (preferred when using `trigger_token`)|",
+     "|`inspector.trigger_query`|`\"\"`|`SYSTEM \\|PERDIR`|Optional query parameter for on-demand trigger (stripped from stored trace URIs)|",
+     "|`inspector.trigger_cookie`|`\"\"`|`SYSTEM \\|PERDIR`|Optional cookie name for on-demand trigger|",
+     "|`inspector.trigger_token`|`\"\"`|`SYSTEM \\|PERDIR`|Shared secret validated in constant time for on-demand triggers|",
+     "|`inspector.trigger_slow_ms`|`0`|`SYSTEM \\|PERDIR`|Tail-based slow request threshold in ms (`0` disables)|",
+     "|`inspector.trigger_memory_mb`|`0`|`SYSTEM \\|PERDIR`|Tail-based peak memory threshold in MiB (`0` disables)|",
+     "|`inspector.trigger_on_error`|`0`|`SYSTEM \\|PERDIR`|Tail-based trigger on active PHP/SQL/HTTP/Redis errors|",
+     "|`inspector.trigger_on_n_plus_one`|`0`|`SYSTEM \\|PERDIR`|Tail-based trigger on detected SQL N+1 queries|",
+     "|`inspector.trigger_on_traceparent`|`0`|`SYSTEM \\|PERDIR`|Opt-in head trigger when incoming W3C `traceparent` has `sampled=1`|",
+     "|`inspector.sample_rate`|`\"\"`|`SYSTEM \\|PERDIR`|Head sampling probability `0.0..1.0` (empty = auto)|",
+     "|`inspector.include_uris`|`\"\"`|`SYSTEM \\|PERDIR`|Comma-separated URI path globs to include|",
+     "|`inspector.exclude_uris`|`\"\"`|`SYSTEM \\|PERDIR`|Comma-separated URI path globs to skip|",
+     "|`inspector.distributed_tracing`|`1`|`SYSTEM \\|PERDIR`|Enable W3C `traceparent` parsing, ID generation, and `inspector_traceparent()`|",
+     "|`inspector.service_name`|`\"\"`|`SYSTEM \\|PERDIR`|Logical service name attached to traces for distributed waterfall views|",
+     "|`inspector.propagate_traceparent`|`0`|`SYSTEM \\|PERDIR`|Opt-in automatic `traceparent` header injection on outbound cURL HTTP calls|",
+     "|`inspector.propagate_hosts`|`\"\"`|`SYSTEM \\|PERDIR`|Comma-separated hostname globs allowed for automatic `traceparent` propagation|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    189,
+    157,
+    164
+   ],
+   [
+    "replace",
+    189,
+    201,
+    164,
+    165,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    215,
+    165,
+    179
+   ],
+   [
+    "replace",
+    215,
+    219,
+    179,
+    183,
+    [
+     "- Architecture notes and checkpoint logs: docs/ and CHANGELOG.md.",
+     "- Local setup, coding rules, and PR checklist: CONTRIBUTING.md.",
+     "- Threat model and private vulnerability reporting: SECURITY.md.",
+     "- Licensed under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "116109fcf51f+2": {
+  "fn": "F1nnD3v/squishdb",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "CI",
+     "Crates.io",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "This release is `v0.6.0-alpha.1` (`SQSHDB05`). Existing `SQSHDB04` databases migrate forward automatically on open. Keep separate backups if you put production data in an alpha release. Read the documentation and CHANGELOG.md."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "For full CLI flags, Rust API examples, SQL syntax, and tuning notes, read docs/GUIDE.md. For Python, TypeScript/JavaScript, Java/Kotlin, C#/.NET, Go, C, and C++ bindings, read docs/BINDINGS.md."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    28,
+    11,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "You can also download release archives and binding packages (Python `.whl`, npm `.tgz`, NuGet `.nupkg`, and Java `.jar`) from GitHub Releases with `SHA256SUMS.txt`. Each platform archive holds the `squishdb` CLI, the `libsquishdb` libraries, the C and C++ headers, the README, and the license. Release builds use the default Cargo features, so they have no Parquet or Arrow IPC support."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    42,
+    29,
+    42
+   ],
+   [
+    "delete",
+    42,
+    43,
+    42,
+    42
+   ],
+   [
+    "equal",
+    43,
+    47,
+    42,
+    46
+   ],
+   [
+    "replace",
+    47,
+    66,
+    46,
+    47,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    80,
+    47,
+    61
+   ],
+   [
+    "delete",
+    80,
+    81,
+    61,
+    61
+   ],
+   [
+    "equal",
+    81,
+    85,
+    61,
+    65
+   ],
+   [
+    "replace",
+    85,
+    106,
+    65,
+    66,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    108,
+    66,
+    68
+   ],
+   [
+    "replace",
+    108,
+    109,
+    68,
+    69,
+    [
+     "docs/GUIDE.md explains every figure in the `analyze` report, with a measured example. The `--advise` section shows a plan next to a real rewrite. Change a table's layout covers the targets of `optimize`, a measured telemetry example, and recovery."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    121,
+    69,
+    81
+   ],
+   [
+    "replace",
+    121,
+    122,
+    81,
+    82,
+    [
+     "Import into a new table infers INTEGER, REAL, or TEXT for each CSV column and keeps zero-padded codes such as `01234` as TEXT. Create the table first to fix the types yourself. An empty unquoted CSV field is NULL and `\"\"` is an empty string. BLOB values use the `\\x` hex form. Parquet and Arrow columns map by type, and timestamps and dates load as their raw stored integer. src/arrow_io.rs lists the full type mapping. Nested Arrow types (lists, structs, maps) are not supported."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    131,
+    82,
+    91
+   ],
+   [
+    "replace",
+    131,
+    139,
+    91,
+    92,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    150,
+    92,
+    103
+   ],
+   [
+    "replace",
+    150,
+    151,
+    103,
+    104,
+    [
+     "The query on the reopened file returns 2000. A mismatch exits with 2 and keeps any previous `archive.sqdb`. Exit code 3 means that all rows match but SquishDB does not support some source objects, such as views and triggers. docs/GUIDE.md lists the checks, type conversions, and limits."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    167,
+    104,
+    120
+   ],
+   [
+    "replace",
+    167,
+    186,
+    120,
+    121,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    194,
+    121,
+    129
+   ],
+   [
+    "replace",
+    194,
+    217,
+    129,
+    130,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    232,
+    130,
+    145
+   ],
+   [
+    "replace",
+    232,
+    233,
+    145,
+    146,
+    [
+     "See docs/BINDINGS.md for install commands, full CI status matrix, and examples in each language."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    236,
+    146,
+    149
+   ],
+   [
+    "replace",
+    236,
+    237,
+    149,
+    150,
+    [
+     "|Dimension|SQLite|DuckDB|SquishDB|"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    238,
+    150,
+    151
+   ],
+   [
+    "replace",
+    238,
+    243,
+    151,
+    156,
+    [
+     "|Typical binary size|~1 MB C library|~40 to 60 MB C++ library|~3 MB pure-Rust binary (~1.5 MB compressed download, no C toolchain)|",
+     "|Storage layout|4 KB row-oriented B-tree pages|Columnar row groups (~122,880 rows)|Hybrid 16,384-row PAX-v4 columnar pages + compressed B-tree secondary indexes|",
+     "|Disk footprint on structured data|Baseline (uncompressed pages)|Compact columnar files|5.4x to 18.7x smaller than vacuumed SQLite on our benchmark suite (7.3x overall)|",
+     "|Direct SQLite migration|Native|Via SQLite scanner extension|Built-in `squishdb migrate` in pure Rust (no `libsqlite3`)|",
+     "|Best fit|Heavy OLTP, random point updates, production reliability|Multi-GB OLAP, Parquet/CSV federation, complex analytical SQL|Embedded single-file archives, telemetry, market data, and local analytics where disk size and binary size matter|"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    249,
+    156,
+    162
+   ],
+   [
+    "replace",
+    249,
+    251,
+    162,
+    164,
+    [
+     "- **Local filesystem locking only.** Cross-process coordination uses `flock` on Unix and `LockFileEx` on Windows in src/lock.rs. These advisory locks require a local disk and are not safe over NFS, SMB, or cloud-synced directories.",
+     "- **Crash recovery and fuzzing maturity.** The test suite covers byte-by-byte WAL truncation, every-byte WAL bit-flips, A/B superblock failover on torn checkpoints, atomic `VACUUM` with stale WAL recovery, PAX page CRC32 verification, a 2,000-vector randomized codec test, and a 350-step OLTP oracle test. Injected write, fsync, and rename failures cover each WAL, checkpoint, `VACUUM`, and MVCC log boundary, see docs/DURABILITY.md. A scheduled workflow runs seven libFuzzer targets for 30 minutes each, twice a week. SquishDB has not yet undergone multi-day coverage-guided fuzzing. scripts/storage_faults_linux.sh has a `dm-flakey` mode, but no result is recorded yet."
+    ]
+   ],
+   [
+    "equal",
+    251,
+    256,
+    164,
+    169
+   ],
+   [
+    "replace",
+    256,
+    257,
+    169,
+    170,
+    [
+     "A database lives in one `.sqdb` file with double-buffered A/B CRC32 superblocks, a CRC32-framed `.sqdb-wal` write-ahead log, and OS file locking (`LockFileEx` on Windows, `flock` on Unix) in src/lock.rs."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    170,
+    171
+   ],
+   [
+    "replace",
+    258,
+    259,
+    171,
+    172,
+    [
+     "**PAX-v4 columnar pages and forward format migration.** Each 16,384-row page stores a CRC32-verified chunk offset table followed by independently compressed column chunks in src/pax.rs and src/storage.rs. Queries only read, verify, and decompress the columns they touch. Format `SQSHDB05` reads `SQSHDB04` files directly and upgrades them atomically through the inactive A/B superblock slot. docs/FILE_FORMAT.md has the byte layout and the compatibility policy."
+    ]
+   ],
+   [
+    "equal",
+    259,
+    260,
+    172,
+    173
+   ],
+   [
+    "replace",
+    260,
+    261,
+    173,
+    174,
+    [
+     "**Per-column lossless codecs.** The encoder in src/encoding.rs tries codecs per column and keeps the smallest output. For `INTEGER` and `REAL`, src/stored_size.rs then compresses up to two other codecs and keeps the smallest stored chunk. Integers use Constant, FOR + Bitpack, Delta + ZigZag + Bitpack, Delta + Varint, RLE, Dictionary + Bitpack, or Raw, and `INTEGER PRIMARY KEY` aliases `rowid` for zero duplicate bytes. Floats use Constant, ScaledDecimal verified bit-for-bit via `.to_bits()`, 8-lane ByteShuffle, or Raw. Text and blobs use Constant, lexicographically sorted front-coded dictionaries, or split-length Raw."
+    ]
+   ],
+   [
+    "equal",
+    261,
+    262,
+    174,
+    175
+   ],
+   [
+    "replace",
+    262,
+    263,
+    175,
+    176,
+    [
+     "**Parallel query execution and compression.** src/parallel.rs runs a reusable worker pool for single-column and multi-column vectorized `GROUP BY` partial hash aggregation, parallel sequential scans, parallel PAX page compression during `bulk_insert`, `checkpoint`, and `VACUUM`, and parallel index builds. Configure worker count with `DbOptions.parallel_workers` or `SET max_parallel_workers = N;`."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    264,
+    176,
+    177
+   ],
+   [
+    "replace",
+    264,
+    265,
+    177,
+    178,
+    [
+     "**Cross-process multi-writer MVCC and nested savepoints.** src/mvcc.rs provides `SharedDatabase` and `MvccConnection` with Snapshot Isolation across threads and across separate OS processes. Readers never block writers and writers never block readers. A snapshot shares the catalog and buffered rows with the committed state, and a write copies only the 64-row chunks it changes. Disjoint row or table writes commit concurrently using incremental WAL sync and a CRC32-framed MVCC commit log, while overlapping writes enforce First-Committer-Wins conflict detection. Both `Database` and `MvccConnection` support nested `SAVEPOINT`, `RELEASE SAVEPOINT`, and `ROLLBACK TO SAVEPOINT`."
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    178,
+    179
+   ],
+   [
+    "replace",
+    266,
+    267,
+    179,
+    180,
+    [
+     "**Composite and range B-tree secondary indexes.** src/index.rs writes 4,096-entry front-coded compressed B-tree leaf blocks (and optional `USING HASH` blocks) with a sparse directory in the catalog, an LRU block cache in src/cache.rs, and adaptive budgeted per-page Bloom filters. B-tree indexes handle equality, `<`, `<=`, `>`, `>=`, `BETWEEN`, `UNIQUE`, `ASC`/`DESC`, and leftmost composite prefixes."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    180,
+    181
+   ],
+   [
+    "replace",
+    268,
+    269,
+    181,
+    182,
+    [
+     "**Direct SQLite 3 migration.** src/sqlite_import.rs parses SQLite 3 table and `WITHOUT ROWID` index B-tree pages, overflow chains, record serial types, and `-wal` files in pure Rust without linking `libsqlite3`, copying tables, constraints, and indexes straight into compressed PAX pages."
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    182,
+    183
+   ],
+   [
+    "replace",
+    270,
+    271,
+    183,
+    184,
+    [
+     "**SQL engine.** src/sql.rs implements `WITH` CTEs, `FROM` and `IN` subqueries, window functions (`ROW_NUMBER()`, `RANK()`, `SUM`/`AVG`/`COUNT` `OVER`), cost-based join reordering with predicate pushdown and multi-column hash `INNER` and `LEFT JOIN`, single-column and multi-column vectorized `GROUP BY`/`HAVING`, time-series `TIME_BUCKET`, `FIRST`, `LAST`, and `NOW`, `INSERT ... SELECT`, `FOREIGN KEY` (`RESTRICT`, `CASCADE`, `SET NULL`, `SET DEFAULT`), `CHECK`, `UNIQUE`, `DEFAULT`, nested `SAVEPOINT`s, `ALTER TABLE ADD COLUMN`, `DROP COLUMN`, and `RENAME COLUMN`, `CLUSTER BY`, `VACUUM [SORT BY ...]`, `BACKUP TO`, and `EXPLAIN`."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    274,
+    184,
+    187
+   ],
+   [
+    "replace",
+    274,
+    275,
+    187,
+    188,
+    [
+     "All datasets up to Real workloads are synthetic. benchmarks/bench_v2.py and benchmarks/compare_industry.py generate them from fixed seeds and compare SquishDB with vacuumed SQLite C and Apache Parquet at Zstd level 9. The timings come from one run on a 4 vCPU Linux cloud VM with an Intel Xeon at 2.10 GHz and 16 GiB of RAM, at commit 80b1906. docs/benchmarks has the raw reports:"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    276,
+    188,
+    189
+   ],
+   [
+    "replace",
+    276,
+    277,
+    189,
+    190,
+    [
+     "Disk size comparison on identical rows"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    190,
+    191
+   ],
+   [
+    "replace",
+    278,
+    279,
+    191,
+    192,
+    [
+     "Query latency and insert throughput comparison"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    192,
+    193
+   ],
+   [
+    "replace",
+    280,
+    282,
+    193,
+    194,
+    [
+     "|Benchmark|SQLite C|Parquet (Zstd L9)|SquishDB v0.6|Comparison|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    194,
+    195
+   ],
+   [
+    "replace",
+    283,
+    288,
+    195,
+    199,
+    [
+     "|GROUP BY + SUM/AVG/COUNT, median (100k rows)|23.57 ms, 9.21 MB|n/a|1.73 ms, 1.15 MB|13.59x faster, 8.02x smaller|",
+     "|UUID lookup, median (40k rows, B-tree)|0.009 ms, 4.64 MB|n/a|0.021 ms, 2.41 MB|2.27x slower, 1.93x smaller|",
+     "|UUID B-tree index disk overhead (40k rows)|+1,752 KB|n/a|+932 KB|1.88x smaller B-tree index|",
+     "|Random 4 KB blobs (incompressible)|8.80 MB|7.85 MB|7.81 MB|+0.58 B/row overhead|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    293,
+    199,
+    204
+   ],
+   [
+    "delete",
+    293,
+    294,
+    204,
+    204
+   ],
+   [
+    "equal",
+    294,
+    296,
+    204,
+    206
+   ],
+   [
+    "replace",
+    296,
+    297,
+    206,
+    207,
+    [
+     "|Dataset|Row order|SQLite C|Parquet (Zstd L9)|SquishDB (balanced)|SquishDB vs SQLite|SquishDB vs Parquet|"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    207,
+    208
+   ],
+   [
+    "replace",
+    298,
+    304,
+    208,
+    214,
+    [
+     "|Multi-Device IoT (150k)|original|8,204,288|1,577,696|817,779|10.03x smaller|1.93x smaller|",
+     "|Multi-Device IoT (150k)|clustered by `device_id, ts_sec`|8,204,288|1,643,102|335,967|24.42x smaller|4.89x smaller|",
+     "|JSON Logs (80k)|original|15,532,032|1,541,297|1,077,512|14.41x smaller|1.43x smaller|",
+     "|JSON Logs (80k)|clustered by `service, endpoint, level, ts_ms`|15,532,032|1,515,805|1,125,304|13.80x smaller|1.35x smaller|",
+     "|E-Commerce (100k)|original|9,658,368|1,989,778|1,204,094|8.02x smaller|1.65x smaller|",
+     "|E-Commerce (100k)|clustered by `country, status, category, created_ts`|9,658,368|2,084,757|1,380,711|7.00x smaller|1.51x smaller|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    307,
+    214,
+    217
+   ],
+   [
+    "replace",
+    307,
+    308,
+    217,
+    218,
+    [
+     "|Dataset|Parquet write|Parquet sort and write|SquishDB load|SquishDB load with clustering|"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    218,
+    219
+   ],
+   [
+    "replace",
+    309,
+    313,
+    219,
+    222,
+    [
+     "|Multi-Device IoT (150k)|115 ms|147 ms|179 ms|314 ms|",
+     "|JSON Logs (80k)|182 ms|204 ms|237 ms|486 ms|",
+     "|E-Commerce (100k)|168 ms|230 ms|295 ms|695 ms|"
+    ]
+   ],
+   [
+    "equal",
+    313,
+    322,
+    222,
+    231
+   ],
+   [
+    "replace",
+    322,
+    324,
+    231,
+    232,
+    [
+     "|Query|Engine|Samples|Median|p95|p99|Open and first query, new process|Peak process memory|"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    325,
+    232,
+    233
+   ],
+   [
+    "replace",
+    325,
+    329,
+    233,
+    237,
+    [
+     "|GROUP BY + SUM/AVG/COUNT (100k rows)|SQLite C|200|23.57 ms|29.13 ms|n/a|26.48 ms|24.1 MiB|",
+     "|GROUP BY + SUM/AVG/COUNT (100k rows)|SquishDB|200|1.73 ms|2.18 ms|n/a|2.91 ms|25.8 MiB|",
+     "|UUID lookup (40k rows, B-tree)|SQLite C|1,000|0.009 ms|0.017 ms|0.049 ms|3.10 ms|21.8 MiB|",
+     "|UUID lookup (40k rows, B-tree)|SquishDB|1,000|0.021 ms|0.036 ms|0.069 ms|4.31 ms|29.8 MiB|"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    330,
+    237,
+    238
+   ],
+   [
+    "replace",
+    330,
+    332,
+    238,
+    239,
+    [
+     "Measured on Intel(R) Xeon(R) Processor @ 2.10GHz, 4 logical cores, 16 GiB RAM, Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39. The raw report has every sample."
+    ]
+   ],
+   [
+    "equal",
+    332,
+    333,
+    239,
+    240
+   ],
+   [
+    "replace",
+    333,
+    334,
+    240,
+    241,
+    [
+     "`benchmarks/bench_v2.py` starts a new process per engine and round and keeps every sample. It reports p95 from 200 samples and p99 from 1,000. docs/BENCHMARKS.md lists what each time includes, the cache conditions, and how to repeat a short or full run."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    341,
+    241,
+    248
+   ],
+   [
+    "delete",
+    341,
+    342,
+    248,
+    248
+   ],
+   [
+    "equal",
+    342,
+    348,
+    248,
+    254
+   ],
+   [
+    "delete",
+    348,
+    349,
+    254,
+    254
+   ],
+   [
+    "equal",
+    349,
+    354,
+    254,
+    259
+   ],
+   [
+    "replace",
+    354,
+    355,
+    259,
+    260,
+    [
+     "Run benchmarks/verify_real_dataset.py against a real `.sqdb` file and its original CSV or vacuumed SQLite source to verify `COUNT(*)`, check a 1,000-row random bit-exact sample, and print measured sizes and query latencies:"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    368,
+    260,
+    273
+   ],
+   [
+    "replace",
+    368,
+    369,
+    273,
+    274,
+    [
+     "benchmarks/real_world.py loads the same rows into SquishDB, SQLite and DuckDB and into a Parquet file (Zstd level 9), which DuckDB queries. Flights, taxi trips, GitHub events and web page views are real data. The TPC-H tables are generated. The ClickBench and TPC-H runs use a part of the data or the queries, so they are not official results of those benchmarks."
+    ]
+   ],
+   [
+    "equal",
+    369,
+    370,
+    274,
+    275
+   ],
+   [
+    "replace",
+    370,
+    372,
+    275,
+    276,
+    [
+     "|Preset|Data|Rows|SQLite|DuckDB|Parquet (DuckDB)|SquishDB|Faster than SQLite|Faster than DuckDB|Faster than Parquet (DuckDB)|Unsupported queries|Code and raw output|"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    373,
+    276,
+    277
+   ],
+   [
+    "replace",
+    373,
+    379,
+    277,
+    282,
+    [
+     "|flights|real|336,776|21.13 MB|8.51 MB|4.88 MB|4.40 MB|7 of 7|0 of 7|3 of 7|0|7fe6417, raw|",
+     "|nyc-taxi|real|2,964,624|246.16 MB|66.26 MB|36.07 MB|32.20 MB|7 of 7|0 of 7|3 of 7|0|7fe6417, raw|",
+     "|gharchive|real|286,864|19.95 MB|7.51 MB|4.92 MB|4.81 MB|6 of 8|0 of 8|2 of 8|0|7fe6417, raw|",
+     "|clickbench|real|1,000,000|615.55 MB|146.76 MB|70.22 MB|60.23 MB|10 of 41|2 of 41|5 of 41|2|7fe6417, raw|",
+     "|tpch|generated|866,602|92.81 MB|27.51 MB|22.47 MB|21.14 MB|1 of 11|0 of 11|0 of 11|11|7fe6417, raw|"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    389,
+    282,
+    292
+   ],
+   [
+    "replace",
+    389,
+    390,
+    292,
+    293,
+    [
+     "Each command downloads its pinned source, checks every result against SQLite and writes one JSON report. docs/BENCHMARKS.md has the sources, licences and disk space."
+    ]
+   ],
+   [
+    "equal",
+    390,
+    399,
+    293,
+    302
+   ],
+   [
+    "replace",
+    399,
+    400,
+    302,
+    303,
+    [
+     "This checkpoints the WAL, writes and syncs a temporary copy, and atomically replaces the target file. It returns an error if a transaction is active, or if a read-only handle sees rows that are only in the WAL. The guide lists each case and how to retry. You can also run `CHECKPOINT;`, close the writer, and copy the `.sqdb` file directly."
+    ]
+   ],
+   [
+    "equal",
+    400,
+    407,
+    303,
+    310
+   ],
+   [
+    "replace",
+    407,
+    408,
+    310,
+    311,
+    [
+     "The command exits with 0 only if it read and verified every reachable column chunk, rowid chunk, and index block. docs/GUIDE.md lists what each mode covers and every exit code."
+    ]
+   ],
+   [
+    "equal",
+    408,
+    415,
+    311,
+    318
+   ],
+   [
+    "replace",
+    415,
+    426,
+    318,
+    319,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    429,
+    319,
+    322
+   ],
+   [
+    "replace",
+    429,
+    431,
+    322,
+    323,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

@@ -4291,5 +4291,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "aa2596bd7b62": {
+  "identity": {
+   "one_liner": "自托管的 DMARC 报告监控工具，轮询邮箱采集并解析 rua= 聚合报告",
+   "review": "DMARC Analyzer 是一个自托管的开源 DMARC 监控应用，读取 rua= 报告所投递的邮箱，采集、解析并以图表展示聚合报告，数据不离开部署者的基础设施。面向需要管理多客户、多域名的机构。后端为 ASP.NET Core，前端为 React + Vite，依赖 PostgreSQL 15+。同一镜像支持 api/worker/all/migrate 四种运行模式，首次注册后锁定管理员创建，邮箱凭据使用加密密钥静态加密且密钥不可更换。",
+   "highlights": [
+    "自动轮询邮箱采集 DMARC 聚合报告，支持不限数量的域名与多个客户端",
+    "提供 REST API（/api/v1）包含域名、客户、分析汇总、告警规则及邮箱同步状态等端点",
+    "提供 Docker Compose 一键启动及 Render、Railway、Coolify、Dokploy 部署配置，支持 linux/amd64 与 linux/arm64 镜像"
+   ],
+   "use_cases": [
+    "机构自托管监控多个域名及客户的 DMARC 聚合报告",
+    "需要将部署拆分为 api/worker 独立进程或对接外部 PostgreSQL 的环境",
+    "通过 OIDC（如 Zitadel、Microsoft Entra ID）集成认证的运维场景"
+   ]
+  },
+  "sha": "aa2596bd7b62",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "beec4145ecb2": {
+  "identity": {
+   "one_liner": "Rust/pgrx 编写的 PostgreSQL 扩展，把量化金融函数带进 SQL。",
+   "review": "pgQuant 是用 Rust 与 pgrx 编写的 PostgreSQL 扩展，提供收益率、VaR/ES、波动率、协方差收缩、因子构建、组合优化与期权定价等函数。它不拥有 schema，函数接受 SQL 查询字符串，要求返回按 symbol、date 排序的 symbol/date/value 三列，直接在用户已有的价格表上计算。预编译二进制支持 Linux 上 PostgreSQL 15–18，其他平台需源码构建。",
+   "highlights": [
+    "提供历史法、Gaussian、Student-t、Cornish-Fisher 四类 VaR 与 ES，以及滚动窗口计算和 VaR 回测函数",
+    "支持 GARCH(1,1)（正态/Student-t 新息）、EWMA 波动率与 Ledoit-Wolf 协方差收缩估计",
+    "实现均值方差优化、Black-Litterman、风险平价、HRP，以及 BSM 定价、Greeks、隐含波动率与 CRR 二叉树美式期权定价"
+   ],
+   "use_cases": [
+    "在数据库内直接对已存储的价格/收益序列计算风险指标与回撤统计",
+    "基于因子回归和组合排序构建 SMB/HML/WML 因子并做截面分析",
+    "从权重与协方差矩阵计算组合 VaR/ES 并求风险平价等优化权重"
+   ]
+  },
+  "sha": "beec4145ecb2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

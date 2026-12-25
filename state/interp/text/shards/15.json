@@ -4333,5 +4333,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "434298bf8771": {
+  "identity": {
+   "one_liner": "开源桌面 SQL 工作台，内置 MCP 服务器供 AI 代理读写数据库",
+   "review": "Tabularis 是一款桌面 SQL 工作台，内置支持 MySQL/MariaDB、SQLite 和 PostgreSQL，通过插件可安装 30 余种其他数据库驱动。它提供连接管理、ER 图、SQL 编辑器和内建 MCP 服务器，供 AI 代理浏览 schema 并执行查询，默认写操作需人工批准。适用于需要本地客户端与 AI 辅助查询的开发者和 DBA，安装方式覆盖 WinGet、Homebrew、Snap、Flatpak、AppImage 等。",
+   "highlights": [
+    "内置 MCP 服务器，允许 AI 代理探索 schema 并运行查询，默认写操作需用户批准",
+    "通过插件机制支持 30 余种额外数据库驱动（如 ClickHouse、Oracle、MongoDB、SQL Server 等），插件可用任意语言基于 JSON-RPC over stdio 实现",
+    "提供连接管理（SSH 隧道、Docker 容器目标、Keychain 密码存储）、交互式 ER 图和基于 Monaco 的多标签 SQL 编辑器，支持 SQL+Markdown 单元格的 SQL notebook"
+   ],
+   "use_cases": [
+    "开发者和数据工程师通过图形界面管理 MySQL/MariaDB、PostgreSQL、SQLite 等多种数据库连接",
+    "让 AI 代理（经 MCP 协议）在人工审批写操作的前提下浏览表结构和执行查询",
+    "通过 ER 图查看关系结构，执行 SQL 转储导出/导入与单表迁移"
+   ]
+  },
+  "sha": "434298bf8771",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e1f5eca8545": {
+  "identity": {
+   "one_liner": "基于 Effect v4 的 monorepo，构建面向个人 IP 律所的引用溯源工作台 Prose-to-Proof。",
+   "review": "这是一个公开的 Effect v4 monorepo，用于构建 Prose-to-Proof——一个面向单人知识产权执业者的引用溯源工作台：文档输入后由模型提出候选主张，引用片段须能复现原文，经律师批准后才写入执业记忆。仓库由人运营、编码代理编写代码，所有变更经 CI 门禁和可审计执行记录合并。域代码使用 Effect（无 async/await 与 try/catch），第三方 SDK 限于 drivers 层，并附只读 MCP 服务器。",
+   "highlights": [
+    "引用只有当提议片段能复现原文时才被采纳，模型输出本身没有引用效力",
+    "代理编写的 PR 需通过变更画像、覆盖率、JSDoc 棘轮、安全扫描与 SAST 等 CI 门禁及审查线程复核后才能合并",
+    "域代码全量使用 Effect v4：错误作为值类型化、通过 Layers 依赖注入、Schema 为形状与持久化的唯一来源，第三方 SDK 仅存在于 drivers 边界"
+   ],
+   "use_cases": [
+    "单人知识产权执业者管理办公意见（office actions）、matters、发明人、权利要求与期限的引用溯源",
+    "通过本地只读 MCP 服务器（apps/practice-kg-mcp）让 Claude Desktop 等客户端查询可移植的执业图谱，语料不进入仓库",
+    "想研究 monorepo 架构、Effect-first 开发规范或代理协作门禁流程的开发者阅读其 standards 与 docs 文档"
+   ]
+  },
+  "sha": "2e1f5eca8545",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87996bacaff2": {
+  "identity": {
+   "one_liner": "用 Rust 编写的 Discord 机器人，集成 DeepSeek 聊天、审核、投票与统计功能。",
+   "review": "NeruBot 是基于 Serenity 框架的 Discord 机器人，提供印尼语/英语 DeepSeek 聊天（保留每用户每服务器最近 20 条消息）、管理命令（kick/ban/timeout 等并写入数据库）、服务器统计、印尼节日提醒、反应投票及印尼语 roast 命令。运行依赖 PostgreSQL 和 Redis，启动时执行迁移；端口 8082 另提供仪表盘、JSON API 与小型 Lark 机器人，README 建议置于防火墙或带登录的代理之后。",
+   "highlights": [
+    "通过 DeepSeek 实现 /chat 命令，支持印尼语和英语，按用户与服务器保留最近 20 条消息作为上下文",
+    "提供 kick/ban/timeout/warn/purge 等审核命令，记录写入 PostgreSQL；/poll 支持 2-5 个选项的反应投票",
+    "8082 端口提供提醒仪表盘、JSON API 和可执行 /roast 与 /reminder 的 Lark webhook；支持 cargo run 或 docker compose 部署"
+   ],
+   "use_cases": [
+    "需要集成 DeepSeek 聊天与消息审核功能的 Discord 服务器",
+    "面向印尼语用户社区的机器人场景，如印尼节日/斋月时刻提醒与印尼语互动命令",
+    "已具备 PostgreSQL 与 Redis 环境并希望用 Rust 自托管 Discord 机器人的使用者"
+   ]
+  },
+  "sha": "87996bacaff2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9309e57ba87": {
+  "identity": {
+   "one_liner": "面向 Linux 的自托管静态网站托管面板，单 Go 二进制加 SQLite 实现。",
+   "review": "ZeroStack 是运行在 Linux 上的自托管静态网站托管面板，通过已有的 Caddy 或 Traefik 反向代理发布、管理和维护静态站点，支持 ZIP、URL 或 Git 发布，并包含表单、备份、到期提醒和站点 agent。目标用户为代理机构、自由职业者、静态站点生成器使用者等。它不包含 PHP、Node 运行时、数据库服务器、邮件服务器和 DNS 托管，README 注明 v0.2.2 为当前稳定版，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "由一个 Go 控制进程、一个只读静态源进程和一个 SQLite 文件组成，公共流量不接触数据库和面板",
+    "支持 ZIP、URL 和 Git（GitHub/GitLab）发布，以原子 release 形式发布并保留历史版本用于回滚",
+    "提供基于 SMTP/Resend 的无 PHP 联系表单（可选 Cloudflare Turnstile）、S3/R2 增量备份与单站点恢复，以及处理旧 IIS/ASP 迁移的重定向和遗留字符集"
+   ],
+   "use_cases": [
+    "代理机构在同一面板中集中管理多个客户静态站点的域名、状态、续费日期和发布",
+    "从 ASP/IIS 迁移的旧站点：导出静态 HTML 后上传 ZIP，保留 .asp 重定向和旧编码页面显示",
+    "AI 生成或静态站点生成器（Astro/Hugo）产出的静态文件，通过 Git 或 ZIP 发布并先预览再切换 DNS"
+   ]
+  },
+  "sha": "c9309e57ba87",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d4682ddc04b5": {
+  "identity": {
+   "one_liner": "异构数据库可视化迁移平台，单JAR交付，支持Oracle迁达梦8/GaussDB等",
+   "review": "该项目是一个以单个Fat JAR交付的数据库迁移平台，前端内嵌React应用，无外部中间件依赖。它提供表结构迁移、全量与增量数据迁移、表映射配置、迁前迁后清洗SQL、Dry-Run试跑及脏数据修复等功能，支持Oracle、达梦DM8、openGauss、GaussDB、PostgreSQL、MySQL和H2。技术栈为Java 8与Spring Boot 2.7，默认使用内嵌H2作为管控库，也可热切换至外部数据库。",
+   "highlights": [
+    "支持Oracle、达梦DM8、openGauss/GaussDB、PostgreSQL、MySQL、H2之间的迁移，包含结构DDL转换、源端并行分片读取与目标端批量写入",
+    "提供1:1、1:N、N:1、M:N、UNION ALL、自定义SQL等多种表映射拓扑，以及迁前/迁后双阶段清洗SQL、事务内回滚的Dry-Run沙盒试跑",
+    "内置MCP Server（Streamable HTTP与SSE双协议），供AI助手协同查询结构、配置映射与排脏数据；管控配置支持自动压缩备份与恢复"
+   ],
+   "use_cases": [
+    "需要将Oracle等传统数据库迁移至达梦DM8、openGauss/GaussDB等国产数据库的信创替代项目",
+    "政企核心系统重构中的多表结构改造、字段映射与迁移后数据核验工作",
+    "迁移过程中的脏数据批量修复与行数、数值汇总、行级Diff等多层核验验收"
+   ]
+  },
+  "sha": "d4682ddc04b5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4666,5 +4666,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "de8d44bf2230": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 3 与 Vue 3 的 B2C 商城系统，含秒杀与多 Agent 智能客服",
+   "review": "一个包含后端、管理后台、用户门户与智能客服四个模块的 B2C 电商平台，覆盖注册登录、购物车、下单到模拟支付的全流程。采用 Redis Lua 扣库存、RabbitMQ 异步下单与延迟队列取消订单、Elasticsearch 商品搜索等机制。支付为本地模拟，未接入第三方支付渠道。适合作为电商业务与中间件实践的完整示例项目本地部署学习。",
+   "highlights": [
+    "秒杀流程使用 Redis Lua 脚本原子扣减库存，RabbitMQ 异步下单，消费失败最多重试 3 次后回滚库存",
+    "智能客服基于 LangGraph 编排多 Agent，支持向量+BM25 混合检索（Qdrant + jieba），全链路 SSE 流式响应",
+    "提供 RabbitMQ 延迟队列订单超时自动取消、Sa-Token 双端登录隔离、Redis+Caffeine 多级缓存与 ECharts 管理看板"
+   ],
+   "use_cases": [
+    "学习 Spring Boot 3 + Vue 3 全栈电商系统的完整实现方案",
+    "研究秒杀场景下的库存扣减、消息削峰与幂等处理机制",
+    "搭建多 Agent 智能客服（RAG 知识库检索 + 工单处理）的参考实现"
+   ]
+  },
+  "sha": "de8d44bf2230",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f861ac5a86a": {
+  "identity": {
+   "one_liner": "以只读方式连接本地 Zotero 文献库与 DeepSeek Harness 的 DSH 插件。",
+   "review": "该插件让 DeepSeek Harness 以严格只读方式读取本地 Zotero 桌面文献库：优先通过回环 Local API 查询，API 离线时复制 zotero.sqlite 到临时目录并用 node:sqlite 只读查询后即刻删除。它将选定的 Zotero 条目转换为 REP 证据记录，供 dsh-claim-verify 等配套插件做引文核验与声明审计。要求 DSH 0.4.0-alpha 版本区间和 Node 22.19+/24.9+，运行时零依赖。",
+   "highlights": [
+    "提供 zotero_status / zotero_search / zotero_item / zotero_to_rep 四个工具，覆盖模式检测、检索、元数据读取与 REP 证据登记",
+    "双模式访问：优先回环 Local API（默认 http://127.0.0.1:23119），离线时回退到临时 SQLite 副本查询并立即删除副本",
+    "零写路径设计：仅执行 GET 请求与 SELECT 查询，不触发 Zotero 同步、不下载远程 PDF、运行时零依赖"
+   ],
+   "use_cases": [
+    "在 DeepSeek Harness 会话中检索本地 Zotero 文献的标题、作者与标识符并查看完整元数据",
+    "将 Zotero 条目登记为 REP 证据，用于下游的声明审计与引文核验流程",
+    "与 dsh-doc-anchor 配合，把返回的本地附件路径用于 PDF 的页面/段落锚定"
+   ]
+  },
+  "sha": "0f861ac5a86a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

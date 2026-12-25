@@ -4233,5 +4233,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "34b0948de2f2": {
+  "identity": {
+   "one_liner": "在 PostgreSQL 内通过后台 worker 运行 Raft 共识的扩展，含 etcd 兼容 KV 存储",
+   "review": "pgraft 是 PostgreSQL 扩展，将 etcd-io/raft 共识库嵌入数据库：C 层负责 SQL 接口与后台 worker，Go 层运行 Raft 选举、日志复制与 TCP 节点通信，支持 PostgreSQL 15–18，提供 etcd 兼容键值存储并可作为 Patroni 的 etcd3 后端共识存储。写操作须在 leader 上执行，必须以 shared_preload_libraries 方式加载并重启生效。",
+   "highlights": [
+    "基于 etcd-io/raft 提供自动 leader 选举、日志复制与分脑防护，Raft 状态 fsync 后才确认",
+    "内置 etcd 兼容键值存储，可通过 kv_put/kv_get 等 SQL 函数读写，可替代 etcd 供未修改的 Patroni（etcd3 后端）使用",
+    "后台 worker 架构，集群状态、成员管理（add_node/remove_node）与监控全部通过 SQL 暴露"
+   ],
+   "use_cases": [
+    "为分布式 PostgreSQL 集群提供 leader 选举与自动故障转移",
+    "作为 Patroni 集群的共识存储（独立运行 3 或 5 个实例替代 etcd）",
+    "跨节点复制配置数据的键值存储场景"
+   ]
+  },
+  "sha": "34b0948de2f2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "530dcd283f21": {
+  "identity": {
+   "one_liner": "基于写时复制克隆的 SQL Server 数据库分支工具",
+   "review": "SqlBranch 是一个 .NET 命令行工具，用于在本地为开发、测试和 AI agent 提供可写的 SQL Server 数据库分支。它先把备份一次性恢复为镜像（可在密封前用脚本脱敏），随后各分支以 XFS reflink 写时复制方式共享镜像块，创建分支只需秒级且几乎不占额外磁盘。分支挂在它管理的单个 SQL Server Developer 容器上，仅限开发测试用途，不用于生产数据。当前版本 0.2，云备份 URL、镜像导入导出和 BACPAC 构建为预览功能。",
+   "highlights": [
+    "分支基于 XFS reflink 写时复制共享镜像文件块，README 记录 50 GB 数据库创建分支约 0.4 秒、自有数据约 300 KB",
+    "支持从 .bak 备份、SQL 脚本构建镜像，BACPAC 与云备份 URL 为预览功能；镜像密封前可用 --post-script 运行脱敏脚本",
+    "提供 SqlBranch.Testing 包供 xUnit 等测试框架使用，分支在 dispose 时删除，支持 reset、TTL 等管理命令"
+   ],
+   "use_cases": [
+    "为每个开发者或每个 PR 创建独立的真实规模数据库分支，在 CI 中验证迁移脚本",
+    "集成测试中为每个测试提供私有全量数据库，替代共享开发库或小型种子数据",
+    "为 AI agent 提供可执行迁移和破坏性查询的临时沙盒，用后重置或删除"
+   ]
+  },
+  "sha": "530dcd283f21",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40ae5f625537": {
+  "identity": {
+   "one_liner": "基于种子哈希与 HMAC-SHA256 的可验证公平轮盘赌全栈应用",
+   "review": "这是一个运行在 Web 前端 + Node.js 后端的欧式轮盘赌游戏，使用 Solana 钱包（Phantom、Backpack 等）完成充值、下注与提现。尽管仓库名含 VRF/Switchboard，README 描述的公平机制为服务器种子哈希预提交、客户端种子与 nonce 经 HMAC-SHA256 推导开奖结果，并提供内置校验工具；余额采用链下记录、链上 SOL 充值的方式。需自备 Solana RPC 端点与庄家钱包地址。",
+   "highlights": [
+    "通过服务器种子哈希预提交、客户端种子与 nonce，用 HMAC-SHA256 推导 0-36 开奖号码，Spin 后公开种子供复核",
+    "接入 Phantom、Backpack 等 Solana 钱包进行认证（JWT + 钱包签名）与 SOL 充值，余额与历史记录存于 SQLite",
+    "支持欧式轮盘标准玩法（直注、分注、红/黑、单/双、打、列等）及基于 Framer Motion 的转盘动画与内置公平性验证工具"
+   ],
+   "use_cases": [
+    "部署为接受 SOL 支付的轮盘赌站点（自配庄家钱包与 RPC）",
+    "研究种子预提交 + HMAC 开奖流程的参考实现",
+    "学习 React + Solana 钱包适配器与 @solana/web3.js 交易验证的示例项目"
+   ]
+  },
+  "sha": "40ae5f625537",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

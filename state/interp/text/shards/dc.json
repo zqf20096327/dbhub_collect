@@ -3837,5 +3837,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ece077dcc104": {
+  "identity": {
+   "one_liner": "为 ActiveRecord 提供 MySQL/PostgreSQL 顾问锁（互斥锁）的 Ruby gem",
+   "review": "with_advisory_lock 在 ActiveRecord 8.1+（Ruby 4.0+）的模型中自动引入 WithAdvisoryLock 模块，用 with_advisory_lock 包裹代码块即可获取由数据库服务器实现的命名顾问锁，支持超时、共享锁（MySQL 不支持）、PostgreSQL 事务级锁与 blocking 模式，块结束或抛异常时自动释放。已移除 SQLite 支持，不支持 MySQL 集群。",
+   "highlights": [
+    "通过 with_advisory_lock(lock_name) 在代码块执行期间独占持有命名锁，块结束或异常时自动释放",
+    "提供 timeout_seconds、shared、transaction、blocking、disable_query_cache 等选项；获取失败时返回 false 或（with_advisory_lock!）抛出 FailedToAcquireLock 异常",
+    "PostgreSQL 支持 transaction: true 事务级锁及 blocking: true 数据库级阻塞锁（含死锁检测）；连接池场景需注意 PgBouncer transaction pooling 需使用事务级锁"
+   ],
+   "use_cases": [
+    "需要跨主机互斥执行的后台任务/定时任务等关键代码段",
+    "使用 PostgreSQL 且需要数据库级死锁检测或事务级锁的应用",
+    "部署在 PgBouncer transaction pooling 下的 Rails 应用需按事务锁定时使用 transaction: true"
+   ]
+  },
+  "sha": "ece077dcc104",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ff7e5ceca66": {
+  "identity": {
+   "one_liner": "封装 Litestream 二进制的 Elixir 库，为 SQLite 数据库提供自动备份与恢复。",
+   "review": "该库将 Litestream 封装为 Elixir 依赖，通过监督树启动 Litestream 进程，实现 SQLite 数据库的持续备份与恢复。配置经由 STDIN 传入二进制（需 0.5.19+），凭据不落盘。适用于在 Elixir/Phoenix 应用中为 SQLite 集成备份流程的开发者。需注意容器环境需设置 SHELL 变量，erlexec 预编译二进制依赖较新的 glibc。",
+   "highlights": [
+    "提供 16 种备份策略，覆盖 S3、Azure Blob、GCS、Cloudflare R2、MinIO、SFTP、NATS JetStream 及本地目录等目的地，也支持自定义 YAML 配置",
+    "凭据通过 STDIN 传给 Litestream，不写入磁盘也不出现在进程列表中",
+    "提供 restore 能力（支持时间点恢复、输出到其他文件、快速完整性检查），并通过 telemetry 事件暴露进程退出与输出，可配合健康检查和自动重启"
+   ],
+   "use_cases": [
+    "Elixir/Phoenix 应用中使用 SQLite 作为数据库，需要在应用启动时自动同步备份到对象存储或本地目录",
+    "应用在新机器上启动时，先从备份恢复数据库再启动 Repo",
+    "需要对备份进程做健康检查、日志接入或退出自动重启的部署场景（含容器部署）"
+   ]
+  },
+  "sha": "3ff7e5ceca66",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd9708066398": {
+  "identity": {
+   "one_liner": "面向 AI Agent 开发流程的 TypeScript 电商引擎，运行于 Node.js 与 PostgreSQL。",
+   "review": "OpenLup 是以 TypeScript 包形式发布（@openlup/core、outbox、platform）的电商引擎，运行于 Node.js（要求 24.x）和 PostgreSQL，提供结账、订阅续费、催收、履约、目录与税务等能力，供与编码 Agent 协作的开发者、代理机构和订阅制 D2C 品牌使用。通过 npx @openlup/platform create 一条命令创建商店，内置 openlup-context 工具与 MCP 服务器辅助 Agent。README 说明美国区正式销售尚待试点准入，不承诺法律与税务合规。",
+   "highlights": [
+    "提供订阅激活、按冻结条款自动续费、失败付款重试阶梯、催收与暂停/跳过/恢复等自助操作",
+    "提供服务器权威报价、游客结账、备付支付尝试、交易发件箱与调度任务等运行时机制",
+    "提供 openlup-context 搜索、doctor、agent-rules 同步及实验性只读 MCP 服务器等 Agent 接口"
+   ],
+   "use_cases": [
+    "为耗材、补货盒等实物商品的订阅制 D2C 品牌搭建自持代码与数据的商店",
+    "SaaS 产品在其应用中以精确版本安装 @openlup/* 包来加入电商能力",
+    "与编码 Agent 协作的开发团队借助离线指南、稳定拒绝码和 verify/upgrade 检查构建商店"
+   ]
+  },
+  "sha": "bd9708066398",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

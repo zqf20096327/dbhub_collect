@@ -4552,5 +4552,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "82e479036f96": {
+  "identity": {
+   "one_liner": "面向武汉理工大学校园场景的全栈 AI 助手，基于会话编排层在对话、RAG 与 Agent 间自动路由",
+   "review": "该项目实现了一个包含 Vue 3 前端与 Express 后端的校园 AI 助手。核心机制是意图路由层：按规则自动将用户消息分流至普通对话、RAG 检索或 Agent 工具调用，并经 SSE 流式返回内容、来源引用与执行轨迹。向量检索使用本地 ONNX BGE 模型与 Qdrant，生成环节需配置 OpenAI 兼容模型服务 Key。知识库语料含标注为模拟数据的虚构内容，README 声明其不构成真实校园信息参考。",
+   "highlights": [
+    "统一会话编排层按规则自动路由 chat / RAG / Agent，支持 shadow、canary、enforce 三档决策模式与失败降级",
+    "Embedding 与 Reranker 使用本地 ONNX BGE 模型，除生成环节外 RAG 链路不调用模型 API；支持语义缓存与基于内容 hash 的增量重索引",
+    "内置评测链路（检索评测、RAGAS、LLM-as-judge），提供评测语料清单与确定性 docId 派生以支持指标复现"
+   ],
+   "use_cases": [
+    "为校园场景搭建带知识库检索与来源引用的流式对话助手",
+    "需要 SSE 流式返回、执行轨迹与可观测 traceId 的 RAG 链路开发参考",
+    "本地运行向量检索（ONNX BGE + Qdrant）并对检索/生成质量进行回归评测"
+   ]
+  },
+  "sha": "82e479036f96",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71b29af4d859": {
+  "identity": {
+   "one_liner": "本体驱动的代码库图索引与查询服务，将代码索引进本地 SQLite 图数据库并提供 MCP 工具。",
+   "review": "CodeExplorer 是用 Rust 编写的代码库索引与查询工具，将多语言仓库解析后写入本地 SQLite 数据库（.ce/graph.db），内置 Cypher 到 SQL 的编译器，通过 CLI 与 stdio MCP 服务器对外提供相同的 19 个工具，供 AI 编码代理（Claude Code、Cursor 等）和开发者调用，用于调用链追踪、影响分析、数据血缘查询与跨服务架构图导出。它以单个原生二进制分发，不需要 .NET/JVM/Node 运行时或外部图数据库；另提供 VS Code 扩展渲染架构图，以及基于 YAML 规则的 Semantic Invariant Gates 用于 CI 中检查跨服务结构约束。",
+   "highlights": [
+    "通过 CLI（ce 命令）和 stdio MCP 服务器暴露相同的 19 个工具，包括符号搜索、调用方/调用链查询、多跳影响分析、数据血缘检查与只读 Cypher 查询",
+    "以单个零依赖原生二进制运行，将仓库增量索引到本地 .ce/graph.db，无需外部图数据库或运行时环境",
+    "支持 Semantic Invariant Gates（YAML 规则、零匹配契约与 SHA-256 棘轮基线）以及 Mermaid/C4 架构图导出"
+   ],
+   "use_cases": [
+    "为 AI 编码代理提供代码库范围内的调用链、影响面和数据血缘上下文",
+    "在 CI 中以语义门禁规则自动检查跨服务、分层与数据归属约束，并通过基线棘轮阻止新增违规",
+    "在 VS Code 中从源码生成微服务、消息流与部署/CI 流水线的架构图"
+   ]
+  },
+  "sha": "71b29af4d859",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1188db4dd3a": {
+  "identity": {
+   "one_liner": "本地索引并搜索多种 AI 编码代理 CLI 会话记录的终端工具",
+   "review": "Nekyia 是一个本地优先的终端工具（TUI+CLI），用 SQLite 索引本机上多个 AI 编码代理客户端的会话历史，可按关键词搜索、阅读对话记录，并直接恢复会话或将会话摘要交给其他代理。需 Bun 1.4+，本地索引无需网络、API 密钥，不发遥测。适合在多个代理 CLI 间切换、需要找回历史会话的开发者。",
+   "highlights": [
+    "支持对 Claude Code、Codex、Cursor、opencode、goose 等客户端的会话进行索引、搜索与恢复，Resume 类客户端直接调用各客户端的 resume 命令",
+    "提供 nek list / nek search / nek stats 命令，均带 --json 输出用于脚本，并提供 bash、zsh、fish 补全",
+    "本地索引无需网络与 API 密钥，不发送遥测；通过 skill/插件（Claude Code 插件、nek skill）让代理自身调用 nek 搜索会话"
+   ],
+   "use_cases": [
+    "按记忆中的短语查找并重开某个代理 CLI 的历史会话",
+    "在 shell 脚本或让编码代理通过 --json 输出与 skill 集成查询本机会话历史",
+    "在启动客户端前阅读既有会话记录，或将摘要作为 brief 交给 Search 类客户端开启新会话"
+   ]
+  },
+  "sha": "d1188db4dd3a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d70dc734974": {
+  "identity": {
+   "one_liner": "基于 Django 的草药天然产品店 Web 应用，连接 TiDB Cloud 存储",
+   "review": "这是一个为草本与天然产品商店开发的 Django Web 应用，数据存储在 TiDB Cloud（MySQL 协议，端口 4000，需 SSL）。提供公开的产品目录、会话购物车与演示支付流程，员工账号可通过自建 CRUD 页面或 Django admin 管理产品目录。面向天然健康产品销售场景，README 显示项目用于后端编程课程作业。",
+   "highlights": [
+    "定义 Producto 与 Categoria 两张表，通过 django_tidb 引擎连接 TiDB Cloud（端口 4000，ssl_mode REQUIRED）",
+    "购物车保存在 request.session 中，结账时校验并扣减数据库库存；目录页支持不区分重音符号的名称搜索",
+    "产品增删改查要求登录且 is_staff，未授权访问重定向至登录页或返回 403；提供测试账号"
+   ],
+   "use_cases": [
+    "天然草本产品商店的商品目录浏览与会话购物车演示",
+    "通过自建 CRUD 页面或 Django admin 管理产品目录",
+    "作为连接 TiDB Cloud 的 Django 课程项目示例运行（提供 datos.json 示例数据）"
+   ]
+  },
+  "sha": "1d70dc734974",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

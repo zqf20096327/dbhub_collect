@@ -52203,5 +52203,966 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "1f7b6038f43a+2": {
+  "fn": "strdco/mostly-on",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "The Overview screen"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    12,
+    5,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "- **Alerting** (using Pushover) when a managed server goes down or something needs your attention."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    21,
+    13,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "- **No login or SQL Server Agent job sync.** Server-level objects (logins, linked servers, Agent jobs, ...) are not automatically synchronized. Mostly-On's own jobs always run on the database's current primary."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    29,
+    22,
+    29
+   ],
+   [
+    "delete",
+    29,
+    31,
+    29,
+    29
+   ],
+   [
+    "equal",
+    31,
+    32,
+    29,
+    30
+   ],
+   [
+    "replace",
+    32,
+    51,
+    30,
+    31,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    69,
+    31,
+    49
+   ],
+   [
+    "replace",
+    69,
+    73,
+    49,
+    53,
+    [
+     " - `ADMIN_PASSWORD_HASH`: the hashed password you just generated. Once the Mostly-On container is up and running, you add users in the interface.",
+     " - `SECRET_KEY`: 32 random bytes, base64. `openssl rand -base64 32` or `npm run gen-secret`.",
+     " - `MSSQL_SA_PASSWORD`: the `sa` password for the demo SQL Servers (at least 8 characters, with three of: upper case, lower case, digits, symbols).",
+     " - `MOSTLY_ON_SQL_PASSWORD`: the password of `mostly_on`, the restricted login Mostly-On uses on the demo servers (same rules). The demo's one-shot `sql-setup` service creates that login and runs the setup script on all three servers; see SQL Server requirements."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    83,
+    53,
+    63
+   ],
+   [
+    "replace",
+    83,
+    89,
+    63,
+    69,
+    [
+     "|Field|Value|",
+     "|---|---|",
+     "|Name / Host|`sql1`, `sql2` or `sql3`|",
+     "|SQL login|`mostly_on`|",
+     "|SQL password|your `MOSTLY_ON_SQL_PASSWORD`|",
+     "|Shared backup folder, as this SQL Server sees it|`/var/opt/mssql/backup`|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    94,
+    69,
+    74
+   ],
+   [
+    "replace",
+    94,
+    95,
+    74,
+    75,
+    [
+     " The icon next to the database shows how Mostly-On manages the database: **O** not managed, **I** managed without secondaries (only backed up), **II** log-shipped to one or more secondaries. To stop managing a database, press the toggle switch. System databases (master, model, msdb) and databases in SIMPLE or BULK_LOGGED recovery can be managed, too, but they are tagged **backups only** because they cannot be log-shipped (see How it works)."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    75,
+    76
+   ],
+   [
+    "replace",
+    96,
+    97,
+    76,
+    77,
+    [
+     " The Overview page: Inventory, Reporting and master managed with an I switch, Sales and Billing log-shipped with a II switch, Reporting and master tagged \"backups only\", and HR, model and msdb under \"Not managed\" with an O switch"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    99,
+    77,
+    79
+   ],
+   [
+    "delete",
+    99,
+    101,
+    79,
+    79
+   ],
+   [
+    "equal",
+    101,
+    112,
+    79,
+    90
+   ],
+   [
+    "replace",
+    112,
+    113,
+    90,
+    91,
+    [
+     "- [ ] Start with Setting up the Mostly-On container. It also prepares the backup share."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    91,
+    92
+   ],
+   [
+    "replace",
+    114,
+    117,
+    92,
+    95,
+    [
+     " - SQL Server containers on Linux",
+     " - SQL Server on Linux (installed, not in a container)",
+     " - SQL Server on Windows (installed)"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    124,
+    95,
+    102
+   ],
+   [
+    "delete",
+    124,
+    126,
+    102,
+    102
+   ],
+   [
+    "equal",
+    126,
+    141,
+    102,
+    117
+   ],
+   [
+    "replace",
+    141,
+    142,
+    117,
+    118,
+    [
+     "One shared backup folder on a file server or NAS. Mostly-On sees it as /backup, sql1 (SQL Server in a Linux container) as /var/opt/mssql/backup, and sql2 (SQL Server on Windows) as a UNC path. sql1 writes backups to it, sql2 reads and restores them, and Mostly-On creates folders and deletes expired backups."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    152,
+    118,
+    128
+   ],
+   [
+    "replace",
+    152,
+    155,
+    128,
+    129,
+    [
+     "To set it up, NFS or SMB, follow the setup guides."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    160,
+    129,
+    134
+   ],
+   [
+    "replace",
+    160,
+    161,
+    134,
+    135,
+    [
+     "|What|Procedure|How|"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    135,
+    136
+   ],
+   [
+    "replace",
+    162,
+    167,
+    136,
+    141,
+    [
+     "|Create a backup folder|`mostly_on.create_folder`|`xp_create_subdir`|",
+     "|Is a file there, and is its folder|`mostly_on.file_info`|`sys.dm_os_file_exists`|",
+     "|Delete an expired `.bak` / `.trn`|`mostly_on.delete_backup_file`|`xp_delete_file` (SQL Server backups only)|",
+     "|List a backup folder (orphan files)|`mostly_on.list_folder`|`sys.dm_os_enumerate_filesystem`|",
+     "|Does this server reach the folder|`mostly_on.share_check`|`sys.dm_os_file_exists`|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    188,
+    141,
+    162
+   ],
+   [
+    "delete",
+    188,
+    190,
+    162,
+    162
+   ],
+   [
+    "equal",
+    190,
+    194,
+    162,
+    166
+   ],
+   [
+    "replace",
+    194,
+    195,
+    166,
+    167,
+    [
+     "|Variable|Required|Default|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    167,
+    168
+   ],
+   [
+    "replace",
+    196,
+    212,
+    168,
+    182,
+    [
+     "|`ADMIN_PASSWORD_HASH`|first start||Hash of the first user's password (`npm run hash-password`). Only used while there are no users yet; after that, users are managed on the **Users** page and it is ignored.|",
+     "|`SECRET_KEY`|yes||32 random bytes, base64. Encrypts the SQL Server passwords in the catalog. If you lose it, you have to re-enter every server password.|",
+     "|`ADMIN_USER`||`admin`|The first user's name (see `ADMIN_PASSWORD_HASH`).|",
+     "|`PUBLIC_URL`||`http://localhost:8080`|The address people use to reach the dashboard. Used for the cross-site request check and for links in notifications.|",
+     "|`COOKIE_SECURE`||on for `https://`|Mark the login cookie Secure.|",
+     "|`SESSION_TTL_HOURS`||`12`|How long a login lasts.|",
+     "|`TZ`||`UTC`|Time zone for schedule times such as \"daily at 01:30\".|",
+     "|`LOG_LEVEL`||`info`|`debug`, `info`, `warn` or `error`. Logs are JSON lines on stdout.|",
+     "|`PUSHOVER_APP_TOKEN`, `PUSHOVER_USER_KEY`|||Turn on Pushover notifications. Without them, alerts only show in the dashboard.|",
+     "|`PUSHOVER_API_URL`||Pushover's API|Only for testing against a mock.|",
+     "|`SHARE_ACCESS`||`filesystem`|`filesystem` reaches the shared backup folder through the mount at `BACKUP_ROOT`, `sql` through the SQL Servers. See Reaching the share through SQL Server.|",
+     "|`PORT`, `DATA_DIR`, `BACKUP_ROOT`||`8080`, `/data`, `/backup`|Container paths and port; rarely changed. `BACKUP_ROOT` is only used with `SHARE_ACCESS=filesystem`.|",
+     "|`MSSQL_SA_PASSWORD`|demo only||`sa` password for the demo SQL Server containers.|",
+     "|`MOSTLY_ON_SQL_PASSWORD`|demo only||Password of the restricted `mostly_on` login the demo creates on its SQL Servers.|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    216,
+    182,
+    186
+   ],
+   [
+    "replace",
+    216,
+    217,
+    186,
+    187,
+    [
+     "- Databases you ship must use **FULL recovery model**. To switch model: `ALTER DATABASE [name] SET RECOVERY FULL;` A shipped database switched to SIMPLE or BULK_LOGGED later gets no log backups until it is back in FULL, and Mostly-On alerts you. Databases in SIMPLE or BULK_LOGGED recovery, and the system databases, can still be backed up (**backups only**, see How it works)."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    233,
+    187,
+    203
+   ],
+   [
+    "replace",
+    233,
+    235,
+    203,
+    205,
+    [
+     " - permission to **run** those procedures;",
+     " - **read** access to server state and backup history (`VIEW SERVER STATE`, `VIEW ANY DEFINITION`, db_datareader in `msdb`)."
+    ]
+   ],
+   [
+    "equal",
+    235,
+    239,
+    205,
+    209
+   ],
+   [
+    "replace",
+    239,
+    240,
+    209,
+    210,
+    [
+     "- **The procedures have guard rails.** They back up the system databases master, model and msdb, but never restore or change them, and never touch tempdb. They only read or write backup files inside the shared backup folder. They drop a database only when nobody can write to it (`RESTORING`, or a read-only `STANDBY` copy): a secondary you remove, or the copy of a database that was dropped on its primary. The one exception is a test restore's temporary copy, which they restored themselves and recorded (by name, database ID and creation time). Restored database files only go to the server's default data and log folders. They never make Mostly-On's login the owner of a database, so they can't be used to read your data either."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    210,
+    211
+   ],
+   [
+    "replace",
+    241,
+    242,
+    211,
+    212,
+    [
+     "- **No login in `sysadmin`, with one opt-in exception.** Only with `SHARE_ACCESS=sql`, the script also creates `mostly_on_files`, a login in `sysadmin` made from a second certificate. Nobody can log in with it; it only lends its rights to the two procedures that create folders and delete backup files on the share. With the default, `SHARE_ACCESS=filesystem`, it doesn't exist."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    245,
+    212,
+    215
+   ],
+   [
+    "replace",
+    245,
+    246,
+    215,
+    216,
+    [
+     "Each setup guide ends with the same steps: create a login for Mostly-On, register the server, then download its setup script on the server's page (under **Setup**) and run it as a sysadmin. Running the setup again is always safe."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    216,
+    217
+   ],
+   [
+    "replace",
+    247,
+    250,
+    217,
+    218,
+    [
+     "The **Servers** page shows whether each server is ready. A new version of Mostly-On may need a newer script, and so does changing a server's backup folder or undo-file folder in Mostly-On (the helper procedures only use the folders the script was run with), or switching to `SHARE_ACCESS=sql`. The page (and an alert) will tell you, and backups and failovers on that server will wait until you have run it again. The template is `sql/mostly-on-helpers.sql`; review it before you run it."
+    ]
+   ],
+   [
+    "equal",
+    250,
+    256,
+    218,
+    224
+   ],
+   [
+    "replace",
+    256,
+    257,
+    224,
+    225,
+    [
+     " - On SQL Server 2022 and later, the server's `backup compression algorithm` setting applies. If you set it to `QAT_DEFLATE`, every server that restores those backups needs Intel QAT set up (software mode is enough, but it isn't available on Linux), or its restores will fail with error 17441."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    225,
+    226
+   ],
+   [
+    "replace",
+    258,
+    260,
+    226,
+    228,
+    [
+     " - Health checks and other short queries have their own connections and never wait, so a busy server is never reported unreachable.",
+     " - Failovers and rollbacks never wait. A scheduled backup or a restore that is still waiting when a failover or rollback needs its database gives way, and runs again later."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    262,
+    228,
+    230
+   ],
+   [
+    "replace",
+    262,
+    267,
+    230,
+    235,
+    [
+     " - Backup-only databases cannot have secondaries, cannot failover.",
+     " - Mostly-On cannot restore system databaes.",
+     " - Retention works the same as for any other database.",
+     " - A user database switched to FULL recovery later gets LOG backups by itself. To log ship it, stop managing it, then manage it again.",
+     " - Backups another tool takes of them are noted on the database's page, so you can tell if an old backup job is still running."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    270,
+    235,
+    238
+   ],
+   [
+    "replace",
+    270,
+    273,
+    238,
+    241,
+    [
+     " - A delayed secondary only restores entire log backups, so the replica will end up *at least* as old as the configured delay.",
+     " - You cannot fail over to a delayed secondary.",
+     " - Only a readable (STANDBY) copy can be queried. Readers are forcibly disconnected at every restore. To prevent this, press **Pause sync**."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    241,
+    242
+   ],
+   [
+    "replace",
+    274,
+    275,
+    242,
+    243,
+    [
+     " With a 60-minute delay and log backups every 15 minutes, a delayed secondary is always between 60 and 75 minutes old"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    278,
+    243,
+    246
+   ],
+   [
+    "replace",
+    278,
+    289,
+    246,
+    257,
+    [
+     " - a server is unreachable;",
+     " - a database is not in the state it should be (not while a database on a server with automatic management is gone: that is a drop, most likely, and an event says so);",
+     " - a log-shipped database was switched out of FULL recovery, so it gets no log backups. In SIMPLE recovery this is an error: its log chain is broken, and its secondaries need reinitializing once it is back in FULL. In BULK_LOGGED it is a warning: back in FULL, shipping catches up by itself;",
+     " - shipping has stopped, or a secondary is too far behind. You can configure alert thresholds on the **Settings** page. For example, with logs every 15 minutes and an alert threshold of 10 minutes, it alerts once a secondary is more than 25 minutes old;",
+     " - a backup or restore failed;",
+     " - a backup was taken outside Mostly-On;",
+     " - an old primary is out of sync, or is accepting writes (split brain);",
+     " - a failover or other operation failed;",
+     " - a test restore failed, or CHECKDB found corruption in it;",
+     " - free space is low on the backup share, or in a server's data drive (see **Disk space** below);",
+     " - a server's TLS certificate expires in less than 7 days, or has expired. The reminder for this one comes once a day. The **Servers** list shows the most pressing thing about each server's encryption, and the server's page all of it: whether the connection is encrypted, who issued the certificate, whether its name matches, and how long it is valid. SQL Server's own self-signed certificate shows in amber but raises no alert: it is valid for 30 years and renewed at every start."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    290,
+    257,
+    258
+   ],
+   [
+    "replace",
+    290,
+    291,
+    258,
+    259,
+    [
+     " With log backups every 15 minutes, a secondary is normally up to 15 minutes old. With an alert threshold of 10 minutes, Mostly-On alerts once it is more than 25 minutes old"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    259,
+    260
+   ],
+   [
+    "replace",
+    292,
+    293,
+    260,
+    261,
+    [
+     " Alert state survives restarts, so nothing is sent twice. Active alerts are listed under **Problems now** on the Activity page, with what to do, and the **Activity** tab shows how many there are, red when any is an error."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    261,
+    262
+   ],
+   [
+    "replace",
+    294,
+    298,
+    262,
+    266,
+    [
+     " - Some databases need no backups: a test, scratch or staging copy you can recreate, or a read-only archive backed up years ago, before it was made read-only, whose backup history has since been cleaned up. Choose **Does not need backup** in the database's **⋯** menu. This will remove the red warning chip next to the database name.",
+     " - The **no log backups** warning stays: switch such a database to SIMPLE recovery instead.",
+     " - A read-only database marked this way is warned about again if it becomes writable, and managing a database removes its mark.",
+     "- **Disk space.** Mostly-On watches the free space on the backup share (as the controller sees it; not with `SHARE_ACCESS=sql`, see Reaching the share through SQL Server) and on each server's data and log volumes (`sys.dm_os_volume_stats`). It turns amber below 10 GB or 10% free, whichever is larger, and red below 2 GB or 5%; on a small volume, at half and a quarter at most. Both raise an alert. On the Overview, a database with files on a low volume shows a **disk space** chip, and so does its server; the server's page lists every volume."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    300,
+    266,
+    268
+   ],
+   [
+    "replace",
+    300,
+    306,
+    268,
+    274,
+    [
+     " Problems now on the Activity page with an interrupted \"Add secondary\" of ActivityDemo: the FULL backup and the preparation of sql2 done, the restore of the FULL on sql2 interrupted at 10 percent, two steps pending, and the buttons Resume and Mark resolved",
+     "- **Activity.** One page for what is wrong, what is running, and what happened:",
+     " - **Problems now**: the active alerts, with what to do. A job that stopped halfway shows its steps here, with **Resume** and **Mark resolved**.",
+     " - **Running now**: jobs under way, step by step. Scheduled backups take seconds and are left out.",
+     " - **History**: one timeline, grouped by day. A failover is one line; open it to see its steps and what it wrote. **Show: Important** (the default) leaves out routine work: scheduled backups, clean-ups, restarts and sign-ins. A backup that keeps failing still shows, as an alert. **Everything** shows it all, and **What people did** is the audit trail.",
+     " - Each database's and server's page has the same timeline for that database or server."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    317,
+    274,
+    285
+   ],
+   [
+    "delete",
+    317,
+    319,
+    285,
+    285
+   ],
+   [
+    "equal",
+    319,
+    323,
+    285,
+    289
+   ],
+   [
+    "replace",
+    323,
+    324,
+    289,
+    290,
+    [
+     "The dialog Fail over Sales to sql2: sql2 has restored every log backup taken so far, the box Perform tail log backup on sql1 is ticked, and the buttons Cancel and Fail over"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    329,
+    290,
+    295
+   ],
+   [
+    "replace",
+    329,
+    330,
+    295,
+    296,
+    [
+     "Two timelines. With a tail-log backup, the changes made on sql1 after its last log backup are restored on sql2 at failover, and nothing is lost. Without one, sql2 becomes the primary with the data up to the last log backup, and the changes after it are lost."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    375,
+    296,
+    341
+   ],
+   [
+    "replace",
+    375,
+    376,
+    341,
+    342,
+    [
+     "The dialog Restore Sales: a date and time field with a slider from the earliest possible point in time to now, a choice between restoring a fresh copy and rolling back Sales on all replicas, the server to restore to, and the name of the restored database"
+    ]
+   ],
+   [
+    "equal",
+    376,
+    389,
+    342,
+    355
+   ],
+   [
+    "replace",
+    389,
+    390,
+    355,
+    356,
+    [
+     "Rolling Sales back to 14:03 at 14:30. The backups after 14:03, up to the tail-log backup at 14:30, become an old branch that stays on the share until retention deletes it but is no longer offered. Sales continues from 14:03 on a new, current branch, and its secondaries follow it."
+    ]
+   ],
+   [
+    "equal",
+    390,
+    396,
+    356,
+    362
+   ],
+   [
+    "delete",
+    396,
+    398,
+    362,
+    362
+   ],
+   [
+    "equal",
+    398,
+    416,
+    362,
+    380
+   ],
+   [
+    "delete",
+    416,
+    418,
+    380,
+    380
+   ],
+   [
+    "equal",
+    418,
+    431,
+    380,
+    393
+   ],
+   [
+    "delete",
+    431,
+    433,
+    393,
+    393
+   ],
+   [
+    "equal",
+    433,
+    438,
+    393,
+    398
+   ],
+   [
+    "replace",
+    438,
+    440,
+    398,
+    400,
+    [
+     " - with `SHARE_ACCESS=filesystem`, when Mostly-On does not see the shared folder, or sees only an empty folder where the share should be mounted (it looks for the folders it has written backups to);",
+     " - with `SHARE_ACCESS=sql`, when no SQL Server sees it, while at least one could check. When one server loses the share and another still sees it, that is a problem of that server, and it raises its own alert. When no server can be reached, nobody can tell whether the share is up, so only the servers' webhooks are called."
+    ]
+   ],
+   [
+    "equal",
+    440,
+    456,
+    400,
+    416
+   ],
+   [
+    "replace",
+    456,
+    460,
+    416,
+    417,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    460,
+    480,
+    417,
+    437
+   ],
+   [
+    "delete",
+    480,
+    482,
+    437,
+    437
+   ],
+   [
+    "equal",
+    482,
+    505,
+    437,
+    460
+   ],
+   [
+    "delete",
+    505,
+    507,
+    460,
+    460
+   ],
+   [
+    "equal",
+    507,
+    517,
+    460,
+    470
+   ],
+   [
+    "replace",
+    517,
+    518,
+    470,
+    471,
+    [
+     "|Tag|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    518,
+    519,
+    471,
+    472
+   ],
+   [
+    "replace",
+    519,
+    522,
+    472,
+    475,
+    [
+     "|`latest`|The newest release.|",
+     "|`0.2`, `0.2.1`, ...|A specific release. Pin `0.2` to get fixes for 0.2 without moving to 0.3 by surprise.|",
+     "|`edge`|Every change on `main`, pre-release. For trying things out, not for production.|"
+    ]
+   ],
+   [
+    "equal",
+    522,
+    542,
+    475,
+    495
+   ],
+   [
+    "delete",
+    542,
+    544,
+    495,
+    495
+   ],
+   [
+    "equal",
+    544,
+    577,
+    495,
+    528
+   ],
+   [
+    "delete",
+    577,
+    579,
+    528,
+    528
+   ],
+   [
+    "equal",
+    579,
+    594,
+    528,
+    543
+   ],
+   [
+    "replace",
+    594,
+    596,
+    543,
+    545,
+    [
+     " - Why: SQL Server refuses to overwrite an undo file left behind by an earlier copy unless the login is a sysadmin (error 3441, \"its standby file was inaccessible\"), and nothing inside SQL Server can delete it.",
+     " - The files are small. You can delete old ones by hand, but never the one the copy uses now: it is the one changed most recently, because it is rewritten at every restore. Deleting the file in use makes the next restore fail."
+    ]
+   ],
+   [
+    "equal",
+    596,
+    603,
+    545,
+    552
+   ],
+   [
+    "delete",
+    603,
+    605,
+    552,
+    552
+   ],
+   [
+    "equal",
+    605,
+    606,
+    552,
+    553
+   ],
+   [
+    "replace",
+    606,
+    608,
+    553,
+    554,
+    [
+     "Mostly-On is licensed under the MIT License: use, copy, change and share it for any purpose, including commercially, as long as you keep the copyright and license notice."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

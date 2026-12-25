@@ -4560,5 +4560,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "111ac224c5f5": {
+  "identity": {
+   "one_liner": "SQLite3 数据库的 C++ 封装库，基于 RAII 封装原生 C API。",
+   "review": "SQLiteCpp 是对 SQLite 原生 C API 的 C++ 封装，使用现代 C++17、STL、异常与 RAII 设计，每个对象需以有效的数据库连接构造。适用于需要在 C++ 项目中操作 SQLite 数据库的开发者。依赖 SQLite 3.38.0 及以上版本；仅支持 SQLite Multi-thread 模式级别的线程安全；错误通过异常抛出（析构函数中改用 assert）。支持 CMake、Meson、vcpkg 等多种构建安装方式，MIT 许可。",
+   "highlights": [
+    "提供基于 RAII 的 C++ 类封装 SQLite C API，错误通过继承 std::runtime_error 的异常报告",
+    "支持 CMake（3.16+）、Meson、vcpkg 安装，可静态或动态链接 SQLite，也可作为 Git 子模块或源码直接嵌入项目",
+    "构建矩阵覆盖 GCC、Clang、AppleClang、MinGW、MSVC，CI 在 Ubuntu、Windows、macOS 上测试；提供 Doxygen 文档标签与示例、单元测试"
+   ],
+   "use_cases": [
+    "在 C++17 项目中通过 add_subdirectory、pkg-config 或 find_package(SQLiteCpp) 集成 SQLite 访问层",
+    "需要使用 C++ 类而非裸 C API 读写嵌入式 SQLite 数据库的应用开发",
+    "使用 Meson wrap 或 vcpkg 管理依赖的跨平台项目构建"
+   ]
+  },
+  "sha": "111ac224c5f5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f06b4b24b627": {
+  "identity": {
+   "one_liner": "基于单文件 SQLite 的 Python 键值/全文/向量/列式存储库",
+   "review": "KohakuVault 是一个基于单文件 SQLite 的 Python 存储库（PyO3/Rust 扩展，pip install kohakuvault 安装），提供 KVault 键值存储、TextVault FTS5 BM25 全文检索、ColumnVault 列式缓冲存储，以及基于 sqlite-vec 的 VectorKVault k-NN 检索。多个表通过 batch() 原子提交；依赖 SQLite WAL，适合单机进程内读写场景，新版列格式不兼容旧版 col_* 布局。",
+   "highlights": [
+    "提供 KVault/TextVault/ColumnVault/VectorKVault 四类存储接口，以及 CSB+Tree/SkipList 有序容器",
+    "支持多表事务批处理写入、写回缓存、put_many 原子批量提交",
+    "自动序列化 dict/list/numpy 值，vec:* dtype 存储张量并在同一 DB 内运行 k-NN 搜索"
+   ],
+   "use_cases": [
+    "媒体文件的随机访问 BLOB 与元数据存储",
+    "RAG 流程中的 BM25 全文检索加向量相似度检索",
+    "ML 训练的增量日志记录，避免为每条记录生成单独文件"
+   ]
+  },
+  "sha": "f06b4b24b627",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98443a220f63": {
+  "identity": {
+   "one_liner": "Windows 本地剪贴板历史管理器，Rust + CPUI 实现 CPU 渲染",
+   "review": "ClipShelf 是运行于 Windows 10/11 64 位的剪贴板历史工具，常驻系统托盘，自动记录文本、图片和文件路径，通过 Ctrl+Shift+V 呼出历史窗口进行搜索、置顶、收藏和备注，支持写回剪贴板或向原窗口粘贴。数据仅存于本地 SQLite（WAL），不联网，数据库未加密。界面采用 CPUI 0.3 纯 CPU 渲染，无 GPU 依赖；需 Rust stable edition 2024 与 Windows SDK 构建，目前为早期预览版，暂不记录富文本/HTML，不支持云同步。",
+   "highlights": [
+    "自动监听并记录文本、图片（PNG+缩略图）与文件路径，相同内容去重并统计复制时间与次数",
+    "支持按字面搜索备注与内容、置顶/收藏/容量清理、按来源应用排除记录、备份导出与恢复",
+    "数据全部存于本地 SQLite（WAL），数据库位置可迁移，纯 CPU 渲染不依赖 GPU，不使用网络"
+   ],
+   "use_cases": [
+    "需要在本机查找、复用此前复制过的文本、图片或文件路径",
+    "为常用片段添加备注并按备注检索后粘贴到原窗口",
+    "复制密码等敏感内容前暂停记录，或按来源应用排除密码管理器等程序的写入"
+   ]
+  },
+  "sha": "98443a220f63",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a6fdac23009": {
+  "identity": {
+   "one_liner": "本地运行的 KAG 知识库，静态分析多仓库并为每个答案锚定文件行号与提交哈希。",
+   "review": "AnchorWiki 是一个本地 KAG 知识库，通过静态分析将多仓库的代码、文档、工单和屏幕内容关联为知识库，为每个答案附加文件:行号与提交哈希，无需服务器、向量数据库或 API 密钥，以 Git 存储源文本、SQLite 提供检索。可通过 Claude Code、Codex、Gemini CLI 插件或 CLI 使用，依赖 Git、uv 和 Python 3.11+。未确认内容标记为未确认，原始内容变更时以 SHA-256 对比检测；Kotlin、Go、C# 和动态 SQL 暂不支持。",
+   "highlights": [
+    "静态分析实现屏幕→API→函数→表的调用链追踪，包含多跳影响、CRUD 与 NULL 流路径",
+    "所有答案附带文件:行号与提交哈希锚点，未确认内容标记为未确认，源码变更时以 SHA-256 检测并对比新旧内容",
+    "支持多 Git 仓库与 Figma、Confluence、Jira 集成，提供 anc log 经验教训日志与 anc link 跨知识库关联"
+   ],
+   "use_cases": [
+    "团队需要以 AI 代理对多仓库代码、政策文档和工单进行准确查询和验证的场景",
+    "在使用 Claude Code、Codex、Gemini CLI 等代理时，为代码变更影响分析提供参考",
+    "需要离线或本地运行、不想将私有仓库上传到外部云服务的开发环境"
+   ]
+  },
+  "sha": "4a6fdac23009",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b31f90d0d818": {
+  "identity": {
+   "one_liner": "Rust 重写的 LitePan sidecar，内置多平台网盘引擎与 SQLite FTS5 搜索",
+   "review": "Ark-push 是 Arkpan-push 的 Rust 重写实现，将搜索、离线推送、STRM 生成、演员资料匹配、备份等流程收进单一容器进程，供 NAS/Emby/飞牛媒体用户使用。它移除 Meilisearch 依赖，全文检索改为内嵌 SQLite FTS5 trigram 加拼音别名；内置 115/123/百度/夸克/OneDrive/WebDAV 等存储驱动，无需另行部署 LitePan。部分兼容接口为占位实现，中文错字容忍弱于旧版，许可仅限个人学习自用。",
+   "highlights": [
+    "单进程 HTTP 服务承载工作台、播放器与插件 SDK，监听 5866 端口",
+    "内置 115/123/百度/夸克/OneDrive/OpenList/WebDAV/本地存储等驱动，115 支持 OAuth 保活与 302 直连或代理播放",
+    "内嵌 SQLite FTS5 trigram 加拼音别名搜索，支持 filter/sort/highlight/facets；提供 serve/sync/link/doctor/probe/push 等 CLI 子命令"
+   ],
+   "use_cases": [
+    "NAS 部署 Emby/飞牛媒体库并配合网盘 STRM 直链播放",
+    "115 等网盘的离线下载推送与文件管理",
+    "在单容器内完成媒体元数据索引与全文检索而不想额外运行 Meilisearch"
+   ]
+  },
+  "sha": "b31f90d0d818",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

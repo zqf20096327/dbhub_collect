@@ -4236,5 +4236,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "315a821b5d9f": {
+  "identity": {
+   "one_liner": "基于官方镜像打包的 SQLite 版 WordPress Docker 镜像，开箱即用。",
+   "review": "该仓库提供基于官方 WordPress 镜像改制的 Docker 镜像，用 SQLite 替代 MySQL 存储数据，免去配置数据库服务器。镜像捆绑 WordPress 7.1.5、PHP 8.5/Apache 与 SQLite Database Integration 插件，支持 amd64、arm64 及多种 32 位 ARM 五平台，附诊断、SELECT id 大小写修复等 mu-plugins，可经 docker run 或 Compose 启动，适合本地测试与小规模自托管站点部署。",
+   "highlights": [
+    "提供五平台（amd64/arm64/armv5-7）镜像，发布于 Docker Hub 与 GHCR，含签名、SBOM 与来源验证",
+    "捆绑只读诊断页、SELECT id 大小写修复、性能信息与 SMTP（可对接 OwlMail）等 must-use 插件",
+    "上传限制默认 upload_max_filesize=32M、post_max_size=40M，可通过挂载 PHP 配置覆盖"
+   ],
+   "use_cases": [
+    "无 MySQL 依赖的单容器 WordPress 本地开发或演示环境",
+    "资源受限的 ARM 设备（如 32 位 ARM 板）上的小站点部署",
+    "需要通过环境变量管理 SMTP 邮件配置的容器化 WordPress 部署"
+   ]
+  },
+  "sha": "315a821b5d9f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27de4ef606f9": {
+  "identity": {
+   "one_liner": "自托管家庭实验室发现工具，绘制到交换机端口的实时网络拓扑",
+   "review": "Rackward 是一个面向家庭实验室的自托管网络发现与监控工具，用单个 Go 二进制实现，内置 Web UI。它通过 UniFi、MikroTik、Proxmox、TrueNAS、OpenWrt 等源的只读 API 读取设备信息，合并 LLDP、LACP、MAC 表数据绘制物理拓扑，记录变更，检查服务与备份，按根因聚合告警。安装支持 systemd 主机或 Proxmox LXC 脚本，目前未发布容器镜像。提供 --demo 模式用内置假实验室演示，官方验证状态见其文档核对表。",
+   "highlights": [
+    "通过各设备自身的只读 API 与 SNMP 发现设备，将 LLDP、LACP、MAC 表合并为单一拓扑，含交换机端口级地图、机架图与楼层平面图",
+    "记录每次扫描间的变更，检查 HTTP(S)/TCP 服务、磁盘、备份与 UPS，通过 ntfy/Telegram 等按根因发送告警",
+    "提供含 169 种应用小组件的起始页、只读 API token、Prometheus /metrics、Home Assistant 配置及只读 MCP 服务器"
+   ],
+   "use_cases": [
+    "家庭实验室网络拓扑与端口级连线记录",
+    "自托管服务健康、备份与更新监控与根因告警",
+    "机架/端口资产管理、文档与灾备恢复说明"
+   ]
+  },
+  "sha": "27de4ef606f9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

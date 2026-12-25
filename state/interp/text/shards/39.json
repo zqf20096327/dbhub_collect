@@ -3977,5 +3977,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0d4a0d06e104": {
+  "identity": {
+   "one_liner": "本地运行的求职申请追踪应用，数据存于 SQLite",
+   "review": "JobTrail 是一个在本机运行的求职申请追踪工具，用于记录投递的公司、发送的材料与面试情况。面向希望数据完全留在本地、不注册账号的求职者。当前处于早期阶段，尚无正式发布版本：已实现添加申请、上传文档、修改状态、查看状态历史和下载文档；公司搜索、会议记录、技能缺口功能尚未完成。技术栈为 Next.js、better-sqlite3、Vitest，需 Node.js 22.18+。",
+   "highlights": [
+    "数据全部保存在本地 SQLite，不联网、无遥测，应用仅接受本机连接",
+    "附件原样存储，可随时下载；支持状态变更及状态历史查看",
+    "备份通过停止应用后复制 ./data/ 数据目录完成，可用 JOBTRAIL_DATA_DIR 指定路径"
+   ],
+   "use_cases": [
+    "个人求职者记录投递记录、附件与面试所得",
+    "投递前检索某公司已发送过的材料，避免重复投递",
+    "需要离线可用、可自行备份与迁移数据的求职流程管理"
+   ]
+  },
+  "sha": "0d4a0d06e104",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "418586690a20": {
+  "identity": {
+   "one_liner": "自托管数据库备份恢复平台，CLI 加 Web 面板，age 加密远端备份",
+   "review": "DBRaft 是一个用 Go 编写的开源自托管工具，用于数据库备份、恢复与 PostgreSQL 迁移。它通过验证 TLS 连接数据库，将导出内容以 age 加密并附带 HMAC-SHA256 签名清单后上传至 S3 兼容存储、Google Drive 或 rclone。支持 PostgreSQL/Neon/Supabase、MongoDB、SQLite、MySQL/MariaDB，提供 CLI 单二进制与 Next.js Web 面板两种操作方式，依赖 pg_dump、mongodump 等原生客户端工具，恢复时拒绝非空目标库。",
+   "highlights": [
+    "远端上传前经 age 加密，附 HMAC-SHA256 签名清单，恢复前校验完整性",
+    "支持本地导出与 PostgreSQL 全量/仅结构/仅数据/选择性（含依赖发现）备份，以及带掩码的 PostgreSQL 迁移",
+    "内置 worker 调度（cron 与间隔，支持 IANA 时区）、保留策略、webhook 告警与清单密钥轮换 keyring"
+   ],
+   "use_cases": [
+    "需要将数据库备份加密后存放至自有 S3、Google Drive 或 rclone 远端的自托管环境",
+    "PostgreSQL 向空目标库迁移并对敏感字段做掩码处理的场景",
+    "通过 CLI 或 Web 面板管理多数据库定时备份与恢复演练的运维流程"
+   ]
+  },
+  "sha": "418586690a20",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62251cb28fb3": {
+  "identity": {
+   "one_liner": "纯浏览器端的 SQL DDL 解析器，粘贴建表语句生成交互式 ER 图",
+   "review": "该项目是一个运行于浏览器的 SQL 模式可视化工具：用户粘贴 PostgreSQL/MySQL/SQLite/ANSI 的 CREATE TABLE/ALTER TABLE 语句或上传 .sql 文件，客户端解析后在画布上渲染带外键连线与 crow's-foot 标记的 ER 图。全部解析在浏览器完成，无后端与账号要求。采用 pnpm monorepo 结构，核心解析器为框架无关的 TS 包，React 组件可作为库嵌入其他应用；另提供 skills.sh 技能供编程代理学习 @group 与 @doc 注解写法。MIT 协议，开发需 pnpm。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite 与 ANSI 四种方言的 CREATE TABLE/ALTER TABLE 解析，容忍反引号、方括号、复合键、内联与表级外键等语法，未识别子句跳过而非报错",
+    "画布提供平移缩放、拖拽节点、dagre 自动布局、minimap、按表名/列名/注释/@doc 正文搜索、外键跳转导航与历史回退",
+    "支持 -- @group: 与 /* @doc */ SQL 注解、表格分组过滤、PNG 导出、JSON 备份/恢复、schema 压缩进 URL 分享，核心包 @khanakia/sql-schema-core 可在 Node/edge/workers 运行"
+   ],
+   "use_cases": [
+    "在不上传 schema 到服务器的前提下，将现成 DDL 文件或 dump 快速转成可浏览的 ER 图",
+    "需要在自有 React 应用中嵌入 schema 可视化组件，或用编程代理为 .sql 文件批量添加 @group/@doc 注解",
+    "通过共享 URL 将带分组与文档注解的 schema 图发给协作者查看"
+   ]
+  },
+  "sha": "62251cb28fb3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

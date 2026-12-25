@@ -4415,5 +4415,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c48ad74b016d": {
+  "identity": {
+   "one_liner": "巴西科技从业者的社交网络 Énóis 后端 API，基于 Spring Boot 4 与六边形架构。",
+   "review": "该仓库是社交平台 Énóis 的后端服务，包含业务规则、授权、内容审核、钱包（Faísca）与第三方集成，前端为独立仓库。技术上采用 Java 25、Spring Boot 4 与六边形架构，模块化划分（identity、feed、media 等），生产环境使用 MariaDB 11.4，开发时以 H2 内存库运行。需 JDK 25 与 Maven，./mvnw spring-boot:run 即可启动并通过 Swagger UI 访问 API。项目遵循 GPL-3.0 许可，含 TOTP 双因素认证与可切换的 S3 媒体存储。",
+   "highlights": [
+    "采用六边形架构（端口与适配器），按 identity、feed、media、network、profile、messaging、notifications、search、community、admin 十个模块组织代码",
+    "支持 TOTP 双因素认证（Google Authenticator、Authy、1Password），需配置 REDE_SECURITY_ENCRYPTION_KEY 环境变量启用",
+    "媒体存储支持通过环境变量在 ImageKit 与 S3 之间切换，已上传资源保留原 URL 继续服务"
+   ],
+   "use_cases": [
+    "需要参考 Java 六边形架构项目组织的开发者",
+    "部署社交平台后端或集成其公开 API 的团队",
+    "研究 MariaDB 方言配置、Flyway 迁移与媒体存储切换等运维实践"
+   ]
+  },
+  "sha": "c48ad74b016d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63565ffd5a01": {
+  "identity": {
+   "one_liner": "面向巴基斯坦货运场景的固定运价网约车预订系统，Node.js + SQLite 实现",
+   "review": "TransGoods 是一个用于在巴基斯坦（如费萨拉巴德）预订 loader、pickup、Mazda、卡车搬运货物的可安装 Web 应用（PWA），面向客户、司机和运营办公室三类角色。服务器端计算固定运价（含夜间加价与装卸工费用），司机位置每 10 秒上报，全程状态与实时追踪；仅支持现金支付，运营方手工核验司机证件。技术栈为 Node.js 22 与 node:sqlite，支持英语和乌尔都语（RTL）。",
+   "highlights": [
+    "服务器端计价：基础运价+里程+装卸工+22:00-06:00 夜间 10% 加价，里程可选 OSRM 道路测量或直线×1.3 估算",
+    "司机接单通过单条 SQL UPDATE 实现，两名司机同时抢单时仅一人成功；司机须由办公室核验 CNIC 和驾照后才能上线接单",
+    "支持 Web Push 离线通知、6 位短信验证码注册、Telegram 风格的 PWA 安装与离线打开，英语/乌尔都语双语"
+   ],
+   "use_cases": [
+    "城市内搬家、店铺搬迁、送货等小型货运调度",
+    "本地化部署自建货运平台（Docker + Caddy 一键 HTTPS，可按城市修改运价表）",
+    "英语/乌尔都语双语用户的移动端下单与司机接单场景"
+   ]
+  },
+  "sha": "63565ffd5a01",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9238da277cf7": {
+  "identity": {
+   "one_liner": "Harness CI 教程：用 push/pull 命令跨阶段共享构建产物",
+   "review": "该仓库是 Harness University 的 CI 教程示例，演示在两个流水线阶段之间通过 harness push/pull pipeline_artifact 命令共享文件，无需额外存储账户，文件随运行保存在 Harness 中（默认保留 30 天，可在 Artifacts 标签页查看或下载）。适合 Harness CI 初学者学习产物复用。README 说明 Artifacts 为 beta 功能；两命令仅在同一次运行内有效，跨流水线需用 Artifact Registry、S3、GCS 或 JFrog。",
+   "highlights": [
+    "提供 harness push/pull pipeline_artifact 命令在同一运行的阶段间共享文件，单文件上限 5 GiB，支持整个文件夹和 --destination 分组",
+    "文件随运行保存在 Harness，Artifacts 标签页可在线查看或下载，保留期通过 Native Artifact Retention 设置调整",
+    "示例包含 SHA-256 指纹验证机制，可在 Release 阶段确认文件与 Build 阶段一致"
+   ],
+   "use_cases": [
+    "在 Harness CI 流水线的多个阶段间传递构建产物（应用包、扫描报告等）",
+    "学习在 Harness Cloud、自有 Kubernetes 集群或本地 runner 上配置产物共享",
+    "需跨流水线使用文件时，参考其指向的 Artifact Registry/S3/GCS/JFrog 发布方案"
+   ]
+  },
+  "sha": "9238da277cf7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

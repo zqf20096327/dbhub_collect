@@ -55763,5 +55763,1587 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "d6231bb7d283+2": {
+  "fn": "dokku/dokku-clickhouse",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# dokku clickhouse Build Status IRC Network"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Official clickhouse plugin for dokku. Currently defaults to installing clickhouse/clickhouse-server 26.12.2.9."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    5,
+    3,
+    5
+   ],
+   [
+    "replace",
+    5,
+    10,
+    5,
+    6,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    28,
+    6,
+    24
+   ],
+   [
+    "replace",
+    28,
+    73,
+    24,
+    25,
+    [
+     "…（45 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    109,
+    25,
+    61
+   ],
+   [
+    "replace",
+    109,
+    110,
+    61,
+    62,
+    [
+     "- `--volume <stringArray>`: a host path or docker volume to mount into the service container, as :<container-dir>[:<options>], repeatable"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    1221,
+    62,
+    1173
+   ],
+   [
+    "replace",
+    1221,
+    1222,
+    1173,
+    1174,
+    [
+     "- `--volume <stringArray>`: a host path or docker volume to mount into the service container, as :<container-dir>[:<options>], repeatable"
+    ]
+   ],
+   [
+    "equal",
+    1222,
+    1298,
+    1174,
+    1250
+   ],
+   [
+    "replace",
+    1298,
+    1299,
+    1250,
+    1251,
+    [
+     "- `--volume <stringArray>`: a host path or docker volume to mount into the service container, as :<container-dir>[:<options>], repeatable"
+    ]
+   ],
+   [
+    "equal",
+    1299,
+    1619,
+    1251,
+    1571
+   ],
+   [
+    "replace",
+    1619,
+    1620,
+    1571,
+    1572,
+    [
+     "Datastore backups are supported via AWS S3 and S3 compatible services like minio and DigitalOcean Spaces."
+    ]
+   ],
+   [
+    "equal",
+    1620,
+    1621,
+    1572,
+    1573
+   ],
+   [
+    "replace",
+    1621,
+    1622,
+    1573,
+    1574,
+    [
+     "The endpoint of an S3 compatible service is passed as the `endpoint-url` argument of `backup-auth`, such as `https://nyc3.digitaloceanspaces.com`, and must not include the bucket. The bucket is passed to `backup` and `backup-schedule` by its name alone, such as `my-s3-bucket` rather than `s3://my-s3-bucket`, and must follow the S3 bucket naming rules."
+    ]
+   ],
+   [
+    "equal",
+    1622,
+    1633,
+    1574,
+    1585
+   ],
+   [
+    "replace",
+    1633,
+    1634,
+    1585,
+    1586,
+    [
+     "The underlying core backup script is present here."
+    ]
+   ],
+   [
+    "equal",
+    1634,
+    1989,
+    1586,
+    1941
+   ],
+   [
+    "replace",
+    1989,
+    2023,
+    1941,
+    1975,
+    [
+     "|Property|Description|Takes effect|",
+     "|---|---|---|",
+     "|`initial-network`|the network the service container is attached to when it is made|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`post-create-network`|a comma-separated list of networks the container is attached to once it is made|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`post-start-network`|a comma-separated list of networks the container is attached to once it is started|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`backup-keyserver`|the keyserver a public key for backup encryption is fetched from|immediately|",
+     "|`backup-storage-class`|the s3 storage class backups are uploaded with|immediately|",
+     "|`backup-object-name`|the name backups are uploaded under|immediately|",
+     "|`backup-timestamp`|`false` to upload every backup to the same key, without a timestamp|immediately|",
+     "|`backup-all-databases`|`true` to back up every database in the service rather than only the one named for it|immediately|",
+     "|`backup-mailto`|who cron mails the output of scheduled backups to|immediately|",
+     "|`backup-access-key-id`|the access key id backups authenticate with|immediately|",
+     "|`backup-secret-access-key`|the secret access key backups authenticate with|immediately|",
+     "|`backup-default-region`|the region backups authenticate against|immediately|",
+     "|`backup-signature-version`|the signature version backups authenticate with|immediately|",
+     "|`backup-endpoint-url`|the endpoint of an s3 compatible service backups are shipped to|immediately|",
+     "|`backup-encryption-passphrase`|the passphrase backups are encrypted with|immediately|",
+     "|`backup-public-key-id`|the gpg public key id backups are encrypted with|immediately|",
+     "|`backup-bucket`|the bucket the scheduled backup is shipped to|immediately|",
+     "|`backup-use-iam`|`true` to have the scheduled backup authenticate with an instance role|immediately|",
+     "|`log-driver`|the docker logging driver the container is run with|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`log-opt`|a comma-separated list of docker log options the container is run with|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`restart-policy`|the docker restart policy the container is run with|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`wait-timeout`|the seconds the service is waited on to become ready|immediately|",
+     "|`port-bind-address`|the address exposed ports without one of their own are published on|after `clickhouse:reexpose`|",
+     "|`port-source-range`|the only IP address or CIDR the exposed ports accept clients from|after `clickhouse:reexpose`|",
+     "|`expose-host`|the host the exposed dsn names|immediately|",
+     "|`expose-mode`|`direct` to publish the exposed ports on the service container rather than through an ambassador|after `clickhouse:reexpose`|",
+     "|`volume-targets`|the container paths the definition's volumes are mounted at in place of its own|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`config-options`|extra arguments for the process the service container runs|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`custom-env`|semicolon-delimited environment variables the container is run with|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`memory`|the container memory limit in megabytes, `0` for no limit|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`shm-size`|the shared memory size of the container, such as `64m`|after `clickhouse:stop` and `clickhouse:start`|",
+     "|`password`|the password the service and its linked apps use, changed in the datastore and in the url every linked app holds|once `set` restarts the service, with `--allow-restart`|"
+    ]
+   ],
+   [
+    "equal",
+    2023,
+    2060,
+    1975,
+    2012
+   ],
+   [
+    "replace",
+    2060,
+    2064,
+    2012,
+    2016,
+    [
+     "|Definition|Volume|Mounted at|",
+     "|---|---|---|",
+     "|clickhouse|config|`/etc/clickhouse-server`|",
+     "|clickhouse|data|`/var/lib/clickhouse`|"
+    ]
+   ],
+   [
+    "equal",
+    2064,
+    2076,
+    2016,
+    2028
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "21f08ee6b3ae+2": {
+  "fn": "pnnnhan99/awesome-free-dev-tools",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " Awesome Free Dev Tools"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    11,
+    4,
+    9,
+    [
+     "Total Tools",
+     "Online",
+     "Offline",
+     "Auto Update",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    18,
+    9,
+    16
+   ],
+   [
+    "replace",
+    18,
+    19,
+    16,
+    17,
+    [
+     "|Metric|Value|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    17,
+    18
+   ],
+   [
+    "replace",
+    20,
+    26,
+    18,
+    22,
+    [
+     "|Total Tools|55|",
+     "|🟢 Online|55|",
+     "|🔴 Offline|0|",
+     "|Last Updated|12/25/2026, 11:12:00 AM (GMT+7)|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    22,
+    25
+   ],
+   [
+    "replace",
+    29,
+    47,
+    25,
+    26,
+    [
+     "（目录 16 行略）"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    50,
+    26,
+    29
+   ],
+   [
+    "replace",
+    50,
+    182,
+    29,
+    33,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    33,
+    34
+   ],
+   [
+    "replace",
+    183,
+    184,
+    34,
+    133,
+    [
+     " Qoder ",
+     " Agentic coding platform with autonomous development ",
+     " Freemium ",
+     " 🟢 ",
+     "",
+     " Cursor ",
+     " AI coding agent and software development environment ",
+     " Freemium ",
+     " 🟢 ",
+     "",
+     " Devin (Windsurf) ",
+     " Agentic IDE with Devin cloud agent built-in ",
+     " Freemium ",
+     " 🟢 ",
+     "",
+     " Zed ",
+     " Open-source code editor with agentic editing ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " TraeCode ",
+     " AI coding engineer with IDE and SOLO modes ",
+     " Freemium ",
+     " 🟢 ",
+     "",
+     " Firebase Studio ",
+     " Agentic cloud-based development environment with Gemini ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Google Antigravity ",
+     " Agentic development platform with local and cloud agents ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Kilo Code ",
+     " Open-source AI coding agent for VS Code, JetBrains, CLI ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " Cline ",
+     " Open-source coding agent in IDE and terminal ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " Continue ",
+     " Open-source AI code agent for VS Code and JetBrains ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " Roo Code ",
+     " AI-powered dev team in VS Code (archived) ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " GitHub Copilot ",
+     " AI pair programmer with agent mode ",
+     " Freemium ",
+     " 🟢 ",
+     "",
+     " Amazon Q Developer ",
+     " AWS AI coding assistant with agentic capabilities ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Tabnine ",
+     " Enterprise AI coding assistant (acquired by Tricentis, now AI Workspace) ",
+     " Enterprise ",
+     " 🟢 ",
+     "",
+     " Claude Code ",
+     " Agentic coding tool in terminal, IDE, desktop, browser ",
+     " BYOK ",
+     " 🟢 ",
+     "",
+     " Gemini CLI ",
+     " Open-source AI agent with Gemini in terminal ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " OpenAI Codex CLI ",
+     " Lightweight coding agent from OpenAI for terminal ",
+     " BYOK ",
+     " 🟢 ",
+     "",
+     " Aider ",
+     " AI pair programming in terminal with git integration ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " OpenCode ",
+     " Open-source AI coding agent for terminal, IDE, desktop ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " Goose ",
+     " Open-source AI agent for code, workflows, automation ",
+     " Open Source ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    184,
+    187,
+    133,
+    136
+   ],
+   [
+    "replace",
+    187,
+    205,
+    136,
+    140,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    140,
+    141
+   ],
+   [
+    "replace",
+    206,
+    207,
+    141,
+    145,
+    [
+     " Hugging Face ",
+     " AI models, datasets, and Spaces hosting ",
+     " Free Tier ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    207,
+    210,
+    145,
+    148
+   ],
+   [
+    "replace",
+    210,
+    240,
+    148,
+    152,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    152,
+    153
+   ],
+   [
+    "replace",
+    241,
+    242,
+    153,
+    167,
+    [
+     " Render ",
+     " Application hosting (Web, Worker, Cron) ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Vercel ",
+     " Frontend cloud platform with serverless functions ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Shipvela ",
+     " Publish React, Vite and static sites from GitHub or a CLI; custom domains and managed HTTPS ",
+     " Free Tier: 3 projects, 20 publishes/month ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    242,
+    245,
+    167,
+    170
+   ],
+   [
+    "replace",
+    245,
+    299,
+    170,
+    174,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    299,
+    300,
+    174,
+    175
+   ],
+   [
+    "replace",
+    300,
+    301,
+    175,
+    209,
+    [
+     " Supabase ",
+     " PostgreSQL and backend services (Auth, Storage, Realtime) ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Neon ",
+     " Serverless PostgreSQL ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Firebase ",
+     " Authentication and cloud services ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Cloudflare D1 ",
+     " Serverless SQL database built on SQLite with global read replication and native Cloudflare Workers integration ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Turso ",
+     " Serverless SQLite database with edge replication ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Prisma ",
+     " Type-safe ORM for TypeScript and Node.js ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " DBeaver Community ",
+     " Connect to and manage multiple SQL and NoSQL databases with a graphical interface, SQL editor, and data browser ",
+     " Free: Open Source (Apache-2.0); commercial editions available ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    301,
+    304,
+    209,
+    212
+   ],
+   [
+    "replace",
+    304,
+    340,
+    212,
+    216,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    340,
+    341,
+    216,
+    217
+   ],
+   [
+    "replace",
+    341,
+    342,
+    217,
+    236,
+    [
+     " Webhook.site ",
+     " Instant webhook testing and debugging ",
+     " Free ",
+     " 🟢 ",
+     "",
+     " Agent QA ",
+     " Natural-language web and mobile regression testing with execution memory, CLI and MCP tools ",
+     " Free package; configured model, browser or device costs may apply ",
+     " 🟢 ",
+     "",
+     " Bruno ",
+     " Open-source API client for creating, testing, and organizing API requests with collections stored directly in Git ",
+     " Free: Open Source (MIT); paid plans available for additional features ",
+     " 🟢 ",
+     "",
+     " Mockoon ",
+     " Create and run mock REST APIs locally to develop and test frontend applications without a live backend ",
+     " Free: Open Source (MIT); paid plans available for team and cloud features ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    342,
+    345,
+    236,
+    239
+   ],
+   [
+    "replace",
+    345,
+    369,
+    239,
+    243,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    369,
+    370,
+    243,
+    244
+   ],
+   [
+    "replace",
+    370,
+    371,
+    244,
+    253,
+    [
+     " Dockhand ",
+     " Docker management ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " Uptime Kuma ",
+     " Self-hosted monitoring dashboard for websites, APIs, servers, and network services with notifications when services become unavailable ",
+     " Free: Open Source (MIT); self-hosted ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    371,
+    374,
+    253,
+    256
+   ],
+   [
+    "replace",
+    374,
+    392,
+    256,
+    260,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    260,
+    261
+   ],
+   [
+    "replace",
+    393,
+    394,
+    261,
+    265,
+    [
+     " Resend ",
+     " Transactional email for developers ",
+     " Free Tier ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    394,
+    397,
+    265,
+    268
+   ],
+   [
+    "replace",
+    397,
+    415,
+    268,
+    272,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    415,
+    416,
+    272,
+    273
+   ],
+   [
+    "replace",
+    416,
+    417,
+    273,
+    277,
+    [
+     " Synology ",
+     " NAS for file and backup storage ",
+     " Paid ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    417,
+    420,
+    277,
+    280
+   ],
+   [
+    "replace",
+    420,
+    438,
+    280,
+    284,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    438,
+    439,
+    284,
+    285
+   ],
+   [
+    "replace",
+    439,
+    440,
+    285,
+    289,
+    [
+     " SePay ",
+     " Payment integration (VietQR & Banking) ",
+     " Free ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    440,
+    443,
+    289,
+    292
+   ],
+   [
+    "replace",
+    443,
+    461,
+    292,
+    296,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    461,
+    462,
+    296,
+    297
+   ],
+   [
+    "replace",
+    462,
+    463,
+    297,
+    301,
+    [
+     " Notion ",
+     " Documentation, planning and notes ",
+     " Free Tier ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    463,
+    466,
+    301,
+    304
+   ],
+   [
+    "replace",
+    466,
+    484,
+    304,
+    308,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    484,
+    485,
+    308,
+    309
+   ],
+   [
+    "replace",
+    485,
+    486,
+    309,
+    313,
+    [
+     " Gravatar ",
+     " Globally Recognized User Avatars ",
+     " Free ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    486,
+    489,
+    313,
+    316
+   ],
+   [
+    "replace",
+    489,
+    513,
+    316,
+    320,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    513,
+    514,
+    320,
+    321
+   ],
+   [
+    "replace",
+    514,
+    515,
+    321,
+    330,
+    [
+     " Google reCAPTCHA ",
+     " Anti-bot protection ",
+     " Free ",
+     " 🟢 ",
+     "",
+     " Tailscale ",
+     " Connect personal devices, development machines, and self-hosted services through a secure private network without complex VPN configuration ",
+     " Free Personal plan available; usage and user limits apply ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    515,
+    518,
+    330,
+    333
+   ],
+   [
+    "replace",
+    518,
+    536,
+    333,
+    337,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    536,
+    537,
+    337,
+    338
+   ],
+   [
+    "replace",
+    537,
+    538,
+    338,
+    342,
+    [
+     " Home Assistant ",
+     " Smart Home automation ",
+     " Open Source ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    538,
+    541,
+    342,
+    345
+   ],
+   [
+    "replace",
+    541,
+    595,
+    345,
+    349,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    595,
+    596,
+    349,
+    350
+   ],
+   [
+    "replace",
+    596,
+    597,
+    350,
+    384,
+    [
+     " FacebookBot ",
+     " Facebook automation bot ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " fb-messenger-bot ",
+     " Facebook Messenger bot template ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " messenger-bot ",
+     " Facebook Messenger bot implementation ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " MetaBot ",
+     " Meta (Facebook) bot for automation ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " meta-ai-agent ",
+     " Meta AI agent integration ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " instagram-mcp ",
+     " Instagram MCP (Model Context Protocol) integration ",
+     " Open Source ",
+     " 🟢 ",
+     "",
+     " messenger-platform-samples ",
+     " Official Facebook Messenger platform samples ",
+     " Open Source ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    597,
+    600,
+    384,
+    387
+   ],
+   [
+    "replace",
+    600,
+    624,
+    387,
+    391,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    624,
+    625,
+    391,
+    392
+   ],
+   [
+    "replace",
+    625,
+    626,
+    392,
+    401,
+    [
+     " Cloudinary ",
+     " Image/Video storage and on-the-fly optimization ",
+     " Free Tier ",
+     " 🟢 ",
+     "",
+     " PicCollages ",
+     " Compress multiple JPG, PNG and WebP images in the browser; adjust output quality and download images individually or as a ZIP ",
+     " Free: No account required ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    626,
+    629,
+    401,
+    404
+   ],
+   [
+    "replace",
+    629,
+    647,
+    404,
+    408,
+    [
+     " Tool & Link ",
+     " Purpose ",
+     " Pricing ",
+     " Status "
+    ]
+   ],
+   [
+    "equal",
+    647,
+    648,
+    408,
+    409
+   ],
+   [
+    "replace",
+    648,
+    649,
+    409,
+    413,
+    [
+     " UI.RIP ",
+     " Clone/recreate web UI elements ",
+     " Free ",
+     " 🟢 "
+    ]
+   ],
+   [
+    "equal",
+    649,
+    655,
+    413,
+    419
+   ],
+   [
+    "replace",
+    655,
+    656,
+    419,
+    420,
+    [
+     "- All contributions welcome via PR at GitHub."
+    ]
+   ],
+   [
+    "equal",
+    656,
+    657,
+    420,
+    421
+   ],
+   [
+    "replace",
+    657,
+    658,
+    421,
+    422,
+    [
+     " Made with 💜 by the Awesome Free Dev Tools community"
+    ]
+   ],
+   [
+    "equal",
+    658,
+    659,
+    422,
+    423
+   ],
+   [
+    "replace",
+    659,
+    666,
+    423,
+    424,
+    [
+     " 🕐 Last updated: 12/25/2026, 11:12:00 AM"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "e48e468bc6b9+2": {
+  "fn": "Spelunkern/Shaiya-GX",
+  "clean_ver": "2",
+  "raw_lines": 15,
+  "ops": [
+   [
+    "equal",
+    0,
+    15,
+    0,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "See the build guide to get started. GX Studio is the"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    18,
+    16,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "Character selection in Shaiya GX"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "Watch Shaiya GX gameplay"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    24,
+    22,
+    24,
+    [
+     "Download and play ·",
+     "Explore GX Studio"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    27,
+    24,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "The gx-v0.1.43 complete portable build"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    35,
+    28,
+    35
+   ],
+   [
+    "replace",
+    35,
+    36,
+    35,
+    36,
+    [
+     " `Server/` intact."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    36,
+    37
+   ],
+   [
+    "replace",
+    37,
+    39,
+    37,
+    39,
+    [
+     " on Linux or `Server/build/gx_console.exe` on Windows. At the console",
+     " prompt, enter `start server`."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    39,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     " `shutdown server` in the server console to stop it cleanly."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    43,
+    41,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "GitHub Releases"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    44,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     "portable setup and upgrade guide to apply"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    48,
+    46,
+    48
+   ],
+   [
+    "replace",
+    48,
+    49,
+    48,
+    49,
+    [
+     "First-run guide"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    51,
+    49,
+    51
+   ],
+   [
+    "replace",
+    51,
+    62,
+    51,
+    52,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    64,
+    52,
+    54
+   ],
+   [
+    "replace",
+    64,
+    68,
+    54,
+    58,
+    [
+     "- Build and test GX",
+     "- Run and maintain GX Server",
+     "- Explore the project wiki",
+     "- Look up game packets and wire formats"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    70,
+    58,
+    60
+   ],
+   [
+    "replace",
+    70,
+    78,
+    60,
+    61,
+    [
+     "Shaiya GX is distributed under the BSD 3-Clause License. See the"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "3d14e54bf1dd+2": {
+  "fn": "wk989898/ticdc-rs",
+  "clean_ver": "2",
+  "raw_lines": 36,
+  "ops": [
+   [
+    "equal",
+    0,
+    36,
+    0,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "To distribute a version through `tiup install`, publish the executable to a private TiUP mirror."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    54,
+    37,
+    54
+   ],
+   [
+    "replace",
+    54,
+    61,
+    54,
+    55,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    66,
+    55,
+    60
+   ],
+   [
+    "replace",
+    66,
+    67,
+    60,
+    61,
+    [
+     "for both builds. See sorter build feature"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    76,
+    61,
+    70
+   ],
+   [
+    "replace",
+    76,
+    87,
+    70,
+    71,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    94,
+    71,
+    78
+   ],
+   [
+    "replace",
+    94,
+    99,
+    78,
+    83,
+    [
+     "- redb sorter",
+     "- Ordered SQL transactions",
+     "- Sink plugins",
+     "- Failpoints",
+     "- CPU profiling"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

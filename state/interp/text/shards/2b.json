@@ -4113,5 +4113,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b9ce6c19d6c5": {
+  "identity": {
+   "one_liner": "Rust 编写的 PostgreSQL pgwire 协议逻辑复制客户端，面向 CDC 场景",
+   "review": "一个基于 tokio 的 PostgreSQL 逻辑复制（pgoutput）Rust 库，直接实现 pgwire 协议，供 CDC、变更流和 WAL 回放系统使用。它提供显式 LSN 起止控制、手动进度上报、背压下的 keepalive 反馈、SCRAM 认证与 rustls TLS/mTLS。库不提供 SQL 客户端、检查点持久化或完整 pgoutput 解码，这些留给上层实现。",
+   "highlights": [
+    "直接实现 pgwire 协议，使用 START_REPLICATION 与内置 pgoutput 插件进行逻辑复制，不依赖 libpq 或 tokio-postgres",
+    "支持显式 start_lsn 定位、stop_at_lsn 有界回放、独立于起始位置的初始 ack_lsn，以及由消费者调用 update_applied_lsn 手动上报进度",
+    "支持 SCRAM-SHA-256 认证、rustls TLS/mTLS、Unix 域套接字、单个复制槽订阅多个 publication、可配置最大消息大小与事件缓冲背压"
+   ],
+   "use_cases": [
+    "构建 CDC 管道或变更流系统，消费 PostgreSQL 逻辑复制流并自行实现检查点与语义控制",
+    "崩溃后从指定 LSN 恢复读流，或按 stop_lsn 执行确定性的 WAL 区间回放与离线回填",
+    "集成到异步编排系统中，需要可控的反馈、背压和 walsender 会话管理（如通过 application_name 识别连接）"
+   ]
+  },
+  "sha": "b9ce6c19d6c5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4995f4f52cdd": {
+  "identity": {
+   "one_liner": "本地运行的个人资产看板与市场分析工具，数据存于本机 SQLite",
+   "review": "laicai 是一个本地运行的 Python/FastAPI + React 项目，将 A 股、港美股、基金、理财、现金、数字资产等头寸汇总到同一界面，按统一口径计算成本、盈亏与风险敞口，并提供市场榜单、情绪与涨停分析、复盘工具及市场问答 agent。账本存于本机单个 SQLite 文件，无云端与账号体系。输出限定为客观信息与历史统计，不提供买卖建议；部分功能依赖通达信等数据源或 LLM 配置。",
+   "highlights": [
+    "支持七类资产统一记账：含佣金与税费的券商口径成本、港美股按成交日汇率、场外基金申赎 T+1 与赎回费先进先出扣除",
+    "提供场外基金盘中净值两层估算：前十大持仓加权与岭回归估算，并附近 180 个净值日的离线误差表",
+    "包含全市场榜单、情绪温度计、涨停分池、龙虎榜席位、穿透同源风险、组合净值曲线（TWR）与纪律账单核对等复盘功能"
+   ],
+   "use_cases": [
+    "跨券商与银行平台的个人持仓汇总与统一口径盈亏核算",
+    "A 股及港美股的盘面数据查询、情绪与涨停结构观察",
+    "自有交易的复盘统计，如买点回看、周期统计与纪律规则逐笔核对"
+   ]
+  },
+  "sha": "4995f4f52cdd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd008e8b3ac5": {
+  "identity": {
+   "one_liner": "RouterOS 文档 MCP 服务器，用 SQLite FTS5 全文检索实现 SQL-as-RAG",
+   "review": "rosetta 是一个 MCP 服务器，为 AI 助手提供 MikroTik RouterOS 文档、CLI Reference 属性、按版本归档的命令树、硬件产品与评测数据、YouTube 字幕等内容的检索。检索层采用 SQLite FTS5 全文搜索（BM25+porter 词干化）而非向量嵌入，无需 API key 或向量库。可部署为路由器上的 /app 容器（RouterOS 7.22+，x86/ARM64），也可用 Bun 在本地以 stdio 运行；文档仅覆盖 RouterOS v7。",
+   "highlights": [
+    "包含约 400 页文档、70+ 个 RouterOS 7 版本的命令数据、约 5000 条命令树、约 150 台设备规格与约 3000 条性能测试结果",
+    "使用 SQLite FTS5 全文检索作为 RAG 层，无需向量数据库与 API 密钥，数据为单一 SQLite 文件",
+    "内置终端 TUI 浏览器，可不依赖 AI 直接搜索数据库；支持 /app 容器与 Bun stdio 两种部署方式"
+   ],
+   "use_cases": [
+    "在 RouterOS 7.22+ 路由器上以容器运行，供网络内任意 MCP 客户端查询 RouterOS 文档与命令",
+    "在本地工作站通过 bunx 运行，为 VS Code Copilot、Claude Code/Desktop、Cursor、Codex 等 MCP 客户端提供检索",
+    "不使用 AI 时，通过 TUI 浏览器直接查询文档、属性定义、变更日志与硬件基准数据"
+   ]
+  },
+  "sha": "fd008e8b3ac5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

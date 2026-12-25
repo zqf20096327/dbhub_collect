@@ -4131,5 +4131,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7599af823c01": {
+  "identity": {
+   "one_liner": "macOS 微信 4.x 与企业微信 5.x 聊天记录纯离线解密归档与检索工具",
+   "review": "该项目读取 macOS 桌面端微信 4.x 与企业微信 5.x 的本地加密数据库（SQLCipher / wxSQLite3 变体），解密后生成带 FTS5 中文全文索引的 SQLite、JSONL、Markdown 切片及单文件离线浏览页 index.html。面向需要本地留档与检索聊天记录的 macOS 用户；首次提取密钥需临时关闭 SIP，且不支持 Windows 版客户端。",
+   "highlights": [
+    "提供双端统一归档：归一化 SQLite（FTS5 trigram 中文子串索引）、JSONL、Markdown 与零服务端单文件离线浏览页",
+    "支持多层嵌套合并转发还原（含转发包内媒体）、语音转文字入库、WAL 离线事务合并与多企微账号按 vid 隔离",
+    "依赖仅 pycryptodome 与 zstandard，支持 --no-capture 幂等增量同步、媒体哈希去重与 APFS clonefile 写入"
+   ],
+   "use_cases": [
+    "聊天记录长期本地备份与按会话、时间、关键词切片导出 Markdown",
+    "通过全文检索或离线浏览界面跨会话翻找历史消息与附件",
+    "将聊天片段导出为 Markdown 供 Obsidian/Typora 知识库或大模型上下文使用"
+   ]
+  },
+  "sha": "7599af823c01",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22636b6faa55": {
+  "identity": {
+   "one_liner": "自托管的 Sanity 兼容内容后端，Rust 实现于 PostgreSQL 18",
+   "review": "Liberty 是一个自托管后端，用于替代 Sanity 托管 API：用户保留 Sanity Studio 和 @sanity/client，将 API、数据库与对象存储运行在自己的基础设施上。项目用 Rust 编写（禁用 unsafe 代码），数据存于 PostgreSQL 18，支持 GROQ 查询下推为 SQL、实时协作、数据集分叉、图像 CDN 与 GraphQL。当前为 0.x 早期版本，迁移生产数据前需检查所用操作。",
+   "highlights": [
+    "提供 GROQ 查询与 SQL pushdown，支持通过 liberty index create 为自定义字段创建索引",
+    "实现 /data/listen 实时流、Studio 在线状态 WebSocket、Comments v2、releases 与 variants",
+    "支持数据集分叉（HEAD 或保留的历史时间戳）与 hosted Sanity 数据集的持续镜像"
+   ],
+   "use_cases": [
+    "希望在自己的服务器或托管 PostgreSQL 上运行 Sanity Studio 后端的团队",
+    "需要分离 staging 与生产数据集、或从 hosted Sanity 数据集镜像迁移的环境",
+    "需要本地 Docker 快速体验内容湖与 GROQ 查询的开发者"
+   ]
+  },
+  "sha": "22636b6faa55",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "627eda1f8ca4": {
+  "identity": {
+   "one_liner": "Harness CI 教程仓库：同一流水线可在 Harness Cloud 与自有 Kubernetes 上选择运行",
+   "review": "这是 Harness University 的 CI 教学示例仓库，包含一个含两个阶段的流水线，两阶段步骤相同，仅构建基础设施配置不同。运行时通过 run_on 变量选择在 Harness Cloud 或自有 Kubernetes 集群执行。适合想了解 Harness CI 多基础设施构建的开发者。使用前需 fork 仓库并配置 GitHub、Docker Hub 与集群三种 connector，Kubernetes 运行还需在集群内安装 delegate。",
+   "highlights": [
+    "流水线含两个阶段，各含 Show Machine、Run Tests、Run App 三个相同步骤，通过 run_on 变量与 when 条件决定执行哪个阶段",
+    "支持 Harness Cloud、自有 Kubernetes 集群、本地 runner 和自有 VM 多种构建基础设施",
+    "示例应用仅使用 Python 标准库，构建无需额外安装依赖，所有步骤指定 python:3.12-slim 镜像以兼容 x86 与 ARM"
+   ],
+   "use_cases": [
+    "学习如何在 Harness CI 中配置和切换不同构建基础设施",
+    "构建需保留在自有网络内或访问集群专有资源时，使用 Kubernetes 基础设施运行流水线",
+    "无集群或无 Harness Cloud 额度时，按单次运行选择可用的一种基础设施"
+   ]
+  },
+  "sha": "627eda1f8ca4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

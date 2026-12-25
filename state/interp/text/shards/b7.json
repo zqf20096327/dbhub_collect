@@ -3966,5 +3966,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d922455db696": {
+  "identity": {
+   "one_liner": "面向分析型数据库的开源基准测试，含数据集、43条查询与自动化脚本",
+   "review": "ClickBench 是 ClickHouse 维护的分析型数据库基准测试项目，覆盖点击流、Web 分析、结构化日志等负载。数据集来自真实流量记录（匿名化，约1亿行单表），工作负载为43条 SQL 查询。测试流程以 shell 脚本形式提供，支持半自动复现；数据集以 CSV/TSV/JSON/Parquet 多格式发布。README 同时列明局限性：单表模型、默认单节点串行执行、结果需自行解读。",
+   "highlights": [
+    "提供可下载的真实流量数据集，支持 CSV、TSV、JSONlines、Parquet 四种格式",
+    "包含43条查询的基准工作负载，每条查询运行三次，输出加载时间、数据大小与查询耗时",
+    "以 shell 脚本实现安装、装载数据、运行负载与收集结果的半自动化流程，可在多种 AWS EC2 机型上复现"
+   ],
+   "use_cases": [
+    "对 OLAP 数据库、托管数据库服务、NoSQL 等系统进行相同负载下的可复现测试",
+    "贡献新系统的测试结果：复制模板目录并按规范编写 benchmark.sh、queries.sql、results 等文件",
+    "在云 VM 上以默认配置或注明调优的配置运行对比测试"
+   ]
+  },
+  "sha": "d922455db696",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ac8653c620c": {
+  "identity": {
+   "one_liner": "基于 Oxigraph 的 Rust RDF 三元组存储，内置空间与路由查询能力",
+   "review": "TripleTrail 是面向铁路、道路等空间网络的 RDF 三元组存储，使用 Rust 编写，构建于 Oxigraph 的 spargebra/sparopt/spareval 补丁副本之上，并自带独立的存储引擎与查询规划器。它面向处理地理空间知识图谱的开发与数据团队，提供 GeoSPARQL 1.1、PostGIS ST_* 函数和 pgRouting pgr_* 函数，并以 Apache Jena Fuseki 兼容的 URL、管理 API 和 Graph Store Protocol 对外服务；默认只绑定 127.0.0.1 且未配置认证，生产部署需另行配置访问控制。许可为 Apache 2.0，另有企业版。",
+   "highlights": [
+    "支持 SPARQL 1.1/1.2，内置 GeoSPARQL 1.1、PostGIS ST_* 函数及 pgRouting pgr_* 函数，空间查询由 R-tree 空间索引回答",
+    "兼容 Apache Jena Fuseki 的 URL、管理 API 与 Graph Store Protocol，并提供 Web UI、访问控制、备份与 OGC API Features、矢量瓦片输出",
+    "提供 SHACL Core/SHACL-SPARQL 校验、SHACL-AF 规则、RDFS 与 OWL 2 RL 推理，支持通过 Facade-X 查询和 R2RML/RML 映射将 CSV、JSON、XML、Excel、Shapefile 等文件转为 RDF，并可读写 GeoParquet"
+   ],
+   "use_cases": [
+    "铁路、道路、管线等空间网络的知识图谱构建与查询，包括最短路径、等时圈、车辆路径等路由分析",
+    "替代现有 Jena Fuseki 部署，沿用原有端点接入 SPARQL 客户端",
+    "通过 `tripletrail pipeline run` 执行 lift、load、infer、validate、export 等步骤的 ETL 流水线，或用 Python 包与 npm 客户端集成"
+   ]
+  },
+  "sha": "7ac8653c620c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db9bef5e2838": {
+  "identity": {
+   "one_liner": "本地发票审计 MCP 服务，离线 OCR 提取并按 SOP 规则生成需人工批准的台账。",
+   "review": "BhashaDesk 是一个运行在本地的发票审计系统：通过 RapidOCR 离线提取发票文本，按 sop-v1 规则（GSTIN 校验、金额阈值、算术差异）生成审计结论，并以 MCP 协议向助手暴露请求审核与查询状态的工具，每条台账写入需操作员原子批准。数据存于 SQLite WAL，审计修订与台账条目不可变。安装需 Python 3.12 与 uv，`uv run bhashadesk init` 初始化密钥与数据库，`serve` 启动 Uvicorn；生产部署要求外部 OAuth issuer 与三份 32 字节密钥文件。前端尚未实现。",
+   "highlights": [
+    "离线 OCR 使用 hash 校验的 RapidOCR ONNX 资产，无需运行时下载；含上传大小、页数与像素上限等资源限制",
+    "sop-v1 策略提供 mod-36 GSTIN 格式/校验和检查、INR 金额阈值与算术差异检查，金额以 Decimal/整数 paise 处理",
+    "MCP 工具采用持久化带外人工批准流程；审计修订与台账条目不可变，批准与重放仅写入一行"
+   ],
+   "use_cases": [
+    "需要本地处理发票图像/PDF 并按固定 SOP 规则审计的财务/合规工作流",
+    "要求每条台账写入经人工批准、审计记录不可变的场景",
+    "为具备 MCP 能力的助手提供发票审核请求与状态查询工具集成"
+   ]
+  },
+  "sha": "db9bef5e2838",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af6c25b9e757": {
+  "identity": {
+   "one_liner": "Python AI 代理的执行控制与崩溃恢复层，基于 SQLite 记录操作状态。",
+   "review": "BrapAI 是面向 Python AI 代理的开源可靠性层（Apache-2.0，v0.2.1 开发者预览，需 Python 3.10+）。网关按策略检查工具调用，将运行、审批和哈希链事件存入本地 SQLite；中断后可恢复，已完成操作重放返回 DUPLICATE，并支持污点追踪阻断可疑动作。提供 Python SDK、CLI 和 MCP 网关，适配 Codex、Claude Code 等客户端。当前处于开发者预览阶段，部分客户端集成未经端到端验证。",
+   "highlights": [
+    "按 Check-Decide-Record-Recover 四阶段处理请求：策略检查、BLOCK/HOLD/WRITE 决定、SQLite 哈希链事件记录、基于事件链的恢复规划",
+    "提供 Python SDK、CLI 和本地 stdio MCP 网关，支持 Codex、Claude Code、Cursor 等多个客户端配置文件及十个 Python 框架的直接调用",
+    "拦截追踪到不可信来源（如 PDF）的工具调用，审计报告可导出为 HTML 和 JSONL，本地核心不发送遥测数据"
+   ],
+   "use_cases": [
+    "需要崩溃后恢复中断工作流、避免重复执行外部写操作的代理应用",
+    "需要依据来源对工具调用做策略检查与人工审批（HOLD）的场景",
+    "通过 MCP 将项目检查工具接入本地 AI 编码客户端或代理框架"
+   ]
+  },
+  "sha": "af6c25b9e757",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

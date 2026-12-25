@@ -3590,5 +3590,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5a247fcac2f9": {
+  "identity": {
+   "one_liner": "纯 Go 单文件 Web 服务器，内置 Lua/Teal 脚本与多数据库后端支持",
+   "review": "Algernon 是用 Go 编写的自包含 Web 服务器，单个可执行文件内含 Lua 解释器、Markdown/Pongo2/Amber 模板渲染、JSX/TSX 打包（经 esbuild）及 BoltDB/Redis/PostgreSQL/SQLite/MySQL 等后端。默认无需配置即可启动，提供 HTTP/2 与可选 QUIC、限流、用户权限、插件和 Lua REPL，适用于 Linux、macOS 和 64 位 Windows。限制方面：auto-refresh 仅支持 Linux/macOS，Lua 不支持 package.loadlib。",
+   "highlights": [
+    "支持 HTTP/2、HTTP/3（QUIC）与 IPv6，以 gzip 压缩响应文件",
+    "内置 Lua/Teal 解释器可作请求处理器，默认使用 Redis 后端并在不可用时回退到内置 BoltDB",
+    "支持 .md/.tsx/.jsx/.scss 等扩展名的即时转换渲染，以及基于 Server Sent Events 的 auto-refresh 预览"
+   ],
+   "use_cases": [
+    "本地预览 Markdown 文件（单文件参数即可在 3000 端口提供 HTTP 服务）",
+    "以 Lua/Teal 脚本编写页面处理器并连接 Redis、PostgreSQL 等数据库后端的轻量应用",
+    "通过 Docker 镜像（小于 17MB）或 .alg 归档部署自包含 Web 应用"
+   ]
+  },
+  "sha": "5a247fcac2f9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a21ecbfb229": {
+  "identity": {
+   "one_liner": "igor 是面向 PostgreSQL 的 Go 数据访问层，语法与 GORM 兼容",
+   "review": "igor 是用 Go 编写的 PostgreSQL 抽象层，语法与 GORM 兼容，多数情况下仅需更改 import 路径即可替换。它始终使用预编译语句，支持事务、JSON/JSONB、LISTEN/NOTIFY 和数组类型，并通过 RETURNING 子句回写模型字段。项目不支持关联、回调、软删除和 DDL，模型必须实现 TableName() 方法并显式声明主键。",
+   "highlights": [
+    "始终使用预编译语句生成查询，并通过 ? 占位符转换为 $n 参数",
+    "利用 PostgreSQL RETURNING 子句在 Create/Updates 后回写模型字段，包括数据库侧默认值",
+    "支持 PostgreSQL 原生类型：JSON/JSONB、数组切片、LISTEN/NOTIFY，以及 CTE 和 Joins 查询构造"
+   ],
+   "use_cases": [
+    "DBMS 固定为 PostgreSQL，且已使用 GORM 语法、希望仅更换 import 路径进行迁移的 Go 项目",
+    "需要预编译语句、事务和 JSONB 等原生类型支持的 CRUD 场景",
+    "不需要关联、回调与迁移功能，仅做单表增删改查与原生查询的应用"
+   ]
+  },
+  "sha": "6a21ecbfb229",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b260360ef36e": {
+  "identity": {
+   "one_liner": "用匿名留言分享歌曲链接的 Web 应用，基于 Rust/Axum 与 PostgreSQL",
+   "review": "Sound of Us 用于向他人发送附带匿名留言（最多1000字符）的歌曲页面，支持 Spotify/YouTube 内嵌播放。面向想匿名分享歌曲的用户。技术栈为 Axum、SQLx、Askama 与 Tokio，数据存 PostgreSQL；无账号无 Cookie，但记录打开者 IP 用于计数与限流。注意其迁移脚本以 DROP TABLE messages 开头，仅适用于空数据库，重启同一数据库会失败，README 明确要求部署前先解决此问题。",
+   "highlights": [
+    "支持 Spotify 与 YouTube 链接内嵌播放，其他链接以普通链接形式呈现",
+    "可选密码保护（Argon2 哈希）与有效期设置：24小时、7天、30天或永久",
+    "按 IP 去重统计打开人数，并有每分钟60次请求、每小时5条新消息的限流"
+   ],
+   "use_cases": [
+    "向他人匿名发送一首歌并附留言",
+    "需要密码保护或限定有效期的消息分享页面",
+    "本地运行：需 Rust 与 PostgreSQL 14+，创建数据库、配置 DATABASE_URL 后 cargo run，访问 http://localhost:3000"
+   ]
+  },
+  "sha": "b260360ef36e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

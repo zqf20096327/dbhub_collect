@@ -3902,5 +3902,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ef2082627049": {
+  "identity": {
+   "one_liner": "Rust 编写的数据库到 DataFrame 加载器，支持并行分区读取",
+   "review": "ConnectorX 用一条 read_sql 调用把数据库数据加载进 pandas、Arrow、Polars，面向需要在 Python 中批量读取数据库数据的开发者。核心机制是按数值列（或 PostgreSQL 表页）分区后多线程并行读取，遵循零拷贝原则使数据从源到目标仅复制一次；分区列须为非空数值列，且限 SPJA 查询。通过 pip install connectorx 安装。",
+   "highlights": [
+    "通过 partition_on 指定数值列将查询均匀分区，每个分区由独立线程并行加载，支持 SPJA 查询",
+    "支持 return_type=\"arrow_stream\" 流式输出以控制内存占用，另支持 pandas、Arrow、Polars 目标",
+    "数据源覆盖 Postgres、MySQL、SQLite、SQL Server、Oracle、BigQuery、ClickHouse、Trino 等 13 种，并提供跨库联合查询（实验性）"
+   ],
+   "use_cases": [
+    "将数据库表或查询结果批量加载到 pandas/Polars/Arrow 做数据分析",
+    "PostgreSQL 大表全量导出时可使用 partition_on=\"ctid\" 按页分区、无需索引",
+    "需要以有限内存流式读取大量行，或跨多个数据库写一条联合查询的场景"
+   ]
+  },
+  "sha": "ef2082627049",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba7db635fab9": {
+  "identity": {
+   "one_liner": "Oracle 开源的多智能体编排 SDK，在每个关键动作前设准入门控",
+   "review": "这是 Oracle 以 UPL-1.0 许可开源的 Python SDK（Python 3.11–3.14，pip 安装），用于构建多智能体工作流。核心是一个 Agent 类支持八种组合形态（流水线、编排者、群体、移交、图、辩论、A2A 等），并在每个关键动作前运行 admit() 门控，记录到哈希链审计日志。模型通过字符串前缀指定，原生支持 OCI 生成式 AI 和 Oracle Database 26ai，也可切换 OpenAI、Anthropic、Ollama 等后端。",
+   "highlights": [
+    "单一 Agent 类支持八种多智能体组合形态，各形态共享相同的事件与检查点后端",
+    "admit() 门控覆盖每个关键动作，配合哈希链审计日志；编码工具可在 OCI GenAI Sandbox 沙箱中运行",
+    "通过 MCPClient/LocusMCPServer 支持 MCP 协议，检查点支持 Oracle Database 26ai、OCI Object Storage、PostgreSQL、Redis 等多种后端"
+   ],
+   "use_cases": [
+    "需要人工审批环节的智能体工作流（如退款、部署、权限授予审批）",
+    "基于 Oracle Database 26ai 向量搜索构建 RAG 应用，文本不出库",
+    "需要切换多家模型提供方（OCI、OpenAI、Anthropic、Ollama 等）而保持代码不变的智能体开发"
+   ]
+  },
+  "sha": "ba7db635fab9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f73ee548de4a": {
+  "identity": {
+   "one_liner": "自托管的机架、布线与 VLAN 规划工具，用 Go 服务端与 PostgreSQL 存储网络拓扑。",
+   "review": "WireDraft 是一个在浏览器中使用的自托管工具，用于规划机架布局、端口级布线和 VLAN，并验证 VLAN 不匹配与环路等问题。它通过 Go 服务器在每次变更时进行检查，数据存入 PostgreSQL，并支持导出 PDF、HTML、SVG、PNG 等格式文档。安装依赖 Docker 与 Compose v2 或 Go 1.27.5 以上环境，采用 MIT 许可证。",
+   "highlights": [
+    "提供机架前后视图规划、经配线架的端口级布线，以及 access/trunk 端口上的 VLAN 追踪与路径追踪",
+    "实现 VLAN 不匹配、环路和生成树的校验，并可导出 PDF、HTML、SVG、PNG、工作簿和 JSON 格式",
+    "支持撤销/重做、编辑器间实时更新、评论、现场照片、只读分享链接、TOTP 与 Microsoft Entra ID 登录、HTTP API 及 MCP 服务器"
+   ],
+   "use_cases": [
+    "记录数据中心或机房的机架布局与物理布线，生成可分享的网络基础设施文档",
+    "在浏览器中追踪 VLAN 从交换机端口到服务器端口的完整路径，检查配置不一致",
+    "通过 HTTP API 或 MCP 服务器将拓扑数据接入自动化流程或 AI 助手"
+   ]
+  },
+  "sha": "f73ee548de4a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6b7ccdd5d09": {
+  "identity": {
+   "one_liner": "供人与 AI 代理共享的任务看板，协调认领与评审流程",
+   "review": "Agent Workboard 是一个共享任务看板，用于人和 AI 代理在同一面板上认领任务、查看阻塞项与评审状态。每个议题保存验收标准、证据与评审决定；任务一次只允许一个活动认领，认领可过期以便他人接手。数据存于本地 SQLite，无需模型或独立数据库，代理通过 MCP、CLI 或 HTTP 连接。当前为早期发布版本，无 Windows 安装包。",
+   "highlights": [
+    "每个任务支持单个活动认领，代理离线后认领可过期，供其他代理接手",
+    "议题内保存验收标准、提交的证据与评审决定，评审由另一个人或代理执行",
+    "代理可通过 MCP、CLI 或 HTTP 连接，每个代理使用独立身份和密钥"
+   ],
+   "use_cases": [
+    "多个 AI 代理并行处理同一发布任务，通过阻塞项与依赖关系协调分工",
+    "代理停止工作后，由其他代理基于议题中已保存的说明和证据继续任务",
+    "规划项目与迭代，在实时看板上查看就绪、阻塞与待评审状态"
+   ]
+  },
+  "sha": "f6b7ccdd5d09",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94f9f926ad15": {
+  "identity": {
+   "one_liner": "Rust 编写的原生桌面 IDE，集成编辑器、Git、终端、语言服务器与数据库工具。",
+   "review": "Neruvik 是一个用 Rust 和 egui 构建的原生桌面 IDE，面向需要在一处完成编码、版本控制与数据查询的开发者。它将编辑器、Git 历史图、PR 审查、集成终端、SQL/HTTP/Elasticsearch 客户端整合在单个窗口内，并可通过已安装的 Claude Code 或 Codex CLI 调用 AI 代理，代理修改以 diff 形式呈现且可回退。项目处于早期开发阶段，功能因平台而异；补全与导航依赖 PATH 中的语言服务器，大文件（512 KiB 以上）仅支持只读打开。",
+   "highlights": [
+    "单个 Rust 二进制，GPU 渲染的 egui 界面，提供 macOS 与 Windows 安装包",
+    "内置 PostgreSQL、MySQL/MariaDB、SQLite 驱动及 HTTP、Elasticsearch 客户端；Git 与 PR/MR 集成通过 PATH 中的 git、gh/glab 完成",
+    "可选集成 Claude Code 或 Codex CLI，AI 提议的修改以 diff 呈现、可审查回退，执行需 Git 仓库与已保存标签页"
+   ],
+   "use_cases": [
+    "需要编辑器、终端、Git 历史图与 PR 审查集中在同一窗口的日常开发",
+    "在 IDE 内直接查询 PostgreSQL、MySQL/MariaDB、SQLite 或 Elasticsearch",
+    "希望以受控方式（diff 审查、可回退）使用 Claude Code/Codex CLI 的 AI 辅助编码工作流"
+   ]
+  },
+  "sha": "94f9f926ad15",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed5fbbbf0cdb": {
+  "identity": {
+   "one_liner": "自托管家庭食谱管理应用，用 AI 从照片/PDF/网页提取食材与步骤",
+   "review": "Rezeptkiste 是一个自托管的家庭食谱盒应用：用户拍摄食谱卡片或书页照片，由 AI（Gemini、Claude 或任意 OpenAI 兼容 API）识别并整理出食材与步骤，原始照片保留。项目基于 SvelteKit 与 SQLite，以 Docker 运行，界面提供德语和英语。功能含份量换算、烹饪计时器、剩余食材查找、PDF 导出、邀请制家庭账户及可开关的附加模块（周计划、购物清单、夜备份等）；文档为德语。",
+   "highlights": [
+    "支持从照片、多页 PDF、网页链接或粘贴文本录入食谱，可识别 Fraktur 字体与旧手写体",
+    "内置份量换算、美德式旧单位转换、步骤勾选与计时器，烹饪中屏幕保持常亮",
+    "提供可开关的附加功能：烘焙模式、剩余食材找食谱、周计划、购物清单、公开分享页、PocketID（OpenID Connect）、Mealie 导入、JSON 批量导入导出、夜备份及供 Home Assistant 等读取的接口"
+   ],
+   "use_cases": [
+    "家庭自托管食谱库，成员通过邀请链接共享账户并补充内容",
+    "将手写/纸质食谱卡片和旧 cookbook 页数字化存档",
+    "通过 Docker 部署在 NAS 或家庭服务器上运行（支持 Portainer、Synology、Unraid 等模板），可选 Ollama 本地模型以控制数据流向 AI 供应商"
+   ]
+  },
+  "sha": "ed5fbbbf0cdb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

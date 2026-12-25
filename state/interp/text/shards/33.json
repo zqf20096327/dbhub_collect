@@ -3970,5 +3970,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "87417f007a69": {
+  "identity": {
+   "one_liner": "基于 Linux 沙箱的分布式代码执行评测引擎，Rust+Go 双栈实现",
+   "review": "该引擎通过 HTTP 接收不受信任的代码提交，在 cgroups v2、seccomp-bpf、网络命名空间等内核机制构建的 go-judge 沙箱中执行，并经 SSE 推送执行生命周期事件与评测结果。依赖 PostgreSQL、Redis 7 Streams 与 Redis 三级加权公平队列调度。提供 Docker Compose、Podman、Kubernetes 及 systemd 部署方式，适用于在线评测与编程教学等需批量安全运行代码的场景。",
+   "highlights": [
+    "沙箱执行基于 Linux cgroups v2（CPU/内存配额）、seccomp-bpf 系统调用过滤、PID 限制、只读根文件系统与 wall-clock 看门狗计时器",
+    "通过 SSE 通道实时推送 QUEUED/COMPILING/RUNNING/TEST_RESULT/VERDICT 状态事件，支持自动重连与事件回放",
+    "支持交互题（pipeMapping 双向通信）、多文件项目、自定义 checker，以及按 SHA-256 哈希跨节点缓存的编译产物；失败任务经重试阈值后路由至专用死信队列流"
+   ],
+   "use_cases": [
+    "竞赛/教学在线评测系统（OJ）的代码执行与判题后端",
+    "需要多租户隔离运行不受信任代码的批量评测服务",
+    "支持交互式题目与自定义 special judge 的评测平台集成"
+   ]
+  },
+  "sha": "87417f007a69",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f5539d79e194": {
+  "identity": {
+   "one_liner": "面向编码代理的MCP控制平面，用SQLite管理循环状态、门禁与记忆。",
+   "review": "LilCaddie是一个面向编码代理的控制平面，通过MCP服务器、hooks与CLI将循环状态、门禁检查和记忆存放在仓库旁的SQLite文件中，供Claude Code、Codex、Gemini CLI、OpenCode、GitHub Copilot CLI等多个工具共享。代理需申请推进阶段，由工具自身运行确定性门禁判定完成与否。项目处于早期，仅Claude Code经过实际驱动验证。安装方式为npm全局安装后运行install命令接入各工具。",
+   "highlights": [
+    "提供循环（loops）、确定性门禁（gates）、记忆、上下文与哈希链式ledger五类状态管理，并支持ledger verify校验",
+    "通过MCP、hooks、skills与命令接入多个编码代理工具，提供18个预置循环与自定义JSON循环、自定义门禁模块",
+    "包含工作队列、Docker沙箱无人值守运行、带签名的人工审批、dashboard查看器与CI门禁集成"
+   ],
+   "use_cases": [
+    "需要将一项工作跨多个代理工具接力延续、在SQLite中保留记忆与状态的团队",
+    "希望由工具自身运行测试与检查、代理必须通过门禁并附证据才能标记阶段完成的流程",
+    "需要在阶段推进处等待人工审批、预算控制或按OWASP等规则包执行固定检查的开发流程"
+   ]
+  },
+  "sha": "f5539d79e194",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

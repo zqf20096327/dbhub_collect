@@ -4403,5 +4403,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "20d5c6971322": {
+  "identity": {
+   "one_liner": "单二进制自托管平台，兼容 Cloudflare Workers 编程模型",
+   "review": "open-compute 是一个以单个 Rust 二进制交付的自托管平台，在自有机器上运行 Cloudflare Workers 兼容的编程模型（module workers、bindings、cf 工作流）。内置 workerd 运行时、控制面 ocd、调度器，元数据存于内嵌 SQLite，对象默认存本地文件系统，可选 S3 兼容存储。KV、D1、R2、Durable Objects、Queues 等部分产品为完整支持，Workers AI、Hyperdrive 等列于部分支持或尚未支持清单；官方发布覆盖 macOS ARM64、Linux x64/ARM64 与 Windows x64。",
+   "highlights": [
+    "提供 Workers、KV、R2、D1、Durable Objects、Queues、Cron、Workflows、Cache、Images、Vectorize、AI Search 等绑定，并通过 /client/v4 API 暴露管理接口",
+    "内嵌校验过的 workerd fork 运行 Worker，SQLite 持有平台元数据，部署为不可变的内容寻址单元，回滚通过移动指针实现",
+    "ocd 与 workerd 仅通过 loopback 通道通信，租户能力在 capability 层强制隔离；测试套件跟踪 2,256 个稳定 API 成员，十个产品与真实 Cloudflare 逐请求比对"
+   ],
+   "use_cases": [
+    "在自有单机基础设施上运行标准 module workers 代码及其既有 bindings",
+    "需要本地部署且不想引入 Kubernetes、Redis 或外部数据库的 Workers 运行环境",
+    "使用 cf CLI 与 Vite 插件工作流进行开发、构建并部署到本地或远程实例"
+   ]
+  },
+  "sha": "20d5c6971322",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

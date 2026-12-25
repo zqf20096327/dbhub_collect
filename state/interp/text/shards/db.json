@@ -3625,5 +3625,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "df20f32e1231": {
+  "identity": {
+   "one_liner": "为 AI 代理提供可瞬时分支的 Postgres 兼容数据库，Rust 实现写时复制",
+   "review": "Kvist 是用 Rust 从零编写的 Postgres 协议兼容数据库，为每个 AI 编码代理创建独立分支，代理通过独立连接串操作副本，出错可删除或重置分支而不影响主库。分支基于写时复制实现，创建快、磁盘占用小。作者明确说明其不支持扩展、触发器与 PL/pgSQL，pgbench 下性能低于 PostgreSQL，需自行评估适用性。",
+   "highlights": [
+    "支持瞬时创建数据库分支，分支仅存储变更数据，可重置或删除",
+    "兼容 Postgres 协议，可用 psql、Drizzle、node-postgres 等工具连接",
+    "内置向量搜索与全文搜索，索引随分支复制；完整版提供 REST API、Web 仪表盘与 TTL 自动删除"
+   ],
+   "use_cases": [
+    "为每个 AI 编码代理提供可隔离、可丢弃的独立数据库分支",
+    "代理任务结束后需要将分支重置或删除、避免污染主数据的开发流程",
+    "通过 REST API 或 AGENTS.md 指令让代理自行创建限时分支的自托管环境"
+   ]
+  },
+  "sha": "df20f32e1231",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9430b30c1815": {
+  "identity": {
+   "one_liner": "加拿大35+城市公交实时地图与可靠性记录站，GTFS-RT采集加DuckDB查询",
+   "review": "该项目采集加拿大各公交机构的GTFS和GTFS-Realtime数据，以Python写入Cloudflare R2上的原始存储，调度任务生成每日Parquet表，通过只读DuckDB和DuckLake目录提供查询，SvelteKit网站以英法双语展示实时车辆、地图和线路可靠性记录。没有数据库服务器，原始数据与干净表均在R2上；各机构通过YAML配置文件定义。本地开发无需数据库或API密钥。源代码采用MIT许可。",
+   "highlights": [
+    "Python采集程序按机构YAML配置轮询GTFS-RT数据流，每日Parquet表存于Cloudflare R2，DuckDB可经只读DuckLake目录通过HTTPS查询",
+    "各城市清理任务在独立进程运行，单个城市失败不影响其他城市；机构未发布的数值显示为unknown而非估算",
+    "双语网站（英/法）使用SvelteKit、MapLibre和DuckDB-WASM，/download页面可在浏览器内直接运行SQL"
+   ],
+   "use_cases": [
+    "查看加拿大35+城市公交实时车辆位置、行程与告警快照",
+    "查询线路、站点和全网的历史准点率、车队供给、缺数与GPS位置核查等记录",
+    "下载每日Parquet开放数据或用浏览器内DuckDB-WASM自行运行SQL分析"
+   ]
+  },
+  "sha": "9430b30c1815",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2403f270d68d": {
+  "identity": {
+   "one_liner": "Rust 的 PostgreSQL 专用 OMM（对象模型管理器）。",
+   "review": "Elephantry 是面向 Rust 的 PostgreSQL 专用对象模型管理器（OMM），用于从简单到复杂的查询场景。它通过 feature flags 提供可选能力，如 r2d2 连接池、rocket/actix 集成、serde 序列化，以及 bit、json、geo、ltree 等多种 PostgreSQL 类型的映射。README 未提及迁移工具，安装方式参考其 quickstart 文档。",
+   "highlights": [
+    "支持 r2d2 连接池、rocket 与 serde 等可选集成（feature flags）",
+    "支持多种 PostgreSQL 类型映射，包括 json、geo、ltree、xml、multirange（pg14）等",
+    "提供 inspect 模块用于检查数据库结构"
+   ],
+   "use_cases": [
+    "Rust 后端应用中执行 PostgreSQL 的简单或复杂查询",
+    "使用 rocket 或 actix 构建 Web 应用并进行数据库操作",
+    "需要对 PostgreSQL 特有类型（如 ltree、geo、net）进行 Rust 类型映射的项目"
+   ]
+  },
+  "sha": "2403f270d68d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fac159fe9a15": {
+  "identity": {
+   "one_liner": "缓存 Django 数据库迁移状态，使 CI 与本地测试仅在迁移变化时重新执行迁移",
+   "review": "这是一个 Django 应用包，通过 migrateci 命令执行全部迁移并生成 migrateci-* 转储缓存文件，存在缓存时直接恢复数据库而跳过迁移。面向需要在 CI 和本地开发中反复运行迁移测试的 Django 项目，支持 Django test 与 pytest-django 插件方式。限制包括：sqlite3 内存测试库不可用需配置测试库名，Oracle 不支持并行测试，pg_dump/mysqldump/mysql 客户端工具需另行安装。",
+   "highlights": [
+    "提供 migrateci 命令，将迁移后的数据库状态转储为缓存文件，存在缓存时跳过重复迁移",
+    "支持 Django test --keepdb 与 pytest-django（--migrateci --reuse-db）两种工作流，并支持 --parallel 并行测试数据库准备",
+    "通过 MIGRATECI_STORAGE 设置可使用任意 Django STORAGES 后端（如 S3）缓存文件，新增迁移时仅运行新增部分；MIGRATECI_DEPTH 控制缓存查找深度"
+   ],
+   "use_cases": [
+    "CI 流水线中减少每次构建重复执行全部迁移的时间",
+    "本地开发中缓存测试数据库状态",
+    "使用 pytest-xdist 或 Django --parallel 进行并行测试的数据库准备"
+   ]
+  },
+  "sha": "fac159fe9a15",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e0eb6eef63da": {
+  "identity": {
+   "one_liner": "单二进制本地代码库上下文引擎，为 AI 编码代理提供符号级索引与 MCP 查询。",
+   "review": "bctx 是一个用 Blood 语言编写的本地代码库上下文索引引擎，面向 AI 编码代理。运行 bctx index 后，它将符号、调用边写入嵌入式 SQLite（含 FTS5），通过 stdio JSON-RPC 2.0 MCP 服务器或 CLI 提供 repo_map、context_slice、impact_radius、fast_search 四个工具，查询结果按 max_tokens 预算截断。需安装 Blood v0.0.23 构建，生成约 6.2 MB 二进制。",
+   "highlights": [
+    "通过 stdio MCP（2024-11-05 规范）与 CLI 提供 4 个按 token 预算截断的工具：repo_map、context_slice、impact_radius、fast_search",
+    "支持 TypeScript/JS、Python、Blood 三类语言的结构扫描，增量索引基于 mtime_ns+size 快速路径并以 FNV-1a 校验，支持 .gitignore 与二进制检测",
+    "内嵌 Web 控制台（bctx ui），提供统计、搜索、影响图（SVG）与 2 秒轮询遥测接口"
+   ],
+   "use_cases": [
+    "让支持 MCP 的代理（Claude Code、OpenCode、Cursor）在不整文件读取的情况下获取符号定义、调用图与下游影响",
+    "在本地为大型 TS/Python 仓库建立离线符号与调用关系索引（.bctx/index.db）",
+    "通过 CLI 或 Web UI 检查函数的调用方/被调方与影响半径"
+   ]
+  },
+  "sha": "e0eb6eef63da",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

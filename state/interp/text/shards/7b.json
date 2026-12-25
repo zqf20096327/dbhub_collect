@@ -4629,5 +4629,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "adda218a2e95": {
+  "identity": {
+   "one_liner": "面向台湾中小学的单校自架排课与调代课系统，含 OR-Tools 自动排课引擎",
+   "review": "这是一个为台湾国小、国中、高中职设计的开源（AGPL-3.0）Web 排课与调代课系统，围绕教学组长的日常工作流程设计。功能涵盖学期基础数据、手动拖拽排课与自动排课（OR-Tools CP-SAT 引擎）、请假代课调课处理、钟点统计与课表导出。通过 Docker Compose 部署于校内单台主机，数据库为 PostgreSQL 16，前端 Vue 3、后端 FastAPI。README 说明其为单校部署，不支持多租户 SaaS，硬件最低需求 2 核 4GB。",
+   "highlights": [
+    "提供手动拖拽排课与基于 OR-Tools CP-SAT 的自动排课，含 H1–H10 硬约束、S1–S8 软约束加权和无解时的冲突定位说明",
+    "支持请假登记、代课推荐、调课验证、站内与 Email 通知确认、A4 公告打印及月结钟点 Excel 统计",
+    "通过一键安装脚本或 Docker Compose 部署，支持 x86-64 与 ARM64（NAS/树莓派），课表可导出 Excel/PDF/PNG"
+   ],
+   "use_cases": [
+    "台湾中小学教务处在学期初建立配课、进行手动或自动排课并发布全校课表",
+    "学期中登记教师请假、指派代课、办理调课并打印通知单与统计钟点",
+    "学校信息人员在本地服务器或 NAS 上自架部署，数据留存校内"
+   ]
+  },
+  "sha": "adda218a2e95",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba44c3164a7a": {
+  "identity": {
+   "one_liner": "基于 llama.cpp 的本地推理基准测试平台，含拟合计算器与共享结果库",
+   "review": "LlamaToaster 是一个面向 llama.cpp 用户的基准测试与参数选型工具。它在用户自己的机器上运行 llama-bench/llama-server，测量 prefill 与生成速度，并通过只下载 GGUF 头（10–15 MB）在下载前判断模型能否装入内存。项目提供托管实例（封闭测试，需 GitHub 账号审批）和完全自托管两种运行方式；托管模式下测试数据会上传到共享数据库。自托管实例独立运行，不参与共享数据。",
+   "highlights": [
+    "通过只拉取 GGUF 头并运行 llama.cpp 的 llama-fit-params，在不下载完整模型文件的情况下检测模型能否装入当前可用内存",
+    "支持 Windows、Linux、macOS 及 llama.cpp 官方发布的 CPU、Vulkan、CUDA、ROCm、SYCL、OpenVINO、Metal 后端，可测试全部 64 种 K/V 缓存类型组合",
+    "索引约 400 万个 Hugging Face GGUF 文件（按 sha256 键），测试结果写入共享 SQLite 数据库，可通过 AI 助手以自然语言查询聚合数据"
+   ],
+   "use_cases": [
+    "在下载 20–30 GB 的 GGUF 模型前，先判断其能否在自己的 GPU/CPU 机器上运行",
+    "在自己硬件上扫描上下文长度、层数、flash attention、K/V 缓存类型、CPU 线程等参数组合，找到可用的 llama-server 启动参数",
+    "向共享基准测试数据库贡献数据点，或查询其他硬件上同类模型的实测结果"
+   ]
+  },
+  "sha": "ba44c3164a7a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a95a1d11942": {
+  "identity": {
+   "one_liner": "Material Design 风格博客系统，内置本地 AI 评论审核与 Docker Compose 部署",
+   "review": "基于 Java 17 + Spring Boot 3.2.6 与 Vue 3 的个人博客系统，数据层使用 PostgreSQL、Redis 与 MinIO。通过本地 Laya 服务加载 play-way-v9 模型对评论做通过/拒绝/人工复核三态判定，离线运行、纯 CPU 推理。包含口令文件柜、可配置看门狗组件与外观后台热更新，经 Docker Compose 编排六个服务一键部署。适合希望本地化部署并内置评论审核能力的个人站点使用者。",
+   "highlights": [
+    "内置 Laya 推理服务加载 play-way-v9 模型，对评论按违规、广告、诈骗三个维度打分并输出三态判定，纯 CPU 运行、不调用外部 API",
+    "前台博客与管理后台为两套独立 Vue 3 工程，站点主题、Banner、点击特效等外观配置支持后台热更新",
+    "支持口令文件柜（文本≤100KB、文件≤50MB，可设有效期与取件次数），对象存储统一 S3 协议兼容 MinIO/OSS/COS/OBS/AWS"
+   ],
+   "use_cases": [
+    "需要本地化部署、评论数据不出内网的个人博客站点",
+    "需要在普通 CPU 服务器上运行离线内容审核的评论系统",
+    "需要文本或文件口令寄取功能的站点运营场景"
+   ]
+  },
+  "sha": "2a95a1d11942",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "463a8ce3a235": {
+  "identity": {
+   "one_liner": "面向 MySQL/PostgreSQL/Oracle/Redis 的 MCP 数据库服务，提供持久连接与 SQL 会话连续性。",
+   "review": "该服务是一个通过 stdio 运行的 MCP 服务器，供 Codex、Claude Code 等 AI 客户端连接 MySQL、PostgreSQL、Oracle、Redis。它以 JSON 文件配置多目标连接，提供显式 connect/disconnect 的会话机制，会话内保留变量、临时表、当前 schema 和事务状态；写入操作默认只读关闭，非查询语句需客户端交互审批。需 Node.js 24 以上，配置值不支持 ${VAR} 变量展开。",
+   "highlights": [
+    "提供约 25 个 MCP 工具，覆盖连接管理、事务控制、schema/表/索引检查、只读查询、非查询语句执行与 MySQL 脚本执行（UTF-8，最大 2 MiB）",
+    "支持显式持久会话与 SQL 事务连续性，会话内变量、临时表与当前 schema 跨操作保留",
+    "配置支持只读开关、写操作交互审批、自动重载与无效配置回退；Web 配置界面默认关闭且仅绑定 127.0.0.1"
+   ],
+   "use_cases": [
+    "在 AI 客户端中查询、检查和分析 MySQL、PostgreSQL、Oracle 数据库结构与运行状态",
+    "通过 Redis 工具读取字符串/哈希键值并执行 SCAN、连通性检查",
+    "在受审批控制的模式下执行 DML、DDL 及整段 SQL 脚本"
+   ]
+  },
+  "sha": "463a8ce3a235",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

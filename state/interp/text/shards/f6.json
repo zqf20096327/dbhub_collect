@@ -4414,5 +4414,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d0267a380067": {
+  "identity": {
+   "one_liner": "浏览器端数据库 IDE，以容器部署在数据所在网络，通过 provider 包接入多类引擎",
+   "review": "LibreDB Studio 是面向团队的浏览器数据库 IDE，可部署为容器、Helm chart、OpenShift operator 或嵌入自有应用，从内网访问数据库以避免端口暴露。功能含 Monaco 编辑器、结果网格、ER 图、AI 代理（只读查询）与审计日志，均随 MIT 许可发布。非 localhost 访问需 HTTPS 或关闭安全 cookie。",
+   "highlights": [
+    "通过 provider 包接入 SQL/NoSQL 数据库、消息中间件、对象存储及工业协议（如 OPC UA、Modbus、SNMP）",
+    "提供 schema 感知补全的 Monaco 编辑器、虚拟化结果网格、ER 图、schema diff 与迁移 DDL",
+    "包含 SSO（OIDC）、双因子与 passkey、角色管理、审计日志，以及默认关闭的 MCP 服务器和可接 Gemini/OpenAI/Ollama 的只读 AI 代理"
+   ],
+   "use_cases": [
+    "在 Kubernetes/OpenShift 上集中管理团队的多引擎数据库连接与权限",
+    "数据库端口不暴露公网、由部署在数据旁的容器统一访问的运维场景",
+    "将数据库编辑器嵌入自有 React 产品，或通过 MCP 让内部 AI 客户端只读查询 schema"
+   ]
+  },
+  "sha": "d0267a380067",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98261acf9d1b": {
+  "identity": {
+   "one_liner": "Go 编写的嵌入式图数据库，基于 bbolt 存储，支持 Cypher 查询与流式构建器",
+   "review": "GoraphDB 是用 Go 实现的嵌入式图数据库，底层采用 bbolt（B+树键值存储），提供 Cypher 查询子集、链式查询构建器、图算法和带 Web 管理界面的服务端。面向需要在 Go 项目内嵌图存储的开发者，可单机运行，也支持可选哈希分片与 Raft 复制。限制方面：Cypher 为子集，DurabilityBounded 模式在断电时可能丢数据或损坏文件。",
+   "highlights": [
+    "基于 bbolt 存储，通过 MVCC 支持并行读查询，支持 BFS/DFS/最短路径/连通分量等图算法",
+    "支持 Cypher 读写（含索引执行、聚合、EXPLAIN/PROFILE、参数化查询）及向量搜索与 BM25 文本/混合搜索",
+    "支持 Raft 复制、可选哈希分片、唯一约束、事务 API，并提供包含 Cypher 编辑器与图视图的管理控制台"
+   ],
+   "use_cases": [
+    "Go 应用中嵌入有向标签图存储，管理节点与带属性边",
+    "需要 Cypher 查询、图遍历与最短路径计算的应用",
+    "需要集群复制、备份与 Web 管理界面的图数据服务部署"
+   ]
+  },
+  "sha": "98261acf9d1b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fb75dcf3828": {
+  "identity": {
+   "one_liner": "C++26 游戏平台，含 OpenGL 桌面客户端、Studio 编辑器与 REST 后端",
+   "review": "Klyro 是一个 Roblox 风格的游戏平台项目，包含 C++ 编写的 OpenGL 3D 桌面客户端、内置 Studio 编辑器与 KlyroScript 脚本语言，以及基于 SQLite 的 C++ REST 后端。平台提供账号、游戏房间多人同场、资产经济、好友群组、聊天与管理审核等功能。后端可经 Docker 或 CMake 部署，Windows 构建附带自更新安装器；描述中提及 C++26，但后端构建说明实际要求 C++20 编译器。",
+   "highlights": [
+    "提供账号、游戏创建与发现、多人游戏房间、资产经济、好友、群组、消息与管理审核的 REST API",
+    "OpenGL 3D 桌面客户端集成 Studio 编辑器与受边界限制的 Lua 风格 KlyroScript 脚本语言",
+    "后端基于 C++20 与 SQLite，支持 Docker Compose 部署；Windows 构建包含自包含安装器与启动时自动更新"
+   ],
+   "use_cases": [
+    "部署自托管的多人游戏平台服务",
+    "使用 Studio 编辑器与脚本语言创建和联调 3D 场景游戏",
+    "搭建含账号、经济与内容审核流程的社区游戏站点"
+   ]
+  },
+  "sha": "6fb75dcf3828",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7cad4add6c7d": {
+  "identity": {
+   "one_liner": "基于 Django 的全栈求职招聘平台，支持角色权限与云存储简历。",
+   "review": "JobConnect 是一个用 Django 构建的求职招聘网站：求职者可浏览职位、管理档案、上传简历并投递，招聘方可发布职位、查看申请并更新状态。数据存于 TiDB（MySQL 兼容），简历存于 Cloudinary，静态文件用 WhiteNoise，部署在 Render。本地运行需配置 .env（Django、数据库、Cloudinary、邮件设置）后执行 migrate 与 runserver。README 标明其为作者的个人作品集项目。",
+   "highlights": [
+    "提供候选人与招聘方双角色权限，支持注册登录、职位投递、简历上传与受保护的简历下载访问",
+    "招聘方可将申请状态更新为 Pending、Shortlisted、Rejected、Selected，并包含重复投递拦截与表单校验",
+    "技术栈包含 Django、TiDB（MySQL 兼容）数据库、Cloudinary 文件存储、WhiteNoise 静态文件，部署于 Render 并提供在线演示地址"
+   ],
+   "use_cases": [
+    "求职者浏览、搜索、收藏职位并投递简历管理个人档案",
+    "招聘方发布与管理职位、查看申请者并跟踪申请状态",
+    "作为 Django 全栈开发（认证、云存储、TiDB 集成、Render 部署）的参考实现"
+   ]
+  },
+  "sha": "7cad4add6c7d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

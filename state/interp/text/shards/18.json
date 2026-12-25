@@ -3832,5 +3832,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3e21a37564b5": {
+  "identity": {
+   "one_liner": "chconn 是基于原生 TCP 协议的纯 Go ClickHouse 数据库驱动",
+   "review": "chconn 是一个纯 Go 实现的 ClickHouse 驱动，通过原生 TCP 协议通信，要求 Go 1.27 及以上。它面向需要列式批量读写数据的 Go 开发者，提供泛型列类型、面向行的 Query/Scan、结构体扫描、连接池、LZ4/ZSTD 压缩与 TLS 等能力。v3.1.0 起泛型包装类型按需编译，API 有不兼容变更（如方法不再可作为值使用），FixedString 超长插入会报错。",
+   "highlights": [
+    "提供列式与行式两种读写接口，支持泛型列类型及 Nullable/Array/LowCardinality/Map/Tuple/Nested/JSON 等类型映射",
+    "支持参数化查询、流式插入、连接池（chpool）、LZ4/ZSTD 压缩与多种 SSL 模式",
+    "附带 chgen 代码生成工具，可从 ClickHouse 表生成 Go 模型结构与列样板代码"
+   ],
+   "use_cases": [
+    "需要按列批量插入或分块读取 ClickHouse 大批量数据的 Go 应用",
+    "希望将查询结果按字段名/位置映射到 Go 结构体的服务",
+    "需要生成表对应 Go 列代码或使用连接池与 TLS 连接 ClickHouse 的项目"
+   ]
+  },
+  "sha": "3e21a37564b5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80c12dbd7ecd": {
+  "identity": {
+   "one_liner": "基于Apple Intelligence在设备端运行的文档问答RAG应用，答案附来源引用。",
+   "review": "OpenIntelligence 是一款运行在 iPhone、iPad 和 Mac 上的文档问答应用。用户导入 PDF、Office 文件、扫描件、录音、代码或纯文本，应用在本地完成读取、索引、混合检索（BM25 与 Granite 嵌入）、重排和答案校验，答案附来源段落引用。答案生成使用 Apple 端侧模型，经用户许可可用 Private Cloud Compute。要求设备支持 Apple Intelligence（iOS/iPadOS/macOS 26+，PCC 需 27），代码以 MIT 许可公开。",
+   "highlights": [
+    "在设备端完成文件读取、索引、检索（SQLite FTS5 BM25 与 Granite 嵌入）、重排与答案校验，支持离线使用",
+    "答案附来源段落引用及页码，文档不包含答案时输出说明而非编造",
+    "提供 Standard、Deep Think、Maximum 三种问答模式及 On-Device、PCC、Hybrid 三种路由"
+   ],
+   "use_cases": [
+    "对本地医疗、法律、财务等个人文档进行离线问答检索",
+    "从研究报告、合同等文档中定位条款、数值和定义",
+    "通过 Siri、快捷指令、Spotlight 等系统入口查询文档库内容"
+   ]
+  },
+  "sha": "80c12dbd7ecd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2700a442d9dc": {
+  "identity": {
+   "one_liner": "自托管网络配置备份门户，集成 SNMP 监控、DCIM 机架图与 FreeRADIUS AAA。",
+   "review": "BdREN VAULT 是一个基于 Python、Django 和 PostgreSQL 的自托管网络配置管理平台，通过 SSH（Netmiko）对 Cisco、Huawei、Juniper、MikroTik、Fortinet 等厂商设备进行定时与按需配置备份，保留每个版本并支持逐行 diff；同时提供 SNMPv2c 硬件与端口监控、DCIM 机架立面图，以及由 FreeRADIUS 独立应答的设备登录 AAA 控制。设计上只读设备状态（SNMP 不发送 SET）。README 显示其在生成数据上以 20,000+ 设备、30,000+ RADIUS 用户规模做过测试。",
+   "highlights": [
+    "支持对 Cisco、Huawei、Juniper、MikroTik、Fortinet、Arista、HPE、BDCOM、V-SOL、TP-Link 等设备的 SSH 配置备份，保留全部版本并带 SHA-256 校验，支持任意两版本逐行比较与 CSV/PDF 变更报告",
+    "内置纯 Python 实现的只读 SNMPv2c 客户端（GET/GETNEXT/GETBULK），采集电源、CPU 利用率、端口 Up/Down 遥测并产生告警；DCIM 模块支持前后立面、U 位、空间与电力预算及 PDF 导出",
+    "FreeRADIUS 独立于 Web 门户应答设备登录，提供会话日志记录每次登录的命令；配置快照在磁盘上做认证加密，SSH 并发数可配置（默认 50，上限 200）"
+   ],
+   "use_cases": [
+    "网络团队需要集中定时备份多厂商交换机、路由器、防火墙和 OLT 的运行配置并追踪变更",
+    "需要通过 RADIUS 对设备登录做分级别、分设备的访问控制并留存命令级会话审计",
+    "机房管理需要维护机柜立面图、资产挂载与空间/电力容量规划，同时用 SNMP 监控硬件健康"
+   ]
+  },
+  "sha": "2700a442d9dc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

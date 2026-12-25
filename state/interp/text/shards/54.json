@@ -4404,5 +4404,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "df65af43344c": {
+  "identity": {
+   "one_liner": "基于 Rust 与 ratatui 的终端数据库 TUI 客户端，以单个可移植二进制分发",
+   "review": "tablecli 是一个运行于终端的数据库浏览与查询界面，用 Rust 编写并编译为约 15 MB 的单个二进制，无需 Python 或运行时。它通过适配器连接 SQLite、PostgreSQL、MySQL/MariaDB、DuckDB 等数据库，也可打开本地数据文件、文件夹或 S3 桶；DuckDB 与 MongoDB 由独立的伴随程序加载。结果以虚拟化网格流式渲染，支持 macOS、Linux，Windows 构建为预览状态。",
+   "highlights": [
+    "提供 SQL 编辑器（schema 感知补全、vim 键位、EXPLAIN 树）、结果网格（排序、过滤、编辑单元格、JSON 树）与目录/ER 图浏览",
+    "支持模式 diff 生成迁移脚本、图表渲染、连接仪表盘（会话、锁、慢查询）以及 CSV/JSON/Markdown/INSERT/Parquet 导出",
+    "凭据存入 OS 钥匙串，提供只读模式与生产连接写确认；可用 -e 参数或管道 SQL 以 CLI 方式输出 CSV、JSON 或表格"
+   ],
+   "use_cases": [
+    "在 SSH 或最小容器环境中浏览与查询 SQLite、Postgres、MySQL、DuckDB 等数据库",
+    "用 SQL 查询本地或 S3 上的 CSV、Parquet、JSON 数据文件",
+    "在 CI 中以 --diff 或 -e 的无 TUI 模式比较 schema 或执行查询"
+   ]
+  },
+  "sha": "df65af43344c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fbe5e528e2b7": {
+  "identity": {
+   "one_liner": "基于 Robinhood 引擎的 Lustre/POSIX 文件系统策略引擎与元数据镜像，Rust 重写",
+   "review": "Lamplighter 是 CEA Robinhood 策略引擎的分叉，核心引擎以 Rust 重写，数据库与配置文件兼容 Robinhood 3.2。它将文件系统元数据镜像到 MariaDB/MySQL，运行 purge、archive、rmdir、checksum 等基于属性的策略，提供 lux-find、lux-du 等只读工具和 Web UI。面向大型 Lustre/POSIX 文件系统的管理员与数据管理者。Lustre/HSM 尚未在真实 HSM 上运行过。",
+   "highlights": [
+    "在 MariaDB/MySQL 中维护文件系统元数据副本，沿用 Robinhood 3 的数据库 schema、配置文件语法，并提供 lamplighter-compat 包保留 rbh-find 等旧命令名",
+    "支持基于属性的策略（purge、archive、rmdir、checksum 等），跟随 Lustre MDT changelog，扫描可达数亿条目",
+    "Web UI 包含 Policy Editor（表单创建、预选数量预览、双人审批）、按用户/组的用量与冷数据报告、按计划的 CSV/JSON 报表导出，支持 Keycloak 单点登录和目录密码登录"
+   ],
+   "use_cases": [
+    "运行 Lustre 的 HPC 站点需要将元数据镜像入库并执行 purge、archive 等存储管理策略",
+    "数据管理者需查看各用户/组的用量、冷数据持有者并导出联系人清单",
+    "运行 Robinhood 的站点想在共享数据库副本上试用工具而不转换数据库或配置"
+   ]
+  },
+  "sha": "fbe5e528e2b7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

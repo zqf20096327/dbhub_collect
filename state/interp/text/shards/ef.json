@@ -4505,5 +4505,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6120fbe0f4ba": {
+  "identity": {
+   "one_liner": "将 Jira/Confluence 镜像到本地 SQLite 文件，支持 SQL 查询与 MCP。",
+   "review": "gadak 是一个单二进制工具，把用户选定的 Jira Cloud、Jira Server/Data Center 或 Linear 的 issue、评论、历史及 Confluence 页面同步为本地一个 SQLite 文件，支持桌面应用、浏览器（gadak serve）、CLI 和 MCP 四种访问方式，供需要离线搜索和 SQL 聚合查询的开发者使用。写操作先提交到源站，镜像随后刷新；首次全量同步较慢，之后默认每 60 秒增量同步。项目为 0.x 版本，由单一维护者开发，Windows 桌面版需从 Microsoft Store 安装。",
+   "highlights": [
+    "将选定项目与空间的 issues、评论、历史和 wiki 页面镜像为一个本地 SQLite 文件，索引后可无网络查询",
+    "支持 SQL 查询（含 JQL 不支持的 GROUP BY 聚合），并提供桌面应用、浏览器 UI、CLI 和 MCP 四种访问方式",
+    "写操作先送达 Jira 源站，镜像在源站接受后刷新，不排队；无遥测，凭据存于 0600 权限的配置文件，不进入 SQLite 或日志"
+   ],
+   "use_cases": [
+    "需要用 SQL 对 Jira backlog 做聚合统计（如按 epic 统计未解决 issue 数）的场景",
+    "让编码代理通过 CLI 或 MCP 查询本地镜像（支持 Claude Code、Codex、Cursor 等，按项目/空间限定可见范围）",
+    "无网环境下的本地全文搜索，以及通过 Tailscale 在手机浏览器访问同步内容"
+   ]
+  },
+  "sha": "6120fbe0f4ba",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

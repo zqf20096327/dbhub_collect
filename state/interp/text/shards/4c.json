@@ -4565,5 +4565,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b67c4d57fa26": {
+  "identity": {
+   "one_liner": "独立 Rust 实现的分析型 SQL 引擎，目标兼容 DuckDB 2.0.1 契约。",
+   "review": "roastedDuck 是用 Rust 编写的进程内分析型 SQL 引擎，目标对齐 DuckDB 2.0.1 的 SQL、存储及部分客户端契约，提供 CLI、Python、Go、Swift、C API 和 ADBC 接口。适用于需要在 Rust 进程中运行 DuckDB 兼容分析查询的场景。项目处于公开预览阶段，不支持 Windows 与 Intel Mac，iOS 仅在模拟器上运行过；基准显示其内存占用更低但单查询耗时更长。",
+   "highlights": [
+    "通过差异化测试验证：DuckDB 全部 7,024 个 SQL 测试文件，macOS 上 6,953 通过、42 跳过、29 失败",
+    "内嵌 httpfs、aws、azure 等扩展，支持 HTTP/S3/R2/GCS/HuggingFace/Azure 文件访问，经 LOAD 启用",
+    "提供 FTS（BM25、短语与容错搜索）与 VSS（HNSW 最近邻索引），索引可与 DuckDB 在同一数据库文件中互换使用"
+   ],
+   "use_cases": [
+    "需要以 Rust 运行 DuckDB 兼容 SQL 分析查询的进程内场景",
+    "通过 Python（roastedduck 包，import duckdb）或 CLI 执行分析查询",
+    "对内存占用敏感、可接受部分查询耗时增加的分析负载"
+   ]
+  },
+  "sha": "b67c4d57fa26",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1cc0852ec9d": {
+  "identity": {
+   "one_liner": "每日用 Claude 筛选并双语摘要 AI 论文与社区帖子的站点",
+   "review": "该项目用 Claude Haiku 按评分标准筛选 arXiv 论文与 HN/Reddit 帖子，每日最多 2 篇论文、10 条帖子，经单次 JSON 响应同时生成韩英摘要后发布到 Next.js 网站、RSS、邮件通讯和 Slack。技术栈为 Next.js 15、Drizzle ORM、Turso 数据库，部署在 Cloudflare。运行依赖 Anthropic API Key 或 Claude Code 订阅，摘要调用有每日上限。",
+   "highlights": [
+    "英文与韩文摘要由同一次 JSON-schema 模型调用生成，无独立翻译步骤",
+    "筛选按论文、Hacker News、Reddit 三套评分标准分别执行，判定结果缓存 15 天",
+    "支持网站、RSS、邮件通讯（Resend）与 Slack 多渠道分发"
+   ],
+   "use_cases": [
+    "开发者每天限量获取 AI 论文与社区动态并附应用建议",
+    "搭建带双语内容的 arXiv 论文摘要站点",
+    "部署包含收集、摘要、分发流水线的个人订阅服务"
+   ]
+  },
+  "sha": "a1cc0852ec9d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e42a198e1f5f": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Cloudflare Workers/D1 的竞赛编程题库与每日挑战平台，含自托管 Rust 评测服务",
+   "review": "该项目为 CodeChef PESUECC 学生社团构建 Web 平台，提供落地页、学生作品集、每日一题竞技场和实时排行榜。前端用 Next.js App Router 经 OpenNext 适配器部署到 Cloudflare Workers，题目存于 D1 数据库，通过浏览器管理台或 JSON 种子脚本发布，无需重新部署。代码评测由隔离 Linux VM 上的沙箱 Rust 服务执行，按时间/内存限制返回判定结果。本地开发仅需 Node.js 22 与 npm ci。",
+   "highlights": [
+    "题目存于 Cloudflare D1，通过 /admin 管理台或经 schema 校验的 JSON 种子脚本写入，发布无需重新部署；隐藏测试用例不入公共仓库",
+    "自托管 Rust 评测服务在隔离 Linux VM 上运行，每次提交在独立进程中执行并施加时间/内存限制，返回 AC/WA/TLE/MLE/RE/CE 判定",
+    "本地开发使用本地 SQLite 文件并自动应用迁移，无需配置数据库即可运行；构建经 OpenNext 适配器用 Wrangler 部署到 Cloudflare Workers"
+   ],
+   "use_cases": [
+    "学生社团或学校运维每日编程挑战与练习题库",
+    "需要基于数据库排期每日题目并配合隐藏测试自动评测的场景",
+    "寻找标注 good first issue 的开源项目参与贡献的入门开发者"
+   ]
+  },
+  "sha": "e42a198e1f5f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4982b6ba0458": {
+  "identity": {
+   "one_liner": "开源本地优先的个人工作记忆层，以 SQLite 存原文并经 MCP/CLI 供 Agent 查询",
+   "review": "memlog 是运行于 macOS 与 Windows 的开源本地工具，将聊天、会议录音、工单与 AI 会话记录存入本机 SQLite，通过 MCP 服务、JSON CLI 和本地 Web 控制台（memlog ui）供任意 Agent 按原文检索。采集与检索均在本地完成，后台不调用云端模型；聊天来源默认停用，Slack 与 QQ 接入为非官方方式。面向需要跨工具追溯工作上下文的开发者。",
+   "highlights": [
+    "提供关键词加本地向量（Ollama + bge-m3）混合检索，返回带时间与来源的原始记录",
+    "遵循插件契约（manifest.toml + plugin.py）接入新数据源，不改核心代码",
+    "输出 stdio MCP 服务、Prompt Hook 与只读 JSON CLI，支持 Claude Code、Cursor、Codex 等客户端"
+   ],
+   "use_cases": [
+    "按票号跨群聊、会议与工单梳理需求的演变过程与未敲定事项",
+    "基于真实聊天、工单与 AI 会话记录生成日/周报",
+    "接手临时任务时按人、事、票、天补全相关背景上下文"
+   ]
+  },
+  "sha": "4982b6ba0458",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

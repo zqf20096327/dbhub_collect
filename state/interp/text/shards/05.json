@@ -3961,5 +3961,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1cb153d86aff": {
+  "identity": {
+   "one_liner": "基于 Atomic Data 格式的本地优先自托管服务器与工作区",
+   "review": "本仓库包含 atomic.place 工作区与自托管的 AtomicServer，提供文档、表格、聊天、文件等协作功能，数据基于 Atomic Data 格式与 Atomic Sync 存储、身份、权限和同步机制。可通过 Docker 一条命令运行，提供 JS/React/Svelte/Rust/Flutter 库。项目处于 alpha 阶段，1.0 前可能出现破坏性变更；自托管服务器可读取其托管的驱动器。",
+   "highlights": [
+    "本地优先运行，支持离线使用，重连后通过 Atomic Sync 同步",
+    "提供 RESTful JSON-AD API 及 RDF、Turtle、JSON-LD 输出，含全文搜索",
+    "单二进制（约70MB）包含服务器、Web 应用、搜索、数据库与自动 HTTPS"
+   ],
+   "use_cases": [
+    "自托管团队工作区：文档、表格、群聊、看板等协作",
+    "为自研应用嵌入本地优先数据层（Atomic Sync）",
+    "基于自定义数据模型（Atomic Schema）构建应用与发布网站"
+   ]
+  },
+  "sha": "1cb153d86aff",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cdca55077c98": {
+  "identity": {
+   "one_liner": "本地运行的 MCP 代码语义导航服务器，用 llama.cpp 嵌入与 SQLite 索引支持代码检索。",
+   "review": "RagCode MCP 是一个以 MCP 协议（stdio 或 HTTP）向 AI 编码助手提供代码语义导航的服务器。它在本地对项目建索引：嵌入模型经 llama.cpp 运行，索引为每项目一个 SQLite 文件，无需 Docker 或 API key。提供 rag_search、rag_find_usages、rag_call_hierarchy 等工具，支持 Go、PHP/Python、JS/TS/Vue、GDScript、HTML 等语言。限制包括默认最多索引 20,000 个文件、v2 无法读取 v1 索引、需重启客户端生效。适合需要在 Claude Code、Cursor、VS Code 等客户端中查询符号调用关系与实现类型的开发者。",
+   "highlights": [
+    "提供语义搜索、符号用法查找、调用层级（至四层）与包导出列举七类 rag_ 工具",
+    "全部本地运行：内置 llama.cpp 嵌入模型与嵌入式 SQLite 索引，代码与索引不离开本机",
+    "文件监视器保持索引更新，支持 Claude Code、Cursor、VS Code 等 14 种 MCP 客户端自动配置"
+   ],
+   "use_cases": [
+    "在大型项目中向 AI 助手查询方法调用方、接口实现类型等符号关系",
+    "按功能描述（而非名称）定位代码，如“哪里重试失败的支付”",
+    "在无网络/隐私敏感环境中为本地 AI 客户端提供代码导航能力"
+   ]
+  },
+  "sha": "cdca55077c98",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "221a89f6f3e7": {
+  "identity": {
+   "one_liner": "将 Zalo 个人邮箱桥接到 ChatGPT Dot 的桌面应用，基于 MCP 协议提供 26 个工具。",
+   "review": "该项目是一个连接 Zalo 个人聊天（含群聊与 OA）与 ChatGPT Dot 的桥接工具，通过 MCP 标准提供 26 个工具（18 个只读、8 个管理/发送）。数据存于本地 SQLite，支持 FTS5 全文搜索、PDF/DOCX 等附件解析、草稿审批发送，并提供 Kill Switch。提供 macOS/Windows 桌面安装包和 Linux/VPS 自部署两种方式，QR 登录仅驻留内存 90 秒。",
+   "highlights": [
+    "提供 26 个 MCP 工具，分为 18 个只读工具与 8 个管理/发送工具，发送功能默认由 Kill Switch 关闭",
+    "使用 SQLite FTS5 实现消息全文搜索，支持解析 PDF/DOCX/TXT/CSV/JSON/MD 附件与 JXL 图片解码",
+    "支持待办队列分类（waiting_for_me / waiting_for_them）、版本化草稿保存与 idempotency_key 防重复发送"
+   ],
+   "use_cases": [
+    "在 ChatGPT Dot 中查询 Zalo 个人收箱状态、检索历史消息与附件内容",
+    "由 AI 辅助起草 Zalo 回复草稿，用户审批后发送",
+    "在 macOS/Windows 桌面或 Linux VPS 上保持桥接长期运行，并通过 Tailscale 远程访问"
+   ]
+  },
+  "sha": "221a89f6f3e7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "750803065bd4": {
+  "identity": {
+   "one_liner": "纯 Go 单二进制守护进程，通过 ACP 与 MCP 将微信消息桥接到 Antigravity CLI。",
+   "review": "wxagd 是运行在 Linux 服务器上的自托管微信 AI 助手守护进程，面向拥有服务器和个人微信账号的个人用户。它接收 Agent WeChat 通道的消息，经 ACP 调用 Antigravity CLI（agy）生成回复，提供 Web 控制台、长期记忆存储、定时提醒、表情包管理等功能。数据存于本地 SQLite，依赖 Go 1.27.4+ 与 agy，部署时通过 SSH 隧道访问控制台，新装默认禁用回复通道。",
+   "highlights": [
+    "通过 ACP 驱动 agy 子进程，并暴露范围受限的本地 MCP 工具（历史、记忆、调度、表情包、语音、微信管理）",
+    "内置中英文 Web 控制台，支持扫码登录、记忆管理、用量统计，本地预览模式可通过 go run 启动沙箱",
+    "每轮对话在 Go 侧重新校验发送者微信 ID、管理员身份与工具范围；聊天历史与记忆存于本地 SQLite"
+   ],
+   "use_cases": [
+    "在个人 Linux 服务器上为指定好友和群聊提供微信 AI 自动回复",
+    "通过本地预览模式（go run ./cmd/wxagd -preview）在浏览器中体验控制台功能而无需接入微信",
+    "为个人微信账号设置定时提醒任务并借助长期记忆跨会话维持上下文"
+   ]
+  },
+  "sha": "750803065bd4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

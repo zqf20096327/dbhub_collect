@@ -3998,5 +3998,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d6e4ecb7b7e5": {
+  "identity": {
+   "one_liner": "Yjs CRDT 的纯 Go 移植，与 yjs 13 更新字节兼容",
+   "review": "ygo 将 Yjs 的共享类型、更新格式与同步协议以纯 Go 实现，无 CGO 依赖，供 Go 后端、机器人或移动端与基于 yjs 的 JavaScript 编辑器协同编辑同一文档。项目提供 yserve 单二进制服务器（含 SQLite 存储与文档版本）、可离线工作的 Go 客户端，以及 iOS/Android SDK。限制方面：Hocuspocus 部分扩展未实现、服务端默认消息上限 4 MiB、未经外部安全审计，且遗留 XmlHook 类型未移植。",
+   "highlights": [
+    "V1/V2 更新格式与 yjs@13.6.33 逐字节一致，CI 中由 1036 个跨语言 fixture 双向校验（README 列出两类例外：Go 设置的整数值浮点数、V1 embed/format 值中的孤立代理项）",
+    "提供 Map、Array、Text（含格式与 Quill deltas）、XML、awareness、undo、快照与子文档等共享类型，支持通过 NATS 或 Redis 多服务器共享文档与光标",
+    "核心库以 CGO_ENABLED=0 构建并覆盖 go tool dist list 全部目标（含 WebAssembly），服务器包可作为 http.Handler 嵌入 Go 程序"
+   ],
+   "use_cases": [
+    "为 y-websocket 或 Hocuspocus 客户端部署同步服务器，替代 Node 版服务器",
+    "让 Go 编写的机器人、代理或后端以客户端身份加入协作文档，或读写已存储的更新",
+    "通过 iOS/Android 移动 SDK 在移动端实现共享类型、undo、光标与后台同步"
+   ]
+  },
+  "sha": "d6e4ecb7b7e5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6db40d87c106": {
+  "identity": {
+   "one_liner": "本地优先的开源 AI 长篇写作与互动小说引擎，基于 SQLite 存储与分层记忆。",
+   "review": "说书人 Storyloom 是一款 MIT 协议开源的 Electron/Next.js 桌面应用，提供小说写作与互动游戏两种模式。数据存于本地单一 SQLite 文件，AI 生成需用户自备 API Key。核心机制包括近章全文加远章压缩的分层记忆、跨章一致性互审、自动抽取角色卡与世界书，以及支持导出 TXT/Markdown/HTML/EPUB/DOCX 五种格式。",
+   "highlights": [
+    "提供分层记忆引擎：近 4 章全文、近 3 章摘要与远章压缩要点三级装配，并配 S/A/B/C 四级事件衰减",
+    "支持全书一致性互审，将设定事实交由 LLM 跨章核对并标注矛盾章号锚点",
+    "数据写入本地单一 SQLite 文件（./data/novelforge.db），AI 生成使用用户自带 API Key，兼容 DeepSeek/OpenAI 等服务"
+   ],
+   "use_cases": [
+    "用于 AI 辅助起草百万字级长篇小说，覆盖灵感、世界观、章纲到逐章正文流程",
+    "用于将成书转换为第一人称互动小说，包含分区嵌套地图、传音与多轮对话互动",
+    "用于导入原作文本进行同人创作，实时解析出人物、世界卡、地图与时间线"
+   ]
+  },
+  "sha": "6db40d87c106",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

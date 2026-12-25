@@ -3929,5 +3929,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c3fa6824bf37": {
+  "identity": {
+   "one_liner": "单二进制 + SQLite 的自托管 RSS 阅读器，内置 AI 摘要翻译与自动化规则",
+   "review": "Krss 是部署在自己服务器上的 RSS 阅读器，Go 后端配 SQLite，Docker 一条命令启动，数据（订阅、已读、星标、规则）保存在本地数据目录。面向想自托管并集中管理订阅的用户。机制上支持 RSS 2.0/Atom/JSON Feed 与 OPML 导入导出，提供文章/社交/通知/图片/视频五种视图，带插件系统（zip 安装）、自动化规则引擎、AI 摘要与翻译（需自备 API Key，另有免费翻译通道）、双向 MCP 集成。界面语言支持简体中文和英文，GPL-2.0 许可。",
+   "highlights": [
+    "支持 RSS 2.0 / Atom / JSON Feed 订阅，OPML 导入导出，提供文章/社交/通知/图片/视频五种视图",
+    "内置自动化规则引擎，支持关键词/正则/AI 相关性条件，可预览命中、作用于历史条目并撤销",
+    "提供双向 MCP 集成：内置 MCP 服务器供外部 AI 客户端读取条目，也可将外部 MCP 服务接入为订阅源"
+   ],
+   "use_cases": [
+    "在自有服务器上部署 RSS 阅读器并本地持有订阅与阅读数据",
+    "需要批量翻译或生成文章摘要的 RSS 订阅阅读",
+    "通过自动化规则对条目执行星标、已读、静音、推送等动作，或让 Claude 等客户端经 MCP 读取条目"
+   ]
+  },
+  "sha": "c3fa6824bf37",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4e2742deff2": {
+  "identity": {
+   "one_liner": "将传统表单转换为 AI 驱动对话式数据收集体验的 Web 应用",
+   "review": "ConvoForm 是一个把静态表单改为聊天式问答的数据收集工具，用户以对话形式逐题回答，AI 负责根据描述生成表单、实时校验回答并追问。技术栈基于 Next.js、tRPC、Drizzle ORM 与 PostgreSQL，支持 Docker 自托管，含实时编辑器与 Telegram 渠道服务。运行需配置 AI 提供商、数据库 URL 等环境变量，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "AI 根据需求描述生成表单，并在对话中实时校验回答、按需追问",
+    "提供实时编辑器，编辑表单时可即时看到变更",
+    "支持自托管：可用 Docker 快速启动本地 Postgres 并附带测试用户和演示表单"
+   ],
+   "use_cases": [
+    "将传统问卷/表单替换为聊天式交互进行数据收集",
+    "需要品牌化自定义提交页面的团队",
+    "通过 Telegram 等 channels server 接收 webhook 的集成场景"
+   ]
+  },
+  "sha": "e4e2742deff2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "428cd5ce4fa9": {
+  "identity": {
+   "one_liner": "基于 Rust 和 Tauri 的离线剪贴板管理器，用 SQLite FTS5 检索历史记录",
+   "review": "ClipLeaf 是一款跨平台（macOS/Windows/Linux）剪贴板管理器，记录文本、图片、文件与链接历史，提供关键字搜索、纯文本粘贴、多片段合并粘贴、收藏与模板编辑功能。历史数据存于本地 SQLite，无账户与联网同步。基于 Tauri 2 与 Svelte 构建，安装包体积约 4-83 MB（依平台），Linux 仅支持 X11/XWayland。",
+   "highlights": [
+    "支持文本、图片、文件、链接四类历史条目搜索，SQLite FTS5 全文检索，附关键字高亮与分类过滤",
+    "提供三种粘贴模式：保留原格式、粘贴时去格式、全局富文本转纯文本，可用 Option/Alt+Enter 单次切换",
+    "多选片段可合并粘贴或按顺序逐个粘贴，支持收藏模板、预览一次性编辑"
+   ],
+   "use_cases": [
+    "向 Word 或幻灯片粘贴网页内容时需要去除字体、背景等格式",
+    "拼接从 PDF 或网页复制时被断行的多行文本",
+    "需要本地保存常用提示词、命令作为模板并快速检索粘贴"
+   ]
+  },
+  "sha": "428cd5ce4fa9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9cb901bf8c3": {
+  "identity": {
+   "one_liner": "面向 macOS Apple Mail 的 MCP 服务器，以 Swift 实现，提供 65 个邮件读写与搜索工具。",
+   "review": "该服务器为 Claude 等 MCP 客户端提供访问 Apple Mail 的接口，含 65 个工具。读取、搜索、导出直接读取 Mail 本地 SQLite 存储与 .emlx 文件（需完全磁盘访问权限），写入操作走 Mail 应用 AppleScript，另支持绕过 Mail 的 IMAP/SMTP 直连发送草稿。可安装为 Claude 插件或仅注册 MCP 服务器，后者缺少归档命令、安全规则与签名二进制。",
+   "highlights": [
+    "提供 65 个工具，搜索直接读取 Mail 本地 SQLite 数据（需完全磁盘访问权限），支持按主题/发件人/收件人/日期检索与每批最多 50 封邮件的批量操作",
+    "写入操作（撰写、回复、移动、标记等）通过 Mail 应用完成，撰写时不通过 AppleScript 注入正文；append_draft/send_draft 支持 IMAP/SMTP 直连",
+    "提供 CHE_MAIL_APP_ACCESS=never 环境变量禁用全部 AppleScript 控制，此时只读工具仍可在本地数据上运行"
+   ],
+   "use_cases": [
+    "在 Claude 等 MCP 客户端中读取、搜索、批量导出 macOS 上 Mail 中已同步的邮件与附件",
+    "管理邮件账户信息、规则、签名、VIP 与智能邮箱，以及标记已读/旗帜/移动等邮箱维护操作",
+    "需要不经 Mail 应用直接通过 IMAP/SMTP 发送草稿的自动化流程"
+   ]
+  },
+  "sha": "b9cb901bf8c3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04aeab89b574": {
+  "identity": {
+   "one_liner": "开源英越词典与 SQLite 数据库，含 109k 词条、IPA 与例句",
+   "review": "该项目提供两部分：在线英越词典（Vercel 静态站，浏览器端直接查询）和可下载的 SQLite 数据库 dictionary_en_vi.db（约 44 MiB），包含 109,350 个英文词条、181,288 条词义及对应例句，每条词条附 IPA 音标。数据库结构为 words/definitions/word_definitions/pronunciations 四表，附 SQL 查询示例和 Python/Node.js 集成代码。适用于词典应用开发者与英语学习者。数据基于 MinhQND 词典，采用 CC BY-SA 4.0 许可，商用需署名并以相同许可共享衍生数据。",
+   "highlights": [
+    "SQLite 3 数据库包含 109,350 个英文词条（含 12,545 个短语、习语等）、181,288 条词义，每条词义附英文例句，每个词条附 IPA 音标",
+    "网站为静态部署，构建时将数据库拆分为按词条排序的 JSON 分片加索引，首查约加载 20 KB，无需服务器、账号或广告",
+    "README 提供 SQL 查询示例（前缀检索、大小写不敏感查询、词性标签等）及 Python 标准库 sqlite3 与 Node.js better-sqlite3 的只读集成代码"
+   ],
+   "use_cases": [
+    "构建在线或离线词典应用与网站",
+    "制作 flashcard、间隔重复（SRS）、测验类英语学习工具",
+    "为 NLP/机器翻译实验提供双语词汇数据与评估数据"
+   ]
+  },
+  "sha": "04aeab89b574",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "caaae4b5ba24": {
+  "identity": {
+   "one_liner": "Harness CI 缓存教学示例仓库，通过两行 YAML 启用 Maven 依赖缓存",
+   "review": "这是 Harness University 的教学示例（tidbit），演示在 Harness CI 中通过在 stage 的 spec 里写入 caching.enabled: true 两行 YAML 启用 Cache Intelligence。机制上它读取 pom.xml 哈希作为缓存键，自动在构建前后添加恢复与保存步骤，缓存 .m2/repository 目录。仓库包含一个 Spring Boot 应用示例、流水线 YAML 和针对 Harness Cloud、自建 Kubernetes、本地 runner 三种环境的配置说明。适合初次接触 Harness CI 缓存功能的开发者按步骤实操。",
+   "highlights": [
+    "通过 stage spec 中的 caching.enabled: true 两行配置启用缓存，Harness 自动添加缓存恢复与保存步骤",
+    "以 pom.xml 的哈希作为缓存键，依赖变更时生成新缓存；Harness Cloud 上缓存保留 15 天，每次保存重置计时",
+    "支持三种运行环境：Harness Cloud、自建 Kubernetes 集群（需 delegate 和存储桶）、本地 runner 或 VM（使用 RestoreCacheS3/SaveCacheS3 等步骤）"
+   ],
+   "use_cases": [
+    "学习在 Harness CI 中为 Maven 构建配置依赖缓存，避免每次构建重复下载库文件",
+    "参考将缓存配置迁移到自建 Kubernetes 集群、本地 runner 或 VM 的步骤（含 S3/GCS 存储桶配置）",
+    "排查缓存相关构建问题，如 repoName 配置、Java 版本、共享缓存键冲突等"
+   ]
+  },
+  "sha": "caaae4b5ba24",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

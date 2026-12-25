@@ -3875,5 +3875,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "21c34e6c81f7": {
+  "identity": {
+   "one_liner": "自托管 Linux 服务器监控面板，Go 单二进制中心 + Rust agent 出站连接。",
+   "review": "VPS Pilot 是面向自托管少量 Linux 服务器的监控面板：hub 为内置 UI 的单个 Go 二进制，每台被监控服务器运行 Rust agent 并主动外连，故无需开放端口。提供指标、systemd 服务状态、日志、告警、S3 备份与命令执行；命令需预先写入服务器上的 config.vpspilot.json，hub 只发命令名。不提供 Git 部署、容器编排或远程 shell。",
+   "highlights": [
+    "提供 CPU、内存、磁盘、网络的实时图表，保留最多 7 天历史",
+    "支持阈值告警与 starred 服务失败告警，通知渠道为 Discord、Slack 或邮件",
+    "内置 MCP 服务器，带角色受限令牌与审计日志；用户分为 viewer/operator/admin 三种角色"
+   ],
+   "use_cases": [
+    "自托管若干台 VPS 或家庭实验室服务器的集中监控与告警",
+    "从面板执行预定义的部署/构建命令并查看输出历史",
+    "按计划备份项目目录、env 文件与数据库转储，可选上传到 S3 兼容存储"
+   ]
+  },
+  "sha": "21c34e6c81f7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f4927378326": {
+  "identity": {
+   "one_liner": "基于 Three.js 与开放数据在浏览器中渲染首尔全域 3D 地图并提供坦克战斗模式的项目",
+   "review": "该项目将首尔与京畿道广州的 3D 地图在浏览器中呈现，并提供坦克作战（ARGOS）模式，由一人开发，处于调试与优化阶段。技术栈为 Next.js、React、TypeScript、Three.js，数据来自 156 种公开来源（公共数据门户、OpenStreetMap 等）。地图浏览无需登录或数据库，代码、图片审核等运营功能需 PostgreSQL。README 自述南山区域 5,103 栋建筑中仅 5 栋通过整体检查，三角界一带因公开资料限制无法准确描绘。",
+   "highlights": [
+    "浏览器端渲染首尔与京畿道广州全域 3D 地图，无需登录即可查看",
+    "提供坦克战斗模式，支持键盘（WASD/方向键）与移动端触屏操作，战斗文案支持韩、英、日、德四语",
+    "接入 156 种公开数据来源，含 OpenStreetMap、Copernicus 卫星高程、Overture Maps 等"
+   ],
+   "use_cases": [
+    "希望以浏览器直接查看首尔/广州 3D 城市地图",
+    "想体验无需安装、支持手机横屏的坦克战斗玩法",
+    "需要参考基于开放数据构建城市级 3D 地图的前端实现（Three.js + Next.js 架构）"
+   ]
+  },
+  "sha": "1f4927378326",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e45048beb5f": {
+  "identity": {
+   "one_liner": "自托管个人财务管理器，Docker 部署，支持银行同步与本地数据管理",
+   "review": "OpenFinance 是一个自托管的个人财务管理应用，用于在一个仪表板中追踪支出、投资和净资产。它通过 Enable Banking、Sophtron 或 SimpleFIN 以只读方式同步银行余额与交易，支持 CSV/OFX/QFX/QIF 导入、多币种账户、按类别预算及 75%/90%/100% 阈值提醒，还包含房产、贷款摊销和复利计算器。可选的 AI 助手可通过本地 Ollama（如 llama3.2:3b）或 OpenAI 兼容端点运行。采用 Docker Compose 部署，支持可选的金融字段加密，许可证为 Elastic License v2。",
+   "highlights": [
+    "通过 Enable Banking、Sophtron 或 SimpleFIN 进行只读银行同步，导入 CSV、OFX、QFX、QIF 文件并在保存前查重",
+    "按类别设置月度/季度/年度预算，在 75%、90%、100% 阈值提醒；用 Sankey 图展示现金流",
+    "支持多币种、投资组合配置、房产与抵押贷款关联、贷款摊销表和退休复利建模"
+   ],
+   "use_cases": [
+    "希望将银行交易、预算、投资和净资产集中在自托管服务中管理",
+    "从 CSV/OFX/QIF/Skrooge JSON 等文件导入银行或记账软件（如 GnuCash 类）对账单",
+    "通过 Docker Compose 在本地或远程服务器部署，需配置 mkcert 本地 HTTPS 或反向代理"
+   ]
+  },
+  "sha": "4e45048beb5f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62e96684c383": {
+  "identity": {
+   "one_liner": "基于 SQLAlchemy 的 Azure Functions Python v2 数据库绑定装饰器与轮询伪触发器",
+   "review": "该库为 Azure Functions Python v2 编程模型提供数据库集成，通过 @db.input/@db.output/@db.inject_reader/@db.inject_writer 等装饰器实现数据读取、写入与客户端注入，并提供基于 timer trigger 的轮询伪触发器（含 checkpoint、lease、批处理与 at-least-once 交付）。它不向 Functions host 注册原生绑定，仅为 Python 包装层；实验阶段，API 可能变更。适用于需 PostgreSQL、MySQL、SQLite 等 SQLAlchemy 方言的 Python 团队。",
+   "highlights": [
+    "提供 @db.input、@db.output、@db.inject_reader、@db.inject_writer、@db.trigger 装饰器用于数据读取、写入与触发",
+    "支持任意具有 SQLAlchemy 方言的数据库，内置 postgres、mysql、mssql 等驱动 extras，SQLite 可本地运行",
+    "轮询伪触发器基于 timer trigger 实现，包含 checkpoint（Blob 存储）、lease、批处理与 at-least-once 交付语义"
+   ],
+   "use_cases": [
+    "在 Azure Functions Python v2 中读写 PostgreSQL、MySQL、Oracle、DuckDB 等 SQLAlchemy 方言数据库",
+    "需要本地无云端依赖（SQLite、无 Azurite/host）可运行的数据库集成测试场景",
+    "需要自定义轮询源与 checkpoint 控制的变更检测场景（实验性 SourceAdapter，需自行验证交付语义）"
+   ]
+  },
+  "sha": "62e96684c383",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0fc50362005f": {
+  "identity": {
+   "one_liner": "基于 FastAPI 的岘港个人信息采集与管理系统，多线程抓取 Web、Facebook、Threads 三类来源",
+   "review": "该项目是一个面向越南岘港地区的手机号采集与管理系统，通过多线程 Bot 从 11 个房地产/分类信息网站、Facebook 群组和 Threads 抓取帖子与评论，内置过滤规则（排除外省、企业、房产平台、诊所等），提供 Web 管理界面进行数据筛选并以 Excel/CSV 导出。支持本地 SQLite 或 TiDB Cloud 存储，可部署到 Render，并可配置多节点分片抓取与数据库互备同步。适合需要在本地或免费云资源上运行采集任务的个人使用者。",
+   "highlights": [
+    "多线程爬虫覆盖 Web（102 个栏目/区）、Facebook（106 个群组，支持多 Cookie 并行）、Threads（关键词），并抓取帖子评论",
+    "内置过滤机制（排除外省、企业/公司、中介平台、诊所/医美等）与已导出标记去重，支持导出 Excel (.xlsx) 和 CSV",
+    "支持本地 SQLite 与 TiDB Cloud 双存储，可部署多 Render 节点分片抓取，主备 TiDB 每 15 分钟双向同步并支持配额耗尽自动切换"
+   ],
+   "use_cases": [
+    "需要从本地 MacBook 或 Render 免费实例运行定时采集任务并集中管理结果的场景",
+    "需要通过 Web 界面筛选数据（按区、导出状态、姓名/电话搜索）并批量导出 Excel/CSV 的场景",
+    "希望通过多个 Render/TiDB 账号并行分片抓取并保持数据同步的场景"
+   ]
+  },
+  "sha": "0fc50362005f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

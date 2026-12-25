@@ -59249,5 +59249,1160 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "d1a64169bf26+2": {
+  "fn": "huangming774/rust-xboard",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    13,
+    4,
+    11,
+    [
+     "CI",
+     "Docker GHCR",
+     "Release",
+     "Rust",
+     "PostgreSQL",
+     "React",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    31,
+    12,
+    23,
+    [
+     " v0.4.0 功能与配置 •",
+     " 性能提升实测 •",
+     " 核心亮点 •",
+     " 系统架构 •",
+     " 协议矩阵 •",
+     " Xray v26.11.9 •",
+     " 快速部署 •",
+     " 性能与安全 •",
+     " 环境变量 •",
+     " 运维 CLI •",
+     " 本地开发"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    37,
+    23,
+    29
+   ],
+   [
+    "delete",
+    37,
+    39,
+    29,
+    29
+   ],
+   [
+    "equal",
+    39,
+    43,
+    29,
+    33
+   ],
+   [
+    "replace",
+    43,
+    49,
+    33,
+    39,
+    [
+     "|功能|入口与用法|",
+     "|---|---|",
+     "|自动化运维中心|`/operations` 每 30 秒刷新。点击 3D 拓扑中的节点、PostgreSQL 或 Redis 查看负载、带宽、连接池和探测延迟。后台每 5 分钟巡检节点，按配置发送异常与恢复通知。见监控与告警。|",
+     "|运营数据中心|`/insights` 查看收入、转化、续费、支付渠道和节点成本。系统保存日报和周报，管理员可选择启用 AI 解读。见报表口径。|",
+     "|智能客服与知识库|`/ai` 配置聊天模型，`/content` 发布教程。用户可在 AI 助手中查教程、获取设备引导或比较套餐。默认使用关键词检索，可选 pgvector 与 Embedding 混合检索。见智能客服配置。|",
+     "|工单回复台|`/tickets` 查看分类和建议回复。管理员可生成 AI 草稿，核对后手动发送。见工单处理。|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    39,
+    40
+   ],
+   [
+    "replace",
+    50,
+    53,
+    40,
+    41,
+    [
+     "已有部署升级时请先备份数据库和配置，按运维升级步骤更新后端与双端前端。旧库可继续使用关键词检索，启用向量检索前请检查旧数据库配置。"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    60,
+    41,
+    48
+   ],
+   [
+    "replace",
+    60,
+    72,
+    48,
+    60,
+    [
+     "|压测场景|并发|原版 PHP Xboard *(Octane 16w + Redis + MySQL 8.4)*|Xboard Rust *(单二进制 + PG 18，无 Redis)*|Rust 实测提升|",
+     "|:---|---:|:---|:---|:---|",
+     "|**轻量接口基线** *(PHP `guest/comm/config` vs Rust `/health`)*|64|`1,581.1 RPS` · p99 `68.8 ms`|**`7,831.3 RPS`** · p99 **`10.0 ms`**|**5.0× 吞吐** · p99 降 **6.9×**|",
+     "|**节点配置 `UniProxy/config 200`**（50 节点轮询）|64|`1,195.6 RPS` · p99 `89.8 ms`|**`9,118.0 RPS`** · p99 **`11.4 ms`**|**7.6× 吞吐** · p99 降 **7.9×**|",
+     "|**节点配置 `UniProxy/config 304`**（ETag 命中）|64|`1,151.4 RPS` · p99 `96.3 ms`|**`9,470.3 RPS`** · p99 **`9.1 ms`**|**8.2× 吞吐** · p99 降 **10.6×**|",
+     "|**1 万用户拉取 `UniProxy/user 200`**（~920 KB JSON）|32|`216.6 RPS` (`191.9 MB/s`) · p50 `142.3 ms`|**`1,965.4 RPS`** (**`1,816.2 MB/s` ≈ 1.77 GB/s**) · p50 **`15.0 ms`**|**9.1× 吞吐** · **9.5× 带宽**|",
+     "|**1 万用户轮询 `UniProxy/user 304`**（ETag 命中）|64|`319.5 RPS` · p50 `195.2 ms` · p99 `253.9 ms`|**`9,571.4 RPS`** · p50 **`6.6 ms`** · p99 **`10.1 ms`**|**30.0× 吞吐** · p50 降 **29.8×**|",
+     "|**Clash Meta 订阅渲染**（50 节点 / 1,000 轮询用户）|32|`54.5 RPS` (`1.32 MB/s`) · p50 `581.5 ms`|**`2,807.4 RPS`** (`61.28 MB/s`) · p50 **`11.3 ms`**|**51.5× 吞吐** · p50 降 **51.3×**|",
+     "|**管理端仪表盘 `/stat/getStats`**（冷查 / 64 并发）|64|冷查 `79.5 ms` · 并发 `185.3 RPS` · p99 `430.3 ms`|冷查 **`19.2 ms`** · 并发 **`7,732.0 RPS`** · p99 **`10.8 ms`**|**41.7× 吞吐** · p99 降 **40.0×**|",
+     "|**节点流量合并上报 `POST /v2/server/report`**（100 用户+状态）|16|HTTP 仅异步推 Redis `455.3 RPS` Horizon 真实落库 **~367 行/秒**（8s 积压 13,782 Job ≈ 需排空 20 分钟）|HTTP **同步全量落盘** **`706.6 RPS`** 净新真实落库 **`56,630 行/秒`**（0 积压，字节级零偏差）|HTTP **1.55×** **真实落库 ~154×**|",
+     "|**整套部署栈内存与组件**|—|5+ 组件常驻 · 空闲 **`1.64 GiB`** / 读压测 **`1.96 GiB`** / 上报积压 **`2.68 GiB`**|**单二进制（几十 MB）+ PG**（无 Redis / 无 Horizon）|运维与内存大幅收缩|",
+     "|**PG18 异步队列并发领取**（12 万混合队列，8 worker）|8|强依赖 Redis + Horizon（数据库无索引扫表优化前 `43.8 ms`）|**`7,262.4 TPS`**（avg **`1.102 ms`**），单次计划 **`0.039 ms`**|领取耗时降 **>1,100×**|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    60,
+    61
+   ],
+   [
+    "replace",
+    73,
+    76,
+    61,
+    62,
+    [
+     "> 完整对比方法、源码级差距归因、`EXPLAIN (ANALYZE, BUFFERS)` 计划、字节级入账核验与运营容量换算见 👉 **docs/BENCHMARK.md**。"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    62,
+    65
+   ],
+   [
+    "replace",
+    79,
+    91,
+    65,
+    75,
+    [
+     "|维度|能力说明|",
+     "|:---|:---|",
+     "|**🚀 单二进制全栈一体**|单一 `xboard-api` 二进制内嵌 HTTP API、原生 Axum WebSocket 节点中心、12 项业务定时任务与调度心跳、持久化异步任务池与双端 SPA 预压缩静态托管（`.zst`/`.br`/`.gz` 直出 + 64 MiB 内存缓存）。|",
+     "|**🐘 PostgreSQL 优先 + Redis 热切换**|验证码、一次性登录、分布式锁、设备心跳、异步任务队列与多实例 WS Outbox 均由 PostgreSQL 承接；可选开启 Redis L2 读缓存并支持 10s 跨副本状态同步与 15s 自动熔断回退。|",
+     "|**💰 零浮点精确账务与流量**|全链路禁用 `f32`/`f64` 计费：余额、订单、佣金统一使用 `i64`（分），流量统一使用 `i64`（字节），倍率与费率采用 `i128` 整数基点（`bps`），数据库聚合使用 `::numeric` 防 `BIGINT` 溢出。|",
+     "|**🌐 完整节点协议 & Xray v26.11.9**|全面兼容 UniProxy V1/V2 HTTP（含预序列化 SHA-1 ETag `304`）、Tidalab 兼容接口及原生多路复用 WebSocket；支持 VLESS Encryption（ML-KEM-768）、REALITY ML-DSA-65（`pqv`/`mldsa65Seed`）、XHTTP（`mode`/`extra`/`xmux`/`downloadSettings`）与 `finalmask`。|",
+     "|**📦 11 种纯函数订阅渲染引擎**|`crates/protocols` 零 IO 引擎覆盖 Clash、Mihomo、Sing-Box、Surge、QuantumultX、Shadowrocket、Loon、Stash、Surfboard、SIP008 与 General Base64；支持预解析模板 AST 缓存、`HEAD` 零正文快速响应头与大订阅 `spawn_blocking` 隔离渲染。|",
+     "|**💳 7 种支付网关 & Telegram Bot**|内置 EPay、AlipayF2F（强制 RSA2，禁 SHA-1）、Stripe、BTCPay、Coinbase Commerce、CoinPayments、MGate；支持 Telegram Webhook 账户绑定、流量查询、工单回复及节点离线/业务告警。|",
+     "|**🎨 现代化 React 19 双端前端**|基于 `openapi.json` 生成 100% 类型安全 SDK（`openapi-typescript` + `openapi-fetch`）；用户端内置 **8 种语言**（简/繁中、英、日、俄、法、西、阿拉伯语含自动 RTL 布局）与亮暗主题；后台支持动态 `secure_path` 挂载与无损节点表单编辑。|",
+     "|**🛡️ 生产级安全与多实例扩展**|`unsafe_code = \"forbid\"`、PostgreSQL 迁移/运行双角色最小权限隔离（`xboard_migrator` / `xboard_app`）、强熵 `JWT_SECRET` + 可吊销会话、双层 `governor` IP 限流、出站 SSRF 防护、限量套餐下单预留 + 开通复核、流量上报事务幂等去重与 `LISTEN/NOTIFY` 跨实例 WS 推送。|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    98,
+    75,
+    82
+   ],
+   [
+    "replace",
+    98,
+    131,
+    82,
+    83,
+    [
+     "…（33 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    83,
+    84
+   ],
+   [
+    "delete",
+    132,
+    134,
+    84,
+    84
+   ],
+   [
+    "equal",
+    134,
+    139,
+    84,
+    89
+   ],
+   [
+    "replace",
+    139,
+    149,
+    89,
+    99,
+    [
+     "|协议 (`type`)|传输 / 安全能力|亮点支持|",
+     "|:---|:---|:---|",
+     "|**VLESS**|TCP / WS / gRPC / HTTPUpgrade / **XHTTP** · TLS / **REALITY**|Xray v26.11.9 **VLESS Encryption（ML-KEM-768）**、**REALITY ML-DSA-65**、`finalmask`、入站 `-udp443` 自动规范化、ECH、uTLS、Multiplex|",
+     "|**Trojan**|TCP / WS / gRPC / **XHTTP** · TLS / **REALITY**|完整 `reality_settings`（含 `mldsa65Seed`）、`finalmask`、Shadowrocket/Mihomo/Loon 订阅映射|",
+     "|**Shadowsocks**|Plain / **SS2022** (`2022-blake3-*`) · obfs / v2ray-plugin|精确复刻 `derive_server_key` 与 `{serverKey}:{userKey}` 密钥派生|",
+     "|**VMess**|TCP / WS / gRPC / H2 / HTTPUpgrade · TLS|兼容 Legacy / AEAD、`tls_settings` 与 `multiplex`|",
+     "|**Hysteria / Hysteria2**|UDP · TLS / Salamander Obfs|端口跳跃（`20000-30000`）、上下行带宽声明、v1/v2 双版本兼容|",
+     "|**TUIC**|QUIC (v5) · TLS|拥塞控制（`bbr`/`cubic`）、`zero_rtt_handshake`、ALPN|",
+     "|**AnyTLS**|TLS · 动态填充方案|内置默认 `padding_scheme`、支持 ECH 与客户端版本过滤|",
+     "|**Socks / HTTP / Naive / Mieru**|TCP / UDP / TLS|完整 UniProxy 配置下发与按客户端能力自动筛选|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    152,
+    99,
+    102
+   ],
+   [
+    "replace",
+    152,
+    164,
+    102,
+    114,
+    [
+     "|客户端 / `flag`|Content-Type|核心特性与 Xray v26.11.9 适配|",
+     "|:---|:---|:---|",
+     "|**Clash Meta (Mihomo)** (`meta` / `mihomo`)|`text/yaml`|递归映射 `xhttp-opts`（`reuse-settings` / `download-settings`）、独立 `support-x25519mlkem768` 开关、`-udp443` 规范化、缓存 AST + `HashSet` 顺序去重|",
+     "|**Stash** (`stash`)|`text/yaml`|完整映射 `xhttp-opts` / `xmux` / `download-settings`（`sni`）与客户端版本过滤|",
+     "|**Clash Classic** (`clash`)|`text/yaml`|自动输出 `profile-web-page-url`、`content-disposition`、自定义模板覆写|",
+     "|**Sing-Box** (`sing-box` / `sfa` / `sfi`)|`application/json`|自动识别内核版本（1.11 / 1.12 / 1.13+ 语法适配）、预解析 JSON 模板缓存、静态正则匹配|",
+     "|**General / Xray** (`v2rayn` / `v2rayng` / `v2box`)|`text/plain` (Base64)|保留客户端 `flow=xtls-rprx-vision-udp443`、完整输出 `pqv`、`spx`、`encryption`、XHTTP `mode`/`extra` 及 `fm`（`finalmask`）|",
+     "|**Loon** (`loon`)|`text/plain`|官方 `xhttp-mode=` + `xhttp-xmux-*` + `xhttp-download-*` 映射；拆解 VLESS Encryption 为 `encryption-mode` / `encryption-rtt` / `encryption-public-keys`|",
+     "|**Shadowrocket** (`shadowrocket`)|`text/plain` (Base64)|放行 VLESS/Trojan XHTTP、状态信息行与流量到期虚拟节点|",
+     "|**Surge / Surfboard** (`surge` / `surfboard`)|`application/octet-stream` / `text/plain`|托管订阅头（`#!MANAGED-CONFIG`）、`$subs_link`/`$subs_domain` 注入与安全域过滤|",
+     "|**Quantumult X** (`quantumult%20x`)|`text/plain` (Base64)|自动规范化流控并过滤不支持的传输层|",
+     "|**Shadowsocks SIP008** (`shadowsocks`)|`application/json`|标准 SIP008 JSON 在线配置格式|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    173,
+    114,
+    123
+   ],
+   [
+    "delete",
+    173,
+    175,
+    123,
+    123
+   ],
+   [
+    "equal",
+    175,
+    180,
+    123,
+    128
+   ],
+   [
+    "replace",
+    180,
+    182,
+    128,
+    130,
+    [
+     "2. **后台无损编辑**：管理端 NodeFormDrawer.tsx 在切换 TLS/REALITY 模式时完整保留非活动配置与未知扩展字段；清空伪装域名（Host）时同步清理旧 `headers.Host` 且保留其他自定义 Header。",
+     "3. **现成节点端补丁**：由于上游现成 `Xboard-Node v1.13` 尚未透传顶层 `finalmask` 与 REALITY `mldsa65Seed`，仓库随附可直接应用的补丁文件 docs/patches/xboard-node-v1.13-xray-v26.patch："
+    ]
+   ],
+   [
+    "equal",
+    182,
+    187,
+    130,
+    135
+   ],
+   [
+    "delete",
+    187,
+    189,
+    135,
+    135
+   ],
+   [
+    "equal",
+    189,
+    200,
+    135,
+    146
+   ],
+   [
+    "replace",
+    200,
+    205,
+    146,
+    147,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    216,
+    147,
+    158
+   ],
+   [
+    "delete",
+    216,
+    218,
+    158,
+    158
+   ],
+   [
+    "equal",
+    218,
+    238,
+    158,
+    178
+   ],
+   [
+    "replace",
+    238,
+    239,
+    178,
+    179,
+    [
+     "> **最小权限数据库隔离**：首次初始化 PostgreSQL 时，deploy/postgres/01-init-roles.sh 会自动创建两个非超管角色："
+    ]
+   ],
+   [
+    "equal",
+    239,
+    251,
+    179,
+    191
+   ],
+   [
+    "replace",
+    251,
+    252,
+    191,
+    192,
+    [
+     " `AI_MAX_CONCURRENT_STREAMS` 默认值为 `4`，用于单独限制 AI 流式请求并发。缺少加密密钥不影响原面板启动，但无法保存或解密供应商 Key。"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    254,
+    192,
+    194
+   ],
+   [
+    "replace",
+    254,
+    255,
+    194,
+    195,
+    [
+     "4. 如需语义检索，在 **AI 助手配置 → 知识库混合检索** 选择支持 `/embeddings` 的供应商，填写向量模型 ID，点击「测试向量模型」。打开「启用混合检索」并保存，后台会为已发布的公开教程建立 pgvector 索引。详细步骤与旧库升级方式见知识库混合检索。"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    195,
+    196
+   ],
+   [
+    "replace",
+    256,
+    257,
+    196,
+    197,
+    [
+     "用户可使用公开教程问答、设备引导、在售套餐推荐和通用聊天。工单回复台提供分类、摘要和可编辑草稿，运营数据中心自动保存日报和周报。混合检索、自动工单草稿和自动解读运营摘要默认关闭。启用前请阅读智能客服配置与数据范围。更换 `AI_CONFIG_ENCRYPTION_KEY` 后旧 Key 将无法解密，需在后台重新填写。"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    314,
+    197,
+    254
+   ],
+   [
+    "replace",
+    314,
+    315,
+    254,
+    255,
+    [
+     "如需在后台关闭后继续接收节点告警，请配置 Telegram、邮件或 Webhook。渠道要求与排查步骤见运维配置。"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    325,
+    255,
+    265
+   ],
+   [
+    "replace",
+    325,
+    346,
+    265,
+    266,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    356,
+    266,
+    276
+   ],
+   [
+    "delete",
+    356,
+    358,
+    276,
+    276
+   ],
+   [
+    "equal",
+    358,
+    360,
+    276,
+    278
+   ],
+   [
+    "replace",
+    360,
+    362,
+    278,
+    279,
+    [
+     " 📊 点击展开：22 项高并发性能优化一览 "
+    ]
+   ],
+   [
+    "equal",
+    362,
+    372,
+    279,
+    289
+   ],
+   [
+    "replace",
+    372,
+    373,
+    289,
+    290,
+    [
+     "10. **SMTP 连接池、仪表盘共享单飞缓存与预压缩 SPA**：`lettre` 开启 `pool` 按配置复用连接；后台 `/stat/getStats` 与 `/stat/getOverride` 共享 20s 单飞短缓存且冷查询分批并发 `tokio::try_join!`；Dockerfile 构建期预压缩前端静态资源，spa.rs 优先直出 `.zst`/`.br`/`.gz` 并附带 `Vary: Accept-Encoding` 与 64 MiB 有界内存缓存。"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    374,
+    290,
+    291
+   ],
+   [
+    "replace",
+    374,
+    378,
+    291,
+    292,
+    [
+     " 🔒 点击展开：安全与数据一致性核心防线 "
+    ]
+   ],
+   [
+    "equal",
+    378,
+    384,
+    292,
+    298
+   ],
+   [
+    "delete",
+    384,
+    388,
+    298,
+    298
+   ],
+   [
+    "equal",
+    388,
+    390,
+    298,
+    300
+   ],
+   [
+    "replace",
+    390,
+    392,
+    300,
+    301,
+    [
+     " 点击展开完整 <code>.env</code> 配置项说明 "
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    301,
+    302
+   ],
+   [
+    "replace",
+    393,
+    422,
+    302,
+    327,
+    [
+     "|变量名|必填|默认值|说明|",
+     "|:---|:---:|:---|:---|",
+     "|`APP_HOST` / `APP_PORT`|否|`0.0.0.0` / `7001`|HTTP & WebSocket 监听地址与端口|",
+     "|`DATABASE_URL`|**是**|—|运行时 PostgreSQL 连接串（推荐最小权限 DML 角色 `xboard_app`）|",
+     "|`MIGRATION_DATABASE_URL`|推荐|空（复用 `DATABASE_URL`）|仅用于启动执行 SQLx 迁移的非超管 schema 拥有者连接串（`xboard_migrator`），迁移完立即关闭|",
+     "|`AI_CONFIG_ENCRYPTION_KEY`|配置 AI 供应商时必填|空|独立的 32 字节密钥，可用 `openssl rand -hex 32` 生成。多副本使用相同值，升级时保留原密钥。|",
+     "|`AI_MAX_CONCURRENT_STREAMS`|否|`4`|每个进程的 AI 流式请求并发上限，范围 `1..=64`。|",
+     "|`OPS_ALERT_EMAIL`|否|空|节点异常与恢复告警收件地址，需配置 SMTP|",
+     "|`OPS_ALERT_WEBHOOK_URL`|否|空|节点告警公网 HTTPS 接收端，载荷与重试规则|",
+     "|`RUN_MIGRATIONS`|否|`true`|是否在启动时自动运行 SQLx 迁移|",
+     "|`DATABASE_MAX_CONNECTIONS` / `DATABASE_MIN_CONNECTIONS`|否|`32` / `4`|PostgreSQL 连接池上下限|",
+     "|`REDIS_URL`|否|空|可选 Redis 读缓存地址；配合后台「启用 Redis 缓存」开关动态生效|",
+     "|`REDIS_NODES`|否|空|逗号分隔的原生 Redis Cluster 初始节点（仅 DB 0）；配合后台「使用 Redis Cluster」开关生效，未保存开关时非空即默认 Cluster|",
+     "|`REDIS_NAMESPACE`|否|空|缓存、队列、锁和鉴权频道的部署前缀；共享 Redis 时必须按面板区分|",
+     "|`JWT_SECRET`|**是**|—|`>= 32` 字节高熵随机签名密钥（启动强校验）|",
+     "|`JWT_TTL_SECONDS`|否|`604800`|JWT 有效期（秒，范围 `300..=2592000`）|",
+     "|`TRUSTED_PROXIES`|否|空|逗号分隔可信反代 CIDR（空则忽略 `X-Forwarded-For`）|",
+     "|`CORS_ALLOWED_ORIGINS`|否|空|逗号分隔额外允许的跨域前端源|",
+     "|`MAX_CONCURRENT_REQUESTS`|否|`1024`|进程级全局最大并发请求数（`GlobalConcurrencyLimitLayer`）|",
+     "|`NODE_REPORT_MAX_CONCURRENCY`|否|`16` (`pool/2`)|节点上报与拉取路由共享并发上限|",
+     "|`HEAVY_QUERY_MAX_CONCURRENCY`|否|`8` (`pool/4`)|后台与订阅重查询共享并发上限|",
+     "|`PASSWORD_HASH_MAX_CONCURRENCY`|否|CPU 核数 (`2..=16`)|Argon2id / Bcrypt `spawn_blocking` 并发信号量上限|",
+     "|`TRAFFIC_DEDUP_RETENTION_HOURS`|否|`24`|`v2_traffic_report_dedup` 幂等键保留小时数（`1..=168`）|",
+     "|`WEB_USER_DIST` / `WEB_ADMIN_DIST`|否|`./web-user/dist` 等|双端前端静态产物目录路径|",
+     "|`RUST_LOG`|否|`info,xboard_core=info,xboard_api=info`|结构化日志过滤级别|"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    425,
+    327,
+    330
+   ],
+   [
+    "replace",
+    425,
+    435,
+    330,
+    338,
+    [
+     "|命令|用途说明|",
+     "|:---|:---|",
+     "|`xboard-cli install --email <e> --password `|执行迁移、创建初始管理员、生成随机节点 `server_token` 与后台安全路径 `secure_path`|",
+     "|`xboard-cli reset-password --email <e> --password `|命令行应急重置指定管理员或用户密码并吊销旧会话|",
+     "|`xboard-cli reset-user`|批量轮换用户订阅 `token` 与 `uuid`|",
+     "|`xboard-cli clear-user`|安全清理长期无套餐、无流量、未登录的不活跃账号（自动跳过有余额/佣金、管理员/客服、有历史订单或佣金流水的账号）|",
+     "|`xboard-cli check-server`|手动触发一次节点离线巡检并发送 Telegram 告警|",
+     "|`xboard-cli migrate-from-v2b`|从旧版 V2Board / Xboard 导出数据包单事务清洗迁移至 PostgreSQL|"
+    ]
+   ],
+   [
+    "equal",
+    435,
+    442,
+    338,
+    345
+   ],
+   [
+    "replace",
+    442,
+    463,
+    345,
+    346,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    464,
+    346,
+    347
+   ],
+   [
+    "delete",
+    464,
+    466,
+    347,
+    347
+   ],
+   [
+    "equal",
+    466,
+    469,
+    347,
+    350
+   ],
+   [
+    "replace",
+    469,
+    474,
+    350,
+    355,
+    [
+     "|工作流|文件路径|触发方式|产出内容|",
+     "|:---|:---|:---|:---|",
+     "|**CI**|.github/workflows/ci.yml|Push / PR (`main`)、手动触发|Rust 静态检查与全工作区测试、PostgreSQL 与 pgvector 集成测试、双端类型检查、构建与单元测试、用户端浏览器测试|",
+     "|**Docker Package**|.github/workflows/docker.yml|Push (`main` / `v*` tag)、PR、手动触发|原生并行构建 `linux/amd64` + `linux/arm64` 多架构镜像并推送至 `ghcr.io/huangming774/rust-xboard`|",
+     "|**Release**|.github/workflows/release.yml|Push `v*` tag、手动触发|自动发布 GitHub Release，附带双架构预编译压缩包与 `SHA256SUMS.txt`|"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    480,
+    355,
+    361
+   ],
+   [
+    "delete",
+    480,
+    482,
+    361,
+    361
+   ],
+   [
+    "equal",
+    482,
+    498,
+    361,
+    377
+   ],
+   [
+    "replace",
+    498,
+    506,
+    377,
+    378,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    508,
+    378,
+    380
+   ],
+   [
+    "replace",
+    508,
+    509,
+    380,
+    381,
+    [
+     "运营报表、节点告警和智能客服的数据库集成测试需要隔离的 PostgreSQL 实例。环境要求和命令见运维回归与智能客服验证。"
+    ]
+   ],
+   [
+    "equal",
+    509,
+    516,
+    381,
+    388
+   ],
+   [
+    "replace",
+    516,
+    528,
+    388,
+    389,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    528,
+    529,
+    389,
+    390
+   ],
+   [
+    "delete",
+    529,
+    531,
+    390,
+    390
+   ],
+   [
+    "equal",
+    531,
+    534,
+    390,
+    393
+   ],
+   [
+    "replace",
+    534,
+    542,
+    393,
+    401,
+    [
+     "- **运营报表、告警渠道与监控口径** · 配置及升级指南",
+     "- **智能客服与知识库混合检索** · 模型配置、索引与费用",
+     "- **后续开发计划** · 告警送达验证、故障时间线、独立健康监控与 RAG 调试",
+     "- ⚡ **性能基准与 Rust 重写提升报告**：docs/BENCHMARK.md",
+     "- 📘 **架构设计规范**：docs/REWRITE_SPEC.md",
+     "- 📗 **迭代、安全审计与性能优化清单**：docs/PROGRESS.md",
+     "- 📙 **安全与性能审计报告**：AUDIT_REPORT.md",
+     "- 🧩 **Xboard-Node v1.13 → Xray v26.11.9 补丁**：docs/patches/xboard-node-v1.13-xray-v26.patch"
+    ]
+   ],
+   [
+    "equal",
+    542,
+    543,
+    401,
+    402
+   ],
+   [
+    "replace",
+    543,
+    548,
+    402,
+    403,
+    [
+     " Built with ❤️ in Rust, PostgreSQL & React 19 · Released under the MIT License"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "f74cd3506e4e+2": {
+  "fn": "harness-community/ci-tidbits-quality-gates",
+  "clean_ver": "2",
+  "raw_lines": 16,
+  "ops": [
+   [
+    "equal",
+    0,
+    16,
+    0,
+    16
+   ],
+   [
+    "replace",
+    16,
+    20,
+    16,
+    20,
+    [
+     "|Gate|The rule|What it catches|",
+     "|---|---|---|",
+     "|**Lint Gate**|The linter finds no mistakes|Typos, unused code, and other mistakes that you can see without running the code|",
+     "|**Coverage Gate**|Tests run more than 80% of the code|Code that no test has ever run|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    31,
+    20,
+    31
+   ],
+   [
+    "replace",
+    31,
+    36,
+    31,
+    36,
+    [
+     "|Branch|What's in it|",
+     "|---|---|",
+     "|`main`|The typo, and two tests|",
+     "|`fix-lint`|The typo is fixed, still two tests|",
+     "|`add-tests`|The typo is fixed, and there are five tests|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    42,
+    36,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     "- A GitHub connector. Connect Harness to GitHub shows how to make one."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    45,
+    43,
+    45
+   ],
+   [
+    "replace",
+    45,
+    50,
+    45,
+    50,
+    [
+     "|Where it runs|What you need|",
+     "|---|---|",
+     "|**Harness Cloud** (used here)|Harness Cloud build credits. No delegate|",
+     "|**Your own Kubernetes cluster**|A delegate in the cluster|",
+     "|**Your own computer or VMs**|A delegate and a Harness runner|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    50,
+    51
+   ],
+   [
+    "replace",
+    51,
+    52,
+    51,
+    52,
+    [
+     "A **delegate** is a small program that connects Harness to your own machines. Run it without Harness Cloud says where to install it, and what to change."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    62,
+    52,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "The Harness docs have every option."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    63,
+    66
+   ],
+   [
+    "replace",
+    66,
+    71,
+    66,
+    71,
+    [
+     "|Connector's URL|`repoName`|",
+     "|---|---|",
+     "|`https://github.com`|`YOUR_NAME/ci-tidbits-quality-gates`|",
+     "|`https://github.com/YOUR_NAME`|`ci-tidbits-quality-gates`|",
+     "|The repo's own URL|Leave the line out|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    97,
+    71,
+    97
+   ],
+   [
+    "replace",
+    97,
+    101,
+    97,
+    98,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    105,
+    98,
+    102
+   ],
+   [
+    "replace",
+    105,
+    107,
+    102,
+    103,
+    [
+     " The fix "
+    ]
+   ],
+   [
+    "equal",
+    107,
+    109,
+    103,
+    105
+   ],
+   [
+    "delete",
+    109,
+    111,
+    105,
+    105
+   ],
+   [
+    "equal",
+    111,
+    122,
+    105,
+    116
+   ],
+   [
+    "replace",
+    122,
+    124,
+    116,
+    117,
+    [
+     " The fix "
+    ]
+   ],
+   [
+    "equal",
+    124,
+    131,
+    117,
+    124
+   ],
+   [
+    "replace",
+    131,
+    138,
+    124,
+    125,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    125,
+    126
+   ],
+   [
+    "delete",
+    139,
+    141,
+    126,
+    126
+   ],
+   [
+    "equal",
+    141,
+    159,
+    126,
+    144
+   ],
+   [
+    "replace",
+    159,
+    162,
+    144,
+    147,
+    [
+     "- **Choose your lint rules.** Ruff starts with a small set. Its docs show how to pick more.",
+     "- **Use another language.** Put your own linter in **Lint Gate**. Any command that ends with an error stops the build. Harness also reads coverage from Java, Go, and JavaScript, and the docs have a step for each.",
+     "- **Block the merge too.** A failed build doesn't stop anyone from merging a pull request by itself. In GitHub, add a branch protection rule that requires the Harness check to pass. The Harness docs explain status checks."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    173,
+    147,
+    158
+   ],
+   [
+    "replace",
+    173,
+    174,
+    158,
+    159,
+    [
+     "The Harness docs have every step and option."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    177,
+    159,
+    162
+   ],
+   [
+    "replace",
+    177,
+    178,
+    162,
+    163,
+    [
+     "1. With the delegate in your cluster, add a Kubernetes cluster connector that uses it."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    184,
+    163,
+    169
+   ],
+   [
+    "replace",
+    184,
+    189,
+    169,
+    170,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    200,
+    170,
+    181
+   ],
+   [
+    "replace",
+    200,
+    201,
+    181,
+    182,
+    [
+     "Set up a local runner or your own VMs first, and pick **Local** or **VMs** on the stage's **Infrastructure** tab. Then add the same image to all four steps as above, so the machine itself doesn't need Python."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    208,
+    182,
+    189
+   ],
+   [
+    "replace",
+    208,
+    216,
+    189,
+    197,
+    [
+     "|What you see|What to do|",
+     "|---|---|",
+     "|The build stops while it clones the code|Check `repoName` against your connector's URL, in the table above|",
+     "|Your fork only has the `main` branch|Fork again with **Copy the main branch only** cleared, or make the two changes yourself|",
+     "|**Coverage Gate** fails, and the **Coverage** tab is empty|Check that `lcov.info` is in the test command, under `--cov-report`|",
+     "|`\"coverage\" is not supported for \"push\"`, on Kubernetes|Keep the `export PATH` line in **Coverage Gate**. Harness puts an older copy of its CLI in every container, and that line picks the new one|",
+     "|`No module named ruff` or `No module named pytest`|Keep the `pip install` line at the top of both steps|",
+     "|`CERTIFICATE_VERIFY_FAILED` during `pip install`, on your own machines|Your network is probably checking secure traffic with its own certificate. Ask your IT team how to add that certificate to the image, or use another network|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    219,
+    197,
+    200
+   ],
+   [
+    "replace",
+    219,
+    223,
+    200,
+    204,
+    [
+     "- Code coverage in Harness CI",
+     "- Set up coverage and quality gates",
+     "- Read the coverage results",
+     "- Status checks on pull requests"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

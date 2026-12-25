@@ -4318,5 +4318,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3186927ee7f8": {
+  "identity": {
+   "one_liner": "面向 AI 智能体的嵌入式记忆引擎，提供衰减、矛盾检测与 HNSW 召回",
+   "review": "YantrikDB 是一个用 Rust 编写的可嵌入式记忆引擎，带 Python 绑定，支持时间衰减、矛盾检测、合并整理、知识图谱和基于 HNSW 的向量召回。既可作为 Python/Rust 库导入使用，也可通过 MCP 协议接入 Claude、Cursor 等客户端。默认使用 potion-base-8M 嵌入模型（256 维，首次运行约 28 MB 下载，离线时回退到内置的 64 维模型），存储为单个 SQLite 文件。许可证为 Apache-2.0。注意：同一进程内不能用第二个 SQLite 库打开同一文件，否则会静默损坏数据。",
+   "highlights": [
+    "提供 record_text/recall_text/correct/ingest_claim/think 等引擎 API，record 与 recall 开箱即用，无 sentence-transformers 或 ONNX 依赖",
+    "支持多档嵌入模型切换（64/256/512 维），库升级后可通过 reembed() 原地重嵌入，保留图谱边与冲突元数据",
+    "通过 MCP 包 yantrikdb-mcp 接入 Claude、Cursor、Windsurf、Copilot 等客户端；另有 yantrikdb-server 提供 HTTP 网关与 openraft 多节点集群"
+   ],
+   "use_cases": [
+    "为长期运行的 AI 智能体持久化记忆，需在记录增长时保持召回性能的项目",
+    "希望通过 MCP 协议为 Claude/Cursor 等编码智能体挂载外部记忆存储的集成场景",
+    "需要时间衰减、矛盾记录、知识图谱扩展等机制而非单纯向量检索的记忆管理应用"
+   ]
+  },
+  "sha": "3186927ee7f8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f7b466eb01d9": {
+  "identity": {
+   "one_liner": "Go 编写的数据库迁移工具，原生支持单 schema 与多租户迁移",
+   "review": "migrator 是用 Go 编写的数据库迁移工具，支持 PostgreSQL、MySQL、MS SQL Server 和 MongoDB。它将共享迁移与租户迁移分目录管理，通过 create-tenant 一步开通新租户，落后租户在下次运行时补齐。提供 CLI、HTTP/GraphQL 服务和 Go 库三种运行方式，仅支持前向迁移，无 undo/down 功能。",
+   "highlights": [
+    "以 singleMigrations 和 tenantMigrations 目录区分共享与租户迁移，包含 create-tenant 命令用于租户开通",
+    "提供单文件二进制 CLI、GraphQL v2 API 服务器（含健康检查与 Prometheus 指标）及可嵌入的 Go 库 pkg/migrator 三种运行模式",
+    "迁移文件可从磁盘、S3 或 Azure Blob 读取，包含 DB 锁、SHA-256 校验与 repair 命令，支持 version/tenant/migration 三种事务模式"
+   ],
+   "use_cases": [
+    "采用 schema-per-tenant 架构的 SaaS 应用中批量执行租户迁移并开通新租户",
+    "在 Kubernetes Job 或 GitHub Actions 等一次性流程中运行迁移并依据退出码判断结果",
+    "通过 //go:embed 将迁移文件嵌入 Go 应用内嵌执行"
+   ]
+  },
+  "sha": "f7b466eb01d9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "055580ec6585": {
+  "identity": {
+   "one_liner": "基于 LangChain4j 与 Spring Boot 的门诊智能分诊与六角色临床协同演示系统",
+   "review": "CareNexus 是一个面向门诊场景的开源工程验证项目，覆盖患者预问诊、护士复核、预约支付、医生接诊到随访的流程，为患者、服务台、护士、医生、临床负责人与运营六类角色各提供独立工作台。系统将 LLM 限制为受控推理与信息抽取，红旗拦截、扣号、处方过敏校验等均由服务端确定性代码执行；项目使用合成数据，不接入真实患者隐私，也不替代医生诊断。",
+   "highlights": [
+    "提供患者、门诊服务台、分流护士、医生、临床负责人、平台运营六个角色工作台，并附公开演示账号",
+    "预问诊采用 SSE 流式对话，实时抽取结构化事实账本（主诉、起病时间、阴性排除项）供患者核对并预填病历草稿",
+    "预约扣号在事务中使用 FOR UPDATE 行锁防超卖，支持同科医生余号兜底；结诊病历只读锁定，更正需追加带原因的日志"
+   ],
+   "use_cases": [
+    "学习 LangChain4j 智能体编排与医疗状态机解耦的工程实现",
+    "需要演示 HL7 FHIR R4 资源映射与 HIS 同步演练的门诊流程原型",
+    "搭建带角色权限、审计与安全门禁的多端 Web 工作台参考实现"
+   ]
+  },
+  "sha": "055580ec6585",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

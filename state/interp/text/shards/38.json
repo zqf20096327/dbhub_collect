@@ -4352,5 +4352,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "26077ddde7ed": {
+  "identity": {
+   "one_liner": "将印尼BPOM食品药品注册产品全量抓取并写入PostgreSQL的Python脚本",
+   "review": "该脚本读取印尼食品药品监管局BPOM官网的产品查询接口，以每批100条记录分页抓取全部注册数据，写入用户自有的PostgreSQL表 bpom_products，字段涵盖产品信息、注册日期状态、生产商/进口商地址及清真认证。安装仅需配置 DATABASE_URL；支持中断后重跑并跳过已有记录，失败请求按递增等待重试。",
+   "highlights": [
+    "抓取 cekbpom.pom.go.id 全量产品注册数据，每批100条并逐页获取，含产品成分、注册状态、厂商地址和清真认证字段",
+    "可安全中断重跑：每次从第一页开始，跳过已存在记录；SKIP_DUPLICATES 设为 false 时刷新已知记录的状态和更新日期",
+    "内置重试与会话管理：请求失败按递增等待重试，HTTP 419 时重新获取会话；注册号、名称、类别、状态字段建索引"
+   ],
+   "use_cases": [
+    "需要将印尼在售食品、药品、化妆品注册数据落入自有数据库进行本地查询",
+    "基于 BPOM 注册号或成分建立产品信息检索表",
+    "定期重跑脚本以刷新已注册产品的状态和更新日期"
+   ]
+  },
+  "sha": "26077ddde7ed",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a4925f01a7f": {
+  "identity": {
+   "one_liner": "纯 Rust 单二进制邮件客户端守护进程，为人类和 AI Agent 提供 CLI/HTTP/WebUI 访问",
+   "review": "Pigeon 是一个纯 Rust 编写的常驻邮件客户端，支持 IMAP/SMTP、Gmail API、Microsoft Graph 和 JMAP 协议，本地用 SQLite WAL 缓存邮件并提供 FTS5 trigram 检索。人类可通过可选外部 WebUI 使用，AI Agent 和脚本则通过 JSON CLI 或 HTTP JSON-RPC/SSE 接口驱动。凭据隔离在守护进程内部，Agent 不接触密码。配置通过 TOML 文件完成。",
+   "highlights": [
+    "支持 IMAP/SMTP、OAuth2 (XOAUTH2)、Gmail REST API、Microsoft Graph 和 JMAP 多协议后端，命令均输出 JSON 并带语义化退出码，发件采用幂等两阶段 Outbox 状态机",
+    "凭据（密码、OAuth2 token）仅存于守护进程内，CLI 与守护进程编译期隔离，整个 workspace 声明 forbid(unsafe_code)",
+    "本地经 Unix Domain Socket（Windows 回退到回环 HTTP）通信，可选开启远程 HTTP JSON-RPC + SSE 双栈和静态 WebUI 托管"
+   ],
+   "use_cases": [
+    "让 AI Agent 或 shell 脚本通过 JSON CLI / HTTP RPC 读取、搜索、发送邮件",
+    "作为低占用常驻邮件守护进程，通过 IMAP IDLE 推送新邮件事件并经 SSE 转发",
+    "多账户（Gmail/Outlook/JMAP/Fastmail）统一收发管理，配合可选外部 WebUI 使用"
+   ]
+  },
+  "sha": "8a4925f01a7f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f74cd3506e4e": {
+  "identity": {
+   "one_liner": "Harness CI 教程仓库，用 Lint 与覆盖率两道质量门拦截构建",
+   "review": "这是 Harness University 的 CI 教程示例仓库，演示在 Harness CI 流水线中设置质量门：Lint Gate 运行 ruff 检查，Coverage Gate 通过 Harness CLI 要求测试覆盖率超过 80%，任一门失败即停止构建。仓库 main 分支故意含拼写错误且覆盖率不足，配套 fix-lint 与 add-tests 分支供分步练习。面向有 Harness 账户与 GitHub 连接器的用户，也可改用自有 Kubernetes 集群或本地 runner 运行。",
+   "highlights": [
+    "流水线包含 Lint Gate（ruff 静态检查）与 Coverage Gate（覆盖率阈值大于 80%）两个步骤，失败即中止后续阶段",
+    "提供 main、fix-lint、add-tests 三个分支，分别对应被拦截、修复 lint、通过全部门禁的三个运行阶段",
+    "支持调整阈值（--gt）、仅检查 PR 新增代码（--patch-gt），并可替换其他语言的 linter 或读取 Java/Go/JavaScript 覆盖率数据"
+   ],
+   "use_cases": [
+    "学习在 Harness CI 中配置 lint 与覆盖率质量门的分步教程",
+    "为旧项目引入覆盖率门时，用 patch-gt 只约束 PR 改动的新代码",
+    "配合 GitHub 分支保护规则，将质量门检查作为合并前置条件"
+   ]
+  },
+  "sha": "f74cd3506e4e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

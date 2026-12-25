@@ -4464,5 +4464,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d1c93060bd8f": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 治理控制平面库，集成身份、模型网关、MCP 执行与审计。",
+   "review": "SystemPrompt Core 是一个用 Rust 实现的治理控制平面库，提供 OAuth2/OIDC 身份、Anthropic 兼容模型网关、受治理的 MCP 工具执行、范围检查与限流，并将请求、决策与用量记录到 PostgreSQL。通过编译期注册的扩展契约添加路由、任务与持久化。核心采用 BSL-1.1 许可，生产使用需商业授权，每个版本四年后转为 Apache-2.0。",
+   "highlights": [
+    "提供 OAuth2/OIDC 身份、Anthropic 兼容 /v1/messages 网关、MCP 工具治理与 A2A 传输，审计数据存于 PostgreSQL",
+    "通过 inventory 在编译/链接期注册扩展，可贡献 API 路由、模型与工具提供者、定时任务、迁移和角色",
+    "按 feature 拆分为 systemprompt-* crate，包含 core/database/api/cli/files-office/full 等模块，需 Rust 1.96+ 与 PostgreSQL 18+"
+   ],
+   "use_cases": [
+    "为调用 LLM 的内部系统搭建包含身份、策略与审计记录的网关与工具执行层",
+    "以 Rust 扩展契约编译公司自有行为（路由、工具、定时任务）进同一运行时",
+    "在私有网络或隔离环境中运行模型网关与工具服务，云端请求仍会离开该边界"
+   ]
+  },
+  "sha": "d1c93060bd8f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b5cc5621791": {
+  "identity": {
+   "one_liner": "自托管的 Logseq 风格大纲笔记工具，Rust + SQLite 单二进制运行",
+   "review": "Blockseq 是一个自托管的 Logseq 风格大纲笔记应用，基于 Rust 与 SQLite，以单二进制提供服务，浏览器访问。README 指出它是参考 Logseq 行为与 Markdown 格式从零实现的 clean-room 版本，与 Logseq 项目无隶属关系。数据以 Logseq 风格 Markdown 落盘，支持加密块、页面历史与备份；平台限定 Linux，尚未实现块级缩放与 Logseq queries 等功能。",
+   "highlights": [
+    "支持嵌套块、`[[链接]]`、`#标签`、块引用与反向链接，页面以 Logseq 风格 Markdown 写出",
+    "`#Encrypted` 标记的块在浏览器端加密，服务器仅存密文",
+    "单二进制含内置 UI，支持按工作簿隔离的数据库、备份 zip 及带密钥的只读 Dashboard API"
+   ],
+   "use_cases": [
+    "在个人服务器或 VPN 内通过浏览器使用大纲式日记与任务管理",
+    "需要以 Markdown 文件形式保留笔记、并从浏览器或 cron 执行 zip 备份的场景",
+    "希望部分笔记块端到端加密、服务器不可读的自托管用户"
+   ]
+  },
+  "sha": "0b5cc5621791",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

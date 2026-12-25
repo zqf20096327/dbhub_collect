@@ -4259,5 +4259,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "430f25083471": {
+  "identity": {
+   "one_liner": "面向 Haskell 应用的 PostgreSQL 任务队列，生产者与 Worker 分离部署",
+   "review": "Arbiter 是为 Haskell 应用提供的基于 PostgreSQL 的任务队列。README 给出 Cabal 与 Stack 两种引入方式，并提供 Orville、Hasql 等数据库后端可选。任务通过 Registry 注册负载类型，生产者仅入队，Worker 以独立进程运行消费；部署前需运行一次迁移。依赖 PostgreSQL 作为存储与队列机制。",
+   "highlights": [
+    "支持生产者仅入队、Worker 以独立进程运行的分离架构",
+    "提供 Orville、Hasql 等可选数据库后端（Orville 保留 arbiter-libpq 监听，Hasql 需 pqi-ffi 或 pqi-native）",
+    "包含迁移模块，在部署前按 Registry 运行一次数据库迁移"
+   ],
+   "use_cases": [
+    "Haskell 应用需要基于 PostgreSQL 的后台任务队列",
+    "生产者与任务执行需要拆分为不同进程部署",
+    "使用 Cabal 或 Stack 构建、可通过 git 依赖引入库的项目"
+   ]
+  },
+  "sha": "430f25083471",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eba9652f2001": {
+  "identity": {
+   "one_liner": "基于 DeerFlow 重构的内容发布智能体平台，用 Agent 编排选题到发布流程",
+   "review": "Harbor 是面向内容运营与自动发布的自托管智能体平台，将选题、写作、配图、审核、发布、互动拆解为可编排任务，交由带技能、记忆和沙箱的 Agent 执行。基于 ByteDance 开源的 DeerFlow 2.0（MIT）重构，内置博客园发布技能，默认绑定 127.0.0.1，对外暴露前需阅读安全文档。",
+   "highlights": [
+    "Agent 运行时基于 Python 3.12 与 LangGraph，支持主子 Agent、工具调用、上下文压缩与长期记忆",
+    "技能系统内置深度研究、数据分析、图表、图片/PPT/视频生成及 cnblogs-publish 发布技能，支持沙箱隔离执行与 MCP（stdio/SSE/HTTP）接入",
+    "定时任务支持 once/cron/interval 三种模式，任务与运行记录持久化，服务重启后可恢复"
+   ],
+   "use_cases": [
+    "需要将文章发布到博客园等国内平台的写作者",
+    "需通过飞书、企业微信、钉钉等 IM 渠道接入 Agent 的团队",
+    "需要定时调度与浏览器登录态操作的自动化内容发布流程"
+   ]
+  },
+  "sha": "eba9652f2001",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

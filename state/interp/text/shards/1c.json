@@ -4140,5 +4140,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b6e6025db28": {
+  "identity": {
+   "one_liner": "自托管家庭藏书目录应用，单 Docker 容器部署，支持扫码、AI 识架照片批量录入",
+   "review": "Shelf 是一个自托管的家庭图书馆编目系统，覆盖书籍、音乐、影视、视频游戏和桌游。运行于 FastAPI + SQLite + HTMX，打包为单个 Docker 容器，通过 docker compose 启动。元数据从 Open Library、TMDb、IGDB、BoardGameGeek 获取；照片批量录入需配置 Anthropic、OpenAI 兼容接口或本地 Ollama 模型。支持多成员、多图书馆、借出追踪、盘点与去重合并。许可证为 AGPL-3.0。",
+   "highlights": [
+    "提供 8 种扫描模式（添加、愿望单、借出、归还、移动、盘点、查询、快速评分），支持手机摄像头及 USB/蓝牙条码枪",
+    "照片录入功能通过视觉模型读取书脊和封面生成候选列表，接口可选 Anthropic API、OpenAI 兼容端点或本地 Ollama",
+    "数据持久化于 ./data/ 目录（SQLite 数据库与封面缓存），API 凭据加密密钥不存入数据库，支持多成员多图书馆与读者免登录记录"
+   ],
+   "use_cases": [
+    "用条码枪或手机摄像头批量录入家庭藏书并自动获取封面与元数据",
+    "家庭成员间借出归还追踪、整架盘点审计与重复记录合并",
+    "生成按存放位置分组的馆藏估值报告用于保险文档"
+   ]
+  },
+  "sha": "2b6e6025db28",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f7b6038f43a": {
+  "identity": {
+   "one_liner": "基于容器的 SQL Server 备份与日志传送编排器，提供 Web 界面操作。",
+   "review": "Mostly-On 是一个运行于容器中的 SQL Server 备份与日志传送编排工具，通过 Web 界面按计划执行 FULL/DIFF/LOG 备份、日志传送、手动故障转移、定时测试还原和 Pushover 告警，覆盖含系统数据库在内的所有数据库。它依赖共享备份文件夹，要求 SQL Server 2019+，明确声明不是高可用方案：无自动故障转移、不同步登录与 Agent 作业、编排器自身无高可用。项目处于早期 beta。",
+   "highlights": [
+    "提供 Web 界面，支持按计划执行 FULL、DIFF、LOG 备份（含校验和），涵盖系统数据库及 SIMPLE 恢复模式的数据库",
+    "支持向一个或多个辅助服务器进行日志传送，并可从仪表板执行数据库故障转移",
+    "支持定时测试还原并对副本执行损坏检查，以及通过 Pushover 告警和调用 Webhook、运行跟随主副本的 T-SQL 计划任务"
+   ],
+   "use_cases": [
+    "使用 SQL Server Express 等无 SQL Server Agent 版本的环境，需要定时备份与日志传送",
+    "需要在主服务器维护或故障时将数据库手动切换到辅助副本的灾难恢复场景",
+    "需要定期还原最新备份以验证备份可用性的环境"
+   ]
+  },
+  "sha": "1f7b6038f43a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

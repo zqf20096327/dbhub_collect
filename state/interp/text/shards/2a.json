@@ -3739,5 +3739,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "528b1659a7d8": {
+  "identity": {
+   "one_liner": "基于 React 与 PostgREST 的 PostgreSQL 数据库 Web 查询与共享前端",
+   "review": "PostGUI 是一个 React Web 应用，通过 PostgREST 自动 API 连接任意 PostgreSQL 数据库，提供模式浏览、可视化查询构建器和登录控制。数据须存于 PostgreSQL，表数据可查可分享；表定义主键后可编辑，数组列可筛选。2.0 版以 React 19、TypeScript、Vite 重建，每张表和查询有独立地址，支持 Docker 部署。",
+   "highlights": [
+    "自动适配数据库模式，提供模式概览、可视化查询构建器和登录系统，可单实例共享多个数据库",
+    "查询以链接形式保存在页面地址中，结果表支持排序、分页、单元格编辑，可下载 CSV/JSON/XML 格式",
+    "编辑功能要求表定义主键，变更记录写入独立的 change_log 表；超过浏览器精确数字范围的 bigint 主键行只读"
+   ],
+   "use_cases": [
+    "在本地运行 PostgreSQL、PostgREST 与 PostGUI，进行不联网的数据访问",
+    "部署到 Web 服务器，以只读模式向他人共享数据库",
+    "为含主键的表启用认证用户的读写编辑，并保留变更记录"
+   ]
+  },
+  "sha": "528b1659a7d8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a732cc89c9a": {
+  "identity": {
+   "one_liner": "自托管音乐标签编辑器，通过浏览器直接读写音频文件元数据",
+   "review": "Tagr 是一个基于 Next.js、React 和 Prisma + SQLite 的自托管 Web 应用，用于浏览、播放和编辑音频文件的元数据。用户指向本地音乐文件夹后，通过三面板界面管理曲库，标签修改直接写回音频文件。支持多用户角色（admin/Tagger/Listener），需要写权限才能编辑标签、上传和回收站操作。",
+   "highlights": [
+    "支持 40+ 元数据字段的内联编辑及自定义标签，修改直接写回音频文件，提供含新旧值的完整变更历史并可撤销",
+    "内置播放器含波形显示与 ListenBrainz scrobbling，服务端可用 ffmpeg 生成 Opus 128 kbps 轻量流版本并存入缓存",
+    "支持 MP3、FLAC、WAV、AAC、OGG、M4A、M4B、WMA、AIFF、Opus 格式，提供回收站（默认 30 天后清除）与拖拽/按钮上传"
+   ],
+   "use_cases": [
+    "集中整理本地音乐库的标签、封面与评分",
+    "通过浏览器在桌面或手机上浏览和播放自托管曲库",
+    "多用户场景下按角色分工（编辑/仅播放）并记录听歌历史"
+   ]
+  },
+  "sha": "2a732cc89c9a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "475c66c1e85b": {
+  "identity": {
+   "one_liner": "自托管的家庭墙面日历与仪表盘，聚合日历、家务、餐食和购物清单",
+   "review": "Prism 是一个自托管的家庭墙面日历和仪表盘，提供日历、家务、餐食、购物和照片轮播功能，支持每人独立颜色与 PIN 登录（无账号）。数据存储在本机 Postgres 数据库，可通过 Settings → Backup 导出。许可证为 PolyForm Noncommercial 1.0.0，仅限个人非商业使用。",
+   "highlights": [
+    "支持 Google、iCloud 和 iCal 日历，并可按人分列显示日程",
+    "提供家务积分、共享购物清单、条码扫描与推送至 Kroger 系超市购物车",
+    "支持 Docker amd64/arm64 部署、Home Assistant 插件安装，以及墙面屏、平板和手机访问"
+   ],
+   "use_cases": [
+    "在厨房墙面屏幕或平板上展示全家当日日程，空闲时显示照片幻灯片",
+    "家庭成员用手机 App 同步查看日历、勾选家务和购物清单",
+    "已有 Home Assistant 或 NAS/Docker 环境的用户自托管家庭组织工具"
+   ]
+  },
+  "sha": "475c66c1e85b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24f598828d68": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 本地记忆插件，基于 node:sqlite + FTS5 的证据绑定记忆引擎",
+   "review": "ZeroMem 是一个 DeepSeek Harness（DSH）插件，实现单文件本地记忆引擎：依赖 Node 内置 node:sqlite 与中英双语 FTS5 索引，配合本地 Ollama 或 OpenAI 兼容 API 做事实抽取。每条事实绑定 evidence_ids 原文证据，支持证据脱敏、时间区间过滤、软删除归档与 SHA-256 校验恢复。面向需要本地长期记忆的 DSH 用户，要求 Node >= 22.19，默认与 Python 版 ZeroMem 共享同一 memory.db。",
+   "highlights": [
+    "基于 node:sqlite 与中英 2-gram + FTS5 双轨索引，零第三方运行时依赖、零原生编译，召回走本地 FTS5 检索",
+    "事实写入前经抽取与准入管道，逐条绑定原文证据段（evidence_ids），发送前将 sk-/ghp_/AKIA 等常见密钥掩码为 [REDACTED]",
+    "提供 5 个 DSH 原生工具（recall/remember/stats/evict/restore）、Markdown 只读导出、WAL 在线备份，以及只读 Markdown 导出与 SHA-256 校验的软删除恢复"
+   ],
+   "use_cases": [
+    "为 DeepSeek Harness 会话提供可核查原文证据的本地长期记忆存储与召回",
+    "需在 Ollama 本地模型与 OpenAI 兼容云端 API 之间灵活切换的记忆后端",
+    "通过共享 memory.db 在 DSH、Cursor、Claude Code、Codex 等工具间复用记忆数据"
+   ]
+  },
+  "sha": "24f598828d68",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

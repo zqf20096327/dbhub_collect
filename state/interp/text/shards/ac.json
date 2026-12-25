@@ -4273,5 +4273,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "81e49832b38e": {
+  "identity": {
+   "one_liner": "纯 Rust 嵌入式 LSM-tree 存储引擎，支持 MVCC、加密与 no_std",
+   "review": "coordinode-lsm-tree 是一个纯 Rust 实现的嵌入式 LSM-tree 键值存储引擎，无 C/C++ 依赖，可运行于 no_std 环境。面向需要嵌入存储的 Rust 应用与 CoordiNode 项目，提供点读/范围扫描、MVCC 快照、多种压实策略及可选的静态加密、逐块 ECC 纠错。注意它不带 write-ahead log，持久性由调用方负责；紧凑空间压实仅限 Linux 并需显式开启。通过 cargo add 即可安装。",
+   "highlights": [
+    "提供 MVCC 快照读、前缀/范围迭代、WriteBatch、merge operator 与键值分离（BlobTree）的大值自动垃圾回收",
+    "支持 leveled、size-tiered、dynamic-leveled、FIFO 压实策略，以及可选的近满磁盘压实（opt-in，Linux fallocate PUNCH_HOLE）",
+    "可选 AES-256-GCM 静态加密、逐块 Reed-Solomon/SEC-DED ECC 读取自愈、列式 PAX 块布局与 zstd 字典压缩"
+   ],
+   "use_cases": [
+    "需要嵌入式键值存储且希望避免 C/C++ 工具链依赖的 Rust 应用",
+    "运行在 no_std/裸机环境、需要块级纠错与静态加密的存储场景",
+    "大值负载（BlobTree 键值分离）或需 checkpoint、批量导入（ingestion）与变更数据捕获的场景"
+   ]
+  },
+  "sha": "81e49832b38e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

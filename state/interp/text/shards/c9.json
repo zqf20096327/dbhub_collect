@@ -3902,5 +3902,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6b99c483b251": {
+  "identity": {
+   "one_liner": "跨平台 Electron 桌面客户端，统一连接 Meshtastic、MeshCore、MeshCom 与 Reticulum 四种 RF mesh 协议栈。",
+   "review": "基于 Electron 的桌面客户端，运行于 macOS、Linux 与 Windows，用于通过 BLE、USB 串口、Wi-Fi/TCP 及 MQTT 连接 LoRa 类 RF mesh 设备。内置本地 SQLite 存储消息与节点历史（可配置保留期限），提供路由诊断、数据包统计、16 种语言界面，并经 MECP 与 TAK 支持应急通信场景；Reticulum 功能依赖 AGPL Rust sidecar。项目由志愿者维护，issue 响应时间取决于志愿者可用性。",
+   "highlights": [
+    "通过协议切换器在同一应用中连接 Meshtastic、MeshCore、MeshCom 和 Reticulum，未激活的会话在后台保持连接",
+    "本地 SQLite 数据库跨重启保留消息与节点历史，诊断日志存于独立的轮转本地文件",
+    "支持 MQTT 订阅与 AES-128/256-CTR 解密、RF/MQTT 跨传输去重、指数退避重连，以及实时数据包嗅探（含 SNR/RSSI/hop 详情）"
+   ],
+   "use_cases": [
+    "在桌面端通过 BLE/串口/MQTT 管理 Meshtastic、MeshCore 等无线 mesh 无线电并查看路由诊断",
+    "需要跨重启保留消息与节点历史、查看数据包统计与嗅探日志的 mesh 网络日常使用",
+    "应急通信（EMCOMM）场景，使用 MECP 报文编写器与 TAK/COT 支持"
+   ]
+  },
+  "sha": "6b99c483b251",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7fc2fbe44796": {
+  "identity": {
+   "one_liner": "将 Muse 网页代理接入多种编程代理前端的本地网关与 CLI 工具。",
+   "review": "muse-app 是一个非官方的 Node.js 工具（需 Node 22+，零依赖，MIT 许可），通过 Muse 账户的登录 cookie 调用其内部网页协议，把 Muse 网页代理以 OpenAI 兼容网关、Pi/OpenCode 原生 provider、MCP 服务器和 CLI 等形式暴露出来，供使用各类编程代理工具并拥有 Muse 账户的用户接入。状态存于 SQLite，含管理面板；README 明确说明其依赖的内部协议可能变更导致失效，建议使用专用账户。",
+   "highlights": [
+    "提供 CLI、Pi/OpenCode 原生 provider、MCP/Antigravity 集成和 OpenAI 兼容网关（http://127.0.0.1:18765/v1），共享同一账户数据库",
+    "暴露单一模型 muse-spark-1.3，支持文本/图像/音频/视频/PDF 输入、工具调用、JSON 结构化输出与流式响应，会话以 Muse 侧聊形式管理并存于 SQLite",
+    "包含管理面板（/admin），提供账户导入、集成安装、活动日志、配额路由和会话缓存管理等功能"
+   ],
+   "use_cases": [
+    "在 Pi、OpenCode、Antigravity 等 MCP 客户端或 OpenAI 兼容应用中将 Muse 作为模型或任务代理使用",
+    "通过终端 CLI 或脚本向 Muse 发送请求",
+    "通过管理面板管理多个 Muse 账户的配额与会话"
+   ]
+  },
+  "sha": "7fc2fbe44796",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b7bc9f27958": {
+  "identity": {
+   "one_liner": "openGauss 的纯 Go 数据库驱动，fork 自 lib/pq 并适配其认证机制",
+   "review": "该项目是 lib/pq 的一个 fork，为 Go 的 database/sql 包提供 openGauss 驱动。改动的关键点在于：openGauss 默认采用 sha256 密码认证，原 lib/pq 直连会报登录失败，此驱动直接兼容 sha256 与 SM3 认证，无需修改数据库的 password_encryption_type 参数和 pg_hba.conf 配置。安装通过 go get 完成，测试使用 go test。",
+   "highlights": [
+    "适配 openGauss SHA256/SM3 密码认证，支持 SSL 连接（含 sslinline、sslpassword 等参数）",
+    "支持多主机连接定义，可同时配置主备地址，主库切换后自动连接新主库；target_session_attrs 支持 any/read-write/read-only/primary/standby/prefer-standby 六级",
+    "支持 COPY FROM、LISTEN/NOTIFY、Unix socket、pgpass、GSS (Kerberos) 认证，以及 pq.ParseURL 转换连接串"
+   ],
+   "use_cases": [
+    "Go 程序通过 database/sql 访问 openGauss 数据库",
+    "需要直连 openGauss 且不改其默认 sha256 认证配置的场景",
+    "主备架构下需按 primary/standby 等会话属性自动选择连接目标"
+   ]
+  },
+  "sha": "6b7bc9f27958",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4da36b17975": {
+  "identity": {
+   "one_liner": "自托管开源邮件 CRM：收件箱、漏斗、群发、自动化与 MCP 接口于一体",
+   "review": "PomboFlow 是一个基于 Node.js 22.13+ 和 React 19 的自托管邮件 CRM，运行在个人电脑或 VPS 上，数据存储于本地 SQLite 文件。它通过已有 SMTP 账户或自建邮件服务器（含 SPF/DKIM/DMARC 配置指引）收发邮件，提供收件箱、漏斗看板、群发、流程图自动化、Google 日历集成；AI 默认关闭，可选 Claude 或本地模型；对外提供 MCP 接口、兼容 Resend SDK 的 API 和 webhooks。安装支持 npm 或 Docker。",
+   "highlights": [
+    "通过现有 SMTP 或自建服务器收发邮件，服务器模式提供 SPF、DKIM、DMARC、MX 的 DNS 配置核对",
+    "支持 MCP 协议（兼容 Claude Code 等）、Resend SDK 兼容 API、webhooks，以及在自动化流程中自定义 API 端点",
+    "默认关闭的可选 AI 功能，支持 Claude/OpenAI 等云端模型及 Ollama、LM Studio 本地模型；另有安装即启用的训练模式，不发出真实邮件"
+   ],
+   "use_cases": [
+    "需要将邮件往来与客户漏斗、群发计划、自动化流程集中管理的业务",
+    "希望在自有 VPS 上以自有域名收发邮件并保留本地数据的团队",
+    "需要通过 MCP 或兼容 Resend SDK 的 API 将邮件 CRM 接入其他程序或 AI 助手的开发者"
+   ]
+  },
+  "sha": "c4da36b17975",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

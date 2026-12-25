@@ -4495,5 +4495,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bf8a0033cecf": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 WebSocket 的聊天应用后端服务器",
+   "review": "这是聊天应用 nerutalk 的后端，用 FastAPI 与 PostgreSQL 实现。HTTP 侧提供认证、聊天、文件、贴纸/GIF、视频通话（Agora）、通知（Firebase）等接口，WebSocket 承载消息通知、输入状态、通话信令和实时位置。运行需 Python 3.11 与 PostgreSQL 15。README 明确标注未达到生产可用：部分路由使用占位登录校验，无测试，本地上传目录未被服务，且客户端尚未接入。",
+   "highlights": [
+    "单个 WebSocket 连接承载消息事件、输入状态、通话信令与实时位置，消息本体通过 HTTP POST 发送",
+    "HTTP 接口覆盖认证、聊天、文件上传（S3 或本地磁盘）、贴纸与 GIF（Giphy/Tenor）、视频通话（Agora）、推送（Firebase）",
+    "回复内容支持英语、印尼语、日语、韩语、中文，由 Accept-Language 或 X-Language 头选择"
+   ],
+   "use_cases": [
+    "为配套 Flutter 应用 nerutalk 提供聊天、文件与通话信令服务",
+    "需要 WebSocket 事件与 HTTP 接口分工处理的聊天后端学习或二次开发",
+    "需多语言接口回复并集成 Agora、Firebase、Giphy、Tenor 等外部服务的场景"
+   ]
+  },
+  "sha": "bf8a0033cecf",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5cb64e6d8ed": {
+  "identity": {
+   "one_liner": "自托管 Facebook/Instagram 视频下载站，含管理面板、REST API 与 Telegram Bot。",
+   "review": "FB2Mate 是一套基于 PHP 8.x 与 MySQL/MariaDB 的自托管视频下载网站源码，用于下载公开的 Facebook 视频、Reels、Stories 及 Instagram 帖子，支持 HD（最高 1080p）与 SD 两种清晰度。代码库包含前端站点、网站管理面板、REST API 与独立的 Telegram Bot（带独立管理面板和数据库）。安装支持 XAMPP 本地部署与 cPanel 共享主机，首次访问自动建表。仅能处理公开内容，私有或受限内容会返回错误。",
+   "highlights": [
+    "支持 Facebook 视频/Reels/Stories/fb.watch 短链及 Instagram 帖子/Reels/IGTV，提供 HD 与 SD 下载选项",
+    "内置网站管理面板与独立的 Bot 管理面板，包含下载统计、访问分析、广告位、SEO 设置与自定义 CSS 等功能",
+    "提供 REST API（/api/v1.php），支持同源免密调用及 X-API-Key 或 RapidAPI Proxy Secret 认证"
+   ],
+   "use_cases": [
+    "在自有服务器或共享主机上搭建公开 Facebook/Instagram 视频下载站点",
+    "通过 Telegram Bot 提供链接发送即返回视频的下载服务，并用独立面板管理用户与日志",
+    "以 REST API 形式向第三方或 RapidAPI 平台提供视频链接解析服务"
+   ]
+  },
+  "sha": "e5cb64e6d8ed",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd4c846e278e": {
+  "identity": {
+   "one_liner": "Harness CI 的 Build Intelligence 教学仓库，演示按模块复用构建产物",
+   "review": "该仓库是 Harness University 的教程项目，包含一个四模块 Gradle 应用（flights、hotels、cars、trip）和一条启用 Build Intelligence 的 CI 流水线。构建阶段通过两行 YAML 开启该功能，Harness 注入 init.gradle 使 Gradle 复用未变更模块的构建与测试结果。适用于学习 Harness CI 的开发者。限制：仅支持 Linux 上的 Harness Cloud 或自建 Kubernetes 集群，不支持本地 runner 与自管 VM。",
+   "highlights": [
+    "在构建阶段添加 buildIntelligence.enabled: true 即可启用，无需修改构建命令",
+    "支持 Gradle、Maven（3.9+）、Bazel、Go（1.24+）构建工具，作用于 Run 与 Test 步骤",
+    "可在 Harness Cloud 或自建 Kubernetes 集群（需 delegate 与存储桶）上运行"
+   ],
+   "use_cases": [
+    "学习如何在 Harness CI 流水线中启用和验证 Build Intelligence",
+    "通过三次流水线运行观察 Gradle 构建缓存的复用行为",
+    "在自建 Kubernetes 集群上配置 delegate 与 S3 兼容存储以复用构建结果"
+   ]
+  },
+  "sha": "cd4c846e278e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

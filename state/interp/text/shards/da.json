@@ -4339,5 +4339,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5a2ba0fcf001": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源复式记账账本，为 AI 代理提供限额与审批",
+   "review": "LedgerForge 是记录钱包、付款、市场与计费资金流转的复式记账账本，用 Go 编写，仅依赖 PostgreSQL。AI 代理是其一等主体：每个代理有身份、预算和可用账户，限额在服务端账本层强制执行，超额付款预留资金并等待人工审批。全部变更以整数小额单位记账，并用 SHA-256 链式审计日志。它不连接银行或卡网络，也不做货币兑换。",
+   "highlights": [
+    "策略在 PostgreSQL 事务内强制执行每笔/每小时/每日/终身限额，代理无策略则不能动账",
+    "金额为小数单位的整数并以字符串传输，支持冻结、部分捕获、冲正、定时转账、原子批次与幂等引用",
+    "变更日志与业务写入同事务提交，SHA-256 链式哈希并封存签名检查点，`ledgerforge verify` 可重放校验"
+   ],
+   "use_cases": [
+    "为调用支付接口的 AI 代理设置服务端预算上限与人工审批流程",
+    "钱包、供应商付款、市场分账与计费场景的复式记账与审计留痕",
+    "通过 MCP 让 Claude Code 等代理客户端在同一限额下操作账本"
+   ]
+  },
+  "sha": "5a2ba0fcf001",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d920872b3abf": {
+  "identity": {
+   "one_liner": "Claude Code 的本地优先治理层，用 hooks/subagents/技能与 SQLite 记录并约束代理行为",
+   "review": "CAST 是一个覆盖 Claude Code 的本地治理层，基于其原生 primitives（hooks、subagents、skills、MCP）构建。它把每次 dispatch、review、截断与成本写入本机 `~/.claude/cast.db`（46 张类型化表），再读回用于 `cast predict` 预估、`cast ask` 全文/语义查询、按任务归集成本，并在 PreToolUse 阶段拦截 git commit/push 等操作。面向使用 Claude Code 的开发者，支持 Homebrew、源码安装及原生插件方式。README 注明：guard 由 hooks 实现，跳过 hook 发现的会话不受保护。",
+   "highlights": [
+    "将代理 dispatch、review、成本等事件写入本机 SQLite（46 张类型化表），并支持 FTS5 全文检索与经 Ollama 的本地语义查询，数据不出本机",
+    "通过 PreToolUse hooks 阻拦 git commit/push、`rm -rf` 受保护路径等操作，所有 17 个 git 逃生舱（hatch）触发时写入 `ack_events` 并记录原因",
+    "提供 `cast predict`（基于历史会话预估成本）、`cast ask`（自然语言查询记录）、`cast doctor`（自检，v10 起异常时非零退出）等命令，并内置 27 个按模型分层的子代理"
+   ],
+   "use_cases": [
+    "需要将 Claude Code 会话以本地 SQLite 记录留存并查询历史事故、成本与记忆的团队",
+    "希望在 commit/push 前通过 hook 治理门控强制 code review 与来源溯源（provenance）的工作流",
+    "需要通过 `cast mcp serve` 以只读 MCP 方式暴露代理运行记录给其他工具的场景"
+   ]
+  },
+  "sha": "d920872b3abf",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

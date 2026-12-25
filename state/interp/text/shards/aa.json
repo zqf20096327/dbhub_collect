@@ -4502,5 +4502,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8f6ba22be4e4": {
+  "identity": {
+   "one_liner": "衡量多种 C 库字符串/内存函数性能与正确性的基准",
+   "review": "libcBench 测量 glibc、musl、llvm-libc、Zig、bionic、FreeBSD libc 等多种实现的 memcpy、memmove、memset、memcmp、bcmp、memchr、strlen 在 x86_64 与 aarch64 上的耗时、周期与指令数，并按 C 标准边界情况检查正确性。被测实现经符号前缀隔离链接进同一二进制，测试涵盖固定/随机尺寸与多线程场景，结果通过本地 index.html 配合 data.generated.js 查看。",
+   "highlights": [
+    "覆盖 7 个 ISO C 内存/字符串函数，支持 x86_64 microarchitecture levels（v1–v4）与 aarch64（v8、v8.2、sve、sve2、mops 等）多 ISA 级别编译测试",
+    "测试含固定尺寸（0 字节至 256 MiB）、随机尺寸分布、多线程三类，报告纳秒每调用及可选的周期/指令数",
+    "正确性检查将每个测试放入独立进程并用 guard page 隔离缓冲区，覆盖越界读写、重叠 memmove、无符号比较等 ISO C 契约"
+   ],
+   "use_cases": [
+    "比较不同 libc 或字符串库在特定 CPU/ISA 上的 memcpy、memset 等函数性能",
+    "验证某个 C 库实现是否符合 ISO C 标准的边界行为",
+    "为特定平台选择运行时库或字符串/内存函数实现提供数据参考"
+   ]
+  },
+  "sha": "8f6ba22be4e4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "664ed2aff50b": {
+  "identity": {
+   "one_liner": "基于 Bun 与 Effect 的 TypeScript 后端框架，以服务与经过验证的 action 组织 API。",
+   "review": "Brick 是运行于 Bun 的 TypeScript 后端框架，开发者用 effect/Schema 定义带校验的 action 组成服务，经 Brick.App() 挂载后获得 HTTP 服务器、OpenAPI 输出与类型化客户端，数据库走 Drizzle 的 Effect 驱动。适合使用 Bun 与 Effect 生态构建 API 的团队。需 Bun 1.2+，入口模块需默认导出 app 且不得自行调用 .listen()。",
+   "highlights": [
+    "提供 services、validated actions、CRUD、events、schedules、workflows、sockets 及 Brick.App() 服务器与测试辅助",
+    "CLI 提供 new/dev/start/build/gen/lint/db/info 等命令，可生成 OpenAPI 并附带开发仪表盘",
+    "含 @brickkit/alchemy 包，可在 Cloudflare 上以 Worker、队列、cron、桶与 Durable Objects 运行应用"
+   ],
+   "use_cases": [
+    "在 Bun 上构建带输入校验与类型化客户端的 HTTP API 服务",
+    "需要从同一应用生成 OpenAPI 文档的场景",
+    "将应用部署到 Cloudflare（Worker、队列、cron、Durable Objects）的场景"
+   ]
+  },
+  "sha": "664ed2aff50b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4287,5 +4287,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "79712dc444cb": {
+  "identity": {
+   "one_liner": "Go 类型化 ORM，用指向结构体字段的 field probe 让查询错误在编译期暴露",
+   "review": "ant 是一个 Go ORM，通过 field probe（指向结构体字段的指针）替代字符串引用列名，使拼写错误和类型不匹配能在编译期被检出，无需代码生成。支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server 五种数据库，提供变更追踪、迁移 diff、N+1 检测等能力。需 Go 1.27+，目前为 pre-1.0 版本，核心查询 API 已冻结。",
+   "highlights": [
+    "查询条件、join、投影、聚合、子查询、CTE、窗口函数均由编译器检查，不使用字符串和代码生成",
+    "提供变更追踪（只写入变更列）、Include 批量加载关联、Upsert/MERGE/COPY、无条件 UPDATE/DELETE 保护",
+    "迁移为纯 SQL，由 diff 从结构体生成、drift 对照数据库检查；配套 go vet 分析器、N+1 测试检测、Prometheus/OpenTelemetry 集成"
+   ],
+   "use_cases": [
+    "Go 1.27+ 项目中需要编译期检查数据库查询的应用开发",
+    "需要 SQL 迁移文件且希望从结构体生成迁移的多数据库项目",
+    "测试流程中需要检测 N+1 查询、无条件更新等问题的团队"
+   ]
+  },
+  "sha": "79712dc444cb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

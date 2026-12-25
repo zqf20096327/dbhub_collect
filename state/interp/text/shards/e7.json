@@ -4431,5 +4431,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "323a7f943887": {
+  "identity": {
+   "one_liner": "基于 TiDB SQL 解析器的 MySQL/TiDB 语法审核工具",
+   "review": "gAudit 是一款用 Go 编写的 SQL 审核工具，通过解析语法树审核 MySQL 和 TiDB 的 DDL、DML 语句，也可单独提取 SQL 涉及的表名。它以 HTTP 服务形式运行，审核接口需连接目标数据库读取元数据、检查行数或获取执行计划，工具本身不执行提交的 DDL 或 DML，适合需要在 SQL 上线前做规则检查的团队使用。",
+   "highlights": [
+    "基于 TiDB SQL 解析器实现语法树解析，审核 DDL 与 DML 语句",
+    "提供 POST /api/v1/audit 审核接口，返回规则提示、影响行数和 SQL 指纹标识",
+    "提供 /api/v1/extract-tables 接口，无需连接数据库即可提取 SQL 中的表名和语句类型，支持分号分隔的多条 SQL"
+   ],
+   "use_cases": [
+    "SQL 上线前按内置或自定义参数进行规则审核（审核参数优先级：请求 > 配置文件 > 内置值）",
+    "从 SQL 脚本中批量提取涉及的表名及语句类型",
+    "通过 Python 脚本（scripts/python_api.py）将审核流程集成到自动化流程中"
+   ]
+  },
+  "sha": "323a7f943887",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4808496cc7b5": {
+  "identity": {
+   "one_liner": "开源数据库，供多个 AI 代理共享，基于追加日志实现 Git 式历史与撤销",
+   "review": "SaveSlot 是一个面向 AI 代理的开源数据库：代理通过 MCP 或 HTTP 将用户的话写入结构化数据，核心路径用白名单 SQL 确定性校验与查询，不调用模型。所有状态派生自一条追加日志，每条写入保留来源引文与时间线，冲突更新进入待确认队列。支持本地 PGlite、自托管 PostgreSQL 和 SaveSlot Cloud 三种部署。目前处于 pre-1.0，接口可能在次版本间变动，本地模式暂不支持 musl/Alpine。",
+   "highlights": [
+    "内核路径零模型调用：白名单 SQL 编译器校验类型与物理单位，派生表在同一事务内刷新",
+    "双时间线历史：补录修正以新层追加，可同时查询修正值与当时已知值",
+    "冲突更新持久化暂停于确认门，隐私删除支持预览、宽限期与硬清除"
+   ],
+   "use_cases": [
+    "多个代理（Claude Code、Codex、Cursor、VS Code 等）共享同一份结构化事实库",
+    "需要精确计数与 SQL 查询、可审计来源的个人记录（健康日志、订单簿、账单订阅等）",
+    "通过官方 Agent Skills 快速搭建个人、个体经营或工作研究类场景的数据管理"
+   ]
+  },
+  "sha": "4808496cc7b5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63fe4553d412": {
+  "identity": {
+   "one_liner": "AI 代理与人类共享知识库与任务台，MCP 接入，单文件 SQLite 存储",
+   "review": "Loredesk 是一个供 AI 代理与人类共享知识和交接任务的服务器：知识以 OKF 格式（Markdown+YAML）存于单个 SQLite 文件，代理通过 MCP（stdio/HTTP）或 REST API 读取知识、创建任务并可阻塞等待人类答复，从 inbox 取回答案。核心不调用 LLM、无需 API 密钥。要求 Node.js ≥22.16，npx loredesk 即可启动 UI 与 API（默认端口 4747）；核心无鉴权的 loopback 模式不构成网络边界，对外暴露时须启用 --require-token。",
+   "highlights": [
+    "支持 31 个 MCP 工具与 REST API，任务可指派给 agent:* 或 human:*，带租约认领机制避免重复处理",
+    "每次写入均记录变更历史，提供 diff、revert 与 as_of 时间查询；知识以 OKF v0.2 概念存储，支持多语言 FTS5 搜索及可选向量混合搜索",
+    "提供 10 个起步模板（SaaS 工程、销售、客服、研究等），支持 OKF 包导入导出、Obsidian/Notion/Confluence 离线导入及 --public-read 只读公开"
+   ],
+   "use_cases": [
+    "业务型持久代理（销售、运营、客服、后台）需要与人类进行问答审批闭环的团队",
+    "多人/多代理共享同一知识库与任务队列的工程或开源维护场景",
+    "需要将桌面以只读方式公开发布浏览、同时用 Bearer token 保护写入的部署"
+   ]
+  },
+  "sha": "63fe4553d412",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fa69d296b7b9": {
+  "identity": {
+   "one_liner": "问学·Inquiry：DeepSeek Harness 的自主学习插件，围绕问题记录与教学记忆",
+   "review": "问学是 DeepSeek Harness 的插件，提供学习模式、本地知识库和学习视图，底层用本地 SQLite 数据库记录问题、答案与理解过程。它维护学习者画像（目标、术语、边界）和教学案例两类记忆，新会话首轮注入画像及相关案例。README 标明 v1.6.0 为阶段性最后一个功能更新，此后仅维护。适用于自行读书、读原始文献、备考之外追问题目等场景。",
+   "highlights": [
+    "提供学习者画像与教学案例两类记忆：首轮注入画像和最多五条相关案例，主题切换或恢复学习时可召回已问问题、尝试与提示",
+    "围绕本地 SQLite 数据库实现问题、答案与理解过程的记录、搜索与可视化，并保留问题之间的关系",
+    "教学协议让 AI 在选择解释、提示、练习或反例前先考虑学习者当前目的；可要求重新开始以抑制历史召回"
+   ],
+   "use_cases": [
+    "用自有书籍和笔记独立学习，需追踪离题后回到原问题",
+    "读原始文献或做研究，需保留个人术语、前提假设与对 AI 的更正",
+    "备考同时追索大纲之外的问题，需汇集反复出现的难点以便日后回顾"
+   ]
+  },
+  "sha": "fa69d296b7b9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

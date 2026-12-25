@@ -4185,5 +4185,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "919efedde037": {
+  "identity": {
+   "one_liner": "本地 Go CLI，同步五家零售商订单到 Monarch 并按比例分税拆分交易",
+   "review": "itemize 是一个本地运行的命令行工具，抓取 Walmart、Costco、Amazon、Target 和 Home Depot 的订单，将明细归类到 Monarch 预算分类并拆分交易。归类流程为先执行本地规则，再查 SQLite 缓存，最后调用 OpenAI 或 Claude。适合使用 Monarch 记账且在这些零售商有消费的用户。可通过 Homebrew、预编译二进制或 go install 安装，支持 cron 定时任务；go install 构建不含 Web UI。",
+   "highlights": [
+    "支持 Walmart、Costco（含门店收据）、Amazon、Target、Home Depot 五家零售商，支持多账户与退款匹配",
+    "先评估本地规则再查 SQLite 缓存，仅对未见过的商品调用 OpenAI 或 Anthropic Claude",
+    "按比例分配税额使拆分总和与银行扣款精确一致，修改 Monarch 前可交互式审核"
+   ],
+   "use_cases": [
+    "将五家零售商的订单明细归类并拆分同步到 Monarch 预算",
+    "通过 cron 定时任务自动同步，已处理的订单会跳过",
+    "需要在修改 Monarch 前预览或编辑拆分结果的家庭记账用户"
+   ]
+  },
+  "sha": "919efedde037",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99e7004f625e": {
+  "identity": {
+   "one_liner": "基于 SQLite 事件日志的确定性 LLM 智能体编排框架，支持检查点恢复与回放审计",
+   "review": "这是一个 Python 编写的智能体编排框架，核心机制是让模型仅输出文本建议，由确定性规则引擎决定下一步动作，并将每次决策的理由、使用的观察和被拒绝的选项写入 SQLite 追加式事件日志。支持断点恢复、任意步骤分叉、人工审批中断、工具白名单与 MCP 桥接。replay/report/trace 均离线运行，适合需要可审计运行记录与人在回路流程的团队，离线演示无需 API key。",
+   "highlights": [
+    "模型输出仅作为观察输入，由确定性规则引擎决策并记录 RationaleTrace（规则、观察 ID、被拒绝的动作）",
+    "每次运行持久化到追加式 SQLite 事件日志，支持离线回放、报告、Mermaid 时序图及 OpenTelemetry GenAI trace 导出",
+    "支持检查点恢复、任意步骤分叉（fork）、人工审批中断（approve/reject/overdue）、用量与成本限额、JSON Schema 结构化输出校验"
+   ],
+   "use_cases": [
+    "需要记录并回放智能体决策过程做事后审计的场景",
+    "要求关键工具调用前人工审批、可暂停恢复的运维/发布流程演练",
+    "CI 环境下用 fake provider 做离线评估与回归测试，无需 API key"
+   ]
+  },
+  "sha": "99e7004f625e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fad1856af80d": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的 B2B 报价引擎，以悲观行锁保障并发优惠码核销。",
+   "review": "PriceMatrix 是一个 Java 21 / Spring Boot 4 后端服务，用于执行叠加定价规则并生成 B2B 报价。规则以 Spring Bean 形式按固定顺序执行，金额计算使用 BigDecimal，并提供可配置的 15% 折扣上限。结算通过 SELECT ... FOR UPDATE 原生 SQL 锁定优惠码行，防止配额超卖。面向需要订单报价与优惠码管理的 B2B 业务场景。",
+   "highlights": [
+    "按确定性顺序执行叠加定价规则（批量折扣→客户层级→优惠券→上限裁剪），金额使用 BigDecimal 与 DECIMAL 列",
+    "结算事务内以原生 SQL FOR UPDATE 锁定优惠码行，配合 order_reference 唯一约束实现幂等提交",
+    "Schema 由 Flyway 管理并提供 Testcontainers 并发与迁移集成测试，含 k6 负载测试配置"
+   ],
+   "use_cases": [
+    "需要叠加折扣规则和折扣上限保护的 B2B 报价计算",
+    "有限配额优惠码在并发结算下的核销与防超卖",
+    "通过 REST API（报价、优惠码 CRUD、结算）集成到既有业务系统"
+   ]
+  },
+  "sha": "fad1856af80d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9971560d3de8": {
+  "identity": {
+   "one_liner": "Go TiDB v8.5.8 SQL 读路径的 Rust 逐块移植实现",
+   "review": "tidb-rs 将 Go TiDB v8.5.8 的 SQL 层按块移植为 Rust，作为只读节点与 Go TiDB 同集群运行：写入、DDL、ANALYZE 仍由 Go TiDB 处理，每条语句结果需与 Go 逐条比对一致，未移植的功能返回错误 1235。移植规则、分层与例外记录于 CONSTITUTION.md 与 specs/。面向需要 Rust 版 TiDB 读路径参考实现的开发者。",
+   "highlights": [
+    "覆盖读路径：MySQL 协议、解析器、逻辑与物理优化器（cost model v2、ranger、join reorder）及多种执行器",
+    "每条语句与 Go TiDB 逐条比对（tools/ab，夜间与每周运行），结果须一致，未移植功能返回错误 1235",
+    "移植遵循 CONSTITUTION.md 规则，按 Dxx.y 块推进，每个函数标注 `// go: <Func> L1|L2` 来源"
+   ],
+   "use_cases": [
+    "在 TiDB 集群旁运行只读 Rust 节点，用于读路径的比对验证",
+    "研究 TiDB SQL 层各模块（优化器、执行器）的 Rust 对应实现",
+    "按 specs/ROADMAP.md 的分块与分层机制参与或跟踪移植进度"
+   ]
+  },
+  "sha": "9971560d3de8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4181,5 +4181,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "258cf225e420": {
+  "identity": {
+   "one_liner": "面向中文教材的 AI 数字化出题与互动辅导平台，以确定性护栏约束 LLM",
+   "review": "面向中文教材与试卷场景，项目将 PDF 经 MinerU OCR 结构化后自动出题，通过文本与视觉双模型审校、SymPy 判等器与不可变作答证据派生掌握度。学生端提供七种题型练习、分层提示与错题陪练，教师端有班级看板。当前定位为可本地运行的工程参考实现，多租户与真实教学效果验证尚未开展。",
+   "highlights": [
+    "PDF/扫描教材经 MinerU OCR 结构化出题，回填真实页码与原句 ID 实现来源锚定",
+    "陪练由代码状态机（diagnose→explain→practice→verify）控制，答案判等采用受限 AST 白名单驱动的 SymPy 三态判等器",
+    "基于 PostgreSQL 实现租约队列、幂等续做与 SSE 进度推送，无中间件依赖"
+   ],
+   "use_cases": [
+    "将纸质或扫描版中文教材、试卷转为结构化互动练习题",
+    "学生错题归因后的多轮陪练与变式验证复习",
+    "AI 工程参考架构学习：确定性护栏、证据链与测试纪律的完整实现"
+   ]
+  },
+  "sha": "258cf225e420",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d14e54bf1dd": {
+  "identity": {
+   "one_liner": "Rust 实现的 TiDB/TiKV 独立变更数据捕获服务",
+   "review": "ticdc-rs 是一个面向 TiDB 和 TiKV 的独立 Rust 变更数据捕获服务，通过管理命名 changefeed 将上游变更复制到 SQL 目标。构建需 Linux、Rust 1.90+、C/C++ 工具链、CMake、pkg-config 和 protoc；默认 RocksDB sorter 需 libclang 与 C++20。支持 TiUP 运行，默认按表分发 SQL 写入，跨表事务需以 sorter-txn 特性构建。快照异步执行，API 提供 snapshot_done 与 checkpoint_tso。",
+   "highlights": [
+    "通过命名 changefeed 将 TiDB/TiKV 变更复制到 SQL 目标，初始快照异步执行并提供 snapshot_done 与 checkpoint_tso 查询",
+    "默认构建按表分发 SQL 写入；使用 sorter-txn 特性构建时按上游 commit TSO 顺序提交跨表事务",
+    "支持通过 TiUP 运行本地构建或从私有镜像安装分发"
+   ],
+   "use_cases": [
+    "需要从 TiDB 集群向独立 SQL 目标复制数据变更的运维场景",
+    "需要在私有 TiUP 镜像中分发和管理 ticdc-rs 组件版本的环境",
+    "需要跨表事务按上游 TSO 顺序写入下游的场景（sorter-txn 构建特性）"
+   ]
+  },
+  "sha": "3d14e54bf1dd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

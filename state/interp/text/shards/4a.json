@@ -4406,5 +4406,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5936ac5436d5": {
+  "identity": {
+   "one_liner": "本地运行的 Rust 代码图谱引擎，为 AI 编码代理提供符号调用图与 MCP 接口",
+   "review": "RemGraph 是一个以单个原生 Rust 二进制发布的本地代码图谱引擎，将仓库符号存储为节点、调用/导入/继承等解析为边，索引数据保存在打包的 MVCC SQLite/FTS5 中，通过 CLI、stdio/HTTP MCP、Guard Hooks 和本地 Viewer UI 供 15+ 编码代理与开发者查询。其包含 38 种语言的提取器、可选离线嵌入模型、团队术语库、业务流程定义与基于 git worktree 的分支隔离层。支持 sha256 校验安装脚本和 cargo 源码编译，README 中的 token 节省与耗时数据为其自身基准测试结果。",
+   "highlights": [
+    "单个原生 Rust 二进制，内嵌 SQLite/FTS5，支持 38 种语言/模板提取器，无需系统 SQLite 头文件",
+    "提供 stdio/HTTP MCP 协议接入 15+ 编码代理，并包含本地 Viewer UI、Guard Hooks 与可选 32 MB 离线嵌入模型",
+    "支持基于 git worktree 的分支隔离子层（README 标注每层约 8.1 秒/3.0 MiB）、共享 daemon、团队术语库、经 CI 校验的业务流程定义"
+   ],
+   "use_cases": [
+    "为编码代理提供精简上下文：以符号骨架、调用者列表与已校验流程替代大段文件读取",
+    "本地或 CI 中进行影响面分析、调用方查询、死代码审计与 PR 代码评审",
+    "多代理并行开发时在共享 daemon 上挂载隔离的 worktree 层，避免重复索引"
+   ]
+  },
+  "sha": "5936ac5436d5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "298196fe1e7b": {
+  "identity": {
+   "one_liner": "Antigravity 本地监控伴侣工具，只读 SQLite 遥测与配额分析",
+   "review": "AgyMate 是一个非官方的独立开源工具，用单个纯 Go 二进制为 Antigravity 用户提供本地配额监控、上下文分析、按项目聚合的只读 SQLite 计费统计和会话 Markdown/Handoff 导出。它通过 `mode=ro` 打开本地数据库、仅访问 127.0.0.1 回环地址，支持多账号隔离沙箱、Telegram/Webhook 告警和 Web 仪表盘界面。macOS/Linux 为 Tier 1 支持，Windows 处于 Beta 状态。",
+   "highlights": [
+    "以只读模式（mode=ro&_pragma=query_only）读取本地 SQLite 数据，仅通过 127.0.0.1 回环通信，不发送远程遥测",
+    "提供配额监控、按项目聚合的等价 API 成本核算（支持 USD/CNY、自定义模型费率）、会话 Markdown/Handoff 导出及隐私脱敏开关",
+    "以单二进制分发（CGO_ENABLED=0），支持命令行、Web 仪表盘（127.0.0.1:3778）、macOS 桌面应用和浮动窗口 HUD 多种界面"
+   ],
+   "use_cases": [
+    "需要监控 Antigravity 5 小时/每周配额使用量与燃尽率并接收低配额告警的个人用户",
+    "需要按项目、模型、账号维度查看本地费用聚合与订阅 ROI 统计的用户",
+    "需要将本地会话导出为 Markdown 摘要或 Handoff 提示词以在新会话中继续工作的开发者"
+   ]
+  },
+  "sha": "298196fe1e7b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

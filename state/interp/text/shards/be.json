@@ -4071,5 +4071,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "16d15a11c189": {
+  "identity": {
+   "one_liner": "纯 Go 编写的 SQL 解析 SDK，提供分词、AST 生成、格式化、lint 与安全扫描。",
+   "review": "GoSQLX 是面向 Go 语言的 SQL 解析 SDK，将 SQL 分词、解析并生成 AST，同时提供格式化、30 条 lint 规则、SQL 注入扫描等功能，支持 PostgreSQL、MySQL 等 8 种方言。它不是 ORM，仅输出 AST 供调用者自行处理；另附 CLI、VS Code 扩展、GitHub Action 和 MCP 服务器。v1.19.0 起要求 Go 1.27 及以上。",
+   "highlights": [
+    "提供 8 种方言解析（PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、SQLite、Snowflake、ClickHouse），支持 CTE、窗口函数、MERGE 和集合操作",
+    "包含格式化器、30 条 lint 规则（L001-L030）、20 条优化器规则、SQL 注入扫描器和元数据提取",
+    "提供 CLI、VS Code 扩展、GitHub Action、LSP、MCP 服务器（7 个工具）、Python 绑定和 WASM playground"
+   ],
+   "use_cases": [
+    "在 Go 程序中解析 SQL 并基于 AST 做自定义分析或改写",
+    "在 CI 中用 GitHub Action 或 CLI 校验、格式化和 lint SQL 文件",
+    "通过 MCP 服务器在 Claude、Cursor 等 MCP 客户端中调用 SQL 分析工具"
+   ]
+  },
+  "sha": "16d15a11c189",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bde9a39ea41": {
+  "identity": {
+   "one_liner": "Rust 编写的多租户任务队列服务，基于 PostgreSQL 与 Redis 实现调度与协调。",
+   "review": "Spooled Backend 是一个用 Rust 实现的作业队列、Webhook 队列与调度器服务，数据存储依赖 PostgreSQL，缓存与发布订阅依赖 Redis。它通过 REST（默认 8080 端口）和 gRPC（默认 50051 端口）双协议对外提供 API，内置按组织隔离的多租户模型、Cron 定时任务、基于 DAG 的作业依赖工作流，并经 WebSocket 与 SSE 推送实时事件。服务面向需要托管作业队列与调度能力的自托管用户与团队，提供 Docker Compose 的快速体验栈与生产栈；生产部署需配置 JWT 密钥、数据库连接等环境变量，监控指标仅面向运维方提供 Prometheus 端点，租户侧没有对应接口。",
+   "highlights": [
+    "提供 REST 与 gRPC 双协议 API，gRPC 默认端口 50051 并支持流式传输",
+    "支持 Cron 定时调度（含时区）、DAG 作业依赖工作流、失败作业的死信队列与重试",
+    "经 WebSocket 与 SSE 提供作业/队列的实时事件更新；提供面向运维的 Prometheus 指标与 Grafana 面板"
+   ],
+   "use_cases": [
+    "需要基于 PostgreSQL/Redis 自托管作业队列与定时调度的团队",
+    "需要对外发送 Webhook 并跟踪投递重试状态的服务",
+    "以 Docker Compose 或 Kubernetes 部署、按组织隔离管理队列的多租户场景"
+   ]
+  },
+  "sha": "1bde9a39ea41",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29aca1bbd008": {
+  "identity": {
+   "one_liner": "用 Rust 编写的自托管 Supabase 替代引擎，兼容其 API 路径",
+   "review": "API Maker 是一个 Apache-2.0 协议的开源后端引擎，以单个 Rust 进程响应 Supabase 的 /rest/v1、/auth/v1、/storage/v1、/realtime/v1、/functions/v1 和 /graphql/v1 接口，应用可保留 supabase-js 仅改一处导入或直接指向其 URL。它面向希望自托管 Supabase 类后端的开发者，依赖 PostgreSQL 和 Redis；还支持指向 PostgreSQL、MySQL、MariaDB 或 MongoDB 即时生成 REST API，自定义逻辑用 TypeScript/JavaScript 编写。提供 npx 命令导入和恢复 Supabase 项目。",
+   "highlights": [
+    "单进程响应 REST、Auth、Storage、Realtime、Edge Functions 与 GraphQL 接口，路径与 Supabase 一致",
+    "支持 PostgreSQL、MySQL、MariaDB 和 MongoDB，每张表无需代码即可获得 REST API",
+    "提供 supabase import / restore 命令用于迁移和回退，认证含 OAuth、SAML SSO、passkeys、MFA（TOTP/WebAuthn）"
+   ],
+   "use_cases": [
+    "将现有 supabase-js 应用迁移到自己的服务器运行",
+    "基于已有 PostgreSQL/MySQL/MariaDB/MongoDB 数据库快速生成 REST API",
+    "在 Deno 沙箱中自托管运行 Edge Functions 文件"
+   ]
+  },
+  "sha": "29aca1bbd008",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

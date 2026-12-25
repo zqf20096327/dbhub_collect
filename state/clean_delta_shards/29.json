@@ -51314,5 +51314,1720 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "7bc67383f427+2": {
+  "fn": "murkiriel/pardal",
+  "clean_ver": "2",
+  "raw_lines": 15,
+  "ops": [
+   [
+    "equal",
+    0,
+    15,
+    0,
+    15
+   ],
+   [
+    "replace",
+    15,
+    21,
+    15,
+    21,
+    [
+     "**Brasil inteiro:** `radares.csv` · `radares.gpx` ·",
+     "`radares.kml` · `radares.geojson` ·",
+     "`limites.csv` · `limites_estimados.csv` ·",
+     "`estruturas.csv` · `ufs.geojson` (contorno dos estados)",
+     "**Por estado:** pasta `estados/`, por exemplo `estados/SP/`.",
+     "**Índice:** `catalogo.json` · **Versão do dia:** release mais recente"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    26,
+    21,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "|Item|Como está|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    27,
+    28
+   ],
+   [
+    "replace",
+    28,
+    34,
+    28,
+    34,
+    [
+     "|Release mais recente|`dados-2026-11-10`, com dados de 2026-11-10 (20.809 radares no Brasil). O link `releases/latest/download/` aponta sempre para a mais nova|",
+     "|Arquivos do repositório|Os do commit semanal de 2026-11-08 (`built_at` do `catalogo.json`); o próximo sai a partir do domingo, 2026-11-15|",
+     "|Banco SQLite por estado|Entra a partir da próxima release: o código foi para o `main` em 2026-11-11, e as releases até `dados-2026-11-10` ainda não têm o `pardal-<UF>.sqlite.zst`|",
+     "|Geração|A agendada de 2026-11-11 falhou; a issue \"Geração falhando\" fica aberta até a próxima passar, e a release anterior continua no ar|",
+     "|Cadência|Geração todo dia, com release quando algum dado muda; commit no repositório uma vez por semana; releases guardadas por 90 dias, menos as semanais (Geração e reprodutibilidade)|",
+     "|Formato|CSV, GeoJSON, KML e GPX; SQLite (`schema_version` 1) na release; catálogo no `schema` 2|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    40,
+    34,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     " arquivo solto pelo navegador ou acompanhar o histórico;"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    41,
+    42
+   ],
+   [
+    "replace",
+    42,
+    45,
+    42,
+    45,
+    [
+     " estado, inclusive o `limites_trechos.csv`), `pardal-<UF>.sqlite.zst` (o estado num banco SQLite, a partir da",
+     " próxima release), `pardal-brasil.zip`, `pardal-brasil-radares.zip`, `catalogo.json` e `SHA256SUMS.txt`. O link",
+     " `https://github.com/Murkiriel/pardal/releases/latest/download/pardal-<UF>.zip` traz sempre a mais nova."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    55,
+    45,
+    55
+   ],
+   [
+    "replace",
+    55,
+    82,
+    55,
+    56,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    125,
+    56,
+    99
+   ],
+   [
+    "replace",
+    125,
+    126,
+    99,
+    100,
+    [
+     "|Coluna|Significado|"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    100,
+    101
+   ],
+   [
+    "replace",
+    127,
+    132,
+    101,
+    106,
+    [
+     "|`kind`|`FIXED` (radar de velocidade ou lombada eletrônica), `SECTION` (radar de trecho, com o fim em `end_lat,end_lng`), `RED_LIGHT` (avanço de sinal)|",
+     "|`limit_kmh`|Limite fiscalizado, quando a fonte informa (veículo leve)|",
+     "|`source`|De onde veio o ponto (`OSM`, `DNIT`, `ANTT`, `DER-SP`, `RIO`, `INMETRO`, `PRF`…). Quando mais de uma fonte traz o mesmo radar, elas vêm juntas com `+` (ex.: `DNIT+OSM`, confirmado por duas fontes independentes). `INMETRO` sozinho é um radar que só o cadastro de aferições do Inmetro conhece, com a posição tirada do endereço (ver as perguntas frequentes)|",
+     "|`active`|`0` quando o radar está desativado ou com a aferição do Inmetro vencida|",
+     "|`direction_deg`|Sentido fiscalizado: rumo do trânsito que o radar fiscaliza, inteiro de 0 a 359 em graus a partir do norte (0 = norte, 90 = leste, 180 = sul, 270 = oeste). **Vazio não quer dizer \"os dois sentidos\"**: ver \"Sentido do radar\" abaixo|"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    147,
+    106,
+    121
+   ],
+   [
+    "replace",
+    147,
+    150,
+    121,
+    124,
+    [
+     " diz isso, ou duas fontes trazem o mesmo radar em sentidos opostos) **ou** o sentido é desconhecido (a",
+     " fonte não informa, ou informa mas o rumo não pôde ser calculado). Trate vazio como \"pode valer para os",
+     " dois sentidos\" e avise nos dois."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    124,
+    125
+   ],
+   [
+    "replace",
+    151,
+    154,
+    125,
+    128,
+    [
+     " sentidos que diferem em mais de 90°: duas fontes com o radar no mesmo ponto e sentidos opostos viram",
+     " um radar sem sentido (os dois), e dois radares próximos (o do OpenStreetMap e o oficial, ou os de dois",
+     " órgãos) só viram um se os sentidos conhecidos diferirem em até 90°."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    128,
+    129
+   ],
+   [
+    "replace",
+    155,
+    158,
+    129,
+    132,
+    [
+     " radar só se o rumo do veículo diferir dele em mais de 60°, e só com GPS preciso e em movimento. É",
+     " uma sugestão, não uma propriedade do dado; a margem é mais estreita que os 90° porque, perto de 90°,",
+     " o veículo está atravessando a via do radar, não seguindo por ela."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    165,
+    132,
+    139
+   ],
+   [
+    "replace",
+    165,
+    166,
+    139,
+    140,
+    [
+     "|Coluna|Significado|"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    140,
+    141
+   ],
+   [
+    "replace",
+    167,
+    171,
+    141,
+    145,
+    [
+     "|`source`|`ANTT`, `RIO`, `CET-SP`, `OSM` (valor sinalizado no mapa), `OSM:zone` ou `OSM:class` (estimados)|",
+     "|`estimated`|`1` quando o valor **não é sinalizado**: foi estimado pela regra do Código de Trânsito para aquele tipo de via (rodovia, avenida, via local), porque a via não tem limite cadastrado. `0` para valor sinalizado ou oficial|",
+     "|`limit_low_kmh`|Só nos estimados: a mesma estimativa pelo lado baixo da faixa legal, para quem prefere errar para o lado cauteloso (ex.: 80 onde o típico é 100)|",
+     "|`direction_deg`|Preenchido quando a placa vale só para um sentido (rumo do trânsito em graus, como nos radares). Nas rodovias concedidas em que cada sentido tem um limite diferente, e nas vias do OpenStreetMap marcadas com um limite por sentido (`maxspeed:forward`/`maxspeed:backward`), há um ponto para cada sentido no mesmo lugar. Vazio = vale para os dois sentidos|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    180,
+    145,
+    154
+   ],
+   [
+    "replace",
+    180,
+    181,
+    154,
+    155,
+    [
+     "|Coluna|Significado|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    155,
+    156
+   ],
+   [
+    "replace",
+    182,
+    188,
+    156,
+    162,
+    [
+     "|`limit_kmh`|Limite do trecho|",
+     "|`source`|Como em `limites.csv`: `ANTT`, `RIO`, `CET-SP`, `OSM`, `OSM:zone` ou `OSM:class`|",
+     "|`estimated`|`1` quando o valor foi estimado pelo tipo da via (não é sinalizado), como em `limites.csv`; `limit_low_kmh` é a estimativa do lado baixo|",
+     "|`direction_deg`|Preenchido quando o limite vale só para um sentido (placa de um lado, `maxspeed:forward`/`backward` diferentes): rumo médio do trânsito, 0-359. Nesses trechos a linha vem **desenhada no sentido do trânsito**; para casar, use o rumo do segmento da linha mais perto da posição, não só este resumo. Vazio = vale para os dois sentidos|",
+     "|`highway`|Classe da via no OpenStreetMap (`motorway`, `primary`, `residential`...); vazia nas fontes oficiais que não a informam (`ANTT`, `RIO`, `CET-SP`). Serve para casar a via do app (ou do roteador) com o trecho e para escolher entre vias paralelas|",
+     "|`oneway`|`1` via de mão única (a linha segue o trânsito), `0` mão dupla (o sentido do desenho não quer dizer nada); vazio na fonte oficial que não informa|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    282,
+    162,
+    256
+   ],
+   [
+    "replace",
+    282,
+    283,
+    256,
+    257,
+    [
+     "id e limitações em `docs/FORMATO_SQLITE.md`."
+    ]
+   ],
+   [
+    "equal",
+    283,
+    302,
+    257,
+    276
+   ],
+   [
+    "replace",
+    302,
+    304,
+    276,
+    278,
+    [
+     " geração (`built_at`). Baixe só quando o `sha256` mudar e confira o arquivo antes de trocar o que o aparelho já tem; assim",
+     " o app funciona sem internet e não fica com um arquivo pela metade. Mostre ao usuário quando a base estiver velha."
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    278,
+    279
+   ],
+   [
+    "replace",
+    305,
+    307,
+    279,
+    281,
+    [
+     " próximo à frente pela distância ao longo da rota (uns 500 m): o radar de uma rua paralela ou de um viaduto não",
+     " dispara. Sem rota, use um raio pequeno e só os radares à frente do veículo."
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    281,
+    282
+   ],
+   [
+    "replace",
+    308,
+    311,
+    282,
+    285,
+    [
+     " 60°, mas só com o GPS preciso (precisão de 15 m ou melhor) e em movimento: parado ou com GPS ruim, o rumo não é",
+     " confiável. Vazio = avisar nos dois sentidos (vazio pode ser \"os dois sentidos\" ou \"sentido desconhecido\"; ver",
+     " \"Sentido do radar\")."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    285,
+    286
+   ],
+   [
+    "replace",
+    312,
+    315,
+    286,
+    289,
+    [
+     " na divisa). Ache o estado pelo ponto dentro do polígono; a menos de ~5 km de uma divisa, ou fora de todos os polígonos (mar,",
+     " ponte), tenha também os pacotes vizinhos. Em vez de baixar o `brasil/` inteiro, baixe só o estado onde o usuário está e os",
+     " vizinhos da rota."
+    ]
+   ],
+   [
+    "equal",
+    315,
+    316,
+    289,
+    290
+   ],
+   [
+    "replace",
+    316,
+    323,
+    290,
+    297,
+    [
+     " catálogo) traz o trecho da via com o limite: encaixe a posição",
+     " (GPS) no trecho mais perto cuja direção combine com o rumo do veículo (diferença de até uns 30°, e, onde `direction_deg`",
+     " vier preenchido, só o trecho do seu sentido: a linha vem desenhada no sentido do trânsito). Com mais de um trecho a poucos",
+     " metros (vias paralelas, marginal, viaduto), prefira a fonte oficial (`ANTT`, `RIO`, `CET-SP`) ao `OSM`, o valor sinalizado",
+     " (`estimated=0`) ao estimado (`estimated=1`), e mantenha o trecho em que você já estava enquanto ele ainda combinar (evita",
+     " alternar de via a cada leitura do GPS). `highway` e `oneway` ajudam a desempatar quando o app sabe a classe da via. Onde",
+     " não há trecho (estados sem arquivo, vias sem limite nem estimativa), use os pontos do `limites.csv` como antes."
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    297,
+    298
+   ],
+   [
+    "replace",
+    324,
+    327,
+    298,
+    301,
+    [
+     " (`RED_LIGHT`), perigos na via (lombadas, buracos, passagens de nível, curvas), pontos de atenção (pedágio, área",
+     " escolar, travessia de animais, radar portátil) e câmeras de outras infrações (`cameras_fiscalizacao.csv`: faixa exclusiva,",
+     " conversão proibida, rodízio; por `kind`)."
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    301,
+    302
+   ],
+   [
+    "replace",
+    328,
+    329,
+    302,
+    303,
+    [
+     " `active = 0` não deve avisar."
+    ]
+   ],
+   [
+    "equal",
+    329,
+    397,
+    303,
+    371
+   ],
+   [
+    "replace",
+    397,
+    398,
+    371,
+    372,
+    [
+     " removido ou desligado pode demorar a aparecer, e o radar que nenhuma fonte publica não está aqui."
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    372,
+    373
+   ],
+   [
+    "replace",
+    399,
+    401,
+    373,
+    375,
+    [
+     " RN, RR e SC) os radares vêm só das fontes federais e do OpenStreetMap, sem órgão estadual nem municipal. O",
+     " `coverage` de cada UF no catálogo diz quais fontes entraram."
+    ]
+   ],
+   [
+    "equal",
+    401,
+    402,
+    375,
+    376
+   ],
+   [
+    "replace",
+    402,
+    403,
+    376,
+    377,
+    [
+     " sentidos\" de \"desconhecido\" (ver \"Sentido do radar\")."
+    ]
+   ],
+   [
+    "equal",
+    403,
+    404,
+    377,
+    378
+   ],
+   [
+    "replace",
+    404,
+    406,
+    378,
+    380,
+    [
+     " e nos trechos postos pelo km do SNV (radar portátil, buracos, acidentes com moto); o banco SQLite traz essa margem",
+     " em `position_accuracy_m`."
+    ]
+   ],
+   [
+    "equal",
+    406,
+    407,
+    380,
+    381
+   ],
+   [
+    "replace",
+    407,
+    408,
+    381,
+    382,
+    [
+     " existe na rede principal."
+    ]
+   ],
+   [
+    "equal",
+    408,
+    409,
+    382,
+    383
+   ],
+   [
+    "replace",
+    409,
+    410,
+    383,
+    384,
+    [
+     " coordenada); **pedágios sem preço**."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    411,
+    384,
+    385
+   ],
+   [
+    "replace",
+    411,
+    412,
+    385,
+    386,
+    [
+     " existem na release."
+    ]
+   ],
+   [
+    "equal",
+    412,
+    413,
+    386,
+    387
+   ],
+   [
+    "replace",
+    413,
+    416,
+    387,
+    390,
+    [
+     "- **Correções à mão** (`gerador/correcoes.csv`, vazio hoje): um radar conferido no local ou num documento",
+     " do órgão pode sair ou trocar de limite, situação, sentido ou tipo. O `source` continua o da fonte, e a correção deixa de",
+     " valer quando a fonte muda."
+    ]
+   ],
+   [
+    "equal",
+    416,
+    420,
+    390,
+    394
+   ],
+   [
+    "replace",
+    420,
+    423,
+    394,
+    397,
+    [
+     "`gerador/` (Python). Lá estão como rodar, como funciona cada parte, a",
+     "investigação das fontes com as medições (`FONTES.md`) e o que ainda",
+     "falta (`PENDENCIAS.md`)."
+    ]
+   ],
+   [
+    "equal",
+    423,
+    424,
+    397,
+    398
+   ],
+   [
+    "replace",
+    424,
+    425,
+    398,
+    399,
+    [
+     "|O quê|Quando|Onde|"
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    399,
+    400
+   ],
+   [
+    "replace",
+    426,
+    429,
+    400,
+    403,
+    [
+     "|Geração completa e **release** `dados-AAAA-MM-DD` (zips por estado, Brasil, catálogo e sha256; a partir da próxima, também os bancos SQLite)|**todo dia**, se algum arquivo mudou em relação à última release (dia sem dado novo não gera release)|Releases; `releases/latest/download/pardal-<UF>.zip` traz sempre a mais nova|",
+     "|**Commit** dos arquivos do repositório (`brasil/`, `estados/`, `catalogo.json`)|**uma vez por semana**: na primeira geração que passar a partir do **domingo** (se o domingo falhar, segunda tenta de novo, e assim por diante)|este repositório|",
+     "|**Retenção**|releases com mais de **90 dias** são apagadas, menos as semanais (as que foram para o repositório) e a mais nova|—|"
+    ]
+   ],
+   [
+    "equal",
+    429,
+    440,
+    403,
+    414
+   ],
+   [
+    "replace",
+    440,
+    441,
+    414,
+    415,
+    [
+     "issue \"Geração falhando\" até a próxima passar. Se a geração"
+    ]
+   ],
+   [
+    "equal",
+    441,
+    452,
+    415,
+    426
+   ],
+   [
+    "replace",
+    452,
+    453,
+    426,
+    427,
+    [
+     "**Open Database License (ODbL) 1.0** (texto em `LICENSE`)."
+    ]
+   ],
+   [
+    "equal",
+    453,
+    457,
+    427,
+    431
+   ],
+   [
+    "replace",
+    457,
+    458,
+    431,
+    432,
+    [
+     " a atribuição na tabela `meta`."
+    ]
+   ],
+   [
+    "equal",
+    458,
+    459,
+    432,
+    433
+   ],
+   [
+    "replace",
+    459,
+    460,
+    433,
+    434,
+    [
+     "O **código** (pastas `gerador/` e `scripts/`) é **MIT** (`gerador/LICENSE`)."
+    ]
+   ],
+   [
+    "equal",
+    460,
+    463,
+    434,
+    437
+   ],
+   [
+    "replace",
+    463,
+    464,
+    437,
+    438,
+    [
+     "|Fonte|O que entra|Licença|"
+    ]
+   ],
+   [
+    "equal",
+    464,
+    465,
+    438,
+    439
+   ],
+   [
+    "replace",
+    465,
+    498,
+    439,
+    472,
+    [
+     "|OpenStreetMap (extratos da Geofabrik)|Radares, limites (`maxspeed`), pontes e túneis|ODbL 1.0 — © colaboradores do OpenStreetMap|",
+     "|DNIT — Controle de Velocidade (PNCV)|Radares das rodovias federais, com o sentido fiscalizado|Dado aberto governamental|",
+     "|DNIT — Sistema Nacional de Viação|Quilometragem das BRs, usada para casar com o Inmetro e para converter o sentido (crescente/decrescente) em rumo|Dado aberto governamental|",
+     "|PRF — Trechos aptos à fiscalização com radar portátil|A relação vigente (UF, BR, km inicial e final), posta na rodovia pelo SNV|Dado aberto governamental|",
+     "|PRF — Infrações|As multas de velocidade (art. 218) dos 12 meses mais novos, só a contagem por trecho apto ao radar portátil|Dado aberto governamental|",
+     "|PRF — Acidentes (agrupados por pessoa)|Os km com 5 ou mais acidentes com moto nos 12 meses mais novos, com os motociclistas mortos, só contagens|Dado aberto governamental|",
+     "|PRF — Radares fixos (planilha das concessões que a página oficial mostra)|A situação de cada equipamento das concessões federais (ativo, inoperante, estudo ou aferição vencidos) e a coordenada dos ativos; o radar inoperante ou vencido sai inativo, o ativo que nenhuma outra fonte tem entra com `source=PRF`|Sem licença escrita: tabela externa (Apps Script) apontada pela página da PRF|",
+     "|SIE-SC — Locais de operação do radar portátil|Rodovia SC, km e sentido; o km posto na via entre os marcos quilométricos do OSM|Dado aberto governamental|",
+     "|DNIT — Condições do Pavimento (ICM)|Os km com panela ruim ou péssima do levantamento mais novo, postos na rodovia pelo SNV|Dado aberto governamental|",
+     "|ANTT — Radar|Radares das concessões federais, com situação e sentido|CC-BY|",
+     "|ANTT — Sinalização|Placas de velocidade máxima das concessões federais, por sentido|CC-BY|",
+     "|Inmetro — PSIE, medidores de velocidade|Situação da aferição (ativo/inativo) e, nas rodovias federais e nas estaduais de SP (DER-SP), o limite do radar que não tinha nenhum na fonte dele; nos medidores com endereço urbano, a confirmação do radar, o limite e os radares que nenhuma outra fonte tem|Creative Commons|",
+     "|DER-SP / Artesp|Radares das rodovias estaduais, com o sentido fiscalizado e o limite (o da lista da página \"Localização de radares\" do DER)|Dado aberto governamental; a página \"Localização de radares\" não declara licença|",
+     "|Goinfra (DER-GO) — lista de equipamentos de fiscalização eletrônica ativos|Radares fixos e lombadas eletrônicas das rodovias estaduais de Goiás, com limite e o sentido fiscalizado (PDF da página \"Relatório de equipamentos de monitoramento\")|Sem licença escrita: publicação oficial da Goinfra, sem termo de reuso (ver `gerador/FONTES.md`)|",
+     "|DER-PE|Lombadas e redutores eletrônicos (limite 40 ou 60 km/h) e equipamentos mistos das rodovias estaduais de Pernambuco, em duas listas do site do DER|Dado aberto governamental|",
+     "|DER-SE, AGETO-TO, Detran-MA, SEINFRA-BA|Radares e lombadas eletrônicas das rodovias estaduais de Sergipe, Tocantins, Maranhão e Bahia, com limite|Dado aberto governamental|",
+     "|DER-MG|Radares fixos das rodovias estaduais e federais delegadas de Minas Gerais (rodovia + km, postos na via pela malha estadual da IDE-Sisema e pelo SNV, conferidos pelo município)|Dado aberto governamental|",
+     "|IDE-Sisema (SEMAD-MG) — rodovias estaduais e federais de Minas Gerais|Quilometragem das MG, para pôr os radares do DER-MG na via|Dado aberto governamental|",
+     "|Goinfra — malha rodoviária estadual (KMZ do mapa rodoviário)|Quilometragem das rodovias de Goiás, para converter o sentido em rumo|Sem licença escrita: publicação oficial da Goinfra, sem termo de reuso|",
+     "|IBGE — malha das unidades da federação (API de malhas)|Contorno de cada estado, para decidir em que estado fica cada ponto|Dado aberto governamental|",
+     "|IBGE — CNEFE, cadastro de endereços do Censo 2022|Coordenada do endereço dos medidores do Inmetro que só informam rua e número ou um cruzamento|Dado aberto governamental|",
+     "|Prefeitura do Rio de Janeiro (IPP, SMTR/CET-Rio)|Limite por trecho de rua e radares da cidade|CC-BY 4.0|",
+     "|Prefeitura de São Paulo (GeoSampa, CET)|Limite pela classificação viária (vias de trânsito rápido e arteriais) e os radares ativos da cidade (locais fiscalizados da CET, com limite e sentido centro/bairro; reserva: o CSV que a CET publica no GitHub)|Dado aberto municipal|",
+     "|BHTrans (Belo Horizonte)|Radares e detectores de avanço de sinal|CC-BY|",
+     "|Detran-DF|Radares e lombadas eletrônicas|Dado aberto governamental|",
+     "|Prefeituras de Fortaleza, Recife, João Pessoa e Curitiba|Radares urbanos|Dado aberto governamental|",
+     "|EPTC (Porto Alegre)|Radares fixos, lombadas eletrônicas e detectores de avanço de sinal, com limite (relatório público da EPTC)|Dado aberto municipal|",
+     "|Transalvador (Salvador)|Radares fixos, com limite (mapa de equipamentos da Transalvador)|Dado aberto municipal|",
+     "|SEMTRAN (Porto Velho)|Radares fixos, com a validade da aferição (planilha publicada pela SEMTRAN)|Dado aberto municipal|",
+     "|Prefeitura de Mogi das Cruzes (Secretaria de Mobilidade Urbana)|Radares fixos, lombadas eletrônicas e detectores de avanço de sinal, com limite e situação (lista do portal de dados abertos)|Dado aberto municipal (o portal não declara licença)|",
+     "|Prefeitura de Juiz de Fora (Secretaria de Mobilidade Urbana)|Radares fixos e mistos, com limite, do servidor de mapas da cidade; só os que o Inmetro confirma no mesmo endereço e sentido|Dado público do órgão (o servidor não declara licença)|",
+     "|Prefeitura de Santo André (Semob, Observatório da Mobilidade)|Radares fixos, lombadas eletrônicas e detectores de avanço de sinal, com limite, e os locais de parada sobre a faixa e restrição de caminhões (lista em PDF); o radar de velocidade sem aferição do Inmetro em dia fica de fora|Dado público do órgão (a página não declara licença)|",
+     "|Prefeitura de Joinville (Detrans)|Radares, lombadas eletrônicas e radares semafóricos, com limite, dos estudos técnicos (um PDF por local); só os que o Inmetro confirma no mesmo endereço|Dado público do órgão (a página não declara licença)|"
+    ]
+   ],
+   [
+    "equal",
+    498,
+    503,
+    472,
+    477
+   ],
+   [
+    "replace",
+    503,
+    506,
+    477,
+    480,
+    [
+     "- **Carcará**: o mapa base, em PMTiles.",
+     "- **Andorinha**: as rotas, em tiles do Valhalla.",
+     "- **Sabiá**: a busca de lugares e endereços, em SQLite."
+    ]
+   ],
+   [
+    "equal",
+    506,
+    527,
+    480,
+    501
+   ],
+   [
+    "replace",
+    527,
+    529,
+    501,
+    503,
+    [
+     "(Carcará), routing (Andorinha) and",
+     "search (Sabiá)."
+    ]
+   ],
+   [
+    "equal",
+    529,
+    530,
+    503,
+    504
+   ],
+   [
+    "replace",
+    530,
+    531,
+    504,
+    505,
+    [
+     " Palavras-chave: radares Brasil, lista de radares, localização de radares, base de"
+    ]
+   ],
+   [
+    "equal",
+    531,
+    535,
+    505,
+    509
+   ],
+   [
+    "replace",
+    535,
+    536,
+    509,
+    510,
+    [
+     "limits Brazil, open data."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "dda7fe78b5d4+2": {
+  "fn": "OPBR/agent-archive",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Download the desktop app · Documentation · Releases · 中文说明"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    13,
+    8,
+    13,
+    [
+     "CI",
+     "Docs",
+     "Release",
+     "License",
+     "Platforms"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    13,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "Search for checkout, pick a day in Insights, reopen the conversation and explore Rewind"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "*Demo with synthetic sessions. Still images of search results and Insights are also available.*"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    24,
+    19,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     "Three sample Rewind cards showing a year summary, a coding persona and an agent ranking"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    36,
+    25,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "Daily activity, agent usage and active projects in Insights"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    46,
+    37,
+    46
+   ],
+   [
+    "replace",
+    46,
+    48,
+    46,
+    47,
+    [
+     " Explore all desktop features "
+    ]
+   ],
+   [
+    "equal",
+    48,
+    50,
+    47,
+    49
+   ],
+   [
+    "replace",
+    50,
+    51,
+    49,
+    50,
+    [
+     " your machine. Source files are only ever read."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    50,
+    51
+   ],
+   [
+    "replace",
+    52,
+    53,
+    51,
+    52,
+    [
+     " badge on every session."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    52,
+    53
+   ],
+   [
+    "replace",
+    54,
+    55,
+    53,
+    54,
+    [
+     " highlighted snippets and jump-to-message."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    54,
+    55
+   ],
+   [
+    "replace",
+    56,
+    58,
+    55,
+    57,
+    [
+     " collapsible tool calls and thinking, dark/light themes, keyboard-first",
+     " navigation (`/` search, `j`/`k` navigate, `e` export, `Esc` clear)."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    57,
+    58
+   ],
+   [
+    "replace",
+    59,
+    60,
+    58,
+    59,
+    [
+     " choose on desktop, with an option to include or exclude tool calls."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    59,
+    60
+   ],
+   [
+    "replace",
+    61,
+    64,
+    60,
+    63,
+    [
+     " terminal panel inside the app, or open it in your system terminal at its",
+     " working directory. Copying a safe resume command remains available as a",
+     " fallback."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    63,
+    64
+   ],
+   [
+    "replace",
+    65,
+    67,
+    64,
+    66,
+    [
+     " OpenCode, Kimi Code, Gemini CLI, Copilot CLI and other MCP clients to search",
+     " your archive over stdio — no port, no upload, no config writes."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    66,
+    68
+   ],
+   [
+    "replace",
+    69,
+    70,
+    68,
+    69,
+    [
+     " are not re-parsed."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    69,
+    70
+   ],
+   [
+    "replace",
+    71,
+    74,
+    70,
+    73,
+    [
+     " sessions usable after an agent cleans up its logs. Automatic snapshots are",
+     " off by default and pause at a configurable limit (2 GB default); snapshot-only",
+     " sessions remain searchable and exportable."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    73,
+    74
+   ],
+   [
+    "replace",
+    75,
+    76,
+    74,
+    75,
+    [
+     " only sessions found in your local agent logs."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    75,
+    76
+   ],
+   [
+    "replace",
+    77,
+    79,
+    76,
+    78,
+    [
+     " system tray; launching again focuses the existing window. On Windows, the",
+     " custom title bar follows the app's light and dark themes."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    78,
+    79
+   ],
+   [
+    "replace",
+    80,
+    85,
+    79,
+    82,
+    [
+     " mirror with GitHub fallback. v0.2.0 and later check once at launch",
+     " (silently) and support manual checks, with a sidebar hint showing current",
+     " and latest versions; no periodic polling or telemetry."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    90,
+    82,
+    87
+   ],
+   [
+    "replace",
+    90,
+    92,
+    87,
+    88,
+    [
+     " View log locations and coverage for all 12 agents "
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    88,
+    89
+   ],
+   [
+    "replace",
+    93,
+    94,
+    89,
+    90,
+    [
+     "|Agent|Source|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    90,
+    91
+   ],
+   [
+    "replace",
+    95,
+    107,
+    91,
+    103,
+    [
+     "|Claude Code|`~/.claude/projects/**/*.jsonl`|Text, tool use/results, thinking, AI titles|",
+     "|Codex|`~/.codex/sessions/**/rollout-*.jsonl`|Session metadata, messages, function calls, reasoning|",
+     "|Grok Build (formerly Cursor)|`~/.cursor/projects/*/agent-transcripts/**/*.jsonl` (desktop) and `~/.grok/sessions/*/*/updates.jsonl` (CLI)|Desktop JSONL transcripts and CLI ACP updates; `GROK_HOME` supported|",
+     "|Antigravity|`~/.gemini/**/*.jsonl`|Best effort; Gemini chat files are handled separately|",
+     "|WorkBuddy|`~/.workbuddy/projects/**/*.jsonl`|Shared with `~/.workbuddy-*` installs|",
+     "|CodeBuddy|`~/.codebuddy/projects/**/*.jsonl`|Same transcript format as WorkBuddy|",
+     "|OpenCode|`~/.local/share/opencode/opencode.db`|Read-only SQLite, one entry per session|",
+     "|OpenClaw|`~/.openclaw/agents/*/sessions/*.jsonl`|Subagent and channel logs are skipped|",
+     "|DeepSeek Harness|`~/.dsh/sessions/**/session.v*.jsonl[.zstd]`|Newest generation per session; zstd decoded in the app|",
+     "|Kimi Code|`~/.kimi-code/sessions/*/*/agents/main/wire.jsonl`|Main agent only; subagent wires are skipped|",
+     "|Gemini CLI|`~/.gemini/tmp/*/chats/session-*.json[l]`|JSON and JSONL chat files|",
+     "|GitHub Copilot CLI|`~/.copilot/session-store.db`|Read-only SQLite, one entry per session|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    103,
+    106
+   ],
+   [
+    "delete",
+    110,
+    112,
+    106,
+    106
+   ],
+   [
+    "equal",
+    112,
+    131,
+    106,
+    125
+   ],
+   [
+    "replace",
+    131,
+    132,
+    125,
+    126,
+    [
+     "installation skill:"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    140,
+    126,
+    134
+   ],
+   [
+    "replace",
+    140,
+    142,
+    134,
+    136,
+    [
+     "download page or",
+     "GitHub Releases. The"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    144,
+    136,
+    138
+   ],
+   [
+    "replace",
+    144,
+    145,
+    138,
+    139,
+    [
+     "|Platform|Installer|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    139,
+    140
+   ],
+   [
+    "replace",
+    146,
+    151,
+    140,
+    145,
+    [
+     "|Windows x64|Setup `.exe` · `.msi`|",
+     "|macOS Apple Silicon|`.dmg`|",
+     "|macOS Intel|`.dmg`|",
+     "|Linux x64|AppImage · `.deb` · `.rpm`|",
+     "|Linux arm64|AppImage · `.deb` · `.rpm`|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    162,
+    145,
+    156
+   ],
+   [
+    "replace",
+    162,
+    163,
+    156,
+    157,
+    [
+     "see the install guide. Signing"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    168,
+    157,
+    162
+   ],
+   [
+    "replace",
+    168,
+    170,
+    162,
+    164,
+    [
+     "manually from the download page or",
+     "GitHub Releases. From v0.1.1"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    177,
+    164,
+    171
+   ],
+   [
+    "replace",
+    177,
+    178,
+    171,
+    172,
+    [
+     "updating guide."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    182,
+    172,
+    176
+   ],
+   [
+    "replace",
+    182,
+    185,
+    176,
+    179,
+    [
+     " database in the app's local data directory. Nothing is uploaded. Optional",
+     " local snapshots live in `snapshots.db` in the same directory; they are",
+     " unencrypted local copies that you can delete in the app."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    187,
+    179,
+    181
+   ],
+   [
+    "replace",
+    187,
+    192,
+    181,
+    186,
+    [
+     " v0.1.0 makes no network requests; from v0.1.1, the app contacts an update",
+     " host to check for or install updates: GitHub in v0.1.1, the Cloudflare",
+     " mirror with GitHub fallback in later builds. v0.2.0 and later also make",
+     " one silent manifest request at launch. No session data or persistent ID is",
+     " sent; the browser demo and CLI make no network requests."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    186,
+    187
+   ],
+   [
+    "replace",
+    193,
+    194,
+    187,
+    188,
+    [
+     " private code. Review files before sharing them."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    207,
+    188,
+    201
+   ],
+   [
+    "replace",
+    207,
+    208,
+    201,
+    202,
+    [
+     "See the MCP and resume guide."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    224,
+    202,
+    218
+   ],
+   [
+    "replace",
+    224,
+    225,
+    218,
+    219,
+    [
+     "local read-only MCP server over stdio. See the MCP guide."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    231,
+    219,
+    225
+   ],
+   [
+    "replace",
+    231,
+    233,
+    225,
+    227,
+    [
+     "- Rust stable and the Tauri 2 prerequisites",
+     " for the desktop app"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    238,
+    227,
+    232
+   ],
+   [
+    "replace",
+    238,
+    242,
+    232,
+    233,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    245,
+    233,
+    236
+   ],
+   [
+    "replace",
+    245,
+    246,
+    236,
+    237,
+    [
+     "version tags (see docs/RELEASING.md)."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    253,
+    237,
+    244
+   ],
+   [
+    "replace",
+    253,
+    254,
+    244,
+    245,
+    [
+     "Commits follow Conventional Commits."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    256,
+    245,
+    247
+   ],
+   [
+    "replace",
+    256,
+    270,
+    247,
+    261,
+    [
+     "- Documentation — install, updates, features,",
+     " privacy, FAQ and the Chinese entry point",
+     "- LLM-friendly docs — concise index and",
+     " full Markdown dump for AI agents (`llms.txt`, `llms-full.txt`)",
+     "- Architecture — how the pieces fit",
+     "- Data formats — log shapes and safe",
+     " fixtures",
+     "- Business and sustainability — licensing",
+     " and the open-core boundary",
+     "- CONTRIBUTING.md — workflow, code style, parser rules,",
+     " privacy red lines, and what must never be committed",
+     "- AGENTS.md — notes for AI coding assistants working on the repo",
+     "- SECURITY.md — reporting vulnerabilities",
+     "- CODE_OF_CONDUCT.md — community expectations"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    272,
+    261,
+    263
+   ],
+   [
+    "replace",
+    272,
+    295,
+    263,
+    264,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    297,
+    264,
+    266
+   ],
+   [
+    "replace",
+    297,
+    298,
+    266,
+    267,
+    [
+     "If Agent Archive saves you time, a GitHub Star"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    267,
+    268
+   ],
+   [
+    "replace",
+    299,
+    300,
+    268,
+    269,
+    [
+     "are welcome in Issues."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    302,
+    269,
+    271
+   ],
+   [
+    "replace",
+    302,
+    306,
+    271,
+    272,
+    [
+     "MIT — see LICENSE. The license does not grant rights to the"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "f4e599cfa549+2": {
+  "fn": "Casz4/Docker-templates-4-beginners-",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    13,
+    6,
+    13,
+    [
+     "|Template|Description|Ports|",
+     "|---|---|---|",
+     "|`postgres-pgadmin`|PostgreSQL 16 database + pgAdmin 4 web UI|`5432`, `5050`|",
+     "|`node-express-postgres`|Node.js (Express) API + PostgreSQL 16 database with healthchecks|`3000`, `5432`|",
+     "|`fastapi-starter`|Minimal Python FastAPI REST API with hot reload|`8000`|",
+     "|`nginx-static-site`|Lightweight Nginx Alpine web server for static sites & WebGL|`8080`|",
+     "|`django-postgresql`|Minimal Django 5.1 web app with PostgreSQL 16 database|`8000`|"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    28,
+    13,
+    28
+   ],
+   [
+    "replace",
+    28,
+    31,
+    28,
+    29,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    29,
+    30
+   ],
+   [
+    "delete",
+    32,
+    33,
+    30,
+    30
+   ],
+   [
+    "equal",
+    33,
+    34,
+    30,
+    31
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

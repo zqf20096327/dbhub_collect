@@ -4239,5 +4239,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bd6f18b6c1e9": {
+  "identity": {
+   "one_liner": "基于 Go + Wails v3 的本地优先多源桌面邮件与 AI Agent 邮箱客户端",
+   "review": "OmniMail 是一个桌面端邮件客户端，采用 Go 1.27（零 CGO）+ Wails v3 + React 19 构建，数据存储在本地 SQLite。它通过 IMAP/SMTP 接入个人、企业与社区邮箱，并内置 Linux.do、Meta Muse、WorkBuddy 等 AI Agent 邮箱预设。凭据经 DPAPI/Keychain 加密，AI 功能默认关闭自动触发、发送前对敏感字段正则脱敏。无注册账号体系，支持 Windows/macOS/Linux 安装包。",
+   "highlights": [
+    "内置 18+ 邮箱接入预设，含 Linux.do、Meta Muse、腾讯 WorkBuddy 及 DNS MX 自动推断服务器参数的通用 IMAP/SMTP 接入",
+    "支持免配置邮件翻译、BYOK 多模型 AI 助手，并包含敏感邮件拦截、PII 脱敏等 5 步 PrivacyGuard 流程",
+    "使用 SQLite WAL + FTS5 全文索引与 Zstd 内容寻址存储原始 .eml，凭据经 Windows DPAPI / macOS Keychain 加密保存"
+   ],
+   "use_cases": [
+    "在单一桌面客户端统一管理个人、企业与社区多个邮箱账号",
+    "需要接入 Linux.do、Meta Muse、WorkBuddy 等 AI Agent 专属邮箱的场景",
+    "依赖本地邮件存储、翻译与 AI 阅读辅助的工作流"
+   ]
+  },
+  "sha": "bd6f18b6c1e9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a9b2a0a9dce": {
+  "identity": {
+   "one_liner": "在 mysql 客户端内嵌离线自然语言转 SELECT 的辅助工具",
+   "review": "该工具包装本机已安装的 mysql 客户端，用户按 Ctrl+G 打开辅助提示行 `~>`，用印尼语或英语描述查询，工具将生成的 SELECT 键入 mysql 提示行但不回车，由用户检查后手动执行。默认 nlp 模式使用内置语法、无网络依赖，也可切换到 OpenAI/Gemini/Claude/Ollama 等模式；仅支持生成 SELECT，面向需要用日常语言书写查询的 MySQL 用户。",
+   "highlights": [
+    "仅生成 SELECT 语句，非查询类请求会被拒绝；SQL 生成后由用户手动按 Enter 执行",
+    "支持 nlp（内置语法、离线）、ollama（本地模型）及 openai/gemini/claude/custom（API）多种模式，通过 :mode/:model/:schema 等行内命令管理",
+    "AI 模式生成的 SQL 需通过内容检查（单条 SELECT、表列存在、函数白名单）后才被键入；nlp 模式不向外发送任何数据"
+   ],
+   "use_cases": [
+    "在无网络的本地环境中用日常语言（印尼语/英语）生成只读查询",
+    "希望 SQL 由本人确认后再执行的数据库交互场景",
+    "通过 Ollama 本地模型或 API 密钥接入 AI 生成 SQL，配合 :explain/:error 命令排查查询与报错"
+   ]
+  },
+  "sha": "3a9b2a0a9dce",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "948fb9748772": {
+  "identity": {
+   "one_liner": "桌面 GUI，为 crontab、launchd 与 Windows 任务计划提供可观测性。",
+   "review": "ChronosUI 是一款 Electron 桌面应用，读取系统已有的 cron / Windows 任务计划任务并以图形界面展示：提供运行历史、stdout/stderr 捕获、耗时统计与手动执行。它通过内置的 schedmgr 二进制包装命令来记录计划任务的输出，可一键还原，不做迁移。数据默认存 SQLite，可切换 PostgreSQL。当前为 0.8 预发布版本，Windows 安装包未签名，Linux 无打包构建。",
+   "highlights": [
+    "无需守护进程，直接读取已有 crontab / launchd / Task Scheduler 任务，采纳机制透明且可一键还原",
+    "运行历史包含捕获的 stdout/stderr 与耗时，支持按任务、结果、日期过滤及全文搜索，并提供单任务耗时趋势图",
+    "任务定义可导出/导入为 YAML，导入前展示新增/变更/未变三类预览；默认 SQLite 存储，可从设置面板切换 PostgreSQL 并迁移既有数据"
+   ],
+   "use_cases": [
+    "开发者在本机用 cron / Task Scheduler 跑定时备份、采集、清理等自动化任务，希望在 GUI 中查看运行状态而非通过 SSH 排查",
+    "需要远程告警的定时任务场景：任务失败或超时时通过 Telegram 或 macOS 原生通知接收提醒",
+    "需要在多机间以文件形式同步任务定义，或从 SQLite 迁移到 PostgreSQL 存储运行数据"
+   ]
+  },
+  "sha": "948fb9748772",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "01673b946afc": {
+  "identity": {
+   "one_liner": "面向单个教育工作者的自托管课程站点，部署于 bunny.net",
+   "review": "Hopwise 是供单个教育者自行部署的课程售卖站点：课程页含免费预览、订阅与折扣码，学员通过魔法链接登录并记录进度；收款走部署者自己的 Stripe 账户。运行依赖 Bunny Database、Resend 密钥，Stripe、Stream、Storage 在填入密钥后启用。技术栈为 TanStack Start、libSQL、Better Auth，需 Node 22 与 pnpm。",
+   "highlights": [
+    "支持单课售卖与月付/年付 All access 订阅，退款、争议与续费失败由 Stripe webhook 处理",
+    "提供 /admin 仪表盘：课程构建、直传视频、学员、订阅、折扣码、品牌与设置",
+    "学员以魔法链接登录，播放器支持笔记、附件与观看进度恢复"
+   ],
+   "use_cases": [
+    "教育者售卖单次视频课程或全站订阅",
+    "需自有 Stripe 账户直接收款、无平台抽成的场景",
+    "在 bunny.net 上自托管并掌控代码与数据"
+   ]
+  },
+  "sha": "01673b946afc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

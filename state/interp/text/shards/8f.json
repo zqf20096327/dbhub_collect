@@ -4182,5 +4182,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a1ccf08446f9": {
+  "identity": {
+   "one_liner": "自动从 C/C++ 头文件生成 .NET P/Invoke 绑定的互操作库集合",
+   "review": "XenoAtom.Interop 是一组 C# 库，用于调用 C/C++ 原生库，涵盖 musl、libgit2、sqlite、vulkan、zlib、libdrm、harfbuzz 等，绑定基于 Alpine Linux v3.25 头文件自动生成。它仅提供 P/Invoke 绑定而不分发原生二进制，采用 [LibraryImport] 源生成与纯函数指针回调，面向需要在 .NET（net8.0+，含 NativeAOT）中直接调用原生 API 的开发者。项目采用 BSD-2-Clause 许可。",
+   "highlights": [
+    "从 C/C++ 头文件自动生成 API，README 称接近 100% API 覆盖；回调使用纯函数指针而非托管委托",
+    "使用 [LibraryImport] P/Invoke 源生成，UTF16 到 UTF8 字符串封送零分配（小字符串），并支持 DllImportResolver 自定义原生库加载",
+    "不提供原生二进制，仅提供绑定；兼容 NativeAOT，支持 net8.0+；各库提供从 C/C++ 头文件提取的 XML 文档"
+   ],
+   "use_cases": [
+    "在 .NET 中调用 SQLite、libgit2、zlib、Vulkan、harfbuzz 等 C/C++ 库的原生 API",
+    "Linux 平台（含 Alpine/musl 环境）下使用 libdrm、libgbm、libkmod 等系统级库",
+    "需要 NativeAOT 兼容的低层级 P/Invoke 互操作场景"
+   ]
+  },
+  "sha": "a1ccf08446f9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

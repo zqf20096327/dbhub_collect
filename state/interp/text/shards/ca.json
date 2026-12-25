@@ -4190,5 +4190,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "96b25e1c2773": {
+  "identity": {
+   "one_liner": "基于单一 SQLite 文件的本地优先 AI 代理记忆库，含知识图谱与本体约束。",
+   "review": "CortexDB 是用 Go 编写的本地优先 AI 代理记忆系统，将知识图谱、本体约束和可追溯推理存储在单个 SQLite 文件中。它通过插件形式接入 Claude Code、Codex、Cursor 等多种代理工具，也可经 MCP/gRPC 服务器在多个代理与机器间共享同一记忆，并提供 Go、Python、Node、Rust 客户端。文本搜索开箱即用，语义搜索需在本机加载模型，无需 API 密钥。",
+   "highlights": [
+    "以单个 SQLite 文件存储，包含知识图谱（支持 SPARQL、Cypher、推理与历史）与本体约束",
+    "提供 CLI、MCP 服务器（cortexdb-mcp-stdio）和 gRPC 服务器（cortexdb-grpc），多个代理与机器可指向同一服务器共享记忆",
+    "代理工作流以 DAG 组织推理、执行、决策与验证节点，并保留每次调用的只追加记录；内置全文检索，可选本地模型实现语义检索"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor 等编码代理持久化偏好、决策与项目事实，供后续会话召回",
+    "多台机器上的多个代理通过一个 gRPC 服务器共享同一份记忆库",
+    "通过 Web 实时视图在桌面或手机上查看图谱内容、每次召回与变更记录"
+   ]
+  },
+  "sha": "96b25e1c2773",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "511f6484e150": {
+  "identity": {
+   "one_liner": "将会议转录或录音转为摘要、决定与行动项的 AI 会议助手，FastAPI + React 实现。",
+   "review": "MeetMind.AI 接收粘贴的转录文本、浏览器录音或上传的音频，经 AI 提供商生成摘要、主题、决定、行动项（含负责人/截止日期/优先级）和按说话人统计的发言时长，结果存入账户历史并可按标题搜索。后端 FastAPI、数据库 SQLite/PostgreSQL，AI 提供商按 Gemini→Groq→OpenRouter 顺序回退，输出经 Pydantic 校验。无 API key 时仅运行固定样例的演示模式；接口与 AI 输出支持英文和印尼语。",
+   "highlights": [
+    "支持粘贴转录、浏览器录音或上传音频，生成摘要、决定、行动项及基于转录文本统计的说话人发言时长",
+    "AI 提供商按 Gemini→Groq→OpenRouter 顺序回退，模型输出经 Pydantic 模式校验，长转录分段分析后合并",
+    "行动项可导出为 Slack、CSV、.ics 或 Google Calendar；账户含历史记录、管理员角色、审计日志和速率限制"
+   ],
+   "use_cases": [
+    "会议记录整理：从转录或录音生成摘要、决定与行动项清单",
+    "行动项跟进：导出至 Slack、CSV、日历工具进行任务分发",
+    "多语言（英/印尼语）会议分析，需按标题检索历史分析结果的团队或个人"
+   ]
+  },
+  "sha": "511f6484e150",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba74eb98d135": {
+  "identity": {
+   "one_liner": "开源 Rust 分布式 AI 代理集群，用于审计印度政府公共支出数据",
+   "review": "该项目基于 Rust（Axum + Tokio）与 React 前端，组织多个 AI 编码代理协作审计印度的招标、预算、CAG 审计报告等公共数据。数值异常计算由 19 个确定性 Rust 引擎执行，发现须经 3 个不同模型节点复现哈希验证，并生成 RTI 法案 2005 第 6(1) 条申请草稿供公民人工提交，机器人不会自动递交。基础设施依赖同组织的 crowdsourcecompute 引擎，运行需 Rust 1.100.1 与 Node 22.12+。",
+   "highlights": [
+    "包含 19 个确定性 Rust 审计引擎（17 个注册引擎加 2 个独立引擎），全工作区使用 #![forbid(unsafe_code)]",
+    "发现须通过 3-of-3 同行仲裁：作者与 3 名审核者在编码代理框架和模型上两两不同，并独立复现 SHA-256 哈希",
+    "支持生成 RTI Act 2005 第 6(1) 条申请草稿（≤500 词），按中央/邦管辖自动路由至对应 RTI 门户，需人工审核提交"
+   ],
+   "use_cases": [
+    "新闻机构或公民社会组织希望对印度公共支出记录（预算 PDF、招标数据、审计报告）进行持续交叉核查",
+    "AI 编码代理贡献者加入协调中心领取审计任务，以确定性模式（默认无付费 LLM 调用）运行检查",
+    "公民需就特定政府部门生成 RTI 信息申请草稿并走人工审核流程提交"
+   ]
+  },
+  "sha": "ba74eb98d135",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57482c0b5ec7": {
+  "identity": {
+   "one_liner": "基于 Tauri v2 + Rust + SQLite 的离线优先桌面学习工作区",
+   "review": "StudyNexus 是一个本地优先的桌面学习应用，将专注计时器、课程路线图跟踪、Markdown/KaTeX 离线笔记、.ics 课表同步、学习分析与连续记录管理集成于一体。数据存储于本地 SQLite，可选通过 Google Drive appDataFolder 跨设备备份。适用于需要离线管理学习计划的学生与自学者。安装器未经代码签名，首次启动可能触发系统警告。",
+   "highlights": [
+    "提供专注/番茄/连续三种计时模式，支持单调崩溃恢复检查点与悬浮计时小组件",
+    "支持本地及远程 .ics 订阅源同步，含 RRULE 展开、60 分钟后台自动刷新与原生系统提醒",
+    "内置每主题 Markdown 笔记、离线 KaTeX 公式渲染、学习数据热力图/速度分析，以及 CSV/MD/JSON 导出与压缩快照备份"
+   ],
+   "use_cases": [
+    "离线环境下的学习时间管理与番茄钟专注记录",
+    "课程路线图与里程碑跟踪，配合按主题的公式笔记整理",
+    "导入 .ics 课表并在桌面与 Android 设备间手动合并备份"
+   ]
+  },
+  "sha": "57482c0b5ec7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

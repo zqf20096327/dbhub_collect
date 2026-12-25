@@ -4185,5 +4185,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0cb734cd5670": {
+  "identity": {
+   "one_liner": "微软官方 SQL Server Python 驱动，基于 DDBC 实现免驱动管理器直连",
+   "review": "mssql-python 是微软发布的用于 SQL Server 与 Azure SQL 数据库的 Python 驱动，遵循 DB API 2.0 规范，通过 DDBC 无需外部驱动管理器即可建立连接，支持连接管理、查询执行与事务处理。适用于 Python 3.10 及以上环境，可 pip 安装；ODBC 驱动二进制由配套包 mssql-python-odbc 分发，随首连接惰性加载。支持 Entra ID 多种认证方式；macOS 需预装 OpenSSL，SUSE 仅支持 x64。",
+   "highlights": [
+    "基于 DDBC 直接连接 SQL Server，无需外部驱动管理器，支持连接管理、查询执行和事务处理，符合 DB API 2.0 规范",
+    "支持 Microsoft Entra ID 认证，包括密码、托管身份、集成 Windows 认证、浏览器交互与设备码流等方式，macOS 与 Linux 上可用（有部分限制）",
+    "通过 mssql-python-odbc 配套包分发 ODBC 驱动二进制并惰性加载，可选切换 Rust ODBC 提供程序（mssql-odbc），提供 bulk copy 能力（经由 mssql-python-rs）"
+   ],
+   "use_cases": [
+    "Python 应用连接 SQL Server、Azure SQL Database 或 Azure SQL Managed Instance",
+    "在 Windows/macOS/Linux（manylinux/musllinux）环境中部署的 Python 数据访问层，包括 Django、SQLAlchemy 框架集成",
+    "使用 Entra ID 托管身份或设备码流等认证方式访问 Azure SQL 的云应用与无浏览器环境"
+   ]
+  },
+  "sha": "0cb734cd5670",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44f024f781a6": {
+  "identity": {
+   "one_liner": "本地音乐库歌词管理与播放桌面应用，支持同步歌词编辑与LRCLIB集成",
+   "review": "PyLrcGet 是一个基于 PySide6/Qt 和 SQLite 的桌面应用，用于管理本地音乐库中的歌词。它扫描本地文件夹建立曲库，支持编辑同步（.lrc）与普通歌词，从 LRCLIB（默认启用）和 Musixmatch（可选）下载歌词，并可导出 sidecar 文件、嵌入音频或发布到 LRCLIB。可选的本地 AI 同步可在本机将普通歌词转为时间轴草稿。扫描不修改音频文件。运行于 Windows、macOS 和 Linux，使用 Python 3.13。",
+   "highlights": [
+    "支持扫描本地文件夹并按曲目、专辑、艺人浏览，以 SQLite 作为本地库",
+    "提供同步歌词编辑器，含时间轴校验、平移与草稿机制，AI 结果保存前保持为草稿",
+    "歌词可通过 .lrc/.txt sidecar 导出、嵌入音频文件或发布到 LRCLIB；支持 MP3、FLAC、M4A 等多格式读写"
+   ],
+   "use_cases": [
+    "为本地音乐库批量查找、下载并补全缺失歌词",
+    "在播放中逐行编辑和校准 .lrc 同步歌词",
+    "将歌词以 sidecar 文件或嵌入标签的形式输出给其他播放器使用"
+   ]
+  },
+  "sha": "44f024f781a6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08a67e3e5f0e": {
+  "identity": {
+   "one_liner": "用 Roslyn 将 .NET 解决方案索引到 SQLite 的语义地图工具，供 AI 代理检索代码。",
+   "review": "Lurp 是一个 .NET 全局工具，通过 Roslyn 将解决方案编译加载后，把符号、类型化关系、源码位置和证据等级存入 SQLite。代理可通过 CLI 或 MCP 读取这些持久化事实，生成有字节上限的上下文胶囊、影响可达性分析和语义差异，无需每次重新解析。支持 Windows 与 Linux，索引需 .NET 10 SDK 且建议先 restore。",
+   "highlights": [
+    "提供 context、impact、diff、query、search、grep、dead-candidates 等 CLI 命令与 9 个 MCP 只读工具（可启用 lurp_index 写工具）",
+    "索引存储符号、类型化关系、源码范围和来源（compiler_proved 到 runtime_unknown 的证据分级），快照绑定，默认保留 3 个最新完整快照",
+    "上下文胶囊按字节预算组装（CLI 24,000/40,000 字节；MCP 8,000/16,000 字符文本），被截断部分附 continue_with 查询请求"
+   ],
+   "use_cases": [
+    "为在 C# 代码库中工作的 AI 代理（CLI 或 MCP 客户端）提供持久化代码索引查询，避免每轮重新搜索和解析",
+    "分析框架中介关系：适配器将 DI、路由、MediatR、EF Core 等关系以带证据等级的类型化事实写入索引",
+    "变更影响分析：沿类型化关系追踪受影响符号并给出见证路径，或对比两个快照间的语义差异"
+   ]
+  },
+  "sha": "08a67e3e5f0e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2dc6e9ccfca5": {
+  "identity": {
+   "one_liner": "自托管跑步教练服务器，通过 MCP 端点让 AI 基于健康数据管理训练。",
+   "review": "这是 Loopback – Running Coach iOS 应用的服务端，基于 FastAPI、PostgreSQL 和 React 构建，内置 MCP 端点供 Claude、ChatGPT 等助手查询训练与健康数据、创建训练计划并生成结构化 Apple Watch 训练。需配合 iOS 应用（TestFlight 公测）才能同步 Apple Health 数据并把训练装到手表上；Docker Compose 一条命令即可启动，首启需创建 admin 账号。",
+   "highlights": [
+    "内置 MCP 端点，AI 助手可通过 OAuth 或 token 连接，用自然语言查询数据、创建训练与计划",
+    "支持从 FIT/GPX 文件批量导入训练，提供最佳成绩、训练负荷、周/月/年聚合分析等端点",
+    "提供 React Web 仪表盘、多用户账号（按用户隔离数据）及管理员的监控与审计功能"
+   ],
+   "use_cases": [
+    "自托管服务的跑者想用自己的 AI 助手根据 Apple Health 数据制定并下发训练到 Apple Watch",
+    "从 Garmin、Strava 等平台导出 FIT/GPX 文件集中管理训练与健康状况",
+    "个人或家庭服务器上为多名运动员管理训练计划、健康指标与数据导出"
+   ]
+  },
+  "sha": "2dc6e9ccfca5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

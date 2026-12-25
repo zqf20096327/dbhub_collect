@@ -4093,5 +4093,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b9825fa3605a": {
+  "identity": {
+   "one_liner": "基于 tree-sitter 与 SQLite/FTS5 的确定性代码知识图谱工具",
+   "review": "CodeGraph-Rust 将源码树解析为本地知识图谱：符号为节点，调用、导入、继承等关系为边，索引持久化到 SQLite/FTS5。不内置 AI 或向量检索，通过 CLI、MCP 服务器和本地浏览器查看器三处入口提供查询。适用于使用编码代理和需要代码结构导航的开发者，索引存放于项目内，增量同步与完整索引结果一致。",
+   "highlights": [
+    "使用 tree-sitter 提取符号与调用、导入、继承、引用等关系，持久化为 SQLite/FTS5 索引",
+    "通过单一原生二进制提供 CLI、MCP 服务器和本地浏览器查看器，索引器内无 AI、模型调用或向量检索",
+    "输出由字节稳定的 golden fixtures 保证，增量 sync/watcher 结果与完整重建一致"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex 等编码代理注册 MCP 服务器，提供符号搜索、调用方/被调用方查询与影响面分析",
+    "在本地浏览器中查看符号调用路径、模块架构图与类型层级",
+    "在不调用 LLM 的前提下对代码库进行结构化检索与多文件浏览"
+   ]
+  },
+  "sha": "b9825fa3605a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "464ca4a9c21a": {
+  "identity": {
+   "one_liner": "基于 React 与 Express 的 AI 简历构建与 ATS 检查全栈应用",
+   "review": "该应用面向求职者，提供多步骤简历编辑、实时预览、图片导入、ATS 评分、职位匹配与求职信生成等功能。前端使用 React 18 与 Tailwind CSS，后端为 Express.js，数据存储于 PostgreSQL（JWT 认证），AI 分析依赖 Google Gemini 2.5 Flash，PDF 导出通过 html2pdf.js 在客户端完成。运行需 Node.js 18+、Gemini API Key 与 PostgreSQL 实例。",
+   "highlights": [
+    "支持 5 种简历模板与 6 步引导式编辑流程，含实时并排预览",
+    "支持上传简历图片，由 Gemini Vision 提取结构化字段或输出 0–100 ATS 评分及建议",
+    "提供职位描述匹配功能，返回匹配关键词、缺失关键词与生成的求职信"
+   ],
+   "use_cases": [
+    "编写并管理多份简历，导出 PDF 或 DOCX",
+    "上传现有简历图片获取 ATS 兼容性评分与改进建议",
+    "针对目标职位描述分析简历关键词缺口并生成求职信"
+   ]
+  },
+  "sha": "464ca4a9c21a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8ee891b4457": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理运维控制平面，基于 Rust+SQLite，支持多节点与 SSH/代理/密钥管理",
+   "review": "CorpPane 是面向在自己基础设施上运行 AI 代理的个人与团队的自托管运维控制平面，用 Rust 编写并以 SQLite 存储。它将服务器（servico）、节点引擎（motor）、Web/PWA 门户、Chrome 扩展组成一套系统，通过 ACP 驱动多种代理，敏感操作经人工审批队列并记录于 SQLite。要求 Linux x86_64/ARM64、Rust 1.99.1 与约 8 GB 内存编译，采用 SUL-1.0 许可证。",
+   "highlights": [
+    "支持多节点拓扑：Linux VPS（x86_64/ARM64）+ Windows/WSL2 桌面节点，经 WebSocket TLS 1.3 连接且不开放本地端口",
+    "提供最多 256 个 SSH 服务器管理（含 ProxyJump、SHA256 pinning、Ed25519 密钥）、多协议代理池及 AES-256-GCM+HKDF 本地密钥库与 Proton Pass 集成",
+    "通过 ACP 驱动多种代理（Claude、OpenCode、Codex、Gemini 等），每节点执行本地 politica.toml 策略，敏感操作进入人工审批队列并留审计记录"
+   ],
+   "use_cases": [
+    "在自有 VPS 与桌面机上集中编排多个 AI 代理会话的团队或个人",
+    "需要统一管理 SSH 服务器、代理池与密钥凭据的自托管运维环境",
+    "要求本地策略文件与人工审批记录敏感操作的合规场景"
+   ]
+  },
+  "sha": "c8ee891b4457",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

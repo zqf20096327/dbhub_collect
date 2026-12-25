@@ -43899,5 +43899,1263 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "22392dde6f12+2": {
+  "fn": "PerryLink/dsh-library",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "npm",
+     "CI",
+     "License",
+     "npm downloads",
+     "dshfind"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    11,
+    7,
+    11
+   ],
+   [
+    "replace",
+    11,
+    14,
+    11,
+    12,
+    [
+     "DSH `>=0.4.0-alpha.1 <0.5.0-0`（已验证 `v0.4.0-alpha.1`） · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | English"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    12,
+    13
+   ],
+   [
+    "replace",
+    15,
+    18,
+    13,
+    14,
+    [
+     "> npm 累计下载量：**24,391**（2026-08-16 至 2026-12-21，官方 API 核验；npm 官方口径，含 CI/镜像/爬虫）"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    37,
+    14,
+    33
+   ],
+   [
+    "replace",
+    37,
+    41,
+    33,
+    34,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    53,
+    34,
+    46
+   ],
+   [
+    "replace",
+    53,
+    54,
+    46,
+    47,
+    [
+     "|项目|说明|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    47,
+    48
+   ],
+   [
+    "replace",
+    55,
+    59,
+    48,
+    52,
+    [
+     "|**本地权限**|`fs:read`、`subprocess:spawn`、`session:append`、`storage:write`、`network:none`、`native-code:none`；受工作区路径门禁约束，不写工作区源文件|",
+     "|**模型与上下文**|切片、检索、MMR 重排与引用核验均为纯本地计算（0 模型调用）；内容与参数未变时自动复用索引|",
+     "|**外部调用与费用**|`Free`（默认零网络请求；可选配本地 Ollama 或 OpenAI 兼容 `/embeddings` 端点）|",
+     "|**卸载命令**|`dsh plugin --profile web remove dsh-library`|"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    69,
+    52,
+    62
+   ],
+   [
+    "replace",
+    69,
+    70,
+    62,
+    63,
+    [
+     "dsh-library 结构图：中间为 dsh_library 存储域（documents / chunks / purges），上方为路径门禁、滑窗切片与嵌入写入通路，下方为混合打分、MMR 重排、相关性过滤与首尾锚定检索通路，外侧为引用与清除验证探针"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    63,
+    64
+   ],
+   [
+    "replace",
+    71,
+    72,
+    64,
+    65,
+    [
+     "所有文档经宿主 `ctx.fs` 路径门禁读取后完成文本抽取与滑窗切片，按内容哈希去重写入宿主 `dsh_library` 存储域（支持 JSON 与 SQLite 后端，批处理设计见 docs/storage-batching.md）。检索结果页与清除判定均可通过 `library/inject`、`library/purge`（或宿主工具调用日志）完整审计重建。"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    77,
+    65,
+    70
+   ],
+   [
+    "replace",
+    77,
+    78,
+    70,
+    71,
+    [
+     "|表面|参数 / 入口|说明|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    71,
+    72
+   ],
+   [
+    "replace",
+    79,
+    86,
+    72,
+    79,
+    [
+     "|`library_add`|`{ path, library, name?, background? }`|导入 `.md`/`.txt`/`.pdf`/`.docx`，返回 `documentId` 或后台 `jobId`|",
+     "|`library_remove`|`{ library, documentId }`|删除文档并执行清除验证探针|",
+     "|`library_list`|`{ library? }`|列出各库文档元数据（绝不含正文）|",
+     "|`library_search`|`{ query, library, topK?, inject?, citeHint? }`|混合检索返回 `[n]` 编号命中；`inject: true` 注入当前 agent|",
+     "|`library_cite_check`|`{ library, query, answer }`|逐条核验回答中的 `[n]` 引用|",
+     "|`library_diagnose`|`{ library }`|切片分布、近似重复、自检索与中段惩罚诊断|",
+     "|`/library [name]`|命令|每个知识库一行文档/切片摘要|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    105,
+    79,
+    98
+   ],
+   [
+    "replace",
+    105,
+    106,
+    98,
+    99,
+    [
+     "所有可调项均为 Schemastery `Config` 字段。以下为最常用的 10 项，全部 **21 组配置键**与 `cordis.patch.yml` 示例见 完整配置参考。"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    99,
+    100
+   ],
+   [
+    "replace",
+    107,
+    108,
+    100,
+    101,
+    [
+     "|键|默认值|含义|"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    101,
+    102
+   ],
+   [
+    "replace",
+    109,
+    119,
+    102,
+    112,
+    [
+     "|`chunkSize`|`900`|滑窗切片大小（字符，≤ 4000）|",
+     "|`chunkOverlap`|`120`|相邻窗口重叠（须小于 `chunkSize`）|",
+     "|`maxFileBytes`|`5242880`|单文件大小上限，超限拒绝导入|",
+     "|`maxSyncChunks`|`360`|超过该切片数的导入自动转后台任务（需 `ctx.jobs` 与 agent owner）|",
+     "|`embedding.preset`|`custom`|`hash` / `ollama` / `openai` / `custom` 快捷预设|",
+     "|`embedding.provider`|`hash`|嵌入后端：`hash`（内置）、`command`、`ollama`、`openai`|",
+     "|`search.topK`|`8`|完整管线后返回的最终结果数|",
+     "|`search.fusion`|`rrf`|`rrf`（BM25 + 语义倒数排名融合）或 `weighted`（旧权重）|",
+     "|`search.minRelevance`|`0.15`|低于该相关性阈值的切片被过滤|",
+     "|`injection.enabled`|`true`|控制 `library_search` 注入开关（预算由 `injection.maxChars` 控制）|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    124,
+    112,
+    117
+   ],
+   [
+    "replace",
+    124,
+    125,
+    117,
+    118,
+    [
+     "- **数据与审计**：文档路径与嵌入向量绝不进入会话日志；`library/inject` 与 `library/purge` 仅记录轻量审计元数据，受宿主事件门控保护（无信封旧宿主自动回退为 `tool/call` + `tool/result` 审计链）。详见 PRIVACY.md 与 SECURITY.md。"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    129,
+    118,
+    122
+   ],
+   [
+    "replace",
+    129,
+    130,
+    122,
+    123,
+    [
+     "|维度|说明|"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    131,
+    123,
+    124
+   ],
+   [
+    "replace",
+    131,
+    135,
+    124,
+    128,
+    [
+     "|**宿主版本**|DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`（已于 `v0.3.0-rc.4` 验证；历史 peer 范围见 docs/compatibility.md）|",
+     "|**Node.js**|`>=24.9.0 <25`（历史兼容 `^22.19.0 \\|\\|>=24.9.0`）|",
+     "|**存储后端**|任意宿主 `storage-domain` 后端（JSON 或 SQLite）|",
+     "|**模型依赖**|零模型依赖（默认确定性哈希嵌入，零下载）|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    144,
+    128,
+    137
+   ],
+   [
+    "replace",
+    144,
+    145,
+    137,
+    138,
+    [
+     " 切片与嵌入存于宿主的 `dsh_library` 存储域（JSON/SQLite），文档路径与嵌入向量绝不进入会话日志。"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    138,
+    139
+   ],
+   [
+    "replace",
+    146,
+    147,
+    139,
+    140,
+    [
+     " 可以。默认确定性哈希嵌入零下载、零网络请求，需要更强语义时再切本地 Ollama 或外部子进程嵌入。"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    140,
+    141
+   ],
+   [
+    "replace",
+    148,
+    149,
+    141,
+    142,
+    [
+     " `library_remove` 会用被删内容的确定性签名探测剩余索引，有残留即如实报告，绝不假定成功。"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    142,
+    143
+   ],
+   [
+    "replace",
+    150,
+    151,
+    143,
+    144,
+    [
+     " 不会。所有工具均带 `library_` 前缀，命令为 `/library`，不注册任何 waterfall 监听器。"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    154,
+    144,
+    147
+   ],
+   [
+    "replace",
+    154,
+    155,
+    147,
+    148,
+    [
+     "- 社区分发与文档：Gitee 镜像 · dshfind 插件页 · OpenSSF Scorecard · DSH Market · 生态实测知识库"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    148,
+    149
+   ],
+   [
+    "replace",
+    156,
+    157,
+    149,
+    150,
+    [
+     "- PerryLink 完整插件家族目录见 插件家族列表（总数以 `dsh-kit/data/repos.json` 与 `dsh-family-catalog` 实时数据为准）。"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    166,
+    150,
+    159
+   ],
+   [
+    "replace",
+    166,
+    169,
+    159,
+    160,
+    [
+     "参见 CONTRIBUTING、SECURITY、PRIVACY 与 CHANGELOG。基于 Apache-2.0 协议开源。"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "16c4b35223ca+2": {
+  "fn": "NexusBetweenVoids/gunkly",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    1,
+    [
+     "Gunkly — recurring household chores and home maintenance"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    1,
+    2
+   ],
+   [
+    "replace",
+    5,
+    20,
+    2,
+    15,
+    [
+     " CI",
+     " CodeQL",
+     " License: AGPL-3.0",
+     " Go version",
+     " Svelte 5",
+     " SQLite or PostgreSQL",
+     " Distroless container",
+     " Latest release",
+     " Docker Hub",
+     " MCP server built in",
+     " Home Assistant integration",
+     " Installable PWA with Web Push",
+     " No telemetry"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    28,
+    15,
+    23
+   ],
+   [
+    "replace",
+    28,
+    30,
+    23,
+    25,
+    [
+     "- **Fits in with the rest, if you want it to:** a Home Assistant integration, calendar feeds, a REST API, and a built-in MCP server so AI assistants can list and complete chores. All optional, limited to what you allow and revocable at any time.",
+     "- **Built in the open:** most of the code, tests and docs are written by AI coding agents working from a public plan and strict rules (AGENTS.md), with a human maintainer deciding scope and reviewing. Every change has to pass the same automated gates — tests on SQLite and Postgres, linting, security scanning (CodeQL, govulncheck, ZAP), accessibility checks and independent AI security reviews. If you find something an AI or a human missed, please report it."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    25,
+    26
+   ],
+   [
+    "replace",
+    31,
+    32,
+    26,
+    27,
+    [
+     "**Status: beta.** Gunkly is ready for everyday use, but still pre-1.0; please report issues. Back up before upgrading; to control when you upgrade, pin a version tag (for example `:0.18`) instead of `latest`."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    35,
+    27,
+    30
+   ],
+   [
+    "replace",
+    35,
+    36,
+    30,
+    31,
+    [
+     "|Home, phone (light)|Home, phone (dark)|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    31,
+    32
+   ],
+   [
+    "replace",
+    37,
+    38,
+    32,
+    33,
+    [
+     "|Home screen on a phone, light theme: overdue and today|Home screen on a phone, dark theme|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    33,
+    34
+   ],
+   [
+    "replace",
+    39,
+    40,
+    34,
+    35,
+    [
+     "|Calendar, desktop (dark)|Chore editor, desktop (light)|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    35,
+    36
+   ],
+   [
+    "replace",
+    41,
+    42,
+    36,
+    37,
+    [
+     "|Month calendar on a wide screen, dark theme: each day names its chores, overdue ones in red|Edit chore form: name, people taking turns, then rows for area, repeat and reminders|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    37,
+    38
+   ],
+   [
+    "replace",
+    43,
+    44,
+    38,
+    39,
+    [
+     "|Calendar, phone (light)|Chore detail, phone (light)|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    39,
+    40
+   ],
+   [
+    "replace",
+    45,
+    46,
+    40,
+    41,
+    [
+     "|Month calendar on a phone with the selected day|A chore|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    41,
+    42
+   ],
+   [
+    "replace",
+    47,
+    48,
+    42,
+    43,
+    [
+     "|Sign-in & security, desktop (light)|Household people, desktop (light)|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    43,
+    44
+   ],
+   [
+    "replace",
+    49,
+    50,
+    44,
+    45,
+    [
+     "|Settings, Sign-in and security: a verdict line saying the account is protected by a password and a passkey, then every way to sign in with its state and one action|Settings, the household|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    45,
+    46
+   ],
+   [
+    "replace",
+    51,
+    52,
+    46,
+    47,
+    [
+     "|Notifications, phone (dark)|Invite link, phone (light)|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    47,
+    48
+   ],
+   [
+    "replace",
+    53,
+    54,
+    48,
+    49,
+    [
+     "|Settings, Notifications on a phone: a status line saying reminders come by email, then this device, email and messaging apps with their state|An invite link opened on a phone: Join Maple Street 12, Alex invited you, and a form to create an account|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    65,
+    49,
+    60
+   ],
+   [
+    "replace",
+    65,
+    66,
+    60,
+    61,
+    [
+     "- Optional AI chore suggestions: describe chores in your own words and review what the AI proposes; works with a paid OpenAI-compatible API or a model on your own network (off by default)."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    61,
+    64
+   ],
+   [
+    "replace",
+    69,
+    70,
+    64,
+    65,
+    [
+     "- Channels per user and per household through Shoutrrr (guided setup for the common apps, no URLs to write): Discord, Slack, Telegram, Pushover, Pushbullet, Google Chat and ntfy.sh on by default; self-hosted ntfy, generic webhook, SMTP, MQTT, Matrix, Gotify and more can be enabled by the admin."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    72,
+    65,
+    67
+   ],
+   [
+    "replace",
+    72,
+    73,
+    67,
+    68,
+    [
+     "- Optional signed outgoing webhooks for chore events (off by default, admin switch; see Outgoing webhooks)."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    84,
+    68,
+    79
+   ],
+   [
+    "replace",
+    84,
+    85,
+    79,
+    80,
+    [
+     "- Argon2id passwords, optional TOTP with recovery codes, optional email codes, passkeys (sign in without a password, or as a second factor), single sign-on with your own OpenID Connect provider, such as Pocket ID, Authelia, authentik or Keycloak (self-hosted; docs/sso.md); step-up checks for sensitive actions; sessions you can list and revoke."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    90,
+    80,
+    85
+   ],
+   [
+    "replace",
+    90,
+    91,
+    85,
+    86,
+    [
+     "- Per-user data export and household export as JSON; import as a new household or merge into an existing one. See Export and import."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    95,
+    86,
+    90
+   ],
+   [
+    "replace",
+    95,
+    96,
+    90,
+    91,
+    [
+     "- Languages: English, Dutch, French, German and Spanish, picked from the browser or set per user; see Translations. Right-to-left layout is wired in. Installable PWA (no offline mode). WCAG 2.2 AA tested."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    105,
+    91,
+    100
+   ],
+   [
+    "replace",
+    105,
+    123,
+    100,
+    101,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    130,
+    101,
+    108
+   ],
+   [
+    "replace",
+    130,
+    131,
+    108,
+    109,
+    [
+     "Open http://localhost:4865, enter the setup code and create your admin account; a short guide then offers email, single sign-on, AI suggestions and updates (all optional, all changeable later). That's it — no email server needed; see docs/getting-started.md for the next steps. Every other setting is optional and listed in `.env.example`; add them under `environment:`."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    136,
+    109,
+    114
+   ],
+   [
+    "replace",
+    136,
+    137,
+    114,
+    115,
+    [
+     "The setup code only works until the first account exists; if you miss it, restart the container for a new one. Put a TLS-terminating reverse proxy in front for anything beyond localhost (Web Push and installing the PWA need HTTPS) and list its address in `GUNKLY_TRUSTED_PROXIES` (see Behind a reverse proxy)."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    145,
+    115,
+    123
+   ],
+   [
+    "replace",
+    145,
+    146,
+    123,
+    124,
+    [
+     "|Choose|When|"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    124,
+    125
+   ],
+   [
+    "replace",
+    147,
+    149,
+    125,
+    127,
+    [
+     "|**SQLite** (default)|One household, family and friends, or a small community instance; one container and simple one-command backups|",
+     "|**Postgres**|A larger or public instance; you already run and back up Postgres; you want the database on its own server|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    154,
+    127,
+    132
+   ],
+   [
+    "delete",
+    154,
+    156,
+    132,
+    132
+   ],
+   [
+    "equal",
+    156,
+    159,
+    132,
+    135
+   ],
+   [
+    "replace",
+    159,
+    160,
+    135,
+    136,
+    [
+     "- **Database files** (read at start, MaxMind `.mmdb` format): `GUNKLY_GEOIP_COUNTRY_DB` and `GUNKLY_GEOIP_ASN_DB`, for example the free DB-IP Lite country and ASN databases (\"IP Geolocation by DB-IP\", CC BY 4.0, attribution required) or GeoLite2."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    207,
+    136,
+    183
+   ],
+   [
+    "replace",
+    207,
+    211,
+    183,
+    184,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    217,
+    184,
+    190
+   ],
+   [
+    "replace",
+    217,
+    223,
+    190,
+    191,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    235,
+    191,
+    203
+   ],
+   [
+    "replace",
+    235,
+    236,
+    203,
+    204,
+    [
+     "The server itself is configured through environment variables, all documented with their defaults in `.env.example`. Email, single sign-on, the AI endpoint, the metrics token and the sign-up difficulty can instead be set in the app (Administration), without touching Docker; a variable that is set always wins, and the page shows those settings as a read-only list with one note on how to change them (email counts as set by the environment only with `GUNKLY_EMAIL_ENABLED=true`). The ones you will touch first:"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    204,
+    205
+   ],
+   [
+    "replace",
+    237,
+    238,
+    205,
+    206,
+    [
+     "|Variable|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    239,
+    206,
+    207
+   ],
+   [
+    "replace",
+    239,
+    251,
+    207,
+    219,
+    [
+     "|`GUNKLY_SECRET_KEYS`|Required. Encryption keys, `<version>:<base64 32-byte key>`|",
+     "|`GUNKLY_BASE_URL`|Public address used in links; add a path to serve under a prefix (`https://example.com/gunkly`, see Under a path prefix)|",
+     "|`GUNKLY_DATABASE_URL`|`sqlite:///data/gunkly.db` or `postgres://...` (the compose files set it)|",
+     "|`GUNKLY_TRUSTED_PROXIES`|Reverse-proxy CIDRs/IPs whose `X-Forwarded-For` / `Forwarded` is trusted; see Behind a reverse proxy|",
+     "|`GUNKLY_GEOIP_COUNTRY_HEADER`, `GUNKLY_GEOIP_ASN_HEADER`, `GUNKLY_GEOIP_COUNTRY_DB`, `GUNKLY_GEOIP_ASN_DB`|Optional location source for unusual sign-in emails; see Unusual sign-in emails|",
+     "|`GUNKLY_EMAIL_ENABLED` and `GUNKLY_SMTP_*`|Email verification, password reset, email codes (optional; or Administration, Email)|",
+     "|`GUNKLY_METRICS_TOKEN`|Enables `/metrics` (or Administration, Connections)|",
+     "|`GUNKLY_SECURITY_CONTACT`, `GUNKLY_SECURITY_POLICY`|Serve `/.well-known/security.txt` (RFC 9116) with this contact (`mailto:` or `https:`) and an optional policy link|",
+     "|`GUNKLY_OIDC_ISSUER`, `GUNKLY_OIDC_CLIENT_ID`, `GUNKLY_OIDC_CLIENT_SECRET`, `GUNKLY_OIDC_NAME`, `GUNKLY_OIDC_SCOPES`|Single sign-on with an OpenID Connect provider (self-hosted only; or Administration, Sign-up & sign-in; docs/sso.md)|",
+     "|`GUNKLY_SSO_ONLY`|Only `false`: a way back in when single sign-on is the only way to sign in and the provider is broken (docs/sso.md)|",
+     "|`GUNKLY_AUTO_MIGRATE`|Apply migrations on start (default `true`)|",
+     "|`GUNKLY_AI_ENABLED`, `GUNKLY_AI_URL`, `GUNKLY_AI_MODEL`, `GUNKLY_AI_KEY`|AI chore suggestions (optional); also settable in Administration, AI, where a variable set here wins (docs/ai-chore-suggestions.md)|"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    254,
+    219,
+    222
+   ],
+   [
+    "replace",
+    254,
+    255,
+    222,
+    223,
+    [
+     " Administration, Users: a one-line banner reading 2 security events in the last 7 days with a Review link, the setup guide link, the Administration sections on the side and the list of users "
+    ]
+   ],
+   [
+    "equal",
+    255,
+    275,
+    223,
+    243
+   ],
+   [
+    "replace",
+    275,
+    276,
+    243,
+    244,
+    [
+     "Pending database migrations are applied on start (`GUNKLY_AUTO_MIGRATE=true`, the default); with SQLite a snapshot is written to `/data/backups/pre-migrate-<timestamp>.db` first. Set it to `false` to apply them yourself with `docker compose run --rm gunkly migrate`. Back up before upgrading. Administration, Updates shows the running version and the latest release (see Updates)."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    290,
+    244,
+    258
+   ],
+   [
+    "replace",
+    290,
+    291,
+    258,
+    259,
+    [
+     " It creates the schema at the same version, copies every table in foreign-key order from one consistent read snapshot, then compares per-table row counts and a SHA-256 over the rows (ordered by primary key, values normalised across both databases) inside the same target transaction. It commits only if everything matches; on any mismatch or error nothing is left in the target (rerun after fixing the cause) and the exit status is non-zero."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    310,
+    259,
+    278
+   ],
+   [
+    "replace",
+    310,
+    311,
+    278,
+    279,
+    [
+     "Administration, Updates shows the running version and the latest release with its changelog. Once every 12 hours at most, Gunkly asks the public GitHub release API for the latest release (user agent `gunkly-update-check`, no information about your server) and caches the answer. Switch it off on the same page and Gunkly makes no request at all. Gunkly never updates itself (that would need access to Docker): pull the new image and restart, or set up an optional **Update now** button that asks an updater you run, such as Watchtower; see Updating Gunkly."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    325,
+    279,
+    293
+   ],
+   [
+    "replace",
+    325,
+    326,
+    293,
+    294,
+    [
+     "Requests with a token need no cookies or CSRF header. See api/openapi.yaml (`bearerAuth`) and ADR 0014. Treat a token like a password."
+    ]
+   ],
+   [
+    "equal",
+    326,
+    329,
+    294,
+    297
+   ],
+   [
+    "replace",
+    329,
+    330,
+    297,
+    298,
+    [
+     "Gunkly can POST a signed JSON message when a chore is completed, becomes overdue, or is created, changed, deleted, snoozed or skipped, so automations can react without polling. **Off by default**: an admin turns it on under Administration, \"Connections\"; household owners then add webhooks under the household's Connections, \"Webhooks (advanced)\". Requests carry an HMAC-SHA256 `Gunkly-Signature`, go through the egress guard, never follow redirects and retry with backoff; 20 failures in a row switch a webhook off. Payloads, signature checks and retry rules: docs/webhooks.md; design: ADR 0017."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    333,
+    298,
+    301
+   ],
+   [
+    "replace",
+    333,
+    334,
+    301,
+    302,
+    [
+     "The Gunkly integration for Home Assistant adds a to-do list per household (ticking an item completes the chore), overdue and due-today sensors, a calendar, actions to complete, snooze or skip chores, and an event when a chore becomes overdue. Settings, \"Integrations\" has a guided setup: a button that opens the integration in your Home Assistant's Marketplace (or HACS on versions before 2026.11), then a ready-made access token with the server address. By hand: an API token with `chores:read` and `chores:complete` (add `chores:write` to create chores from Home Assistant)."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    337,
+    302,
+    305
+   ],
+   [
+    "replace",
+    337,
+    338,
+    305,
+    306,
+    [
+     "Gunkly has a built-in MCP server at `https://<host>/mcp` (Streamable HTTP), so an AI assistant can list, complete, snooze, skip and add chores. Settings, \"AI\" walks you through connecting Claude Code, Claude Desktop, Gemini CLI or any other MCP client with an access token limited to the households and permissions you pick:"
+    ]
+   ],
+   [
+    "equal",
+    338,
+    347,
+    306,
+    315
+   ],
+   [
+    "replace",
+    347,
+    348,
+    315,
+    316,
+    [
+     "Step-by-step setup, privacy and troubleshooting: Connect an AI assistant. Design: ADR 0015, ADR 0016."
+    ]
+   ],
+   [
+    "equal",
+    348,
+    351,
+    316,
+    319
+   ],
+   [
+    "replace",
+    351,
+    352,
+    319,
+    320,
+    [
+     "Optional and **off by default**: people describe chores in their own words (\"vacuum every Saturday at 10, Sam and Alex take turns on the dishes\") and Gunkly proposes chores to check, edit and add. An admin connects any OpenAI-compatible API under Administration, \"AI\": a paid service, or a model on your own network such as Ollama, LM Studio or llama.cpp (local addresses are allowed for this one setting). Only the typed text, the household's area names, members' names and today's date are sent; nothing is created without the person adding it. See AI chore suggestions."
+    ]
+   ],
+   [
+    "equal",
+    352,
+    355,
+    320,
+    323
+   ],
+   [
+    "replace",
+    355,
+    356,
+    323,
+    324,
+    [
+     "Every user can download their own data (Settings, Your data, \"Export my data\"; asks for the password again) and members and owners can export a household (Settings, the household's Data group, \"Export household\"; also asks to confirm it's you) as JSON. The files never contain notification URLs, tokens, calendar feed links or member email addresses. An owner's household file also lists the household's webhooks (name, events, address and on/off state, never the signing secret); webhook addresses can embed credentials, so keep that file private. Importing re-creates them switched off with new secrets, for you to review (docs/webhooks.md). A household file can be imported as a new household or merged into one you are a member of (areas with the same name are combined, chores are added as new ones, assignees are matched to members by username). Uploads are limited to 5 MiB and an import is all-or-nothing."
+    ]
+   ],
+   [
+    "equal",
+    356,
+    367,
+    324,
+    335
+   ],
+   [
+    "replace",
+    367,
+    371,
+    335,
+    336,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    385,
+    336,
+    350
+   ],
+   [
+    "replace",
+    385,
+    386,
+    350,
+    351,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    386,
+    387,
+    351,
+    352
+   ],
+   [
+    "replace",
+    387,
+    398,
+    352,
+    363,
+    [
+     "|docs/getting-started.md|First-run walkthrough|",
+     "|docs/sign-in.md|Passwords, passkeys, two-step sign-in, recovery|",
+     "|docs/sso.md|Single sign-on with your own OpenID Connect provider|",
+     "|docs/ai-assistants.md|Connect an AI assistant (MCP, ChatGPT and Claude connectors)|",
+     "|docs/webhooks.md|Outgoing webhooks: payloads, signatures, retries|",
+     "|docs/ai-chore-suggestions.md|AI chore suggestions: admin setup, what is sent|",
+     "|docs/updating.md|Updating, and the optional Update now button (Watchtower example)|",
+     "|docs/PRD.md|Scope and requirements|",
+     "|docs/adr/|Architecture decisions|",
+     "|docs/THREAT_MODEL.md|Threat model|",
+     "|api/openapi.yaml|The `/api/v1` HTTP API|"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    405,
+    363,
+    370
+   ],
+   [
+    "replace",
+    405,
+    408,
+    370,
+    373,
+    [
+     "- Contributing: CONTRIBUTING.md (rules for agents and humans: AGENTS.md).",
+     "- Security: report vulnerabilities as described in SECURITY.md.",
+     "- License: AGPL-3.0, see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

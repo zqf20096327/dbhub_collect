@@ -4018,5 +4018,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8fee4dc9288e": {
+  "identity": {
+   "one_liner": "面向 CI 的数据质量 CLI，从参考数据生成 YAML 契约并按基线拦截新增与恶化问题",
+   "review": "dq-doctor 是一个 Python 3.12+ 的命令行数据质量工具：用 rules-init 从 DuckDB、PostgreSQL、MySQL、CSV、Parquet 或 JSON 生成可编辑的 YAML/JSON 契约，再用 check 逐批校验。已审核失败可写入基线豁免，新增或恶化问题按严重级拦截。文件检查由本地 DuckDB 进程内完成，SQL 检查在数据所在库执行，核心流程无需部署服务。提供 HTML/JSON/JUnit 报告、契约指纹校验及 Airflow Operator 与 MCP 入口。",
+   "highlights": [
+    "支持 not_null、unique、foreign_key、schema、range、row_count、freshness、cross_field、sql 等规则类型，外键支持复合键",
+    "提供基线机制与契约指纹校验（validate --fail-on-change），并输出退出码 0/1/2 供 CI 判断",
+    "生成离线 HTML、JSON、JUnit 三种报告，支持中英文标签、检索与基线筛选"
+   ],
+   "use_cases": [
+    "在 CI 流水线中对每日新到的文件批次做质量门禁，用 --as-table 复用同一契约",
+    "对 PostgreSQL/MySQL 数仓表执行调度化质量检查，失败时返回退出码便于重试或告警",
+    "用 rules-init 与 profile/drift 对参考数据做剖析并追踪批次间漂移，契约可导出为 dbt schema.yml"
+   ]
+  },
+  "sha": "8fee4dc9288e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9af261103f3": {
+  "identity": {
+   "one_liner": "Rust 持久化运行时，跨机器运行 AI agent 并以 SQLite 保存会话",
+   "review": "ox-runtime 是 OX 的引擎，一个 Rust 持久化服务：在一台计算机上维持多个会话，并允许父会话将任务委托给登录同一账号的其他机器，各机器运行自己的工具并把工作记录写入 SQLite。终端程序 ox 与该服务通信。跨机任务经账号信令建连后由 WebRTC 数据通道传输，支持断线后找回原子会话并回传结果；远程 agent 权限可通过设置限定为 full/folder/off。适合需要在多台设备间分发任务并保留问答记录的用户。",
+   "highlights": [
+    "在单机维持多个会话，关闭窗口后会话仍保留，可重新打开 ox 继续",
+    "跨机任务通过账号信令配对，经 WebRTC 数据通道传输请求与结果，断线后可自动重连并恢复结果",
+    "各机器以 SQLite 记录工作，远程 agent 权限支持 full/folder/off 三档设置"
+   ],
+   "use_cases": [
+    "在本地发起请求，让另一台机器（如实验室计算机）读取其本地文件并返回结果",
+    "多个独立父会话并行工作，共享直连通道并各自接收回复",
+    "在无屏幕的服务器上仅安装 ox-runtime 供其他机器调用"
+   ]
+  },
+  "sha": "f9af261103f3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

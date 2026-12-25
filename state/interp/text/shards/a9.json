@@ -4587,5 +4587,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bcab35ae6c41": {
+  "identity": {
+   "one_liner": "基于 Expo 与 React Native 的免登录本地画报应用，串联照片、文章与配乐。",
+   "review": "随身画报（FunOnline）是一款移动应用，将壁纸、文章与音乐按期组织，横滑换期并可边读边听。面向 iOS 与 Android 用户，当前为本地样本内测版，无需登录，收藏与播放进度存于本机 SQLite；线上内容服务、后台播放与 OTA 更新尚未提供。",
+   "highlights": [
+    "提供画报浏览、全屏图片预览、分段阅读与黑胶播放器四大入口，支持列表循环、单曲、随机三种播放模式",
+    "壁纸写入采用最小权限方案（iOS addOnly、Android API 29+ MediaStore），本地数据存储于 SQLite",
+    "内置 12 首随包音频（8 首 CC0 曲目与 4 首原声试听），并提供 iOS/Android 一键开发控制台与 APK 打包脚本"
+   ],
+   "use_cases": [
+    "在移动端按期浏览照片与文章并伴听配乐的用户体验场景",
+    "基于 Expo/React Native/TypeScript 的双端移动应用开发学习与参考",
+    "本地收藏管理与壁纸保存，数据不出本机的离线浏览场景"
+   ]
+  },
+  "sha": "bcab35ae6c41",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e205fc2c996b": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的审批门控、可审计本地跨会话记忆插件",
+   "review": "dsh-memento 是一个 DeepSeek Harness 插件，通过类型安全的 ctx.memory 接缝与本地 SQLite（node:sqlite、WAL、0600）提供跨会话记忆：user/agent 两轨、user-global/workspace 两层、按 agentPreset 隔离并设硬字符预算，所有写入经服务内审批门并记录审计，下次会话注入冻结快照。兼容 DSH >=0.4.0-alpha.1 <0.5.0-0、Node ^24.22.3 || >=26.13.1，通过 dsh plugin 命令安装，Apache-2.0 协议。",
+   "highlights": [
+    "提供 memory / memory_recall 工具、/memory 命令、shell.overlay 只读面板与默认只读的 stdio MCP 服务器 dsh-memento-mcp",
+    "所有写路径经服务内审批门（writePolicy ask/auto/off，对模型不可见），写入与被拒写入均记入审计表",
+    "每轨每层硬字符预算，写满返回 BUDGET_EXCEEDED，不静默截断；快照带 [source:...] [scope:...] 来源标签并声明数据边界"
+   ],
+   "use_cases": [
+    "需要 DeepSeek Harness 代理跨会话保留记忆且要求每次写入可审批、可审计的场景",
+    "通过 npx -y dsh-memento-mcp 让外部 MCP 客户端（如 Claude Desktop / Codex）只读检索本地记忆库",
+    "需要为记忆条目设置字符预算、按工作区/全局层级与 agentPreset 隔离管理的开发者"
+   ]
+  },
+  "sha": "e205fc2c996b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18c9d22da9b9": {
+  "identity": {
+   "one_liner": "面向 AI 代理的 Telegram MCP 服务器，带本地 SQLite FTS5 镜像",
+   "review": "tg-mcp 是一个自托管的 Telegram MCP 服务器，供 Claude Code、Cursor、Codex 等 MCP 客户端通过个人账号（非机器人）搜索和读取聊天、论坛话题与附件。它支持多账号、后台增量同步至本地 SQLite FTS5 镜像并提供 SQL 查询，12 个工具默认只读，写入类工具需显式开启，还可通过聊天/话题白名单限制访问。通过官方安装脚本或 Docker/systemd 部署。",
+   "highlights": [
+    "提供 12 个工具，包括跨聊天实时搜索、SQLite FTS5 镜像 SQL 查询、论坛话题/频道评论/投票/反应/语音转写读取",
+    "batch 工具单次调用最多执行 8 个读取步骤并支持字段选择；默认仅暴露只读工具，发送与管理类功能需选择开启",
+    "支持多账号共享 HTTP 服务器、stdio 与 Streamable HTTP 两种运行模式，可用 Docker 或 systemd 部署"
+   ],
+   "use_cases": [
+    "让代理回答跨多个聊天的问题，如汇总待回复消息或查找特定讨论",
+    "读取附件、视频帧或语音消息内容（语音转写需 Telegram Premium 或配置语音提供方）",
+    "在允许列表限定的聊天或论坛话题范围内，让代理以只读方式检索消息历史"
+   ]
+  },
+  "sha": "18c9d22da9b9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

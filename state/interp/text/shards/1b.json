@@ -4766,5 +4766,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "60b3930fef6e": {
+  "identity": {
+   "one_liner": "Swift 嵌入式加密数据库，Codable 结构体存入 AES-256 本地文件",
+   "review": "BlazeDB 是运行在 Swift 应用进程内的嵌入式数据库，将 Codable 结构体以 AES-256-GCM 加密页写入本地文件，通过 Swift API 查询，无需服务器和 SQL。数据经 write-ahead log 提交，崩溃后下次打开时恢复，支持事务回滚。适用于 iOS、macOS、Linux（Android 为实验性），要求 Swift 6.1。密码丢失则数据不可读，一次仅允许一个进程持有文件。",
+   "highlights": [
+    "记录以 AES-256-GCM 加密页存储，每个数据库必须设置密码",
+    "已提交更改经 write-ahead log 写入，崩溃后重新打开时恢复，支持事务提交与回滚",
+    "通过 C 接口可从 Go 等语言调用，并附带 blazedb 命令行工具查看和编辑数据文件"
+   ],
+   "use_cases": [
+    "iOS/macOS 应用中需要本地加密存储的笔记、任务、日志等结构化数据",
+    "SwiftUI 应用中需要数据变更后列表自动更新的场景",
+    "单进程或单一后台服务独占文件的本地优先数据持久化"
+   ]
+  },
+  "sha": "60b3930fef6e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f2f8b7e5641": {
+  "identity": {
+   "one_liner": "内嵌 Android Debug 构建的调试枢纽，通过 MCP 与浏览器检查运行中的应用。",
+   "review": "DroidXRay 是一个面向 Android 开发者的应用内调试工具：在 Debug 构建中嵌入服务端，允许 Claude Code、Cursor 等 AI 工具经 MCP 读取 OkHttp 失败响应、查询编辑 Room/SQLite 与 MMKV/DataStore，并支持无需重新编译的 API mock。需 API 23+、Kotlin 2.0+，Release 构建使用 noop 桩替换。",
+   "highlights": [
+    "提供 15 个内置 MCP 工具与 7 个浏览器可视化面板，共享同一实时数据",
+    "支持在线修改 OkHttp 响应的状态码、JSON 体与延迟，无需重新构建",
+    "应用崩溃后自动保存致命堆栈、最近 20 条应用日志与最近 12 条失败 API 调用"
+   ],
+   "use_cases": [
+    "让 AI 编码助手读取应用内的失败 API 响应、本地数据库与键值存储以排查问题",
+    "在桌面浏览器中以表格方式检查与编辑数据库行、导出 .db 文件",
+    "调试 React Native、Flutter、KMP 等跨平台 Android 构建的本地存储与网络请求"
+   ]
+  },
+  "sha": "8f2f8b7e5641",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

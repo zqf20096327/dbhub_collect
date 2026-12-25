@@ -3765,5 +3765,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bef7b5be935a": {
+  "identity": {
+   "one_liner": "SQLite 内核的嵌入式数据库，在 .zova 文件中存储记录、对象、向量与图关系",
+   "review": "Zova 以 SQLite 为关系核心，在单个 .zova 文件中提供四类存储：普通 SQL 表、SHA-256 寻址的内容寻址对象（FastCDC 或 1 MiB 定长分块）、精确扁平向量检索和带显式有向边的命名图。面向需要在本地文件中混合 SQL 与对象/向量/图存储的应用开发者。提供 Rust、Python、Go、JavaScript、Zig 及 C ABI 绑定与 CLI；当前 2.0.0-alpha.1 为预发布，API、ABI 与存储格式仍可能变更，稳定版为 1.6.1。",
+   "highlights": [
+    "以 SQLite 为关系核心，内嵌 FTS5、R-Tree、Geopoly 等扩展，原生构建支持跨文件提交协议（CWAL）",
+    "支持内容寻址对象（SHA-256 全字节寻址，FastCDC-v1 去重或 1 MiB 定长分块）、命名向量集合的精确扁平检索，以及 SQL 原生的向量查询与图遍历",
+    "提供格式探测与显式迁移（CLI 的 zova format/migrate 与各绑定 API），迁移只写入新目标文件、不改源文件；可将既有 SQLite 数据库无损复制为 .zova 文件"
+   ],
+   "use_cases": [
+    "在本地单文件中同时需要 SQL 表、去重大对象、向量检索和图关系的应用",
+    "已有 SQLite 数据库、希望围绕同一文件模型增加对象/向量存储及诊断、备份、抢救、紧凑复制等能力的项目",
+    "通过 zova-wasm 在浏览器中运行 worker 内存数据库与 OPFS 持久化的场景"
+   ]
+  },
+  "sha": "bef7b5be935a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

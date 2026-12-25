@@ -4148,5 +4148,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c8f5b7f5a62e": {
+  "identity": {
+   "one_liner": "本地运行的 Windows 逐应用带宽限制器，基于 WinDivert 实现限速与阻断",
+   "review": "OpenNetLimit 是一款运行于 Windows 10/11 的开源桌面应用，显示各进程的实时上下行流量，支持对单个应用设置限速或阻断，并提供整机限额、用量历史、配额提醒、计划规则等。流量历史存于本地 SQLite，限制通过 WinDivert 驱动执行，服务需管理员权限运行；构建不含 Arm 驱动，未签名的安装包会被 SmartScreen 或部分杀软警告。适合需要在本地控制应用网络占用的 Windows 用户。",
+   "highlights": [
+    "提供逐应用实时上下行速率、连接列表与滚动连接图表，可在列表中直接输入限速值或一键阻断，支持通配符路径和协议过滤",
+    "内置 SQLite 本地用量历史（按小时/天）、配额与阈值提醒，支持计划、应用组、按计量连接或指定网络生效的规则，规则可导入导出",
+    "提供脚本化命令行客户端 onl 和回环 REST API（远程访问需显式开启）；默认配置下规则与历史仅存本机，VirusTotal、GeoIP、webhook、远程访问均默认关闭"
+   ],
+   "use_cases": [
+    "限制某个应用（如下载工具或后台程序）的带宽，避免影响视频通话等其他用途",
+    "在计量网络（热点流量套餐）下监控各应用用量并设配额",
+    "通过 CLI 或 REST API 将带宽控制纳入本地自动化脚本或受管理的 PC 环境"
+   ]
+  },
+  "sha": "c8f5b7f5a62e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "446b3d694cab": {
+  "identity": {
+   "one_liner": "自托管渗透测试报告平台，基于 Docker 与 PostgreSQL，支持自有密钥的 AI 起草",
+   "review": "Pental Report 是运行在自有服务器上的开源渗透测试报告工具（AGPL-3.0），供安全团队协作撰写发现并生成带自有品牌的 PDF 或 Word 报告。它以 Docker 部署并自带 PostgreSQL，安装脚本可配置 Tailscale 或自有域名访问；AI 起草使用用户自己的 API 密钥和提示词。README 未完整列出系统所需的全部依赖细节。",
+   "highlights": [
+    "通过一条命令在 macOS、Linux 和 Windows 上安装，Docker 运行并搭配自带 PostgreSQL，约需 1 GB 内存",
+    "支持 Tailscale HTTPS 共享、自有域名（Caddy 自动证书）和 localhost 本地三种部署访问方式",
+    "内置 22 个清单和 21 个运行手册，覆盖 OSSTMM 3、PTES、NIST SP 800-115、OWASP WSTG/ASVS 5.0/MASVS、MITRE ATT&CK 等方法论"
+   ],
+   "use_cases": [
+    "渗透测试团队在自有服务器上协作管理项目、测试日历与发现记录",
+    "从 CSV、Excel、Nmap、Nessus、Burp 等文件导入测试范围并分配到阶段",
+    "按自有品牌（logo、颜色、主题）生成 PDF 或 Word 格式的客户交付报告"
+   ]
+  },
+  "sha": "446b3d694cab",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "163bbb23fb72": {
+  "identity": {
+   "one_liner": "面向 AI 代理的数据库访问守门工具，代理提交 SQL、人工审批后执行",
+   "review": "Gatekeeper 是一个运行在用户数据库连接上执行已批准 SQL 的桌面应用，面向通过 MCP 使用 AI 代理操作数据库的开发者。代理提交查询但看不到数据库凭据；每条查询默认进入 Queue 待人工批准，写操作需切换到 Write 模式、删除需 Destructive 模式并逐条批准，Audit Trail 记录结果。目前仅支持 PostgreSQL，Windows 版本尚未发布。",
+   "highlights": [
+    "代理通过 MCP 提交 SQL 并获取结果，全程不接触数据库凭据",
+    "支持 Read/Write/Destructive 三级连接模式，写与删除操作需分别批准",
+    "Auto 模式下仅当查询通过本地检查和决策模型审查时才自动执行只读查询"
+   ],
+   "use_cases": [
+    "让 AI 代理以人工审批为前提查询或更新生产数据库",
+    "标注含个人数据字段，使涉及该字段的查询进入人工审核队列",
+    "通过审计记录追踪代理发起的每条 SQL 及其审批结果"
+   ]
+  },
+  "sha": "163bbb23fb72",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd309c049aeb": {
+  "identity": {
+   "one_liner": "openGauss 社区的 Agent Skills 合集，覆盖研发各环节",
+   "review": "该项目是面向 openGauss 社区的 Agent Skills 目录仓库，按设计、开发、测试、发布运维等类别收录技能。当前包含 commit 信息生成、CVE 补丁回补、问题单修复工作流、PR 检视、CI 诊断、回归测试、源码编译部署等 8 个 skill，部署方式为将 skill 目录复制到 Agent 的 skill 目录下。采用木兰宽松许可证第2版，设计与协作文档两类目前为空。",
+   "highlights": [
+    "提供 8 个 skill，覆盖提交信息生成、CVE 修复、问题单诊断、PR 检视、CI 诊断、回归测试、编译部署等研发环节",
+    "目录平铺结构，一个 skill 一个目录，复制到 Agent 的 skill 目录即可使用",
+    "采用木兰宽松许可证第2版，接受社区通过 CONTRIBUTING.md 流程贡献新 skill"
+   ],
+   "use_cases": [
+    "为 openGauss 开发者的 AI Agent 配置提交信息生成、CVE 修复等开发类技能",
+    "辅助测试人员执行问题单复现、回归验证与 PR 门禁日志诊断",
+    "从源码编译并部署 openGauss 单机、主备或数据分支环境"
+   ]
+  },
+  "sha": "dd309c049aeb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

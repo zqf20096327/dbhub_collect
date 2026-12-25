@@ -3852,5 +3852,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9517d6f6c2cd": {
+  "identity": {
+   "one_liner": "支持 JSON/XML 的双时态版本化数据库，每次提交生成可查询的不可变修订。",
+   "review": "SirixDB 是面向 JSON 和 XML 的双时态数据库，以 Java 库、REST 服务器、CLI 和 MCP 服务器形式提供。每次提交生成不可变修订，通过结构共享和子页版本化（默认滑动快照策略）存储历史，支持读取任意历史版本、逐字段比较修订差异，并区分事务时间与有效时间。当前为 1.0.0-beta，磁盘格式和公开 API 仍在向 1.0 稳定。",
+   "highlights": [
+    "每次提交生成不可变修订，可按版本号或时间戳读取任意历史状态，并提供修订间逐字段差异接口",
+    "采用追加式存储与写时复制的结构共享，页面版本化策略可按资源配置（FULL/INCREMENTAL/DIFFERENTIAL/SLIDING_SNAPSHOT）",
+    "支持事务时间与有效时间的双时态查询；可作为嵌入式 Java 库、REST 服务器（fat JAR/Docker）、CLI 运行"
+   ],
+   "use_cases": [
+    "需要保留 JSON/XML 文档完整历史并可查询过去状态的场景",
+    "审计追踪：追溯字段变更并比较任意两个修订的差异",
+    "记录 AI 代理编辑并支持撤销的可逆写入场景"
+   ]
+  },
+  "sha": "9517d6f6c2cd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "389d850aafde": {
+  "identity": {
+   "one_liner": "开源 Formula 1 全历史数据数据库，按赛季持续发布",
+   "review": "F1DB 是一个开源的 Formula 1 历史数据集，收录 1950 年至今的车手、车队、引擎与轮胎制造商、赛道及各赛季/分站的练习、排位、正赛、进站等结果数据。数据以 CSV、JSON、SQL dump（MySQL/PostgreSQL/SQLite）及 SQLite 数据库等形式发布，每场比赛后尽快发布新版本，版本采用 YYYY.RR.MICRO 的 CalVer 变体。适用于需要 F1 数据进行查询、建站或开发应用的用户。注意项目构建需 Java 25，跑测试需 Docker。",
+   "highlights": [
+    "数据覆盖 1950 年至今的全部车手、车队、引擎/轮胎制造商、赛道及分站各环节结果，赛道布局另附四种风格的 SVG 资源",
+    "发布物提供 CSV、JSON（含拆分版）、SQL dump（MySQL/PostgreSQL/SQLite）与 SQLite 数据库等多种格式，JSON 附 schema 文件",
+    "采用 YYYY.RR.MICRO 的 CalVer 变体版本号，每场比赛后发布对应轮次的新版本"
+   ],
+   "use_cases": [
+    "需要以 SQL 或 SQLite 直接查询 F1 历史数据的分析场景",
+    "构建 F1 数据展示网站、统计应用或移动应用",
+    "将数据导入自有数据库系统作为开放数据源"
+   ]
+  },
+  "sha": "389d850aafde",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22392dde6f12": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的本地文档知识库插件，提供混合检索与引用核验。",
+   "review": "dsh-library 是 DeepSeek Harness 的社区插件（与官方无关），将本地 Markdown、纯文本、PDF 与 Word 文档经滑窗切片和嵌入写入宿主 dsh_library 存储域（JSON 或 SQLite 后端），供 agent 检索引用。默认采用确定性哈希嵌入，零模型下载、零网络请求，可离线运行；也可切换 Ollama 或 OpenAI 兼容端点。安装需 DSH 0.4.0-alpha 与 Node >=24.9 <25。不支持扫描件 OCR 与旧版 .doc 格式。",
+   "highlights": [
+    "提供 library_add/remove/list 文档管理，library_remove 以确定性签名探测删除后残留索引",
+    "library_search 融合 BM25 与语义 RRF 打分，配合 MMR 多样性重排、相关性阈值过滤与中段丢失规避，返回带 [n] 标记结果页",
+    "library_cite_check 对回答中的 [n] 引用逐条输出有效/无效判定，library_diagnose 输出切片分布与重复切片诊断"
+   ],
+   "use_cases": [
+    "为本地 Markdown/PDF/docx 资料构建离线可检索知识库并让 agent 带 [n] 引用回答",
+    "核验 agent 回答中引用编号对应的原文是否成立",
+    "诊断索引质量，如切片大小分布、近似重复切片与中段惩罚信号"
+   ]
+  },
+  "sha": "22392dde6f12",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b272d9a5e251": {
+  "identity": {
+   "one_liner": "基于元数据的 HTTP 网关，调用 MSSQL 存储过程/函数并流式输出 JSON",
+   "review": "Weir 是一个架在 MSSQL（后续计划支持其他 RDBMS）之上的 HTTP 网关：客户端调用端点后，它执行存储过程或函数并以 JSON 流式返回，不发布临时 SQL。端点以元数据定义、由内置 Blazor PWA 管理控制台维护，新增或修改端点无需重新部署。运行需 .NET 11 SDK 或 Docker，控制平面元数据存于 SQLite/PostgreSQL/SQL Server，可通过 ghcr.io 镜像部署。",
+   "highlights": [
+    "仅通过存储过程/函数执行数据库操作，结果集从 DbDataReader 直接流入 JSON 响应，支持 HTTP、gRPC、WebSocket 三种传输方式",
+    "提供可安装的 PWA 管理控制台，经 SignalR 推送实时指标，可管理端点、API 密钥、作用域、审计日志与运行时设置，无需重启即可生效",
+    "集成 OpenTelemetry 指标与追踪、Serilog 结构化日志，错误响应遵循 RFC 7807，支持 mTLS 客户端证书与按密钥的 CORS"
+   ],
+   "use_cases": [
+    "将现有 MSSQL 存储过程直接暴露为带认证、缓存与限流的 HTTP JSON 接口",
+    "通过管理控制台在不重新部署的情况下维护多个数据库连接上的端点配置",
+    "需要集中采集请求指标、追踪与审计日志的数据库 API 服务运维场景"
+   ]
+  },
+  "sha": "b272d9a5e251",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

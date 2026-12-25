@@ -3980,5 +3980,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "dccdc344c1a7": {
+  "identity": {
+   "one_liner": "Windows 本地启动器，Rust + CPUI 软件渲染 + SQLite WAL 存储的便携单文件程序",
+   "review": "Raptim 是一个 Windows 桌面启动器，用于集中管理程序、文件、文件夹、网址、系统应用与自定义快捷键，支持贴边停靠自动隐藏、全局热键与拼音检索呼出。面向需要本地化启动管理的 Windows 用户。程序以 Rust 配合 vendored CPUI 0.4.0 纯 CPU 软件渲染构建，不依赖 WebView 与外部运行库；数据存于同级 raptim.db（SQLite WAL），仅网址图标刷新与更新时联网。",
+   "highlights": [
+    "支持 42 项 Windows 系统功能项目与键帽录制式快捷键配置，提供全拼、首字母和多关键词检索",
+    "窗口可停靠屏幕边缘或四角自动隐藏，经热键、鼠标中键、双击桌面或悬停停靠处呼出，并含全屏应用勿扰拦截",
+    "提供分组两级分类、只读文件夹镜像、外部启动器（Rolan 1.x / Maye）导入与 SQLite 在线备份恢复"
+   ],
+   "use_cases": [
+    "在 Windows 上集中管理常用程序、文件与网址，并通过拼音或快捷键快速打开",
+    "将启动器窗口贴边收纳于屏幕边缘或四角，游戏中通过勿扰保护拦截误触呼出",
+    "以单文件便携方式运行启动器，数据保存在本地数据库并支持备份、恢复与一键原地更新"
+   ]
+  },
+  "sha": "dccdc344c1a7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2398e1a54fa4": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Workers 与 Durable Objects 的 Telegram 共享购物清单机器人与 Mini App",
+   "review": "Merkoo 是运行在 Cloudflare Workers 上的 Telegram 机器人和 Mini App，用于管理共享购物清单、待办任务和个人价格库，支持英语与波斯语双语。数据存储使用 Durable Objects（SQLite），无外部数据库、无运行时依赖。每个聊天对应一个清单看板，可通过邀请链接共享并设置协作者权限。部署需通过 BotFather 创建机器人并启用 Inline Mode，使用 wrangler 发布；许可证为 MITNC-1.0。",
+   "highlights": [
+    "实时同步的共享清单看板：支持在任意聊天中通过 inline 模式发送并置顶，条目增删改后置顶消息实时更新",
+    "内置 Agent API：可签发可撤销令牌，供外部代理读取待办条目、添加条目和标记完成状态",
+    "安全机制包含 Telegram initData HMAC 校验、签名会话令牌、按 IP/用户/看板的速率限制与严格 CSP"
+   ],
+   "use_cases": [
+    "家庭或小组共享购物清单：成员通过群聊协作添加、勾选购物条目",
+    "个人价格记录：将商品价格存入价格库，再次添加同一商品时自动复用",
+    "外部代理集成：通过 Agent API 读取待办清单并生成提醒文本"
+   ]
+  },
+  "sha": "2398e1a54fa4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f392ef7921c": {
+  "identity": {
+   "one_liner": "基于 LangGraph 的研究助手，逐句核查引用后输出带页码引用的答案。",
+   "review": "CiteRight 是一个回答前先核查引用的研究助手：每个事实性论断与检索到的证据比对，无支撑或矛盾的句子被删除，无证据时拒绝回答。它支持 PDF/Markdown 文档问答（混合检索）、经用户批准的联网搜索、粘贴外部答案的离线核查，并通过 MCP server 暴露给 Claude Desktop 等工具。技术栈为 LangGraph（17 个节点的状态机）、FastAPI、React、ChromaDB，需 Python 3.11+、Node 22.12+ 和 Groq 或 OpenAI API key。",
+   "highlights": [
+    "grounding 验证器将每条论断映射到证据，拒绝未检索页面的引用并检测数字、否定等矛盾",
+    "提供独立于语言模型的答案核查模式（每次最多检查 12 条论断），并通过 MCP server 供外部工具调用",
+    "检索采用向量加 BM25 及倒数排名融合，文档按用户隔离，本地嵌入默认无需 OpenAI key"
+   ],
+   "use_cases": [
+    "对上传的 PDF 或 Markdown 文档提问并获得带页码引用的答案",
+    "核查来自其他聊天工具或同事的答案是否被文档支撑",
+    "在 Claude Desktop、Claude Code 或 Cursor 中通过 MCP server 调用文档核查能力"
+   ]
+  },
+  "sha": "6f392ef7921c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

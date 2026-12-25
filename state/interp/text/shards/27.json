@@ -3992,5 +3992,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "19b31fafa21a": {
+  "identity": {
+   "one_liner": "本地采样文件目录浏览器：以 SQLite 索引现有音频文件，提供检索、标签与预览。",
+   "review": "SONICATOR 是一款运行于 macOS/Windows/Linux 的本地采样文件浏览工具，用于为已有的采样文件夹建立目录索引，而不导入或移动音频本身。它基于 JUCE 与 C++ 构建，目录存于内置 SQLite 数据库，支持标签、BPM/调性元数据、单框搜索语法、相似音频查找、波形编辑与批处理导出，并附带 VST3/AU 插件与 MIDI 播放器。采用 AGPL-3.0 许可，离线运行；Linux 版本标注为预览状态。",
+   "highlights": [
+    "对本地文件递归扫描建立索引，原文件以只读方式打开，支持暂停/取消、增量重扫与 SHA-256 去重分组",
+    "单输入框搜索语法支持通配符、ext:/type:/tag:/key:/bpm: 等字段过滤、排除项、候选项与数值范围，搜索历史保存最近 10 条",
+    "提供相似音频检索、彩色标签与收藏、波形编辑缓冲区、按静音拆分等批量操作，以及导出为 WAV/AIFF/FLAC/MP3/OGG 的批处理链"
+   ],
+   "use_cases": [
+    "为大容量本地采样库（如数万至三十万文件）建立可搜索目录并按标签、BPM、调性筛选",
+    "在 DAW 之外快速试听采样，或将文件、选择区 WAV 拖入 DAW 或通过配套 VST3/AU 插件调用",
+    "读取 REX2、SoundFont 2、EXS24/SFZ、MOD/XM 等格式并查看其内容"
+   ]
+  },
+  "sha": "19b31fafa21a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8bd5f3d1160": {
+  "identity": {
+   "one_liner": "零依赖本地记忆引擎，基于 SQLite FTS5 与本地 4B 模型实现写入与检索",
+   "review": "ZeroMem 是一个面向开源模型 ZeroMem-Core-4B（兼容 Qwen3.5-4B-Memory-V2）的本地记忆引擎，仅使用 Python 3.9+ 标准库，无第三方依赖与外部向量库，数据存储于单个 SQLite 文件（FTS5 双轨索引）。写入由本地模型完成事实抽取、写前验收，并对常见密钥脱敏为 [REDACTED]。提供 CLI/SDK 单次预注与 MCP 4 工具两种使用方式，支持 7 款 Agent 客户端接入及 tkinter 暗色桌面工作台。前置条件为 Python 3.9+ 与 Ollama。",
+   "highlights": [
+    "无第三方 Python 依赖，使用 SQLite FTS5 建立双轨全文索引，无需外部向量库与 Embedding 模型",
+    "MCP 服务端提供 memory_remember / memory_recall / memory_stats / memory_delete 4 个工具，兼容 NDJSON 与 Content-Length 双帧协议",
+    "入库前由规则层执行凭据脱敏、证据 ID 校验与记录日/事件日分离，写前验收由本地 4B 模型完成，写入阶段不消耗云端 API"
+   ],
+   "use_cases": [
+    "为 Claude Desktop、Cursor、Windsurf 等支持 MCP 的 Agent 客户端提供本地记忆接入",
+    "通过 CLI/SDK 对单条记录或 Markdown 文件做事实抽取与检索预注",
+    "在断网/内网环境中通过本地 GGUF 导入方式运行记忆写入与检索"
+   ]
+  },
+  "sha": "d8bd5f3d1160",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "111398bd898e": {
+  "identity": {
+   "one_liner": "本地运行的 Marvel Snap 组牌与理论构筑工具",
+   "review": "Snap Forge 是一个在本地运行的 Marvel Snap 组牌工具，用 Next.js、TypeScript 和 SQLite 实现，无需 Node 环境，解压后以脚本启动并在浏览器中使用。它围绕 1-4 张牌或主题生成合法 12 张卡组，附评分、新颖度、能量曲线与抽牌概率，每张选牌给出理由。运行时不用 AI，数值来源为卡牌文本、规则与同步的 meta 列表；首次同步约需 10-15 分钟，之后可离线使用。评分未以胜率校准，仅验证 Ranked 规则。",
+   "highlights": [
+    "围绕 1-4 张牌、主题或随机冷门组合生成通过强度下限的合法 12 张卡组，附每张卡的选入理由与风险",
+    "提供手动组牌的实时合法性检查、0-100 单卡评分、带子项的卡组评分、超几何分布的抽牌与组合概率，以及 1-6 回合能量计划",
+    "基于同步的 meta 数据计算新颖度及其证据（最近已知卡表、稀有卡、未被探索的组合），并给出可逐个接受/拒绝的单卡替换建议"
+   ],
+   "use_cases": [
+    "围绕冷门卡或自选主题创作区别于主流 meta 的卡组，并查看每张选牌的互动与风险说明",
+    "粘贴现有卡组代码进行逐卡优化，按'更强'或'更新颖'方向获取带评分增量的替换建议",
+    "离线浏览全部已发布卡牌、标记收藏并进行仅限已有卡组牌的构筑"
+   ]
+  },
+  "sha": "111398bd898e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

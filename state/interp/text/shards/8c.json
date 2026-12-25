@@ -3844,5 +3844,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "08b8d02edade": {
+  "identity": {
+   "one_liner": "自托管单用户基础设施费用面板，通过主机商 API 自动同步余额、资源与扣费",
+   "review": "面向个人（单用户）的 VPS、独立服务器、域名、CDN 等基础设施支出记账面板。通过 API 对接数十家主机商自动同步余额、服务列表与扣费日期，支持按日快照、多币种换算（含俄央行汇率）、费用分析与预测，并提供 Telegram 通知、REST API 与 MCP 接口。部署要求 Docker、PostgreSQL 及带 TLS 的反向代理，无 API 的服务商需手动录入。",
+   "highlights": [
+    "支持约 40 家带 API 的服务商（Hetzner、Vultr、AWS、Yandex Cloud 等）定时或手动同步余额、服务列表与下次扣费日期，并按日保存余额快照",
+    "支持多币种记账与基准币种换算（俄央行汇率或手动汇率），可按服务商/国家/类型/币种统计月度与年度支出并预测未来扣费",
+    "通过 /api/mcp 提供 MCP 服务器接口，并在 /api/providers 暴露与前端相同的 REST API（Bearer 令牌鉴权）；服务商令牌以 AES-256-GCM 加密存储"
+   ],
+   "use_cases": [
+    "个人开发者集中管理分散在多家主机商的 VPS、域名与云服务账单，自动跟踪余额与扣费日期",
+    "需要跨币种统计基础设施月度/年度支出并获得未来扣费预测与低余额 Telegram 提醒的场景",
+    "希望用脚本或 MCP 客户端程序化读取（或有完整访问令牌时写入）费用与余额数据的自托管环境"
+   ]
+  },
+  "sha": "08b8d02edade",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "951a66916d5f": {
+  "identity": {
+   "one_liner": "基于时间戳排序 SQL 文件的 PostgreSQL/SQLite/MySQL 迁移管理工具",
+   "review": "Migrant 是一个数据库迁移管理工具，支持 SQLite、PostgreSQL、MySQL 和 MariaDB，可通过命令行使用，也可经 migrant_lib 嵌入 Rust 程序中运行。迁移为 up.sql/down.sql 文件，按时间戳顺序应用，每条迁移与其在 __migrant_migrations 表中的记录同事务执行。可通过 cargo、预编译二进制或 Docker 安装。",
+   "highlights": [
+    "迁移以 up.sql/down.sql 文件组织，按时间戳顺序应用，每条迁移与其记录在同一事务中运行",
+    "在执行前报告已更改、缺失或乱序的迁移；并发运行时排队依次执行",
+    "提供 init/new/apply/status/redo/repair/check 等命令，并支持经 migrant_lib 以库形式使用，包括编译进程序或以 Rust 函数编写的迁移"
+   ],
+   "use_cases": [
+    "为 SQLite、PostgreSQL、MySQL/MariaDB 项目管理结构变更脚本",
+    "在 Rust 应用中通过 migrant_lib 以编程方式执行迁移",
+    "在部署或 CI 流程中以命令行或 Docker 方式执行迁移检查与应用"
+   ]
+  },
+  "sha": "951a66916d5f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

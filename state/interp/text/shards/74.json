@@ -3913,5 +3913,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "959a1b7ffba7": {
+  "identity": {
+   "one_liner": "连接 MCP 客户端与多种数据库的 MCP 服务器，通过单一端点访问。",
+   "review": "DBHub 是一个 MCP 服务器，将 Claude Code、Codex、Cursor 等客户端通过一个端点连接到 PostgreSQL、MySQL、MongoDB、Redis 等多种数据库。默认提供架构探索与 SQL 执行两个工具，通过 dbhub.toml 可配置多数据源、SSH 隧道、TLS、只读模式与查询限制。README 称其设计注重减少工具定义的 token 占用。需 Node.js 22.5 以上或 Docker 运行。",
+   "highlights": [
+    "提供 execute_sql（含事务与安全控制）、search_objects、execute_command（MongoDB/Redis）等 MCP 工具，explain_sql 与 health_check 为可选启用",
+    "支持在 dbhub.toml 中定义参数化自定义工具、配置多数据源、SSH 隧道、TLS、只读模式、行数限制与超时",
+    "内置 Workbench 网页界面，可执行查询、运行自定义工具并查看请求追踪；支持 npx、Docker、MCP Bundle 及 Claude Code/Codex 插件方式安装"
+   ],
+   "use_cases": [
+    "在编辑器中探索数据库架构并调试 SQL 查询",
+    "将参数化报表暴露为自定义工具，而不开放任意 SQL 执行权限",
+    "以只读查询、行数限制与超时配置排查生产环境问题"
+   ]
+  },
+  "sha": "959a1b7ffba7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20f60c3a61ae": {
+  "identity": {
+   "one_liner": "单文件嵌入式版本化数据库，提供分支、三方合并与精确向量搜索",
+   "review": "BloodDB 是用 Blood 语言（0.0.22，pre-alpha）从零编写的嵌入式单文件数据库，数据存储于 .bdb 文件。它自动为每次编辑保留版本，支持可写分支、字段级 diff、带并发控制的合并，以及 BM25 文本搜索与精确余弦向量搜索。提供 CLI、C/Python 绑定、Node SDK、WASM 与 MCP 工具。当前为实验版本，仅每文件单写入者，文件为明文存储，macOS arm64 上完成 v0.6.0 全量测试，Windows 未验证。",
+   "highlights": [
+    "支持快照、可写分支、diff、dry-run 合并预览与 --if-head/--if-source 乐观并发控制",
+    "在单个原子 batch 写入中存储 JSON、UTF-8 文本、字节、f32 嵌入与有向边，并可跨分支或历史快照执行精确余弦搜索与 BM25 搜索",
+    "提供 CLI、C 与 Python 绑定、Node ESM SDK、WASM 离线页面及 MCP stdio 工具，原生二进制仅依赖 libSystem"
+   ],
+   "use_cases": [
+    "为 AI 代理分配独立分支处理本地状态，通过 diff 审查并合并或丢弃该分支的改动",
+    "需要版本历史、快照回滚的本地文档与嵌入存储",
+    "通过 MCP 或技能文件接入代理客户端，执行写入前的合并预览"
+   ]
+  },
+  "sha": "20f60c3a61ae",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4017f277cfcc": {
+  "identity": {
+   "one_liner": "开源的面向 AI 的 ManyChat 替代品，用于 Instagram 私信自动化销售",
+   "review": "Instance 是一个开源 Instagram 营销自动化平台，将评论、Story 提及和私信转为销售对话：AI 客服可回答问题、推荐线索、预约通话，支持人工一键接管。采用 Turborepo 管理的 monorepo，后端 NestJS + PostgreSQL 16 + Redis/BullMQ，前端 Next.js。许可为 AGPL-3.0，需配置 Meta 开发者应用凭据，支持 Docker 或 pnpm 本地部署。",
+   "highlights": [
+    "提供 AI 销售聊天、团队收件箱、可视化自动化流程构建器及内置 CRM 与 Kanban 管道",
+    "支持 REST API 与官方 MCP Server（instance-mcp），可接入 Claude、Cursor、Make、Zapier 等工具",
+    "可接入 Groq、OpenAI、Anthropic、Gemini 等多个 AI 提供商，支持故障转移与用量统计"
+   ],
+   "use_cases": [
+    "将 Instagram 评论、Story 提及自动转为私信销售对话",
+    "为团队提供线索管理、管道跟进与多角色协作工作区",
+    "在自有服务器上自托管 Instagram 自动化与营销工具"
+   ]
+  },
+  "sha": "4017f277cfcc",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

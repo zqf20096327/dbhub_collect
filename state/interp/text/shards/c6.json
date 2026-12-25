@@ -4711,5 +4711,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "05d8ef0e0a73": {
+  "identity": {
+   "one_liner": "自托管 PaaS 平台，接受 GitHub 仓库 URL 自动构建部署并提供子域名路由。",
+   "review": "Dreamer 是一个自托管的 PaaS 平台，接受 GitHub 仓库 URL 后自动完成克隆、框架检测、构建和部署：静态应用上传 MinIO 由反代流式服务，动态应用以 Docker 容器运行并通过 nginx 通配符子域名路由。面向希望在自己的机器上部署应用并观察部署全流程的开发者。技术栈为 Node.js/TypeScript、PostgreSQL、Redis 与 Docker；构建任务经 BullMQ 队列异步执行，动态应用 15 分钟无流量后自动停止。",
+   "highlights": [
+    "根据 package.json 自动检测框架（React/Vue/Svelte/Next.js/Express/Fastify 等），静态与动态应用分别走 MinIO 托管或 Docker 容器两条部署路径",
+    "构建日志经 Redis pub/sub 与 Socket.IO 实时推送，同时以 PostgreSQL 持久化支持刷新后的无缺口回放，并支持 tsvector 全文检索",
+    "支持 scale-to-zero（15 分钟无流量自动停止容器）、基于原始 commit 与环境快照的回滚，以及 HMAC 校验的 GitHub webhook 自动部署"
+   ],
+   "use_cases": [
+    "在自有服务器或裸机上托管静态站点与 Node.js SSR 应用，通过通配符子域名访问",
+    "需要实时构建日志、部署状态时间线与按项目指标（请求、错误、p50/p95）观测的部署平台",
+    "个人或小团队的自托管部署环境：支持环境变量加密存储、会话管理、审计日志、API token 与 CLI 部署"
+   ]
+  },
+  "sha": "05d8ef0e0a73",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c38bc0d613e9": {
+  "identity": {
+   "one_liner": "基于Java 21与Spring Boot的微服务客服工单AI自动化处理平台",
+   "review": "该平台面向客服团队，用于工单的AI情感/紧急度分析、规则路由与RAG上下文检索。采用Kafka事件驱动、PostgreSQL+pgvector向量检索、JWT认证与Outbox模式，包含网关、发现、认证、工单、AI编排/分析、路由、RAG等服务及React仪表盘。运行需Java 21、Node 22、Docker及Google GenAI凭证配置。",
+   "highlights": [
+    "使用Google GenAI实现工单情感与紧急度分析，通过pgvector实现语义检索RAG",
+    "基于Kafka的事件驱动异步处理，配合Outbox模式与Resilience4j断路器",
+    "包含Eureka服务发现、API网关、Correlation ID链路追踪，支持local/docker/k8s三种运行profile"
+   ],
+   "use_cases": [
+    "客服工单自动分类、优先级判定与团队路由",
+    "基于知识库文章的RAG上下文回答生成",
+    "学习事件驱动微服务与Spring AI集成架构的参考实现"
+   ]
+  },
+  "sha": "c38bc0d613e9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35ba9c15499a": {
+  "identity": {
+   "one_liner": "在 Square Cloud 上一键托管 PocketBase 的部署模板，整合数据库、认证与实时 API。",
+   "review": "该项目提供在 Square Cloud 托管 PocketBase 的两种安装方式：通过平台模板或上传 release 中的 project.zip。内含 PocketBase 0.40.6 Linux amd64 官方二进制和一个 Go 启动器 main.go，启动时依据环境变量创建管理员账号并在 80 端口运行 PocketBase。数据存于应用内 pb_data（SQLite 文件），不随 zip 打包，升级前需自行备份。适用于已有 Square Cloud 账号并选择 Hobby 及以上套餐（最低 512 MB 内存）的用户。",
+   "highlights": [
+    "提供仪表盘模板安装和 project.zip 上传两种部署方式，无需编码",
+    "包含 SQLite 数据库、用户认证、文件存储、实时 REST API 与管理面板的单应用后端",
+    "数据存放于 pb_data 文件夹，更新 PocketBase 版本时保留数据"
+   ],
+   "use_cases": [
+    "为网站或应用快速部署带认证与实时 API 的后端",
+    "通过官方 JavaScript 或 Dart SDK 将前端连接到托管 API",
+    "在 Square Cloud 上以 512 MB 内存运行小型 PocketBase 实例"
+   ]
+  },
+  "sha": "35ba9c15499a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4160,5 +4160,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "147b4eafc8f0": {
+  "identity": {
+   "one_liner": "基于 Electron 与 Vue.js 的开源跨平台 SQL 客户端",
+   "review": "Antares 是用 Electron.js 和 Vue.js 构建的免费开源 SQL 客户端，面向开发者，支持 MySQL/MariaDB、PostgreSQL、SQLite、Firebird、SQL Server 和 DuckDB（预览），运行于 Windows、Linux 和 macOS（含 ARM 的 Linux/macOS）。提供多连接工作区、SSH/SSL 连接、查询编辑与自动补全、执行计划树、数据导入导出（CSV/JSON/Parquet）、AI 代理辅助生成 SQL（需逐条确认执行）等能力。项目仍处于活跃开发中；Windows 下 Microsoft Store 之外的 .exe 尚未签名，macOS 需手动允许未识别开发者应用。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、SQLite、Firebird、SQL Server 和 DuckDB，可同时保持多个连接并按工作区隔离",
+    "查询编辑器提供基于 schema 的自动补全与格式化，支持查看查询执行计划树并与上次计划对比",
+    "可导入 CSV、JSON、Parquet 文件，导出结果为 JSON/CSV/Markdown/PHP 数组/SQL INSERT，连接配置支持密码加密导出导入"
+   ],
+   "use_cases": [
+    "日常浏览和编辑多种数据库的表数据、结构与用户权限",
+    "通过 SSH 隧道或 SSL 连接远程数据库，并以只读模式安全浏览",
+    "使用查询历史、scratchpad、图表化结果和假数据生成进行开发与测试"
+   ]
+  },
+  "sha": "147b4eafc8f0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8928023b564": {
+  "identity": {
+   "one_liner": "Rust 编写的认知记忆数据库，支持衰减、合并与矛盾检测，可嵌入或经 MCP/HTTP 使用",
+   "review": "YantrikDB 是一个面向 AI 代理的记忆数据库，用 Rust 实现，提供三种使用形式：Python/Rust 嵌入库、MCP 服务器（pip 安装 yantrikdb-mcp，默认本地 SQLite 存储）、HTTP 集群服务（Docker 运行）。核心机制包括按半衰期的时间衰减、可选的 think() 合并去重、基于抽取关系（按主体键控）的矛盾检测，以及多信号召回评分。README 明确记录了部分基准数据曾被修正撤回、写负载下读吞吐下降问题仍处未解决状态，当前版本 v0.24.0。",
+   "highlights": [
+    "提供 15 个 MCP 工具，覆盖记忆读写、合并/矛盾检测、知识图谱、时间查询与统计诊断",
+    "支持时间衰减（可配置半衰期）、按请求触发的合并去重、以及基于抽取关系的矛盾检测（含属性声明等默认关闭的路径）",
+    "支持三种部署形态：嵌入式库（PyPI/Crates.io）、MCP 服务器（本地 SQLite）、基于 openraft 的 2 投票者 + 1 见证者 HA HTTP 集群，附带 Prometheus 指标、每租户配额、AES-256-GCM 静态加密与内置 /admin 管理台"
+   ],
+   "use_cases": [
+    "为 Claude Code / Cursor / Windsurf 等 MCP 客户端添加持久化记忆层",
+    "多机或多成员共享同一记忆的团队部署（HTTP 集群模式）",
+    "以 Python 或 Rust 库形式嵌入应用，实现带衰减与冲突检测的记忆记录和召回"
+   ]
+  },
+  "sha": "e8928023b564",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b5cc8dc8849": {
+  "identity": {
+   "one_liner": "本地运行的论文问答助手，答案强制引用来源段落并剔除无引用句子",
+   "review": "DeepScholar 是一个基于 FastAPI 后端和 Next.js 14 前端的 PDF 论文问答系统，用 pgvector 存储向量、混合检索（向量+BM25 重排+RRF 融合），并通过引用标记与后处理实现答案可溯源。可用 Ollama 完全本地运行，或通过环境变量切换 OpenAI/兼容服务。限制：无 OCR、无鉴权、单数据库连接，7B+ 模型为实际最低要求。",
+   "highlights": [
+    "PDF 上传后经 PyMuPDF 抽取文本、分块嵌入存入 pgvector，同时抽取标题、作者、数据集、指标等结构化元数据",
+    "检索管线包含混合搜索（RRF 融合）、按论文检索、BM25 重排、覆盖检查与引用重建，无引用的事实句会被剔除",
+    "提供知识图谱（论文/方法/数据集/任务节点及类型化边）与回答质量指标日志（检索精度、引用正确性、忠实度）"
+   ],
+   "use_cases": [
+    "对一批本地研究论文进行可溯源的问答与跨论文方法比较",
+    "通过知识图谱和数据集/指标对照查看论文间的关联",
+    "需要 PDF 不离开本机的本地文档问答环境"
+   ]
+  },
+  "sha": "8b5cc8dc8849",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a48069b24bf": {
+  "identity": {
+   "one_liner": "自托管的银行账户与交易聚合查看器，基于 FastAPI、HTMX 与 SQLite。",
+   "review": "Transactions 是一个自托管应用，用于把 SimpleFIN 等金融数据提供方的银行账户与交易汇总为单一信息流。技术栈为 Python/FastAPI/HTMX/SQLite，通过 Docker Compose 部署，数据库迁移在启动时自动执行。使用前需先在 SimpleFIN 服务器（如 Bridge）绑定银行账户获取 setup token。数据存储于本地卷，需设置 SECRET_KEY 加密凭据，README 要求单实例运行。",
+   "highlights": [
+    "支持 SimpleFIN 提供方，并内置不接触真实银行的 Demo Bank 示例数据",
+    "后台定时同步连接（默认每 360 分钟，可配置间隔与冷却时间），页面始终从本地数据库读取",
+    "首次同步拉取 90 天历史，后续按增量规则补取漏单交易，同步在单个数据库事务中完成"
+   ],
+   "use_cases": [
+    "自托管聚合查看多个银行账户与交易记录",
+    "通过 finance CLI 做快速查询或脚本化检查",
+    "用 Demo Bank 模式演示或试用功能而不连接真实银行"
+   ]
+  },
+  "sha": "8a48069b24bf",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b536718d9ea6": {
+  "identity": {
+   "one_liner": "Oracle Coherence 集群的 C++ 远程客户端库，经 TCP/IP 访问集群数据服务",
+   "review": "该库提供 NamedCache 接口，使集群外的 C++ 应用通过 Coherence*Extend 的 TCP/IP 通道读写 Coherence 集群缓存、订阅数据事件并提交处理函数，接口与 Java 客户端一致。构建基于 Ant，需 Java 21 JDK 与 C++17 编译器，支持 Linux x86-64/AArch64、Windows x64 及 Apple silicon 平台；使用前需在集群内运行 Coherence*Extend 代理服务。",
+   "highlights": [
+    "提供 NamedCache 接口，支持查询、聚合与将函数发送至存储节点本地执行的计算操作",
+    "通过 TCP/IP 通信层连接 Coherence*Extend 集群服务，远程访问对客户端透明",
+    "支持 Linux、Windows、macOS 平台，要求 C++17 或更高编译器"
+   ],
+   "use_cases": [
+    "C++ 桌面或 Web 应用需访问 Coherence 集群中的缓存数据",
+    "需在集群外读取数据事件或执行数据处理的客户端程序",
+    "构建基于分布式缓存/内存数据网格的微服务应用"
+   ]
+  },
+  "sha": "b536718d9ea6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca7eb7be8e4a": {
+  "identity": {
+   "one_liner": "NestJS 性能测量库，将慢请求、慢查询等指标聚合存储于自有 PostgreSQL 并附仪表盘",
+   "review": "nestjs-vitals 是一个 NestJS 包，用于记录慢请求、慢数据库查询、BullMQ 队列任务、fetch 外发请求耗时、未捕获错误与事件循环延迟，数据以聚合形式存入应用自己的 PostgreSQL 表，并提供内嵌仪表盘。它只保存汇总不保存追踪详情；查询与请求记录器分别需要 TypeORM 与 Express，表需自行建迁移。适合希望自托管性能汇总数据、用于排查应优先关注哪些慢点的 NestJS 团队。",
+   "highlights": [
+    "提供请求、TypeORM 查询、BullMQ 任务、fetch 外发请求、错误与事件循环延迟六类记录器，各记录器可独立启用",
+    "测量数据在内存累计，每 5 秒写入一张 PostgreSQL 表，支持多进程写入同一表并汇总；查询值、路径段等按规则脱敏或掩码",
+    "仪表盘通过 authorize 回调控制访问，默认对所有人关闭；亦提供 summarize 等编程接口读取数据，支持自定义测量键"
+   ],
+   "use_cases": [
+    "排查 NestJS 应用中哪些路由、查询或队列任务耗时偏高及出错频率",
+    "在自有 PostgreSQL 中保存性能汇总数据，不引入外部采集服务",
+    "基于 summarize、top、series 等接口构建自定义监控屏或告警"
+   ]
+  },
+  "sha": "ca7eb7be8e4a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

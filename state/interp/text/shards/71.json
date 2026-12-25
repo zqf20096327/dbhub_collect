@@ -4166,5 +4166,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f4ba785a7bfb": {
+  "identity": {
+   "one_liner": "单 JAR 启动的异构数据库实时同步工具，浏览器配置，无需 Kafka/ZooKeeper。",
+   "review": "Jync 捷同是 Java 编写的数据库同步引擎，通过单个 jar 启动并在浏览器中完成连接、选表与调度配置，面向信创迁移与异构数据集成场景。它提供全量分块并行同步、轮询增量、覆盖 MySQL binlog、Oracle/达梦 LogMiner 等六类日志 CDC，以及 SQL 取数 ETL 和 Redis 投影；元数据库可选 H2 或多种外部数据库，支持内网离线部署。部分数据库驱动需用户自备 jar。",
+   "highlights": [
+    "支持 36 种预设数据库类型（含 19 种国产/信创库），并可通过 JDBC URL + 驱动 jar 自定义数据库类型，另有三条不走 JDBC 的专属迁移链路",
+    "提供全量（主键分块并行、检查点续传）、轮询增量、六类日志 CDC（MySQL binlog、Oracle/达梦 LogMiner、PostgreSQL 系逻辑解码、SQL Server CDC、崖山 YStream）及 SQL 取数 ETL 与 DAG 工作流",
+    "支持一源多目标 fan-out（各目标独立位点）、spool/Redis 中继解耦、多实例集群租约接管，及 Prometheus 指标与 26 项在线性能参数调整"
+   ],
+   "use_cases": [
+    "信创环境下 MySQL、Oracle、PostgreSQL 与达梦、金仓、GaussDB 等国产数据库之间的结构化数据迁移与持续同步",
+    "生产库实时同步：在满足 binlog 归档或逻辑解码等 CDC 前提的库之间实现秒级增量同步",
+    "内网离线部署的数据集成：单 jar + 内嵌 H2 即可运行，或经 ETL/工作流做跨库取数、报表加工与 Kafka/RocketMQ 事件分发"
+   ]
+  },
+  "sha": "f4ba785a7bfb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4410c69d4ea8": {
+  "identity": {
+   "one_liner": "面向 .NET 11 的单文件加密 SQL 嵌入式数据库，支持嵌入式与 gRPC 服务器双模式",
+   "review": "SharpCoreDB 是面向 .NET 11 / C# 15 的嵌入式 SQL 数据库，将数据存为单个 .scdb 文件，用托管代码实现页级 AES-256-GCM 加密，不依赖 SQLCipher 原生二进制。提供 SQLite 兼容 SQL（CTE、窗口函数、RETURNING 等）、ACID/WAL，可选 gRPC/PostgreSQL-wire 服务器模式与 EF Core、Dapper 等集成；服务器模式下每个库写事务串行化。MIT 许可。",
+   "highlights": [
+    "单文件（.scdb）与目录两种存储布局，页级 AES-256-GCM 加密，加密与存储层为托管 .NET 代码",
+    "SQLite 兼容 SQL 面：joins、CTE、窗口函数、RETURNING、ON CONFLICT，ACID 事务、WAL、savepoints，B-tree/hash/unique/vector 索引",
+    "同一引擎支持嵌入式与服务器模式，提供 ADO.NET、EF Core、linq2db、Dapper、gRPC、PostgreSQL-wire 端点，SQL 方言可切换（Native/SQLite/PostgreSQL/T-SQL）"
+   ],
+   "use_cases": [
+    "需要在 .NET 应用中以单文件形式存储并加密数据、且不希望携带平台相关 SQLCipher 二进制的场景",
+    "应用从单进程嵌入扩展到多服务网络化部署，需在不改变数据模型的前提下切换到带 TLS/RBAC/租户/备份的服务器模式",
+    "需要向量搜索、图查询/GraphRAG 或分析扩展能力时，通过可选包（VectorSearch、Graph、Analytics 等）按需引入"
+   ]
+  },
+  "sha": "4410c69d4ea8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bf4339eac60": {
+  "identity": {
+   "one_liner": "数据库性能诊断桌面应用与CLI，将查询统计、执行计划、等待事件与证据聚合为可核查的诊断工作流。",
+   "review": "Culprit SQL Studio 是一款运行于 macOS、Linux 和 Windows 的桌面应用与 CLI，用于数据库性能分析，支持 SQL Server、PostgreSQL、TimescaleDB、YugabyteDB、MySQL、MariaDB、ClickHouse 和 SQLite。它将查询统计、执行计划、等待与 schema 上下文整合到同一工作流，按影响排序发现项并附带证据、建议修改与验证步骤。各功能取决于具体引擎、已启用的数据源和登录权限；项目采用 MIT 许可证。",
+   "highlights": [
+    "支持八种数据库引擎的诊断来源，包括 Query Store、pg_stat_statements、performance_schema、system.query_log 与 SQLite 只读文件检查",
+    "提供执行计划图、树形与操作表视图，支持 .sqlplan、.xel、EXPLAIN 输出等多格式导入与双计划对比",
+    "提供有界只读后台采集器（culprit collect），可将事件、发现项与证据发布到 Azure Data Explorer 或 ClickHouse，并提供 Kubernetes/Helm 部署镜像"
+   ],
+   "use_cases": [
+    "排查昂贵查询、计划回归、N+1 模式、索引缺失或重复、死锁与阻塞链等数据库性能问题",
+    "部署后对比两个时间段的查询性能变化，定位变慢、新增或停止执行的语句及计划切换原因",
+    "通过采集器与 ADX/ClickHouse 仓库进行不连接生产库的离线事故调查与舰队级监控"
+   ]
+  },
+  "sha": "1bf4339eac60",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9a9323847ec": {
+  "identity": {
+   "one_liner": "从 PostGIS 与 GDAL 文件生成并增量更新矢量瓦片（MBTiles）的 Rust 工具",
+   "review": "tilefeed 是一个 Rust 编写的命令行工具，用于从 PostGIS 和经 OGR_FDW 接入的 GDAL 文件生成 MBTiles 矢量瓦片，并提供 HTTP 服务。它支持 Tippecanoe、GDAL、原生 Rust 三种生成后端，通过 PostgreSQL LISTEN/NOTIFY 触发仅重生成受影响瓦片的增量更新。运行需 PostgreSQL/PostGIS，默认后端还需 Tippecanoe；原生与按需模式则无需两者。MIT 许可。",
+   "highlights": [
+    "三种瓦片生成后端（Tippecanoe、GDAL/ogr2ogr、原生 Rust MVT 编码），并支持首次请求时从 PostGIS 按需渲染的 on_demand 模式",
+    "通过 PostgreSQL LISTEN/NOTIFY 实现增量更新：防抖批量通知，仅重生成受影响瓦片并写入现有 MBTiles",
+    "内置 HTTP 服务提供 ETag 缓存、CORS、TileJSON 3.0.0、SSE 实时刷新与 Prometheus 指标，支持发布到本地、S3、Mapbox Studio 或导出 PMTiles"
+   ],
+   "use_cases": [
+    "需要将 PostGIS 数据预生成为 MBTiles 并由 HTTP 服务或静态 CDN（PMTiles）提供瓦片的场景",
+    "数据行频繁变动、希望仅更新受影响瓦片而非全量重建的地图服务",
+    "通过管理 API 在单个进程运行时增删多个租户数据源的多租户瓦片服务"
+   ]
+  },
+  "sha": "c9a9323847ec",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c2404d9f4ab": {
+  "identity": {
+   "one_liner": "用于 TES IV: Oblivion 模组俄语翻译的 Python CLI 脚本与 AI 技能说明",
+   "review": "该项目包含 eet_tool.py 脚本和 SKILL.md 技能文件，用于配合 AI 智能体或本地模型翻译《上古卷轴4：湮灭》的模组文本。它读取 ESP-ESM Translator 导出的 XML，执行备份、去重、术语表生成、分批翻译、审计和回写等步骤。仅依赖 Python 3.10+，许可证为 Apache 2.0。",
+   "highlights": [
+    "仅依赖 Python 3.10+，无需第三方库，支持通过智能体（agent）或本地模型服务器运行",
+    "提供 prepare、translate、audit、apply、estimate 等子命令，并支持按类别选择性翻译、中断后恢复（--resume）、云/本地/混合模式与预算限制",
+    "内置 1C 官方本地化数据库索引（SQLite）和词汇微表，翻译遵循 1C 的标点与措辞规则，支持自动纠正常见排版问题"
+   ],
+   "use_cases": [
+    "将 ESP-ESM Translator 导出的模组 XML 翻译为符合 1C 俄语本地化规范的文本",
+    "在 LM Studio 或 llama-server 等本地模型环境下执行离线翻译流程",
+    "在翻译后使用审计功能检查标记、标签、编码和字体兼容性"
+   ]
+  },
+  "sha": "8c2404d9f4ab",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5b99004ab02": {
+  "identity": {
+   "one_liner": "Rust+Rune 编写的 Linux 原生 GPU 加速离线打字测试桌面应用",
+   "review": "Pace 是一款面向 Linux x86_64（Wayland/Vulkan）的本地打字测试桌面应用，由原 Vala/GTK4 版本用 Rust + Rune 重写，无浏览器、无账号、无云端同步。测试记录以 SQLite 存于本地，配置沿用 pace-vala 的路径。构建需 Rust nightly 工具链及 ALSA、Wayland、libxkbcommon、Vulkan 开发头文件；macOS 与 Windows 尚未支持。",
+   "highlights": [
+    "支持单词（10–100 词）与计时（15–120 秒）模式，含标点、数字、expert/master 难度、盲打模式及 4 档英文词表（200–10k）",
+    "提供幽灵光标对标 PB/近期均值/自定义 WPM 目标，以及净/原始 WPM、准确率、一致性、52 周热力图和 CSV 导出，数据存储于本地 SQLite",
+    "支持 19 个内置主题和 colors.ini 每秒检测的实时换肤，键程音效以纯 Rust 播放（cpal、内嵌 WAV、16 路混音）"
+   ],
+   "use_cases": [
+    "在 Wayland 桌面环境下进行离线打字速度训练与 WPM/准确率追踪",
+    "通过 colors.ini 与 matugen/pywal 等壁纸取色工具联动实现桌面主题配色",
+    "习惯键盘优先操作的用户通过 Command Palette 在不离开主键区的情况下切换模式、词表与设置"
+   ]
+  },
+  "sha": "b5b99004ab02",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

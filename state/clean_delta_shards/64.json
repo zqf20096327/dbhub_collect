@@ -50929,5 +50929,868 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "9430b30c1815+2": {
+  "fn": "yesid-dev/transit",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "web"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    5,
+    3,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "every agency declared in apps/db/config/providers. It keeps"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    16,
+    6,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "Live at transitstats.ca."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    24,
+    17,
+    24
+   ],
+   [
+    "replace",
+    24,
+    34,
+    24,
+    25,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    39,
+    25,
+    30
+   ],
+   [
+    "replace",
+    39,
+    45,
+    30,
+    36,
+    [
+     "|Path|What it does|Built with|",
+     "|---|---|---|",
+     "|`apps/db`|Captures feeds to `transit-raw`; publishes live fleet, trip and alert snapshots; builds the daily clean tables, their side files, the feed audit and the open-data catalog in `transit-clean`|Python, DuckDB, uv|",
+     "|`apps/engine`|Answers historical Record questions over the clean tables, from a Linux VM mirror with a Cloudflare Container fallback that reads R2|Python, DuckDB, Uvicorn, Cloudflare Containers|",
+     "|`apps/data-proxy`|Serves `/v2/*`: live, Record answers, open data, downloads and basemaps; caches settled answers in R2|Cloudflare Workers, R2, KV|",
+     "|`apps/web`|The bilingual public website. It asks `apps/data-proxy` for everything and never reads storage itself|SvelteKit, Svelte 5, Tailwind CSS 4, MapLibre GL, DuckDB-WASM, Cloudflare Workers|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    36,
+    37
+   ],
+   [
+    "replace",
+    46,
+    47,
+    37,
+    38,
+    [
+     "contracts/v2.ts holds the `/v2/*` answer shapes that the data"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    49,
+    38,
+    40
+   ],
+   [
+    "replace",
+    49,
+    50,
+    40,
+    41,
+    [
+     "yesid.design release pinned in"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    54,
+    41,
+    45
+   ],
+   [
+    "replace",
+    54,
+    58,
+    45,
+    49,
+    [
+     "||Website|Public data|Changes when|",
+     "|---|---|---|---|",
+     "|Staging|transit1.yesid.dev|`data1.yesid.dev`|a change merges to `main`|",
+     "|Production|transitstats.ca|`data.yesid.dev`|a maintainer promotes a commit staging has served|"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    65,
+    49,
+    56
+   ],
+   [
+    "replace",
+    65,
+    69,
+    56,
+    60,
+    [
+     " apps/db/config/providers: its feeds and capture",
+     " cadence, map framing and basemap, lines without live data, source lag, French",
+     " place name, vehicle label and licence. A provider at `stage: capturing` is not",
+     " shown to visitors."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    60,
+    61
+   ],
+   [
+    "replace",
+    70,
+    72,
+    61,
+    63,
+    [
+     " publishers join new captures with the dated schedule and write `live/v2`",
+     " snapshots to a local origin and to `transit-clean`."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    63,
+    64
+   ],
+   [
+    "replace",
+    73,
+    77,
+    64,
+    68,
+    [
+     " process, so one failing city does not stop the others. The Engine answers",
+     " measures, rankings, schedule changes, fleet supply, vehicle blocks, missing",
+     " data and GPS position checks from them, and says when a day was only partly",
+     " covered."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    68,
+    69
+   ],
+   [
+    "replace",
+    78,
+    82,
+    69,
+    73,
+    [
+     " DuckLake catalog lets DuckDB query them over HTTPS.",
+     " The website's `/download` page also runs SQL in the browser with DuckDB-WASM.",
+     "- **Map.** MapLibre draws per-city Protomaps basemaps,",
+     " live vehicles, and Record layers in 2D and 3D."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    73,
+    74
+   ],
+   [
+    "replace",
+    83,
+    84,
+    74,
+    75,
+    [
+     "GLOSSARY.md defines the words used in code and on screen, such as"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    88,
+    75,
+    79
+   ],
+   [
+    "replace",
+    88,
+    89,
+    79,
+    80,
+    [
+     "Install Node from .nvmrc and Bun from .bun-version, then:"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    103,
+    80,
+    94
+   ],
+   [
+    "replace",
+    103,
+    109,
+    94,
+    100,
+    [
+     "- CONTRIBUTING.md: setup, checks, Python pipelines and deploys.",
+     "- apps/data-proxy/README.md: the `/v2/*` routes.",
+     "- apps/engine/README.md: the Engine's routes, local run",
+     " and release.",
+     "- Architecture wiki:",
+     " measure methods, runbooks and architecture records."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    119,
+    100,
+    110
+   ],
+   [
+    "replace",
+    119,
+    123,
+    110,
+    111,
+    [
+     "Source code is licensed under the MIT License. Agency data, map"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "21706c4f85a2+2": {
+  "fn": "RattleSQL/RattleSQL",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# RattleSQL"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**Rebuilding SQLite in Rattle, a programming language from Anthropic.**"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    12,
+    3,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "`WHERE id = -129` returns Titan. Try it."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "SQLite packs row IDs into one to nine bytes. Rattle checks"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    19,
+    15,
+    19
+   ],
+   [
+    "replace",
+    19,
+    22,
+    19,
+    22,
+    [
+     "Try the demo or",
+     "download the SDK preview",
+     "for Linux x86-64 (AVX2, glibc 2.34+). Setup"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    29,
+    22,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "Use a trusted, closed UTF-8 snapshot"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    34,
+    30,
+    34
+   ],
+   [
+    "replace",
+    34,
+    36,
+    34,
+    35,
+    [
+     "Unmatched queries on 24 fixed reads · **23 → 9 → 0**"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    35,
+    36
+   ],
+   [
+    "replace",
+    37,
+    38,
+    36,
+    37,
+    [
+     "v0.1.0 1/24, v0.2.0 15/24, main 24/24, Turso 0.8.4 24/24, SQLite 24/24"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    40,
+    37,
+    39
+   ],
+   [
+    "delete",
+    40,
+    41,
+    39,
+    39
+   ],
+   [
+    "equal",
+    41,
+    48,
+    39,
+    46
+   ],
+   [
+    "replace",
+    48,
+    49,
+    46,
+    47,
+    [
+     "Try another crash point on disposable files."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    47,
+    48
+   ],
+   [
+    "replace",
+    50,
+    51,
+    48,
+    49,
+    [
+     "Coverage · Page reads · CLI · SDK · Roadmap · Contributing · MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "f6966ce8aae2+2": {
+  "fn": "Fosskit/dbnote",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "delete",
+    4,
+    6,
+    4,
+    4
+   ],
+   [
+    "equal",
+    6,
+    9,
+    4,
+    7
+   ],
+   [
+    "replace",
+    9,
+    10,
+    7,
+    8,
+    [
+     "DBNote Dark Mode"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    12,
+    8,
+    10
+   ],
+   [
+    "replace",
+    12,
+    15,
+    10,
+    11,
+    [
+     "DBNote Light Mode"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    25,
+    11,
+    21
+   ],
+   [
+    "delete",
+    25,
+    27,
+    21,
+    21
+   ],
+   [
+    "equal",
+    27,
+    49,
+    21,
+    43
+   ],
+   [
+    "delete",
+    49,
+    51,
+    43,
+    43
+   ],
+   [
+    "equal",
+    51,
+    53,
+    43,
+    45
+   ],
+   [
+    "replace",
+    53,
+    55,
+    45,
+    47,
+    [
+     "- User Guide — Connections, SQL Editor shortcuts, PROD safeguards, Notebooks, Snapshot Analytics, Tools & Automation, and Appearance.",
+     "- Developer Guide — Architecture, package layout, local dev workflow, adding drivers, UI guidelines, and building/releasing installers."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "19186e242929+2": {
+  "fn": "harness-community/ci-tidbits-basic-debugging",
+  "clean_ver": "2",
+  "raw_lines": 36,
+  "ops": [
+   [
+    "equal",
+    0,
+    36,
+    0,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "- A GitHub connector. Connect Harness to GitHub shows how to make one."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    39,
+    37,
+    39
+   ],
+   [
+    "replace",
+    39,
+    44,
+    39,
+    44,
+    [
+     "|Where it runs|What you need|",
+     "|---|---|",
+     "|**Harness Cloud** (used here)|Harness Cloud build credits. No delegate|",
+     "|**Your own Kubernetes cluster**|A delegate in the cluster|",
+     "|**Your own computer or VMs**|A delegate and a Harness runner|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    44,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     "A **delegate** is a small program that connects Harness to your own machines. Run it without Harness Cloud says where to install it, and what to change."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    56,
+    46,
+    56
+   ],
+   [
+    "replace",
+    56,
+    57,
+    56,
+    57,
+    [
+     "The Harness docs have every option."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    57,
+    60
+   ],
+   [
+    "replace",
+    60,
+    65,
+    60,
+    65,
+    [
+     "|Connector's URL|`repoName`|",
+     "|---|---|",
+     "|`https://github.com`|`YOUR_NAME/ci-tidbits-basic-debugging`|",
+     "|`https://github.com/YOUR_NAME`|`ci-tidbits-basic-debugging`|",
+     "|The repo's own URL|Leave the line out|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    90,
+    65,
+    90
+   ],
+   [
+    "replace",
+    90,
+    92,
+    90,
+    91,
+    [
+     " The fix "
+    ]
+   ],
+   [
+    "equal",
+    92,
+    100,
+    91,
+    99
+   ],
+   [
+    "delete",
+    100,
+    102,
+    99,
+    99
+   ],
+   [
+    "equal",
+    102,
+    113,
+    99,
+    110
+   ],
+   [
+    "replace",
+    113,
+    115,
+    110,
+    111,
+    [
+     " The fix "
+    ]
+   ],
+   [
+    "equal",
+    115,
+    123,
+    111,
+    119
+   ],
+   [
+    "delete",
+    123,
+    125,
+    119,
+    119
+   ],
+   [
+    "equal",
+    125,
+    146,
+    119,
+    140
+   ],
+   [
+    "replace",
+    146,
+    147,
+    140,
+    141,
+    [
+     "The Harness docs have every step and option."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    141,
+    144
+   ],
+   [
+    "replace",
+    150,
+    151,
+    144,
+    145,
+    [
+     "1. With the delegate in your cluster, add a Kubernetes cluster connector that uses it."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    157,
+    145,
+    151
+   ],
+   [
+    "replace",
+    157,
+    162,
+    151,
+    152,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    173,
+    152,
+    163
+   ],
+   [
+    "replace",
+    173,
+    174,
+    163,
+    164,
+    [
+     "Set up a local runner or your own VMs first, and pick **Local** or **VMs** on the stage's **Infrastructure** tab. The steps use the machine's own Python 3. If it doesn't have one, add the same image as above."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    187,
+    164,
+    177
+   ],
+   [
+    "replace",
+    187,
+    192,
+    177,
+    182,
+    [
+     "|What you see|What to do|",
+     "|---|---|",
+     "|The build stops while it clones the code|Check `repoName` against your connector's URL, in the table above|",
+     "|The same test still fails after the fix|Check that you picked the `fix-discount` branch when you ran it|",
+     "|`No module named pytest`|Keep the `pip install` line in the **Run Tests** step|"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    195,
+    182,
+    185
+   ],
+   [
+    "replace",
+    195,
+    198,
+    185,
+    188,
+    [
+     "- View builds and their logs",
+     "- View test results",
+     "- Troubleshoot builds with Harness AI"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

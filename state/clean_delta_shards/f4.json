@@ -56853,5 +56853,1371 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "66db51bd7bf0+2": {
+  "fn": "chyrp/chyrp",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "equal",
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    "delete",
+    1,
+    2,
+    1,
+    1
+   ],
+   [
+    "equal",
+    2,
+    7,
+    1,
+    6
+   ],
+   [
+    "replace",
+    7,
+    8,
+    6,
+    7,
+    [
+     "What's new in each release is in the changelog."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    10,
+    7,
+    9
+   ],
+   [
+    "delete",
+    10,
+    11,
+    9,
+    9
+   ],
+   [
+    "equal",
+    11,
+    13,
+    9,
+    11
+   ],
+   [
+    "replace",
+    13,
+    15,
+    11,
+    13,
+    [
+     " * The extension for your database: MySQLi for MySQL/MariaDB, PDO with `pdo_pgsql` for PostgreSQL, or PDO with `pdo_sqlite` for SQLite.",
+     " * The GD extension, for photo thumbnails."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    17,
+    13,
+    15
+   ],
+   [
+    "replace",
+    17,
+    19,
+    15,
+    17,
+    [
+     " * **Apache:** enable `mod_rewrite`; the installer writes the `.htaccess` file for you.",
+     " * **nginx:** send unknown paths to `index.php`:"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    17,
+    18
+   ],
+   [
+    "replace",
+    20,
+    23,
+    18,
+    21,
+    [
+     " location / {",
+     " try_files $uri $uri/ /index.php?$args;",
+     " }"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    25,
+    22,
+    23,
+    [
+     " nginx doesn't read `uploads/.htaccess`, so add its rules to the server block too. Use `/blog/uploads/` instead if Chyrp is in a `/blog/` subfolder; the block takes precedence over the location that runs PHP wherever you put it:"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    23,
+    24
+   ],
+   [
+    "replace",
+    26,
+    32,
+    24,
+    30,
+    [
+     " location ^~ /uploads/ {",
+     " add_header X-Content-Type-Options \"nosniff\" always;",
+     " location ~* \\.(php\\d*|pht|phtm|phtml|phar|phps|pgif|shtml|shtm|stm|cgi|fcgi|pl|py|rb|sh|asp|aspx|jsp)(\\.|$) {",
+     " deny all;",
+     " }",
+     " }"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    36,
+    30,
+    34
+   ],
+   [
+    "delete",
+    36,
+    37,
+    34,
+    34
+   ],
+   [
+    "equal",
+    37,
+    38,
+    34,
+    35
+   ],
+   [
+    "replace",
+    38,
+    39,
+    35,
+    36,
+    [
+     "1. Download the latest `chyrp-X.Y.Z.zip` (or `.tar.gz`) from the releases page. Each archive has a `.sha256` file you can use to check the download."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    45,
+    36,
+    42
+   ],
+   [
+    "replace",
+    45,
+    46,
+    42,
+    43,
+    [
+     "With Composer, steps 1 and 3 are one command on the server:"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    43,
+    44
+   ],
+   [
+    "replace",
+    47,
+    48,
+    44,
+    45,
+    [
+     " composer create-project chyrp/chyrp blog"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    54,
+    45,
+    51
+   ],
+   [
+    "delete",
+    54,
+    55,
+    51,
+    51
+   ],
+   [
+    "equal",
+    55,
+    56,
+    51,
+    52
+   ],
+   [
+    "replace",
+    56,
+    57,
+    52,
+    53,
+    [
+     "Keeping Chyrp up to date keeps your blog safe. Read the upgrade notes in the changelog first; some releases need extra steps (for example, reCAPTCHA keys in 2.6)."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    59,
+    53,
+    55
+   ],
+   [
+    "replace",
+    59,
+    61,
+    55,
+    57,
+    [
+     "2. Download the latest release from the releases page.",
+     "3. Copy your config files 1 and the `uploads/` folder somewhere safe, and your own `favicon.ico` if you have one."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    67,
+    57,
+    63
+   ],
+   [
+    "replace",
+    67,
+    68,
+    63,
+    64,
+    [
+     " 1 Depending on the version you're upgrading from, any of these in `includes/`: `config.yaml.php`, `database.yaml.php`, `config.yml.php`, `database.yml.php`, `config.php`, `database.php`."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    70,
+    64,
+    66
+   ],
+   [
+    "delete",
+    70,
+    71,
+    66,
+    66
+   ],
+   [
+    "equal",
+    71,
+    105,
+    66,
+    100
+   ],
+   [
+    "replace",
+    105,
+    106,
+    100,
+    101,
+    [
+     "Other modules can add or remove addresses with the `sitemap_urls` filter. It receives the list of entries, each an array with a `loc` (the full address, not escaped) and optionally a `lastmod` (a W3C date)."
+    ]
+   ],
+   [
+    "equal",
+    106,
+    122,
+    101,
+    117
+   ],
+   [
+    "delete",
+    122,
+    123,
+    117,
+    117
+   ],
+   [
+    "equal",
+    123,
+    124,
+    117,
+    118
+   ],
+   [
+    "replace",
+    124,
+    125,
+    118,
+    119,
+    [
+     "You need only PHP to run Chyrp. To work on it, you also need Composer and Node.js with npm. Third-party libraries come from Composer and npm, and the parts Chyrp needs are built into `includes/lib/` and committed, so that running Chyrp never needs either tool."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    128,
+    119,
+    122
+   ],
+   [
+    "replace",
+    128,
+    129,
+    122,
+    123,
+    [
+     "The repository includes a DDEV configuration (PHP 8.6, nginx and MariaDB 11.8):"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    123,
+    124
+   ],
+   [
+    "replace",
+    130,
+    132,
+    124,
+    126,
+    [
+     " ddev start",
+     " composer install --working-dir=tools && npm ci --ignore-scripts"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    137,
+    126,
+    131
+   ],
+   [
+    "replace",
+    137,
+    138,
+    131,
+    132,
+    [
+     " ddev exec php tools/seed.php --fresh"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    143,
+    132,
+    137
+   ],
+   [
+    "replace",
+    143,
+    145,
+    137,
+    139,
+    [
+     " ddev chyrp-db pgsql # or sqlite, or mysql to go back",
+     " ddev chyrp-db # show the active database"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    150,
+    139,
+    144
+   ],
+   [
+    "replace",
+    150,
+    151,
+    144,
+    145,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    145,
+    146
+   ],
+   [
+    "replace",
+    152,
+    163,
+    146,
+    157,
+    [
+     "|`composer run build`|Copy the PHP packages' code into `includes/lib/packages/`.|",
+     "|`npm run build`|Build the browser libraries (jQuery, jQuery UI, the Tiptap editor, Pico CSS) into `includes/lib/`, and the Theme Editor's code editor (CodeMirror) into its module.|",
+     "|`composer test`|Run the unit tests, and the HTTP tests against a running site (see below).|",
+     "|`ddev chyrp-test`|Run the HTTP tests on a new site that's deleted afterwards (see below).|",
+     "|`composer run whitespace`|Check for whitespace problems; add `-- --fix` to fix them.|",
+     "|`composer run style`|Check PHP against STYLE; add `-- --diff=develop` to check only your changes, and `--fix` to fix what can be fixed automatically. CI checks the lines a pull request adds.|",
+     "|`composer run gettext`|Regenerate the translation templates (`locale/en_US.pot`).|",
+     "|`composer run triggers`|Regenerate `triggers_list`, the list of triggers and filters.|",
+     "|`composer run seed`|Fill the site with sample content (see above; run it where the database is reachable, e.g. `ddev composer run seed -- --fresh`).|",
+     "|`composer release`|Build and verify the release archives in `dist/`.|",
+     "|`composer publish`|Release a new version on GitHub (see below).|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    173,
+    157,
+    167
+   ],
+   [
+    "replace",
+    173,
+    175,
+    167,
+    169,
+    [
+     " ddev chyrp-test # on MariaDB; or add pgsql or sqlite",
+     " ddev chyrp-test sqlite --filter SearchTest # PHPUnit's options work too"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    169,
+    170
+   ],
+   [
+    "replace",
+    176,
+    177,
+    170,
+    171,
+    [
+     " To run them on an existing site instead, by default the DDEV one:"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    171,
+    172
+   ],
+   [
+    "replace",
+    178,
+    179,
+    172,
+    173,
+    [
+     " CHYRP_TEST_LOGIN=admin CHYRP_TEST_PASSWORD=… composer test"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    173,
+    174
+   ],
+   [
+    "replace",
+    180,
+    181,
+    174,
+    175,
+    [
+     " Set `CHYRP_TEST_URL` to test another site. Without a login, only the tests for visitors run. The tests delete the posts and pages they create, but some switch modules on and off or change settings, and a test that fails can leave things behind. Some also expect a site set up as in CI. Don't run them on a site you care about."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    184,
+    175,
+    178
+   ],
+   [
+    "replace",
+    184,
+    185,
+    178,
+    179,
+    [
+     "Add what changed under an `## Unreleased` heading in CHANGELOG.md as you go. To release:"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    179,
+    180
+   ],
+   [
+    "replace",
+    186,
+    188,
+    180,
+    182,
+    [
+     " composer publish -- minor --dry-run # check everything first",
+     " composer publish -- minor # then do it"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    191,
+    182,
+    185
+   ],
+   [
+    "replace",
+    191,
+    192,
+    185,
+    186,
+    [
+     "Once the release is on `main`, it sends a `chyrp-release` repository dispatch, with the tag as `client_payload.tag`, to each repository you list in the `chyrp.notify` git setting (`git config --add chyrp.notify OWNER/REPO`), so a site or fork built on Chyrp can bring the release in."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    196,
+    186,
+    190
+   ],
+   [
+    "delete",
+    196,
+    197,
+    190,
+    190
+   ],
+   [
+    "equal",
+    197,
+    198,
+    190,
+    191
+   ],
+   [
+    "replace",
+    198,
+    199,
+    191,
+    192,
+    [
+     "Contributions are welcome: fork the repository, make your changes on a branch from `develop`, and open a pull request against `develop`. Please follow the coding style and read CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    192,
+    193
+   ],
+   [
+    "replace",
+    200,
+    201,
+    193,
+    194,
+    [
+     "Open work is tracked on the public Chyrp 2.x project board. Issues in **Ready** have acceptance criteria and are good to pick up. Report security problems privately; see SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    203,
+    194,
+    196
+   ],
+   [
+    "delete",
+    203,
+    204,
+    196,
+    196
+   ],
+   [
+    "equal",
+    204,
+    209,
+    196,
+    201
+   ],
+   [
+    "delete",
+    209,
+    210,
+    201,
+    201
+   ],
+   [
+    "equal",
+    210,
+    211,
+    201,
+    202
+   ],
+   [
+    "replace",
+    211,
+    212,
+    202,
+    203,
+    [
+     "Chyrp is free software under the MIT license; see COPYING."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "0ccfed074404+2": {
+  "fn": "brabao/DatabaseTUI",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "DatabaseTUI"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    9,
+    2,
+    4,
+    [
+     " A complete SQL IDE for your terminal, a CLI for your scripts and an MCP",
+     "server for your AI. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    4,
+    5
+   ],
+   [
+    "delete",
+    10,
+    11,
+    5,
+    5
+   ],
+   [
+    "equal",
+    11,
+    12,
+    5,
+    6
+   ],
+   [
+    "delete",
+    12,
+    13,
+    6,
+    6
+   ],
+   [
+    "equal",
+    13,
+    14,
+    6,
+    7
+   ],
+   [
+    "replace",
+    14,
+    19,
+    7,
+    10,
+    [
+     " CI",
+     " Latest release",
+     " License: MIT OR Apache-2.0"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    10,
+    11
+   ],
+   [
+    "replace",
+    20,
+    21,
+    11,
+    12,
+    [
+     "Also available in: Português (Brasil)."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    29,
+    12,
+    20
+   ],
+   [
+    "replace",
+    29,
+    30,
+    20,
+    21,
+    [
+     "Overview"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    21,
+    22
+   ],
+   [
+    "replace",
+    31,
+    32,
+    22,
+    23,
+    [
+     "The SQL IDE: a query in the editor, completion of table names and the plan of an EXPLAIN ANALYZE"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    37,
+    23,
+    28
+   ],
+   [
+    "replace",
+    37,
+    38,
+    28,
+    29,
+    [
+     "Command line"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    43,
+    29,
+    34
+   ],
+   [
+    "replace",
+    43,
+    44,
+    34,
+    35,
+    [
+     "The CLI: the list of tables, a query from a file printed as Markdown, and a delete refused because the CLI is read-only by default"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    35,
+    40
+   ],
+   [
+    "replace",
+    49,
+    50,
+    40,
+    41,
+    [
+     "MCP server"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    55,
+    41,
+    46
+   ],
+   [
+    "replace",
+    55,
+    56,
+    46,
+    47,
+    [
+     "An AI agent with the MCP server: it lists the tables, asks for the top customers and asks for approval before it writes a note on an order"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    47,
+    50
+   ],
+   [
+    "replace",
+    59,
+    75,
+    50,
+    66,
+    [
+     "- **Editor:** tabs and consoles, run the statement under the cursor or a selection, query parameters (`${id}`, `:name`, `$1`, `?`) asked when a query pasted from code runs, run just the subquery or CTE under the cursor, find and replace, a command palette. Editor",
+     "- **Results:** one result tab per statement, range selection, copy in eight formats and export. Results",
+     "- **Connections:** SQLite, PostgreSQL 13+, MySQL 8.0+ and MariaDB 10.6+, with TLS and a real server-side cancel. Connections",
+     "- **SSH tunnels:** reach a database through a bastion or a chain of them. SSH tunnels",
+     "- **Docker containers:** pick a PostgreSQL, MySQL or MariaDB container and the connection is filled in; its published port is looked up again on every connect. Docker containers",
+     "- **Transactions:** autocommit or manual mode per tab, with commit and rollback keys. Transactions",
+     "- **Production safety:** production connections confirm destructive statements. Production safety",
+     "- **Autocomplete and snippets:** keywords, functions, schemas, tables, columns, aliases and `JOIN … ON` clauses. Autocomplete and snippets",
+     "- **EXPLAIN:** the plan of a statement as a tree, with `EXPLAIN ANALYZE` that always rolls back. EXPLAIN",
+     "- **Format SQL:** lays out the file or the selected lines, changing only whitespace and keyword case. Format SQL",
+     "- **Output and session:** execution history, and tabs, connections and cursors that come back when you reopen the app. Output and history",
+     "- **AI agent:** ask about your data in plain language; the agent explores the database and runs SQL read-only, or in a transaction only you commit. Runs on Claude, GPT or Grok with your own key, on hundreds of models through OpenRouter, or on a local model with Ollama. AI agent",
+     "- **Command line and AI agents:** `databasetui query -c <connection> \"select …\"` and `connections`, `tables`, `describe`, read-only by default, JSON for agents. Command line",
+     "- **MCP server:** `databasetui mcp` serves your saved connections to Claude, Codex, ChatGPT, Grok and other MCP clients; writes only if you allow them. MCP server",
+     "- **Vim mode and mouse:** an optional vim keymap for the editor, with vim navigation in the panels; clicks, drags and the wheel in the panels and the editor. Vim mode, Mouse",
+     "- **Customization:** dark and light themes with your own colors, remappable keys, English and Brazilian Portuguese. Theme, Icons, Remapping keys, Language"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    88,
+    66,
+    79
+   ],
+   [
+    "replace",
+    88,
+    89,
+    79,
+    80,
+    [
+     "from source, Termux and uninstalling: Installation."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    98,
+    80,
+    89
+   ],
+   [
+    "replace",
+    98,
+    99,
+    89,
+    90,
+    [
+     "A demo database and a Docker server to try it on: First steps."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    90,
+    93
+   ],
+   [
+    "replace",
+    102,
+    103,
+    93,
+    94,
+    [
+     "One page per topic, in docs/en (Portuguese in docs/pt-BR), also"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    108,
+    94,
+    99
+   ],
+   [
+    "replace",
+    108,
+    112,
+    99,
+    103,
+    [
+     "- Overview — what DatabaseTUI is, what it can do and which platforms it runs on.",
+     "- Installation — the one-line installer, verifying a release, building from source, Termux, uninstalling.",
+     "- First steps — run it, open a demo SQLite database, send a first query, start a network database with Docker.",
+     "- FAQ — passwords, colors in tmux and SSH, `Ctrl+Alt+L` on KDE, keyboard or mouse only, uninstalling, language, where files live, the AI tab's models, cost and privacy."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    115,
+    103,
+    106
+   ],
+   [
+    "replace",
+    115,
+    130,
+    106,
+    121,
+    [
+     "- Connections — SQLite, PostgreSQL, MySQL and MariaDB: the connection form, TLS, passwords, testing a connection.",
+     "- SSH tunnels — reach a database through a bastion host with the built-in SSH client.",
+     "- Transactions — autocommit and manual modes, commit, rollback and closing with a transaction open.",
+     "- Production safety — mark connections as production and see where errors happened.",
+     "- Editor — tabs, running statements, query parameters, running part of a statement, find and replace, command palette, session and drafts.",
+     "- Autocomplete and snippets — what is suggested and when, and snippets, built-in and your own.",
+     "- Results — result tabs, selection, copy and export, filtering and searching, the value viewer.",
+     "- EXPLAIN — query plans as a tree, and `EXPLAIN ANALYZE` that rolls back.",
+     "- Format SQL — lay out SQL without changing what it means.",
+     "- Output and history — every run recorded, with row counts, filters and search.",
+     "- AI agent — the AI tab: the API key, choosing the model (Anthropic, OpenAI, xAI, OpenRouter or a local one with Ollama), Read-only and Free modes, what goes to the provider and the limits.",
+     "- Command line and AI agents — the CLI commands, access rules, passwords from the environment, output formats and exit codes.",
+     "- MCP server — register `databasetui mcp` in an MCP client, its permissions, tools and passwords.",
+     "- Vim mode — the vim keymap and what it supports.",
+     "- Mouse — what the mouse does in the panels and the editor."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    133,
+    121,
+    124
+   ],
+   [
+    "replace",
+    133,
+    137,
+    124,
+    128,
+    [
+     "- Theme — the dark or light palette, the color mode and single colors.",
+     "- Icons — emoji, Nerd Font glyphs or no icons.",
+     "- Remapping keys — change any shortcut in `config.toml`; the list of configurable names.",
+     "- Language — English or Brazilian Portuguese, and how the language is chosen."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    140,
+    128,
+    131
+   ],
+   [
+    "replace",
+    140,
+    144,
+    131,
+    135,
+    [
+     "- Keyboard shortcuts — every default key, by panel, with the vim and completion keys.",
+     "- Configuration — every key of `config.toml`, plus `snippets.toml` and `connections.toml`.",
+     "- Files and data — where settings, connections, workspace, history and session are kept.",
+     "- Known limitations — what databasetui does not do."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    150,
+    135,
+    141
+   ],
+   [
+    "replace",
+    150,
+    155,
+    141,
+    142,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    142,
+    143
+   ],
+   [
+    "replace",
+    156,
+    159,
+    143,
+    144,
+    [
+     "Licensed under either of Apache License 2.0 or MIT license"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "d1188db4dd3a+2": {
+  "fn": "AraneaDev/Nekyia",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "replace",
+    0,
+    2,
+    0,
+    1,
+    [
+     "Nekyia: Find the conversation you almost remember."
+    ]
+   ],
+   [
+    "equal",
+    2,
+    3,
+    1,
+    2
+   ],
+   [
+    "replace",
+    3,
+    7,
+    2,
+    3,
+    [
+     "Install · Documentation · Tool page"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    17,
+    4,
+    8,
+    [
+     "Release",
+     "CI",
+     "Tested on Linux, macOS",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    8,
+    11
+   ],
+   [
+    "replace",
+    20,
+    21,
+    11,
+    12,
+    [
+     "Finding a session by searching for retry tenant"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    36,
+    12,
+    27
+   ],
+   [
+    "delete",
+    36,
+    37,
+    27,
+    27
+   ],
+   [
+    "equal",
+    37,
+    40,
+    27,
+    30
+   ],
+   [
+    "delete",
+    40,
+    41,
+    30,
+    30
+   ],
+   [
+    "equal",
+    41,
+    46,
+    30,
+    35
+   ],
+   [
+    "replace",
+    46,
+    47,
+    35,
+    36,
+    [
+     "Search and filters · Client support"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    54,
+    36,
+    43
+   ],
+   [
+    "delete",
+    54,
+    55,
+    43,
+    43
+   ],
+   [
+    "equal",
+    55,
+    61,
+    43,
+    49
+   ],
+   [
+    "delete",
+    61,
+    62,
+    49,
+    49
+   ],
+   [
+    "equal",
+    62,
+    65,
+    49,
+    52
+   ],
+   [
+    "replace",
+    65,
+    66,
+    52,
+    53,
+    [
+     "Commands · Agent integration"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    53,
+    54
+   ],
+   [
+    "replace",
+    67,
+    69,
+    54,
+    55,
+    [
+     " Launch commands and screenshots "
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    55,
+    56
+   ],
+   [
+    "replace",
+    70,
+    81,
+    56,
+    67,
+    [
+     "|Client|Tier|Command Nekyia runs|",
+     "|---|---|---|",
+     "|Claude Code|Resume|`claude --resume <id>`|",
+     "|Codex|Resume|`codex resume <id>`|",
+     "|Antigravity CLI, agy|Resume|`agy --conversation <id>`|",
+     "|GitHub Copilot CLI|Resume|`copilot --resume=<id>`|",
+     "|Cursor|Resume|`cursor-agent --resume <id>`|",
+     "|opencode|Search|`opencode --prompt <brief>`|",
+     "|Kilo Code|Search|`kilo --prompt <brief>`|",
+     "|Codebuff / Freebuff|Freebuff: Resume, Codebuff: Search|`freebuff --continue <id> --cwd <cwd>` or `codebuff --cwd <cwd> <brief>`|",
+     "|goose|Search|`goose run -t <brief> -s`|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    67,
+    68
+   ],
+   [
+    "replace",
+    82,
+    83,
+    68,
+    69,
+    [
+     "indexing · picker · search · passage · scoped · empty · inspect · narrow"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    69,
+    70
+   ],
+   [
+    "replace",
+    84,
+    88,
+    70,
+    71,
+    [
+     " Source and roadmap "
+    ]
+   ],
+   [
+    "equal",
+    88,
+    99,
+    71,
+    82
+   ],
+   [
+    "delete",
+    99,
+    101,
+    82,
+    82
+   ],
+   [
+    "equal",
+    101,
+    103,
+    82,
+    84
+   ],
+   [
+    "replace",
+    103,
+    104,
+    84,
+    85,
+    [
+     "Documentation · Changelog · License"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    85,
+    86
+   ],
+   [
+    "replace",
+    105,
+    112,
+    86,
+    87,
+    [
+     "See the other Aranea tools."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

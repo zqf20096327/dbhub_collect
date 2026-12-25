@@ -4398,5 +4398,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "da8eb64ed5a1": {
+  "identity": {
+   "one_liner": "单机版开源算法交易平台，Tauri 桌面应用集成 OpenAlgo 与多经纪商接入。",
+   "review": "OpenAlgo Desktop 是 OpenAlgo web 的免费开源桌面版，在本地运行仪表盘、REST API、行情 WebSocket、策略模块、图表/剥头皮终端、期权工具和沙盒模式，无需自建服务器或安装 Python。凭证加密存储，密钥由用户密码锁定。面向希望在自有电脑上运行算法交易的个人交易者；应用须在有图形界面的登录会话中打开，关闭即停止交易。",
+   "highlights": [
+    "提供与 OpenAlgo web 相同的 REST API（/api/v1）和 WebSocket 行情接口，监听 127.0.0.1:5000 与 127.0.0.1:8765，兼容 TradingView、Amibroker、Chartink、Excel、Python SDK 及 MCP 客户端",
+    "连接 OpenAlgo web 支持的 40 家经纪商，含 Delta Exchange 和 CoinDCX 加密货币交易所",
+    "包含沙盒（分析器）模式，应用、API、webhook 与 MCP 客户端的订单进入沙盒而非经纪商；提供期权套件 17 项工具与内嵌 AI 对话代理"
+   ],
+   "use_cases": [
+    "在 Windows/macOS/Linux 桌面上本地运行算法交易，对接自有经纪商账户",
+    "将 TradingView、Amibroker、Chartink、Excel 或自写 Python 代码通过统一 Broker API 接入 40 家经纪商",
+    "通过沙盒模式先行验证策略信号，再切换至真实经纪商执行"
+   ]
+  },
+  "sha": "da8eb64ed5a1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10a30dc71154": {
+  "identity": {
+   "one_liner": "将 ioBroker 数据点历史数据存入 SQL 数据库的适配器",
+   "review": "ioBroker.sql 是 ioBroker 平台的适配器，将数据点的状态历史写入 SQLite、MySQL/MariaDB、PostgreSQL 或 MS SQL Server 数据库，供图表和脚本读取。适配器自动建库建表，按数据点逐个启用记录，并提供防抖、仅记录变化、保留时长等过滤选项。SQLite 无需额外安装；PostgreSQL 支持批量写入窗口与数据库端聚合，但崩溃时可能丢失一个窗口内的数据。",
+   "highlights": [
+    "支持 SQLite、MySQL/MariaDB、PostgreSQL 和 Microsoft SQL Server 四种数据库",
+    "适配器自动创建数据库和数据表，提供 Test connection 连接测试",
+    "内置数据浏览器标签页，以表格和图表展示已存储的值"
+   ],
+   "use_cases": [
+    "为 ioBroker 数据点持久化历史数据，供 vis 中的 Flot 或 eCharts 图表读取展示",
+    "使用内置数据浏览器查看和导出已记录的状态历史",
+    "在树莓派等 SD 卡存储设备上运行时，通过 PostgreSQL 写入窗口或降低 commit 持久性设置减少磁盘 I/O"
+   ]
+  },
+  "sha": "10a30dc71154",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8abe12fabe8": {
+  "identity": {
+   "one_liner": "基于 NestJS 的模拟余额钱包 API，提供七个路由",
+   "review": "一个模拟钱包 REST API，用 NestJS、Prisma 和 PostgreSQL 实现，支持注册、登录、充值、转账和交易排行查询，仅两个路由会改动余额，通过 JWT Bearer token 鉴权，并提供 Swagger UI 文档。README 明确说明无区块链和真实货币，且金额用浮点数存储、并发转账可能超支、token 不过期，适合作为演示或学习参考，不适合处理真实资金。",
+   "highlights": [
+    "提供七个路由，其中 POST /balance/topup 和 POST /transfer 会变更余额",
+    "除注册和登录外，其余接口需要 Authorization: Bearer token 认证",
+    "支持通过 npm 脚本或 Docker Compose 运行，Swagger UI 位于 /api"
+   ],
+   "use_cases": [
+    "学习 NestJS + Prisma + PostgreSQL 的后端项目结构",
+    "为配套前端 insignia-crypto-frontend 提供接口",
+    "需要模拟余额和转账功能的演示或测试环境"
+   ]
+  },
+  "sha": "c8abe12fabe8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e1906cc92bb": {
+  "identity": {
+   "one_liner": "纯 Object Pascal 实现的嵌入式关系数据库与块存储引擎体系",
+   "review": "ZDB2.0 是 Z 框架的开源数据库仓库，以纯 Object Pascal（Delphi/Free Pascal/Lazarus）实现，包含块存储引擎、对象/层级存储、线程存储引擎、DataSet+SQL+脚本层、事务/备份/压缩、服务层与命令行工具，并附带 46 个演示工程。面向使用 Delphi/FPC 的开发者。经 pmmake 构建在 Win64 下通过 Delphi 37 与 Lazarus 4.8 双编译器编译验证；Linux/macOS 未编译，未执行单元测试。以 GPL-3.0-or-later 分发。",
+   "highlights": [
+    "包含块存储引擎、对象/层级存储、线程存储引擎及 DataSet+SQL+脚本关系层，提供事务、备份与压缩能力",
+    "提供 Delphi .dpk 与 Lazarus .lpk 双版本组件包，注册 TZDB2DataSet 控件，并附带 46 个演示工程",
+    "README 记录 Win64 下 Delphi 37 与 Lazarus 4.8/FPC 3.2.2 共 46 个工程全部编译通过；Linux/macOS 编译与单元测试未验证"
+   ],
+   "use_cases": [
+    "在 Delphi 或 Lazarus 应用中嵌入 Pascal 源码级数据库引擎与关系层（DataSet/SQL/事务/备份）",
+    "需要带认证、Catalog 与 Tier 的客户端-服务端存储服务层的 Pascal 项目",
+    "通过 pmmake 与组件包在 Delphi/FPC 双工具链下构建和二次开发"
+   ]
+  },
+  "sha": "8e1906cc92bb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed43de03b8d7": {
+  "identity": {
+   "one_liner": "采集 YouTube 评论并做毒性评分与 EDA 分析的 ETL 流水线，附 Streamlit 仪表盘。",
+   "review": "该项目通过 YouTube Data API v3 抓取视频评论与元数据，经清洗、去重后用词典或 Detoxify 模型对每条评论打毒性分，结果写入 SQLite 与 CSV，并分析毒性随频道、主题和播放量的变化，用 Streamlit 展示。适合想学习 ETL+EDA 完整流程的学生和开发者。需自备 API key；默认词典后端无法识别讽刺与非英文评论，只采集一级评论。",
+   "highlights": [
+    "支持 lexicon（离线、无额外依赖）和 transformer（Detoxify 模型）两种毒性评分后端，通过环境变量切换",
+    "写入规范化 SQLite 数据库（videos 与 comments 一对多）及 CSV，仪表盘可离线读取已提交的数据库运行",
+    "提供按频道/主题的毒性率统计及视频播放量与毒性的 Spearman 相关性分析"
+   ],
+   "use_cases": [
+    "按视频 ID 或频道名批量采集评论并计算毒性分数",
+    "研究毒性评论在不同频道、主题和播放量下的分布",
+    "部署 Streamlit 页面交互式浏览结果或对自选文本评分"
+   ]
+  },
+  "sha": "ed43de03b8d7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

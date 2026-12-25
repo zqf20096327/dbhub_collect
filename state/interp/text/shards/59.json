@@ -3611,5 +3611,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "98c37f411b02": {
+  "identity": {
+   "one_liner": "自托管单作者博客系统，一个进程加两个 SQLite 文件，内置 MCP 服务器供 AI 代理操作",
+   "review": "Quire Ink 是面向单写作者的自托管博客引擎，文章存于本机两个 SQLite 文件，由单个进程提供服务，也可部署在 Cloudflare。写入基于 Markdown，发布时同步到站点、订阅 feed、邮件列表和可选的 Mastodon。内置 MCP 服务器，允许 AI 代理经令牌鉴权起草、定时和发布文章、清理垃圾评论。支持从 WordPress、Ghost、Substack、Medium 迁移并保留旧链接；不适合需要多角色与审稿流程的团队使用。",
+   "highlights": [
+    "内置 MCP 服务器，AI 代理可通过令牌经与后台相同的检查起草、定时、发布文章和管理评论",
+    "支持 WordPress、Ghost、Substack、Medium 导入（含图片与旧链接保留），一键导出为 Markdown 文件夹",
+    "提供四套主题、六组明暗配色、四种阅读字体与书页模式；主题为仅含 CSS、字体和图片的 zip 包"
+   ],
+   "use_cases": [
+    "个人写作者在自己租用的 VPS 或 Cloudflare 上长期运营单作者博客",
+    "希望通过 MCP 令牌让 AI 代理代为安装、写作、定时发布和流量统计的用户",
+    "从 WordPress、Ghost、Substack 或 Medium 迁移并保留原有链接的博客搬迁场景"
+   ]
+  },
+  "sha": "98c37f411b02",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10fa31551963": {
+  "identity": {
+   "one_liner": "自托管的 RAG 检索后端，将多种来源转为带引用的可检索文本段落，基于 FastAPI 与 Postgres。",
+   "review": "Pagelore 是基于 FastAPI 与 PostgreSQL 的检索服务，将文件、网页、S3、原始文本抽取、分块、嵌入后写入所选向量数据库，以 REST 或 MCP 返回带位置引用（页码、章节等）的段落。它只做检索层，不使用 LLM 生成答案，嵌入模型、向量库与重排器均可通过配置更换，适合为聊天机器人、Agent 等应用提供检索能力。要求 Python 3.10+，提供 run.sh 与 Docker Compose 启动方式。",
+   "highlights": [
+    "支持 24 种加载器与 266 种文件扩展名，含网页整站抓取（遵循 robots.txt）、S3 兼容存储同步与 ZIP/TAR 展开",
+    "提供向量、BM25 关键词与混合搜索（RRF 融合）、13 种重排器、small-to-big 检索、元数据过滤、查询改写（HyDE 等）以及基于 Personalized PageRank 的知识图谱检索（实体可由 GLiNER 或规则提取，不依赖 LLM）",
+    "支持 9 种向量数据库与 18 种嵌入提供方、12 种分块策略、按文档的用户/组权限、三档作用域的 API 密钥、内置评估（hit rate/MRR/nDCG 等）与 Prometheus/OpenTelemetry 可观测性"
+   ],
+   "use_cases": [
+    "为自建聊天机器人或 Agent 提供带页码/章节引用的检索服务，可经 MCP 接入 Claude、Cursor、VS Code 等工具",
+    "自托管部署，通过按文档权限控制检索可见范围，服务多用户文档查询场景",
+    "在自己的数据上生成测试问题并比较不同搜索配置（hit rate、MRR、nDCG、召回率、延迟）"
+   ]
+  },
+  "sha": "10fa31551963",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "16c4b35223ca": {
+  "identity": {
+   "one_liner": "自托管家务与家庭维护周期任务追踪器，单容器运行并内置 MCP 服务器",
+   "review": "Gunkly 是一个自托管的家庭事务与住宅维护循环任务追踪器，用 Go 和 Svelte 编写，支持 SQLite 或 PostgreSQL，以 Docker Compose 单容器部署，无遥测。它管理任务周期、轮值与提醒，项目当前处于 beta（pre-1.0），README 建议升级前备份并固定版本标签。",
+   "highlights": [
+    "支持按 N 天/周/月/年或日历规则（如每月最后一个周一）排期，可轮流分配、延后、跳过、暂停与撤销完成",
+    "提醒渠道含 Web Push、邮件及经 Shoutrrr 的 Discord/Slack/Telegram/ntfy 等，支持免打扰时段与送达重试日志",
+    "提供 Home Assistant 集成、REST API、iCal 日历订阅和内置 MCP 服务器，可配置范围化 API 令牌；另有 Argon2id、passkey、TOTP 与 OpenID Connect SSO 等认证选项"
+   ],
+   "use_cases": [
+    "家庭成员共同维护周期性家务（如清洁滤网、除水垢、清理排水槽）并自动轮值提醒",
+    "经 Home Assistant、脚本或支持 MCP 的 AI 助手查询并勾选完成家务",
+    "自托管小型社区实例（SQLite）或较大实例（Postgres），通过反向代理提供 HTTPS 访问"
+   ]
+  },
+  "sha": "16c4b35223ca",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28238fb98742": {
+  "identity": {
+   "one_liner": "企业法务管理平台，融合 RAG 溯源 AI 助手、合同全生命周期审批与纠纷案件管理",
+   "review": "面向企业法务与业务人员的法务管理平台，包含 AI 法律助手、合同全生命周期、智能合同分析、法律知识中心与纠纷案件等模块。后端基于 Java 21 与 Spring Boot 4，前端使用 Vue 3，移动端采用 uni-app 编译为 H5、App 及小程序。检索采用内置 BM25、TF-IDF 余弦与 RRF 融合实现，未接入 embedding 服务；未配置 LLM 密钥时自动降级为本地规则模式。",
+   "highlights": [
+    "提供 RAG 可溯源的 AI 法律助手，混合检索（BM25 + TF-IDF 余弦 + 图谱 + RRF），引用回查法条原文，未命中自动剔除",
+    "支持合同全生命周期（起草/版本/审批/用印/归档）、DOCX/PDF 解析、报告与 Excel 台账生成（Apache POI + PDFBox）",
+    "支持 MySQL 8.0 与 openGauss 双库，通过 opengauss profile 一键切换；Redis 可选，未启用时降级为进程内缓存"
+   ],
+   "use_cases": [
+    "企业内部合同起草、单步审批与用印归档流程管理",
+    "法律条文与知识库检索咨询，需要 AI 回答附带法条溯源的场景",
+    "纠纷案件的分级上报、法律审核与意见书导出"
+   ]
+  },
+  "sha": "28238fb98742",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

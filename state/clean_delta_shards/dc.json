@@ -45547,5 +45547,598 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "24991f0f3233+2": {
+  "fn": "guhcostan/tilework",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Tilework: a lightweight, open source virtual office"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    11,
+    2,
+    7,
+    [
+     " License: AGPL-3.0",
+     " CI",
+     " GitHub stars",
+     " Docker image on GHCR",
+     " Status: alpha"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    13,
+    8,
+    9,
+    [
+     " Tilework "
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    9,
+    10
+   ],
+   [
+    "replace",
+    14,
+    18,
+    10,
+    12,
+    [
+     " A lightweight, open source, self-hosted 2D virtual office. ",
+     " Walk around a pixel-art map, meet your team and talk with proximity audio and video, without burning CPU, RAM, GPU or bandwidth."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    12,
+    13
+   ],
+   [
+    "replace",
+    19,
+    28,
+    13,
+    20,
+    [
+     " Live demo ·",
+     " Website ·",
+     " Docs ·",
+     " Quick start ·",
+     " FAQ ·",
+     " Status ·",
+     " Contributing"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    31,
+    20,
+    23
+   ],
+   [
+    "replace",
+    31,
+    32,
+    23,
+    24,
+    [
+     "**Try it now:** the **live demo** runs on a free Oracle Cloud VM (1 GB of RAM, so be gentle). No sign-up beyond a name; anyone can join, and the map, office chat and whiteboards reset every 6 hours. Open it in two browser profiles and walk the avatars together to see a call start."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    24,
+    25
+   ],
+   [
+    "replace",
+    33,
+    34,
+    25,
+    26,
+    [
+     "> **MVP / alpha.** The whole loop works and is tested in real browsers: avatars, movement, proximity audio and video through a real SFU, private meeting rooms, screen sharing, chat, invites, an admin map editor and a Docker install. **Capacity is not established yet**: on the free 1 GB demo VM a single run over the internet stayed smooth at 100 bots and saturated at 500, and only small calls (4 people with video, 20 in audio groups) ran clean. Read Status before you rely on anything. Tilework is an independent open source alternative to Gather and is not affiliated with the original Gather product."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    41,
+    26,
+    33
+   ],
+   [
+    "replace",
+    41,
+    42,
+    33,
+    34,
+    [
+     "- **A world server that does less work.** One Go goroutine owns each office. A spatial grid and areas of interest mean a player is only ever compared with the people near them, updates are batched at 10-15 Hz, and because walking is deterministic the server sends *state changes* instead of a position stream (about 5x less traffic than the first version in our local runs, see decision 0006)."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    44,
+    34,
+    36
+   ],
+   [
+    "replace",
+    44,
+    45,
+    36,
+    37,
+    [
+     "- **Real media infrastructure, used sparingly.** Audio and video go through a self-hosted LiveKit SFU. Rooms are small and created on demand, tokens are scoped to a single room and access is revoked on the server when you leave."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    37,
+    38
+   ],
+   [
+    "replace",
+    46,
+    51,
+    38,
+    41,
+    [
+     " In-game screenshot: three avatars in the social area with couches, a rug and a table",
+     " In-game screenshot: an avatar walking through the desk area",
+     " In-game screenshots (UI hidden). The look is an original take on a 2000s handheld-RPG style, see Art style. "
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    41,
+    42
+   ],
+   [
+    "replace",
+    52,
+    56,
+    42,
+    44,
+    [
+     " The starter office: reception, twelve individual desks, four meeting rooms and a social area",
+     " The starter office: reception, individual desks, four meeting rooms with different access rules and a social area. This image is baked by the game itself. "
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    44,
+    47
+   ],
+   [
+    "replace",
+    59,
+    86,
+    47,
+    74,
+    [
+     "|||",
+     "|---|---|",
+     "|**Proximity conversations**|Audio and video start when you get close and stop when you leave, with hysteresis and small groups.|",
+     "|**Consent and status**|Nothing is captured before you opt in. Available, busy, away and invisible; busy never joins a call automatically.|",
+     "|**Avatars**|Procedural pixel-art characters with big heads and a three-frame walk cycle: skin, six hairstyles, hair colour, shirt, trousers.|",
+     "|**Look**|16 px tiles, outlined and shaded props, textured floors and walls, dialog-window UI and a pixel font. All original.|",
+     "|**World**|Keyboard movement with collisions, camera follow, animation, prediction for you and dead-reckoned movement for others.|",
+     "|**Getting around**|Run with Shift or toggle it with R (2x speed); double-click any spot to run there along a path the server finds; \"Walk to\" anyone from the people panel.|",
+     "|**Pets**|Pick a companion (cat, dog, bunny, fox, chick, slime, owl, axolotl) that walks your trail a step behind, goes around corners with you and sits beside you when you stop. Drawn by code, animated locally: zero bandwidth.|",
+     "|**Presence**|Wave at anyone in the office (they can run straight to you), raise your hand (H), set a status note, dance (Z). Busy means do not disturb.|",
+     "|**Minimap**|The whole office at a glance with live head counts per area; click to run there (M toggles).|",
+     "|**Phones and tablets**|An on-screen movement pad appears on touch screens. Optional sounds and desktop notifications for waves, knocks and direct messages.|",
+     "|**Announcements and help**|Administrators can send a banner to everyone online (audited, never stored). Press ? for every shortcut. Turn anyone in a call down or mute them for yourself only.|",
+     "|**Meeting rooms**|Map areas with explicit access rules (open, members, admins, list) enforced by the server.|",
+     "|**Lockable rooms and knocking**|Anyone inside can lock a room; outsiders knock and are let in one at a time; empty rooms unlock themselves.|",
+     "|**Private offices**|Six small offices behind a hall, each with its own call. A free office is open and lockable; an administrator assigns one to a person from the editor, and from then on only the owner (and admins) walk in, while visitors knock and the owner decides.|",
+     "|**Reactions**|Seven quick emotes over your avatar, keys 1-7.|",
+     "|**Interactive objects**|Notes, embedded sites and images (press X nearby), drawn by code and editable by admins.|",
+     "|**Follow and portals**|Server-guided following with request-to-lead, and portals that teleport across the office.|",
+     "|**Spotlight**|Step on the pad to broadcast audio, video and screen share to the whole office.|",
+     "|**Shared whiteboards**|Collaborative pen and text boards that persist and survive restarts.|",
+     "|**Chat**|Office (last messages are kept), conversation and direct messages (never stored), with links, times and an unread count per chat. Enter writes, Escape goes back to walking.|",
+     "|**Invites, roles and administration**|Administrators mint, list and revoke invite links, promote or demote members, remove people and read an activity log; production joins require an invite.|",
+     "|**Office editor**|Administrators paint walls, place objects, draw meeting rooms with access rules and assign desks; changes go live for everyone and persist.|",
+     "|**Profile**|Change your name and avatar any time.|",
+     "|**Screen sharing**|Inside a live conversation, up to 1080p with cheap low layers for small tiles; expand over the map, full screen or picture-in-picture; a badge shows who is presenting.|",
+     "|**Self-hosted**|One Go binary, SQLite in WAL mode, LiveKit. No paid service required.|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    74,
+    75
+   ],
+   [
+    "replace",
+    87,
+    91,
+    75,
+    77,
+    [
+     " Six pixel-art avatars ",
+     " An avatar walking in four directions"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    96,
+    77,
+    82
+   ],
+   [
+    "replace",
+    96,
+    97,
+    82,
+    83,
+    [
+     "**1. Use the live demo.** Nothing to install."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    107,
+    83,
+    93
+   ],
+   [
+    "replace",
+    107,
+    108,
+    93,
+    94,
+    [
+     "For a real server, the production Compose file uses the prebuilt image `ghcr.io/guhcostan/tilework` (linux/amd64 and linux/arm64) and adds automatic HTTPS (Caddy), a LiveKit media server and invite-only joins. Follow the self-hosting guide; it also shows how to try it without owning a domain."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    124,
+    94,
+    110
+   ],
+   [
+    "replace",
+    124,
+    127,
+    110,
+    113,
+    [
+     "cd server && go test -race ./... # world simulation, store, media",
+     "cd web && pnpm exec tsc --noEmit # type-check the client",
+     "cd e2e && pnpm install && node run.mjs # real Chrome + real LiveKit, own server and database"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    129,
+    113,
+    115
+   ],
+   [
+    "replace",
+    129,
+    130,
+    115,
+    116,
+    [
+     "More in the getting started guide, including every environment variable."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    133,
+    116,
+    119
+   ],
+   [
+    "replace",
+    133,
+    134,
+    119,
+    120,
+    [
+     "**Is it an open source Gather alternative?** It is an independent, AGPL-3.0 project inspired by the classic Gather experience, with no affiliation and no shared code, maps, sprites or branding. If you want a 2D virtual office with proximity video that you host and inspect yourself, that is the use case. How it compares with WorkAdventure, SkyOffice, Open Office For All and Gather itself."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    137,
+    120,
+    123
+   ],
+   [
+    "replace",
+    137,
+    138,
+    123,
+    124,
+    [
+     "**How many people can it hold?** We do not claim a number yet. One run on the free 1 GB Oracle VM, loaded over the internet, was smooth at 100 bots, slower in the worst cases at 200 and saturated at 500; a 4-person video call and 20 people in audio groups were clean, larger media runs lost packets. Details in Benchmark results."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    124,
+    125
+   ],
+   [
+    "replace",
+    139,
+    140,
+    125,
+    126,
+    [
+     "**Is anything recorded?** No. Audio, video and screen shares only pass through the media server, direct and conversation chat are never stored, and nothing is captured before you opt in. The office chat keeps its last 500 messages. See Privacy and security."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    126,
+    127
+   ],
+   [
+    "replace",
+    141,
+    142,
+    127,
+    128,
+    [
+     "More answers in the FAQ. AI assistants and tools can read a summary of the whole project at llms.txt or every doc page in one file at llms-full.txt."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    147,
+    128,
+    133
+   ],
+   [
+    "replace",
+    147,
+    164,
+    133,
+    150,
+    [
+     " subgraph Browser",
+     " UI[React UI]",
+     " W[PixiJS world]",
+     " LK[LiveKit client]",
+     " end",
+     " subgraph Server[Go server]",
+     " WORLD[Authoritative world spatial grid + interest areas]",
+     " TOK[Token issuer]",
+     " end",
+     " DB[(SQLite WAL)]",
+     " SFU[LiveKit SFU]",
+     " UI --- W",
+     " W <-- WebSocket --> WORLD",
+     " WORLD --> DB",
+     " WORLD --> TOK",
+     " TOK -. scoped tokens / remove user .-> SFU",
+     " LK <-- WebRTC --> SFU"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    166,
+    150,
+    152
+   ],
+   [
+    "replace",
+    166,
+    167,
+    152,
+    153,
+    [
+     "World state, durable data and media transport are deliberately separate, so the media server can move to its own host and offices can be spread across instances later. Details: architecture and the decision records."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    170,
+    153,
+    156
+   ],
+   [
+    "replace",
+    170,
+    171,
+    156,
+    157,
+    [
+     "Last updated 2026-12-24. Unless a line says otherwise, everything below was executed on macOS (Apple M1 Pro), Go 1.26.5, Google Chrome with fake camera and microphone, LiveKit 1.13.7. The browser suite and the Go tests were run again on 2026-12-24 in a Linux container. Details and the exact counts: Status."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    157,
+    158
+   ],
+   [
+    "replace",
+    172,
+    173,
+    158,
+    159,
+    [
+     "Planned next: breakout rooms, a stage, audio-only areas set by administrators and a lounge, see the Roadmap. Hosted plans are being planned on top of the open source project: Business model."
+    ]
+   ],
+   [
+    "equal",
+    173,
+    174,
+    159,
+    160
+   ],
+   [
+    "replace",
+    174,
+    191,
+    160,
+    177,
+    [
+     "|Area|State|",
+     "|---|---|",
+     "|Web client languages|English (default) and Simplified Chinese. Open the office with `?lang=zh-CN` to try it.|",
+     "|Tilework identity: app, site, module, CLI, configuration, metrics and deployment names|**renamed and verified locally**; see Status and migration instructions|",
+     "|Go tests (world rules, proximity groups, dead reckoning, map reload, store, media tokens and reconciliation), also with the race detector|**pass**|",
+     "|Search engine visibility: private offices answer `noindex`, the public demo can be listed; titles, structured data and sitemap of the site are checked on every build|**pass**; the IndexNow submission after a deploy is **not run** yet, see Status|",
+     "|Real-browser suite (Chrome + real LiveKit): proximity calls with real audio/video RTP, consent and busy, private rooms, screen share, invites and admin-only actions, map editor, chat and profile, token replay/tamper/expiry attacks, reconnection and restart persistence, member administration, an automated accessibility audit (axe-core), reactions/objects/follow/portals/lockable rooms/whiteboards, spotlight broadcasts with real RTP, running and walk-to, pets, shared-screen view controls, waves, raised hands, status notes, the minimap and the touch pad, administrator announcements, the shortcuts help, per-person call volume and private offices (assign, knock, let in, shared call), everyday use on small windows and an emulated phone|**pass**|",
+     "|Movement under 0-120 ms of injected input jitter (never drawn stepping back, server and client stop on the same pixel at walls) and render on demand (a still office draws ~4 FPS, changes are drawn at once)|**pass** locally; not yet on the public demo, see Status|",
+     "|World tick microbenchmark (300 players) 1.99 -> 0.52 ms; idle browser renderer + GPU CPU about 26 % -> 9 % of a core|**measured once on an M1 Pro**, not a capacity claim (efficiency)|",
+     "|Gauntlet regression checks: chat composer survives repeated sends; small-screen chat controls and expanded reactions are clickable; pet trail, catch-up and resting visibility|Local results and limitations in Status; review procedure|",
+     "|Docker: image builds, Compose local stack passes the browser scenarios, production mode in the container refuses insecure config and requires invites|**verified locally**|",
+     "|Production Compose (Caddy, TLS, LiveKit) on a public host: the public demo on an Oracle Always Free micro VM, real audio/video over UDP across the internet|**verified** (one smoke run, 2 people); TURN relay through UDP-blocked networks and load on that host are **not tested**|",
+     "|Load, scenario A (no media, up to 1,000 bots) and a 500-client mass reconnect|**run locally, generator on the same host**: not a capacity claim, see results|",
+     "|Media through a real SFU with synthetic Opus/VP8 (scenarios B and D, a scaled C): clean up to 40 people in calls, 20-person meeting with 6-video cap and a screen share, all 0 % loss|**run locally, generator on the same laptop**; full-size C (100 people) attempted and **invalid** on one machine|",
+     "|The same load on the free Oracle micro VM (production stack, generator on another machine over the internet): 500 bots joined with nothing kicked; 100 smooth, 200 working with slower worst cases, 500 saturated; one 4-person video call and 20 people in audio groups clean, larger media runs lost packets (most likely the VM's capped CPU; the generator side was not measured)|**measured once** (results); not a capacity claim|",
+     "|TURN through restrictive networks, two-hour soak (a 10-minute presence soak was run), browser FPS on the *reference* laptop (an M1 Pro reaches 60 FPS with 300 bots around), the 2 vCPU / 4 GB reference server|**not run**|",
+     "|Cost numbers|**formula only** (bench/cost.py); no prices verified|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    194,
+    177,
+    180
+   ],
+   [
+    "replace",
+    194,
+    195,
+    180,
+    181,
+    [
+     "Remote movement latency p95 below 150 ms (locally about 65 ms on loopback; not yet measured across a network), about 60 FPS on a laptop with integrated graphics (30 FPS or better in economy mode) and no unexplained memory growth. See Efficiency and benchmarks."
+    ]
+   ],
+   [
+    "equal",
+    195,
+    199,
+    181,
+    185
+   ],
+   [
+    "replace",
+    199,
+    207,
+    185,
+    193,
+    [
+     "server/ Go: HTTP + WebSocket, authoritative world, SQLite, LiveKit integration, load generator",
+     "web/ TypeScript + React + Vite + PixiJS client",
+     "e2e/ real-browser end-to-end tests and art generation",
+     "bench/ benchmark scripts, raw results and the cost model",
+     "deploy/ Dockerfile, Compose files (local and production), Caddyfile",
+     "site/ landing page and docs site (GitHub Pages)",
+     "docs/ documentation sources and architecture decision records",
+     "scripts/ local development stack"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    210,
+    193,
+    196
+   ],
+   [
+    "replace",
+    210,
+    215,
+    196,
+    197,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    197,
+    198
+   ],
+   [
+    "replace",
+    216,
+    221,
+    198,
+    199,
+    [
+     "- Code: **AGPL-3.0** (LICENSE), with no additional restrictions on commercial use."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

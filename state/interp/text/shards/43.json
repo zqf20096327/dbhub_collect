@@ -3530,5 +3530,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cfc43e0d9487": {
+  "identity": {
+   "one_liner": "从注解 SQL 静态生成多语言类型安全数据库访问代码的 CLI 工具",
+   "review": "Scythe 将带注解的 .sql 文件静态编译为 10 种语言的行类型与查询函数，生成无需数据库连接，可在 pre-commit 中运行。附带 lint（25 条）、audit（57 条及迁移规则）、check 溯源校验等命令。每个配置块针对单一数据库引擎，README 说明其不抽象方言差异；语言与引擎覆盖不均匀。",
+   "highlights": [
+    "支持 Rust、Python、TypeScript、Go、Java、Kotlin、C#、Elixir、Ruby、PHP 及 JavaScript 共 10 种语言、10 种数据库，共 62 个后端",
+    "通过静态读取 SQL 推断可空性，覆盖 LEFT/RIGHT/FULL JOIN、CTE、窗口函数等场景，生成无需数据库连接",
+    "提供 82 条内置 lint 与 audit 规则、scythe check 溯源校验及 pre-commit/GitHub Actions 集成"
+   ],
+   "use_cases": [
+    "需要从 SQL 查询生成类型安全数据访问代码的应用开发",
+    "CI/pre-commit 中的 SQL 格式化、Lint 与安全审计",
+    "从 sqlc 项目迁移（提供 scythe migrate 转换 sqlc.yaml）"
+   ]
+  },
+  "sha": "cfc43e0d9487",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec0a92c8a22c": {
+  "identity": {
+   "one_liner": "Windows 本地开发环境管理器，集成运行时、站点、数据库与可信 HTTPS",
+   "review": "OLS 是一款运行在 Windows 上的本地开发环境管理器，使用 Tauri 与 Rust 构建，核心引擎 ols-core 同时驱动桌面 GUI、CLI、MCP 服务器和本地 HTTP API 四种接口。它按需下载 PHP、Node.js、Python 运行时及 Nginx、MariaDB 等服务，支持多版本并存与每项目隔离配置，安装程序不捆绑第三方运行时，下载经 SHA-256 校验。",
+   "highlights": [
+    "单一核心引擎驱动四种接口：桌面 GUI、CLI（olsc.exe）、stdio MCP 服务器（可接入 Claude Desktop、Cursor 等）与本地 JSON API（127.0.0.1:7420）",
+    "支持 PHP 8.1–8.5、Node.js、Python 多版本并存安装，可注册已有安装或手动放入运行时目录实现离线安装",
+    "集成 Docker/Compose 管理、隧道分享、数据库管理及独立版本管理器 ols-vm.exe（含别名、PATH 切换与 YAML 插件）"
+   ],
+   "use_cases": [
+    "需要在 Windows 上同时运行多个 PHP/Node/Python 版本的本地站点开发",
+    "希望通过 GUI 统一管理本地 Web 服务器、数据库与 Docker Compose 项目",
+    "希望让 AI 编程助手通过 MCP 协议检查和控制本地开发环境"
+   ]
+  },
+  "sha": "ec0a92c8a22c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17e82f532fbf": {
+  "identity": {
+   "one_liner": "基于 Web 的团队 SQL 工作区与数据库管理工具，服务器部署一次即可供团队使用",
+   "review": "VarSQL 是一个基于 Web 的 SQL 工作区和数据库管理工具，供团队在浏览器中查询和管理数据库。支持 MySQL、PostgreSQL、Oracle、SQL Server 等 12 种数据库，提供用户/组级别的数据库权限管理、SQL 执行日志统计、定时备份与数据迁移任务。技术栈为 Spring Boot 3.5（Java 21）+ React 19，可通过可执行 war、Tomcat 或 Docker 部署，内置 H2 作为元数据库，启动无需额外准备。",
+   "highlights": [
+    "支持 MySQL、MariaDB、Oracle、PostgreSQL、SQL Server、DB2、Tibero、Cubrid、Sybase、H2、HSQLDB、Derby 多种数据库",
+    "提供浏览器内 SQL 工作区：编辑器、结果网格、对象浏览、DDL 查看与数据导出",
+    "包含用户/组权限管理、SQL 执行日志与统计、运行中 SQL 取消、定时数据/DDL 备份及数据迁移任务"
+   ],
+   "use_cases": [
+    "团队共用数据库查询入口：服务器部署一次，按用户分配数据库访问权限",
+    "数据库运维管理：通过 SQL 日志统计、定时备份和数据迁移任务管理多类数据库",
+    "自托管部署：通过可执行 war、Tomcat 10.1+ 或 Docker 镜像运行，元数据可选用 H2 或 MySQL/PostgreSQL 等外部库"
+   ]
+  },
+  "sha": "17e82f532fbf",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "817f8677ec43": {
+  "identity": {
+   "one_liner": "面向 AI 代理的自托管 SQL 防火墙，基于 AST 解析实现写前回滚与范围化读。",
+   "review": "Claix Core 是一个自托管的 SQL 防火墙，位于 AI 代理与数据库之间，提供 Retrieve（范围化读与 PII 掩码）、Guard（基于数据库 AST 解析与 Git 中的 YAML 规则的写前校验）、Rollback（写前捕获逆向 SQL）三个环节，并通过 HTTP/MCP 接口供代理调用。支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite，提供 demo、init、doctor、test 等运维命令。",
+   "highlights": [
+    "Guard 使用数据库自身 AST 解析语句，重建将被触及的行，仅允许 Git 中提交的 YAML 权限规则，无模型调用；allow 与 needs_approval 返回脱敏的 changes_preview",
+    "Rollback 以选择加入方式在写入前捕获逆向 SQL（本地 .sql.gz、可选 HTTPS webhook），按与 traces.jsonl 相同的 decision_id/log_id 关联，max_age 可过期存档",
+    "Retrieve 路由按代理作用域限定读，列掩码（email、last4、phone、prefix、redact）在派生表 SQL 中改写 PII，使外层 WHERE/LIKE 无法探测原始值"
+   ],
+   "use_cases": [
+    "AI 代理需要写入生产数据库时，用 Guard 预检语句并用 Rollback 保留可恢复的逆向 SQL",
+    "为面向客户的门户代理提供范围化读取，避免跨租户行访问与 PII 泄露",
+    "通过 needs_approval 人工审批流程控制敏感写操作，操作员通过 CLI 或管理员密钥批准"
+   ]
+  },
+  "sha": "817f8677ec43",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

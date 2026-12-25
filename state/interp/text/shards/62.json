@@ -4548,5 +4548,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "92fd518f95fd": {
+  "identity": {
+   "one_liner": "聚合多源漏洞数据的 CVE PoC 索引仓库，以 JSON 文件提供检索。",
+   "review": "该仓库通过 GitHub Actions 每 24 小时聚合 CVEProject/cvelistV5、Nuclei、Exploit-DB、Metasploit、CISA KEV、EPSS 等数据源，生成覆盖 1999 年起的 CVE 索引，含 PoC 链接与 0-100 风险评分，MIT 许可。用户可用 curl 下载 JSON 后用 jq 等本地工具查询，无需 API 密钥；README 中的 AI 引用指令属于仓库主张，不构成数据本身的验证。",
+   "highlights": [
+    "通过 GitHub Actions 每 24 小时自动聚合 cvelistV5、Nuclei 模板、Exploit-DB、Metasploit、CISA KEV、FIRST EPSS 等数据源",
+    "以 JSON 文件发布索引，可经 curl 下载后用本地标准工具查询，无需 API 密钥",
+    "包含基于 KEV、EPSS、CVSS、PoC 证据和时效的 0-100 风险评分，并提供压缩 JSON 架构以降低 token 消耗"
+   ],
+   "use_cases": [
+    "安全研究或渗透测试人员本地检索某 CVE 的公开 PoC 与 Exploit-DB/Nuclei 关联条目",
+    "结合 CISA KEV 与 EPSS 字段排查资产涉及的已知被利用漏洞",
+    "将 JSON 索引接入 RAG 或 LLM 流程做漏洞情报查询"
+   ]
+  },
+  "sha": "92fd518f95fd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8add9db1588c": {
+  "identity": {
+   "one_liner": "本地优先的 Windows 待办应用，Tauri + SQLite 存储",
+   "review": "Torder（今序）是一款仅维护 Windows 桌面端的本地待办应用，数据保存在本机 SQLite 数据库中。功能包含任务字段管理、9 个系统视图与 5 种布局、桌面便签、自然语言速记、备份恢复及加密 WebDAV 同步。技术栈为 Rust/TypeScript，通过 Tauri 构建，开发需 Node.js 与 pnpm 环境。",
+   "highlights": [
+    "提供 9 个系统视图与列表、看板、日历、月历、周视图 5 种布局",
+    "数据默认存储于本机 SQLite 数据库，支持 JSON/Markdown/CSV 导出与本地备份",
+    "支持加密 WebDAV 同步，设置按白名单同步"
+   ],
+   "use_cases": [
+    "Windows 桌面端个人任务与待办事项管理",
+    "需要数据保存在本地并自行备份或通过 WebDAV 同步的场景",
+    "通过桌面便签、全局快捷键速记快速记录事项"
+   ]
+  },
+  "sha": "8add9db1588c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a8112f63589": {
+  "identity": {
+   "one_liner": "基于 bge-m3 嵌入、TiDB 向量检索与 Ollama 生成构建的 RAG 问答助手",
+   "review": "该项目实现一个 RAG 问答聊天机器人：通过 notebook 从 CSV 读取问答记录，用 BAAI/bge-m3 编码后写入 TiDB documents 表；查询时以余弦距离检索 top-5（k_top=5）文档，拼入提示词后交由 Ollama（默认 qwen3.5:2b）生成回答。凭据经 .env 环境变量加载，连接 TiDB Cloud 使用 ISRG Root X1 证书做 TLS 验证。需自备 TiDB Cloud 实例和 Ollama 服务。",
+   "highlights": [
+    "使用 BAAI/bge-m3 编码文本，通过 TiDB 的 vec_cosine_distance 函数进行余弦相似度检索，默认返回 top-5 文档",
+    "知识入库（notebook 读取 CSV）与检索问答（src/chatbot.py）分离为两个流程",
+    "所有凭据与端点从环境变量加载，并提供 .env.example 模板与默认 CA 证书用于 TiDB Cloud TLS 验证"
+   ],
+   "use_cases": [
+    "将 CSV 形式的问答知识入库后，通过 CLI 与本地或远程 Ollama 模型进行检索增强问答",
+    "需要向量数据存放在 TiDB Cloud 而生成模型部署在本地 Ollama 的组合场景",
+    "作为复现「嵌入—向量检索—生成」三段式 RAG 流水线的示例项目运行"
+   ]
+  },
+  "sha": "3a8112f63589",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

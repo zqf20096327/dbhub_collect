@@ -3945,5 +3945,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4b3bd783bbb5": {
+  "identity": {
+   "one_liner": "本地运行的 AI API 网关，聚合多订阅与密钥供各 Agent 共用",
+   "review": "TPX（基于 yetone/magpie 的分支）在 127.0.0.1:9208 运行本地网关，把用户购买的 Claude、ChatGPT、Gemini、GLM 等订阅计划与 API 密钥汇入同一池，供 Claude Code、Codex 等多个 Agent 使用，并支持配额耗尽时切换到下一账号或路由组。面向使用多个 Agent 或多个服务商/账号的用户；单一 Agent 单一计划者无需它。用 Rust/TypeScript 编写，提供 CLI 与图形界面。macOS 包未经 Apple 签名公证；默认关闭隐私掩码与订阅账号发现，均需手动开启。",
+   "highlights": [
+    "网关支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 和 Gemini 四种协议，并在其间双向转换（含流式、工具调用与推理内容）",
+    "支持路由组与基于优先级的账号切换：一个配额耗尽后自动转到同服务商下一账号或其他模型/服务商",
+    "隐私掩码功能在本机对提示中的密钥、令牌、邮箱等做占位符替换并在回复中还原，仅在内存保存，不落盘；默认关闭"
+   ],
+   "use_cases": [
+    "多个 AI 编码 Agent（如 Claude Code、Codex、Gemini CLI）需要共用多份订阅计划或 API 密钥",
+    "需要在某账号配额耗尽时自动切换到其他账号或模型/服务商以继续运行",
+    "希望在提示词离开本机前对密钥、令牌等敏感值做掩码处理"
+   ]
+  },
+  "sha": "4b3bd783bbb5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a5fcffc20020": {
+  "identity": {
+   "one_liner": "面向 Ubuntu VPS 的开源 Web 托管控制面板，一条命令安装。",
+   "review": "RAYXO 是一个运行在 Ubuntu 24.04 LTS 上的开源主机控制面板，采用 AGPL-3.0 许可，包含 Admin、Reseller、User 三级账户体系。面板以普通用户运行，系统变更经由受限动作列表的 rayxod agent 执行；每个托管账户对应独立 Linux 用户并用 cgroups 限制资源。安装脚本要求干净的 Ubuntu 24.04、FQDN 主机名及对应的 A/PTR 记录，安装时自动签发 Let's Encrypt 证书。",
+   "highlights": [
+    "提供域名管理、Let's Encrypt SSL（含通配符）、多版本 PHP（7.4–8.5）、MariaDB/PostgreSQL/Redis、Postfix+Dovecot+Roundcube 邮件服务与 PowerDNS DNS 服务",
+    "支持从 cPanel 和 DirectAdmin 迁移导入、WHMCS 模块、Git webhook 部署、WordPress 与 Laravel 一键安装、Node.js/Python 应用托管",
+    "备份至 SFTP/FTP/S3，提供 REST API、SSH（jail 环境）及浏览器内 Terminal"
+   ],
+   "use_cases": [
+    "在自有 Ubuntu VPS 上搭建虚拟主机托管服务并向客户出售（配合 Reseller 与 WHMCS）",
+    "从 cPanel 或 DirectAdmin 迁移现有站点与账户",
+    "集中管理多站点的主机环境，包括 WordPress、Laravel 及 Node.js/Python 应用"
+   ]
+  },
+  "sha": "a5fcffc20020",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b7c5cdcac27": {
+  "identity": {
+   "one_liner": "自托管的开源考勤与排班应用，围绕德国劳动法规则检查设计",
+   "review": "Soll 是一个自托管 Web 应用，用于小型企业（2–50 人）记录工作时间和排班。提供网页、PWA 与平板终端打卡，按 ArbZG 等法规逐条检查工时、休息与夜间/周日工作，支持 GoBD 审计链月度结转和 DATEV 工资导出。单容器 + SQLite 运行，支持 Docker Compose 和 Podman；Passkey 登录与离线 PWA 要求 HTTPS，密钥需与数据库分开保存。",
+   "highlights": [
+    "打卡支持浏览器、离线 PWA 和共享平板终端（PIN、二维码、NFC 卡），下班打卡附带 ArbZG §4 休息提醒",
+    "每次写操作附加到审计哈希链，月度结转后时间锁定，工时单 PDF 含校验值，并生成 GoBD 流程文档",
+    "模块化开关：工时、排班、项目时间、终端可分别启用；提供六种语言界面和带 OpenAPI 的版本化 REST API"
+   ],
+   "use_cases": [
+    "需按德国工作时间法（ArbZG）记录员工上/下班及工时的小型企业",
+    "使用 Android 平板或 USB 读卡器作为入口处共享打卡终端",
+    "需要项目时间跟踪并生成 CSV/PDF 报表，或与 DATEV 工资导出和 Haben 账务对接"
+   ]
+  },
+  "sha": "3b7c5cdcac27",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb21cc5ec545": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 4 与 Spring AI 的企业级 Java 快速开发平台与 AI 应用底座",
+   "review": "BootFather 由 15 个 Maven 模块组成，提供 RBAC 多租户、AI 模型脱敏网关、权限感知 RAG、MCP 工具中枢、ChatBI、代码生成器与支付插件等能力，支持 MySQL 8、PostgreSQL pgvector 及达梦等数据库。适用于需要在 Java 工程内集成 AI 治理与后台基建的研发团队；部分重型能力以可开关插件形式提供，运行需 JDK 21 与 Node.js 20 环境。",
+   "highlights": [
+    "通过唯一 Spring AI 适配模块接入 DeepSeek、通义千问、豆包、智谱、Kimi 与 Ollama，内置主备路由、PII 脱敏与本地审计",
+    "提供权限感知 RAG 知识库、受控 MCP Server/Client、基于 StateGraph 的 Agent 断点工作流与 AST 只读拦截的 ChatBI",
+    "内置双数据库全栈代码生成器、JSON Schema 动态表单引擎，并提供达梦 DM8 与人大金仓初始化脚本"
+   ],
+   "use_cases": [
+    "企业内部建设带租户/部门权限隔离的私有知识库与 AI 业务中台",
+    "软件外包与系统集成团队基于脚手架交付含权限、支付等模块的定制项目",
+    "政企或信创环境下的国产数据库适配与私有化内网部署"
+   ]
+  },
+  "sha": "bb21cc5ec545",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

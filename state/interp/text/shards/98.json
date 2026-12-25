@@ -4032,5 +4032,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0fa53824cfae": {
+  "identity": {
+   "one_liner": "本地优先的调试记忆层，将命令与修复记录存入 SQLite 并经 MCP 提供给编码代理。",
+   "review": "MemoryWhale 是面向开发者的本地调试记忆工具：记录命令、输出、失败与有效修复存入本地 SQLite，供本人及编码代理在会话结束后检索。通过 mw-mcp 以 stdio/HTTP MCP 暴露记忆工具，兼容 Claude Code、Cursor 等客户端；提供 CLI、TUI、Web 与桌面界面。它不调用模型、不需账号，自动执行捕获依赖客户端 hook，且定位为调试记忆层而非自主代理或文档替代。",
+   "highlights": [
+    "记录命令、输出、失败与教训到本地 SQLite，经 search/context 检索，无需账号且不上传数据",
+    "提供 mw-mcp（stdio MCP 服务器，六个记忆工具）与 mw-serve（HTTP MCP 和可选只读 JSON API），支持 19 种编码代理客户端",
+    "支持 CLI 捕获（mw global、mw-run、mw --live）、知识导入（mw knowledge import）、GitHub PR 上下文读取，以及 TUI/Web/桌面界面"
+   ],
+   "use_cases": [
+    "调试构建、依赖、Git、环境或部署问题，需要检索历史失败及其修复方案",
+    "跨会话或跨工具使用编码代理，希望多个代理共享同一份本地记忆",
+    "在 SSH 或多台开发机之间工作，偏好本地存储而非托管记忆服务"
+   ]
+  },
+  "sha": "0fa53824cfae",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6762df879741": {
+  "identity": {
+   "one_liner": "本地运行的美股市场终端：本地筛选7000只美股并聚合行情与新闻视图",
+   "review": "QuantPilot 是一个 Python 编写的本地市场终端，包含约7000只美股的筛选网格、行业热力图、个股K线详情、除息日历、IPO 看板、财报日程和嵌入 YouTube 的财经直播频道。仅需 Python 3.11+，通过 pip 安装依赖后运行 pilot.py，在 http://127.0.0.1:8900 访问。SEC 文件面板需在配置中填写联系邮箱，实时行情依赖 yfinance，缺省时回退为轮询。",
+   "highlights": [
+    "提供39个筛选下拉项和自由文本表达式命令行，网格虚拟化滚动，行情变动以红绿标色",
+    "支持盘前、盘后及隔夜时段数据进入 EXT% 列与筛选条件，隔夜价格不与常规收盘价合并",
+    "提供除息日历、IPO 看板、财报日程（BMO/AMC）、世界地图、ADR 视图、市场新闻排序和保存筛选的差异对比"
+   ],
+   "use_cases": [
+    "在本地浏览器中按市值、成交量、相对强度等多条件筛选并跟踪美股",
+    "查看财经频道直播并对照当前新闻涉及的股票及其涨跌",
+    "跟踪未来数周的除息日程、IPO 进展和财报披露安排"
+   ]
+  },
+  "sha": "6762df879741",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f0c9521ae5c": {
+  "identity": {
+   "one_liner": "基于 Zend Observer 与 epoll/SQLite 守护进程的本地 PHP 运行时性能检查器",
+   "review": "inspectord 是面向 PHP 8.4 的运行时性能检查工具，由 PHP 扩展（Zend Observer 钩子）、C++20 epoll/SQLite 守护进程和零依赖 Web UI 组成，可在本地开发中持续采集 PHP 调用、PDO/MySQLi SQL、Redis 命令与出站 HTTP 事件，并提供 24 规则瓶颈诊断和前后请求对比。要求 Linux、PHP 8.4 NTS 与 C++20 编译器，通过 make 构建，经 INI 配置接入 CLI 或 PHP-FPM。",
+   "highlights": [
+    "通过 Zend Observer 钩子采集 PHP 调用、PDO/MySQLi SQL、Redis（phpredis/Predis）命令及同步/异步 cURL HTTP 事件，写入预分配 16 字节事件缓冲区",
+    "提供含 24 条规则的 C++20 诊断引擎、前后请求对比、p50/p95/p99 延迟趋势聚合，以及 Timeline/Flame Graph、Call Tree、Network Waterfall 等 9 个 Web UI 标签页",
+    "支持基于触发头的按需采样、尾触发（慢请求/内存/错误/N+1）、fork 安全的 PHP-FPM 多进程模式，非阻塞 Unix socket 写入避免阻塞 PHP worker"
+   ],
+   "use_cases": [
+    "本地开发中为 Laravel、Symfony、WordPress 等 PHP-FPM 应用持续采集请求追踪与性能趋势",
+    "排查 SQL N+1、慢查询、Redis 缓存命中率、出站 HTTP 各阶段耗时等瓶颈",
+    "在 CI 或脚本中用 inspector-dump CLI 离线分析 .itrace 文件并输出诊断结果"
+   ]
+  },
+  "sha": "3f0c9521ae5c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8621b24540d": {
+  "identity": {
+   "one_liner": "基于 Rust/Tauri 与 SQLite FTS5 的离线桌面全文检索与文档归档工具",
+   "review": "MimoScan 是一款无需联网的桌面全文搜索与文档归档应用，采用 Rust + Tauri v2 + React + SQLite FTS5 构建。它对本地文件夹建立全文索引，支持 PDF、Office、UDF、压缩包、邮件、电子书等格式，并提供离线 OCR（Windows 本地 OCR 与 Tesseract）。索引数据以可移植方式存放在应用旁的 MimoScanIndex 目录，安装包内含 WebView2 离线安装器。面向需要在本地检索大量文档的用户，当前版本为 v0.9.0，采用 MIT 许可证。",
+   "highlights": [
+    "基于 SQLite FTS5（prefix='2 3'）建立全文索引并用 Zstd 压缩索引，README 称可在毫秒级检索数百万行",
+    "支持读取 PDF、Office（doc/docx/xls/xlsx/pptx 等）、UDF、.zip/.7z/.rar 等压缩包（内存内扫描不解压到磁盘）、.eml、.epub、.djvu 等格式，并提供 Windows.Media.Ocr 与 Tesseract 离线 OCR",
+    "内置 HTTP 服务器提供 /api/search、/download、/mcp 等接口，可通过 LAN IP 或隧道从浏览器访问，并支持 MCP Streamable HTTP 会话"
+   ],
+   "use_cases": [
+    "在本地大量文档（含扫描件、压缩包、旧编码文本）中执行离线全文检索",
+    "通过 LAN 或隧道从其他设备用浏览器搜索并下载本机索引文件",
+    "创建多个独立索引（如工作/家庭），并在全部索引范围内联合搜索；通过 /mcp 接口供 MCP 客户端调用"
+   ]
+  },
+  "sha": "e8621b24540d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

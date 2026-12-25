@@ -3986,5 +3986,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "804873e2cc31": {
+  "identity": {
+   "one_liner": "基于Spring Boot 3.4与Vue 2.6的人力资源管理系统，集成Flowable审批流与RAG知识库问答。",
+   "review": "数智人事是一套前后端分离的人力资源管理系统，后端为Spring Boot 3.4 + Java 17，前端为Vue 2.6 + Element UI。业务侧覆盖组织架构、员工档案、RBAC权限、考勤加班、薪资社保及Flowable审批流；AI侧通过MySQL、Redis、PostgreSQL/pgvector与MinIO的混合存储实现文档入库与RAG问答。README提供Docker Compose一键启动中间件及数据库初始化脚本，智能问答需在.env中配置DashScope或OpenAI兼容端点。项目采用GPL v3.0开源。",
+   "highlights": [
+    "集成Flowable 8.0工作流引擎，引擎表存于同实例hrm_flowable库并与业务共享本地事务",
+    "RAG链路包含PDF/DOCX/Markdown/TXT解析、切块向量化、向量与关键词召回、RRF融合及可选DashScope重排",
+    "支持Excel异步导入导出、SSE进度推送、失败明细下载及分片上传，采用httpOnly Cookie双Token鉴权"
+   ],
+   "use_cases": [
+    "企业人事全流程管理：组织架构、员工档案、考勤、请假审批与薪资社保核算",
+    "基于企业内部文档的人事政策智能问答与检索",
+    "人事系统开发学习参考：含Flowable审批流转与RAG检索增强生成的完整实现示例"
+   ]
+  },
+  "sha": "804873e2cc31",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8082737da85": {
+  "identity": {
+   "one_liner": "基于 LangGraph 的自托管 CRAG 问答系统，含混合检索与可复现评测。",
+   "review": "DeepRAG 是可自托管的 RAG 问答系统，将问答实现为检索→证据评估→生成→校验的 CRAG 状态机，证据不足时改写查询重检索，答案有缺陷时带反馈重生成。适合想在自托管环境搭建带引用知识库问答并跟踪链路改进效果的开发者。技术栈为 LangGraph 1.x、BGE-M3/BM25 混合召回、Cross-Encoder 重排、FastAPI、MySQL、Qdrant；当前定位单实例、单默认租户，未面向公网 SaaS。",
+   "highlights": [
+    "实现 entry→pre_rewrite→retrieve→grade→generate→verify 的 CRAG 状态机，答案来源标记为 kb_grounded、fallback_unverified 等",
+    "支持 BGE-M3 dense 与 Qdrant 原生 BM25 sparse 混合召回，经加权 RRF 融合后由 Cross-Encoder 重排",
+    "提供 golden 消融评测、独立异模型 judge、不可答负样本与支持断点续跑的评测器，trial 与 mean±std 基线写入 docs/trials/"
+   ],
+   "use_cases": [
+    "自托管部署带页码引用与可展开执行过程的知识库问答（Web UI、REST API、MCP Server、CLI 多种入口）",
+    "调整检索或生成链路时运行 deeprag eval 系列命令做消融对比与基线记录",
+    "通过 MCP 令牌在 Claude Code / Cursor 中调用 kb_search 与 kb_ask 检索公共库及本人私有库"
+   ]
+  },
+  "sha": "c8082737da85",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e0a64979ad96": {
+  "identity": {
+   "one_liner": "自托管 Caddy 可视化管理面板，集中管理反代、证书、DDNS 与端口转发",
+   "review": "Viya 是一个为 Caddy 提供图形化管理的自托管面板，面向在家用服务器、NAS、路由器或 VPS 上自建 Web 服务的用户。它将反向代理、静态站点、TLS 证书续期、DDNS 和 TCP/UDP 转发统一到 8181 端口的 Web 控制台，面板主程序与 Caddy 核心独立发布，配置存于 SQLite。部署前需注意面板监听地址与初始化账号的安全设置。",
+   "highlights": [
+    "支持反向代理、含 SPA 回退的静态站点、URL 重定向、TLS 证书自动续期、DDNS 与 TCP/UDP 转发规则管理",
+    "提供访问控制（IP/CIDR 封禁、登录限流、审计日志）、配置导出导入、自动恢复点与最长 90 天的流量统计",
+    "Caddy 核心可独立安装、更新并自动回滚；安装脚本提供 SHA-256 校验，支持 systemd、Docker 与 OpenWrt（amd64/arm64/armv7）"
+   ],
+   "use_cases": [
+    "在家庭服务器或 NAS 上通过 Web 界面管理域名反代、证书申请与续期",
+    "在 OpenWrt 路由器上部署 Web 服务与 TCP/UDP 端口转发",
+    "在 VPS 上托管静态网站或 SPA，并通过面板设置收紧公网访问"
+   ]
+  },
+  "sha": "e0a64979ad96",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec195ce0f037": {
+  "identity": {
+   "one_liner": "面向 OpenWrt 家用路由的本地 DNS/DHCP/Wi-Fi 看门板，以 rootless Podman 运行",
+   "review": "OpenWrt Watchdog 是一个自托管仪表盘，运行在用户 Linux 主机的 rootless Podman 容器中，路由器通过 cron 脚本把 DNS 查询、Wi-Fi 日志与状态计数器经 HTTPS 上传到本地 SQLite 存储（默认保留 14 天），再按 13 条固定规则生成告警。适用对象是在家运行 OpenWrt 且有常开 Linux 机器的用户。限制：仅能看到经过路由器的 DNS，主机离线期间数据丢失，不检查流量内容。",
+   "highlights": [
+    "通过路由器上的 cron shell 脚本采集已有日志与计数器，无抓包，OpenWrt 24.10+ 无需额外软件包",
+    "内置 13 条告警规则（可疑域名、DNS 隧道、新设备、WAN 中断、路由器温度/内存等），支持 webhook、ntfy、Discord、Slack 通知",
+    "容器默认 rootless、只读文件系统、丢弃全部 Linux capabilities，仪表盘仅监听 127.0.0.1；数据存于单个 SQLite 文件"
+   ],
+   "use_cases": [
+    "家用 OpenWrt 用户想集中查看网络设备、DNS 查询记录与路由器健康状态",
+    "需要对 DNS 隧道、可疑域名、WAN 中断等状况进行规则化告警的家庭网络环境",
+    "希望数据保存在本地、默认无云端依赖的自托管部署场景"
+   ]
+  },
+  "sha": "ec195ce0f037",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

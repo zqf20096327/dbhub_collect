@@ -51939,5 +51939,1360 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "c3fa6824bf37+2": {
+  "fn": "kue02/Krss",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "License: GPL v2",
+     "Build Docker Image",
+     "Latest Release"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    26,
+    5,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "桌面端 · 文章视图：三栏布局，卡片列表 + 正文阅读"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    27,
+    30
+   ],
+   [
+    "replace",
+    30,
+    34,
+    30,
+    34,
+    [
+     "|图片视图|社交媒体视图|",
+     "|:---:|:---:|",
+     "|图片视图：照片墙 / 瀑布流|社交媒体视图：Folo 式时间线|",
+     "|图片视图：照片墙，悬停 / 灯箱看大图|社交媒体视图：时间线里直接展开完整阅读器|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    34,
+    35
+   ],
+   [
+    "replace",
+    35,
+    39,
+    35,
+    39,
+    [
+     "|通知视图|外观设置|",
+     "|:---:|:---:|",
+     "|通知视图：按日期分组的时间线|外观设置：主题、配色、字体字号|",
+     "|通知视图：按日期分组，展开即完整正文|外观设置：5 套主题、配色、正文字体字号与列表密度|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    39,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "自动化 · 新建规则"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    41,
+    44
+   ],
+   [
+    "replace",
+    44,
+    48,
+    44,
+    48,
+    [
+     "|视频视图 · 条目页|视频视图 · 正文页|",
+     "|:---:|:---:|",
+     "|视频视图：卡片网格与悬停预览|视频视图：详情页播放器与插件评论|",
+     "|视频视图：YouTube / B 站式卡片网格，直链悬停静音起播|视频视图：播放器 + 简介，正文下方是插件化评论|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    48,
+    51
+   ],
+   [
+    "replace",
+    51,
+    55,
+    51,
+    55,
+    [
+     "|文章列表|正文阅读|侧边栏|",
+     "|:---:|:---:|:---:|",
+     "|移动端文章列表|移动端正文阅读|移动端侧边栏|",
+     "|底部四轨 + 未读角标|正文目录、AI 摘要、翻译|文件夹与智能视图|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    142,
+    55,
+    142
+   ],
+   [
+    "replace",
+    142,
+    150,
+    142,
+    143,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    169,
+    143,
+    162
+   ],
+   [
+    "replace",
+    169,
+    170,
+    162,
+    163,
+    [
+     "前置依赖：Go 1.25+、Bun"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    199,
+    163,
+    192
+   ],
+   [
+    "replace",
+    199,
+    206,
+    192,
+    193,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    212,
+    193,
+    199
+   ],
+   [
+    "replace",
+    212,
+    226,
+    199,
+    213,
+    [
+     "|变量|默认值|说明|",
+     "|---------------------|----------------|-------------------------------------------------|",
+     "|`KRSS_ADDR`|`:8090`|监听地址|",
+     "|`KRSS_DATA_DIR`|`./data`|数据目录（容器内为 `/app/data`）|",
+     "|`KRSS_DB_PATH`|`data/krss.db`|SQLite 数据库文件路径|",
+     "|`KRSS_STATIC_DIR`|自动探测|前端静态文件目录（`frontend/dist`）|",
+     "|`KRSS_LOG_LEVEL`|`info`|日志级别：`debug` / `info` / `warn` / `error`|",
+     "|`KRSS_MEDIA_CACHE_MB`|`512`|代理媒体缓存上限（MB），缓存在数据目录下|",
+     "|`KRSS_CORS_ORIGINS`|见下|追加允许的跨域来源，逗号分隔|",
+     "|`KRSS_SWAGGER`|`false`|设为 `true` 开启 `/swagger/index.html`|",
+     "|`KRSS_ENABLE_PPROF`|`false`|开启 pprof 性能分析|",
+     "|`KRSS_PPROF_ADDR`|`127.0.0.1:6060`|pprof 监听地址（开启后生效）|",
+     "|`KRSS_UPDATE_MODE`|空（容器内 `managed`）|设为 `managed` 才启用容器内自更新；容器 entrypoint 会自动设置，本地运行保持空即禁用|",
+     "|`KRSS_UPDATE_BASE_URL`|空|静态更新源根地址（`{base}/{channel}/manifest.json` 与同目录资产，仅 http/https）；空则走 GitHub Releases / `develop` prerelease|"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    235,
+    213,
+    222
+   ],
+   [
+    "replace",
+    235,
+    237,
+    222,
+    224,
+    [
+     "- 版本说明见 docs/releases/，完整变更记录见 CHANGELOG.md。",
+     "- 自己写插件：从 docs/plugins/ 开始（清单、Go API、外部进程协议、沙箱 bridge）。"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    249,
+    224,
+    236
+   ],
+   [
+    "replace",
+    249,
+    253,
+    236,
+    237,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    254,
+    237,
+    238
+   ],
+   [
+    "replace",
+    254,
+    256,
+    238,
+    239,
+    [
+     "GPL-2.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "3aa1f53d10df+2": {
+  "fn": "bardesss/haelan",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    11,
+    0,
+    9
+   ],
+   [
+    "replace",
+    11,
+    17,
+    9,
+    15,
+    [
+     "CI",
+     "License: AGPL-3.0-only",
+     "Release",
+     "Container image",
+     "Site",
+     "Add to Obtainium"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    44,
+    15,
+    42
+   ],
+   [
+    "replace",
+    44,
+    49,
+    42,
+    43,
+    [
+     "The Hælan dashboard, a Log button beside the day arrows in its header: last night's time asleep and sleep stages, the seven-night strip against your usual, beside a recovery score between resting heart rate and HRV gauges; today's steps with their pace against your usual, active minutes, heart rate and workouts, beside the week's totals and averages."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    43,
+    44
+   ],
+   [
+    "replace",
+    50,
+    51,
+    44,
+    45,
+    [
+     "The Activity page for a month: the month's average daily steps against the usual for a month, with how many days were usual, fewer or more and the busiest day, above active minutes per week, distance, floors and active energy, each against its own usual."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    45,
+    46
+   ],
+   [
+    "replace",
+    52,
+    57,
+    46,
+    50,
+    [
+     " Dashboard and Activity above; Quick logging,",
+     "Sleep, Recovery and",
+     "Phone glance as well. All six are the demo data",
+     "`scripts/seed-demo.mjs` generates, not anybody's real health history. "
+    ]
+   ],
+   [
+    "equal",
+    57,
+    188,
+    50,
+    181
+   ],
+   [
+    "replace",
+    188,
+    190,
+    181,
+    183,
+    [
+     " <img src=\"https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png\"",
+     " alt=\"Get it on Obtainium\" height=\"54\">"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    193,
+    183,
+    186
+   ],
+   [
+    "replace",
+    193,
+    194,
+    186,
+    187,
+    [
+     "Obtainium is how updates arrive. The button carries the"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    243,
+    187,
+    236
+   ],
+   [
+    "replace",
+    243,
+    244,
+    236,
+    237,
+    [
+     "OpenFreeMap, whose map data comes from OpenStreetMap, and draws them in"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    251,
+    237,
+    244
+   ],
+   [
+    "replace",
+    251,
+    252,
+    244,
+    245,
+    [
+     "`compose.yaml` at the repository root is eight lines of YAML and carries no"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    265,
+    245,
+    258
+   ],
+   [
+    "replace",
+    265,
+    266,
+    258,
+    259,
+    [
+     "`proxmox/` holds a Community Scripts installer. It"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    269,
+    259,
+    262
+   ],
+   [
+    "delete",
+    269,
+    270,
+    262,
+    262
+   ],
+   [
+    "equal",
+    270,
+    273,
+    262,
+    265
+   ],
+   [
+    "delete",
+    273,
+    274,
+    265,
+    265
+   ],
+   [
+    "equal",
+    274,
+    289,
+    265,
+    280
+   ],
+   [
+    "replace",
+    289,
+    290,
+    280,
+    281,
+    [
+     "better-tested path. #232 holds that report and is"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    293,
+    281,
+    284
+   ],
+   [
+    "replace",
+    293,
+    294,
+    284,
+    285,
+    [
+     "their bar for a new script is six"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    308,
+    285,
+    299
+   ],
+   [
+    "replace",
+    308,
+    310,
+    299,
+    301,
+    [
+     "1. Open console.cloud.google.com and create a project, or pick",
+     " an existing one."
+    ]
+   ],
+   [
+    "equal",
+    310,
+    312,
+    301,
+    303
+   ],
+   [
+    "replace",
+    312,
+    314,
+    303,
+    305,
+    [
+     " including the data types you do not want today: declaring is once, granting is per person, and",
+     " a scope you skip now means a second visit later."
+    ]
+   ],
+   [
+    "equal",
+    314,
+    315,
+    305,
+    306
+   ],
+   [
+    "replace",
+    315,
+    316,
+    306,
+    307,
+    [
+     " seven day life, and the household's sync stops a week after setup with no obvious cause."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    317,
+    307,
+    308
+   ],
+   [
+    "replace",
+    317,
+    318,
+    308,
+    309,
+    [
+     " shows, in one pass. An unused URI costs nothing; a missing one costs a return trip."
+    ]
+   ],
+   [
+    "equal",
+    318,
+    327,
+    309,
+    318
+   ],
+   [
+    "replace",
+    327,
+    332,
+    318,
+    323,
+    [
+     " redirect target and requires HTTPS for anything that isn't localhost, so a browser on the same",
+     " machine the instance runs on works out of the box. Reaching consent from another device on the",
+     " LAN needs either Tailscale, whose `ts.net` names carry a real certificate, or a reverse proxy",
+     " holding a certificate for a domain you own. Recorded from a real walk through the console at",
+     " `probe/findings/console-steps.md`."
+    ]
+   ],
+   [
+    "equal",
+    332,
+    333,
+    323,
+    324
+   ],
+   [
+    "replace",
+    333,
+    336,
+    324,
+    327,
+    [
+     " boot-time reclaim each write a whole new file before anything old is replaced or freed, so each",
+     " needs room for another copy of what the database holds, with a margin. Neither runs when it",
+     " cannot: both read free space first and decline, visibly, rather than filling the disk."
+    ]
+   ],
+   [
+    "equal",
+    336,
+    342,
+    327,
+    333
+   ],
+   [
+    "replace",
+    342,
+    343,
+    333,
+    334,
+    [
+     "|Variable|Default|What it is for|"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    344,
+    334,
+    335
+   ],
+   [
+    "replace",
+    344,
+    348,
+    335,
+    339,
+    [
+     "|`HAELAN_DATA_DIR`|`/data`|Where the database, the key and the backups live|",
+     "|`HAELAN_PORT`|`4235`|The port the server listens on|",
+     "|`HAELAN_HOST`|`0.0.0.0`|The address it binds to|",
+     "|`HAELAN_ENCRYPTION_KEY`|generated|Holding the key yourself instead of in a file beside the database|"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    442,
+    339,
+    433
+   ],
+   [
+    "replace",
+    442,
+    444,
+    433,
+    435,
+    [
+     " you just replaced, and SQLite applying a stale write-ahead log to a restored file is the one way",
+     " this procedure corrupts the thing it is repairing"
+    ]
+   ],
+   [
+    "equal",
+    444,
+    584,
+    435,
+    575
+   ],
+   [
+    "replace",
+    584,
+    596,
+    575,
+    576,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    596,
+    613,
+    576,
+    593
+   ],
+   [
+    "replace",
+    613,
+    614,
+    593,
+    594,
+    [
+     " avoid."
+    ]
+   ],
+   [
+    "equal",
+    614,
+    615,
+    594,
+    595
+   ],
+   [
+    "replace",
+    615,
+    616,
+    595,
+    596,
+    [
+     " reverse proxy or Tailscale. There is no public deployment story."
+    ]
+   ],
+   [
+    "equal",
+    616,
+    624,
+    596,
+    604
+   ],
+   [
+    "replace",
+    624,
+    628,
+    604,
+    605,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    628,
+    639,
+    605,
+    616
+   ],
+   [
+    "replace",
+    639,
+    640,
+    616,
+    617,
+    [
+     "`TOOLS.md` the MCP tool surface an agent reads through on either transport, and how to"
+    ]
+   ],
+   [
+    "equal",
+    640,
+    697,
+    617,
+    674
+   ],
+   [
+    "replace",
+    697,
+    701,
+    674,
+    675,
+    [
+     "AGPL-3.0-only. Full text in `LICENSE`. If you fork haelan and run a modified version as"
+    ]
+   ],
+   [
+    "equal",
+    701,
+    702,
+    675,
+    676
+   ],
+   [
+    "replace",
+    702,
+    713,
+    676,
+    677,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "430388e8f92d+2": {
+  "fn": "arumes31/redrx",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "Redrx: short links, checked at every click"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    9,
+    1,
+    4
+   ],
+   [
+    "replace",
+    9,
+    10,
+    4,
+    5,
+    [
+     "Live demo · Docs · API · Changelog · Issues"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    17,
+    5,
+    12
+   ],
+   [
+    "delete",
+    17,
+    19,
+    12,
+    12
+   ],
+   [
+    "equal",
+    19,
+    21,
+    12,
+    14
+   ],
+   [
+    "replace",
+    21,
+    23,
+    14,
+    15,
+    [
+     " Table of contents "
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    15,
+    16
+   ],
+   [
+    "replace",
+    24,
+    27,
+    16,
+    17,
+    [
+     "Features · How it works · Quick start · Installation · Configuration · Documentation · Contributing · Community and support · Star history · License"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    17,
+    20
+   ],
+   [
+    "replace",
+    30,
+    34,
+    20,
+    21,
+    [
+     " Six features: link safety on every click, analytics with truncated IPs, QR codes with colours and logo, routing by device or rotation, password and expiry controls, one binary on Postgres or SQLite"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    45,
+    21,
+    32
+   ],
+   [
+    "replace",
+    45,
+    49,
+    32,
+    33,
+    [
+     " Three steps: shorten a URL, check it at every click, count the click and go"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    33,
+    34
+   ],
+   [
+    "replace",
+    50,
+    51,
+    34,
+    35,
+    [
+     "You shorten a URL in the browser or through the API. At every click, Redrx checks the link's schedule, its password and the blocklist. It then counts the click and shows the destination for five seconds before it opens."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    60,
+    35,
+    44
+   ],
+   [
+    "replace",
+    60,
+    64,
+    44,
+    45,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    72,
+    45,
+    53
+   ],
+   [
+    "replace",
+    72,
+    73,
+    53,
+    54,
+    [
+     "To remove the trial and its data, run `docker rm -f redrx && docker volume rm redrx_db redrx_data`."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    54,
+    57
+   ],
+   [
+    "replace",
+    76,
+    78,
+    57,
+    58,
+    [
+     " Docker (GHCR) "
+    ]
+   ],
+   [
+    "equal",
+    78,
+    81,
+    58,
+    61
+   ],
+   [
+    "replace",
+    81,
+    82,
+    61,
+    62,
+    [
+     "Use the published Compose file for a public instance. Its comments explain each choice."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    87,
+    62,
+    67
+   ],
+   [
+    "replace",
+    87,
+    95,
+    67,
+    68,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    100,
+    68,
+    73
+   ],
+   [
+    "replace",
+    100,
+    101,
+    73,
+    74,
+    [
+     "4. Set `TRUSTED_PROXIES` as Running behind a reverse proxy explains. Without it, all visitors share one rate limit."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    112,
+    74,
+    85
+   ],
+   [
+    "replace",
+    112,
+    129,
+    85,
+    86,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    131,
+    86,
+    88
+   ],
+   [
+    "replace",
+    131,
+    132,
+    88,
+    89,
+    [
+     "Then run `docker compose up -d`. The Quick start command is the same setup with `docker run`."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    133,
+    89,
+    90
+   ],
+   [
+    "replace",
+    133,
+    134,
+    90,
+    91,
+    [
+     "Named volumes get the right owner on first use. A bind mount must belong to UID and GID `10001` before the first start: `sudo install -d -o 10001 -g 10001 -m 0750 /srv/redrx/db /srv/redrx/data`. See Storage and upgrades for existing directories."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    139,
+    91,
+    96
+   ],
+   [
+    "replace",
+    139,
+    140,
+    96,
+    97,
+    [
+     "|Tag|Points to|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    97,
+    98
+   ],
+   [
+    "replace",
+    141,
+    145,
+    98,
+    102,
+    [
+     "|`latest`|The most recent build, from `main` or a release.|",
+     "|`X.Y.Z`, `X.Y`|A release. These tags appear with the first release.|",
+     "|`edge`|The most recent build of `main`.|",
+     "|`sha-<full commit>`|One exact build of `main`. Pin it for reproducible deployments.|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    148,
+    102,
+    105
+   ],
+   [
+    "replace",
+    148,
+    149,
+    105,
+    106,
+    [
+     "Back up the database and `.env` first. To keep anonymous links that expired long ago, set `EXPIRED_LINK_RETENTION_DAYS=0` in the Compose file; files from before December 25, 2026 do not take it from `.env`. Then run `docker compose pull && docker compose up -d app`."
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    106,
+    107
+   ],
+   [
+    "replace",
+    150,
+    152,
+    107,
+    108,
+    [
+     " Troubleshooting "
+    ]
+   ],
+   [
+    "equal",
+    152,
+    161,
+    108,
+    117
+   ],
+   [
+    "replace",
+    161,
+    167,
+    117,
+    118,
+    [
+     " Docker (local build) "
+    ]
+   ],
+   [
+    "equal",
+    167,
+    170,
+    118,
+    121
+   ],
+   [
+    "replace",
+    170,
+    174,
+    121,
+    122,
+    [
+     " Go without Docker "
+    ]
+   ],
+   [
+    "equal",
+    174,
+    188,
+    122,
+    136
+   ],
+   [
+    "delete",
+    188,
+    190,
+    136,
+    136
+   ],
+   [
+    "equal",
+    190,
+    194,
+    136,
+    140
+   ],
+   [
+    "replace",
+    194,
+    195,
+    140,
+    141,
+    [
+     "|Variable|Default|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    141,
+    142
+   ],
+   [
+    "replace",
+    196,
+    207,
+    142,
+    153,
+    [
+     "|`SECRET_KEY`|none|Yes|Signs sessions, protects 2FA secrets|",
+     "|`BASE_DOMAIN`|none|Yes|Public host name, without `https://`|",
+     "|`TRUSTED_PROXIES`|none|Behind a proxy|Proxy IPs whose headers are trusted|",
+     "|`USE_CLOUDFLARE`|`false`|With Cloudflare|Takes visitor IPs from Cloudflare|",
+     "|`DATABASE_URL`|SQLite|No|`postgresql://` or `sqlite:///` URL|",
+     "|`RATELIMIT_STORAGE_URL`|`memory://`|No|A `redis://` URL shares limits|",
+     "|`EXPIRY_HOURS`|`24`|No|Default lifetime of a new link|",
+     "|`DISABLE_REGISTRATION`|`false`|No|Closes sign-up|",
+     "|`DISABLE_ANONYMOUS_CREATE`|`false`|No|Only signed-in users create links|",
+     "|`CLICK_RETENTION_DAYS`|`0`|No|Deletes older clicks, `0` keeps all|",
+     "|`EXPIRED_LINK_RETENTION_DAYS`|`30`|No|Deletes expired anonymous links after this many days, `0` keeps them|"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    153,
+    154
+   ],
+   [
+    "replace",
+    208,
+    209,
+    154,
+    155,
+    [
+     "The full table lists every setting, and `example.env` has a commented template."
+    ]
+   ],
+   [
+    "equal",
+    209,
+    212,
+    155,
+    158
+   ],
+   [
+    "replace",
+    212,
+    217,
+    158,
+    163,
+    [
+     "- Architecture and how a redirect works",
+     "- Configuration and reverse proxy setup",
+     "- Storage, backups and upgrades",
+     "- REST API, also served at `/api-docs` on every instance",
+     "- Security design"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    219,
+    163,
+    165
+   ],
+   [
+    "replace",
+    219,
+    224,
+    165,
+    166,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    226,
+    166,
+    168
+   ],
+   [
+    "replace",
+    226,
+    229,
+    168,
+    171,
+    [
+     "- Ask a question or report a bug in Issues.",
+     "- Report a vulnerability privately, as SECURITY.md describes.",
+     "- Everyone here follows the Code of Conduct."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    231,
+    171,
+    173
+   ],
+   [
+    "replace",
+    231,
+    239,
+    173,
+    174,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    174,
+    175
+   ],
+   [
+    "replace",
+    240,
+    250,
+    175,
+    176,
+    [
+     "Redrx is released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

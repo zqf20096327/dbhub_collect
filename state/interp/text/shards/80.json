@@ -4281,5 +4281,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8f6d0c7ffbc1": {
+  "identity": {
+   "one_liner": "面向 Claude Code 的可复用配置套件，提供持久上下文、SQLite 任务与安全钩子",
+   "review": "该仓库提供一套预置的 Claude Code 配置：安装时在 ~/.claude/ 写入精简全局配置与安全钩子，在 ~/claude-assistant/ 建立版本化工作区存放知识、技能、任务与会话记录。内置 /onboard、/tasks、/plan、/reflect 等命令和 4 个预置子代理。依赖 Claude Code CLI、Git、Python 3.10+、jq、SQLite、Bash，支持 macOS 与 Linux。适合使用 Claude Code 并希望跨会话保存上下文与约束行为个人开发者。",
+   "highlights": [
+    "通过 PreToolUse 钩子拦截危险操作：阻止访问密钥文件、$HOME 外读写、force-push、rm -rf，并记录审计日志到 guard-log.jsonl",
+    "任务管理基于 SQLite 实现，/plan 提供 6 阶段门控流程（探索、发现工具、设计、审批、实现、验证）",
+    "工作区 CLAUDE.md 用路径表按需加载文件，压缩前保存状态、压缩后重新注入关键规则，支持 /create-skill 添加自定义技能"
+   ],
+   "use_cases": [
+    "希望在多个会话间保留项目知识、偏好与任务状态的个人开发者",
+    "需要为 Claude Code 会话配置命令拦截与审计日志的安全约束场景",
+    "为多个项目初始化 .claude/ 配置并规范化子代理委派流程的团队或个人"
+   ]
+  },
+  "sha": "8f6d0c7ffbc1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce6b9d0c9889": {
+  "identity": {
+   "one_liner": "基于自研存储引擎的Rust单体后端，将原始JSON即时转为REST API。",
+   "review": "ElysianDB 是一个用 Rust 编写的自包含后端引擎，读取原始 JSON 后自动生成带 CRUD、过滤、分页的 REST API，并提供 token/basic 认证、ACL、JavaScript hooks、备份与 KV 接口，全部打包为单个二进制或 Docker 镜像。README 明确说明项目仍在开发中，不推荐用于生产，不面向复杂跨实体关联或重事务负载。",
+   "highlights": [
+    "提供自动生成的 REST API，支持 CRUD、分页、排序、过滤、投影与嵌套关联，附带确定性查询 API 与后台自动索引",
+    "内置 token/basic/用户认证、API 层 ACL、可配置 JavaScript hooks，以及二进制直接提供的可选 Admin UI 与 Prometheus /metrics 端点",
+    "使用自研 Ariane 存储引擎，包含追加日志、写前同步的崩溃恢复、热备份命令和校验和检测损坏写入"
+   ],
+   "use_cases": [
+    "快速原型与 MVP 开发",
+    "前端优先开发中的临时后端、内部工具与 mock 数据 API",
+    "访问模式可预测的读密集型简单服务"
+   ]
+  },
+  "sha": "ce6b9d0c9889",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ee5871af885f": {
+  "identity": {
+   "one_liner": "JLPT N5–N1 词表、汉字与语法开源数据集，提供 JSON/CSV/SQLite 及多端访问。",
+   "review": "OpenJLPT 是基于 Jonathan Waller 社区 JLPT 分级清单整理的数据集，含 7,808 个单词、2,383 个汉字、526 条语法点。词汇经 JMdict 校验并修正源数据错误，93% 单词附带带振假名的 Tatoeba 例句。面向日语学习者与开发者，以 CC BY-SA 4.0 发布，每月重建。注意 JLPT 自 2010 年起无官方词表，分级属社区近似。",
+   "highlights": [
+    "提供 JSON、CSV、SQLite（含全文检索）三种数据格式，及 npm/PyPI 包、CLI、CDN 与 Anki/Yomitan 资源",
+    "99.7% 词汇关联 JMdict 词条，每条修正规则附单元测试，CI 中做 JSON Schema 校验，条目带冻结的稳定 ID",
+    "支持 JavaScript 与 Python 查询 API（按级别、拼写、ID、关键词检索），生成振假名 <ruby> HTML"
+   ],
+   "use_cases": [
+    "构建日语学习应用或闪卡（Anki/Yomitan 词典、测验抽样等）",
+    "查询一段日语文本中出现的 JLPT 级别汉字（kanjiIn/kanji_in）",
+    "用 pandas、R 或 SQL 直接分析 JLPT 词汇、汉字与语法数据"
+   ]
+  },
+  "sha": "ee5871af885f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3747,5 +3747,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "595405aa58e5": {
+  "identity": {
+   "one_liner": "一个免安装的本地 Web 开发环境，从单一文件夹运行 Apache/Nginx、PHP、MySQL 等服务。",
+   "review": "Portly 是一款面向 Windows、macOS 和 Linux 的开源（MIT）本地 Web 开发环境，用于在本地运行 PHP/Node 网站项目。它从单一文件夹启动 Apache/Nginx、多种 PHP 版本、MySQL/MariaDB、PostgreSQL、MongoDB、Redis 等服务，支持从 USB 运行且默认不写入系统服务或注册表。`www` 下的文件夹自动映射为 `https://名称.portly` 站点，README 附有与 Laragon 的逐项对照表。需 .NET Framework 4.8 或 .NET SDK 6+ 构建。",
+   "highlights": [
+    "免安装运行，默认不创建 Windows 服务、不写注册表，可从 USB 介质运行",
+    "支持按站点配置 PHP 版本，并集成 phpMyAdmin、Adminer、Mailpit、WP-CLI 等工具",
+    "支持通过 QR 码在局域网分享项目，以及经 Cloudflare 隧道向互联网分享；提供含 31 种语言的应用界面"
+   ],
+   "use_cases": [
+    "在 Windows/macOS/Linux 本地开发和预览 PHP 框架（Laravel、Symfony 等）或 Node.js 项目",
+    "在无网络或受限环境下通过 USB 携带整套服务栈",
+    "在手机或平板上通过局域网 QR 码查看本地站点效果"
+   ]
+  },
+  "sha": "595405aa58e5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a32fb3b3e0b": {
+  "identity": {
+   "one_liner": "以 ClickHouse 为后端的 Claude Code 与 Codex 会话历史查看器",
+   "review": "Alexey Prompts 用于查看 Claude Code 与 Codex 会话记录。工作流为：用 schema.sql 建库建表，将本地 ~/.claude/projects 下的 .jsonl 会话经 clickhouse-local 上传至 ClickHouse，再在浏览器中打开 index.html 查询。raw 表使用 JSON 类型、物化列与文本索引，增量脚本可只上传新会话与新增条目并适合 cron 定时执行。README 提醒不要公开分享会话导出内容。",
+   "highlights": [
+    "raw 表使用 JSON 类型提示、物化列与文本索引，供 UI 查询使用",
+    "提供 upload_incremental.sh 增量上传脚本，幂等去重，可用 cron 定时执行",
+    "Codex 会话经 upload_codex.py 转换为 Claude Code 格式的行，子代理线程折叠为父会话的 sidechain"
+   ],
+   "use_cases": [
+    "浏览本地积累的 Claude Code / Codex 会话历史",
+    "将多台机器上的会话文件汇总后集中上传到 ClickHouse",
+    "通过 cron 定时增量同步新会话数据"
+   ]
+  },
+  "sha": "4a32fb3b3e0b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fc49446de2d": {
+  "identity": {
+   "one_liner": "以 Git 提交为存储单元的不可变 JSON 文档数据库",
+   "review": "LedgerDB 接受 JSON 文档，将每次写入序列化为 TxV3 protobuf blob 并提交到本地裸 Git 仓库，在 refs/heads/main 上采用乐观并发控制。读取可由 SQLite sidecar（ledgerdb index watch）投影为 SQL 表。复制依赖 git push/pull，冲突用 CAS 处理，本地提交保存在 refs/ledgerdb/conflicts。提供 CLI、Go SDK 与 TypeScript SDK，安装走 curl 脚本、npm 或 go install（需 Go 1.26+）。",
+   "highlights": [
+    "每次写入作为不可变 Git 提交存储，支持 git log/cat-file/fetch/push 原生操作",
+    "ledgerdb sync 通过字节级重放本地提交实现多写者拓扑，冲突时保留本地提交并支持 ours/theirs 策略",
+    "SQLite sidecar 将提交日志投影为每集合的表，使同一数据可通过 SQL 查询"
+   ],
+   "use_cases": [
+    "需要本地离线写入、在网络可用时通过 git 远端同步的多副本场景",
+    "需要审计历史（append 历史模式）的文档存储工作负载",
+    "希望在 Go 服务或 Node 应用中嵌入文档数据库并通过 SQL 查询数据的开发者"
+   ]
+  },
+  "sha": "5fc49446de2d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b02970eb9496": {
+  "identity": {
+   "one_liner": "Rust 编写的内存安全、兼容 Redis 协议的键值服务器",
+   "review": "NameoKV 是用 Rust 编写的键值服务器，实现 RESP 协议，现有 Redis 客户端（redis-cli、redis-py、ioredis、go-redis 等）无需修改即可连接。采用 thread-per-core 模型，每个数据库分为 1024 个独立加锁的 stripe。支持 RDB/AOF 持久化且与 Redis/Valkey 双向互通。提供静态二进制、Homebrew、Docker、systemd 及源码编译多种安装方式；不支持的配置项（如 replicaof、loadmodule、cluster-enabled）会导致启动报错。",
+   "highlights": [
+    "实现 RESP 协议，兼容 redis-cli、redis-py、ioredis、go-redis 等客户端",
+    "采用 thread-per-core 模型，每个数据库拆分为 1024 个独立锁的 stripe，不同 key 上的命令可并行执行",
+    "读写标准 RDB 格式（v1–13）与 Redis/Valkey 7+ 的多部分 AOF 目录结构，数据可双向迁移；systemd reload 可接管 socket、数据与已打开连接，无需停机"
+   ],
+   "use_cases": [
+    "以现有 Redis 客户端接入的缓存场景",
+    "需在 Redis/Valkey 与本服务器之间迁移 RDB 或 AOF 数据的环境",
+    "使用 systemd 或容器部署、需要原地升级的键值存储服务"
+   ]
+  },
+  "sha": "b02970eb9496",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

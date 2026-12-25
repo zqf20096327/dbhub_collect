@@ -3808,5 +3808,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "978e14304ea4": {
+  "identity": {
+   "one_liner": "面向 AI 代理的代码库图与查询 CLI，单二进制零配置运行。",
+   "review": "dora 是一个命令行工具，用于构建代码库的结构图并提供 map、ls、inspect、impact、path、health 等查询命令，README 说明其面向 AI 编码代理设计，可经 MCP stdio 暴露工具集。内置 10 种语言提取器并为 TS/JS、Rust、Go、Python 提供 monorepo 解析器，结果缓存于 ~/.cache/dora，支持 --json 与 --diff/--base 等 git 差异相关标志。发布为约 1.9 MB 独立二进制，提供 macOS ARM64 与 Linux 安装脚本、预编译包，也可用 Blood 0.0.19+ 从源码构建。",
+   "highlights": [
+    "内置 10 种语言提取器，含 TypeScript/JavaScript、Rust、Go、Python 的 monorepo 解析器，另有通用文件回退（统计 LOC/SLOC/大小）",
+    "提供 map/ls/inspect/refs/impact/path/health 命令及 MCP 工具暴露，支持 --json 输出与基于 git dirty/merge-base 的 impact 分析",
+    "发布为约 1.9 MB 独立二进制，使用 ~/.cache/dora 原子二进制缓存，可用 --no-cache 绕过"
+   ],
+   "use_cases": [
+    "让 AI 编码代理通过 CLI 或 MCP 查询代码库结构、符号定义与引用关系",
+    "在 monorepo（TS/JS、Rust、Go、Python）中查看语言、包、入口点、枢纽及循环/死代码等健康检查信息",
+    "结合 --diff/--base 标志对脏文件或指定 git 区间做影响分析"
+   ]
+  },
+  "sha": "978e14304ea4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7adafc3085ff": {
+  "identity": {
+   "one_liner": "本地 AI 生图素材库与提示词工作台，用 Tauri/Rust/Vue/SQLite 构建。",
+   "review": "Omera 是一款本地优先的 AI 生成图像素材管理器与提示词工作台，面向使用 WebUI、ComfyUI、NovelAI 等工具产出大量图片的用户。它扫描本地磁盘索引图片，从文件内嵌元数据读取提示词、采样器、种子等参数，支持拖拽将工作流还原回 ComfyUI/WebUI。默认离线运行，提供 CLI 与 MCP 服务器访问同一数据库，支持 Windows x64、macOS Apple Silicon 和 Linux x64 安装包。",
+   "highlights": [
+    "从 PNG/WebP/JSON 等文件内嵌元数据读取正向/负向提示词、模型哈希、采样器、steps、CFG、seed 与完整工作流 JSON，支持 A1111、ComfyUI、NovelAI、Fooocus、InvokeAI 等来源格式",
+    "本地语义搜索：通过 ONNX 运行 CLIP/SigLIP 嵌入与 WD14 自动打标，均在本机推理；支持从任意图发起相似图检索",
+    "提供 omera-cli 二进制（--json 输出、稳定退出码）与 stdio MCP 服务器，桌面端可感知外部写入；文件操作有日志记录，中断的移动/复制可恢复"
+   ],
+   "use_cases": [
+    "管理数万至数十万张本地生成的图片：评分、标签、连拍堆叠、Smart Folders 保存查询、丢失文件的元数据保留与恢复",
+    "复现生成结果：将图片拖入 ComfyUI 画布重建节点图，或拖入 WebUI PNG Info 恢复全部生成参数",
+    "本地模型与提示词整理：扫描 LoRA 权重读取触发词、按哈希查 Civitai 模型、统计提示词词频与评分相关性"
+   ]
+  },
+  "sha": "7adafc3085ff",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "11ca245bbc38": {
+  "identity": {
+   "one_liner": "多租户守望先锋赛事平台，覆盖报名、赛程到赛后分析全流程",
+   "review": "OWT 是一个开源的多租户守望先锋赛事管理平台，提供战队报名、赛程晋级、地图 Ban/Pick、实时选人、比赛日志解析、成就评估和赛后分析等功能，面向玩家、观众与赛事组织者两类用户。架构上采用 Go 网关作为唯一 HTTP/WebSocket 入口，后端由多个 Python FastStream 服务经 RabbitMQ 通信，需通过 Docker Compose 启动并配置 JWT 与 OAuth 密钥方可运行。",
+   "highlights": [
+    "支持赛事全流程管理：报名、签到、阶段、赛程、积分、地图 Ban/Pick 与队长实时选人",
+    "提供 Go 网关统一入口，通过 RabbitMQ RPC 路由请求，并由 Redis 支撑实时事件推送",
+    "内置 Rust 遗传算法队伍平衡求解器、OpenSkill 评级及 LightGBM/XGBoost 机器学习分析任务"
+   ],
+   "use_cases": [
+    "社区组织者运营多租户赛事工作区，管理报名、赛程与品牌定制",
+    "玩家注册战队、关联 Discord/Twitch/Battle.net 等身份并实时追踪赛事进展",
+    "赛后上传比赛日志，生成选手统计、成就评估与机器学习分析报告"
+   ]
+  },
+  "sha": "11ca245bbc38",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba482cbb1d46": {
+  "identity": {
+   "one_liner": "全栈私有 AI 陪伴 Web 应用，集成聊天、语音、记忆与游戏活动。",
+   "review": "MAYA 是一个供个人用户与 AI 伙伴对话的全栈应用：支持英文/印式英语聊天、流式回复、语音留言转写、共玩 29 种活动及 YouTube 共看。数据按登录用户隔离存于 Supabase，持久化记忆候选与知识图谱。技术栈为 React 19、Express、tRPC、Drizzle ORM 与 PostgreSQL，内置 Groq 模型，也可连接任意 OpenAI 兼容模型。README 明确声明 Maya 为 AI 而非真人或专业护理替代品。",
+   "highlights": [
+    "支持 SSE 流式文本回复、情绪标注、语音留言服务端转写与浏览器语音识别通话模式",
+    "包含 29 种活动（对弈、单人游戏、双人游戏）及 YouTube/本地视频共看功能",
+    "持久化记忆候选、关系上下文与知识图谱，用户可在设置中编辑；可接入任意 OpenAI 兼容模型"
+   ],
+   "use_cases": [
+    "需要长期保存个人上下文（记忆、情绪、关系状态）的私密 AI 对话场景",
+    "自托管部署：配置 Supabase 项目与 Groq API 密钥后通过 pnpm 运行",
+    "本地模式运行（仅需 Groq 密钥，数据存于 .maya-data/，仅限本机访问）"
+   ]
+  },
+  "sha": "ba482cbb1d46",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

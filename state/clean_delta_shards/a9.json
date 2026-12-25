@@ -54413,5 +54413,715 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "418586690a20+2": {
+  "fn": "lelianto/dbraft",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "DBRaft"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Back up on your terms. "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    3,
+    6
+   ],
+   [
+    "replace",
+    8,
+    11,
+    6,
+    7,
+    [
+     "Features & Code Map · Dashboard Map · Validation & Proof · Documentation Index · Roadmap · Discussions"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    18,
+    7,
+    14
+   ],
+   [
+    "delete",
+    18,
+    20,
+    14,
+    14
+   ],
+   [
+    "equal",
+    20,
+    24,
+    14,
+    18
+   ],
+   [
+    "replace",
+    24,
+    38,
+    18,
+    30,
+    [
+     "|Feature|Where in Dashboard|Where in Code|Proof / Evidence|",
+     "|---|---|---|---|",
+     "|**Database connections & TLS onboarding** (PostgreSQL, Neon, Supabase, MongoDB; plus SQLite & MySQL/MariaDB in CLI/worker)|**Connections** (`#connections` → *Supported databases*, *Saved connections*, *Edit credentials*)|internal/postgres/, internal/mongo/, internal/mysql/, internal/sqlite/, connections API, connections.tsx|`go test -race ./...`, live CI for SQLite/MySQL/MariaDB, live Neon/Supabase/MongoDB checks (docs/validation.md)|",
+     "|**Encrypted remote backup storage** (`age` + HMAC-SHA256 signed manifests; AWS S3 / S3-compatible, Google Drive OAuth, host `rclone`)|**Connections** (`#connections` → *Manage* → *Backup storage*)|internal/remote/, internal/storage/, storage API, connection-setup.tsx|Live production AWS S3 E2E on `dbraft.com` (verified `age-encryption.org/v1` ciphertext, zero plaintext) & live Google Drive drill (docs/validation.md)|",
+     "|**Local exports, manual backups & selective PostgreSQL workflows** (`full`, `schema-only`, `data-only`, `selective` with dependency discovery, provider metadata)|**Overview** (`#overview` → *Run backup*), **Backup** (`#backup`), **Connections** (`#connections` → *Backup tools* → local dump export)|internal/backup/, logical.go, dependencies.go, provider_metadata.go, backup API, workflows API, postgres-workflows.tsx|`tests/restore-drill.sh`, `tests/mongo-restore-drill.sh`, live production backup & export on `dbraft.com` (docs/validation-plan-1-2.md)|",
+     "|**Manifest verification, decrypted download & empty-target restore** (single-transaction PostgreSQL restore, MongoDB restore, offline CLI recovery)|**Recovery** (`#recovery` → verify & download manifest), **Connections** (`#connections` → *Backup tools* → verify, download decrypted dump, restore)|recovery.go, signature.go, restore_empty.go, recovery API, operations API, recovery.tsx, connection-tools.tsx|Live production S3 + Neon restore on `dbraft.com` (both workspaces verified row-for-row via SQL) & CLI Drive drills (docs/validation.md)|",
+     "|**Built-in worker scheduling & SendMQ delivery** (`dbraft serve` cron with IANA timezone & Go intervals, SendMQ trial-gated schedules, idempotency, restart reconciliation)|**Schedules** (`#schedules` → *Worker schedule* & *SendMQ schedules*)|internal/scheduler/, internal/worker/, native-schedule API, schedules API, native-schedule.tsx, schedules.tsx|Concurrent production `20s` interval schedules across 2 workspaces on `dbraft.com`, `tests/restore-drill.sh`, `tests/trigger-proxy.sh` (docs/validation.md)|",
+     "|**Masked PostgreSQL migration, checkpoint resume & libpq cutover/rollback** (scratch DB masking, `strictPII`, pre-commit reconciliation, drift-checked cutover & rollback)|**Migration** (`#migration`)|internal/portability/, migrate.go, workflows.ts, workflows API, postgres-workflows.tsx|Live production masked migration + `initialize` → `cutover` → `rollback` on `dbraft.com` (verified deterministic `@masked.invalid` emails in Neon) + P1/P2 regression drills (docs/validation-plan-1-2.md)|",
+     "|**Retention policy & webhook alerts** (dry-run preview, explicit `DELETE` confirmation, failed/stalled/overdue alerts)|**Retention** (`#retention`), **Overview** (`#overview`), **Connections** (`#connections` → *External backup alerts*)|internal/retention/, management.go, manage API, notifications API, management.tsx, connection-alerts.tsx|plan_test.go, management.test.mjs, live worker `history`/`storage`/`alerts`/`retention-dry-run` on `dbraft.com`|",
+     "|**Personal Google Workspaces & worker isolation** (verified Google OIDC ID token, per-subject workspace state, encrypted credentials at rest, loopback-only worker per connection)|`/dashboard` (authenticated workspace + **Log out** in top bar), `/` (public landing when `DBRAFT_PUBLIC_LANDING=1`)|google-workspace-auth.ts, workspace-context.ts, managed-connections.ts, managed-worker.ts, proxy.ts|workspaces.test.mjs + live two-account bidirectional production isolation audit on `dbraft.com` (11/11 and 13/13 cross-account routes returned `404`; post-cleanup check failed closed with `422`)|",
+     "|**Manifest key rotation keyring** (sign with active key ID, verify older archives with retired keys)|CLI & Worker (`DBRAFT_MANIFEST_KEYRING_FILE`)|signature.go, signature_test.go|Unit & signature tests in `go test -race ./...` (docs/key-rotation.md)|",
+     "|**CLI ecosystem, ODRS v1 & SDK helpers** (`check-config`, `adapters`, `scope`, `migrate-check`, `iac`, `odrs-spec`, `mcp-check`)|CLI only|cli.go, roadmap_commands.go, pkg/odrs/, pkg/sdk/v1/, internal/ecosystem/|roadmap_commands_test.go, odrs_test.go, sdk_test.go|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    30,
+    33
+   ],
+   [
+    "replace",
+    41,
+    49,
+    33,
+    41,
+    [
+     "|Source|CLI local command|Dashboard support|Native restore tool|Live validation status|",
+     "|---|---|---|---|---|",
+     "|PostgreSQL|`dbraft postgres -output backups/postgres.dump`|Connections, Backup, Migration, Schedules, Recovery|`pg_restore`|Verified (CI drill + live Plan 1–2)|",
+     "|Neon PostgreSQL|`dbraft postgres -output backups/neon.dump`|Connections, Backup, Migration, Schedules, Recovery|`pg_restore` (direct endpoint, TLS `verify-full`)|Verified (live production E2E on `dbraft.com` + live Drive & Plan 1–2 drills)|",
+     "|Supabase PostgreSQL|`dbraft supabase -output backups/supabase.dump`|Connections, Backup, Migration, Schedules, Recovery|`pg_restore` / SQL Editor|Verified via Session pooler (live Plan 1–2 drill + Drive SQL Editor restore)|",
+     "|MongoDB|`dbraft mongo -output backups/mongo.archive.gz`|Connections, Backup, Schedules, Recovery|`mongorestore --gzip`|Verified (local TLS instance + Drive CLI drill + staging dashboard)|",
+     "|SQLite|`dbraft sqlite -output backups/sqlite.db`|CLI & worker|`sqlite3 .restore`|Verified (automated live CI with concurrent writes)|",
+     "|MySQL and MariaDB|`dbraft mysql -output backups/mysql.sql` (`mariadb` also supported)|CLI & worker|`mysql` / `mariadb`|Verified (automated live TLS CI for MySQL 8.4 & MariaDB 11.4)|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    41,
+    42
+   ],
+   [
+    "replace",
+    50,
+    53,
+    42,
+    43,
+    [
+     "Recover each archive with a compatible database engine. See docs/validation.md for dated logs and remaining untested managed services."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    58,
+    43,
+    48
+   ],
+   [
+    "replace",
+    58,
+    59,
+    48,
+    49,
+    [
+     "Install with `go install github.com/lelianto/dbraft/cmd/dbraft@latest` or follow the installation guide for prebuilt Linux/macOS binaries and native database tool prerequisites. The quickstart below builds from source and runs a synthetic import with no database required:"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    71,
+    49,
+    61
+   ],
+   [
+    "replace",
+    71,
+    72,
+    61,
+    62,
+    [
+     "Configure `DBRAFT_REMOTE`, `DBRAFT_AGE_RECIPIENT`, and `DBRAFT_MANIFEST_KEY_FILE` (mode `0400`/`0600`), keeping a separate offline copy of the private `age` identity and manifest key. See Google Drive setup, configuration, and CLI reference."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    77,
+    62,
+    67
+   ],
+   [
+    "replace",
+    77,
+    89,
+    67,
+    68,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    91,
+    68,
+    70
+   ],
+   [
+    "replace",
+    91,
+    92,
+    70,
+    71,
+    [
+     "Use `-source supabase`, `mongo`, `sqlite`, `mysql`, or `mariadb` for other engines. See docs/recovery.md for engine-specific restore commands."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    101,
+    71,
+    80
+   ],
+   [
+    "replace",
+    101,
+    112,
+    80,
+    81,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    114,
+    81,
+    83
+   ],
+   [
+    "replace",
+    114,
+    115,
+    83,
+    84,
+    [
+     "Open http://127.0.0.1:3000/#connections and sign in as `admin` using the password in `$DBRAFT_MANAGEMENT_STATE_DIR/dashboard-password`. Use **Color theme** in the top bar for **System**, **Light**, or **Dark** mode."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    84,
+    85
+   ],
+   [
+    "replace",
+    116,
+    120,
+    85,
+    87,
+    [
+     "- Panduan onboarding database & Google Drive (Bahasa Indonesia)",
+     "- Dashboard server settings & Personal Google Workspaces"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    125,
+    87,
+    92
+   ],
+   [
+    "replace",
+    125,
+    134,
+    92,
+    101,
+    [
+     "|Sidebar View|Route Hash|What You Can Do|Backing Component & API|",
+     "|---|---|---|---|",
+     "|**Overview**|`#overview`|Inspect backup history, encrypted storage bytes/quota, worker alerts, and trigger **Run backup** (with optional execution ID & timeout).|management.tsx, dashboard.tsx, `/api/manage`, `/api/backup`|",
+     "|**Connections**|`#connections`|Follow **Backup setup guide**, connect Neon/Supabase/PostgreSQL/MongoDB over verified TLS, rotate credentials, add extra destinations, configure **Backup storage** (AWS S3 / Google Drive / `rclone` + `age` keygen), run **Backup tools** (config check, local dump export, browser dump copy, manifest verify, decrypted download, restore to empty DB), and configure **External backup alerts**.|connections.tsx, connection-setup.tsx, connection-tools.tsx, connection-alerts.tsx, `/api/connections/*`|",
+     "|**Schedules**|`#schedules`|Configure built-in **Worker schedule** (Go interval or cron + IANA timezone) and inspect recent `local_schedule` runs; or manage SendMQ schedules (trial, activate after worker succeeds, pause, cancel).|native-schedule.tsx, schedules.tsx, `/api/connections/native-schedule`, `/api/schedules`|",
+     "|**Recovery**|`#recovery`|List remote encrypted backups, verify HMAC-SHA256 manifests and ciphertext integrity, download verified `.age.json` manifests, and open Google Drive folders.|recovery.tsx, `/api/recovery`|",
+     "|**Backup**|`#backup`|Run full or selective PostgreSQL encrypted backups (`schema-only`, `data-only`, `selective`, dependency discovery, optional provider metadata) and monitor `export` → `upload` → `verify` stages.|postgres-workflows.tsx, `/api/workflows`|",
+     "|**Migration**|`#migration`|Run masked PostgreSQL migrations using saved source, empty target, and scratch connections; upload JSON masking policy; track reconciliation; resume checkpoints; and execute `initialize` → `cutover` → `rollback` on the libpq service file.|postgres-workflows.tsx, `/api/workflows`|",
+     "|**Retention**|`#retention`|Save minimum-keep and max-age rules, preview eligible verified backups (dry-run), and delete only after explicit selection and typing `DELETE`.|management.tsx, `/api/manage`|"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    101,
+    102
+   ],
+   [
+    "replace",
+    135,
+    136,
+    102,
+    103,
+    [
+     "> **Deployment mode note (Personal Google Workspaces on `dbraft.com`):** When `DBRAFT_GOOGLE_WORKSPACES=1` is active, each verified Google account receives an isolated workspace directory (`workspaces/<subject-hash>`). Connections use public IPv4 PostgreSQL or MongoDB Atlas SRV endpoints with public TLS certificates and per-connection AWS S3 or Google Drive credentials. Host-level integrations (`rclone` host config, SendMQ managed trigger `DBRAFT_MANAGED_TRIGGER_ORIGIN`, generic alert webhooks, and custom S3 endpoints) are intentionally disabled by web/lib/env.ts in this mode. Discord, Slack, and Telegram alerts are available when `DBRAFT_ALERT_HOSTS` lists their hosts."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    139,
+    103,
+    106
+   ],
+   [
+    "replace",
+    139,
+    140,
+    106,
+    107,
+    [
+     "DBRaft supported providers and saved connections with backup destinations"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    107,
+    108
+   ],
+   [
+    "replace",
+    141,
+    144,
+    108,
+    109,
+    [
+     "DBRaft verified recovery point and signed manifest download"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    147,
+    109,
+    112
+   ],
+   [
+    "replace",
+    147,
+    148,
+    112,
+    113,
+    [
+     "All evidence logs are maintained in docs/validation.md and docs/validation-plan-1-2.md."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    151,
+    113,
+    116
+   ],
+   [
+    "replace",
+    151,
+    157,
+    116,
+    122,
+    [
+     "|Environment & Date|Scope Tested (Synthetic Data)|Verified Result|",
+     "|---|---|---|",
+     "|**Production `dbraft.com` (2026-12-17)**|Two real Google workspaces + live Neon PostgreSQL + live AWS S3 (`ap-southeast-2`, prefix-scoped STS credentials)|Full E2E passed: `age` keygen & S3 storage, concurrent loopback `dbraft serve` workers, local `PGDMP` export, manual & workflow backups, live management views (`history`, `storage`, `alerts`, `retention-dry-run`), HMAC+SHA-256 verification, decrypted download, real restore into empty target DBs (verified row-for-row via SQL in both workspaces), concurrent `20s` native interval schedules, masked PostgreSQL migration (`strictPII` + verified deterministic `@masked.invalid` emails) + `initialize` → `cutover` → `rollback`, direct S3 inspection confirming only `age-encryption.org/v1` ciphertext + `.age.json` manifests, bidirectional live cross-account isolation (`11/11` and `13/13` endpoints returned `404`), and fail-closed `422` check after full AWS/Neon cleanup.|",
+     "|**Live Neon & Supabase Plan 1–2 (2026-12-17)**|Selective backup, restore, checkpoint resume, masked migration, and libpq cutover/rollback against live Neon PostgreSQL 17 and Supabase PostgreSQL 17 (Session pooler port 5432)|Passed on both hosted providers; populated-target restore rejected, masked target rows and original source rows verified, cutover and rollback switched new libpq sessions cleanly. (details)|",
+     "|**Automated Live CI (2026-12-16)**|SQLite (concurrent writes), MySQL 8.4.13 (CLI + TLS worker), MariaDB 11.4.14 (CLI + TLS worker)|All passed in GitHub Actions Linux with native restore verification. (details)|",
+     "|**Live Google Drive & SendMQ Staging (2026-12-16)**|CLI Drive drills (PostgreSQL 17, MongoDB 7, Neon 17, Supabase SQL Editor), staging dashboard (Neon → Drive → Neon restore; MongoDB TLS → restore), SendMQ HTTPS proxy trial + automatic run|All restored fixtures matched; Drive verified `.age` + `.age.json` sidecar matching manifest size. (details)|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    164,
+    122,
+    129
+   ],
+   [
+    "replace",
+    164,
+    183,
+    129,
+    130,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    185,
+    130,
+    132
+   ],
+   [
+    "replace",
+    185,
+    186,
+    132,
+    133,
+    [
+     "CI workflows: Go CI · Dashboard CI · Live Providers CI"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    193,
+    133,
+    140
+   ],
+   [
+    "replace",
+    193,
+    196,
+    140,
+    141,
+    [
+     "- AWS deployment templates in deploy/aws/ with EventBridge Scheduler."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    203,
+    141,
+    148
+   ],
+   [
+    "replace",
+    203,
+    221,
+    148,
+    149,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    149,
+    150
+   ],
+   [
+    "delete",
+    222,
+    224,
+    150,
+    150
+   ],
+   [
+    "equal",
+    224,
+    227,
+    150,
+    153
+   ],
+   [
+    "replace",
+    227,
+    236,
+    153,
+    160,
+    [
+     "|Category|Guides|",
+     "|---|---|",
+     "|**Getting Started**|Installation · Configuration · CLI Reference · Dashboard Setup · Dashboard Onboarding (ID)|",
+     "|**Databases**|PostgreSQL, Neon & Supabase · PostgreSQL Masked Migration · MongoDB · MySQL & MariaDB · SQLite|",
+     "|**Storage, Recovery & Security**|Google Drive Setup · Recovery Guide · Manifest Key Rotation · Worker & Workspace Isolation · Worker Contract · Management API · ODRS v1 Spec|",
+     "|**Testing & Validation**|Validation Evidence Log (ID) · Plan 1 & Plan 2 Validation · Live Provider Testing (ID) · Scheduled Backup Rollout Plan (ID)|",
+     "|**Deployment & Planning**|AWS Deployment · Managed SendMQ Proxy · Roadmap · Development Plan (ID)|"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    239,
+    160,
+    163
+   ],
+   [
+    "replace",
+    239,
+    242,
+    163,
+    166,
+    [
+     "- **Contributing:** See CONTRIBUTING.md for local checks and BRAND.md for logo assets and naming conventions.",
+     "- **Security:** Never commit credentials, real dumps, OAuth tokens, or encryption keys. See SECURITY.md for private vulnerability reporting.",
+     "- **License:** DBRaft is available under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "0054baa73bcc+2": {
+  "fn": "ammaarkhosa/CampusPin",
+  "clean_ver": "2",
+  "raw_lines": 18,
+  "ops": [
+   [
+    "equal",
+    0,
+    18,
+    0,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "CampusPin dashboard with status totals, category counts, and resolution rate"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "CampusPin report map with street tiles, an issue marker overlay, and a report popup"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    24,
+    21,
+    24
+   ],
+   [
+    "replace",
+    24,
+    31,
+    24,
+    31,
+    [
+     "|Layer|Technology|",
+     "|---|---|",
+     "|Server|Python 3.12 or 3.13, Flask, Werkzeug, Flask-WTF|",
+     "|Persistence|SQLite via Python's `sqlite3` module|",
+     "|Interface|Jinja, HTML, CSS, JavaScript, Bootstrap 5|",
+     "|Mapping|Leaflet 1.9.4 and OpenStreetMap raster tiles|",
+     "|Verification|pytest and optional Playwright browser checks|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "Bootstrap and Leaflet ship with the application. See the third-party notices for versions and attribution."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    47,
+    33,
+    47
+   ],
+   [
+    "replace",
+    47,
+    51,
+    47,
+    51,
+    [
+     "|Table|Purpose|",
+     "|---|---|",
+     "|`users`|Account name, unique normalized email, password hash, creation time, and role (`user` or `admin`)|",
+     "|`reports`|Owner, title, description, category, priority, status, location label, coordinates, and timestamps|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    51,
+    52
+   ],
+   [
+    "replace",
+    52,
+    53,
+    52,
+    53,
+    [
+     "A user can own many reports. Every report references one user through `reports.user_id`. SQLite enforces the foreign key, coordinate ranges, and permitted categories, priorities, and statuses. The local database is `instance/campuspin.sqlite3`. See the schema and system design for the full entity relationship diagram and route contracts."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    53,
+    56
+   ],
+   [
+    "replace",
+    56,
+    65,
+    56,
+    65,
+    [
+     "|Path|Contents|",
+     "|---|---|",
+     "|`app.py`|Flask configuration, routes, authentication, validation, dashboard, and map endpoint|",
+     "|`db.py`, `schema.sql`|SQLite connection management and schema|",
+     "|`seed.py`|Optional fictional account and report data|",
+     "|`templates/`|Server-rendered views and shared forms|",
+     "|`static/`|Application styles, map JavaScript, and bundled browser libraries|",
+     "|`setup.bat`, `start.bat`, `launch.py`|Windows setup and local launcher|",
+     "|`tests/`, `docs/`|Automated checks, system design, and verification notes|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    96,
+    65,
+    96
+   ],
+   [
+    "replace",
+    96,
+    97,
+    96,
+    97,
+    [
+     "Open http://127.0.0.1:5000 and register to start with an empty workspace. Press **Ctrl+C** in the server terminal to stop the application."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    120,
+    97,
+    120
+   ],
+   [
+    "replace",
+    120,
+    125,
+    120,
+    125,
+    [
+     "|Setting|Purpose|",
+     "|---|---|",
+     "|`SECRET_KEY`|Session signing key. If unset, CampusPin creates a persistent key in the local instance folder|",
+     "|`CAMPUSPIN_HTTPS=1`|Enables the Secure cookie flag when serving over HTTPS|",
+     "|`CAMPUSPIN_LAT`, `CAMPUSPIN_LNG`, `CAMPUSPIN_ZOOM`|Initial map center and zoom|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    137,
+    125,
+    137
+   ],
+   [
+    "replace",
+    137,
+    138,
+    137,
+    138,
+    [
+     "The tests use temporary SQLite databases and cover authentication, permissions, report CRUD, persistence, search and dashboard calculations. The optional Chrome suite also checks marker interaction and responsive layouts. See the test report for browser commands and recorded results."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    148,
+    138,
+    148
+   ],
+   [
+    "replace",
+    148,
+    149,
+    148,
+    149,
+    [
+     "Ammaar Khosa. GitHub profile"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

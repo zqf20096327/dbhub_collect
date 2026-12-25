@@ -3679,5 +3679,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "17fcd51cb372": {
+  "identity": {
+   "one_liner": "基于 Mono T4 引擎的 Windows 桌面数据库代码生成器",
+   "review": "AutoCode 是运行在 Windows 上的 WinForms 桌面工具，读取数据库表结构元数据，通过可编辑的 T4 模板批量生成实体类、CRUD 代码与前后端脚手架文件。面向需要在多数据库（含达梦）项目中批量产出重复代码的开发者。它不是 ORM，也不生成完整项目，产物是写入 Output 目录的文本文件，需复制到目标解决方案中调整。数据库账号只需元数据读取权限；连接配置以明文存储。",
+   "highlights": [
+    "读取六种数据库的表结构：MySQL、PostgreSQL、SQLite、SQL Server、Oracle、达梦",
+    "内置 T4 模板覆盖 MyBatis、JPA、Entity Framework、SqlSugar、FreeSql、EasyUI、LayUI、Thrift RPC 等方向，模板可直接编辑",
+    "支持表名前后缀移除与 PascalCase/CamelCase 命名转换，TemplateFileManager 支持单模板多文件输出"
+   ],
+   "use_cases": [
+    "从现有数据库表批量生成多技术栈（MyBatis、JPA、EF 等）的实体与 CRUD 代码",
+    "团队内统一实体命名与代码结构，减少重复的手工样板代码编写",
+    "通过生成 *.thrift 文件并调用内置 thrift.exe 产出多语言 RPC 桩代码"
+   ]
+  },
+  "sha": "17fcd51cb372",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b972f93dee9": {
+  "identity": {
+   "one_liner": "Rust 命令行工具，为 AI 编码代理提供本地 SQLite 代码索引与 tree-sitter 符号图以压缩 token 消耗",
+   "review": "tokenix 是一个运行于 AI 编码代理与代码仓库之间的 Rust CLI。它在本地建立按符号分块的 SQLite 索引，基于 tree-sitter 生成符号图，并通过 534 个内置过滤规则裁剪构建/测试等命令的冗长输出。原生支持 Claude Code、Codex、Copilot、Antigravity、OpenCode 等代理的 hook 及任意 MCP 客户端，`Read` 调用不被拦截。通过预编译二进制或 `cargo install --locked` 安装，需先执行 `tokenix index` 建索引，仓库根可放 `.tokenix.toml` 配置排除目录与扩展名。",
+   "highlights": [
+    "本地 SQLite 代码索引与 tree-sitter 符号图，提供 symbols/callers/callees/flow/blast 等查询命令，图输出支持 mermaid/dot/json/html 格式",
+    "内置 534 条输出过滤规则，保留错误与真实退出码；被裁剪的完整输出可通过 `tokenix retrieve` 按行或按模式取回",
+    "原生 hook 支持 Claude Code、OpenAI Codex、GitHub Copilot、Antigravity、OpenCode 及任意 MCP 客户端；hook 与失败输出中的凭据会被掩码处理"
+   ],
+   "use_cases": [
+    "希望降低 AI 编码代理会话 token 消耗、但不改变代理读取习惯的开发者",
+    "查看大文件结构、按符号精确读取函数、追踪调用方/被调方或分析 diff 影响范围（blast radius）",
+    "向未接入 hook 的工具传递预算受限的上下文包（`tokenix pack --budget`），或在 PR 描述中嵌入调用图/模块图"
+   ]
+  },
+  "sha": "6b972f93dee9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95a41433dc02": {
+  "identity": {
+   "one_liner": "TypeScript 单仓库牙科诊所管理系统，本地优先 + 3D CBCT 与 AI 助手",
+   "review": "DENTE 是面向牙科诊所的临床管理（MIS）系统，基于 React 19、Fastify 5 与 PostgreSQL 18 构建，以 Electron/Capacitor 覆盖桌面与 Android。支持 FDI 牙位图、DICOM/CBCT 影像查看、ICD-10 诊断录入，账务以 BIGINT 最小货币单位处理。README 未提供安装文档细节，部署形态包括本地硬件、Docker 与 LAN 备援模式。",
+   "highlights": [
+    "包含 Wheeler 2.5D 牙位图与 3D CBCT/DICOM MPR 查看器（基于 @cornerstonejs/core 与 three.js）",
+    "账务与工资以 BIGINT 整数最小货币单位实现，支持分账支付、退款台账与混合增值税收据",
+    "提供 Web/PWA、Electron 桌面与 Capacitor Android 三种运行形态，AI 工具按域延迟发现（18 个域、156 个动作）"
+   ],
+   "use_cases": [
+    "单椅至多椅牙科诊所的预约、接诊与病历记录",
+    "椅旁 CBCT/DICOM 影像阅片与种植体放置规划",
+    "诊所前台收银、分期、退款与医生薪资核算"
+   ]
+  },
+  "sha": "95a41433dc02",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15f455c3ca49": {
+  "identity": {
+   "one_liner": "自托管复式记账个人理财应用，Rust+SQLite，支持Plaid同步与MCP服务器",
+   "review": "Counterpoise 是一个基于 Web 的复式记账个人财务管理应用，服务端用 Rust（Axum + rusqlite）实现，数据存储于单个 SQLite 文件，前端为 React 构建。它支持每用户多账本、五类科目、拆分交易、FIFO 成本法的投资追踪、基于 Plaid 的银行同步，并内置 MCP 服务器供 AI 助手读写数据。部署需 Node.js 26+、Rust（含 wasm32 目标及 0.2.130 版 wasm-bindgen-cli）等工具；可通过 npm run db:seed 或界面上的 Add demo book 填充示例数据。",
+   "highlights": [
+    "复式记账：每笔交易借贷平衡，支持资产/负债/权益/收入/费用五类账户与拆分交易",
+    "投资追踪：FIFO 批次自动计算成本基础，通过 Tiingo cron 每日同步收盘价",
+    "银行同步：通过 Plaid 导入交易并按收款方学习的自动匹配对账"
+   ],
+   "use_cases": [
+    "自托管管理多套账本（个人/业务分开记账）的复式记账用户",
+    "需追踪股票、ETF、基金持仓成本与市值的投资者",
+    "已使用 Plaid 连接银行、需将流水与手工账目对账的用户"
+   ]
+  },
+  "sha": "15f455c3ca49",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

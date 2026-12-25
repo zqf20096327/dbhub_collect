@@ -3915,5 +3915,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ca2285f5b130": {
+  "identity": {
+   "one_liner": "sq 是结合 SQL 与 jq 管道语法的命令行数据查询工具，面向数据库与 CSV/Excel/JSON 文件。",
+   "review": "sq 是用 Go 编写的命令行数据工具，可通过统一的 SLQ 查询语言或原生 SQL 查询多种数据库（Postgres、MySQL、SQLite 等）及 CSV、Excel、JSON 文件，并支持跨源连接查询、结构检查、schema 文档生成和数据比较。适合需要在终端中处理多来源数据的用户。安装覆盖 Homebrew、Scoop、Docker 等多种方式。",
+   "highlights": [
+    "支持查询 Postgres、MySQL、SQLite、DuckDB 等数据库及 CSV、TSV、Excel、JSON 等文件格式，可在单一查询中跨源连接",
+    "提供 sq inspect 命令输出数据源结构信息，并可生成 Mermaid ERD 图及 Markdown/HTML 格式的 schema 文档",
+    "输出格式可切换为 JSON、JSON Lines、YAML、XML、Markdown、HTML、Excel 等，支持 --insert 将结果直接写入数据库表"
+   ],
+   "use_cases": [
+    "探索不熟悉的数据库 schema，或生成 ERD 与 schema 文档用于 README 和评审",
+    "将 CSV/Excel 文件与数据库表进行连接查询，或将结果导出为表格、写入数据库",
+    "在 shell 管道中与 jq 等工具配合，对查询结果做机器可读格式的二次处理"
+   ]
+  },
+  "sha": "ca2285f5b130",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62d2f984f7b1": {
+  "identity": {
+   "one_liner": "Go 单二进制 + React SPA 的自托管个人 AI 工作台，集成对话、智能体与自动化。",
+   "review": "Badseed 是一个以 Go 单二进制与 SQLite（WAL）存储的自托管 AI 工作台，包含流式对话、沙箱化智能体工作区、知识库检索、工作流 DAG 自动化与改试卷助手等模块。用户在设置中接入自己的 OpenAI 兼容模型、搜索与语音服务即可使用；沙箱严格模式依赖 bubblewrap 与 cgroup v2，代码索引的 tree-sitter 为 CGO 依赖。",
+   "highlights": [
+    "提供每用户隔离的工作区，支持文件读写、命令执行、MCP 工具调用、基于 tree-sitter 的增量代码索引及 LSP 诊断、rename、references 等能力",
+    "工作区命令运行于 bubblewrap 沙箱，可配置网络策略与 CPU、内存、磁盘等资源限制，工具输出按不可信数据处理并有注入检测与人工确认机制",
+    "包含资料/笔记/记忆统一 FTS5 检索与可选向量混合召回、工作流 DAG（依赖、重试、定时/Webhook/RSS 触发）、多模型对比、改试卷助手与管理后台"
+   ],
+   "use_cases": [
+    "在自己的服务器或 NAS 上自托管个人 AI 助手，接入自带 API Key 的 OpenAI 兼容模型服务",
+    "需要智能体在受控沙箱工作区内执行代码编辑、命令运行与 Git 协作（GitHub/GitLab/Gitee/GitCode）任务",
+    "教育与批改场景：整卷图片题框定位、逐题打分评语、批量班级批改与 XLSX 导出"
+   ]
+  },
+  "sha": "62d2f984f7b1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e22b9b70af2a": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 代理记忆与知识系统，基于 MCP 提供记忆文件与双时态知识两类原语",
+   "review": "Keep 是一个用 Rust 编写的开源 AI 代理记忆与知识系统，通过 MCP（stdio）或 HTTP 为 Claude Code、Codex、Copilot CLI 等编码代理提供两类原语：可修订、可回滚的 Markdown 记忆文件，以及带来源与有效期、支持双时态查询的 append-only 事实知识。存储支持内存、SQLite、pgvector 和 Qdrant，项目处于研究预览阶段，附带 keep-bench 基准测试框架。",
+   "highlights": [
+    "Memory 文件每次修改都是不可变修订，支持 compare-and-swap 编辑、diff、回滚与安全撤销",
+    "Knowledge 为 append-only 的双时态事实记录，含 valid time 与 known time、active/superseded/disputed 状态及字符级来源引用",
+    "后端覆盖 in-memory、SQLite、pgvector、Qdrant 并共享一致性测试套件，全程使用 #![forbid(unsafe_code)] 的 Rust 编写"
+   ],
+   "use_cases": [
+    "为使用 Claude Code、Codex、Copilot CLI 等 MCP 客户端的编码代理提供跨会话共享记忆",
+    "需要可审计事实版本与来源追溯的代理长期记忆存储",
+    "通过 keep-bench 框架对代理记忆方案进行预注册、可复现的基准评测"
+   ]
+  },
+  "sha": "e22b9b70af2a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -63204,5 +63204,722 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "258cf225e420+2": {
+  "fn": "ningkaikok/dotty-tutor",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**中文** | English"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    9,
+    4,
+    9,
+    [
+     "CI",
+     "Release",
+     "License",
+     "Python 3.12",
+     "React 19"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    16,
+    9,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "Dotty Tutor 互动练习界面"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    22,
+    17,
+    22
+   ],
+   [
+    "replace",
+    22,
+    29,
+    22,
+    29,
+    [
+     "|设计主题|核心机制|源码与决策记录|",
+     "|---|---|---|",
+     "|**把 LLM 关进确定性护栏**|代码独占陪练状态机（`diagnose → explain → practice → verify`），对话永不直接标记 `mastered`，必须过变式验证；答案等价性由受限 AST 白名单驱动的 SymPy 三态判等器裁决（防注入与嵌套幂 DoS）|stateful_tutor.py · answer_solver.py · ADR-002|",
+     "|**来源锚定与证据派生**|教材课件回填真实物理页码与原句 ID，防止模型抄写 OCR 时静默改字；掌握度抛弃累加 EMA，按 `(publication_id, question_id)` 不可变作答证据实时派生，支持教师复核推翻与讲评清单追溯|mastery.py · lecture_checklist.py · ADR-001|",
+     "|**随多模态演进做架构减法**|错题拍照默认原生多模态直读，失败自动回退 OCR；支持可选单次合并出题（`DOTTY_SINGLE_PASS_GENERATION=1`）并仍走 SymPy 验算；连续重构精简 1.28 万+ 行冗余胶水代码|mistake_recognition.py · lesson_generation.py · ADR-003|",
+     "|**无中间件的生产级异步任务**|直接用 PostgreSQL 实现租约队列、心跳续租、幂等续做与 SSE 流式进度推送；批处理熔断器区分上游 401/429/超时与单题业务隔离；入队冻结非密钥 `RunSnapshot` 防止运行时配置漂移|job_store.py · job_worker.py · ADR-004|",
+     "|**反 AI-Slop 工程纪律**|CI 脚本强制只准在外部边界（模型/OCR/TTS）使用 Mock，禁止业务时间逻辑用 `time.sleep`；按 Python 真实导入图精准跑受影响测试；OpenAPI → TypeScript 漂移门禁与反证消融记录|check_test_discipline.py · test-changed.py · ADR-005|"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    38,
+    29,
+    38
+   ],
+   [
+    "replace",
+    38,
+    55,
+    38,
+    39,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    77,
+    39,
+    61
+   ],
+   [
+    "replace",
+    77,
+    78,
+    61,
+    62,
+    [
+     "如需干净空库启动（不灌入演示数据），直接运行 `docker compose up --build --detach`。本地热更新开发（复用本机 MinerU / Codex / Ollama）见 本地开发指南。"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    87,
+    62,
+    71
+   ],
+   [
+    "replace",
+    87,
+    94,
+    71,
+    78,
+    [
+     "|层|选型与门禁|",
+     "|---|---|",
+     "|前端|React 19、React Router、TypeScript、Vite、KaTeX；ESLint、Vitest + RTL、Playwright E2E、`pnpm check:api` OpenAPI 类型漂移检查|",
+     "|后端|FastAPI、Pydantic、SQLAlchemy、Alembic、SymPy；Ruff、Pyright、隔离模板库并行 PostgreSQL 测试、反滥用 Mock 纪律检查|",
+     "|数据与异步|PostgreSQL（JSONB、GIN 全文检索、行锁与 advisory lock）、PostgreSQL Job Store + 并发 Worker、SSE 进度推送、可选私有对象存储|",
+     "|外部 Runtime|OpenAI 兼容接口 / DeepSeek / Ollama / Codex CLI / Mock；MinerU / pypdf；Azure Speech / Qwen3-TTS / Web Speech|",
+     "|工程结构|pnpm workspace monorepo + `uv.lock` 精确锁定；GitHub Actions 按路径分流执行全套门禁、Docker 健康检查与 CodeQL|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    78,
+    79
+   ],
+   [
+    "replace",
+    95,
+    96,
+    79,
+    80,
+    [
+     "完整本地验证命令见 AGENTS.md。"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    99,
+    80,
+    83
+   ],
+   [
+    "replace",
+    99,
+    102,
+    83,
+    86,
+    [
+     "- **架构决策记录（推荐先读）**：ADR-001 知识点与掌握度 · ADR-002 确定性护栏 · ADR-003 多模态瘦身 · ADR-004 PG 队列与熔断 · ADR-005 测试纪律与消融",
+     "- **常青文档**：文档总索引 · 系统架构 · 代码地图 · API 契约 · 用户任务与反证消融",
+     "- **开发与运维**：本地开发 · 部署运维 · 变更记录 · 参与贡献 · 安全策略"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    104,
+    86,
+    88
+   ],
+   [
+    "replace",
+    104,
+    106,
+    88,
+    89,
+    [
+     "除另有声明外，本项目代码与原创文档使用 Apache License 2.0 授权。第三方依赖、模型、教材和用户上传内容分别遵循其原始许可证或权利声明。"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "e21555476a36+2": {
+  "fn": "dangerousEnigma1827/Drawlith",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Drawlith logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "Live demo · Features · Run it locally · Deploy your own · Contributing"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    17,
+    8,
+    9,
+    [
+     "A Drawlith board: a hand-drawn architecture diagram with a sticky note and a SQL code block"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    23,
+    9,
+    15
+   ],
+   [
+    "replace",
+    23,
+    24,
+    15,
+    16,
+    [
+     "It is built on the Excalidraw drawing engine, with its"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    28,
+    16,
+    20
+   ],
+   [
+    "replace",
+    28,
+    29,
+    20,
+    21,
+    [
+     "**Try it at drawlith.vercel.app.** You can start as a guest; an"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    42,
+    21,
+    34
+   ],
+   [
+    "replace",
+    42,
+    43,
+    34,
+    35,
+    [
+     "A selected sticky note with the style bar and the properties panel"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    50,
+    35,
+    42
+   ],
+   [
+    "replace",
+    50,
+    51,
+    42,
+    43,
+    [
+     "A document page with headings, a checklist, a callout and a code block"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    59,
+    43,
+    51
+   ],
+   [
+    "replace",
+    59,
+    60,
+    51,
+    52,
+    [
+     "A guest named Robin working on the same board, with a live cursor and selection"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    64,
+    52,
+    56
+   ],
+   [
+    "replace",
+    64,
+    65,
+    56,
+    57,
+    [
+     " search across board names and the words inside them."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    57,
+    58
+   ],
+   [
+    "replace",
+    66,
+    67,
+    58,
+    59,
+    [
+     " with preview and restore."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    59,
+    61
+   ],
+   [
+    "replace",
+    69,
+    71,
+    61,
+    63,
+    [
+     " the truth: *Saved*, *Saved on this device*, *Offline*, *Reconnecting* or *Not saved*. Press it when",
+     " something is wrong to try again or download a copy."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    63,
+    64
+   ],
+   [
+    "replace",
+    72,
+    73,
+    64,
+    65,
+    [
+     " per frame."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    65,
+    66
+   ],
+   [
+    "replace",
+    74,
+    75,
+    66,
+    67,
+    [
+     " the current tool and selection."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    67,
+    68
+   ],
+   [
+    "replace",
+    76,
+    77,
+    68,
+    69,
+    [
+     "The dashboard with folders, recent boards and thumbnails"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    69,
+    70
+   ],
+   [
+    "replace",
+    78,
+    83,
+    70,
+    73,
+    [
+     " Light theme ",
+     "",
+     "The same board in the light theme"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    90,
+    73,
+    80
+   ],
+   [
+    "replace",
+    90,
+    99,
+    80,
+    81,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    81,
+    84
+   ],
+   [
+    "replace",
+    102,
+    103,
+    84,
+    85,
+    [
+     " target, so a dropped connection never costs work."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    85,
+    86
+   ],
+   [
+    "replace",
+    104,
+    107,
+    86,
+    89,
+    [
+     " collaboration rule atomically and returns any element where the server's copy won, so every",
+     " client converges. Randomised multi-client tests cover it",
+     " (`src/features/sync/scene-sync.test.ts`)."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    89,
+    90
+   ],
+   [
+    "replace",
+    108,
+    109,
+    90,
+    91,
+    [
+     " the same result, and a client holding the whole log compacts it."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    91,
+    92
+   ],
+   [
+    "replace",
+    110,
+    112,
+    92,
+    94,
+    [
+     " through one SQL function, `scene_role()`. Viewers can read but not write, and only editors may",
+     " broadcast edits. The access matrix is tested with pgTAP (`supabase/tests/`)."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    94,
+    95
+   ],
+   [
+    "replace",
+    113,
+    114,
+    95,
+    96,
+    [
+     " shell. The only server code is a daily trash purge."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    117,
+    96,
+    99
+   ],
+   [
+    "replace",
+    117,
+    126,
+    99,
+    108,
+    [
+     "|Layer|Technology|",
+     "|---|---|",
+     "|App|Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4|",
+     "|Canvas|Excalidraw 0.18 as the engine, with Drawlith's own UI|",
+     "|Documents|Tiptap 3, Yjs, lowlight, KaTeX|",
+     "|Backend|Supabase: Postgres, Auth, Storage, Realtime|",
+     "|Local storage|IndexedDB (`idb`, `y-indexeddb`)|",
+     "|Testing|Vitest, pgTAP, Playwright with axe accessibility checks|",
+     "|Hosting|Vercel (Hobby) and Supabase (Free)|"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    141,
+    108,
+    123
+   ],
+   [
+    "replace",
+    141,
+    142,
+    123,
+    124,
+    [
+     "http://127.0.0.1:54324 to read the code."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    148,
+    124,
+    130
+   ],
+   [
+    "replace",
+    148,
+    154,
+    130,
+    136,
+    [
+     "|Variable|Required|Description|",
+     "|---|---|---|",
+     "|`NEXT_PUBLIC_SUPABASE_URL`|Yes|Supabase API URL, e.g. `http://127.0.0.1:54321` locally|",
+     "|`NEXT_PUBLIC_SUPABASE_ANON_KEY`|Yes|Supabase anon key. Public by design: row level security protects the data|",
+     "|`SUPABASE_SERVICE_ROLE_KEY`|Server only|Used by the trash purge and the e2e tests. Never expose it to the browser|",
+     "|`CRON_SECRET`|Production|Random string; Vercel Cron sends it as `Authorization: Bearer <CRON_SECRET>`|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    178,
+    136,
+    160
+   ],
+   [
+    "replace",
+    178,
+    187,
+    160,
+    161,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    193,
+    161,
+    167
+   ],
+   [
+    "replace",
+    193,
+    202,
+    167,
+    176,
+    [
+     "|Limit|Value|",
+     "|---|---|",
+     "|Boards per user|2,000|",
+     "|Pages per board|500|",
+     "|Folders per user|1,000|",
+     "|Elements per canvas|50,000|",
+     "|Storage per user|300 MB|",
+     "|Size per image|25 MB|",
+     "|Automatic versions kept|100 per page (named versions are kept forever)|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    206,
+    176,
+    180
+   ],
+   [
+    "replace",
+    206,
+    207,
+    180,
+    181,
+    [
+     "deployment guide covers the migrations, auth settings, SMTP, environment"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    210,
+    181,
+    184
+   ],
+   [
+    "replace",
+    210,
+    214,
+    184,
+    185,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    185,
+    186
+   ],
+   [
+    "replace",
+    215,
+    221,
+    186,
+    187,
+    [
+     "Drawlith is released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

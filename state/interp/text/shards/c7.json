@@ -4332,5 +4332,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f231799aaecd": {
+  "identity": {
+   "one_liner": "为编码 Agent 记录会话并跨会话注入上下文的记忆工具",
+   "review": "Claude-Mem 是一个 AI Agent 会话记忆工具：安装后运行一个伴随 Agent，在工作过程中记录观察、用 AI 压缩，并在下次会话开始时注入相关上下文索引。通过 `npx claude-mem install` 安装，可自动发现本机的 Claude Code、Codex、OpenCode 等 Agent；也支持作为 Claude Code 插件安装。数据默认存于本机 `~/.claude-mem`，云同步为可选付费服务；Copilot CLI、Goose、Warp 等仅支持检索、不记录会话。",
+   "highlights": [
+    "支持 Claude Code、Codex、OpenCode、Cursor、Gemini 等 15+ Agent，可通过 `--ide` 参数单独安装",
+    "记忆数据默认保存在本地 `~/.claude-mem` 目录，同时提供本地 stdio 与托管 HTTP 两种 MCP 接入方式",
+    "提供 OpenClaw Lite 插件与 Grok Bot 日志观察等可选集成，遥测与自动更新均可通过配置关闭"
+   ],
+   "use_cases": [
+    "希望后续会话自动获得此前决策、修复记录等上下文的编码 Agent 用户",
+    "需要通过 MCP 协议为任意客户端接入统一记忆服务的团队",
+    "在 OpenClaw 网关上部署持久化记忆插件的用户"
+   ]
+  },
+  "sha": "f231799aaecd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ad480a01ea1": {
+  "identity": {
+   "one_liner": "PostgreSQL 10-19 诊断报告工具，基于目录/统计采集生成 JSON 与 HTML 报告",
+   "review": "pg-diag 是基于 pg_perfbench 的 PostgreSQL 诊断报告工具，支持 10-19 版本。它以只读 SQL 采集目录与统计数据，可通过本地、SSH 或仅远程数据库三种模式运行，支持快照式多次采集以生成速率/增量图表，默认输出 report.json、report.html 与 report.log 三个文件。报告内容以声明式 content pack 组织。运行需 Python 3.10+ 及 asyncpg、AsyncSSH、PyYAML；缓冲缓存项需目标库安装 pg_buffercache。",
+   "highlights": [
+    "支持 PostgreSQL 10-19 的版本感知 SQL 变体，提供一次性、重复快照与日志文件三种报告模式",
+    "采集仅使用只读 SQL，支持本地、SSH 远程与 remote-db-only 三种采集模式，默认输出 JSON、HTML、log 三种产物",
+    "报告布局、SQL 查询、主机脚本、指标等为 src/pg_diag/content/ 下的声明式文件，可按规范扩展报告项"
+   ],
+   "use_cases": [
+    "DBA 对 PostgreSQL 实例做健康检查与性能排查，生成含表格与图表的 HTML 报告",
+    "需要结构化 JSON 诊断产物接入 LLM、ETL 等自动化流程的场景",
+    "通过 SSH 对远程主机及数据库做只读诊断采集，且不向目标主机转发凭据"
+   ]
+  },
+  "sha": "5ad480a01ea1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

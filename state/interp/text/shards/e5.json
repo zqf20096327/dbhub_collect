@@ -3890,5 +3890,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c0d7f60791b7": {
+  "identity": {
+   "one_liner": "自托管的语音文字聊天应用，单人运行服务器供好友群使用",
+   "review": "Linger 是一个面向熟人小组的自托管聊天工具，支持文字/语音房间、私信、屏幕共享、文件分享和好友列表。由 Rust、Tauri、React 构建，服务端为单一二进制加一个 SQLite 数据库和上传文件夹。采用 AGPL-3.0 许可，无遥测。限制：尚未端到端加密，服务器运营者可见数据，手机通知经 Apple/Google 中继。",
+   "highlights": [
+    "支持文字房间、语音房间（WebRTC，最多 60 人同时讲话）、私信、屏幕共享（30/60 帧）、500 MB 文件上传和语音消息",
+    "服务端为单一二进制加一个 SQLite 文件与上传文件夹，可备份迁移；零遥测、自动剥离图片 EXIF 及视频位置标签",
+    "提供 26 套主题与自定义主题、消息反应、投票、看板、全文搜索、完整导出，可从应用内删除账号"
+   ],
+   "use_cases": [
+    "朋友群组需要一个由成员自行架设、数据留在自控服务器上的聊天与语音空间",
+    "需要语音房间、屏幕共享和文件分享但不想使用带商店/订阅功能的平台的小团体",
+    "个人运行服务器供熟人连接，并依赖离线消息、媒体库、导出等本地数据掌控能力"
+   ]
+  },
+  "sha": "c0d7f60791b7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "141409ca6731": {
+  "identity": {
+   "one_liner": "Flutter 宿主 + 签名 OTA Web UI 的混合应用框架",
+   "review": "Valence 让已有的 Web 应用（SvelteKit、Astro、Vite 等静态构建产物）作为 Flutter 应用界面运行：小型 Flutter 原生核心经应用商店分发一次，后续 UI 更新以 Ed25519 签名 bundle 经 OTA 分发，按 10%→50%→100% 灰度推送，启动失败或 15 秒内未调用 ready() 时自动回滚。数据存于原生 SQLite 支持离线增量同步，令牌存于 Android Keystore。Android 已测试，iOS 为实验性且未经测试。",
+   "highlights": [
+    "支持签名 OTA bundle 更新，含灰度分阶段发布（10%→50%→100%）、启动失败自动回滚及多重降级机制",
+    "提供由 bridge.schema.json 生成的类型化桥接，分别发布 Flutter 宿主包 valence 与 npm 包 @getvalence/bridge",
+    "实现离线优先架构：原生 SQLite 从内置种子数据起步，按序列号增量同步"
+   ],
+   "use_cases": [
+    "希望 Web 应用同时作为移动应用界面并支持应用内 UI 更新的团队",
+    "需要离线优先的数据同步、基于自有 API 认证的应用",
+    "已有 Flutter 项目想接入静态构建的 Web SPA 作为界面层的项目"
+   ]
+  },
+  "sha": "141409ca6731",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18b43141d22f": {
+  "identity": {
+   "one_liner": "为 DeepSeek Harness 会话提供持久化项目记忆与可回滚上下文管理的 DSH 插件",
+   "review": "该插件是 DeepSeek Harness（DSH 0.2.x 桌面宿主）的适配器，基于内置 node:sqlite 实现项目记忆库（memories.db）、MiniLM 本地向量检索（WASM，无需 API 密钥）与工具结果的可逆回收（ctx_reduce 仅排队、ctx_expand 恢复原文）。默认不接管宿主 compaction-basic 引擎，压缩接管需显式启用。安装需 Node ≥ 22.19，支持 npm 包直接安装或源码构建。",
+   "highlights": [
+    "项目记忆存于插件自有 SQLite 存储，项目身份由 git 根或目录自动派生，FTS 0.7 / 向量 0.3 混合检索，失败时回退全文搜索",
+    "工具结果以 §N§ 标记，ctx_reduce 队列化丢弃为 [dropped §N§] 占位符，ctx_expand 原地恢复原文；历史摘要以 p1–p4 四级范围替换发布",
+    "全局域共享中 staging 可自动化、发布需人工审批卡确认；每 30 分钟维护周期执行 TTL 归档、LLM 校验、向量回填"
+   ],
+   "use_cases": [
+    "需要跨会话持久保存项目知识并支持全文加本地向量混合检索的 DSH 长会话场景",
+    "需要回收旧工具输出释放上下文空间、同时保留可恢复原文的工作流",
+    "需要在机器/组织域共享记忆条目且发布环节保留人工审批的团队环境"
+   ]
+  },
+  "sha": "18b43141d22f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42a95f9fb2fd": {
+  "identity": {
+   "one_liner": "单二进制自托管 Go 平台，整合 CMDB、SQL 审批与六引擎只读查询。",
+   "review": "ControlHub 是一个自托管的 Go 单二进制平台（v1.24.0），面向 DBA 与运维团队，提供 CMDB 资产编目、拓扑图、SQL 变更多级审批、以及对 MySQL/TiDB/PostgreSQL/ClickHouse/Redis/MongoDB 的受管只读查询与审计。关键机制包括 23 条规则 SQL 审计引擎、AES-256-GCM 凭据保险库、列级脱敏与限时明文授权；限制方面仅支持只读查询执行，DDL 变更需经审批流水线或拉取式 runner 执行。",
+   "highlights": [
+    "以单个静态纯 Go 二进制和 FROM scratch 非 root Docker 镜像交付，内嵌 Vite+React 控制台 SPA（go:embed），生产环境无需 Node.js 运行时",
+    "支持对 MySQL、TiDB、PostgreSQL 14–17、ClickHouse、Redis、MongoDB 六种引擎的受管只读查询，含 Explain、schema 自动补全、列级脱敏与 15m–4h 限时明文授权",
+    "包含 CMDB 自动发现采集器（k8s、AWS/Aliyun/TencentCloud、主机）、ER 图、Schema Diff、PII 自动发现，以及 42 工具的 MCP 服务器与本地 agent bridge"
+   ],
+   "use_cases": [
+    "需要将多引擎数据库实例纳入 CMDB 编目并绘制依赖拓扑与爆炸半径图的运维团队",
+    "需要 SQL 变更走多级审批、按环境配置审计规则并支持 gh-ost/pg_repack 等拉取式 DDL 执行的 DBA 团队",
+    "需要为开发者提供带脱敏、审批与完整审计记录的只读查询工作台的平台工程团队"
+   ]
+  },
+  "sha": "42a95f9fb2fd",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

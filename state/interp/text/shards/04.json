@@ -4087,5 +4087,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c005ba29751d": {
+  "identity": {
+   "one_liner": "自托管的 PostgreSQL、Redis、Kafka 三合一 Web 管理界面，单容器运行。",
+   "review": "Kizuna 是一个自托管 Web 工具，用 Go 单二进制内嵌 React 前端，提供 PostgreSQL、Redis、Kafka 的浏览、编辑与消息操作，并支持跨数据源的关联跳转。面向工程师、分析师与支持团队。无内置认证，默认仅监听 127.0.0.1，写请求需携带 X-KizunA-Client 请求头；镜像约 25 MB，支持 amd64 与 arm64。",
+   "highlights": [
+    "通过跨源链接机制，可从 Kafka 消息字段跳转到对应 Redis 键，再跳转到按同一值过滤的 PostgreSQL 表，跳转可双向进行",
+    "PostgreSQL 提供 SQL 控制台（自动补全、历史、EXPLAIN）、外键导航、DDL 查看与 Overview 视图；Redis 支持多种类型的编辑器、内置 CLI、键对比与集群槽位图；Kafka 支持按 key/header/JSON 字段搜索、Multi/Loop 生产模式、protobuf 消息读取及消费组 offset 重置预览",
+    "前端与字体内嵌于二进制，运行时不发出对外请求；连接密码以 AES-256-GCM 加密存于本地 volume"
+   ],
+   "use_cases": [
+    "按 README 的引导链接场景排查数据：从 Kafka 事件中的 user_id 查 Redis 用户资料，再查该用户的 PostgreSQL 订单",
+    "生产环境中查看活跃会话与锁、pg_stat_statements 中的重语句、Redis 内存与驱逐情况、Kafka 消费组 offset 状态",
+    "开发与调试：向 Kafka 主题发送模板批量消息、测试 SQL 脚本、通过地址栏链接把带过滤条件的调查页面分享给同事"
+   ]
+  },
+  "sha": "c005ba29751d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3727,5 +3727,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2ed1ff9eea3b": {
+  "identity": {
+   "one_liner": "基于 Bun、ElysiaJS 与 Drizzle ORM 的 B2B SaaS 多租户后端模板",
+   "review": "Bedest 是一个面向 B2B SaaS 后端的 TypeScript 项目模板，技术栈为 Bun + ElysiaJS + Drizzle ORM + PostgreSQL，通过 Docker 部署。核心机制是数据库层的多租户隔离：每张租户表配有 RLS 策略并以非特权角色连接，查询须在 tenantScope/systemScope 事务内执行。另含会话管理、审计日志、WebSocket 通知、文件存储与后台任务等模块；可复用基础组件独立于 bedest-core 包。模板路由默认不启用套餐限制，PlanGuard 需自行接入。",
+   "highlights": [
+    "基于 PostgreSQL 行级安全（RLS）实现租户隔离，API 以非特权角色连接，查询经 tenantScope/systemScope 事务执行",
+    "提供 HttpOnly Cookie 会话、刷新令牌轮换与重用检测、会话列表与撤销、账户锁定及邮件邀请/密码重置",
+    "内置追加式审计日志（触发器拒绝 UPDATE/DELETE）、WebSocket 实时通知（可经 Redis 跨节点分发）及 S3/MinIO 或本地磁盘文件存储"
+   ],
+   "use_cases": [
+    "搭建需要数据库层租户隔离的 B2B 多租户 SaaS 后端",
+    "需要审计日志、会话管理与文件上传下载等开箱功能的 API 项目",
+    "使用 Bun + ElysiaJS + Drizzle ORM 技术栈且要求严格 TypeScript 类型的后端开发"
+   ]
+  },
+  "sha": "2ed1ff9eea3b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

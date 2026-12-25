@@ -4390,5 +4390,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "643be6ad89fe": {
+  "identity": {
+   "one_liner": "本地影片库元数据与文件整理工具，扫描/刮削/整理三步分离。",
+   "review": "Kura 是一款本地影片库管理器，支持番号制与影视（电影/剧集）两种库，提供 Windows 桌面应用、单文件 CLI、可选 Docker 自托管服务端与 Android 客户端，共享同一份 TypeScript core 与 SQLite 库。它只读取本地已有文件并抓取公开元数据，不含下载功能；扫描、刮削、整理三个动作互不触发，整理默认 dry-run。",
+   "highlights": [
+    "提供 scan/scrape/organize 分离的工作流，organize 默认 dry-run，需显式确认才写磁盘",
+    "CLI 为单文件二进制，提供 --json/--stream 机器通道与 schema 命令、固定退出码（0/2/3/4/5/10），面向脚本与 agent 调用",
+    "元数据来源包含 TMDB、DMM、JavBus、JavDB，支持逐字段择优、字段锁定与双向 NFO 同步"
+   ],
+   "use_cases": [
+    "整理散落本地磁盘的视频文件，按模板（如 {actor}/{year}/{number} 或剧名/Season 结构）归类并生成 NFO",
+    "通过单文件 CLI 脚本化批量扫描、刮削、翻译标题简介，或供 agent 读取 schema 后自动化操作",
+    "在 NAS 上以 Docker 运行局域网服务端，用网页或 Android 客户端访问同一份库文件"
+   ]
+  },
+  "sha": "643be6ad89fe",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f03990eca38": {
+  "identity": {
+   "one_liner": "基于 WASI 0.3 与 SQLite 的 Node.js 容器级沙箱运行时",
+   "review": "Nanocell 是面向 Node.js 环境与 AI Agent 的沙箱运行时，在单个 SQLite 事务性文件系统上分两层执行工作负载：L1 进程内运行 Brush Bash 5、90 余个纯 Rust WASI 0.3 CLI 工具及 QuickJS/Oxc、Monty 执行的 TS/JS 与 Python；L2 可按需回退到 unkernel 或原生 OS 沙箱。需 Node.js 22.18+ 与 pnpm 10+，经 npm 安装或使用其 5 命令 CLI。",
+   "highlights": [
+    "提供双层架构：L1 基于 Wasmtime 的 WASI 0.3 运行时（含 Cranelift AOT 缓存），L2 为可选的 unkernel Wasm-Linux 或 macOS Seatbelt / Linux bwrap 原生沙箱回退",
+    "实现内嵌 SQLite POSIX VFS，支持 CAS 去重、快照/回滚、Copy-on-Write 挂载及统一的 rw/ro/deny 路径与 CIDR 网络策略",
+    "提供 @nanocell/ai-sdk、@nanocell/dsh-nanocell 等 Agent 框架适配器，并支持通过 cell.registerWasip3File() 加载自定义 wasm32-wasip3 组件"
+   ],
+   "use_cases": [
+    "为 AI Agent 框架（如 Vercel AI SDK 的 bash-tool）提供本地 shell 与 PTC 执行环境",
+    "在无 Docker/VM 的 Node.js 进程内运行 Bash 管道、TypeScript/JavaScript 或 Python 代码",
+    "通过 toolbox-office 等 WASI 组件处理 PDF/Office 文件转换与读取"
+   ]
+  },
+  "sha": "8f03990eca38",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

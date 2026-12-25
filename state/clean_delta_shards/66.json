@@ -50226,5 +50226,1040 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "11ca245bbc38+2": {
+  "fn": "CraazzzyyFoxx/overwatch-tournaments",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    8,
+    [
+     "Backend lint",
+     "Backend tests",
+     "Gateway CI",
+     "Frontend CI",
+     "Coverage",
+     "License: AGPL v3"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    13,
+    8,
+    13
+   ],
+   [
+    "replace",
+    13,
+    17,
+    13,
+    17,
+    [
+     "- **Documentation map:** docs/README.md",
+     "- **System architecture:** docs/architecture.md",
+     "- **Database model:** docs/database_erd.md",
+     "- **Contributing:** CONTRIBUTING.md"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    47,
+    17,
+    47
+   ],
+   [
+    "replace",
+    47,
+    56,
+    47,
+    48,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    60,
+    48,
+    52
+   ],
+   [
+    "replace",
+    60,
+    61,
+    52,
+    53,
+    [
+     "See docs/architecture.md for request flow, messaging guarantees, multitenancy, realtime replay, and deployment topology."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    64,
+    53,
+    56
+   ],
+   [
+    "replace",
+    64,
+    75,
+    56,
+    67,
+    [
+     "|Directory|Runtime|Responsibility|",
+     "|----------------------------------------------------------------------|-----------------------------------|------------------------------------------------------------------------------------------------------------------|",
+     "|`backend/app-service`|`app-svc`|Game catalog, player identity, workspace administration, notifications, and binary assets|",
+     "|`backend/identity-service`|`identity-svc`|JWT sessions, OAuth, RBAC, memberships, API keys, custom domains, and player linking|",
+     "|`backend/tournament-service`|`tournament-svc`|Tournament lifecycle, registration, brackets, standings, Challonge/Sheets sync, map veto, organizer dashboard, and transactional outbox|",
+     "|`backend/stats-service`|`stats-svc`, `stats-worker`|Match-log ingestion, parsing, rank synchronization, achievements, backfills, and the public statistics and player-statistics reads|",
+     "|`backend/balancer-service`|`balancer-svc`|Genetic team balancing, native Rust `tournament_balancer`, and live captain drafts|",
+     "|`backend/analytics-service`|`analytics-svc`, `analytics-worker`|Analytics RPC plus long-running ML training and inference jobs|",
+     "|`backend/stream-service`|`stream-svc`|Twitch live-status polling and public tournament stream state|",
+     "|`backend/discord-service`|`discord-worker`|Discord bot, match-log upload, notifications, and commands|",
+     "|`backend/shared`|library|Shared ORM models, schemas, tenancy, RBAC, messaging, and observability|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    67,
+    68
+   ],
+   [
+    "replace",
+    76,
+    77,
+    68,
+    69,
+    [
+     "The edge implementation is documented separately in `gateway/README.md`. Frontend conventions and scripts live in `frontend/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    69,
+    72
+   ],
+   [
+    "replace",
+    80,
+    88,
+    72,
+    80,
+    [
+     "|Layer|Technologies|",
+     "|-----------------------|-------------------------------------------------------------------------------------------------------------|",
+     "|Frontend|Next.js 16.4, React 19.3, TypeScript 6.0, Tailwind CSS 4, Radix/Shadcn, TanStack Query/Table, Zustand, Vitest|",
+     "|Gateway|Go 1.26, `net/http`, RabbitMQ, Redis, PostgreSQL/pgx, OpenTelemetry|",
+     "|Backend|Python 3.15, FastStream, SQLAlchemy 2, Pydantic 2, Alembic, pytest|",
+     "|Balancing and analytics|Rust `tournament_balancer`, OpenSkill, LightGBM/XGBoost, Bayesian and Monte Carlo workflows|",
+     "|Data and messaging|PostgreSQL 19 (the dev and e2e Compose stacks run 16), Valkey 9, RabbitMQ 3.13, S3-compatible object storage|",
+     "|Operations|Docker Compose, nginx, Prometheus, Grafana, Loki, Tempo, OpenTelemetry Collector, Sentry|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    95,
+    80,
+    87
+   ],
+   [
+    "replace",
+    95,
+    108,
+    87,
+    88,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    118,
+    88,
+    98
+   ],
+   [
+    "replace",
+    118,
+    119,
+    98,
+    99,
+    [
+     "Host toolchains are optional when using Docker. Direct development requires Python 3.15 with uv, Bun, and Go 1.26."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    142,
+    99,
+    122
+   ],
+   [
+    "replace",
+    142,
+    149,
+    122,
+    123,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    224,
+    123,
+    198
+   ],
+   [
+    "replace",
+    224,
+    225,
+    198,
+    199,
+    [
+     "Gateway configuration is documented in `backend/env/gateway.env.example` and `gateway/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    228,
+    199,
+    202
+   ],
+   [
+    "replace",
+    228,
+    242,
+    202,
+    216,
+    [
+     "|Command|Purpose|",
+     "|--------------------|-----------------------------------------------------------|",
+     "|`make dev-build`|Build development images|",
+     "|`make dev-up`|Start the core development stack|",
+     "|`make dev-up-full`|Start the core stack plus `workers` profile|",
+     "|`make dev-rebuild`|Rebuild and restart the core stack|",
+     "|`make dev-health`|Show container state and health|",
+     "|`make dev-logs`|Follow development logs|",
+     "|`make migrate`|Apply Alembic migrations in `app-svc`|",
+     "|`make test`|Run backend pytest suite in `app-svc`|",
+     "|`make loadtest`|Run headless Locust load tests|",
+     "|`make monitoring-up`|Start the separate monitoring stack|",
+     "|`make backup-run`|Create and verify a database backup|",
+     "|`make prod-up`|Start production (`PROD_SIZE=small\\|medium\\|large`)|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    216,
+    217
+   ],
+   [
+    "replace",
+    243,
+    244,
+    217,
+    218,
+    [
+     "Run `make help` for the complete command list. Component-specific log and restart targets are defined in the root `Makefile`."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    256,
+    218,
+    230
+   ],
+   [
+    "replace",
+    256,
+    257,
+    230,
+    231,
+    [
+     "`CONTRIBUTING.md`. GitHub Actions runs independent"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    231,
+    232
+   ],
+   [
+    "replace",
+    258,
+    259,
+    232,
+    233,
+    [
+     "`.github/workflows`."
+    ]
+   ],
+   [
+    "equal",
+    259,
+    262,
+    233,
+    236
+   ],
+   [
+    "replace",
+    262,
+    266,
+    236,
+    240,
+    [
+     "- **Production:** `docker-compose.production.yml` and `make prod-*`. Production scaling requires pgBouncer; the limits and non-replicable workers are documented in the `Makefile`. Host sizing (minimum 4 vCPU / 8 GB RAM / 80 GB SSD) and the bundled Postgres + pgBouncer (`db` profile): `docs/production-host.md`.",
+     "- **Monitoring:** `monitoring/README.md` covers Prometheus, Alertmanager, Grafana, Loki, Tempo, Promtail, exporters, and OpenTelemetry.",
+     "- **Backups:** `docs/backup-rustfs.md` covers PostgreSQL dumps to S3, verification, and restore.",
+     "- **Load testing:** `loadtests/README.md` documents Locust configuration, seeding, and reports."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    240,
+    241
+   ],
+   [
+    "replace",
+    267,
+    268,
+    241,
+    242,
+    [
+     "Do not reuse development credentials in production. Keep secrets in untracked environment files, restrict the admin API documentation endpoint, and configure allowed WebSocket origins. Security policy and vulnerability reporting: `SECURITY.md`."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    271,
+    242,
+    245
+   ],
+   [
+    "replace",
+    271,
+    273,
+    245,
+    247,
+    [
+     "- OverFast API for Overwatch data.",
+     "- Special thanks to Demogram, creator of the mix balancer and the inspiration behind OWT's tournament balancer."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    275,
+    247,
+    249
+   ],
+   [
+    "replace",
+    275,
+    279,
+    249,
+    250,
+    [
+     "Copyright © 2024-2026 CraazzzyyFoxx."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "f7b466eb01d9+2": {
+  "fn": "lukaszbudnik/migrator",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# migrator Docker Build codecov License"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    10,
+    1,
+    10
+   ],
+   [
+    "replace",
+    10,
+    55,
+    10,
+    11,
+    [
+     "…（45 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    62,
+    11,
+    18
+   ],
+   [
+    "replace",
+    62,
+    63,
+    18,
+    19,
+    [
+     "- **⚡ Very fast:** Applies **10,000 migrations in 3.1s** and **100 tenants × 10 migrations in 0.21s** on PostgreSQL 17. That is **13–500× faster** than looping single-schema CLIs, sustaining ~5,000 migrations/s at 250k scale. See PERFORMANCE.md."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    69,
+    19,
+    25
+   ],
+   [
+    "replace",
+    69,
+    80,
+    25,
+    36,
+    [
+     "|Feature|migrator|Flyway|Liquibase|Atlas|golang-migrate / goose|",
+     "|---|---|---|---|---|---|",
+     "|Native multi-tenant (per schema/DB)|✅ built in|❌ loop yourself|❌ loop yourself|⚠️ dynamic targets|❌ loop yourself|",
+     "|Tenant onboarding (CLI / API)|✅|❌|❌|❌|❌|",
+     "|One-shot CLI (K8s Jobs / CI)|✅|✅|✅|✅|✅|",
+     "|Long-lived HTTP / GraphQL service|✅|❌|❌|❌|❌|",
+     "|Embeddable Go library|✅ `pkg/migrator`|n/a|n/a|✅|✅|",
+     "|Runtime|Go (~30 MB)|JVM|JVM|Go|Go|",
+     "|Databases|Postgres, MySQL, MSSQL, MongoDB|SQL|SQL|SQL|SQL|",
+     "|Undo / down migrations|❌ forward only|💲 paid|✅|✅|✅|",
+     "|License|Apache 2.0|Apache 2.0 (OSS)|FSL / Apache 2.0 ≤ 4.x|Apache 2.0 + paid|MIT|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    91,
+    36,
+    47
+   ],
+   [
+    "replace",
+    91,
+    127,
+    47,
+    48,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    144,
+    48,
+    65
+   ],
+   [
+    "replace",
+    144,
+    145,
+    65,
+    66,
+    [
+     "**Kubernetes Job** — see tutorials/kubernetes-job for Helm hook and init-container manifests:"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    150,
+    66,
+    71
+   ],
+   [
+    "replace",
+    150,
+    163,
+    71,
+    72,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    176,
+    72,
+    85
+   ],
+   [
+    "replace",
+    176,
+    177,
+    85,
+    86,
+    [
+     "See **docs/cli.md** for all commands, flags, exit codes, and termination logs."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    188,
+    86,
+    97
+   ],
+   [
+    "replace",
+    188,
+    194,
+    97,
+    103,
+    [
+     "|Endpoint|Purpose|",
+     "|---|---|",
+     "|`POST /v2/service`|GraphQL v2 API (`createVersion`, `createTenant`, `status`, `pending`, `validate`)|",
+     "|`GET /v2/schema`|Plain-text GraphQL schema (introspection also enabled)|",
+     "|`GET /health`|MicroProfile Health 3.0 check (`DB` + `Loader`)|",
+     "|`GET /metrics`|Prometheus metrics for versions, migrations, and tenant drift|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    103,
+    104
+   ],
+   [
+    "replace",
+    195,
+    196,
+    104,
+    105,
+    [
+     "See **docs/server-api.md** for the full GraphQL schema, `curl` calls, and health checks. See **docs/metrics.md** for Prometheus metrics."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    209,
+    105,
+    118
+   ],
+   [
+    "replace",
+    209,
+    222,
+    118,
+    119,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    224,
+    119,
+    121
+   ],
+   [
+    "replace",
+    224,
+    225,
+    121,
+    122,
+    [
+     "See **docs/go-library.md** for the full Go API and **examples/embed** for a runnable sample."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    228,
+    122,
+    125
+   ],
+   [
+    "replace",
+    228,
+    239,
+    125,
+    136,
+    [
+     "|Guide|What's inside|",
+     "|---|---|",
+     "|Configuration, Storage & Databases|Full `migrator.yaml` options, `${ENV}` vars, webhooks, Disk/S3/Azure Blob loaders, 4 DB guides, Docker Cosign/SBOM checks|",
+     "|Multi-Tenant Operations|Folder layout, `{schema}`, locks, custom tenants, `Sync`, checksum `Repair`, lagging-tenant DBA steps, transaction modes & workers|",
+     "|CLI Reference (One-Shot Mode)|Subcommands, flags, env vars, exit codes, JSON & `/dev/termination-log` output|",
+     "|HTTP & GraphQL Server API|Server startup, endpoints, `curl` examples, full GraphQL v2 schema, `/health` checks, 4-DB `docker compose` playground|",
+     "|Prometheus Metrics|`/metrics` counters, tenant drift/failure gauges, and runtime stats|",
+     "|Go Library (`pkg/migrator`)|Embedding files via `fs.FS`, thread safety, options, and error types|",
+     "|Upgrading & Deprecation Notices|Upgrade checklists, behavior changes, escape hatches, and DBA SQL scripts|",
+     "|Performance Benchmarks|Docker benchmarks vs. Flyway, Liquibase, Atlas, and golang-migrate (up to 250k migrations)|",
+     "|Roadmap|Completed milestones and upcoming backlog|"
+    ]
+   ],
+   [
+    "equal",
+    239,
+    242,
+    136,
+    139
+   ],
+   [
+    "replace",
+    242,
+    250,
+    139,
+    147,
+    [
+     "|Tutorial|What you'll learn|",
+     "|---|---|",
+     "|Kubernetes Job, Helm Hook, Init Container & GitHub Actions|Run one-shot migrations in Kubernetes workloads and CI pipelines|",
+     "|Deploying migrator to AWS ECS|ECS + S3 migrations + RDS + Secrets Manager|",
+     "|Deploying migrator to AWS EKS|EKS + S3 migrations + RDS + IAM|",
+     "|Deploying migrator to Azure AKS|AKS + Azure Blob Storage + Azure Database for PostgreSQL|",
+     "|Securing migrator with OAuth2|Add auth with `oauth2-proxy`|",
+     "|Securing migrator with OIDC|Combine `oauth2-proxy` and HAProxy for OIDC auth|"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    253,
+    147,
+    150
+   ],
+   [
+    "replace",
+    253,
+    257,
+    150,
+    154,
+    [
+     "- **Changelog:** See GitHub Releases for version history.",
+     "- **Contributing:** PRs and issues are welcome. See CONTRIBUTING.md for local setup and test steps.",
+     "- **AI coding agents:** Read AGENTS.md for repo rules, 4-DB test gates, compatibility rules, and PR conventions.",
+     "- **License:** Apache 2.0 — see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "2d06bb853d9e+2": {
+  "fn": "Anboyyt/LiMe",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    8,
+    [
+     "docker",
+     "GitHub Release",
+     "Docker Pulls",
+     "License: MIT",
+     "Telegram Channel",
+     "Telegram Chat"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    13,
+    8,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "最新版本 **v1.23.38** · 更新记录 · Docker Hub"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    28,
+    14,
+    28
+   ],
+   [
+    "delete",
+    28,
+    30,
+    28,
+    28
+   ],
+   [
+    "equal",
+    30,
+    31,
+    28,
+    29
+   ],
+   [
+    "replace",
+    31,
+    58,
+    29,
+    30,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    61,
+    30,
+    33
+   ],
+   [
+    "replace",
+    61,
+    62,
+    33,
+    34,
+    [
+     " 云盘那层全部交给 PanSave，LiMe 只负责索引和协议。"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    34,
+    35
+   ],
+   [
+    "replace",
+    63,
+    64,
+    35,
+    36,
+    [
+     " 实测 29 万条约 2 秒完成启动对账，扫描内存不随文件数线性增长。"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    36,
+    37
+   ],
+   [
+    "replace",
+    65,
+    66,
+    37,
+    38,
+    [
+     " NAS 不承担中转。"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    38,
+    39
+   ],
+   [
+    "replace",
+    67,
+    68,
+    39,
+    40,
+    [
+     " Infuse / VidHub / SenPlayer / 爆米花都能直接连。"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    72,
+    40,
+    44
+   ],
+   [
+    "replace",
+    72,
+    73,
+    44,
+    45,
+    [
+     "|能力|说明|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    45,
+    46
+   ],
+   [
+    "replace",
+    74,
+    102,
+    46,
+    72,
+    [
+     "|Jellyfin / Emby 兼容|同时接受 `/emby/...` 前缀，PanSave 的 Emby 配置校验可直接通过|",
+     "|302 直连|服务端只发重定向，不碰视频字节；默认 auto 在服务端跟掉 PanSave 一跳，失败/超时回退原 302|",
+     "|多人同播|同一视频第二个设备由 PanSave 分配 115 网盘副本，避开同一直链并发 403；自动识别反代入口，也可在面板手动指定|",
+     "|播放设置面板|跟跳模式、DirectStreamUrl、播放鉴权、多人同播全部在 `/web/` 里调，保存即时生效，不用改 compose|",
+     "|片源优先|按分辨率 / HDR / DV / 编码等偏好重排片源，支持全局默认与用户单独覆盖；客户端指定片源 ID 时仍以指定为准|",
+     "|片源名称|版本列表显示平台和发布组；片源名称可选完整 / 标准 / 紧凑 / 极简格式，也可自定义字段与顺序，保存即时生效|",
+     "|媒体信息|详情页展示视频 / 音频 / 字幕轨道信息（编码、分辨率、帧率、码率、HDR、位深、语言、声道等），多片源可切换|",
+     "|健康检查|`/health` 进程级；`/health/deep` 带数据库探测、uptime、goroutine 和内存快照，供容器 healthcheck 使用|",
+     "|下载 / 离线缓存|客户端通过 `/Items/{id}/Download`、`/Items/{id}/File` 下载原片；默认 302 到 CDN，不占 NAS 带宽，`proxy` 模式可兜底不跟 302 的下载器|",
+     "|STRM 索引|扫描 `.strm`，自动识别电影 / 剧集 / 季 / 单集，支持多版本归并|",
+     "|多盘 / 多路径|一个媒体库可包含多个文件夹；面板直接列出容器内已挂载的目录，下拉选中即可添加，不用手写路径|",
+     "|TMDB 刮削|按目录里的 `{tmdb-ID}` 精确刮削，海报 / 背景 / Logo / 简介 / 演员|",
+     "|手动识别|详情页按标题搜索 TMDB，选中结果即可改绑并重新刮削；目录名缺 `{tmdb-ID}` 也能救回来|",
+     "|图片尺寸|海报可选 w342 / w500 / w780 / original，剧照可选 w92 / w185 / w300 / original；单集封面可继承剧集海报，也可单独下载剧照|",
+     "|待处理|没 TMDB ID、刮削失败、缺图、重复条目集中展示；支持单条重试、一键重试全部失败条目、一键补齐缺图；重复条目只提示不自动合并|",
+     "|运维维护|图片孤儿清理、扫描/刮削/备份任务历史、卡顿阈值面板可调、运行诊断；支持从库中移除单条（只删数据库，不动 STRM / 网盘）|",
+     "|本地元数据|识别同目录 `.nfo` 与 `poster.jpg` / `fanart.jpg`，本地优先；实时监控补读后到的 NFO / 海报，剧集根目录 `tvshow.nfo` 与图片写入剧集|",
+     "|实时监控|新 `.strm` 落盘即增量解析并精准刮削，删除/改名同步清理；最后一个片源删除后播放记录保留一年，同文件重新入库自动迁回|",
+     "|片头片尾|章节 + 音频指纹两种来源，返回 `MediaSegments`，支持手动标记|",
+     "|入库通知|刮削完成后推送 Telegram，同剧同季多集合并，电影逐部通知；可选独立 Bot|",
+     "|多用户|独立进度、收藏、已看状态；按库授权、并发上限、播放/下载开关、设备管理与一键下线|",
+     "|访问控制|按国家/省份白名单或黑名单放行，支持 IP/CIDR 清单、内网与管理员放行|",
+     "|相似推荐|按类型 / 演员 / 评分 / 年份打分，电影只推电影、剧集只推剧集|",
+     "|本地播放器|唤起 PotPlayer / VLC / MPV / IINA / Infuse，也可导出 m3u|",
+     "|自带 Web UI|`/` 原生媒体界面，`/web/` 运维面板，均无前端框架|",
+     "|单二进制|Go 静态编译 + SQLite，镜像约 150MB（含 ffmpeg）|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    115,
+    72,
+    85
+   ],
+   [
+    "replace",
+    115,
+    130,
+    85,
+    86,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    165,
+    86,
+    121
+   ],
+   [
+    "replace",
+    165,
+    170,
+    121,
+    122,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    192,
+    122,
+    144
+   ],
+   [
+    "replace",
+    192,
+    193,
+    144,
+    145,
+    [
+     "|客户端|状态|说明|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    145,
+    146
+   ],
+   [
+    "replace",
+    194,
+    201,
+    146,
+    153,
+    [
+     "|**SenPlayer**|✅ 最佳|实际按它的请求行为做过针对性适配，片源切换 / 续播 / 字幕最完整|",
+     "|VidHub|✅|多版本列表、进度上报正常|",
+     "|爆米花（Filmly）|✅|登录 / 浏览 / 播放正常|",
+     "|Infuse|✅|兼容性好，可作对照组|",
+     "|Jellyfin 官方 Android / Android TV|⚠️ 基础可用|浏览 / 播放 / 续播正常；服务端报 12.0.0，片头跳过按钮可显示|",
+     "|Flow（Android TV）|✅|0.10.4 起最低要求 Jellyfin 12.0.0；服务端报 12.0.0 后可正常连接|",
+     "|jellyfin-web|❌|浏览器播不了 mkv / H.265，服务端不转码，属架构固有边界|"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    207,
+    153,
+    159
+   ],
+   [
+    "replace",
+    207,
+    208,
+    159,
+    160,
+    [
+     " `/Items/{personId}` 也能返回 Person 条目，点演员可直接跳详情"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    209,
+    160,
+    161
+   ],
+   [
+    "replace",
+    209,
+    210,
+    161,
+    162,
+    [
+     " `/Items?IncludeItemTypes=Person` 返回演员列表"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    162,
+    163
+   ],
+   [
+    "replace",
+    211,
+    212,
+    163,
+    164,
+    [
+     " 给爆米花 / Infuse 这类没有人物搜索入口的客户端用；觉得重复可以关掉"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    164,
+    165
+   ],
+   [
+    "replace",
+    213,
+    214,
+    165,
+    166,
+    [
+     " SenPlayer / VidHub / Hills / Filmly / Yamby 可用；只隐藏，不清进度，重新播放自动恢复"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    232,
+    166,
+    184
+   ],
+   [
+    "replace",
+    232,
+    233,
+    184,
+    185,
+    [
+     "- 详情页可直接唤起本地播放器（PotPlayer 等），见本地播放器唤起"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    253,
+    185,
+    205
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

@@ -4225,5 +4225,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "33eb9255b2c7": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Worker 与 SQLite Durable Object 的 Apple Music 账号池管理器",
+   "review": "Hiro Manager 是一个运行在 Cloudflare Worker 上的 Apple Music 账号池管理器，使用可配置的 SQLite Durable Object 存储，无需外部 KV、R2 或 VPS。它将原生 Apple ID 账户与远程 Wrapper 桥接统一到一个源池，提供 EAFP 负载均衡、每源 RPM 与并发上限、两层缓存及 SQLite 时间序列遥测，对外暴露与 wrapper-lite/native-lite 兼容的端点（/status、/m3u8、/key、/lyrics、/webplayback、POST /license）。部署需配置 Durable Object 实例；/token 端点被永久封锁，mediaUserToken 不对外暴露。",
+   "highlights": [
+    "以单个 Worker + 可配置 SQLite Durable Object 运行，DO 位置提示与实例名均可配置",
+    "支持混合原生 amcore-hiro-ts Apple ID 账户与远程 Wrapper / Wrapper Lite 桥接的统一源池，提供 EAFP 负载均衡、被动健康分级路由、指数退避与每源 RPM/并发上限",
+    "提供两层缓存（每 PoP L1 Edge Cache + DO SQLite L2）与 cacheEpoch 即时失效机制，并输出 1h/24h/7d 命中率与源性能面板"
+   ],
+   "use_cases": [
+    "为下载器与浏览器扩展提供与 wrapper-lite / native-lite 基线兼容的单一边缘 API 端点",
+    "需要混合管理多个原生账户与远程桥接并施加每源速率限制的池化场景",
+    "需要缓存命中率与源性能分析面板及 /admin 双语控制台的部署"
+   ]
+  },
+  "sha": "33eb9255b2c7",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

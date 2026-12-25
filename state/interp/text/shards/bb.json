@@ -4168,5 +4168,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fb8855b1f692": {
+  "identity": {
+   "one_liner": "覆盖51个主题、九种语言的编程与运维速查表站点，附可复制示例与PDF",
+   "review": "该项目以 Markdown 源文件维护覆盖 Linux、DevOps、编程、数据库、Web、数据科学、网络安全七类共51个主题的速查表，使用 Astro 构建静态站点，通过 Cloudflare Worker 提供搜索、会话与小测验 API（基于 KV）。面向需要查询命令或示例的开发者，站内可用 `/` 或 `Ctrl+K` 搜索，PDF 通过 Python 渲染脚本生成，仅 Ubuntu 与 Linux Commands 提供九语种版本，其余主题为英文。",
+   "highlights": [
+    "包含51个主题的速查表，内容以 docs/cheatsheets/ 下按语言组织的 Markdown 文件维护",
+    "支持站内搜索（快捷键 `/` 或 Ctrl+K）和每节标题的分享链接",
+    "提供可打印 PDF 下载，Ubuntu 与 Linux Commands 各有九种语言版本，可用 uv 运行 scripts/pdf/render.py 重新生成"
+   ],
+   "use_cases": [
+    "需要复制可用的命令示例或查阅 Linux、Git、Docker 等工具速查内容",
+    "需要打印或离线查阅特定语言版本（如 Python、Linux 命令）的 PDF 参考资料",
+    "作为贡献者基于 Markdown 源文件修改速查表内容并本地运行站点"
+   ]
+  },
+  "sha": "fb8855b1f692",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "647f3076237a": {
+  "identity": {
+   "one_liner": "Rust 编写的层级数据库，将业务聚合存为磁盘上的一棵树",
+   "review": "OliviaDB 是一个用 Rust 编写的层级数据库，将每个客户、订单或保单作为一棵树存储在磁盘上，整条聚合可通过一次调用读取，写入默认为可串行化的 ACID 事务。它面向需要整合 IMS DL/I 存量程序和 AI 代理访问的服务团队。模式定义在 .olv 文件中，支持 Rust、Java、TypeScript、Python 类型化客户端，提供字段级访问控制、内置 MCP 服务器与代理记忆。开源版为单节点，分布式引擎尚在开发中。",
+   "highlights": [
+    "将聚合（客户、订单等）以父子层级树存储，支持单次调用读取整条聚合，写入默认为可串行化 ACID 事务",
+    "兼容 IMS DL/I，调用 CBLTDLI 的 COBOL 和 PL/I 程序可在进程内或通过服务器直接运行；同时通过 PostgreSQL 协议提供 SQL 读取",
+    "提供字段级行列访问配置（含掩码），由服务器强制执行，内置 MCP 服务器和代理记忆；提供 Rust/Java/TypeScript/Python 类型化客户端及 LangChain、Spring AI 等框架适配器"
+   ],
+   "use_cases": [
+    "需要将 IMS DL/I 上的 COBOL/PL/I 存量程序迁移到新数据库而不改代码的场景",
+    "应用服务与 AI 代理共享同一数据源，且需要按字段限制代理可见数据的场景",
+    "以聚合为中心的读写负载，如客户、订单、保单等整档读取与事务性更新"
+   ]
+  },
+  "sha": "647f3076237a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e8163657c69": {
+  "identity": {
+   "one_liner": "Harness Test Intelligence 高级教程：按测试选择、快速失败与双覆盖率门禁的 CI 流水线",
+   "review": "这是 Harness University 的教程仓库，通过一个计算电影院订票费用的小程序演示 Test Intelligence 进阶用法：基于文件校验和只运行受变更影响的测试、用 pytest -x 在首个失败处停止、并以总覆盖率与新增行覆盖率双门禁（均须超过 80%）控制是否进入 Release 步骤。需先 fork 获取四个分支，并拥有带 CI 模块的 Harness 账户与 GitHub connector；流水线定义在 .harness/test-intelligence-advanced.yaml。也支持通过 delegate 在自建 Kubernetes、本地机器或 VM 上运行。",
+   "highlights": [
+    "Test Intelligence 基于源文件与测试文件的校验和比对，仅运行受变更影响的测试文件并跳过其余",
+    "流水线包含 Quick Tests、Full Tests、Coverage Gate、New Code Gate、Release 五个阶段，覆盖率门禁要求总覆盖率与新增行覆盖率均超过 80%",
+    "支持 Harness Cloud、自建 Kubernetes 集群（KubernetesDirect）以及本地 runner 或 VM 三种构建基础设施"
+   ],
+   "use_cases": [
+    "学习在 Harness CI 中配置 Test Intelligence 测试选择与快速失败策略",
+    "为分支变更设置总覆盖率与新增行覆盖率双重门禁",
+    "在大项目中仅在 push 时运行快速测试、在 pull request 时运行完整测试与门禁的流水线组织方式"
+   ]
+  },
+  "sha": "1e8163657c69",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

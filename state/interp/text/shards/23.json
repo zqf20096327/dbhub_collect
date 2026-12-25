@@ -4318,5 +4318,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "62bf1764b3be": {
+  "identity": {
+   "one_liner": "Silo：自托管流媒体服务器，Go 后端配 React 界面",
+   "review": "Silo 是一个自托管媒体服务器，用于播放和管理电影、剧集、有声书、电子书、播客与漫画，采用 Go 后端与 React 19 前端，通过 Docker Compose 部署（默认镜像内置 PostgreSQL/pgvector 与 Redis），提供 Jellyfin/Emby 兼容 API，支持 TMDB/TVDB 元数据插件匹配、家庭账户配置文件，以及 VA-API/Quick Sync/NVENC 硬件转码。项目处于 pre-release 阶段，API、配置和数据库迁移在首个稳定版发布前可能变更。",
+   "highlights": [
+    "支持直接播放、remux 与转码三种播放方式，提供 VA-API、Quick Sync 与 NVENC 硬件加速",
+    "提供 Jellyfin/Emby 兼容 API，可配合 VidHub、Findroid、Infuse 等客户端使用",
+    "通过 Docker Compose 一键部署，可添加仅需服务器 URL 和密钥的转码/代理节点"
+   ],
+   "use_cases": [
+    "自托管个人或家庭影视、有声书、漫画等多类型媒体库",
+    "使用 Jellyfin 兼容客户端播放自有媒体",
+    "需要硬件转码或多节点扩展的流媒体部署场景"
+   ]
+  },
+  "sha": "62bf1764b3be",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f510949ff1e8": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的 MCP 记忆服务器，本地优先并提供本地模型路由",
+   "review": "Prism Coder 是一个 MCP 服务器，为 Claude Code、Cursor、Codex 等代理提供跨会话的持久记忆，包含交接记录、会话账本、知识图谱和搜索，通过 prism connect 一条命令完成多代理接入。本地推理经 Ollama/oMLX 运行，托管推理需 Synalux 登录并下载安全策略；本地记忆与仪表盘无需账户。安装为 npm install -g prism-mcp-server。",
+   "highlights": [
+    "跨会话记忆：包含 handoffs、session ledger、知识图谱与搜索，多代理共享",
+    "本地优先推理：自动按已安装模型、空闲内存和请求上下文选择 Ollama 或 oMLX 模型",
+    "内置安全策略检查与漂移检测，prism savings 以 token 数统计本地服务的调用量"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理（Claude Code、Cursor、Codex、Gemini CLI）共享同一项目记忆",
+    "需离线运行记忆与本地模型推理的开发环境",
+    "希望在回答前经本地安全策略检查的代理工作流"
+   ]
+  },
+  "sha": "f510949ff1e8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aad78f381a35": {
+  "identity": {
+   "one_liner": "离线优先内存数据网格，CRDT 同步 + Rust 服务器 + 内嵌存储",
+   "review": "TopGun 是一个离线优先实时数据同步系统：TypeScript 客户端将数据存于内存并持久化到 IndexedDB，Rust 服务器以 axum 提供 WebSocket 接口，数据存于内嵌 RocksDB，无需外部数据库。同步基于 LWW-Map/OR-Map CRDT 与逻辑时钟做冲突消解，用 Merkle 树比较做增量传输，支持精确+BM25+向量混合搜索，并通过 MCP 暴露给 AI agent。当前为单节点稳定版，多节点复制与故障转移在路线图上，备份需同时拷贝数据目录和 WAL 目录。适合需要离线可用、实时协作且自托管的 Web 应用开发者。",
+   "highlights": [
+    "客户端本地读写不依赖网络，变更经 IndexedDB 持久化，重连后自动同步并合并冲突",
+    "通过 Merkle 树比较实现仅传输变更数据的增量同步；支持精确、BM25 全文与语义向量三路混合搜索（RRF 融合）",
+    "提供 Rust 服务器（内嵌 RocksDB 存储）、React hooks、Better Auth 集成及面向 AI agent 的 MCP server 包"
+   ],
+   "use_cases": [
+    "需要离线工作、重连后自动同步的实时 Web 应用（如协作工具、待办应用）",
+    "希望在自托管环境中用 RAG/混合搜索并让 AI agent 经 MCP 直接读写应用数据",
+    "单节点自托管部署，使用 npx 预构建二进制或 Docker 快速搭建 WebSocket 数据服务"
+   ]
+  },
+  "sha": "aad78f381a35",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edb2e030697e": {
+  "identity": {
+   "one_liner": "PostGIS 扩展，实现 GCJ02/BD09/CGCS2000 坐标转换与 Jenks 自然断点计算",
+   "review": "pg_eviltransform 是基于 pgrx 用 Rust 编写的 PostgreSQL 扩展，提供 ST_EvilTransform 函数在 WGS84、GCJ02、BD09 与地理 CGCS2000 之间转换坐标，并附带 ST_JenksBins 计算 Jenks 自然断点。函数遵循 PostGIS ST_Transform 的四种重载形式，可通过 pig、apt/dnf 包或 GitHub Releases 安装。要求 PostgreSQL 15-19 与 PostGIS，区域判定覆盖中国大陆及港澳台；转换在区域外仅更新 SRID 而不改坐标。",
+   "highlights": [
+    "ST_EvilTransform 提供 geometry 到 SRID、proj 文本等四种 ST_Transform 风格的重载，支持 SRID 990001（GCJ02）、990002（BD09）、4490（CGCS2000）及文本别名",
+    "自定义坐标系经 WGS84 桥接转换，保留 Z/M 坐标；在中国区域（大陆及港澳台）外仅变更 SRID 不改坐标",
+    "ST_JenksBins 接受多种数值类型数组与聚合输入，忽略 NULL，支持上/下边缘选择"
+   ],
+   "use_cases": [
+    "在 PostgreSQL/PostGIS 中批量转换 WGS84 与 GCJ02、BD09 坐标的数据管道",
+    "需要处理国内地图坐标偏移的地理数据库应用",
+    "对数值字段做 Jenks 自然断点分级以生成分类区间"
+   ]
+  },
+  "sha": "edb2e030697e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3979,5 +3979,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0a3903ec7416": {
+  "identity": {
+   "one_liner": "用 Rust 实现的搜索分析服务器，兼容 Elasticsearch 9 REST API。",
+   "review": "Ryntar 是一个开源搜索与分析服务器，实现 Elasticsearch 9 REST API，现有 ES 客户端只需修改地址即可接入。项目提供 Docker 镜像（36 MB）单二进制运行，支持全文搜索、聚合、地理、向量、ES|QL、快照及带副本的集群。README 指出 API 未全部覆盖，且默认无认证，暴露端口前需配置用户与 TLS。",
+   "highlights": [
+    "实现 Elasticsearch 9 REST API，兼容 Go/Python/Java/JavaScript/PHP 等官方客户端，仅改地址即可接入",
+    "支持全文搜索、聚合、地理空间、向量搜索、ES|QL、快照及带副本的集群",
+    "同一进程内可选提供 Redis 协议与面向 AI 代理的 MCP；提供 36 MB Docker 镜像，最低可在 256 MB 内存运行"
+   ],
+   "use_cases": [
+    "以 Elasticsearch 客户端构建的应用需更换搜索服务后端",
+    "在内存受限环境（256 MB 起）运行搜索与分析服务",
+    "需要向量搜索、地理空间查询或 ES|QL 分析的场景"
+   ]
+  },
+  "sha": "0a3903ec7416",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e77d1bb2744": {
+  "identity": {
+   "one_liner": "基于 Flask 与 SQLite 的短链接 API，生成短码并统计点击",
+   "review": "一个将长 URL 转为短链接并统计每次跳转点击数的 Web API，使用 Flask 3.1 与 SQLite，不依赖 ORM。适合需要自托管短链接服务的 Python 开发者。核心机制包括：7 位随机短码（secrets 模块生成）、同一 URL 映射到同一短码（唯一索引）、302 重定向以保证点击可计数。限制：无账号体系、速率限制与链接过期功能。",
+   "highlights": [
+    "提供 /shorten、/<code>、/stats/<code>、/health 等端点的 JSON API，所有错误以 JSON 格式返回",
+    "仅接受 http/https 协议 URL，拒绝含用户名密码、控制字符等格式，请求体上限 16 KB",
+    "包含 85 个 pytest 测试，覆盖端点、URL 校验、SQL 注入等场景；演示页通过 Pyodide 在浏览器中运行"
+   ],
+   "use_cases": [
+    "自托管短链接服务并查看各链接点击统计",
+    "作为学习 Flask + SQLite REST API 实现的参考代码",
+    "通过内置网页或 curl 快速生成与查询短链接"
+   ]
+  },
+  "sha": "6e77d1bb2744",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce33df81f773": {
+  "identity": {
+   "one_liner": "带实时余额与收款二维码的共享开支分摊应用",
+   "review": "Hati 是一个共享开支分摊工具，面向合租室友、项目小组等共同花钱的群体。成员记录各自垫付，系统以货币最小单位整数计算精确到分的欠款并给出最少结清方案；通过 WebSocket 每秒轮询 group_events 实现余额实时更新。它仅记账不转账，登录依赖 Google/GitHub OAuth，部署目标为 Vercel 与 TiDB Cloud，本地开发需 MySQL 8。",
+   "highlights": [
+    "支持均分、精确金额、百分比三种分摊方式，金额全程以货币最小单位整数存储以保证求和精确",
+    "每次写入追加 group_events 事件行，实例轮询并通过 WebSocket 通知浏览器刷新，余额无需手动刷新即更新",
+    "支持 7 种货币（默认菲律宾比索）、按类别/付款人/日期筛选开销、按月下载 CSV 报表"
+   ],
+   "use_cases": [
+    "室友、朋友或项目小组共同分摊日常开销并查看各自欠款",
+    "菲律宾比索群组中通过 InstaPay 二维码（GCash、Maya、银行）以精确金额扫码转账并记录流水号",
+    "按类别与月份查看消费汇总并导出 CSV 报表"
+   ]
+  },
+  "sha": "ce33df81f773",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

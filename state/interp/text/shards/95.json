@@ -4251,5 +4251,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b40b60bfb3b5": {
+  "identity": {
+   "one_liner": "将 Lindera 形态素分析器接入 SQLite FTS5 的分词器扩展（C ABI 共享库）",
+   "review": "lindera-sqlite 是一个 SQLite 可加载扩展，向 FTS5 注册 lindera_tokenizer 分词器，使全文检索支持中文、日文和韩文。它可预编译下载，也可经 make 构建并通过 FEATURES 将 IPADIC、ko-dic、CC-CEDICT 等词典嵌入库内；词典也可下载后由配置文件或 LINDERA_CONFIG_FILE 指定。需 SQLite 3.20.0 以上且启用 FTS5。",
+   "highlights": [
+    "以 C ABI 共享库形式提供 FTS5 自定义分词器，可作为 SQLite 可加载扩展加载，也可与 rusqlite 链接进 Rust 应用，并支持官方 SQLite WASM 在浏览器运行",
+    "支持通过 FEATURES 嵌入多语言词典（日文 IPADIC/UniDic/JUMAN、韩文 ko-dic、中文 CC-CEDICT/Jieba 等），或经配置文件指向外部下载的词典",
+    "tokenize 参数支持 config 指定表级配置文件和 query any 将查询词元按同义匹配；默认含 japanese_dependency 依存关系过滤功能"
+   ],
+   "use_cases": [
+    "需要用 SQLite FTS5 对中日韩文本建立全文索引并执行 MATCH 查询的应用",
+    "在 Rust 应用中通过 rusqlite 内嵌带 CJK 分词的 SQLite",
+    "在浏览器中经 SQLite WASM 运行带 CJK 分词能力的 SQLite"
+   ]
+  },
+  "sha": "b40b60bfb3b5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91d1a935f847": {
+  "identity": {
+   "one_liner": "用 Blood 语言实验性移植的单节点 ClickHouse 兼容分析引擎，由 AI 代理编写",
+   "review": "BloodHouse 是一个实验项目，由 AI 代理（Neon 编排，DeepSeek 子代理）以 Blood 语言实现 ClickHouse 的单节点移植，README 明确声明其非生产数据库。它提供分析 SQL 引擎、MergeTree 存储栈和 :8123 HTTP 服务，可与 ClickHouse 27.1 做双向磁盘级数据互通，并附 100M 行 ClickBench 测试数据。不支持分布式/复制引擎与 mutations 等特性。",
+   "highlights": [
+    "实现单节点分析 SQL 引擎、MergeTree 存储与 :8123 HTTP 服务，支持 Python clickhouse-connect 接入",
+    "支持与 ClickHouse 27.1 的双向 MergeTree part 磁盘互通（ATTACH PART、多编解码链、分区裁剪）",
+    "在 100M 行 ClickBench 数据集上通过全部 43 条查询，提供 24 GiB 内存与 3 GiB 外部溢出两种运行配置"
+   ],
+   "use_cases": [
+    "以 ClickHouse 格式数据文件做单节点分析查询与兼容性实验",
+    "研究 ClickBench 场景下的列式存储与向量化执行实现",
+    "作为由 AI 代理协作编写的大型 Blood 语言项目案例"
+   ]
+  },
+  "sha": "91d1a935f847",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

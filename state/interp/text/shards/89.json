@@ -3675,5 +3675,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d20caa470fdb": {
+  "identity": {
+   "one_liner": "开源自托管网络分析与应用监控服务，单个 Go 二进制加 PostgreSQL",
+   "review": "Supermetry 是一个 Apache-2.0 许可的自托管服务器，同时提供无 Cookie 的 Web 分析（访客、漏斗、热图、会话回放等）和兼容 Sentry SDK 的应用监控（错误、日志、追踪）。仅依赖 Go 单二进制与 PostgreSQL，通过 Docker Compose 安装脚本部署，端口默认 8787。不支持 Sentry 的会话回放、profiles 及旧问题导入。",
+   "highlights": [
+    "无 Cookie、不存储访客 IP，以约 48 小时后删除的每日随机盐计数访客，遵循 DNT 和 GPC",
+    "支持未修改的 Sentry SDK 及 OpenTelemetry（OTLP）日志、指标与追踪，存储前移除邮箱、IP 和令牌",
+    "提供 REST API、MCP 端点、CSV 与 S3 定时导出，以及来自 GA4、Plausible、Matomo、Umami、Mixpanel、Amplitude 的数据导入"
+   ],
+   "use_cases": [
+    "需要自托管网站流量与转化分析且不使用 Cookie 的团队",
+    "已使用 Sentry SDK 希望将错误监控数据存入自有 PostgreSQL 的应用开发者",
+    "需要从 Google Analytics 4、Plausible、Matomo 等平台迁移历史分析数据的站点"
+   ]
+  },
+  "sha": "d20caa470fdb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d54fb98a63ac": {
+  "identity": {
+   "one_liner": "自托管的构建产物仓库，集 UPack、OCI、npm、Git LFS 协议于一体",
+   "review": "Arkvory 是一个自托管仓库，用于存储构建产物、软件包、容器镜像和大文件，并通过 HTTP API、CLI、TypeScript SDK 及 OCI、Git LFS、npm 等协议分发。面向 CI/CD 流水线、部署代理、测试机和开发/游戏团队。支持分片续传上传、SHA-256 校验、版本阶段晋升、保留策略、备份代理与基于 DRBD/Pacemaker 的单站点高可用集群；注意 Docker Compose 与 Windows 部署仅支持单机模式，S3 存储未实现，第三方插件暂不可安装。",
+   "highlights": [
+    "支持分片上传、断点续传（HTTP Range 下载）与 SHA-256 完整性校验，单对象最大约 10 TiB",
+    "兼容多种协议：OCI 容器镜像仓库（Docker/Podman/Helm/ORAS）、Git LFS 服务器（含 Unity/Unreal 文件锁定）、npm registry（Unity Package Manager）、UPack 包及按路径存储的原始文件",
+    "提供版本阶段晋升（qa/release/prod）、保留策略与配额、定时备份验证与恢复，以及在单站点通过 DRBD+Pacemaker+fencing 实现的双三节点高可用"
+   ],
+   "use_cases": [
+    "为 CI/CD 流水线和部署代理集中存储与分发构建产物，按阶段标记晋升并按语义版本范围拉取最新 release 构建",
+    "托管 Unity/Unreal 游戏项目的 Git LFS 大文件与 Unity Package Manager 的 npm scoped registry",
+    "自托管容器镜像仓库（Docker/Podman/Helm charts），或在单站点 Linux 服务器上搭建带同步复制的 HA 存储节点"
+   ]
+  },
+  "sha": "d54fb98a63ac",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

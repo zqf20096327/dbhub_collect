@@ -3913,5 +3913,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0ed2ef3cda3b": {
+  "identity": {
+   "one_liner": "Terraform 兼容的 IaC 引擎，按资源加锁实现并行 apply 与 SQL 状态查询",
+   "review": "oxid 是一个兼容 Terraform/OpenTofu 配置的 IaC 引擎，用单个二进制运行既有 .tf 文件和相同 provider。状态存于 SQLite 或 PostgreSQL，按资源加锁，使多个 AI 代理或团队成员可并行操作同一状态；保存的 plan 依赖变更时会被拒绝。适用于 AI 代理与基础设施团队。注意项目处于 pre-1.0（当前稳定版 0.11.0），暂不支持 WinRM 连接和模块源中的变量。",
+   "highlights": [
+    "状态存于 SQLite/PostgreSQL，按资源加锁，不同资源的 apply 可并行执行，同一资源冲突时告知持有者",
+    "保存的 plan 在依赖内容变更后 apply 会被拒绝；每个资源记录写入它的 git commit",
+    "提供 oxid query 用 SQL 查询谁改了什么，支持密钥客户端加密存储；oxid init 只读导入本地/S3/GCS/HTTP/pg/HCP Terraform 状态"
+   ],
+   "use_cases": [
+    "多个 AI 代理并行操作同一基础设施状态",
+    "从 Terraform/OpenTofu 迁移并保留既有 .tf 配置与 provider",
+    "需要 SQL 查询状态与变更历史及静态加密的团队场景"
+   ]
+  },
+  "sha": "0ed2ef3cda3b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f676d6b6bdda": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的 PDLC 工作流插件，以退出码而非 AI 自述判定各阶段",
+   "review": "pdlc-skills 是 Claude Code 插件，同时兼容 Codex、Cursor 等支持 Agent Skills 标准的工具。它将产品开发生命周期拆为 39 条命令，覆盖 PRD、设计、测试先行、实现、评审到发布部署，各阶段产物落盘到 docs/ 并以状态文件记录进度，通过脚本读取真实命令退出码判定通过与否。安装方式为 curl 脚本或 npx skills add。",
+   "highlights": [
+    "提供 39 条命令，覆盖需求（PRD）、设计、TDD、实现、评审、发布、部署与复盘，产物保存在项目 docs/ 目录并维护每功能状态文件",
+    "测试、覆盖率、lint 检查结果由脚本运行命令的真实退出码生成，状态写入后运行契约检查，无法运行的检查记为 null 而非 true/false",
+    "提供慢查询、EXPLAIN 与死锁检查（支持 MySQL/PostgreSQL）、发布前质量报告、遗留项目只读扫描，以及 /pdlc-help 命令推荐"
+   ],
+   "use_cases": [
+    "以需求→设计→测试先行→实现→评审的顺序用 AI 构建功能或修复缺陷，每个步骤留有可 git diff 的文件记录",
+    "需求确定后让 AI 无人值守完成测试→实现→评审，支持多功能在各自 git worktree 中并行，失败或超预算时停止",
+    "接管无文档代码库生成健康报告与基线文档，或对团队统一 AI 编码流程并审计 AI 实际改动"
+   ]
+  },
+  "sha": "f676d6b6bdda",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f15522cecd5": {
+  "identity": {
+   "one_liner": "团队聊天应用，AI 代理自主使用工具，变更需人工批准",
+   "review": "Foreman 是一个基于 Rails 的团队聊天应用，AI 代理可在其中自主调用团队工具，但所有变更须经人工批准后才生效。开发环境需 Ruby、libvips 与 Python venv（用于运行模型生成代码及读取 PDF/图片的沙箱，Linux 下依赖 bubblewrap）；支持配置 OpenAI、Anthropic、Gemini 等模型密钥，通过 bin/setup 启动，用 Kamal 部署，计费功能默认关闭。",
+   "highlights": [
+    "AI 代理在团队聊天中自主使用工具，变更须经人工批准后执行",
+    "提供 Python 沙箱运行模型生成的代码，并可读取上传的 PDF 与图片",
+    "支持通过 Kamal 部署，计费（套餐与额度）默认关闭，可用 BILLING=true 开启"
+   ],
+   "use_cases": [
+    "团队希望通过聊天界面让 AI 代理执行日常工具操作的场所",
+    "需要人工审批机制控制 AI 变更的工作流环境",
+    "需要运行模型生成代码的隔离沙箱场景"
+   ]
+  },
+  "sha": "6f15522cecd5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

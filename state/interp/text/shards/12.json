@@ -3959,5 +3959,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fefc149f21a3": {
+  "identity": {
+   "one_liner": "Slonik 是基于 node-postgres 驱动的 Node.js PostgreSQL 客户端库。",
+   "review": "Slonik 是一个 Node.js PostgreSQL 客户端，底层使用 node-postgres 驱动。它提倡手写原始 SQL、不鼓励临时动态拼接 SQL，提供运行时校验、类型安全、安全值插值以及事务和查询的重试、嵌套、取消等机制，面向需要在 Node.js 中访问 PostgreSQL 的开发者。",
+   "highlights": [
+    "提供运行时校验、断言与类型安全",
+    "支持事务嵌套、事务模式、事务重试与查询重试、查询取消",
+    "提供安全连接处理、安全值插值、详细日志、中间件与 ESLint 插件"
+   ],
+   "use_cases": [
+    "在 Node.js/TypeScript 项目中通过手写 SQL 访问 PostgreSQL",
+    "需要连接池、事务管理与查询重试等封装的数据库访问层",
+    "希望通过断言和运行时校验约束查询结果类型的场景"
+   ]
+  },
+  "sha": "fefc149f21a3",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21706c4f85a2": {
+  "identity": {
+   "one_liner": "用 Anthropic 形式化验证语言 Rattle 重写 SQLite 的嵌入式数据库项目",
+   "review": "RattleSQL 以 Rattle 语言重写 SQLite，目标是带形式化证明的嵌入式数据库，覆盖读、写与崩溃恢复。v0.2.0 为只读版本，提供 CLI 及实验性 C、Python、Node.js 驱动，可在不调用 SQLite 的情况下执行部分 SELECT 查询。项目对行 ID 解码器提供形式化证明，当前仅支持回滚日志模式的 UTF-8 只读快照。",
+   "highlights": [
+    "提供 CLI 及实验性 C、Python、Node.js 驱动，无需调用 SQLite 即可运行部分 SELECT 查询",
+    "包含对行 ID 一至九字节编码解码器的形式化证明",
+    "使用回滚日志模式的只读 UTF-8 快照，读取器不锁定文件或不重放 WAL"
+   ],
+   "use_cases": [
+    "以 SQL 读取 SQLite 格式的数据库文件",
+    "研究形式化验证方法在数据库实现中的应用",
+    "测试写入进程崩溃后借助回滚日志恢复数据完整性"
+   ]
+  },
+  "sha": "21706c4f85a2",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d741038f0861": {
+  "identity": {
+   "one_liner": "越南2025年7月行政区划改革前后乡级行政区映射数据集，含多格式导入脚本",
+   "review": "该数据集将越南2025年7月1日行政区划改革前的63省10,035个乡级单位映射到改革后的34省3,321个乡级单位，供需要迁移旧地址数据（客户记录、物流地址、KYC数据等）的团队使用。数据提供CSV、JSON格式及PostgreSQL、MySQL、SQL Server、Oracle、SQLite、MongoDB导入脚本。每行为一对新旧乡级单位编码，442个被拆分的旧乡级单位按新单位各占一行。需注意非官方来源，且2019—2021年合并的旧名称不在覆盖范围内。",
+   "highlights": [
+    "覆盖63省全部10,035个旧乡级单位及5个无乡级建制的岛县，映射至34省3,321个新单位，含2023—2025年间被合并的1,179个旧名称（is_pre_2025 字段标记）",
+    "新旧两侧均含 GSO 编码，新编码与 vietnamese-provinces-database v5.2.0 的 wards/provinces 表可直接关联",
+    "提供 6 种数据库的建表与导入脚本（SQL Server、Oracle、MongoDB 需 Unicode 相关参数），CI 在每次推送时校验各格式行数据一致"
+   ],
+   "use_cases": [
+    "批量迁移存储旧乡级行政区划编码或名称的数据库表，可参考附带的拆分乡级单位待审查询示例",
+    "与 vietnamese-provinces-database 同库关联，为新乡级单位补充全名与邮政编码",
+    "用 pandas 读取 CSV 做无数据库的地址转换，编码列需按文本读取以保留前导零"
+   ]
+  },
+  "sha": "d741038f0861",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4875,5 +4875,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "639a9fd679a8": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 的本地开发服务集合，按需启动多种数据库与配套工具。",
+   "review": "该项目提供一套 Docker Compose 配置，用于在本地运行开发所需的服务，涵盖 PostgreSQL、MySQL、TiDB、MongoDB、Redis 等数据库，以及 MinIO、RabbitMQ、Mailpit、Meilisearch、Redpanda、OpenFGA、OpenTelemetry 等配套组件。除 Portainer 外所有服务置于 manual profile，默认仅启动 Portainer，其余服务需按名启动或通过 --profile manual 全部启动。适用于需要在本机搭建多种开发依赖的开发者。",
+   "highlights": [
+    "包含 PostgreSQL、MySQL、TiDB、MongoDB、Redis 等数据库服务及各自的 Web 管理界面",
+    "提供 MinIO、SeaweedFS 两种 S3 兼容对象存储，以及 Redpanda 的 Kafka 兼容事件流服务",
+    "除 Portainer 外的服务均属 manual profile 且设置 restart: no，仅显式启动时运行，宿主端口统一使用 46xx 段"
+   ],
+   "use_cases": [
+    "在本地开发时按需启动数据库、消息队列、对象存储等依赖服务",
+    "测试邮件发送流程（Mailpit 捕获邮件）、Kafka 客户端或 OpenTelemetry 链路追踪集成",
+    "通过浏览器中的 Windows VM 在 Linux 主机上测试 Windows 环境（需 KVM 与约 8 GB 空闲内存）"
+   ]
+  },
+  "sha": "639a9fd679a8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af2cf9903436": {
+  "identity": {
+   "one_liner": "面向 Go 的版本化 SQL 迁移库与 CLI，支持批处理、回滚与 schema 差异生成",
+   "review": "该项目提供可嵌入的 Go 库和命令行工具，实现带批次号的版本化 SQL 迁移。迁移以 UTC 时间戳命名，每条迁移在单个事务中运行，失败即整体回滚且不留待手工清理的 dirty 状态。内置基于 schema 差异生成 Up/Down 迁移的 diff 命令，以及跨引擎表同步功能。支持 PostgreSQL、CockroachDB、MySQL/MariaDB、TiDB、SQL Server 和 SQLite，适合需要在 CI 中校验迁移文件的 Go 团队。注意部分引擎因隐式提交 DDL，失败迁移仅回滚 DML。",
+   "highlights": [
+    "同时提供库与 CLI 两种形式，支持 SQL 与 Go 两种迁移方式，运行前进行语法级检查并提供无需数据库的 lint 命令",
+    "migrate diff 可从期望 schema 与现有迁移的差异生成 Up/Down 迁移文件，比较范围含表、索引、视图、函数、触发器等对象",
+    "migrate sync 可在五种引擎间及向 Elasticsearch、OpenSearch、MongoDB 复制表，并基于源端变更日志持续同步增删改"
+   ],
+   "use_cases": [
+    "Go 项目中嵌入版本化数据库迁移，需要无 dirty 状态的失败回滚",
+    "通过 schema 期望文件或手工改动的开发库自动生成迁移脚本，供 DBA 审查后执行",
+    "CI 流程中用 migrate lint 对迁移文件做静态检查"
+   ]
+  },
+  "sha": "af2cf9903436",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

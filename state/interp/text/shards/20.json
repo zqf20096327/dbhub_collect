@@ -3863,5 +3863,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "51e3f91a499a": {
+  "identity": {
+   "one_liner": "面向 AI 辅助开发的 Scala 3 后端模板，含 MCP 服务器与文档体系",
+   "review": "一个 Scala 3 后端项目模板，技术栈为 http4s、Skunk 与 cats-effect，以葡萄酒拍卖作为示例域。仓库提交 .mcp.json，为 AI 助手提供编译测试循环与只读参考 MCP 服务器，docs/ 目录兼作助手知识库。运行需 JDK 21、sbt、scala-cli 与 Docker，默认仅需 Postgres 单容器即可启动；邮件、遥测与对象存储通过 .env 切换到可选服务。附 rename 脚本可将模板替换为用户项目并移除拍卖演示。",
+   "highlights": [
+    "内置 Metals 与 madrileno MCP 服务器的 AI 辅助开发配置，docs/ 作为助手知识库",
+    "默认 docker compose 仅需 Postgres，full profile 提供 Mailpit、OpenObserve 与 Silo（S3）",
+    "提供 init-project 重命名脚本、doctor 检查脚本，以及 start/restart/migrate 等开发命令脚本"
+   ],
+   "use_cases": [
+    "以该模板启动新的 Scala 3 后端项目，替换项目名并移除拍卖示例",
+    "搭配 AI 编码助手进行辅助开发（编译、测试、迁移等通过 MCP 与脚本执行）",
+    "本地搭建含 Postgres、SMTP、OTLP 遥测与 S3 对象存储的开发环境"
+   ]
+  },
+  "sha": "51e3f91a499a",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c2c7f8bb8ed": {
+  "identity": {
+   "one_liner": "开源本地AI代理共享记忆层，多工具共读一份长期记忆",
+   "review": "Superaligned 是一个运行在本机的 AI 代理记忆层，将事实、决策和偏好存入 PostgreSQL，供 Claude Code、Codex、Cursor 等 MCP 客户端共享。读取路径用 BM25 与图遍历，不调用 LLM；更正保留历史版本，支持按 revision 与 as_of 时间回溯。无云账号也可用，可选后台 worker 配合 LLM 做记忆抽取；容器环境需手动运行 serve 与 worker 进程。",
+   "highlights": [
+    "读取路径使用 BM25 检索与图遍历，不调用 LLM，并提供 minRelevance 阈值、工作区隔离与归档过滤",
+    "双时态图引擎支持按 revision 与 as_of 的时间回溯读取，更正保留旧版本历史",
+    "通过 ACLP 协议在提示与工具调用前注入上下文，并在压缩或会话结束时触发记忆抽取"
+   ],
+   "use_cases": [
+    "多个 AI 编码工具（如 Claude Code 与 Codex、Cursor）之间共享部署规范、决策等长期记忆",
+    "需要查询历史状态或追溯事实变更时间的本地知识图谱维护",
+    "在自托管或容器环境中为自定义代理接入持久记忆（含 Docker Compose 部署）"
+   ]
+  },
+  "sha": "2c2c7f8bb8ed",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49f66514e80b": {
+  "identity": {
+   "one_liner": "TeamSpace 是用 PHP 编写的自托管开源综合群件系统，集成日程、审批、看板与 Web 数据库。",
+   "review": "TeamSpace 是一个以 PHP 8.1+ 和 MySQL 5.7+ 构建的自托管群件系统，面向需要在自有服务器或 VPS 上部署内部办公平台的组织。其功能涵盖日程管理、消息/聊天、多级工作流审批、看板任务、日报、文件管理与可视化 Web 数据库，并支持 OIDC/SAML 2.0 单点登录与 SCIM 2.0 用户配置。当前版本为 v0.9.0-beta.6，界面语言为日语，许可证为 GPL-3.0。",
+   "highlights": [
+    "提供日程管理、消息、聊天、工作流审批、看板任务、日报、文件管理和 Web 数据库等模块，安装依赖 PHP 8.1+ 与 MySQL 5.7+",
+    "支持 OIDC / SAML 2.0 登录、SCIM 2.0 用户配置，并提供 SSO 配置失误时的本地管理员恢复登录入口",
+    "支持 PWA 安装与 Web Push 通知、iCal/Google Calendar 同步、CSV 导入导出，可通过手动安装或 Web 安装器部署"
+   ],
+   "use_cases": [
+    "需要在自建服务器或 VPS 上自托管内部办公平台、自行掌控数据的组织",
+    "需要多级审批流（稟议/申请）、看板任务和结构化日报的团队日常协作",
+    "需通过 Web 数据库自定义字段与表单构建内部工具，或通过 OIDC/SAML/SCIM 与企业身份系统对接的场景"
+   ]
+  },
+  "sha": "49f66514e80b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

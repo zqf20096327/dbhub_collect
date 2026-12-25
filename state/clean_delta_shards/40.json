@@ -48218,5 +48218,471 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "2ed1ff9eea3b+2": {
+  "fn": "bedest-hq/bedest",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Bedest Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Bedest - B.E.D. Stack Boilerplate "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    13,
+    4,
+    5,
+    [
+     " A strictly typed, multi-tenant backend foundation for B2B SaaS."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    5,
+    6
+   ],
+   [
+    "replace",
+    14,
+    21,
+    6,
+    7,
+    [
+     " Powered by B un, E lysiaJS, and D rizzle ORM on PostgreSQL."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    7,
+    8
+   ],
+   [
+    "replace",
+    22,
+    23,
+    8,
+    13,
+    [
+     " Bun",
+     " Elysia",
+     " PostgreSQL",
+     " Docker",
+     " TS"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    13,
+    15
+   ],
+   [
+    "replace",
+    25,
+    39,
+    15,
+    16,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    43,
+    16,
+    20
+   ],
+   [
+    "replace",
+    43,
+    44,
+    20,
+    21,
+    [
+     "The reusable building blocks (base services, tenant scoping, guards, validation primitives) live in the separate package `bedest-core`."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    63,
+    21,
+    40
+   ],
+   [
+    "replace",
+    63,
+    72,
+    40,
+    41,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    75,
+    41,
+    44
+   ],
+   [
+    "delete",
+    75,
+    77,
+    44,
+    44
+   ],
+   [
+    "equal",
+    77,
+    82,
+    44,
+    49
+   ],
+   [
+    "replace",
+    82,
+    83,
+    49,
+    50,
+    [
+     "|Export|Description|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    50,
+    51
+   ],
+   [
+    "replace",
+    84,
+    94,
+    51,
+    61,
+    [
+     "|`ServiceBase` / `ServiceBaseTenant`|Generic CRUD with pagination and soft delete; the tenant variant scopes every query to `c.tenantId` inside an RLS transaction|",
+     "|`UtilTenantScope`|`tenantScope` / `systemScope`: set `app.current_tenant` / `app.bypass_rls` for one transaction|",
+     "|`UtilDbSchema`|`tenantIsolationPolicy`, `activeIndex`, `activeUniqueIndex`|",
+     "|`UtilRouter`|`defPaginatedSchema` — typed paginated responses|",
+     "|`UtilAudit`|`scrub()` — redacts secrets (password, token, secret, cookie, session, …) before persistence|",
+     "|`MacroRoleGuard` / `MacroPlanGuard`|Elysia macros for roles and plans|",
+     "|`baseColumns`|`id`, `isDeleted`, `createdAt`, `updatedAt`, `deletedAt`|",
+     "|`IApp`, `ITenantApp`, `IUserApp`, `ITenantUserApp`, `ISession`|Context interfaces of every service method|",
+     "|`TDbOrTx`|A database handle or a transaction|",
+     "|`VId`, `VEmail`, `VString`, `VStr(max)`, `VQuery`|Validation primitives (`VStr(n)` bounds strings to their `varchar(n)` column)|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    190,
+    61,
+    157
+   ],
+   [
+    "replace",
+    190,
+    193,
+    157,
+    158,
+    [
+     "`client/` is a type-only Eden Treaty client built on `type App`; see `client/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    193,
+    226,
+    158,
+    191
+   ],
+   [
+    "delete",
+    226,
+    228,
+    191,
+    191
+   ],
+   [
+    "equal",
+    228,
+    232,
+    191,
+    195
+   ],
+   [
+    "replace",
+    232,
+    281,
+    195,
+    242,
+    [
+     "|Variable|Required|Default|Meaning|",
+     "|---|---|---|---|",
+     "|`NODE_ENV`|yes|—|`development`, `test` or `production` (no default).|",
+     "|`PORT`|yes|—|HTTP port.|",
+     "|`CORS_ORIGINS`|in production|—|Allowed browser origins, comma-separated; no `*` in production. Also the CSRF allowlist.|",
+     "|`CORS_ORIGIN`|no|—|Deprecated (read with a warning for one release); use `CORS_ORIGINS`.|",
+     "|`DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`|yes|—|PostgreSQL server and database.|",
+     "|`DATABASE_USER`, `DATABASE_PASSWORD`|yes|—|Runtime login: a member of `bedest_app`, never a superuser.|",
+     "|`DATABASE_SSL_MODE`|no|`verify-full` in production, else `disable`|`disable`, `require` (encrypted, certificate not verified) or `verify-full`.|",
+     "|`DATABASE_SSL_CA`|no|—|CA for `verify-full`: PEM content or a file path.|",
+     "|`SECRET_KEY`, `REFRESH_KEY`|yes|—|JWT secrets, ≥ 32 characters, different; `.env.example` placeholders are refused in production.|",
+     "|`JWT_ISSUER`|no|`bedest`|`iss` claim set and checked on every token.|",
+     "|`MAX_REQUEST_BODY_BYTES`|no|`10485760`|Largest request body; ≥ `STORAGE_MAX_BYTES` + 65536.|",
+     "|`LOG_LEVEL`|no|`info` (`silent` in test)|pino level.|",
+     "|`ENABLE_API_DOCS`|no|`false`|Serve `/api/docs` in production too.|",
+     "|`SHUTDOWN_TIMEOUT_MS`|no|`15000`|Deadline of the graceful shutdown.|",
+     "|`TRUST_PROXY_HOPS`|no|`0`|Trusted reverse proxies; > 0 takes the client IP from `X-Forwarded-For`.|",
+     "|`REDIS_URL`|no|—|Redis for rate limits, lockout counters, maintenance/session invalidation and WebSocket fan-out; memory/table fallbacks without it.|",
+     "|`RATE_LIMIT_LOGIN_PER_MIN`|no|`5`|Logins per minute per IP + e-mail.|",
+     "|`RATE_LIMIT_LOGIN_IP_PER_MIN`|no|`20`|Logins per minute per IP.|",
+     "|`RATE_LIMIT_REFRESH_PER_MIN`|no|`30`|Refreshes per minute per IP.|",
+     "|`RATE_LIMIT_TENANT_RESOLVE_PER_MIN`|no|`30`|Public tenant resolutions per minute per IP.|",
+     "|`RATE_LIMIT_PASSWORD_FORGOT_PER_MIN`|no|`5`|Password-reset requests per minute per IP.|",
+     "|`RATE_LIMIT_PASSWORD_FORGOT_PER_HOUR`|no|`3`|Password-reset requests per hour per e-mail.|",
+     "|`MAIL_PROVIDER`|yes|—|`smtp`, or `console` (development/test only; refused in production).|",
+     "|`APP_PUBLIC_URL`|yes|—|Public URL of the web app (http/https, no query or fragment); e-mail links point here.|",
+     "|`MAIL_LOCALE`|no|`en`|Language of the e-mails: `en` or `tr` (texts in `MailTemplates.ts`).|",
+     "|`MAIL_FROM`|with smtp|—|Sender, e.g. `Bedest <no-reply@example.com>`.|",
+     "|`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`|with smtp|—|SMTP server and credentials.|",
+     "|`SMTP_SECURE`|no|`false`|TLS from the first byte (port 465); `false` uses STARTTLS when offered.|",
+     "|`LOCAL_STORAGE_PATH`|no|—|Local storage folder (used when S3 is not configured).|",
+     "|`STORAGE_ALLOWED_TYPES`|no|`image/jpeg,image/png,image/webp,application/pdf`|MIME allowlist for uploads and presigned uploads.|",
+     "|`STORAGE_MAX_BYTES`|no|`5242880`|Largest file of a direct upload.|",
+     "|`STORAGE_PRESIGN_MAX_BYTES`|no|`STORAGE_MAX_BYTES`|Largest file of a presigned upload; independent of `MAX_REQUEST_BODY_BYTES`, at most `2147483647`.|",
+     "|`S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_BUCKET`|no|—|S3 storage (all but the endpoint required to enable it).|",
+     "|`S3_FORCE_PATH_STYLE`|no|`false`|Path-style URLs (MinIO); `false` = virtual-hosted (AWS).|",
+     "|`JOBS_ENABLED`|no|`true`|Run the background jobs on this node.|",
+     "|`STORAGE_PURGE_AFTER_DAYS`|no|`30`|Days before a soft-deleted file's object is purged.|",
+     "|`NOTIFICATION_RETENTION_DAYS`|no|`180`|Days before a notification is soft-deleted.|",
+     "|`BILLING_WEBHOOK_SECRET`|no|—|Stripe signing secret; without it the billing webhook is not mounted.|",
+     "|`DATABASE_MIGRATION_USER`, `DATABASE_MIGRATION_PASSWORD`|*script*|runtime login|Schema owner for drizzle-kit, the migration runner and `RedactAuditLogs`.|",
+     "|`DATABASE_MIGRATION_DIR`|*script*|`drizzle`|Migration folder of the runner.|",
+     "|`DATABASE_ADMIN_USER`, `DATABASE_ADMIN_PASSWORD`|*script*|—|Superuser for `ProvisionRoles`.|",
+     "|`SEED_SYSTEM_EMAIL`|*script*|—|E-mail of the seeded SYSTEM user (required by the seed).|",
+     "|`SEED_SYSTEM_PASSWORD`|*script*|generated|Its password; a random one is printed when unset.|",
+     "|`ALLOW_PRODUCTION_SEED`|*script*|`false`|Allow the seed with `NODE_ENV=production`.|",
+     "|`CONFIRM_RESET`|*script*|—|Must equal `DATABASE_NAME` for `db:reset` / `dev:setup`.|"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    302,
+    242,
+    263
+   ],
+   [
+    "replace",
+    302,
+    307,
+    263,
+    268,
+    [
+     "|Role|Used by|Privileges|",
+     "|---|---|---|",
+     "|Schema owner (`DATABASE_MIGRATION_USER`)|drizzle-kit, the migration runner, `RedactAuditLogs`|Owns the tables; runs DDL.|",
+     "|`bedest_app` (group role, `NOLOGIN NOSUPERUSER NOBYPASSRLS`)|—|`SELECT, INSERT, UPDATE, DELETE` on all tables, only `SELECT, INSERT` on `system_audit_logs`; future tables through default privileges.|",
+     "|Runtime login (`DATABASE_USER`)|The API server|Member of `bedest_app`, nothing else.|"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    335,
+    268,
+    296
+   ],
+   [
+    "replace",
+    335,
+    339,
+    296,
+    300,
+    [
+     "|Key|Required|Meaning|",
+     "|---|---|---|",
+     "|`metadata.tenantId` (or `client_reference_id` on the session)|yes, on checkout|Tenant UUID to bill. Later events also resolve the tenant by `customer` or subscription id.|",
+     "|`metadata.plan`|yes, on checkout|`BASIC`/`FREE`, `STANDARD`/`STARTER`/`GROWTH` or `PROFESSIONAL`/`PRO`/`ENTERPRISE`. On subscriptions the first item price's `metadata.plan`, `lookup_key` or `nickname` is used when `metadata.plan` is absent. Anything else is ignored (the plan never defaults to a paid tier).|"
+    ]
+   ],
+   [
+    "equal",
+    339,
+    340,
+    300,
+    301
+   ],
+   [
+    "replace",
+    340,
+    347,
+    301,
+    308,
+    [
+     "|Event|Effect|",
+     "|---|---|",
+     "|`checkout.session.completed`|Sets plan, customer and subscription id (from `.subscription` only); plan end defaults to +30 days until period events arrive.|",
+     "|`customer.subscription.created` / `.updated`|Sets plan and the billing period.|",
+     "|`customer.subscription.deleted`|Downgrades to `BASIC`.|",
+     "|`invoice.paid`|Extends `planEnd` to the end of the paid period (never shortens it).|",
+     "|`invoice.payment_failed`|Logged and audited (`PAYMENT_FAILED`); the plan is unchanged.|"
+    ]
+   ],
+   [
+    "equal",
+    347,
+    361,
+    308,
+    322
+   ],
+   [
+    "replace",
+    361,
+    380,
+    322,
+    339,
+    [
+     "|Command|Description|",
+     "|---|---|",
+     "|`bun run dev`|Development server with reload|",
+     "|`bun run build`|Bundle `dist/index.js`, `dist/migrate.js`, `dist/provision-roles.js` with `bun build`|",
+     "|`bun run start`|Run the bundle with `NODE_ENV=production`|",
+     "|`bun run check`|Typecheck and ESLint (`--max-warnings=0`)|",
+     "|`bun run format` / `format:check`|Prettier write / verify|",
+     "|`bun run test` / `coverage`|Tests / tests with the coverage gate|",
+     "|`bun run db:generate`|Generate a migration from the schemas (`--name <reason>`; `--custom` for SQL)|",
+     "|`bun run db:migrate`|Apply migrations with drizzle-kit (development)|",
+     "|`bun run db:migrate:prod`|Migration runner for deployments (schema owner)|",
+     "|`bun run db:check`|drizzle-kit consistency check|",
+     "|`bun run db:seed`|Seed the SYSTEM user (`SEED_SYSTEM_EMAIL`)|",
+     "|`bun run db:reset`|Drop and re-create the database and delete `LOCAL_STORAGE_PATH` (refused in production; `CONFIRM_RESET=<DATABASE_NAME>`)|",
+     "|`bun run dev:setup`|Reset (same confirmation), migrate, seed|",
+     "|`bun run src/scripts/database/ProvisionRoles.ts`|Create/rotate `bedest_app` and the runtime login|",
+     "|`bun run src/scripts/audit/RedactAuditLogs.ts [--apply]`|Redact secrets in old audit rows (dry run without `--apply`)|"
+    ]
+   ],
+   [
+    "equal",
+    380,
+    385,
+    339,
+    344
+   ],
+   [
+    "replace",
+    385,
+    386,
+    344,
+    345,
+    [
+     "1. **Install bedest-core 2.0** once it is published (`bun install`); the template's `package.json` already asks for `^2.0.0`. See its upgrade notes (`getFilters(c, id?)`, `403 PLAN_UPGRADE_REQUIRED` instead of `426`, ESM only)."
+    ]
+   ],
+   [
+    "equal",
+    386,
+    390,
+    345,
+    349
+   ],
+   [
+    "replace",
+    390,
+    399,
+    349,
+    358,
+    [
+     " * Error bodies are always `{ error, code, message?, details?, requestId? }`.",
+     " * `POST /auth/refresh` returns `{ success: true }`; tokens only travel in cookies. The refresh cookie moved to `Path=/api/v1/auth; SameSite=Strict`, and tokens need `iss`/`aud`/`typ`: every user signs in once after the deploy.",
+     " * Plan checks answer `403 PLAN_UPGRADE_REQUIRED` instead of `426`.",
+     " * New passwords need 12–128 characters.",
+     " * `POST /tenant` returns `{ id }` only; the tenant ADMIN receives an invitation e-mail.",
+     " * `GET /user` items carry `status` (`ACTIVE`/`INVITED`).",
+     " * Audit configuration is `audit: { entity, action?, targetTenant? }` (no `audit: true`).",
+     " * `DELETE /storage/:id` is limited to the uploader or an ADMIN (409 while the file is in use); avatars and logos must be `READY` files of the same tenant; presigned uploads need `POST /storage/:id/complete`.",
+     " * `DELETE /tenant/:id` also soft-deletes the tenant's users (undo with `POST /tenant/:id/restore`)."
+    ]
+   ],
+   [
+    "equal",
+    399,
+    403,
+    358,
+    362
+   ],
+   [
+    "delete",
+    403,
+    405,
+    362,
+    362
+   ],
+   [
+    "equal",
+    405,
+    406,
+    362,
+    363
+   ],
+   [
+    "delete",
+    406,
+    407,
+    363,
+    363
+   ],
+   [
+    "equal",
+    407,
+    408,
+    363,
+    364
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

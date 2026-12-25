@@ -4334,5 +4334,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "aacf8b8901d5": {
+  "identity": {
+   "one_liner": "本地优先的 LLM 长篇角色扮演桌面应用，以见证者范围的记忆维持故事连续性",
+   "review": "ipg 是一个运行于 Windows/Linux 的桌面应用，用于与语言模型驱动的角色进行长篇角色扮演。应用自行将剧情压缩为带重要性、时间、地点和见证者的结构化事件，回复前按 FTS5 全文检索和向量相似度召回相关事件，因此角色只知道其目睹的内容。它不包含模型，需连接 KoboldCpp 或其他 OpenAI 兼容服务器；数据存放于本地 SQLite 文件。当前为早期版本。",
+   "highlights": [
+    "每 8 条消息及场景结束时由后台模型调用抽取事件，支持 SQLite FTS5 全文检索与可选嵌入向量召回，经倒数排名融合及重要性/持久性/新近度重排",
+    "包含地图与旅行时间、故事时钟、角色库存/心情/关系等状态追踪，以及由应用本地掷出的 2d6 骰子",
+    "支持导入 SillyTavern 角色卡（PNG/JSON，V1–V3）、World Info 预设与聊天补全预设；世界可导出为单个 JSON 文件"
+   ],
+   "use_cases": [
+    "在本地 16k 级上下文模型上进行超出上下文窗口长度的长篇角色扮演故事",
+    "希望剧情细节（秘密、谣言、离场角色行为）遵循见证者可见性规则的游戏",
+    "已有 SillyTavern 角色卡与 lorebook、需要导入并继续游玩的玩家"
+   ]
+  },
+  "sha": "aacf8b8901d5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e339b1bc8a54": {
+  "identity": {
+   "one_liner": "面向 Cloudflare 的同步引擎：浏览器内 SQLite 副本由 Durable Object 保持更新",
+   "review": "Rowtide 是一个运行在 Cloudflare Workers 上的同步引擎：每台设备在浏览器中维护一份按角色可见的 SQLite 副本，本地读取不发起请求，写入先本地执行再交给 Durable Object 作为权威端。适用于构建在 Cloudflare 上、需要离线写入与按角色控制数据可见性的 Web 应用。限制包括仅支持 Cloudflare 后端、无合并语义、离线写入可能延迟数日送达。",
+   "highlights": [
+    "浏览器端通过 SQLite WASM 维护副本，支持 SharedWorker 下多标签页共享一个副本与一条 socket",
+    "写入采用乐观模式，离线时将待发送写入保存在副本文件中，下次访问时重放",
+    "按表定义可见性规则，决定每个角色可持有的行与列，默认不发送任何数据；服务端自行推导调用者角色"
+   ],
+   "use_cases": [
+    "在 Cloudflare Workers 上构建需要本地读取与离线写入能力的 Web 应用",
+    "需要按角色控制哪些行和列同步到各设备的多人协作应用",
+    "需要宿主应用保留认证、授权、事务与方法实现的同步场景"
+   ]
+  },
+  "sha": "e339b1bc8a54",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38dd46eb19da": {
+  "identity": {
+   "one_liner": "openGauss oGRAC 的公共工具与 agent skill 仓库，含测试/运维 skill、脚本及 BenchmarkSQL 分支。",
+   "review": "该仓库为 openGauss oGRAC 项目提供定制适配的 agent skill、配套脚本与 BenchmarkSQL oGRAC 分支源码，供测试、运维和开发人员使用。skill 目录可直接复制到 `.claude/skills/`、`.codex/skills/` 等 agent skills 目录，入口固定为 `<skill>/SKILL.md`；仓库以木兰宽松许可证第 2 版发布，二进制依赖与固件包已拆出至独立仓库。",
+   "highlights": [
+    "提供 13 个可复用 skill，覆盖集群部署、冷备恢复、TPC-C 数据准备与一致性检查、长稳监控、PR 与文档检视等场景",
+    "内置 `ci/check_repo.sh` 自检脚本（9 项检查）并在 GitCode Actions 流水线中自动执行",
+    "包含 BenchmarkSQL 的 oGRAC 适配源码与单节点 YAT 周测脚本等工具"
+   ],
+   "use_cases": [
+    "通过复制 skill 目录为 agent（Codex/Claude/OpenCode 等）添加部署、备份、故障长稳等操作流程",
+    "使用 BenchmarkSQL oGRAC 分支与 TPC-C 数据准备 skill 进行数据库压测与一致性验证",
+    "使用 `ci/check_repo.sh` 与 `ci/check_skills.py` 对新增 skill、脚本进行规范校验"
+   ]
+  },
+  "sha": "38dd46eb19da",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

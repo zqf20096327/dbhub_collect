@@ -4360,5 +4360,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "68b6d7f09cf6": {
+  "identity": {
+   "one_liner": "自托管的德国银行个人财务应用，内置 FinTS/HBCI 客户端，基于 Elixir/Phoenix LiveView 与 SQLite。",
+   "review": "这是一个面向德国银行账户的自托管个人财务管理应用，使用 Elixir 和 Phoenix LiveView 构建，通过自带的 FinTS/HBCI 客户端直连银行，数据存储在单个 SQLite 文件中。界面为德语。项目提供 Docker 镜像和 macOS 应用两种运行方式，包含交易分类、预算、流动性预测等功能，并内置供 AI 助手调用的 MCP 端点。使用 FinTS 直连前需自行向德国银行业注册产品 ID（免费，约两到三周），生产实例默认仅允许首个用户注册。",
+   "highlights": [
+    "内置独立的 FinTS 3.0 客户端库（MIT 许可），支持 PIN/TAN、解耦应用确认和 SEPA 转账",
+    "支持导入 CSV、QIF、OFX/QFX、MT940、camt 及 MoneyMoney 数据库",
+    "提供 SQLCipher 加密、自动会话锁定和夜间备份；可作为 Docker 容器（amd64/arm64）或 macOS 应用运行"
+   ],
+   "use_cases": [
+    "管理德国银行账户的余额、交易与 SEPA 支付",
+    "通过 CSV/QIF/OFX/MT940 等文件导入并整理既有交易记录",
+    "在有 FinTS 产品 ID 的自托管服务器上运行并配合 MCP 端点供 AI 助手读取数据"
+   ]
+  },
+  "sha": "68b6d7f09cf6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dda7fe78b5d4": {
+  "identity": {
+   "one_liner": "本地检索 12 种 AI 编码代理会话记录的桌面应用",
+   "review": "Agent Archive 是一款本地优先的桌面应用，读取本机上 Claude Code、Codex、Gemini CLI 等 12 种 AI 编码代理的日志，将提示、回复、工具调用等建立 SQLite FTS5 全文索引，支持关键词或日期检索、在终端恢复会话、导出 Markdown，并提供本地只读 MCP 服务器供代理查询存档。不上传数据、无遥测；对源日志只读。当前构建未签名，首次启动会触发系统告警。",
+   "highlights": [
+    "自动发现并只读解析 12 种 AI 编码代理的本地日志，提供跨代理统一时间线与全文搜索（含高亮片段与跳转到消息）",
+    "提供内置/系统终端恢复会话、Markdown 导出、可选本地快照（默认关闭，2 GB 上限），以及经 stdio 运行的本地只读 MCP 服务器",
+    "内置 SQLite FTS5 缓存加速大历史检索；提供独立的 aa CLI，支持 scan/search/export/mcp 子命令"
+   ],
+   "use_cases": [
+    "按关键词或日期查找某次修复记录在哪个 AI 代理会话中，并从原位置继续该会话",
+    "在会话日志被代理清理前建立本地快照或导出 Markdown 归档副本",
+    "通过 MCP 让 Claude Code、Codex 等代理在本地检索自己的历史会话"
+   ]
+  },
+  "sha": "dda7fe78b5d4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e715f578212": {
+  "identity": {
+   "one_liner": "Harness CI 教学示例仓库，演示在一条流水线中使用三个层级的连接器",
+   "review": "该仓库是 Harness University 的 CI 教学示例（tidbit），通过一条构建 Python/Node 测试的流水线，演示 account、organization、project 三个层级连接器的创建与引用方式（account./org. 前缀规则）。面向学习 Harness CI 的用户，需自备 Harness 账号并在项目启用 CI 模块；测试仅依赖 Python 和 Node.js 自带能力。",
+   "highlights": [
+    "包含 .harness/connector-scope.yaml 流水线示例，分别引用账户级（Docker Hub）、组织级（Google 公共镜像仓库）、项目级（GitHub）三个连接器",
+    "演示连接器标识符的作用域规则：省略 account./org. 前缀时 Harness 仅在项目层查找",
+    "支持三种构建基础设施：Harness Cloud、自有 Kubernetes 集群（需 delegate）、自有计算机或 VM（需 delegate 和 runner）"
+   ],
+   "use_cases": [
+    "学习 Harness 三层级连接器的创建与流水线引用方式",
+    "排查连接器作用域相关的流水线报错（如前缀缺失、ID 错误）",
+    "在不使用 Harness Cloud 的环境（Kubernetes 集群、本地 VM）中复现构建流程"
+   ]
+  },
+  "sha": "6e715f578212",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

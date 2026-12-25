@@ -4087,5 +4087,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2950cc627569": {
+  "identity": {
+   "one_liner": "AI智能体本地记忆层，双线程仿生架构自动捕获并检索会话上下文",
+   "review": "Mnemostroma 是一个运行于本地的 AI 智能体记忆层守护进程，用于在会话间保存决策、约束等关键上下文。它采用 Observer 侧车写入、智能体只读取的双流异步架构，底层为五层记忆模型、ONNX 推理和 SQLite WAL 持久化，README 标注检索延迟约 20ms。需要 Python 3.12+，模型下载约 300MB，默认以内存为主运行，仅限本地使用。",
+   "highlights": [
+    "双流异步架构：Observer 侧车负责写入记忆，智能体仅读取，基于五层记忆模型与 SQLite WAL 持久化",
+    "记忆按时间渐进衰减（从完整细节到仅剩 embedding），原则与决策持久保存",
+    "提供 MCP Server（stdio + SSE）、HTTP Read Adapter（端口 8762）、MITM 代理（仅拦截已注册主机）、浏览器扩展等多种接入方式"
+   ],
+   "use_cases": [
+    "为 Claude Code 等 AI 编程会话经由 passthrough 代理自动捕获并注入历史决策上下文",
+    "机器人或边缘设备上的本地记忆协处理器，需低延迟检索且不依赖云服务",
+    "通过 MCP 或 REST 接口为 CLI 脚本、浏览器扩展提供语义记忆查询（如查询此前的技术决策）"
+   ]
+  },
+  "sha": "2950cc627569",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "306c7c74849d": {
+  "identity": {
+   "one_liner": "自托管的 Facebook/Instagram 社媒自动化系统，含发布、自动回复与 CRM",
+   "review": "PostStack 是一个可自托管的社媒管理工具，支持 Facebook、Instagram、YouTube、Telegram 和 Gmail 的帖子发布与排期、私信/评论自动回复、drip 序列及联系人 CRM。管理自有账号无需通过 Meta App Review，仅代理运营他人账号时需要。通过 docker compose 一键启动，OAuth 令牌以 AES-256-GCM 加密存储，REST API 配合 Scalar 文档供自定义前端与 n8n/Zapier 集成。含每日匿名遥测，可用环境变量关闭。",
+   "highlights": [
+    "支持关键词、评论、story 回复、表情反应等多种触发条件的自动回复规则，以及带延迟配置的 drip 消息序列",
+    "提供联系人管理（全文搜索、彩色标签、订阅管理）、实时收件箱与完整会话历史",
+    "API-first 设计：发布、收件箱、CRM、自动化均可经 REST（Bearer 密钥）访问，可通过实现一个 TypeScript 类扩展新平台"
+   ],
+   "use_cases": [
+    "个人创业者或开发者自托管管理自有 Facebook/Instagram 账号的发布与私信自动化",
+    "代理机构统一管理多平台收件箱、联系人并配置 drip 序列",
+    "通过 REST API 与 n8n/Zapier 集成构建自定义社媒自动化流程"
+   ]
+  },
+  "sha": "306c7c74849d",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f191a2933d90": {
+  "identity": {
+   "one_liner": "按 MySQL→TiDB→PolarDB 路线展开的中文数据库源码系列文章仓库",
+   "review": "这是一个存放数据库源码系列文章、配图与索引的文档仓库，面向 Java 开发者。规划 3 个子系列共 30 篇，目前 MySQL 子系列 12 篇基于 MySQL 8.0.40 源码完成，TiDB 与 PolarDB 子系列处于规划阶段。仓库采用 .src.md/.md 双文件约定，并提供 Python 脚本用于生成代码截图和 HTML 索引页。",
+   "highlights": [
+    "MySQL 子系列 12 篇已完成，含 57595 中文字、72 张代码截图、36 张内容配图，源码基线为 MySQL 8.0.40",
+    "采用 .src.md（代码原文）与 .md（代码转图片引用）双文件约定，配套 Python 构建脚本生成代码截图",
+    "提供 GitHub Pages 在线索引页及各子系列索引 HTML"
+   ],
+   "use_cases": [
+    "阅读基于 MySQL 8.0.40 源码走读的系列文章",
+    "按既有写作与配图规范继续撰写 TiDB、PolarDB 子系列文章",
+    "通过构建脚本批量生成代码截图与 HTML 索引页"
+   ]
+  },
+  "sha": "f191a2933d90",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

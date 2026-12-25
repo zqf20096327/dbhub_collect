@@ -3838,5 +3838,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "19f59bfdad40": {
+  "identity": {
+   "one_liner": "零 Python 本地 LLM 与多模态推理引擎，含自举 LLVM 编译器与 VokDB",
+   "review": "Vok 是一个以自有 LLVM 语言编写的单二进制推理引擎，提供三条主线：本地 LLM 服务（OpenAI/Anthropic/MCP API）、图像/视频/音频/3D 多模态推理（零 Python/PyTorch），以及编译 TypeScript/Vok 生成静态原生二进制并附带 VokDB。支持 CUDA/ROCm/Metal/CPU，无需 Python 与云账号。项目处于 0.y.z 开发者预览阶段，语法与 ABI 在 1.0 前仍会变动。",
+   "highlights": [
+    "单个原生二进制提供 OpenAI/Anthropic/MCP API 与 /monitor 面板，支持 CUDA、ROCm、Metal 与 CPU 后端",
+    "@vok/ai-media 在进程内运行 25+ 原生多模态模型家族，覆盖图像生成/编辑、视频、3D GLB/Gaussian splats、语音克隆/TTS/ASR 与 OCR",
+    "通过 LLVM 将 .ts/.vok 编译为静态原生二进制（Linux 示例约 984 KiB），VokDB 实现 PostgreSQL 16 wire 协议与列式分析"
+   ],
+   "use_cases": [
+    "在本地 GPU 或 CPU 上通过 OpenAI 兼容 API 服务 LLM，无需 Python 环境或云账号",
+    "运行图像、视频、3D 与语音的多模态推理流水线",
+    "将 TypeScript/Vok 代码编译为静态原生二进制并构建实时 Web 应用"
+   ]
+  },
+  "sha": "19f59bfdad40",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe7b1779e4cf": {
+  "identity": {
+   "one_liner": "用 Rust 编写的数据库连接路由代理，基于用户名或 TLS SNI 选择后端",
+   "review": "该项目是一个数据库连接路由器，客户端连接单一端点后，代理根据登录用户名后缀或 TLS SNI 将连接转发至对应后端，支持 PostgreSQL、MySQL/MariaDB、Redis 系、ClickHouse、Neo4j、SQL Server、MongoDB 等协议。单个实例只服务一种 DATABASE_TYPE，通过 Service 标签或 STATIC_BACKENDS 环境变量完成路由发现。限制方面：MongoDB 仅支持 SNI 路由且要求客户端启用 TLS，PostgreSQL 兼容产品的线路尚未经真实产品验证。部署提供 Kustomize 清单、Docker/VM 静态路由两种方式。",
+   "highlights": [
+    "支持按登录用户名后缀 user.deployment[.pool] 或 TLS SNI 选择后端，转发前剥离路由后缀",
+    "覆盖 PostgreSQL（含兼容产品）、MySQL/MariaDB/TiDB、Redis/Valkey/KeyDB/Dragonfly、ClickHouse、Neo4j、SQL Server、MongoDB 及任意 TLS-first 协议",
+    "提供 Kustomize 部署清单（NodePort Deployment、DaemonSet hostPort、开发与测试环境）及静态路由的容器/VM 运行方式"
+   ],
+   "use_cases": [
+    "Kubernetes 集群中通过 Service 标签自动发现并路由多类型数据库连接",
+    "容器/VM 环境下用 STATIC_BACKENDS 做静态后端映射的连接入口",
+    "客户端不便直连连接池（如 pgbouncer）时，经由 .pool 后缀路由至池化服务端点"
+   ]
+  },
+  "sha": "fe7b1779e4cf",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cdeff068459c": {
+  "identity": {
+   "one_liner": "面向 Omi CV1 硬件的自托管可穿戴记忆系统，音频零上云、全本地处理",
+   "review": "Citta 是一个 Apache-2.0 开源项目，为 Omi CV1 吊坠提供自托管记忆服务：BLE 与离线 SD 同步音频经本地多语言 ASR 转写，配合 CAM++ 声纹门控过滤背景音，任务条目需逐字引用支撑。数据存于单个本地 SQLite（FTS5 + sqlite-vec）库，附 Android 伴侣应用与可选自定义固件。用户需自备 CV1 硬件及 Linux/Docker 节点。",
+   "highlights": [
+    "本地 CPU ASR 支持 Parakeet-TDT-0.6B-v3（25 种欧洲语言）、faster-whisper（99 种语言）与 IndicConformer-600M（22 种印度语言），并提供离线 IndicTrans2 翻译",
+    "三层音频保全链路：吊坠 SD NAND 环形缓冲 → Android SQLite WAL 暂存 → 网关幂等去重，仅在网关持久确认后推进 read_seq",
+    "嵌入式 SQLite FTS5 与 sqlite-vec（multilingual-e5-small 384 维 ONNX）四路 RRF 混合检索，并暴露带鉴权的 /mcp 服务器、HMAC-SHA256 webhook 与 PDF/Markdown/TXT 导出"
+   ],
+   "use_cases": [
+    "持有 Omi CV1 吊坠并希望音频与转写数据保留在自有节点、不经云服务的用户",
+    "在断网或离线场景下采集佩戴录音，网络恢复后经 Android 中继同步至自托管网关",
+    "通过 /mcp 协议或 REST API 将可穿戴记忆接入其他本地工具链"
+   ]
+  },
+  "sha": "cdeff068459c",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0750e252ecc8": {
+  "identity": {
+   "one_liner": "自托管 PWA 卡路里追踪器，拍照由视觉模型识别菜品并记录饮食日记",
+   "review": "OpenCalorieTracker 是一个自托管的开源饮食记录应用，以 Docker 单容器部署，适合家庭/个人使用。核心流程是拍摄餐盘照片，由用户自选的视觉模型（Gemini、OpenAI、Anthropic、Ollama 等兼容端点）识别菜品并给出克数、热量与三大营养素，可手动修正后存入日记；也可完全不用 AI 手动录入。日记、体重、食谱等支持离线使用并同步。内置食物数据库来自 USDA FoodData Central，条码查询接 Open Food Facts。许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持任意视觉模型识别食物照片并给出克数、kcal、蛋白质、脂肪、碳水，可为每人配置独立 API key，主模型失败可切换备用模型",
+    "离线优先：日记、编辑、体重、食谱、自定义食物离线可用，恢复联网后同步；冲突时由用户选择保留版本",
+    "提供 REST API、webhooks、MCP 服务器、CSV 导入与完整导出；内置食物数据库来自 USDA FoodData Central，条码查询接 Open Food Facts"
+   ],
+   "use_cases": [
+    "家庭/个人自托管记录每日饮食、体重与宏量营养素，支持 amd64/arm64 部署于家用服务器、NAS、树莓派或 VPS",
+    "希望使用自选或本地视觉模型进行食物照片识别，同时控制数据流向（无遥测、照片仅发送给自配的 AI 提供商）",
+    "从其他卡路里追踪工具迁移（CSV 导入）或通过 REST API/MCP 与自有工具集成"
+   ]
+  },
+  "sha": "0750e252ecc8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

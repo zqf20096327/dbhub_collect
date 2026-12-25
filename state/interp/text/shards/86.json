@@ -4076,5 +4076,136 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7e72acb00cf8": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 的 ADS-B 航空数据交互式地图可视化与分析网站",
+   "review": "该项目在交互式地图上展示数十亿条 ADS-B 飞机位置记录，用户平移缩放时由 ClickHouse 为每个地图瓦片执行 SQL 查询，并允许直接编辑查询改变可视化效果或框选区域查看具体航班。数据源为 ADSB.lol、Airplanes.live 和 ADSB-Exchange，部分带有禁止转售、商用和署名等使用限制。网站还托管 OSM、GBIF、气象等多类公开地理数据集，前端为单个未压缩 HTML 页面，使用 Leaflet 渲染。适合对航空数据与地理空间 SQL 分析感兴趣的开发者。",
+   "highlights": [
+    "用户平移缩放地图时，ClickHouse 为每个瓦片实时执行 SQL，查询可由用户直接编辑以改变可视化",
+    "托管 ADS-B 之外的多类数据集（OSM、GBIF、Overture 建筑、NOAA 气象、船舶 AIS 等），各附 setup.sql 与加载脚本，读取多由 ClickHouse 直接从 S3 完成",
+    "前端为单个 HTML 页面，不使用 JavaScript 框架，源码未压缩，基于 Leaflet 渲染图层"
+   ],
+   "use_cases": [
+    "浏览和检索 ADS-B 飞行轨迹，按机型、航空公司或军用/直升机等条件筛选可视化",
+    "通过编写 SQL 探索大型公开地理空间数据集的密度分布与模式",
+    "搭建自己的大数据集地图可视化服务时参考其 *_mercator 表结构、Morton 主键与渐进式瓦片加载方案"
+   ]
+  },
+  "sha": "7e72acb00cf8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd709b51d09e": {
+  "identity": {
+   "one_liner": "以 Markdown 文件记录后端、数据库、DevOps 等学习笔记的个人 TIL 仓库",
+   "review": "该仓库包含 1296 个文件、241 个目录，作者将学习内容整理为 Markdown 笔记，覆盖 AI/LLM、DevOps（AWS、Docker、Terraform）、网络、操作系统等主题，内容以韩语撰写。它面向记录者本人复习与概念具体化使用，读者需具备韩语阅读能力。",
+   "highlights": [
+    "包含 1296 个 Markdown 文件、241 个目录的学习笔记",
+    "目录覆盖 AI/LLM、向量搜索、AWS、Docker、Terraform 等主题",
+    "笔记以韩语书写，按主题树状组织"
+   ],
+   "use_cases": [
+    "查阅特定技术概念（如 AWS Networking、Docker、LLM 推理）的韩语学习笔记",
+    "参考个人 TIL 仓库的组织结构作为笔记管理方式"
+   ]
+  },
+  "sha": "cd709b51d09e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f119e4591fb": {
+  "identity": {
+   "one_liner": "基于 Web 标准、运行于 Deno/Node/Bun 的 MIT 开源 SaaS 起始模板",
+   "review": "Seed 是一个 MIT 许可的 SaaS 起始仓库，内置带二次验证的登录、以组为边界的多租户、按成员计费的 Stripe 接入、离线 SPA、管理面板与公开网站。技术栈为 Hono、Preact、Postgres，通过 Docker Compose 编排 Traefik、Valkey、监控等组件。适合要在写首个功能前完成账户与多租户基础工作的多人 Web 产品团队；README 指出其针对自管服务器部署，不面向 serverless 环境。",
+   "highlights": [
+    "支持邮箱密码、通行密钥、Google 与 GitHub 登录、邮箱登录码及访客账户，可通过验证器应用启用二次验证，API 令牌仅以哈希存储",
+    "注册时为每个用户创建组，组为唯一租户边界，从 viewer 到 owner 分角色，组可删除并在 30 天内恢复；Stripe 计费按成员数计量，含免费额度、14 天试用与付款宽限期",
+    "SPA 以 IndexedDB 缓存数据并带幂等键排队离线写入，冲突显式呈现；命令、查询与事件经单一总线走 CQRS，组变更写入 outbox_events 表由 worker 处理"
+   ],
+   "use_cases": [
+    "启动一个需要多租户、账户体系与 Stripe 按成员计费的多人 Web 产品",
+    "部署在自己控制的 Linux 服务器上，使用 Docker Compose 单节点生产环境（含 Traefik、Postgres、Valkey、监控组件）",
+    "需要离线可用的 PWA 应用或无 JavaScript 可用的服务端渲染公开网站（定价、博客、RSS、双确认订阅）"
+   ]
+  },
+  "sha": "1f119e4591fb",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f821cbbbc28": {
+  "identity": {
+   "one_liner": "计算机科学自学资源清单，按学科分类并以勾选框记录进度。",
+   "review": "这是作者以 Web 开发者身份系统补齐计算机科学基础的个人学习清单，覆盖网络、硬件、操作系统、并发、数据库、编译器、算法、架构等十余个主题。每个条目用 Markdown 勾选框标记完成状态，标注付费资源（💲），部分条目附带作者的学习笔记或实践项目链接。内容以英文教材、大学课程和动手项目为主，适合规划自学路径的开发者参考。",
+   "highlights": [
+    "按网络、硬件系统、操作系统、编译器、算法等约 12 个主题组织资源",
+    "使用 Markdown 勾选框记录各条目的完成状态（如已读教材带 [x] 标记）",
+    "包含免费资源与付费资源（以💲标注），以及 LeetCode 题解、电路沙盒等实践类条目"
+   ],
+   "use_cases": [
+    "为无计算机科学学位的开发者规划系统自学路径",
+    "按主题（数据库内部原理、并发、编译器等）查找教材与课程",
+    "参考 LeetCode 刷题、面试指南及动手项目（如 xv6、Nand to Tetris）清单"
+   ]
+  },
+  "sha": "2f821cbbbc28",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a50f8487651": {
+  "identity": {
+   "one_liner": "传统术数排盘与问事会诊的独立 Web 平台，含确定性内核与可替换 AI 模块",
+   "review": "Augur 是一个传统文化研究 Web 平台，用确定性本地程序计算八字、紫微斗数与梅花易数排盘，收录 12 部公版古籍全文供检索引证，并提供两师独立会诊、应验簿回填与术语知识库。技术栈为 Nuxt 4 / Vue 3 / SQLite，AI 会诊（Mastra）为独立模块，未配置模型密钥时走本地规则运行。出生信息等敏感字段使用 AES-256-GCM 加密存储。项目当前版本 0.1.0。",
+   "highlights": [
+    "packages/core 提供八字/紫微/梅花/历法/古籍检索的确定性本地计算，默认引擎离线可用",
+    "apps/agent 为独立 Hono 服务，集成 Mastra 工作流，支持主模型超时/空返回时按配置顺序回退备用模型并降级本地规则",
+    "含质量门禁脚本：类型检查、架构/安全边界检查、内容门禁与 Agent 离线评测（7 例）"
+   ],
+   "use_cases": [
+    "本地部署进行八字、紫微、梅花排盘与古籍全文检索查阅",
+    "面向传统文化阅读场景的问事记录、报告生成与应验回填管理",
+    "以可选 AI 模块补充会诊内容，同时保留纯本地规则运行模式"
+   ]
+  },
+  "sha": "7a50f8487651",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9fed87bc4309": {
+  "identity": {
+   "one_liner": "单二进制 Rust 实现的 TeslaMate 替代程序，内置仪表盘并兼容原 PostgreSQL 数据",
+   "review": "TeslaMate-RS 是用 Rust 编写的 Tesla 数据记录程序，可指向已有的 TeslaMate PostgreSQL 数据库和加密密钥直接迁移，复用原有行驶与充电数据及 OAuth 令牌。它将官方 TeslaMate 的 25 个 Grafana 仪表盘编译进单个二进制，前端为内嵌 SPA，不再依赖 BEAM VM 与外部 Grafana 容器，并新增分时电价、GPX/CSV 导出与 MQTT/Home Assistant 状态接口。适合已有 TeslaMate 部署、希望在树莓派或小内存设备上运行的用户；许可为 AGPL-3.0-or-later。",
+   "highlights": [
+    "兼容官方 PostgreSQL schema（public.schema_migrations）与 AES.GCM.V1 加密令牌，读取既有 109 个 Ecto 迁移数据",
+    "内置 25 个官方 TeslaMate 仪表盘并支持粘贴 JSON 导入自定义 Grafana 仪表盘，提供 GPX 1.1/CSV 导出与按地理围栏的分时电价",
+    "提供 MQTT 与 Home Assistant 实时状态，支持中英文界面、6 组明暗主题、3 种密度模式"
+   ],
+   "use_cases": [
+    "在 Raspberry Pi、512 MB VPS、NAS 或 Home Assistant Green 上搭配 PostgreSQL 15–19 记录特斯拉车辆数据",
+    "从官方 TeslaMate 迁移到单二进制部署且保留历史数据，并可随时回退",
+    "按峰谷分时电价计算充电成本，或导出 GPX/CSV 做行程与充电分析"
+   ]
+  },
+  "sha": "9fed87bc4309",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

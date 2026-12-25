@@ -4374,5 +4374,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0e23f0f2b565": {
+  "identity": {
+   "one_liner": "PostgreSQL扩展目录与构建工具，收集仓库元数据并从源码构建RPM/DEB包",
+   "review": "PGEXT 是一个 PostgreSQL 扩展目录与构建工具，包含目录数据和 Go 编写的 CLI。它收集 APT/RPM 仓库元数据、生成包可用性矩阵，并依据 Pigsty recipes 从源码构建扩展的 RPM/DEB 包，无需 PIG 或元数据库；还可将目录以 Web 应用和 JSON API 形式提供服务，数据存储于 PostgreSQL。面向需要在多个 PG 版本和 Linux 发行版上查找或构建扩展包的用户。",
+   "highlights": [
+    "目录包含 2,975 个扩展条目、467 个包家族，覆盖 PostgreSQL 15–19 与 16 种 Linux OS/架构组合",
+    "提供 pgext pkg 流水线（get→dep→mak），支持在 EL 9/10、Debian、Ubuntu 上从源码构建并校验扩展包，可用 --plan 预览",
+    "提供 JSON 查询 API（如 /api/v1/ext、/api/v1/matrix）与 pgext serve 本地 Web 服务，Web 资源嵌入二进制"
+   ],
+   "use_cases": [
+    "按类别、许可证、语言或 PostgreSQL 版本查找扩展及其依赖、preload 和兼容性信息",
+    "为特定 PG 版本与 OS/架构组合查询包可用性矩阵并获取下载链接、校验和",
+    "在 EL/Debian/Ubuntu 主机或容器中批量构建 PG15–19 的扩展 RPM/DEB 包"
+   ]
+  },
+  "sha": "0e23f0f2b565",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c40aaf858338": {
+  "identity": {
+   "one_liner": "Go 单二进制 PostgreSQL 运维代理，采集统计并通过 LLM 分析与执行受控优化动作",
+   "review": "pg_sage 是以单个 Go 二进制运行的 PostgreSQL 14-18 运维工具，通过标准协议读取 catalog 视图和 pg_stat_statements，将问题投影为 Cases 工作队列，并可用 LLM 做深入分析。动作经信任阶梯执行：Observation→Advisory→Autonomous，高风险操作需人工批准。无需在数据库端安装扩展，支持 Lakebase、Cloud SQL、Aurora、RDS 等托管与自建环境。",
+   "highlights": [
+    "提供 20+ 确定性规则检查（索引、慢查询、vacuum、复制延迟等），LLM 功能可配置端点后启用",
+    "信任阶梯执行器携带风险分级、护栏、回滚元数据与影子模式记录，HIGH 风险动作始终需批准",
+    "内置 React 仪表板与 REST API、Prometheus /metrics 端点，支持 Slack/PagerDuty/webhook 告警与多数据库 Fleet 模式"
+   ],
+   "use_cases": [
+    "对 Cloud SQL、Aurora、RDS、Neon、Supabase 或自建 PostgreSQL 做持续性能监控与慢查询诊断",
+    "在 CI 中用 lint-migration 对迁移 DDL 做锁/重写/尺寸风险评分并输出 GitHub 注解或 SARIF",
+    "运行 pgvector HNSW 索引召回与延迟实验（vector-lab，pgvector 0.8.0+）"
+   ]
+  },
+  "sha": "c40aaf858338",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6126994761f0": {
+  "identity": {
+   "one_liner": "Go 编写的自托管 PaaS 平台，统一 Docker 应用部署与基础设施管理",
+   "review": "AutoDeploy 是一个用 Go 实现的自托管部署与基础设施管理平台，面向 VPS、云主机与家庭服务器用户。它通过 Git webhook 接收代码，用 BuildKit 隔离构建，经就绪探针门控实现零停机发布，并保留旧版本用于回滚。默认以单二进制加 SQLite 运行，可切换 PostgreSQL。项目按 8 阶段路线图推进，部分阶段仍属规划内容。",
+   "highlights": [
+    "基于 HTTP/TCP/命令就绪探针的零停机部署，保留历史版本支持自动或手动回滚",
+    "单 Go 二进制内嵌 React+Vite 界面，默认 SQLite (WAL)，可扩展至 PostgreSQL，SSH 接管服务器、agent 可选",
+    "内置 MCP 服务器，可从兼容 AI 工具以只读方式（默认）检查应用、服务器与健康状态，并复用 RBAC 模型"
+   ],
+   "use_cases": [
+    "在小型 VPS 或家用主机上自托管 Docker 应用并管理域名、SSL 与反代",
+    "通过 Git webhook 搭建个人或小团队的 CI/CD 部署流水线",
+    "家庭 NAT 环境下借助 Cloudflare Tunnel 适配器实现外网入口"
+   ]
+  },
+  "sha": "6126994761f0",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c153783ac6f": {
+  "identity": {
+   "one_liner": "开源 Telegram 机器人，用于带 AI 城主的异步 D&D 5e 游戏。",
+   "review": "Ironscribe 是一个自托管的开源 Telegram 机器人，用于异步 D&D 5e 游戏，其中 LLM 城主负责叙述场景，而 Rust 引擎则负责掷骰、应用规则、跟踪回合和绘制战术地图。玩家可在群组或私聊中通过回复进行互动；需要 Telegram bot token 和任何兼容 OpenAI 的 LLM API key。它通过 Docker Compose（SQLite 或 PostgreSQL profiles）或从源码构建（Rust 1.94+）进行部署。v0.17.0 不包含 Mini App UI、语音转录、聊天内图像生成或非 SRD 内容。",
+   "highlights": [
+    "提供带有 CSPRNG 的确定性骰子解析器、含四个结果的 stakes-before-roll 协议，以及基于 CC-BY-4.0 SRD 5.1/5.2 的 10 个怪物最佳iary 战斗。",
+    "实现异步 2/12/24 小时回合窗口、两阶段程序化冒险生成（1-3 幕）、角色职业（Fighter, Rogue, Cleric, Wizard）、/summary、/export，以及在 tiny-skia 上用纯 Rust 渲染的 PNG 战斗地图。",
+    "支持双存储后端（带 FTS5 的 SQLite，带 JSONB+GIN 的 PostgreSQL 19）、OpenMetrics/Grafana/OTLP 可观测性、带 SSRF 防护的 XChaCha20-Poly1305 加密 BYOK 密钥，以及 MIT 或 Apache-2.0 双许可。"
+   ],
+   "use_cases": [
+    "在 Telegram 群组或私聊中运行异步文字 D&D 5e 单人冒险或小型战役。",
+    "在启用了隐私模式的 Telegram 群组中，仅在玩家回复当前场景时才触发机器人。",
+    "托管具有基于 OpenAI 兼容 API 的 LLM 城主的本地（self-hosted）实例，配置可选的代理、Grafana 面板和按聊天的加密 LLM 密钥。"
+   ]
+  },
+  "sha": "8c153783ac6f",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a82a1be2abc9": {
+  "identity": {
+   "one_liner": "个人财务管理应用，基于 React+Express+MySQL/TiDB，实现事务化转账与按用户数据隔离",
+   "review": "FinTrack 是一个面向个人的财务管理 Web 应用，支持账户、分类、收支记录的管理，以及账户间转账。前端采用 React、TypeScript、Vite 和 Styled Components，API 使用 Node.js 24、Express、Zod 和 mysql2，本地 MySQL 通过 Docker Compose 以 TLS 方式运行，云端可部署至 Vercel、Render 与 TiDB Cloud。转账基于数据库事务实现，含重复提交防护；记录采用逻辑删除标记，删除转账会同时处理两端账户。演示账号为只读模式，需注册后才能写入。",
+   "highlights": [
+    "支持账户、分类、收支记录、筛选与分页，转账在事务中执行并防止重复提交",
+    "本地开发提供 PowerShell 初始化脚本、种子数据（10 用户、30 账户、80 分类、500 条记录）及基于临时 MySQL 8.4 容器的集成测试",
+    "API 集中处理认证、财务校验与按用户的 SQL 访问隔离，OpenAPI 契约与多份技术文档随仓库提供"
+   ],
+   "use_cases": [
+    "个人收支与账户余额记录，跟踪指定月份的收入、支出与结果",
+    "在多个个人账户之间记录转账，查看合并后的总资产视图",
+    "本地或云端（Docker Compose / TiDB Cloud）部署的自托管财务记录环境"
+   ]
+  },
+  "sha": "a82a1be2abc9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

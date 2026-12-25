@@ -4033,5 +4033,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ea663c50900b": {
+  "identity": {
+   "one_liner": "基于 rusqlite 的 Elixir SQLite 库，内置编译 SQLite 并提供可取消查询",
+   "review": "xqlite 是一个 Elixir SQLite 库，原生层用 Rust 实现，构建于 rusqlite 与 Rustler 之上，并将 SQLite 3.55.0 编译进库内，无需单独安装。查询、执行、流式读取等操作支持任意进程通过取消令牌中止；错误以带结构化字段的 {:error, reason} 返回；类型扩展支持 DateTime、Decimal、UUID 等双向编解码。项目处于 pre-1.0 阶段，次版本可能包含破坏性变更；预编译二进制覆盖 macOS、Linux 与 Windows，需 Elixir 1.18+ 和 OTP 26+。",
+   "highlights": [
+    "内置编译 SQLite 3.55.0，默认开启 WAL 模式与外键，打开连接前校验全部选项",
+    "query/execute/stream 等接口支持取消令牌，任意进程可调用 cancel_operation/1 中止操作",
+    "提供 53 个带校验的类型化 PRAGMA（其中 34 个可写）、FTS5 全文搜索、在线备份与变更捕获"
+   ],
+   "use_cases": [
+    "需要嵌入式 SQLite、免安装数据库依赖的 Elixir 应用开发、CI 与生产环境",
+    "需要流式读取大结果集、行级变更钩子或遥测事件的数据库监控与集成场景",
+    "需要 FTS5 全文搜索、在线备份或向副本发送变更（session 扩展）的单机应用"
+   ]
+  },
+  "sha": "ea663c50900b",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb06a64eb090": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的开源桌面数据库，可读写 FileMaker .fmp12 文件",
+   "review": "BaseCraft 是一个用纯 Rust 从零实现的桌面数据库应用，提供表、关系、布局、计算、脚本及浏览/查找/布局/预览模式，可打开并保存 FileMaker .fmp12 文件，运行于 Windows、macOS、Linux 及浏览器（WebAssembly）。项目处于早期开发阶段，采用基于黑盒规格的洁净室方式重构，README 注明与 Claris 无关联。适合需要在不依赖 FileMaker Pro 的情况下读写 .fmp12 文件或通过 CLI/MCP 驱动数据库的用户。",
+   "highlights": [
+    "支持读取和写入 FileMaker .fmp12 文件，计算引擎覆盖 236 个函数中的 220 个（另有 16 个部分实现），1,934/1,987 个测试表达式与 FileMaker Pro 26 输出一致",
+    "提供基于 egui 的 GUI，包含 Browse、Find、Layout、Preview 模式；支持 CLI 和 MCP 接口供代理调用",
+    "可在 Windows、macOS、Linux 原生运行，并通过 WebAssembly 在浏览器中运行；采用 MIT 许可证"
+   ],
+   "use_cases": [
+    "在无 FileMaker Pro 的环境中打开、浏览和编辑 .fmp12 数据库文件",
+    "通过 CLI 或 MCP 将 .fmp12 数据库操作集成到自动化代理或脚本流程中",
+    "在浏览器中试用桌面数据库界面（WebAssembly 版本）"
+   ]
+  },
+  "sha": "fb06a64eb090",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

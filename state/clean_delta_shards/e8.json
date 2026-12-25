@@ -52918,5 +52918,991 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "99e7004f625e+2": {
+  "fn": "Francis1998/multi-bot-agentic",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "ci",
+     "Security Scan",
+     "python",
+     "license: MIT",
+     "MCP 2026-07-28 + legacy"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    38,
+    7,
+    38
+   ],
+   [
+    "replace",
+    38,
+    44,
+    38,
+    44,
+    [
+     "|File|What to check|",
+     "|---|---|",
+     "|`plan.json`|The first step is **“Define scope for the previous billing portal version”**: the tool used the *edited* arguments. This is a draft, not a deployment.|",
+     "|`report.json`|`rollback` succeeded after the gate; one `checklist` call, two output attempts, and a verified inherited prefix from `launch`.|",
+     "|`trace.mmd`|A Mermaid sequence diagram of the planner, the local approval, the tool, and the correction round.|",
+     "|`runs.sqlite`|The source for all three views. `replay --format json` includes each decision's observation IDs, explanation, and rejected alternatives.|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    44,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "checkpoints, and event log run locally. Drive the gate yourself and follow the evidence into the code."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    52,
+    48,
+    52
+   ],
+   [
+    "replace",
+    52,
+    54,
+    52,
+    54,
+    [
+     " engine picks the next action and records a `RationaleTrace`: the rule, the observations it used, and the",
+     " actions it rejected."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    54,
+    55
+   ],
+   [
+    "replace",
+    55,
+    57,
+    55,
+    57,
+    [
+     " persisted per run. `replay`, `report`, and `trace` never call a provider, so postmortems are safe and",
+     " deterministic."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    57,
+    58
+   ],
+   [
+    "replace",
+    58,
+    59,
+    58,
+    59,
+    [
+     " Jaeger, Grafana Tempo, or Langfuse, or as a Mermaid sequence diagram of who handed off to whom."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    59,
+    60
+   ],
+   [
+    "replace",
+    60,
+    62,
+    60,
+    62,
+    [
+     " calls also get per-call timeouts and result byte caps. Built-in tools run offline and in-process with",
+     " size-limited inputs. A model can only request a tool; the engine decides whether it runs."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    62,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     " Gemini, Kimi/Moonshot, or the fake. The offline demo doesn't make a claim about live model quality."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    64,
+    65
+   ],
+   [
+    "replace",
+    65,
+    66,
+    65,
+    66,
+    [
+     " offline evaluation need no API keys."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    73,
+    66,
+    73
+   ],
+   [
+    "replace",
+    73,
+    86,
+    73,
+    74,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    88,
+    74,
+    76
+   ],
+   [
+    "replace",
+    88,
+    91,
+    76,
+    79,
+    [
+     "The model only ever returns text: `TOOL:<name>:<payload>`, `HANDOFF:<bot>: `, or `DONE:<answer>`. It",
+     "never executes anything itself. Optional guardrails check the goal, every tool call",
+     "and tool result, and the final answer on the way. See Architecture and Safety."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    79,
+    80
+   ],
+   [
+    "replace",
+    92,
+    93,
+    80,
+    81,
+    [
+     "Observe → Decide → Act → Replay animation"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    97,
+    81,
+    85
+   ],
+   [
+    "replace",
+    97,
+    98,
+    85,
+    86,
+    [
+     "(Long-term memory guide)."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    86,
+    87
+   ],
+   [
+    "replace",
+    99,
+    100,
+    87,
+    88,
+    [
+     "Long-term memory demo: run 1 stores a preference, run 2 recalls it, memory search shows its provenance, replay shows the recorded read, a human changes the memory, a fork of run 2 reuses the recorded read, and memory show lists the version history"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    103,
+    88,
+    91
+   ],
+   [
+    "replace",
+    103,
+    127,
+    91,
+    115,
+    [
+     "|Capability|What you get|Code|Docs|",
+     "|---|---|---|---|",
+     "|Deterministic ODA loop|Rule-based decisions with rationale traces and an explicit run state machine|`runner.py`, `decision.py`, `lifecycle.py`|Architecture|",
+     "|Durable event log|Append-only SQLite log per run. `replay` and `report` never call providers|`event_log.py`, `cli.py`|Replay diff|",
+     "|**OpenTelemetry trace export**|`trace` turns any recorded run into OTLP/JSON with GenAI semantic conventions (`invoke_agent`, `chat`, `execute_tool` spans with rationale attributes), pushes it to Jaeger, Tempo, or Langfuse, or draws a Mermaid sequence diagram. Deterministic ids, content off by default|`tracing/`|Trace export|",
+     "|Checkpoint & resume|Resume an interrupted run; the active bot's tool scope is restored|`checkpoint.py`|Checkpoint resume|",
+     "|**Time-travel forks**|`fork` branches any recorded run after any step into a new run, with a new goal, provider, bot, or budget. The state is rebuilt from the log, and bot scopes are re-checked. `history` lists the forkable steps. Lineage shows up in `report`, and `trace` adds a span link to the parent run|`fork.py`, `cli.py`|Run fork|",
+     "|**Compare recorded runs**|`compare` shows where two decision paths first diverge, with rules, actions and outcomes side by side. Read-only, with JSON and an optional CI exit code|`compare.py`, `cli.py`|Compare two forks offline|",
+     "|Multi-bot handoffs|`HANDOFF:<bot>: ` with per-bot tool allowlists|`bots.py`|Bot handoff|",
+     "|**MCP tool bridge**|Tools from configured stdio servers, with a dual-era (2026-07-28 + legacy) client and no dependencies|`mcp/`|MCP tools|",
+     "|Provider adapters|GPT-6.2, Claude Code CLI, Gemini 4, Kimi K3.1, and a fake provider, all sending reasoning-safe parameters|`llm/`|Configuration|",
+     "|Safety controls|Step budgets, provider timeouts, cancellation file, tool allowlists, goal-size bounds, usage limits, guardrails|`safety.py`|Safety|",
+     "|**Human-in-the-loop interrupts**|`--require-approval TOOL[,TOOL]` pauses a run durably before matching tool calls (`awaiting_approval` state, exit 3). `approvals list/show`, `approve [--args JSON]`, and `reject --reason` record who decided what and when; `resume` runs an approved call exactly once or feeds a rejection back so the model re-plans. Shown in `replay`, `report`, `history`, and `trace`. The file-backed gate remains for caller-driven flows|`approval.py`, `runner.py`, `cli.py`|HITL interrupts, HITL gate|",
+     "|**Overdue approvals**|`approvals overdue --min-age-seconds 900` shows pending calls waiting at least 15 minutes, oldest first. Read-only text or JSON, no arguments, exit 1 when a reviewer is needed|`approval_inbox.py`, `cli.py`|Check the approval queue (demo GIF)|",
+     "|**Structured output**|`--output-schema schema.json` requires a final answer that is a JSON document validating against a JSON Schema (a dependency-free subset with exact error paths; unsupported keywords are refused, never ignored). Invalid answers get correction rounds (`--output-retries`, default 2), then the run stops in `output_invalid` (exit 4). The contract is recorded, so `resume` and `fork` enforce it; `--output-file` writes the output atomically. Shown in `replay`, `report`, `history`, `trace`, and asserted by `eval` (`expected_output`, `output_schema`)|`structured_output.py`, `runner.py`, `cli.py`|Structured output|",
+     "|**Usage & cost limits**|Every model call records normalized provider usage (input, output, cached, reasoning tokens) and its cost from a dated price table (or the provider's own cost) as an `llm_usage` event. `--max-requests`, `--max-*-tokens`, and `--max-cost-usd` are checked before and after each call; a breach stops the run in `usage_limit_exceeded` (exit 5), and `resume` with a higher limit continues. `report` per run/bot/model, `gen_ai.usage.*` in `trace`, eval budgets|`usage.py`, `pricing.py`, `runner.py`|Usage limits|",
+     "|**Long-term memory**|`--memory-db` opens a namespaced SQLite memory store shared across runs: `memory_search` (FTS5/BM25, deterministic ties), `memory_get`, `memory_put`, and `memory_delete` tools under the allowlist, approval gates, and `{bot}`/`{run}` namespace scopes; versions and history, TTLs, provenance (run, step, bot, event), redaction on write. Reads are recorded (`memory_read`), so `replay` shows them and forks reuse them; `memory list/search/show/put/delete/export/import/prune` for humans; `report` and `trace` show memory use|`memory/`, `runner.py`|Long-term memory|",
+     "|**Guardrails**|`--guardrails FILE` checks the goal, every tool call (before approval and execution), every tool result (before the model sees it), and the final answer with deterministic built-ins (`deny_patterns`, `max_chars`, `pii`, `secrets`, `tool_args` path/URL allowlists, `json_schema`) and `custom` `module:function` checks. `block` stops the run in `guardrail_tripped` (exit 6, a blocked tool result is withheld), `reject_call` makes the model re-plan, `warn` records. Fail-closed on errors; every check is a `guardrail_result` event; recorded in the run for `resume` and `fork`; in `replay`, `report`, `history`, `trace`, and `eval` (`expected_guardrails`)|`guardrails.py`, `runner.py`, `cli.py`|Guardrails (demo GIF)|",
+     "|**Sub-agent delegation**|Agents-as-Tools (`SubagentDelegationTool`, `TOOL:delegate:<specialist>::<goal>`): a manager delegates focused subtasks to isolated specialist `AgentRunner`s with scoped `allowed_tools`, per-specialist providers and `UsageLimits`, `max_depth` caps, cycle detection before any child LLM call, shared SQLite parent-child lineage (`subagent_delegated`/`subagent_completed`), and offline ASCII / Mermaid tree export|`delegation.py`, `models.py`|Sub-agent delegation (demo GIF)|",
+     "|Parallel fan-out|Capped, order-preserving task batches|`fanout.py`|Fan-out|",
+     "|Tool-call hygiene|Rate limits, PII redaction, result truncation, per-bot permissions|`tool_runner.py`, `observation_redactor.py`, `tool_result_truncator.py`, `tool_permission.py`|Rate limiter|",
+     "|Offline evaluation|Golden-path fixtures scored on tool sequence, answer, and structured output|`eval/`|Eval harness|",
+     "|122 built-in tools|Offline, in-process tools for text, JSON, CSV, HTML, MIME, and encodings|`tools/`|Tools catalog|",
+     "|Advisors & guards|150+ offline HITL guards for multi-bot failure modes|`*_band.py` and friends|Advisor catalog|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    115,
+    118
+   ],
+   [
+    "replace",
+    130,
+    137,
+    118,
+    125,
+    [
+     "|`--provider`|Adapter|Default here|What it needs|",
+     "|---|---|---|---|",
+     "|`fake`|`FakeLLMAdapter`|deterministic text directives; synthetic usage priced at $0|Nothing|",
+     "|`openai` (GPT)|`OpenAIAdapter`|`gpt-6.2-sol`|Chat Completions endpoint and `OPENAI_API_KEY`|",
+     "|`claude_code`|`ClaudeCodeCLIAdapter`|`claude -p`, using the local CLI's model setting|Installed, configured Claude Code CLI (not an Anthropic HTTP adapter)|",
+     "|`gemini`|`GeminiAdapter`|`gemini-3.8-flash`|Gemini `generateContent` API and `GEMINI_API_KEY`|",
+     "|`kimi`|`KimiAdapter`|`kimi-k3.1-pro`|Moonshot Chat Completions endpoint and `KIMI_API_KEY`|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    125,
+    126
+   ],
+   [
+    "replace",
+    138,
+    139,
+    126,
+    127,
+    [
+     "The provider catalogs checked by 2026-12-24 include GPT-6.3 Astra,"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    127,
+    128
+   ],
+   [
+    "replace",
+    140,
+    141,
+    128,
+    129,
+    [
+     "adapter defaults or guarantee access. The demo and CI need no vendor accounts."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    143,
+    129,
+    131
+   ],
+   [
+    "replace",
+    143,
+    146,
+    131,
+    134,
+    [
+     "record usage and estimated cost. Before choosing",
+     "`claude-opus-5-6`, check its retention requirements.",
+     "See `.env.example` for other overrides."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    151,
+    134,
+    139
+   ],
+   [
+    "replace",
+    151,
+    152,
+    139,
+    140,
+    [
+     "> Configuration › Model lifecycle."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    155,
+    140,
+    143
+   ],
+   [
+    "replace",
+    155,
+    180,
+    143,
+    168,
+    [
+     "- **Start:** Gated rollback: commands, artifacts, and reviewer guide,",
+     " Quickstart, Configuration, and the",
+     " local MCP release-readiness walkthrough",
+     "- **Concepts:** Architecture, Safety",
+     "- **Core guides:** MCP tools,",
+     " OpenTelemetry trace export,",
+     " Bot handoff,",
+     " Checkpoint resume,",
+     " Run fork (time travel),",
+     " Human-in-the-loop interrupts,",
+     " Usage & cost limits,",
+     " Long-term memory,",
+     " Guardrails,",
+     " Sub-agent delegation,",
+     " HITL approval gate,",
+     " Structured output,",
+     " Parallel fan-out,",
+     " Eval harness,",
+     " Rate-limited tool runner,",
+     " Observation redactor",
+     "- **Catalogs:** Built-in tools, Advisor & guard catalog,",
+     " All guides, Use cases",
+     "- **Project:** CHANGELOG and demo assets (`assets/demo/`; `docs/demo.gif` is",
+     " rendered by `scripts/render_demo_gif.py`, tool-guide demos by `scripts/render_guide_demos.py`, and",
+     " `docs/demo.svg` is a static architecture card)"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    183,
+    168,
+    171
+   ],
+   [
+    "replace",
+    183,
+    194,
+    171,
+    182,
+    [
+     "- **Sign off on a draft, then explain it.** Run the gated rollback review;",
+     " inspect who approved the tool call and how that edit reached the JSON plan.",
+     "- **Look up a release note without trusting a model to execute tools.** Use the bundled stdio MCP server;",
+     " compare an allowed lookup with a refused request.",
+     "- **Remember a user's preference across runs, and see where it came from.** Store, recall, and fork with long-term memory;",
+     " `memory show` names the run, step, and event that wrote each version.",
+     "- **Rehearse a budget stop without a bill.** Cap deterministic fake usage and resume.",
+     "- **Keep a model out of files, secrets, and personal data.** Add guardrails:",
+     " a read outside `docs/` is rejected and the model re-plans, and a final answer that carries an email address stops",
+     " the run (exit 6). The guardrails guide shows it in a demo GIF.",
+     " More problems this solves and regression stories."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    201,
+    182,
+    189
+   ],
+   [
+    "replace",
+    201,
+    210,
+    189,
+    190,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    214,
+    190,
+    194
+   ],
+   [
+    "replace",
+    214,
+    217,
+    194,
+    197,
+    [
+     "For development, install the dev extra, then run `bash scripts/check.sh`.",
+     "The CI matrix runs it on Python 3.10, 3.11, and 3.12: Ruff lint/format, strict mypy,",
+     "pytest (including the actual demo script), and fake-provider CLI"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    220,
+    197,
+    200
+   ],
+   [
+    "replace",
+    220,
+    221,
+    200,
+    201,
+    [
+     "The security scan runs on every pull request to `main`, on `main` itself, and every"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    226,
+    201,
+    206
+   ],
+   [
+    "replace",
+    226,
+    243,
+    206,
+    207,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    207,
+    208
+   ],
+   [
+    "replace",
+    244,
+    246,
+    208,
+    209,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "5bdd01db1a8f+2": {
+  "fn": "M1NATON/Krono",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Krono"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "Notes, boards, databases, canvas and graph in one native Rust app. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    11,
+    7,
+    9
+   ],
+   [
+    "replace",
+    11,
+    12,
+    9,
+    10,
+    [
+     "Download Krono"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    14,
+    11,
+    12,
+    [
+     " Windows · macOS · Linux "
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    12,
+    13
+   ],
+   [
+    "replace",
+    15,
+    21,
+    13,
+    17,
+    [
+     " Latest release",
+     " CI workflow status",
+     " Early Alpha",
+     " MIT License"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    17,
+    18
+   ],
+   [
+    "replace",
+    22,
+    25,
+    18,
+    19,
+    [
+     " English &nbsp;·&nbsp; Русский &nbsp;·&nbsp; Local AI MCP &nbsp;·&nbsp; Architecture &nbsp;·&nbsp; Changelog"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    19,
+    20
+   ],
+   [
+    "replace",
+    26,
+    27,
+    20,
+    21,
+    [
+     "Krono Split Markdown Editor in Chronos theme with Liquid Glass"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    21,
+    22
+   ],
+   [
+    "replace",
+    28,
+    33,
+    22,
+    23,
+    [
+     " Split Markdown Editor &amp; Live Inspector in the Chronos theme with Liquid Glass enabled. "
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    23,
+    26
+   ],
+   [
+    "delete",
+    36,
+    38,
+    26,
+    26
+   ],
+   [
+    "equal",
+    38,
+    47,
+    26,
+    35
+   ],
+   [
+    "delete",
+    47,
+    49,
+    35,
+    35
+   ],
+   [
+    "equal",
+    49,
+    51,
+    35,
+    37
+   ],
+   [
+    "replace",
+    51,
+    73,
+    37,
+    39,
+    [
+     " Krono Infinite Canvas in Everforest theme",
+     " Infinite Spatial Canvas · Everforest Text cards, linked notes, groups, pasted images, labeled arrows, marquee multi-select, smart alignment guides, and mini-map. "
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    39,
+    40
+   ],
+   [
+    "replace",
+    74,
+    75,
+    40,
+    48,
+    [
+     " Krono Kanban Board in Warm Espresso theme",
+     " Kanban Boards &amp; Collections · Warm Espresso Drag-and-drop cards with FLIP animations, custom fields (<code>Select</code>, <code>Date</code>, <code>Checkbox</code>, <code>Number</code>, <code>NoteLink</code>), filters, and Saved Views. ",
+     "",
+     " Krono Knowledge Graph in Obsidian OLED theme",
+     " Knowledge Graph · Obsidian OLED Interactive force-directed global &amp; local graph with live link filtering, neighborhood depth, and instant note preview. ",
+     "",
+     " Krono Vault Overview Map in Editorial Sand theme",
+     " Vault Overview Map · Editorial Sand Spatial bird's-eye view grouping folders, boards, tables, and cross-folder connections into draggable clusters. "
+    ]
+   ],
+   [
+    "equal",
+    75,
+    85,
+    48,
+    58
+   ],
+   [
+    "replace",
+    85,
+    90,
+    58,
+    59,
+    [
+     " Krono Light Paper Theme"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    59,
+    60
+   ],
+   [
+    "replace",
+    91,
+    92,
+    60,
+    61,
+    [
+     " Clean editorial light mode in the Paper theme — switch themes and accents smoothly in Settings. "
+    ]
+   ],
+   [
+    "equal",
+    92,
+    95,
+    61,
+    64
+   ],
+   [
+    "replace",
+    95,
+    110,
+    64,
+    77,
+    [
+     "|Module|What you get|",
+     "|---|---|",
+     "|**Markdown Vault & FTS5 Search**|Plain `.md` files with lossless YAML frontmatter (`title`, `status`, `tags`, `pinned`, `order`), instant SQLite FTS5 search (`Ctrl+K`), backlinks, automatic `[[wikilink]]` rewriting on rename, and soft-delete to `.trash/`.|",
+     "|**Interactive Editor**|**Edit / Split / Read** modes, side-by-side Split Panes, distraction-free **Zen Mode**, seamless Obsidian-style auto-save (unconditional local saving with focus-loss/close flush and `external_conflict` protection, plus a silent `Ctrl+S` force-save), inline live images in Edit mode, smooth gliding caret, cursor-anchored Slash (`/`) menu, custom snippets, `[[wikilink]]` autocomplete, interactive live tables, spellcheck, and inline task badges (`@YYYY-MM-DD`, `@today`, `!high`/`!med`/`!low`).|",
+     "|**Kanban, Tables & Media Gallery**|Built-in Task Board plus custom `.board.json` / `.table.json` collections with table, board, and visual gallery views (including poster cards & TMDB lookup for media libraries), smart filters, and persistent **Saved Views**.|",
+     "|**Infinite Canvas**|Spatial `.canvas` boards with text cards, linked files, groups, clipboard image paste (`Ctrl/Cmd+V`), styled labeled arrows, `Ctrl+F` search, Marquee select (`Shift+Drag` or `V`), Smart Alignment Guides, mini-map, undo/redo, **Canvas Split View**, the **FigCraft HUD** (two-level LOD and group edges), and linear `.md` export.|",
+     "|**Storyboard & A-V Script**|`.storyboard.json` scripts with scenes, **A-Roll / B-Roll / SFX / On-Screen** shots, automatic durations from WPM, per-shot images, and strip & prompter views for shooting on set.|",
+     "|**English Learning Hub**|`.english.json` vocab decks with built-in packs (100 / 300 / 500 / 800 core words + 200 phrases), SM-2 spaced-repetition practice and typing modes, daily goal & streak tracking, and a dedicated sidebar **Spaces** integration.|",
+     "|**Graph & Vault Overview**|Force-directed global & local **Knowledge Graph**, plus a spatial **Vault Overview** grouping folders and cross-folder links into draggable clusters.|",
+     "|**Diary & Tasks**|Automatic `daily/YYYY/MM/` diary hierarchy, monthly calendar widget, writing streak counter, unified Tasks hub, and desktop reminders.|",
+     "|**Privacy, Sync & Export**|Optional per-note encryption (**Argon2id + ChaCha20-Poly1305**, `.md.enc`), OS keychain token storage, direct GitHub Git Data API 3-way merge with LF normalization & conflict protection, **PDF** and **Markdown** export from the sidebar right-click menu (run off the UI thread), and an **Attachments Archive** (`assets/`) auditor.|",
+     "|**Local AI MCP Server**|Built-in `krono-mcp` stdio server for connecting local AI assistants (Claude Desktop, Cursor, etc.) safely to your vault with zero open network ports — see docs/mcp.md.|",
+     "|**Navigation & Localization**|Browser-style `Back` / `Forward` (`Alt+←` / `Alt+→`), pinned & recent tabs bar with an MRU `Ctrl+Tab` switcher, **Floating Note** window, quick floating Scratchpad, safe folder hierarchy with Diary protection (sibling-only reordering and a right-click **Move to…** submenu), system tray & global hotkey, and full **EN / RU** localization.|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    113,
+    77,
+    80
+   ],
+   [
+    "replace",
+    113,
+    114,
+    80,
+    81,
+    [
+     "Pre-built packages are available on the **GitHub Releases** page:"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    81,
+    82
+   ],
+   [
+    "replace",
+    115,
+    121,
+    82,
+    88,
+    [
+     "|Platform|Package|How to install|",
+     "|---|---|---|",
+     "|**Windows (x86_64)**|`krono-<tag>-windows-x86_64-setup.exe` *(or `.zip`)*|Run the installer (no admin required) or extract the portable `.zip`.|",
+     "|**macOS (Apple Silicon — M1–M4)**|`krono-<tag>-macos-arm64.dmg`|Open the `.dmg` and drag **Krono.app** to **Applications**.|",
+     "|**macOS (Intel, 10.13+)**|`krono-<tag>-macos-x86_64.dmg`|Open the `.dmg` and drag **Krono.app** to **Applications**.|",
+     "|**Linux (x86_64)**|`krono-<tag>-linux-x86_64.AppImage` *(or `.tar.gz`)*|`chmod +x` and run the AppImage directly, or extract `.tar.gz` and run `./install.sh`.|"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    129,
+    88,
+    96
+   ],
+   [
+    "delete",
+    129,
+    131,
+    96,
+    96
+   ],
+   [
+    "equal",
+    131,
+    133,
+    96,
+    98
+   ],
+   [
+    "replace",
+    133,
+    152,
+    98,
+    115,
+    [
+     "|Action|Windows / Linux|macOS|",
+     "|---|---|---|",
+     "|Command Palette|`Ctrl+K`|`Cmd+K`|",
+     "|Create New Item|`Ctrl+N`|`Cmd+N`|",
+     "|Today's Daily Note|`Ctrl+D`|`Cmd+D`|",
+     "|Back / Forward|`Alt+←` / `Alt+→`|`Option+←` / `Option+→`|",
+     "|Find in Note / Canvas|`Ctrl+F`|`Cmd+F`|",
+     "|Recent Tabs (MRU Switcher)|`Ctrl+Tab`|`Cmd+Tab`|",
+     "|Save Active Document *(silent force-save)*|`Ctrl+S`|`Cmd+S`|",
+     "|Sync with GitHub|`Ctrl+Shift+S`|`Cmd+Shift+S`|",
+     "|Toggle Split View|`Ctrl+Shift+\\`|`Cmd+Shift+\\`|",
+     "|Zen Mode|`F11`|`F11`|",
+     "|Knowledge Graph|`Ctrl+G`|`Cmd+G`|",
+     "|Canvas Marquee Select|`V` or `Shift+Drag`|`V` or `Shift+Drag`|",
+     "|Toggle Sidebar|`Ctrl+\\`|`Cmd+\\`|",
+     "|Toggle Inspector|`Ctrl+Shift+I`|`Cmd+Shift+I`|",
+     "|Settings|`Ctrl+,`|`Cmd+,`|"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    155,
+    115,
+    118
+   ],
+   [
+    "replace",
+    155,
+    156,
+    118,
+    119,
+    [
+     "Requires Rust (`stable`)."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    177,
+    119,
+    140
+   ],
+   [
+    "delete",
+    177,
+    179,
+    140,
+    140
+   ],
+   [
+    "equal",
+    179,
+    181,
+    140,
+    142
+   ],
+   [
+    "replace",
+    181,
+    182,
+    142,
+    143,
+    [
+     "Workflows in .github/workflows:"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    190,
+    143,
+    151
+   ],
+   [
+    "delete",
+    190,
+    192,
+    151,
+    151
+   ],
+   [
+    "equal",
+    192,
+    193,
+    151,
+    152
+   ],
+   [
+    "replace",
+    193,
+    195,
+    152,
+    153,
+    [
+     "Released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

@@ -57084,5 +57084,386 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "41dfb9d16f5a+2": {
+  "fn": "peter-gy/mori",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "mori"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    8,
+    2,
+    3,
+    [
+     " 森 &nbsp;·&nbsp; mori &nbsp;·&nbsp; forest "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    3,
+    4
+   ],
+   [
+    "replace",
+    9,
+    10,
+    4,
+    5,
+    [
+     "mori is a local data workspace for people and coding agents who build and explore reactive documents. It serves multiple runtimes as hosts over the marimo host protocol, the wire protocol of the reactive Python notebook marimo, and opens their documents in linked browser views or headless agent tools. A document is what one notebook file holds, such as a `.py`, `.mori`, or `.sql` file, and the Notebook, Canvas, Graph, and other views each show the same document. The project is experimental."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    5,
+    6
+   ],
+   [
+    "replace",
+    11,
+    12,
+    6,
+    7,
+    [
+     "Canvas view of the coffee.mori composite document showing DuckDB, JavaScript, Malloy, Lua, Markdown, and linked-document cells running live with dependency edges flowing into a stacked bar chart"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    7,
+    10
+   ],
+   [
+    "replace",
+    15,
+    16,
+    10,
+    11,
+    [
+     "Install Git and pixi, a cross-platform package manager. `pixi run` runs every command below with the tools that pixi.toml pins and pixi.lock resolves: Bun, the JavaScript runtime and workspace manager, Node.js for the SQLite embedded database worker, uv to launch marimo, Hurl for the HTTP documents, and R with `ggplot2`, `dplyr`, and the other packages the R documents use. The first `pixi run` installs them into `.pixi` in the repository."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    38,
+    11,
+    33
+   ],
+   [
+    "replace",
+    38,
+    50,
+    33,
+    34,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    62,
+    34,
+    46
+   ],
+   [
+    "replace",
+    62,
+    63,
+    46,
+    47,
+    [
+     "The demo now also starts marimo's Python host and enables Python cells and links to Python documents in composite documents. Open **marimo.mori** under **Composite** and choose **Run document**: it fetches marimo's releases and the commits to its host protocol from GitHub, forecasts the next protocol change across DuckDB, Malloy, Python, JavaScript, and Lua, and links a document on every other host. The GitHub documents spend a few of the 60 requests an hour GitHub answers without a token, and set `GITHUB_TOKEN` before you start the demo to send a token instead, as the CLI README explains."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    47,
+    50
+   ],
+   [
+    "replace",
+    66,
+    67,
+    50,
+    51,
+    [
+     "- **Mix engines in one dependency graph.** Serve DuckDB (an in-process analytical SQL database) and SQLite files, JavaScript workers, Lua (an embedded scripting language) states, Malloy (a semantic modeling and query language that compiles to SQL), HTTP requests written for Hurl (a command line HTTP client with a plain text format), R statistical sessions with `ggplot2` charts, and Python documents. In a composite `.mori` document, `%%sql`, `%%js`, `%%lua`, `%%malloy`, `%%hurl`, `%%r`, `%%python`, and `%%link` cells share one graph and pass scalars and Apache Arrow tables across runtimes. Requests that change a server, such as a POST, run only when someone runs them."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    74,
+    51,
+    58
+   ],
+   [
+    "replace",
+    74,
+    97,
+    58,
+    81,
+    [
+     "|Term|Meaning|",
+     "|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|host|A program that serves documents over the marimo host protocol, such as `mori serve js` or marimo itself.|",
+     "|engine|The implementation that evaluates a cell, such as DuckDB or SQLite for SQL. A composite document can use several engines.|",
+     "|document|An ordered collection of cells a host serves, in memory or backed by a file. The host protocol and agent tools call it a notebook.|",
+     "|cell|One unit of code in a document.|",
+     "|link|A cell that imports names from another document.|",
+     "|runtime|The session in which an engine runs cells and holds their values.|",
+     "|run|A request to evaluate cells or scratch code.|",
+     "|execution|One evaluation of a cell or scratch code within a run.|",
+     "|result|A cell's latest execution and its output.|",
+     "|output|Text, media, or a table displayed by an execution.|",
+     "|table|A result's rows, which clients page, filter, and sort through `data_query`.|",
+     "|variable|A name a cell binds. Its value has a revision.|",
+     "|revision|The execution that bound a value and how often it was updated since.|",
+     "|outdated|A result whose code or inputs changed since it ran.|",
+     "|stale|A cell that needs a run because it never ran, its result is outdated, or its values are no longer live.|",
+     "|manual cell|A cell that changes something outside the document, such as an HTTP POST. It runs only when someone names it, and Run stale leaves out the cells that read it.|",
+     "|transfer|A value one engine read from another, with its size and encoding.|",
+     "|parameter|A literal in a cell's code that a client can change.|",
+     "|binding|A live value a running engine lets a client set.|",
+     "|prompt|A waiting `input()` request.|",
+     "|workspace|The web page that shows one document in up to three panes. Each pane shows a view.|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    131,
+    81,
+    115
+   ],
+   [
+    "replace",
+    131,
+    141,
+    115,
+    125,
+    [
+     "|Command|Serves|Guide|",
+     "|------------------------------|--------------------------------------------------------------------------|-------------------------------------------------|",
+     "|`mori serve sql <path>`|DuckDB or SQLite databases, CSV, JSON, Parquet, or directories of sources|@mori/sql|",
+     "|`mori serve js <dir>`|Reactive JavaScript documents (`// @cell`) in a worker thread|@mori/js|",
+     "|`mori serve lua <dir>`|Reactive Lua 5.4 documents (`-- @cell`) with live bindings and drawings|@mori/lua|",
+     "|`mori serve malloy <dir>`|Malloy documents (`.malloynb`) and models (`.malloy`) queried on DuckDB|@mori/malloy|",
+     "|`mori serve hurl <dir>`|Hurl files (`# @cell`) as reactive HTTP requests with captures and asserts|@mori/hurl|",
+     "|`mori serve r <dir>`|Reactive R documents (`# @cell`) with live bindings, tables, and ggplot2|@mori/r|",
+     "|`mori serve compose <dir>`|Composite `.mori` documents mixing engines and cross-document links|@mori/compose|",
+     "|`marimo edit <dir> --headless`|Python documents served by stock marimo|marimo|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    125,
+    126
+   ],
+   [
+    "replace",
+    142,
+    143,
+    126,
+    127,
+    [
+     "Run `mori hosts` to list active hosts and documents from a terminal. Pass `--grant <host:path>` to `mori serve compose` when a composite document links values from another local host. See the CLI guide for browser imports, joins, `mori query`, and credential flags."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    152,
+    127,
+    136
+   ],
+   [
+    "replace",
+    152,
+    153,
+    136,
+    137,
+    [
+     "Here the engine has not returned from `runCells` for the run `run-yd3jat74g2bznrjk`, so every later run of that document waits behind it. The run ID is the one `mori watch` prints. To see what the call waits for in turn, send the host's spans to an OpenTelemetry collector and open the trace with that `request_id`. Logs and traces describes the other events and the variables."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    156,
+    137,
+    140
+   ],
+   [
+    "replace",
+    156,
+    157,
+    140,
+    141,
+    [
+     "`mori mcp` exposes every running host's documents over MCP, the Model Context Protocol for tool-calling agents, over stdio or Streamable HTTP (`mori mcp --http --port 2788`). With a host or demo running, register it with Claude Code from the repository root:"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    168,
+    141,
+    152
+   ],
+   [
+    "replace",
+    168,
+    176,
+    152,
+    153,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    193,
+    153,
+    170
+   ],
+   [
+    "replace",
+    193,
+    194,
+    170,
+    171,
+    [
+     "The first command starts the Lua runtime if needed, commits `gravity` at revision 1 with value `120`, and prints the `undo` that sets the earlier value and a line for every dependent cell (`simulate`, `scene`, `heights`, and `summary`) while leaving the cell's source unchanged. The second renders the `chart` cell to a PNG under `~/.cache/mori/renders` and prints its dimensions, alt text, and `path`. `notebook_render` also shows a `frame` or the whole `canvas`. See @mori/agent and @mori/render for details."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    197,
+    171,
+    174
+   ],
+   [
+    "replace",
+    197,
+    198,
+    174,
+    175,
+    [
+     "WebMCP lets an agent call tools on the page while you watch, supporting both W3C `window.toolManager` and Chromium's `document.modelContext` (`chrome://flags/#enable-webmcp-testing`). The launcher registers `catalog`, `notebook_create`, and `notebook_manage`. Opening a document binds the notebook-scoped tools to its host and notebook and adds two co-browsing tools:"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    206,
+    175,
+    183
+   ],
+   [
+    "replace",
+    206,
+    216,
+    183,
+    193,
+    [
+     "|Goal|Read next|",
+     "|------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|Explore tables, live bindings, canvas frames, and built-in views|Web app guide|",
+     "|Serve data, import files, join sources, or run CLI queries|CLI guide|",
+     "|Mix engines and link cells across documents|Composite host guide, design doc|",
+     "|Send HTTP requests from documents, with secrets and an allow list|@mori/hurl, design doc|",
+     "|Connect agents, customize guides, or render outputs|@mori/agent, @mori/render|",
+     "|Learn what mori adds to the marimo host protocol|mori protocol guide|",
+     "|Build a custom host, browser view, or protocol client|Write an engine, @mori/core, arithmetic host, @mori/view, @mori/clients|",
+     "|Contribute, run checks, or develop against a local marimo checkout|AGENTS.md|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    221,
+    193,
+    198
+   ],
+   [
+    "replace",
+    221,
+    222,
+    198,
+    199,
+    [
+     "moku is a project of the marimo team that calls itself \"a little forest of marimo clients\". It builds clients on the host protocol. mori plants hosts on the other side of the same protocol, one for each engine, and a composite document runs its cells across several of them."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    199,
+    200
+   ],
+   [
+    "replace",
+    223,
+    224,
+    200,
+    201,
+    [
+     "The logo is the view straight up from the forest floor, where the tips of the trees leave room for the moon. @mori/brand holds the logo and its files."
+    ]
+   ],
+   [
+    "equal",
+    224,
+    226,
+    201,
+    203
+   ],
+   [
+    "replace",
+    226,
+    228,
+    203,
+    204,
+    [
+     "Licensed under the Apache License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

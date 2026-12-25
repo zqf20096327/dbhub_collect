@@ -45266,5 +45266,2664 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "17fcd51cb372+2": {
+  "fn": "yuanrui/CodeGenerator",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# AutoCode logo AutoCode"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "English | **简体中文**"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    7,
+    4,
+    7,
+    [
+     "License: MIT",
+     "Platform",
+     ".NET"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    27,
+    7,
+    27
+   ],
+   [
+    "delete",
+    27,
+    28,
+    27,
+    27
+   ],
+   [
+    "equal",
+    28,
+    32,
+    27,
+    31
+   ],
+   [
+    "replace",
+    32,
+    33,
+    31,
+    32,
+    [
+     "AutoCode 主界面：左侧是连接与库表树，中部是字段明细，底部是运行日志"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    32,
+    33
+   ],
+   [
+    "replace",
+    34,
+    36,
+    33,
+    34,
+    [
+     " 与常见生成工具的定位对比 "
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    34,
+    35
+   ],
+   [
+    "replace",
+    37,
+    44,
+    35,
+    42,
+    [
+     "|工具|形态|模板可编辑性|数据库覆盖|输出方式|多文件支持|代价|",
+     "|---|---|---|---|---|---|---|",
+     "|AutoCode|Windows WinForms 桌面工具|T4 模板，可直接编辑|SQL Server、MySQL、Oracle、PostgreSQL、SQLite、DM|文本文件写入 `Output`|支持，`TemplateFileManager`|仅 Windows；无 CLI|",
+     "|CodeSmith Generator|Windows 桌面工具|自有模板，可编辑|多种数据库（按版本与驱动）|代码文件|支持|商业授权；仅 Windows|",
+     "|T4 Toolbox|Visual Studio 中的 T4 辅助工具/模板库|T4 模板|取决于模板中的数据访问代码|文本文件|取决于模板|依赖 Visual Studio 与 T4|",
+     "|MyBatis-Plus Generator|Java 生态生成器|Velocity / Freemarker 等模板|JDBC 可连接的数据库|Java / MyBatis-Plus 源文件|支持|绑定 MyBatis-Plus 与 Java 技术栈|",
+     "|各类 Web 生成器|在线、桌面或 CLI 均有|随实现而定|随实现而定|项目脚手架文件|通常支持|常绑定特定框架|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    42,
+    45
+   ],
+   [
+    "replace",
+    47,
+    48,
+    45,
+    46,
+    [
+     "使用前请先读安全提示：模板是可执行代码、可写文件，示例连接串含明文密码。"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    46,
+    47
+   ],
+   [
+    "delete",
+    49,
+    52,
+    47,
+    47
+   ],
+   [
+    "equal",
+    52,
+    53,
+    47,
+    48
+   ],
+   [
+    "replace",
+    53,
+    68,
+    48,
+    49,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    70,
+    49,
+    51
+   ],
+   [
+    "delete",
+    70,
+    71,
+    51,
+    51
+   ],
+   [
+    "equal",
+    71,
+    79,
+    51,
+    59
+   ],
+   [
+    "replace",
+    79,
+    85,
+    59,
+    65,
+    [
+     "|场景|要求|",
+     "|---|---|",
+     "|直接运行发行版|Windows；现代发行包基于自包含的 .NET 8，无需单独安装运行时|",
+     "|使用旧版 net40 构建|Windows XP / Server 2003 及以上，.NET Framework 4.0+|",
+     "|从源码构建|Windows 10/11，.NET 8 SDK；也可使用 Visual Studio 2022|",
+     "|数据库账号|只需读取库、表、列（column）等元数据的权限|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    88,
+    65,
+    68
+   ],
+   [
+    "replace",
+    88,
+    89,
+    68,
+    69,
+    [
+     "1. 从 Releases 下载对应 Windows 版本的压缩包。"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    125,
+    69,
+    105
+   ],
+   [
+    "replace",
+    125,
+    134,
+    105,
+    114,
+    [
+     "|项目|net40 工程|net8 工程|",
+     "|---|---|---|",
+     "|工程文件|`Banana.AutoCode/Banana.AutoCode.csproj`|`Banana.AutoCode/Banana.AutoCode.VS2022.csproj`|",
+     "|目标框架|`.NET Framework 4.0`|`net8.0-windows`|",
+     "|T4 引擎|`Core/Mono.TextTemplating` 旧引擎 + `Microsoft.VisualStudio.TextTemplating` 副本|`_src` 中的 mono/t4 v2.3.1 fork，配合 Roslyn 进程内编译|",
+     "|编译方式|旧引擎默认编译流程|`UseInProcessCompiler()`，模板在进程内编译|",
+     "|MySQL Provider|`MySql.Data.MySqlClient`|`MySqlConnector`|",
+     "|部署|依赖 .NET Framework 运行时|自包含发布，无需单独安装运行时|",
+     "|模板语法|T4|与 net40 一致|"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    153,
+    114,
+    133
+   ],
+   [
+    "replace",
+    153,
+    161,
+    133,
+    141,
+    [
+     "|数据库|.NET 8 工程|.NET 4.0 工程|",
+     "|---|---|---|",
+     "|SQL Server|`System.Data.SqlClient` 或 `Microsoft.Data.SqlClient`|`System.Data.SqlClient`|",
+     "|MySQL|`MySqlConnector`|`MySql.Data.MySqlClient`|",
+     "|PostgreSQL|`Npgsql`|`Npgsql`|",
+     "|SQLite|`System.Data.SQLite`|`System.Data.SQLite`|",
+     "|Oracle|`Oracle.ManagedDataAccess.Client`|`Oracle.ManagedDataAccess.Client`|",
+     "|达梦|`DM.DmProvider`|`DM.DmProvider`|"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    172,
+    141,
+    152
+   ],
+   [
+    "replace",
+    172,
+    173,
+    152,
+    153,
+    [
+     "生成代码所依赖的类库见：yuanrui/Examples。"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    183,
+    153,
+    163
+   ],
+   [
+    "replace",
+    183,
+    185,
+    163,
+    164,
+    [
+     " 展开完整目录树 "
+    ]
+   ],
+   [
+    "equal",
+    185,
+    190,
+    164,
+    169
+   ],
+   [
+    "replace",
+    190,
+    227,
+    169,
+    170,
+    [
+     "…（37 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    229,
+    170,
+    172
+   ],
+   [
+    "delete",
+    229,
+    232,
+    172,
+    172
+   ],
+   [
+    "equal",
+    232,
+    244,
+    172,
+    184
+   ],
+   [
+    "delete",
+    244,
+    245,
+    184,
+    184
+   ],
+   [
+    "equal",
+    245,
+    264,
+    184,
+    203
+   ],
+   [
+    "replace",
+    264,
+    319,
+    203,
+    204,
+    [
+     "…（55 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    319,
+    331,
+    204,
+    216
+   ],
+   [
+    "replace",
+    331,
+    332,
+    216,
+    217,
+    [
+     "- 前缀/后缀来自 `Config/setting.config` 的 `removePrefix` / `removeSuffix`；`removeSuffix` 的实现差异见已知限制。"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    334,
+    217,
+    219
+   ],
+   [
+    "replace",
+    334,
+    336,
+    219,
+    220,
+    [
+     " 运行时序图 "
+    ]
+   ],
+   [
+    "equal",
+    336,
+    341,
+    220,
+    225
+   ],
+   [
+    "replace",
+    341,
+    372,
+    225,
+    226,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    374,
+    226,
+    228
+   ],
+   [
+    "delete",
+    374,
+    377,
+    228,
+    228
+   ],
+   [
+    "equal",
+    377,
+    379,
+    228,
+    230
+   ],
+   [
+    "replace",
+    379,
+    388,
+    230,
+    239,
+    [
+     "|配置项|位置|作用|默认/示例|",
+     "|---|---|---|---|",
+     "|`removePrefix`|`Config/setting.config` → `appSettings`|生成类名前移除的表名前缀，逗号或分号分隔，长前缀优先|`T_SYS,T_MAN,T_BUS,T_BAS_,T_BIZ_,T_MON,T_`|",
+     "|`removeSuffix`|同上|生成类名前移除的表名后缀；当前实现差异见已知限制|空|",
+     "|`culture`|同上|界面语言|空（跟随系统），可填 `zh-CN` / `en-US`|",
+     "|`connectionStrings`|`Config/db.config`|连接名、连接串、Provider；界面保存写入，也可预置/迁移|`mssql`、`sqlite`、`oracle`、`mysql` 示例|",
+     "|`configSource`|`app.config` / `AutoCode.dll.config`|把 `appSettings` 和 `connectionStrings` 转发到 `Config` 目录|`Config\\setting.config`、`Config\\db.config`|",
+     "|`APP_DIR` / `OUTPUT_DIR` / `TEMPLATES_DIR`|`Program.SetEnvironment`|运行时写入的环境变量，供模板和内部逻辑使用|exe 目录、`exe\\Output`、`exe\\Templates`|",
+     "|`TEMPLATES_DIR` / `OUTPUT_DIR`|`Core/ConfigConstants.cs`|固定目录名|`Templates`、`Output`|"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    395,
+    239,
+    246
+   ],
+   [
+    "replace",
+    395,
+    401,
+    246,
+    247,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    401,
+    405,
+    247,
+    251
+   ],
+   [
+    "delete",
+    405,
+    406,
+    251,
+    251
+   ],
+   [
+    "equal",
+    406,
+    418,
+    251,
+    263
+   ],
+   [
+    "replace",
+    418,
+    419,
+    263,
+    264,
+    [
+     "模板文件约定存放在 `Templates` 目录：模板以 `*.tt` 结尾，公共片段以 `*.ttinclude` 结尾，语法遵循 T4 模板语法。生成时每个被勾选的 `*.tt` 模板都会对每张选中的表执行一次。"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    438,
+    264,
+    283
+   ],
+   [
+    "replace",
+    438,
+    468,
+    283,
+    284,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    470,
+    284,
+    286
+   ],
+   [
+    "replace",
+    470,
+    472,
+    286,
+    287,
+    [
+     " 展开完整示例（含 Clone 方法） "
+    ]
+   ],
+   [
+    "equal",
+    472,
+    477,
+    287,
+    292
+   ],
+   [
+    "replace",
+    477,
+    570,
+    292,
+    293,
+    [
+     "…（93 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    570,
+    571,
+    293,
+    294
+   ],
+   [
+    "delete",
+    571,
+    573,
+    294,
+    294
+   ],
+   [
+    "equal",
+    573,
+    576,
+    294,
+    297
+   ],
+   [
+    "replace",
+    576,
+    587,
+    297,
+    308,
+    [
+     "|序号|名称|类型|说明|",
+     "|:---|:---|:---|:---|",
+     "|1|`Id`|`String`|编号|",
+     "|2|`Name`|`String`|表名称|",
+     "|3|`Comment`|`String`|表注释|",
+     "|4|`DisplayName`|`String`|显示名称，已按命名规则转换|",
+     "|5|`Owner`|`String`|数据库名|",
+     "|6|`PrimaryKeyIsNumber`|`Boolean`|主键是否为数字类型|",
+     "|7|`Columns`|`IList<Column>`|列（column）集合|",
+     "|8|`PrimaryKeyColumns`|`IList<Column>`|主键列（column）集合|",
+     "|9|`NonPrimaryKeyColumns`|`IList<Column>`|非主键列（column）集合|"
+    ]
+   ],
+   [
+    "equal",
+    587,
+    590,
+    308,
+    311
+   ],
+   [
+    "replace",
+    590,
+    608,
+    311,
+    329,
+    [
+     "|序号|名称|类型|说明|",
+     "|:---|:---|:---|:---|",
+     "|1|`Id`|`String`|编号|",
+     "|2|`Name`|`String`|列（column）名称|",
+     "|3|`RawType`|`String`|列（column）原始类型|",
+     "|4|`DataType`|`DbType`|.NET `DbType`|",
+     "|5|`Type`|`Type`|.NET `Type`|",
+     "|6|`TypeName`|`String`|列（column）类型名称|",
+     "|7|`Comment`|`String`|列（column）注释|",
+     "|8|`IsPrimaryKey`|`Boolean`|是否主键|",
+     "|9|`IsForeignKey`|`Boolean`|是否外键|",
+     "|10|`IsUnique`|`Boolean`|是否唯一|",
+     "|11|`IsNullable`|`Boolean`|是否可为空|",
+     "|12|`Length`|`Int64`|长度|",
+     "|13|`Precision`|`Int16`|精度|",
+     "|14|`Scale`|`Int16`|小数位数|",
+     "|15|`Index`|`Int32`|列（column）序号|",
+     "|16|`Table`|`Table`|所属 `Table` 对象|"
+    ]
+   ],
+   [
+    "equal",
+    608,
+    609,
+    329,
+    330
+   ],
+   [
+    "replace",
+    609,
+    610,
+    330,
+    331,
+    [
+     "> 安全提醒：模板是可执行 C# 代码，且 `TemplateFileManager` 可创建目录、写文件；详见快速开始的安全提示。"
+    ]
+   ],
+   [
+    "equal",
+    610,
+    638,
+    331,
+    359
+   ],
+   [
+    "delete",
+    638,
+    639,
+    359,
+    359
+   ],
+   [
+    "equal",
+    639,
+    641,
+    359,
+    361
+   ],
+   [
+    "replace",
+    641,
+    651,
+    361,
+    371,
+    [
+     "|限制|影响|缓解|",
+     "|---|---|---|",
+     "|仅提供 GUI，没有命令行入口、退出码或结构化诊断|无法接入 CI 或脚本化批量生成|在桌面界面中执行；批量化需自行封装或等待后续能力|",
+     "|模板枚举会把 `*.ttinclude` 也当作模板执行|增加无谓的渲染开销，辅助文件若产生输出会被写入|让 `*.ttinclude` 只包含定义/辅助代码，结果为空时会被跳过|",
+     "|`TemplatingEngine` 与 `CustomHost` 在整轮生成中复用|`FileExtension`、`FILE_NAME` 等宿主状态可能跨模板残留|模板显式设置文件名与扩展名，不依赖上一轮状态|",
+     "|内置模板写入了 `DateTime.Now` 与 `Environment.UserName`|同一输入每次生成的文件内容不完全一致，不利于 diff|生成前固定时间/作者，或复制后只比较结构差异|",
+     "|错误只通过 `Trace` 写入日志面板；未注册的 `providerName` 会静默回退为 SQL Server 元数据实现|失败可能表现为 0 张表或错误类型映射，而不是明确报错|查看 `OutputPanel`；核对 `providerName` 是否在 `DbProviderConfig` 中注册|",
+     "|Thrift 子进程未等待结束、未重定向标准输出、未检查退出码；源码构建不自动复制 `Thrift`|Build 可能提前返回或没有产物|手动复制 `Thrift`，检查 `Output` 下的桩代码；必要时直接在命令行运行 `thrift.exe`|",
+     "|`Config/db.config` 明文保存连接凭据，并自带示例账号密码|直接使用会泄露凭据或连到错误数据库|用界面配置并替换示例；不要提交真实凭据；使用只读元数据权限账号|",
+     "|`removeSuffix` 当前实现删除的是名称开头的 N 个字符，而不是结尾 N 个字符|配置后可能得到意外的类名|优先使用 `removePrefix`；需要去后缀时先重命名表，等待实现修复|"
+    ]
+   ],
+   [
+    "equal",
+    651,
+    652,
+    371,
+    372
+   ],
+   [
+    "delete",
+    652,
+    653,
+    372,
+    372
+   ],
+   [
+    "equal",
+    653,
+    655,
+    372,
+    374
+   ],
+   [
+    "replace",
+    655,
+    657,
+    374,
+    375,
+    [
+     " 为什么勾选了表却生成 0 个文件？ "
+    ]
+   ],
+   [
+    "equal",
+    657,
+    662,
+    375,
+    380
+   ],
+   [
+    "replace",
+    662,
+    666,
+    380,
+    381,
+    [
+     " 为什么列（column）列表为空或生成结果缺少列（column）？ "
+    ]
+   ],
+   [
+    "equal",
+    666,
+    669,
+    381,
+    384
+   ],
+   [
+    "replace",
+    669,
+    673,
+    384,
+    385,
+    [
+     " 支持哪些数据库？ "
+    ]
+   ],
+   [
+    "equal",
+    673,
+    676,
+    385,
+    388
+   ],
+   [
+    "replace",
+    676,
+    680,
+    388,
+    389,
+    [
+     " 可以在 Linux/macOS 上运行吗？ "
+    ]
+   ],
+   [
+    "equal",
+    680,
+    683,
+    389,
+    392
+   ],
+   [
+    "replace",
+    683,
+    687,
+    392,
+    393,
+    [
+     " 有没有 CLI 或大模型接入？ "
+    ]
+   ],
+   [
+    "equal",
+    687,
+    690,
+    393,
+    396
+   ],
+   [
+    "replace",
+    690,
+    694,
+    396,
+    397,
+    [
+     " 生成代码会覆盖已有文件吗？ "
+    ]
+   ],
+   [
+    "equal",
+    694,
+    697,
+    397,
+    400
+   ],
+   [
+    "replace",
+    697,
+    701,
+    400,
+    401,
+    [
+     " Thrift Build 没有反应或失败？ "
+    ]
+   ],
+   [
+    "equal",
+    701,
+    704,
+    401,
+    404
+   ],
+   [
+    "replace",
+    704,
+    708,
+    404,
+    405,
+    [
+     " 生成的类名不符合预期，应该检查什么？ "
+    ]
+   ],
+   [
+    "equal",
+    708,
+    711,
+    405,
+    408
+   ],
+   [
+    "replace",
+    711,
+    715,
+    408,
+    409,
+    [
+     " 如何调试模板？ "
+    ]
+   ],
+   [
+    "equal",
+    715,
+    718,
+    409,
+    412
+   ],
+   [
+    "replace",
+    718,
+    722,
+    412,
+    413,
+    [
+     " 能否生成到指定目录？ "
+    ]
+   ],
+   [
+    "equal",
+    722,
+    725,
+    413,
+    416
+   ],
+   [
+    "replace",
+    725,
+    729,
+    416,
+    417,
+    [
+     " 从 net40 迁移到 net8 需要注意什么？ "
+    ]
+   ],
+   [
+    "equal",
+    729,
+    732,
+    417,
+    420
+   ],
+   [
+    "replace",
+    732,
+    736,
+    420,
+    421,
+    [
+     " 为什么两个连接下拉不能手动输入？ "
+    ]
+   ],
+   [
+    "equal",
+    736,
+    739,
+    421,
+    424
+   ],
+   [
+    "delete",
+    739,
+    742,
+    424,
+    424
+   ],
+   [
+    "equal",
+    742,
+    771,
+    424,
+    453
+   ],
+   [
+    "replace",
+    771,
+    772,
+    453,
+    454,
+    [
+     "提交前请确保不包含真实连接串、密码、个人路径或生成的临时文件。待办事项见 TODO List。"
+    ]
+   ],
+   [
+    "equal",
+    772,
+    773,
+    454,
+    455
+   ],
+   [
+    "delete",
+    773,
+    774,
+    455,
+    455
+   ],
+   [
+    "equal",
+    774,
+    776,
+    455,
+    457
+   ],
+   [
+    "replace",
+    776,
+    779,
+    457,
+    460,
+    [
+     "- 问题与 Bug：Issues",
+     "- 待办与路线：TODO List",
+     "- 发行记录：Releases"
+    ]
+   ],
+   [
+    "equal",
+    779,
+    782,
+    460,
+    463
+   ],
+   [
+    "replace",
+    782,
+    783,
+    463,
+    464,
+    [
+     "如果这个项目对你有帮助，点一个 Star 是最直接的支持：github.com/yuanrui/CodeGenerator。"
+    ]
+   ],
+   [
+    "equal",
+    783,
+    784,
+    464,
+    465
+   ],
+   [
+    "delete",
+    784,
+    785,
+    465,
+    465
+   ],
+   [
+    "equal",
+    785,
+    786,
+    465,
+    466
+   ],
+   [
+    "replace",
+    786,
+    798,
+    466,
+    467,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    798,
+    799,
+    467,
+    468
+   ],
+   [
+    "replace",
+    799,
+    801,
+    468,
+    469,
+    [
+     "本项目采用 MIT License。"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "482c68523fc5+2": {
+  "fn": "vincenzo-afk/AgentWeb",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "You can use it in three ways: as an MCP server for AI agents, as an HTTP API, or as a Python library."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "> AgentWeb is alpha software (version 0.13.0). It runs on Python and SQLite, and works without any key. For dependable general web search, add one search API key or a SearXNG server; see Where AgentWeb looks. There is no hosted API and no published package: the `agentweb` package on PyPI is an unrelated project, so install from this repository."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    9,
+    7,
+    9
+   ],
+   [
+    "replace",
+    9,
+    27,
+    9,
+    10,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    29,
+    10,
+    12
+   ],
+   [
+    "replace",
+    29,
+    50,
+    12,
+    33,
+    [
+     "|Capability|Implementation in this repository|",
+     "|---|---|",
+     "|Grounded research|`POST /solve` accepts a task and returns an answer, sources, citations, execution ID, timestamp, evidence score, explicit conflicts, and selected output format. Weak evidence is marked `insufficient_evidence` instead of being fabricated. An optional `graph_query` supplies bounded graph context as additional grounded sources.|",
+     "|Retrieval modes|`flash`, `focus`, `dive`, and `monitor` are accepted; they set how many queries, pages, rounds, and seconds a run may use. See retrieval modes.|",
+     "|Search|`POST /search` uses a pluggable provider boundary for Tavily, Brave, Exa, SearXNG, or an HTTP JSON endpoint, source-specific search (video, news, papers, code, discussion, documents, books, archive), freshness filters, normalized published dates when supplied, and graceful provider failure.|",
+     "|Extraction|`POST /extract` parses an HTTP(S) page and returns title, description, normalized text, links, warnings, overall confidence, field-level confidence, and optional schema-guided fields with confidence scores. Parser-derived pages and mentions are also ingested into the tenant graph with source provenance.|",
+     "|Parsing and normalization|Standalone parser and normalizer modules handle HTML, JSON, text, PDF fallback warnings, prices, dates, entities, and raw-value preservation.|",
+     "|Trust and ranking|Unsafe target classes are blocked by default; accepted sources are ranked using trust, task relevance, and corroboration signals.|",
+     "|Monitoring|`GET /observe` lists organization monitors with cursor pagination; `POST /observe` creates an organization-scoped SQLite monitor; `GET /observe/{id}` checks its URL, records explicit `no_change`/`change_detected`/`check_failed` events, and exposes queued webhook delivery status, attempts, retries, and dead-letter failures.|",
+     "|Crawling|`POST /crawl` performs bounded same-origin breadth-first traversal with robots and trust checks, persists tenant-scoped run/page metadata and immutable page snapshots, and returns a durable `crawl_id`; `GET /crawl` and `GET /crawl/{id}` expose history without cross-tenant disclosure.|",
+     "|Memory reuse|SQLite stores immutable content versions, hashes, monitor state, crawl history, and explicit diffs, all scoped by organization; bounded retention cleanup purges expired snapshots and crawl runs, either immediately or through a queued `retention_gc` job.|",
+     "|Authentication and limits|Bearer keys support endpoint scopes; persistent keys are PBKDF2-hashed, organization-scoped, revocable, briefly cached, and protected by per-identity rate limits.|",
+     "|Observability|Each solve, browser, and monitor operation records secret-safe organization-scoped spans retrievable through `/report/{execution_id}`; the API also emits bounded structured JSON request logs with UTC timestamps, correlation IDs, status, and redacted targets unless `AGENTWEB_QUIET=1` is set.|",
+     "|Browser execution|`POST /browser/sessions` renders JavaScript pages through fresh contexts and a bounded lazily spawned browser-worker pool; worker failures remain typed and retryable. Authorized operators can provision encrypted, origin-bound storage state and reuse it through opaque `session_state_id` references without exposing tokens.|",
+     "|Connector routing|Applications can register URL/domain connectors through `ConnectorRegistry`; the router selects the longest matching pattern and applies bounded extraction hints, default browser actions, and ranking bias without changing generic fallback behavior.|",
+     "|Plugin extensibility|Reviewed process-local `Plugin` registrations are organization-scoped and versioned. Connector, skill, and ranker hooks are bounded and fail-safe; exceptions, invalid outputs, and timeouts fall back to core behavior. See `docs/guides/plugins.md`.|",
+     "|Vector retrieval|`VectorStore` provides deterministic hashed-token embeddings, persistent nearest-neighbor search, separate `skills` and `entities:<org_id>` namespaces, semantic skill fallback matching, and cautious graph entity resolution.|",
+     "|Learning loop|Every solve records redacted strategy, mode, success, evidence, execution ID, and latency signals; `GET /learning/summary` exposes tenant-scoped aggregates and `POST /learning/outcomes` accepts bounded evaluator feedback without raw task content.|",
+     "|Administration|Authenticated `admin:*` keys can create/list/revoke organization keys and browser credentials/session states, read cursor-paginated immutable audit events, read monthly usage summaries, and request idempotent tenant cleanup across snapshots, traces, graph/vector data, learning outcomes, workflows, and queued workflow payloads; plaintext secrets are returned only once at creation.|",
+     "|Knowledge graph|Tenant-scoped entity and relation upserts are available through `POST /graph/entities` and `POST /graph/relations`; extraction and monitor checks automatically add page/mention provenance; `GET /graph/query` supports entity, relation, related-node, bounded depth filters, and opaque cursor pagination. Source provenance, observation counts, corroboration bonuses, stale-edge decay, and organization isolation are preserved.|",
+     "|Event-driven workflows|`POST /workflows` registers an organization-scoped task template for monitor `change_detected`, `no_change`, or `check_failed` events; matching events create durable `workflow_run` jobs, the supervised worker renders the template and executes a grounded solve, and redacted run records are available through `GET /workflows/runs`. Queue leases, retries, rate limits, and dead-letter behavior reuse the scheduler. `POST /workflows/pause` and `/workflows/resume` provide idempotent operator controls.|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    33,
+    34
+   ],
+   [
+    "replace",
+    51,
+    52,
+    34,
+    35,
+    [
+     "The repository also includes the OpenAPI contract in `openapi/openapi.yaml`, JSON schemas in `schemas/`, and design documentation under `docs/`."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    63,
+    35,
+    46
+   ],
+   [
+    "replace",
+    63,
+    71,
+    46,
+    54,
+    [
+     "|Tool|Default budget|How to get less or more|",
+     "|---|---|---|",
+     "|`agentweb_research`|8,000 characters|`max_chars` (1,200–40,000); `include_all_evidence` raises the default to 24,000|",
+     "|`agentweb_parallel_research`|16,000 characters for all tasks together|`max_chars`, shared between the tasks|",
+     "|`agentweb_extract_page`, `agentweb_browser_open`|6,000 characters|`query` returns only matching passages (3,000 by default); `offset` continues from `next_offset`|",
+     "|`agentweb_search`|8,000 characters, 8 links|`limit` (1–20)|",
+     "|`agentweb_crawl`|8,000 characters|`query` adds a matching excerpt per page|",
+     "|`agentweb_list_monitors`|20 monitors|`limit`, `offset`|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    78,
+    54,
+    61
+   ],
+   [
+    "replace",
+    78,
+    88,
+    61,
+    71,
+    [
+     "|`source`|Searched|Key needed|",
+     "|---|---|---|",
+     "|`web`|The first configured engine that answers: your JSON endpoint, SearXNG, Brave, Tavily, Exa, TinyFish, then Tavily without a key. If none answers: Wikipedia and Hacker News|Recommended|",
+     "|`video`|YouTube, YouTube links shared on Hacker News, PeerTube, Internet Archive films|`YOUTUBE_API_KEY` for direct YouTube search|",
+     "|`news`|GDELT, web, Hacker News|No|",
+     "|`papers`|OpenAlex, Semantic Scholar, arXiv, PubMed, Crossref, Europe PMC|No|",
+     "|`code`|GitHub, Stack Exchange, npm|No|",
+     "|`discussion`|Reddit, Hacker News, Stack Exchange|Web key for Reddit, which refuses anonymous access|",
+     "|`documents`|PDFs on the web, arXiv|Web key|",
+     "|`books`, `archive`|Project Gutenberg, Internet Archive, Wayback Machine|No|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    103,
+    71,
+    86
+   ],
+   [
+    "replace",
+    103,
+    104,
+    86,
+    87,
+    [
+     "- renders pages that need JavaScript, if Obscura or the browser extra is installed;"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    111,
+    87,
+    94
+   ],
+   [
+    "replace",
+    111,
+    112,
+    94,
+    95,
+    [
+     "Direct public video URLs are supported through OpenGraph and YouTube player metadata. When a public YouTube page exposes caption tracks, AgentWeb attempts to fetch and include the caption transcript as grounded evidence; private, gated, or unavailable captions are reported as unavailable rather than bypassed. See `selfhosting.md` for the services you can connect and those that are left out. Render deployment defaults are in `render.yaml`. The original tool inventory is kept for reference in `AgentWeb-mode-tool-map.md`."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    119,
+    95,
+    102
+   ],
+   [
+    "replace",
+    119,
+    120,
+    102,
+    103,
+    [
+     "For streamable HTTP, use `agentweb-mcp --transport streamable-http --host 127.0.0.1 --port 8000`; the MCP endpoint is `/mcp`. The MCP server has no access control of its own: anyone who can reach the address can use it. Keep it on `127.0.0.1`, or put it behind a proxy that checks access. `agentweb_capabilities` reports whether JavaScript pages and general web search are available. Optional adaptive controls on `agentweb_research` and `agentweb_parallel_research` include `max_rounds`, `max_concurrency`, `evidence_target`, and `include_all_evidence`. Model-assisted query suggestions remain disabled unless an operator explicitly configures the endpoint and credentials documented in `selfhosting.md`."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    129,
+    103,
+    112
+   ],
+   [
+    "replace",
+    129,
+    133,
+    112,
+    113,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    155,
+    113,
+    135
+   ],
+   [
+    "replace",
+    155,
+    156,
+    135,
+    136,
+    [
+     "Pages that need JavaScript are read with Obscura, a small headless browser that runs without Chromium. The command downloads a pinned release (about 45 MB), verifies its checksum, and places it in the Python environment:"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    196,
+    136,
+    176
+   ],
+   [
+    "replace",
+    196,
+    236,
+    176,
+    216,
+    [
+     "|Setting|Default|Description|",
+     "|---|---|---|",
+     "|`TAVILY_API_KEY`, `BRAVE_SEARCH_API_KEY`, `EXA_API_KEY`, `TINYFISH_API_KEY`|unset|Web search keys, read through the secret provider. One is enough.|",
+     "|`AGENTWEB_SEARXNG_URL`|unset|Base URL of your SearXNG server; enable `json` in its `search.formats`.|",
+     "|`YOUTUBE_API_KEY`|unset|YouTube Data API v3 key for direct video search.|",
+     "|`AGENTWEB_SEARCH_PROVIDER`, `AGENTWEB_SEARCH_ENDPOINT`, `AGENTWEB_SEARCH_API_KEY`|built-in engines|Set the provider to `json` to ask your own HTTP JSON search endpoint first.|",
+     "|`AGENTWEB_SEARCH_TIMEOUT_SECONDS`|`10`|Search request timeout, from 1 to 30 seconds.|",
+     "|`AGENTWEB_KEYLESS_SEARCH`|`1`|Set to `0` to stop using Tavily without a key.|",
+     "|`AGENTWEB_ARCHIVE_FALLBACK`|`1`|Set to `0` to stop looking up missing public pages at archive.org.|",
+     "|`AGENTWEB_API_KEY`|unset|Single local bearer key; when set, every API request must include `Authorization: Bearer <value>`.|",
+     "|`AGENTWEB_API_KEY_ORG`|`env`|Organization ID assigned to the single environment key.|",
+     "|`AGENTWEB_API_KEYS`|unset|JSON object mapping bearer keys to scope arrays, or objects with `scopes` and `org_id`, for local scope testing.|",
+     "|`AGENTWEB_BLOCKED_DOMAINS`|unset|Comma-separated domain suffixes rejected by the trust engine.|",
+     "|`AGENTWEB_WEBHOOK_SIGNING_KEY` (or `WEBHOOK_SIGNING_KEY`)|unset|HMAC secret required before change alerts can be delivered.|",
+     "|`AGENTWEB_BROWSER_CREDENTIAL_KEY`|unset|Fernet key that encrypts stored browser credentials and session states; required to use them.|",
+     "|`STACKEXCHANGE_API_KEY`|unset|Free key from stackapps.com; raises the daily limit for Stack Overflow answers from 300 to 10,000 requests.|",
+     "|`AGENTWEB_ALLOW_PRIVATE_TARGETS`|unset|Test-only override for local fixture servers; do not enable in a network-facing deployment.|",
+     "|`AGENTWEB_QUIET`|unset|Set to `1` to suppress request logs.|",
+     "|`LOG_LEVEL`|`info`|Minimum structured request-log severity: `debug`, `info`, `warn`, or `error`.|",
+     "|`AGENTWEB_ALLOWED_ORIGINS`|unset|Comma-separated browser origins allowed for CORS; wildcard CORS is retained only for unauthenticated local development.|",
+     "|`AGENTWEB_OBSCURA`|`1`|Set to `0` to stop using Obscura.|",
+     "|`AGENTWEB_OBSCURA_PATH`|unset|Path of another Obscura executable.|",
+     "|`AGENTWEB_OBSCURA_AUTOINSTALL`|`1` on Render, otherwise `0`|Installs Obscura when the MCP server starts over HTTP.|",
+     "|`AGENTWEB_CHROMIUM_PATH`|unset|Chromium-compatible browser for interactive sessions.|",
+     "|`AGENTWEB_BROWSER_WORKERS`|`2`|Concurrent browser sessions in one process, from 1 to 16.|",
+     "|`AGENTWEB_BROWSER_PROCESS_WORKERS`|`1`|Bounded spawned browser-worker process count; set to `0` for direct in-process execution, capped at 8.|",
+     "|`AGENTWEB_ENV`|`development`|Runtime environment: `development`, `staging`, or `production`; non-development environments fail closed on local-only secrets.|",
+     "|`AGENTWEB_SECRET_PROVIDER`|`env` in development|Secret source: `env`, injected `mapping` for tests, or a command-backed provider. Staging/production must not use `env`.|",
+     "|`AGENTWEB_SECRET_COMMAND`|unset|Executable used by the command provider; it receives only the secret name and returns the value on stdout.|",
+     "|`AGENTWEB_SECRET_TTL_SECONDS`|`30`|Maximum in-process secret cache lifetime, bounded to 300 seconds.|",
+     "|`AGENTWEB_DISTRIBUTED_QUEUE`|unset|Set to `1` to coordinate jobs and rate limits of several workers through PostgreSQL; needs a PostgreSQL `DATABASE_URL`.|",
+     "|`AGENTWEB_CRAWL_MIN_INTERVAL_SECONDS`|`0.1`|Shortest wait between two crawler requests to one host.|",
+     "|`AGENTWEB_MEMORY_REUSE_ENABLED`|`1`|Set to `0` to fetch pages again instead of reusing recent snapshots.|",
+     "|`AGENTWEB_REASONING_ENDPOINT`, `AGENTWEB_REASONING_API_KEY`, `AGENTWEB_REASONING_MODEL`, `AGENTWEB_REASONING_TIMEOUT_SECONDS`|unset; timeout `12`|Optional OpenAI-compatible model that suggests further search queries.|",
+     "|`AGENTWEB_DB_POOL_SIZE`|`4`|Bounded PostgreSQL connection pool size, capped at 32.|",
+     "|`DATABASE_URL`|SQLite in development|`sqlite:///...` for local use; staging/production require `postgresql://...` and the `postgres` extra.|",
+     "|`--host`|`127.0.0.1`|Server bind address.|",
+     "|`--port`|`8000`|Server port.|",
+     "|`AGENTWEB_DATA_PATH`|set by `render.yaml`|Database path that Render passes to `--data`. Use `--data` elsewhere.|",
+     "|`--data`|`agentweb.sqlite3`|SQLite database path for monitor, snapshot, crawl, and retention-job state.|"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    259,
+    216,
+    239
+   ],
+   [
+    "replace",
+    259,
+    302,
+    239,
+    282,
+    [
+     "|Method|Path|Purpose|",
+     "|---|---|---|",
+     "|`GET`|`/health`|Liveness response.|",
+     "|`POST`|`/plan`|Create a tenant-scoped, inspectable plan without executing it. Required field: `task`; optional fields: `mode`, `skill`, and `inputs`. Plans expire from the bounded in-memory store after 15 minutes. Requires `solve:execute`.|",
+     "|`POST`|`/execute`|Execute a previously approved `plan_id` for the same organization; supports `Idempotency-Key` and optional `output_format`. Requires `solve:execute`.|",
+     "|`POST`|`/solve`|Run a grounded research task. Required field: `task`; optional fields: `mode`, `skill`, `inputs`, `graph_query`, `include_all_evidence`, `max_chars`, `idempotency_key`, and `output_format` (`text`, `comparison`, `timeline`, or `json`). `graph_query` supports bounded graph-assisted synthesis.|",
+     "|`GET`|`/observe`|List organization monitors using optional `cursor` and bounded `limit` query parameters.|",
+     "|`POST`|`/observe`|Create a monitor. Required field: `task`; optional fields: `frequency`, `webhook_url`, and `change_policy`; supports `Idempotency-Key`.|",
+     "|`POST`|`/crawl`|Run a bounded same-origin crawl. Required field: `start_url`; optional fields: `max_pages`, `depth`, `url_pattern`, and `idempotency_key`.|",
+     "|`GET`|`/crawl`|List tenant-scoped crawl runs using optional `cursor` and bounded `limit` query parameters.|",
+     "|`GET`|`/crawl/{crawl_id}`|Retrieve one crawl run and its bounded page metadata.|",
+     "|`GET`|`/observe/{id}`|Check a monitor and return its latest state.|",
+     "|`DELETE`|`/observe/{id}`|Cancel and delete a monitor; supports `Idempotency-Key`.|",
+     "|`POST`|`/search`|Search with required `query` and optional `limit` and `freshness` (`day`, `week`, `month`, `year`, or `any`). Optional `source` and `sites` search one kind of source or up to five domains; `limit` is then at most 20, otherwise 100.|",
+     "|`POST`|`/extract`|Extract a URL with required `url`; optional `schema`, `query`, `offset`, `include_links`, and `max_chars`; returns overall and field-level confidence metadata.|",
+     "|`POST`|`/browser/sessions`|Render a URL with optional actions, encrypted credential reference, and origin-bound `session_state_id`. Requires `browser:execute`.|",
+     "|`GET`|`/admin/browser-session-states`|List non-secret encrypted browser session-state metadata; requires `admin:*`.|",
+     "|`POST`|`/admin/browser-session-states`|Create encrypted origin-bound Playwright storage state; requires `admin:*` and supports `Idempotency-Key`.|",
+     "|`DELETE`|`/admin/browser-session-states/{id}`|Revoke encrypted browser session state; requires `admin:*`.|",
+     "|`GET`|`/memory/{target}`|List immutable snapshots for a target.|",
+     "|`GET`|`/memory/{target}/diff`|Compare two stored snapshots using `from` and `to` hashes.|",
+     "|`GET`|`/graph/query`|Query tenant-scoped graph nodes and edges using optional `entity_type`, `related_to`, `relation`, `depth`, `limit`, and opaque `cursor` filters; requires `graph:read`.|",
+     "|`POST`|`/graph/entities`|Create or merge a graph entity; requires `graph:write` and supports `Idempotency-Key`.|",
+     "|`POST`|`/graph/relations`|Create or corroborate a graph relation; requires `graph:write` and supports `Idempotency-Key`.|",
+     "|`GET`|`/workflows`|List organization-scoped event-driven workflow definitions; requires `workflow:manage`.|",
+     "|`POST`|`/workflows/pause`|Pause a workflow by `workflow_id` without deleting definitions or historical runs; requires `workflow:manage`.|",
+     "|`POST`|`/workflows/resume`|Resume a paused workflow by `workflow_id`; requires `workflow:manage`.|",
+     "|`POST`|`/workflows`|Register a monitor event workflow with a bounded task template; requires `workflow:manage` and supports `Idempotency-Key`.|",
+     "|`GET`|`/workflows/runs`|List organization-scoped workflow execution records; requires `workflow:manage`.|",
+     "|`GET`|`/learning/summary`|List tenant-scoped strategy and mode outcome aggregates; requires `learning:read`.|",
+     "|`POST`|`/learning/outcomes`|Record bounded evaluator feedback without raw task content; requires `learning:write` and supports `Idempotency-Key`.|",
+     "|`GET`|`/report/{execution_id}`|Retrieve a secret-safe execution trace belonging to the caller's organization.|",
+     "|`GET`|`/report/{execution_id}/replay`|Retrieve an ordered, read-only historical replay projection with sanitized summaries; no network calls or side effects are performed.|",
+     "|`GET`|`/admin/keys`|List redacted, cursor-paginated API keys for the caller's organization; requires `admin:*`.|",
+     "|`POST`|`/admin/keys`|Create a scoped organization key; requires `admin:*`; returns the secret only once and supports `Idempotency-Key`.|",
+     "|`DELETE`|`/admin/keys/{id}`|Revoke an organization key; requires `admin:*`; supports `Idempotency-Key`.|",
+     "|`GET`|`/admin/audit`|Read cursor-paginated immutable security events for the caller's organization; requires `admin:*`.|",
+     "|`GET`|`/admin/browser-credentials`|List browser credentials without their secrets; requires `admin:*`.|",
+     "|`POST`|`/admin/browser-credentials`|Store an encrypted username and secret for browser sessions; requires `admin:*`.|",
+     "|`DELETE`|`/admin/browser-credentials/{id}`|Revoke a browser credential; requires `admin:*`.|",
+     "|`GET`|`/admin/metrics`|Read the organization's metrics; requires `admin:*`.|",
+     "|`GET`|`/admin/usage`|Read organization-scoped monthly usage and estimated cost; requires `admin:*`.|",
+     "|`DELETE`|`/admin/data`|Delete selected organization-owned snapshots, crawl history, browser session states, graph/vector data, learning outcomes, workflows, queued workflow payloads, or execution traces; requires `admin:*` and supports `Idempotency-Key`.|"
+    ]
+   ],
+   [
+    "equal",
+    302,
+    313,
+    282,
+    293
+   ],
+   [
+    "replace",
+    313,
+    317,
+    293,
+    294,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    317,
+    319,
+    294,
+    296
+   ],
+   [
+    "replace",
+    319,
+    320,
+    296,
+    297,
+    [
+     "`AgentWebEngine` also exposes `extract`, `create_monitor`, and `check_monitor`. The package additionally exports deterministic `Planner`, `Router`, `Plan`, `PlanStep`, `ToolCall`, `SkillRegistry`, `Connector`, `ConnectorRegistry`, `Plugin`, and `PluginRegistry` contracts for local orchestration. Register connectors during startup through `engine.connectors` and reviewed organization-scoped plugins through `engine.plugins`; see `docs/guides/plugins.md`. Use `MemoryStore` with a custom SQLite path when an application needs explicit data-location control."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    329,
+    297,
+    306
+   ],
+   [
+    "replace",
+    329,
+    346,
+    306,
+    307,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    369,
+    307,
+    330
+   ],
+   [
+    "replace",
+    369,
+    380,
+    330,
+    341,
+    [
+     "|Path|Purpose|",
+     "|---|---|",
+     "|`src/agentweb/`|Runtime package: API, orchestration, fetching, search, memory, models, and CLI.|",
+     "|`tests/`|Deterministic unit and integration tests.|",
+     "|`openapi/openapi.yaml`|HTTP API contract.|",
+     "|`schemas/`|Request and response JSON schemas.|",
+     "|`docs/`|Product, architecture, API, and usage documentation.|",
+     "|`spec/`|Module specifications, implementation status, quality gates, and design.|",
+     "|`examples/`|Example tasks and requests.|",
+     "|`deploy/`|systemd unit for the monitor worker.|",
+     "|`.github/`|CI, issue forms, and pull-request template.|"
+    ]
+   ],
+   [
+    "equal",
+    380,
+    392,
+    341,
+    353
+   ],
+   [
+    "replace",
+    392,
+    395,
+    353,
+    354,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    395,
+    396,
+    354,
+    355
+   ],
+   [
+    "replace",
+    396,
+    399,
+    355,
+    356,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    401,
+    356,
+    358
+   ],
+   [
+    "replace",
+    401,
+    402,
+    358,
+    359,
+    [
+     "Read `SECURITY.md` for the private vulnerability-reporting process and the current scope of security-sensitive areas. Do not commit API keys, cookies, database files, or downloaded private content."
+    ]
+   ],
+   [
+    "equal",
+    402,
+    404,
+    359,
+    361
+   ],
+   [
+    "replace",
+    404,
+    407,
+    361,
+    362,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    407,
+    408,
+    362,
+    363
+   ],
+   [
+    "replace",
+    408,
+    410,
+    363,
+    364,
+    [
+     "AgentWeb is released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "3a782c0bd3d9+2": {
+  "fn": "alexfalkowski/go-service",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    6,
+    [
+     "Gopher",
+     "CircleCI",
+     "codecov",
+     "Go Report Card",
+     "Go Reference",
+     "Stability: Active"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    11,
+    6,
+    11
+   ],
+   [
+    "delete",
+    11,
+    13,
+    11,
+    11
+   ],
+   [
+    "equal",
+    13,
+    15,
+    11,
+    13
+   ],
+   [
+    "replace",
+    15,
+    16,
+    13,
+    14,
+    [
+     "Start a long-running service with `go-service-template` and a short-lived command or batch job with `go-client-template`. Both templates include a `main` package and command setup."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    30,
+    14,
+    28
+   ],
+   [
+    "replace",
+    30,
+    31,
+    28,
+    29,
+    [
+     "1. Install v4 with the command above and change the `/v3` suffix in Go Service imports to `/v4`. Follow the transport import changes for token, access, hooks, retry and debug packages."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    29,
+    30
+   ],
+   [
+    "replace",
+    32,
+    33,
+    30,
+    31,
+    [
+     "3. Review every HTTP route and gRPC service or method. Select the required credential and grant access to each protected endpoint. Choose a generator for each outbound client that sends tokens."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    31,
+    32
+   ],
+   [
+    "delete",
+    34,
+    36,
+    32,
+    32
+   ],
+   [
+    "equal",
+    36,
+    39,
+    32,
+    35
+   ],
+   [
+    "replace",
+    39,
+    40,
+    35,
+    36,
+    [
+     "Go Service uses go-signal v2 for dependency injection and application lifecycle management. Import `github.com/alexfalkowski/go-signal/v2` as `signal`. Use `signal.Constructor` for dependencies your application provides and `signal.Register` for startup tasks such as registering routes."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    43,
+    36,
+    39
+   ],
+   [
+    "replace",
+    43,
+    44,
+    39,
+    40,
+    [
+     "If you still use v2, apply these dependency injection and lifecycle changes alongside the v4 migration."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    68,
+    40,
+    64
+   ],
+   [
+    "replace",
+    68,
+    82,
+    64,
+    65,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    96,
+    65,
+    79
+   ],
+   [
+    "delete",
+    96,
+    98,
+    79,
+    79
+   ],
+   [
+    "equal",
+    98,
+    101,
+    79,
+    82
+   ],
+   [
+    "delete",
+    101,
+    103,
+    82,
+    82
+   ],
+   [
+    "equal",
+    103,
+    111,
+    82,
+    90
+   ],
+   [
+    "delete",
+    111,
+    113,
+    90,
+    90
+   ],
+   [
+    "equal",
+    113,
+    133,
+    90,
+    110
+   ],
+   [
+    "replace",
+    133,
+    134,
+    110,
+    111,
+    [
+     " `\"<extension>:<base64-content>\"`"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    111,
+    112
+   ],
+   [
+    "replace",
+    135,
+    136,
+    112,
+    113,
+    [
+     " Example format: `yaml:ZW52aXJvbm1lbnQ6IGRldmVsb3BtZW50Cg==`"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    113,
+    114
+   ],
+   [
+    "replace",
+    137,
+    138,
+    114,
+    115,
+    [
+     " Example commands:"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    151,
+    115,
+    128
+   ],
+   [
+    "replace",
+    151,
+    152,
+    128,
+    129,
+    [
+     " HJSON works the same way, for example `hjson:<base64-content>`."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    129,
+    130
+   ],
+   [
+    "replace",
+    153,
+    154,
+    130,
+    131,
+    [
+     " The repository helper `make kind=configs/config encode-config` uses GNU `base64 -w 0`; on macOS/BSD, use `base64 | tr -d '\\n'` for the equivalent single-line payload."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    159,
+    131,
+    136
+   ],
+   [
+    "replace",
+    159,
+    160,
+    136,
+    137,
+    [
+     " `<serviceName>.{yaml,hjson,toml,json}`"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    137,
+    138
+   ],
+   [
+    "replace",
+    161,
+    165,
+    138,
+    142,
+    [
+     " Default lookup checks extensions first (`.yaml`, `.hjson`, `.toml`, `.json`), and for each extension checks:",
+     " - executable directory",
+     " - `$XDG_CONFIG_HOME/<serviceName>/` (via `os.UserConfigDir()`)",
+     " - `/etc/<serviceName>/`"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    179,
+    142,
+    156
+   ],
+   [
+    "replace",
+    179,
+    198,
+    156,
+    157,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    209,
+    157,
+    168
+   ],
+   [
+    "delete",
+    209,
+    211,
+    168,
+    168
+   ],
+   [
+    "equal",
+    211,
+    232,
+    168,
+    189
+   ],
+   [
+    "delete",
+    232,
+    234,
+    189,
+    189
+   ],
+   [
+    "equal",
+    234,
+    243,
+    189,
+    198
+   ],
+   [
+    "delete",
+    243,
+    245,
+    198,
+    198
+   ],
+   [
+    "equal",
+    245,
+    258,
+    198,
+    211
+   ],
+   [
+    "replace",
+    258,
+    259,
+    211,
+    212,
+    [
+     "Both APIs use standard Zstandard frames. The streaming decoder reads self-contained `.zst` frames with windows up to 256 MB (256,000,000 bytes). See the Zstandard frame specification."
+    ]
+   ],
+   [
+    "equal",
+    259,
+    262,
+    212,
+    215
+   ],
+   [
+    "replace",
+    262,
+    265,
+    215,
+    216,
+    [
+     "If you used `s2`, switch to `snappy` or `zstd`. Use an S2-compatible reader to convert any stored S2 blocks or streams you need to keep. Changing the cache compressor starts a fresh key namespace. See cache configuration."
+    ]
+   ],
+   [
+    "equal",
+    265,
+    284,
+    216,
+    235
+   ],
+   [
+    "replace",
+    284,
+    289,
+    235,
+    238,
+    [
+     "> - HTTP media-type aliases such as `pb`, `proto`, `protobin`, `pbbin`, `pbtxt`, `prototxt`, `pbjson`, `octet-stream`, `plain`, and `yml` are resolved to the canonical kinds above by `net/http/content/unary` before they ever reach this registry. See HTTP content types.",
+     "> - `encoding/stream.Map` is a separate registry for streaming (multi-value) encoding — `json`, `msgpack`, `gob`, `yaml` — used by HTTP streaming (NDJSON), not by this single-value registry.",
+     "> - Not every kind in this registry is interchangeable for HTTP request-body decoding: `msgpack` and `gob` remain valid response codecs but are rejected as a request `Content-Type`. See HTTP content types."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    294,
+    238,
+    243
+   ],
+   [
+    "replace",
+    294,
+    297,
+    243,
+    244,
+    [
+     "See docs/cache.md for the config shape, driver semantics, size/entry limits, key-namespace implications of `compressor`/`encoder`, and `Cache.Flush` behavior."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    302,
+    244,
+    249
+   ],
+   [
+    "replace",
+    302,
+    305,
+    249,
+    250,
+    [
+     "See docs/feature-flags.md for provider configuration and registration."
+    ]
+   ],
+   [
+    "equal",
+    305,
+    310,
+    250,
+    255
+   ],
+   [
+    "replace",
+    310,
+    313,
+    255,
+    256,
+    [
+     "See docs/webhooks.md for the config shape, signing/verification behavior, `leeway`, idempotency guidance, and the CloudEvents structured-encoding requirement."
+    ]
+   ],
+   [
+    "equal",
+    313,
+    334,
+    256,
+    277
+   ],
+   [
+    "delete",
+    334,
+    336,
+    277,
+    277
+   ],
+   [
+    "equal",
+    336,
+    340,
+    277,
+    281
+   ],
+   [
+    "replace",
+    340,
+    341,
+    281,
+    282,
+    [
+     "- automemlimit"
+    ]
+   ],
+   [
+    "equal",
+    341,
+    344,
+    282,
+    285
+   ],
+   [
+    "delete",
+    344,
+    346,
+    285,
+    285
+   ],
+   [
+    "equal",
+    346,
+    351,
+    285,
+    290
+   ],
+   [
+    "replace",
+    351,
+    354,
+    290,
+    291,
+    [
+     "See docs/sql.md for the config shape, reader/writer pool settings, DSN resolution, ping/health-check guidance, and dependencies."
+    ]
+   ],
+   [
+    "equal",
+    354,
+    357,
+    291,
+    294
+   ],
+   [
+    "replace",
+    357,
+    358,
+    294,
+    295,
+    [
+     "Health checks are based on go-health and expose Kubernetes-style `/<name>/healthz`, `/<name>/livez`, and `/<name>/readyz` endpoints, plus the standard gRPC `grpc.health.v1.Health` service when gRPC transport is enabled."
+    ]
+   ],
+   [
+    "equal",
+    358,
+    361,
+    295,
+    298
+   ],
+   [
+    "replace",
+    361,
+    364,
+    298,
+    299,
+    [
+     "See docs/health.md for endpoint behavior, checker wiring, and the gRPC health protocol."
+    ]
+   ],
+   [
+    "equal",
+    364,
+    369,
+    299,
+    304
+   ],
+   [
+    "replace",
+    369,
+    370,
+    304,
+    305,
+    [
+     "HTTP and gRPC automatically collect one operation summary when a logger is present. See Adopting operation logs for client wiring, application fields, background jobs and sampling checks."
+    ]
+   ],
+   [
+    "equal",
+    370,
+    371,
+    305,
+    306
+   ],
+   [
+    "replace",
+    371,
+    374,
+    306,
+    307,
+    [
+     "See docs/telemetry.md for the config shape, metadata, propagation, logging (JSON/text/tint/OTLP), metrics (Prometheus/OTLP, histogram buckets), tracing, libraries used, and dependencies."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    380,
+    307,
+    313
+   ],
+   [
+    "replace",
+    380,
+    381,
+    313,
+    314,
+    [
+     "Remove `token.kind`. Configure the verifiers you need under `transport.http.token` and `transport.grpc.token`. Use `auth.JWT`, `auth.Paseto` or `auth.Opaque` from `transport/auth` to protect each HTTP route or gRPC service or method. Every protected endpoint requires a matching `transport.access` grant. Use `auth.None` to make a method public on a protected service."
+    ]
+   ],
+   [
+    "equal",
+    381,
+    382,
+    314,
+    315
+   ],
+   [
+    "replace",
+    382,
+    385,
+    315,
+    316,
+    [
+     "See docs/tokens.md for configuration examples, offline opaque token issuance, key rotation, and access control."
+    ]
+   ],
+   [
+    "equal",
+    385,
+    390,
+    316,
+    321
+   ],
+   [
+    "replace",
+    390,
+    393,
+    321,
+    322,
+    [
+     "Use `limiter.paths` to set independent quotas for HTTP routes and gRPC methods. See docs/limiter.md for defaults, key semantics, and response headers/metadata."
+    ]
+   ],
+   [
+    "equal",
+    393,
+    412,
+    322,
+    341
+   ],
+   [
+    "delete",
+    412,
+    414,
+    341,
+    341
+   ],
+   [
+    "equal",
+    414,
+    418,
+    341,
+    345
+   ],
+   [
+    "replace",
+    418,
+    421,
+    345,
+    346,
+    [
+     "See docs/i18n.md for message files, catalog registration, language selection and MVC integration."
+    ]
+   ],
+   [
+    "equal",
+    421,
+    426,
+    346,
+    351
+   ],
+   [
+    "replace",
+    426,
+    429,
+    351,
+    352,
+    [
+     "See docs/transport.md for server configuration and TLS, HTTP content types and streaming (NDJSON), route policy, route-miss and MVC error handling, forwarded-IP/reflection posture, and client-side circuit breakers and retries."
+    ]
+   ],
+   [
+    "equal",
+    429,
+    434,
+    352,
+    357
+   ],
+   [
+    "replace",
+    434,
+    437,
+    357,
+    358,
+    [
+     "See docs/crypto.md for the config shape, key format requirements, the `crypto.Message` encryption API, and dependencies."
+    ]
+   ],
+   [
+    "equal",
+    437,
+    442,
+    358,
+    363
+   ],
+   [
+    "replace",
+    442,
+    445,
+    363,
+    364,
+    [
+     "See docs/debug.md for the config shape, endpoint paths, and TLS setup."
+    ]
+   ],
+   [
+    "equal",
+    445,
+    448,
+    364,
+    367
+   ],
+   [
+    "replace",
+    448,
+    449,
+    367,
+    368,
+    [
+     "This repo generally follows the Uber Go Style Guide and uses a `bin/` git submodule for `make` targets; run `make help` to discover them."
+    ]
+   ],
+   [
+    "equal",
+    449,
+    450,
+    368,
+    369
+   ],
+   [
+    "replace",
+    450,
+    451,
+    369,
+    370,
+    [
+     "See docs/development.md for repo setup, development dependencies, tests, lint/format, security checks, benchmarks, fuzz tests, coverage reports, code generation, and architecture diagrams."
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
+ },
+ "7866544f6879+2": {
+  "fn": "QianLuo-Ly/YoLen",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "|终端（SSH + SFTP）|数据库（15 类型）|"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "|终端|数据库|"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "|API 客户端|消息队列|"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "|API 客户端|消息队列|"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "|设置|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "|设置|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    39,
+    21,
+    39
+   ],
+   [
+    "replace",
+    39,
+    40,
+    39,
+    40,
+    [
+     "|命令|说明|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    40,
+    41
+   ],
+   [
+    "replace",
+    41,
+    53,
+    41,
+    53,
+    [
+     "|`pnpm dev`|开发模式（热更新）|",
+     "|`pnpm build`|构建产物到 `out/`|",
+     "|`pnpm start`|预览构建产物（electron-vite preview）|",
+     "|`pnpm typecheck`|TypeScript 类型检查（node + web 两套 tsconfig）|",
+     "|`pnpm test`|跑单元测试（Vitest）|",
+     "|`pnpm lint`|ESLint 检查（flat config）|",
+     "|`pnpm css:audit`|样式体检：死选择器 / 注释吞规则 / 跨分片重复 / 乱码注释|",
+     "|`pnpm format`|Prettier 统一格式|",
+     "|`pnpm clean`|清理 `out/` 与 `dist/`|",
+     "|`pnpm pack`|仅生成未打包目录（快速验证）|",
+     "|`pnpm build:win` / `build:mac` / `build:linux`|分平台打包|",
+     "|`pnpm release`|打包 + 生成更新清单（发版用，见 `docs/RELEASE.md`）|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    53,
+    56
+   ],
+   [
+    "replace",
+    56,
+    57,
+    56,
+    57,
+    [
+     "|模块|能力|"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    57,
+    58
+   ],
+   [
+    "replace",
+    58,
+    63,
+    58,
+    63,
+    [
+     "|**终端**|SSH 交互终端（xterm.js + ssh2）、多会话标签页、SFTP 文件管理（上传/下载/编辑/拖拽）、服务器监控、TOFU 主机指纹校验、跳板机、`-L`/`-R`/`-D` 端口转发、断线指数退避自动重连、日志解析 → 复现 API 请求|",
+     "|**数据库**|**15 类型**：MySQL / MariaDB / Doris / TiDB / OceanBase / PostgreSQL / Oracle / 达梦 DM8（Beta）/ SQL Server / ClickHouse / SQLite / Redis / MongoDB / Elasticsearch / InfluxDB（Flux）；树形浏览、SQL / Flux 控制台（可中断长查询）、表数据编辑、Redis / Mongo / ES / 时序测量视图、DDL、建库、导出 CSV/SQL/JSON、CSV·Excel 导入、表数据转 API、**经 SSH 隧道连内网库**|",
+     "|**API 客户端**|HTTP / WebSocket / SSE / Socket.IO / GraphQL、Cookie 自动管理、前置后置脚本（沙箱执行）、变量提取、OpenAPI 导入、断言、压测、代码生成、历史与集合、curl 导入导出|",
+     "|**消息队列**|RabbitMQ / Kafka / ActiveMQ / RocketMQ（5.x gRPC Proxy）连接与收发、交换机/队列/绑定管理（RabbitMQ）、消费预览、Kafka 消费组与位点管理、RocketMQ ACL · gRPC SSL · SSH 隧道 · 延迟消息与 Tag|",
+     "|**设置**|外观（浅/深/跟随系统）、字体、HTTP 代理（主进程统一出网）、**驱动管理**（安装状态与范围内新版本、单个/批量更新、官方源与国内镜像切换）、配置导出导入（含 Postman、ssh_config 导入）、关于、更新日志|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    75,
+    63,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     " 启动只解析应用壳 + 当前模块代码——主 bundle 约 **155KB**，xterm / codemirror 等大依赖不用不下载"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    76,
+    77
+   ],
+   [
+    "replace",
+    77,
+    78,
+    77,
+    78,
+    [
+     " Redis SCAN 分页、BLOB 64KB 截断，杜绝大表/大响应冻结内存"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    93,
+    78,
+    93
+   ],
+   [
+    "replace",
+    93,
+    106,
+    93,
+    94,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    117,
+    94,
+    105
+   ],
+   [
+    "replace",
+    117,
+    118,
+    105,
+    106,
+    [
+     "完整发版流程（GitHub 主通道 / Gitee 备用附件、清单双仓同步、验证步骤）见 **docs/RELEASE.md**。"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    129,
+    106,
+    117
+   ],
+   [
+    "replace",
+    129,
+    132,
+    117,
+    120,
+    [
+     " 自动补齐 Electron 二进制）。依赖的安装脚本白名单统一在 `pnpm-workspace.yaml` 的 `allowBuilds`：",
+     " `esbuild` / `electron-winstaller` / `oracledb` / `protobufjs` 放行，",
+     " `ssh2` / `cpu-features` 显式拒绝（不编译原生绑定，保持纯 JS 回退）"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    136,
+    120,
+    124
+   ],
+   [
+    "replace",
+    136,
+    137,
+    124,
+    125,
+    [
+     "|文档|用途|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    125,
+    126
+   ],
+   [
+    "replace",
+    138,
+    142,
+    126,
+    130,
+    [
+     "|**AGENTS.md**|开发规范（架构分层 / IPC 校验 / 安全 / 防返工守则）——**改代码前必读**|",
+     "|docs/PRODUCT.md|产品定位、能力矩阵与路线图——**定功能方向前必读**|",
+     "|docs/RELEASE.md|发版 SOP + 更新日志写作规范|",
+     "|CHANGELOG.md|各版本变更记录|"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

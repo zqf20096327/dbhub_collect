@@ -4461,5 +4461,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fef3edb7c412": {
+  "identity": {
+   "one_liner": "Rust 异步 ActiveRecord 风格 ORM，结构体即模型，类型化查询在编译期检查错误",
+   "review": "TideORM 是一个 Rust 异步 ORM，通过 #[tideorm::model] 属性宏将普通结构体映射为数据表，支持 PostgreSQL、MySQL、MariaDB、SQLite 及 CockroachDB 等兼容服务器，方言由连接 URL 决定。关系以 HasOne/HasMany 等字段声明，配合 with() 批量预加载。安装时需显式指定后端与 runtime-tokio 特性，默认特性集为 postgres。",
+   "highlights": [
+    "提供 #[tideorm::model] 属性宏，模型为普通结构体，类型化列在编译期检查列名与值类型",
+    "支持 HasOne、HasMany、BelongsTo、HasManyThrough 关系字段与 with() 批量预加载，包含迁移、seeding、校验、回调、软删除、事务及 tideorm CLI",
+    "通过 Cargo 特性切换多数据库后端，可经 Database::connect 与 db.scope 同时使用多个数据库连接"
+   ],
+   "use_cases": [
+    "使用 Tokio 的 Rust 异步服务中需要多数据库后端共用同一套模型代码",
+    "需要在编译期通过项目规则（tideorm.toml）约束模型列数或禁止裸 SQL 的团队",
+    "需要对敏感列做应用层加密存储、或需要租户/读写副本分库的场景"
+   ]
+  },
+  "sha": "fef3edb7c412",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb60033a0618": {
+  "identity": {
+   "one_liner": "自托管控制面板，基于 Docker Swarm 与 Traefik 从网页界面部署应用和数据库",
+   "review": "Opsifier 是一个 Apache 2.0 协议的开源自托管控制面板，通过网页界面在自有服务器上部署应用与托管数据库，所有功能不区分付费层级。它以 Docker Swarm 运行工作负载、Traefik 处理路由，期望状态存于 SQLite。要求 Ubuntu/Debian 服务器（x86_64 或 arm64）、至少 2GB 内存及 80/443/3000 端口。1.0 版之前，新版本仍可能改变行为。",
+   "highlights": [
+    "支持从 Docker 镜像、Git 仓库、内联 Dockerfile 或上传压缩包部署应用，提供 30 余个现成模板与 Compose 栈部署",
+    "托管 Postgres、MySQL、MariaDB、MongoDB 和 Redis，支持定时备份到本地磁盘、SFTP、S3 兼容存储、Dropbox 或 Google Drive",
+    "提供多服务器管理、加密私有网络、域名 HTTPS 证书自动续期、双因素认证，以及命令行和 MCP server 访问同一 API"
+   ],
+   "use_cases": [
+    "在自己的服务器上通过网页界面部署和管理多个应用与 Compose 栈",
+    "托管项目数据库并配置定时备份、保留策略与恢复流程",
+    "通过一个面板管理多台服务器，在服务器间迁移项目或单个服务及其数据"
+   ]
+  },
+  "sha": "eb60033a0618",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "796cea295d12": {
+  "identity": {
+   "one_liner": "Rust 编写的对象图数据库，用点号路径遍历引用、以 OQL 语言读写数据",
+   "review": "Owl 是用 Rust 从零实现的对象图数据库（无 RocksDB/FFI），数据以互相引用的对象存储，查询时用点号路径代替 join。读写、规则、函数、事务统一由 OQL 语言表达；存储引擎自带 WAL、检查点、B-tree 索引与 HNSW 向量索引。提供 HTTP 服务、Go 客户端与 Rust 嵌入式 API，适合试验图式查询模型与单节点场景，README 明确其尚不可用于生产数据，不支持分布式与多写 MVCC。",
+   "highlights": [
+    "OQL 语言：读取、写入、规则、函数与事务均由同一种语言表达，引用可用点号路径双向遍历，无需手写 join",
+    "自研 Rust 存储引擎：包含 WAL、全量/增量检查点、崩溃恢复、标量 B-tree 索引与 HNSW 向量索引",
+    "提供 JSON over HTTP 的 owl-server、仅依赖标准库的 Go 客户端，以及 create_oql_runner 嵌入式 Rust API"
+   ],
+   "use_cases": [
+    "需要在查询中沿对象引用双向遍历（如订单到客户、客户到订单）的应用数据模型",
+    "在 Rust 程序中以嵌入式方式运行数据库并用 OQL 编程访问",
+    "研究数据库存储引擎、查询执行与语言一致性测试（仓库含 conformance 测试与对标 SQLite 的基准工作负载）"
+   ]
+  },
+  "sha": "796cea295d12",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

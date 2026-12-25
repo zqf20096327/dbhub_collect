@@ -4093,5 +4093,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "898a00773e47": {
+  "identity": {
+   "one_liner": "用 Rust 实现 PostgreSQL 线协议的库，用于构建兼容 PG 的服务端与客户端。",
+   "review": "pgwire 是一个实现 PostgreSQL Wire Protocol 的 Rust 库，供开发者为自己的数据服务编写 PG 兼容的服务端和客户端。服务端需实现启动处理器和查询处理器（SimpleQueryHandler 与 ExtendedQueryHandler）两个核心组件，基于 Tokio 提供 TCP/TLS 后端，支持 SCRAM、MD5、OAuth 等认证方式。协议本身不涉及 SQL 语义，流复制协议尚未实现。",
+   "highlights": [
+    "实现 PostgreSQL 3.0 及 3.2 协议消息格式，基于 Tokio 提供后端 TCP/TLS 服务器，支持 HAProxy PROXY protocol",
+    "支持多种认证机制：明文密码、MD5、SCRAM-SHA-256、SCRAM-SHA-256-PLUS 及 Postgres 18 的 OAuth",
+    "实现简单查询、扩展查询（Parse/Bind/Execute）、Copy-in/Copy-out/Copy-both、取消、事务状态等服务端 API，数据支持文本与二进制格式"
+   ],
+   "use_cases": [
+    "为自定义数据库或数据服务（时序库、OLAP 引擎、ETL 工具等）提供 PostgreSQL 协议接入层，使现有 PG 驱动和 psql 可直接连接",
+    "构建 Postgres 代理类组件（客户端 API 面向此类用途设计）",
+    "将嵌入式引擎（如 SQLite、GlueSQL）通过 PG 协议对外提供服务"
+   ]
+  },
+  "sha": "898a00773e47",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05eea005f5e4": {
+  "identity": {
+   "one_liner": "单二进制 Rust 自托管 Web 桌面，集文件、Docker、邮件与终端管理于一体",
+   "review": "RAST（Resource Administration & Storage Toolkit）以单个 Rust 二进制将 Linux 服务器变为浏览器内桌面环境，内置文件管理、邮件、终端、资源监控、Docker Compose 部署等应用，并通过 App Center 提供运行时与 AI 助手扩展。面向需要多人共用一台 Linux 服务器的管理员与家庭实验室用户。依赖 systemd，数据存于内嵌 SQLite，无需 Node.js 或外部数据库；目前处于 pre-1.0 阶段，API 与数据格式在升级前仍可能变动。",
+   "highlights": [
+    "内置 File Station、Mail、Terminal、Resource Monitor、Docker Compose 部署、Backup Center 与 Control Panel 等应用，前端嵌入二进制并内含 SQLite",
+    "App Center 提供经签名的运行时目录（Python、Go、Node.js、Rust、Java、.NET 等）及 RAST AI、RAST Browser、DB Studio 等应用，沙箱化运行",
+    "安全机制包含 Argon2id 密码、双因素认证、隔离的 Docker worker、路径穿越与符号链接逃逸检查、firewall/fail2ban 工具及完整活动日志"
+   ],
+   "use_cases": [
+    "为多人共用的 Linux 服务器提供浏览器端桌面式文件管理、终端与应用访问",
+    "在家庭服务器或 homelab 中集中管理 Docker Compose 服务栈与备份",
+    "通过 App Center 为各账户提供独立沙箱的代码运行时、数据库工具与 AI 助手"
+   ]
+  },
+  "sha": "05eea005f5e4",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f7bae2d7fd27": {
+  "identity": {
+   "one_liner": "自托管的JT/T 808/1078车队GPS与行车记录仪视频遥测服务器，含MCP接口",
+   "review": "Routly 是一个自托管（AGPL-3.0）的车队追踪与视频遥测服务器，接收 JT/T 808/1078、T/JSATL12（苏标）、Howen H 协议的 MDVR 摄像头以及 Teltonika 追踪器数据，通过 Docker Compose 在单台 2GB 内存的虚拟机上运行网关、Postgres 与网页控制台，提供实时视频、报警片段、行程报表、驾驶员卡与车载单元 .ddd 文件管理，并提供 52 个工具的 MCP 服务器供 AI 代理访问。README 注明项目处于早期阶段，一键安装脚本指向的主机尚未上线。",
+   "highlights": [
+    "支持 JT/T 808/1078、T/JSATL12 与 Howen H 协议设备，以及 Teltonika FMB/FMC/FMM/FMU 追踪器（Codec 8、8E、16，端口 5027）",
+    "存储并核对 .ddd 数字里程仪文件，检查欧盟根证书、计算 28/90 天到期提醒并导出检查用 ZIP",
+    "提供基于 29 项操作、三种角色的权限模型，TOTP 两步验证与 passkey 登录，操作写入审计日志"
+   ],
+   "use_cases": [
+    "在自有 Linux 虚拟机上托管使用 JT/T 808/1078 协议 MDVR 摄像头的车队定位与实时视频",
+    "混合接入无摄像头设备（Teltonika 追踪器）与摄像头设备，在同一地图和报表中查看",
+    "管理欧盟驾驶员卡与车载单元 .ddd 文件的下载、到期提醒与检查导出"
+   ]
+  },
+  "sha": "f7bae2d7fd27",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

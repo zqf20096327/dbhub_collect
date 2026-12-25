@@ -4225,5 +4225,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2089ff0bcf4e": {
+  "identity": {
+   "one_liner": "本地运行的多邮箱管理与验证码聚合工具，纯 Go 单文件服务端，无 AI 读信、无遥测。",
+   "review": "MailLite 是运行在本地（或 NAS/Docker）的邮件收发与验证码提取工具，服务端编译后为约 16～17 MB 的纯 Go 单文件，内嵌 React 前端与 SQLite FTS5 索引。它面向需要管理多个邮箱账号的用户，通过 IMAP、Microsoft Graph 与 OAuth2 拉取邮件，用本地正则提取 4～8 位验证码。邮件与凭据以 AES-256-GCM 加密存于本地 SQLite 数据库；默认仅监听本机 18888 端口，公网部署需配置口令与反代。提供 Wails v3 三端桌面客户端、Docker 镜像与 Web/PWA 界面，基于 MIT License 发布。",
+   "highlights": [
+    "支持 IMAP、Microsoft Graph 与 Google/Microsoft 原生 OAuth2 自动续期同步，内置 Gmail、Outlook、QQ 邮箱、网易等多个邮局预设，并可按账号配置代理",
+    "纯本地正则提取 4～8 位验证码与确认链接，提供长轮询接码 API（mht_* 只读令牌与 mhb_* 零正文子 Bot 令牌），支持 to/sender/after_id/wait/redact 等参数",
+    "提供 FTS5 全文检索与 from:/to:/has:/filename: 等搜索算子及 RE2 正则匹配，支持三栏与对话双视图、发信撤回、定时发送与多渠道通知（NTFY/Bark/Telegram Bot/Webhook）"
+   ],
+   "use_cases": [
+    "需要统一收发和管理多个邮箱账号（含批量粘贴导入与错峰验活）的本地或 NAS 自托管场景",
+    "注册验证、批量收验证码等自动化流程，通过长轮询接码 API 或子 Bot 令牌获取验证码而无需读取邮件正文",
+    "需要 PWA 移动扫码、桌面托盘拷码或多渠道推送通知的邮件验证码实时提醒场景"
+   ]
+  },
+  "sha": "2089ff0bcf4e",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "377042f2a6c8": {
+  "identity": {
+   "one_liner": "自托管文档归档，含 GoBD 模式、哈希链与保留期限管理",
+   "review": "Belegt 是一个自托管文档归档应用，用于存储邮件、电子发票（ZUGFeRD、XRechnung）、OCR 扫描件及其他文件，并提供不可变性机制：印章与哈希链存于 PostgreSQL，支持 RFC 3161 时间戳与 S3 Object Lock。面向德国个体经营者和小型企业，按 §147 AO 计算保留期限，到期删除需第二人确认。当前为 Beta 版，界面支持德/英文。",
+   "highlights": [
+    "支持多种数据入口：IMAP、JMAP、Microsoft 365、Google、SMTP 日志、PST、FTP 扫描仪及手动上传",
+    "印章与哈希链存储于 PostgreSQL，配合 RFC 3161 每日时间戳和可选 S3 Object Lock 实现不可变性",
+    "提供审计员访问（Z1）、数据载体导出（Z3 index.xml）、REST API、Webhooks、MCP 接口及 OpenID Connect 登录"
+   ],
+   "use_cases": [
+    "个体经营者和小型企业按德国法定期限归档发票、银行对账单和商业信函",
+    "税务审计场景：为审计员提供限定时间段的访问权限并生成数据载体和审计报告",
+    "集中归档公司邮箱（Microsoft 365、Google Workspace）中的邮件和电子发票"
+   ]
+  },
+  "sha": "377042f2a6c8",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f51483697002": {
+  "identity": {
+   "one_liner": "自托管家庭相册服务，将多来源照片合并为按日期与旅行组织的时间线，支持电视浏览。",
+   "review": "Our Days 是一个运行在家庭电脑上的照片相册服务，通过 Mac 应用（读取 Apple Photos、Google Takeout 和文件夹）或 Windows 应用（读取 Takeout 和文件夹）导入照片与视频，合并为按日期和事件组织的相册。系统在本地运行人脸识别、相似照片堆叠和文档筛选等模型，提供 /tv.html 电视界面、每日备份校验和去元数据的展示副本。README 标注当前为预览版，建议保留原始照片库并先测试备份恢复。",
+   "highlights": [
+    "支持 macOS 14+ 应用读取 Apple Photos、Google Takeout 和文件夹；Windows 应用读取 Takeout ZIP 和文件夹；浏览器可通过 /upload.html 上传",
+    "一次性下载 SHA-256 校验的模型（约 660 MB）后离线运行，提供人脸建议、相似照片堆叠和文档/截图/私密图片拦截功能",
+    "提供适配电视遥控器的 /tv.html 界面和 Samsung TV 启动器，展示副本去除 EXIF/GPS 元数据，每日备份经 restore_check.py 校验"
+   ],
+   "use_cases": [
+    "将分散在 Apple Photos、Google Takeout 和旧文件夹中的家庭照片合并到一个本地时间线，不使用云服务",
+    "在客厅电视上以遥控器浏览家庭相册",
+    "在家庭服务器上对照片进行本地化整理（人物建议、相似照片堆叠、文档与私密图片拦截）"
+   ]
+  },
+  "sha": "f51483697002",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4034,5 +4034,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "10d01709e4d6": {
+  "identity": {
+   "one_liner": "基于 Kotlin 领域模型的事件溯源 CQRS 框架，编译期生成全栈服务契约",
+   "review": "Wow 是一个面向 Kotlin 与 TypeScript 的事件溯源/CQRS 框架。开发者用 Kotlin 编写聚合模型，通过 KSP 编译期生成 Manifest，据此驱动 HTTP API、OpenAPI 3.1、TypeScript 客户端与部署清单；事件日志写入 PostgreSQL 或 MongoDB，并经 Kafka 订阅分发，投影与快照均可从日志重建。适合采用 DDD 并需要前后端契约一致性的团队。要求 Java 21+、Spring Boot 4.2.1；10.0 处于预发布，稳定版为 v9。",
+   "highlights": [
+    "KSP 在编译期从聚合模型生成 HTTP 路由、校验、OpenAPI 3.1、TypeScript 客户端及 Helm/Dockerfile 交付物，并通过 checkWowManifest 在 CI 中检测破坏性变更",
+    "事件日志作为唯一写入通道（无需 outbox 表），订阅基于 checkpoint 跟踪与租约重平衡，支持经 Kafka 的跨上下文事件流与失败聚合隔离账本",
+    "提供多跳 WaitPlan/SSE 等待机制、可配置数据工作台（View Engine）、面向 MCP 的 AI 工具包及七个 Agent Skills"
+   ],
+   "use_cases": [
+    "以 DDD/CQRS 方式构建 Kotlin 后端服务，使用 PostgreSQL 或 MongoDB 做事件存储、Kafka 做跨上下文通信",
+    "前端通过生成的强类型 TypeScript 命令/查询客户端（含 React hooks）消费后端领域 API",
+    "基于 ClickHouse 数据集与 View Engine 搭建可配置的数据看板，或通过 wow-ai-tools 为 AI 助手提供带审批门的领域工具"
+   ]
+  },
+  "sha": "10d01709e4d6",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4bbbfd4026f5": {
+  "identity": {
+   "one_liner": "Java 事务性发件箱库，借 PostgreSQL 与 Kafka 实现有序事件投递",
+   "review": "Tandem 是一个实现 Transactional Outbox Pattern 的 Java 库：业务事务内将事件写入 outbox 表，由独立的 relay 轮询并以 at-least-once、按 aggregate 保序的方式发布到 Kafka，不依赖 CDC 或 Kafka Connect。面向需要避免双写问题的 Java/Spring Boot 微服务开发者。提供 Spring Boot 自动配置、Admin API、CLI 与 JPA/Modulith 示例；要求 Java 17+、PostgreSQL 与 Kafka，重复投递需消费方幂等处理。",
+   "highlights": [
+    "同一事务内写入领域变更与 outbox 行，由 relay 轮询发布到 Kafka，at-least-once 且按 aggregate 保序",
+    "提供 Spring Boot 自动配置、Admin API（查询/重放/丢弃）及 tandem-cli 命令行工具",
+    "内置 Micrometer 指标与 OpenTelemetry 追踪，附多个可运行的示例项目（Testcontainers、JPA、Spring Modulith）"
+   ],
+   "use_cases": [
+    "微服务中需要将数据库变更以事件形式可靠发布到 Kafka 的场景",
+    "希望不引入 CDC/Kafka Connect 额外基础设施而实现发件箱模式的项目",
+    "需要按聚合键保持事件顺序、并要求消费方幂等的事件驱动架构"
+   ]
+  },
+  "sha": "4bbbfd4026f5",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "216bb0fb07c1": {
+  "identity": {
+   "one_liner": "Rust 编写的开源桌面浏览器，基于系统 WebView 并内置内容拦截与 MCP 自动化",
+   "review": "Bun 是一个面向 Windows 10/11 x64 和 Linux x64 的开源桌面浏览器，使用 Rust 与 Dioxus 开发，通过 Wry 调用系统 WebView（Windows 上为 WebView2，Linux 上为 WebKitGTK 4.1）。书签、历史和设置存储于本地 SQLite 文件，无需账号。内置 Shield 拦截（7 个过滤列表）、可选 Tor 路由、睡眠标签页和 MCP 服务器（默认关闭，需 --mcp 启动）。提供便携版、deb/rpm/AppImage 等安装方式，支持 30 种界面语言。",
+   "highlights": [
+    "内置 Shield 内容拦截，包含 7 个过滤列表，支持手动选择页面元素隐藏（Ctrl+Shift+E），Windows 上还可阻止自动弹窗",
+    "Secure DNS 与 Tor 路由为可选功能，默认关闭；提供独立隐私进程（--ephemeral，需 Tor）与一次性标签页",
+    "内置 MCP 服务器，支持 stdio 和 HTTP/SSE 两种传输方式，可与本地 MCP 客户端配合自动化浏览"
+   ],
+   "use_cases": [
+    "希望在 Windows 或 Linux 上使用基于系统 WebView 的本地浏览器，且书签历史不出本机的用户",
+    "需要内容拦截、Secure DNS 或 Tor 路由等隐私控制选项的桌面浏览场景",
+    "通过 MCP 客户端（如 Claude Desktop）以 stdio 或 HTTP 端点驱动浏览器窗口执行页面操作的开发自动化"
+   ]
+  },
+  "sha": "216bb0fb07c1",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

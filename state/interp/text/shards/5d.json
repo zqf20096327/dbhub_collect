@@ -4119,5 +4119,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c016b28c5980": {
+  "identity": {
+   "one_liner": "基于 Kafka、Debezium 与 ksqlDB 的 MySQL 到 Elasticsearch 数据流实验项目",
+   "review": "该项目通过 Docker Compose 编排 MySQL、Kafka、Kafka Connect、Schema Registry、ksqlDB 与 Elasticsearch，演示变更数据捕获流水线：research-service 以 REST API 写入 MySQL，Debezium Source Connector 监听变更推送到 Kafka，ksqlDB 对多个主题执行 join 生成新主题，Sink Connector 和 kafka-research-consumer 将消息写入 Elasticsearch。需 Java 25 及以上，构建后 Avro 插件生成 ReviewMessage 类。",
+   "highlights": [
+    "包含 Debezium MySQL Source Connector、三个 Elasticsearch Sink Connector 及 ksqlDB join 脚本的完整配置文件与创建命令",
+    "research-service 提供 REST API（含 Swagger）管理 Institutes、Articles、Researchers、Reviews，并可加载或关闭示例数据",
+    "使用 Avro 与 Schema Registry 管理消息模式，并通过 Maven 插件生成 Java 类；附 Kafka Topics、Kafka Connect、Schema Registry 的 UI 访问地址"
+   ],
+   "use_cases": [
+    "学习或验证 Kafka Connect、Debezium CDC 与 ksqlDB 流处理的工作流程",
+    "作为 MySQL 变更同步到 Elasticsearch 的端到端演示参考",
+    "本地实验多组件数据管道的搭建与调试"
+   ]
+  },
+  "sha": "c016b28c5980",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2aa29a081b15": {
+  "identity": {
+   "one_liner": "自托管的 AI 工具共享记忆与工具枢纽，基于 MCP 协议连接",
+   "review": "palaia 是一个部署在用户自有硬件上的中枢服务，让 Claude、ChatGPT、Codex、Gemini 等 MCP 客户端共享同一份记忆与工具集。记忆以纯 Markdown 文件存储，支持从约 40 个工具导入既有笔记；工具插件装一次即可供所有已连接应用使用，并集中托管 API 密钥。当前 v3 为候选版本（3.0.0-rc24），需通过 Docker 运行。",
+   "highlights": [
+    "多个 MCP 客户端连接一个枢纽，共享以纯 Markdown 文件存储的记忆",
+    "提供插件系统，含浏览器、金融数据、X 等内置插件，可按地址接入其他 MCP 服务器",
+    "凭证托管机制：API 密钥由服务端注入请求，客户端不接触密钥"
+   ],
+   "use_cases": [
+    "在 NAS、树莓派或自有服务器上为多个 AI 应用建立共享记忆库",
+    "需要多台设备上的 AI 会话交接任务、协同工作的场景",
+    "希望集中管理 API 密钥与代理规则、避免多处重复配置的自托管环境"
+   ]
+  },
+  "sha": "2aa29a081b15",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d6aea0cb4f9": {
+  "identity": {
+   "one_liner": "面向寄宿制学校的多租户宿舍管理平台，基于 Next.js 14 + Prisma + TiDB。",
+   "review": "Dorm-Master 是一个面向肯尼亚中学的多租户寄宿与宿舍管理平台，由单一学校试点项目演进而来。平台提供学生与床位 CRUD、自动床位分配、值日排班、审计日志及 Excel/打印报表，支持 admin、dorm_master 等角色。多租户通过 Prisma 代理注入 schoolId、复合主键与 JWT 会话实现。注意：订阅管理相关 API 与界面已实现，但订阅状态并未对任何功能做门控，也没有在线支付流程。",
+   "highlights": [
+    "提供批量自动床位分配器（支持提交前预览）及特殊学生单床规则：requiresSingleBed 学生优先分配 single 或 lower_odd 床位，不分配 upper_even 床位",
+    "支持学生批量 CSV/Excel 上传、7 种报表类型（含打印布局与 .xlsx 导出）、值日排班与批量清洁人员指派",
+    "实现租户隔离机制：tenantDb Prisma 代理在每条查询注入 schoolId，复合主键 @@id([schoolId, stAdmNo]) 阻止跨校关联，ESLint 阻止认证与超管路由之外的 unsafeDb 导入"
+   ],
+   "use_cases": [
+    "需要替代纸质或单机 Access 数据库记录、进行多宿舍床位与寄宿管理的学校",
+    "需要按角色控制访问范围（含宿舍范围限定）并保留不可变审计日志的寄宿运营场景",
+    "管理多所学校、执行开通/停用与跨校统计的平台超管运营场景（订阅手动授予，无在线支付）"
+   ]
+  },
+  "sha": "2d6aea0cb4f9",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

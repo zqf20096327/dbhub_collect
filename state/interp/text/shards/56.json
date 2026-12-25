@@ -4106,5 +4106,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4390a117f766": {
+  "identity": {
+   "one_liner": "单文件表格编辑器，表格/视图/仪表盘存于一个 .ktable 文件，人与 AI agent 共同编辑",
+   "review": "Kition Table 是一个可嵌入网页的表格编辑器，一个 .ktable 文件（ZIP 格式）包含表格、类型化字段、多种视图和仪表盘。Rust 引擎编译为 WebAssembly 在浏览器中运行，也可 headless 运行并通过 kition CLI 以 MCP 工具形式供 AI agent 使用；每次写入都附带读取时的版本号，基于过期版本的写入会被拒绝而非覆盖。适合需要在自己应用中嵌入表格编辑、或让 agent 操作表格文件的团队。",
+   "highlights": [
+    "支持类型化字段（文本、数字、日期、单/多选、评分、附件）、表间链接、lookup、rollup、公式，以及 grid、kanban、gallery、calendar 四种视图和含图表的仪表盘",
+    "Rust 引擎编译为 WebAssembly，在 Web Worker 中运行编辑器，同一引擎可 headless 服务 agent；写入带 revision 检查（basis 参数），冲突时拒绝写入",
+    "通过 MCP 工具（table_inspect、table_run、table_check 等）供任意 MCP 客户端读写表格文件；CSV/TSV/Excel/ODS 可导入，表格可导出为 CSV 和 Markdown"
+   ],
+   "use_cases": [
+    "在自有网页应用中嵌入表格编辑器，由宿主页面通过 @kition/sdk 提供读写函数，编辑器运行在沙箱化的独立 origin 上",
+    "让 AI agent（Claude、Cursor、Codex 等）通过 kition CLI 的 MCP 服务读取和编辑文件夹中的 .ktable 文件",
+    "管理带 kanban 视图的销售管道、内容日历等数据，仪表盘随记录变化保持更新"
+   ]
+  },
+  "sha": "4390a117f766",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc79f98a4117": {
+  "identity": {
+   "one_liner": "DSH 插件，将指标定义与表关系存入本地语义库以辅助生成只读 SQL。",
+   "review": "这是一个 DeepSeek Harness（DSH）的语义层插件，用于在本地语义库中保存指标定义、表关系与业务规则，聊天时选中该库后由 agent 参考定义生成并执行只读 SQL。用户可导入 CSV/Excel 或通过 19 种数据库连接接入自有数据；指标需人工确认，插件不自动校验业务定义，且不做跨源连接。适合需要统一业务口径并基于自有数据库做自然语言问数的 DSH 用户。",
+   "highlights": [
+    "支持导入本地 CSV/Excel（生成只读 SQLite 快照）以及 19 种数据库连接选项，包括 SQLite、MySQL、PostgreSQL、ClickHouse、Snowflake、BigQuery 等",
+    "在语义库中记录指标定义、行含义、业务时间字段、连接键与基数，聊天中选中库后供 agent 在生成 SQL 前查用",
+    "仅执行单条 SELECT/WITH 查询，默认结果上限 100 行（可配置至 500 行）；数据库权限为安全边界"
+   ],
+   "use_cases": [
+    "在 DSH 聊天中以自然语言查询业务数据库，如按渠道统计新用户数",
+    "在语义库中统一定义业务指标（如“新用户”），供多个会话复用同一口径",
+    "导入本地 CSV/Excel 文件生成只读快照进行分析查询"
+   ]
+  },
+  "sha": "bc79f98a4117",
+  "source": "readme",
+  "generated_at": "2026-12-25",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
