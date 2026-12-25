@@ -3100,41 +3100,48 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-23T01:09:08Z",
+  "collected_at": "2026-12-25T03:41:54Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-22",
+  "pushed_at": "2026-12-24",
   "stars": 16,
   "tree": {
-   "sha": "7ef1ee1f11e79dca19c2546f82b6b8725e5746d8",
-   "etag": "W/\"88751f77c927bec3740db7886fdf8f7ed40becf8f216f764635c1b51eef40d83\"",
+   "sha": "896272e23e89d4de21e170a195af3c4dd0f77a88",
+   "etag": "W/\"63099bd71b5807f89fa42072acf2edc507ff2685cd6ded2f7357dbf51b80fe6e\"",
    "truncated": false,
-   "path_count": 1274,
+   "path_count": 1968,
    "matched": [
     "pom.xml",
     "common/pom.xml",
+    "dbInstall/package.json",
+    "dbInstall/pom.xml",
     "dbcli/pom.xml",
     "dbdesk/package.json",
     "dbdesk/pom.xml",
     "dbdriver/pom.xml",
+    "dbflink-sinker/pom.xml",
+    "dbmoraine/pom.xml",
     "dbproxy/pom.xml",
     "dbserver/pom.xml",
     "dbsyncer/pom.xml",
     "docs/pom.xml",
-    "offline-package-maven-plugin/pom.xml",
+    "installer-framework/pom.xml",
     "plsql/pom.xml",
     "plugin-example/pom.xml",
     "plugin/pom.xml",
     "release/pom.xml",
-    "scheduler/pom.xml"
+    "scheduler/pom.xml",
+    "installer-framework/example/pom.xml",
+    "tools/cluster-poc/moraine-probe/pom.xml",
+    "tools/cluster-poc/s3-conformance/pom.xml"
    ]
   },
   "files": [
    {
     "path": "pom.xml",
     "kind": "dep",
-    "blob_sha": "2825c9ef8d776799071830388adf43aa10ea35f6",
+    "blob_sha": "53dcaaa081c4c080303a74621c9a6b584127c0cc",
     "ecosystem": "maven",
-    "bytes": 16801,
+    "bytes": 17823,
     "names": [
      "org.slf4j:slf4j-api",
      "io.netty:netty-bom",
@@ -3164,38 +3171,24 @@
    {
     "path": "common/pom.xml",
     "kind": "dep",
-    "blob_sha": "fd30c4474cf04343a4e92882940c502c60f89981",
+    "blob_sha": "ccdc66413eb66e675f79882c2646e8d786ac3b6d",
     "ecosystem": "maven",
-    "bytes": 2894,
+    "bytes": 3795,
     "names": [
      "com.alibaba.fastjson2:fastjson2",
-     "org.springframework:spring-core"
+     "org.springframework:spring-core",
+     "io.javalin:javalin",
+     "io.javalin.community.openapi:javalin-openapi-plugin",
+     "io.javalin.community.openapi:javalin-swagger-plugin"
     ]
    },
    {
-    "path": "dbcli/pom.xml",
+    "path": "dbInstall/package.json",
     "kind": "dep",
-    "blob_sha": "f76b41d4f5e3d4c0c9d21efb10bbcf91eba0cdfd",
-    "ecosystem": "maven",
-    "bytes": 16991,
-    "names": [
-     "org.robotslacker:slackerdb-common",
-     "org.robotslacker:slackerdb-plsql",
-     "org.robotslacker:slackerdb-dbdriver",
-     "com.github.mwiede:jsch",
-     "info.picocli:picocli",
-     "org.jline:jline",
-     "org.xerial:sqlite-jdbc"
-    ]
-   },
-   {
-    "path": "dbdesk/package.json",
-    "kind": "dep",
-    "blob_sha": "85d8a4ee3d8791a19f8c0c8a0c9da6c449f854dd",
+    "blob_sha": "ea61bc63ea4946fab924301c57d952132296218a",
     "ecosystem": "npm",
-    "bytes": 6040,
+    "bytes": 5743,
     "names": [
-     "@codemirror/lang-sql",
      "@vaadin/aura",
      "@vaadin/common-frontend",
      "@vaadin/react-components",
@@ -3203,9 +3196,7 @@
      "@vaadin/vaadin-lumo-styles",
      "@vaadin/vaadin-themable-mixin",
      "@vaadin/vaadin-usage-statistics",
-     "codemirror",
      "date-fns",
-     "echarts",
      "lit",
      "react",
      "react-dom",
@@ -3237,9 +3228,87 @@
     ]
    },
    {
+    "path": "dbInstall/pom.xml",
+    "kind": "dep",
+    "blob_sha": "80d4f22eca69cb2b1466b8c3d3a45b6d13df47d8",
+    "ecosystem": "maven",
+    "bytes": 3705,
+    "names": [
+     "com.vaadin:vaadin-bom",
+     "org.robotslacker:installer-framework",
+     "org.duckdb:duckdb_jdbc"
+    ]
+   },
+   {
+    "path": "dbcli/pom.xml",
+    "kind": "dep",
+    "blob_sha": "79baa83f5ff3bee3d82308ab74991a7f07564058",
+    "ecosystem": "maven",
+    "bytes": 16991,
+    "names": [
+     "org.robotslacker:slackerdb-common",
+     "org.robotslacker:slackerdb-plsql",
+     "org.robotslacker:slackerdb-dbdriver",
+     "com.github.mwiede:jsch",
+     "info.picocli:picocli",
+     "org.jline:jline",
+     "org.xerial:sqlite-jdbc"
+    ]
+   },
+   {
+    "path": "dbdesk/package.json",
+    "kind": "dep",
+    "blob_sha": "53135934e66fed674ab054c787ca61200c2515b5",
+    "ecosystem": "npm",
+    "bytes": 6240,
+    "names": [
+     "@codemirror/lang-sql",
+     "@vaadin/aura",
+     "@vaadin/common-frontend",
+     "@vaadin/react-components",
+     "@vaadin/vaadin-development-mode-detector",
+     "@vaadin/vaadin-lumo-styles",
+     "@vaadin/vaadin-themable-mixin",
+     "@vaadin/vaadin-usage-statistics",
+     "codemirror",
+     "date-fns",
+     "echarts",
+     "gridstack",
+     "lit",
+     "react",
+     "react-dom",
+     "react-router",
+     "write-excel-file"
+    ],
+    "dev": [
+     "@babel/core",
+     "@babel/plugin-transform-react-jsx-development",
+     "@babel/preset-react",
+     "@babel/types",
+     "@preact/signals-react",
+     "@preact/signals-react-transform",
+     "@rolldown/plugin-babel",
+     "@rollup/plugin-replace",
+     "@rollup/pluginutils",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "@typescript/native",
+     "@vitejs/plugin-react",
+     "magic-string",
+     "rollup-plugin-brotli",
+     "rollup-plugin-visualizer",
+     "strip-css-comments",
+     "transform-ast",
+     "typescript",
+     "vite",
+     "vite-plugin-checker"
+    ]
+   },
+   {
     "path": "dbdesk/pom.xml",
     "kind": "dep",
-    "blob_sha": "59568c790343aec61a6ebb4aa0249db52da03a21",
+    "blob_sha": "a4cea62a9d2ad1c203618a1eef2169809627bafc",
     "ecosystem": "maven",
     "bytes": 6293,
     "names": [
@@ -3256,9 +3325,9 @@
    {
     "path": "dbdriver/pom.xml",
     "kind": "dep",
-    "blob_sha": "dfdfd4ea8b31331d868173e2b8ec30aed9d9e4a4",
+    "blob_sha": "17699318536c15c0b2b839a8356cb56a72a2b79e",
     "ecosystem": "maven",
-    "bytes": 5207,
+    "bytes": 5431,
     "names": [
      "org.checkerframework:checker-qual",
      "org.osgi:org.osgi.framework",
@@ -3270,16 +3339,60 @@
     ]
    },
    {
+    "path": "dbflink-sinker/pom.xml",
+    "kind": "dep",
+    "blob_sha": "488e981f2adfc353db4180d4ffbb1cbb5d4100c3",
+    "ecosystem": "maven",
+    "bytes": 13163,
+    "names": [
+     "org.robotslacker:slackerdb-dbdriver",
+     "com.ongres.scram:scram-client",
+     "org.apache.flink:flink-core",
+     "org.apache.flink:flink-runtime",
+     "org.apache.flink:flink-streaming-java",
+     "org.apache.flink:flink-table-common",
+     "org.slf4j:slf4j-api",
+     "com.alibaba.fastjson2:fastjson2",
+     "commons-io:commons-io",
+     "ch.qos.logback:logback-core",
+     "ch.qos.logback:logback-classic",
+     "org.junit.jupiter:junit-jupiter-params",
+     "org.robotslacker:slackerdb-dbserver",
+     "org.apache.flink:flink-clients",
+     "org.apache.flink:flink-connector-datagen",
+     "org.apache.flink:flink-table-api-java-bridge",
+     "org.apache.flink:flink-table-planner-loader",
+     "org.apache.flink:flink-table-runtime"
+    ]
+   },
+   {
+    "path": "dbmoraine/pom.xml",
+    "kind": "dep",
+    "blob_sha": "55766e5170a3ba8f1a44a238d16f9cd0509103b7",
+    "ecosystem": "maven",
+    "bytes": 2319,
+    "names": [
+     "software.amazon.awssdk:bom",
+     "org.robotslacker:slackerdb-common",
+     "software.amazon.awssdk:s3",
+     "software.amazon.awssdk:url-connection-client",
+     "com.alibaba.fastjson2:fastjson2",
+     "org.slf4j:slf4j-api"
+    ]
+   },
+   {
     "path": "dbproxy/pom.xml",
     "kind": "dep",
-    "blob_sha": "c79a12a4fb4dfd5d42092be1f3c0b441dda88cf4",
+    "blob_sha": "47012cae5e89a96831af81738456df2823773941",
     "ecosystem": "maven",
-    "bytes": 8931,
+    "bytes": 9379,
     "names": [
      "org.robotslacker:slackerdb-common",
      "org.robotslacker:slackerdb-dbserver",
      "io.netty:netty-all",
      "io.javalin:javalin-bundle",
+     "io.javalin.community.openapi:javalin-openapi-plugin",
+     "io.javalin.community.openapi:javalin-swagger-plugin",
      "com.github.oshi:oshi-core",
      "org.springframework.boot:spring-boot-starter-test",
      "org.springframework.boot:spring-boot-jdbc"
@@ -3288,15 +3401,16 @@
    {
     "path": "dbserver/pom.xml",
     "kind": "dep",
-    "blob_sha": "0a83b0a951ed7ac236d4a9711db5552738225ae8",
+    "blob_sha": "9c644961ac8eb07edf1b8e581a6465a8548e2229",
     "ecosystem": "maven",
-    "bytes": 17979,
+    "bytes": 19629,
     "names": [
      "org.robotslacker:slackerdb-scheduler",
      "org.robotslacker:slackerdb-dbsyncer",
      "org.postgresql:postgresql",
      "org.robotslacker:slackerdb-dbcli",
      "org.robotslacker:slackerdb-common",
+     "org.robotslacker:slackerdb-dbmoraine",
      "org.robotslacker:slackerdb-dbdriver",
      "org.robotslacker:slackerdb-plsql",
      "org.robotslacker:slackerdb-plugin",
@@ -3306,11 +3420,14 @@
      "com.zaxxer:HikariCP",
      "org.antlr:antlr4-runtime",
      "io.javalin:javalin-bundle",
+     "io.javalin.community.openapi:javalin-openapi-plugin",
+     "io.javalin.community.openapi:javalin-swagger-plugin",
      "org.eclipse.jetty.websocket:jetty-websocket-jetty-api",
      "org.java-websocket:Java-WebSocket",
      "com.github.ben-manes.caffeine:caffeine",
      "net.jodah:expiringmap",
      "com.github.oshi:oshi-core",
+     "io.modelcontextprotocol.sdk:mcp",
      "org.springframework.boot:spring-boot-starter-test",
      "org.springframework.boot:spring-boot-jdbc"
     ]
@@ -3318,7 +3435,7 @@
    {
     "path": "dbsyncer/pom.xml",
     "kind": "dep",
-    "blob_sha": "f0f8946ec409548ea4a44a50a46b618615a69223",
+    "blob_sha": "b6c7a8f050cd7bec790c1922dc0f34229521b9d5",
     "ecosystem": "maven",
     "bytes": 5065,
     "names": [
@@ -3336,9 +3453,9 @@
    {
     "path": "docs/pom.xml",
     "kind": "dep",
-    "blob_sha": "e60bfc0bcab4452b6bba26b8ff9d92002c0e5904",
+    "blob_sha": "798363bf59f3369611f47e0bb2a5175b81e87d7e",
     "ecosystem": "maven",
-    "bytes": 11080,
+    "bytes": 11587,
     "names": [
      "org.asciidoctor:asciidoctorj-pdf",
      "org.jruby:jruby-core",
@@ -3346,27 +3463,25 @@
     ]
    },
    {
-    "path": "offline-package-maven-plugin/pom.xml",
+    "path": "installer-framework/pom.xml",
     "kind": "dep",
-    "blob_sha": "c6bb4937b8b7214120aedb84af7466a64500ab27",
+    "blob_sha": "1efed8daee01ae065c4fed4e10cc6ca172f17f39",
     "ecosystem": "maven",
-    "bytes": 4276,
+    "bytes": 2905,
     "names": [
-     "org.apache.maven:maven-plugin-api",
-     "org.apache.maven:maven-core",
-     "org.apache.maven:maven-model",
-     "org.apache.maven:maven-artifact",
-     "org.apache.maven.resolver:maven-resolver-api",
-     "org.apache.maven.resolver:maven-resolver-util",
-     "org.apache.maven.plugin-tools:maven-plugin-annotations",
-     "com.fasterxml.jackson.core:jackson-databind",
-     "org.junit.jupiter:junit-jupiter"
+     "com.vaadin:vaadin-bom",
+     "org.yaml:snakeyaml",
+     "com.github.mwiede:jsch",
+     "org.slf4j:slf4j-api",
+     "com.vaadin:vaadin-spring-boot-starter",
+     "org.springframework.boot:spring-boot-starter-web",
+     "com.vaadin:vaadin-dev"
     ]
    },
    {
     "path": "plsql/pom.xml",
     "kind": "dep",
-    "blob_sha": "1ab32a65d4a4083b5efb76902bd76a6875cd7d7c",
+    "blob_sha": "e5f41bf7c27c7fc298f9bc218b30c474f9273fdf",
     "ecosystem": "maven",
     "bytes": 5867,
     "names": [
@@ -3379,9 +3494,9 @@
    {
     "path": "plugin-example/pom.xml",
     "kind": "dep",
-    "blob_sha": "593e9319760973792c19634a904b528ae34745fc",
+    "blob_sha": "fe15c6e441bab80acf06338ff8a2b0be366baf9c",
     "ecosystem": "maven",
-    "bytes": 14178,
+    "bytes": 14190,
     "names": [
      "ch.qos.logback:logback-core",
      "ch.qos.logback:logback-classic",
@@ -3397,9 +3512,9 @@
    {
     "path": "plugin/pom.xml",
     "kind": "dep",
-    "blob_sha": "e6b30a07956822a7b2c22dd32816cb8cdec36e35",
+    "blob_sha": "d226b670edb6f3bb977d8311595786ab6440bc64",
     "ecosystem": "maven",
-    "bytes": 2992,
+    "bytes": 2892,
     "names": [
      "io.javalin:javalin-bundle",
      "org.duckdb:duckdb_jdbc",
@@ -3409,16 +3524,16 @@
    {
     "path": "release/pom.xml",
     "kind": "dep",
-    "blob_sha": "00b9442ffd06223d4c98300ecce73106af7a5af6",
+    "blob_sha": "15256f88ccdc963fcc658f70acf6c0ef14516fff",
     "ecosystem": "maven",
     "bytes": 3802
    },
    {
     "path": "scheduler/pom.xml",
     "kind": "dep",
-    "blob_sha": "842c814411d2254d91514831886add5a42e3b198",
+    "blob_sha": "f5b51d04bd1827a74baab5135116f3462de625c2",
     "ecosystem": "maven",
-    "bytes": 8587,
+    "bytes": 8599,
     "names": [
      "org.robotslacker:slackerdb-dbcli",
      "ch.qos.logback:logback-core",
@@ -3430,20 +3545,56 @@
      "com.alibaba.fastjson2:fastjson2",
      "org.projectlombok:lombok"
     ]
+   },
+   {
+    "path": "installer-framework/example/pom.xml",
+    "kind": "dep",
+    "blob_sha": "c10ea8d40029f4fe543816158418ca30315ea5ed",
+    "ecosystem": "maven",
+    "bytes": 2800,
+    "names": [
+     "com.vaadin:vaadin-bom",
+     "org.robotslacker:installer-framework"
+    ]
+   },
+   {
+    "path": "tools/cluster-poc/moraine-probe/pom.xml",
+    "kind": "dep",
+    "blob_sha": "759fcafd9161e75d2e551bcc7a045c9e6f6524f4",
+    "ecosystem": "maven",
+    "bytes": 2058,
+    "names": [
+     "org.duckdb:duckdb_jdbc"
+    ]
+   },
+   {
+    "path": "tools/cluster-poc/s3-conformance/pom.xml",
+    "kind": "dep",
+    "blob_sha": "4c3d7647f2b82016b1c3123c6e2f3082531c1be7",
+    "ecosystem": "maven",
+    "bytes": 3368,
+    "names": [
+     "software.amazon.awssdk:bom",
+     "software.amazon.awssdk:s3",
+     "software.amazon.awssdk:url-connection-client",
+     "org.slf4j:slf4j-nop"
+    ]
    }
   ],
   "clues": {
-   "changelog": [],
+   "changelog": [
+    "ChangeLog.md"
+   ],
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": [
     "dbdriver/README.md",
     "dbdriver/pom.xml",
-    "offline-package-maven-plugin/README.md",
-    "offline-package-maven-plugin/pom.xml",
     "plugin-example/README.adoc",
     "plugin-example/pom.xml",
     "plugin/pom.xml",
+    "docs/en/16-plugins.adoc",
+    "dbdriver/src/assembly/fat-jar.xml",
     "plugin-example/src/main/resources/plugin.properties",
     "dbcli/src/main/resources/META-INF/services/java.sql.Driver",
     "dbdriver/src/main/resources/META-INF/services/java.sql.Driver",
@@ -8937,13 +9088,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T04:09:18Z",
+  "collected_at": "2026-12-25T03:12:45Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-24",
   "stars": 230,
   "tree": {
-   "sha": "4ff360fb987756cba312b8230809978ad602e85a",
-   "etag": "W/\"530fe54359537381aa0eb8a82b9ed9936e879dccb5e52069deddd1b33011cbad\"",
+   "sha": "b8bdb5f641098730f8a5794cd38d73a41b816583",
+   "etag": "W/\"240b2d2dab86a2109dcd011b55c418082262ac9f50c1ead455bef0b65a3b7d31\"",
    "truncated": false,
    "path_count": 26,
    "matched": [
@@ -8957,13 +9108,13 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "5faa1c35a1c8032e803c69c523b029597f8e5f9f",
+    "blob_sha": "fd69a87423252c0f79bb3f0f32fef87aed87af9a",
     "ecosystem": "pyproject",
     "bytes": 1531,
     "names": [
      "fastcore",
      "apswutils",
-     "0.2.7"
+     "0.2.9"
     ]
    },
    {
@@ -11593,13 +11744,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T03:53:42Z",
+  "collected_at": "2026-12-25T03:41:56Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-24",
   "stars": 16,
   "tree": {
-   "sha": "5ead51cb6aa8ece0cc9f75a13b6308d1a4653975",
-   "etag": "W/\"00a1c642e1f613ceb7ed9c02eaa63635feae3a1e8ce383dc66186eabb4a7ff83\"",
+   "sha": "9c5efb8554db8f76481db4eed04750587b58f6f5",
+   "etag": "W/\"bfb790fe6bcefee15b8e0638552d11c8335b5281aed46d39a9abaa1cfa3de8e1\"",
    "truncated": false,
    "path_count": 147,
    "matched": [
@@ -12635,13 +12786,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T03:55:00Z",
+  "collected_at": "2026-12-25T03:43:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-24",
   "stars": 14,
   "tree": {
    "sha": "d95172202ac952a4fe648ff46af248cd97e1f835",
-   "etag": "W/\"2be614e7a2932a109bae0f44cc89d7a00e88ff8bc57997670e5e3f7e8cf85834\"",
+   "etag": "W/\"53327c5fb3aa5a1a42f3b0f514e4c831101b58ff8cc3192e49c5e31ff3d2f8ce\"",
    "truncated": false,
    "path_count": 322,
    "matched": [
@@ -14084,15 +14235,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T03:16:55Z",
+  "collected_at": "2026-12-25T03:05:18Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-24",
   "stars": 718,
   "tree": {
-   "sha": "cf0058a52c5a5db502a00eefa26ac604a20f4a0b",
-   "etag": "W/\"4ccc40d295622a9016de5c48b3698b9b212d25091d11127b37b9942c650bda4d\"",
+   "sha": "628e305526985cba951d35d63666362f15503981",
+   "etag": "W/\"6932d33aa5032dc3d77b022b8e75f9106ca0bd216bce935d7606651fcc64e80f\"",
    "truncated": false,
-   "path_count": 1087,
+   "path_count": 1088,
    "matched": [
     "Cargo.toml",
     "icechunk-arrow-object-store/Cargo.toml",
@@ -14624,15 +14775,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T03:20:51Z",
+  "collected_at": "2026-12-25T03:09:45Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-24",
   "stars": 362,
   "tree": {
-   "sha": "5e8e4985b510781efff9e2eb33b5e29ca38c5724",
-   "etag": "W/\"b282a915bc463b6df637f4349685916144cd4b30323a5e2d427b0013e6521247\"",
+   "sha": "a885b545fd7ca4f3ec6b39980ffae1bff433273a",
+   "etag": "W/\"71a80d9ebdb0c590e46cb0e9f2174ea01fc9d6ed5efb7e11c65f9e36002c909c\"",
    "truncated": false,
-   "path_count": 6230,
+   "path_count": 6258,
    "matched": [
     "go.mod",
     "canopy/package.json",
@@ -17439,13 +17590,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T04:02:34Z",
+  "collected_at": "2026-12-25T03:50:55Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-24",
   "stars": 6,
   "tree": {
    "sha": "3dcdc528295a6c2c2e3e0bed60c889a24edce47c",
-   "etag": "W/\"59c0d49f3823323178f72bfa3f88c2e2415e25cc9f5386ba44696f8ebb12b007\"",
+   "etag": "W/\"39427c286390558a9611c0ce9889aac15e8ba7df1af3385c57dd1cb58e63ced7\"",
    "truncated": false,
    "path_count": 782,
    "matched": [
@@ -17587,7 +17738,8 @@
    ],
    "matrix_urls": [
     "https://jim-nestjs-admin.github.io/doc/changelog/releases.html",
-    "https://jim-nestjs-admin.github.io/doc/en/changelog/releases.html"
+    "https://jim-nestjs-admin.github.io/doc/en/changelog/releases.html",
+    "https://jim-nestjs-admin.github.io/doc/en/modules/order-service.html"
    ]
   },
   "fail_count": 0
@@ -19610,13 +19762,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T04:01:22Z",
+  "collected_at": "2026-12-25T03:48:04Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-23",
-  "stars": 10,
+  "pushed_at": "2026-12-24",
+  "stars": 11,
   "tree": {
-   "sha": "f97c59301cb57d73be24a3f7b24d17829f992601",
-   "etag": "W/\"b6187e6ac875dcb6f21cedbe6468b7ea6dcc0e1e07214c80735bf4e1cf2fe7f4\"",
+   "sha": "c4caddffe1d136bb4342fc8579bd880189a79e96",
+   "etag": "W/\"4f76c4314891568dea1d2465d99ce0a17853652de58675156aeaeb2fef8f7422\"",
    "truncated": false,
    "path_count": 5357,
    "matched": [
@@ -21264,13 +21416,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T02:52:54Z",
+  "collected_at": "2026-12-25T03:51:56Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-24",
   "stars": 5,
   "tree": {
    "sha": "255cff15dfb6cd3c373fd44bcc01643419823eaf",
-   "etag": "W/\"a8d0c7409fe1458989b9e106b1434d0ea872378f622713303d2cb9412b571fee\"",
+   "etag": "W/\"b078125dc5cc5e2ef0b0368392fffce2eb26d6d665c6d0a2fc6100a82dabe9bb\"",
    "truncated": false,
    "path_count": 139,
    "matched": [
@@ -21357,13 +21509,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T02:57:13Z",
+  "collected_at": "2026-12-25T03:54:11Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-24",
   "stars": 3,
   "tree": {
-   "sha": "4dc887a49fd335d7590f2e591824c1ad28556044",
-   "etag": "W/\"3ce2110eabca0dacf6bbdaddad888f9dbf1bf39b2e51fd55a81ba046ab1350ad\"",
+   "sha": "0ab20eb3c8190edd5e7c87e76bf2bfd12b9a818f",
+   "etag": "W/\"d42e97c0c5f78bebdc1cd27d308b5ff1d14d9b6086b11976607c5f236da97069\"",
    "truncated": false,
    "path_count": 130,
    "matched": [
@@ -21476,6 +21628,72 @@
     "bytes": 5879,
     "images": [
      "postgres:16"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "egonsaks/cinema-ticket-booking-system": {
+  "fn": "egonsaks/cinema-ticket-booking-system",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-25T02:45:24Z",
+  "default_branch": "main",
+  "pushed_at": "2024-04-01",
+  "stars": 18,
+  "tree": {
+   "sha": "1a473af560d3f63c5c9c5667e27617a3323f2585",
+   "etag": "W/\"6e3e98f98444413bf0b42150bb3cbf3e49a36a10afd2965983e995ffc9f9e765\"",
+   "truncated": false,
+   "path_count": 80,
+   "matched": [
+    "backend/pom.xml",
+    "frontend/package.json"
+   ]
+  },
+  "files": [
+   {
+    "path": "backend/pom.xml",
+    "kind": "dep",
+    "blob_sha": "16fb8bf6886e92934e883fc16acb80692bab899f",
+    "ecosystem": "maven",
+    "bytes": 2168,
+    "names": [
+     "org.springframework.boot:spring-boot-starter-data-jpa",
+     "org.springframework.boot:spring-boot-starter-web",
+     "com.mysql:mysql-connector-j",
+     "org.springframework.boot:spring-boot-starter-test",
+     "org.springframework.security:spring-security-test",
+     "org.springframework.security:spring-security-core"
+    ]
+   },
+   {
+    "path": "frontend/package.json",
+    "kind": "dep",
+    "blob_sha": "9b088bae12ae8dd8de10a7f1bbe067deb258497b",
+    "ecosystem": "npm",
+    "bytes": 924,
+    "names": [
+     "@testing-library/jest-dom",
+     "@testing-library/react",
+     "@testing-library/user-event",
+     "clsx",
+     "react",
+     "react-dom",
+     "react-router-dom",
+     "react-scripts",
+     "web-vitals"
+    ],
+    "dev": [
+     "tailwindcss"
     ]
    }
   ],
