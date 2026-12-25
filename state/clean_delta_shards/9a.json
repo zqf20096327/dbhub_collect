@@ -56750,5 +56750,650 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "a52b9b48e616+2": {
+  "fn": "LAKSHAYNE/shelfprice",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "(see Analytics). It has a **React** client and a"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    9,
+    7,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "This repo is mainly about **how we integrated Graftcode**, so the"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    12,
+    10,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "|Folder|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    20,
+    14,
+    18,
+    [
+     "|`ShelfPrice-fastAPI/`|Python backend: shared service layer, FastAPI wrappers, Graftcode entry module and Gateway Dockerfile|",
+     "|`ShelfPrice-client/`|React + Vite client that calls the backend only through the generated Graft package|",
+     "|`clickhouse/`|ClickHouse users for the local stack (read-only reader for generated SQL, writer for the loader)|",
+     "|`docker-compose.yml`|Postgres + ClickHouse + Graftcode Gateway|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    32,
+    18,
+    30
+   ],
+   [
+    "replace",
+    32,
+    33,
+    30,
+    31,
+    [
+     "||Before|After|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    31,
+    32
+   ],
+   [
+    "replace",
+    34,
+    42,
+    32,
+    38,
+    [
+     "|Business logic|Inside FastAPI route functions|Plain classes in `ShelfPrice-fastAPI/app/services/`|",
+     "|How React calls the backend|`axios` / `fetch` to hard-coded `http://127.0.0.1:8000/...` URLs|Typed method calls such as `ProductService.demandForecast(token, names)` through one file, `src/api/graft.js`|",
+     "|Contract between client and server|Pydantic schemas + hand-written JSON|Generated Graft package (typed, versioned)|",
+     "|Other consumers|Only HTTP clients|Any Graftcode-supported runtime (Node, Java, .NET, PHP, Ruby, Python) + AI agents over MCP|",
+     "|REST API|Primary|Still available, as thin wrappers over the same services|",
+     "|Permission grants|Open endpoint, anyone could grant `ADMIN`|Caller must hold `ADMIN` (checked in the DB)|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    49,
+    38,
+    45
+   ],
+   [
+    "replace",
+    49,
+    89,
+    45,
+    46,
+    [
+     "…（40 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    97,
+    46,
+    54
+   ],
+   [
+    "replace",
+    97,
+    120,
+    54,
+    55,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    133,
+    55,
+    68
+   ],
+   [
+    "delete",
+    133,
+    135,
+    68,
+    68
+   ],
+   [
+    "equal",
+    135,
+    143,
+    68,
+    76
+   ],
+   [
+    "replace",
+    143,
+    144,
+    76,
+    77,
+    [
+     "|File|Responsibility|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    77,
+    78
+   ],
+   [
+    "replace",
+    145,
+    152,
+    78,
+    85,
+    [
+     "|`auth_service.py`|`AuthService.login` (returns a JWT), `require_user(token)` used by every protected method|",
+     "|`user_service.py`|`UserService.create_user`|",
+     "|`permission_service.py`|`PermissionService.add_permission`; caller must hold `ADMIN` in the DB|",
+     "|`product_service.py`|`ProductService` CRUD + `demand_forecast`|",
+     "|`pricing.py`|`PricingEngine.calculate_forecast` / `optimize_price` (pure math)|",
+     "|`dto.py`|`ProductData`, `UserData`, `PermissionData`: dataclasses with **primitive fields only** (floats instead of `Decimal`, ISO strings instead of `datetime`), because Graftcode rejects framework types at package generation|",
+     "|`errors.py`|`ServiceError` → `AuthError` 401, `ForbiddenError` 403, `NotFoundError` 404, `ValidationError` 422|"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    164,
+    85,
+    97
+   ],
+   [
+    "replace",
+    164,
+    167,
+    97,
+    100,
+    [
+     " `ProductService` and `PricingEngine` with typed signatures, each delegating to",
+     " `app/services`. Declaring them here, rather than re-exporting, makes sure the Gateway's",
+     " analyser sees them as members of this module."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    169,
+    100,
+    102
+   ],
+   [
+    "replace",
+    169,
+    170,
+    102,
+    103,
+    [
+     " module, then runs `gg --modules ./shelfprice-services/` on port 80."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    182,
+    103,
+    115
+   ],
+   [
+    "replace",
+    182,
+    185,
+    115,
+    118,
+    [
+     " `GraftConfig.host` from `VITE_GRAFT_HOST`, reads the token from `localStorage`, and wraps",
+     " every Graft call. `toSnake()` converts camelCase properties from the generated JS",
+     " package back to the `snake_case` the UI already uses."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    118,
+    119
+   ],
+   [
+    "replace",
+    186,
+    187,
+    119,
+    120,
+    [
+     " env), so the name lives in one place."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    120,
+    121
+   ],
+   [
+    "replace",
+    188,
+    189,
+    121,
+    122,
+    [
+     " `api.*`. `axios` and every hard-coded URL were removed."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    192,
+    122,
+    125
+   ],
+   [
+    "replace",
+    192,
+    193,
+    125,
+    126,
+    [
+     "|Class|Methods|Auth|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    126,
+    127
+   ],
+   [
+    "replace",
+    194,
+    201,
+    127,
+    134,
+    [
+     "|`AuthService`|`login(email, password) → token`, `is_token_valid(token)`|none|",
+     "|`UserService`|`create_user(name, email, password)`|none (sign-up)|",
+     "|`PermissionService`|`add_permission(token, user_id, permission_name)`|`ADMIN`|",
+     "|`ProductService`|`list_products`, `get_product`, `create_product`, `update_product`, `delete_product`, `demand_forecast`|JWT|",
+     "|`PricingEngine`|`calculate_forecast`, `optimize_price`|none (pure math)|",
+     "|`AnalyticsService`|`generate_dashboard(token, prompt)`, `refine_dashboard`, `run_dashboard`, `run_query`, `data_overview` (JSON results)|JWT|",
+     "|`DashboardService`|`save_dashboard`, `update_dashboard`, `list_dashboards`, `open_dashboard`, `set_shared`, `delete_dashboard`|JWT; owner-only changes|"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    203,
+    134,
+    136
+   ],
+   [
+    "delete",
+    203,
+    205,
+    136,
+    136
+   ],
+   [
+    "equal",
+    205,
+    217,
+    136,
+    148
+   ],
+   [
+    "replace",
+    217,
+    223,
+    148,
+    149,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    226,
+    149,
+    152
+   ],
+   [
+    "replace",
+    226,
+    228,
+    152,
+    154,
+    [
+     " (`app/analytics/planner.py`, `claude-opus-5-5` with a JSON schema). The server runs the SQL. If a",
+     " query fails, the error goes back to Claude once for a corrected plan."
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    154,
+    155
+   ],
+   [
+    "replace",
+    229,
+    233,
+    155,
+    159,
+    [
+     " `SELECT` over `sales`/`products`. It blocks table functions, `system.*` and `SETTINGS`, and caps",
+     " results at 5,000 rows. Behind it, the queries run as the ClickHouse user `shelfprice_reader`",
+     " (`clickhouse/users.d/shelfprice.xml`). That user is read-only and has SELECT on `shelfprice.*`",
+     " only. It has a 20 s, 2 GB and 50k-row cap, set as constraints so a query can't raise them."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    159,
+    160
+   ],
+   [
+    "replace",
+    234,
+    236,
+    160,
+    162,
+    [
+     " stay current. They are private by default. The owner can share a dashboard with every",
+     " signed-in user, and only the owner can change or delete it."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    162,
+    163
+   ],
+   [
+    "replace",
+    237,
+    240,
+    163,
+    166,
+    [
+     " `numbers()`. That is about 10M rows in 10 s, covering 3 years and ~250 products. Prices drift,",
+     " demand responds to price (per-category elasticity) and promotions, Q4 is seasonal, and the",
+     " business grows over time. The product catalogue from Postgres is included."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    250,
+    166,
+    176
+   ],
+   [
+    "delete",
+    250,
+    252,
+    176,
+    176
+   ],
+   [
+    "equal",
+    252,
+    288,
+    176,
+    212
+   ],
+   [
+    "delete",
+    288,
+    290,
+    212,
+    212
+   ],
+   [
+    "equal",
+    290,
+    300,
+    212,
+    222
+   ],
+   [
+    "replace",
+    300,
+    310,
+    222,
+    223,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    312,
+    223,
+    225
+   ],
+   [
+    "replace",
+    312,
+    313,
+    225,
+    226,
+    [
+     "The test (`ShelfPrice-client/e2e/graftcode-catalogue.spec.js`) asserts that:"
+    ]
+   ],
+   [
+    "equal",
+    313,
+    335,
+    226,
+    248
+   ],
+   [
+    "replace",
+    335,
+    337,
+    248,
+    250,
+    [
+     " `requirements.txt` installs `psycopg[binary]`. Before the fix, importing the module failed",
+     " inside the Gateway's analyser, which then reported *\"Your service has not exposed any types\"*."
+    ]
+   ],
+   [
+    "equal",
+    337,
+    338,
+    250,
+    251
+   ],
+   [
+    "replace",
+    338,
+    341,
+    251,
+    254,
+    [
+     " `app.services.dto`, the generated npm package imports it from `@graft/pypi-app`, which the",
+     " Gateway doesn't publish. They're now declared in `graft/shelfprice_services.py`. They're standalone",
+     " rather than subclasses, because a same-name subclass generates `class X extends X` in JS."
+    ]
+   ],
+   [
+    "equal",
+    341,
+    342,
+    254,
+    255
+   ],
+   [
+    "replace",
+    342,
+    346,
+    255,
+    257,
+    [
+     " objects, so `src/api/graft.js` reads each field with",
+     " `instance.getInstanceField(name).execute()` and builds plain objects for the UI."
+    ]
+   ],
+   [
+    "equal",
+    346,
+    350,
+    257,
+    261
+   ],
+   [
+    "replace",
+    350,
+    353,
+    261,
+    264,
+    [
+     " - against a running Graftcode Gateway with the smoke test above;",
+     " - service layer and REST wrappers: an end-to-end test against SQLite covering auth, CRUD,",
+     " forecasting, and the permission lockdown, including self-escalation attempts."
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    264,
+    265
+   ],
+   [
+    "replace",
+    354,
+    355,
+    265,
+    266,
+    [
+     " fine for the catalogue, but a bulk method would be cheaper for large lists."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    356,
+    266,
+    267
+   ],
+   [
+    "replace",
+    356,
+    357,
+    267,
+    268,
+    [
+     " exposing port 80 beyond localhost."
+    ]
+   ],
+   [
+    "equal",
+    357,
+    358,
+    268,
+    269
+   ],
+   [
+    "replace",
+    358,
+    359,
+    269,
+    270,
+    [
+     " its ±20% search range. This behaviour predates the Graftcode work."
+    ]
+   ],
+   [
+    "equal",
+    359,
+    360,
+    270,
+    271
+   ],
+   [
+    "replace",
+    360,
+    361,
+    271,
+    272,
+    [
+     "More detail: `ShelfPrice-fastAPI/graft/README.md` · `ShelfPrice-client/README.md`"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

@@ -51352,5 +51352,1770 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "253969886edd+2": {
+  "fn": "yannicschuller/flowplan",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "<a href=\"https://flowplan.org\">"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    3,
+    [
+     " Flowplan"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    3,
+    4
+   ],
+   [
+    "replace",
+    11,
+    12,
+    4,
+    7,
+    [
+     " </a>",
+     "",
+     "🇩🇪 Deutsch · 🇬🇧 **English**"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    7,
+    10
+   ],
+   [
+    "replace",
+    15,
+    16,
+    10,
+    11,
+    [
+     "### Demo · Docs · Install"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    11,
+    12
+   ],
+   [
+    "replace",
+    17,
+    26,
+    12,
+    17,
+    [
+     "CI",
+     "Docker image",
+     "Release",
+     "Status",
+     "License: AGPL-3.0"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    17,
+    18
+   ],
+   [
+    "replace",
+    27,
+    28,
+    18,
+    21,
+    [
+     "Stars",
+     "Discord",
+     "Sponsor"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    21,
+    22
+   ],
+   [
+    "replace",
+    29,
+    30,
+    22,
+    23,
+    [
+     "Writing in a page with the slash menu – a heading and a checklist – while a colleague edits along; switching a database from table to board to calendar; a whiteboard with sticky notes and connectors"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    23,
+    24
+   ],
+   [
+    "replace",
+    31,
+    34,
+    24,
+    25,
+    [
+     "Website · Hosted version · Discord · Changelog"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    36,
+    25,
+    27
+   ],
+   [
+    "replace",
+    36,
+    47,
+    27,
+    28,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    51,
+    28,
+    32
+   ],
+   [
+    "replace",
+    51,
+    53,
+    32,
+    34,
+    [
+     "- **One container with SQLite** – nothing else to run, no external search service. For larger teams optionally PostgreSQL and a cluster of several instances. Or hosted in Germany at app.flowplan.org.",
+     "- **Optional AI** – off by default; admins switch it on per feature and per person, completely local with Ollama or with a key for OpenAI, Anthropic, Gemini or any OpenAI-compatible service. You decide which pages it may read."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    34,
+    37
+   ],
+   [
+    "replace",
+    56,
+    57,
+    37,
+    38,
+    [
+     "The interface is available in German, English, Spanish, French, Hindi, Polish, Portuguese, Russian, Simplified and Traditional Chinese – further languages can be added as JSON catalogues (help translate); the documentation is in English and German."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    68,
+    38,
+    49
+   ],
+   [
+    "replace",
+    68,
+    70,
+    49,
+    50,
+    [
+     " Docker Compose for a server – volume, <code>APP_URL</code> and optional S3 "
+    ]
+   ],
+   [
+    "equal",
+    70,
+    75,
+    50,
+    55
+   ],
+   [
+    "replace",
+    75,
+    96,
+    55,
+    56,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    56,
+    58
+   ],
+   [
+    "replace",
+    98,
+    99,
+    58,
+    59,
+    [
+     "`docker compose up -d`, then open your domain. Single sign-on, e-mail and every other setting are environment variables too – see Configuration."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    59,
+    60
+   ],
+   [
+    "replace",
+    100,
+    103,
+    60,
+    61,
+    [
+     "The repository also has a ready-made `compose.yaml` with an example configuration:"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    111,
+    61,
+    69
+   ],
+   [
+    "replace",
+    111,
+    116,
+    69,
+    74,
+    [
+     "- **Local AI (optional):** `docker compose --profile ai up -d` starts Ollama next to Flowplan; set `OLLAMA_URL=http://ollama:11434` and choose a model under **Settings → Instance → AI** (AI).",
+     "- **TURN for calls (optional):** `docker compose --profile calls up -d` starts coturn; set `TURN_SECRET` and `TURN_URLS` so calls also connect behind strict firewalls (Calls).",
+     "- **Media server for calls (optional):** the same profile starts LiveKit and a local Whisper; with `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` set, calls take up to 100 people (`CALLS_MAX_PARTICIPANTS`), webinars and breakout rooms, and – with `--profile recording` (LiveKit Egress) – recordings with transcript and AI summary (Media server).",
+     "- **Kubernetes:** the Helm chart, published with every release (from 0.15.0) as `oci://ghcr.io/yannicschuller/charts/flowplan`: `helm upgrade --install flowplan oci://ghcr.io/yannicschuller/charts/flowplan --version <version>`. Sources and values in `deploy/helm/flowplan` (one pod with a volume, as SQLite needs; several pods in cluster mode).",
+     "- **Single sign-on:** register a confidential web client at your OIDC provider with the redirect URI `https://<your-domain>/api/auth/callback` (Sign-in)."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    74,
+    75
+   ],
+   [
+    "replace",
+    117,
+    118,
+    75,
+    76,
+    [
+     "- **Larger teams:** instead of SQLite, Flowplan can use PostgreSQL (with `pgvector` for semantic search) – and with PostgreSQL, Redis and S3, several instances behind a load balancer in cluster mode. An existing instance switches between SQLite and PostgreSQL in both directions; Sizing says which setup fits how many people. For **high availability**, run two servers active/passive or several instances in cluster mode behind a load balancer – High availability explains both, with a complete Hetzner example in `deploy/compose/hetzner`."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    121,
+    76,
+    79
+   ],
+   [
+    "replace",
+    121,
+    123,
+    79,
+    80,
+    [
+     " Images and automatic deployment "
+    ]
+   ],
+   [
+    "equal",
+    123,
+    132,
+    80,
+    89
+   ],
+   [
+    "replace",
+    132,
+    133,
+    89,
+    90,
+    [
+     "Images are built for a release, and `:beta` up to three times a day (08:00, 13:00 and 21:00 Berlin time) when `main` has changed and its checks are green. By hand: **Actions → Docker image → Run workflow** builds `:beta` from the chosen branch (with a version, it rebuilds that release instead). Two Coolify resources can follow the images automatically, with the secrets of the environment `production` and `COOLIFY_TOKEN` (an API token with deploy permission): a beta instance on the `:beta` image (`COOLIFY_BETA_WEBHOOK`, its deploy webhook) is rolled out with every beta build, a production instance on `:latest` (`COOLIFY_WEBHOOK`) with every release. A release that is newer than the current `:beta` (its commit not yet contained in it) is tagged `:beta` as well, so the beta instance runs it from its next rollout on; an older release leaves `:beta` alone. See Coolify and reverse proxies."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    90,
+    91
+   ],
+   [
+    "replace",
+    134,
+    137,
+    91,
+    92,
+    [
+     "More in the documentation: Installation · Configuration · Storage, S3 and backups · Operations"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    142,
+    92,
+    97
+   ],
+   [
+    "replace",
+    142,
+    144,
+    97,
+    99,
+    [
+     "Deploy to Render",
+     "Deploy to DigitalOcean"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    149,
+    99,
+    104
+   ],
+   [
+    "replace",
+    149,
+    152,
+    104,
+    107,
+    [
+     "- **Render** (`render.yaml`): the image with a persistent disk on `/app/data` – disks need a paid instance (Starter or larger); the address is the `onrender.com` one until you set `APP_URL` to your domain.",
+     "- **DigitalOcean App Platform** (`.do/deploy.template.yaml`): no volumes there, so the data goes to a PostgreSQL database and uploads need a Spaces bucket (`S3_*`) – without it, files are lost on every deploy; the dev database has no backups.",
+     "- **Any server** with Ubuntu 24.04 or Debian 12 (Hetzner, Netcup, IONOS …): paste `deploy/cloud-init.yaml` as \"user data\" when creating the server (set `FLOWPLAN_DOMAIN=` in it), or run the command above on an existing one – Docker, Caddy with HTTPS, generated secrets, firewall; the data stays in a Docker volume on the server."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    107,
+    108
+   ],
+   [
+    "replace",
+    153,
+    154,
+    108,
+    109,
+    [
+     "Step by step: Deploy in one click."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    157,
+    109,
+    112
+   ],
+   [
+    "replace",
+    157,
+    200,
+    112,
+    143,
+    [
+     " 📝 Documents A block editor with the <code>/</code> menu, Markdown shortcuts, formulas, Mermaid, footnotes and version history. ",
+     " 🗂️ Databases and views 27 property types with relations and formulas – as table, board, calendar, timeline, gallery, chart and more. ",
+     " 🧩 Whiteboards Sticky notes, connectors, mind maps and shape libraries – and server racks with cabling. ",
+     "",
+     " 📔 Journal One page per day with templates, trackers, monthly reviews and an optional PIN lock. ",
+     " 🎯 Projects and sprints Tickets like <code>WEB-123</code>, epics, sprints with burndown, SLA deadlines, automations and a Git connection. ",
+     " 📋 Forms and surveys Forms on any database and surveys with 19 question types – every answer is a record. ",
+     "",
+     " 🔎 Collections and search Full-text search with OCR for PDFs and Office files; keep searches and filters as collections. ",
+     " ✨ AI, optional Off until an admin turns it on – locally with Ollama or with your own OpenAI, Anthropic or Gemini key. ",
+     " 🔄 Import and export In from Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote and more; out as Markdown, CSV, Word or a real PDF with your own templates. ",
+     "",
+     " 📱 Apps An installable web app that works offline, desktop apps, and apps for iPhone, iPad and Android. ",
+     " 🔐 Security SSO with OIDC, LDAP and SCIM, two-factor sign-in, passkeys and end-to-end encrypted spaces. ",
+     " 💾 Self-hosting and backups One container with SQLite or PostgreSQL and a cluster, continuous backup to S3 with Litestream, scheduled encrypted backups, a Helm chart. ",
+     "",
+     " 🧱 Flowlets Blocks of your own as small apps in a sandbox: write them in the built-in editor with a live preview, approve what they may do, or take signed ones from the marketplace. ",
+     " 🤝 CRM A template with contacts, companies and deals, a pipeline, the history of every contact, serial mail and a team inbox. ",
+     " 📺 Displays and rooms Pair TVs and tablets with a code, present on them, and book meeting rooms with a display at the door. ",
+     "",
+     " 📬 Mail client Your own mailboxes over IMAP and SMTP, encrypted between your browser and the mail server; an admin switches it on. ",
+     " 🎨 Themes Colours, fonts, corners and layout for light and dark, with an editor and a live preview. ",
+     " 🌐 Publishing Put a page or a whole space on the web, with a sidebar and search. ",
+     "",
+     " 💬 Chat and calls Channels, direct messages and threads, audio and video calls with screen sharing and captions – with a media server also large meetings, webinars and recordings. ",
+     " 📅 Meetings and calendars Invitations with an agenda and minutes, a grid to find a time, guest links, and your own calendars from Google, Microsoft 365, CalDAV or the device. ",
+     " 📊 Dashboards Metrics, charts, database views and Flowlets as tiles – arranged by hand or proposed by the AI from a description. ",
+     "",
+     " 🔀 Workflows Flows of nodes on a canvas, without code: a trigger – a record, page, form, schedule, mention, webhook or e-mail – then conditions, loops, waits and approvals, and actions on records and pages, PDFs, notifications, AI and HTTP. Test runs, run history, versions, templates and an AI builder; a workflow never does more than the person who activated it. ",
+     "",
+     " 🧠 Flashcards Any database becomes a deck, scheduled with FSRS: front and back, cloze, typed answers, multiple choice and image occlusion, a focus mode with keys and swipes, statistics, import from Anki, Quizlet and CSV, optional AI-made cards with a review step, a widget, push reminders, studying offline and a public link to practise without an account. "
+    ]
+   ],
+   [
+    "equal",
+    200,
+    203,
+    143,
+    146
+   ],
+   [
+    "replace",
+    203,
+    241,
+    146,
+    147,
+    [
+     " A project kickoff page with a callout, mentions of four attendees and headings, the page tree on the left"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    147,
+    148
+   ],
+   [
+    "replace",
+    242,
+    243,
+    148,
+    161,
+    [
+     " A roadmap database as a board with the columns Backlog, Planned, In progress and Done",
+     "",
+     " Documents – a project kickoff with a callout, mentions, a decision table and links to the roadmap. ",
+     " Databases – the same roadmap as table, board, calendar and timeline. ",
+     "",
+     " A brainstorming whiteboard: two frames with sticky notes and shapes joined by connectors",
+     "",
+     " Flowplan on two phones: the roadmap board and the team wiki",
+     "",
+     " Whiteboards – sticky notes, frames and connectors, edited together live. ",
+     " On the phone – the same workspace in the browser or the apps. ",
+     "",
+     " GitHub shows the screenshots in light or dark, matching your theme. "
+    ]
+   ],
+   [
+    "equal",
+    243,
+    248,
+    161,
+    166
+   ],
+   [
+    "replace",
+    248,
+    261,
+    166,
+    179,
+    [
+     "||Flowplan|Notion|Confluence|AFFiNE|AppFlowy|Outline|",
+     "|---|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|**Self-hostable**|✅|❌|⚠️ Data Center only, being retired¹|✅|✅|✅|",
+     "|**Open source**|✅|❌|❌|✅|✅|⚠️ source-available|",
+     "|**Licence**|AGPL-3.0|proprietary|proprietary|MIT (Community Edition)²|AGPL-3.0|BSL 1.1|",
+     "|**Works offline**|✅³|⚠️ pages saved for offline|❌|✅ local-first|✅ local-first|❌|",
+     "|**Databases**|✅ 13 views|✅|⚠️ newer, Cloud only|⚠️ database blocks|✅|❌|",
+     "|**Whiteboards**|✅|❌ embeds only|✅ Cloud|✅ edgeless mode|⚠️ not built in, as far as we know|❌|",
+     "|**Journal**|✅|⚠️ templates|⚠️ templates|✅|⚠️ templates|⚠️ templates|",
+     "|**End-to-end encryption**|⚠️ encrypted spaces, documents only⁴|❌|❌|⚠️ local data only, as far as we know|⚠️ status unclear|❌|",
+     "|**Import from others**|✅ Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote, Google Docs, Microsoft Word, GoodNotes (PDF), Jira, Trello|✅|⚠️ a few formats|✅ Notion, Markdown, HTML|✅ Notion, Markdown, CSV|✅ Notion, Confluence, Markdown|",
+     "|**Apps (iOS / Android / desktop)**|⚠️ desktop and iOS; Android as APK|✅|⚠️ mobile only|⚠️ desktop; mobile apps newer|✅|⚠️ desktop; mobile via the web|",
+     "|**Real-time collaboration**|✅|✅|✅|✅|✅ with AppFlowy Cloud|✅|"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    262,
+    179,
+    180
+   ],
+   [
+    "replace",
+    262,
+    264,
+    180,
+    182,
+    [
+     " ✅ yes · ⚠️ partly · ❌ no. As of November 2026, corrections welcome – please open an issue. ",
+     "¹ Atlassian sells no new Server licences and has announced the end of Data Center. ² Enterprise features under a separate licence. ³ Documents and records; encrypted pages and changes to a database's properties and views need a connection (details). ⁴ Content and files are encrypted in the browser; page structure and member lists are not (details). "
+    ]
+   ],
+   [
+    "equal",
+    264,
+    267,
+    182,
+    185
+   ],
+   [
+    "replace",
+    267,
+    270,
+    185,
+    188,
+    [
+     "- **No tracking** – no analytics or advertising cookies, no profiles. The statistics in the administration are counts only (no IP addresses, paths or names) and stay on your instance (Operations).",
+     "- **Hosted in Germany** – the hosted version at app.flowplan.org runs on servers in Germany. Or run it on your own server: it sends no usage data anywhere, and its check for new releases on GitHub can be turned off in the administration or with `FLOWPLAN_UPDATE_CHECK=off`.",
+     "- **Everything exportable** – Markdown with YAML frontmatter, ZIP with all files, CSV, HTML/JSON, Word, PDF and EPUB; scheduled exports to S3 or Git (Import, export and versions)."
+    ]
+   ],
+   [
+    "equal",
+    270,
+    276,
+    188,
+    194
+   ],
+   [
+    "replace",
+    276,
+    277,
+    194,
+    195,
+    [
+     " Typing a calculation, accepting the result with Tab, factoring a term and drawing two vectors and their sum in a 3D graph that is turned with the mouse "
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    195,
+    196
+   ],
+   [
+    "replace",
+    278,
+    279,
+    196,
+    197,
+    [
+     "**Calculate right in your notes** – type a calculation and `=`, press Tab for the result; expand, factor or solve a term, draw function graphs and vectors in 2D and 3D."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    197,
+    198
+   ],
+   [
+    "replace",
+    280,
+    282,
+    198,
+    199,
+    [
+     " Everything in the editor "
+    ]
+   ],
+   [
+    "equal",
+    282,
+    293,
+    199,
+    210
+   ],
+   [
+    "delete",
+    293,
+    295,
+    210,
+    210
+   ],
+   [
+    "equal",
+    295,
+    299,
+    210,
+    214
+   ],
+   [
+    "replace",
+    299,
+    300,
+    214,
+    215,
+    [
+     " Dragging a card on a board from the Idea column into In progress; the other cards glide into place "
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    215,
+    216
+   ],
+   [
+    "replace",
+    301,
+    311,
+    216,
+    218,
+    [
+     " Timeline with dependency arrows: a bar is moved and the records waiting for it move along ",
+     " Calendar view of the Projects database "
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    218,
+    219
+   ],
+   [
+    "replace",
+    312,
+    314,
+    219,
+    223,
+    [
+     " Timeline – Gantt with dependencies, the critical path and successors that move along. ",
+     " Calendar – subscribe from Apple, Google or Outlook, or sync both ways via CalDAV. ",
+     "",
+     " Everything in databases "
+    ]
+   ],
+   [
+    "equal",
+    314,
+    323,
+    223,
+    232
+   ],
+   [
+    "delete",
+    323,
+    325,
+    232,
+    232
+   ],
+   [
+    "equal",
+    325,
+    327,
+    232,
+    234
+   ],
+   [
+    "replace",
+    327,
+    328,
+    234,
+    235,
+    [
+     "Turn any database into a deck: Flowplan plans the reviews with FSRS, the algorithm Anki uses, and every person keeps their own learning state."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    329,
+    235,
+    236
+   ],
+   [
+    "replace",
+    329,
+    330,
+    236,
+    237,
+    [
+     " Focus mode of the deck Cell biology: a cloze card – “[…] break down waste with digestive enzymes.” – with the counts of new, learning and due cards and a Show answer button "
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    237,
+    238
+   ],
+   [
+    "replace",
+    331,
+    341,
+    238,
+    243,
+    [
+     " The study overview: a 22-day streak, today ",
+     " Image occlusion: four planets covered by masks, the asked one uncovered as Earth after showing the answer, with the rating buttons below ",
+     "",
+     " Every deck at a glance – what is due today, your streak and true retention. ",
+     " Image occlusion – cover parts of a picture and learn them one by one. "
+    ]
+   ],
+   [
+    "equal",
+    341,
+    350,
+    243,
+    252
+   ],
+   [
+    "replace",
+    350,
+    351,
+    252,
+    253,
+    [
+     "Flashcards in the docs →"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    356,
+    253,
+    258
+   ],
+   [
+    "replace",
+    356,
+    357,
+    258,
+    259,
+    [
+     " Selecting a paragraph, choosing Shorten from the AI menu; the answer streams into a preview and replaces the text, briefly highlighted "
+    ]
+   ],
+   [
+    "equal",
+    357,
+    358,
+    259,
+    260
+   ],
+   [
+    "replace",
+    358,
+    368,
+    260,
+    262,
+    [
+     " Ask AI: a question about the workspace answered with numbered source links ",
+     " Settings → Instance → AI: provider Ollama, who may use AI, and a switch per feature "
+    ]
+   ],
+   [
+    "equal",
+    368,
+    369,
+    262,
+    263
+   ],
+   [
+    "replace",
+    369,
+    370,
+    263,
+    267,
+    [
+     " Ask your workspace – answers with links to their sources, never more than you may read. ",
+     " Under your control – provider, people and every feature switched on separately. ",
+     "",
+     "- **Writing assistant** – improve, rephrase, shorten, expand, translate, change the tone, or write from a prompt ( ⌘ J , `/ai`)."
+    ]
+   ],
+   [
+    "equal",
+    370,
+    379,
+    267,
+    276
+   ],
+   [
+    "replace",
+    379,
+    380,
+    276,
+    277,
+    [
+     "See AI in the documentation."
+    ]
+   ],
+   [
+    "equal",
+    380,
+    383,
+    277,
+    280
+   ],
+   [
+    "replace",
+    383,
+    393,
+    280,
+    285,
+    [
+     " A whiteboard with sticky notes, a flowchart, a mind map and a linked project card ",
+     " The journal with today ",
+     "",
+     " Whiteboards – sticky notes, shapes, connectors, frames, mind maps, voting, timer, presentation mode, import from Excalidraw and draw.io. ",
+     " Journal – one page per day with templates, trackers, review, memories and an optional PIN lock. "
+    ]
+   ],
+   [
+    "equal",
+    393,
+    398,
+    285,
+    290
+   ],
+   [
+    "replace",
+    398,
+    399,
+    290,
+    291,
+    [
+     " Writing lecture notes with the pen on lined paper: a title in blue, two sentences, a formula boxed in with a rectangle that snaps into shape, a red note with an arrow and a highlighted word "
+    ]
+   ],
+   [
+    "equal",
+    399,
+    402,
+    291,
+    294
+   ],
+   [
+    "replace",
+    402,
+    406,
+    294,
+    295,
+    [
+     " A notebook in iPad size: the page overview with two sheets on the left, a sheet of lined paper with handwritten notes, a formula, highlights and a sketch of the forces on a slope"
+    ]
+   ],
+   [
+    "equal",
+    406,
+    407,
+    295,
+    296
+   ],
+   [
+    "replace",
+    407,
+    417,
+    296,
+    301,
+    [
+     " A research paper in the PDF viewer with highlighted sentences, a circled number in a table and handwritten notes in blue ",
+     " A drawing block on grid paper in a document: three sketched app screens with arrows between them and a red note ",
+     "",
+     " Write on PDFs – highlighter and pen right in the viewer; every save is a version, and the PDF downloads with the annotations. ",
+     " Drawing blocks – <code>/draw</code> puts a sketch between the paragraphs of a document; strokes drawn at the same time are merged, not overwritten. "
+    ]
+   ],
+   [
+    "equal",
+    417,
+    423,
+    301,
+    307
+   ],
+   [
+    "replace",
+    423,
+    424,
+    307,
+    308,
+    [
+     "See Notebooks and handwriting."
+    ]
+   ],
+   [
+    "equal",
+    424,
+    427,
+    308,
+    311
+   ],
+   [
+    "replace",
+    427,
+    428,
+    311,
+    312,
+    [
+     " Customizing the home page: a forest gradient is chosen for the header, the scratchpad is dragged in front of the tasks and the agenda is set to full width "
+    ]
+   ],
+   [
+    "equal",
+    428,
+    429,
+    312,
+    313
+   ],
+   [
+    "replace",
+    429,
+    430,
+    313,
+    314,
+    [
+     "Arrange the home page from more than 20 widgets – tasks to tick off, agenda, journal today, focus timer, habits, counters, a scratchpad, a database view, links, Flowlets and more. Drag, resize and set them up per workspace, give the page a header colour, gradient or cover, an emoji, spacing and a background; workspace owners set the default for their members. See Customize your home page."
+    ]
+   ],
+   [
+    "equal",
+    430,
+    433,
+    314,
+    317
+   ],
+   [
+    "replace",
+    433,
+    434,
+    317,
+    318,
+    [
+     "Live editing with cursors (Yjs/CRDT), comments and inline threads, mentions, reactions, suggested changes, an inbox, e-mail digests and Web Push. Chat channels and direct messages with calls, and **Slack-compatible incoming webhooks** for monitoring, CI and backup tools. Share a page with one person, with guests through links (optionally with **password and expiry date**), publish it or a whole space on the web, or turn it into a form; **Settings → Sharing** lists everything you shared in one place. Flowplan installs as an app and works offline; desktop apps for macOS, Windows and Linux are at flowplan.org/download – with quick capture from any app (shorthand like `morgen 15 Uhr #kunde @anna !hoch`, links, files, screen regions and voice notes, an offline queue; docs). For **iPhone and iPad the app is on the App Store**, for **Android an app to download** without the Play Store (it updates itself) – with widgets, notification buttons, Siri and Shortcuts, sharing from other apps, the Apple Pencil and windows on the iPad (Apps). Their notifications travel through the open-source Flowplan push relay, end-to-end encrypted: they show their text, while the relay, Apple and Google only handle ciphertext."
+    ]
+   ],
+   [
+    "equal",
+    434,
+    435,
+    318,
+    319
+   ],
+   [
+    "replace",
+    435,
+    440,
+    319,
+    322,
+    [
+     " The board on a phone",
+     " &nbsp;",
+     " The journal on a phone"
+    ]
+   ],
+   [
+    "equal",
+    440,
+    445,
+    322,
+    327
+   ],
+   [
+    "replace",
+    445,
+    449,
+    327,
+    328,
+    [
+     " Architecture: clients reach the Flowplan container through a reverse proxy; SQLite and uploads, optionally backed up to S3; optional OIDC/LDAP, SMTP, AI provider and push relay"
+    ]
+   ],
+   [
+    "equal",
+    449,
+    450,
+    328,
+    329
+   ],
+   [
+    "replace",
+    450,
+    451,
+    329,
+    330,
+    [
+     "Dashed lines are optional. Everything Flowplan stores lives in one data directory (`/app/data`): the SQLite database, uploads and keys. With PostgreSQL the database moves there; in cluster mode several instances share PostgreSQL, Redis and S3. The push relay only carries notifications to the mobile apps; it sees ciphertext."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    454,
+    330,
+    333
+   ],
+   [
+    "replace",
+    454,
+    464,
+    333,
+    343,
+    [
+     "|||",
+     "|---|---|",
+     "|**Memory and CPU**|The Helm chart's defaults are a good guide for a small team: 256 MB of RAM requested, up to 1 GB, a fraction of one CPU. Text recognition for scanned PDFs and large imports briefly need more CPU.|",
+     "|**Platforms**|Docker images for `linux/amd64` and `linux/arm64`; Kubernetes with the Helm chart|",
+     "|**Storage**|A persistent volume (block or local storage, not NFS – SQLite), optionally S3-compatible storage|",
+     "|**Database**|SQLite in the container; optionally PostgreSQL 16 or newer (PostgreSQL)|",
+     "|**People**|One container with SQLite carries about 20 people working at the same time, about 30 with PostgreSQL; beyond that, add instances in cluster mode (Sizing)|",
+     "|**Network**|A domain with HTTPS through a reverse proxy; `http://` works for a test in your own network (without HTTPS)|",
+     "|**Browsers**|Current Chrome, Edge and Firefox (111 or newer) and Safari 16.4 or newer|",
+     "|**Without Docker**|Node.js 24 or newer (the image uses Node 26)|"
+    ]
+   ],
+   [
+    "equal",
+    464,
+    465,
+    343,
+    344
+   ],
+   [
+    "replace",
+    465,
+    466,
+    344,
+    345,
+    [
+     "With SQLite, run **exactly one** container per data directory – SQLite is not shared between replicas. Several instances need cluster mode with PostgreSQL, Redis and S3."
+    ]
+   ],
+   [
+    "equal",
+    466,
+    469,
+    345,
+    348
+   ],
+   [
+    "replace",
+    469,
+    470,
+    348,
+    349,
+    [
+     "Calls work peer to peer without anything else (up to 12 people, video up to 6). The optional media server LiveKit carries larger meetings and webinars; it needs its own CPU and above all bandwidth (rough values for one call at a time, video on; audio-only calls need a fraction):"
+    ]
+   ],
+   [
+    "equal",
+    470,
+    471,
+    349,
+    350
+   ],
+   [
+    "replace",
+    471,
+    478,
+    350,
+    357,
+    [
+     "|Meeting|CPU|RAM|Bandwidth||Webinar (few presenters)|CPU|Bandwidth|",
+     "|---|---|---|---|---|---|---|---|",
+     "|10 people|2 cores|2 GB|~20 Mbit/s||100 viewers|2–4 cores|150–250 Mbit/s|",
+     "|25 people|2–4 cores|4 GB|50–75 Mbit/s||500 viewers|8 cores|0.8–1.2 Gbit/s|",
+     "|50 people|4 cores|8 GB|100–150 Mbit/s||1,000 viewers|16 cores|1.5–2.5 Gbit/s|",
+     "|100 people|8 cores|16 GB|250–300 Mbit/s||3,000+ viewers|several LiveKit nodes||",
+     "|150+ people|16 cores|16+ GB|400+ Mbit/s|||||"
+    ]
+   ],
+   [
+    "equal",
+    478,
+    483,
+    357,
+    362
+   ],
+   [
+    "replace",
+    483,
+    484,
+    362,
+    363,
+    [
+     "Please report vulnerabilities privately – see SECURITY.md for how, what is in scope and which versions get fixes."
+    ]
+   ],
+   [
+    "equal",
+    484,
+    487,
+    363,
+    366
+   ],
+   [
+    "replace",
+    487,
+    489,
+    366,
+    367,
+    [
+     " Sign-in and security "
+    ]
+   ],
+   [
+    "equal",
+    489,
+    495,
+    367,
+    373
+   ],
+   [
+    "replace",
+    495,
+    499,
+    373,
+    374,
+    [
+     " Operations "
+    ]
+   ],
+   [
+    "equal",
+    499,
+    503,
+    374,
+    378
+   ],
+   [
+    "replace",
+    503,
+    504,
+    378,
+    379,
+    [
+     "- Optionally PostgreSQL instead of SQLite, switching in both directions, and cluster mode with several instances, Redis and S3 – updates without downtime"
+    ]
+   ],
+   [
+    "equal",
+    504,
+    505,
+    379,
+    380
+   ],
+   [
+    "replace",
+    505,
+    506,
+    380,
+    381,
+    [
+     "- **Warnings before something fails**: administrators hear when memory, disk space or CPU run low, a queue is stuck or the storage or database fails (Monitoring)"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    511,
+    381,
+    386
+   ],
+   [
+    "replace",
+    511,
+    515,
+    386,
+    387,
+    [
+     " Integrations "
+    ]
+   ],
+   [
+    "equal",
+    515,
+    517,
+    387,
+    389
+   ],
+   [
+    "replace",
+    517,
+    518,
+    389,
+    390,
+    [
+     "- **OpenAPI** description of every instance (`/api/openapi.json`, readable at `/api/docs`; for signed-in people and API tokens, public with `FLOWPLAN_PUBLIC_API_DOCS=true`) with generated TypeScript and Python clients"
+    ]
+   ],
+   [
+    "equal",
+    518,
+    519,
+    390,
+    391
+   ],
+   [
+    "replace",
+    519,
+    525,
+    391,
+    395,
+    [
+     "- MCP server for Claude, ChatGPT and other assistants – with the person's own permissions only",
+     "- Calendar subscriptions and two-way CalDAV, Git connection, web clipper (Chrome Web Store)",
+     "- Marketplace for templates, themes, workflows and Flowlets – take them over or publish your own straight from Flowplan",
+     "- Import from Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote, Markdown, HTML, CSV, Jira and Trello (moving guide)"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    528,
+    395,
+    398
+   ],
+   [
+    "replace",
+    528,
+    530,
+    398,
+    399,
+    [
+     " Does it work offline? "
+    ]
+   ],
+   [
+    "equal",
+    530,
+    531,
+    399,
+    400
+   ],
+   [
+    "replace",
+    531,
+    532,
+    400,
+    401,
+    [
+     "Yes. Documents are always saved in the browser first and synced when the server is reachable. With **Settings → Offline & devices** the device keeps the whole app, all readable pages and records, so you can read and edit without a connection; changes to records are merged field by field afterwards. Encrypted pages and changes to a database's properties and views need a connection. See Work without a connection."
+    ]
+   ],
+   [
+    "equal",
+    532,
+    533,
+    401,
+    402
+   ],
+   [
+    "replace",
+    533,
+    534,
+    402,
+    403,
+    [
+     " How do I move from Notion, Confluence, AFFiNE or Obsidian? "
+    ]
+   ],
+   [
+    "equal",
+    534,
+    535,
+    403,
+    404
+   ],
+   [
+    "replace",
+    535,
+    537,
+    404,
+    405,
+    [
+     "Under **Settings → Import & export → Import**: Notion and Confluence exports, the AFFiNE workspace file, Obsidian vaults (as pages or as a database), plus AppFlowy, Evernote, Google Docs, Microsoft Word (.docx), GoodNotes notebooks (as PDF), Markdown, HTML and CSV. A preview shows what will be imported before anything is created. See Moving to Flowplan."
+    ]
+   ],
+   [
+    "equal",
+    537,
+    538,
+    405,
+    406
+   ],
+   [
+    "replace",
+    538,
+    539,
+    406,
+    407,
+    [
+     " Are there apps? "
+    ]
+   ],
+   [
+    "equal",
+    539,
+    540,
+    407,
+    408
+   ],
+   [
+    "replace",
+    540,
+    541,
+    408,
+    409,
+    [
+     "Flowplan installs from the browser as an app on any device. Desktop apps for macOS, Windows and Linux and the Android app are at flowplan.org/download; the iPhone and iPad app is on the App Store. They connect to any instance, self-hosted ones included. See Apps."
+    ]
+   ],
+   [
+    "equal",
+    541,
+    542,
+    409,
+    410
+   ],
+   [
+    "replace",
+    542,
+    544,
+    410,
+    411,
+    [
+     " How do I back up? "
+    ]
+   ],
+   [
+    "equal",
+    544,
+    545,
+    411,
+    412
+   ],
+   [
+    "replace",
+    545,
+    546,
+    412,
+    413,
+    [
+     "Back up the `/app/data` volume, or let Flowplan do it: scheduled backups and Markdown exports to S3 or Git, and with S3 configured, continuous replication of the database with Litestream – all optionally encrypted with your own key. With PostgreSQL, scheduled backups are `pg_dump` archives. See Storage, S3 and backups."
+    ]
+   ],
+   [
+    "equal",
+    546,
+    547,
+    413,
+    414
+   ],
+   [
+    "replace",
+    547,
+    548,
+    414,
+    415,
+    [
+     " How do I move to another server? "
+    ]
+   ],
+   [
+    "equal",
+    548,
+    549,
+    415,
+    416
+   ],
+   [
+    "replace",
+    549,
+    551,
+    416,
+    417,
+    [
+     "Start a fresh installation on the new server and use **Settings → Instance → Storage & backup → Move instance**: the old instance hands out a one-time move token, the new one pulls the database, uploads and key files server to server, and the downtime is only the final sync, usually minutes. Without that, copy the data volume to the new host and start the same image there, or – with S3 – start with the same `S3_*` variables and an empty volume; Litestream restores the database. See Moving an instance and Restore."
+    ]
+   ],
+   [
+    "equal",
+    551,
+    552,
+    417,
+    418
+   ],
+   [
+    "replace",
+    552,
+    553,
+    418,
+    419,
+    [
+     " Is there AI, and where does my data go? "
+    ]
+   ],
+   [
+    "equal",
+    553,
+    554,
+    419,
+    420
+   ],
+   [
+    "replace",
+    554,
+    555,
+    420,
+    421,
+    [
+     "Only if an admin switches it on, and then per feature and per person. With Ollama on your own server nothing leaves it; with OpenAI, Anthropic, Gemini or another OpenAI-compatible service, the selected text and – where you ask for it – the page go to that provider. Every AI panel names the provider, and the AI never reads more than you may see. See AI."
+    ]
+   ],
+   [
+    "equal",
+    555,
+    556,
+    421,
+    422
+   ],
+   [
+    "replace",
+    556,
+    558,
+    422,
+    423,
+    [
+     " Can I use single sign-on? "
+    ]
+   ],
+   [
+    "equal",
+    558,
+    559,
+    423,
+    424
+   ],
+   [
+    "replace",
+    559,
+    576,
+    424,
+    425,
+    [
+     "Yes: OpenID Connect (Keycloak, Authentik, Zitadel, Entra ID …) with groups mapped to roles and workspaces, sign-in against LDAP or Active Directory, and SCIM provisioning. Passkeys and two-factor sign-in work with or without SSO. See Sign-in."
+    ]
+   ],
+   [
+    "equal",
+    576,
+    589,
+    425,
+    438
+   ],
+   [
+    "replace",
+    589,
+    601,
+    438,
+    450,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`npm run dev`|Development server|",
+     "|`npm run build` / `npm start`|Production build and server|",
+     "|`npm run typecheck`|TypeScript|",
+     "|`npm test`|Core tests (Node test runner, temporary data directories that are removed afterwards)|",
+     "|`npm run test:e2e`|Browser tests (Playwright, desktop and mobile); start a server with its own `FLOWPLAN_DATA_DIR` and set `TEST_BASE_URL`|",
+     "|`npm run build:e2e`|Production build for the browser tests in `.next-e2e` (its server takes the demo sign-in; never in an image). Then `TEST_SERVERS=3 FLOWPLAN_DATA_DIR=/tmp/flowplan-inline-e2e.local npm run test:e2e` starts 3 servers of it, one per worker|",
+     "|`npm run check:standalone`|Runs the standalone build like the container and checks health, persistence and restore|",
+     "|`npm run quality`|Accessibility and performance budgets on the production build: sign-in and a seeded workspace at 1280 and 390 px – no serious axe findings, nothing focusable inside `aria-hidden`, no horizontal scrolling, JavaScript (gzip) and LCP within budget|",
+     "|`npm run test:visual`|Screenshots of key screens against the baselines in `tests/visual/__screenshots__` (`npm run test:visual:update` writes new ones); not part of `npm test`|",
+     "|`npm run gallery`|The UI gallery: every page, dialog, menu and popover as screenshots on one page (desktop and phone, light and dark). Rebuilt every night from main at gallery.flowplan.org, with what changed since the night before; see CONTRIBUTING.md|"
+    ]
+   ],
+   [
+    "equal",
+    601,
+    602,
+    450,
+    451
+   ],
+   [
+    "replace",
+    602,
+    603,
+    451,
+    452,
+    [
+     "Stack: Next.js 16 (App Router), React 19, TypeScript, SQLite (`node:sqlite`) or PostgreSQL (`pg`), TipTap/ProseMirror with Yjs, Zod and Playwright. The documentation's content lives in `docs/` of this repository and changes together with the code; its site is flowplan-docs (docs.flowplan.org), the website in flowplan-website (flowplan.org), the desktop apps in flowplan-desktop; this repository contains the app, the Helm chart (`deploy/helm`) and the n8n node (`integrations/n8n`)."
+    ]
+   ],
+   [
+    "equal",
+    603,
+    605,
+    452,
+    454
+   ],
+   [
+    "replace",
+    605,
+    608,
+    454,
+    455,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    608,
+    612,
+    455,
+    459
+   ],
+   [
+    "replace",
+    612,
+    617,
+    459,
+    462,
+    [
+     " Flowplan on Product Hunt ",
+     " Flowplan on AlternativeTo ",
+     " As seen on Open Source Alternatives"
+    ]
+   ],
+   [
+    "equal",
+    617,
+    620,
+    462,
+    465
+   ],
+   [
+    "replace",
+    620,
+    621,
+    465,
+    466,
+    [
+     "Flowplan speaks German and English natively; every other language is a JSON catalogue in `locales/` that maps the English text to its translation – a missing entry simply shows English, so a language can grow step by step. Pick up an existing catalogue or start a new one: Adding a language explains it in a few steps, and any translation tool that understands JSON works."
+    ]
+   ],
+   [
+    "equal",
+    621,
+    622,
+    466,
+    467
+   ],
+   [
+    "replace",
+    622,
+    636,
+    467,
+    480,
+    [
+     "|Language|Code|Translated|Coverage|",
+     "|---|---|---:|---|",
+     "|🇩🇪 Deutsch (in the code)|`de`|22,979 / 22,979|100 %|",
+     "|🇬🇧 English (in the code)|`en`|22,979 / 22,979|100 %|",
+     "|🇺🇸 English (US) (in the code)|`en-US`|22,979 / 22,979|100 %|",
+     "|🇪🇸 Español|`es`|22,979 / 22,979|Español|",
+     "|🇫🇷 Français|`fr`|22,979 / 22,979|Français|",
+     "|🇮🇳 हिन्दी|`hi`|22,979 / 22,979|हिन्दी|",
+     "|🇵🇱 Polski|`pl`|22,979 / 22,979|Polski|",
+     "|🇵🇹 Português|`pt`|22,979 / 22,979|Português|",
+     "|🇨🇳 简体中文|`zh`|22,979 / 22,979|简体中文|",
+     "|🇷🇺 Русский|`ru`|22,979 / 22,979|Русский|",
+     "|🇹🇼 繁體中文|`zh-Hant`|22,979 / 22,979|繁體中文|"
+    ]
+   ],
+   [
+    "equal",
+    636,
+    637,
+    480,
+    481
+   ],
+   [
+    "replace",
+    637,
+    638,
+    481,
+    482,
+    [
+     "Help translate on translate.flowplan.org – sign in with GitHub; every change arrives as a pull request."
+    ]
+   ],
+   [
+    "equal",
+    638,
+    639,
+    482,
+    483
+   ],
+   [
+    "replace",
+    639,
+    641,
+    483,
+    484,
+    [
+     " Generated from `locales/` with `npm run i18n:readme`; the badges show the current state on translate.flowplan.org. "
+    ]
+   ],
+   [
+    "equal",
+    641,
+    643,
+    484,
+    486
+   ],
+   [
+    "replace",
+    643,
+    659,
+    486,
+    487,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    659,
+    660,
+    487,
+    488
+   ],
+   [
+    "replace",
+    660,
+    669,
+    488,
+    489,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    669,
+    671,
+    489,
+    491
+   ],
+   [
+    "replace",
+    671,
+    672,
+    491,
+    492,
+    [
+     "Flowplan is built in spare time. If it is useful to you, sponsoring on GitHub helps pay for servers and the Apple developer account – and buys time for new features. Not the sponsoring kind? Starring the repository, reporting bugs, translating and telling others about Flowplan help just as much. Thank you!"
+    ]
+   ],
+   [
+    "equal",
+    672,
+    675,
+    492,
+    495
+   ],
+   [
+    "replace",
+    675,
+    676,
+    495,
+    496,
+    [
+     "Contributions are welcome – see CONTRIBUTING.md. Please report security issues privately as described in SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    676,
+    677,
+    496,
+    497
+   ],
+   [
+    "replace",
+    677,
+    678,
+    497,
+    498,
+    [
+     "Flowplan is free software under the GNU Affero General Public License v3.0. If you run a modified version as a network service, you must make its source code available to its users. The n8n node in `integrations/n8n` is MIT-licensed, as n8n requires for community nodes."
+    ]
+   ],
+   [
+    "equal",
+    678,
+    679,
+    498,
+    499
+   ],
+   [
+    "replace",
+    679,
+    684,
+    499,
+    500,
+    [
+     " Free software under the GNU AGPL-3.0 · made with ♥ in Germany by Yannic Schuller · ♥ Sponsor"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }

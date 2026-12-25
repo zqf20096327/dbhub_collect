@@ -44749,5 +44749,650 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "c498a633e409+2": {
+  "fn": "vahid-sohrabloo/chconn",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    5,
+    [
+     "Go Reference",
+     "codecov",
+     "Go Report Card",
+     "Actions Status",
+     "FOSSA Status"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "chconn is a pure Go driver for ClickHouse using the native TCP protocol. It is designed for high-performance, column-oriented data access with full generics support."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    26,
+    9,
+    26
+   ],
+   [
+    "replace",
+    26,
+    28,
+    26,
+    28,
+    [
+     " are now generic methods. Calls such as `column.NewString().LowCardinality().Array()`",
+     " do not change."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     " Call the method, or use the constructor: `column.NewBaseNullable(col)`."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     " `Nullable()` or `Array()` no longer matches the column types."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    32,
+    34
+   ],
+   [
+    "replace",
+    34,
+    38,
+    34,
+    38,
+    [
+     " `Rows.Scan`) is now a `*column.FixedString`, and its values are `string`, not",
+     " `[N]byte`. Code that type-asserts it to `*column.Base[[N]byte]`, or expects",
+     " `[N]byte` from `RowAny`, must change. `Scan` into `*[N]byte`, `*string` or `*[]byte`",
+     " still works. Typed columns from `column.New[[N]byte]()` do not change."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    41,
+    39,
+    41,
+    [
+     " `ValidateInsert`, and so the insert, return an error. Shorter strings are padded",
+     " with zero bytes, as ClickHouse does."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    48,
+    41,
+    48
+   ],
+   [
+    "replace",
+    48,
+    102,
+    48,
+    49,
+    [
+     "…（54 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    114,
+    49,
+    61
+   ],
+   [
+    "replace",
+    114,
+    131,
+    61,
+    62,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    141,
+    62,
+    72
+   ],
+   [
+    "replace",
+    141,
+    156,
+    72,
+    73,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    166,
+    73,
+    83
+   ],
+   [
+    "replace",
+    166,
+    180,
+    83,
+    84,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    190,
+    84,
+    94
+   ],
+   [
+    "replace",
+    190,
+    209,
+    94,
+    95,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    225,
+    95,
+    111
+   ],
+   [
+    "replace",
+    225,
+    244,
+    111,
+    112,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    268,
+    112,
+    136
+   ],
+   [
+    "replace",
+    268,
+    275,
+    136,
+    137,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    281,
+    137,
+    143
+   ],
+   [
+    "replace",
+    281,
+    282,
+    143,
+    144,
+    [
+     "|ClickHouse Type|Go Column|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    144,
+    145
+   ],
+   [
+    "replace",
+    283,
+    311,
+    145,
+    173,
+    [
+     "|Bool|`column.Newbool`|",
+     "|UInt8/16/32/64/128/256|`column.Newuint8`, `column.Newtypes.Uint128`, etc.|",
+     "|Int8/16/32/64/128/256|`column.Newint8`, `column.Newtypes.Int128`, etc.|",
+     "|Float32/64|`column.Newfloat32`, `column.Newfloat64`|",
+     "|BFloat16|`column.Newtypes.BFloat16`|",
+     "|Decimal32/64/128/256|`column.Newtypes.Decimal32`, etc.|",
+     "|String|`column.NewString()`|",
+     "|FixedString(N)|`column.New[[N]byte]()`|",
+     "|Date, Date32|`column.NewDatetypes.Date`, `column.NewDatetypes.Date32`|",
+     "|DateTime, DateTime64|`column.NewDatetypes.DateTime`, `column.NewDatetypes.DateTime64.SetPrecision(3)` (for `DateTime64(3)`)|",
+     "|Time, Time64|`column.Newtypes.ChTime`, `column.Newtypes.ChTime64`|",
+     "|UUID|`column.Newtypes.UUID`|",
+     "|IPv4, IPv6|`column.Newtypes.IPv4`, `column.Newtypes.IPv6`|",
+     "|Enum8, Enum16|`column.Newint8`, `column.Newint16`|",
+     "|Array(T)|`col.Array()`|",
+     "|Nullable(T)|`col.Nullable()`|",
+     "|LowCardinality(T)|`col.LowCardinality()`|",
+     "|Map(K, V)|`column.NewMapK, V`|",
+     "|Tuple(T1, ..., Tn)|`column.NewTupleOfT` with a struct `T`, or untyped `column.NewTuple(cols...)`|",
+     "|Nested|`column.NewNestedOfT`, or untyped `column.NewNested(cols...)`|",
+     "|JSON|`column.NewJSON()`|",
+     "|Variant(T1, ..., Tn)|`column.NewVariant(cols...)`|",
+     "|Dynamic|`column.NewDynamic(cols...)`|",
+     "|Point|`column.NewPoint()`|",
+     "|Ring, LineString|`column.NewPoint().Array()`|",
+     "|Polygon, MultiLineString|`column.NewPoint().Array().Array()`|",
+     "|MultiPolygon|`column.NewPoint().Array().Array().Array()`|",
+     "|Nothing|`column.NewNothing()`|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    173,
+    174
+   ],
+   [
+    "replace",
+    312,
+    313,
+    174,
+    175,
+    [
+     "`Array()`, `Nullable()`, `LC()` and `LowCardinality()` are generic methods. Call them without type arguments, for example `column.NewString().LowCardinality().Array()`. Go builds a wrapper type only in the packages that call these methods, so a package that uses `column.Newuint64` does not also compile the nullable, array and low-cardinality types of `uint64`."
+    ]
+   ],
+   [
+    "equal",
+    313,
+    322,
+    175,
+    184
+   ],
+   [
+    "replace",
+    322,
+    331,
+    184,
+    185,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    372,
+    185,
+    226
+   ],
+   [
+    "replace",
+    372,
+    380,
+    226,
+    227,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    380,
+    393,
+    227,
+    240
+   ],
+   [
+    "replace",
+    393,
+    398,
+    240,
+    245,
+    [
+     " This includes `bool` on `UInt8` (written as 0/1) and chconn's own `types.DateTime`,",
+     " `types.Date` and `types.Date32` on their chtype. On a `Nullable` or",
+     " `LowCardinality(Nullable(...))` column, `*T` writes `nil` as NULL; a plain `T` is",
+     " never NULL and reads NULL back as the zero value. Array and Map elements still",
+     " need `*T`, or"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    245,
+    246
+   ],
+   [
+    "replace",
+    399,
+    402,
+    246,
+    249,
+    [
+     " directions: `type Flag int8` with `chtype:\"Int8\"` writes `int8(m.Flag)` and reads",
+     " `Flag(...)`. Pointers and slices of named types (`*Flag`, `[]Flag`) are not cast;",
+     " use `chconv` for them, or"
+    ]
+   ],
+   [
+    "equal",
+    402,
+    403,
+    249,
+    250
+   ],
+   [
+    "replace",
+    403,
+    409,
+    250,
+    256,
+    [
+     " func that takes one argument; `chconv:\".Method\"` writes `m.X.Method()`. The",
+     " result type must match the `chtype`. `Read` cannot invert a func or method, so",
+     " it leaves these fields zero. `chconv:\"Type\"` names a type instead: a `float32`",
+     " field with `chtype:\"Int32\" chconv:\"int32\"` writes `int32(m.X)` and reads",
+     " `float32(...)`. These are Go conversions, so they can lose data: `1.9` is",
+     " written as `1`, and an out-of-range value wraps."
+    ]
+   ],
+   [
+    "equal",
+    409,
+    422,
+    256,
+    269
+   ],
+   [
+    "replace",
+    422,
+    430,
+    269,
+    270,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    448,
+    270,
+    288
+   ],
+   [
+    "replace",
+    448,
+    449,
+    288,
+    289,
+    [
+     " `write`, `read`, `setWriteBufferSize`, `reset`, `columnNames`, `insertQuery`, `iter`."
+    ]
+   ],
+   [
+    "equal",
+    449,
+    461,
+    289,
+    301
+   ],
+   [
+    "replace",
+    461,
+    462,
+    301,
+    302,
+    [
+     " `Generates \"Write\"` (false when the package declares that method by hand)"
+    ]
+   ],
+   [
+    "equal",
+    462,
+    463,
+    302,
+    303
+   ],
+   [
+    "replace",
+    463,
+    466,
+    303,
+    306,
+    [
+     " `AppendMethod`, `WriteExpr`, `ReadExpr` (empty when it cannot be read back),",
+     " `NeedsStrictFalse` (`Constructor` already calls `SetStrict(false)`), `ArrLen`, `IsTuple`,",
+     " `IsNested`, `TupleType`, `SubColumns`"
+    ]
+   ],
+   [
+    "equal",
+    466,
+    467,
+    306,
+    307
+   ],
+   [
+    "replace",
+    467,
+    468,
+    307,
+    308,
+    [
+     " `Constructor`, `AppendMethod`, `WriteExpr`, `ReadExpr`"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    477,
+    308,
+    317
+   ],
+   [
+    "replace",
+    477,
+    482,
+    317,
+    318,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    482,
+    494,
+    318,
+    330
+   ],
+   [
+    "replace",
+    494,
+    498,
+    330,
+    331,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    498,
+    508,
+    331,
+    341
+   ],
+   [
+    "replace",
+    508,
+    515,
+    341,
+    342,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    515,
+    523,
+    342,
+    350
+   ],
+   [
+    "replace",
+    523,
+    529,
+    350,
+    351,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    529,
+    551,
+    351,
+    373
+   ],
+   [
+    "replace",
+    551,
+    552,
+    373,
+    374,
+    [
+     "For more information, please see the documentation and Go package reference."
+    ]
+   ],
+   [
+    "equal",
+    552,
+    555,
+    374,
+    377
+   ],
+   [
+    "replace",
+    555,
+    556,
+    377,
+    378,
+    [
+     "For comparison with other Go ClickHouse drivers, see the benchmark repository and ch-bench results."
+    ]
+   ],
+   [
+    "equal",
+    556,
+    561,
+    378,
+    383
+   ],
+   [
+    "replace",
+    561,
+    572,
+    383,
+    384,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    572,
+    575,
+    384,
+    387
+   ],
+   [
+    "replace",
+    575,
+    577,
+    387,
+    388,
+    [
+     "FOSSA Status"
+    ]
+   ]
+  ],
+  "at": "2026-12-25"
  }
 }
