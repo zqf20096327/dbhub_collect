@@ -4168,15 +4168,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:00:21Z",
+  "collected_at": "2026-12-25T23:39:49Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-22",
-  "stars": 8650,
+  "pushed_at": "2026-12-25",
+  "stars": 8684,
   "tree": {
-   "sha": "fa4ed0b318abaa13d8002f292297a6e31da1d6ed",
-   "etag": "W/\"25c27e6868198d8027b28966368449c0aefb22933a6c6c0ca486cd8cea12e479\"",
+   "sha": "1d0a41d66a0c74658fb677c8064f1891cb1d7e12",
+   "etag": "W/\"edf7f4fd9da6104920734bf7dc4c3ba951c80f036d568a3b63953a179db744d1\"",
    "truncated": false,
-   "path_count": 1240,
+   "path_count": 1242,
    "matched": [
     "go.mod",
     "plugin/obsidian/package.json",
@@ -5113,30 +5113,31 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:23:41Z",
+  "collected_at": "2026-12-25T23:57:39Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-25",
   "stars": 162,
   "tree": {
-   "sha": "6ccebaa41067f05711a68a9adc2e68229ed00b0b",
-   "etag": "W/\"025bc428f0b3366cb11445f5d3083f9370c72796773e4101a52bb410cdb8ad26\"",
+   "sha": "75284cb2657a8db4dbde8d232d68aa8c44463b5c",
+   "etag": "W/\"9080dc923cfb7e0bd4ffd849fdf4feadefc5a0702dc3246703920cde2292bf48\"",
    "truncated": false,
-   "path_count": 259,
+   "path_count": 263,
    "matched": [
     "pom.xml",
-    "bin/pom.xml",
     "Dockerfile",
+    "docker-compose.postgres.yml",
     "docker-compose.yml",
-    ".github/workflows/build.yml"
+    ".github/workflows/build.yml",
+    ".github/workflows/template-rename.yml"
    ]
   },
   "files": [
    {
     "path": "pom.xml",
     "kind": "dep",
-    "blob_sha": "dc2c7ecccf03ed15dc6ae16cee5dde5842d3392e",
+    "blob_sha": "dca4210c2703b37d3eb90bb54ee9e99688dbb877",
     "ecosystem": "maven",
-    "bytes": 8853,
+    "bytes": 9971,
     "names": [
      "org.springframework.boot:spring-boot-starter-webmvc",
      "org.springframework.boot:spring-boot-starter-validation",
@@ -5152,7 +5153,9 @@
      "com.github.ben-manes.caffeine:caffeine",
      "org.springframework.boot:spring-boot-starter-flyway",
      "org.flywaydb:flyway-mysql",
+     "org.flywaydb:flyway-database-postgresql",
      "com.mysql:mysql-connector-j",
+     "org.postgresql:postgresql",
      "com.h2database:h2",
      "org.springframework.boot:spring-boot-h2console",
      "org.springframework.boot:spring-boot-starter-thymeleaf",
@@ -5169,25 +5172,11 @@
      "org.springframework.boot:spring-boot-devtools",
      "org.springframework.boot:spring-boot-starter-test",
      "org.springframework.boot:spring-boot-starter-webmvc-test",
-     "org.springframework.boot:spring-boot-starter-security-test"
-    ]
-   },
-   {
-    "path": "bin/pom.xml",
-    "kind": "dep",
-    "blob_sha": "b4a72a3a0c332c8ee28f9e956336ecf551aef618",
-    "ecosystem": "maven",
-    "bytes": 2708,
-    "names": [
-     "org.springframework.boot:spring-boot-starter-data-jpa",
-     "org.springframework.boot:spring-boot-starter-web",
-     "org.springframework.boot:spring-boot-starter-actuator",
-     "org.springframework.boot:spring-boot-devtools",
-     "mysql:mysql-connector-java",
-     "org.springframework.boot:spring-boot-starter-test",
-     "org.springframework.boot:spring-boot-starter",
-     "org.springframework.boot:spring-boot-starter-log4j2",
-     "org.springframework.boot:spring-boot-starter-mail"
+     "org.springframework.boot:spring-boot-starter-security-test",
+     "org.springframework.boot:spring-boot-testcontainers",
+     "org.testcontainers:testcontainers-junit-jupiter",
+     "org.testcontainers:testcontainers-mysql",
+     "org.testcontainers:testcontainers-postgresql"
     ]
    },
    {
@@ -5201,10 +5190,20 @@
     ]
    },
    {
+    "path": "docker-compose.postgres.yml",
+    "kind": "image",
+    "blob_sha": "b980b4284ec62ce3147415b4de724e784fdebe5e",
+    "bytes": 2540,
+    "images": [
+     "postgres:17",
+     "spring-boot-application-template:latest"
+    ]
+   },
+   {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "ff4123b5d53a47d321bfe8aa0dffba177a88d700",
-    "bytes": 1820,
+    "blob_sha": "000b1e0f8e299ed3a8599383483e71f1131a93ae",
+    "bytes": 2572,
     "images": [
      "mysql:8.4",
      "spring-boot-application-template:latest"
@@ -5213,8 +5212,14 @@
    {
     "path": ".github/workflows/build.yml",
     "kind": "ci",
-    "blob_sha": "ed58e66a7a34c64060ef7f64a5c10e60dda7f58d",
-    "bytes": 749
+    "blob_sha": "5ba2f940441deae9a057eba06b26cce5e157a4ec",
+    "bytes": 963
+   },
+   {
+    "path": ".github/workflows/template-rename.yml",
+    "kind": "ci",
+    "blob_sha": "fb0a1255b5db49649b4cfef5148c7f230cf39058",
+    "bytes": 1060
    }
   ],
   "clues": {
@@ -6570,13 +6575,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-23T03:37:19Z",
+  "collected_at": "2026-12-26T00:08:29Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-22",
+  "pushed_at": "2026-12-25",
   "stars": 42,
   "tree": {
-   "sha": "abdcdd28e253417069b5a2ced0059687a5e86e4b",
-   "etag": "W/\"d738d20cf3a3e2fcf27fc1755763b0188496d54b48a661335bfd471e04b16a0e\"",
+   "sha": "f7964010d3f238251817a6d8bb83aef15e2e3932",
+   "etag": "W/\"a53cb701994dd16c4094167a026ae7d5942a8ccec3a54c03b6085bae1f6818ec\"",
    "truncated": false,
    "path_count": 83,
    "matched": [
@@ -8891,13 +8896,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T04:45:22Z",
+  "collected_at": "2026-12-26T00:17:22Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-25",
   "stars": 20,
   "tree": {
-   "sha": "d0716179b0985d33a7991316d8b499b337b3c525",
-   "etag": "W/\"9493d589e5937a2e17fa7ce3962a45adc1663514dda8cc187049efac6ec1cb55\"",
+   "sha": "663b5a418b09d0d44b1e7943aa942e76572fb9ac",
+   "etag": "W/\"ba8add0710500d5b791a906ea5c4f5901a88971c7c4b9b9a17c0dcfc822a41ec\"",
    "truncated": false,
    "path_count": 3278,
    "matched": [
@@ -10633,15 +10638,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T03:41:01Z",
+  "collected_at": "2026-12-26T00:19:30Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-24",
+  "pushed_at": "2026-12-25",
   "stars": 17,
   "tree": {
-   "sha": "82f7ec43cf5c4008ea163c0d7a77d178f1386103",
-   "etag": "W/\"f015829da12c50eadb1d203f3495b846995b95193a2769c3f0eed6fe1ba7b28d\"",
+   "sha": "37cea4910fc067228b734ac7e581d91e26535c00",
+   "etag": "W/\"428972fe4fa29c44ab535f7e22750d87320242f37020ab3fdac29e3dc9f6fc29\"",
    "truncated": false,
-   "path_count": 1698,
+   "path_count": 1717,
    "matched": [
     "package.json",
     "src/TotalRecall.Cli/TotalRecall.Cli.csproj",
@@ -10667,7 +10672,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "f1d699d3444af6669d0df15aa4d935b916a4553a",
+    "blob_sha": "5a5817dafbd980441686329b3092a0e53b2033ef",
     "ecosystem": "npm",
     "bytes": 1755,
     "dev": [
@@ -17547,13 +17552,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T03:48:35Z",
+  "collected_at": "2026-12-26T00:26:56Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-24",
+  "pushed_at": "2026-12-25",
   "stars": 10,
   "tree": {
    "sha": "bc725a4b28cf244ff49520d6d9634519fa510836",
-   "etag": "W/\"329560ece92fd1ebc755d0e030a82890bc0826d585491595d6ce5ed53e6c8a5a\"",
+   "etag": "W/\"c00c2ed5afecc90724bb4948168be9d7ecc69618e63c4a467410aa5bb2d52055\"",
    "truncated": false,
    "path_count": 558,
    "matched": [
