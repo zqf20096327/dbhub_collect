@@ -238,15 +238,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T00:33:43Z",
+  "collected_at": "2026-12-26T23:55:04Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-25",
+  "pushed_at": "2026-12-26",
   "stars": 0,
   "tree": {
-   "sha": "da4e1dccf26435529f114e66bc3d8adb70f8cb7a",
-   "etag": "W/\"c58a9c97d77d59f2810f0067e18a69e414cad40b38d14606534f00e4bd2ac49a\"",
+   "sha": "8cd15c45d7631c0741494ef91744aca8455cad2f",
+   "etag": "W/\"f4d86d29b6ffe2d8fc7232f714f5912f341c8eeb0ceb0f1647e499b929e703d3\"",
    "truncated": false,
-   "path_count": 828,
+   "path_count": 835,
    "matched": []
   },
   "files": [],
@@ -2626,13 +2626,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T00:27:29Z",
+  "collected_at": "2026-12-26T23:49:25Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
+  "pushed_at": "2026-12-26",
   "stars": 10,
   "tree": {
-   "sha": "c0a33d2f91295bd561e2eddcfe4f4467b58fc838",
-   "etag": "W/\"e2dd202d9876f7aaa8a5383faedfdbea0343583406f11075f6e78b507296ff85\"",
+   "sha": "32fe42fec56ca4f3352f4eca81c05b36eef93d62",
+   "etag": "W/\"7684fd01cc227791ffd69964d4424d924eb441778c4c521e9f7e1059d786d90a\"",
    "truncated": false,
    "path_count": 9,
    "matched": [
@@ -3140,15 +3140,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T23:44:04Z",
+  "collected_at": "2026-12-26T23:09:54Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
-  "stars": 2978,
+  "pushed_at": "2026-12-26",
+  "stars": 2990,
   "tree": {
-   "sha": "110e3b9ca88ac11e1b6423c350c4a0074c486a92",
-   "etag": "W/\"ff7bef447cf5ca5860b433c649325ae914adb56591e6c94e104883461491497b\"",
+   "sha": "5d0b0e0f315755ec9388bb093631d5e67b0db690",
+   "etag": "W/\"ccd20e6802863282662455aaff84f03303474a77556431996260f3688bc699b4\"",
    "truncated": false,
-   "path_count": 1086,
+   "path_count": 1130,
    "matched": [
     "Cargo.toml",
     "plugins/echo/Cargo.toml",
@@ -3167,6 +3167,7 @@
     "dev/ssh/Dockerfile",
     ".github/workflows/ci.yml",
     ".github/workflows/deny.yml",
+    ".github/workflows/drivers.yml",
     ".github/workflows/release.yml",
     ".github/workflows/update-e2e-windows.yml",
     ".github/workflows/zizmor.yml"
@@ -3176,9 +3177,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "586485f0d2cb56fe65534ece1842d3b958e86e64",
+    "blob_sha": "b08143907874d719f4699e9b9352b48adac1d590",
     "ecosystem": "cargo",
-    "bytes": 33493,
+    "bytes": 34305,
     "names": [
      "gpui",
      "gpui-component",
@@ -3219,6 +3220,7 @@
      "tracing",
      "tracing-subscriber",
      "tracing-appender",
+     "bson",
      "mongodb",
      "aws-config",
      "aws-credential-types",
@@ -3231,6 +3233,7 @@
      "unicode-width",
      "memchr",
      "serde",
+     "rmp-serde",
      "serde_json",
      "jsonc-parser",
      "toml",
@@ -3405,8 +3408,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "f4843da4644b7039626ba0891d3674350da85310",
-    "bytes": 16669
+    "blob_sha": "d8599ef52ab1d7045bf6551ca26a061a1464b5be",
+    "bytes": 19129
    },
    {
     "path": ".github/workflows/deny.yml",
@@ -3415,10 +3418,16 @@
     "bytes": 654
    },
    {
+    "path": ".github/workflows/drivers.yml",
+    "kind": "ci",
+    "blob_sha": "a10c543501cf70cd6a28be3f46e8774170557c7e",
+    "bytes": 7935
+   },
+   {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "ac087d53b23db2e3c9924d1ed4d8684da8f4ef70",
-    "bytes": 22144
+    "blob_sha": "e8ee377a69aacae27532130f693e9769ab5e7ce6",
+    "bytes": 29253
    },
    {
     "path": ".github/workflows/update-e2e-windows.yml",
@@ -3437,18 +3446,32 @@
    "changelog": [],
    "readme_i18n": [],
    "docs_matrix": [
-    "docs/agents/dev-databases.md"
+    "docs/agents/dev-databases.md",
+    "docs/agents/native-drivers.md"
    ],
    "paths": [
+    "dev/check-driver-parity.py",
+    "dev/driver-benchmark-test.py",
+    "dev/driver-benchmark.py",
     "dev/plugins.sh",
+    "dev/test-native-drivers.py",
+    "src/drivers.rs",
+    ".github/ci/driver_catalog.py",
+    ".github/ci/test_driver_catalog.py",
+    ".github/workflows/drivers.yml",
     "dev/db2/driver.sh",
+    "docs/agents/native-drivers.md",
     "docs/agents/plugins.md",
     "plugins/echo/Cargo.toml",
     "plugins/echo/dbdelve-plugin.toml",
     "plugins/odbc/Cargo.toml",
     "plugins/odbc/dbdelve-plugin.toml",
     "plugins/protocol/Cargo.toml",
+    "src/db/driver_benchmark.rs",
+    "src/db/driver_capabilities.rs",
     "src/db/plugin.rs",
+    "src/store/driver_migrations.rs",
+    "src/workspace/driver_manager.rs",
     "plugins/echo/src/main.rs",
     "plugins/odbc/src/catalog.rs",
     "plugins/odbc/src/connect.rs",
@@ -4076,15 +4099,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T00:01:03Z",
+  "collected_at": "2026-12-26T23:25:46Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
+  "pushed_at": "2026-12-26",
   "stars": 102,
   "tree": {
-   "sha": "f2d210df440cff115c229e8bf5540ad338ed5180",
-   "etag": "W/\"39632e35e87bea1c7d5b6ab9a677bb6d19e69e1edfeb4f8827319e8c8484cd98\"",
+   "sha": "852292b5b93f3a29256869660b509ed17107a26e",
+   "etag": "W/\"ec74dddc8cbf77aa9eea1fd6fa9b9fdca7618cc49dc7e01606d7a43357837a85\"",
    "truncated": false,
-   "path_count": 2195,
+   "path_count": 2275,
    "matched": [
     "package.json",
     "apps/channels-server/package.json",
@@ -4125,9 +4148,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "57194d8a9cf768a2c1fa94a42e88ba9769e02d27",
+    "blob_sha": "786d4555ead0ff1a1f70d38aead5137573a2bbf5",
     "ecosystem": "npm",
-    "bytes": 4775,
+    "bytes": 4805,
     "dev": [
      "@biomejs/biome",
      "@convoform/release",
@@ -4724,14 +4747,14 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "e5918098de19873f37db7b19f9337bc6b3101f08",
-    "bytes": 2351
+    "blob_sha": "ec5857aad1ca6ef72b440e08322584b468b38a46",
+    "bytes": 3238
    },
    {
     "path": "docker/Dockerfile-channels-server",
     "kind": "image",
-    "blob_sha": "57652aede5658694300aa0e130255aeafdd74241",
-    "bytes": 1516,
+    "blob_sha": "37979c827e62305e874e98c90a12a031e362528e",
+    "bytes": 1515,
     "images": [
      "oven/bun:1.4.4",
      "base",
@@ -4741,8 +4764,8 @@
    {
     "path": "docker/Dockerfile-web",
     "kind": "image",
-    "blob_sha": "f24f1fecb5bdc8f28f4554019b1b86028795c2c8",
-    "bytes": 2632,
+    "blob_sha": "fa4b5fc6a7a35d4366b0b49f1023021485aac841",
+    "bytes": 2631,
     "images": [
      "oven/bun:1.4.4-alpine",
      "node:22-alpine",
@@ -10593,15 +10616,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T00:10:40Z",
+  "collected_at": "2026-12-26T23:34:01Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
+  "pushed_at": "2026-12-26",
   "stars": 35,
   "tree": {
-   "sha": "cf08ea7b1016bdd14bdc0c42a4dae88dd2a58564",
-   "etag": "W/\"78052d9b3e4e6ff33175fac7e7145b1226f5ab6d09768ba95ce965285bd829e8\"",
+   "sha": "0430c9a95cebc76c9a6b19a5be1a2e35e69775f5",
+   "etag": "W/\"0a8cda4cb8ae6403338f4cbace1479bc696ed30266559e01a39c262dccd8517f\"",
    "truncated": false,
-   "path_count": 1709,
+   "path_count": 1711,
    "matched": [
     "notebooks/requirements.txt",
     "site/package.json",

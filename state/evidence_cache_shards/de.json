@@ -6829,15 +6829,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T23:40:32Z",
+  "collected_at": "2026-12-26T23:06:58Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
-  "stars": 6681,
+  "pushed_at": "2026-12-26",
+  "stars": 6692,
   "tree": {
-   "sha": "177f5e4f82b7d93f2121480fd80e89ef033afe0c",
-   "etag": "W/\"8241f2693e03fcfe03aa54531bcf5829049fc18ebe4cceff7ae1b8f0daba58e6\"",
+   "sha": "0399790b97acbdebd86bdda577e4cfa20338c67d",
+   "etag": "W/\"9b00ddac6c996e72dc0e1819b87bf3ec5dec08ce32c7829c059260fc3e05a1b4\"",
    "truncated": false,
-   "path_count": 17765,
+   "path_count": 18132,
    "matched": [
     "Cargo.toml",
     "scripts/release/requirements.txt",
@@ -6859,6 +6859,7 @@
     "core/crates/records/Cargo.toml",
     "core/crates/session/Cargo.toml",
     "core/crates/sqlcipher-sys/Cargo.toml",
+    "core/crates/sqlite-dialect/Cargo.toml",
     "core/crates/ssh/Cargo.toml",
     "core/crates/storage/Cargo.toml",
     "core/crates/sync-host/Cargo.toml",
@@ -6893,12 +6894,11 @@
     "core/crates/drivers/clickhouse/Cargo.toml",
     "core/crates/drivers/duckdb/Cargo.toml",
     "core/crates/drivers/hana/Cargo.toml",
+    "core/crates/drivers/libsql/Cargo.toml",
     "core/crates/drivers/mongodb/Cargo.toml",
     "core/crates/drivers/mssql/Cargo.toml",
     "core/crates/drivers/mysql/Cargo.toml",
-    "core/crates/drivers/postgres/Cargo.toml",
-    "core/crates/drivers/redis/Cargo.toml",
-    "core/crates/drivers/sqlite/Cargo.toml",
+    "core/crates/drivers/oracle/Cargo.toml",
     ".oss-scanner/Dockerfile",
     ".github/workflows/ai-models.yml",
     ".github/workflows/build-linux.yml",
@@ -6925,9 +6925,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "9bcf2fe9cbd241e1a0b493ddfa7e0cc7112741e5",
+    "blob_sha": "f3bbebc13cb78bd8f8e8e777d17934ccde53f267",
     "ecosystem": "cargo",
-    "bytes": 15600
+    "bytes": 16115
    },
    {
     "path": "scripts/release/requirements.txt",
@@ -7159,9 +7159,9 @@
    {
     "path": "core/crates/ffi/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "21ea61948f4550184819804f24a69f969c2dd119",
+    "blob_sha": "c36d9c4c043d53fb22f3d1e134f63fc1d720a6ca",
     "ecosystem": "cargo",
-    "bytes": 3675,
+    "bytes": 3869,
     "names": [
      "tablepro-account.workspace",
      "tablepro-ai.workspace",
@@ -7171,9 +7171,11 @@
      "tablepro-driver-clickhouse",
      "tablepro-driver-duckdb",
      "tablepro-driver-hana",
+     "tablepro-driver-libsql",
      "tablepro-driver-mongodb",
      "tablepro-driver-mssql",
      "tablepro-driver-mysql",
+     "tablepro-driver-oracle",
      "tablepro-driver-postgres",
      "tablepro-driver-redis",
      "tablepro-driver-sqlite",
@@ -7330,12 +7332,15 @@
    {
     "path": "core/crates/net/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "5b8e1b6f649e8c6016feea65f50465b21a539cf3",
+    "blob_sha": "4ac8f6cf4ab619ffcd79fa4bf7ddb499fbe4e723",
     "ecosystem": "cargo",
-    "bytes": 1003,
+    "bytes": 1016,
     "names": [
      "tablepro-core.workspace",
      "async-trait.workspace",
+     "http.workspace",
+     "hyper-rustls.workspace",
+     "hyper-util.workspace",
      "pem-rfc7468.workspace",
      "rustls",
      "rustls-native-certs.workspace",
@@ -7346,15 +7351,12 @@
      "thiserror.workspace",
      "tokio",
      "tokio-rustls.workspace",
+     "tower-service.workspace",
      "tracing.workspace"
     ],
     "dev": [
-     "http.workspace",
-     "hyper-rustls.workspace",
-     "hyper-util.workspace",
      "rcgen.workspace",
-     "tokio",
-     "tower-service.workspace"
+     "tokio"
     ]
    },
    {
@@ -7443,6 +7445,22 @@
      "hex.workspace",
      "sha2.workspace",
      "tempfile.workspace"
+    ]
+   },
+   {
+    "path": "core/crates/sqlite-dialect/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "0fb867aaf1555b54a19b61579e96c92371187c31",
+    "ecosystem": "cargo",
+    "bytes": 478,
+    "names": [
+     "tablepro-core.workspace",
+     "async-trait.workspace",
+     "sqlparser.workspace",
+     "tracing.workspace"
+    ],
+    "dev": [
+     "tablepro-test-support.workspace"
     ]
    },
    {
@@ -7591,10 +7609,11 @@
    {
     "path": "core/crates/test-fixtures/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "b632bcc4f424e5b92f61c32b96950ba89e33bf42",
+    "blob_sha": "e181992d608981478019d82e6a81a5507a9506bb",
     "ecosystem": "cargo",
-    "bytes": 674,
+    "bytes": 698,
     "names": [
+     "base64.workspace",
      "rcgen.workspace",
      "rustls.workspace",
      "tablepro-test-support.workspace",
@@ -7640,9 +7659,9 @@
    {
     "path": "linux/crates/app/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "746381eb26fb1cfc058c1a201f94b12d43b9b27c",
+    "blob_sha": "45385eb1a17b18312bd653f4950cb1402767df6a",
     "ecosystem": "cargo",
-    "bytes": 4080,
+    "bytes": 4160,
     "names": [
      "tablepro-account.workspace",
      "tablepro-ai.workspace",
@@ -7651,9 +7670,11 @@
      "tablepro-driver-cassandra.workspace",
      "tablepro-driver-clickhouse.workspace",
      "tablepro-driver-duckdb.workspace",
+     "tablepro-driver-libsql.workspace",
      "tablepro-driver-mongodb.workspace",
      "tablepro-driver-mssql.workspace",
      "tablepro-driver-mysql.workspace",
+     "tablepro-driver-oracle.workspace",
      "tablepro-driver-postgres.workspace",
      "tablepro-driver-redis.workspace",
      "tablepro-driver-sqlite.workspace",
@@ -7993,9 +8014,9 @@
    {
     "path": "core/crates/drivers/clickhouse/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "b79db0f8e0c48fa6fccf00853a8223dfb95e564b",
+    "blob_sha": "3f3bc1e16a4eaa466e9c52b335672c909f8f36b9",
     "ecosystem": "cargo",
-    "bytes": 1067,
+    "bytes": 950,
     "names": [
      "tablepro-core.workspace",
      "tablepro-net.workspace",
@@ -8003,17 +8024,13 @@
      "chrono.workspace",
      "clickhouse.workspace",
      "clickhouse-types.workspace",
-     "http.workspace",
-     "hyper-rustls.workspace",
      "hyper-util.workspace",
-     "rustls-pki-types.workspace",
      "secrecy.workspace",
      "serde.workspace",
      "serde_json.workspace",
      "sqlparser.workspace",
      "tokio",
      "tokio-util.workspace",
-     "tower-service.workspace",
      "tracing.workspace",
      "uuid.workspace"
     ],
@@ -8062,6 +8079,36 @@
      "serde_json.workspace",
      "tokio",
      "tokio-util.workspace"
+    ]
+   },
+   {
+    "path": "core/crates/drivers/libsql/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "8b42572c8ef5289fe58f9aa452ebac9d48261ade",
+    "ecosystem": "cargo",
+    "bytes": 810,
+    "names": [
+     "async-trait.workspace",
+     "base64.workspace",
+     "http.workspace",
+     "http-body-util.workspace",
+     "hyper.workspace",
+     "hyper-util.workspace",
+     "hyper-rustls.workspace",
+     "secrecy.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "tablepro-core.workspace",
+     "tablepro-net.workspace",
+     "tablepro-sqlite-dialect.workspace",
+     "tokio",
+     "tokio-util.workspace",
+     "tracing.workspace"
+    ],
+    "dev": [
+     "tablepro-test-fixtures.workspace",
+     "tablepro-test-support.workspace",
+     "tokio"
     ]
    },
    {
@@ -8150,88 +8197,32 @@
     ]
    },
    {
-    "path": "core/crates/drivers/postgres/Cargo.toml",
+    "path": "core/crates/drivers/oracle/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "fd0c9fa3a3b9dd05ff8972c5697bb5c84ef2095e",
+    "blob_sha": "d22be296832b84ed2d867d9c3ea4945e6ade7e17",
     "ecosystem": "cargo",
-    "bytes": 982,
+    "bytes": 803,
     "names": [
-     "tablepro-core.workspace",
-     "tablepro-net.workspace",
      "async-trait.workspace",
-     "bytes.workspace",
      "chrono.workspace",
      "deadpool.workspace",
-     "deadpool-postgres.workspace",
-     "fallible-iterator.workspace",
-     "futures-util",
-     "postgres-protocol.workspace",
-     "postgres-types.workspace",
-     "secrecy.workspace",
-     "tokio",
-     "tokio-postgres.workspace",
-     "tokio-postgres-rustls.workspace",
-     "tokio-util.workspace",
-     "tracing.workspace",
-     "uuid.workspace"
-    ],
-    "dev": [
-     "tablepro-test-fixtures.workspace",
-     "tablepro-test-support.workspace",
+     "oracledb.workspace",
      "rustls.workspace",
-     "tempfile.workspace",
-     "tokio"
-    ]
-   },
-   {
-    "path": "core/crates/drivers/redis/Cargo.toml",
-    "kind": "dep",
-    "blob_sha": "2bf33d37932849ca1d3b9fb23039ba4c307bd08c",
-    "ecosystem": "cargo",
-    "bytes": 705,
-    "names": [
-     "tablepro-core.workspace",
-     "tablepro-net.workspace",
-     "async-trait.workspace",
-     "redis.workspace",
      "rustls-pki-types.workspace",
      "secrecy.workspace",
      "serde_json.workspace",
+     "tablepro-core.workspace",
+     "tablepro-net.workspace",
      "tokio",
      "tokio-rustls.workspace",
-     "tokio-util.workspace"
+     "tokio-util.workspace",
+     "tracing.workspace"
     ],
     "dev": [
-     "rustls.workspace",
+     "rcgen.workspace",
      "tablepro-test-fixtures.workspace",
      "tablepro-test-support.workspace",
-     "tokio",
-     "uuid.workspace"
-    ]
-   },
-   {
-    "path": "core/crates/drivers/sqlite/Cargo.toml",
-    "kind": "dep",
-    "blob_sha": "e5ff3df2a74246c30cf07a32143da411e0e395c6",
-    "ecosystem": "cargo",
-    "bytes": 1477,
-    "names": [
-     "tablepro-core.workspace",
-     "async-trait.workspace",
-     "futures.workspace",
-     "libsqlite3-sys.workspace",
-     "secrecy.workspace",
-     "sqlparser.workspace",
-     "sqlx.workspace",
-     "tokio",
-     "tokio-util.workspace",
-     "tracing.workspace",
-     "uuid.workspace"
-    ],
-    "dev": [
-     "tablepro-test-support.workspace",
-     "tempfile.workspace",
-     "tracing-subscriber.workspace"
+     "tokio"
     ]
    },
    {
@@ -8252,8 +8243,8 @@
    {
     "path": ".github/workflows/build-linux.yml",
     "kind": "ci",
-    "blob_sha": "07ee59b9be054576ea7e82eed98a492842380b52",
-    "bytes": 36171,
+    "blob_sha": "e53680cbbae3dfbbb42c7de6d549054e2086e413",
+    "bytes": 36598,
     "images": [
      "mirror.gcr.io/library/ubuntu:26.04",
      "mirror.gcr.io/library/ubuntu:26.10",
@@ -8275,8 +8266,8 @@
    {
     "path": ".github/workflows/core.yml",
     "kind": "ci",
-    "blob_sha": "d6edd34972475d0ec4f812b02e0837da1b051b5e",
-    "bytes": 11806
+    "blob_sha": "2ea04d212b11526a5521177a6c0fd8b3bb9b3771",
+    "bytes": 12347
    },
    {
     "path": ".github/workflows/ios-tests.yml",
@@ -8388,8 +8379,10 @@
    ],
    "docs_matrix": [],
    "paths": [
+    "core/crates/sqlite-dialect/Cargo.toml",
     "core/docs/drivers/clickhouse.md",
     "core/docs/drivers/mysql.md",
+    "core/docs/drivers/oracle.md",
     "core/docs/drivers/postgresql.md",
     "core/docs/drivers/sqlite.md",
     "apple/Plugins/ColumnTypeCorpus/Corpus/clickhouse.json",
@@ -8403,8 +8396,21 @@
     "core/crates/drivers/clickhouse/Cargo.toml",
     "core/crates/drivers/mssql/Cargo.toml",
     "core/crates/drivers/mysql/Cargo.toml",
+    "core/crates/drivers/oracle/Cargo.toml",
     "core/crates/drivers/postgres/Cargo.toml",
     "core/crates/drivers/sqlite/Cargo.toml",
+    "core/crates/sqlite-dialect/src/catalog_reader.rs",
+    "core/crates/sqlite-dialect/src/dialect.rs",
+    "core/crates/sqlite-dialect/src/dump.rs",
+    "core/crates/sqlite-dialect/src/foreign_key_check.rs",
+    "core/crates/sqlite-dialect/src/foreign_key_verification.rs",
+    "core/crates/sqlite-dialect/src/index_sql.rs",
+    "core/crates/sqlite-dialect/src/lib.rs",
+    "core/crates/sqlite-dialect/src/metadata.rs",
+    "core/crates/sqlite-dialect/src/pending_column.rs",
+    "core/crates/sqlite-dialect/src/result_code.rs",
+    "core/crates/sqlite-dialect/src/script.rs",
+    "core/crates/sqlite-dialect/src/stored_text.rs",
     "apple/Plugins/MySQLDriverPlugin/CMariaDB/include/mariadb_com.h",
     "apple/Plugins/MySQLDriverPlugin/CMariaDB/include/mariadb_ctype.h",
     "apple/Plugins/MySQLDriverPlugin/CMariaDB/include/mariadb_dyncol.h",
@@ -8429,22 +8435,22 @@
     "core/crates/drivers/clickhouse/src/editor_session.rs",
     "core/crates/drivers/clickhouse/src/endpoint.rs",
     "core/crates/drivers/clickhouse/src/errors.rs",
-    "core/crates/drivers/clickhouse/src/http_call.rs",
+    "core/crates/drivers/clickhouse/src/instant_key.rs",
     "core/crates/drivers/clickhouse/src/key_expression.rs",
     "core/crates/drivers/clickhouse/src/lib.rs",
     "core/crates/drivers/clickhouse/src/line_reader.rs",
     "core/crates/drivers/clickhouse/src/lingering_query.rs",
     "core/crates/drivers/clickhouse/src/metadata.rs",
+    "core/crates/drivers/clickhouse/src/nested_text.rs",
     "core/crates/drivers/clickhouse/src/param_value.rs",
     "core/crates/drivers/clickhouse/src/result_origin.rs",
     "core/crates/drivers/clickhouse/src/result_reader.rs",
     "core/crates/drivers/clickhouse/src/row_seed.rs",
     "core/crates/drivers/clickhouse/src/stream_read.rs",
-    "core/crates/drivers/clickhouse/src/transport_connector.rs",
-    "core/crates/drivers/clickhouse/src/transport_io.rs",
     "core/crates/drivers/clickhouse/src/write_batch.rs",
     "core/crates/drivers/clickhouse/src/write_error_class.rs",
     "core/crates/drivers/mssql/src/activity.rs",
+    "core/crates/drivers/mssql/src/browser.rs",
     "core/crates/drivers/mssql/src/cancel.rs",
     "core/crates/drivers/mssql/src/capabilities.rs",
     "core/crates/drivers/mssql/src/connection.rs",
@@ -8513,6 +8519,35 @@
     "core/crates/drivers/mysql/src/write_batch.rs",
     "core/crates/drivers/mysql/tests/statement_logging.rs",
     "core/crates/drivers/mysql/tests/system_trust.rs",
+    "core/crates/drivers/oracle/src/activity.rs",
+    "core/crates/drivers/oracle/src/call.rs",
+    "core/crates/drivers/oracle/src/capabilities.rs",
+    "core/crates/drivers/oracle/src/column_type.rs",
+    "core/crates/drivers/oracle/src/connection.rs",
+    "core/crates/drivers/oracle/src/describe.rs",
+    "core/crates/drivers/oracle/src/dialect.rs",
+    "core/crates/drivers/oracle/src/driver.rs",
+    "core/crates/drivers/oracle/src/editor_run.rs",
+    "core/crates/drivers/oracle/src/editor_session.rs",
+    "core/crates/drivers/oracle/src/encode.rs",
+    "core/crates/drivers/oracle/src/endpoint.rs",
+    "core/crates/drivers/oracle/src/errors.rs",
+    "core/crates/drivers/oracle/src/explain.rs",
+    "core/crates/drivers/oracle/src/lib.rs",
+    "core/crates/drivers/oracle/src/link.rs",
+    "core/crates/drivers/oracle/src/pool.rs",
+    "core/crates/drivers/oracle/src/read_only_guard.rs",
+    "core/crates/drivers/oracle/src/relay.rs",
+    "core/crates/drivers/oracle/src/relay_tests.rs",
+    "core/crates/drivers/oracle/src/server.rs",
+    "core/crates/drivers/oracle/src/server_output.rs",
+    "core/crates/drivers/oracle/src/session.rs",
+    "core/crates/drivers/oracle/src/settings.rs",
+    "core/crates/drivers/oracle/src/statement_role.rs",
+    "core/crates/drivers/oracle/src/stop.rs",
+    "core/crates/drivers/oracle/src/tns.rs",
+    "core/crates/drivers/oracle/src/upstream.rs",
+    "core/crates/drivers/oracle/src/write_batch.rs",
     "core/crates/drivers/postgres/src/activity.rs",
     "core/crates/drivers/postgres/src/cancel.rs",
     "core/crates/drivers/postgres/src/capabilities.rs",
@@ -8528,6 +8563,8 @@
     "core/crates/drivers/postgres/src/pg_call.rs",
     "core/crates/drivers/postgres/src/physical.rs",
     "core/crates/drivers/postgres/src/pool.rs",
+    "core/crates/drivers/postgres/src/read_only.rs",
+    "core/crates/drivers/postgres/src/server_product.rs",
     "core/crates/drivers/postgres/src/settings.rs",
     "core/crates/drivers/postgres/src/standalone.rs",
     "core/crates/drivers/postgres/src/stream_read.rs",
@@ -8538,56 +8575,10 @@
     "core/crates/drivers/postgres/tests/tls_provider.rs",
     "core/crates/drivers/sqlite/src/attach_guard.rs",
     "core/crates/drivers/sqlite/src/autocommit.rs",
+    "core/crates/drivers/sqlite/src/backup.rs",
     "core/crates/drivers/sqlite/src/capabilities.rs",
-    "core/crates/drivers/sqlite/src/cipher.rs",
-    "core/crates/drivers/sqlite/src/cipher_default.rs",
-    "core/crates/drivers/sqlite/src/column_origins.rs",
-    "core/crates/drivers/sqlite/src/connection.rs",
-    "core/crates/drivers/sqlite/src/create_file.rs",
-    "core/crates/drivers/sqlite/src/deadline.rs",
-    "core/crates/drivers/sqlite/src/decode.rs",
-    "core/crates/drivers/sqlite/src/dialect.rs",
-    "core/crates/drivers/sqlite/src/driver.rs",
-    "core/crates/drivers/sqlite/src/dump.rs",
-    "core/crates/drivers/sqlite/src/editor_session.rs",
-    "core/crates/drivers/sqlite/src/encode.rs",
-    "core/crates/drivers/sqlite/src/errors.rs",
-    "core/crates/drivers/sqlite/src/foreign_key_verification.rs",
-    "core/crates/drivers/sqlite/src/index_sql.rs",
-    "core/crates/drivers/sqlite/src/interrupt.rs",
-    "core/crates/drivers/sqlite/src/lib.rs",
-    "core/crates/drivers/sqlite/src/lock_wait.rs",
-    "core/crates/drivers/sqlite/src/metadata.rs",
-    "core/crates/drivers/sqlite/src/open.rs",
-    "core/crates/drivers/sqlite/src/opened_file.rs",
-    "core/crates/drivers/sqlite/src/read_guard.rs",
-    "core/crates/drivers/sqlite/src/result_stream.rs",
-    "core/crates/drivers/sqlite/src/sqlite_pooled.rs",
-    "core/crates/drivers/sqlite/src/sqlite_standalone.rs",
-    "core/crates/drivers/sqlite/src/statement_limit.rs",
-    "core/crates/drivers/sqlite/src/write_batch.rs",
-    "core/crates/drivers/sqlite/tests/catalog_memory.rs",
-    "core/crates/drivers/sqlite/tests/csv_import.rs",
-    "core/crates/drivers/sqlite/tests/large_table.rs",
-    "core/crates/drivers/sqlite/tests/script_plan_matches_sqlite3_complete.rs",
-    "core/crates/drivers/sqlite/tests/statement_logging.rs",
-    "core/crates/drivers/sqlite/tests/values.rs",
-    "apple/Plugins/MySQLDriverPlugin/CMariaDB/include/mariadb/ma_io.h",
-    "apple/Plugins/MySQLDriverPlugin/CMariaDB/include/mysql/client_plugin.h",
-    "apple/Plugins/MySQLDriverPlugin/CMariaDB/include/mysql/plugin_auth.h",
-    "core/crates/drivers/clickhouse/src/catalog/clickhouse_column_row.rs",
-    "core/crates/drivers/clickhouse/src/catalog/mod.rs",
-    "core/crates/drivers/clickhouse/src/catalog/table_definition.rs",
-    "core/crates/drivers/clickhouse/src/dump/create_text.rs",
-    "core/crates/drivers/clickhouse/src/dump/mod.rs",
-    "core/crates/drivers/clickhouse/tests/integration/conformance_engine.rs",
-    "core/crates/drivers/clickhouse/tests/integration/csv_import.rs",
-    "core/crates/drivers/clickhouse/tests/integration/ddl.rs",
-    "core/crates/drivers/clickhouse/tests/integration/dump.rs",
-    "core/crates/drivers/clickhouse/tests/integration/keys_and_decimals.rs",
-    "core/crates/drivers/clickhouse/tests/integration/main.rs",
-    "core/crates/drivers/clickhouse/tests/integration/metadata.rs",
-    "core/crates/drivers/clickhouse/tests/integration/restricted_logins.rs"
+    "core/crates/drivers/sqlite/src/catalog.rs",
+    "core/crates/drivers/sqlite/src/cipher.rs"
    ],
    "matrix_urls": [
     "https://docs.tablepro.app/ios#supported-databases",
@@ -9053,15 +9044,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T23:48:30Z",
+  "collected_at": "2026-12-26T23:14:05Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
-  "stars": 1060,
+  "pushed_at": "2026-12-26",
+  "stars": 1070,
   "tree": {
-   "sha": "6a85ba08bde29218f79cb69f556d7d9f2433d500",
-   "etag": "W/\"df8effce77b9bf0edca0aca4143922467f26957297429f02046124dbe3140040\"",
+   "sha": "084d21fad8e23e3c1c27ac6dd5e42e622cc8d0a0",
+   "etag": "W/\"86d20caf5dee2502cc7a089a77d907dc1775de9f9143263ddbaa9b69169aeeb2\"",
    "truncated": false,
-   "path_count": 1797,
+   "path_count": 1834,
    "matched": [
     "go.mod",
     "web/package.json",
@@ -9242,8 +9233,8 @@
    {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "672ada64d60b4cc5ea5305031e7b032e9f7019d0",
-    "bytes": 3322,
+    "blob_sha": "55cb8d268ffcc287a4ea47497a64cb84dda68997",
+    "bytes": 3294,
     "images": [
      "node:24-alpine",
      "golang:1.27.5-alpine",
@@ -9253,8 +9244,8 @@
    {
     "path": "freeswitch/Dockerfile",
     "kind": "image",
-    "blob_sha": "d77af53de288d626a7cf3edcb22e53a948b36cdf",
-    "bytes": 20951,
+    "blob_sha": "d2d0060c7df43878def0ee867548c5c3186fe08f",
+    "bytes": 19669,
     "images": [
      "debian:bookworm-slim",
      "debian:bookworm"
@@ -9275,14 +9266,14 @@
    {
     "path": ".github/workflows/changelog.yml",
     "kind": "ci",
-    "blob_sha": "9a6eae942c14a8f4c761d305ec0786ccad981499",
-    "bytes": 1575
+    "blob_sha": "8b9e85a9241fa49f37d73df21175b22e282f94b3",
+    "bytes": 1649
    },
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "b23aa0fcf18040931ba2f061f6188b3bd4a50e5b",
-    "bytes": 16711,
+    "blob_sha": "497f25b1d8efffcbbe4fc9842a6df6fd6b916541",
+    "bytes": 16345,
     "images": [
      "postgres:18"
     ]
@@ -9290,8 +9281,8 @@
    {
     "path": ".github/workflows/e2e.yml",
     "kind": "ci",
-    "blob_sha": "91f0d186cb35464ab7ab697dcd46e2e383f76965",
-    "bytes": 11106
+    "blob_sha": "790fc2c7e2d516b269edb5b63d849b0618fb7d10",
+    "bytes": 10269
    },
    {
     "path": ".github/workflows/image.yml",
@@ -13315,15 +13306,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T03:48:04Z",
+  "collected_at": "2026-12-26T23:38:46Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-26",
   "stars": 23,
   "tree": {
-   "sha": "23e73d4db019592a1014f7ac59f3e4921ca1bdbe",
-   "etag": "W/\"89f7140c0b710723cd8ce219a6611a3b1a6c1d670effc8723b4887da9bbf620b\"",
+   "sha": "72fa15f2c40d5bdaea0c7bea94e8a43ec1f932e5",
+   "etag": "W/\"38882757529d18369ec8f2c55d1d635e64aa38dc2093cf078519c95fbc84c4d3\"",
    "truncated": false,
-   "path_count": 1037,
+   "path_count": 994,
    "matched": [
     "backend/go.mod",
     "frontend/package.json",
@@ -13331,7 +13322,6 @@
     "backend/third_party/mailyak-v3/go.mod",
     "frontend/vendor/guarded-braces/package.json",
     "frontend/vendor/guarded-deepmerge/package.json",
-    "docker/caddy/third_party/go-jose-v3/go.mod",
     "docker-compose.dev.yml",
     "docker-compose.yml",
     "docker/Dockerfile",
@@ -13350,7 +13340,7 @@
    {
     "path": "backend/go.mod",
     "kind": "dep",
-    "blob_sha": "261240d185306069a4bfefdcea8d1f0cfda4647d",
+    "blob_sha": "6977987d31fd2cabdde3611cc25699ffe3f317c2",
     "ecosystem": "go",
     "bytes": 2319,
     "names": [
@@ -13408,7 +13398,7 @@
    {
     "path": "frontend/package.json",
     "kind": "dep",
-    "blob_sha": "618d1b1f75c07f5ff86644a34c8b155be86987e4",
+    "blob_sha": "15177ef115c09762c940f1fd2209f768b18cddc5",
     "ecosystem": "npm",
     "bytes": 3656,
     "names": [
@@ -13481,9 +13471,9 @@
    {
     "path": "docker/caddy/go.mod",
     "kind": "dep",
-    "blob_sha": "4e458133ddb8fc5d481b07d7c8670222ac80a97e",
+    "blob_sha": "c2cf18836cefda4f33b84dab2b0d35f59c00c8e4",
     "ecosystem": "go",
-    "bytes": 9282,
+    "bytes": 8943,
     "names": [
      "github.com/caddyserver/caddy/v2",
      "go.step.sm/crypto"
@@ -13530,7 +13520,6 @@
      "github.com/felixge/httpsnoop",
      "github.com/fxamacker/cbor/v2",
      "github.com/go-chi/chi/v5",
-     "github.com/go-jose/go-jose/v3",
      "github.com/go-jose/go-jose/v4",
      "github.com/go-logr/logr",
      "github.com/go-logr/stdr",
@@ -13568,7 +13557,8 @@
      "github.com/pbnjay/memory",
      "github.com/pires/go-proxyproto",
      "github.com/pkg/errors",
-     "github.com/prometheus/client_golang"
+     "github.com/prometheus/client_golang",
+     "github.com/prometheus/client_model"
     ]
    },
    {
@@ -13596,18 +13586,6 @@
     "bytes": 509
    },
    {
-    "path": "docker/caddy/third_party/go-jose-v3/go.mod",
-    "kind": "dep",
-    "blob_sha": "b110f41807e67fc0f16118e4f1bd7ec8dbfcd285",
-    "ecosystem": "go",
-    "bytes": 157,
-    "names": [
-     "github.com/google/go-cmp",
-     "github.com/stretchr/testify",
-     "golang.org/x/crypto"
-    ]
-   },
-   {
     "path": "docker-compose.dev.yml",
     "kind": "image",
     "blob_sha": "f1c96e7c777cb31a9206a442cd5183b346f9496d",
@@ -13625,12 +13603,12 @@
    {
     "path": "docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "f02ea8ce1f2e4e9e4040038c38588b023669f717",
-    "bytes": 6360,
+    "blob_sha": "81923b58fb1f7f3f49bb5434acae2d7416d0a577",
+    "bytes": 6257,
     "images": [
-     "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
-     "node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5",
-     "debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e"
+     "golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e",
+     "node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+     "debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c"
     ]
    },
    {
@@ -13658,8 +13636,8 @@
    {
     "path": ".github/workflows/docker-publish.yml",
     "kind": "ci",
-    "blob_sha": "b2ca29828b3e710b18d7b56f2f80ea905f25183a",
-    "bytes": 17062,
+    "blob_sha": "04c871e445c01dc0319d4a00b9093279cdfb8498",
+    "bytes": 17070,
     "images": [
      "${{"
     ]
@@ -13685,8 +13663,8 @@
    {
     "path": ".github/workflows/security-tests.yml",
     "kind": "ci",
-    "blob_sha": "ec3a2fd81a8591d7358b5b76c6603b982b07ac45",
-    "bytes": 3531
+    "blob_sha": "b8c3d29968cebe4481087407cc4f6d92aa7e414f",
+    "bytes": 3465
    },
    {
     "path": ".github/workflows/supply-chain.yml",
@@ -13697,8 +13675,7 @@
   ],
   "clues": {
    "changelog": [
-    "CHANGELOG.md",
-    "docker/caddy/third_party/go-jose-v3/CHANGELOG.md"
+    "CHANGELOG.md"
    ],
    "readme_i18n": [],
    "docs_matrix": [],
@@ -16475,13 +16452,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T00:32:59Z",
+  "collected_at": "2026-12-26T23:54:25Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
+  "pushed_at": "2026-12-26",
   "stars": 0,
   "tree": {
-   "sha": "b2b6f90ecb9c7743b3536a5f0d9e22050f607fa4",
-   "etag": "W/\"38e1fd79fd479030b04cf161b4d2cec241b391161a20dbc4a3091de974e88fcc\"",
+   "sha": "e0206ef9db1dc32b1a9824868c661df0e8b00e14",
+   "etag": "W/\"330d213bc169c2520fe2fd352278edbc312449c785e24f93471864ede1edb978\"",
    "truncated": false,
    "path_count": 46,
    "matched": [
@@ -18922,15 +18899,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-24T03:54:04Z",
+  "collected_at": "2026-12-26T23:43:19Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-26",
   "stars": 15,
   "tree": {
-   "sha": "8c36c8e70ca02d2acbcbaaf2d87388a096fd055e",
-   "etag": "W/\"7b29aaf390cb96c8369ffab7e2eb807eaf12127ef4218746a7ccc5085f2b62fa\"",
+   "sha": "bc7ea090094bc6d397e36934f5fb217d28ade92d",
+   "etag": "W/\"e06251a1b411ea2e2047e5fe7bd756c82f7451a816cf640a28c4caf8494ddb78\"",
    "truncated": false,
-   "path_count": 1198,
+   "path_count": 1205,
    "matched": [
     "package.json",
     "packages/electric-telemetry/mix.exs",
