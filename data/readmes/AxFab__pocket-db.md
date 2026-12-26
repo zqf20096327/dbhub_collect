@@ -52,7 +52,7 @@ small. The core rule — *never reserialise the whole database on a write* — m
 insert, update and delete a fast append, and reads seek straight to a document's offset.
 
 **Good fit:** CLI tools and scripts, local servers, desktop and Electron apps, plugins,
-structured caches, offline-first prototypes.  
+structured caches, offline-first prototypes.
 **Not a fit:** multiple processes writing the same file at once, complex aggregation
 pipelines, or anything that really wants a server database.
 
@@ -182,6 +182,7 @@ const db = pocketDb("./data.pdb", {
   durability: "strict",      // default: "relaxed"
   serialization: "bson",     // default: "json" — only applies when creating a new file
   maxReadBytes: 4 * 1024 * 1024, // default: 8MiB
+  encryptionKey: process.env.DB_PASSPHRASE, // optional: encrypt the file at rest
 });
 ```
 
@@ -208,6 +209,10 @@ Upper bound, in bytes, of a single read from the database file (default 8MiB). R
 
 When `true`, `open()` decodes every live document of the collections that have no index and fails on the first one that cannot be decoded (default `false`). `open()` always checks record CRCs and decodes the live documents of indexed collections (to build their indexes), but not those of unindexed collections. See `db.verify()` below for an on-demand check that returns a report.
 
+#### `encryptionKey`
+
+Encrypts the database file at rest: every record payload (documents, ids, collection names, index definitions) is sealed with AES-256-GCM, authenticated and bound to its position in the file. Pass a passphrase string (stretched with scrypt, about 0.3 s once per `open()`) or a 32-byte `Uint8Array` raw key (e.g. from the OS keychain, no stretching cost). A new file is created encrypted; an existing encrypted file needs the same key (`db.encrypted` tells which). Record types, sizes and count stay visible; losing the key loses the data. Convert or rotate with `cloneToFile(path, { encryptionKey })` (a key to encrypt or rotate, `null` to decrypt). Expect a few microseconds per record read or written. See [ADR 0025](docs/adr/0025-per-record-encryption-at-rest.md).
+
 ### Database
 
 ```ts
@@ -215,7 +220,7 @@ db.collection(name: string): Collection
 db.getCollections(): string[]              // names of all registered collections
 db.existsCollection(name: string): boolean
 db.compact(): void                         // reclaim space from dead records
-db.cloneToFile(path, { overwrite? }): CloneResult // compacted copy to a new file (backup)
+db.cloneToFile(path, { overwrite?, encryptionKey? }): CloneResult // compacted copy to a new file (backup, encrypt/decrypt/rotate key)
 db.verify(options?): VerifyResult          // decode every live document, report invalid ones
 db.close(): void
 ```
@@ -454,7 +459,7 @@ const { path, sizeOnDisk } = db.cloneToFile("backup.pdb");           // refuses 
 db.cloneToFile("backup.pdb", { overwrite: true });                   // replace a previous backup
 ```
 
-The copy is written to a temporary file, fsynced, then renamed into place, so the destination never holds a partial backup. The source file itself, and a file currently opened by pocket-db, are always refused. For a raw byte-for-byte copy (dead records included), a plain `cp` of the `.pdb` file is faster.
+The copy is written to a temporary file, fsynced, then renamed into place, so the destination never holds a partial backup. `encryptionKey` changes the copy's encryption: a key encrypts it (or rotates the key of an encrypted database), `null` writes it in clear; omitted, the copy is encrypted like the source. The source file itself, and a file currently opened by pocket-db, are always refused. For a raw byte-for-byte copy (dead records included), a plain `cp` of the `.pdb` file is faster.
 
 ---
 
@@ -468,18 +473,20 @@ The copy is written to a temporary file, fsynced, then renamed into place, so th
 
 Every write is a single sequential append — Pocket DB never reserialises the
 whole database on a write (see [Single file, append-only](#single-file-append-only)
-above). That means a crash can only ever affect the one record that was being
-written when the process died; everything written before it is untouched on
+above). That means a crash can only ever affect the write in progress when the
+process died (one record, or one `insertMany`/`updateMany`/`deleteMany` batch,
+which is applied entirely or not at all); everything written before it is untouched on
 disk.
 
-If `open()` finds an incomplete or corrupt record at the very end of the file
+If `open()` finds an incomplete or corrupt record, or an unfinished batch, at the very end of the file
 — evidence of a crash mid-write on a previous run — it recovers automatically:
-the file is truncated back to its last valid record and the database opens
+the file is truncated back to its last complete write and the database opens
 normally, discarding only that one unfinished write. `db.recovered` reports
 whether this happened, and `open()` also logs a warning naming the file and
-the number of bytes discarded. See [docs/storage.md](docs/storage.md#corruption-policy)
-and [ADR 0019](docs/adr/0019-torn-tail-recovery-on-open.md) for the exact
-scope (this covers the trailing record only — corruption elsewhere in the
+the number of bytes discarded. See [docs/storage.md](docs/storage.md#corruption-policy),
+[ADR 0019](docs/adr/0019-torn-tail-recovery-on-open.md) and
+[ADR 0026](docs/adr/0026-uncommitted-batch-recovery.md) for the exact
+scope (this covers the end of the file only — corruption elsewhere in the
 file is a different, not-yet-implemented problem, and still fails `open()`
 loudly rather than guessing).
 
@@ -489,6 +496,29 @@ if (db.recovered) {
   console.log("Recovered from an incomplete write left by a previous crash.");
 }
 ```
+
+---
+
+## Upgrading
+
+**Back up your `.pdb` files before moving to a new minor or major version** (for
+example 0.2.x to 0.3.x). `open()` may repair a file, and a repair cannot be undone.
+Patch versions do not need a backup unless the [changelog](CHANGELOG.md) says so.
+
+1. Close the database (stop every process that uses it).
+2. Copy the file: `cp data.pdb data.backup.pdb`.
+3. Read the changelog entry of the new version, then upgrade.
+4. Open the database, check it with `db.verify()`, and keep the copy until you are
+   satisfied with the result.
+
+Make this copy **before the first `open()` with the new version**. `cloneToFile()` is
+meant for regular backups: it needs an open database, so any repair has already
+happened, and it leaves out the records that `compact()` would drop.
+
+**From 0.3.0 or earlier to 0.3.1:** this backup matters most if a process ever crashed,
+or a call threw, during `insertMany`, `updateMany` or `deleteMany`. The 0.3.0 package on
+npm contained the code of 0.2.1, so it needs the same care, and it ignored
+`encryptionKey`. See the [0.3.1 changelog](CHANGELOG.md#031--2026-12-26).
 
 ---
 

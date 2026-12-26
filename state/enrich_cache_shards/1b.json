@@ -1,19 +1,21 @@
 {
  "thedotmack/claude-mem": {
-  "commit_7d": 383,
-  "commit_90d": 3385,
-  "rel_ver": "v17.20.8",
-  "rel_pub": "2026-12-25",
+  "commit_7d": 581,
+  "commit_90d": 3683,
+  "rel_ver": "v17.20.9",
+  "rel_pub": "2026-12-26",
   "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 0,
+  "sec_n": 1,
   "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
-  "contrib_n": 143,
-  "enriched_at": "20261225",
+  "sec_last": "2026-12-24",
+  "sec_ids": [
+   "GHSA-w94x-f842-fvjv(-,medium)"
+  ],
+  "contrib_n": 445,
+  "enriched_at": "20261226",
   "lang": {
    "TypeScript": 46,
    "JavaScript": 40,
@@ -23,11 +25,17 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261223",
-   "release": "20261225",
-   "security": "20261126"
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226"
   },
   "rel_notes": [
+   {
+    "t": "v17.20.9",
+    "d": "2026-12-26",
+    "n": "On a large database with many branches and worktrees, the worker could sit at full CPU and new sessions could start without memory. @desmond-rai measured why in #8154. This release fixes most of it:\n- **Checking whether a project has any memory uses the index again.** Once the database had planner statistics, that check read whole tables. (#8155 by @0xArx)"
+   },
    {
     "t": "v17.20.8",
     "d": "2026-12-25",
@@ -72,18 +80,14 @@
     "t": "v17.19.0",
     "d": "2026-12-23",
     "n": "### Your secrets stay out of memory\n\n- **Recognized secrets are now redacted by default.** API keys, tokens and private keys that claude-mem recognizes are removed before notes and logs are written. To go back, set `CLAUDE_MEM_REDACT_ENABLED` to `false`. (#7650 by @DeryFerd)\n- Commands that print a bare credential, such as reading a Kubernetes secret, have their output left out of memory. (#7698 by @vinirib)\n- Pages from other local sites can no longer read My Work, setup or TeamBrain data from the worker. "
-   },
-   {
-    "t": "v17.20.1",
-    "d": "2026-12-23",
-    "n": "### Search Claude-Mem before looking elsewhere\n\n- **Start with past work, even for an ordinary lookup.** Claude-Mem now asks connected agents to check memory before searching code, files, apps, the web or another memory system. Agents review the index, check the timeline around relevant hits and read only selected records. They can continue if memory is unavailable or has no relevant hits, and should verify current facts against live sources. (#7805)\n- **Carry the rule across agents.** Shared MCP instructio"
    }
   ],
   "etag": {
-   "release": "W/\"0a0f387690d884e2bfe504c00c473b4527e81f244d358785f64212f6eccde835\"",
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
+   "release": "W/\"7c0d37044c5c1adfaf029682296efec2c44b60b8f7cc6aff79d6a78b22668c82\"",
+   "security": "W/\"f5e638d3ae8b49f2bf73c2272c9841ad8dc7fb8a7161ead9abdce0da73ad2673\""
   },
   "rel_dates": [
+   "2026-12-26",
    "2026-12-25",
    "2026-12-25",
    "2026-12-25",
@@ -112,35 +116,45 @@
    "2026-12-15",
    "2026-12-15",
    "2026-12-14",
-   "2026-12-14",
-   "2026-12-13"
+   "2026-12-14"
   ]
  },
  "porsager/postgres": {
-  "commit_7d": 17,
-  "commit_90d": 177,
-  "rel_ver": "v4.3.0",
-  "rel_pub": "2026-12-08",
-  "rel_days": 17,
-  "rel_n90": 7,
+  "commit_7d": 34,
+  "commit_90d": 211,
+  "rel_ver": "v4.4.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 0,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
   "sec_ids": [],
-  "contrib_n": 77,
-  "enriched_at": "20261220",
+  "contrib_n": 109,
+  "enriched_at": "20261226",
   "lang": {
    "JavaScript": 100
   },
   "dim_ts": {
    "lang": "20260929",
-   "security": "20261126",
-   "commit": "20261220",
-   "release": "20261220"
+   "security": "20261226",
+   "commit": "20261226",
+   "release": "20261226",
+   "contrib": "20261226"
   },
   "rel_notes": [
+   {
+    "t": "v4.4.0",
+    "d": "2026-12-26",
+    "n": "- **A `connection` option overrides the same setting in the query of a url** (#1393). `postgres('…?application_name=url', { connection: { application_name: 'option' } })` used the url's value, though options override the url everywhere else.\n- **The traces of `sql.batch()` and `.describe()` have the connection they ran on** (#1394). Their `connection`, `host`, `port` and timings were missing from `postgres:query` traces.\n- **A traced query settles when it is empty or fails to build** (#1433). With a subsc"
+   },
+   {
+    "t": "v3.4.12",
+    "d": "2026-12-26",
+    "n": "- Run the tests that need a fake server only outside Deno, whose net polyfill has no server  d19643a\r\n- Keep a JSON key that a transform renames to __proto__ as an own key  98bba37\r\n- A RowDescription or notification with an unterminated name no longer blocks the event loop  bb4b95c\r\n- Derive the SCRAM key off the event loop, and reject a failed authentication step instead of leaving it unhandled  592fdc8\r\n\r\n---\r\n\r\nhttps://github.com/porsager/postgres/compare/v3.4.11...v3.4.12"
+   },
    {
     "t": "v4.3.0",
     "d": "2026-12-08",
@@ -183,10 +197,12 @@
    }
   ],
   "etag": {
-   "release": "W/\"d499682e5fbd658a8d2deb23a072344cfc385c5f36bf03face0d1690a1e97bb6\"",
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
+   "release": "W/\"e10efd82da650ea62085b587f1625759a236ac9c920aa251d2caf1f1d284ae04\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
+   "2026-12-26",
+   "2026-12-26",
    "2026-12-08",
    "2026-12-08",
    "2026-11-30",
@@ -206,7 +222,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 4,
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "lang": {
    "Java": 69,
    "Python": 29,
@@ -216,18 +232,18 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "security": "20261126"
+   "security": "20261226"
   },
   "etag": {
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   }
  },
  "ydb-platform/ydb": {
-  "commit_7d": 722,
-  "commit_90d": 6334,
+  "commit_7d": 747,
+  "commit_90d": 6539,
   "rel_ver": "26.2.1.16",
   "rel_pub": "2026-11-20",
-  "rel_days": 35,
+  "rel_days": 36,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -235,8 +251,8 @@
   "sec_worst": null,
   "sec_last": null,
   "sec_ids": [],
-  "contrib_n": 233,
-  "enriched_at": "20261225",
+  "contrib_n": 235,
+  "enriched_at": "20261226",
   "lang": {
    "C++": 53,
    "C": 25,
@@ -246,9 +262,10 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261223",
-   "release": "20261225",
-   "security": "20261126"
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226"
   },
   "rel_notes": [
    {
@@ -273,8 +290,8 @@
    }
   ],
   "etag": {
-   "release": "W/\"07e92170bf61189e032dcdf6616baa1f160d9e6d7ad1cca338096c3f638d5a39\"",
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
+   "release": "W/\"7a8b2afa24e3301d9fb0862d6d60b8b3accff3cc148fe4d2eb13ec3739be9d68\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
    "2026-11-20"
@@ -285,7 +302,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.5.41",
   "rel_pub": "2025-07-11",
-  "rel_days": 532,
+  "rel_days": 533,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -294,7 +311,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 29,
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "lang": {
    "Go": 55,
    "TypeScript": 38,
@@ -304,10 +321,10 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "security": "20261126"
+   "security": "20261226"
   },
   "etag": {
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   }
  },
  "rieckpil/blog-tutorials": {
@@ -327,13 +344,15 @@
    "Kotlin": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261208",
-   "release": "20261208"
+   "release": "20261208",
+   "security": "20261226"
   },
   "etag": {
-   "release": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\""
+   "release": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -351,13 +370,15 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261220",
-   "release": "20261220"
+   "release": "20261220",
+   "security": "20261226"
   },
   "etag": {
-   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -375,13 +396,15 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261222",
-   "release": "20261222"
+   "release": "20261222",
+   "security": "20261226"
   },
   "etag": {
-   "release": "\"920eec8dd731c9a09d46b9e1b5375db8d9a484edede99476e45d2c97ceaf69a1\""
+   "release": "\"920eec8dd731c9a09d46b9e1b5375db8d9a484edede99476e45d2c97ceaf69a1\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -391,7 +414,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.0",
   "rel_pub": "2023-09-06",
-  "rel_days": 1206,
+  "rel_days": 1207,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -407,7 +430,13 @@
    "PLpgSQL": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "oracle/migrate-to-ol": {
   "commit_90d": 1,
@@ -424,14 +453,16 @@
    "HTML": 34,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261226",
   "etag": {
-   "release": "\"762e2c0051d46df55651d0a8007177f761482b4bae3f04f76016388eb8928fcb\""
+   "release": "\"762e2c0051d46df55651d0a8007177f761482b4bae3f04f76016388eb8928fcb\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [],
   "dim_ts": {
    "commit": "20261124",
-   "release": "20261124"
+   "release": "20261124",
+   "security": "20261226"
   },
   "rel_n90": 0
  },
@@ -440,7 +471,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.2.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 51,
+  "rel_days": 52,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -452,9 +483,10 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "etag": {
-   "release": "W/\"59348a4c474545fed9de6eb64bc27f2c3055623bfb3fe7eb97de5903117b1f9c\""
+   "release": "W/\"59348a4c474545fed9de6eb64bc27f2c3055623bfb3fe7eb97de5903117b1f9c\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
    "2026-11-04",
@@ -504,7 +536,8 @@
   ],
   "dim_ts": {
    "commit": "20261220",
-   "release": "20261220"
+   "release": "20261220",
+   "security": "20261226"
   }
  },
  "benawad/type-graphql-series": {
@@ -521,7 +554,13 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "fawwaz37/whatsapp-gateway": {
   "commit_90d": 0,
@@ -538,7 +577,13 @@
    "EJS": 18,
    "CSS": 3
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "oracle/pgql-lang": {
   "commit_90d": 0,
@@ -555,7 +600,13 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "Shannon-Data/ShannonBase": {
   "commit_90d": 135,
@@ -574,20 +625,22 @@
    "C#": 2,
    "CMake": 1
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261222",
-   "release": "20261222"
+   "release": "20261222",
+   "security": "20261226"
   },
   "etag": {
-   "release": "W/\"d4a462c95ed5ccd791aeff10389c4cecf9eede68128fe0b9702637e52325737f\""
+   "release": "W/\"d4a462c95ed5ccd791aeff10389c4cecf9eede68128fe0b9702637e52325737f\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
    "2026-11-16"
   ],
   "rel_n90": 1,
   "rel_pub": "2026-11-16",
-  "rel_days": 39,
+  "rel_days": 40,
   "rel_pre": true,
   "rel_notes": [
    {
@@ -614,13 +667,15 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261222",
-   "release": "20261222"
+   "release": "20261222",
+   "security": "20261226"
   },
   "etag": {
-   "release": "\"920eec8dd731c9a09d46b9e1b5375db8d9a484edede99476e45d2c97ceaf69a1\""
+   "release": "\"920eec8dd731c9a09d46b9e1b5375db8d9a484edede99476e45d2c97ceaf69a1\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -642,7 +697,13 @@
    "SCSS": 4,
    "CSS": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "Sirajuddin135/E-Commerce-Application": {
   "commit_90d": 0,
@@ -657,14 +718,20 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "starskey-io/starskey": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v0.1.9",
   "rel_pub": "2025-03-19",
-  "rel_days": 646,
+  "rel_days": 647,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -676,14 +743,20 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "GesJeremie/faker-elixir": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "1.0.2",
   "rel_pub": "2017-08-05",
-  "rel_days": 3429,
+  "rel_days": 3430,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -724,10 +797,14 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261027",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261027",
-   "release": "20261027"
+   "release": "20261027",
+   "security": "20261226"
+  },
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   }
  },
  "evilbinary/myblog": {
@@ -743,14 +820,20 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "ls4154/YCSB-cpp": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-04-02",
-  "rel_days": 267,
+  "rel_days": 268,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -764,14 +847,20 @@
    "CMake": 4,
    "Makefile": 1
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "OpenEnergyDashboard/OED": {
   "commit_90d": 103,
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-10-18",
-  "rel_days": 1164,
+  "rel_days": 1165,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -806,7 +895,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.9",
   "rel_pub": "2023-11-08",
-  "rel_days": 1143,
+  "rel_days": 1144,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -822,7 +911,13 @@
    "JavaScript": 1,
    "EJS": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "TianyiDataScience/my-own-app": {
   "rel_ver": null,
@@ -839,17 +934,21 @@
    "HTML": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20260929",
+  "enriched_at": "20261226",
   "commit_90d": 19,
   "commit_7d": 0,
   "dim_ts": {
-   "commit": "20260929"
+   "commit": "20260929",
+   "security": "20261226"
+  },
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   }
  },
  "simonw/markdown-to-sqlite": {
   "rel_ver": "1.0",
   "rel_pub": "2021-06-13",
-  "rel_days": 2021,
+  "rel_days": 2022,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -897,7 +996,7 @@
  "kkrisz1/staruml-reverse-db": {
   "rel_ver": "v2.1.8",
   "rel_pub": "2023-08-27",
-  "rel_days": 1216,
+  "rel_days": 1217,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -915,7 +1014,7 @@
  "dan-kimani/mysql-mongo-etl": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2020-03-29",
-  "rel_days": 2462,
+  "rel_days": 2463,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -948,7 +1047,7 @@
  "truenormis/savvy": {
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 108,
+  "rel_days": 109,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -982,7 +1081,7 @@
  "daobab-projects/daobab-core": {
   "rel_ver": "Daobab",
   "rel_pub": "2023-11-29",
-  "rel_days": 1122,
+  "rel_days": 1123,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1090,7 +1189,7 @@
  "tikv/migration": {
   "rel_ver": "br-v1.0.2",
   "rel_pub": "2025-04-17",
-  "rel_days": 617,
+  "rel_days": 618,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1106,11 +1205,15 @@
    "Python": 1,
    "Makefile": 1
   },
-  "enriched_at": "20260929",
+  "enriched_at": "20261226",
   "commit_90d": 0,
   "commit_7d": 0,
   "dim_ts": {
-   "commit": "20260929"
+   "commit": "20260929",
+   "security": "20261226"
+  },
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   }
  },
  "bianjp/docker-mariadb-alpine": {
@@ -1159,7 +1262,7 @@
  "epost/purescript-node-postgres": {
   "rel_ver": "v4.1.0",
   "rel_pub": "2017-12-16",
-  "rel_days": 3296,
+  "rel_days": 3297,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1178,7 +1281,7 @@
  "go-fries/fries": {
   "rel_ver": "v4.2.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 102,
+  "rel_days": 103,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1225,7 +1328,7 @@
  "majiayu000/remem": {
   "rel_ver": "v0.6.98",
   "rel_pub": "2026-09-27",
-  "rel_days": 89,
+  "rel_days": 90,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1246,7 +1349,7 @@
  "datreant/MDSynthesis": {
   "rel_ver": "0.6.1",
   "rel_pub": "2016-05-17",
-  "rel_days": 3874,
+  "rel_days": 3875,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1450,7 +1553,7 @@
  "kowala-tech/kcoin": {
   "rel_ver": "3.0.0",
   "rel_pub": "2018-10-04",
-  "rel_days": 3004,
+  "rel_days": 3005,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1561,7 +1664,7 @@
  "elky84/light": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-01-02",
-  "rel_days": 1818,
+  "rel_days": 1819,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1594,7 +1697,7 @@
  "oracle-quickstart/oci-elastic": {
   "rel_ver": "v2.0",
   "rel_pub": "2022-02-01",
-  "rel_days": 1788,
+  "rel_days": 1789,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1612,7 +1715,7 @@
  "nativeapptemplate/nativeapptemplateapi": {
   "rel_ver": "v1.0.0-with-nfc",
   "rel_pub": "2026-04-23",
-  "rel_days": 246,
+  "rel_days": 247,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1633,7 +1736,7 @@
  "ozankasikci/global-agent-memory": {
   "rel_ver": "v0.1.7",
   "rel_pub": "2026-08-31",
-  "rel_days": 116,
+  "rel_days": 117,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1667,7 +1770,7 @@
  "Dani3lSun/apex-plugin-videoplayer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2016-02-24",
-  "rel_days": 3957,
+  "rel_days": 3958,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1710,7 +1813,7 @@
  "claranet/ansible-role-patroni": {
   "rel_ver": "1.1.0",
   "rel_pub": "2026-07-24",
-  "rel_days": 154,
+  "rel_days": 155,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1729,7 +1832,7 @@
  "HenryJi529/OpenMorningstar": {
   "rel_ver": "v0.2.14",
   "rel_pub": "2024-03-04",
-  "rel_days": 1026,
+  "rel_days": 1027,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1794,7 +1897,7 @@
  "oceanbase/spark-connector-oceanbase": {
   "rel_ver": "v1.5",
   "rel_pub": "2026-07-22",
-  "rel_days": 156,
+  "rel_days": 157,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1818,7 +1921,7 @@
  "gz08/database": {
   "rel_ver": "v1.0-final",
   "rel_pub": "2026-06-20",
-  "rel_days": 188,
+  "rel_days": 189,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1841,7 +1944,7 @@
  "huaweicloud-samples/database-dify-gaussdb": {
   "rel_ver": "v1.16.1-gaussdb",
   "rel_pub": "2026-08-15",
-  "rel_days": 132,
+  "rel_days": 133,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1912,7 +2015,7 @@
  "Linuxndroid/WhatsApp-Viewer": {
   "rel_ver": "v.1.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 428,
+  "rel_days": 429,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1963,7 +2066,7 @@
   "commit_7d": 0,
   "rel_ver": "flink-connector-jdbc-dameng_20250331_(适用于v3.3及以上版本)",
   "rel_pub": "2025-03-31",
-  "rel_days": 634,
+  "rel_days": 635,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2880,7 +2983,7 @@
    "release": "W/\"de54dc0cc6d3b27c3ccf64f8d1f05ecb2a3df52a84adecab9b63f9029696e153\""
   },
   "rel_pub": "2026-12-15",
-  "rel_days": 10,
+  "rel_days": 11,
   "rel_n90": 24,
   "rel_pre": false,
   "rel_dates": [
@@ -3152,7 +3255,7 @@
   },
   "rel_ver": "v2.12.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 45,
+  "rel_days": 46,
   "rel_n90": 17,
   "rel_pre": false,
   "rel_none": false,
@@ -3281,7 +3384,7 @@
   },
   "rel_ver": "@tidblink/server@0.6.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 22,
+  "rel_days": 23,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3595,7 +3698,7 @@
   },
   "rel_ver": "v0.0.1-alpha.9",
   "rel_pub": "2026-11-19",
-  "rel_days": 36,
+  "rel_days": 37,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -3678,7 +3781,7 @@
   },
   "rel_ver": "v0.9.37",
   "rel_pub": "2026-11-19",
-  "rel_days": 36,
+  "rel_days": 37,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3744,7 +3847,7 @@
   },
   "rel_ver": "v1.6.0",
   "rel_pub": "2025-07-06",
-  "rel_days": 537,
+  "rel_days": 538,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4011,7 +4114,7 @@
   },
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-12-06",
-  "rel_days": 19,
+  "rel_days": 20,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4058,7 +4161,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 17,
+  "rel_days": 18,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4154,7 +4257,7 @@
   },
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-12-20",
-  "rel_days": 5,
+  "rel_days": 6,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,

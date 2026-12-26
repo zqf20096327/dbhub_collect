@@ -105,17 +105,7 @@ That gives you `gpt-4o-mini` and `text-embedding-3-large`. Any other OpenAI-comp
   <img src="docs/screenshots/graph.png" alt="Knowledge graph of uploaded papers" width="900" />
 </p>
 
-**Analytics.** Every answer is scored and logged, so you can see when retrieval gets worse:
-
-- *retrieval precision*: how many retrieved chunks ended up cited
-- *citation correctness*: whether cited text is really in the chunk it's attributed to
-- *answer faithfulness*: share of factual sentences that carry a citation
-
-These are cheap heuristics, not an LLM judge. Known issue: citation correctness and answer faithfulness can't drop below 1.0 yet, so don't read them as quality.
-
-<p align="center">
-  <img src="docs/screenshots/analytics.png" alt="Answer quality dashboard" width="900" />
-</p>
+**Analytics.** Every question is logged to PostgreSQL with its retrieval precision (how much of what was retrieved the answer cites) and listed on the analytics page.
 
 ## How retrieval works
 
@@ -126,16 +116,16 @@ Every step here is a fix for something that went wrong during development.
 3. **BM25 rerank.** The candidate pool is rescored with Okapi BM25 and blended `0.6 × bm25 + 0.4 × vector`. Leaning lexical works better for grounded Q&A, where the right chunk usually contains the query terms. Plain Python, no extra dependency. → `services/reranker.py`
 4. **Coverage check.** After reranking, any paper in scope with zero passages gets its single best match added back.
 5. **Grounded generation.** JSON mode, temperature 0, and a system prompt that only allows answers from the given passages, with one cited paragraph per paper for comparisons.
-6. **Citation reconciliation.** Models sometimes cite `[7]` in the text but list something else in their citations array. The parser ignores that array, rebuilds citations from the markers actually used and renumbers them `[1]`, `[2]`, … → `services/llm.py`
+6. **Citation reconciliation.** Models sometimes cite `[7]` in the text but list something else in their citations array. The parser rebuilds citations from the markers actually used and renumbers them `[1]`, `[2]`, … → `services/llm.py`
 7. **Strip uncited claims.** Any factual-looking sentence without a marker is removed.
-8. **Score it.** The three metrics above are computed and stored for the analytics page. → `services/evaluation.py`
+8. **Log it.** The question, answer, citations and retrieval precision are stored for the analytics page. → `services/evaluation.py`
 
 ```
 PDF ─► text ─► chunks ─► embeddings ─► pgvector
                  └─► structured extraction ─► paper_extractions ─► graph / compare
 
 question ─► embed ─► vector + keyword search ─► RRF ─► BM25 rerank
-         ─► coverage check ─► LLM (JSON) ─► reconcile citations ─► strip uncited ─► score
+         ─► coverage check ─► LLM (JSON) ─► reconcile citations ─► strip uncited ─► log
 ```
 
 ## Configuration
@@ -155,7 +145,7 @@ All settings live in `backend/.env` (see [`.env.example`](backend/.env.example))
 
 **Switching embedding models** changes the vector size. The backend notices on startup and tells you. Drop the `documents` table (or the whole volume, `docker compose down -v`) and re-upload.
 
-**About 3072-dim vectors:** pgvector can only index up to 2000 dimensions, so with `text-embedding-3-large` at full size search is an exact scan. That's fine for a personal library. For bigger ones set `VECTOR_DIMENSIONS=1536`, and an HNSW index gets created.
+**About 3072-dim vectors:** pgvector indexes the `vector` type up to 2,000 dimensions, so with `text-embedding-3-large` at full size search is an exact scan, which suits a personal library. For bigger ones set `VECTOR_DIMENSIONS=1536`, and an HNSW index gets created.
 
 ## API
 
@@ -194,13 +184,11 @@ docker-compose.yml  Postgres + pgvector (and optionally the app)
 
 Run the backend tests with `pip install -r requirements-dev.txt && pytest`.
 
-## Known limitations
+## Scope
 
-- Scanned PDFs without a text layer come out empty (no OCR yet).
-- Repeated headers, footers and words split across lines aren't cleaned up.
-- Small local models follow the citation rules less reliably than `gpt-4o-mini`. Extraction quality also drops, especially for the knowledge graph. 7B+ models are the practical minimum.
-- One shared database connection. Fine locally, not for multiple workers.
-- No auth. Don't expose it to the internet as is.
+- Reads PDFs that have a text layer.
+- For local mode, use a 7B or larger model.
+- Built for one user on one machine: a single database connection and no authentication, so keep it off the public internet.
 
 ## Roadmap
 

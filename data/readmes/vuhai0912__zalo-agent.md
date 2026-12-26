@@ -104,7 +104,7 @@ tưởng agent bị lỗi.
 | `create_image` | Vẽ ảnh AI mới, hoặc **SỬA ảnh người dùng vừa gửi** - phần còn lại giữ nguyên từng pixel | không |
 | `create_word_document` | Soạn .docx (tiêu đề, đoạn văn, bảng, hai cột) rồi gửi thẳng trong chat | không |
 | `create_excel_file` | Soạn .xlsx nhiều sheet, **có công thức kèm sẵn kết quả** nên xem trước trên điện thoại vẫn thấy số | không |
-| `send_file` | Gửi file từ kho `data/shared-files/` hoặc tải từ URL công khai | không |
+| `send_file` | Gửi file từ kho `data/shared-files/` hoặc tải từ URL công khai (tới 500 MB, chỉnh được) | không |
 | `schedule_task` | Đặt/xem/sửa/hủy lịch để agent tự nhắn lại đúng cuộc trò chuyện này | có |
 | `tag_member` | @mention đúng người trong nhóm | không |
 | `get_group_info` | Tên nhóm, số thành viên, danh sách thành viên | không |

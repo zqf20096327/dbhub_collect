@@ -15,3 +15,7 @@
 如果本仓库有帮助到你，就送我一颗star吧🤗
 
 如果有问题也可以在issue提出，方便其他人参考或一起讨论😋
+
+## 许可证
+
+本仓库中 Lingbai Kong 的原创内容采用 [MITNC-1.0](LICENSE) 许可证。根据第 2 条，Anthropic, PBC 及该条款列明的其他主体不在授权范围内。[qiun-data-charts](前端工程/uni_modules/qiun-data-charts/license.md)、UMYChart 等第三方组件仍适用各自的许可条款。

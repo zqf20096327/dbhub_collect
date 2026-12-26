@@ -1,5 +1,8 @@
 # springboot-vault-examples
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ivan.franchin-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ivan.franchin)
+
 The goal of this project is to explore the capabilities of [`Vault`](https://www.vaultproject.io). To achieve this, we will develop applications that utilize `Vault` to store and retrieve secrets. `Vault` dynamically generates credentials for accessing databases and relies on [`Consul`](https://www.consul.io) as the backend. The authentication method employed in `Vault` is `AppRole`.
 
 ## Proof-of-Concepts & Articles
@@ -22,12 +25,12 @@ To address this issue, we have developed solutions for applications using `Sprin
 
 ## Examples
 
-| Example                                                                                                                                                                                  | Diagram                                                                             |
-|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| [spring-cloud-vault-approle-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-cloud-vault-approle-mysql) **(with lease rotation)**                          | ![project-diagram](documentation/spring-cloud-vault-approle-mysql.jpeg)             |
-| [spring-cloud-vault-approle-cassandra](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-cloud-vault-approle-cassandra)                                            | ![project-diagram](documentation/spring-cloud-vault-approle-cassandra.jpeg)         |
-| [spring-vault-approle-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-vault-approle-mysql) **(with lease rotation)**                                      | ![project-diagram](documentation/spring-vault-approle-mysql.jpeg)                   |
-| [spring-vault-approle-multi-datasources-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-vault-approle-multi-datasources-mysql) **(with lease rotation)**  | ![project-diagram](documentation/spring-vault-approle-multi-datasources-mysql.jpeg) |
+| Example| Diagram|
+|---|---|
+| [spring-cloud-vault-approle-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-cloud-vault-approle-mysql) **(with lease rotation)**| ![project-diagram](documentation/spring-cloud-vault-approle-mysql.png)|
+| [spring-cloud-vault-approle-cassandra](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-cloud-vault-approle-cassandra)| ![project-diagram](documentation/spring-cloud-vault-approle-cassandra.png)|
+| [spring-vault-approle-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-vault-approle-mysql) **(with lease rotation)**| ![project-diagram](documentation/spring-vault-approle-mysql.png)|
+| [spring-vault-approle-multi-datasources-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-vault-approle-multi-datasources-mysql) **(with lease rotation)**| ![project-diagram](documentation/spring-vault-approle-multi-datasources-mysql.png) |
 
 ## Prerequisites
 
@@ -45,7 +48,28 @@ This script will:
 - start `Consul`, `Vault`, `MySQL`, and `Cassandra` Docker containers.
 - unseal `Vault` and enable `AppRole` in it.
 - set up Database `roles` and `policies` in `Vault` for the applications so that they can access their databases using dynamically generated credentials.
-- set up `KV Secrets` in `Vault` for the application.
+- set up `KV Secrets` in `Vault` for the applications.
+
+## Running Tests
+
+In a terminal, make sure you are in the `springboot-vault-examples` root folder, and run the following command:
+```bash
+./mvnw clean test
+```
+
+## Code Formatting
+
+- To check that the source code follows the formatting rules, run:
+
+  ```bash
+  ./mvnw spotless:check
+  ```
+
+- To fix formatting violations, run:
+
+  ```bash
+  ./mvnw spotless:apply
+  ```
 
 ## Shutdown Environment
 
@@ -60,3 +84,13 @@ To remove all Docker images created by this project, go to a terminal and, insid
 ```bash
 ./remove-docker-images.sh all
 ```
+
+## Support
+
+If you find this useful, consider buying me a coffee:
+
+<a href="https://buymeacoffee.com/ivan.franchin"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).

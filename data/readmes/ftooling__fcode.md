@@ -10,7 +10,7 @@
 <p align="center"><strong>Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and multi-agent /swarm on one event-sourced engine.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/ftooling/fcode/releases/tag/v1.0.6"><img alt="Release v1.0.6" src="https://img.shields.io/badge/release-v1.0.6-e5484d.svg" /></a>
+  <a href="https://github.com/ftooling/fcode/releases/tag/v1.0.7"><img alt="Release v1.0.7" src="https://img.shields.io/badge/release-v1.0.7-e5484d.svg" /></a>
   <a href="LICENSE"><img alt="AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-7dd3a8.svg" /></a>
   <a href="https://www.rust-lang.org/"><img alt="Rust 1.90+" src="https://img.shields.io/badge/Rust-1.90+-d97757.svg" /></a>
   <a href="docs/STANDARDS.md"><img alt="MCP 2026-07-28" src="https://img.shields.io/badge/MCP-2026--07--28-b48ead.svg" /></a>
@@ -62,7 +62,7 @@ scoop bucket add fcode https://github.com/ftooling/scoop-bucket.git && scoop ins
 cargo install --git https://github.com/ftooling/fcode.git fcode-cli
 ```
 
-Windows Desktop installer (`fcode_1.0.6_x64-setup.exe`, bundling Desktop + `fcode` / `fcode-daemon` / `fcode-tui` / `fcode-mcp` with `SHA256SUMS.txt`) is published under [Releases](https://github.com/ftooling/fcode/releases/tag/v1.0.6).
+Windows Desktop installer (`fcode_1.0.7_x64-setup.exe`, bundling Desktop + `fcode` / `fcode-daemon` / `fcode-tui` / `fcode-mcp` with `SHA256SUMS.txt`) is published under [Releases](https://github.com/ftooling/fcode/releases/tag/v1.0.7).
 
 Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
@@ -79,6 +79,15 @@ fcode run "..."      # single-shot headless run
 | Desktop (Obsidian Dark) | Desktop (Paper Light) | Terminal (Ratatui TUI) |
 |---|---|---|
 | ![Desktop dark](assets/demo/desktop-dark.png) | ![Desktop light](assets/demo/desktop-light.png) | ![Ratatui TUI](assets/demo/tui-welcome.png) |
+
+## Demonstration
+
+Short VHS terminal recordings of the CLI (tape sources live next to the GIFs in
+[`website/public/demo`](website/public/demo)):
+
+| Install and CLI tour | Daemon attach continuity | MCP, plugins, and swarm |
+|---|---|---|
+| ![Terminal recording running fcode --version, fcode --help, and fcode attach --help](website/public/demo/fcode-install-tui.gif) | ![Terminal recording running fcode daemon status, fcode session list, and fcode attach --help](website/public/demo/fcode-attach.gif) | ![Terminal recording running fcode-mcp --version, fcode mcp --help, fcode plugin --help, and fcode swarm --help](website/public/demo/fcode-swarm-mcp.gif) |
 
 ## Benchmarks (`v1.0.6` evidence)
 

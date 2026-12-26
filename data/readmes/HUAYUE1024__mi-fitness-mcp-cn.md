@@ -26,15 +26,17 @@
 
 ---
 
-**[v1.0.8](https://github.com/HUAYUE1024/mi-fitness-mcp-cn/releases/tag/v1.0.8) · SQLite v12** — 分期取整回归与混合时区去重悬崖修复、严格历史库校验、冷却截断声明与有界锁 · [本轮变更与迁移](CHANGELOG.md) · [登录与同步](#接入你自己的小米账号) · [个人 Agent](#personal-agentdotmusegrok-bot--gorkbot) · [区间报告](#区间报告与-personal-agent)
+**[v1.0.11](https://github.com/HUAYUE1024/mi-fitness-mcp-cn/releases/tag/v1.0.11) · SQLite v12** — [终端扫码](#在终端扫码) · [更新与迁移](CHANGELOG.md) · [登录与同步](#接入你自己的小米账号) · [个人 Agent](#personal-agentdotmusegrok-bot--gorkbot) · [区间报告](#区间报告与-personal-agent)
 
 **30 秒 demo（在本源码目录）**：`uv run --locked --extra all mi-fitness-mcp dashboard --demo`。仅使用合成数据，首次安装依赖需要网络。想直接看晨报：`uv run --locked mi-fitness-mcp brief --demo --morning`。
 
-### 升级到 1.0.8
+### 升级到 1.0.11
 
-从 1.0.7 升级不改库（仍为 SQLite v12）、无新增依赖、不必重同步。修复分期取整缺口导致重复记录吞掉净睡的回归；对无法安全合并但重叠 ≥50% 的跨时区异 ID 睡眠保留两者并标记 `overlap_uncertain` / `suspected_mixed_tz_duplicate`；严格按 `v9/v10/v11` 历史必需表校验并拒绝升级损坏旧库；`doctor` 严格校验 `2026-02-30` 等非法日历日期及 BLOB；统一运动宽限期 `quality`/`completeness`/`freshness`；`Retry-After` 保留真实期限（单次阻塞上限 300s，持久化上限 30 天，超限返回 `retry_after_truncated=true`）。
+从 1.0.10 升级：`uv tool install --force "mi-fitness-mcp[all]==1.0.11"`，重启 MCP 和仪表盘并刷新页面。新增 Pillow 自动安装，SQLite v12 不变，不必重新同步。主睡眠、全天睡眠周/月趋势默认按有效日取均值；需要时长合计请选「合计」或传 `aggregation="sum"`。
 
-**当前接入与权限策略（1.0.8）**：未解锁浏览器扫码/密码登录默认严格签发只读 Key（`["read"]`），勾选 `#qr-grant-sync`（`grant_sync=true`）才签发 `["read", "sync"]`；本机已解锁会话继续 `issue_key=false`。无头模式须同时配置访问密钥（`MI_FITNESS_API_KEY` 或已签发 `X-API-Key`）与 `MI_FITNESS_ADMIN_KEY`（仅设后者不能访问管理/扫码接口）。库对象默认 `region="ru"` 兼容策略不变，CLI/Web 扫码默认 `"cn"`。真实小米云端长期 `passToken` 轮换、真机扫码及生产 OS keyring 仍未做实机验证。
+**已装 `keyrings.alt` 的用户**：Web、终端扫码、MCP 和非交互简报避开可能要求输入密码的文件后端。请保留原配置和凭据库，按下文配置非交互系统凭据库或固定的加密库主密钥；旧凭据不会自动搬迁。通过域名扫码遇到 `403 Origin not allowed` 时，请按下方[反代配置示例](#域名访问扫码报-403-怎么办)检查协议、域名和端口；升级不会替你改写代理配置。
+
+**当前接入与权限策略（1.0.11）**：未解锁浏览器扫码/密码登录默认严格签发只读 Key（`["read"]`），勾选 `#qr-grant-sync`（`grant_sync=true`）才签发 `["read", "sync"]`；本机已解锁会话继续 `issue_key=false`。无头模式须同时配置访问密钥（`MI_FITNESS_API_KEY` 或已签发 `X-API-Key`）与 `MI_FITNESS_ADMIN_KEY`（仅设后者不能访问管理/扫码接口）。库对象默认 `region="ru"` 兼容策略不变，CLI/Web 扫码默认 `"cn"`。已在 Windows 终端验证手机扫码和运动健康连接；长期令牌轮换、其他地区及系统凭据库仍需分别验证。
 
 ### 从 1.0.4.5 及更早版本升级（SQLite v12，含 1.0.5 的 API Key 权限变更）
 
@@ -116,7 +118,22 @@ cd mi-fitness-mcp-cn && pip install -e ".[all]"
 
 ### 第二步：选择一种登录方式
 
-**单人本机默认免手动配 Key：直接运行 `mi-fitness-mcp dashboard`。** 未设访问和管理密钥时，默认回环启动会自动打开并解锁浏览器。手动访问首页不会获得权限；用 `dashboard --no-browser` 时，在「接入」输入本次交互终端显示的口令。口令具有本机管理权限，不要转发。锁定或重启使会话失效，最长 24 小时。重定向输出不打印口令。设置任一静态密钥或 `MI_FITNESS_DASHBOARD_NO_SESSION=1` 会关闭此入口；无头服务、反代和 Docker 请按下面的密钥方案配置。
+#### 在终端扫码
+
+从 1.0.11 起支持 [#16](https://github.com/HUAYUE1024/mi-fitness-mcp-cn/issues/16) 的交互向导，无需打开 Web、管理员 Key 或第三方二维码网站。源码版在仓库内给命令加上 `uv run --locked` 前缀。
+
+```bash
+mi-fitness-mcp --version             # 确认当前终端运行的是 1.0.11 或更高版本
+mi-fitness-mcp setup                 # 回车选扫码，2 选密码，3 输入已有凭据
+mi-fitness-mcp setup --qr --region cn # 或直接扫码；cn 为默认值
+```
+
+1. 在自己的 UTF-8、ANSI 交互终端执行（SSH 请分配 TTY，例如 `ssh -t`）。无桌面服务器先配置 `MI_FITNESS_SECRET_KEY_FILE`，见[凭据库设置](#域名访问扫码报-403-怎么办)。已有主密钥不要重新生成。
+2. 手机打开「设置 → 小米账号」扫一扫，核对后在手机确认。二维码直接从小米下载，Pillow 仅在扫码时加载，在内存中转换为终端字符。勿分享终端、录屏或转发二维码。重定向、管道和 `TERM=dumb` 不显示二维码。窗口过小时请按提示放大；图案变形时请使用等宽字体、关闭全角字符宽度或改用 Web。
+3. 每次只申请一张票；等待时按 Ctrl+C 取消，过期后重跑。扫码确认后，还要验证运动健康会话和账号一致，再保存最新凭据并**替换本机默认登录**。不会发放 API Key，不会自动同步；原数据库保留。取消、过期或验证失败不会替换原登录。保存成功后请重启已有 MCP 进程。
+4. `--region` 不是切换出口的开关。仅遇到**无法确认区域**时，核对代理后可加 `--allow-unconfirmed-region` 重试；明确不匹配或冲突仍会被拒绝。验证连通不代表该区域一定有数据。
+
+**单人本机默认免手动配 Key：直接运行 `mi-fitness-mcp dashboard`。** 未设访问和管理密钥时，默认回环启动会自动打开并解锁浏览器。手动访问首页不会获得权限；用 `dashboard --no-browser` 时，在「接入」输入本次交互终端显示的口令。口令具有本机管理权限，不要转发。锁定或重启使会话失效，最长 24 小时。重定向输出不打印口令。设置任一静态密钥、`MI_FITNESS_ADMIN_VIA_PROXY=1` 或 `MI_FITNESS_DASHBOARD_NO_SESSION=1` 会关闭此入口；无头服务、反代和 Docker 请按下面的密钥方案配置。
 
 > **反向代理端口隔离提示**：若将本服务部署在反向代理后方，请将服务绑定在仅反代可达的独立回环端口或容器内网端口，避免直连与反代请求共用同一受信来源 IP；**不要**在反代场景开启 `MI_FITNESS_TRUST_LOOPBACK=1`。外部脚本 API Key 现默认只读（`["read"]`），仅显式传入 `scopes: ["read", "sync"]` 才允许触发同步。
 
@@ -126,7 +143,7 @@ cd mi-fitness-mcp-cn && pip install -e ".[all]"
 
 > **远程接入能力边界**：当前端口 `8321` 提供 Web 仪表盘与 REST API，**暂不提供 Streamable HTTP MCP 端点**；MCP 客户端当前仅支持本地 stdio 模式（`mi-fitness-mcp serve`）。
 
-**已发布 v1.0.3 和静态密钥模式：本地 Web 访问也需要密钥。** 启动前配置 `MI_FITNESS_API_KEY`，在「接入 → 此浏览器」输入相同的访问密钥。扫码、密码登录、Key 管理另需 `MI_FITNESS_ADMIN_KEY`，两者用不同的强随机值。CLI 登录不走 Web 门禁。PowerShell 7 示例：
+**静态密钥模式：本地 Web 访问也需要密钥。** 启动前配置 `MI_FITNESS_API_KEY`，在「接入 → 此浏览器」输入相同的访问密钥。扫码、密码登录、Key 管理另需 `MI_FITNESS_ADMIN_KEY`，两者用不同的强随机值。CLI 登录不走 Web 门禁。PowerShell 7 示例：
 
 ```powershell
 $env:MI_FITNESS_API_KEY = Read-Host '输入访问密钥' -MaskInput
@@ -142,7 +159,7 @@ mi-fitness-mcp dashboard
 | --- | --- |
 | 在自己电脑上使用 | 按上方示例配置 `MI_FITNESS_API_KEY` 与 `MI_FITNESS_ADMIN_KEY` 后运行 `mi-fitness-mcp dashboard`，在[接入页](http://127.0.0.1:8321/#access)先填入密钥再选「扫码登录」或「账号密码登录」 |
 | 终端使用、需要指定默认账号 | 运行 `mi-fitness-mcp login --region cn`，按提示输入小米账号和密码 |
-| 已有自己的 `userId` 和 `passToken` | 运行 `mi-fitness-mcp setup`，按提示输入，无需再用密码登录 |
+| 已有自己的 `userId` 和 `passToken` | 运行 `mi-fitness-mcp setup`，选择「已有 user_id 和 passToken」后按提示输入 |
 
 **账号密码登录**支持手机号、邮箱或小米 ID。Web 端请在自己的本机服务输入，CLI 在交互终端隐藏密码输入。项目用密码向小米换取登录凭据，不把密码写入配置或应用日志。凭据保存在系统密钥环或配置好的加密凭据库。选择运动健康账号实际使用的区域（`cn/de/i2/ru/sg/us`），不确定时先查 App 的区域设置。
 
@@ -154,6 +171,49 @@ mi-fitness-mcp dashboard
 - **main 源码的直接登录会替换本机默认账号。** 在已解锁的本机仪表盘扫码或密码登录，或在「接入」用已有凭据直接登录，不额外签发 Key。已有 MCP 进程仍使用原账号，需重启；切换后请先核对账号，再同步。已签发的个人 Key 始终绑定原账号；在密钥模式下切换默认账号请用静态访问密钥和管理密钥。
 - **v1.0.3 及签发 Key 模式：** Web 登录成功后签发当前账号的 Key。首次交互登录会尝试配置尚未设置的本机默认账号，已有默认账号不会被替换。CLI 和 stdio 读默认账号；要切换它，用 `login` 重新登录，确认账号后重启 MCP 进程。浏览器换 Key 不会切换正在运行的 MCP。
 - 演示模式不登录、不拉取真实数据。未使用本机解锁会话时，Web 登录需先在接入页填写管理密钥。不要将密码提交到不可信的远端仪表盘。
+
+**扫码取消**：取消、换页、图片加载或轮询失败时，仪表盘会尝试释放等待中的票据。自建客户端可在原访问权限和管理员鉴权下调用 `POST /api/auth/qr/cancel`，JSON 请求体为 `{"token":"<qr_token>"}`。返回 `expired` 表示票据已失效或不存在；`issuing` / `confirmed` 表示已进入提交阶段或已完成，不会回退账号、吊销或重发 Key。断网、强制退出浏览器时，取消请求可能未送达，未使用的票据仍按时过期。
+
+#### 域名访问，扫码报 403 怎么办？
+
+`POST /api/auth/qr/start` 返回 **`403 Origin not allowed`**（[议题 #15](https://github.com/HUAYUE1024/mi-fitness-mcp-cn/issues/15)）时，仪表盘在向小米取票前就拒绝了请求。切换小米账号区域或勾选「代理兼容扫码」解决不了来源校验。仅本机使用时，直接打开启动终端给出的回环地址。
+
+**HTTPS 域名访问**：在「接入 → HTTPS 反代配置向导」查看按当前地址生成的示例。下例假设 Nginx 与服务同机、只有可信代理可访问 HTTP 回源，浏览器打开 `https://fitness.example.org:8443`。换成自己的域名、端口和实际代理 IP。预先通过服务环境注入**不同**的强随机 `MI_FITNESS_API_KEY` 与 `MI_FITNESS_ADMIN_KEY`。
+
+```bash
+export MI_FITNESS_ALLOWED_HOSTS=127.0.0.1,localhost,fitness.example.org
+export MI_FITNESS_ADMIN_VIA_PROXY=1
+export MI_FITNESS_ADMIN_PROXY_IPS=127.0.0.1
+export MI_FITNESS_PUBLIC_ORIGIN=https://fitness.example.org:8443
+uv run --extra all mi-fitness-mcp dashboard --no-browser
+```
+
+**偶尔打开仪表盘，不想每次 export？** 使用 [uv 的 `--env-file`](https://docs.astral.sh/uv/reference/cli/#uv-run--env-file) 即可。把上面四行去掉 `export `，存为仓库外的 `~/.config/mi-fitness-mcp/dashboard.env`。「接入 → HTTPS 反代配置向导」支持直接复制这四项，复制前核对域名和端口。访问密钥与管理员密钥可由服务环境注入；若也用此文件配置，须先限制为仅服务账号可读（Linux：目录 `700`、文件 `600`），使用两个不同的强随机值。以下 `uv run` 命令在已更新的源码目录执行。不要把文件放在 Web 静态目录或提交进 Git。
+
+```bash
+uv run --extra all --env-file ~/.config/mi-fitness-mcp/dashboard.env mi-fitness-mcp dashboard --no-browser
+```
+
+**预检提示 keyring 不可用，或扫码后终端要求设置密码？** 这是服务端保存凭据的问题，不是反代 403 或小米验证码。部分 `keyrings.alt` 文件后端会阻塞在终端，另一些以明文存储。无桌面 Linux 可选用[系统 Secret Service](https://keyring.readthedocs.io/en/latest/#using-keyring-on-headless-linux-systems)，或使用项目已有的加密凭据库：
+
+1. **仅全新安装**：用服务账号在非共享目录生成一次随机主密钥。例如 Linux 下执行 `(umask 077; set -C; openssl rand -hex 32 > "$HOME/.mi-fitness-master")`。已有主密钥请复用，不要重新生成或覆盖。
+2. 在上述环境文件追加 `MI_FITNESS_SECRET_KEY_FILE=/home/你的服务账号/.mi-fitness-master`（替换为绝对路径）。Windows 的 `--env-file` 参数和文件内路径建议用正斜杠，如 `D:/private/dashboard.env`。密钥文件仅允许服务账号读取，和数据卷分开备份。重启后重新检查、扫码。CLI、仪表盘及需要凭据的同步进程应使用同一配置。
+3. **已有账号**：更换凭据后端不会自动搬迁原有登录。先备份并保留原凭据库与配置，必要时切回原环境；勿把主密钥、环境文件或终端密码发到议题。预检只判断已知后端和加密库可读性，不保证后续写入一定成功。
+
+在该域名的 **HTTPS** 虚拟主机内配置（勿用于明文入口）：
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8321;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-Proto https;
+}
+```
+
+- **外部地址**：若反代原样保留 Host 和端口，可不设 `MI_FITNESS_PUBLIC_ORIGIN`。若反代改写为 `127.0.0.1:8321` 或丢失外部端口，设为浏览器使用的单个 HTTPS 来源（默认 443 可省略，不含路径、账号、查询参数、通配符）。只对可信 TLS 反代生效，认证接口按这个来源而非内部地址匹配，不采信 `X-Forwarded-Host`。
+- **Host not allowed**：`MI_FITNESS_ALLOWED_HOSTS` 应包含后端实际收到的主机名，如容器内的服务名。外部地址不会跳过 Host 白名单。
+- **Origin not allowed**：保留原始 Origin，代理必须**覆盖**单个 `X-Forwarded-Proto: https`。信任的是应用看到的代理连接 IP，不是浏览器 IP。不要开启回环免密，同源访问无需额外放开 CORS。
+- **检查并登录**：重启应用并重载代理，在「接入 → 此浏览器」分别填写 `X-API-Key` 和 `X-Admin-Key`。点向导中的「检查扫码权限」或直接点「扫码登录」。`POST /api/auth/qr/preflight` 检查本地权限与凭据后端，不联系小米；实际取票仍独立鉴权并复查后端。本机终端口令仅限本机直连。图片或轮询失败可点「重新生成」。
 
 ### 第三步：同步并确认有数据
 
@@ -237,7 +297,9 @@ mi-fitness-mcp brief --demo --morning
 
 > 只用下面的 mi-fitness.brief.v1 生成三句晨报。先写生成时间、各指标统计日期和观测天数，再说昨晚主睡眠、昨日步数与实测静息心率。只转述提供的基线偏离；stale 为真须说明数据截至哪天，空值说未知，不要推断病因，不索要登录信息。
 
-`--morning` 以今天（或 `--end-date`）为醒来日，步数与静息心率取前一天，各自对照此前 30 天；不和 `--days` 或 `--start-date` 混用。CLI 和网页的 JSON 都带有时区的 `generated_at`。晨报每个指标期望一条日读数，若醒来日还没有主睡眠则 `quality=empty, missing_days=1`，不代表睡眠为零。
+`--morning` 以今天（或不晚于今天的 `--end-date`）为醒来日，步数与静息心率取前一天，各自对照此前 30 天；不和 `--days`、`--start-date` 或 `--sleep-scope total` 混用。CLI 和网页的 JSON 都带有时区的 `generated_at`。今天尚未收到主睡眠时，晨报返回 `value=null, observed_days=0, missing_days=0, in_progress_days=1`；已结束日无记录才算缺失。看含小睡的全天统计请用 `mi-fitness-mcp brief --days 7 --metrics sleep --sleep-scope total`，分期看 `total_stage_days` 而非主睡眠的 `stage_nights`。
+
+只查本期时，`get_health_context` 与 `get_period_report` 均可传 `compare="none"`，后者的图表只含本期点；默认仍比较上期。摘要按起止日查询时不要再传 `days`。历史基线仅在 `get_health_context` 用 `include_baseline` 单独控制；`get_personal_insights` 的 `window` 支持 30 或 90 天。
 
 `staleness_days` 衡量最后一条区间内观测距参考日的日历天数，不是距同步的时间。结束日在昨天之前时，以区间结束日为参考，`stale=false` 仍须检查覆盖和空值。否则以今天为参考，超过一天、未知或未来记录标为过期；运动以可确认日为准，不因补传宽限而报警。
 
@@ -287,7 +349,9 @@ mi-fitness-mcp brief --demo --morning
 
 `--agent` 的 `get_health_context` 在 `compact/summary` 中只保留一份单位、口径及覆盖天数，见 `evidence.<指标>`。`period` 汇总进行中、未来和通用分母天数，单项 `coverage.denominator_days` 优先。子字段与父项相同的证据可继承，运动热量保留独立字段覆盖。`stale` 和 `staleness_days` 看 `metrics`。`comparison.full_period_metrics` 中的指标直接用 `value` / `previous_value` 和两期原日期比较，其他裁剪项仍用 `comparison_value` / `comparison_previous_value`。睡眠分期详情只在 `full` 返回。看主睡眠分期用 `stage_nights`，看 `sleep_scope=total` 时用 `total_stage_days`，不要混用晚数与全天日期数。基线证据仅含质量、截至日、观测和缺失天数；暂停比较的原因见 `change_pct_suppressed`。需要原始层次及全部明细字段时选 `detail=full`。旧宿主可用 `MI_FITNESS_MCP_TEXT=json` 读取相同内容。
 
-**可选第 7 个工具**：仅在信任本地宿主、本人同意其访问小米云并写入本地库后，将参数改为 `["serve","--agent","--allow-recent-sync"]`。过期时可先调 `sync_recent({"days":3,"data_types":["sleep"]})` 再重查。含今天 1–7 天，默认 3 天、日活动/睡眠/心率；每库每账号成功后冷却 1 小时；失败仅冷却 60 秒，防止连续重试又能在修复登录后尽快恢复，跨进程生效。遵守错误中的 `retry_after_seconds`。升级前已存在的小时限额可能继续到期。成功的 `data` 只含新增有记录日期数 `added_days` 与本次范围内最后记录日 `data_through`；超频 `rate_limited`，失败请本人检查登录或手动同步。不会修改账户配置，demo 不会同步。
+**个人 Agent**：`get_health_context(sleep_scope="total")` 的基线与关联也按全天去重睡眠计算，基线证据键为 `total_sleep_minutes`，默认主睡眠仍为 `sleep_minutes`。纯文本客户端可用 `detail="full"` 读取主睡眠作息、短睡晚数；`get_personal_insights` 的关联会注明同日/次日、配对数和局限。MCP 周/月趋势的 `data` 标明 `granularity` 和 `bucket_aggregation`，首尾点按实际日期阅读，部分周/月不是完整周期。
+
+**可选第 7 个工具**：仅在信任本地宿主、本人同意其访问小米云并写入本地库后，将参数改为 `["serve","--agent","--allow-recent-sync"]`。过期时可先调 `sync_recent({"days":3,"data_types":["sleep"]})` 再重查。含今天 1–7 天，默认 3 天、日活动/睡眠/心率；每库每账号成功后冷却 1 小时；失败仅冷却 60 秒，防止连续重试又能在修复登录后尽快恢复，跨进程生效。遵守错误中的 `retry_after_seconds`。升级前已存在的小时限额可能继续到期。成功时区分本次范围 `window`、新增有记录日期数 `added_days`、范围内最后记录日 `window_data_through`（兼容 `data_through`）和本地最后记录日 `local_data_through`；`synced_at` 和 `cloud_verified` 表示同步时间与云端验证结果；超频 `rate_limited`，失败请本人检查登录或手动同步。不会修改账户配置，demo 不会同步。
 
 默认 `--agent` 在发现和调用时都限制工具，不加载云端令牌，不开放同步、账号和原始样本。它不是系统沙箱，逐日查询仍可透露个人信息。完整 `serve` 有 24 个工具（含完整同步，不含 `sync_recent`），不要同时配置两种模式。
 
@@ -410,8 +474,8 @@ docker compose up -d
 MI_FITNESS_ADMIN_KEY=请替换为独立强随机密钥
 MI_FITNESS_ADMIN_VIA_PROXY=1
 MI_FITNESS_ADMIN_PROXY_IPS=172.20.0.5
+MI_FITNESS_PUBLIC_ORIGIN=https://fitness.example.org
 MI_FITNESS_ALLOWED_HOSTS=127.0.0.1,localhost,fitness.example.org
-MI_FITNESS_CORS_ORIGINS=https://fitness.example.org
 ```
 
 在浏览器填好两个 Key。详见 [docker-compose.yml](docker-compose.yml) 与 [.env.example](.env.example)。

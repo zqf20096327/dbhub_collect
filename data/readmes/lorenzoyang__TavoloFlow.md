@@ -77,9 +77,9 @@ kitchen, the pass and the bill.
 
 ![Guest menu, dish sheet and cart on a phone](docs/images/guest-en.webp)
 
-**One online order, start to finish** (about 25 seconds): a customer opens the restaurant's link,
-calculates the delivery fee at checkout and places the order. Staff accept it by choosing an estimated
-delivery time, then it goes through the kitchen, the pass and the bill.
+**One online order, start to finish** (about 25 seconds). A customer opens the restaurant's link,
+enters the delivery address and orders. In this example staff select the delivery fee and estimated
+delivery time before the order moves through the kitchen, the pass and the bill.
 
 ![An online delivery: the customer orders, staff accept it, kitchen, pass and bill](docs/images/walkthrough-online-en.webp)
 

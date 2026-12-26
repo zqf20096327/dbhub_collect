@@ -12,8 +12,7 @@ the network transport.
 
 ### Requirements
 * Coherence CE versions `22.06`, `14.1.2-0-0`, `25.03` or later (or equivalent non-open source editions) with a configured [gRPC Proxy](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.2206/develop-remote-clients/using-coherence-grpc-server.html)
-* Node `20.19.x` or later
-* NPM `9.x` or later
+* Supported Node.js LTS lines are 22 (`22.12.0` or later), 24, and 26. Use the latest Node 26 LTS patch for new deployments. If your Node.js version is end of life, use an earlier client release that supports it.
 
 ### Usage
 
@@ -28,8 +27,8 @@ or to save some keystrokes/time, use the included npm script, `coh-up` to start 
 npm run coh-up
 ```
 
-**Important!** When calling `coh-up` or `coh-down`, the LTS version of Coherence will be used (`22.06.12`).
-To use a later Coherence version, such as `25.03.2`, prefix the calls with, or export `COHERENCE_VERSION=<desired-version>`.
+The default for `coh-up` and `coh-down` is `27.01-SNAPSHOT`. With the default registry and image name, `coh-up` builds a local test image from the Coherence CE artifacts published to Maven Central's snapshot repository.
+To use a released Coherence version, set `COHERENCE_VERSION` when starting and stopping the cluster.
 For example:
 ```bash
 COHERENCE_VERSION=25.03.2 npm run coh-up
@@ -50,6 +49,11 @@ project's `package.json`:
 ```
 
 ### Compatibility with Java Types
+
+See the [native POF guide](POF.md) for schema registration, JSON migration, framed values,
+query and listener support, and the measured compatibility matrix. The numeric mappings
+below apply to JSON.
+
 The following table provides a listing of mappings between Java types and Javascript types when working with
 Coherence `25.03` or later.  If using Coherence `22.06.x`, these types will be returned as Number.  It is recommended
 using `25.03` if intentionally using `java.math.BigInteger` or `java.math.BigDecimal` as part of your application.
@@ -66,20 +70,71 @@ using `25.03` if intentionally using `java.math.BigInteger` or `java.math.BigDec
 
 #### Establishing a Session
 
-The Coherence uses the concept of a `Session` to manage a set of related Coherence resources,
-such as maps and/or caches. When using the JavaScript Client for Oracle Coherence, a `Session` connects to a specific
-gRPC endpoint and uses a specific serialization format to marshal requests and responses.
-This means that different sessions using different serializers may connect to the same server endpoint. Typically,
-for efficiency the client and server would be configured to use matching serialization formats to avoid
-deserialization of data on the server, but this does not have to be the case. If the server is using a different
-serializer for the server-side caches, it must be able to deserialize the client's requests, so there must be
-a serializer configured on the server to match that used by the client.
+A `Session` manages maps and caches on a gRPC endpoint. It defaults to JSON.
+Use `new Session({ format: 'pof' })` to opt into native Portable Object Format (POF).
+An explicit format on `getCache(name, 'json')` or `getMap(name, 'pof')` overrides the session
+default. The proxy must support that serializer. Matching the storage format can avoid server-side
+conversion for some operations. Serialization errors fail the operation without retrying as JSON.
 
-> NOTE: Currently, the JavaScript Client for Oracle Coherence only supports JSON serialization
+POF supports single and bulk reads and writes, previous values, key listeners and selected query controls.
+Use JavaScript `number` for signed 32-bit integers, `bigint` for signed 64-bit integers,
+and fractional numbers for doubles. Strings, booleans, `Buffer` (Binary) and `Uint8Array`
+(byte array) are also supported. The POF bindings reject dates and decimals to avoid losing precision.
+
+Use `cache.encoded()` to exchange framed POF values. Keys still use the session's typed
+bindings. A `PofFrame` owns its bytes and checks a complete POF root without constructing
+application objects. An ordinary `Buffer` passed to `cache.set` remains Binary.
+
+```js
+const { PofFrame } = require('@oracle/coherence')
+const scores = session.getCache('scores', 'pof')
+const frames = scores.encoded()
+const previous = await frames.set('Ada', new PofFrame(Buffer.from('154101', 'hex'))) // Integer 1
+const current = await frames.get('Ada')
+if (current !== null) console.log(current.toBuffer()) // independent copy
+```
+
+A miss returns `null`. A framed POF null (`1564`) remains a frame. `set` returns the previous frame
+or `null` for an empty response. `getAll` omits missing keys and `setAll` takes a Map of frames.
+Access requires POF format. The server can still convert values for a different storage serializer.
+See the [split-member checks](test/pof/README.md#measuring-binary-pass-through).
+
+On a POF cache of Integer scores, use the identity extractor to count
+scores above 10 and retrieve them in ascending order.
+
+```js
+const { Aggregators, Extractors, Filters, SafeComparator } = require('@oracle/coherence')
+const high = Filters.greater(Extractors.identity(), 10)
+const count = await scores.aggregate(high, Aggregators.count())
+const values = await scores.values(high, new SafeComparator())
+```
+
+The [POF control list](test/pof/README.md#supported-controls) covers comparisons,
+composite filters, property extraction, indexes, natural ordering and Count.
+Use `bigint` operands for Long fields. Unsupported controls reject the request locally.
+POF supports key, all-entry and filtered map listeners. Use `Filters.event(predicate, mask)`
+to specify transitions explicitly. For an ordinary predicate, the client requests all
+matching event types. Lite subscriptions can share a full payload with other listeners.
+
+Use stable, immutable keys. POF bulk results and listeners match the entire serialized key,
+so independently constructed keys with identical bytes match. Numeric widths and property
+indexes matter. Changing a key's schema or data version can change its bytes and partition.
 
 A `Session` is constructed using an `Options` instance, or a generic object with the same keys and values.
 
 The currently supported properties are:
+* `format` - the session default, either `'json'` or `'pof'`.
+* `pofTypes` - session-local portable type bindings. Each binding supplies a stable application
+  `typeId` (1000 or above), `version`, `ctor` and indexed `properties` matching the Java schema.
+  A property type is `'String'`, `'Integer'`, `'Long'`, `'Boolean'` or the numeric ID of another
+  registered type. Cycles are unsupported. Use a no-argument constructor for writable fields or
+  a `create(fields)` factory returning a fresh instance for an immutable class.
+  See the [Account example](test/pof/account.js) and [immutable key and version bindings](test/pof/portable.js).
+  The session freezes a copy of its bindings. By default unknown properties and version mismatches
+  fail on read. For append-only value schemas, set `evolvable: true`. Missing numeric fields default
+  to zero, booleans to false and strings and nested objects to null. To preserve newer fields and
+  the incoming data version, edit and write back the **same decoded instance**. Copying its visible
+  properties into a new object loses the private remainder. Unsupported wire types fail on read.
 * `address` - the address of the Coherence gRPC proxy.  This defaults to `localhost:1408`.
 * `requestTimeoutInMillis` - the gRPC request timeout in milliseconds.  This defaults to `60000`.
 * `callOptions` - per-request gRPC call options.
@@ -150,8 +205,6 @@ const opts = new Options({address: 'coherence:///localhost',
 
 let session = new Session(opts)
 ```
-
-*NOTE* The Coherence NameService feature requires Node `20.x` or later.
 
 It's also possible to control the default address the session will bind to by providing
 an address via the `COHERENCE_SERVER_ADDRESS` environment variable.  The format of the value would
@@ -393,6 +446,30 @@ await map.invokeAll(Processors.increment('age', 1));
 // remove the filter listener
 await map.removeMapListener(listener, filter)
 ```
+
+With two arguments, `map.addMapListener(listener, true)` requests lite events for all entries.
+For a boolean key, pass the lite flag as a third argument. For example,
+`map.addMapListener(listener, false, false)` requests full events for the key `false`.
+Remove that key listener with `map.removeMapListener(listener, false)`.
+
+Await `addMapListener` before relying on a subscription. The promise resolves once
+the proxy acknowledges registration, or immediately if an existing registration
+already supplies the requested payload. A listener can receive events while the
+acknowledgement is still in flight. Keep keys and filters stable until removal.
+Subscriptions with identical serialized selectors share one server registration.
+Lite listeners can receive values while a full listener is present.
+
+Listener changes use the session's readiness and request timeouts. To cancel
+a pending change, pass an `AbortSignal` as the fourth argument to `addMapListener`
+or the third argument to `removeMapListener`. A failed change preserves previously
+acknowledged listeners. A thrown or rejected event callback produces a Node warning
+and other callbacks can still run.
+
+After a stream gap or a lite/full resubscription, discard stale local data on
+`event.ListenerLifecycleEvent.RESET` and refresh it from the server on
+`event.ListenerLifecycleEvent.READY`. Both events are emitted on the affected
+`MapListener` with the stream generation. Recovery waits for acknowledgements.
+It cannot replay missed events.
 
 ### Cut/Paste Example
 Here's an example that can be pasted into a new node project that is using this library:

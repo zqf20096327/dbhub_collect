@@ -1,8 +1,8 @@
-# Chuanban Antigravity Theme (`v6.4.0` · Global Lightweight Edition)
+# Chuanban Antigravity Theme (`v6.5.0` · Global Lightweight Edition)
 
 > **Language Editions**: **English Lightweight Edition (Current)** · [简体中文完整汉化版 (`chuanban-antigravity-theme-patch`)](https://github.com/Anarcadia/chuanban-antigravity-theme-patch)
 
-A non-invasive, warm-paper editorial & flat botanical theme, typography suite, compact context menu replacement, live context window capsule, and zero-CDP native Sidecar SQLite Token Analytics dashboard for **Google Antigravity Desktop (`2.34.0` – `2.43.0+`)** across **macOS, Windows, and Linux**.
+A non-invasive, warm-paper editorial & flat botanical theme, typography suite, compact context menu replacement, live context window capsule, and zero-CDP native Sidecar SQLite Token Analytics dashboard for **Google Antigravity Desktop (`2.34.0` – `2.43.1+`)** across **macOS, Windows, and Linux**.
 
 Built specifically as a **pure-English, ultra-lightweight parallel edition**:
 - **Zero `.asar` Modification & Zero `npm` Dependencies**: Pure loopback CDP runtime injection — never touches `app.asar` and never breaks OS code signing.
@@ -84,8 +84,9 @@ node install.mjs verify
 
 All personal settings live in `~/.gemini/antigravity/theme-patch/user/` (`%USERPROFILE%\.gemini\antigravity\theme-patch\user\` on Windows) and are never overwritten on upgrade:
 - `user/config.json` — switch `preset`, `darkPreset`, `fontMode` (`"anthropic"` | `"native"`), `--ag-chat-font-size`, or toggle individual `modules` (`metrics`, `tokenAnalytics`, `contextMenu`, `composerWaxSeal`, `autoEnableContextUsageIndicator`).
+- `user/themes/*.jsonc` + optional `<id>.css` — **L2 Custom & Third-Party Sub-Theme Slot** (100% compatible with official `/theme` JSONC schema; requires as few as 3 core hex seeds `background`, `foreground`, `primary` to auto-derive all 18 spatial tokens, composer, quota card & Sidecar theme, with zero-residual companion `<id>.css` mounting). Hidden with zero UI clutter by default (`_template.jsonc` auto-seeded); dropping a theme file into `user/themes/` automatically surfaces a clean **Custom Theme** dropdown in **Settings → Appearance** within `<1s`.
 - `user/custom.css` — custom CSS overrides (auto-disabled under `native` preset so palette overrides yield cleanly).
-- `user/custom.js` — sandboxed JS hooks with `ctx.injectStyle(id, css, { persistInNative: true })`, `ctx.onAppearanceBoxReady(fn)`, and `ctx.onCleanup(fn)` (tag custom UI roots with `data-ag-plugin-ui="1"` for zero-overhead observer bypass).
+- `user/custom.js` — sandboxed JS hooks with `ctx.userThemes`, `ctx.activeTheme`, `ctx.setLightPreset(id)`, `ctx.setDarkPreset(id)`, `ctx.injectStyle(id, css, { persistInNative: true })`, `ctx.onAppearanceBoxReady(fn)`, and `ctx.onCleanup(fn)` (tag custom UI roots with `data-ag-plugin-ui="1"` for zero-overhead observer bypass).
 - **macOS Insiders Upgrade Note**: Stable checks semver (`2.34.0+`) while macOS Insiders checks `minInsidersBuild` (`20261101000000+`). If you are upgrading from `v6.2.2` or earlier on a macOS Insiders-only setup, run a one-time `node install.mjs install` from the latest package or `git pull` so future hot upgrades use per-channel Insiders checks.
 
 ---

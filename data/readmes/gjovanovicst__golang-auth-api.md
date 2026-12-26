@@ -6,7 +6,7 @@
 
 A complete authentication and authorization system with multi-tenancy, social login, WebAuthn/passkeys, magic link login, role-based access control, two-factor authentication, session management, email verification, JWT tokens, admin GUI, and activity logging.
 
-[![Go Version](https://img.shields.io/badge/Go-1.24+-00ADD8?style=flat&logo=go)](https://golang.org)
+[![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat&logo=go)](https://golang.org)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?style=flat&logo=docker)](https://www.docker.com/)
 [![Swagger](https://img.shields.io/badge/API-Swagger-85EA2D?style=flat&logo=swagger)](http://localhost:8080/swagger/index.html)
@@ -48,7 +48,7 @@ A complete authentication and authorization system with multi-tenancy, social lo
 
 ## Quick Start
 
-**Prerequisites:** Docker & Docker Compose (recommended), or Go 1.24+, PostgreSQL 13+, Redis 6+
+**Prerequisites:** Docker & Docker Compose (recommended), or Go 1.26+, PostgreSQL 13+, Redis 6+
 
 ### Run the published image
 
@@ -100,6 +100,7 @@ For detailed setup instructions, see [Getting Started](docs/getting-started.md).
 | **[API Endpoints](docs/api-endpoints.md)** | Full endpoint reference and auth flows |
 | **[Multi-Tenancy](docs/multi-tenancy.md)** | Tenant/app management and data isolation |
 | **[Admin GUI](docs/admin-gui.md)** | Built-in admin panel setup and usage |
+| **[AI Assistant](docs/user/deploy/27-admin-assistant.md)** | Provider setup, read/write tools, confirmation/audit, privacy and testing |
 | **[Activity Logging](docs/activity-logging.md)** | Smart logging, anomaly detection, retention |
 | **[Database Migrations](docs/database-migrations.md)** | Migration system and commands |
 | **[Testing](docs/testing.md)** | Running tests and coverage |
@@ -120,7 +121,7 @@ For early fork users upgrading from before multi-tenancy was added, see the [Pre
 
 | Category | Technology |
 |----------|-----------|
-| Language | Go 1.24+ |
+| Language | Go 1.26+ |
 | Web Framework | [Gin](https://github.com/gin-gonic/gin) |
 | Database | PostgreSQL 13+ with [GORM](https://gorm.io/) |
 | Cache/Sessions | Redis 6+ with [go-redis](https://github.com/redis/go-redis) |

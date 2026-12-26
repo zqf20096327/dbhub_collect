@@ -1,0 +1,409 @@
+<div align="center">
+
+<img src="web/public/logo.svg" width="72" alt="Pingora Proxy Manager logo">
+
+# Pingora Proxy Manager
+
+**A reverse proxy you manage from a panel, a CLI, an MCP server, or an AI assistant — one Rust binary, one container, one data volume.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-1.100-orange.svg)](https://www.rust-lang.org)
+[![Pingora](https://img.shields.io/badge/Pingora-0.9-orange.svg)](https://github.com/cloudflare/pingora)
+[![Docker](https://img.shields.io/badge/Docker-single%20image-orange.svg)](Dockerfile)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-orange.svg)](https://hello963world.github.io/pingora-proxy-manager/)
+
+[Documentation](https://hello963world.github.io/pingora-proxy-manager/) ·
+[Quick start](#quick-start) ·
+[Features](#features) ·
+[Architecture](#architecture) ·
+[CLI and MCP](#cli-and-mcp) ·
+[Configuration](#configuration)
+
+<br>
+
+<img src="docs/assets/screenshots/dashboard.png" alt="Pingora Proxy Manager dashboard — live resource gauges, traffic chart, security score and DDoS status in the self-hosted reverse proxy panel" width="920">
+
+<br>
+<br>
+
+</div>
+
+**Pingora Proxy Manager** is a self-hosted **reverse proxy** and TLS
+manager built on [Pingora](https://github.com/cloudflare/pingora),
+Cloudflare's Rust proxy framework. It routes domains to your services
+with **load balancing**, **GeoIP country routing**, automatic
+**Let's Encrypt** certificates, **DDoS protection**, full
+**Cloudflare** DNS, cache and Origin CA control, guided
+**checklists** for security, performance, DNS and more, an in-panel
+**AI assistant**, and a **CLI** plus **MCP server** — managed from a
+web panel, with no config files to write or reload.
+
+Routes and certificates live in an in-memory snapshot that is swapped
+atomically, so changes apply instantly with no restart and no dropped
+connections. Everything ships as a single binary in a single Docker
+container: Pingora data plane (80/443), axum admin API and React panel
+(81), SQLite state in one `/data` volume.
+
+<br>
+
+<p align="center"><sub><b>Built with</b></sub></p>
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://www.rust-lang.org"><img src="docs/assets/icons/rust.svg" alt="Rust" width="36" height="36"></a><br><sub><b>Rust</b></sub></td>
+    <td align="center"><a href="https://github.com/cloudflare/pingora"><img src="docs/assets/icons/cloudflare.svg" alt="Cloudflare Pingora" width="36" height="36"></a><br><sub><b>Pingora</b></sub></td>
+    <td align="center"><a href="https://react.dev"><img src="docs/assets/icons/react.svg" alt="React" width="36" height="36"></a><br><sub><b>React</b></sub></td>
+    <td align="center"><a href="https://www.typescriptlang.org"><img src="docs/assets/icons/typescript.svg" alt="TypeScript" width="36" height="36"></a><br><sub><b>TypeScript</b></sub></td>
+    <td align="center"><a href="https://tailwindcss.com"><img src="docs/assets/icons/tailwindcss.svg" alt="Tailwind CSS" width="36" height="36"></a><br><sub><b>Tailwind CSS</b></sub></td>
+    <td align="center"><a href="https://vite.dev"><img src="docs/assets/icons/vite.svg" alt="Vite" width="36" height="36"></a><br><sub><b>Vite</b></sub></td>
+    <td align="center"><a href="https://www.sqlite.org"><img src="docs/assets/icons/sqlite.svg" alt="SQLite" width="36" height="36"></a><br><sub><b>SQLite</b></sub></td>
+    <td align="center"><a href="https://www.docker.com"><img src="docs/assets/icons/docker.svg" alt="Docker" width="36" height="36"></a><br><sub><b>Docker</b></sub></td>
+  </tr>
+</table>
+
+<br>
+
+## Features
+
+Reverse proxying, load balancing, GeoIP routing, automatic HTTPS,
+Cloudflare control and an AI assistant — in one self-hosted panel:
+
+<br>
+
+| Area | What you get |
+|---|---|
+| **Proxy** | Proxy, redirection and 404 hosts; TCP streams; per-path locations; WebSocket; Force SSL and HSTS per host; common-exploit blocking plus an opt-in strict scanner block (*.php*/*.asp*/*.cgi*/wp-* → 403); per-host Brotli/gzip upstream compression and cache headers; optional per-host branding (static files + HTML title/icon rewriting); branded error pages for 19 status codes (English/Persian, suppressed behind the Cloudflare CDN where Cloudflare serves its own) |
+| **Load balancing** | Multiple weighted upstreams per host — round-robin, weighted, least-connections, IP-hash — with passive failure marking, active health probes and failover |
+| **Geo routing** | Country → upstream rules per host, backed by a GeoIP database that downloads and refreshes itself; a GeoDNS page shows every rule and the database status |
+| **TLS** | Let's Encrypt via built-in ACME (HTTP-01, queued issuance, automatic renewal) with one-click SSL per proxy host — the certificate attaches and Force SSL applies only after successful issuance, so a pending/failed issuance never takes the site down; custom certificate upload; Cloudflare Origin CA certificates issued and installed from the panel; per-SNI certificate store |
+| **Panel domain** | Give the panel its own domain and it provisions the proxy host, certificate and HTTPS redirect itself |
+| **Cloudflare** | DNS record management, zone settings (SSL mode, TLS, cache, speed), cache purge and cache settings, Origin CA — without opening the Cloudflare dashboard |
+| **DDoS & bot protection** | Per-IP and per-host rate limiting with burst allowance, connection caps, automatic bans and sound alerts, IP whitelist; optional datacenter-IP bot challenge (proof-of-work plus puzzle) with verified Google/Bing/Cloudflare bot allowlist |
+| **Checklists** | 10 guided checklists — security, performance, SSL, DNS health, availability, Cloudflare, new-domain onboarding, panel hygiene, backup, incident response — 66 items evaluated against live state, with one-click fixes |
+| **AI assistant** | In-panel chat with 9 built-in providers (OpenAI, Anthropic, Gemini, NVIDIA NIM, OpenRouter, DeepSeek, Groq, xAI, Mistral) plus custom endpoints; 63 tools that read live panel state and propose changes that apply only after you confirm in chat; navigates the panel on request, archives every conversation, prompt-injection defenses fence tool data as untrusted |
+| **Operations** | Dashboard with live resource gauges and traffic chart; monitoring (host/container CPU, memory, disk, network) with 1-minute to 1-week ranges; request-log monitor with filters and retention; performance test page (latency percentiles, TTFB, history); audit log; notifications with sound |
+| **Security** | 30 live security checks with remediation; access lists (IP allow/deny + Basic Auth); TOTP two-factor authentication with recovery codes and OTP step-up for sensitive operations; AES-256-GCM encryption at rest with per-message HMAC integrity; CSP and security headers; SSRF guard on upstreams; optional secret panel path with decoy redirect; role-based users |
+| **Interfaces** | Web panel (English/Persian, light/dark), `ppm` CLI, MCP server with 94 tools, REST API |
+
+<br>
+
+<table>
+  <tr>
+    <td><img src="docs/assets/screenshots/monitoring.png" alt="Pingora Proxy Manager monitoring page — live host and container CPU, memory, disk and network charts"></td>
+    <td><img src="docs/assets/screenshots/security-checks.png" alt="Pingora Proxy Manager security checks page — 30 live security checks with pass, warning and fail status"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Monitoring — host and container resources, live</sub></td>
+    <td align="center"><sub>Security checks — 30 checks, evaluated live</sub></td>
+  </tr>
+</table>
+
+<br>
+
+<div align="center">
+
+<img src="docs/assets/screenshots/checklists.png" alt="Pingora Proxy Manager checklists page — guided security, performance, SSL, DNS and onboarding checklists evaluated against live state with one-click fixes" width="920">
+
+<br>
+<sub>Checklists — 10 categories, 66 items, evaluated live with one-click fixes</sub>
+
+</div>
+
+<br>
+
+## Architecture
+
+```mermaid
+flowchart LR
+    client["Clients"] -->|"HTTP / HTTPS"| dp["Pingora data plane<br/>routes · TLS · load balancing<br/>geo routing · DDoS · bot gate · error pages"]
+    dp --> up["Your services"]
+    dp -.->|"panel domain"| api
+    subgraph bin["Single binary / container"]
+        dp
+        api["axum admin API + React panel<br/>port 81"]
+        db[("SQLite<br/>/data")]
+        api --- db
+        api -->|"atomic snapshot swap"| dp
+    end
+    panel["Web panel"] --> api
+    cli["ppm CLI"] --> api
+    mcp["MCP clients"] --> api
+    ai["AI assistant"] --> api
+    api -->|"DNS · settings · cache · Origin CA"| cf["Cloudflare API"]
+    api -->|"HTTP-01"| le["Let's Encrypt"]
+```
+
+The control plane writes state to SQLite and publishes a new snapshot;
+the data plane picks it up within seconds. Certificate files, the ACME
+account, the GeoIP database and the encryption key also live under `/data` — back up that one
+volume and you have backed up the whole installation.
+
+## Quick start
+
+One command. Requirements: Docker with the Compose plugin and `curl`
+(`git` is only needed because the installer clones the repository; it is
+not needed for the prebuilt-image path below). The installer clones the
+repository, builds the panel and the image, starts the container with a
+named data volume, and waits for the panel to answer:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hello963world/pingora-proxy-manager/main/install.sh | sh
+```
+
+Set `PPM_ACME_EMAIL` in the same command to enable Let's Encrypt
+issuance from the first boot:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hello963world/pingora-proxy-manager/main/install.sh \
+  | PPM_ACME_EMAIL=you@example.com sh
+```
+
+<br>
+
+Prefer not to compile anything? Prebuilt images for **linux/amd64** and
+**linux/arm64** (Raspberry Pi, ARM servers) are in
+[`releases/`](releases/) in this repository, each split in two parts
+with SHA-256 sums and join instructions in
+[`releases/README.md`](releases/README.md): download the two parts for
+your architecture, join them, `docker load` the tarball, and run it
+with the `docker run` command below — no git, no Node, no Rust build.
+(Prebuilt tarballs are the 0.1.2 release.)
+
+Prefer building from source by hand? The image contains only the Rust
+binary plus the prebuilt panel, so build the frontend first:
+
+```bash
+git clone https://github.com/hello963world/pingora-proxy-manager.git
+cd pingora-proxy-manager
+cd web && npm ci && npm run build && cd ..
+docker build -t pingora-proxy-manager:0.1.2 .
+docker compose up -d
+```
+
+<br>
+
+The admin panel is bound to localhost only. Open `http://127.0.0.1:81`
+(on a remote server, tunnel first: `ssh -L 81:127.0.0.1:81 <server>`),
+create the first administrator account, then:
+
+1. Point a domain's DNS at the server.
+2. Add a proxy host for it in the panel.
+3. Attach a Let's Encrypt certificate — issuance and renewal are
+   automatic once `PPM_ACME_EMAIL` is set
+   (see [Configuration](#configuration)).
+4. Optionally set a **panel domain** in Settings so the panel itself
+   is served over HTTPS.
+
+<br>
+
+Plain `docker run` works too, with either the prebuilt or a locally built image:
+
+```bash
+docker build -t pingora-proxy-manager:0.1.2 .
+docker run -d --name pingora-proxy-manager --restart unless-stopped \
+  -p 80:80 -p 443:443 -p 127.0.0.1:81:81 \
+  -v ppm-data:/data \
+  -e PPM_ACME_EMAIL=you@example.com \
+  pingora-proxy-manager:0.1.2
+```
+
+## CLI and MCP
+
+The `ppm` CLI covers hosts, certificates, users, settings, logs,
+Cloudflare, DDoS, GeoIP, checklists, performance tests, security
+checks, bot protection and cache operations from the terminal
+(GeoDNS and the load-balancer/geo-rule editors are panel/API-only;
+host fields can still ride in `--data` JSON). Destructive commands
+ask for confirmation on a TTY and require `--yes` in scripts;
+password and token prompts do not echo, and `--json` output redacts
+session tokens:
+
+```bash
+cd cli && cargo build --release        # binary: target/release/ppm
+
+ppm login --email you@example.com      # full 2FA flow supported
+ppm dashboard
+ppm proxy-hosts create --domain app.example.com \
+  --scheme http --host 127.0.0.1 --port 3000 --ssl-forced --websocket
+ppm proxy-hosts list
+ppm proxy-hosts ssl 4                  # one-click Let's Encrypt (attaches after issuance)
+ppm cloudflare zones   # find the zone ID first
+ppm cloudflare dns list --zone <zone-id>
+ppm logs requests --status 5xx
+ppm step-up                            # OTP confirmation for sensitive operations
+ppm --json system                      # machine-readable output everywhere
+```
+
+`ppm mcp` starts an MCP server over stdio with 94 tools — hosts,
+certificates, Cloudflare, logs, settings, checklists, performance and security operations — so an MCP client can operate
+the panel directly. Tools carry MCP annotations
+(`readOnlyHint`/`destructiveHint`); destructive tools (deletes,
+private-key download, Cloudflare connect/disconnect/purge, user
+administration, settings changes, first-admin setup, …) require an
+explicit `"confirm": true` argument, `ppm mcp --read-only` exposes
+only the read-only tools, and first-admin setup over MCP is disabled
+unless the operator sets `PPM_MCP_ALLOW_SETUP=1` (its session token
+is redacted from the result). The server refuses to start without a
+panel token unless setup is explicitly allowed:
+
+```json
+{
+  "mcpServers": {
+    "pingora-proxy-manager": {
+      "command": "ppm",
+      "args": ["mcp"],
+      "env": { "PPM_URL": "http://127.0.0.1:81", "PPM_TOKEN": "<token>" }
+    }
+  }
+}
+```
+
+## Per-host performance, strict blocking and branding
+
+Each proxy host carries `compression_enabled` and
+`cache_headers_enabled` (both default on): upstream responses are
+compressed with Brotli/gzip per `Accept-Encoding` (never
+`text/event-stream`, Range, HEAD, `no-transform` or already-encoded
+bodies; body digests are stripped), and cache headers are injected
+only when the upstream sent none — a one-year `immutable` policy
+only for filenames that really carry a content hash, `no-cache` for
+HTML, and never under `/api/` or on Cookie/Authorization/Set-Cookie
+responses. An upstream `Cache-Control` is never overridden.
+
+Two opt-in per-host switches default off:
+
+- `exploit_block_strict` — scanner probes (`*.php*`, `*.asp*`,
+  `*.cgi*`, `wp-*`, xmlrpc/phpMyAdmin/.env-style paths) get 403
+  before the upstream. Enable it only on hosts that do not run
+  PHP/WordPress applications.
+- `branding_enabled` — serves `/logo.svg`, `/favicon.ico`,
+  `/apple-touch-icon.png`, `/site.webmanifest` and `/nastaro/*`
+  from `<data>/branding/<host-id>/` (missing files fall through to
+  the upstream), and rewrites HTML outside API/JMAP/auth paths:
+  the configured `branding_title_from` → `branding_title_to` title,
+  favicon/apple-touch-icon/manifest links to `/nastaro/...`
+  (integrity dropped), and `/nastaro/branding.js` injected before
+  `</body>`. Rewriting is bounded (2 MiB) and fail-safe: oversized
+  or non-UTF-8 HTML streams through untouched.
+
+Force SSL is exactly `ssl_forced`: attaching a certificate alone
+never redirects HTTP, and `force_ssl: false` in one-click SSL
+applies immediately.
+
+## Configuration
+
+All configuration is environment variables; everything else is managed in
+the panel and stored in `/data`.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PPM_DATA_DIR` | `/data` | Database, certificates, ACME account, GeoIP database |
+| `PPM_ADMIN_ADDR` | `0.0.0.0:81` | Admin API and panel listen address |
+| `PPM_HTTP_ADDR` | `0.0.0.0:80` | Plain-HTTP data plane (ACME challenge + redirects) |
+| `PPM_HTTPS_ADDR` | `0.0.0.0:443` | HTTPS data plane |
+| `PPM_WEB_DIR` | `/app/frontend` | Built panel frontend directory |
+| `PPM_ACME_EMAIL` | — | Let's Encrypt account email; without it, ACME issuance is disabled |
+| `PPM_ACME_STAGING` | — | `1` uses the Let's Encrypt staging directory |
+| `PPM_ACME_DIRECTORY` | — | Explicit ACME directory URL (overrides staging) |
+| `PPM_ACME_ROOT_CA` | — | PEM root CA to trust, for private ACME servers |
+| `PPM_ENCRYPTION_KEY` | — | Base64 32-byte master key for encryption at rest; without it, a key file is generated in `/data` |
+| `PPM_PANEL_SECRET_PATH` | — | Forces the secret panel path (empty forces it off) — recovery override for the Settings value |
+| `PPM_SETUP_TOKEN` | generated by `install.sh` | One-time token the first-admin setup form requires until the first administrator exists; the installer generates a random one and prints it once |
+
+## Security notes
+
+- Keep port 81 off the public internet: bind it to localhost (the compose
+  default) or put the panel behind its own HTTPS panel domain.
+- Upstreams are SSRF-guarded: loopback, private and link-local targets
+  are rejected unless you explicitly allow private upstreams in Settings.
+- Secrets never leave the server: Cloudflare tokens and AI provider keys
+  are stored server-side, encrypted at rest (AES-256-GCM, with
+  HMAC-SHA256 integrity on assistant messages), and only ever shown
+  masked.
+- The AI assistant cannot change anything on its own — every write is a
+  proposal you approve or reject in the chat, tool results are fenced as
+  untrusted data against prompt injection, and every applied change
+  lands in the audit log.
+- Enable TOTP two-factor authentication for administrator accounts; it
+  also activates OTP step-up confirmation for sensitive operations. The
+  security checks page will keep reminding you until you do.
+- Panel stealth (secret path, decoy redirect) and the datacenter bot
+  challenge are configurable in Settings and off by default; the IP
+  whitelist always bypasses them, so you cannot lock yourself out.
+
+## Backup and upgrades
+
+All state — database, certificates, ACME account, GeoIP database and
+the encryption key — lives in the `/data` volume. Back it up as-is
+(without `encryption.key`, encrypted chats and secrets cannot be
+recovered):
+
+```bash
+docker run --rm -v ppm-data:/data -v "$PWD":/backup alpine \
+  tar czf /backup/ppm-data.tgz -C /data .
+```
+
+Upgrading is rebuilding the image and recreating the container with the
+same volume; the database migrates itself on boot.
+
+Upgrade notes for the 2026-12-26 root-audit build (`cba6329`, still
+tagged `0.1.2`):
+
+- Existing bot-challenge pass cookies are invalidated once; visitors
+  solve one fresh challenge.
+- MCP destructive tools require `"confirm": true`; first-admin setup
+  over MCP requires `PPM_MCP_ALLOW_SETUP=1`.
+- Enabling TOTP now requires the current password.
+- A host referencing a deleted certificate or access list fails
+  validation on update until the dangling reference is detached
+  (proxying itself fails closed with 503 for a dangling access list).
+- Compression is skipped for credentialed traffic (Authorization,
+  Cookie, Set-Cookie, private/no-store) as a BREACH guard; cache
+  headers are never injected over upstream Expires/Pragma/Vary or on
+  query-string responses.
+
+## Documentation
+
+Full documentation — installation, every panel page (including DDoS
+protection, GeoDNS, checklists, security, the AI assistant, performance
+and panel stealth), Cloudflare, CLI, MCP and the REST API, in English
+and Persian:
+
+**https://hello963world.github.io/pingora-proxy-manager/**
+
+Design contract that lives in this repository: [ACME.md](ACME.md)
+(certificate issuance and renewal).
+
+## Development
+
+```bash
+cd server && source build-env.sh && cargo test   # 272 tests
+cd web && npm ci && npm run build                # panel frontend
+cd cli && cargo build --release                  # ppm CLI + MCP server
+./tests/integration.sh                           # end-to-end HTTP scenarios
+```
+
+## Built on Pingora by Cloudflare
+
+The data plane of this project is
+**[Pingora](https://github.com/cloudflare/pingora)**, the Rust proxy
+framework [Cloudflare](https://www.cloudflare.com) open-sourced after
+running it at the edge of their own network. Every proxied request,
+TLS handshake, load-balancing decision and geo-routing lookup in
+Pingora Proxy Manager runs on Pingora — this project is the management
+layer (panel, API, CLI, MCP, AI assistant) around it.
+
+- Pingora on GitHub: [github.com/cloudflare/pingora](https://github.com/cloudflare/pingora)
+- Cloudflare: [cloudflare.com](https://www.cloudflare.com)
+- Why Cloudflare built Pingora: [blog.cloudflare.com](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/)
+
+Pingora Proxy Manager is an independent open-source project and is not
+affiliated with or endorsed by Cloudflare, Inc.
+
+## Similar projects
+
+- [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager) — a similar proxy management panel, built on Nginx instead of Pingora.
+
+## License
+
+[MIT](LICENSE)

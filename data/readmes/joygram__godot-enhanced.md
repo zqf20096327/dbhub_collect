@@ -11,9 +11,11 @@
 <p align="center"><strong>The Godot you know. More power to build, playtest, and ship.</strong><br>
 <strong>Godot의 강점은 그대로. 게임 제작부터 출시까지 더 강력하게.</strong></p>
 
-<p align="center"><strong>We’re actively researching and improving C# on the web in Godot.</strong><br>
-<strong>Godot에서 C# 게임을 더 빠르고 가볍게 실행하기 위해 런타임과 엔진을 함께 연구하고 개선하고 있어요.</strong><br>
-<a href="patches/dotnet-web-runtimes.md">Mono Web · 웹 성능 측정 기록</a></p>
+## 1. GDX로 게임을 직접 실행하고 화면까지 검사하세요
+
+**GDX를 편집기에 담았습니다.** 게임을 실행한 뒤 **Ctrl + Shift + F12**로 GDX UI를 열어 보세요. 마을의 상점 버튼을 선택하면 실제 크기와 위치를 확인할 수 있습니다. AI 에이전트도 같은 화면을 열어 버튼을 누르고, 바뀐 상태를 확인하고, PNG와 검사 결과를 남길 수 있습니다.
+
+**GDX comes first.** Inspect live controls in the editor, let an agent play through a scene and review the resulting screenshots and measurements. [GDX guide](doc/gdx-ui.md#english) · [GDX 사용법](doc/gdx-ui.md#korean) · [편집기 받기](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.7.7)
 
 <p align="center"><a href="https://yangvil-godot-csharp.deuklab.workers.dev"><strong>▶ Play YangVil in your browser · 브라우저에서 바로 플레이</strong></a></p>
 <p align="center"><a href="ENHANCED_HISTORY.md#installers">Install · 설치</a> · <a href="GDX.md">GDX</a> · <a href="BUILDING.md">Build</a> · <a href="https://github.com/joygram/godot-enhanced/releases">Downloads · 다운로드</a></p>
@@ -26,11 +28,62 @@
 
 <p align="center"><a href="doc/gdx-yangvil.md">냥빌 C#으로 GDX 실습</a> · <a href="doc/gdx-yangvil.md#english">Hands-on GDX with YangVil</a> · <a href="https://github.com/joygram/yangvil-godot-csharp">Game source · 게임 소스</a></p>
 
+## 2. GE C# 본격 튜닝, 무엇이 달라졌나?
+
+**적 1,024마리를 매 프레임 움직인다면?** 노드마다 위치를 읽고 쓰면 C#과 C++ 사이를 한 프레임에 2,048번 오갑니다. Godot Enhanced 1.7.7에서는 위치를 한 번에 읽고 한 번에 씁니다. 같은 작업을 20회 반복한 **Mono 웹 테스트에서 개별 호출보다 6.96~18.56배 빨랐습니다.**
+
+[**C# 키트 다운로드**](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.7.7) · [**냥빌로 시작하기**](https://github.com/joygram/yangvil-godot-csharp#readme) · [실측표](#csharp-ko) · [다음 개선 과제](TODO.md#ge177-next) · [English](#csharp-en)
+
+| 게임에서 하는 일 | GE에서 바로 쓸 기능 | 적용 방법 |
+|---|---|---|
+| 캐릭터 한 명 이동 | Node2D 위치 변경 시 회전·크기·기울기 재계산 생략 | 기존 `Position` 코드 그대로 |
+| 적과 투사체 수백 개 이동 | `NodeTransformBatch`로 2D·3D 위치와 변환 일괄 처리 | ID와 좌표 배열을 한 번 만들고 재사용 |
+| 파티 전체에 피격 색상 적용 | `CanvasItem.SetModulateBatch` 등 209개 타입의 일괄 접근 함수 2,960개 | 메인 스레드에서 노드 ID 순서대로 값 전달 |
+| 프레임마다 수치 배열 복사 | `CopyPackedArrayTo`로 기존 버퍼 재사용 | [정수 1,024개를 1만 회 복사한 실험](patches/ge-packed-check.csv)에서 관리 할당 41.2MB → 0B |
+| C# 게임을 브라우저에 출시 | .NET 11·SQLite·Mono 웹 템플릿 4종 | 단일·멀티스레드와 Debug·Release 조합 선택 |
+| 코드로 만든 UI 확인 | GDX가 실행 중인 화면을 측정하고 PNG와 검사 결과 저장 | [냥빌의 상점 버튼 실습](https://github.com/joygram/yangvil-godot-csharp/blob/main/docs/gdx-tutorial.md)에서 `npm run ui:lesson` 실행 |
+
+### 한 번에 읽고, C#에서 계산하고, 한 번에 쓰기
+
+```csharp
+using Godot;
+
+static class Formation
+{
+    // ids와 positions는 같은 길이로 준비합니다. 노드 구성이 바뀌면 ids를 갱신하세요.
+    public static void Move(ulong[] ids, Vector2[] positions, Vector2 offset)
+    {
+        NodeTransformBatch.GetPositions(ids, positions);
+        for (int i = 0; i < positions.Length; i++)
+            positions[i] += offset;
+        NodeTransformBatch.SetPositions(ids, positions);
+    }
+}
+```
+
+**어디에 쓰면 좋을까요?** 같은 시점의 좌표를 읽어 한꺼번에 갱신하는 편대 이동에 잘 맞습니다. 앞 노드의 이동 결과를 다음 노드가 즉시 읽어야 한다면 개별 호출 순서를 유지하세요. 위 수치는 장면 트리 밖의 노드 위치 처리 시간입니다. [실제 냥빌 전투](patches/yangvil-177.md)에서는 GE의 그리기 처리량과 메모리 사용량에 개선 여지가 남았습니다.
+
+### C# in Godot Enhanced 1.7.7
+
+**Build with .NET 11, inspect live screens with GDX and ship to browsers with Mono Web.** Batched C# position updates for 1,024 nodes ran 6.96–18.56× faster than individual calls in single- and multithreaded 2D and 3D tests. Reuse ID and value buffers for group updates. Keep individual calls when the next node depends on the previous write. [432 samples](patches/ge-1.7.7-node-batches.csv) · [Results and open work](#csharp-en)
+
 <a id="english"></a>
 
 ## Why Godot Enhanced?
 
+### 1. GDX for building and playtesting
+
 **GDX UI · Extract measured component specs, review CSS usage and verify text fit and tween samples across screens and languages.** Open GDX UI with **Ctrl + Shift + F12**. [Open the GDX UI manual](doc/gdx-ui.md#english)
+
+### 2. C# development and runtime optimization
+
+**Keep your C# gameplay code and ship it to browsers.** The [YangVil port](https://github.com/joygram/yangvil-godot-csharp#readme) changed nine of 702 lines of game rules when moving from Unity and reused the art and data tables. Its screens use Godot nodes. [Play the C# game](https://yangvil-godot-csharp.deuklab.workers.dev).
+
+- **Update groups of nodes efficiently.** Read and write positions in batches and reuse packed-array buffers. [C# measurements](#csharp-en)
+- **Test runtime UI.** Use [GDX with YangVil](https://github.com/joygram/yangvil-godot-csharp/blob/main/docs/gdx-tutorial.md#english) to find clipped text and undersized controls in screens created from C#.
+- **Export the same .NET 11 project.** Use SQLite with single- or multithreaded Mono Web templates. [Get the C# kit](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.7.7)
+
+We work on generated C++ bindings, callbacks, object lifetime and allocations. Follow the [raw results](patches/ge-1.7.7-node-batches.csv) and [open performance work](TODO.md#ge177-next).
 
 **Start with what makes Godot great.** Compose a game from reusable scenes and nodes. Write gameplay in GDScript or C#. Open the [engine source](BUILDING.md) and change how it works.
 
@@ -38,7 +91,6 @@
 
 - **Give your AI agent a playable build.** Codex and Claude Code can turn a design into native Godot controls, play the scene and check game data after each action.
 - **Spend less time restarting.** Reuse compiled GDScript between runs. Give players an animated loading scene while the engine prepares the game.
-- **Bring more games to the browser.** Ship a GDScript game with SQLite built in, or try experimental C# web export with .NET 11. [Play a C# game now](https://yangvil-godot-csharp.deuklab.workers.dev).
 
 [Build and test gameplay](#gdx-cli-for-gameplay-testing) · [Ship on the web](#c-games-in-the-browser) · [Improve startup](#engine-features) · [Make native UI](#gdx-ui) · [Polish platform builds](#graphics-and-platforms)
 
@@ -62,6 +114,92 @@ Godot Enhanced pairs **Godot 4.8** with **GDX**, a toolkit that lets Codex and C
 
 [Godot CLI](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) launches scenes and scripts. [Unity CLI with Pipeline](https://unity.com/blog/meet-the-unity-cli) drives a live Editor or development Player and evaluates C#. Enhanced bundles game-defined checks, native UI production and two agent skills in the editor distribution. The same commands run in a shell without an MCP server.
 
+<a id="csharp-en"></a>
+
+### C# bindings in GE 1.7.7
+
+The generator now emits **2,960 batch accessors across 209 types**. For example, pass reusable instance ID and value buffers to `CanvasItem.SetVisibleBatch(ids, flags)` or `CanvasItem.GetModulateBatch(ids, colors)`. Keep the IDs in the same order as the values. Run on the main thread. A setter can trigger callbacks and an error leaves earlier writes in place.
+
+Both Mono Web Release variants passed three runs each with representative property tests and rejected a 1.7.6 assembly in separate checks. The timings below cover **GE 1.7.7 position reads and writes**. They do not measure the new property accessors.
+
+[NodeTransformBatch example from 1.7.6](patches/ge-1.7.6-node-batches.md) · Read or write a span of positions or transforms with one native call. Individual Node2D position updates also preserve the existing basis without recomputing it. These measurements cover 1,024 detached nodes over 20 passes, with setup excluded. The separate immediate write/read test still favors GD.
+
+| Template | Nodes | GD ms | C# individual ms | C# batch ms | Speedup vs individual | Speedup vs GD | Batch managed B median / max |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ST | 2D | 2.5075 | 2.3650 | 0.2350 | 10.06× | 10.67× | 0 / 0 |
+| ST | 3D | 2.3750 | 2.2275 | 0.1200 | 18.56× | 19.79× | 0 / 456 |
+| MT | 2D | 2.4685 | 3.3530 | 0.4820 | 6.96× | 5.12× | 0 / 0 |
+| MT | 3D | 1.8420 | 3.1930 | 0.3830 | 8.34× | 4.81× | 0 / 456 |
+
+#### C# support and open work
+
+- **Available today** — Use the matching editor, SDK and Mono Web templates. Set up a single or multithreaded Debug or Release export, and inspect runtime C# screens with [YangVil and GDX](https://github.com/joygram/yangvil-godot-csharp#readme).
+- **Under the hood** — Generated direct calls at 13,288 sites, cached native accessors for 34 Node2D and Node3D operations, reusable packed-array buffers, and checks for stale DLLs and nodes freed by callbacks. [Binding audit](patches/dotnet-binding-audit.md) · [Lifecycle checks](patches/engine-dispatch-review.md)
+- **Next** — Reduce the cost of individual property calls. Separate browser, Wasm and GPU memory in YangVil. Profile battle frame time across scripts, scene updates and rendering. [Public checklist](TODO.md#ge177-next)
+
+[YangVil measurements](patches/yangvil-177.md) · In three local runs, GE reached the village in 2.30 s versus 3.80 s for Unity. The loading overlay disappeared later on GE (1.22 vs 0.52 s). Chrome private memory was 814.7 vs 655.8 MiB. GE recorded 33.9% fewer animation intervals with WebGL draw submissions per second in battle. This is an uncapped browser test of two game ports. It does not measure display FPS or isolate the C# runtime.
+
+#### GE 1.7.4 single-node calls
+
+[Mono Web node dispatch comparison](patches/ge-1.7.4-node.md) · Same engine and DLLs, 20,000 position writes and reads. Direct calls use cached C++ accessors. GD remains faster in these loops.
+
+| Template | Operation | GD ms | Generic C# ms | Direct C# ms | Time saved | Direct / GD time | Managed B |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ST | Node2D | 1.6750 | 2.8750 | 2.3900 | 16.9% | 1.43× | 0 |
+| ST | Node3D | 1.6800 | 2.7525 | 2.2200 | 19.3% | 1.32× | 0 |
+| MT | Node2D | 1.6450 | 3.6015 | 3.2055 | 11.0% | 1.95× | 0 |
+| MT | Node3D | 1.6155 | 3.3330 | 2.9705 | 10.9% | 1.84× | 0 |
+
+Use `Godot.NET.Sdk/4.8.0-ge.1.7.7` with the 1.7.7 editor and 1.7.7 Mono templates. Restore the packages and rebuild the game. The loader checks the version and binding identity inside `godotEnhancedSharp.dll`. Renaming a 1.6 DLL cannot make it compatible.
+
+#### GE 1.7.3 generated calls
+
+[Generated API dispatch and Web Mono results](patches/ge-1.7.3-dispatch.md) · 13,288 generated call sites now skip the shared C# forwarding stub. Node position timings fell 9.3–10.5% from the earlier measurements. Typed GDScript remained faster.
+
+| 20k position writes and reads | GD ms | C# Mono ms | Earlier C# ms |
+|---|---:|---:|---:|
+| Node2D single | 1.605 | 2.965 | 3.270 |
+| Node3D single | 1.598 | 2.750 | 3.063 |
+| Node2D threaded | 1.643 | 3.642 | 4.020 |
+| Node3D threaded | 1.678 | 3.360 | 3.755 |
+
+[Web Mono vector and position measurements](patches/ge-web-vector-ab.md) · The managed candidate reduced elapsed time by 34–35% for Vector2 addition and 21–22% for Vector3 addition on fixed 1.7.0 templates. Typed GDScript remained faster in both tests.
+
+[2D, 3D, shaders, lights and particles](patches/ge-render-comparison.md) · [2,048-node process loops and signal lifetime](patches/dotnet-binding-audit.md#current-ge-desktop-verification)
+
+**GE 1.7.0 Web Release · typed GDScript vs C# Mono** · [Method, memory and throughput](patches/ge-1.7-web.md) · [Raw CSV](patches/ge-1.7-web.csv)
+
+| Workload | Single GD / C# (ms) | C# throughput vs GD | Threaded GD / C# (ms) | C# throughput vs GD |
+|---|---:|---:|---:|---:|
+| Integer sum · 500k | 6.303 / 3.728 | 1.69× | 6.091 / 4.027 | 1.51× |
+| Vector2 addition · 200k | 3.310 / 7.568 | 0.44× | 3.380 / 8.280 | 0.41× |
+| Node2D position write + read · 20k | 1.510 / 3.745 | 0.40× | 1.648 / 4.572 | 0.36× |
+| Allocate, fill and sum · 100k int32 | 2.530 / 1.250 | 2.02× | 2.493 / 1.643 | 1.52× |
+| Reuse, fill and sum · 100k int32 | 2.493 / 1.175 | 2.12× | 2.464 / 1.586 | 1.55× |
+
+C# led on integers and arrays. GDScript led on vectors and node access. Reusing the C# array cut median managed allocation from 400,016 B to 0 B per batch. These are single-worker loops in both templates. Whole-game FPS depends on the workload.
+
+웹에서 정수 합산과 배열 처리는 C#이, 벡터 덧셈과 노드 위치 접근은 GDScript가 빨랐습니다. 같은 배열을 재사용하면 C#의 배치당 관리 힙 할당량이 400,016바이트에서 0으로 줄었습니다.
+
+#### Earlier desktop results
+
+The following measurements are from the GE 1.6 development snapshot. The published kits are GE 1.7.7.
+
+Existing C# `foreach` loops and array joins benefit from the updated engine bindings. Typed arrays read native slots directly and dictionaries reuse key buffers. Both traversal tests recorded **zero managed bytes** on the calling thread.
+
+| Workload | GE 1.5 C# | GE 1.6 C# | GE 1.6 GDScript | C# speedup |
+|---|---:|---:|---:|---:|
+| Dictionary traversal × 50 | 104.642 | 2.5065 | 2.6625 | 41.75× |
+| Array traversal × 50 | 2.0115 | 0.337 | 0.7735 | 5.97× |
+| Array concatenation × 500 | 35.7135 | 4.211 | 4.310 | 8.48× |
+| Position writes, calls and dictionary scans | 10.8095 | 7.195 | 7.4785 | 1.50× |
+
+Times are medians in milliseconds on Windows x64 headless with optimized .NET 11 callers. Each version and language ran in four processes with three timed passes each after warm-up. These speedups apply to the listed operations. See [combat frame logs and Mono Web results](patches/dotnet-binding-audit.md) for game workloads.
+
+**Signals and callbacks.** In a separate [GE 1.6 comparison](patches/ge-callbacks.csv), 10,000 integer signal emissions paired with managed calls went from 1.28 MB of managed allocations to zero after recompilation. Connecting and completing 512 simultaneous waits on one signal went from 1.409 to 0.270 ms. GE caches frame callbacks at script load and refreshes them on reload.
+
+For repeated copies of a `PackedInt32Array`, allocate a large enough `int[]` once and call `variant.CopyPackedArrayTo(buffer.AsSpan())`. Reusing the buffer reduced managed allocations from 41.2 MB to zero across 10,000 copies of 1,024 integers. [Raw data](patches/ge-packed-check.csv) · [Export C# to Web](patches/dotnet-web-export.md)
+
 ### C# games in the browser
 
 [Standard Godot 4 web export](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) excludes C# projects. Enhanced offers an [experimental .NET 11 WebAssembly path](patches/dotnet-web-export.md).
@@ -70,7 +208,7 @@ Godot Enhanced pairs **Godot 4.8** with **GDX**, a toolkit that lets Codex and C
 
 In the [0.3.0 comparison](ENHANCED_HISTORY.md), Enhanced C# transferred **12.2 MB** versus **21.8 MB** for Unity WebGL. Unity reached the first screen sooner, **3.10 s** versus **4.44 s**. These are medians of three uncached runs of this game.
 
-**GE 1.6 C# Web uses Mono only.** Single-threaded and multithreaded templates are available for Debug and Release builds. CoreCLR Web work is paused. [Binding benchmarks and runtime comparison](patches/dotnet-binding-audit.md)
+**GE 1.7.7 C# Web uses Mono only.** The 1.7.7 tests cover single-threaded and multithreaded Release templates. CoreCLR Web work is paused. [Binding benchmarks and runtime comparison](patches/dotnet-binding-audit.md)
 
 Standalone browser tests reproduced a gap in string comparison and hashing without Godot. [Runtime measurements](patches/dotnet-web-runtimes.md#runtime-isolation) · [Research TODO](TODO.md)
 
@@ -169,19 +307,19 @@ Four bands repeat independently around a fixed crest. The agent can show you bot
 
 ## Install
 
-**GE 1.5.0** ships Mono on .NET 11 with SQLite and four C# web templates. Choose Release for performance tests. Use the single-thread build for hosts without cross-origin isolation. Use the multithread build for workloads that can run in parallel. The SDK is `Godot.NET.Sdk/4.8.0-ge.1.5.0`. [Browser benchmarks and memory](patches/mono-1.5.0.csv) · [Runtime research](patches/dotnet-web-runtimes.md)
+**GE 1.7.7** ships Mono on .NET 11 with SQLite and four C# web templates. Choose Release for performance tests. Use the single-thread build for hosts without cross-origin isolation. Use the multithread build for workloads that can run in parallel. The SDK is `Godot.NET.Sdk/4.8.0-ge.1.7.7`. [Browser benchmarks and memory](patches/mono-1.5.0.csv) · [Runtime research](patches/dotnet-web-runtimes.md)
 
-[Experimental C# web downloads](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.5.0)
+[Download the C# kit](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.7.7)
 
 This guide follows `main`. [Build from source](BUILDING.md) for the latest UI tools. Release packages vary by version.
 
 Node.js 22+ · Desktop debug builds for gameplay control · Chrome or Edge for UI conversion
 
-> **Godot 4.8 stable · Editor, GDX, web templates and C# kit 1.5.0**
-> [Web templates](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.5.0) · [Desktop editors + GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.5.0)
+> **Godot 4.8 stable · Editor, GDX, web templates and C# kit 1.7.7**
+> [Web templates](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.7.7) · [Desktop editors + GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.7.7)
 
 - **For GDX on main** — clone the repository and follow the [toolchain guide](BUILDING.md). Run the following commands in the source directory. Installation adds the GDX command and agent skills.
-- **For a published editor** — choose a [release](https://github.com/joygram/godot-enhanced/releases) or use the [platform installers](ENHANCED_HISTORY.md#installers). Use matching 1.5.0 editors and templates. For C# projects, use the [1.5.0 .NET kit](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.5.0). [Release policy](BUILDING.md#버전-기준)
+- **For a published editor** — choose a [release](https://github.com/joygram/godot-enhanced/releases) or use the [platform installers](ENHANCED_HISTORY.md#installers). Use matching 1.7.7 editors and templates. For C# projects, use the [1.7.7 .NET kit](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.7.7). [Release policy](BUILDING.md#버전-기준)
 
 ```sh
 npm run doctor
@@ -196,7 +334,7 @@ For web exports, use `npm run local` to build and install the editor with all fo
 
 ## Export a web game
 
-All four variants are available in [Web templates 1.5.0](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.5.0).
+All four variants are available in [Web templates 1.7.7](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.7.7).
 
 Install the matching editor and web templates, add a Web preset, then choose the template that matches your project. The default static build includes [SQLite](patches/sqlite-module.md).
 
@@ -211,7 +349,21 @@ Release labels describe each variant. The table shows the downloaded filename su
 
 ## 왜 Godot Enhanced인가?
 
+### 1. GDX로 제작과 플레이 검증을 함께
+
 **GDX UI · 실사용 부품 규격과 CSS 사용처를 추출하고 화면과 언어별로 글자 잘림과 트윈 재생을 검증해요.** 게임에서 **Ctrl + Shift + F12**로 GDX UI를 열어요. [GDX UI 사용 가이드](doc/gdx-ui.md#korean)
+
+### 2. C# 본격 지원과 런타임 최적화
+
+**C#으로 만든 게임을 웹까지 가져갈 수 있어요.** [냥빌](https://github.com/joygram/yangvil-godot-csharp#readme)은 Unity에서 옮긴 게임 규칙 702줄 중 9줄을 바꾸고, 그림과 데이터 표를 그대로 가져왔어요. 화면은 Godot 노드로 구성하고 C#으로 만든 마을과 전투 화면을 GDX로 검사해요. [브라우저에서 냥빌 플레이](https://yangvil-godot-csharp.deuklab.workers.dev)
+
+| C# 개발자가 얻는 것 | GE에서 실제로 하는 일 |
+|---|---|
+| 반복 호출 비용 절감 | 노드 위치를 한꺼번에 읽고 쓰고, 배열 복사에는 같은 버퍼를 재사용해요. [코드와 성능표](#csharp-ko) |
+| 화면을 보면서 검증 | GDX로 실행 중인 상점의 버튼 크기와 글자 잘림을 측정해요. [실습 따라 하기](https://github.com/joygram/yangvil-godot-csharp/blob/main/docs/gdx-tutorial.md) |
+| 브라우저 배포 | 같은 .NET 11 프로젝트에서 SQLite를 사용하고 호스팅 환경에 맞춰 Mono 웹 단일·멀티스레드를 선택해요. [C# 키트 받기](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.7.7) |
+
+**엔진 안쪽까지 계속 개선하고 있어요.** C#과 C++을 연결하는 코드 생성기, 콜백과 객체 수명, 메모리 할당을 직접 점검해요. [측정 원본](patches/ge-1.7.7-node-batches.csv)과 [남은 과제](TODO.md#ge177-next)를 공개해 어떤 작업이 빨라졌고 어디에 추가 개선이 필요한지 확인할 수 있어요.
 
 **Godot의 매력은 작은 씬을 조립해 큰 게임을 만드는 자유에 있어요.** 노드와 씬을 재사용하고, GDScript나 C#으로 게임 규칙을 짜고, 필요하면 [엔진 소스](BUILDING.md)까지 직접 바꿀 수 있어요.
 
@@ -219,7 +371,6 @@ Release labels describe each variant. The table shows the downloaded filename su
 
 - **AI 에이전트가 직접 플레이해요.** Codex와 Claude Code가 시안을 Godot 컨트롤로 만들고, 씬을 실행해 조작한 뒤 게임 데이터가 어떻게 바뀌었는지 확인해요.
 - **고친 게임을 더 빨리 다시 실행해요.** 컴파일한 GDScript를 재사용해 반복 실행 시간을 줄여요. 플레이어에게는 게임을 불러오는 동안에도 움직이는 로딩 씬을 보여줄 수 있어요.
-- **C# 게임도 브라우저에서 만나요.** GDScript 웹 빌드에는 SQLite를 내장할 수 있고, C# 프로젝트에는 실험용 .NET 11 웹 내보내기를 제공해요. [C# 게임 바로 플레이](https://yangvil-godot-csharp.deuklab.workers.dev)
 
 [게임 기능 추가와 검증](#gdx-cli로-게임-규칙-검증하기) · [웹으로 출시](#c-게임을-브라우저로) · [재실행과 첫 화면 개선](#엔진-기능) · [네이티브 UI 제작](#gdx-ui-제작) · [플랫폼별 대응](#그래픽과-플랫폼)
 
@@ -243,6 +394,62 @@ Godot Enhanced는 **Godot 4.8**에 게임 제작과 플레이 검증 도구 **GD
 
 [Godot CLI](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)는 씬과 스크립트를 실행해요. [Unity CLI와 Pipeline](https://unity.com/blog/meet-the-unity-cli)은 실행 중인 에디터와 개발용 플레이어를 조작하고 C# 코드를 실행해요. Enhanced는 게임이 직접 정의하는 검증 기능과 네이티브 UI 제작 도구, 에이전트 스킬 두 개를 편집기에 함께 담았어요. 별도 MCP 서버 없이 개발자도 같은 명령을 실행할 수 있어요.
 
+<a id="csharp-ko"></a>
+
+### GE 1.7.7 C# 바인딩
+
+**209개 타입에 일괄 접근 함수 2,960개**를 생성해요. 예를 들어 여러 노드의 표시 상태를 바꿀 때는 `CanvasItem.SetVisibleBatch(ids, flags)`, 색상을 읽을 때는 `CanvasItem.GetModulateBatch(ids, colors)`를 호출하세요. 인스턴스 ID와 값 버퍼는 같은 순서로 관리하고 재사용하세요. 메인 스레드에서 호출해야 해요. 쓰기 도중 콜백이 실행될 수 있고, 오류가 발생하면 앞에서 적용한 값은 유지돼요.
+
+Mono 웹 Release 두 구성에서 대표 속성 검사를 각각 3회 통과했고, 별도 검사에서 1.7.6 DLL을 모두 거부했어요. 아래 시간은 **GE 1.7.7 위치 읽기·쓰기 테스트** 결과예요. 신규 속성별 속도는 측정하지 않았어요.
+
+[1.7.6에서 소개한 일괄 호출 예제](patches/ge-1.7.6-node-batches.md) · Node2D의 위치만 바뀔 때 회전·크기·기울기를 다시 계산하지 않아요. C#에서 여러 노드를 다룰 때는 `NodeTransformBatch`로 위치와 변환을 한꺼번에 읽거나 쓸 수 있어요. 장면 트리 밖의 노드 1,024개를 20회 처리하는 테스트에서 네이티브 호출이 40,960회에서 40회로 줄었어요. 노드 하나에 쓰고 곧바로 읽는 테스트에서는 GD가 여전히 빨랐어요.
+
+| Mono 웹 | 노드 | GD ms | C# 개별 ms | C# 일괄 ms | 개별 대비 | GD 대비 | 관리 할당 B 중앙값 / 최대 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 단일 | 2D | 2.5075 | 2.3650 | 0.2350 | 10.06× | 10.67× | 0 / 0 |
+| 단일 | 3D | 2.3750 | 2.2275 | 0.1200 | 18.56× | 19.79× | 0 / 456 |
+| 멀티 | 2D | 2.4685 | 3.3530 | 0.4820 | 6.96× | 5.12× | 0 / 0 |
+| 멀티 | 3D | 1.8420 | 3.1930 | 0.3830 | 8.34× | 4.81× | 0 / 456 |
+
+#### 지금 쓸 수 있는 C# 기능과 다음 과제
+
+- **게임 제작과 배포** — .NET 11 프로젝트를 Mono 웹 단일·멀티스레드의 Debug와 Release로 내보낼 수 있어요. [냥빌 실습](https://github.com/joygram/yangvil-godot-csharp#readme)에서 GDX로 C# 화면 5개와 팝업 3개를 확인하고 상점 버튼의 터치 영역을 검사해 보세요.
+- **엔진 내부 개선** — 13,288개 호출 지점에서 중간 함수를 제거하고 Node2D·Node3D 접근자 34개를 네이티브 함수에 연결했어요. 배열 복사 버퍼를 재사용하고 콜백 도중 삭제된 노드와 호환되지 않는 DLL도 검사해요. [바인딩 검사](patches/dotnet-binding-audit.md) · [객체 수명과 렌더링 검사](patches/engine-dispatch-review.md)
+- **다음 과제** — 개별 속성 호출 비용을 낮추고, 브라우저·Wasm·GPU별 메모리를 구분해 측정할 계획이에요. 전투 중에는 스크립트·장면 갱신·렌더링에 각각 걸리는 시간을 추적해요. [공개 TODO](TODO.md#ge177-next) · [짧은 개발 이야기](patches/ge-1.7.7-blog.ko.md)
+
+**[냥빌 실측](patches/yangvil-177.md)** · 로컬 3회 중앙값에서 GE는 마을에 2.30초 만에 진입했고 Unity는 3.80초 걸렸어요. 로딩 덮개는 GE 1.22초, Unity 0.52초에 사라졌어요. Chrome 전용 메모리는 GE 814.7MiB, Unity 655.8MiB였고 전투 중 초당 WebGL 그리기 제출 구간 수는 GE가 33.9% 적었어요. 두 게임 구현을 프레임 제한 없이 비교한 결과라 실제 표시 FPS나 C# 런타임 단독 성능과는 차이가 있어요.
+
+#### GE 1.7.4 개별 호출
+
+[같은 빌드에서 비교한 노드 호출 시간](patches/ge-1.7.4-node.md) · Node2D 10개와 Node3D 24개 접근자가 C++ 함수를 직접 호출해요. 위치를 2만 번 쓰고 읽는 작업을 측정했고, GD가 여전히 빨랐어요.
+
+편집기와 Mono 템플릿을 모두 1.7.7으로 맞추고 프로젝트에서 `Godot.NET.Sdk/4.8.0-ge.1.7.7`을 사용하세요. 패키지를 복원한 뒤 게임을 다시 빌드하세요. 런타임은 `godotEnhancedSharp.dll` 내부의 버전과 바인딩 식별자를 검사해요. 1.6 DLL의 파일명만 바꿔서는 사용할 수 없어요.
+
+#### GE 1.7.3 생성 코드
+
+[생성 코드 적용 범위와 웹 측정 결과](patches/ge-1.7.3-dispatch.md) · 13,288개 호출 지점에서 C# 중간 함수를 제거했어요. Node2D와 Node3D의 위치를 2만 회 쓰고 읽는 시간은 이전 측정보다 9.3~10.5% 줄었고, 같은 조건에서 GD가 여전히 빨랐어요. GPU 렌더링은 이 수치에 포함되지 않아요.
+
+[Mono 웹 벡터·노드 비교표](patches/ge-web-vector-ab.md) · 1.7.0 템플릿을 고정하고 관리 코드 변경을 비교했어요. Vector2 덧셈 시간은 34~35%, Vector3 덧셈 시간은 약 21% 줄었어요. 두 항목 모두 타입을 지정한 GDScript가 여전히 빨랐어요.
+
+[2D·3D 셰이더·조명·파티클 비교](patches/ge-render-comparison.md) · [노드 2,048개 처리와 시그널 수명 검사](patches/dotnet-binding-audit.md#current-ge-desktop-verification)
+
+아래 수치는 GE 1.6 개발 빌드의 측정 기록이에요. 현재 공개된 키트는 GE 1.7.7이에요.
+
+기존 C# 코드에서 쓰던 `foreach`와 배열 결합에 개선된 엔진 바인딩이 적용돼요. 정수 배열을 순회할 때 네이티브 저장소를 직접 읽고, 사전은 키 버퍼를 재사용해요. 이번 측정에서 두 순회 모두 호출 스레드의 관리 힙 할당이 **0바이트**였어요.
+
+| 작업 | GE 1.5 C# | GE 1.6 C# | GE 1.6 GDScript | C# 속도 향상 |
+|---|---:|---:|---:|---:|
+| 사전 순회 × 50 | 104.642 | 2.5065 | 2.6625 | 41.75× |
+| 배열 순회 × 50 | 2.0115 | 0.337 | 0.7735 | 5.97× |
+| 배열 결합 × 500 | 35.7135 | 4.211 | 4.310 | 8.48× |
+| 좌표 갱신·호출·사전 순회 | 10.8095 | 7.195 | 7.4785 | 1.50× |
+
+Windows x64 헤드리스에서 최적화한 .NET 11 코드로 측정한 중앙값(ms)이에요. 각 언어와 버전마다 4개 프로세스에서 예열 후 3회씩 측정했어요. 이 수치는 개별 작업의 속도예요. 실제 전투 프레임과 Mono 웹은 [별도 측정 기록](patches/dotnet-binding-audit.md)에서 확인하세요.
+
+**시그널과 콜백**도 개선했어요. [GE 1.6 내부 비교](patches/ge-callbacks.csv)에서 정수 시그널과 관리 콜백을 각각 1만 번 호출했을 때 다시 컴파일한 코드의 관리 할당이 1.28MB에서 0으로 줄었어요. 같은 시그널을 동시에 기다리는 512개 요청의 연결과 완료는 1.409ms에서 0.270ms로 단축됐어요. 프레임 콜백은 스크립트 로드 시 한 번 찾고 핫 리로드 시 갱신해요.
+
+`PackedInt32Array`를 반복해서 복사할 때는 충분히 큰 `int[]`를 한 번 준비하고 `variant.CopyPackedArrayTo(buffer.AsSpan())`를 호출하세요. 1,024개 정수를 10,000번 복사한 실험에서 관리 할당이 41.2MB에서 0으로 줄었어요. [측정 원본](patches/ge-packed-check.csv) · [C# 웹 내보내기](patches/dotnet-web-export.md)
+
 ### C# 게임을 브라우저로
 
 [기본 Godot 4의 웹 내보내기](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)는 C# 프로젝트를 지원하지 않아요. Enhanced는 [.NET 11 기반 WebAssembly 내보내기](patches/dotnet-web-export.md)를 실험 기능으로 제공해요.
@@ -251,7 +458,7 @@ Godot Enhanced는 **Godot 4.8**에 게임 제작과 플레이 검증 도구 **GD
 
 [0.3.0 당시 측정](ENHANCED_HISTORY.md)에서 전송량은 Enhanced C# **12.2 MB**, Unity WebGL **21.8 MB**였어요. 첫 화면까지는 각각 **4.44초**, **3.10초**로 Unity가 빨랐어요. 같은 게임을 캐시 없이 세 번 실행한 중앙값이에요.
 
-**GE 1.6 C# 웹 빌드는 Mono만 사용해요.** 단일·멀티스레드 각각 Debug와 Release를 지원해요. CoreCLR 웹은 개발과 배포를 보류했어요. [바인딩 최적화와 런타임 비교 결과](patches/dotnet-binding-audit.md)
+**GE 1.7.7 C# 웹 빌드는 Mono만 사용해요.** 1.7.7에서는 단일·멀티스레드 Release 템플릿을 검증했어요. CoreCLR 웹은 개발과 배포를 보류했어요. [바인딩 최적화와 런타임 비교 결과](patches/dotnet-binding-audit.md)
 
 Godot 없이 같은 DLL을 브라우저에서 실행해도 문자열 비교와 해싱에서 성능 차이가 나타났어요. [런타임 단독 측정](patches/dotnet-web-runtimes.md#runtime-isolation) · [연구 TODO](TODO.md)
 
@@ -353,13 +560,13 @@ Left · HTML design　/　Right · Godot scene<br>
 
 ## 설치와 배포
 
-**GE 1.5.0**은 .NET 11 Mono, SQLite와 C# 웹 템플릿 4종을 제공해요. 성능은 Release로 측정하세요. 교차 출처 격리를 지원하지 않는 호스트에는 단일 스레드가 적합해요. 병렬 작업이 많은 게임은 멀티스레드로 비교하세요. SDK는 `Godot.NET.Sdk/4.8.0-ge.1.5.0`이에요. [브라우저 성능과 메모리 측정](patches/mono-1.5.0.csv) · [런타임 연구](patches/dotnet-web-runtimes.md)
+**GE 1.7.7**은 .NET 11 Mono, SQLite와 C# 웹 템플릿 4종을 제공해요. 성능은 Release로 측정하세요. 교차 출처 격리를 지원하지 않는 호스트에는 단일 스레드가 적합해요. 병렬 작업이 많은 게임은 멀티스레드로 비교하세요. SDK는 `Godot.NET.Sdk/4.8.0-ge.1.7.7`이에요. [브라우저 성능과 메모리 측정](patches/mono-1.5.0.csv) · [런타임 연구](patches/dotnet-web-runtimes.md)
 
-[실험용 C# 웹 배포본](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.5.0)
+[C# 웹 키트 다운로드](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.7.7)
 
-[편집기와 GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.5.0) · [웹 템플릿](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.5.0) · [최신 소스 빌드](BUILDING.md) · [템플릿 선택](#웹-내보내기)
+[편집기와 GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.7.7) · [웹 템플릿](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.7.7) · [최신 소스 빌드](BUILDING.md) · [템플릿 선택](#웹-내보내기)
 
-최신 UI 제작 기능은 `main` 소스를 기준으로 설명해요. GE 1.5.0의 편집기, GDX, 웹 템플릿과 C# 키트는 같은 커밋에서 빌드했어요. [배포 버전 기준](BUILDING.md#버전-기준) GDX에는 Node.js 22 이상, 플레이 제어에는 데스크톱 디버그 빌드, HTML 변환에는 Chrome 또는 Edge가 필요해요.
+최신 UI 제작 기능은 `main` 소스를 기준으로 설명해요. GE 1.7.7의 편집기, GDX, 웹 템플릿과 C# 키트는 같은 커밋에서 빌드했어요. [배포 버전 기준](BUILDING.md#버전-기준) GDX에는 Node.js 22 이상, 플레이 제어에는 데스크톱 디버그 빌드, HTML 변환에는 Chrome 또는 Edge가 필요해요.
 
 [빌드 도구 설정](BUILDING.md)을 마친 뒤 저장소 루트에서 실행하세요. [플랫폼별 설치 프로그램](ENHANCED_HISTORY.md#installers)도 제공해요.
 
@@ -374,7 +581,7 @@ gdx --help
 
 ## 웹 내보내기
 
-[웹 템플릿 1.5.0](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.5.0)에서 네 종류 모두 받을 수 있어요.
+[웹 템플릿 1.7.7](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.7.7)에서 네 종류 모두 받을 수 있어요.
 
 배포 페이지에서 기능과 스레드 방식을 고른 뒤, 아래 표의 파일명 끝부분으로 다운로드한 ZIP을 확인하세요.
 

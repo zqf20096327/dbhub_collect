@@ -24,6 +24,7 @@ to a Coherence Cluster using gRPC for the network transport.
   * map lifecycle events such as truncated, released or destroyed
   * session lifecycle events such as connected, disconnected, reconnected and closed 
 * Support for storing Go structs as JSON as well as the ability to serialize to Java objects on the server for access from other Coherence language API's 
+* Opt-in [native POF serialization for map and cache data](test/pof/README.md) with explicit Go struct mappings. Sessions default to JSON.
 * Near cache support to cache frequently accessed data in the Go client to avoid sending requests across the network
 * Support for simple and double-ended queues in Coherence Community Edition 25.03+ and commercial version 14.1.2.0+
 * Full support for Go generics in all Coherence API's
@@ -31,7 +32,9 @@ to a Coherence Cluster using gRPC for the network transport.
 #### Requirements
 
 * Coherence CE 22.06.4+, 25.03+ or Coherence 14.1.1.2206.4+ Commercial edition with a configured [gRPCProxy](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.2206/develop-remote-clients/using-coherence-grpc-server.html).
-* Go 1.23.+
+* Go 1.26 or later
+
+Building the Java test fixtures for the default Coherence CE `27.01-SNAPSHOT` requires JDK 21.
 
 > Note: If you wish to use the queues API in the latest release, you must use CE 24.09 or commercial version 14.1.2.0.x.
 

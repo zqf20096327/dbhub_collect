@@ -41,7 +41,7 @@ and build reusable analytical queries.
 
 **🎓 Learn Fusion SQL without Fusion.** OFJDBC comes with a training
 database: a fictional company with linked data from order to ledger, and
-145 questions with answers and SQL. It is a local DuckDB file with the same
+177 questions with answers and SQL. It is a local DuckDB file with the same
 table structure as Fusion, not an Oracle product.
 [Start practising →](docs/training_demo.md)
 
@@ -149,7 +149,7 @@ directly from the DBeaver navigator, without writing SQL.
 
 ## 🎓 Training Project: Try It Without Fusion
 
-**No Fusion account? Start practising in minutes.** Explore a fictional company in a local DuckDB database with the same table structure as Fusion, and test yourself on 145 questions with answers and SQL, from Financials to Supply Chain and HR. No login, no network. An independent project, not an Oracle product.
+**No Fusion account? Start practising in minutes.** Explore a fictional company in a local DuckDB database with the same table structure as Fusion, and test yourself on 177 questions with answers and SQL, from Financials to Supply Chain and HR. No login, no network. An independent project, not an Oracle product.
 
 👉 [**Start the training project**](docs/training_demo.md)
 
@@ -426,7 +426,7 @@ In DBeaver set **View/Format → Set … transform → URL** on the link column 
 | Guide | Description |
 |---|---|
 | [Setup Guide](docs/setup_guide.md) | Step-by-step installation with DBeaver screenshots, and what to do when something does not work |
-| [Training Project](docs/training_demo.md) | A fictional company to learn Fusion's tables on, without a Fusion account: setup, learning paths, 145 questions |
+| [Training Project](docs/training_demo.md) | A fictional company to learn Fusion's tables on, without a Fusion account: setup, learning paths, 177 questions |
 | [SSO Authentication](docs/sso_authentication.md) | Browser-based SSO with MFA support |
 | [DUCK Workspace Reference](docs/duck_workspace.md) | Imports, live views, mixed queries, `REFRESH`, `DECODE`, snapshots and `DIFF`, `HISTORY`, `JOIN KEYS`, schema `OFJDBC` |
 | [REST Schema Reference](docs/rest_schema.md) | Queries and what makes them faster, child resources, finders, imports, settings, messages |
@@ -457,7 +457,7 @@ In DBeaver set **View/Format → Set … transform → URL** on the link column 
 
 **Related tools** ([oraclefusionsql.com](https://oraclefusionsql.com)):
 - [QExcel](https://github.com/krokozyab/qexcel) — Oracle Fusion data in Excel tables and formulas
-- [ofrag](https://github.com/krokozyab/ofrag) — MCP server: lets Claude, OpenAI or Gemini find tables, check SQL and query Fusion
+- [ofrag](https://github.com/krokozyab/ofrag) — MCP server for Claude Code, Codex, Gemini CLI and other AI assistants: write and test SQL, investigate failed imports, compare environments, trace Oracle Integration runs. Also works without a Fusion connection, on the training database
 - [Oracle Fusion TNS Proxy](https://github.com/krokozyab/oracle-fusion-tns-proxy) — Fusion as an Oracle database for SQL Developer, Excel, Power BI and `dblink` from EBS
 
 </details>

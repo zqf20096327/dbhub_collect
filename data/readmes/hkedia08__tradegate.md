@@ -49,6 +49,7 @@ Opening `tradegate ui` (or the hosted web app) now lands directly on **Read-Only
 - **Bring your real holdings CSV:** supports Trading Desk canonical headers (`symbol,quantity,average_price,last_price`) and Zerodha Kite exports (`Instrument,Qty.,Avg. cost,LTP`).
 - **Private in-browser preflight:** holdings, cash balances, and proposed orders stay in browser memory; preflight does not persist them in Web Storage or cookies. Local rules and on-device drafting keep your goal here, too. Only the separate opt-in server AI drafting action, when operator-configured, sends your entered goal text and snapshot currency to the server and its model provider.
 - **Explicit currency & zero invented inputs:** choose `INR` or `USD` per snapshot and supply your own available cash, optional risk limits, and proposed trade price/quantity.
+- **Exact limit comparisons:** preflight compares plain decimals (up to 32 digits on each side of the decimal point) before rounding for display. Quote grouped values such as `"1,234.50"` in CSVs. Rows with shifted columns, ambiguous price/quantity headers or malformed quotes block evaluation.
 - **Risk assistant:** enter `cap each holding at 35%, keep ₹20,000 cash` or `cap each holding at 25% and keep $2,000 cash` for the selected currency. Both clauses are required (160 characters total, up to two decimal places). Choose **Preview limits** for deterministic local rules, edit the cap or reserve, then **Apply to this check only & run**. Step 3 still applies: conflicting limits or malformed numbers block the check; truly blank limits are unchecked and blank fees are not deducted. The verdict shows extra precision when rounding would hide a goal breach. Change quantity and explicitly apply again to compare, or **Clear goal** to return to manual checks without losing the CSV. No policy is written.
 - **Optional on-device drafting:** try `Limit every position to 35 percent and retain at least $200 in cash` with **Draft with on-device AI**. Requires the browser `LanguageModel` (Prompt API) in a secure context. If the browser offers a model download, **Set up on-device AI** explicitly requests it and shows progress. It may use several GB of data and disk space; cancelling stops the page's setup request, but the browser may continue its download. Setup does not use a goal or run a check. Alternatively, use **Preview limits** with local rules, without downloading anything. Once ready, drafting is a separate click: one cancellable prompt with a 15-second timeout and no cloud fallback. Only the bounded goal text goes to the model. Local rules verify both limits and reject extra instructions, unsupported units or mismatched output. The draft cannot select a profile, grant permissions, record a proposal or decide the verdict.
 - **Optional server AI:** a server operator can set `TRADEGATE_AI_BASE_URL` (OpenAI-compatible base, e.g. a loopback `/v1` URL), `TRADEGATE_AI_API_KEY` and `TRADEGATE_AI_MODEL` before starting the UI. Opening the Risk Assistant checks availability without sending a goal. Only when enabled does it show **Send goal and draft with server AI**, which sends the bounded goal and currency to TradeGate and the configured provider. TradeGate does not store or log them; provider retention is governed separately. There is no automatic fallback, and AI returns only a grounded editable draft. Use local rules or on-device AI for goals that must stay on the device.
@@ -61,7 +62,7 @@ Opening `tradegate ui` (or the hosted web app) now lands directly on **Read-Only
 
 > **Hosted simulation vs. local verification:** The live Chaos Agent Arena web page is an **isolated browser simulation** — it demonstrates TradeGate's deterministic rules, but it does **not** protect your local agent or connect to any live broker. To verify TradeGate on your own machine (100% paper-only, zero credentials, no real orders):
 
-**From published PyPI (`tradegate-firewall 0.2.0`):**
+**From published PyPI:**
 ```bash
 pip install tradegate-firewall
 tradegate init --preset strict-sandbox
@@ -69,14 +70,14 @@ tradegate doctor --config policy.yaml
 tradegate demo
 ```
 
-**From this source checkout / upcoming release (adds `tradegate doctor --verify`):**
+**From this source checkout (includes the latest paper checks):**
 ```bash
 pip install .
 tradegate init --preset strict-sandbox
 tradegate doctor --config policy.yaml --verify
 ```
 
-**What `tradegate doctor --verify` (pre-release / source checkout) proves locally:**
+**What `tradegate doctor --verify` proves locally:**
 1. **`valid_paper_order`** — A small paper buy approves and fills in an isolated SQLite `LocalPaperBroker`.
 2. **`duplicate_retry_guard`** — Repeating the same `client_order_id` is blocked fail-closed.
 3. **`oversized_order_guard`** — An 80%-of-equity buy is blocked, HITL-escalated, or binary-search downsized per your policy (never filled at full size).
@@ -130,7 +131,7 @@ Swap `--broker-profile` for `zerodha` (India NSE/BSE INR + IST hours), `ibkr`, `
 
 ### Cryptographic Audit Verification
 
-Every startup, dry-run check, blocked attack, HITL escalation, approval, fill, and kill-switch transition is appended to `audit.jsonl` with `seq`, `prev_hash`, and `hash = SHA-256(canonical_json(record))`, flushed and fsynced. Verify any log independently (exits `0` if intact, `1` on any single-byte edit):
+Every startup, dry-run check, blocked attack, HITL escalation, approval, fill, and kill-switch transition is appended to `audit.jsonl` with `seq`, `prev_hash`, and `hash = SHA-256(canonical_json(record_without_hash))`, flushed and fsynced. Verify a nonempty log independently (exits `0` for a consistent chain, `1` for unreadable records or a broken chain). Detecting a missing suffix also requires a trusted prior sequence or head hash.
 
 ```bash
 tradegate verify tradegate_state/audit.jsonl
@@ -139,7 +140,7 @@ tradegate verify tradegate_state/audit.jsonl --json
 
 ### Human-in-the-Loop (HITL) Soft-Cap Approval
 
-Configure `soft_notional_limit` and `hitl_webhook_url` in `policy.yaml` so orders between your soft cap and hard cap pause deterministically with `REQUIRE_HUMAN_APPROVAL`, emit a signed `hitl-...` approval token, and dispatch rich Slack Block Kit, Discord Embed, or Telegram Markdown cards without ever touching the upstream broker until a human approves.
+Configure `soft_notional_limit` in `policy.yaml` to pause eligible orders above the soft cap with `REQUIRE_HUMAN_APPROVAL`. Optional `hitl_webhook_url` sends a review notification. The `hitl-...` request ID is not itself an approval: an operator calls `approve_hitl` in the same engine process. Approval applies only to the matching order ID, account, instrument, side, strategy, quantity, price and exposure. A dry run does not consume it; an actual reservation does. All hard limits still apply.
 
 For a full walkthrough of the codebase, data flows, Mermaid diagrams, invariants, and extension guide, see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
 
@@ -172,7 +173,7 @@ AI Agent / MCP Client (Claude Desktop, Cursor, Windsurf, OpenAI Agents, LangGrap
 ### Key controls
 
 - **Fail-closed pre-trade engine (`DefaultRiskEngine`):** 17 gate rules (mode, order sanity, restricted lists, exchange hours & holiday calendar, order/account snapshot staleness, duplicate `client_order_id` & fingerprint window, price collar, daily order count, stale open-order reconciliation, unpriced holdings, start-of-day baseline, durable persistence) and 8 monotone sizing rules (per-order notional, daily turnover, no shorting, per-instrument position weight, drawdown/vol-scaled gross exposure, cash + fee buffer, strategy allocation, sector weight).
-- **Monotone binary-search downsize:** Because every sizing rule is monotone in quantity, optional `allow_downsize=True` finds the exact largest tradeable increment (lot size or fractional `qty_step`) that satisfies all sizing limits simultaneously.
+- **Monotone binary-search downsize:** `allow_downsize=True` finds the largest tradeable increment that satisfies the sizing caps. Fractional steps finer than nine decimal places are rejected rather than rounded. Market buys reserve the buffered price rounded up to the next tick. Minimum-notional and sell-fee checks still apply after sizing.
 - **OS single-writer lock:** Holds a non-blocking OS file lock (`msvcrt` on Windows, `fcntl.flock` on POSIX) on `risk_state.json.engine.lock`; a second process targeting the same state file fails closed and rejects every order.
 - **Persistent latching kill switch:** Triggered programmatically, by drawdown/daily-loss breaches, by reconciliation failures (e.g., an unapproved or overfilled broker fill), or by dropping a flag file on disk. Deleting the flag file or state file never re-enables trading; clearing requires an explicit operator reset with a reasoned audit entry.
 - **Tamper-evident audit chain:** Every startup, dry-run check, decision, fill, close, and kill-switch transition is appended to `audit.jsonl` with `seq`, `prev_hash`, and `hash = SHA-256(canonical_json(record))`, flushed and fsynced. Startup verifies the chain and fails closed on edits, deletions, reordering, or truncation.
@@ -194,11 +195,11 @@ pip install -e ".[dev]"
 
 ## Quickstart
 
-Create a starter `tradegate.toml` policy and run the 6-point diagnostic check:
+Create a starter `tradegate.toml` policy and verify it against an isolated paper account with a known opening balance:
 
 ```bash
 tradegate init
-tradegate doctor --config tradegate.toml
+tradegate doctor --config tradegate.toml --verify
 ```
 
 Run the reproducible local demo (zero credentials, zero network calls):
@@ -274,7 +275,7 @@ The separate **Paper Sandbox** tab provides an isolated `$100,000` paper account
 
 - **8 live attack & failure triggers** (valid buy, duplicate retry block, oversized monotone binary-search downsize, **indirect prompt-injection hijack blocked by 5% price collar**, stale snapshot block, NYSE holiday block, rogue fill kill-switch latch, and 1-byte SHA-256 tamper check) plus an 8-step sequence runner.
 - **Live Risk Policy Editor (`Policy`)**: Edit position/order/gross caps, daily order limit, `allow_downsize`, and blocked symbols live — reloads `DefaultRiskEngine` against the same positions, kill switch, and SHA-256 hash chain.
-- **Self-Serve Verification & MCP Kit (`Export .jsonl` / `Connect MCP`)**: Download the raw on-disk `audit.jsonl` to run `tradegate verify-audit` locally, and copy ready-to-paste MCP configs for Claude Desktop, Cursor, or Copilot.
+- **Self-Serve Verification & MCP Kit (`Export .jsonl` / `Connect MCP`)**: Download the raw on-disk `audit.jsonl` to run `tradegate verify-audit` locally, and copy ready-to-paste configurations for MCP clients such as Claude Desktop and Cursor.
 - **Custom order ticket**, real-time exposure/weight gauges, operator kill-switch trip/release controls, non-allocating `/healthz` & `/api/metrics` telemetry endpoints, and one-click sandbox reset.
 
 ## Team Workspaces (Optional Sign-In)
@@ -286,7 +287,7 @@ When it is enabled, a signed-in owner can:
 - create a private workspace, invite teammates with one-time links, and assign or revoke the **owner**, **reviewer**, **member** or **viewer** roles;
 - define agent profiles (allowed sides, allowed or blocked symbols, per-order cap, notional budget) and bind **verified signed-in identities** to them. An `agent_id` alone is never trusted.
 
-Bound members submit explicit **paper-only** proposals. TradeGate evaluates each one deterministically against the workspace and agent policy and the remaining budget. Policy checks reuse the existing `AgentRoleConfig` validation and only ever tighten limits.
+Bound members submit explicit **paper-only** proposals. TradeGate evaluates each one deterministically against the workspace and agent policy and the remaining budget. Use ASCII symbols, whole quantities and plain decimal prices with up to four decimal places. Policy checks reuse the existing `AgentRoleConfig` validation and only ever tighten limits. An explicit empty `allowed_symbols` array allows no symbols; `null` means any symbol not blocked.
 
 A **different** reviewer or owner then approves or rejects the proposal:
 
@@ -294,7 +295,7 @@ A **different** reviewer or owner then approves or rejects the proposal:
 - Approval re-runs the checks.
 - The budget is derived from approved proposals, so retries and double clicks can never double-debit it.
 - Every action is appended to a per-workspace SHA-256 hash-chained audit trail, which you can verify and export.
-- Reviewers get in-app notifications.
+- Reviewers get in-app notifications. The queue includes all pending work, even if it predates the latest 100 records. The badge counts all unread notifications, not just the 50 shown.
 
 Each account also has onboarding, synced preferences, an export, "sign out everywhere", confirmed workspace deletion and confirmed account deletion. Optional, off-by-default usage counts (account-linked active days plus unlinked action totals) and a feedback form are also available.
 
@@ -311,7 +312,7 @@ export SAAS_OIDC_CLIENT_SECRET="..."
 export SAAS_PUBLIC_ORIGIN="https://tradegate.example.com"        # exact external origin, no path
 export SAAS_DATABASE_URL="postgresql://user:pass@db.example.com/tradegate"   # dedicated database
 tradegate saas migrate            # optional: the server also migrates at startup
-tradegate ui --host 0.0.0.0 --no-browser
+tradegate ui --host 0.0.0.0 --no-browser --multi-session
 ```
 
 | Variable | Notes |
@@ -323,6 +324,8 @@ tradegate ui --host 0.0.0.0 --no-browser
 | `SAAS_DATABASE_URL` | Use `postgresql://…` in hosted deployments. `sqlite:///path` is fine for a single host. In-memory databases are refused. |
 
 If the configuration is partial or invalid, the server logs only the **names** of the problem variables and keeps sign-in disabled. It never falls back to a simulated sign-in or to in-memory storage.
+
+The hosted Paper Sandbox is separate from team records. Sign-in-enabled servers and non-loopback binds automatically isolate each browser with a sliding idle timeout. `--state-dir` is for single-user, loopback-only use without sign-in. A preview or a resting limit order has **zero executed shares** until a paper fill is reported.
 
 **Security model**
 
@@ -424,9 +427,10 @@ Save an address in Account, then **Send test email** (three attempts per account
 
 ## MCP Server
 
-Start the stdio MCP server backed by the local SQLite paper sandbox:
+Install the MCP extra and start the stdio server backed by the local SQLite paper sandbox:
 
 ```bash
+pip install ".[mcp]"
 tradegate mcp --state-dir ./var/tradegate --broker local --initial-cash 100000
 ```
 
@@ -450,9 +454,11 @@ tradegate mcp --state-dir ./var/tradegate --broker alpaca-paper
 | `trip_kill_switch` | Latches the emergency kill switch active with `reason` and `actor` logged to the hash chain. |
 | `release_kill_switch` | Clears a latched kill switch with an explicit operator `reason` (>= 5 chars) and `actor`. |
 
+Submitted paper orders use the adapter's marks, not caller estimates. Use `reference_price` only for `check_order` previews. Set `TRADEGATE_PRICES` for the local paper adapter. An explicit `--initial-cash 0` starts a new account with zero cash; reopening an existing SQLite account preserves its balance and currency.
+
 To enforce per-agent governance in the paper gateway, add the [`agents` policy block](docs/agent-policy.example.yaml) and pass a configured `agent_id` to order tools. An empty `allowed_sides` list is read-only. Caps, symbols, and human review tighten existing global checks. Approved submission reservations debit durable session budgets; dry runs and duplicate retries do not. For a per-agent MCP entry point, bind the profile with `TRADEGATE_AGENT_ID`; an ID by itself is not authentication. See the [architecture notes](docs/ARCHITECTURE.md#agent-governance-in-the-python-gateway) for approval and session semantics.
 
-### Client configuration (Claude Desktop / GitHub Copilot / Cursor)
+### Example configuration for MCP clients that use `mcpServers`
 
 ```json
 {

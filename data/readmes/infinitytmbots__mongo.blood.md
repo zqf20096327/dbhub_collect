@@ -5,7 +5,7 @@ MongoDB driver for [Blood](https://blood-lang.org/). A single `mongo.Client` sha
 [Documentation](https://infinitytmbots.github.io/mongo.blood/) · [API reference](docs/reference/index.md) · [Integration tests](#testing) · [Changelog](CHANGELOG.md)
 
 > [!WARNING]
-> **Not for production yet.** The driver relies on the unaudited TLS and cryptography in Blood 0.0.21 for encryption and authentication.
+> **Not for production yet.** The driver relies on the unaudited TLS and cryptography in Blood 0.0.23 for encryption and authentication.
 
 Tested with MongoDB 7.0 on standalone servers and replica sets. Atlas, sharded deployments and other MongoDB versions remain unverified. [See the limits](#limits).
 
@@ -24,10 +24,10 @@ Package {
     name: "app"
     entry: "app.main"
     deps: [
-        Dep { name: "bson", source: .Git { url: "https://github.com/infinitytmbots/bson.blood", tag: "v0.1.1" } }
+        Dep { name: "bson", source: .Git { url: "https://github.com/infinitytmbots/bson.blood", tag: "v0.1.2" } }
         Dep {
             name: "mongo"
-            source: .Git { url: "https://github.com/infinitytmbots/mongo.blood", tag: "v0.2.0" }
+            source: .Git { url: "https://github.com/infinitytmbots/mongo.blood", tag: "v0.2.1" }
             caps: [.Clock, .Fs, .Net, .Random]
         }
     ]

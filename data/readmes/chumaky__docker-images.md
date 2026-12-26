@@ -61,7 +61,7 @@ FDW official repo|Image|Dockerfile|Demo target|Demo script
 [mongo_fdw](https://github.com/EnterpriseDB/mongo_fdw)|[postgres_mongo_fdw](https://hub.docker.com/r/chumaky/postgres_mongo_fdw)|[postgres_mongo.docker](v17/postgres_mongo.docker)|MongoDB|[postgres_mongo_compose.yml](tests/postgres_mongo_compose.yml)
 [tds_fdw](https://github.com/tds-fdw/tds_fdw)|[postgres_tds_fdw](https://hub.docker.com/r/chumaky/postgres_tds_fdw)|[postgres_tds.docker](v17/postgres_tds.docker)|MSSQL|[postgres_mssql_compose.yml](tests/postgres_mssql_compose.yml)
 [redis_fdw](https://github.com/pg-redis-fdw/redis_fdw)|[postgres_redis_fdw](https://hub.docker.com/r/chumaky/postgres_redis_fdw)|[postgres_redis.docker](v17/postgres_redis.docker)|Redis|[postgres_redis_compose.yml](tests/postgres_redis_compose.yml)
-[jdbc_fdw](https://github.com/pgspider/jdbc_fdw)|[postgres_jdbc_fdw](https://hub.docker.com/r/chumaky/postgres_jdbc_fdw)|[postgres_jdbc.docker](v16/postgres_jdbc.docker)|Postgres|[postgres_jdbc_setup.sql](tests/sql/postgres_jdbc_setup.sql)
+[jdbc_fdw](https://github.com/pgspider/jdbc_fdw) ([PG18/19 fork](https://github.com/fjf2003/jdbc_fdw))|[postgres_jdbc_fdw](https://hub.docker.com/r/chumaky/postgres_jdbc_fdw)|[postgres_jdbc.docker](v19/postgres_jdbc.docker)|Postgres|[postgres_jdbc_setup.sql](tests/sql/postgres_jdbc_setup.sql)
 [duckdb_fdw](https://github.com/alitrack/duckdb_fdw)|[postgres_duckdb_fdw](https://hub.docker.com/r/chumaky/postgres_duckdb_fdw)|[postgres_duckdb.docker](v17/postgres_duckdb.docker)|DuckDB|[postgres_duckdb_compose.yml](tests/postgres_duckdb_compose.yml)
 
 File naming pattern is as follow:
@@ -165,7 +165,7 @@ Tag naming pattern is `<postgres_version>_fdw<fdw_version>`. For example, `15.2_
   -|-
   postgres_redis_fdw|latest
   postgres_redis_fdw|19.0_fdw3.0.0
-  postgres_redis_fdw|18.7_fdw18.2.0
+  postgres_redis_fdw|18.7_fdw18.7.0
   postgres_redis_fdw|18.2_fdw18.2.0
   postgres_redis_fdw|17.6_fdw17.6.0
   postgres_redis_fdw|17.2_fdw17.2.0
@@ -174,6 +174,8 @@ Tag naming pattern is `<postgres_version>_fdw<fdw_version>`. For example, `15.2_
   postgres_redis_fdw|16.2_fdw16.2.0
   -|-
   postgres_jdbc_fdw|latest
+  postgres_jdbc_fdw|19.0_fdw0.5.0 (fjf2003 fork, [eeedc4d](https://github.com/fjf2003/jdbc_fdw/commit/eeedc4d50cd484c9ab0566b580591f90e4023d2f))
+  postgres_jdbc_fdw|18.7_fdw0.5.0 (fjf2003 fork, [eeedc4d](https://github.com/fjf2003/jdbc_fdw/commit/eeedc4d50cd484c9ab0566b580591f90e4023d2f))
   postgres_jdbc_fdw|17.6_fdw0.5.0
   postgres_jdbc_fdw|16.6_fdw0.4.0
   postgres_jdbc_fdw|16.3_fdw0.4.0
@@ -259,7 +261,7 @@ They are part of the official postgres distribution.
   18.7|18.7|oracle_fdw|2.8.0
   18.7|18.7|mongo_fdw|5.5.3
   18.7|18.7|tds_fdw|2.0.5
-  18.7|18.7|redis_fdw|18.2.0 (REL_18_STABLE branch)
+  18.7|18.7|redis_fdw|18.7.0 (REL_18_STABLE branch)
   18.7|18.7|duckdb_fdw|1.4.1 (DuckDB and SQLite)
   -|-|-|-
   17.6|17.6|mysql_fdw|2.9.2
@@ -389,14 +391,16 @@ Once it will be proved that it is stable and reliable, it will be included into 
   postgres_mysql_fdw|19.0_fdw2.10.0|479|1|0.2
   postgres_mongo_fdw|19.0_fdw5.6.0|483|5|1.0
   postgres_oracle_fdw|19.0_fdw2.9.0|657|179|37
+  postgres_jdbc_fdw|19.0_fdw0.5.0|691|213|45
   -|-|-|-|-
   postgres|18.7|474|0|0
-  postgres_redis_fdw|18.7_fdw18.2.0|474|0|0
+  postgres_redis_fdw|18.7_fdw18.7.0|474|0|0
   postgres_tds_fdw|18.7_fdw2.0.5|475|1|0.2
   postgres_mysql_fdw|18.7_fdw2.9.3|476|2|0.4
   postgres_mongo_fdw|18.7_fdw5.5.3|480|6|1.3
   postgres_duckdb_fdw|18.7_fdw1.4.1|546|72|15
   postgres_oracle_fdw|18.7_fdw2.8.0|654|180|38
+  postgres_jdbc_fdw|18.7_fdw0.5.0|687|213|45
   -|-|-|-|-
   datero_engine|18.7|736|262|55
   -|-|-|-|-

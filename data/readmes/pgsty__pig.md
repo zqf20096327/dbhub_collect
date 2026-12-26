@@ -2,23 +2,23 @@
 
 [![Website: pig.pgsty.com](https://img.shields.io/badge/Website-pig.pgsty.com-slategray?style=flat&logo=cilium&logoColor=white)](https://pig.pgsty.com/)
 [![Doc: pig](https://img.shields.io/badge/Docs-pig-slategray?style=flat)](https://pig.pgsty.com/docs/)
-[![Version: v1.14.1](https://img.shields.io/badge/version-v1.14.1-slategray?style=flat)](#pig-1141)
-[![Pigsty: v4.7.0](https://img.shields.io/badge/Pigsty-v4.7.0-slategray?style=flat)](https://pigsty.io/docs/about/release)
+[![Release: v1.15.0](https://img.shields.io/badge/release-v1.15.0-slategray?style=flat)](https://github.com/pgsty/pig/releases/tag/v1.15.0)
+[![Pigsty: v4.7.1](https://img.shields.io/badge/Pigsty-v4.7.1-slategray?style=flat)](https://pigsty.io/docs/about/release/)
 [![License: Apache-2.0](https://img.shields.io/github/license/pgsty/pig?logo=opensourceinitiative&logoColor=green&color=slategray)](https://github.com/pgsty/pig/blob/main/LICENSE)
-[![Extensions: 637](https://img.shields.io/badge/extensions-637-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pig.pgsty.com/ext/#catalog-count)
+[![Catalog: 638 entries](https://img.shields.io/badge/catalog-638_entries-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pig.pgsty.com/ext/#catalog-count)
 
 [**pig**](https://pig.pgsty.com/intro/) is an open-source PostgreSQL and extension package manager for [mainstream](https://pigsty.io/ext/os/) (EL/Debian/Ubuntu) Linux.
 
-Install PostgreSQL 15–19 through the native package manager on `amd64` or `arm64` Linux. PIG's [bundled catalog](https://github.com/pgsty/pig/blob/v1.14.1/cli/ext/assets/extension.csv) contains 637 entries.
+Install PostgreSQL 15–19 through the native package manager on `amd64` or `arm64` Linux. PIG's [bundled catalog](cli/ext/assets/extension.csv) contains 638 entries.
 
 PIG-owned commands can emit self-describing structured results with `-o json` or `-o yaml`, making it an **Agent-Friendly** PostgreSQL CLI tool. Native passthrough commands retain their own interaction and output contract.
 Also explore the full [**PGEXT.CLOUD directory**](https://pgext.cloud/) of PostgreSQL extensions.
 
-## PIG 1.14.1
+## PIG 1.15.0
 
-[Release notes](https://pig.pgsty.com/release/pig-1.14.1/) · [Downloads](https://pig.pgsty.com/download/) · [SHA-256 checksums](https://github.com/pgsty/pig/releases/download/v1.14.1/checksums.txt)
+PIG v1.15.0 targets Pigsty 4.7.1. See the [English](https://pig.pgsty.com/docs/) and [Chinese](https://pig.pgsty.com/zh/docs/) manuals. On a fresh host, generic packages default to PostgreSQL 19, or 18 on EL 8. Babelfish defaults to 18. Use `-v 18` to keep new installations on PG 18. [`pig pg tune`](https://pig.pgsty.com/pg/#pg-tune) detects memory and disk capacity on Linux and macOS.
 
-Before upgrading, check restore scripts for zero-padded transaction IDs. `pig pb restore` and `pig pitr` now reject leading zeros in `--xid`. This release also detects changes in YAML key types, checks for concurrent inventory edits, and adds `pg_pinecone` for PostgreSQL 17–19.
+[Download v1.15.0](https://pig.pgsty.com/download/), read the [release notes](https://pig.pgsty.com/release/pig-1.15.0/) and verify the [SHA-256 checksums](https://github.com/pgsty/pig/releases/download/v1.15.0/checksums.txt). The [v1.14.1 manual](https://pig.pgsty.com/v1.14/docs/) covers the previous release and its PG 18 default.
 
 Use [Pigsty module commands](https://pig.pgsty.com/ops/) to inspect and change PostgreSQL clusters, nodes, infrastructure, etcd and Redis from one inventory. Each of the 49 changes supports a static `--plan`. During execution, the task board shows progress and PIG checks the result on the affected hosts. Start a new [Pigsty project](https://pig.pgsty.com/sty/) with `pig sty setup` and check its readiness with `pig sty check`.
 
@@ -26,11 +26,11 @@ If you use a cached extension catalog, back up any local edits before running `p
 
 ## Current catalog snapshot
 
-PIG 1.14.1 bundles **637 entries**, including packaged SQL utilities. Of these, **563** list PostgreSQL 19 support. The entries map to **529** distinct package names including PostgreSQL contrib modules. `pig ext avail` covers **466** non-contrib package families.
+PIG 1.15.0 bundles **638 entries**, including packaged SQL utilities. Of these, **565** list PostgreSQL 19 support. The entries map to **530** distinct package names including PostgreSQL contrib modules. `pig ext avail` covers **467** non-contrib package families.
 
-Use `pig ext avail` to check package availability for your platform and PostgreSQL major. Run `pig ext reload` to use a newer catalog in place of the bundled snapshot.
+Use `pig ext avail` to check package availability for your platform and PostgreSQL major. PIG v1.15.0 skips unmodified official snapshots from v1.11.0 through v1.14.1 in the [default cache](https://pig.pgsty.com/ext/#ext-reload).
 
-[![PostgreSQL Extension Ecosystem](https://pigsty.io/img/pigsty/ecosystem.jpg)](https://medium.com/@fengruohang/postgres-is-eating-the-database-world-157c204dcfc4)
+[![PostgreSQL Extension Ecosystem](https://pigsty.io/img/pigsty/ecosystem.jpg)](https://vonng.com/en/pg/pg-eat-db-world/)
 
 
 --------
@@ -43,18 +43,17 @@ Use `pig ext avail` to check package availability for your platform and PostgreS
 [![Debian Support: 12/13](https://img.shields.io/badge/Debian-12/13-%23A81D33?style=flat&logo=debian&logoColor=%23A81D33)](https://pig.pgsty.com/intro/#linux-compatibility)
 [![Ubuntu Support: 22/24/26](https://img.shields.io/badge/Ubuntu-22/24/26-%23E95420?style=flat&logo=ubuntu&logoColor=%23E95420)](https://pig.pgsty.com/intro/#linux-compatibility)
 
-[**Install**](https://pig.pgsty.com/install/) the `pig` package first, (you can also use `apt` / `dnf` or just copy the binary)
+[Install the stable release](https://pig.pgsty.com/install/) on Linux, or [build v1.15.0 from source](https://pig.pgsty.com/install/#build-from-source).
 
 ```bash
 curl -fsSL https://repo.pigsty.io/pig | bash
 ```
 
-Then add the PostgreSQL repository and install PostgreSQL 18 plus the [`pg_duckdb`](https://pigsty.io/ext/e/pg_duckdb) package:
+Then enable the PostgreSQL repositories and install PostgreSQL 19 with TimescaleDB. On EL 8, use `-v 18`.
 
 ```bash
-$ pig repo add pgsql -u       # add pgdg & pigsty repo, then update repo cache
-$ pig install pg18              # install PostgreSQL 18 kernel packages
-$ pig ext add pg_duckdb -v 18   # install the pg_duckdb extension (for current pg18)
+sudo pig repo add pgsql -u
+sudo pig install pgsql-main timescaledb -v 19
 ```
 
 These commands install host packages. Creating or configuring an extension inside a database is a separate PostgreSQL operation. Check the [advanced usage](#advanced-usage) for details and the [full extension catalog](https://pigsty.io/ext/list/).
@@ -82,7 +81,7 @@ On Linux, `pig update` installs a release package from the mirror. The version a
 
 ```bash
 sudo pig update             # latest release
-sudo pig update -v 1.14.1   # a specific release
+sudo pig update -v 1.15.0   # pin this release
 pig version                 # verify the installed version
 pig ext reload              # update extension catalog metadata only
 ```
@@ -180,16 +179,9 @@ See the [command reference](https://pig.pgsty.com/cmd/) for the complete command
 
 `pig install` and repository commands manage host packages. `pig pg` manages a local PostgreSQL instance, `pig pt` forwards native Patroni commands, `pig pb restore` is a low-level pgBackRest primitive, and `pig pitr` orchestrates a recovery workflow with its own stop/start and confirmation rules. Commands such as `inventory show` and native passthrough commands keep their native text output.
 
-**Radical Repo Admin**
+**Replace repositories**
 
-The default `pig repo add pgsql` adds the [`PGDG`](https://pig.pgsty.com/repo/) and [`PIGSTY`](https://pig.pgsty.com/repo/) PostgreSQL repositories to your system. The following command backs up and overwrites the existing repository configuration, then adds the required node, PostgreSQL, and infrastructure repositories.
-
-```bash
-pig repo add all -ru         # add all repos, remove old entries, and update the cache
-pig repo set                 # set the node, pgsql, and infra repository set
-```
-
-`repo set` is the stronger form of `repo add`: it replaces the selected repository set and refreshes the cache. Use `pig repo add all -r -u` when you want the equivalent explicit flags.
+`pig repo add pgsql` enables [PGDG and Pigsty](https://pig.pgsty.com/repo/) alongside existing repositories. To back up and replace the current repository files with the `node`, `pgsql` and `infra` modules and refresh the cache, use `pig repo set`. Its equivalent is `pig repo add all -ru`.
 
 With no module names, `pig repo rm` moves current repository files into the backup directory. Named removal deletes the selected files without a backup. Preview with `pig repo rm pgdg --plan` and pass `-y` in scripts.
 
@@ -198,9 +190,14 @@ You can recover backed-up repos from `/etc/apt/sources.list.d/backup` or `/etc/y
 
 **Install PostgreSQL**
 
-You can install PostgreSQL kernel packages with the top-level package installer:
+For `pig install` and `pig ext add`, use `-v 18` or `-p /path/to/pg_config` to choose the target.
+Otherwise PIG checks `pg_config` on PATH, the `/usr/pgsql` link and installed versions, preferring the latest stable installation.
+On a fresh host, generic PostgreSQL packages default to PG 19. EL 8 and Babelfish cap implicit targets at PG 18, even if PIG detects PG 19. Use `-v 19` to select the Babelfish alpha on a supported platform.
+Numbered aliases select their own major. Use `-v` to target other extensions in the same command.
 
 ```bash
+pig install pg19-main        # install PostgreSQL 19 with pg_repack and other essentials
+pig install pgsql-main age -v 18  # Apache AGE requires an older major
 pig install pg18             # install PostgreSQL 18 kernel packages
 pig install pg17             # install PostgreSQL 17 kernel packages
 pig install pg16-mini        # install PostgreSQL 16 minimal packages
@@ -219,7 +216,7 @@ pig ext link 17               # create /usr/pgsql -> /usr/pgsql-17 or /usr/lib/p
 . /etc/profile.d/pgsql.sh     # reload the path and take effect immediately
 ```
 
-**Using Alias**
+**Package aliases**
 
 `pig install` and `pig ext add` translate aliases. Static package groups follow the host OS and architecture.
 Category groups select packages from the current catalog for the requested PostgreSQL major. [Package aliases](https://pig.pgsty.com/ext/#package-aliases)
@@ -235,7 +232,7 @@ pg<ver>-devel            pg<ver>-basic
 pg<ver>-contrib
 ```
 
-Dynamic category aliases (`pg18-gis`, `pg17-rag`, `pgsql-olap`, ...):
+Dynamic category aliases (`pg19-gis`, `pg18-rag`, `pgsql-olap`, ...):
 
 ```text
 time, gis, rag, fts, olap, feat, lang, type,
@@ -260,42 +257,9 @@ pig install pgrouting -v 18 --plan    # resolves to postgresql-18-pgrouting on D
 ```
 
 
-<details><summary>More Alias</summary>
+On a fresh host, AgensGraph and OrioleDB default to PG 18 and PolarDB to PG 17. OpenHalo and Mimus require PG 19. Use `ivorysql -v 18` or `ivorysql -v 19` in place of numbered IvorySQL aliases, and `openhalo` in place of `openhalo-19`. See [kernel packages and aliases](https://pig.pgsty.com/ext/#package-aliases) for platform restrictions and contrib packages.
 
-These examples use EL package names. OpenHalo and Mimus expand `$v` to `19` even when another PostgreSQL major is active. Both require `19` if you specify `-v`.
-
-```yaml
-"postgresql":          "postgresql$v postgresql$v-server postgresql$v-libs postgresql$v-contrib postgresql$v-plperl postgresql$v-plpython3 postgresql$v-pltcl"
-"pgsql-common":        "patroni patroni-etcd pgbouncer pgbackrest pg-exporter pgbackrest-exporter vip-manager"
-"patroni":             "patroni patroni-etcd"
-"pg-activity":         "pg_activity"
-"pg-filedump":         "pg_filedump"
-"timescaledb-utils":   "timescaledb-tools timescaledb-event-streamer"
-"ivorysql18":          "ivorysql-18 ivorysql-18-contrib"
-"ivorysql19":          "ivorysql-19"
-"agensgraph":          "agensgraph-$v"
-"pgedge":              "pgedge-$v"
-"polardb":             "polardb-$v"
-"orioledb":            "orioledb-$v"
-"orioledb-server":     "orioledb-$v"
-"openhalo":            "openhalodb-$v"
-"openhalodb":          "openhalodb-$v"
-"openhalo-19":         "openhalodb-19"
-"mimus":               "mimus-$v mimus-$v-contrib"
-"percona-core":        "percona-postgresql18,percona-postgresql18-server,percona-postgresql18-contrib,percona-postgresql18-plperl,percona-postgresql18-plpython3,percona-postgresql18-pltcl,percona-pg_tde18"
-"percona-main":        "percona-postgresql18,percona-postgresql18-server,percona-postgresql18-contrib,percona-postgresql18-plperl,percona-postgresql18-plpython3,percona-postgresql18-pltcl,percona-pg_tde18,percona-postgis35_18,percona-postgis35_18-client,percona-postgis35_18-utils,percona-pgvector_18,percona-wal2json18,percona-pg_repack18,percona-pgaudit18,percona-pgaudit18_set_user,percona-pg_stat_monitor18,percona-pg_gather"
-"ferretdb":            "ferretdb2"
-"victoria":            "victoria-metrics victoria-metrics-cluster vmutils grafana-victoriametrics-ds victoria-logs vlogscli vlagent victoria-traces grafana-victorialogs-ds"
-"vmetrics":            "victoria-metrics victoria-metrics-cluster vmutils"
-"vlogs":               "victoria-logs vlogscli vlagent"
-"vtraces":             "victoria-traces"
-```
-
-</details>
-
-
-
-**Install for another PG**
+**Target another PostgreSQL installation**
 
 `pig` will use the default postgres installation in your active `PATH`,
 but you can install extensions for a specific installation with `-v` (when using the PGDG convention),
@@ -308,7 +272,7 @@ pig ext add pg_duckdb -p /usr/lib/postgresql/16/bin/pg_config    # specify a pg1
 
 **Install a Specific Version**
 
-You can also install PostgreSQL kernel packages with:
+Use `-v` for the PostgreSQL major and `=VERSION` for the package version.
 
 ```bash
 pig install pgvector -v 18       # install pgvector for PostgreSQL 18
@@ -328,7 +292,7 @@ pig ext avail postgis pgvector  # compare packages across platforms and PostgreS
 pig ext avail                   # show the package matrix for the current host
 ```
 
-For example, on Debian 13 arm64 the current catalog lists packages for 459 of the 466 non-contrib package families. Use the named form, such as `pig ext avail pgvector`, to see which version each platform provides.
+For example, on Debian 13 arm64 the current catalog lists packages for 460 of the 467 non-contrib package families. Use the named form, such as `pig ext avail pgvector`, to see which version each platform provides.
 
 **List repositories**
 
@@ -356,13 +320,16 @@ pig sty deploy         # start deployment immediately
 pig sty status         # check declared service endpoints
 ```
 
+When generating a new inventory, `sty setup` and `sty conf` follow the installed template’s default. Pigsty 4.7.1 defaults to PG 19 for `meta`, `rich` and `ha/citus`. Select `--pg 18` for EL 8 targets. In `sty setup`, `-v` selects the Pigsty release.
+Setup preserves an existing `pigsty.yml`. To compare a new candidate, use `pig sty conf meta --pg 19 -O candidate.yml`.
+
 For custom projects, use `pig sty init`, `pig sty boot`, and `pig sty conf -g` in place of setup.
 For the slim and infra templates, use the `--playbook` suggested by setup for both preview and deployment.
 
 
 **Usage in Docker**
 
-Build the Debian 13 image from the repository root. The Dockerfile runs the installer with PIG 1.14.1 by default. To select a different release, pass `--build-arg PIG_VERSION=<version>` to `docker build`.
+The Debian 13 Dockerfile installs PIG 1.15.0 by default. Build from the repository root.
 
 ```bash
 docker build -t pig-debian:13 - < Dockerfile
@@ -413,6 +380,8 @@ $ pig build pkg timescaledb  # now you can build extension with pig!
 
 The macOS binary can query the catalog and operate on supported local files such as Pigsty inventories. PostgreSQL and extension package installation uses Linux APT/DNF repositories; use a supported Linux host for those operations.
 
+The table shows the PGDG package range. [IvorySQL 19](https://pig.pgsty.com/ext/#package-aliases) is also available on EL 8 as a standalone kernel.
+
 |   Code   | Distribution                      |  `x86_64`  | `aarch64`  |
 | :------: | --------------------------------- | :--------: | :--------: |
 | **el10** | RHEL 10 / Rocky10 / Alma10  / ... | PG 19 - 15 | PG 19 - 15 |
@@ -424,17 +393,14 @@ The macOS binary can query the catalog and operate on supported local files such
 | **d12**  | Debian 12 (`bookworm`)            | PG 19 - 15 | PG 19 - 15 |
 | **el8**  | RHEL 8 / Rocky8 / Alma8 / ...     | PG 18 - 15 | PG 18 - 15 |
 
-
-EL8 also has IvorySQL 19 packages on both architectures. The EL8 row lists standard PostgreSQL packages.
-
 --------
 
 ## About
 
-[![Author: RuohangFeng](https://img.shields.io/badge/Author-Ruohang_Feng-steelblue?style=flat)](https://blog.vonng.com/en/about)
+[![Author: RuohangFeng](https://img.shields.io/badge/Author-Ruohang_Feng-steelblue?style=flat)](https://vonng.com/en/about/)
 [![About: @Vonng](https://img.shields.io/badge/%40Vonng-steelblue?style=flat)](https://vonng.com/en/)
 [![Mail: rh@vonng.com](https://img.shields.io/badge/rh%40vonng.com-steelblue?style=flat)](mailto:rh@vonng.com)
 [![Copyright: 2018-2026 rh@vonng.com](https://img.shields.io/badge/Copyright-2026_(rh%40vonng.com)-red?logo=c&color=steelblue)](https://github.com/Vonng)
 [![License: Apache](https://img.shields.io/badge/License-Apache--2.0-steelblue?style=flat&logo=opensourceinitiative&logoColor=green)](https://github.com/pgsty/pig/blob/main/LICENSE)
 
-[![pig-meme](https://github.com/user-attachments/assets/4c2310a0-7551-4233-875f-18d0bd87a03e)](https://medium.com/@fengruohang/the-idea-way-to-deliver-postgresql-extensions-35646464bb71)
+[![pig-meme](https://github.com/user-attachments/assets/4c2310a0-7551-4233-875f-18d0bd87a03e)](https://vonng.com/en/pg/pg-ext-repo/)

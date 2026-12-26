@@ -58,7 +58,7 @@ VanBlog renders public posts as static HTML, including equations and highlighted
 
 ## What’s new
 
-**[v2.11.1](https://github.com/Mereithhh/vanblog/releases/tag/v2.11.1)** Studio now shows one post per row on tablets and desktops. [Explore the themes](https://vanblog.mereith.com/en/blog/vanblog-2-11-0)
+**[v2.13.0](https://github.com/Mereithhh/vanblog/releases/tag/v2.13.0)** Upgrades VanBlog Agent with live execution status, server-persisted multi-session history, two-tier `/compact` memory compaction, and mid-chat quick actions. [See changelog](https://vanblog.mereith.com/changelog)
 
 **[v2.8.3](https://github.com/Mereithhh/vanblog/releases/tag/v2.8.3)** hardens online update extraction and static file deletion against symlink and path traversal issues ([#637](https://github.com/Mereithhh/vanblog/issues/637)).
 

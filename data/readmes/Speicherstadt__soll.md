@@ -33,8 +33,8 @@ und DATEV-Export. Auf deinem Server, ohne Kosten pro Kopf.
 
 > [!NOTE]
 > Das Image liegt auf Docker Hub (`tristanteu/soll`) und unter `ghcr.io/speicherstadt/soll`, die Änderungen je Version
-> stehen beim [neuesten Release](https://github.com/Speicherstadt/soll/releases/latest). Was bis Soll 1.0
-> noch offen ist, steht in den [Issues](https://github.com/Speicherstadt/soll/issues).
+> stehen beim [neuesten Release](https://github.com/Speicherstadt/soll/releases/latest). Was als
+> Nächstes kommt, steht in der [Roadmap](https://soll.work/roadmap.html).
 
 ## Warum Soll?
 
@@ -58,7 +58,7 @@ Kurz je Bereich; alle Details stehen auf der verlinkten Seite der [Dokumentation
 
 | Bereich | Was Soll kann |
 |---|---|
-| ⏱️ [Stempeln](https://soll.work/stempeln.html) | Kommen, Pause und Gehen im Browser oder als PWA auf dem Handy (auch offline mit signierter Warteschlange), Nachtrag und Korrektur mit Pflichtgrund, Tag und Woche je Person mit Soll, Ist und Saldo |
+| ⏱️ [Stempeln](https://soll.work/stempeln.html) | Kommen, Pause und Gehen im Browser oder als PWA auf dem Handy (auch offline mit signierter Warteschlange), Nachtrag und Korrektur mit Pflichtgrund, Tag und Woche je Person mit Soll, Ist und Saldo; Inhaber und Planer sehen unter Heute, wer da ist und was zu tun ist |
 | 📱 [Terminal](https://soll.work/terminal.html) | Geteiltes Android-Tablet am Eingang mit PIN, QR-Code oder NFC-Karte, oder ein PC mit USB-Leser für Transponder; auch ohne Netz |
 | ⚖️ [Prüfung](https://soll.work/pruefung.html) · [Bereitschaft](https://soll.work/bereitschaft.html) · [Nacht & Sonntag](https://soll.work/nacht-sonntag.html) | Tägliche Prüfung von Höchstarbeitszeit, Pausen und Ruhezeit nach [Regelwerk](https://soll.work/regeln.html); beim Einplanen auch Nacht, Sonntag, [Mindestlohn & Minijob](https://soll.work/mindestlohn.html), [JArbSchG & MuSchG](https://soll.work/jugend-mutterschutz.html) und [Feiertagen](https://soll.work/feiertage.html) je Bundesland |
 | 🌴 [Abwesenheiten](https://soll.work/abwesenheiten.html) · [Konten](https://soll.work/konten.html) | Urlaub mit Verfallshinweis (EuGH / BAG), Krankmeldung und eAU-Frist, Kinderkrankentage, Überstundenkonto und Teamkalender |
@@ -195,8 +195,8 @@ in [AGENTS.md](AGENTS.md).
 
 Fehler und Ideen gern als [Issue](https://github.com/Speicherstadt/soll/issues). Programmieren musst du dafür nicht:
 Fehler melden, die Doku korrigieren und neue Versionen testen hilft genauso. Wer mitbauen will, sucht sich eine Aufgabe
-in den offenen Issues, ein Thema je Pull Request. Was vor einem Pull Request laufen
-muss und was er enthält, steht unter [Mitwirken](https://soll.work/mitwirken.html).
+im [Board](https://github.com/orgs/Speicherstadt/projects/11) aus, etwa mit dem Label `einstieg`, und
+kommentiert im Issue `/übernehmen`. Was vor einem Pull Request laufen muss und was er enthält, steht unter [Mitwirken](https://soll.work/mitwirken.html).
 
 ---
 

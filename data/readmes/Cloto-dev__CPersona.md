@@ -50,8 +50,9 @@ can write to as it works and read from before it acts.
 Then say *"Set up CPersona."* The plugin carries the setup skill and the hooks that remind the
 agent to recall before it acts and to store as it goes. (Claude Code 2.1.275 or later. In Codex:
 `codex plugin marketplace add Cloto-dev/cpersona`, then `codex plugin add cpersona@cpersona`.)
-If you keep memories elsewhere (ChatGPT, Gemini or Claude memory, a `MEMORY.md`, an Obsidian vault), say *"Bring my memories into CPersona."* The plugin's onboarding skill finds them, shows a
-plan, and moves or indexes them without touching the originals.
+If you keep memories elsewhere (ChatGPT, Gemini or Claude memory, a `MEMORY.md`, an Obsidian vault), say *"Bring my memories into CPersona."* The same setup skill finds them, shows a
+plan, and moves or indexes them without touching the originals. If your agents do not share a memory,
+or it stopped working, say so: the skill looks at how CPersona is connected and proposes the repair.
 
 **By hand**, in four steps:
 
@@ -70,9 +71,9 @@ uvx cpersona dashboard
 ```
 
 Step 1 and the two `EMBEDDING_*` settings are not needed where CPersona runs the embedding server
-itself: `uvx cpersona embedding install` fetches the model once you agree, and the `cembedding` package,
-in a release that has the local service, has to be installed beside `cpersona`
-([how](https://cloto-dev.github.io/CPersona/2.7/embedding-server/)).
+itself, from 2.7.0b2: `uvx cpersona@2.7.0b2 embedding install` fetches the model once you agree, and the
+entry starts `uvx` with `--from "cpersona[embedding]==2.7.0b2" cpersona`. While 2.7 is a pre-release, a
+command without a version runs 2.6, which cannot do this ([how](https://cloto-dev.github.io/CPersona/2.7/embedding-server/)).
 
 [Getting Started](https://cloto-dev.github.io/CPersona/getting-started/) covers the other clients,
 Windows, containers, and the short policy block that makes every future session use the memory.
@@ -136,7 +137,7 @@ Bug fixes, tests and documentation can be sent as a pull request straight away. 
 database schema, the tool contracts or the tool list, open an issue first.
 [CONTRIBUTING.md](https://github.com/Cloto-dev/cpersona/blob/master/CONTRIBUTING.md) has the setup —
 no embedding server is needed to run the
-**~5,700 test functions** — and the three checks CI runs.
+**~6,300 test functions** — and the three checks CI runs.
 
 Questions and ideas are welcome in [Discussions](https://github.com/Cloto-dev/cpersona/discussions).
 A sentence in the docs that confused you is worth reporting too: it is a defect of its own.

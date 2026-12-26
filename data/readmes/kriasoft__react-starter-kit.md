@@ -44,11 +44,11 @@ React Starter Kit is proudly supported by these amazing sponsors:
 │   ├── ui/                 shadcn/ui components (new-york style)
 │   ├── db/                 Drizzle ORM schemas, migrations, and seed data
 │   ├── email/              React Email templates
-│   ├── core/               Shared code (empty until something is shared)
+│   ├── core/               Code shared by the app and the API
 │   ├── ws-protocol/        WebSocket message template, not used by the apps
 │   └── typescript-config/  Shared tsconfig.json presets
 ├── infra/                  Terraform (Hyperdrive, optional R2 storage)
-├── docs/                   VitePress documentation and architecture decision records
+├── docs/                   Documentation and architecture decision records
 └── scripts/                Repository scripts, such as the deploy
 ```
 
@@ -92,7 +92,7 @@ Then install the dependencies, create the database and apply the migrations:
 bun run setup
 ```
 
-Optionally, add sample data with `bun db:seed`.
+Optionally, add sample data with `bun db:seed`: an organization with [users to sign in as](https://reactstarter.com/database/seeding#who-is-who).
 
 Put any other credentials, such as Google or Stripe keys, in `.env.local` as well: `.env` is committed and holds only shared defaults.
 
@@ -115,6 +115,10 @@ This starts all three apps. To start one, use `bun app:dev`, `bun api:dev` or `b
 If a port is taken, `bun dev` stops with an error. [Change the port](https://reactstarter.com/getting-started/environment-variables#application) in `.env.local`. A linked Git worktree gets its own ports and database; see [Worktrees](https://reactstarter.com/getting-started/worktrees).
 
 To sign in, open the React app, choose **Continue with email**, and enter any email address. Then enter the six-digit code printed in the terminal (`OTP code for …`).
+
+## Make It Yours
+
+Ask your coding agent to run the `make-it-yours` skill (`/make-it-yours` in Claude Code or `$make-it-yours` in Codex). It replaces the kit's name, domains, marketing copy and repository files with your own, and lists what only you can finish. The [Quick Start guide](https://reactstarter.com/getting-started/quick-start#make-it-yours) has the same steps to follow by hand.
 
 ## Keep Your Project Updated
 

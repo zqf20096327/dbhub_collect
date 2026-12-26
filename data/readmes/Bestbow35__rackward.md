@@ -80,7 +80,7 @@ temporary one, deleted on exit (`-data DIR` keeps it, `-listen ADDR` changes the
 |---|---|
 | **Notes and recovery** | Notes and runbooks that link to each other, to devices and to services, with *linked from* lists, review dates that flag stale ones, and an export as plain Markdown files; what goes down with a device; a printable disaster-recovery document. |
 | **Assets and labels** | Purchases, warranties and where credentials are kept; QR labels for devices, cables and ports. |
-| **Showcase** | Pictures of your map or racks with names and addresses replaced, and public read-only links you can revoke. |
+| **Showcase** | Pictures of any tab as it really looks, with names and addresses replaced, and public read-only links you can revoke. |
 
 **Connect it**
 
@@ -134,7 +134,8 @@ bash -c "$(curl -fsSL https://github.com/Bestbow35/rackward/releases/latest/down
 ```
 
 Releases come with static binaries for linux/amd64 and linux/arm64 and a `SHA256SUMS` file, which
-the installer checks, plus the license files.
+the installer checks, plus the license files. From v1.19.0 GitHub also signs who built them:
+`gh attestation verify rackward-linux-amd64 --repo Bestbow35/rackward`.
 
 The installer puts in `/usr/local/bin/rackward`, a `rackward` system user, `/etc/rackward/config.yaml`
 (sources and settings), `/etc/rackward/rackward.env` (secrets) and the

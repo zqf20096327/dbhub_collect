@@ -95,7 +95,7 @@ keyboard, from the first field of an invoice to the last row of a report:
 | --- | --- |
 | **Ctrl+K** | Quick Search: go to any entry, list, report or page by typing its name |
 | **F4 to F9** | Start a new entry: F8 a sales invoice, F9 a purchase invoice, F5 and F6 payments, F7 a journal entry, F4 a contra entry |
-| **Shift+H** | Hide or show the sidebar; Alt+S moves through it with the arrows |
+| **Shift+H** | Hide or show the sidebar; Alt+H shrinks it to its icons, and Alt+S moves through it with the arrows |
 | **Ctrl+R** | Repeat the narration of your last entry |
 | **Alt+F2** | Set the dates every report opens with |
 | **Enter** | Go to the next field, and in a table, fill a row and start the next. Past the last field, Enter saves |
@@ -228,7 +228,7 @@ can switch without losing anything:
   carry on, with no export or import, and Frappe Books can still open it afterwards. A
   file last opened by an older version needs opening once in v0.36.0 first.
 - **The same accounting, with fixes.** The ledger is checked against Frappe Books, and
-  [89 of its bugs are fixed](docs/BOOKS-BUGS.md). Every difference is in
+  [90 of its bugs are fixed](docs/BOOKS-BUGS.md). Every difference is in
   [docs/DEVIATIONS.md](docs/DEVIATIONS.md).
 - **Not carried over:** ERPNext sync.
 

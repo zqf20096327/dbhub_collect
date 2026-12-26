@@ -25,10 +25,10 @@ Crafted using Zig, a versatile, modern, compiled programming language, `zcached`
 - **Concurrent I/O**: Networking uses Zig's `std.Io.net` interface with cancellable connection tasks and backpressure. TLS uses OpenSSL memory BIOs, so encrypted socket traffic also goes through `std.Io`.
 - **TLS Support**: Ensures secure data transmission with encryption, protecting data integrity and confidentiality during client-server communication.
 
-The runtime uses a custom Zig 0.17.1 `std.Io` reactor: kqueue on macOS and
-io_uring on Linux. Each `workers` entry creates an OS thread with its own
+The runtime uses a custom Zig 0.17.1 `std.Io` reactor: kqueue on macOS,
+io_uring on Linux, and IOCP/overlapped WinSock I/O on Windows. Each `workers` entry creates an OS thread with its own
 reactor; its connections run as cooperative fibers, not individual OS threads.
-`max_clients` limits connections per worker. Filesystem/platform services
+`max_clients` limits accepted connections globally. Filesystem/platform services
 remain synchronous; see [network architecture](docs/internals/network_architecture.md)
 for ownership, copying, cancellation, and platform requirements.
 
@@ -365,11 +365,12 @@ scoped with `defer`; background tasks stop before the resources they reference
 are released. The socket transport is shared by plaintext and TLS, and buffered
 stream reading uses `std.Io.Reader`.
 
-The network server owns supervision, accept loops, and connection tasks in one
-module, without separate listener objects. Each accept loop keeps its own
-`max_clients` semaphore, preserving the per-worker limit. Socket listening and
-TLS setup remain in the reusable `StreamServer` transport, while access checks
-are a stateless function.
+The main evented runtime owns the sole accept loop. Accepted sockets are
+distributed round-robin through bounded worker inboxes, after which TLS and
+request handling run only on the selected worker's reactor. The main acceptor keeps one global `max_clients` semaphore, so accepted,
+queued, handshaking, and active connections share one aggregate limit. Socket
+listening and TLS setup remain in the reusable `StreamServer` transport, while
+access checks are a stateless function.
 The runtime manages worker threads and backend lifetimes. Network tasks receive
 `std.Io` explicitly, and accepted streams retain it for plaintext/TLS operations.
 
@@ -394,8 +395,9 @@ shard still uses its own allocator.
 
 ## Release verification
 
-Versioned Git tags trigger release archives for Linux x86_64 and macOS ARM64.
-Plaintext and TLS server binaries are included in each archive.
+Versioned Git tags trigger release archives for Linux x86_64/aarch64, macOS
+x86_64/aarch64, and Windows x86_64/aarch64. Plaintext binaries are available on
+all targets, including TLS server binaries and C/Zig clients.
 
 Verify a downloaded archive against the release manifest:
 
@@ -407,10 +409,18 @@ Always verify `SHA256SUMS` itself through the GitHub Release UI or another
 trusted source before trusting the individual archive hashes.
 
 ## Documentation
+- Start with the [user guide](docs/user_guide.md) and the
+  [operations guide](docs/operations.md).
+- For supported operating systems and build requirements, see
+  [platforms.md](docs/platforms.md).
+- For pre-1.0 to 1.0 migration, see [migration.md](docs/migration.md).
+- For benchmark methodology and regression limits, see
+  [benchmarking.md](docs/benchmarking.md).
 - For the 1.0.0 development roadmap, see the [roadmap](docs/roadmap.md).
 - For compatibility guarantees, see the
   [backward-compatibility policy](docs/compatibility.md).
-- For release history, see the [release_history.md](docs/release_history.md)
+- For release notes, see [CHANGELOG.md](CHANGELOG.md) and the
+  [release history](docs/release_history.md).
 - For building/installation process please refer to the [installation.md](docs/installation.md)
 - For supported types and their encodings, see the [types.md](docs/internals/types.md)
 - For supported commands, see the [commands.md](docs/internals/commands.md)

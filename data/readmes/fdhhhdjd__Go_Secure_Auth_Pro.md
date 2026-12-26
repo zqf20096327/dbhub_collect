@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://profile-forme.com/" target="_blank">
+  <a href="https://codewebkhongkho.com/" target="_blank">
     <img src="https://res.cloudinary.com/ecommerce2021/image/upload/v1659065987/avatar/logo_begsn1.png" width="300" alt="Profile Forme">
   </a>
 </p>
@@ -8,7 +8,7 @@
   <a href="https://www.linkedin.com/in/tai-nguyen-tien-787545213/">
     <img src="https://img.icons8.com/color/48/000000/linkedin-circled--v1.png" alt="LinkedIn">
   </a>
-  <a href="https://profile-forme.surge.sh">
+  <a href="https://codewebkhongkho.com">
     <img src="https://img.icons8.com/color/48/000000/internet--v1.png" alt="Profile Website">
   </a>
   <a href="tel:0798805741">

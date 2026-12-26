@@ -37,7 +37,7 @@ English | [简体中文](README_ZH.md)
 
 | Platform | Hub / CLI / Billing / MCP App | Background Service | Multi-Profile | Status |
 | :--- | :---: | :---: | :---: | :--- |
-| **macOS** (`arm64` / `amd64`) | Yes | LaunchAgent (`io.agymate.hub`) | Yes (`~/Applications` launcher) | **Tier 1** |
+| **macOS** (`arm64` / `amd64`) | Yes (Core/Hub pure Go; Dock helper needs Xcode CLT + Accessibility) | LaunchAgent (`io.agymate.hub`) | Yes (`~/Applications` launcher) | **Tier 1** |
 | **Linux** (`amd64` / `arm64`) | Yes | `systemd --user` (`agymate.service`) | Yes | **Tier 1** |
 | **Windows** (`amd64` / `arm64`) | Yes (Pure Go; plugin `run-mcp.sh` requires Git Bash or WSL) | Manual (`agymate serve`) | Experimental | **Beta** |
 
@@ -75,9 +75,14 @@ make install
 ```bash
 agymate setup --dry-run      # Preview every file & service path before writing anything
 agymate setup --minimal      # Hub + background service only (skip Antigravity Hooks/Plugin/Sidecar)
-agymate uninstall            # Cleanly remove service, AgyMate hook key, Sidecar & plugins (keeps user config)
+agymate uninstall            # Remove service/hooks/sidecar/plugins plus /Applications/AgyMate.app, launchers & logs (keeps config)
+agymate uninstall --keep-app # Same, but keep the desktop app and launchers
 agymate uninstall --purge    # Also remove ~/.config/agymate and ~/.local/share/agymate
 ```
+
+> **macOS desktop downloads**: Releases include both `AgyMate_<ver>_darwin_arm64.zip` and `AgyMate_<ver>_darwin_amd64.zip`. Maintainers can enable Developer ID signing and notarization with the `MACOS_CERTIFICATE_P12`, `MACOS_CERTIFICATE_PASSWORD`, `MACOS_SIGN_IDENTITY`, `APPLE_ID`, `APPLE_TEAM_ID` and `APPLE_APP_PASSWORD` repository secrets. Without them the app is ad-hoc signed: if macOS reports an unidentified developer, right-click the app → Open, or run `xattr -dr com.apple.quarantine /Applications/AgyMate.app`. CLI installs are unaffected.
+
+> **First native Dock run on macOS**: `agymate dock` compiles the embedded Swift Accessibility helper with `swiftc` on first use. Install Xcode Command Line Tools (`xcode-select --install`) and grant Accessibility permission to your terminal/host app and `gemini-ax-helper` under System Settings → Privacy & Security → Accessibility.
 
 ---
 
@@ -124,7 +129,9 @@ agymate config set webhook.url "https://hooks.slack.com/services/..."
 ```bash
 # Setup, configuration & daemon
 agymate setup [--dry-run | --minimal | --no-hooks | --no-sidecar | --no-plugin | --with-magpie]
-agymate uninstall [--dry-run | --purge]
+agymate uninstall [--dry-run | --purge | --keep-app]
+agymate update-agy [--apply]                          # Diagnose/apply official Antigravity updates
+agymate fleet [status|guardian|gc|nightshift]          # Native Dock ops control plane
 agymate config path | show [--unmasked] | set <key> <val> | reset --yes
 agymate service status | install | restart | uninstall
 agymate serve [--addr 127.0.0.1:3778]
@@ -173,6 +180,20 @@ agymate dock steer --conv-id <conv_id> --dir <project-dir> --text "Switch focus 
 agymate dock conv-health --conv-id <conv_id> [--json]
 agymate dock rename-conv --conv-id <conv_id> --title "<title>"
 agymate dock mcp                                      # Zero-dependency Pure Go stdio MCP server
+agymate dock batch --spec tasks.json [--watch]        # Native concurrent batch (Hub-owned)
+agymate dock watch --batch <batch-id> [--json]        # Wait for a batch or task set
+agymate dock cancel --task <task-id> | --batch <id>   # Cancel a native task/batch
+agymate dock status --fleet [--json]                  # Merged native + legacy GeminiDock view
+agymate dock migrate-legacy [--dry-run]               # Import /tmp GeminiDock state into persistent native state
+agymate dock install-shim [--dry-run]                 # Route geminidock/grun/gswarm entirely to native AgyMate
+agymate dock chat --prompt "..." [--dir] [--out]      # Lightweight chat, reads assistant reply
+agymate dock media --kind image|video|music --prompt "..." --out-dir <dir>
+agymate dock research --topic "..." --out-dir <dir> [--watch]
+agymate dock gc [--max-age-hours 72] [--keep 50] [--dry-run]
+agymate dock guardian status|approve-all|loop|install|mode|policy
+agymate dock list tools|models|notebooks|gems|library|scheduled
+agymate swarm init|validate|run|status|board|merge|resume|clean
+agymate nightshift recipes|run|schedule|history
 
 # Health audit, cache & floating window HUD
 agymate launch [workspace] [--ide] [--no-cdp] [--restart] [--install-app]   # Launch official Antigravity with floating HUD

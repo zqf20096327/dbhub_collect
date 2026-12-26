@@ -7,7 +7,7 @@
 <p align="center">
   <b>WhatsApp for your desktop, built with Rust and GPUI.</b><br>
   An unofficial native client for Windows, Linux and Apple Silicon Macs.<br>
-  <a href="#install">Install</a> · <a href="#whats-new-in-172">What’s new</a> · <a href="#everything-velo-does">Features</a> · <a href="docs/building.md">Build from source</a>
+  <a href="#install">Install</a> · <a href="#whats-new-in-172">What’s new</a> · <a href="#everything-velo-does">Features</a> · <a href="docs/building.md">Build from source</a> · <a href="https://discord.gg/BaYD2g4WCP">Discord</a>
 </p>
 
 <p align="center">
@@ -17,6 +17,7 @@
   <img alt="Written in Rust" src="https://img.shields.io/badge/made%20with-Rust-DEA584">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-0EA5E9"></a>
   <a href="https://github.com/Ruchin-Audichya/velo/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Ruchin-Audichya/velo?style=flat&color=F59E0B"></a>
+  <a href="https://discord.gg/BaYD2g4WCP"><img alt="Join the Velo Discord" src="https://img.shields.io/badge/Discord-join%20the%20chat-5865F2?logo=discord&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -50,6 +51,21 @@
 **Already using Velo?** Windows and Linux offer the update inside the app, and you choose when to install it. On a Mac, replace Velo in Applications using the new disk image. You stay signed in, and **What's new** is always in Advanced settings.
 
 [Release notes and downloads](https://github.com/Ruchin-Audichya/velo/releases/tag/v1.7.2) · [Full changelog](CHANGELOG.md)
+
+### Coming in 1.7.3
+
+Finished and in the code already, so you can try it today by [building from source](docs/building.md).
+
+| | What you'll get |
+| --- | --- |
+| **Voice typing** | Speak and your words turn into text on your own computer. Nothing is sent anywhere. |
+| **Albums, links and places** | Photos sent together sit in one grid, links show a preview, and locations show as a card. |
+| **See who** | Who reacted, who voted in a poll, who has seen your message, and a face beside each person in a group. |
+| **A new look, if you want it** | Doodle wallpapers, see-through windows in any theme, and your computer's own accent colour. |
+| **Tidier chats** | Messages sent in a row read as one group, and replies quote clearly. Double-click beside a message to reply. |
+| **Fixes** | Velo starts on Windows PCs without the Visual C++ runtime, group calls stop ringing when they end, and group ticks turn blue only when everyone has read. |
+
+Much of this comes from people who sent a pull request: [@wachi35676](https://github.com/wachi35676), [@ok-rupesh](https://github.com/ok-rupesh) and [@yugdabgar21](https://github.com/yugdabgar21). Thank you! [Yours could be next](#contribute-to-velo-).
 
 ## Highlights
 
@@ -242,7 +258,7 @@ Keyboard-first (Ctrl+Shift+P command palette, Ctrl+N new chat, Alt+↑↓ betwee
 <img src="assets/readme/lock.svg" width="36" align="left" alt="">
 
 **Private by design**<br>
-End-to-end encrypted, exactly like WhatsApp Web. Your chats are stored only on your computer, logs leave out personal data, and nothing is sent anywhere except to WhatsApp.
+End-to-end encrypted, exactly like WhatsApp Web. Your chats are stored only on your computer, logs leave out personal data, and nothing goes anywhere except to WhatsApp, apart from link previews: when you type a link, Velo opens that site for its title and picture. You can turn that off in Settings > Privacy.
 
 </td>
 </tr>
@@ -352,7 +368,7 @@ What changed in each version is in the **[release notes](https://github.com/Ruch
 ## Is it safe?
 
 - **Your messages stay end-to-end encrypted.** Velo is a *linked device*, exactly like WhatsApp Web, and your phone stays in charge.
-- **Your data stays on your computer.** Nothing is sent anywhere except to WhatsApp itself. The only other request Velo makes is the update check, which reads this project's public release page and sends nothing about you.
+- **Your data stays on your computer.** Your messages go nowhere except to WhatsApp itself. Velo makes two other requests: the update check, which reads this project's public release page and sends nothing about you, and link previews, which open a site when you type a link to it. Links you receive are never opened for a preview, and Settings > Privacy turns the rest off.
 - **Open source, start to finish.** Everything in the installer is built from this repository by a public script.
 - **The honest part:** Velo is *unofficial*. WhatsApp's terms don't love third-party clients, so there is a small but real chance WhatsApp restricts an account that uses one. Use it at your own risk.
 
@@ -476,7 +492,7 @@ Yes, on Apple Silicon (M1 and later): see [Install → Mac](#mac-apple-silicon).
 It's short for *velocity*. Also, all the good names were taken by companies with lawyers.
 
 **I found a bug.**
-Of course you did. Please [open an issue](https://github.com/Ruchin-Audichya/velo/issues/new/choose) and say what you did, what you expected and what happened.
+Of course you did. Please [open an issue](https://github.com/Ruchin-Audichya/velo/issues/new/choose) and say what you did, what you expected and what happened. If you'd rather just talk it through, come to the [Velo Discord](https://discord.gg/BaYD2g4WCP).
 
 ## Credits
 

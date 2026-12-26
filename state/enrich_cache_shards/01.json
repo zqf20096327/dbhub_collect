@@ -4,7 +4,7 @@
   "commit_7d": 3,
   "rel_ver": "v0.3.2",
   "rel_pub": "2025-10-22",
-  "rel_days": 429,
+  "rel_days": 430,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -83,21 +83,30 @@
   "sec_ids": [],
   "contrib_n": 16,
   "lang": {},
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "zblogcn/zblogphp": {
   "commit_90d": 41,
   "commit_7d": 0,
   "rel_ver": "v1.8.0.4025",
   "rel_pub": "2026-12-04",
-  "rel_days": 21,
+  "rel_days": 22,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 0,
+  "sec_n": 2,
   "sec_worst": null,
-  "sec_last": null,
-  "sec_ids": [],
+  "sec_last": "2026-12-15",
+  "sec_ids": [
+   "GHSA-g997-c7r8-m7xh(-,medium)",
+   "GHSA-9mwv-g8wg-jj69(-,medium)"
+  ],
   "contrib_n": 21,
   "lang": {
    "PHP": 48,
@@ -106,13 +115,15 @@
    "JavaScript": 9,
    "Hack": 4
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261222",
-   "release": "20261222"
+   "release": "20261222",
+   "security": "20261226"
   },
   "etag": {
-   "release": "W/\"d6625464047d3d81b1304eddbe40f31434a7ee9158f1177514f79db27387b484\""
+   "release": "W/\"d6625464047d3d81b1304eddbe40f31434a7ee9158f1177514f79db27387b484\"",
+   "security": "W/\"c203babd8ebe2dacadada5fa3727df1bea7d60fc26af0713cb886cdf4136a390\""
   },
   "rel_dates": [
    "2026-12-04",
@@ -162,10 +173,10 @@
   ]
  },
  "strelov1/freehire": {
-  "commit_90d": 2420,
-  "commit_7d": 115,
-  "rel_ver": "deploy-20261225-2143",
-  "rel_pub": "2026-12-25",
+  "commit_90d": 2529,
+  "commit_7d": 165,
+  "rel_ver": "extension-v0.1.17",
+  "rel_pub": "2026-12-26",
   "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
@@ -174,7 +185,7 @@
   "sec_worst": null,
   "sec_last": null,
   "sec_ids": [],
-  "contrib_n": 12,
+  "contrib_n": 40,
   "lang": {
    "Go": 74,
    "TypeScript": 13,
@@ -182,99 +193,100 @@
    "HTML": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261225",
-   "security": "20261126"
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226"
   },
   "rel_notes": [
    {
-    "t": "deploy-20261225-2143",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5895 perf(search): index the first wave of a run in one pass, not two\n- #5898 test(sources): share the helpers that load pages in adapter tests\n\n## How it was verified\n- Pre-flight: CI on the target commit 23 success, 7 skipped, 0 failed. No migrations, no search settings change, no new cmd, no new env vars, no new routes.\n- After the flip: the live color serves the target commit, nginx workers reloaded (0 emerg), mail daemon on the new build. /jobs, /pricing, /companies 200 with and without c"
+    "t": "extension-v0.1.17",
+    "d": "2026-12-26",
+    "n": "Automated build from commit 34835488a0d06fe81d37cdaa8310496ee1696d74."
    },
    {
-    "t": "deploy-20261225-2027",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5890 fix(shine): close postings that are over though the sitemaps still list them\n\n## How it was verified\n- Pre-flight: CI green on the target (24 success, 6 skipped, 0 failed). No migrations, no search index settings, no new binaries, no new environment variables, no new routes. Waited 10 minutes for host load to drop under 20.\n- After the flip: the live color serves the target commit, the web server reloaded (new workers at the flip second), daemons and the crawl host run the new build. /job"
+    "t": "deploy-20261226-2031",
+    "d": "2026-12-26",
+    "n": "## Changes\n- #5955 docs(telemetry): say how to find a page crash by the code on the screen\n\n## How it was verified\n- Pre-flight: CI green on the target commit (all checks success or skipped); no migrations, no Meilisearch attribute changes, no new commands, no new routes, no new environment variables.\n- After the flip: the live color serves the target commit, the other holds the previous build; nginx reloaded with new workers, no emergency errors; the mail daemon runs from the new build.\n- Routes: /health 2"
    },
    {
-    "t": "deploy-20261225-1944",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5887 fix(support): match a charge to the price the customer pays\n\n## How it was verified\n- Pre-flight: CI green on the target (23 success, 7 skipped, 0 failed); no migrations, no Meilisearch settings, no new cmd/, no new env vars, no new routes; core load 24.9 waited down to 18.2 before starting.\n- After the flip: the live color serves the target, the previous color holds the previous build, nginx workers reloaded, daemons on the new build.\n- Pages: /jobs, /pricing, /companies 200 with and wit"
+    "t": "deploy-20261226-1944",
+    "d": "2026-12-26",
+    "n": "## Changes\n- #5952 fix(ingest): keep dualoo and karriereat crawling on quiet days\n\n## How it was verified\n- Pre-flight: CI green on the target (all check runs success or skipped); no migrations, no Meilisearch attribute changes, no new cmd/, no new routes, no new env vars; no release or dump running, load 13, no invalid indexes.\n- After the flip: the live color serves cc44d380c and the other the previous build; nginx reloaded (new workers, no emerg); daemons run from the new build.\n- Pages and API: /health "
    },
    {
-    "t": "deploy-20261225-1909",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5894 feat(queue-metrics): say how old the public catalogue figures are\n\n## How it was verified\n- Pre-flight: CI green on the target (24 success, 6 skipped, 0 failed). No migrations, no search settings changes, no new binaries, no new environment variables, no new routes. Release started at load 16, no pending releases or dumps, 0 invalid indexes.\n- After the flip: the live color serves the target commit, the other color the previous build; nginx reloaded with new workers and no errors; backgro"
+    "t": "deploy-20261226-1905",
+    "d": "2026-12-26",
+    "n": "## Changes\n- #5951 fix(messaging): read a conversation's limit like every other list\n\n## How it was verified\n- pre-flight: CI green on 86ae3180c (all check runs success or skipped); no migrations, no Meilisearch changes, no new cmd, no new routes, no new env vars; no release or backup running, no invalid indexes, host load 11.8.\n- after the flip: the live color serves 86ae3180c, the previous build stays on the other color; nginx reloaded with new workers, no emerg; the mail daemon runs the new binary.\n- #59"
    },
    {
-    "t": "deploy-20261225-1841",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5893 fix(collections): follow the Lightspeed and Danish Fast-track lists to their new pages\n\n## How it was verified\n- Pre-flight: CI green on the target (23 success, 7 skipped, 0 failed). No migrations, no search settings changes, no new commands, no new env vars, no new routes. Pause flag off, no invalid indexes, no release or backup running, host load under the limit.\n- After the flip: the live color serves the target commit, the previous color holds the previous build, nginx reloaded with f"
+    "t": "deploy-20261226-1821",
+    "d": "2026-12-26",
+    "n": "## Changes\n- #5948 fix(jobs): limit the length of a posting's location\n- #5949 fix(deps): lift vite, domutils, css-what and postcss-selector-parser past new advisories\n- #5950 fix(events): open the pages of events that repeat a theme\n\n## How it was verified\n- Pre-flight: CI green on e472e87fb (every check success or skipped as no changes); no migrations, no Meilisearch attribute changes (settings drift 0), no new cmd, no new routes, no new env vars; no release or backup running, pause switch off, no invalid"
    },
    {
-    "t": "deploy-20261225-1743",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5892 test(sources): replace 578 copies of one test with a table (tests, three docs, one comment; no runtime code)\n\n## How it was verified\n- Pre-flight: CI on the target commit green (33 success, 7 skipped, 0 failed). No migrations, no search index setting changes, no new binaries, no new environment variables, no new routes.\n- After the flip: the live color serves the target commit, the previous build is kept as the other color; nginx reloaded with fresh workers and no emerg; mail-ingest, enri"
+    "t": "deploy-20261226-1757",
+    "d": "2026-12-26",
+    "n": "- #5947 test(db): vacuum until the jobs heap is all-visible"
    },
    {
-    "t": "deploy-20261225-1544",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5888 fix(close-chronic-boards): close every emptied board, not the same oldest 10,000 (the safety-net closer now counts boards it closed on, not boards it read, so boards behind the oldest ones are reached; board lists are uncapped; no migrations)\n- #5889 docs: remove finished plans, reviews and duplicate diagrams (docs only; one comment path in ScalarReference.svelte)\n- #5891 test: cut styles and scripts nobody reads out of saved pages (test fixtures only)\n\n## How it was verified\n- No migrati"
+    "t": "deploy-20261226-1654",
+    "d": "2026-12-26",
+    "n": "## Changes\n- #5943 refactor(api): drop copied helpers and repeated set-up from the handlers\n- #5944 refactor(web): drop duplicate blocks, dead code and repeated tests\n- #5945 refactor(billing): use the shared time, slice and test helpers\n\n## How it was verified\n- Pre-flight: CI green on the target commit. Flags: no migrations, no Meilisearch settings change (drift 0 before and after), no new cmd, no new routes, no new env vars. No other release or dump running, pause flag off, no invalid indexes, host load "
    },
    {
-    "t": "deploy-20261225-1356",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5873 fix(ingest): close what eFinancialCareers, Just Join IT, RocketJobs and Built In stopped listing\n- #5883 fix(auto-apply): end an interrupted submission and show an attempt that stopped early\n- #5884 fix(social-digest): publish only a day the view rollup has finished\n\n## How it was verified\n- Pre-flight: CI green on e3b799ddd (10 check runs, all success); no migrations, no search index settings, no new commands, no new environment variables, no new routes; nothing running that blocks a rel"
+    "t": "deploy-20261226-1612",
+    "d": "2026-12-26",
+    "n": "- Release: one attempt, 10.5 min, exit 0. After the flip: live color serves 7862b9d2d, previous color holds 56d7dbabf, nginx workers newer than the flip, no emerg, daemons run the new build."
    },
    {
-    "t": "deploy-20261225-1204",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5879 fix(billing): stop charging customers who cancelled or deleted their account\n\n## How it was verified\n- Pre-flight: CI green on the target commit (all check runs success or skipped). Flags: no migrations, no Meilisearch settings change, no new cmd/ binary, no new env var, no new route or nginx change; the only web change is new text on the existing delete-account page.\n- Baseline before the release: API 220 rps, 5xx share 0.0001, p95 0.469 s, nginx 5xx 0.006/s, 504 0.012/s, smoke 15/15.\n- "
+    "t": "deploy-20261226-1513",
+    "d": "2026-12-26",
+    "n": "## Changes\n- #5920 web keeps what another tab saved in the profile's roles and skills\n- #5941 agent search reads the country of a named city as it was meant\n- #5940 API bounds the offset and numeric settings to 32 bits\n\n## How it was verified\n- Pre-flight: CI green on the target commit (all check runs success); no migrations, no search index settings changes, no new binaries, no new routes, no new settings.\n- After the flip: live build serves the target commit, web serves the new build, web server reloaded,"
    },
    {
-    "t": "deploy-20261225-0516",
-    "d": "2026-12-25",
-    "n": "## Changes\n- #5878 show the posting day the source stated in every time zone\n- #5874 quality-audit: leave aggregator boards out of the successor pass\n- #5870 ingest: close dead postings and read boards that five sources got wrong\n- #5867 sources: read whole Arbeitsagentur fields instead of the last 7 days\n- #5872 scrapling-fetch: stop adding a Google Referer that walls refuse\n\n## How it was verified\n- Pre-flight: CI green on 0a4d5f7b8 (9 of 9 workflow runs); no migrations, no Meilisearch settings change, no"
+    "t": "deploy-20261226-1435",
+    "d": "2026-12-26",
+    "n": "- After the flip: both colors hold the expected builds (new live, previous one standby), nginx reloaded with 0 errors, daemons run the new build; /health, /jobs, /pricing, /companies, /api/v1/jobs 200; /auth/me and /me/feed 401."
    }
   ],
   "etag": {
-   "release": "W/\"601f9882aea8c0282de8a8ed592ea653fedc629c6d03e740adf6f665976b5655\"",
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
+   "release": "W/\"9a422d0f26e594d812236d85e8a59805881af95b7b4fc1085ba3e77cf8975715\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-26",
    "2026-12-25",
-   "2026-12-25",
-   "2026-12-25",
-   "2026-12-25",
-   "2026-12-25",
-   "2026-12-25",
-   "2026-12-25",
-   "2026-12-25",
-   "2026-12-25",
-   "2026-12-25",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-23",
-   "2026-12-21",
-   "2026-12-21",
-   "2026-12-19",
-   "2026-12-19",
-   "2026-12-19",
-   "2026-12-19",
-   "2026-12-19",
-   "2026-12-18",
-   "2026-12-18",
-   "2026-12-18",
-   "2026-12-18",
-   "2026-12-18",
-   "2026-12-18",
-   "2026-12-17",
-   "2026-12-17",
-   "2026-12-17",
-   "2026-12-17"
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-25"
   ]
  },
  "proofrock/ws4sqlite": {
@@ -282,7 +294,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.16.6",
   "rel_pub": "2025-10-31",
-  "rel_days": 420,
+  "rel_days": 421,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -298,7 +310,13 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "planetopendata/awesome-sqlite": {
   "commit_90d": 0,
@@ -311,14 +329,20 @@
   "sec_ids": [],
   "contrib_n": 28,
   "lang": {},
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "caiopizzol/cnpj-data-pipeline": {
   "commit_90d": 51,
   "commit_7d": 38,
   "rel_ver": "v1.41.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 8,
+  "rel_days": 9,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -332,13 +356,15 @@
    "Just": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261220",
-   "release": "20261220"
+   "release": "20261220",
+   "security": "20261226"
   },
   "etag": {
-   "release": "W/\"17bd501a10744a17e35be6f9e498318228d923b19b80a6a44886d04a59814096\""
+   "release": "W/\"17bd501a10744a17e35be6f9e498318228d923b19b80a6a44886d04a59814096\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
    "2026-12-17",
@@ -405,7 +431,7 @@
   "commit_7d": 7,
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-12-19",
-  "rel_days": 6,
+  "rel_days": 7,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -420,9 +446,10 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "etag": {
-   "release": "W/\"ae3d2c4fc38259dc4592bf9ac61a1a732052fad1971d0e223e61d647d92be175\""
+   "release": "W/\"ae3d2c4fc38259dc4592bf9ac61a1a732052fad1971d0e223e61d647d92be175\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
    "2026-12-19",
@@ -460,7 +487,8 @@
   ],
   "dim_ts": {
    "commit": "20261220",
-   "release": "20261220"
+   "release": "20261220",
+   "security": "20261226"
   }
  },
  "crossdb-org/crossdb": {
@@ -468,7 +496,7 @@
   "commit_7d": 0,
   "rel_ver": "0.14.0",
   "rel_pub": "2025-05-21",
-  "rel_days": 583,
+  "rel_days": 584,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -484,7 +512,13 @@
    "Makefile": 1,
    "Go": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "tailscale/sqlite": {
   "commit_90d": 2,
@@ -501,14 +535,16 @@
    "Go": 2,
    "Shell": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "etag": {
-   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [],
   "dim_ts": {
    "commit": "20261220",
-   "release": "20261220"
+   "release": "20261220",
+   "security": "20261226"
   },
   "rel_n90": 0
  },
@@ -517,7 +553,7 @@
   "commit_7d": 0,
   "rel_ver": "2.1.0",
   "rel_pub": "2020-01-10",
-  "rel_days": 2541,
+  "rel_days": 2542,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -529,14 +565,20 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "bandprotocol/bandchain": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v1.3.0",
   "rel_pub": "2021-04-21",
-  "rel_days": 2074,
+  "rel_days": 2075,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -552,14 +594,20 @@
    "Solidity": 5,
    "Rust": 3
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "heapwolf/ldb": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "2.3.0",
   "rel_pub": "2018-10-22",
-  "rel_days": 2986,
+  "rel_days": 2987,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -572,14 +620,20 @@
    "C++": 91,
    "Makefile": 9
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "turing-db/turingdb": {
   "commit_90d": 1568,
   "commit_7d": 134,
   "rel_ver": "v3.1",
   "rel_pub": "2026-11-09",
-  "rel_days": 46,
+  "rel_days": 47,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -595,7 +649,7 @@
    "Shell": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "rel_notes": [
    {
     "t": "v3.1",
@@ -620,10 +674,12 @@
   ],
   "dim_ts": {
    "commit": "20261215",
-   "release": "20261215"
+   "release": "20261215",
+   "security": "20261226"
   },
   "etag": {
-   "release": "W/\"f36c94df5e00b4067210ec7a896c041583147e490b3d7e5771df205b7f162274\""
+   "release": "W/\"f36c94df5e00b4067210ec7a896c041583147e490b3d7e5771df205b7f162274\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
    "2026-11-09",
@@ -636,7 +692,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.1",
   "rel_pub": "2025-09-05",
-  "rel_days": 476,
+  "rel_days": 477,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -685,7 +741,7 @@
   "commit_7d": 0,
   "rel_ver": "0.40.1",
   "rel_pub": "2026-05-04",
-  "rel_days": 235,
+  "rel_days": 236,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -707,7 +763,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.9.0",
   "rel_pub": "2018-12-15",
-  "rel_days": 2932,
+  "rel_days": 2933,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -735,7 +791,13 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261226",
+  "etag": {
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "dim_ts": {
+   "security": "20261226"
+  }
  },
  "tursodatabase/turso-driver-laravel": {
   "rel_ver": "1.7.1",
@@ -749,22 +811,24 @@
    "PHP": 99,
    "Shell": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "commit_90d": 69,
   "commit_7d": 0,
   "etag": {
-   "release": "W/\"bbe5a521b9b5785dbe8529bf907aee7553e2dad3b66223ffd78846e4219cbf43\""
+   "release": "W/\"bbe5a521b9b5785dbe8529bf907aee7553e2dad3b66223ffd78846e4219cbf43\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
    "2026-11-24"
   ],
   "dim_ts": {
    "commit": "20261220",
-   "release": "20261220"
+   "release": "20261220",
+   "security": "20261226"
   },
   "rel_n90": 1,
   "rel_pub": "2026-11-24",
-  "rel_days": 31,
+  "rel_days": 32,
   "rel_pre": false,
   "rel_notes": [
    {
@@ -777,7 +841,7 @@
  "pomm-project/pomm-bundle": {
   "rel_ver": "3.0.0",
   "rel_pub": "2020-10-18",
-  "rel_days": 2259,
+  "rel_days": 2260,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -796,7 +860,7 @@
  "VMDashboard/vmdashboard": {
   "rel_ver": "v19.01.03",
   "rel_pub": "2020-11-25",
-  "rel_days": 2221,
+  "rel_days": 2222,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -817,7 +881,7 @@
  "andrei-polukhin/pgdbtemplate": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2026-05-07",
-  "rel_days": 232,
+  "rel_days": 233,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -851,7 +915,7 @@
  "simonw/paginate-json": {
   "rel_ver": "1.0",
   "rel_pub": "2023-08-30",
-  "rel_days": 1213,
+  "rel_days": 1214,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -942,7 +1006,7 @@
  "jpazvd/wbopendata": {
   "rel_ver": "v18.8.0",
   "rel_pub": "2026-08-08",
-  "rel_days": 139,
+  "rel_days": 140,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -990,7 +1054,7 @@
  "TeamDerUntergang/Telegram-UserBot": {
   "rel_ver": "v3.4",
   "rel_pub": "2020-06-18",
-  "rel_days": 2381,
+  "rel_days": 2382,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1075,7 +1139,7 @@
  "ansible-collections/community.elastic": {
   "rel_ver": "latest",
   "rel_pub": "2024-04-18",
-  "rel_days": 981,
+  "rel_days": 982,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1257,7 +1321,7 @@
  "oceanbase/dify-on-mysql": {
   "rel_ver": "1.8.0",
   "rel_pub": "2025-09-16",
-  "rel_days": 465,
+  "rel_days": 466,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1313,7 +1377,7 @@
  "Lombiq/UI-Testing-Toolbox": {
   "rel_ver": "v15.0.0",
   "rel_pub": "2026-07-18",
-  "rel_days": 160,
+  "rel_days": 161,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1349,7 +1413,7 @@
  "LuckyIndraEfendi/Mangazuna": {
   "rel_ver": "3.1",
   "rel_pub": "2024-02-09",
-  "rel_days": 1050,
+  "rel_days": 1051,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1397,7 +1461,7 @@
  "pierreforstmann/pg_readonly": {
   "rel_ver": "1.0.6",
   "rel_pub": "2026-07-15",
-  "rel_days": 163,
+  "rel_days": 164,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1429,7 +1493,7 @@
  "circuitsacul/apgorm": {
   "rel_ver": "v1.0.0-b.14",
   "rel_pub": "2022-11-22",
-  "rel_days": 1494,
+  "rel_days": 1495,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1472,7 +1536,7 @@
  "JumpCodeFrog/telegram-shop-bot": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-09-25",
-  "rel_days": 91,
+  "rel_days": 92,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1520,7 +1584,7 @@
  "kbennett2000/lan-games": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-05-28",
-  "rel_days": 211,
+  "rel_days": 212,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1557,7 +1621,7 @@
  "raw-lab/NFixDB": {
   "rel_ver": "v2.1",
   "rel_pub": "2024-04-23",
-  "rel_days": 976,
+  "rel_days": 977,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1617,7 +1681,7 @@
  "SiavashGolchoobian/SqlDeep": {
   "rel_ver": "v3.0.0.7",
   "rel_pub": "2025-01-03",
-  "rel_days": 721,
+  "rel_days": 722,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1739,7 +1803,7 @@
  "Marco-Sulla/ewa": {
   "rel_ver": "v1.5.7",
   "rel_pub": "2019-05-29",
-  "rel_days": 2767,
+  "rel_days": 2768,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1803,7 +1867,7 @@
   "commit_7d": 7,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-06-12",
-  "rel_days": 196,
+  "rel_days": 197,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2495,7 +2559,7 @@
  "DerKezorm/nexlore": {
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-10-06",
-  "rel_days": 80,
+  "rel_days": 81,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -2545,7 +2609,7 @@
  "Vincentkeio/clover-mail": {
   "rel_ver": "v2.0.2",
   "rel_pub": "2026-10-15",
-  "rel_days": 71,
+  "rel_days": 72,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2624,7 +2688,7 @@
  "directus/monospace-starter": {
   "rel_ver": "monoerp@0.1.1",
   "rel_pub": "2026-11-03",
-  "rel_days": 52,
+  "rel_days": 53,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2707,7 +2771,7 @@
  "catzoidhub/DevCatz": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-11-04",
-  "rel_days": 51,
+  "rel_days": 52,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2804,7 +2868,7 @@
   },
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-11-06",
-  "rel_days": 49,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2928,7 +2992,7 @@
   },
   "rel_ver": "1.1.2",
   "rel_pub": "2026-07-28",
-  "rel_days": 150,
+  "rel_days": 151,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2960,7 +3024,7 @@
   },
   "rel_ver": "v0.5.3",
   "rel_pub": "2026-12-05",
-  "rel_days": 20,
+  "rel_days": 21,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3034,7 +3098,7 @@
   },
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-12-18",
-  "rel_days": 7,
+  "rel_days": 8,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3084,6 +3148,77 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "nanoMMO/nanoMMO": {
+  "etag": {
+   "release": "W/\"fc620d47206e3b3fa3869329133b796413f82ee640f1939c6342c60603efc7c7\"",
+   "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
+  },
+  "rel_ver": "v0.118.67",
+  "rel_pub": "2026-12-26",
+  "rel_days": 0,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-26",
+   "2026-12-26",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-24",
+   "2026-12-23"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.118.67",
+    "d": "2026-12-26",
+    "n": "Running is half again as fast, the characters are taller with real hands, and the maps show the party alone of\nthe other players. The clients and the servers have to be updated together, since the speeds and the ground of\nthe two have changed.\n\nCharacters and monsters\n\n- Players run at 4.66 m/s and walk at 2.2 m/s, with steps to match. Monsters, horses, griffins and pets run\n  faster with them.\n- The four builds are 17 cm taller, with a thumb and fingers on their hands, a flat chin, cloaks down to the\n  cal"
+   },
+   {
+    "t": "v0.118.66",
+    "d": "2026-12-26",
+    "n": "The Ashlands are a desert of dunes where the skeletons live, and the animals have the Meadows to themselves.\nThe spiders and the mantises have a new look, and one window shows a creature, a skill, an item or a land\nalone. The clients and the servers have to be updated together, since the content and the ground of the two\nhave changed.\n\nWorld\n\n- The Ashlands have rows of sand dunes up to 10.5 m high with a few charred trees between them, in place of\n  the dark wood ([Dunes](https://github.com/nanoMMO/nanoMMO"
+   },
+   {
+    "t": "v0.118.65",
+    "d": "2026-12-25",
+    "n": "Characters arrive beside a large animal where they used to stand inside its body, and titles are sharp on\ndense screens. Clients and servers of 0.118.64 work with this version.\n\nWorld\n\n- Whoever logs in, takes a gate or is teleported onto a monster stands at the nearest free place beside it,\n  and monsters that stroll stop short of players ([Room round a monster](https://github.com/nanoMMO/nanoMMO/blob/v0.118.65/docs/monsters.md#room-round-a-monster)).\n- A Woolly Mammoth no longer attacks a player who stand"
+   },
+   {
+    "t": "v0.118.64",
+    "d": "2026-12-25",
+    "n": "- MySQL and the logins run on a separate thread beside the tick\n- Redis is at 8.12.1 and Consul at 2.1.1."
+   },
+   {
+    "t": "v0.118.63",
+    "d": "2026-12-24",
+    "n": "The game looks like a woodblock print, and its players jump, dash, swim and fly. Kindlewick is a larger\n- The Settings have a choice of art styles, with the woodblock print as the default and the look from"
+   },
+   {
+    "t": "ep118/step-3",
+    "d": "2026-12-23",
+    "n": "**Full Changelog**: https://github.com/nanoMMO/nanoMMO/commits/ep118/step-3"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 94,
+   "GLSL": 3,
+   "Python": 1,
+   "CMake": 1,
+   "PHP": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

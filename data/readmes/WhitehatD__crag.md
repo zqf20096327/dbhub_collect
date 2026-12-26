@@ -1,198 +1,218 @@
 <p align="center">
-  <img src="./assets/logo-mark-dark.svg" width="72" alt="crag">
+  <a href="https://crag.sh">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
+      <img src="./assets/logo.svg" width="240" alt="crag">
+    </picture>
+  </a>
 </p>
 
-<h1 align="center">crag</h1>
+<h3 align="center">Agents write the code. You decide.</h3>
 
-<p align="center"><b>Your AI agents forget. crag doesn't.</b></p>
+<p align="center">crag remembers what you decided and tells every AI coding agent you use,<br>so the next one doesn't undo it.</p>
 
 <p align="center">
-One memory shared by every coding agent on your machine: Claude Code, Codex, Cursor,<br>
-Gemini CLI, Copilot, Kiro, Devin, Qwen Code, Factory Droid, OpenCode and Grok.<br>
-Open a new session, say "continue", and the agent already knows where you left off.
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ask-first.png">
+    <img src="./assets/ask-first.webp" width="830" alt="Emily tells Claude Code that tests never run on the live database, because they delete everything, and to ask her first. A pixel crab carries her note along the shore to Josh. He tells Codex to fix the failing tests, and Codex won't point them at the live database. Two weeks later another agent opens a pull request that does it anyway. crag stops it and asks Emily, and an agent fixes it before she looks. The live data is safe. crag works with Claude Code, Codex, Grok Build, GitHub Copilot, Gemini CLI, Kiro, Devin, Qwen Code, Factory Droid and OpenCode.">
+  </picture>
 </p>
 
-<p align="center">
-  <a href="https://crag.sh">Website</a> &nbsp;·&nbsp;
-  <a href="#install">Install</a> &nbsp;·&nbsp;
-  <a href="#results">Results</a> &nbsp;·&nbsp;
-  <a href="./bench">Run the tests yourself</a>
-</p>
+<p align="center">Say this to your coding agent. It does the rest.</p>
 
-<p align="center">
-  <a href="./assets/demo.mp4"><img src="./assets/demo.gif" width="100%" alt="One preference told to Claude Code once; Codex and Gemini CLI already know it in their next sessions."></a>
-</p>
+```text
+Set up crag. Follow https://crag.sh/setup.md
+```
 
-<br>
+## Why
+
+On Monday you settle something with one agent. On Thursday another one changes it back,
+because nobody told it.
+
+crag is one memory for all of them. You say "Tests never run on the live database", and
+your agent saves that with the date and your name. Every agent you open afterwards gets it
+when it matters, whatever tool it runs in. You don't say it twice.
+
+When something must not change without you, add "ask me first". With crag's check on GitHub,
+a pull request that touches it waits until you say yes.
+
+## In numbers
+
+We asked an agent 60 questions about things that had been said earlier, in another project
+and partly to another tool.
+
+| | Right answers | Tokens | Cost | Time |
+|---|---:|---:|---:|---:|
+| **With crag** | **56 of 60** | **100,000** | **6.7 cents** | **12 s** |
+| Searching all old sessions | 58 of 60 | 138,000 | 10.4 cents | 19 s |
+| With the tool's own memory | 35 of 60 | 97,000 | 6.1 cents | 12 s |
+
+An agent with crag knows about as much as one that searches everything, with 27% fewer
+tokens, 36% cheaper and 35% faster.
+
+Then we gave agents work that went against something a colleague had decided. With crag they
+kept the decision in 20 of 20 runs, without it in 13. The questions went to Claude Sonnet
+5.6, the work to Sonnet 5.6 and Opus 5.6, two of the best models there are.
+
+If you work alone, on one project and in one tool, that tool's own memory is enough, and
+crag saves you nothing. [How we tested, with every number](./bench/elsewhere/README.md)
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/results-dark.svg">
-    <img src="./assets/results-light.svg" width="760" alt="After a break, how often the agent already knew where you left off: crag 51%, Mem0 34%, Letta 24%, LangMem 21%, agentmemory 21%, no memory 13%.">
+    <img src="./assets/results-light.svg" width="760" alt="Three public tests of AI memory. crag gets 96.2% on LoCoMo, 98.8% on LongMemEval and 78.4 points on BEAM 100K, beside Zep, Supermemory, Mem0 and Hindsight, with who answered and who graded.">
   </picture>
 </p>
 
-<p align="center"><sub>We replayed 72 days of real coding work into every memory. Then we checked 270 times whether the agent knew where you left off after a break. A judge graded each answer without knowing which memory gave it. Dashed bars are estimates. <a href="#results">How it was run.</a></sub></p>
+[Every score we know, the higher ones too](./bench/standard/README.md)
 
-## Install
+## What you get
 
-```bash
-curl -fsSL https://crag.sh/install.sh | sh     # macOS, Linux
-irm https://crag.sh/install.ps1 | iex          # Windows
+**While you work.** Your agent writes a short note when something is decided, fixed or
+turned out not to work. The notes that fit come with your next message, and the note about a
+file comes when an agent opens that file. A new session also hears where the last one
+stopped, and any agent can search what you typed and what was answered before. At the
+install crag offers to bring in the sessions you already have.
+
+**When you change your mind.** The newest decision counts, and the old one stays under it
+with its date. If two people decided differently, agents see both until somebody settles it.
+Every note is signed on the computer it was written on, so a changed word shows.
+
+**In a team.** What Emily tells her agent, Josh's agent knows about five minutes later, for
+the projects they share. The notes are encrypted before they leave the computer, and the
+server that passes them on can't read them.
+
+**On your computer.** Everything is one file. crag needs no account, works offline, runs
+nothing in the background and calls no AI service, so there is no second bill. It blacks out
+the passwords and keys it recognizes. You can keep it out of a folder, pause it and erase
+what it kept.
+
+## Ask me first
+
+You say it in your own words, in any language and any tool.
+
+```text
+you    Tests never run on the live database. They delete everything. Ask me first.
+crag   Saved #12 in shop. Marked #12 ask me first.
 ```
 
-crag finds the agents on your machine, connects each one and runs in the
-background. Then just work. `crag uninstall` removes it and leaves your memory
-file where it is.
+Every other agent then reads that you want to be asked. If a pull request changes a file the
+decision is about anyway, the check turns red, you are asked for a review, and one comment
+says why.
 
-To connect or detach only some agents, name them: `crag init --agent opencode`,
-`crag uninstall --agent cursor,kiro`. Every other agent is left as it is.
-`crag agents` lists the names.
+> **Ask Emily Carter first**
+>
+> Emily Carter asked to be asked before this changes. This pull request changes
+> `.env.test`.
+>
+> Tests never run on the live database. They delete everything.
+>
+> It waits until Emily Carter approves this pull request or no longer asks.
 
-crag sends anonymous usage counts: hook speed, errors, how many notes reached
-your agents. Never prompts, notes, code, file or project names, or anything
-that identifies you. `crag telemetry show` prints exactly what is sent, and
-`crag telemetry off` turns it off.
+It turns green when you approve, or when the change leaves that file alone. An agent can
+repair the pull request by itself, but it can't say yes for you. The check goes by files, so
+it misses the same mistake in a file no note is about. To end it, say "you can change the
+test database on your own from now on".
 
-An account is optional. `crag login` links the machine to a free crag.sh
-account, whose page shows how crag is doing for you on each machine and when an
-update is out. Your notes stay on the machine.
-
-## What it does
-
-- **Picks up where you left off.** crag keeps what every session saw and said.
-  The first prompt of a new session gets where the last one stopped: your last
-  words, what the agent was doing, and the notes that matter. No saving needed.
-- **Every agent shares it.** A note Claude Code saves is there for Codex,
-  Cursor and the rest, in every project, with the nearest project first.
-- **It arrives before the agent asks.** crag runs in each agent's own hooks and
-  puts what matters next to your prompt, and next to a file when the agent
-  opens one another session changed.
-- **The newest note wins.** An agent names what a note is about, such as
-  `deploy.port`. Save a new note on the same subject and every agent gets the
-  new value, with the old one shown under it, dated.
-- **Stored on your machine, no paid AI calls to remember.** One binary, one SQLite file,
-  local search by words and meaning. Remembering costs nothing per note.
+For this and for sharing with a team you need a small server of your own for now. Sharing
+through crag.sh is not open yet. [Set up the server](./deploy/serve/README.md), then
+[turn on the check](./check/README.md).
 
 ## Works with
 
-| | Notes with your prompt | Notes when a file opens | Save and recall |
-|---|:---:|:---:|:---:|
-| Claude Code | ✓ | ✓ | ✓ |
-| Codex | ✓ | ✓ | ✓ |
-| Gemini CLI | ✓ | ✓ | ✓ |
-| Kiro | ✓ | ✓ | ✓ |
-| Devin (Windsurf) | ✓ | ✓ | ✓ |
-| Qwen Code | ✓ | ✓ | ✓ |
-| Factory Droid | ✓ | ✓ | ✓ |
-| OpenCode (1.x, 2.x, desktop app) | ✓ | ✓ | ✓ |
-| GitHub Copilot | | ✓ | ✓ |
-| Grok Build | | ✓ | ✓ |
-| Cursor | | | ✓ |
-
-## Results
-
-### Real coding work, graded blind
-
-We replayed 72 days of one developer's real Claude Code sessions (46,463 prompts,
-tool calls and replies) into each memory through its own intake: its own hooks
-or its own add call, unchanged. We picked 270 times the developer came back to
-work after a break, and stopped the replay just before each one, so no memory
-could see ahead.
-
-Each time, the same model (Claude Haiku 5.5) wrote the agent's first reply
-from each memory's context, and once with no memory. A judge (Claude Sonnet
-5.5) saw the replies shuffled and unlabelled and scored each against what
-really happened next.
-
-| | Knew where you left off | Got the facts wrong | Paid to remember |
-|---|---:|---:|---:|
-| **crag** | **51%** | 14% | **$0** |
-| crag, day one (no saved notes) | 46% | 7% | $0 |
-| Mem0 | 34% | 31% | $12.18 |
-| Letta | 24% | 43% | $0 |
-| LangMem | 21% | 41% | $4.31 |
-| agentmemory (169 of 270, stopped for time) | 21% | 20% | $0 |
-| No memory | 13% | 10% | |
-
-Head to head on the same question, crag's reply was graded higher than Mem0's
-129 times and lower 68 times. Against Letta it was 150 to 42, LangMem 147 to
-50, agentmemory 80 to 29 and no memory 129 to 51 (sign test p < 0.0001 for
-each). The order holds when the judge never sees the real agent's reply (that
-reply was written with crag running), on the questions that need memory, and
-on the busiest days.
-
-claude-mem (stopped for cost after 17 of the 270, about $90 projected), Zep and
-ai-memory (too costly to run here, scored in an earlier test) are estimated:
-about 29%, 27% and 36%. Supermemory's self-hosted server never processed the
-history.
-
-### Standard tests
-
-| | crag | Published, for comparison |
-|---|---:|---|
-| LongMemEval_S, 500 questions | **95.4%** answered by Claude Sonnet 5.5; 88.6% by Claude Haiku 5.5. Graded by LongMemEval's own judge (gpt-4o) | Synap 95.6 (Gemini 3.8 Flash, gpt-4o judge; 95.0 when we grade its published answers with the same script as crag's), Mastra 94.9 (gpt-5-mini, gpt-4o), Hindsight 94.6 (Gemini 3.1 Pro, graded by Gemini 2.5 Flash-Lite with its own prompts), Mem0 94.4 (gpt-5 answering and grading with its own prompt), Supermemory 94.0 (Claude Sonnet 5.5, gpt-4o), Honcho 90.4 (Claude Haiku 4.5, gpt-4o), Zep 90.2 (gpt-5.4 answering and grading); every note crag saved pasted in 72.2 |
-| LoCoMo, 1,540 questions | **94.7%** answered by Claude Sonnet 5.5; 91.4% by Claude Haiku 5.5. Graded by the Mem0 paper's judge (gpt-4o-mini) | Synap 93.2 (gpt-5-mini answering and grading), Supermemory 93.0 (Claude Sonnet 5.5, gpt-4o-mini), Mem0 92.5 (gpt-5, its own judge), Hindsight 92.0 (models not stated), Backboard 90.0 (Gemini 2.5 Pro, GPT-4.1 judge), Honcho 89.9 (Claude Haiku 4.5, gpt-4o-mini), Zep 75.1, Letta 74.0, LangMem 58.1; the whole chat pasted into Haiku 5.5 90.3 |
-| BEAM 100K, 400 questions | **76.5** answered by Claude Sonnet 5.5; 71.5 by Claude Haiku 5.5. Graded by OmniMemEval's BEAM judge (gpt-4o-mini) | Maasv 76.4, Counterparts 75.9, AI-Memory-Book 75.9, Excellent 75.9, ThreadAtlas 73.1, cachly 73.0, Mem0 70.4, Hindsight 70.2, Letta 69.2, Zep 68.7, MemOS 66.9, Supermemory 66.0, all OmniMemEval runs on the same judge |
-| Search, right note in the top 20 of 233 real prompts | 55.7% | agentmemory 35.6%, ai-memory 33.0%, Zep 22.6%, Mem0 21.5% |
-
-Claude Haiku 5.5 writes crag's notes in every run; the model named answers
-from what crag recalls (about 23,000 characters per question). Each benchmark's
-own judge grades, prompts verbatim: LongMemEval's script on gpt-4o, the Mem0
-paper's prompt on gpt-4o-mini. LongMemEval_S is answered with the answer
-prompt OmniMemEval publishes; with crag's own answer prompt it is 93.8% on
-Sonnet and 85.6% on Haiku. Every other score is as its maker published it,
-with the models it names; only Supermemory and Honcho used LongMemEval's own
-judge. Re-grades have scored some of them lower (Mem0 91.0 on LongMemEval;
-Backboard 22.4 on LoCoMo; Synap 95.0 on LongMemEval, graded by us from its
-published answers). crag hands the answerer about 6,000 tokens per question;
-Synap about 11,000, its 4,900-token answer prompt included. Every script, and how each rival was set up,
-is in [`bench/`](./bench). The replay's numbers are in
-[`bench/ab/results.json`](./bench/ab/results.json); the standard tests' scripts
-and scores are in [`bench/standard/`](./bench/standard).
-
-### Run it on your own sessions
-
-The blind test runs on your own Claude Code history: see
-[`bench/ab`](./bench/ab). Your transcripts stay on your machine; only the
-answering and grading calls go to the model you choose.
+crag works with ten tools, on Windows, macOS, Linux and FreeBSD. They are Claude Code, Codex,
+GitHub Copilot, Gemini CLI, Kiro, Devin (Windsurf), Qwen Code, Factory Droid, OpenCode and
+Grok Build (formerly Cursor).
 
 <details>
-<summary><b>For developers</b></summary>
+<summary>What each tool lets crag do</summary>
 
-<br>
+Every one saves notes, searches them, shares them with your team and understands "ask me
+first".
 
-**The two tools an agent gets:**
+| | Notes with your message | A note with the file | Told before a change |
+|---|:---:|:---:|:---:|
+| Claude Code | yes | yes | yes |
+| Codex | yes | yes | yes |
+| Qwen Code | yes | yes | at the first touch |
+| OpenCode | yes | yes | at the first touch |
+| GitHub Copilot | yes | yes | at the first touch |
+| Gemini CLI | yes | yes | at the first touch |
+| Kiro | yes | yes | at the first touch |
+| Devin (Windsurf) | yes | yes | at the first touch |
+| Factory Droid | yes | yes | at the first touch |
+| Grok Build | no | yes | at the first touch |
 
-- `save(story, headline, subject, files?, refs?, project?)` keeps one note.
-  `headline` is one line saying what it decides; `subject` is a short stable
-  key, and the newest note on a subject is its current value. `files` are
-  paths from the repository root; crag says later what git did to each.
-  `refs` declares that a note replaces or builds on another. A save is refused
-  only for a missing or malformed field.
-- `recall(query?, source_id?, project?, limit?)` searches every project's
-  notes and everything sessions saw, nearest folder first. `source_id` opens
-  one note whole.
-
-```text
-crag init | uninstall          set up or remove crag on this machine
-  [--agent <name>]...          only for the agents named, e.g. --agent opencode
-crag agents                    every agent crag supports and what it gets
-crag status                    what the memory holds
-crag login | logout | whoami   link this machine to a crag.sh account (optional)
-crag connect <agent>           print the config for one agent
-crag index                     embed every note now, at idle priority
-crag daemon | mcp | hook       what the agent attachments run
-```
-
-Rust, one binary, local semantic search with bge-small. Release binaries are
-signed (Sigstore) and carry build attestations. The gate every change passes is
-in [`CONTRIBUTING.md`](./CONTRIBUTING.md); the layout is in
-[`AGENTS.md`](./AGENTS.md); what crag keeps and how it is protected is in
-[`SECURITY.md`](./SECURITY.md).
+Kiro, Devin and the Grok Build desktop app need an account, so we could test those three
+only in part.
 
 </details>
 
+<details>
+<summary>Install it yourself</summary>
+
+On macOS and Linux
+
+```bash
+curl -fsSL https://crag.sh/install.sh | sh
+```
+
+On Windows
+
+```powershell
+irm https://crag.sh/install.ps1 | iex
+```
+
+With npm
+
+```bash
+npx @whitehatd/crag init
+```
+
+</details>
+
+## Questions
+
+**I already have an AGENTS.md or CLAUDE.md.**
+Keep it. It holds the rules for every session. crag adds the decisions that come after it
+and brings only those that fit.
+
+**My tool already has a memory.**
+It stays in that one tool, and other people's agents never see it. crag is the same memory
+in all of them, and it knows who said what.
+
+**Is this not what CODEOWNERS does?**
+CODEOWNERS asks somebody to review everything in a folder. "Ask me first" is about one
+decision, and agents know it before they write the code.
+
+**Can crag stop an agent?**
+No. An agent can ignore what crag tells it. The pull request is where a change has to wait,
+once you make the check required on GitHub.
+
+**What leaves my computer?**
+Nothing crag keeps, unless you share it. Your agent sends what it reads to its AI company, as
+it does today. crag asks once whether it may send counts of how it runs, and they never hold
+your words. [Everything that can leave](./SECURITY.md)
+
+## When you need a command
+
+| To | Type |
+|---|---|
+| see that crag works in each of your agents | `crag status` |
+| see what you want to be asked about | `crag ask-first` |
+| have crag record nothing for two hours | `crag pause 2h` |
+| keep crag out of a folder | `crag keep-out add <folder>` |
+| erase the last session | `crag forget last` |
+| take crag out of every agent, and keep your notes | `crag uninstall` |
+
+If you installed with npm, write `npx @whitehatd/crag` where it says `crag`.
+
 ---
 
-<p align="center">Fair Source (<a href="./LICENSE">FSL-1.1-ALv2</a>): free to use, read and modify, including at work. You can't sell it as a competing product. Each version becomes Apache 2.0 after two years.<br>Built by <a href="https://github.com/WhitehatD">Alexandru Cioc</a> · <a href="https://crag.sh">crag.sh</a></p>
+[Changes](./CHANGELOG.md) · [Security](./SECURITY.md) · [The signed
+record](./crates/crag-record/README.md) · [Contributing](./CONTRIBUTING.md) ·
+support@crag.sh
+
+You can use, read and change crag for free, also at work, but not sell it as a competing
+product. Each version becomes Apache 2.0 after two years ([FSL-1.1-ALv2](./LICENSE)). Built by
+[Alexandru Cioc](https://github.com/WhitehatD).

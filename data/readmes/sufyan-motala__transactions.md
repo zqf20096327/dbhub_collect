@@ -144,19 +144,31 @@ accounts.
 
 An account that appears later, such as one of a bank you add at the provider, gets
 its first 90 days too: the sync that first sees it makes a second request. If that
-request fails, the account is added by a later sync instead.
+request fails, the account is added by a later sync instead. If an account seems to have
+moved to a connection that the provider doesn't describe (as when a SimpleFIN server moves
+from v1 to v2 and sends a malformed connection record), it isn't updated until the provider
+does, so it isn't stored twice. If the server returns it under its old connection again, or a
+missing account comes back, the last 90 days are fetched again (at most once a day), so nothing
+posted meanwhile is lost. 76 days after its last update (or its last balance date, if that is
+older and has changed since) it is added as a new account instead, while its 90 days of history still cover the
+gap; transactions from the last two weeks before the gap may then show twice. If its bank
+was already broken or missing before the move, those days count too. This check doesn't apply when a new
+connection continues a revoked one (below).
 
 If a provider rejects a connection's credentials, for example because you revoked its
 access, connect again with a new setup token. If the new connection has an account in
 common with one whose credentials no longer work, it continues that one, keeping its
 history and which of its banks and accounts are hidden, instead of showing everything
-twice. This is checked at each sync during the first day; if it only succeeds at a later
-one, an account that either connection was showing by then stays shown. Accounts that the new token
-doesn't cover keep their history but stop updating; if it covers one later, that account's
-last 90 days are fetched again. A connection that still works is
-never replaced, so connecting the same accounts twice does show them twice. If several
-connections to an account have stopped working, only one is continued: the one
-that synced last, leaving out hidden ones if another shows the account. Disconnect the others.
+twice. This also works if the server moved from SimpleFIN v1 to v2 meanwhile, unless an
+account's name changed too and it has too few matching recent transactions to show that
+it is the same one. It is checked at each sync during the first day; if it only succeeds
+at a later one, an account that either connection was showing by then stays shown.
+Accounts that the new token doesn't cover keep their history but stop updating; if it
+covers one later, that account's last 90 days are fetched again. A connection that still
+works is never replaced, so connecting the same accounts twice does show them twice. If
+several connections to an account have stopped working, only one is continued: the one
+that synced last, leaving out hidden ones if another shows the account. Disconnect the
+others.
 
 If a sync fails, the previous data stays visible and the problem is shown on the
 **Settings** page.

@@ -1,7 +1,7 @@
 # LiteDB
 
-A desktop database client for SQLite, PostgreSQL and MySQL that lets AI agents
-in without letting them loose. When Claude Code, Cursor or any MCP agent wants to
+A desktop database client for SQLite, PostgreSQL, MySQL, SQL Server and Oracle
+that lets AI agents in without letting them loose. When Claude Code, Cursor or any MCP agent wants to
 change your data, LiteDB shows you the statement, the exact row count and the
 rows it changes, and nothing runs until you click **Approve**. An agent's
 change, or your own, can be undone from the audit log.
@@ -17,9 +17,9 @@ first screen. A guide takes you from connecting Claude Code to Undo.
 
 <div align="center">
 
-[![Download for macOS](https://img.shields.io/badge/macOS-Download-111111?style=for-the-badge&logo=apple)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.15.1)
-[![Download for Windows](https://img.shields.io/badge/Windows-Download-0078D4?style=for-the-badge&logo=windows)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.15.1)
-[![Download for Linux](https://img.shields.io/badge/Linux-Download-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.15.1)
+[![Download for macOS](https://img.shields.io/badge/macOS-Download-111111?style=for-the-badge&logo=apple)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.16.0)
+[![Download for Windows](https://img.shields.io/badge/Windows-Download-0078D4?style=for-the-badge&logo=windows)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.16.0)
+[![Download for Linux](https://img.shields.io/badge/Linux-Download-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/createdbyadham/LiteDB/releases/tag/v2.16.0)
 
 </div>
 
@@ -34,17 +34,17 @@ If this would make you trust an agent with your database, a ⭐ helps others fin
 ## Install
 
 - **macOS:** `brew install --cask createdbyadham/tap/litedb`, or download the
-  [Apple silicon](https://github.com/createdbyadham/LiteDB/releases/download/v2.15.1/LiteDB_2.15.1_aarch64.dmg)
-  or [Intel](https://github.com/createdbyadham/LiteDB/releases/download/v2.15.1/LiteDB_2.15.1_x64.dmg)
+  [Apple silicon](https://github.com/createdbyadham/LiteDB/releases/download/v2.16.0/LiteDB_2.16.0_aarch64.dmg)
+  or [Intel](https://github.com/createdbyadham/LiteDB/releases/download/v2.16.0/LiteDB_2.16.0_x64.dmg)
   .dmg. Signed and notarized by Apple.
 - **Windows:** Scoop (below), `winget install AdhamEhab.LiteDB` once its winget
   listing is approved, or download the
-  [installer](https://github.com/createdbyadham/LiteDB/releases/download/v2.15.1/LiteDB_2.15.1_x64-setup.exe).
+  [installer](https://github.com/createdbyadham/LiteDB/releases/download/v2.16.0/LiteDB_2.16.0_x64-setup.exe).
   The installer is not code-signed yet, so SmartScreen may warn: choose
   **More info**, then **Run anyway**.
-- **Linux:** [AppImage](https://github.com/createdbyadham/LiteDB/releases/download/v2.15.1/LiteDB_2.15.1_amd64.AppImage),
-  [.deb](https://github.com/createdbyadham/LiteDB/releases/download/v2.15.1/LiteDB_2.15.1_amd64.deb)
-  or [.rpm](https://github.com/createdbyadham/LiteDB/releases/download/v2.15.1/LiteDB-2.15.1-1.x86_64.rpm).
+- **Linux:** [AppImage](https://github.com/createdbyadham/LiteDB/releases/download/v2.16.0/LiteDB_2.16.0_amd64.AppImage),
+  [.deb](https://github.com/createdbyadham/LiteDB/releases/download/v2.16.0/LiteDB_2.16.0_amd64.deb)
+  or [.rpm](https://github.com/createdbyadham/LiteDB/releases/download/v2.16.0/LiteDB-2.16.0-1.x86_64.rpm).
 
 ```powershell
 scoop bucket add litedb https://github.com/createdbyadham/scoop-bucket
@@ -57,7 +57,7 @@ makes and everything it keeps.
 ## Connect Claude Code in 30 seconds
 
 1. Open a database in LiteDB: drop a SQLite file on the window, or paste a
-   `postgres://` or `mysql://` URL.
+   connection string for any other database.
 2. Add LiteDB as an MCP server, then start a new Claude Code session:
 
    ```bash
@@ -112,7 +112,9 @@ and on [Glama](https://glama.ai/mcp/servers/createdbyadham/LiteDB).
 - **SQLite** opened in place, so multi-gigabyte files open instantly, and
   **PostgreSQL** with every schema, SSL modes and SSH tunnels. Supabase works
   with its session pooler string.
-- **MySQL and MariaDB**, with the same approval, Undo, SSL modes and SSH tunnels.
+- **MySQL, MariaDB, SQL Server, Azure SQL and Oracle**, with the same approval,
+  Undo, SSL modes and SSH tunnels. Nothing else to install: no Oracle client, no
+  ODBC driver.
 - **SQL editor** with autocomplete for the columns of the tables in your query,
   run the statement under the cursor, tabs that survive a restart, history and
   saved scripts.
@@ -170,8 +172,8 @@ they do not show](evals/README.md#hard-questions) are written down too.
 
 ## Compared honestly
 
-LiteDB is a SQLite, Postgres and MySQL desktop client with an agent and a
-write-safety layer. It is not a replacement for a general DBA workbench.
+LiteDB is a desktop client for SQLite, Postgres, MySQL, SQL Server and Oracle
+with an agent and a write-safety layer. It is not a replacement for a general DBA workbench.
 Checked in December 2026. If a mark in another column is wrong or out of date,
 please open an issue.
 
@@ -179,7 +181,9 @@ please open an issue.
 | --- | :---: | :---: | :---: | :---: | :---: |
 | SQLite + PostgreSQL | ✓ | ✓ | ✓ | ✓ | ✓ |
 | MySQL / MariaDB | ✓ | ✓ | ✓ | ✓ | ✓ |
-| SQL Server, Oracle and the rest | ✗ | plugins | ✓ | SQL Server free, Oracle paid | ✓ |
+| SQL Server | ✓ | plugins | ✓ | ✓ | ✓ |
+| Oracle | ✓ | plugins | ✓ | paid | ✓ |
+| Databases beyond these | ✗ | plugins | ✓ | ✓ | ✓ |
 | SSH tunnel / jump host | ✓ | ✓ | ✓ | ✓ | ✓ |
 | ERD | ✓ | ✓ | ✓ | paid | ✓ |
 | SQL notebooks | ✗ | ✓ | ✗ | ✗ | ✗ |
@@ -195,8 +199,8 @@ please open an issue.
 | Native polish / years of query UX | ✗ | ✗ | ✓ | ✗ | ✗ |
 | Free and open source | ✓ | ✓ | ✗ | Community edition | Community edition |
 
-The loss that matters in practice is **three dialects**. If you need SQL Server
-or Oracle, use those tools. Use this one when a model is allowed near the
+The loss that matters in practice is **five dialects**. If you need another
+one, use those tools. Use this one when a model is allowed near the
 database, when production should be hard to change by accident, or when
 pgvector is the point.
 

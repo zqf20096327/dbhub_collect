@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest"><img src="https://img.shields.io/badge/Release-v3.4.0%20%7C%20Desktop%20v1.2.1-0066FF?style=for-the-badge" alt="Release v3.4.0 | Desktop v1.2.1"></a>
+  <a href="https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest"><img src="https://img.shields.io/badge/Release-v3.5.2%20%7C%20Desktop%20v1.2.2-0066FF?style=for-the-badge" alt="Release v3.5.2 | Desktop v1.2.2"></a>
   <a href="https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest"><img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-2ea44f?style=for-the-badge" alt="Platforms"></a>
-  <a href="#danh-sách-26-công-cụ-mcp"><img src="https://img.shields.io/badge/MCP%20Tools-26%20(18%20Read%20%2B%208%20Send)-7c3aed?style=for-the-badge" alt="26 MCP Tools"></a>
+  <a href="#danh-sách-41-công-cụ-mcp"><img src="https://img.shields.io/badge/MCP%20Tools-41%20(24%20Read%20%2B%2017%20Send)-7c3aed?style=for-the-badge" alt="41 MCP Tools"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Privacy-Local--First%20%26%20Kill%20Switch-111827?style=for-the-badge" alt="Local-First Privacy"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge" alt="MIT License"></a>
 </p>
@@ -25,7 +25,7 @@
   <a href="#demo-thực-tế">Xem Demo</a> ·
   <a href="#tính-năng-nổi-bật">Tính năng</a> ·
   <a href="#chọn-cách-cài-đặt">Cách cài đặt</a> ·
-  <a href="#danh-sách-26-công-cụ-mcp">26 Công cụ MCP</a> ·
+  <a href="#danh-sách-41-công-cụ-mcp">41 Công cụ MCP</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="SECURITY.md">Bảo mật</a>
 </p>
@@ -36,11 +36,11 @@
 
 Không cần VPS. Không cần cài Python hay Node.js. Không cần gõ dòng lệnh. **Tải về, quét QR Zalo, và kết nối ChatGPT Dot chỉ trong 3 bước.**
 
-| Nền tảng | Bộ cài khuyên dùng | Tải trực tiếp (`Desktop v1.2.1`) | Ghi chú |
+| Nền tảng | Bộ cài khuyên dùng | Tải trực tiếp (`Desktop v1.2.2`) | Ghi chú |
 | --- | --- | --- | --- |
-| **macOS (Apple Silicon M1/M2/M3/M4)** | Bộ cài `.dmg` | [**Tải Zalo-Dot-1.2.1-macOS-arm64.dmg**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-1.2.1-macOS-arm64.dmg) | Kéo thả vào **Applications** ([bản `.zip`](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-1.2.1-macOS-arm64.zip)) |
-| **Windows 10 / 11 (64-bit)** | Bộ cài 1-click `.exe` | [**Tải Zalo-Dot-Setup-1.2.1-Windows-x64.exe**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-Setup-1.2.1-Windows-x64.exe) | Tự tạo shortcut Desktop & tự khởi động |
-| **Windows 10 / 11 (Portable)** | Chạy ngay không cần cài | [**Tải Zalo-Dot-Portable-1.2.1-Windows-x64.exe**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-Portable-1.2.1-Windows-x64.exe) | Phù hợp chạy thử hoặc lưu USB |
+| **macOS (Apple Silicon M1/M2/M3/M4)** | Bộ cài `.dmg` | [**Tải Zalo-Dot-1.2.2-macOS-arm64.dmg**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-1.2.2-macOS-arm64.dmg) | Kéo thả vào **Applications** ([bản `.zip`](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-1.2.2-macOS-arm64.zip)) |
+| **Windows 10 / 11 (64-bit)** | Bộ cài 1-click `.exe` | [**Tải Zalo-Dot-Setup-1.2.2-Windows-x64.exe**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-Setup-1.2.2-Windows-x64.exe) | Tự tạo shortcut Desktop & tự khởi động |
+| **Windows 10 / 11 (Portable)** | Chạy ngay không cần cài | [**Tải Zalo-Dot-Portable-1.2.2-Windows-x64.exe**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-Portable-1.2.2-Windows-x64.exe) | Phù hợp chạy thử hoặc lưu USB |
 | **Kiểm tra toàn vẹn tệp** | Mã băm SHA-256 | [**SHA256SUMS.txt**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/SHA256SUMS.txt) | Xem đầy đủ trên [GitHub Releases](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest) |
 
 > Xem hướng dẫn cài đặt & sử dụng chi tiết bằng tiếng Việt tại [desktop/HUONG_DAN_SU_DUNG.md](desktop/HUONG_DAN_SU_DUNG.md).
@@ -74,11 +74,11 @@ Mỗi ngày công việc trên Zalo bị phân mảnh giữa hàng chục chat 1
 
 | Nhóm tính năng | Khả năng nổi bật |
 | --- | --- |
-| **Ứng dụng Desktop Mac & Windows (`v1.2.1`)** | Đóng gói sẵn Node 22 + Python 3.12 + `cloudflared`. Quét QR ngay trong app, xuất file `Zalo-Dot-ChatGPT-Plugin.zip` chỉ với 1 nút bấm, hỗ trợ **Tailscale Funnel** giữ link cố định miễn phí vĩnh viễn. |
+| **Ứng dụng Desktop Mac & Windows (`v1.2.2`)** | Đóng gói sẵn Node 22 + Python 3.12 + `cloudflared`. Quét QR ngay trong app, xuất file `Zalo-Dot-ChatGPT-Plugin.zip` chỉ với 1 nút bấm, hỗ trợ **Tailscale Funnel** giữ link cố định miễn phí vĩnh viễn. |
 | **Hàng chờ công việc & lọc nhóm thông minh** | Tách bạch luồng `live` và lịch sử `sync`; phân loại `waiting_for_me` / `waiting_for_them`; nhận diện `@mention` trong nhóm để bỏ qua tin chỉ tag người khác; tự cập nhật trạng thái khi bạn trả lời từ điện thoại (`selfListen`). |
 | **Hỗ trợ Zalo Official Account (OA) & Chưa đọc** | Tự động nhận diện tên và hội thoại Zalo OA (`getMiniProfiles`, `oa_hook`), liệt kê riêng qua `zalo_list_oas`, đọc đánh dấu chưa đọc trực tiếp từ Zalo qua `zalo_list_unread`, và hỗ trợ trả lời trực tiếp cho OA. |
 | **Tìm kiếm toàn văn & Đọc tệp đa định dạng** | Tìm kiếm siêu nhanh SQLite FTS5 theo từ khóa, tên người/nhóm/OA; giải mã ảnh JXL → JPG; trích xuất văn bản từ PDF/DOCX/TXT/CSV/JSON/MD; **tự render trang PDF scan thành ảnh gửi trực tiếp cho Dot**; hỗ trợ tải tệp gốc PDF/Excel qua Zalo CDN (`.dlfl.vn`, `.zalo.cloud`); trình xem media `/m/<id>` streaming HTTP Range & dọn rác tự động `maintenance.py`. |
-| **Soạn nháp đúng giọng & Gửi tin siêu an toàn** | Học giọng văn thuần `human_self` (loại trừ 100% tin AI gửi & chuyển tiếp); lưu bản nháp theo phiên bản; chống gửi trùng bằng `idempotency_key` + biên nhận gửi; chặn gửi nếu hội thoại vừa có tin mới (`409 context_changed`); Kill Switch bật/tắt tức thì. |
+| **Soạn nháp đúng giọng, Gửi & Thu hồi tin an toàn** | Học giọng văn thuần `human_self` (loại trừ 100% tin AI gửi & chuyển tiếp); lưu bản nháp theo phiên bản; chống gửi trùng bằng `idempotency_key` + biên nhận gửi; chặn gửi nếu hội thoại vừa có tin mới (`409 context_changed`); **thu hồi tin nhắn hai phía (`zalo_recall_message`) khi Dot nhắn lộn hoặc theo yêu cầu của bạn**; Kill Switch bật/tắt tức thì. |
 | **Báo tin tức thì qua Email tín hiệu (Doorbell)** | Gửi email văn bản cố định **không chứa bất kỳ dữ liệu cá nhân nào** khi có tin Zalo mới để đánh thức Dot ngay lập tức, gộp sự kiện 3 giây, thử lại 8 lần và đồng bộ con trỏ đọc bù `zalo_ack_live_page`. |
 | **Đồng bộ lịch sử bền bỉ (Sync Engine v2)** | Lưu mốc riêng từng hội thoại (watermarks), chạy delta không trùng lặp, tự hạ kích thước lô chống rớt kết nối `1006`, hỗ trợ tạm dừng / tiếp tục / ước tính ETA. |
 
@@ -102,7 +102,7 @@ Phù hợp cho **mọi người dùng** muốn cài nhanh trong 2 phút mà khô
 
 Phù hợp cho người dùng muốn bridge hoạt động 24/7 trên Ubuntu/Linux, quản trị qua **Tailscale Serve** (tailnet-only) và kết nối qua **OpenAI Secure MCP Tunnel**:
 
-- **Cài tự động bằng AI Agent (A → Z):** Copy prompt trong [AI_AGENT_SETUP_PROMPT.md](AI_AGENT_SETUP_PROMPT.md) cho AI Agent của bạn (Antigravity, Claude Code, Cursor, Codex...). Sau khi cài xong, chạy bộ 12 kịch bản kiểm thử đầu cuối tại [AI_AGENT_DOT_TEST_CASES.md](AI_AGENT_DOT_TEST_CASES.md).
+- **Cài tự động bằng AI Agent (A → Z):** Copy kịch bản cài đặt kỹ thuật trong [AI_AGENT_SETUP_PROMPT.md](AI_AGENT_SETUP_PROMPT.md) cho AI Agent của bạn (Antigravity, Claude Code, Cursor, Codex...), sau đó xác minh kết nối đầu cuối bằng bộ kiểm thử kỹ thuật tại [AI_AGENT_DOT_TEST_CASES.md](AI_AGENT_DOT_TEST_CASES.md).
 - **Cài 1 dòng trên Ubuntu 24.04 LTS:**
   ```bash
   sudo OWNER_TAILSCALE_LOGIN=you@example.com bash deploy/install.sh
@@ -119,8 +119,8 @@ flowchart LR
     Bridge["Zalo Bridge (Node.js 22 · zca-js)"]
     API["Inbox API (Python 3.12 · SQLite WAL)"]
     Portal["Portal Apple HIG (Loopback / Tailscale Serve)"]
-    MCPRO["MCP Read-Only (18 công cụ)"]
-    MCPSend["MCP Manage & Send (8 công cụ · Kill Switch)"]
+    MCPRO["MCP Read-Only (24 công cụ)"]
+    MCPSend["MCP Manage & Send (17 công cụ · Kill Switch)"]
     Tunnel["HTTPS Tunnel (Cloudflare / Tailscale / OpenAI)"]
     Dot["ChatGPT Dot (iOS / Android / Web)"]
 
@@ -134,7 +134,7 @@ flowchart LR
     Tunnel --> Dot
 ```
 
-- **Tách quyền nghiêm ngặt (26 công cụ MCP):** Máy chủ chỉ đọc (`18 công cụ`) tách biệt hoàn toàn với máy chủ quản trị & gửi tin (`8 công cụ`), đi kèm công tắc **Kill Switch** tắt mặc định.
+- **Tách quyền nghiêm ngặt (41 công cụ MCP):** Máy chủ chỉ đọc (`24 công cụ`) tách biệt hoàn toàn với máy chủ quản trị, gửi & thu hồi tin (`17 công cụ`), đi kèm công tắc **Kill Switch** tắt mặc định và khóa an toàn 3 lớp.
 - **Không mở cổng công khai ra Internet:** Mọi dịch vụ lõi chỉ lắng nghe trên `127.0.0.1` hoặc Unix socket `0600`.
 - **Chống tấn công qua Tunnel & DNS-rebinding:** Endpoint `/health` trả `404` khi đi qua reverse proxy; `/mcp` từ chối mọi yêu cầu chưa xác thực (`401`); xác thực token 256-bit theo thời gian hằng số (`compare_digest`); Portal cục bộ từ chối `Host` header lạ (`403`).
 - **Vệ sinh bí mật & dữ liệu:** QR chỉ lưu trên RAM 90 giây; tải media giới hạn 20 MB từ đúng tên miền CDN chính thức của Zalo; đổi token 1 chạm; tự động ẩn bí mật trong log.
@@ -143,10 +143,12 @@ Xem chi tiết mô hình bảo mật tại [SECURITY.md](SECURITY.md).
 
 ---
 
-## Danh sách 26 công cụ MCP
+## Danh sách 41 công cụ MCP (Full `zca-js 2.4.0`: 172/174 API)
+
+> Xem bộ kịch bản kiểm thử kỹ thuật đầu cuối cho các công cụ MCP tại [AI_AGENT_DOT_TEST_CASES.md](AI_AGENT_DOT_TEST_CASES.md).
 
 <details>
-<summary><strong>zalo-personal-readonly — 18 công cụ chỉ đọc (bấm để xem chi tiết)</strong></summary>
+<summary><strong>zalo-personal-readonly — 24 công cụ chỉ đọc (bấm để xem chi tiết)</strong></summary>
 
 1. `zalo_inbox_status` — Trạng thái kết nối, UID xác minh, tiến độ sync, bộ đếm hộp thư và canary kiểm tra luồng đọc.
 2. `zalo_list_threads` — Danh sách cuộc trò chuyện theo tên người/nhóm/OA và số tin đã lưu.
@@ -166,11 +168,17 @@ Xem chi tiết mô hình bảo mật tại [SECURITY.md](SECURITY.md).
 16. `zalo_search_messages` — Tìm kiếm toàn văn (FTS5) theo từ khóa, tên người, tên nhóm hoặc tên Zalo OA.
 17. `zalo_list_oas` — Liệt kê & lọc các hội thoại Zalo Official Account (OA).
 18. `zalo_list_unread` — Đọc danh sách hội thoại và Zalo OA đang đánh dấu chưa đọc trực tiếp từ Zalo.
+19. `zalo_get_reply_brief` — **1 lệnh chuẩn bị trả lời (<20 ms):** trả trọn bộ hồ sơ quan hệ (`category`, `notes`/alias, `auto_reply_allowed`), 15 tin gần nhất, 8 mẫu giọng văn `human_self` (tự fallback theo category), nháp đang chờ, `context_last_live_id` và `suggested_idempotency_key`; tự cảnh báo `ambiguous=true` khi trùng tên.
+20. `zalo_get_media_batch` — Đọc cùng lúc 1–4 ảnh/tệp đính kèm trong 1 lượt gọi MCP (tự nén ảnh lớn xuống `<=1024px` JPEG khi có Pillow để tăng tốc và tiết kiệm context).
+21. `zalo_user_lookup` — 19 thao tác tra cứu người dùng & tài khoản: tìm theo SĐT/username, `user_info`, `last_online`, `alias_list`, `close_friends`, `account_info`, `biz_account`, `devices`, `qr`, nhóm chung (`related_groups`), avatar.
+22. `zalo_group_inspect` — 11 thao tác soi nhóm & lịch sử cloud: `group_info`, `members_info` (tự giải tên thành viên từ `group_id`), `pending_members`, `blocked_members`, `link_info`/`link_detail`, `invite_boxes`, `chat_history`, `cloud_messages`.
+23. `zalo_board_and_reminders` — 6 thao tác đọc bảng tin/ghim nhóm (`list_board`), bảng tin 1-1 (`friend_board`), danh sách & phản hồi nhắc hẹn (`list_reminders`, `get_reminder`, `reminder_responses`), chi tiết bình chọn (`get_poll`).
+24. `zalo_chat_org_read` — 30 thao tác đọc tổ chức hội thoại: nhãn (`labels`), ghim, tắt tiếng, lưu trữ, ẩn (tự che PIN), tự xóa, lời mời kết bạn, tin nhắn nhanh, auto-reply, catalog/sản phẩm Biz, ngân hàng, `parse_link`, `scan_url` (quét link an toàn), sticker & Giphy, `settings`.
 
 </details>
 
 <details>
-<summary><strong>zalo-personal-send — 8 công cụ quản trị nội bộ & gửi tin có Kill Switch (bấm để xem chi tiết)</strong></summary>
+<summary><strong>zalo-personal-send — 17 công cụ quản trị nội bộ, gửi, thu hồi & hành động có Kill Switch + khóa 3 lớp (bấm để xem chi tiết)</strong></summary>
 
 - **5 công cụ quản trị nội bộ (không gửi ra Zalo):**
   1. `zalo_ack_live_page` — Xác nhận trang tin live đã xử lý trên Bridge (dùng với con trỏ chung & Doorbell).
@@ -178,10 +186,20 @@ Xem chi tiết mô hình bảo mật tại [SECURITY.md](SECURITY.md).
   3. `zalo_undo_triage` — Hoàn tác lần cập nhật trạng thái gần nhất.
   4. `zalo_save_draft` — Lưu bản nháp theo phiên bản gắn với `context_last_live_id`.
   5. `zalo_set_thread_profile` — Phân loại mối quan hệ và bật/tắt quyền tự động trả lời khóa cứng theo `(kind, thread_id)`.
-- **3 công cụ gửi & tương tác trên Zalo (chịu kiểm soát Kill Switch):**
+- **4 công cụ gửi, tương tác & thu hồi trên Zalo (chịu kiểm soát Kill Switch):**
   6. `zalo_send_message` — Gửi văn bản sau khi đối chiếu bản nháp đã duyệt, phiên bản, trích dẫn, ngữ cảnh và `idempotency_key`.
   7. `zalo_send_media` — Gửi ảnh/tệp tối đa 20 MiB có ràng buộc tên tệp, SHA-256 và chú thích đã duyệt.
   8. `zalo_react_message` — Thả cảm xúc vào tin nhắn (khi công tắc reaction riêng đã bật).
+  9. `zalo_recall_message` — Thu hồi (unsend) tin nhắn hai phía khi Dot nhắn lộn (`origin='dot_sent'`) hoặc theo yêu cầu của bạn (tin `human_self` bắt buộc `confirm_human_message=true`), có nhật ký `recall_log` và cập nhật biên nhận sang `RECALLED`.
+- **8 công cụ hành động `zca-js 2.4.0` mở rộng (chịu Kill Switch + `confirm=true` + `danger_confirm` cho thao tác không thể đảo ngược):**
+  10. `zalo_send_rich` — Chuyển tiếp (`forward`), gửi link preview, danh thiếp, sticker, voice, video, thẻ QR ngân hàng, upload tệp, `typing`, `mark_seen`, `mark_delivered`, `mark_unread`/`unmark_unread`, `delete_message` (`confirm=true`), `send_report` (`confirm=true`).
+  11. `zalo_manage_reminders` — Tạo, sửa, xóa nhắc hẹn 1-1 & nhóm (hỗ trợ lặp lại ngày/tuần/tháng).
+  12. `zalo_manage_polls_notes` — Tạo/thêm lựa chọn/vote/khóa/chia sẻ bình chọn (Poll) và tạo/sửa/ghim ghi chú nhóm.
+  13. `zalo_manage_chat_org` — Đặt tên gợi nhớ bạn bè, tắt tiếng, ghim, lưu trữ, tự xóa, ẩn hội thoại, cập nhật nhãn, tin nhắn nhanh, auto-reply, `delete_chat` (khóa 3 lớp `DELETE_CHAT`).
+  14. `zalo_manage_friends` — Gửi/chấp nhận/từ chối/thu hồi lời mời kết bạn, chặn/bỏ chặn/xóa bạn/chặn xem nhật ký.
+  15. `zalo_manage_groups` — Tạo/đổi tên/đổi avatar nhóm, thêm/xóa thành viên, phó nhóm, cài đặt nhóm, link mời, duyệt chờ, nâng cấp cộng đồng, `change_owner` (`CHANGE_OWNER`), `disperse` (`DISPERSE_GROUP`).
+  16. `zalo_manage_business` — Quản lý Catalog, Sản phẩm và Tài khoản ngân hàng Zalo Business.
+  17. `zalo_manage_account` — Cập nhật bio/hồ sơ/avatar/cài đặt/ngôn ngữ/trạng thái hiện diện, đổi/xóa PIN hội thoại ẩn (`UPDATE_PIN`/`RESET_PIN`), `logout` (`LOGOUT_ZALO`).
 
 </details>
 

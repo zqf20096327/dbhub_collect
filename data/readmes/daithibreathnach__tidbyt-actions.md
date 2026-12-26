@@ -48,7 +48,7 @@ loop still goes red if any fail. All push to **both** Tidbyts unless noted.
 
 | app | installID | source |
 |---|---|---|
-| solar | solarprod | IW HA over tailnet (solar production) |
+| solar | solarprod | IW HA over tailnet (animated: day curve, all 24 panels, Rivian km) |
 | temps | temps3 | open-meteo (Manson / IW / Dublin outdoor, °C) |
 | batteries | batteries | IW HA over tailnet (lowest device battery + family-room presence dot) |
 | pool | pool | IW HA over tailnet (pool temp + pump/heater) |
@@ -79,11 +79,12 @@ loop still goes red if any fail. All push to **both** Tidbyts unless noted.
 | xmas | xmas | countdown to 25 Dec |
 | irishword | irishword | built-in (Irish word of the day) |
 | spanishword | spanishword | built-in (Spanish word of the day) |
-| lake | lake | USGS NWIS (Lake Chelan elevation, metres) |
+| lake | lake | USGS NWIS (Lake Chelan level, metres) + Open-Meteo sky; animated surface scene and dive |
 | wilde | wilde | built-in (Oscar Wilde quote, scrolls) |
 | prime | prime | built-in (random prime, Miller-Rabin) |
 | pi | pi | built-in (digits of Pi, scrolls forever) |
-| dwlogo | dwlogo | bundled image (DW bike logo) |
+| dwlogo | dwlogo | bundled image (DW bike logo, animated: bike rolls in, DW drops on) |
+| binary | binary | built-in (8-bit binary counter to 255, fast-forwards the middle) |
 
 ### Own schedule
 

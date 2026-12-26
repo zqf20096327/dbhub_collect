@@ -45,6 +45,8 @@ EdgeMind is a **single-user, self-hosted, serverless** AI agent workspace that f
 ### Agent and tools
 
 - Agent loop: parallel tool calls, a step cap, every step persisted to the database (survives disconnects; a pending approval can wait until tomorrow).
+- **Project file sync reminder** (on by default, Settings → Agent & permissions): in project conversations, when the model changed files outside the project (MCP tools, `http_request` …) and is about to finish without writing them back, it is reminded once to sync them into the project files (or say why it can't). See [docs/configuration.md](docs/configuration.md).
+- **Planning and guards** (Settings → Agent & permissions → Planning and guards; projects can override task planning): with task planning on `auto` (default), state-changing calls (project file writes, `http_request` writes, MCP tools not marked read-only, browser-side tools, `code_run`, `agent_delegate`, image generation) are refused until the run wrote a plan with `todo`; `always` gates every tool that isn't read-only. Optional plan approval pauses a chat after its first plan for you to approve or describe changes (scheduled, console and API runs never pause). Four guards, each on by default: read before overwrite / edit, a truncation guard (big shrinks or `// ... rest unchanged` placeholders need `allowShrink` + `reason`), repeated-failure blocking, and verify-after-change. One end-of-run check merges open plan items, unverified changes and the file sync reminder into a single notice (at most 2 per run). A To-do panel above the composer follows the plan live. Guards never conflict: one precedence order, and any guard a run can't satisfy switches itself off for that run. See [docs/configuration.md](docs/configuration.md).
 - **Permissions**: five modes (Read-only / Plan, Normal, Auto-edit, Full access, Custom), set globally, per project or per conversation; each prompt offers "Allow once / Always allow in this conversation / Deny"; every tool call goes to an audit log.
 - Built-in tools (tool definitions are always sent to the model in English, whatever the UI language):
 
@@ -61,7 +63,7 @@ EdgeMind is a **single-user, self-hosted, serverless** AI agent workspace that f
 | `http_request` | Any HTTP API; `{{secret:NAME}}` is filled in server-side | Dangerous |
 | `image_generate` | Image generation (OpenAI-compatible, Gemini, Workers AI), saved to the project | Write |
 | `subagent` | Dispatch a read-only sub-agent with an isolated context | Read |
-| `todo` / `ask_user` | The model's own to-do list; ask you a question mid-run | Read |
+| `todo` / `ask_user` | The model's own to-do list (items with optional id and verification; at most one in progress; done needs a verification; compact `update` by id or index); ask you a question mid-run | Read |
 
 ### Knowledge base (RAG)
 
@@ -78,6 +80,9 @@ EdgeMind is a **single-user, self-hosted, serverless** AI agent workspace that f
 
 - Compatible with the Agent Skills format (a folder + `SKILL.md` with YAML front matter), stored in object storage.
 - Progressive disclosure: the system prompt carries only names and descriptions; the model loads the full text and files with `skill_load` when it needs them.
+- Active Skills: a Skill loaded with `skill_load` stays active for the rest of the conversation. Its full `SKILL.md` is sent in the system prompt (“Active Skills”) on every step as binding instructions, including its gates (asking questions, brainstorming, a plan with `todo`, waiting for approval), so it survives compaction and later runs; full-access mode never skips a Skill's steps. Disabled Skills and Skills a project doesn't allow are left out; the injected text is capped at 40,000 characters (always-load Skills first, then the newest loaded).
+- **Always load**: a per-Skill switch in Settings → Skills that makes the Skill active in every conversation from the first message. Recommended for Skills that set ground rules, e.g. `using-superpowers` from [obra/superpowers](https://github.com/obra/superpowers).
+- Skills written for other agents (e.g. Claude Code) work: the prompt maps their tool names to EdgeMind's (Skill tool / `superpowers:x` → `skill_load`, TodoWrite → `todo`, Task → `subagent`, AskUserQuestion → `ask_user`), and `skill_load` accepts namespaced names (`plugin:name` → `name`).
 - Upload a zip, edit online (file tree), import from a GitHub URL, export as zip; the model can create Skills itself when permissions allow.
 - Built-in Skills (English for every UI language): `e2b-sandbox` (E2B cloud sandbox), `vercel-sandbox` (Vercel Sandbox), `self-hosted-runner` (self-hosted Piston / Judge0).
 
@@ -102,6 +107,7 @@ EdgeMind is a **single-user, self-hosted, serverless** AI agent workspace that f
 - **Secrets vault**: encrypted API keys bound to allowed domains, filled in server-side only when `http_request` sends; the model never sees the real value.
 - **Backup and restore**: one-click full backup (settings, conversations and branches, files and versions, knowledge bases, memory, Skills, MCP, schedules, secrets; optional Markdown of every conversation). Keys are encrypted with a backup passphrase, so a backup restores onto a deployment with a different `ENCRYPTION_KEY`. Paged, so serverless size and time limits don't apply. See [docs/backup.md](docs/backup.md).
 - **PWA**: install to the desktop or a phone's home screen; shows the app shell when offline.
+- **Version and update check**: the sidebar footer shows the version, short commit (linked to GitHub) and build date; Settings → About has the details and compares the deployment with the newest commit of the update source (default `scupro/edgemind` @ `main`, configurable or blank to turn off) through the public GitHub API from your browser, cached for 6 hours: "Up to date" or "N commits behind". A tab still running an old frontend after a deploy gets a "reload" notice. The commit comes from the platform's build env (Netlify, Vercel, Cloudflare Pages) or git; Docker builds take `--build-arg EDGEMIND_COMMIT=…` (see [docs/deploy-node.md](docs/deploy-node.md)).
 - **Interface language**: English by default; switch to 正體中文 under Settings → Appearance → Language (stored per browser and as a deployment setting for server-generated text). Adding a language is one dictionary per side; see [docs/i18n.md](docs/i18n.md).
 
 ## Architecture
@@ -206,7 +212,7 @@ npm run db:generate  # after editing server/src/db/schema.ts: generate and embed
 | **Cloudflare Pages** | [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md) | Mind the free plan's 10 ms CPU / 50 subrequests per request |
 | **Long-running Node server** | [docs/deploy-node.md](docs/deploy-node.md) | orkestr.eu, pxxl.app, Docker, VPS; no 60 s cap, built-in scheduler |
 
-After deploying, go through [docs/verification-checklist.md](docs/verification-checklist.md).
+After deploying, go through [docs/verification-checklist.md](docs/verification-checklist.md). To tell whether a deployment is current, look at the version line at the bottom of the sidebar (or Settings → About): it shows the deployed commit and how far it is behind the update source.
 
 > ⚠️ **Open the site and set the password right after the first deploy.** Until a password is set, whoever opens the site first can finish setup and take full control.
 
@@ -235,7 +241,7 @@ functions/[[path]].ts  Cloudflare Pages entry
 vercel/api.ts        Vercel function entry (bundled by scripts/build-vercel.mjs)
 node/server.ts       Long-running Node server entry
 cron-worker/         Optional Cloudflare Worker that triggers scheduled tasks
-scripts/             Build, smoke tests, i18n check, local test database
+scripts/             Build, build info (version / commit), smoke tests, i18n check, local test database
 docs/                Deployment and configuration guides
 ```
 

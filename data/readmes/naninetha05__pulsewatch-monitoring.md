@@ -1,0 +1,137 @@
+![PulseWatch — Self-hosted service monitoring](docs/banner.svg)
+
+# PulseWatch
+
+[![Stars](https://img.shields.io/github/stars/naninetha05/pulsewatch-monitoring?style=flat-square)](https://github.com/naninetha05/pulsewatch-monitoring/stargazers) [![Forks](https://img.shields.io/github/forks/naninetha05/pulsewatch-monitoring?style=flat-square)](https://github.com/naninetha05/pulsewatch-monitoring/forks) [![Stable release](https://img.shields.io/github/v/release/naninetha05/pulsewatch-monitoring?style=flat-square)](https://github.com/naninetha05/pulsewatch-monitoring/releases/latest) [![Contributors](https://img.shields.io/github/contributors/naninetha05/pulsewatch-monitoring?style=flat-square)](https://github.com/naninetha05/pulsewatch-monitoring/graphs/contributors) [![Coverage gate](https://img.shields.io/badge/CI_coverage_gate-90%25-086555?style=flat-square)](https://github.com/naninetha05/pulsewatch-monitoring/actions/workflows/ci.yml)
+
+[Project tour](https://naninetha05.github.io/pulsewatch-monitoring/start/) · [Watch the 30-second walkthrough](https://naninetha05.github.io/pulsewatch-monitoring/pulsewatch.mp4)
+
+**[Try the live demo](https://naninetha05.github.io/pulsewatch-monitoring/)** · [Public status preview](https://naninetha05.github.io/pulsewatch-monitoring/#status) · [First issues](https://github.com/naninetha05/pulsewatch-monitoring/labels/good%20first%20issue) · [Discussions](https://github.com/naninetha05/pulsewatch-monitoring/discussions) · [Roadmap](ROADMAP.md)
+
+Choose a service, simulate an outage and restore it. The interactive preview runs
+entirely in your browser with synthetic data and resets when you reload.
+It never probes real websites or sends notifications.
+
+Self-hosted service monitoring with a FastAPI dashboard, concurrent probes,
+incident notifications and an optional public status page. Run it with SQLite
+on one machine or share PostgreSQL across workers.
+
+[CI](https://github.com/naninetha05/pulsewatch-monitoring/actions/workflows/ci.yml) ·
+[Releases](https://github.com/naninetha05/pulsewatch-monitoring/releases) ·
+[Operations guide](OPERATIONS.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+
+[![Simulate an outage and restore Checkout API in the browser demo](docs/recovery.gif)](https://naninetha05.github.io/pulsewatch-monitoring/)
+
+![Running dashboard with synthetic local monitors](docs/live-dashboard.png)
+
+[Browser simulation screenshot](docs/dashboard.png) · [Sample public status page](https://naninetha05.github.io/pulsewatch-monitoring/#status)
+
+## Start locally
+
+Use Python 3.12 or 3.13 in a virtual environment. From the repository root run
+`python -m pip install -r requirements.txt`. Generate a private configuration
+file once. The command refuses to overwrite an existing .env.
+
+```sh
+python -c "import secrets; from cryptography.fernet import Fernet; print('PULSEWATCH_API_KEY='+secrets.token_urlsafe(32),'PULSEWATCH_ENCRYPTION_KEY='+Fernet.generate_key().decode(),'POSTGRES_PASSWORD='+secrets.token_hex(24),sep=chr(10),file=open('.env','x'))"
+python -m alembic upgrade head
+python -m uvicorn app.main:app
+```
+
+Open the [dashboard](http://127.0.0.1:8000/) and enter the API key from your private
+.env file. In a second terminal run `python demo.py` to populate synthetic
+monitors in a disposable local instance. Use the same directory and environment.
+The dashboard refreshes every 15 seconds during a signed-in session.
+
+### Monitor the local API
+
+In [interactive docs](http://127.0.0.1:8000/docs), use POST /api/v1/monitors
+with the X-API-Key header and this JSON.
+
+```json
+{"name":"Local API","target_url":"http://127.0.0.1:8000/health","interval_seconds":30}
+```
+
+Start the worker from the same directory with
+`python -m app.worker --allow http://127.0.0.1:8000/health`.
+The first sample should arrive within a few seconds. Repeat --allow for other
+approved endpoints. Use --once for one pass over due checks.
+
+### Docker Compose and cloud
+
+Use the private .env above. Copy `deploy/ci.json` to `policy.json` for a local health
+check and add `PULSEWATCH_POLICY_FILE=./policy.json` to .env. The default policy
+is empty. Run `docker compose up --build -d` and create a monitor for
+`http://api:8000/health` in the dashboard at http://127.0.0.1:8000/.
+Compose uses its own PostgreSQL volume. Preserve existing passwords on upgrade.
+
+| Environment | Included | Operator supplies |
+|---|---|---|
+| Python | Separate API and worker commands | Migration, supervision, private policy and backups |
+| Compose | PostgreSQL, migration, API and supervised worker | Secrets, approved targets and external alert receiver |
+| Helm | Migration Job, API and worker pods | PostgreSQL, image digest, credentials and optional policy Secret |
+| Render Blueprint | Paid web service, worker and shared PostgreSQL | Encryption key, policy JSON and a verified database migration plan |
+
+PulseWatch v2.3.0 adds a [recurring outage rule preview](OPERATIONS.md#community-alert-rules) and UTC timestamps in recurring alerts.
+For example, three separate 503s in one hour can trigger an alert even if every retry succeeds. The notification lists when each outage began.
+Use matching API and worker versions. Image tag: `ghcr.io/naninetha05/pulsewatch-monitoring:v2.3.0`.
+Read the [upgrade and deployment guide](OPERATIONS.md) before switching versions.
+
+## Feature matrix
+
+| Area | Available | Limits |
+|---|---|---|
+| Probes | HTTP GET/POST, headers, keyword, TCP, DNS A/AAAA, TLS and domain expiry, heartbeat | Exact operator policy, no ICMP or regional quorum |
+| Detection | Two consecutive unhealthy samples by default, optional failure ratio, configurable recovery | Staleness needs a running worker and external watchdog |
+| Alerts | HTTPS webhooks, Slack, Discord, Telegram, SMTP, quiet hours and reminders | Configure channels separately. Delivery can repeat after a transport failure |
+| Access | Admin, editor, viewer, expiring keys and TOTP sessions | Per-process quotas, TLS and trusted proxy configuration are external |
+| Reports | Hourly totals, recent chart, CSV and one optional public status page | Sample-based uptime, new maintenance samples are excluded |
+
+## What a result means
+
+| Reading | Interpretation |
+|---|---|
+| HTTP 200–299 | Successful by default, subject to keyword and status policy |
+| Other HTTP statuses | Fail unless explicitly accepted. HTTP redirects are never followed |
+| 0 | No usable HTTP status. Read the check kind, outcome and reason for non-HTTP probes |
+| Over 1000 ms | Slow if otherwise reachable |
+| Three intervals without samples | Stale even when the monitor has never reported |
+| Maintenance | Scheduled suppression of checks and incident transitions |
+
+Uptime is the fraction of reported samples that were reachable, not a
+time-weighted availability guarantee. Missing periods add no samples. The
+last 1, 7, 30 and 90 days are selectable. The chart displays up to 60 recent
+samples. A spike is flagged above three times average latency and 100 ms
+with at least five samples. RDAP alone permits same-origin redirects.
+
+## Architecture
+
+![Approved targets feed worker checks and external senders submit API samples. Storage feeds reporting and notification delivery.](docs/architecture.svg)
+
+## Choosing a monitoring tool
+
+| Project | A workflow to try |
+|---|---|
+| [PulseWatch](OPERATIONS.md) | Combine a Python API, external heartbeat senders and operator-approved probes. |
+| [Uptime Kuma](https://github.com/louislam/uptime-kuma#features) | Monitor ping and Docker containers, or host multiple status pages. |
+| [Prometheus Blackbox Exporter](https://github.com/prometheus/blackbox_exporter) | Collect HTTP, ICMP or gRPC probe metrics for Prometheus. |
+
+Read [Operations](OPERATIONS.md) for account roles, alert delivery, check policies,
+migration, reporting and monitoring limits. See [Contributing](CONTRIBUTING.md)
+and the [MIT license](LICENSE).
+
+## Join the project
+
+Pick a [beginner task](https://github.com/naninetha05/pulsewatch-monitoring/labels/good%20first%20issue)
+or browse [help wanted](https://github.com/naninetha05/pulsewatch-monitoring/labels/help%20wanted).
+Comment on an issue to coordinate, then follow the [contribution guide](CONTRIBUTING.md).
+Questions belong in [Q&A](https://github.com/naninetha05/pulsewatch-monitoring/discussions/categories/q-a).
+Share proposals in [Ideas](https://github.com/naninetha05/pulsewatch-monitoring/discussions/categories/ideas).
+
+## Contributors
+
+[![Contributors to PulseWatch](https://contrib.rocks/image?repo=naninetha05/pulsewatch-monitoring)](https://github.com/naninetha05/pulsewatch-monitoring/graphs/contributors)
+
+Maintained by [@naninetha05](https://github.com/naninetha05).
+[See everyone credited in the GitHub contributors graph](https://github.com/naninetha05/pulsewatch-monitoring/graphs/contributors).
+Documentation, accessibility reviews, tests and reproducible bug reports are welcome.

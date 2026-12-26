@@ -55,6 +55,8 @@ docker pull 5nickels/foxschema:latest    # Docker, then recreate the container
 
 A running `foxschema` also tells you when a new version is out, links to
 **What's new**, and on a local install offers **Update now**.
+Workflows from 0.3.89 or older need one extra step on npm 12:
+[Update](docs/guides/install.md#update).
 Release notes: [0.3.1](docs/releases/RELEASE_0.3.1.md) · [all versions](docs/releases/SUMMARY.md).
 
 ## Use the app
@@ -71,6 +73,8 @@ Headless / CI:
 ```bash
 foxschema compare --source a --target b
 foxschema migrate --source a --target b
+foxschema lint migrations --dialect postgres   # data loss and long locks, before they run
+foxschema mcp --connection dev                 # let an AI tool read a database, never change it
 foxschema tui
 ```
 
@@ -82,6 +86,8 @@ foxschema tui
 | **Snapshots** | Capture a schema version, browse the timeline and graph, compare two versions, revert, or force-migrate a version to another database |
 | **Migrations in Git** | Commit a migration to a repository, pull and push, track what was applied where |
 | **SQL Editor** | Multi-destination run, notebook cells, FoxScript, Data Peek, Safe mode, one transaction where the engine can roll back (below) |
+| **AI tools** | An MCP server that lets Claude Code, Cursor and others read the databases you name, without passwords or writes ([guide](docs/guides/ai-and-ci.md)) |
+| **Migration checks** | `foxschema lint` finds data loss, long locks and failing statements in migration files, in CI or on your machine |
 | **Data compare & migrate** | Compare 2,000 rows in key order between two databases, then apply up to 2,000 changes with a backup snapshot you can restore |
 | **Utilities** | **Rename Column** (in place, or Large table mode with a batched copy, on every SQL engine), Index management, Backup & Restore commands, SQL Tracer, Server insights, Clone table |
 | **Access** | Database accounts, a permission builder that writes GRANT / REVOKE, an inspector of who holds what, an access report |
@@ -187,7 +193,7 @@ Maintainers: [docs/guides/publish.md](docs/guides/publish.md) · [docs/architect
 
 ## License
 
-Copyright 2024–2026 Huy Phan `<huyplb@gmail.com>` and [tedious-code](https://github.com/tedious-code)
+Copyright 2024–2026 Huy Phan `<huyplb@live.com>` and [tedious-code](https://github.com/tedious-code)
 contributors. See [NOTICE](NOTICE) and [LICENSE](LICENSE) (Apache-2.0).
 
 Keep copyright / NOTICE / LICENSE when you fork or redistribute — stripping

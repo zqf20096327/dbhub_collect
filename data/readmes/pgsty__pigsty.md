@@ -2,12 +2,12 @@
 
 [![Website: pigsty.io](https://img.shields.io/badge/website-pigsty.io-slategray?style=flat&logo=cilium&logoColor=white)](https://pigsty.io)
 [![CN: pigsty.cc](https://img.shields.io/badge/CN-pigsty.cc-slategray?style=flat&logo=cilium&logoColor=white)](https://pigsty.cc)
-[![Version: v4.7.0](https://img.shields.io/badge/version-v4.7.0-slategray?style=flat&logo=cilium&logoColor=white)](https://github.com/pgsty/pigsty/releases)
+[![Version: v4.7.1](https://img.shields.io/badge/version-v4.7.1-slategray?style=flat&logo=cilium&logoColor=white)](https://github.com/pgsty/pigsty/releases)
 [![License: Apache-2.0](https://img.shields.io/github/license/pgsty/pigsty?logo=opensourceinitiative&logoColor=green&color=slategray)](https://pigsty.io/docs/about/license/)
 [![GitHub Stars](https://img.shields.io/github/stars/pgsty/pigsty?style=flat&logo=github&logoColor=black&color=slategray)](https://star-history.com/#pgsty/pigsty&Date)
-[![Extensions: 637](https://img.shields.io/badge/extensions-637-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pgext.cloud/?scope=packaged)
+[![Extensions: 638](https://img.shields.io/badge/extensions-638-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pgext.cloud/?scope=packaged)
 
-Enterprise-Grade Open-Source **PostgreSQL** Distribution with HA, PITR, IaC, Monitor, and 637 PG extensions.
+Enterprise-Grade Open-Source **PostgreSQL** Distribution with HA, PITR, IaC, Monitor, and 638 PG extensions.
 
 > "**P**ostgreSQL **I**n **G**reat **STY**le": **P**ostgres, **I**nfras, **G**raphics, **S**ervice, **T**oolbox, it's all **Y**ours.
 
@@ -15,16 +15,16 @@ Enterprise-Grade Open-Source **PostgreSQL** Distribution with HA, PITR, IaC, Mon
 
 [![banner](https://pigsty.io/img/pigsty/banner.png)](https://pigsty.io)
 
-Pigsty scales from [**laptop**](https://pigsty.io/docs/setup) to [**datacenter**](https://pigsty.io/docs/deploy). Enterprise-grade. Developer-friendly. [**Get Started**](https://pigsty.io/docs/setup/install) with the latest [**v4.7.0**](https://github.com/pgsty/pigsty/releases/tag/v4.7.0):
+Pigsty scales from [**laptop**](https://pigsty.io/docs/setup) to [**datacenter**](https://pigsty.io/docs/deploy). Enterprise-grade. Developer-friendly. [**Get Started**](https://pigsty.io/docs/setup/install) with the latest [**v4.7.1**](https://github.com/pgsty/pigsty/releases/tag/v4.7.1):
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash -s v4.7.0
+curl -fsSL https://repo.pigsty.io/get | bash -s v4.7.1
 ```
 
 
 ## Features
 
-- **Extensible**:   **637** [**PG Extensions**](https://pgext.cloud/?scope=packaged) & **13** [**PG Kernels**](https://pigsty.io/docs/pgsql/kernel) available, Packed for [**16 Linux Platforms**](https://pigsty.io/docs/ref/linux), Battery-Included.
+- **Extensible**:   **638** [**PG Extensions**](https://pgext.cloud/?scope=packaged) & **13** [**PG Kernels**](https://pigsty.io/docs/pgsql/kernel) available, Packed for [**16 Linux Platforms**](https://pigsty.io/docs/ref/linux), Battery-Included.
 - **Reliable**:     Self-healing [**HA**](https://pigsty.io/docs/concept/ha) clusters with pre-configured [**PITR**](https://pigsty.io/docs/pgsql/backup) and built-in [**ACL**](https://pigsty.io/docs/pgsql/config/acl), [**CA & SSL**](https://pigsty.io/docs/infra/admin/cert) secure best practice.
 - **Observable**:   SOTA monitoring for [**PG**](https://pigsty.io/docs/pgsql/monitor/) / [**Infra**](https://pigsty.io/docs/infra) / [**Node**](https://pigsty.io/docs/node) based on the **Victoria** & **Grafana** stack: [**Demo**](https://demo.pigsty.io) & [**Gallery**](https://github.com/pgsty/pigsty/wiki/Gallery).
 - **Scalable**:     Auto-routed & pooled customizable database [**Services**](https://pigsty.io/docs/pgsql/service) [**Access**](https://pigsty.io/docs/pgsql/service#access-service) with **haproxy**, **pgbouncer**, and **VIP**.
@@ -54,7 +54,7 @@ You can even use many exotic [**PG Kernel Forks**](https://pigsty.io/docs/pgsql/
 
 |                            Kernel                            |           Key Feature           | Description                                      |
 |:------------------------------------------------------------:|:-------------------------------:|:-------------------------------------------------|
-|  [PostgreSQL](https://pigsty.io/docs/pgsql/kernel/postgres)  |      **Battery-Included**       | Original PostgreSQL with 637 extensions         |
+|  [PostgreSQL](https://pigsty.io/docs/pgsql/kernel/postgres)  |      **Battery-Included**       | Original PostgreSQL with 638 extensions         |
 |       [Supabase](https://pigsty.io/docs/app/supabase)        |    **Backend as a Service**     | BaaS over PostgreSQL, Firebase alternative       |
 |      [Citus](https://pigsty.io/docs/pgsql/kernel/citus)      |     **Horizontal Scaling**      | Distributive PostgreSQL via a native extension   |
 | [Mimus](https://pigsty.io/docs/pgsql/kernel/mimus/)       |  **Multi-protocol PostgreSQL**  | PG19 with TDE/MySQL/MSSQL/MONGO Compatibility    |
@@ -69,20 +69,20 @@ You can even use many exotic [**PG Kernel Forks**](https://pigsty.io/docs/pgsql/
 |     [pgEdge](https://pigsty.io/docs/pgsql/kernel/pgedge)     |  **Multi-Master Distributive**  | Geo-Distributive multi-writer Postgres           |
 | [Cloudberry](https://pigsty.io/docs/pgsql/kernel/cloudberry) |     **MPP Data Warehouse**      | Greenplum 7 Apache OSS Fork                      |
 
-The [**637 packaged PostgreSQL extensions**](https://pgext.cloud/?scope=packaged) span multiple PostgreSQL versions and Linux distributions. Check the [package matrix](https://pgext.cloud/matrix) for availability on your target platform.
+The [**638 packaged PostgreSQL extensions**](https://pgext.cloud/?scope=packaged) span multiple PostgreSQL versions and Linux distributions. Check the [package matrix](https://pgext.cloud/matrix) for availability on your target platform.
 
 [![ecosystem](https://github.com/user-attachments/assets/c952441e-5ff7-4acb-aace-dd3021d28622)](https://pgext.cloud/)
 
 
 ## Get Started
 
-[![Postgres: 18.7](https://img.shields.io/badge/PostgreSQL-18.7-%233E668F?style=flat&logo=postgresql&labelColor=3E668F&logoColor=white)](https://pigsty.io/docs/pgsql)
+[![Postgres: 19](https://img.shields.io/badge/PostgreSQL-19.0-%233E668F?style=flat&logo=postgresql&labelColor=3E668F&logoColor=white)](https://pigsty.io/docs/pgsql)
 [![Linux](https://img.shields.io/badge/Linux-AMD64-%23FCC624?style=flat&logo=linux&labelColor=FCC624&logoColor=black)](https://pigsty.io/docs/node)
 [![Linux](https://img.shields.io/badge/Linux-ARM64-%23FCC624?style=flat&logo=linux&labelColor=FCC624&logoColor=black)](https://pigsty.io/docs/node)
 [![EL Support: 9/10](https://img.shields.io/badge/EL-9/10-red?style=flat&logo=redhat&logoColor=red)](https://pigsty.io/docs/ref/linux#el)
 [![Debian Support: 12/13](https://img.shields.io/badge/Debian-12/13-%23A81D33?style=flat&logo=debian&logoColor=%23A81D33)](https://pigsty.io/docs/ref/linux#debian)
 [![Ubuntu Support: 22/24/26](https://img.shields.io/badge/Ubuntu-22/24/26-%23E95420?style=flat&logo=ubuntu&logoColor=%23E95420)](https://pigsty.io/docs/ref/linux#ubuntu)
-[![Docker Image](https://img.shields.io/badge/Docker-v4.7.0-%232496ED?style=flat&logo=docker&logoColor=white)](https://pigsty.io/docs/setup/docker)
+[![Docker Image](https://img.shields.io/badge/Docker-v4.7.1-%232496ED?style=flat&logo=docker&logoColor=white)](https://pigsty.io/docs/setup/docker)
 
 [**Prepare**](https://pigsty.io/docs/deploy/prepare) a fresh `x86_64` / `aarch64` node running any [**compatible**](https://pigsty.io/docs/ref/linux) **Linux** OS distro, then [**Install**](https://pigsty.io/docs/setup/install#install) **Pigsty** with:
 
@@ -121,10 +121,10 @@ pig sty deploy       # deploy everything according to the inventory
 
 <details><summary>Install with the get script</summary><br>
 
-Install the v4.7.0 release explicitly:
+Install the v4.7.1 release explicitly:
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash -s v4.7.0
+curl -fsSL https://repo.pigsty.io/get | bash -s v4.7.1
 cd ~/pigsty
 ./configure -g
 ./deploy.yml
@@ -141,7 +141,7 @@ Package versions depend on the selected operating system and repository snapshot
 You can also download the pigsty source with `git`, remember to check out a specific version tag, the `main` branch is for development.
 
 ```bash
-git clone --branch v4.7.0 https://github.com/pgsty/pigsty.git
+git clone --branch v4.7.1 https://github.com/pgsty/pigsty.git
 cd pigsty
 ./bootstrap
 ```
@@ -574,7 +574,7 @@ pg-meta:
     # supabase required extensions
     pg_libs: 'timescaledb, supabase_vault, plpgsql, plpgsql_check, pg_cron, pg_net, pg_stat_statements, auto_explain, pg_wait_sampling, pg_tle, plan_filter'
     #pg_secret_key: ''  # 64-hex-char root key for supabase_vault (`openssl rand -hex 32`), sha256(pg_cluster) by default
-    pg_extensions: [ pg18-main ,pg18-time ,pg18-gis ,pg18-rag ,pg18-fts ,pg18-olap ,pg18-feat ,pg18-lang ,pg18-type ,pg18-util ,pg18-func ,pg18-admin ,pg18-stat ,pg18-sec ,pg18-fdw ,pg18-sim ,pg18-etl]
+    pg_extensions: [ pg19-main ,pg19-time ,pg19-gis ,pg19-rag ,pg19-fts ,pg19-olap ,pg19-feat ,pg19-lang ,pg19-type ,pg19-util ,pg19-func ,pg19-admin ,pg19-stat ,pg19-sec ,pg19-fdw ,pg19-sim ,pg19-etl]
     pg_parameters: { cron.database_name: postgres }
     pg_hba_rules: # supabase hba rules, require access from docker networks
       - { user: all ,db: postgres  ,addr: intra         ,auth: pwd ,title: 'allow supabase access from intranet'    ,order: 50 }
@@ -600,7 +600,7 @@ There are other pro, beta, or pilot modules, and there will be more coming in th
 ## Compatibility
 
 For new deployments, we recommend Rocky Linux 10.3 / 9.9, Debian 13.8 / 12.15, or Ubuntu 24.04.5 / 26.04.1.
-For an [**offline installation**](https://pigsty.io/docs/setup/offline/), download `pigsty-v4.7.0.tgz` and one of the 14 [**PG18 packages**](https://github.com/pgsty/pigsty/releases/tag/v4.7.0) matching your OS minor version and CPU architecture. Verify both files against [**SHA256SUMS**](https://github.com/pgsty/pigsty/releases/download/v4.7.0/SHA256SUMS) before transferring them. EL8 supports online installation only.
+For an [**offline installation**](https://pigsty.io/docs/setup/offline/), download `pigsty-v4.7.1.tgz` and the [**offline package**](https://github.com/pgsty/pigsty/releases/tag/v4.7.1) matching your OS minor version and CPU architecture. Verify both files against [**SHA256SUMS**](https://github.com/pgsty/pigsty/releases/download/v4.7.1/SHA256SUMS) before transferring them. EL8 supports online installation only.
 
 Pigsty runs directly on bare Linux, and focuses on actively maintained mainstream LTS [**Linux Distributions**](https://pigsty.io/docs/ref/linux):
 

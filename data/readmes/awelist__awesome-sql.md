@@ -131,6 +131,7 @@
 - [LeetCode Database Problems](https://leetcode.com/problemset/database/) – SQL problem-solving practice.
 - [SQL Style Guide](https://www.sqlstyle.guide/) – Best practices and conventions.
 - [QueryCase](https://querycase.com) - Browser-based SQL learning game with detective-themed cases covering SELECT through window functions.
+- [The Invoice That Doubled](https://stacktakt.com/examples/sql-challenge/) - Browser-based SQLite exercise on join fanout, payment reconciliation, and testing table grain.
 - [Use The Index, Luke](https://use-the-index-luke.com/) - A free guide to SQL indexing and query performance for developers.
 - [SQL Dojo](https://sqldojo.dev/) - Hands-on SQL exercises on real data in the browser, checked instantly, from the first SELECT to window functions.
 - [SQL Quest](https://sqlquest.app/) - Browser-based SQL interview practice: 300+ challenges checked on their result in SQLite, company-tagged sets and timed mock interviews; free tier with a paid plan.

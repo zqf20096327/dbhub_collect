@@ -1,135 +1,237 @@
-# Airdrop Tracker
+<div align="center">
 
-A self-hosted web app for keeping airdrop work in one place. You add a project once, and the app builds the task list, watches the project's news, tracks the TGE date, and checks the on-chain tasks every 30 minutes. It also reads the Telegram alpha groups you already follow, archives the messages, and turns anything relevant into a project update or a new opportunity with a tier.
+<img src="./src/app/icon.svg" alt="AirdropTracker Logo" width="84" height="84" />
 
-Everything runs on your own machine or a cheap VPS. Storage is a single SQLite file. There is no account system except one optional PIN, and no data leaves your server except the calls you configure (your LLM endpoint, Telegram, Etherscan).
+# AirdropTracker
 
-## What you need before starting
+### Radar peluang airdrop, checklist garapan harian & sinkronisasi Bot Telegram multi-user
 
-- Node.js 20 or 22 LTS. Use one of those two. Node 24 does not have a prebuilt binary for `better-sqlite3` 13 yet, so `npm install` tries to compile it and stops with a `node-gyp` error unless Visual Studio Build Tools are installed. On Windows with Node 24, install "Desktop development with C++" from the Visual Studio Build Tools installer first, or switch to Node 22
-- A Telegram account you can log into with a phone number, for reading groups
-- A Telegram bot from @BotFather, for notifications
-- An Etherscan API key, free, for EVM task checks
-- Optionally, an OpenAI-compatible LLM endpoint. Turn this off if you do not want to pay for tokens. The app still runs, you fill checklists by hand
+**Ubah ribuan pesan grup Telegram jadi peluang ber-tier yang rapi, gabungkan task lintas grup otomatis tanpa duplikat, dan simpan progres tiap pengguna di workspace terisolasi — cukup pakai Bot Telegram sendiri tanpa Google atau konek wallet.**
+Jalan dengan mode 0-token (`LLM_ENABLED=0`) maupun riset LLM opsional.
 
-## Install
+<br/>
 
-```bash
-git clone https://github.com/<your-user>/airdrop-tracker.git
-cd airdrop-tracker
-npm ci --ignore-scripts
-cp .env.example .env.local
+[![Next.js 16](https://img.shields.io/badge/Next.js-16%20App%20Router-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![SQLite](https://img.shields.io/badge/Storage-SQLite%20WAL-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org/)
+[![Telegram Bot API](https://img.shields.io/badge/Auth%20%26%20Sync-Telegram%20Bot%20API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://core.telegram.org/bots/api)
+[![Tailwind CSS 4](https://img.shields.io/badge/UI-Tailwind%204%20%2B%20Motion-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+
+[![Live App](https://img.shields.io/badge/Live%20App-airdrop--tracker--id.vercel.app-22c55e?style=flat-square)](https://airdrop-tracker-id.vercel.app)
+[![Multi-User](https://img.shields.io/badge/Workspace-Terisolasi%20per%20User-38bdf8?style=flat-square)](#isolasi-data--keamanan-multi-user)
+[![Zero LLM](https://img.shields.io/badge/LLM-Opsional%20(0%20Token%20Ready)-f59e0b?style=flat-square)](#environment-variables-envlocal)
+[![On-Chain](https://img.shields.io/badge/Auto--Check-EVM%20V2%20%2B%20Solana-a78bfa?style=flat-square)](#fitur-utama)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
+
+**[Live App](https://airdrop-tracker-id.vercel.app) · [Fitur Utama](#fitur-utama) · [Arsitektur](#arsitektur-sistem) · [Cara Masuk (BotFather)](#cara-pakai-untuk-pengguna-baru) · [Isolasi & Keamanan](#isolasi-data--keamanan-multi-user) · [Self-Host / VPS](#instalasi--deploy-vps) · [English README](./README.en.md)**
+
+</div>
+
+---
+
+## Daftar Isi
+
+- [Kenapa AirdropTracker](#kenapa-airdroptracker)
+- [Fitur Utama](#fitur-utama)
+- [Arsitektur Sistem](#arsitektur-sistem)
+- [Isolasi Data & Keamanan Multi-User](#isolasi-data--keamanan-multi-user)
+- [Cara Pakai untuk Pengguna Baru](#cara-pakai-untuk-pengguna-baru)
+- [Environment Variables (`.env.local`)](#environment-variables-envlocal)
+- [Instalasi & Deploy VPS](#instalasi--deploy-vps)
+- [Catatan Jujur & Batasan](#catatan-jujur--batasan)
+- [Troubleshooting](#troubleshooting)
+- [Lisensi & Dukungan](#lisensi--dukungan)
+
+---
+
+## Kenapa AirdropTracker
+
+Berburu airdrop dari banyak grup Telegram biasanya gagal di **empat titik yang sama**:
+
+1. **Info dobel & tercecer di banyak grup.** Proyek yang sama dibahas berkali-kali di beberapa grup alpha, kadang dengan tautan dan misi yang terpecah — bikin bingung mana yang asli dan mana yang duplikat.
+2. **Task sering ketukar antar garapan.** Menggabungkan pesan secara asal sering membuat misi proyek A nyasar ke proyek B, atau daily recap tercampur jadi kartu peluang palsu.
+3. **Progres harian gampang lupa & patah streak.** Tanpa kalender harian, radar TGE, dan pengingat Telegram, garapan aktif sering kelewat begitu saja.
+4. **Aplikasi publik butuh login ribet.** Kebanyakan tracker memaksa login Google atau tanda tangan wallet.
+
+> **AirdropTracker menyatukan semuanya dalam satu dashboard cepat:** radar peluang otomatis dari grup sumber terkunci, pencocokan & dedupe misi ketat per proyek, kalender streak harian, auto-check on-chain EVM & Solana, serta **workspace privat berbasis Bot Telegram milik pengguna sendiri** — tanpa Google dan tanpa konek wallet.
+
+---
+
+## Fitur Utama
+
+### 1. Workspace Privat via Bot Telegram (Multi-User)
+- **Login sat-set cukup dengan `BOT_TOKEN` dari `@BotFather`** — lengkap dengan panduan 5 langkah ramah pemula dan tombol pintas langsung ke `@BotFather`.
+- **Sinkronisasi lintas perangkat** lewat 1-time **Magic Link** (berlaku 5 menit, dikirim ke Telegram pemilik bot) atau **Kode Pairing 6 digit**.
+- **Notifikasi real-time ke bot pribadi** — kartu progres harian yang ter-update otomatis, notifikasi garapan baru, status selesai/arsip/hapus, serta perintah `/garapan`, `/saran`, `/tge`, `/login`, `/pair`, dan `/logoutall`.
+- **Data terisolasi penuh** — project, checklist, berita, TGE, wallet pantauan, status skip/garap peluang, dan streak tersimpan terpisah per `workspace_id`.
+
+### 2. Radar Peluang & Sinkronisasi Misi Otomatis
+- **Sumber grup terkunci & real-time** — memantau hanya grup sumber resmi yang dikonfigurasi (chat pribadi dan grup lain tidak pernah masuk).
+- **Dedupe lintas grup & pembersihan otomatis** — posting proyek yang sama dari banyak grup digabung jadi satu kartu rapi lengkap dengan daftar link sumber aslinya.
+- **Filter ketat anti-noise** — menolak otomatis *daily recap*, digest multi-proyek, garapan tutup/tanpa airdrop, dan promo *mobile-only* (`play.google.com`, `apps.apple.com`, `.apk`).
+- **Penilaian Tier S/A/B/C komposit** — memperhitungkan kejelasan airdrop, *funding*, ukuran komunitas X, aktivitas komentar/reaksi di grup, serta otomatis menaikkan peluang **Instant Money** ke **Tier S**.
+- **Pencocokan misi ketat per proyek** — misi baru yang masuk di grup otomatis tergabung ke garapan terkait berdasarkan kunci kampanye/domain kanonis, bukan tebakan kata generik.
+- **Retensi rapi** — peluang tampil aktif hingga **4 bulan** (`-120 days`) dan feed berita hingga **3 bulan** (`-90 days`); scheduler membersihkan data kedaluwarsa & duplikat secara otomatis.
+
+### 3. Garapan Harian, Ekosistem, Berita & TGE
+- **Tambah garapan via link** — tempel URL Galxe/Zealy/Layer3/situs proyek; platform, kategori, dan kecocokan dengan arsip grup langsung terdeteksi.
+- **Kategori akurat & ekosistem bertingkat** — garapan otomatis masuk jenisnya (`Testnet`, `Mainnet`, `Quest`, `Waitlist`, `NFT`, dll.). Garapan `mainnet`/`testnet` bisa memiliki anak **ekosistem** dengan checklist & streak sendiri.
+- **Kalender Streak Harian (`StreakCalendar`)** — grid tanggal kalender asli, indikator intensitas, pita streak menyambung, navigasi bulan, dan ringkasan harian per proyek.
+- **Checklist Galxe-style + aksi cepat** — misi sekali jalan (`1×`) tidak pernah reset; misi harian reset tiap hari; tersedia tombol **Ceklis semua / Batal semua** dan ikon hapus cepat.
+- **Radar TGE & Berita per-proyek** — memantau TGE/listing proyek yang sedang digarap, berita terkelompok per proyek dari channel resmi/RSS/grup sumber, dan peringatan H-7.
+- **Auto-check on-chain (tiap 30 menit)** — mendukung EVM lewat **Etherscan V2** (satu key multichain) dan **Solana** lewat public RPC (tanpa API key).
+
+### 4. UI/UX Dual-Theme Halus (60/120fps)
+- **Dua tema dengan karakter warna berbeda tapi tetap selaras:**
+  - **Malam:** Obsidian `#07080c` × Ember Coral `#ff5a36` × Gold `#f5b02e` × Aurora Mint `#10d9a0`.
+  - **Siang:** Pearl Sky `#edf2fa` × Electric Cobalt `#2563eb` × Solar Amber `#e69100` × Lagoon Emerald `#0ca678`.
+- **Optimasi performa GPU** — border glow kartu memakai CSS custom properties yang di-throttle `rAF` (tanpa re-render React berlebih), animasi `FocusBeam` SVG kontinu, `BrandLogo` ringan tanpa `feGaussianBlur` animasi, dan polling otomatis jeda saat tab tidak aktif.
+- **Siap desktop & mobile (PWA)** — floating sidebar rail di desktop, bottom nav di HP, Command Palette (`Ctrl+K`), dan ikon PWA yang tajam.
+
+---
+
+## Arsitektur Sistem
+
+```mermaid
+flowchart LR
+    TG3["Grup Sumber Telegram\n(Terkunci)"] -->|MTProto Reader| ARCH["Arsip SQLite\n(tg_messages)"]
+    ARCH --> PIPE["Pipeline Otomatis\nDedupe · Filter · Tier S/A/B/C"]
+    PIPE --> OPP["Peluang Publik\n(Retensi 4 Bulan)"]
+    PIPE --> SYNC["Task & News Sync\n(Strict Domain / Campaign Key)"]
+
+    USER["Pengguna (Browser / PWA)"] -->|Https / Session Cookie| APP["AirdropTracker\nNext.js 16 + SQLite WAL"]
+    APP --> WS["Workspace Privat\n(workspace_id terisolasi)"]
+    WS --> BOT["Bot Telegram Pribadi\n(@BotFather · AES-256-GCM)"]
+    SYNC --> WS
+    OPP -->|"Garap / Skip\n(per workspace)"| WS
+    CHAIN["Etherscan V2 & Solana RPC"] -->|"Auto-check 30m"| WS
 ```
 
-`--ignore-scripts` skips the automatic `node-gyp` step that npm runs for `better-sqlite3`. Version 13 already ships compiled binaries for Windows, macOS, and Linux, so nothing needs to compile here. Drop the flag if you have a C++ toolchain and prefer to build from source.
+---
 
-Open `.env.local` and fill the values in the table below. Then:
+## Isolasi Data & Keamanan Multi-User
 
+Setiap pengguna memiliki ruang data yang benar-benar terpisah di database:
+
+| Komponen | Cakupan | Perlindungan |
+| :--- | :--- | :--- |
+| **Garapan, Task & Streak** | Privat per `workspace_id` | Seluruh endpoint membaca & memutasi hanya dengan filter `workspace_id` dari cookie sesi. |
+| **Berita, TGE & Wallet Pantauan** | Privat per `workspace_id` | Guest menerima daftar kosong; user lain tidak bisa mengakses atau menghapus milik orang lain. |
+| **Status Peluang (Garap/Skip)** | Privat di `workspace_opps` | Keputusan Garap/Skip seorang user tidak menyembunyikan peluang atau membocorkan `adopted_name` ke user lain. |
+| **Token Bot Telegram User** | Terenkripsi di DB | Dienkripsi dengan **AES-256-GCM**; tidak pernah dikembalikan ke client. |
+| **Sesi Login Web** | Per perangkat (`sessions`) | Cookie `HttpOnly`, `SameSite=Lax`, `Secure` (HTTPS), disimpan sebagai hash **SHA-256** (TTL 30 hari). |
+| **Magic Link & Kode Pairing** | Sekali pakai (5 menit) | Magic link tidak pernah dibocorkan ke respons HTTP bila pengiriman Telegram gagal; kode `/pair` wajib aktif & belum kedaluwarsa. |
+| **Webhook Bot Telegram** | Per workspace | Diverifikasi secret acak menggunakan `crypto.timingSafeEqual`; `/start` tidak menimpa `chat_id` yang sudah ter-pair. |
+| **Guard Host & Route Sensitif** | Level server | Pengecekan host lokal nonaktif di `production` (anti header spoofing); route admin/maintenance/userbot mengembalikan `404` untuk non-admin; cron mendukung `Bearer $CRON_TOKEN`. |
+
+---
+
+## Cara Pakai untuk Pengguna Baru
+
+Tanpa akun Google dan tanpa koneksi wallet — cukup buat 1 bot gratis di Telegram:
+
+1. Buka aplikasi **[airdrop-tracker-id.vercel.app](https://airdrop-tracker-id.vercel.app)** lalu klik **Masuk dengan Bot**.
+2. Klik tombol **Buka `@BotFather` di Telegram ↗**, kirim `/newbot`, lalu ikuti instruksi penamaan bot (harus berakhiran `bot`).
+3. Salin **HTTP API Token** yang dikirim `@BotFather` (format `123456789:AAH...`).
+4. Tempel token di aplikasi lalu klik **Hubungkan Bot**.
+5. Untuk bot baru, klik **Buka Bot & Klik START** di Telegram — setelah itu progres lo langsung tersimpan & tersinkronisasi otomatis ke bot tersebut!
+
+**Buka di perangkat lain (HP ↔ Laptop):**
+- Gunakan tab **Lintas Perangkat** untuk meminta **Magic Link** (otomatis dikirim ke bot lo) atau membuat **kode pairing 6 digit** (`/pair 123456`).
+- Ketik `/logoutall` di bot kapan saja untuk memutus semua sesi aktif.
+
+---
+
+## Environment Variables (`.env.local`)
+
+Salin `.env.example` ke `.env.local` dan sesuaikan nilainya. **Jangan pernah commit `.env.local`, database, atau file session ke Git.**
+
+| Variable | Wajib | Keterangan |
+| :--- | :--- | :--- |
+| `LLM_ENABLED` | tidak | `0` = matiin seluruh panggilan LLM (0 token); radar, dedupe, checklist manual & berita tetap jalan penuh. |
+| `LLM_BASE_URL` | jika LLM nyala | Endpoint OpenAI-compatible yang bisa dijangkau dari server. |
+| `LLM_API_KEY` | jika LLM nyala | API key endpoint LLM. |
+| `LLM_MODEL` | jika LLM nyala | Nama model (opsional). |
+| `LLM_DAILY_BUDGET` | tidak | Batas panggilan LLM per hari. |
+| `TELEGRAM_BOT_TOKEN` | untuk notif global | Token bot utama dari `@BotFather` (opsional untuk mode publik multi-user). |
+| `TELEGRAM_CHAT_ID` | untuk notif global | Chat ID pemilik server. |
+| `TG_API_ID` / `TG_API_HASH` | untuk reader grup | Kredensial MTProto dari [my.telegram.org](https://my.telegram.org) untuk membaca grup sumber. |
+| `ETHERSCAN_API_KEY` | untuk auto-check EVM | API key gratis dari Etherscan V2 (satu key untuk banyak chain EVM). |
+| `SOLANA_RPC_URL` | tidak | Default memakai public mainnet RPC. |
+| `APP_PIN` | opsional | Kosongkan untuk mode publik workspace Bot Telegram; isi bila ingin mengunci server pribadi dengan PIN. |
+| `CRON_TOKEN` | tidak | Bearer token untuk pemanggilan `/api/cron/*` dari crontab eksternal. |
+| `PORT` / `TZ` | tidak | Default port `3111` (via PM2), timezone `Asia/Jakarta`. |
+| `NEWS_FEEDS` | tidak | Daftar URL RSS tambahan (pisah koma). |
+
+---
+
+## Instalasi & Deploy VPS
+
+### Jalankan Lokal
 ```bash
+git clone https://github.com/oxbfnohom/airdrop-tracker.git
+cd airdrop-tracker
+npm install
+cp .env.example .env.local
 npm run build
 npm run start
 ```
+Buka `http://localhost:3000`. Untuk pengembangan dengan reload otomatis gunakan `npm run dev`.
 
-The app listens on port 3000 by default. Open `http://localhost:3000`.
-
-If you use the included PM2 config, it starts on port 3111 instead:
-
+### Deploy Produksi di VPS (Ubuntu, Node 20+, PM2)
 ```bash
-pm2 start ecosystem.config.js
-pm2 save
-```
-
-## What to fill in `.env.local`
-
-Start with the LLM block. If you leave `LLM_ENABLED=0`, skip the first three rows, the app works without them. Everything under "extra provider" is optional as well: fill in one, two or none, the app uses whichever answers first (OpenRouter, then Gemini, then your own endpoint).
-
-| Variable | Required | Where to get it | What it does |
-|---|---|---|---|
-| `LLM_BASE_URL` | for research | Your provider's OpenAI-compatible URL, for example `https://api.openai.com/v1`. It must be reachable from where the app runs, so not `127.0.0.1` if the app is on a VPS | Sends research prompts for project summaries and task checklists |
-| `LLM_API_KEY` | for research | Your provider dashboard | Authenticates the LLM calls |
-| `LLM_MODEL` | for research | Your provider's model list | Which model to call |
-| `LLM_MODELS` | no | Comma separated model names | Replaces `LLM_MODEL` when you want the app to rotate over several models on the same endpoint |
-| `LLM_VISION_MODELS` | no | Same endpoint, vision models | Models that can read images, for screenshots pasted into a task. Empty means the text list is used for everything |
-| `LLM_NO_THINK` | no | Comma separated model names | Models whose reasoning has to be switched off explicitly. Some self-hosted servers return an empty answer without this |
-| `LLM_ENABLED` | no | `1` or `0` | `0` disables every LLM call. Checklists stay empty until you write them yourself |
-| `LLM_DAILY_BUDGET` | no | A number | Hard cap on LLM calls per day |
-| `OPENROUTER_API_KEY` | no | openrouter.ai/keys | Extra provider, tried before your own endpoint. The `:free` models cost nothing |
-| `OPENROUTER_TEXT_MODELS` | with the key above | Comma separated model names | Which OpenRouter models to use for text |
-| `OPENROUTER_VISION_MODELS` | no | Comma separated model names | Which OpenRouter models to use for images |
-| `GEMINI_API_KEY` | no | aistudio.google.com, free tier | Extra provider, tried after OpenRouter |
-| `GEMINI_TEXT_MODELS` | no | Defaults to `gemini-2.5-flash` | Which Gemini models to use for text |
-| `GEMINI_VISION_MODELS` | no | Defaults to the text list | Which Gemini models to use for images |
-| `TELEGRAM_BOT_TOKEN` | for alerts | @BotFather, `/newbot` | Sends pushes to your Telegram |
-| `TELEGRAM_CHAT_ID` | for alerts | Send `/start` to your bot, then read `getUpdates`, or ask @userinfobot | Which chat receives the pushes |
-| `TG_API_ID` | for group reading | my.telegram.org, API development tools | Logs in the userbot that reads your groups |
-| `TG_API_HASH` | for group reading | Same page as above | Second half of the userbot login |
-| `ETHERSCAN_API_KEY` | for on-chain checks | etherscan.io, free account, one key works across EVM chains | Reads wallet activity for tasks marked on-chain |
-| `SOLANA_RPC_URL` | no | Any Solana RPC. Public mainnet is the default | Solana balance and transaction reads |
-| `APP_PIN` | on a public server | You pick it | Web login. Empty means anyone who finds the URL gets in |
-| `CRON_TOKEN` | no | You pick a random string | Lets an external scheduler call `/api/cron/*` with a bearer token |
-| `PORT` | no | A port number | Defaults to 3000 |
-| `TZ` | no | For example `Asia/Jakarta` | Decides when the daily digest fires |
-| `NEWS_FEEDS` | no | Comma separated RSS URLs | Extra sources for the news feed |
-
-## First run
-
-1. Open the app and go to the Telegram user panel. Log in once with the phone number tied to `TG_API_ID`. Telegram sends a login code, then your 2FA password if you have one. The session is stored in the database, so you do not repeat this.
-2. Join the airdrop groups you actually read. The group list is not shipped with the repo and there is nothing to configure by hand: the app archives every chat this Telegram account has joined, so the sources are the ones you pick yourself. Leave a group and it stops being read.
-3. Paste an airdrop link (Galxe, Zealy, Layer3, or a project site) into the add box. The app detects the platform, creates the project, and writes the task list. With the LLM enabled this takes a minute or two; with it disabled, add tasks yourself.
-4. Register the wallet addresses you use for tasks. On-chain tasks only get checked once a wallet is registered.
-
-## Daily use
-
-The app has four working tabs.
-
-Tasks: everything you marked as work in progress, with streaks on daily items. One-off tasks never reset.
-
-Opportunities: new leads pulled from group messages, sorted into tiers S, A, B, C. You either adopt one, which creates a project with tasks, or skip it. The tier is a suggestion from the LLM, so read the message before adopting.
-
-TGE: confirmed token generation events with dates. The app shows a warning when a project you hold has a TGE within seven days.
-
-News: per-project updates from the project's own Telegram channel, its blog RSS, and general feeds you added. Items are tagged as TGE, snapshot, mainnet, listing, claim, deadline, tokenomics, or funding.
-
-Two background jobs run on their own. The digest goes out at 07:00 in your configured timezone and lists what is still open. The on-chain check runs every 30 minutes.
-
-## Backups
-
-The app creates `data/airdrop.db` on the first request. Nothing is committed with the repo, so the first start gives you an empty database. The app copies it to `data/backups/` at 04:30 each day and keeps seven days. Copy that file anywhere to back up. Stop the app first, or copy the `-wal` file with it, otherwise the copy can miss recent writes.
-
-## Deploy on a VPS
-
-```bash
-git clone https://github.com/<your-user>/airdrop-tracker.git
+git clone https://github.com/oxbfnohom/airdrop-tracker.git
 cd airdrop-tracker
-npm ci --ignore-scripts
-cp .env.example .env.local
+npm ci
+cp .env.example .env.local && chmod 600 .env.local
 nano .env.local
 npm run build
+
+# Jalankan persisten via PM2 (port 3111)
 pm2 start ecosystem.config.js
 pm2 save
 pm2 startup
 ```
 
-Set `APP_PIN` before the server is reachable from the internet. Check the health endpoint after a minute:
-
+Cek kesehatan service:
 ```bash
-curl http://<vps-ip>:3111/api/health
+curl http://localhost:3111/api/health
+```
+Pastikan respons mengembalikan `"ok": true` dan `"poll_stale": false`.
+
+**Backup otomatis:** database SQLite tersimpan di `data/airdrop.db` dan dibackup otomatis setiap hari pukul `04:30` ke `data/backups/` (menyimpan 7 hari terakhir).
+
+---
+
+## Catatan Jujur & Batasan
+
+- **Task sosial (Galxe/Zealy/Layer3)** tidak bisa diverifikasi otomatis karena platform tidak menyediakan API publik — tetap berupa checklist manual. Yang otomatis adalah aktivitas **on-chain** (EVM via Etherscan V2 & Solana via RPC).
+- **Mode tanpa LLM (`LLM_ENABLED=0`)** adalah mode resmi yang didukung penuh: hemat 0 token, dedupe/tiering/radar peluang/TGE/berita berbasis aturan & arsip grup tetap berjalan.
+- **Jangan jalankan dua server dengan token bot yang sama secara bersamaan** agar tidak terjadi konflik polling (`getUpdates`). Set `DISABLE_TELEGRAM=1` di lingkungan dev lokal bila server produksi sudah aktif.
+- **Keamanan data:** selalu simpan `.env.local` dengan izin `600`, dan jangan pernah mengunggah folder `data/`, `backups/`, atau file `*.db*` / `*.session*` ke repositori publik.
+
+---
+
+## Troubleshooting
+
+- **Peluang/berita belum ter-update:** cek `/api/health` (`poll_stale`, `tg_userbot_session_ok`). Jika sesi MTProto kedaluwarsa karena login ulang di perangkat lain, sambungkan ulang dari panel admin.
+- **Notifikasi bot tidak masuk ke pengguna:** pastikan pengguna sudah klik **START** di bot miliknya sendiri dan belum memblokir bot tersebut.
+- **Auto-check EVM gagal:** pastikan memakai API key **Etherscan V2** (key single-chain lama tidak didukung) dan wallet sudah didaftarkan di workspace pengguna.
+- **Perubahan UI belum muncul di browser:** tekan **`Ctrl + Shift + R`** (`Ctrl + F5`) untuk memuat ulang aset terbaru tanpa cache lama.
+
+---
+
+## Lisensi & Dukungan
+
+Dirilis di bawah lisensi **[MIT](./LICENSE)**.
+
+<div align="center">
+
+Kalau AirdropTracker membantu garapan harian lo, dukungan seikhlasnya sangat berarti buat biaya server & pengembangan 🙏
+
+**EVM** (`ETH · BSC · Base · Arbitrum · Polygon`)
+```text
+0x32125c40CfccAD2C809AD9F83EfccE270647f04E
 ```
 
-A healthy response has `ok: true`. If `poll_stale` stays true, the Telegram poller is stuck. Run `pm2 logs airdrop-tracker` and look for the last poll timestamp.
-
-To keep the process alive after a reboot, `pm2 startup` prints a command you run once as root. Do not skip it.
-
-## When something breaks
-
-No tasks appear after adding a project. With `LLM_ENABLED=0` this is expected, the app does not invent tasks without the LLM. Turn the LLM on or write the tasks yourself.
-
-The Telegram poller stops. Sessions break when the same account logs in somewhere else. Open the user panel and log in again. The app resumes reading from the last saved offset.
-
-Notifications never arrive. Check `TELEGRAM_CHAT_ID` first. A wrong chat ID fails silently because Telegram returns success for messages you cannot see. Send a test from the panel.
-
-`npm install` stops at `better-sqlite3` with a `node-gyp` error. You are on Node 24 without C++ build tools. Switch to Node 20 or 22 LTS, or install Visual Studio Build Tools with the "Desktop development with C++" workload and run the install again.
-
-On-chain checks always fail. Check that `ETHERSCAN_API_KEY` is valid and the wallet is registered for the right chain. Etherscan V2 uses one key for all EVM chains, older single-chain keys will not work.
-
-The LLM bill gets large. Set `LLM_DAILY_BUDGET`. The app stops calling the model once the counter reaches the limit and picks up again the next day.
+</div>

@@ -1,6 +1,6 @@
 # WellTune
 
-**[Try the live demo](https://welltune-daylight.vercel.app)** · No signup · Isolated fictional records · 45 minutes
+**[Open WellTune](https://welltune-daylight.vercel.app)** · Create an account, sign in or try the isolated 45-minute demo
 
 [![Verify WellTune](https://github.com/ayushkamath0/welltune-daylight/actions/workflows/verify.yml/badge.svg)](https://github.com/ayushkamath0/welltune-daylight/actions/workflows/verify.yml)
 
@@ -12,6 +12,10 @@ A full-stack wellness app for short guided routines. Choose a focus and a time b
 
 **Engineering highlight** — A composite MySQL index reduced median trial p95 by **90–91%** for a weekly query across two local runs on 100,000 synthetic records. [See the method, query plans and raw samples](docs/benchmarks.md).
 
+## Personal accounts
+
+Choose **Create account** and use a pseudonymous username and a unique passphrase of 15 or more characters. Store the one-time recovery code in a password manager. Use **Sign in** to return or **Forgot passphrase?** to reset with the code. No email is collected. Your plan, private routines, saved items and journal persist between sessions. **Account → Delete account** removes your account and its active data. Avoid sensitive health information. See [privacy and limits](docs/security.md).
+
 ## Try the product
 
 Choose **Try the demo** on the opening screen. Jamie’s sample week, bookmarks and editable routines live in an isolated MySQL account. No registration, free-text disclosure or payment details are needed. Demo access lasts 45 minutes. Reset replaces only this visitor’s records.
@@ -20,9 +24,9 @@ Choose **Try the demo** on the opening screen. Jamie’s sample week, bookmarks 
 2. In **Library**, bookmark a routine or create a private mix. Add two steps and change one duration to five seconds. Save, reopen and edit it.
 3. Start playback, pause and resume, advance to Finish and choose a fictional check-in or skip. Open **Journal** to see elapsed time, recorded steps and the week’s active days.
 4. Delete the source routine. Its practice record remains. Remove the record separately or use Reset.
-5. **End demo** deletes the sample account. The hosted policy permits only fictional demo sessions.
+5. **End demo** deletes the sample account. Choose Sign in or Create account afterward. Demo records never transfer to a member.
 
-In local member mode, register with a username and a passphrase of at least 15 characters for persistent preferences, free-form routines, optional member sharing and private notes.
+Routine sharing is available only in the local development configuration.
 
 The recommendation uses the first library page, matching focus and available time, preferring a bookmarked match. If none fit it offers a shorter option, then the shortest available routine. There is no model or medical inference. A partial session contributes its recorded time. A practice day counts once if it contains positive recorded time.
 
@@ -39,11 +43,11 @@ Run all commands from this repository root. Use Node.js 24 and npm. The tested n
 ```powershell
 npm.cmd ci
 npm.cmd run build
-$env:DEMO_ONLY='1'
+$env:DEMO_ONLY='0'
 npm.cmd run local
 ```
 
-To exercise the complete local member app, stop the server and clear DEMO_ONLY in the shell before restarting. The HTTPS and Vercel policies always block member access.
+Set DEMO_ONLY=1 to test the demo-only fallback. Hosted deployments require an explicit DEMO_ONLY=0 for member access.
 
 Open **http://127.0.0.1:4178** with that exact host. First startup initializes a dedicated local data directory, creates random credentials, applies migrations, seeds 12 guided routines and starts Express. The UI and API have one origin. Use `npm.cmd run local -- background` for a background process or `npm.cmd run local -- setup` for the database alone. Stop the foreground app with Ctrl+C, then run `npm.cmd run stop`. Stop also handles the background server. Restart with the same directory to retain records.
 
@@ -103,7 +107,7 @@ Routine revisions prevent lost edits. Each practice references its owner and hol
 
 ## Verification
 
-The public demo passed the guided journey on Chrome, Edge, Firefox and WebKit. [Hosted browser results](evidence/hosted-browser.json) cover keyboard activation, responsive layouts, playback and reset.
+The member-enabled welcome screen and demo passed the guided journey on Chrome, Edge, Firefox and WebKit. [Hosted browser results](evidence/hosted-members.json) cover keyboard activation, responsive layouts, playback and reset.
 
 The [compatibility suite](tools/parity.mjs) passed on TiDB Cloud Starter v8.5.3. [GitHub Actions](.github/workflows/verify.yml) runs the build and database checks.
 
@@ -120,8 +124,8 @@ npm.cmd run bench
 
 | Verified locally | Result |
 |---|---|
-| Strict TypeScript and production Vite build | Passed. JavaScript 54,557 bytes gzip |
-| Node tests including database-backed cases | 34 reported passes including two parent suites |
+| Strict TypeScript and production Vite build | Passed. JavaScript 55,534 bytes gzip |
+| Node tests including database-backed cases | [36 reported passes](evidence/member-tests.txt) including two parent suites |
 | Browser workflows | Chrome, Edge, Firefox and WebKit passed |
 | axe-core in Chrome | Seven checked states without reported violations |
 | Weekly query on 100,000 synthetic practices | Median trial p95 fell from 91.2 to 9.1 ms and from 339.9 to 29.8 ms on repetition |
@@ -138,4 +142,4 @@ The publication boundary is this standalone repository, with ignored material ex
 
 ## Current limits
 
-No account recovery, email, social graph, open comments or medical features. Full-page reload does not resume an active timer. Abandoned sessions are excluded from the journal and age out on later starts. Personal notes remain visible to database administrators with the necessary access. The weekly view loads a complete week. Very large weekly histories, distributed abuse protection, backup restoration and recovery require further work before public member registration. See [hosting gates](docs/hosting.md).
+No email recovery, social graph, open comments or medical features. Full-page reload does not resume an active timer. Abandoned sessions are excluded from the journal and age out on later starts. Personal notes remain visible to database administrators with the necessary access. The weekly view loads a complete week. Hosted limits include 250 member accounts, 100 routines and 200 practice records per member. [Hosting and recovery](docs/hosting.md).

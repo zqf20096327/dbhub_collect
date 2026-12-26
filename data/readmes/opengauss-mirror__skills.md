@@ -31,6 +31,7 @@ skills/
 | [commit-message](skills/commit-message/SKILL.md) | 根据暂存区改动生成 Conventional Commits 提交信息 |
 | [opengauss-cve-fix](skills/opengauss-cve-fix/SKILL.md) | 回补上游补丁修复 openGauss-third_party 组件 CVE，完成影响分析、编译验证和社区 PR |
 | [issue-fix-workflow](skills/issue-fix-workflow/SKILL.md) | openGauss 问题单 8 阶段修复工作流：稳定复现判据、三栈闭合根因分析、方案确认、最小 diff 与回归交付，含 sanitizer 构建与 AI 中断恢复 |
+| [issue-knowledge-mining](skills/issue-knowledge-mining/SKILL.md) | 问题单驱动的模块源码知识沉淀（IDMKM）：沿问题路径产出模块知识卡/源码导览/问题模式库/排障 Runbook，支持按项目接入卡（P1–P9）派生定制版方法论 |
 
 ### 测试（testing）
 

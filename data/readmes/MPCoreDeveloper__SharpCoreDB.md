@@ -26,7 +26,7 @@ If you mainly need unencrypted SQLite on a single process, SQLite remains the sm
 ## Quick start
 
 ```bash
-dotnet add package SharpCoreDB --version 2.3.20
+dotnet add package SharpCoreDB --version 2.3.21
 ```
 
 ```csharp
@@ -81,10 +81,39 @@ Published numbers in `docs/performance` describe the exact hardware and configur
 - AES-256-GCM encryption, key management, and read-only/open modes
 - ACID transactions, WAL, savepoints, and reopen persistence checks
 - SQL: joins, subqueries, CTEs, window functions, set operations, views, triggers, generated columns, `RETURNING`, `ON CONFLICT`
-- Indexes: B-tree, hash, unique, vector
+- Indexes: B-tree, hash, unique, and vector indexes (`FLAT` exact, `HNSW`, and a **DiskANN / Vamana graph**)
 - Schema metadata: `sqlite_master`, `sqlite_schema`, `PRAGMA table_info`/`index_list`/`foreign_key_list`, `information_schema`
 - Adjustable SQL dialect profiles: Native, SQLite strict, PostgreSQL, T-SQL
 - Parameterized queries and prepared/batched execution
+
+## AI-ready search, in the same file
+
+Embeddings, vector search, keyword search and GraphRAG do not have to mean a second database. The same encrypted `.scdb`
+file answers all of it, and the graph is C# — no native library, no sidecar service:
+
+- **Three vector engines** — `FLAT` (exact, the oracle everything is measured against), `HNSW`, and **`DISKANN`**, a real
+  Vamana graph: robust prune with α = 1.2, greedy beam search, incremental insert without a rebuild, tombstones with
+  compaction, and a sealed graph artifact (`ToGraphBytes`/`FromGraphBytes`). Measured at 100,000 × 128-dim vectors:
+  **7.0× over the exact scan at 80.6% recall@10**, or **22.5× at 73.0%** with one extra build pass — 184 bytes allocated
+  per query.
+  → [`docs/Vectors/DISKANN.md`](docs/Vectors/DISKANN.md)
+- **Hybrid retrieval** — BM25 (the engine's own tokenizer, stemmer and stop words) fused with the vector leg **by rank**
+  (reciprocal-rank fusion, because a BM25 score and a cosine distance share no scale).
+  → [`src/SharpCoreDB.HybridSearch`](src/SharpCoreDB.HybridSearch)
+- **GraphRAG** — graph traversal, community detection, centrality, heuristics and RAG ranking over the same tables.
+  → [`docs/graphrag/README.md`](docs/graphrag/README.md)
+- **Content-verified index artifacts** — a logical `idx2-…` version identity, a canonical `artifact_id`, per-component
+  SHA-256, probes, and an open path that refuses a tampered artifact instead of serving it.
+  → [`docs/Vectors/README.md`](docs/Vectors/README.md)
+
+```sql
+CREATE TABLE docs (id INTEGER PRIMARY KEY, embedding VECTOR(1536));
+CREATE VECTOR INDEX vx ON docs(embedding) USING DISKANN;
+SELECT id FROM docs ORDER BY vec_distance_l2(embedding, '[...]') LIMIT 10;
+```
+
+The rest of the DiskANN work (SQL index parameters, restart persistence, filtered search, GraphRAG using the index) is
+tracked openly in epic [#968](https://github.com/MPCoreDeveloper/SharpCoreDB/issues/968).
 
 ## Optional extensions
 
@@ -103,15 +132,15 @@ Each package has its own `README.md` and `NuGet.README.md` under `src/`.
 
 ## Current release
 
-**v2.3.20 (2026-12-25)** — the .NET 11 / C# 15 line on `master`.
+**v2.3.21 (2026-12-26)** — the .NET 11 / C# 15 line on `master`.
 
-A patch on top of the concurrent-writers release:
+A patch that makes a crash harmless and SQL Server's index scripts run:
 
-- **Multi-writer from the ADO.NET provider** — `ConcurrencyMode` is a connection-string option (`SingleWriter` default, `MultiWriter`), carried into `DatabaseConfig`; the connection pools key it, so a single-writer and a multi-writer handle of one path never share an instance. A `.scdb` path opened as `MultiWriter` is refused with `NotSupportedException` (issue #917).
-- **A multi-writer database records its layout** — `mvcc.layout` is written beside the store, and a single-writer open of a multi-writer directory is refused with an `InvalidOperationException` naming `ConcurrencyMode.MultiWriter` instead of reporting an empty database (requirement R-CW, phase 4 readiness).
-- **Single-file flush race** — a write queued while a flush is in its tail is persisted by that flush: the pending flag is raised after the enqueue, and a flush clears it only when the queue is empty and the registry holds nothing dirty, re-draining anything that arrived meanwhile. Pinned in a fixed order by `SingleFileWriteQueueFlushTests` (issue #921).
+- **A process kill during a transaction no longer destroys or half-applies data** — single-file logs only the pages a transaction changes to a reused undo log (`<db>.scdb.txn.bak`: a header with the file's old length, a CRC per entry, one write and one flush per captured range) and replays them on the next open; directory storage commits through one `batch.commit` journal whose end marker is the commit point. A 2.3.20 whole-file image is restored only after block-by-block verification. Pinned by `TransactionCrashAtomicityTests` and `RandomKillLoopTests` (issue #930).
+- **SQL Server's covering-index DDL is accepted** — `CREATE [UNIQUE] [NON]CLUSTERED INDEX … ON t (c) [USING BTREE|HASH] INCLUDE (c, …)`: the included columns are validated against the table, stored with the definition and reported in `information_schema.indexes.included_columns`, and `CREATE CLUSTERED INDEX` is refused with its own message (issue #931).
+- **Grouped `ORDER BY` reads `NULLS FIRST|LAST` and `COLLATE`** — `ORDER BY a NULLS LAST` and `ORDER BY b COLLATE NOCASE` on a grouped query are answered instead of refused, and a descending order places NULLs as declared.
 
-See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for the full record and [`ROADMAP.md`](ROADMAP.md) for direction. The previous release, **v2.3.18 (2026-12-25)**, was the concurrent-writers release (requirement R-CW, issue #917) with the PostgreSQL-wire feature pass, temporal and queue fixes.
+See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for the full record and [`ROADMAP.md`](ROADMAP.md) for direction. The previous release, **v2.3.20 (2026-12-25)**, ran multi-writer transactions on the MVCC store for every embedded entry point (ADO.NET `BeginTransaction`, SQL `BEGIN`, the engine API and EF Core; issues #927, #929), refused a single-writer directory as MultiWriter with `DatabaseFactory.ConvertToMultiWriter` beside it (#926) and made uncommitted transactions crash-atomic on both layouts (#928).
 
 The v2.0 line remains parked on the `release/v2.0` branch for net10.0 consumers.
 

@@ -26,7 +26,7 @@ curl -fsSL https://vok.sh/install | sh
 irm https://vok.sh/install.ps1 | iex
 ```
 
-Prefer not to pipe to `sh`? Download a release archive directly and verify its **Ed25519 signature** ([Quickstart](docs/quickstart.md#1-install), pinned key in [SECURITY.md](SECURITY.md#release-signing-key)), or [build from source](#build-from-source) (`bin/vok bootstrap`).
+Prefer not to pipe to `sh`? Download a release archive directly and verify its **Ed25519 signature** ([Quickstart](docs/quickstart.md#1-install), pinned keys in [SECURITY.md](SECURITY.md#release-signing-keys)), or [build from source](#build-from-source) (`bin/vok bootstrap`).
 
 ### Track 1 — Local LLM Serving (CUDA / ROCm / Metal / CPU)
 
@@ -41,12 +41,12 @@ vok models                      # list models that fit your RAM / VRAM
 ### Track 2 — Local Multimodal AI: Image, Video, 3D, Voice & OCR (`@vok/ai-media`)
 
 Runs **25+ native multimodal model families** in-process on GPU (CUDA / ROCm / Metal) with **zero Python, zero PyTorch, and zero ComfyUI**:
-- **Supported models:** `h3-image`, `flux3-klein`, `z-image-turbo`, `krea2-turbo` (image & edit/inpaint/outpaint) · `h3` (video with sound) · `vosr2`, `cutout` (upscale & alpha cutout) · `pixal3d`, `resplat`, `mira-scene` (3D GLB/rigging & Gaussian splats) · `omnivoice`, `zonos3-mini`, `nemotron-asr` (voice cloning, TTS & ASR) · `acestep`, `stableaudio3`, `paddleocr-vl-1.6`.
+- **Supported models:** `h3-image`, `flux3-klein`, `z-image-turbo`, `krea2-turbo` (image & edit/inpaint/outpaint) · `ltx2-5-distilled`, `h3` (video with sound) · `vosr2`, `cutout` (upscale & alpha cutout) · `pixal3d`, `resplat`, `mira-scene` (3D GLB/rigging & Gaussian splats) · `omnivoice`, `zonos3-mini`, `nemotron-asr` (voice cloning, TTS & ASR) · `acestep`, `stable-audio-3-medium`, `paddleocr-vl-1.6`.
 - **On the GPU from end to end:** a video upscale goes from the GPU tensor through NVIDIA VSR to NVENC in one process, and idle weights wait in pinned host RAM.
 
 ```sh
 vok ai image "red fox in snow, 35mm film" --model h3-image --size 1024x1024 --out fox.png
-vok ai video "red fox running through snow" --model h3 --frames 121 --out fox.mp4
+vok ai video "red fox running through snow" --model ltx2-5-distilled --frames 97 --out fox.mp4
 vok ai upscale fox.png --model vosr2 --out fox-2x.png
 vok ai object fox.png --model pixal3d --rig --out fox.glb
 vok ai speak "Hello from native Vok" --model omnivoice --out hello.wav
@@ -71,7 +71,7 @@ vok live main.vok
 vok db serve --port 5432 --kv-port 6379
 ```
 
-The first run downloads the compiler and native tools (~100 MiB download, ~370 MiB on disk on Linux x64 across `core`, `compiler`, and `native`; check with `vok component list`). Cold first builds take ~5–15 s while caching SDK units; subsequent builds finish in ~1 s. Pure-SDK Linux binaries link statically against `runtime/libc/`; web apps (`@vok/app`/`@vok/model`/`@vok/sdk-sql`) use modular shared libraries (or `--single-binary`), and CUDA/ROCm drivers still require `glibc`.
+The first run downloads the compiler and native tools (v0.6.1 Linux x64: ~114 MiB download, ~370 MiB on disk across `core`, `compiler`, and `native`; check exact sizes for your platform with `vok component list`). Cold first builds take ~5–15 s while caching SDK units; subsequent builds finish in ~1 s. Pure-SDK Linux binaries link statically against `runtime/libc/`; web apps (`@vok/app`/`@vok/model`/`@vok/sdk-sql`) use modular shared libraries (or `--single-binary`), and CUDA/ROCm drivers still require `glibc`.
 
 ## The language behind it
 
@@ -102,14 +102,16 @@ function main(): void {
 
 ## Benchmarks
 
-Every row below matches its recorded result in [`bench/results/`](bench/results/), [VokBench](https://bench.vok.sh) or a model card, including rows where another tool wins (note: Express running on the embedded JS VM is currently 2–4× slower than Node/Deno/Bun in [`app/frameworks.json`](bench/results/app/frameworks.json), and older `source: "migrated"` JSON files predate the open-source rebrand). Reproduce runnable suites locally with `bin/vok bench` ([Benchmarks](docs/operations/benchmarks.md)).
+Every row below matches its recorded result in [`bench/results/`](bench/results/), [VokBench](https://bench.vok.sh) or a model card, including rows where another tool wins (note: Express, Fastify and Nest running on the embedded JS VM are currently **5.57× geometric mean behind the fastest of Node/Bun/Deno** across all 18 tests — 2.6–8.6× slower per test — in [`app/frameworks.json`](bench/results/app/frameworks.json), and older `source: "migrated"` JSON files predate the open-source rebrand). Reproduce runnable suites locally with `bin/vok bench` ([Benchmarks](docs/operations/benchmarks.md)).
 
 | Area | Measured result & condition | Source |
 | --- | --- | --- |
 | Static release binary (no glibc) | **984 KiB** stripped static-pie ELF (`examples/start/main.vok`) | [`compiler/live.json`](bench/results/compiler/live.json) |
-| Live native reload (p50 edit to response) | **37 ms** at 800 lines, 154 ms at 12,500 lines, 680 ms at 100,000 lines; **1.86 s** production deploy | [`compiler/live.json`](bench/results/compiler/live.json) |
-| HTTP server vs nginx | **94–99%** of nginx on plaintext, `304`, reverse proxy; **behind** on static files (45–81%) and gzip (31%) | [`app/http.json`](bench/results/app/http.json) |
-| Cooperative tasks vs Go 1.22 | 1M switches: **29 ms** vs Go's 85 ms; memory at 100K tasks: 4.57 KB vs Go's **2.56 KB** | [`runtime/tasks.json`](bench/results/runtime/tasks.json) |
+| Live native reload (p50 edit to response) | **37 ms** at 800 lines, 154 ms at 12,500 lines, 680 ms at 100,000 lines; **1.86–1.96 s** production deploy (`migrated`, 2026-10-10) | [`compiler/live.json`](bench/results/compiler/live.json) |
+| Native compute (LangArena, 50 programs) | Vok 0.6.1 total **38.09 s** (ahead of Rust 46.83 s and C 47.06 s; **behind** Goose **37.43 s**; 7 unique fastest programs vs Goose 21, 2 ties; 4 Vok modules covering 7 of the 50 programs use an arena array, and excluding those 7 Vok still leads C 34.2 s vs 41.8 s), 20.9 MiB mean peak RSS | [VokBench](https://bench.vok.sh/languages) · [`compiler/langarena.json`](bench/results/compiler/langarena.json) |
+| HTTP server vs nginx & Caddy | Vok 0.6.1 leads 5 of 8 workloads (plaintext **667,709** vs nginx 547,521 and Caddy 142,860 req/s; 304, 1 KiB static, reverse proxy, TLS 1.3); **behind** on 64 KiB static, 1 MiB static and gzip | [VokBench](https://bench.vok.sh/web/http) · [`app/http.json`](bench/results/app/http.json) |
+| Cooperative tasks vs Go & Rust (Tokio) | 1M switches: **34 ms** vs Go 1.27.5's 55 ms and Rust/Tokio's **22.3 ms**; memory at 100K tasks: 4.57 KB vs Go's 2.61 KB and Rust/Tokio's **0.41 KB** | [VokBench](https://bench.vok.sh/languages/tasks) · [`runtime/tasks.json`](bench/results/runtime/tasks.json) |
+| VokDB (SQL, KV & search) | ClickBench 10M **0.563×** DuckDB 2.0.1 (29/41 wins), **behind** DuckDB on TPC-H SF10 (**1.30×**, 3/22) and SSB SF10 (**1.53×**, 1/13); pgbench 16-client **2,519** vs PostgreSQL 19.0 1,169 tps (**behind** at 1-client: 272 vs **304** tps, load 1.34 vs **1.02** s); KV plain SET synced 127k vs Redis 8.12.2 **131k** & Valkey 9.2.2 129k req/s (**behind** on pipelined-16 SET: 499k vs Valkey **666k** / Redis 652k); BM25 search **behind** Tantivy 0.27.0 (exact 0.467 vs **0.064** ms, typeahead 9.18 vs **0.272** ms p50) | [VokBench](https://bench.vok.sh/databases) · [`bench/results/db/`](bench/results/db/) |
 | Local LLM serving | RTX 5090, Qwen4-35B-A3B (FP4 experts, FP8 backbone, DFlash 2), Vok 0.4.16: 429 to 738 tok/s solo, 2,689 tok/s at 32 requests, 25 ms to the first chat token; **Basalt leads** on throughput (613 vs 460 tok/s on one chat, 2,908 vs 2,689 at 32). 16-chat Qwen3-4B on 4070 TiS: vLLM leads (832 vs 732 tok/s) | [Model card](https://huggingface.co/vok-sh/Qwen4-35B-A3B-Vok-NV4#benchmarks) · [`ai/serving.json`](bench/results/ai/serving.json) |
 
 ## Maturity (Developer Preview `0.y.z`)
@@ -132,7 +134,7 @@ Giz Inc. runs [giz.ai](https://giz.ai) on Vok every day (17-GPU inference fleet,
 | Check maturity, risks, and what runs on it in production | [Vok in Production](docs/production.md) |
 | Install Vok and run a first program | [Quickstart](docs/quickstart.md) |
 | Learn the platform in order | [Learn](docs/learning.md) |
-| Build a native program | [Language guide](docs/guides/language.md) · [Command line](docs/guides/command-line.md) · [Declarative CLIs](docs/guides/cli.md) · [Editors](docs/guides/editors.md) · [Debugging](docs/guides/debugging.md) · [Packages](docs/guides/packages.md) · [Performance](docs/guides/performance.md) |
+| Build a native program | [Language guide](docs/guides/language.md) · [Command line](docs/guides/command-line.md) · [Declarative CLIs](docs/guides/cli.md) · [Coding agent](docs/guides/agent.md) · [Editors](docs/guides/editors.md) · [Debugging](docs/guides/debugging.md) · [Packages](docs/guides/packages.md) · [Performance](docs/guides/performance.md) |
 | Build a web application | [VokApp guide](docs/guides/app.md) · [Routing](docs/guides/app-routing.md) · [Forms](docs/guides/app-forms.md) · [Live views](docs/guides/app-live.md) · [Access](docs/guides/app-access.md) · [Deploy](docs/guides/app-deploy.md) · [Design screens](docs/guides/design.md) · [Content & Blog CMS](docs/guides/content.md) · [Social & Community](docs/guides/social.md) · [Accounts and sign-in](docs/guides/auth.md) · [Admission](docs/guides/admission.md) · [VHTML reference](docs/reference/vhtml.md) |
 | Run apps as native GUI windows or terminal TUIs | [Desktop windows and terminal UIs](docs/guides/desktop-and-tui.md) |
 | Use built-in PDF, XLSX, glTF, QUIC, WebRTC, and codecs | [Formats and protocols](docs/guides/formats-and-protocols.md) · [`vok codec`](docs/guides/command-line.md#generate-json-codecs) |
@@ -160,7 +162,7 @@ Everything in this repository is Apache-2.0 and builds and runs with no external
 | Database, FS and storage | [`db`](db/README.md) · [`fs`](fs/README.md) · [`storage`](storage/README.md) · [`model`](model/README.md) | VokDB (PostgreSQL 16 wire protocol, MVCC, SIMD columnar SQL), VokFS, object/block storage, typed schemas and row/field policies |
 | VokApp and browser | [`app`](app/README.md) · [`browser`](browser/README.md) | `.vhtml` server-rendered pages, typed routes, forms, actions, passkey/OAuth authentication, live views, `--terminal` TUI and pure native OS windows, and HTML5/CSS engine |
 | VokHW | [`hw`](hw/README.md) | Cross-vendor CPU/GPU discovery, GPU kernel compiler and driver loader (CUDA PTX, AMD ROCm, Apple Metal), video codecs and hardware telemetry |
-| Polyglot VM | [`vm`](vm/README.md) | JavaScript/TypeScript, Python 3 (`libvokpython`), WebAssembly SIMD, Lua 5.1 and Node-API (`libvoknapi`) coroutine bridges |
+| Polyglot VM | [`vm`](vm/README.md) | JavaScript/TypeScript, Python 3 (preview, simple programs; `libvokpython`), WebAssembly SIMD, Lua 5.1 and Node-API (`libvoknapi`) coroutine bridges |
 
 Prebuilt modular binaries for all targets are distributed from [vok.sh/packages](https://vok.sh/packages).
 

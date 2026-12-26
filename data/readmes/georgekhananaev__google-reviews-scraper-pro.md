@@ -1,10 +1,10 @@
 # Google Reviews Scraper Pro (2026)
 
-![Google Reviews Scraper Pro](https://img.shields.io/badge/Version-1.4.0-brightgreen)
+![Google Reviews Scraper Pro](https://img.shields.io/badge/Version-1.4.1-brightgreen)
 ![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 ![CI](https://github.com/georgekhananaev/google-reviews-scraper-pro/actions/workflows/ci.yml/badge.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-November%202026-red)
+![Last Update](https://img.shields.io/badge/Last%20Updated-December%202026-red)
 
 **FINALLY! A scraper that ACTUALLY WORKS in 2026!** While others break with every Google update, this bad boy keeps on trucking. Say goodbye to the frustration of constantly broken scrapers and hello to a beast that rips through Google's defenses like a hot knife through butter. Multi-business support, SQLite database, MongoDB sync, S3 uploads, and a full CLI toolkit — all in one battle-tested, rock-solid package.
 
@@ -276,6 +276,8 @@ The session is stored as `limited`, API jobs carry a `warning`, and `/health/scr
 3. Scrape as usual. The log says `Browser profile is signed in to Google`, or warns you when the login has expired (run `browser-login` again). `python start.py browser-login --check` checks without opening Chrome.
 
 Sign-ins expire now and then, so let your monitoring catch it: `/health/scrape` reports `browser_profile` (`signed_in`, `signed_out`, `unknown` while Chrome holds the profile, or `not_configured`) and drops to `degraded` when it's `signed_out`; `python start.py health` prints the same and says `DEGRADED`. A capped run's `INCOMPLETE` warning also tells you whether the profile needs a fresh `browser-login`.
+
+**Linux profiles:** The login command uses `--password-store=basic` to match SeleniumBase UC. This provides less protection for stored credentials than a desktop keyring. Keep the profile private. If you signed in with an older version and the scraper is still signed out, close its Chrome window, run `python start.py browser-login` again, sign in, and close Chrome completely before scraping. The `--check` option checks for stored cookie names; it does not verify that Chrome can decrypt or use them.
 
 **Keep runs modest.** A signed-in scrape reads as that account. `scrape_mode: "update"` with `stop_threshold: 3` only fetches new reviews and stops once it reaches stored ones; add `max_reviews` (e.g. `200`) as a per-run cap.
 

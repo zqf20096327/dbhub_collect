@@ -20,7 +20,7 @@ Capture a team discussion into knowledge, ask Defty to propose a task using that
 
 ## Quick start with Docker
 
-This example pins the [v0.3.0-preview.171.4 release](https://github.com/Maneek21/Deft/releases/tag/v0.3.0-preview.171.4). For another version, use the Compose files, environment template and image digest from [its own release](https://github.com/Maneek21/Deft/releases) together. See the [upgrade notes](docs/self-hosting.md#upgrading) for changes to guest and agent access.
+This example pins the [v0.3.0-preview.172 release](https://github.com/Maneek21/Deft/releases/tag/v0.3.0-preview.172). For another version, use the Compose files, environment template and image digest from [its own release](https://github.com/Maneek21/Deft/releases) together. See the [upgrade notes](docs/self-hosting.md#upgrading) for changes to guest and agent access.
 
 The prebuilt image targets **Linux amd64** and needs Docker Desktop or Docker Engine with Compose v2. An AI provider is optional. No source build, Node.js, or pnpm is needed for this path.
 
@@ -36,10 +36,10 @@ openssl rand -hex 32  # ENCRYPTION_KEY
 
 Paste each independently generated secret into its corresponding `.env` variable. All four are required for Docker, including local evaluation. Keep the encryption key with your backups. Leave AI keys empty and `OLLAMA_URL` commented unless you intend to configure a provider.
 
-Set `DEFT_IMAGE` in `.env` to the image digest for your release. This example is for **preview.171.4 only**.
+Set `DEFT_IMAGE` in `.env` to the image digest for your release. This example is for **preview.172 only**.
 
 ```dotenv
-DEFT_IMAGE=ghcr.io/maneek21/deft@sha256:784cfef738f6e282c68d379c8e1f1bf270014ce8da1a590c161f7fbbd88e043b
+DEFT_IMAGE=ghcr.io/maneek21/deft@sha256:50693e69d1a9272b2204d113cd29755c9663b15aea5a40a856586f5d42fbfbd9
 ```
 
 Then run, from that directory:
@@ -113,7 +113,7 @@ Modules add domain records, relationships, and native views. Apps package Module
 
 The bundled **Contacts** module is the first example of this model. The goal is not to turn Deft's core into every application a company might need, but to let new capabilities live on the same shared substrate instead of becoming another disconnected system.
 
-See [Deft, App Kit and domain App boundaries](docs/app-boundaries.md) for authoring contracts, permissions and execution limits. The Apps developer preview exposes generic Protocol 7 forms, external Runtime and source contracts. [Standalone Email](https://github.com/Maneek21/deft-email) is the reference implementation. Host v0.3.0-preview.171.4 uses the Apps-enabled browser profile and Author Kit 0.1.0-alpha.43. Follow the [connected App author guide](docs/connected-app-author-guide.md) and the `compatibility.json` attached to the Email release you install, which names the Host version it requires. Use an explicitly Apps-enabled preview image; enabling runtime variables cannot turn on browser features omitted at build time. This is an operator-managed developer preview, not a production Gmail replacement.
+See [Deft, App Kit and domain App boundaries](docs/app-boundaries.md) for authoring contracts, permissions and execution limits. The Apps developer preview exposes generic Protocol 7 forms, external Runtime and source contracts. [Standalone Email](https://github.com/Maneek21/deft-email) is the reference implementation. Host v0.3.0-preview.172 uses the Apps-enabled browser profile and Author Kit 0.1.0-alpha.43. Follow the [connected App author guide](docs/connected-app-author-guide.md) and the `compatibility.json` attached to the Email release you install, which names the Host version it requires. Use an explicitly Apps-enabled preview image; enabling runtime variables cannot turn on browser features omitted at build time. This is an operator-managed developer preview, not a production Gmail replacement.
 
 ## Product surfaces
 
@@ -127,7 +127,7 @@ Open a thread to follow a decision. When a message becomes a source for a Knowle
 
 Projects support Board, Table, Timeline, and Calendar views, plus dependencies, subtasks, recurrence, comments, activity diffs, bulk actions, and agent-created drafts.
 
-Paste one title per line to preview several tasks before creating them.
+Paste one title per line to preview several tasks before creating them. Import up to 1,000 tasks from a CSV, check them first, and undo the import for a day.
 
 ![Beacon launch tasks grouped by status on the board](docs/assets/repository/tasks-board.png)
 
@@ -228,7 +228,7 @@ Important current boundaries:
 - Versioned upgrades are supported from the `v0.2.0-preview.1` baseline forward; older untracked alpha databases require a reviewed migration or fresh install.
 - Native Google, Slack, Gmail, and GitHub OAuth integrations are not part of the current self-hosted v1 promise. Use ICS for calendar subscriptions and bring external tools through your own agent or MCP runtime.
 - Agent quality depends on the configured model, scopes, workspace data, and approval policy.
-- Deft does not record what an employee's own runtime spends, so the per-employee daily cost budget never triggers. The daily action cap (`max_daily_actions`) is enforced; use it and your runtime's own limits to bound cost. The unhealthy (circuit breaker) state also applies.
+- Deft does not record what an employee's own runtime spends, so it shows no cost and sets no money limit. The daily action cap (`max_daily_actions`) is enforced; use it and your runtime's own limits to bound cost. The unhealthy (circuit breaker) state also applies.
 - This repository is open source under GNU AGPL v3.0 only.
 
 Security reports should follow [SECURITY.md](SECURITY.md). Operational support boundaries are documented in [docs/self-hosted-v1-contract.md](docs/self-hosted-v1-contract.md).

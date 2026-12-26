@@ -101,7 +101,7 @@ With `auto_update: false` in `config.yaml` nothing is installed on its own, and
 Files that did not change keep the symbols the older version found, except the
 JavaScript files of a monorepo, which are read once more. If a release note says
 that a language is read better, ask your assistant to index the project from
-scratch (`rag_index_workspace` with `mode: "recreate"`).
+scratch (`rag_index_workspace` with `mode: "recreate"` and `force: true`).
 
 ### Uninstall
 
@@ -196,7 +196,14 @@ The clearest parts: Sonnet cost 15% less, finding the callers of a
 method with a common name cost 16% less, and working out what a change of an
 interface touches cost 18% more. On small projects RagCode saved nothing.
 
-So do not install it for the token bill. It is worth having on a large code base,
+Later versions give shorter answers and find more callers. After v2.1.1 the 36 hard
+questions were asked again, only of Haiku 5.5, twice with RagCode and twice without
+(2026-12-26). A typical question took 26% fewer tokens, 19% less time and cost 22%
+less. About as many answers were right: 67 of 71 with RagCode, 66 of 71 without. The
+runs differ a lot from each other: the real saving in tokens may be anywhere from 8%
+to 40%. The larger models were not asked again, nor were the short questions.
+
+So do not install it for the token bill alone. It is worth having on a large code base,
 for questions about who calls what. We did not measure models that run locally.
 
 ## Supported languages
@@ -259,7 +266,7 @@ indexed like any other. The full list is in [index](index/README.md).
 | System | Linux and macOS on x86-64 or arm64, Windows on x86-64 |
 | Memory | 8 GB. The model needs about 750 MB free to start, once for all open sessions that only search. Without a graphics card, on two processor cores, RagCode and the model together took up to 0.7 GB while indexing chi. An installation made by v2.0 takes up to 1.5 GB for a very long function, until you lower [`embed_max_tokens`](internal/config/README.md) |
 | Processor | 4 cores, better 8 |
-| Graphics card | optional. With an NVIDIA card, or on a Mac, indexing uses the GPU |
+| Graphics card | optional. With an NVIDIA card, or on a Mac, indexing uses the GPU; with the video memory taken by other programs, it uses the CPU |
 
 How long the first index takes, measured with v2.0.0 on public projects:
 

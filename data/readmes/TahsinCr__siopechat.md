@@ -20,6 +20,8 @@ Stop juggling browser tabs. Manage all of your AI accounts, projects, and chat h
 >
 > **Provider & quota note:** ChatGPT and Claude consume unified/work-mode quota and share account usage limits; Gemini maintains a separate web quota.
 
+> **Gemini note:** Google tightened bot checks on Gemini's newer web flow. Because SiopeChat does not run a hidden browser or try to bypass those checks, it uses the established direct web method under the hood. Temporary Gemini chats usually feel fast, while saved chats and follow-ups can occasionally be slower than in a browser or ask you to refresh your login (for example after `code=1097`).
+
 [Highlights][features] · [SiopeChat Ecosystem][ecosystem] · [Installation][install] · [Updates][updates] · [Quick Start][account] · [Provider Capabilities][providers] · [Shortcuts][shortcuts] · [Architecture & Performance][performance] · [Dependencies][dependencies]
 
 ---
@@ -88,6 +90,19 @@ Don't lock yourself into a single model when working through a tough problem. Sp
 - **Instant splitting, navigation, and swapping:** Open a new pane with `Ctrl+X h` (horizontal) or `Ctrl+X v` (vertical), jump across panes with `Ctrl+X 0..9` or `Alt+Arrow`, swap the focused pane in one keystroke via `Ctrl+X s` (`/panel-move`), and close with `Ctrl+X w`.
 - **Independent context per pane:** Every pane tracks its own account, model, thinking effort, and active chat—even running two accounts from the same provider side by side—and your layout is restored automatically on restart.
 - **Smart chat filtering and on-demand sync:** Filter `/chat-open` (`Ctrl+O`) with `-np` (projectless chats), `-p:<project>`, `-wp:<provider>`, or `-a:<account>` in any argument order; `-wp:<provider>` and `-a:<account>` also work in `/project-chat-open` (`Ctrl+X o`). Refresh a single account or chat anytime with `/sync [account]` or `/chat-sync`.
+
+---
+
+### Background Schedules & Automated Prompts
+
+Run recurring briefs, digests, or one-shot reminders automatically in the background through the shared `siopechat-daemon`—even when no terminal window is open:
+
+![SiopeChat background schedules, live chat picker, and /schedule summary card](assets/schedules.gif)
+
+- **Friendly local-timezone syntax (`/schedule-add`):** Create one-shot or recurring jobs without memorizing UTC cron math. Pass natural positional timing such as `daily 09:00`, `weekdays 08:30`, `weekly 10:00`, `hourly 15`, relative durations (`30m`, `2h`, `1d`), `once 2026-12-30 09:00`, or standard 5-field cron expressions (for example `/schedule-add "Morning Brief" daily 09:00 "Summarize overnight alerts" -tc`).
+- **Flexible chat targets, accounts & live pickers:** Route scheduled runs into an existing conversation with the multi-account `-c:` chat picker, open a fresh persistent conversation each run with `-nc`, or keep output out of your archive with `-tc` (temporary chat). Pin a specific account, model, thinking effort, or desktop notification setting anytime via `-a:`, `-m:`, `-e:`, and `-n:on|off`.
+- **Inspect, pause, edit & control offline catch-up (`/schedule`, `/schedule-edit`, `/schedule-enable`, `/schedule-disable`, `/schedule-delete`, `/schedule-missed`):** Open a live Markdown summary card with `/schedule` (`/schedule-list`), update schedules in place via `/schedule-edit`, pause or resume them without deleting via `/schedule-disable` and `/schedule-enable`, remove them with `/schedule-delete`, and choose whether missed runs while offline are skipped or executed once via `/schedule-missed <skip|run_once>` (or per job with `-ms:`).
+- **Optional daemon boot autostart (`/backend-autostart`):** Enable `/backend-autostart on` so `siopechat-daemon` starts automatically on login and keeps your schedules running reliably across Linux, macOS, and Windows.
 
 ---
 

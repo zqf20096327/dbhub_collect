@@ -54,9 +54,14 @@ installed on the hosts it manages. It only needs SSH access to them.
 
 </details>
 
+[![Watch the 78 second overview video](docs/promo-poster.png)](https://sourish4c.github.io/container-manager/docs/promo-video.mp4)
+
+**[Watch the 78 second overview video](https://sourish4c.github.io/container-manager/docs/promo-video.mp4)**: several hosts, image updates, backups,
+Kubernetes, alerts and the audit log, on the demo's sample data.
+
 ## Contents
 
-[Features](#features) · [Documentation](#documentation) · [How it works](#how-it-works) ·
+[Overview video](https://sourish4c.github.io/container-manager/docs/promo-video.mp4) · [Features](#features) · [Documentation](#documentation) · [How it works](#how-it-works) ·
 [Requirements](#requirements) · [Quick start](#quick-start) · [Configuration](#configuration) ·
 [Limitations](#limitations) · [Contributing](#contributing) · [License](#license)
 
@@ -144,8 +149,10 @@ audit trail. The full detail for each of these is one click away in [Documentati
 
 - A **container terminal** and a **host shell** in the browser, both session-only and both audited
   ([terminals](docs/access.md#the-container-terminal)).
-- Scoped **API tokens** (`read` or `write`, optional expiry) for scripts and CI, with terminals, backups
-  and credential changes refused ([API tokens](docs/access.md#api-tokens)).
+- Scoped **API tokens** (`read` or `write`, optional expiry) for scripts and CI: `write` can run container,
+  stack and workload actions, notes, mutes, update checks and volume-backup creation (`POST /api/containers/:id/volumes/backup`), while session-only routes
+  (tokens/auth, webhooks, hosts/clusters and deploys, catalog/compose edits, registry settings, backup centre and
+  database/archive downloads, terminals and cleanup removals) require a browser login ([API tokens](docs/access.md#api-tokens)).
 - **Audit log** with actor, category, host, date range, free-text search and CSV export
   ([audit view](docs/access.md#audit-view)).
 - Full **HTTP API** - the UI is a client of it ([API reference](docs/api.md), and an
@@ -180,12 +187,12 @@ audit trail. The full detail for each of these is one click away in [Documentati
 | [Hosts](docs/hosts.md) | Adding a machine without Docker, editing a host, resetting its key, cleaning up junk |
 | [Tags](docs/tags.md) | Tagging hosts, stacks, containers, workloads and backups, role suggestions, and filtering by tag |
 | [Stacks and containers](docs/containers-and-stacks.md) | Compose editor and history, new stacks, single containers, notes |
-| [Backups](docs/backups.md) | Portable stack, container and volume snapshots, database dumps, restore outline, plans, retention, runs, local/SFTP/SMB targets |
+| [Backup centre](docs/backups.md) | Portable stack, container and volume snapshots, database dumps, plans and cron schedules, retention, runs, local/SFTP/SMB/S3 targets, encryption, import, verification and automatic restore |
 | [Image updates](docs/updates.md) | How update checks work, what the badges mean, what the update buttons do |
 | [Kubernetes](docs/kubernetes.md) | Clusters, workloads, pod logs, cluster clean-up, workload image updates |
 | [Alerts](docs/alerts.md) | What fires an alert, mutes, maintenance windows, Slack and webhooks |
 | [Access and audit](docs/access.md) | Terminals, API tokens, password and sessions, the audit log |
-| [Backups](docs/data.md) | Volume archives, database backup and restore |
+| [Volume and database backups](docs/data.md) | Volume archives on the host, the app database backup and restore, and daily copies |
 | [Ports, networks and lists](docs/map.md) | Port map and conflicts, Docker networks, paging and table columns |
 | [HTTP API](docs/api.md) | Every endpoint, with its parameters; the machine-readable [openapi.yaml](openapi.yaml) has all 132 operations |
 | [Security model](docs/security.md) | What the app can reach, what is stored where, how to expose it safely |
@@ -255,8 +262,10 @@ docker compose -f docker-compose.ghcr.yml up -d
 ```
 
 Pin a release with `CM_TAG=<version> docker compose -f docker-compose.ghcr.yml up -d`. The container runs as
-uid 1000: if your user has a different uid, make `secrets/*` readable and `data/` writable by uid 1000
-(`sudo chown -R 1000:1000 data` and `sudo chown 1000:1000 secrets/*`).
+`${CM_UID:-1000}:${CM_GID:-1000}` so it matches the owner of `secrets/` and `data/`. `init-secrets.sh` handles
+the common cases: as root it gives both folders to uid/gid 1000, and for a non-1000 user it writes matching
+`CM_UID`/`CM_GID` values to `.env`. To override, set `CM_UID` and `CM_GID` in `.env` and chown `secrets/` and
+`data/` to the same values.
 
 `docker-compose.ghcr.yml` and `docker-compose.yml` carry the same hardening (read-only root, `cap_drop: ALL`,
 384 MB memory limit, the five secrets); a test fails if they drift.
@@ -318,7 +327,7 @@ All settings are environment variables. Any secret can also be supplied as a fil
 | `CM_SSH_PUB_FILE` | `/run/secrets/cm_ssh_key.pub` | Public key shown in the Add host dialog |
 | `CM_SLACK_WEBHOOK` / `_FILE` | none | Default webhook. A webhook saved in the UI takes precedence |
 | `CM_PORT` / `CM_BIND` | `3100` / `0.0.0.0` | Listen port and address |
-| `CM_DATA_DIR` | `./data` (`/data` in the image) | SQLite database location |
+| `CM_DATA_DIR` | `./data` (`/data` in the image) | SQLite database location; temporary backup staging is kept under `<dir>/tmp` |
 | `CM_POLL_INTERVAL_SEC` | `20` | Per-host poll interval |
 | `CM_COOKIE_SECURE` | `false` | Set `true` when served over HTTPS |
 | `CM_TRUST_PROXY` | `false` | Set `true` behind a reverse proxy so client IPs are real (login rate limiting) |
@@ -358,8 +367,9 @@ file applies again.
   non-critical container first.
 - Recreating a container rebuilds its settings from `docker inspect`; unusual options outside the
   supported set are refused or may not carry over, so check critical services after updating them.
-- **Workload restarts** are the one action that changes a cluster: `kubectl rollout restart` is
-  equivalent to editing the pod template. There is no YAML editing.
+- **Cluster changes are deliberate:** workloads can be restarted, scaled, updated (restarted or
+  pinned to the new digest) and individual pods deleted. There is no general YAML editing and no
+  deleting of workloads.
 
 ## Contributing
 

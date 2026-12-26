@@ -69,7 +69,7 @@ pgschema is sponsored by [Bytebase](https://www.bytebase.com), a commercial data
 
 ## Supported Schema Objects
 
-pgschema covers all the schema objects developers use in real-world Postgres applications, across versions 14-18:
+pgschema covers all the schema objects developers use in real-world Postgres applications, across versions 15-19:
 
 | Object | Key Features |
 |--------|-------------|
@@ -171,7 +171,7 @@ Tables:
 
 Transaction: true
 
-DDL to be executed:
+SQL to be executed:
 --------------------------------------------------
 
 ALTER TABLE users ADD COLUMN age integer NOT NULL;
@@ -199,7 +199,7 @@ Tables:
 
 Transaction: true
 
-DDL to be executed:
+SQL to be executed:
 --------------------------------------------------
 
 ALTER TABLE users ADD COLUMN age integer NOT NULL;

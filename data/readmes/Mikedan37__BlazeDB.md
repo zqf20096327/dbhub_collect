@@ -2,6 +2,9 @@
 
 **An encrypted database that runs inside your Swift app.** Save `Codable` structs to a local file, query them in plain Swift, and let your SwiftUI lists update themselves. There is no server to run and no SQL to write.
 
+> [!WARNING]
+> **BlazeDB 2.8.2 can lose or change stored data in normal use.** Read the [data integrity advisory](https://github.com/Mikedan37/BlazeDB/issues/695) for what is affected and what to do now.
+
 [![CI](https://github.com/Mikedan37/BlazeDB/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mikedan37/BlazeDB/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Mikedan37/BlazeDB?color=green)](RELEASE.md)
 [![Platforms that build on the Swift Package Index](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FMikedan37%2FBlazeDB%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/Mikedan37/BlazeDB/builds)
@@ -57,7 +60,7 @@ CI compiles and runs exactly this code. To try it yourself, paste it into the `m
 
 | Project | What it keeps in BlazeDB | Runs on |
 |---------|--------------------------|---------|
-| [Seeker for iPhone](https://www.seekerscore.com/iphone) (TestFlight beta) | Résumés, the profile and saved jobs | iPhone |
+| [Seeker for iPhone](https://www.seekerscore.com/iphone) (TestFlight beta) | Resumes, the profile and saved jobs | iPhone |
 | [Blaze](https://github.com/Mikedan37/blaze-releases), a coding agent for the terminal | The agent's memory | Mac |
 | [Blaze Radar](https://github.com/Mikedan37/blaze-radar), a shared board for AI coding agents | The board of each repository. One background service owns the file | Mac |
 | [daemon-inspector](https://github.com/Mikedan37/daemon-inspector), which watches background programs | Snapshots over time | Mac |

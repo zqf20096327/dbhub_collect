@@ -1,26 +1,23 @@
 <div align="center">
+<h1>XiRang · 息壤</h1>
 
-<h1 align="center">XiRang</h1>
+[快速开始](#快速开始) · [部署方式](#部署方式) · [二次开发](#二次开发)
 
 [![Auth](https://img.shields.io/badge/Auth-eryajf-ff69b4)](https://github.com/eryajf)
-[![Go Version](https://img.shields.io/github/go-mod/go-version/eryajf/xirang)](https://github.com/eryajf/xirang)
-[![Gin Version](https://img.shields.io/badge/Gin-1.6.3-brightgreen)](https://github.com/eryajf/xirang)
-[![Gorm Version](https://img.shields.io/badge/Gorm-1.24.5-brightgreen)](https://github.com/eryajf/xirang)
-[![GitHub Issues](https://img.shields.io/github/issues/eryajf/xirang.svg)](https://github.com/eryajf/xirang/issues)
-[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/eryajf/xirang)](https://github.com/eryajf/xirang/pulls)
-[![GitHub Pull Requests](https://img.shields.io/github/stars/eryajf/xirang)](https://github.com/eryajf/xirang/stargazers)
-[![HitCount](https://views.whatilearened.today/views/github/eryajf/xirang.svg)](https://github.com/eryajf/xirang)
-[![GitHub license](https://img.shields.io/github/license/eryajf/xirang)](https://github.com/eryajf/xirang/blob/main/LICENSE)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/eryajf/xirang)](./go.mod)
+[![CI](https://github.com/eryajf/xirang/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eryajf/xirang/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/eryajf/xirang)](https://github.com/eryajf/xirang/stargazers)
+[![访问量](https://hits.sh/github.com/eryajf/xirang.svg)](https://hits.sh/github.com/eryajf/xirang/)
+[![License](https://img.shields.io/github/license/eryajf/xirang)](./LICENSE)
 
-<p> 🐉 简单好用，不缠不绕，直接上手的go-web框架 </p>
+<p>🌱 基于 Go 和 Vue 3 的一体化管理后台，简单上手，单文件部署 🌱</p>
 
-<img src="https://cdn.jsdelivr.net/gh/eryajf/tu@main/img/image_20240420_214408.gif" width="800"  height="3">
-</div><br>
+<img src="https://cdn.jsdelivr.net/gh/eryajf/tu@main/img/image_20240420_214408.gif" width="800" height="3" alt="">
+</div>
 
-<p align="center">
-  <a href="" rel="noopener">
- <img src="https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220826_101156.png" alt="Project logo"></a>
-</p>
+XiRang 内置用户、权限、菜单和日志等基础功能，方便你直接开始业务开发。本地默认使用 SQLite，无需单独安装数据库。部署时，前端资源会嵌入 Go 可执行文件。
+
+## 息壤的由来
 
 > `xirang`，亦即息壤，大概在我读小学时，父亲从外地回来，并带回来几本读物，其中一本是迅哥儿小时候最爱读的《山海经》，也是在那时，我第一次认识这个词语。
 >
@@ -28,84 +25,109 @@
 >
 > 我将项目命名为`xirang`，亦是希望在自己不间断地学习积累之中，项目也能够越发成长，并有其丰富的力量。
 
-## 🥸 项目介绍
+## 功能特性
 
-`xirang` 是一个非常简单的 `gin+gorm` 框架的基础架构，你只需要修改简单的代码，即可开始上手编写你的接口。
+- **组织与权限**：管理用户、角色和部门，按角色分配菜单、按钮、接口权限和数据范围。
+- **接口管理**：自动发现后端接口，预览变更，审核启用后再授权。
+- **业务工具**：维护数据字典，按权限上传、检索、下载和删除文件。
+- **账号安全**：支持登录限流、令牌自动刷新、查看登录设备和远程下线。
+- **操作审计**：查询和清理操作日志，默认记录写操作。
+- **系统设置**：自定义网站名称、图标、语言、时区和首页，控制是否开放注册。
 
-只需要根据情况修改配置`config.yml`，然后配置里边的数据库配置信息，即可开始开发。
+## 技术栈
 
-数据库支持 MySQL 与 sqlite3(无 CGO 依赖)，如果你的系统仅为运维内部一个小系统，则推荐你使用 sqlite3。数据表会自动映射并创建。
+| 模块 | 技术选型 |
+| --- | --- |
+| 后端 | Go、Gin、GORM |
+| 前端 | Vue 3、TypeScript、Element Plus、Pinia、Vite |
+| 数据库 | SQLite、MySQL |
 
-## 👨‍💻 项目地址
+## 快速开始
 
-| 分类 |                 GitHub                  |                    Gitee                     |
-| :--: | :-------------------------------------: | :------------------------------------------: |
-| 后端 |  https://github.com/eryajf/xirang.git   |  https://gitee.com/eryajf-world/xirang.git   |
-| 前端 | https://github.com/eryajf/xirang-ui.git | https://gitee.com/eryajf-world/xirang-ui.git |
+准备好 Go 1.27.5+、Node.js 22、pnpm 10.15.1 和 Make，在仓库根目录执行：
 
-## 📖 目录结构
-
-```
-xirang
-├── config----------------配置文件读取
-├── controller------------控制层
-├── logic-----------------逻辑层
-├── middleware------------中间件
-├── model-----------------对象定义
-├── public----------------一些公共组件与工具
-├── routers---------------路由
-├── service---------------服务层
-├── test------------------一些测试
-├── config.yml------------配置文件
-└── main.go---------------程序入口
+```bash
+make ui-install  # 安装前端依赖
+make ui-build    # 首次启动前生成 Go 需要嵌入的 ui/dist
+make preview     # 启动前后端并打开浏览器
 ```
 
-## 👀 功能概览
+后续开发直接运行 `make preview`。只想查看核心功能时，改用 `make preview-core` 隐藏示例菜单。
 
-|  ![登录页](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220830_234917.png)  | ![首页](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220830_233946.png)     |
-| :------------------------------------------------------------------------------: | -------------------------------------------------------------------------------- |
-| ![用户管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220830_234015.png) | ![分组管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220830_234043.png) |
-| ![角色管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220830_234122.png) | ![菜单管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220830_234153.png) |
-| ![接口管理](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220830_234218.png) | ![操作日志](https://cdn.jsdelivr.net/gh/eryajf/tu/img/image_20220830_234245.png) |
+- 前端地址：[http://localhost:3006](http://localhost:3006)
+- 后端地址：[http://localhost:8888](http://localhost:8888)
+- 本地调试账号：`admin`，初始密码：`Admin@123456`
 
-## 🚀 快速开始
+首次启动会在 `data/xirang-v1.db` 创建数据库，并初始化管理员、菜单和接口资源。
 
-xirang 项目的基础依赖项只有 MySQL，本地准备好这个服务之后，就可以启动项目，进行调试。
+## 部署方式
 
-`注意：xirang还支持sqlite3(无CGO依赖)，默认配置文件即指向sqlite3，你可以不准备任何依赖，直接运行项目。`
+生产环境请使用独立数据库和数据目录，通过 HTTPS 反向代理访问服务的 `8888` 端口。以下三种方式都需要先设置环境变量：
 
-### 拉取代码
-
-```sh
-# 后端代码
-$ git clone https://github.com/eryajf/xirang.git
-
-# 前端代码
-$ git clone https://github.com/eryajf/xirang-ui.git
+```bash
+export SYSTEM_MODE=release
+export COOKIE_SECURE=true
+export ALLOWED_ORIGINS='https://admin.example.com'  # 替换为实际访问地址
+export JWT_KEY="$(openssl rand -hex 32)"
+export INITIAL_ADMIN_PASSWORD="$(openssl rand -hex 16)"
 ```
 
-### 更改配置
+首次部署时生成并妥善保存密钥和初始密码，后续部署复用已保存的值。初始密码仅在创建管理员时生效。其他配置见 [.env.example](./.env.example)。
 
-```sh
-# 修改后端配置
-$ cd xirang
-# 文件路径 config.yml, 根据自己本地的情况，调整数据库等配置信息。
-$ vim config.yml
+### 二进制部署
+
+```bash
+make ui-install
+make build
+./xirang
 ```
 
-### 启动服务
+构建产物为仓库根目录的 `xirang`。默认数据库和上传文件保存在运行目录的 `data/` 下，更新程序时请保留该目录。
 
-```sh
-# 启动后端
-$ cd xirang
-$ go mod tidy
-$ make run
+### Docker 部署（SQLite）
 
-# 启动前端
-$ cd xirang-ui
-$ git config --global url."https://".insteadOf git://
-$ npm install --registry=http://registry.npmmirror.com
-$ yarn dev
+```bash
+docker build -t xirang:local .
+docker run -d --name xirang -p 127.0.0.1:8888:8888 \
+  -v xirang-data:/app/data \
+  -e JWT_KEY -e INITIAL_ADMIN_PASSWORD -e ALLOWED_ORIGINS \
+  xirang:local
 ```
 
-本地访问：http://localhost:8090，用户名/密码：admin/123456
+### Docker Compose 部署（MySQL）
+
+首次部署前为 MySQL 设置独立密码并妥善保存。已有数据库请使用原密码。
+
+```bash
+export MYSQL_PASSWORD="$(openssl rand -hex 24)"
+export MYSQL_ROOT_PASSWORD="$(openssl rand -hex 24)"
+docker compose up -d --build
+```
+
+部署后可通过 `GET /healthz` 检查服务是否存活，通过 `GET /readyz` 检查数据库连接是否就绪。
+
+## 二次开发
+
+以资产管理为例，先预览将要创建的文件，再生成后端代码和 Vue 页面：
+
+```bash
+go run ./cmd/xirang module init asset-center --dry-run
+go run ./cmd/xirang module init asset-center
+make ui-manifest
+```
+
+重启服务后，在「系统管理 → API 管理」中发现、同步并审核新接口。在菜单管理中创建页面，选择 `/asset-center` 组件，再为角色分配菜单、按钮和接口权限。
+
+- `model/`、`controller/`、`routes/`：数据模型、请求处理和路由注册。
+- `modules/`、`migration/`：业务模块注册、数据库迁移和初始化数据。
+- `ui/src/views/`、`ui/src/api/`：前端页面和接口请求。
+
+[开发指南](./docs/development.md) · [API 约定](./docs/api.md) · [目录结构](./docs/codebase/STRUCTURE.md) · [测试命令与环境准备](./AGENTS.md#自动化测试)
+
+## 致谢
+
+感谢 [Art Design Pro](https://github.com/Daymychen/art-design-pro) 提供前端模板和示例组件。
+
+## 开源协议
+
+本项目采用 [MIT License](./LICENSE)。

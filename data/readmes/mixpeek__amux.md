@@ -14,11 +14,11 @@
 curl -fsSL https://amux.io/install.sh | bash
 ```
 
-Then open **https://localhost:8824**. It clones amux to `~/Dev/amux`, asks before installing anything (Rust, tmux), and keeps your data in `~/.amux`.
+It downloads the source to `~/Dev/amux` and the server built for your machine, asks before installing anything else, starts the server, and prints your next steps. On a Mac it also offers the Mac app. Your data stays in `~/.amux`. Then open **https://localhost:8824**.
 
-You need tmux 3.2+ and at least one agent CLI (Claude Code, Codex or Gemini CLI). Runs on macOS and Linux. To reach it from your phone or another computer without opening a port, see [Remote access](docs/remote-access/README.md): [Tailscale](docs/remote-access/tailscale.md) (recommended; the iPhone, iPad and Mac apps connect to your tailnet address) or a public address behind [Cloudflare Tunnel and Access](docs/remote-access/cloudflare.md), where your Cloudflare sign-in signs you in to amux. Prefer to read first? `git clone https://github.com/mixpeek/amux && cd amux && ./install.sh` does the same thing.
+You need at least one agent CLI (Claude Code, Codex or Gemini CLI). Runs on macOS and Linux. To reach it from your phone or another computer without opening a port, see [Remote access](docs/remote-access/README.md): [Tailscale](docs/remote-access/tailscale.md) (recommended; the iPhone, iPad and Mac apps connect to your tailnet address) or a public address behind [Cloudflare Tunnel and Access](docs/remote-access/cloudflare.md), where your Cloudflare sign-in signs you in to amux. Prefer to read first? `git clone https://github.com/mixpeek/amux && cd amux && ./install.sh` does the same thing. To compile it yourself, set `AMUX_BUILD_FROM_SOURCE=1` (needs Rust, a C compiler and up to 11 GB of memory).
 
-Updates are automatic: the builder checks GitHub every few minutes and deploys the newest main commit that passed CI (`AMUX_AUTHORITY_FETCH=0` in `~/.amux/server.env` turns that off). It never pulls into your checkout. To update the checkout itself, run `git -C ~/Dev/amux pull --ff-only`; re-running the one-line installer tells you how far behind it is and leaves your local work alone.
+Updates are automatic: the builder checks GitHub every few minutes and deploys the newest main commit that passed CI (`AMUX_AUTHORITY_FETCH=0` in `~/.amux/server.env` turns that off). It never pulls into your checkout. To update the checkout itself, run `git -C ~/Dev/amux pull --ff-only`; re-running the one-line installer says how far behind it is, and offers to update it when it holds no changes of yours.
 
 ## amux Cloud
 
@@ -29,6 +29,36 @@ Your own always-on amux server at `yourname.amux.io`, so agents keep working whe
 | Solo | $39/mo | 4 vCPU, 8 GB RAM |
 | Team | $69/mo | 8 vCPU, 16 GB RAM (for freelancers, agencies and small teams) |
 | Max | $129/mo | 16 vCPU, 32 GB RAM |
+
+### Self-hosted and Cloud, side by side
+
+<!-- table:self-hosted-and-cloud -->
+
+| What you get | Self-hosted | amux Cloud |
+|---|---|---|
+| **Price** | Free | From $39 a month |
+| **Agents, board, schedules, apps and connectors** | Included | Included |
+| **Where it runs** | Your Mac or Linux machine | Your own server, run by us |
+| **Server size** | The machine you have | 4 to 16 vCPU, 8 to 32 GB RAM |
+| **While your laptop sleeps** | Needs a machine that stays on | Keeps working |
+| **Address** | Set up Tailscale or Cloudflare | yourname.amux.io, with HTTPS |
+| **Sign-in** | Access token, invites or company sign-in | Email and password, or invites |
+| **Teammates** | Unlimited | Unlimited, same price |
+| **Workspaces** | One per server, switch in the app | One per server, switch in the app |
+| **Updates** | Automatic, or turn them off | Automatic |
+| **Backups** | You set them up | Daily, last 7 kept |
+| **AI models** | Your own account or API key | Your own account or API key |
+| **Extra machines on demand (amux box)** | On your GCP, AWS, Modal or Kubernetes | On your GCP, AWS, Modal or Kubernetes |
+| **Apps with their own database, API and sign-in** | Included | Included |
+| **App releases with automatic rollback** | Included | Included |
+| **Replay of a worker's past turns** | Included | Included |
+| **Audit trail of who did what** | Included | Included |
+| **Training data from your work (RL)** | Recorded on your machine, yours to export | Recorded on your server, yours to export |
+| **iMessage and control of Mac apps** | On a Mac | Not available |
+| **Speech to text** | On your machine or a cloud model | A cloud model |
+| **Where your data lives** | On your machine | On your server, in Germany or Finland |
+
+<!-- /table -->
 
 **[Start amux Cloud](https://amux.io/start/?source=github)** · [Pricing](https://amux.io/pricing/)
 
@@ -50,7 +80,7 @@ Mac, one command:
 curl -fsSL https://github.com/mixpeek/amux/releases/download/desktop-latest/Amux-macOS.zip -o /tmp/Amux-macOS.zip && ditto -x -k /tmp/Amux-macOS.zip /Applications && open /Applications/Amux.app
 ```
 
-The Mac app is a native window on the system WebKit (about 1.5 MB). It opens several windows and tabs, keeps pinned notes floating above other apps, shows a menu bar readout and a Dock badge when agents need you, and toggles with Control-Option-Space. Every window keeps its place: quit, crash or restart and each one reopens on the same display and Desktop, showing the same worker, tab or file. Save the arrangement as a named workspace and switch with Control-Command-1 to 9. Windows snap to a grid as you drag, and Window > Arrange tiles them. It is not notarized yet: if you download the .dmg or .zip in a browser, macOS blocks the first open, so go to System Settings, Privacy & Security, and click **Open Anyway**. To build it yourself: `make desktop`.
+The Mac app is a native window on the system WebKit (28 MB to download). It opens several windows and tabs, keeps pinned notes floating above other apps, shows a menu bar readout and a Dock badge when agents need you, and toggles with Control-Option-Space. Every window keeps its place: quit, crash or restart and each one reopens on the same display and Desktop, showing the same worker, tab or file. Save the arrangement as a named workspace and switch with Control-Command-1 to 9. Windows snap to a grid as you drag, and Window > Arrange tiles them. It is not notarized yet: if you download the .dmg or .zip in a browser, macOS blocks the first open, so go to System Settings, Privacy & Security, and click **Open Anyway**. To build it yourself: `make desktop`.
 
 ## From Claude Code, Codex or Gemini CLI
 

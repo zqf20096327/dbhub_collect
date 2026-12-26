@@ -7,7 +7,7 @@
 ```mermaid
 %%{init: {'flowchart': {'curve': 'linear'}}}%%
 flowchart LR
-    subgraph src["Migrations (disk / S3 / Azure Blob)"]
+    subgraph src["Migrations (disk / S3 / GCS / Azure Blob)"]
         ref["ref/"]
         config["config/"]
         tenants["tenants/"]
@@ -63,7 +63,7 @@ Most migration tools manage one schema. With schema-per-tenant SaaS, you end up 
 - **⚡ Very fast:** Applies **10,000 migrations in 3.1s** and **100 tenants × 10 migrations in 0.21s** on PostgreSQL 17. That is **13–500× faster** than looping single-schema CLIs, sustaining ~5,000 migrations/s at 250k scale. See [PERFORMANCE.md](PERFORMANCE.md).
 - **🪶 Tiny memory footprint:** Ships as one static Go binary in a **~30 MB** `amd64`/`arm64` image. Uses **~65 MiB** peak RAM on 100-tenant runs, with no JVM startup or 165–690 MiB heap overhead.
 - **🚀 Three ways to run:** Use the **One-Shot CLI** (local, CI, Kubernetes Jobs), the **HTTP/GraphQL server**, or the **Go library** (`pkg/migrator`).
-- **🛡️ Safe and open source:** Includes DB locks, SHA-256 checksum checks with `repair`, and flexible transaction modes (`version`, `tenant`, `migration`). Reads files from disk, S3, or Azure Blob under **Apache 2.0** (no paid tier).
+- **🛡️ Safe and open source:** Includes DB locks, SHA-256 checksum checks with `repair`, and flexible transaction modes (`version`, `tenant`, `migration`). Reads files from disk, S3, GCS, or Azure Blob under **Apache 2.0** (no paid tier).
 
 ### How it compares
 
@@ -76,7 +76,7 @@ Most migration tools manage one schema. With schema-per-tenant SaaS, you end up 
 | Embeddable Go library | ✅ `pkg/migrator` | n/a | n/a | ✅ | ✅ |
 | Runtime | Go (~30 MB) | JVM | JVM | Go | Go |
 | Databases | Postgres, MySQL, MSSQL, MongoDB | SQL | SQL | SQL | SQL |
-| Undo / down migrations | ❌ forward only | 💲 paid | ✅ | ✅ | ✅ |
+| Undo / down migrations | ✅ optional `*.undo.*` ([docs](docs/undo.md)) | 💲 paid | ✅ | ✅ | ✅ |
 | License | Apache 2.0 | Apache 2.0 (OSS) | FSL / Apache 2.0 ≤ 4.x | Apache 2.0 + paid | MIT |
 
 ## ⚡ 60-Second Quick Start
@@ -228,8 +228,9 @@ See **[docs/go-library.md](docs/go-library.md)** for the full Go API and **[exam
 
 | Guide | What's inside |
 | --- | --- |
-| [Configuration, Storage & Databases](docs/configuration.md) | Full `migrator.yaml` options, `${ENV}` vars, webhooks, Disk/S3/Azure Blob loaders, 4 DB guides, Docker Cosign/SBOM checks |
+| [Configuration, Storage & Databases](docs/configuration.md) | Full `migrator.yaml` options, `${ENV}` vars, webhooks, Disk/S3/GCS/Azure Blob loaders, 4 DB guides, Docker Cosign/SBOM checks |
 | [Multi-Tenant Operations](docs/operations.md) | Folder layout, `{schema}`, locks, custom tenants, `Sync`, checksum `Repair`, lagging-tenant DBA steps, transaction modes & workers |
+| [Undo / Down Migrations](docs/undo.md) | Optional `{name}.undo.{ext}` pairs, inclusive `--target-version`, fail-fast vs. `--continue-on-error` recovery, 4-DB best practices |
 | [CLI Reference (One-Shot Mode)](docs/cli.md) | Subcommands, flags, env vars, exit codes, JSON & `/dev/termination-log` output |
 | [HTTP & GraphQL Server API](docs/server-api.md) | Server startup, endpoints, `curl` examples, full GraphQL v2 schema, `/health` checks, 4-DB `docker compose` playground |
 | [Prometheus Metrics](docs/metrics.md) | `/metrics` counters, tenant drift/failure gauges, and runtime stats |

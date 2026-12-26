@@ -1,8 +1,8 @@
-<h1 align="center">web-sqlite-js</h1>
+<h1 align="center">Web SQLite</h1>
 
 <p align="center">
   <a href="https://web-sqlite-js.wuchuheng.com" target="_blank">
-    <img src="vitepress-docs/public/web-sqlite-js.gif" width="80%" style="border-radius: 10px;"  />
+    <img src="vitepress-docs/public/web-sqlite-js.gif" alt="Running SQL in the Web SQLite browser playground" width="80%" style="border-radius: 10px;" />
   </a>
 </p>
 
@@ -12,9 +12,6 @@
   </a>
   <a href="https://www.npmjs.com/package/web-sqlite-js" target="_blank">
     <img src="https://img.shields.io/npm/v/web-sqlite-js.svg" alt="NPM Version" />
-  </a>
-  <a href="https://github.com/wuchuheng/web-sqlite-js/discussions" target="_blank">
-    <img src="https://img.shields.io/badge/v2.2.0-two--tier%20validation-brightgreen" alt="v2.2.0" />
   </a>
   <a href="https://github.com/wuchuheng/web-sqlite-js/blob/main/LICENSE" target="_blank">
     <img src="https://img.shields.io/github/license/wuchuheng/web-sqlite-js.svg" alt="License" />
@@ -27,9 +24,9 @@
   </a>
 </p>
 
-`web-sqlite-js` is a friendly, out-of-the-box SQLite database for the web that makes persistent client-side storage simple for every developer.
+Web SQLite (`web-sqlite-js`) is a JavaScript and TypeScript library for running SQLite in the browser without a database server. A Web Worker executes SQL using WebAssembly. The Origin Private File System (OPFS) keeps your database across reloads on the same origin in the same browser profile. Clearing site data can remove it.
 
-Designed to be truly effortless, it allows you to get a high-performance relational database running in the browser in seconds. Just install, set your HTTP headers, and start querying—no complex infrastructure required.
+[Try the playground](https://web-sqlite-js.wuchuheng.com/#playground) · [Quick Start](https://web-sqlite-js.wuchuheng.com/getting-started) · [API reference](https://web-sqlite-js.wuchuheng.com/api) · [Troubleshooting](https://web-sqlite-js.wuchuheng.com/troubleshooting)
 
 ## Table of contents
 
@@ -39,6 +36,7 @@ Designed to be truly effortless, it allows you to get a high-performance relatio
 - [Transactions](#transactions)
 - [Schema Migrations](#schema-migrations)
 - [Debug mode](#debug-mode)
+- [Inspect an open database](#inspect-an-open-database)
 - [Structured Logging](#structured-logging)
 
 ## Features
@@ -55,235 +53,119 @@ Designed to be truly effortless, it allows you to get a high-performance relatio
 
 ## Quick start
 
-Pick the path that fits your setup:
-
-#### Option A: npm / bundler
+Install the same release as the Playground in a browser app with a bundler.
 
 ```bash
-# npm
-npm install web-sqlite-js
+npm install web-sqlite-js@2.3.1
 ```
 
-```typescript
-import openDB from "web-sqlite-js";
-// ...
+For plain HTML, use the [CDN example](https://web-sqlite-js.wuchuheng.com/examples/cdn.html) or put the [usage example](#usage) in a module script and replace its import with this one.
+
+```js
+import openDB from "https://cdn.jsdelivr.net/npm/web-sqlite-js@2.3.1/dist/index.js";
 ```
 
-#### Option B: CDN / script tag (no build step)
-
-For quick demos or plain HTML pages you can load the prebuilt module directly:
-
-```html
-<script type="module">
-  import openDB from "https://cdn.jsdelivr.net/npm/web-sqlite-js@2.2.0/dist/index.js";
-  // ...
-</script>
-```
-
-See [samples/cdn.html](https://web-sqlite-js.wuchuheng.com/examples/cdn.html) for a copy/paste page you can serve .
-
-> Heads up: `SharedArrayBuffer` requires COOP/COEP headers; see the section below.
+Both approaches require a secure context (HTTPS or localhost) and the following response headers.
 
 ## Setup http headers
 
-Pick your stack below to set the headers:
-
-This library depends on `SharedArrayBuffer` for high performance, which requires your server to send the following HTTP headers:
+Send both headers on the HTML page to enable cross-origin isolation.
 
 ```http
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
 ```
 
-<details>
-<summary><strong>Vite</strong></summary>
+Choose the server that delivers your page in the [deployment guide](https://web-sqlite-js.wuchuheng.com/deployment).
 
-Update your `vite.config.ts`:
+- [Vite](https://web-sqlite-js.wuchuheng.com/deployment#vite) · [Next.js](https://web-sqlite-js.wuchuheng.com/deployment#nextjs) · [Webpack](https://web-sqlite-js.wuchuheng.com/deployment#webpack)
+- [Cloudflare Workers Static Assets](https://web-sqlite-js.wuchuheng.com/deployment#cloudflare) · [Nginx](https://web-sqlite-js.wuchuheng.com/deployment#nginx) · [Express](https://web-sqlite-js.wuchuheng.com/deployment#express)
 
-```typescript
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  server: {
-    headers: {
-      "Cross-Origin-Opener-Policy": "same-origin",
-      "Cross-Origin-Embedder-Policy": "require-corp",
-    },
-  },
-  preview: {
-    headers: {
-      "Cross-Origin-Opener-Policy": "same-origin",
-      "Cross-Origin-Embedder-Policy": "require-corp",
-    },
-  },
-});
-```
-
-</details>
-
-<details>
-<summary><strong>Next.js</strong></summary>
-
-Update your `next.config.js`:
-
-```javascript
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          {
-            key: "Cross-Origin-Opener-Policy",
-            value: "same-origin",
-          },
-          {
-            key: "Cross-Origin-Embedder-Policy",
-            value: "require-corp",
-          },
-        ],
-      },
-    ];
-  },
-};
-
-module.exports = nextConfig;
-```
-
-</details>
-
-<details>
-<summary><strong>Webpack (Dev Server)</strong></summary>
-
-Update your `webpack.config.js`:
-
-```javascript
-module.exports = {
-  // ...
-  devServer: {
-    headers: {
-      "Cross-Origin-Opener-Policy": "same-origin",
-      "Cross-Origin-Embedder-Policy": "require-corp",
-    },
-  },
-};
-```
-
-</details>
-
-<details>
-<summary><strong>Nginx</strong></summary>
-
-Add the headers to your server block:
-
-```nginx
-server {
-    # ...
-    add_header Cross-Origin-Opener-Policy "same-origin";
-    add_header Cross-Origin-Embedder-Policy "require-corp";
-    # ...
-}
-```
-
-</details>
-
-<details>
-<summary><strong>Express.js</strong></summary>
-
-Use a middleware:
-
-```javascript
-const express = require("express");
-const app = express();
-
-app.use((req, res, next) => {
-  res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
-  res.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
-  next();
-});
-
-// ...
-```
-
-</details>
-
-<details>
-<summary><strong>React / Vue (Create React App / Vue CLI)</strong></summary>
-
-Most modern React/Vue setups use **Vite**. Please refer to the **Vite** section above.
-
-If you are using an older webpack-based setup (like CRA `react-scripts`), you technically need to configure the underlying `webpack-dev-server`, but CRA doesn't expose this easily without ejecting or using tools like `craco` or `react-app-rewired` to modify the dev server configuration as shown in the **Webpack** section.
-
-</details>
+Restart or redeploy your server. In your app's browser console, check that `window.crossOriginIsolated` returns `true`. If it doesn't, [inspect the HTML response](https://web-sqlite-js.wuchuheng.com/deployment#verify).
 
 ## Usage
 
-#### Basic Usage
+```js
+import openDB from "web-sqlite-js";
 
-```typescript
-// 1. Open the database (creates 'my-database.sqlite3' in OPFS)
-const db = await openDB("local.sqlite3");
+const db = await openDB("quick-start");
+try {
+  await db.exec(`CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY, username TEXT, email TEXT
+  )`);
 
-// 2. Initialize schema
-await db.exec(`
-  CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT,
-    email TEXT
-  );
-`);
-
-// 3. Insert data (Parameterized)
-await db.exec("INSERT INTO users (name, email) VALUES (?, ?)", [
-  "Alice",
-  "alice@example.com",
-]);
-await db.exec("INSERT INTO users (name, email) VALUES ($name, $email)", {
-  $name: "Bob",
-  $email: "bob@example.com",
-});
-
-// 4. Query data
-
-const users = await db.query("SELECT * FROM users");
-console.log(users);
-// Output: [{ id: 1, name: 'Alice', ... }, { id: 2, name: 'Bob', ... }]
-
-// 5. Close when done
-await db.close();
+  await db.exec("INSERT OR IGNORE INTO users VALUES (?, ?, ?)", [
+    1,
+    "Alice",
+    "alice@example.com",
+  ]);
+  const rows = await db.query("SELECT * FROM users WHERE id = ?", [1]);
+  console.log(rows);
+} finally {
+  await db.close();
+}
 ```
+
+Expected output on each run in a fresh project, including after a reload:
+
+```json
+[{ "id": 1, "username": "Alice", "email": "alice@example.com" }]
+```
+
+## Transactions
+
+The callback commits on success. Throw inside it to roll back both changes.
+
+```js
+import openDB from "web-sqlite-js";
+
+const db = await openDB("readme-transaction");
+try {
+  await db.exec(
+    "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT)",
+  );
+  await db.exec(
+    "CREATE TABLE IF NOT EXISTS logs (user_id INTEGER PRIMARY KEY, action TEXT)",
+  );
+  await db.transaction(async (tx) => {
+    await tx.exec("INSERT OR IGNORE INTO users VALUES (?, ?)", [1, "Charlie"]);
+    await tx.exec("INSERT OR IGNORE INTO logs VALUES (?, ?)", [
+      1,
+      "User created",
+    ]);
+  });
+  console.log(
+    await db.query(
+      "SELECT name, action FROM users JOIN logs ON users.id = logs.user_id",
+    ),
+  );
+} finally {
+  await db.close();
+}
+```
+
+See [Testing rollback](https://web-sqlite-js.wuchuheng.com/transactions#rollback) for a failing transaction.
 
 ## Debug mode
 
-Add `{ debug: true }` when opening the database to stream worker-side SQL logs (including bind values and timings) to your browser's `console.debug`. This is useful for profiling and verifying queries during development.
+Enable `debug` during development to see query timings and bound values. Keep sensitive data out of logs.
 
-```typescript
-const db = await openDB("local.sqlite3", { debug: true });
+```js
+import openDB from "web-sqlite-js";
 
-await db.exec("CREATE TABLE IF NOT EXISTS notes (body TEXT)");
-await db.query("SELECT * FROM notes WHERE id = ?", [1]);
+const db = await openDB("debug-example", { debug: true });
+try {
+  await db.exec(
+    "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, body TEXT)",
+  );
+  await db.exec("INSERT OR IGNORE INTO notes VALUES (?, ?)", [1, "Hello"]);
+  console.log(await db.query("SELECT * FROM notes WHERE id = ?", [1]));
+} finally {
+  await db.close();
+}
 ```
 
-The console output highlights SQL keywords and shows how long each statement took (click to preview):
-
-[![Debug console output](vitepress-docs/assets/debug.png)](docs/assets/debug.png)
-
-#### Transactions
-
-Transactions are atomic. If any command inside the callback fails, the entire transaction is rolled back.
-
-```typescript
-await db.transaction(async (tx) => {
-  await tx.exec("INSERT INTO users (name) VALUES (?)", ["Charlie"]);
-
-  // You can perform multiple operations safely
-  await tx.exec("INSERT INTO logs (action) VALUES (?)", ["User Created"]);
-
-  // If you throw an error here, both INSERTs will be rolled back!
-  // throw new Error('Something went wrong');
-});
-```
+[![Debug console output](vitepress-docs/assets/debug.png)](vitepress-docs/assets/debug.png)
 
 ## Schema Migrations
 
@@ -291,8 +173,10 @@ Manage database schema changes across releases using the built-in versioning sys
 
 ### Basic Usage
 
-```typescript
-const db = await openDB("myapp", {
+```js
+import openDB from "web-sqlite-js";
+
+const db = await openDB("readme-migration", {
   releases: [
     {
       version: "1.0.0",
@@ -312,82 +196,31 @@ const db = await openDB("myapp", {
     {
       version: "1.1.0",
       migrationSQL: `
-        ALTER TABLE users ADD COLUMN created_at TEXT DEFAULT (datetime('now'));
+        ALTER TABLE users ADD COLUMN role TEXT DEFAULT 'member';
       `,
     },
   ],
 });
 
-// Database is now at version 1.1.0 with all migrations applied
-const users = await db.query("SELECT * FROM users");
-console.log(users);
-// Output: [{ id: 1, name: 'Alice', email: 'alice@example.com', created_at: '...' }, ...]
+try {
+  console.log(await db.query("SELECT name, role FROM users ORDER BY id"));
+  // [{ name: "Alice", role: "member" }, { name: "Bob", role: "member" }]
+} finally {
+  await db.close();
+}
 ```
 
 ### Two-Tier Validation (v2.2.0)
 
-Starting with v2.2.0, web-sqlite-js uses a two-tier validation system that intelligently handles SQL formatting changes:
+The library checks the recorded SQL for previous releases before applying a new one. It can accept formatting-only changes after normalization. If the SQL changes meaning, the database can fail to open. Restore the original SQL and put schema changes in a new version.
 
-**Tier 1: Fast Path** (< 0.1ms)
-
-- Trims whitespace and compares hashes
-- Passes immediately if SQL hasn't changed
-
-**Tier 2: Slow Path** (1-5ms, only on hash mismatch)
-
-- Normalizes SQL using SQLite prepare
-- Auto-updates hash for whitespace-only changes
-- Throws enhanced error for actual SQL changes
-
-**What this means for you:**
-
-```typescript
-// You can reformat your SQL without breaking migrations!
-const db1 = await openDB("myapp", {
-  releases: [
-    {
-      version: "1.0.0",
-      migrationSQL: "CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT);",
-    },
-  ],
-});
-await db1.close();
-
-// Reopen with reformatted SQL (whitespace-only change)
-const db2 = await openDB("myapp", {
-  releases: [
-    {
-      version: "1.0.0",
-      migrationSQL: `
-        CREATE TABLE items (
-          id INTEGER PRIMARY KEY,
-          name TEXT
-        );
-      `,
-    },
-  ],
-});
-// ✅ Works! Hash auto-updated (no error)
-```
-
-**Enhanced Error Messages:**
-
-If you accidentally change the SQL semantics, you'll get detailed error messages:
-
-```
-Hash mismatch for 1.0.0 migrationSQL:
-Expected: abc123...
-Actual: def456...
-SQL has changed:
-- Original: CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT);
-+ Current:  CREATE TABLE items (id INTEGER PRIMARY KEY, email TEXT);
-```
+See [Database migrations](https://web-sqlite-js.wuchuheng.com/releases) for a worked example and rollback limits.
 
 ### How It Works
 
 1. **Version Tracking**: Each release has a semantic version (e.g., "1.0.0")
 2. **Automatic Migration**: When opening a database, new releases are applied in order
-3. **Hash Verification**: Migration SQL is hashed to prevent tampering
+3. **Hash Verification**: Stored hashes help detect edits to released SQL
 4. **Two-Tier Validation**: Distinguishes whitespace-only changes from actual SQL changes
 5. **OPFS Storage**: Each version is stored as a separate file (`1.0.0.sqlite3`, `1.1.0.sqlite3`)
 
@@ -398,49 +231,101 @@ SQL has changed:
 - **Test Migrations**: Always test migrations on a clean database
 - **Incremental Changes**: Keep migrations focused on single schema changes
 
+## Inspect an open database
+
+With version 2.3.1, the console and [Chrome DevTools](https://web-sqlite-js.wuchuheng.com/devtools) can use the same live connection as your app. Open the [practice database](https://web-sqlite-js.wuchuheng.com/#practice), wait for the table to load and run this in the page console.
+
+```js
+console.log(Object.keys(window.sqlite));
+const db = window.sqlite["local-demo"];
+console.table(await db.query("SELECT * FROM users ORDER BY id"));
+```
+
+The key omits the final `.sqlite3`. Opening the same name twice in one window fails. Listen on `window` for `web-sqlite:ready`, `web-sqlite:opened` and `web-sqlite:closed`. Read [the current snapshot](https://web-sqlite-js.wuchuheng.com/api#window-sqlite) after subscribing so you also see connections opened earlier. Calling `close()` on one of these instances closes the app's connection.
+
+### DevTools beta
+
+The Playground uses the stable release. To try the inspection API in a test app, follow the [beta setup guide](https://github.com/wuchuheng/web-sqlite-js/blob/main/specs/DEVTOOLS_BETA.md). It covers commit notifications, ordered SQL results, version history and seed previews.
+
+```ts
+const result = await db.devTool.execute("SELECT 1 AS ok");
+console.log(result.columns, result.rows); // ["ok"], [[1]]
+```
+
+Console writes change the active database. Use `db.devTool.previewSeed(sql)` to test seed SQL on a disposable in-memory copy.
+
 ## Structured Logging
 
-Subscribe to structured log events for monitoring, debugging, and analytics. The `onLog()` API allows you to capture SQL execution details, errors, and application events.
+Register a callback with `db.onLog` and call the returned function to stop receiving events. Log levels include `debug` for SQL, `info` for lifecycle events and `error` for failures.
 
-```typescript
-const db = await openDB("myapp");
+```js
+import openDB from "web-sqlite-js";
 
-// Register log listener
-const cancelLog = db.onLog((log) => {
-  if (log.level === "error") {
-    // Send errors to tracking service
-    errorTracking.capture(log.data);
-  } else if (log.level === "debug") {
-    // Log SQL execution details
-    console.log(`SQL: ${log.data.sql}, Duration: ${log.data.duration}ms`);
-  } else if (log.level === "info") {
-    // Track application events (open, close, transactions)
-    console.log(`Event: ${log.data.action}`);
-  }
-});
-
-// Execute some SQL to generate logs
-await db.exec("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)");
-await db.exec("INSERT INTO users (name) VALUES (?)", ["Alice"]);
-
-// Later: stop listening
-cancelLog();
+const db = await openDB("logging-example");
+const unsubscribe = db.onLog(({ level, data }) => console.log(level, data));
+try {
+  console.log(await db.query("SELECT 1 AS value"));
+} finally {
+  unsubscribe();
+  await db.close();
+}
 ```
 
-**Log Levels**:
+Multiple subscribers can listen at once. Each receives its own unsubscribe function. See [Debugging and logging](https://web-sqlite-js.wuchuheng.com/debugging#logging).
 
-- `"debug"` - SQL execution details (sql, duration, bind parameters)
-- `"info"` - Application events (open, close, commit, rollback)
-- `"error"` - SQL errors and exceptions
+## Deploy the documentation
 
-**Multiple Callbacks**: You can register multiple log listeners simultaneously:
+From a fresh checkout, run `npm ci` and `npm run docs:build`.
+The Playground and example checks use the exact npm version in `vitepress-docs/package.json`. The build checks that this README, Quick Start and the CDN sample use the same version. Verify the npm and CDN files before updating the pins together.
 
-```typescript
-const cancel1 = db.onLog((log) => console.log("Logger 1:", log));
-const cancel2 = db.onLog((log) => {
-  if (log.level === "error") sendToAlerting(log.data);
-});
-```
+The build renders `vitepress-docs/diagrams/*.d2` with D2 v0.11.0 when available.
+Commit edited sources and their generated SVGs in `vitepress-docs/public/diagrams`
+together. Builds without D2 use those checked-in files.
+
+Use `npm run docs:preview` to try the built site with both response headers.
+Run `npm run docs:check` to test demo playback, practice data, navigation, search and the published code examples against the pinned npm package.
+Install Chromium with `npx playwright install chromium` or point
+`DIANZHI_SYSTEM_CHROMIUM` at a local Chromium executable.
+
+### Cloudflare Workers Static Assets
+
+1. Run `npx wrangler@4.155.0 login` and approve access in your browser.
+2. Run `npm run docs:deploy:cloudflare -- --dry-run` to build the docs
+   and CDN example and validate the upload locally.
+3. Run `npm run docs:deploy:cloudflare` to publish. The shorter
+   `npm run docs:deploy` runs the same script.
+
+If Wrangler reports error 100117, an existing DNS record prevents Cloudflare
+from attaching the custom domain. Back up the matching record and confirm the
+old host can be retired before removing it. Only remove conflicting records for
+`web-sqlite-js.wuchuheng.com`. Deploy again immediately. The site may be
+unavailable during the switch. Restore the previous record if the switch fails
+before the new domain is attached.
+
+Run `curl -I https://web-sqlite-js.wuchuheng.com/` and check for
+`Cross-Origin-Opener-Policy: same-origin` and
+`Cross-Origin-Embedder-Policy: require-corp`. Open the site in a fresh browser
+window and confirm `window.crossOriginIsolated` returns `true` in DevTools.
+
+### GitHub Actions
+
+Create a scoped token using Cloudflare's [Edit Cloudflare Workers template](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
+Restrict it to the target account and the `wuchuheng.com` zone.
+In GitHub, open **Settings → Secrets and variables → Actions** and add
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets.
+
+The **Deploy docs to Cloudflare** workflow runs on every push to `main`,
+independently of the test workflow. To redeploy manually, select the workflow
+in **Actions** and choose **Run workflow** on `main`.
+
+### Self-hosted deployment
+
+Copy `vitepress-docs/.env.example`
+to `vitepress-docs/.env` if needed and configure SSH access. Verify
+`REMOTE_PATH` points to a dedicated docs directory. The legacy script deletes
+existing non-hidden files there before extracting the archive.
+Run `npm run docs:deploy:self-hosted`. Configure both isolation headers on
+your web server.
 
 ## Star History
 
