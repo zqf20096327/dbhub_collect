@@ -3979,5 +3979,70 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "81e09b088304": {
+  "identity": {
+   "one_liner": "基于 Ansible 声明式配置的开源 PostgreSQL 发行版，集成 HA、备份与监控栈",
+   "review": "Pigsty 是一个 Apache-2.0 许可的 PostgreSQL 发行版，将 Patroni、pgBackRest、HAProxy、pgBouncer 及 Victoria/Grafana 监控栈打包，通过 Ansible playbook 按配置清单部署，面向需要在自有 Linux 节点上部署和管理 PostgreSQL 数据库集群的运维与开发人员。它提供 638 个 PG 扩展和 13 种内核的软件包，支持 EL 9/10、Debian 12/13、Ubuntu 22/24/26 共 16 个 Linux 平台，并包含 Redis、MinIO、Etcd 等可选模块。部署需具备免密 SSH 与 sudo 权限的管理员节点，单机部署后 WebUI 占用 80/443 端口。",
+   "highlights": [
+    "提供 638 个打包的 PG 扩展与 13 种 PostgreSQL 内核分支，覆盖 16 个 Linux 平台",
+    "使用 Ansible playbook 与单一配置文件（406 个参数）以声明式方式部署集群，支持 primary、replica、offline、delayed 等实例角色",
+    "内置 Patroni+Etcd 高可用、pgBackRest PITR 备份、pgBouncer/haproxy/VIP 服务访问，以及基于 Victoria 与 Grafana 栈的监控；可选模块包含 Redis/Valkey、MinIO、Etcd、Docker、Kafka 等"
+   ],
+   "use_cases": [
+    "在自有裸 Linux 节点（无 Docker/K8S）上自建 PostgreSQL HA 集群",
+    "通过 Citus 扩展部署水平分片集群，或运行 Supabase、Babelfish 等 PG 内核分支",
+    "为数据库、节点与基础设施搭建集中式监控与备份体系"
+   ]
+  },
+  "sha": "81e09b088304",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00d593e9d80e": {
+  "identity": {
+   "one_liner": "自托管空投追踪器，读取 Telegram 群消息生成机会雷达与任务清单",
+   "review": "AirdropTracker 是一个自托管 Web 应用，基于 Next.js + TypeScript + SQLite，用于追踪加密空投。它通过 MTProto 读取配置的 Telegram 源群消息，经去重、过滤和 S/A/B/C 分级生成机会卡片，支持每日任务清单、TGE 日期提醒、每 30 分钟 EVM/Solana 链上查询，以及基于用户自有 Telegram Bot 的多用户隔离工作区（AES-256-GCM 加密存储 token）。可通过 LLM_ENABLED=0 以零 LLM 模式运行，也可配置 OpenAI 兼容端点。适合希望自行部署并管理多群空投信息的个人用户。",
+   "highlights": [
+    "读取配置的 Telegram 源群消息，自动去重合并、过滤噪音，并按 S/A/B/C 组合评级生成机会卡片",
+    "支持任务清单、每日打卡日历、TGE 提醒（H-7）与新闻聚合，每 30 分钟通过 Etherscan V2 与 Solana RPC 执行链上查询",
+    "通过用户自有 Telegram Bot 实现登录与跨设备同步（Magic Link / 6 位配对码），各工作区数据按 workspace_id 隔离，Bot token 以 AES-256-GCM 加密存储"
+   ],
+   "use_cases": [
+    "个人用户聚合多个 Telegram 空投群信息，统一管理任务与进度",
+    "在 VPS 上自托管部署，配合 PM2 与外部 cron 长期运行",
+    "需要零 LLM 调用成本的离线模式运行（LLM_ENABLED=0）"
+   ]
+  },
+  "sha": "00d593e9d80e",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7ae063f8487": {
+  "identity": {
+   "one_liner": "读书记录管理应用，支持条码录入、全文检索与AI分析",
+   "review": "Kidoku 是一个读书记录管理与分析应用，提供书籍录入、年度阅读卡片、统计可视化和 ChatGPT 阅读倾向分析。采用 Turborepo 单仓结构：前端 Next.js 14，后端 NestJS + GraphQL 并按 DDD 分层组织。依赖 MySQL、MeiliSearch、Stripe、Node.js >= 22 等本地服务，README 未说明托管部署的免费额度。",
+   "highlights": [
+    "支持通过标题搜索或条形码扫描添加书籍，并按年份以卡片形式整理阅读记录",
+    "后端采用 DDD 分层架构，domain 层不依赖其他层",
+    "提供月度阅读数量、类别构成的可视化统计与 MeiliSearch 日文全文检索"
+   ],
+   "use_cases": [
+    "个人读者记录每年阅读的书籍并查看统计",
+    "开发者以 monorepo 形式本地运行全栈服务进行开发或贡献代码"
+   ]
+  },
+  "sha": "c7ae063f8487",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

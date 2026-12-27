@@ -4244,5 +4244,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9f713214fe05": {
+  "identity": {
+   "one_liner": "纯 Go 编写的 SQL 数据库，以独立服务器或嵌入式库运行，兼容 MySQL 8.4 协议与方言",
+   "review": "CobaltDB 是纯 Go 编写、无 CGO 依赖的 SQL 数据库，可作独立服务器（说 MySQL 8.4 协议，MySQL 客户端与 ORM 可直接连接）或嵌入式库在 Go 程序中使用。数据存于磁盘分页 B+树，带 WAL 与页缓存。v0.11.0 为单节点生产候选版本，不支持集群与自动故障转移，README 列有与 MySQL 的已知差异（如默认读提交隔离、FULLTEXT 索引未加速 MATCH 查询等）。",
+   "highlights": [
+    "以 MySQL 8.4 协议与 SQL 方言提供服务，服务器版本号报告为 8.4.6-CobaltDB",
+    "存储采用 4 KiB 分页 B+树与预写日志、组提交、模糊检查点，结果流式输出且大事务/排序可溢写到磁盘文件",
+    "支持 ACID 事务、行锁与死锁检测（1213/1205 错误码）、TLS、静态 AES-256-GCM 加密、行级安全、基于行的主从复制及 Prometheus 指标"
+   ],
+   "use_cases": [
+    "希望用现有 MySQL 客户端、驱动或 ORM（go-sql-driver、Prisma、SQLAlchemy 等）不改代码接入的 Go 应用",
+    "需要嵌入式 SQL 存储的 Go 程序，或用 cobaltdb-cli 直接打开数据库文件执行交互查询",
+    "单节点场景下的 WordPress、Gitea、Grafana 等 MySQL 兼容应用部署（复制无自动故障转移）"
+   ]
+  },
+  "sha": "9f713214fe05",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da4a3d2d2a41": {
+  "identity": {
+   "one_liner": "自托管服务可用性监控平台，基于 FastAPI，支持并发探测、告警与公开状态页。",
+   "review": "PulseWatch 是一个自托管的服务监控工具，提供 FastAPI 仪表盘、并发探测、事件通知和可选的公开状态页。可用 SQLite 单机运行，也可多 worker 共享 PostgreSQL。探测类型支持 HTTP、TCP、DNS、TLS 等；告警通道含 webhook、Slack、Telegram、SMTP 等。支持 Python 本地、Docker Compose、Helm 和 Render 部署。",
+   "highlights": [
+    "支持 HTTP GET/POST、关键字、TCP、DNS A/AAAA、TLS 与域名到期、heartbeat 等多种探测方式，需操作员策略审批目标端点",
+    "告警通道包含 HTTPS webhook、Slack、Discord、Telegram、SMTP，支持静默时段、提醒和重复故障规则预览",
+    "提供基于样本的可用率统计（1/7/30/90 天）、CSV 报告和一个可选公开状态页，仪表盘登录会话期间每 15 秒刷新"
+   ],
+   "use_cases": [
+    "为自有 HTTP API 或 TCP/DNS 服务配置定时可用性检查与故障告警",
+    "使用 Docker Compose 或 Helm 部署包含 PostgreSQL、API 与 worker 的监控栈",
+    "对外发布单一公开状态页并导出 CSV 可用性报告"
+   ]
+  },
+  "sha": "da4a3d2d2a41",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

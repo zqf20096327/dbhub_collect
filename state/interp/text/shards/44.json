@@ -4115,5 +4115,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "acd7ff4ebc7a": {
+  "identity": {
+   "one_liner": "Radinus 是一款本地运行、基于 Rust/Tauri 与 SQLite 的开源个人财务管理软件。",
+   "review": "Radinus 用于在本地管理多银行账户与交易，提供分类统计、预算、对账及贷款模拟等十个决策工具，支持 OFX/QIF/CSV 导入与九种格式导出。数据存储于本地单个 SQLite 文件，可选 AES-256 加密。采用视图、控制器、模型三层架构，模型为独立 Rust 库，目前不接受外部代码贡献。提供 macOS、Windows、Linux 安装包及 18 种语言界面。",
+   "highlights": [
+    "数据保存在本地单个文件中，支持按数据库设置 AES-256 密码加密，可从 USB 驱动器以便携模式运行",
+    "支持导入 OFX、QIF、CSV、Microsoft Money 的 .mny 文件及 Excel、JSON、XML，可导出为包括 SQLite、SQL、OFX 在内的九种格式",
+    "提供按类别、预算行、收款方等七类统计、3D 视图、预算与银行对账，以及贷款模拟、储蓄目标、费用分摊（最多四十人）等十个工具"
+   ],
+   "use_cases": [
+    "需要在不联网、不创建账户的前提下在本地记录和统计个人收支的用户",
+    "从 Microsoft Money 或 OFX/QIF/CSV 银行对账单迁移历史数据的用户",
+    "需要 loan 模拟、储蓄目标计算或多人费用分摊等计算工具的个人用户"
+   ]
+  },
+  "sha": "acd7ff4ebc7a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4686d8c4b29": {
+  "identity": {
+   "one_liner": "基于 WebSocket 的匿名一对一随机匹配聊天服务器，单进程加单 SQLite 文件。",
+   "review": "BAL-Chat 是用 TypeScript 编写的协议优先 WebSocket 服务器，提供匿名一对一随机聊天后端，面向高校社团、独立开发者和实时系统学习者。所有功能通过 `/ws` 上的 JSON 协议交付，客户端可自行实现，仓库附带的 TypeScript 参考网页可选。限制包括：单节点设计，禁止两个服务器进程共用同一数据库文件；重连仅在单进程内有效，进程重启后聊天标记为 server_restart。",
+   "highlights": [
+    "支持随机匹配、重连宽限与历史回放、基于 clientMsgId 的去重重试，唯一键落在 (sender_session, client_msg_id) 上",
+    "内置三级内容审核（英语/孟加拉英语/孟加拉语）、strike 与阶梯暂停机制，以及 PoW 人机校验、自适应令牌桶限流、16 KiB 帧上限等边界防护",
+    "运行环境为 Node.js ≥ 22 单进程加单个 SQLite（WAL）文件，不依赖 Redis、消息代理或外部服务，提供 Docker/Compose 部署与备份脚本"
+   ],
+   "use_cases": [
+    "高校或学生社团部署并按自身品牌定制校园匿名聊天服务",
+    "为移动端应用或机器人自行实现客户端，对接该服务器的 JSON WebSocket 协议",
+    "学习和研究实时系统实现：代码端到端类型化，包含 98 个针对真实套接字的集成测试"
+   ]
+  },
+  "sha": "e4686d8c4b29",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e73d3c87f99": {
+  "identity": {
+   "one_liner": "单二进制 Go 后端框架，内置 CMS、认证、REST API、管理界面与 MCP 服务。",
+   "review": "HydroGo 是用 Go 编写的单可执行文件后端与 headless CMS，提供认证、REST API、管理后台、YAML 内容类型定义与内置 MCP 服务。默认以 SQLite（WAL）零配置启动，可切换到 PostgreSQL（强制行级安全）或 MySQL。面向需要快速搭建内容站、SaaS 后端或 CRM/ERP-lite 场景的开发者，通过 presets 脚手架生成项目。许可证为 PolyForm Shield 1.0.0。",
+   "highlights": [
+    "单二进制运行：默认 SQLite WAL 零配置启动，支持迁移至 PostgreSQL（强制 RLS）或 MySQL",
+    "内置 MCP 服务（stdio 与 HTTP JSON-RPC），暴露内容类型定义、查询、写入等 8 个工具",
+    "提供 12 种项目预设、TypeScript SDK 生成（基于 OpenAPI 3.1）、OAuth2/OIDC 登录、S3/R2 媒体存储与自动 TLS"
+   ],
+   "use_cases": [
+    "用 blog/news/corporate 等预设快速搭建内容站点并交付给非技术编辑使用",
+    "用 saas 预设构建含成员、OAuth 登录与按记录访问规则的 SaaS 后端",
+    "用 crm/erp-lite 预设搭建内部工具，含 YAML 模式定义、审批流程与审计记录"
+   ]
+  },
+  "sha": "6e73d3c87f99",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

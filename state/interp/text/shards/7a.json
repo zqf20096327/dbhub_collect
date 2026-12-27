@@ -5016,5 +5016,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "08489789b3c9": {
+  "identity": {
+   "one_liner": "Rust 编写的单文件嵌入式图数据库，以 Datalog 查询并支持双时态历史。",
+   "review": "Minigraf 是用 Rust 编写的嵌入式图数据库，将图数据及其历史存入单个 .graph 文件，通过 Datalog 查询，支持有效时间与事务时间双时态过滤、递归规则、窗口函数、预编译语句与分页排序。无服务器、零配置，打开本地文件即可运行。提供 Python、浏览器 WASM、Node、Java、Android、iOS、C 等绑定，其中部分为实验性 Tier 2。README 提及 v2.x 已知的多值事实读写问题及升级前需备份的注意事项。",
+   "highlights": [
+    "以 Datalog 查询，支持递归规则、窗口函数、:limit/:order-by/:offset 分页排序与 $slot 预编译参数",
+    "双时态模型：可按 valid time（事实生效时间）与 transaction time（记录时间）分别过滤",
+    "单文件存储格式 v8，含覆盖索引与崩溃原子检查点，可自动升级 v2.x 文件"
+   ],
+   "use_cases": [
+    "为 AI Agent 记录决策所用事实，按事务时间回溯当时数据库记录内容",
+    "移动端离线优先存储，可追溯修正误录数据并保留原始记录",
+    "浏览器端本地图存储，配合时间旅行可视化工具查看图历史"
+   ]
+  },
+  "sha": "08489789b3c9",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2893ca64564": {
+  "identity": {
+   "one_liner": "在 SQLite/DuckDB/Postgres/MariaDB 之上运行的 PL/SQL 解释器",
+   "review": "sqlingpl 是一个 Python 编写的 PL/SQL 解释器，支持过程、函数、包、游标、异常处理和集合等语法，运行对象是 SQLite 文件或 DuckDB/Postgres/MariaDB 后端，无需安装 Oracle。面向需要编写或迁移 Oracle 风格 PL/SQL 代码的用户。提供 `--check` 部署前检查、`--translate` 方言翻译和 Python 库接口；NUMBER 类型映射为 Decimal，仅依赖标准库（SQLite 模式）。",
+   "highlights": [
+    "在 SQLite、DuckDB、Postgres、MariaDB 上解释执行 PL/SQL，支持过程、函数、包、匿名块、游标、异常处理和集合",
+    "提供 `--check` 内存副本上的部署前脚本检查，以及 `--rewrite/--audit/--translate` 输出目标方言的翻译功能",
+    "可作为 Python 库使用：`Interpreter` 类提供 `run_source`、`call`、`query` 等接口，PL/SQL 错误以 `PlsqlError` 抛出"
+   ],
+   "use_cases": [
+    "在没有 Oracle 环境的情况下编写、学习和运行 Oracle 风格的 PL/SQL 代码",
+    "部署前用 `--check` 在内存副本上检查脚本中的编译错误和对象冲突",
+    "通过 `--translate` 将 PL/SQL 脚本转换为 Postgres、MariaDB 等后端可运行的方言"
+   ]
+  },
+  "sha": "d2893ca64564",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

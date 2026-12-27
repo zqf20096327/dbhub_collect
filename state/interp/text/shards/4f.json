@@ -4295,5 +4295,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a6aeb4be0154": {
+  "identity": {
+   "one_liner": "本地插件，把编码代理的工具输出存入本地 SQLite 索引，按需检索以减少上下文占用。",
+   "review": "Context Mode 是面向 11 种编码代理（Claude Code、Codex、Gemini CLI、Copilot CLI 等）的本地插件：将工具调用在本地沙箱执行，完整输出存入 ~/.context-mode 下的 SQLite（FTS5）索引，仅向代理返回其查询部分，并提供 9 个 MCP 工具。需 Node 24.15.0+，Windows 需 Git Bash；源码可得许可（ELv2），无遥测，安装后可离线运行。",
+   "highlights": [
+    "工具输出在本地沙箱执行并存入 SQLite FTS5 索引，代理通过 ctx_execute、ctx_index、ctx_search 等工具按需检索",
+    "支持 Claude Code、Codex、Gemini CLI、Qwen Code、Pi、OMP、OpenCode、Copilot CLI、Kiro、VS Code、ZCode 共 11 个代理，以 Hooks、MCP、Skills 三种方式集成",
+    "零遥测，全部数据保留在本机，安装后可离线使用；提供 /ctx-doctor 自检命令"
+   ],
+   "use_cases": [
+    "代理执行网页抓取、命令运行等产生大体积输出，需避免其全部进入上下文窗口的场景",
+    "长会话压缩（compaction）后需要恢复关键信息，或需要全量输出可检索的场景",
+    "需要工具调用数据不出本机、支持离线运行的环境"
+   ]
+  },
+  "sha": "a6aeb4be0154",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2cab9648bdae": {
+  "identity": {
+   "one_liner": "自托管的 Claude Code 团队用量与预算控制工具，通过 hooks 实现限额与仪表盘",
+   "review": "Pacegate 为每位开发者设置日/周/月预算、模型允许列表，并提供实时用量仪表盘，面向开发者各自持有独立席位或公司凭证的团队。它在每台开发者机器上通过 Claude Code 的 hooks 机制（UserPromptSubmit/PreToolUse 等）与服务器通信实现允许、警告或阻止，不经代理、不接触请求内容；费用基于 token 数和内置价格表估算。仅支持 Node.js 22.5+ 或 Docker 运行。",
+   "highlights": [
+    "支持按开发者、团队和组织三级设置预算，可用美元或 token 计量，支持硬限/软限及 80% 默认警告阈值",
+    "仅通过 Claude Code hooks 与 managed settings 工作，不设代理，不收集提示词、代码或文件内容",
+    "提供实时仪表盘、Slack 兼容 webhooks 告警、审计日志、CSV 导出和 Prometheus /metrics 端点"
+   ],
+   "use_cases": [
+    "工程负责人需要集中查看各开发者 Claude Code 用量并设定日/周/月预算",
+    "团队需要对不同开发者或团队配置模型允许列表并在超支或暂停时阻止提示",
+    "希望用 Docker 单容器自托管部署、数据不出内网的团队"
+   ]
+  },
+  "sha": "2cab9648bdae",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

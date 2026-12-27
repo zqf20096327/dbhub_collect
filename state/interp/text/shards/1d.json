@@ -4111,5 +4111,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1bd7dc1e13bc": {
+  "identity": {
+   "one_liner": "计算机使用代理资源的溯源目录，含论文、模型、数据集、基准与工具。",
+   "review": "该仓库维护一个面向计算机使用代理（CUA）研究领域的资源目录，收录经过审阅的论文、GUI 模型、数据集、基准、工具与框架，条目通过核对第一方来源快照区分 curated/reviewed 等状态。提供 Python 3.11+ 无依赖的本地检索脚本，并可下载 JSONL 目录、Atom 订阅、llms.txt 与 Hugging Face 只读镜像。",
+   "highlights": [
+    "收录 5,348 条 curated 资源与 1,718 篇审阅论文，覆盖 web、desktop、Android、iOS 等平台",
+    "提供 catalog.py 命令行脚本（Python 3.11+，无外部依赖）按类型、环境、审阅状态检索条目",
+    "以 JSONL、SQLite、Atom feed、Hugging Face 数据集等形式分发目录数据，附 SHA-256 校验清单"
+   ],
+   "use_cases": [
+    "研究者按主题或基准查找 CUA 相关论文、训练数据与模型发布",
+    "开发者构建代理时查找实现入口、框架与沙箱环境",
+    "为语言模型或 RAG 流程导入带审阅状态与来源的目录数据"
+   ]
+  },
+  "sha": "1bd7dc1e13bc",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35142ec46012": {
+  "identity": {
+   "one_liner": "Go 单文件多用户 sing-box 订阅管理面板，自管配置下发与流量统计",
+   "review": "轻舟是一个面向家庭、朋友或小团队场景的多用户代理订阅管理面板，用 Go 编写、SQLite 存储，React 前端内嵌在单个二进制中。它通过生成并下发 sing-box 的 config.json 来承载流量，经 v2ray_api 采集每用户流量，并包含注册计费、积分商城、工单等运营功能。支持脚本一键安装、Docker 部署及在线更新回滚。",
+   "highlights": [
+    "单二进制内嵌 React 前端与 SQLite 驱动，无需外部数据库，支持 Linux amd64/arm64 一键脚本安装与 Docker 部署",
+    "提供 vless/vmess/trojan/tuic/hysteria2 等 9 种协议的可视化入站管理，支持多级中转链路与证书 ACME 签发自动续期",
+    "内置 Streamable HTTP /mcp 端点，提供分级令牌鉴权、审计日志，配合仓库 AI Skill 支持自然语言运维"
+   ],
+   "use_cases": [
+    "在 1H1G 小机器上同机部署面板与落地 sing-box，为少量用户提供自助订阅服务",
+    "面板在中心机通过 SSH 下发配置，统一管理多台落地服务器并集中监控流量",
+    "通过 Remote MCP 接入 AI 客户端，用自然语言完成部署、建节点、查故障等运维操作"
+   ]
+  },
+  "sha": "35142ec46012",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7df641c261ec": {
+  "identity": {
+   "one_liner": "面向 Comic Market 同人展的 iOS 目录应用，基于 SwiftData/SwiftUI。",
+   "review": "CiRCLES 是 Comic Market（东京国际展示场，每年举办两次）的 iOS 端目录应用，配套含 Android 版 CirclesGo/CiRCLES、供两端共享 Buys 的 Relay 服务器，以及构建地图检测模型并评分的 Festivities 组件。使用前提是拥有 Comike Web catalog 的 Gold Member 订阅。",
+   "highlights": [
+    "提供 iOS 端应用，仓库含 Android 端（CirclesGo、CiRCLES）与 Relay 共享服务器",
+    "Festivities 组件构建并评分 CiRCLES iOS 使用的地图检测模型",
+    "依赖 Comike Web catalog 的 Gold Member 订阅方可使用"
+   ],
+   "use_cases": [
+    "参加 Comic Market 时在 iOS 设备上查阅摊位目录",
+    "通过 Relay 服务器在 iOS 与 Android 用户间共享 Buys 清单",
+    "基于地图检测模型查看展场摊位位置"
+   ]
+  },
+  "sha": "7df641c261ec",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74467772874f": {
+  "identity": {
+   "one_liner": "本地优先的对话记忆检索工具，基于 SQLite 提供双时态记忆卡片与全文搜索",
+   "review": "Reiji-Maigo 是一个运行在本地的对话记录检索与记忆管理工具，用 Python 标准库实现、无第三方依赖，数据存于 SQLite 数据库。它保存对话消息、维护带有效期和撤销信息的记忆卡片，并通过 MCP 接口供 AI 助手调用检索。存储与关键词检索无需模型，自动整理（Scribe/Scout/Archivist）需配置模型端点。许可证为 PolyForm Noncommercial，仅限非商业用途，v0.4.0 为原型版本。",
+   "highlights": [
+    "基于 SQLite WAL 与 FTS5 实现本地存储与检索，支持 CJK bigram，默认无需向量数据库或嵌入模型",
+    "记忆卡片记录决策生效与记录时间，跟踪替换与撤销，过期决策不进入当前结果",
+    "提供 MCP 服务器（默认八个工具、三个只读资源）、本地 HTTP 服务，以及导入 transcript、SQLite、checkpoints 等格式并按 SHA-256 指纹去重"
+   ],
+   "use_cases": [
+    "让 AI 助手通过 MCP 检索本机保存的历史对话和既往决策",
+    "导入现有会话记录或旧数据库后进行关键词与卡片检索",
+    "用 reiji bench 在离线环境测试召回、过期、变更决策等记忆场景"
+   ]
+  },
+  "sha": "74467772874f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

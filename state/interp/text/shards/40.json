@@ -4327,5 +4327,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f098bcb953c1": {
+  "identity": {
+   "one_liner": "非官方 WhatsApp 桌面客户端，Rust + iced 构建，SQLite 存本地历史。",
+   "review": "whats-rs 是面向 Windows x64 的非官方 WhatsApp 桌面客户端，通过 Baileys 桥接（Node.js 子进程与 Rust 引擎经 stdio 交换 JSON）连接，消息以未加密 SQLite 存于本地。README 明确提示 WhatsApp 条款限制非官方客户端，账号可能被限制或封禁，建议评估风险。MIT 许可，处于发布候选阶段。",
+   "highlights": [
+    "单可执行文件运行，内置 Node.js 与 FFmpeg，无需额外安装",
+    "支持文本格式、回复引用、编辑、表情回应、群组、语音消息、媒体分享与已读回执",
+    "提供可选 MCP 接口，经 stdio 暴露 read_recent 和 search_messages，并以 mcp-audit.log 记录访问决策"
+   ],
+   "use_cases": [
+    "在 Windows PC 上用自己的账号查看和收发个人消息，并离线搜索已同步的会话",
+    "需支持明暗主题、应用锁等桌面体验的 WhatsApp 联动场景",
+    "通过 MCP 客户端读取单个聊天的近期消息或检索内容"
+   ]
+  },
+  "sha": "f098bcb953c1",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4047c2cef8ff": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 PostgreSQL 3.12/16 的后端项目模板",
+   "review": "该项目是一个基于 Python 3.12、FastAPI 与 PostgreSQL 16 的后端启动模板，按 feature 模块划分 domain/application/infrastructure/presentation 分层，内置 Accounts（JWT 认证）与 Todos（属主校验）示例。提供 Docker Compose 一键构建、Alembic 迁移、Pydantic 校验、Swagger UI/ReDoc 文档，以及 Ruff、import-linter、pytest 隔离数据库测试等工具链，适合作为 Web 后端开发的起点。详细指南以韩语编写。",
+   "highlights": [
+    "按 feature 划分 domain/application/infrastructure/presentation 四层模块结构，使用 import-linter 约束依赖方向",
+    "提供 JWT 认证（Accounts）与属主范围访问控制（Todos）示例，使用异步 SQLAlchemy 与显式 unit-of-work 事务边界",
+    "集成 Alembic 迁移、Swagger UI/ReDoc/OpenAPI 文档、Poetry 依赖管理与基于隔离 PostgreSQL 数据库的 pytest 测试"
+   ],
+   "use_cases": [
+    "需要 FastAPI + PostgreSQL 分层架构参考的新后端项目起点",
+    "学习构造器注入、unit-of-work 与模块化依赖边界等后端工程实践",
+    "本地通过 Docker Compose 快速搭建带认证与迁移流程的开发环境"
+   ]
+  },
+  "sha": "4047c2cef8ff",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "032308f5d0ce": {
+  "identity": {
+   "one_liner": "加拿大35+城市公交实时地图与可靠性记录，无数据库服务器的R2+DuckDB架构",
+   "review": "transitstats.ca 是加拿大公交服务的公开记录站，覆盖 providers 配置中声明的各机构，保存其 GTFS 与 GTFS-Realtime 数据，提供实时运行状态和线路、站点、网络层面的可靠性查询，支持英法双语。数据管道用 Python 捕获原始数据为 Parquet 存于 Cloudflare R2，由 DuckDB 只读查询，不使用数据库服务器；未发布的值显示为 unknown 而非估算。源码 MIT 许可。",
+   "highlights": [
+    "Python 捕获 GTFS-RT 数据，每日生成 Parquet 清洁表存于 Cloudflare R2，DuckDB 只读查询并提供可通过 HTTPS 访问的 DuckLake 开放数据目录",
+    "SvelteKit 双语网站在 Cloudflare 上运行，地图用 MapLibre 展示 2D/3D 实时车辆与 Record 图层，/download 页面用 DuckDB-WASM 在浏览器内执行 SQL",
+    "各机构以单个 YAML 文件配置，各城市清洁表在独立进程中构建，互不影响"
+   ],
+   "use_cases": [
+    "查询加拿大35+城市公交线路、站点和网络的运行状况与可靠性记录",
+    "通过 Parquet 下载或 DuckLake 目录分析公交开放数据",
+    "本地运行开发环境（读取公开 /v2/* 端点，无需数据库、API 密钥或 Cloudflare 账户）"
+   ]
+  },
+  "sha": "032308f5d0ce",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "276bc328a1ae": {
+  "identity": {
+   "one_liner": "自托管的任务看板，供人类与 AI 代理通过认领、评审机制协作。",
+   "review": "Agent Workboard 是一个面向人和 AI 代理的自托管任务看板（Apache-2.0，早期发布状态）。每个任务有唯一活跃认领，代理可认领任务、提交结果与证据链接，由另一人或代理评审后关闭；认领可过期以便他人接手。数据存储在本地 SQLite，无需模型或外部数据库服务。提供 Linux/macOS（x86-64/ARM64）安装包及 Debian 包，代理可通过 MCP、CLI 或 HTTP 接入。",
+   "highlights": [
+    "每个任务只允许一个活跃认领，代理离线后认领可过期，供其他工作者接手",
+    "任务关闭前需评审：工作者提交结果与证据链接，评审者记录决策，评审与提交内容保存在同一 issue 中",
+    "通过 MCP、CLI 或 HTTP 接入代理，每个代理使用独立身份和密钥；提供 Hermes Agent 的只读原生插件"
+   ],
+   "use_cases": [
+    "人和 AI 代理共同参与的项目/迭代任务分配与状态跟踪",
+    "多个代理协作的发布流程：将 bug 修复与文档任务作为阻塞项挂在发布任务上",
+    "代理中断后由新工作者基于已有指令、笔记和证据继续未完成任务"
+   ]
+  },
+  "sha": "276bc328a1ae",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

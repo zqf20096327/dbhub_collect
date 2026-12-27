@@ -4376,5 +4376,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "edee7d47be28": {
+  "identity": {
+   "one_liner": "小米运动健康数据本地化工具，提供 MCP 服务、REST API 与 Web 仪表盘",
+   "review": "该项目读取小米运动健康云端数据并同步到本地 SQLite，供 Claude Desktop 等 MCP 客户端以自然语言查询，也可通过本地 Web 仪表盘查看趋势或导出 CSV/JSON。支持扫码、密码及已有凭据三种登录方式，覆盖 cn/de/i2/ru/sg/us 六个区域。依赖小米非官方接口，凭据保存于系统密钥环或加密凭据库。",
+   "highlights": [
+    "本地 SQLite 存储 8 类健康数据（步数、逐分钟心率、睡眠分期、运动、体重体成分、血氧、压力、异常心跳），离线状态下 MCP 问答、仪表盘、CLI 分析和 REST API 仍可运行",
+    "提供 MCP（stdio 模式）、REST API 与 Web 仪表盘三种访问方式，支持按时间范围流式导出 CSV/JSON",
+    "API Key 支持 scopes（read/sync）、过期时间与每 Key 限流；支持终端扫码、密码登录和 HTTPS 反向代理部署"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor 等 MCP 客户端中用自然语言查询手环/手表的健康数据与周期对比报告",
+    "自托管部署本地健康数据仪表盘，并将历史数据导出为 CSV/JSON 自行分析",
+    "多人共用设备时通过只读/同步权限的 API Key 向外部脚本提供受限数据访问"
+   ]
+  },
+  "sha": "edee7d47be28",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b4f5f215ac1": {
+  "identity": {
+   "one_liner": "面向长期运行 AI/Agent 的私人空间设计提案与 Python 参考实现",
+   "review": "该项目提供一份 v0.6.1 设计文档（含威胁模型）与框架无关的 Python 参考实现，用于为 AI/Agent 保存不进入 FTS、embedding 与自动召回的私人内容。实现包含独立 SQLite 库、AES-GCM 加密、user_id+persona_id 绑定、责任审查器与 gateway 轨迹隔离，处于设计规范加参考实现阶段，非生产服务。",
+   "highlights": [
+    "提供独立 SQLite 私人库与 AES-GCM 加密，默认不进入 FTS、embedding、画像或自动召回",
+    "写入须经受信任的责任审查器，责任性内容需先取得普通账本回执，gateway 对未分类工具事件关闭失败",
+    "提供直接 MCP、私有 gateway、客户端持钥三档隐私模式并明示各自不能保证的边界"
+   ],
+   "use_cases": [
+    "为 AI/Agent 保存草稿、未来信、未完成作品等暂不公开的内容",
+    "作为在普通记忆系统旁设计隐私隔离存储的架构参考",
+    "研究 MCP 工具轨迹泄露风险与多档隐私边界的团队参考"
+   ]
+  },
+  "sha": "2b4f5f215ac1",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6cde3c89572": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 React 的 API 性能实验平台，带认证与 SSRF 防护",
+   "review": "TraceBench 是一个面向开发者的 HTTP API 性能测试平台，用于对本地服务和允许域名列表内的外部 API 发起受控请求，记录每次请求的耗时并持久化到 SQLite，在 React 面板中呈现延迟分布与吞吐数据。目标地址经 DNS 校验并做 TCP 连接固定，以阻止私有 IP 与元数据地址等 SSRF 目标；外部运行请求量与并发有硬上限，用户数据经 Fernet 加密存储。",
+   "highlights": [
+    "提供 P50/P95/P99 延迟分布、时间线、状态码与吞吐分析面板",
+    "实现 Google OIDC + PKCE 无密码登录、每用户配额隔离与 Fernet 字段级加密",
+    "内置 SSRF/DNS 重绑定防护：域名黑名单校验、IP 固定连接、请求头/负载字节数上限"
+   ],
+   "use_cases": [
+    "对本地开发中的服务进行延迟与吞吐基准实验",
+    "在受控的并发与请求数上限下测试公网 HTTP API",
+    "需要多用户隔离和带审计/加密存储的团队内部测试环境"
+   ]
+  },
+  "sha": "c6cde3c89572",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

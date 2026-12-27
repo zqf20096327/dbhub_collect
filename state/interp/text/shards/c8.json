@@ -4329,5 +4329,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e37f72dce7dd": {
+  "identity": {
+   "one_liner": "基于 React+FastAPI+Aiogram 3 的 Telegram 内点餐 Mini App",
+   "review": "这是一个在 Telegram 内点餐的 Mini App，包含三部分：React 19 + TypeScript + Chakra UI v3 前端、FastAPI + SQLAlchemy + PostgreSQL 后端，以及 Aiogram 3 机器人。前端支持菜单浏览、购物车和带电话掩码的配送表单结账；后端提供 REST API、Alembic 迁移、SQLAdmin 管理面板与 Celery + Redis 任务；机器人通过 /start 打开 Web App 并推送订单状态通知。本地部署需配置 .env（数据库与 BOT_TOKEN），通过 docker compose 启动后端、机器人、PostgreSQL 和 Redis，前端需另用 npm 单独启动。",
+   "highlights": [
+    "前端提供分类菜单浏览、购物车管理与结账下单，基于 @telegram-apps/sdk 集成 Telegram",
+    "后端提供菜单、分类与订单管理 REST API，含 Alembic 迁移、SQLAdmin 面板和 Celery + Redis 任务",
+    "机器人支持 /start 命令打开 Mini App，并发送订单确认与状态更新通知"
+   ],
+   "use_cases": [
+    "在 Telegram 内搭建外卖/餐品点单入口",
+    "需要机器人通知与 Web 管理面板配合的订单流程",
+    "本地或容器化部署的小型点餐系统开发参考"
+   ]
+  },
+  "sha": "e37f72dce7dd",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ca7ee346f29": {
+  "identity": {
+   "one_liner": "面向 Flutter/Dart 的 NoSQL 数据库，存储引擎以 Rust 实现并经 Dart native asset 集成。",
+   "review": "data_x 为 Flutter 与纯 Dart 应用提供本地 NoSQL 存储，引擎用 Rust 编写。它支持两类模型：带 id、索引、关系、类型安全查询和迁移的 Table（类似小型 ORM），以及无 schema 的 Box/SingleBox 键值存储。写入经带校验和的 WAL，可选 AES-256-GCM 整页加密。要求 Dart ^3.14、Flutter >=3.50.3，预编译引擎覆盖 iOS、Android、macOS、Linux、Windows。",
+   "highlights": [
+    "提供 Tables（带索引、关系、类型安全查询与迁移）与 Boxes（键值/单对象存储）两种模型，共用一个文件与事务日志",
+    "所有写入经过带帧校验和链的 WAL，页面含 CRC32 校验；支持在用备份、一步恢复与受损文件记录抢救",
+    "可通过 stream 监听查询、整个 Box、单键或单字段；提供 AES-256-GCM 按页加密，密钥存于 Keychain/Keystore/libsecret/DPAPI"
+   ],
+   "use_cases": [
+    "Flutter 应用的本地结构化数据存储（类型化实体与关系查询）",
+    "CLI 工具、服务器与测试等纯 Dart 场景（data_x_core）",
+    "需要无 schema 键值存储或应用设置保存（SingleBox）的移动/桌面应用"
+   ]
+  },
+  "sha": "5ca7ee346f29",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08b150cebbd8": {
+  "identity": {
+   "one_liner": "为 SSMS 22 添加 PostgreSQL 管理功能的扩展",
+   "review": "这是一个面向 SQL Server Management Studio 22 的扩展，将 PostgreSQL 接入 SSMS：提供 Registered Servers、对象资源管理器节点、多服务器查询和 SSMS 风格查询窗口，目标用户是需要在 SSMS 内管理 PostgreSQL 的 DBA。它依赖 SSMS 未公开的内部接口，SSMS 更新可能导致对象资源管理器集成失效；VSIX 尚未代码签名。",
+   "highlights": [
+    "支持 Registered Servers 分组管理、连接测试、JSON 导出，并可从 pgAdmin 4、DataGrip、DBeaver 预览导入连接",
+    "对象资源管理器节点覆盖数据库、表、视图、函数、角色、复制、pg_cron 任务等对象，支持脚本生成、属性对话框与维护操作（VACUUM、ANALYZE、REINDEX 等）",
+    "查询窗口支持多结果网格、执行计划（Estimated/Actual）、SQL 格式化、查询历史，以及基于 pg_dump/pg_restore 的备份恢复和数据导入导出"
+   ],
+   "use_cases": [
+    "DBA 在 SSMS 中同时管理 SQL Server 和 PostgreSQL 实例",
+    "需要从 pgAdmin/DataGrip/DBeaver 迁移现有连接配置",
+    "通过 pg_cron 与 psql/pg_dump 等本地工具执行作业调度与备份恢复任务"
+   ]
+  },
+  "sha": "08b150cebbd8",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

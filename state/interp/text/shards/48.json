@@ -4277,5 +4277,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5986e6bff63e": {
+  "identity": {
+   "one_liner": "基于持久化数据结构的不可变 Datalog 数据库，提供 Datomic 兼容 API 与时间旅行查询。",
+   "review": "Datahike 是一个持久化 Datalog 数据库，API 兼容 Datomic 子集，可在 JVM 上作为替换接入。它以追加日志存储事实，支持对任意历史状态查询和数据删除。存储后端经 konserve 抽象支持文件、LMDB、S3、JDBC、Redis、IndexedDB，并提供 Java、JavaScript、Python、CLI 等多种 beta 语言绑定。README 未说明并发写入场景下的运维细节。",
+   "highlights": [
+    "提供 Datomic 兼容的 API 子集，官方说明可在 JVM 上作为 drop-in replacement 使用",
+    "通过 konserve 抽象层支持文件、LMDB、S3、JDBC、Redis、IndexedDB 多种存储后端",
+    "实现不可变快照与时间旅行查询，并支持符合 GDPR 要求的数据摘除（excision）"
+   ],
+   "use_cases": [
+    "需要 Datalog 模式匹配表达递归、传递关系查询的场景，如知识图谱、组织层级建模",
+    "需要保留完整事务历史并支持审计追溯或历史状态查询的应用",
+    "在 Node.js 或浏览器（IndexedDB + Kabel WebSocket 同步）中运行的 ClojureScript 应用"
+   ]
+  },
+  "sha": "5986e6bff63e",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44985154151a": {
+  "identity": {
+   "one_liner": "面向 Go、SQLite 与 Datastar 应用的运行时库",
+   "review": "lith 是由 zwei und eins gmbh 维护的 Go 运行时，围绕单一写入者、即时模式渲染、tick 渲染循环和 SSE 压缩帧组织 SQLite 与 Datastar 应用。路由仍用 net/http，模板用 templ，各包提供事件溯源、多租户、邮件队列、备份与 Prometheus 指标等模块。纯 Go 构建（CGO_ENABLED=0），默认 synchronous=NORMAL，断电可能丢失最近提交，可设为 FULL。附 guestbook 项目模板与面向 AI 代理的 skills/lith 规则文档。",
+   "highlights": [
+    "单一写入者按序批量提交命令，每个命令带 savepoint；支持事件溯源、投影重建与补齐",
+    "tick 驱动渲染：提交标记视图变脏，每个变更视图每 tick 为所有观看者渲染一次，帧经 SSE 按流以 zstd/brotli/gzip 压缩",
+    "包含 tenant 多库租户、mail/outbox 持久邮件队列、Litestream S3 备份、Prometheus 指标及 esbuild/CSS 压缩等模块；提供 lith-new 命令生成含测试、CI、systemd 与部署脚本的项目模板"
+   ],
+   "use_cases": [
+    "构建以 SQLite 为存储、Datastar/超媒体方式更新页面的 Go Web 应用",
+    "需要事件溯源、按主题实时广播视图更新（SSE）的应用",
+    "需要内置邮件队列、多租户数据库与备份方案的中小型服务部署"
+   ]
+  },
+  "sha": "44985154151a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

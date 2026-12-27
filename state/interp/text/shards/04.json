@@ -4109,5 +4109,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e008dd449740": {
+  "identity": {
+   "one_liner": "以 Rust 库或服务器形式嵌入运行的变更数据捕获工具，统一读取多种数据库行变更并投递",
+   "review": "rustcdc 是一个用 Rust 实现的 CDC 项目，读取 PostgreSQL、MySQL、MariaDB 和 SQL Server 的行变更，投递到 Kafka、Apache Iceberg、Snowflake、Databricks、HTTP 或文件。提供库和服务器两种形态，前者嵌入用户进程，后者由单个 TOML 文件配置运行。要求 Rust 1.97.0+，当前为 pre-1.0 版本，小版本可能含破坏性变更；Snowflake 源及部分 sink 仅经本地替身测试。",
+   "highlights": [
+    "以 crate 形式链接进用户二进制，在用户的 Tokio 运行时上运行，无需 JVM 和 Kafka Connect",
+    "提供 rustcdc test 子命令，在 pull request 中通过示例事件验证 transforms 和路由，不读取密钥、不建立连接",
+    "提供 at_least_once（默认）与 effectively_once 两种崩溃后语义，后者要求事务性 Kafka、Snowflake 或 Iceberg，其他配置在启动时被拒绝"
+   ],
+   "use_cases": [
+    "在自己的 Rust 进程内读取数据库行变更并写入自定义 sink",
+    "通过一个 TOML 文件启动带指标和控制台的完整流水线（Container 或 Homebrew 安装）",
+    "在 CI 中使用 rustcdc test 校验配置的路由与转换行为"
+   ]
+  },
+  "sha": "e008dd449740",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

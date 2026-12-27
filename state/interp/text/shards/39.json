@@ -4043,5 +4043,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "81a65f9fa631": {
+  "identity": {
+   "one_liner": "跨平台 Electron 桌面客户端，统一管理 Meshtastic/MeshCore/MeshCom/Reticulum 四种网格协议。",
+   "review": "基于 Electron 的桌面应用，运行于 macOS、Linux 和 Windows，通过协议切换器在同一界面管理 Meshtastic、MeshCore、MeshCom 和 Reticulum（LXMF）四种网格协议，连接方式涵盖 BLE、USB 串口、Wi-Fi/TCP 和 MQTT。消息与节点历史存于本地 SQLite，支持保留期限配置；Reticulum 功能经 AGPL Rust sidecar 实现，含 LXST 语音与 Nomad 页面浏览。适合需要在桌面端操作 LoRa 射频网格并做路由诊断的用户；项目由志愿者维护，Linux BLE 依赖 BlueZ。",
+   "highlights": [
+    "支持四种网格协议（Meshtastic/MeshCore/MeshCom/Reticulum），多协议会话可后台保持连接",
+    "本地 SQLite 存储消息与节点历史，保留期限可配置；诊断日志独立存放于滚动文件",
+    "提供路由诊断功能，含数据包嗅探（类型/SNR/RSSI/跳数）与对等通信图"
+   ],
+   "use_cases": [
+    "在桌面端通过 BLE/USB/TCP/MQTT 连接并配置 Meshtastic 或 MeshCore 无线电",
+    "对射频网格进行路由诊断与数据包分析（跳数异常、隐藏终端、信道噪声）",
+    "需要跨重启保留消息与节点历史的本地存档场景"
+   ]
+  },
+  "sha": "81a65f9fa631",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4e6ce90fcfb": {
+  "identity": {
+   "one_liner": "基于静态 .txg 文件与 HTTP Range 的 Rust/WASM 全球地理编码库",
+   "review": "texspace 用 Rust 与 WASM 实现地理编码：将 5.298 亿屋顶点与 1.028 亿实体预打包为 128 个静态 .txg v4 分片，客户端通过 S3/R2 的 HTTP 206 Range 请求或本地内存映射直接查询，无需部署服务器、Postgres 或 Elasticsearch。采用先空间交集后文本验证的查询机制，提供 npm 与 cargo 安装方式，并提供 MCP 接入。README 亦列出长尾商业门店等覆盖较弱的场景。",
+   "highlights": [
+    "支持正向搜索、逆向地理编码、自动补全、地址验证、离线 IANA 时区与点在多边形内联接",
+    "数据以 128 个静态 .txg v4 分片存储，可经 HTTP 206 Range 从 S3/R2 查询或本地 mmap 读取，WASM 体积 541 KiB",
+    "提供 npm 与 cargo 包安装，并附带零鉴权的 Streamable HTTP MCP 端点供 AI 代理接入"
+   ],
+   "use_cases": [
+    "无服务端架构下的浏览器或边缘 Worker 地址查询与验证",
+    "基于自有数据的私有 TXGO 覆盖融合与区域富化",
+    "AI 代理/工具集成：通过 MCP 端点调用地理编码能力"
+   ]
+  },
+  "sha": "a4e6ce90fcfb",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13fb8bd702e3": {
+  "identity": {
+   "one_liner": "免登录的职位搜索引擎，聚合314个雇主ATS源并提供日期核查与本地简历匹配。",
+   "review": "Ghostless 聚合 Greenhouse、Ashby、Lever、SmartRecruiters 和 Workday 上的 314 个雇主招聘源，提供职位搜索、发布与更新日期对照、本地简历关键词匹配和申请跟踪。可用 pip 安装或 Docker 运行，也支持自托管索引；但通过托管站搜索时，浏览器档案中的跟踪数据对同档用户可见。",
+   "highlights": [
+    "覆盖 314 个雇主目录，其中 313 个为 Greenhouse、Ashby、Lever、SmartRecruiters 和 Workday 的自动抓取源",
+    "提供 Date evidence 功能，将职位发布日期、ATS 更新日期与最后一次源验证时间对照显示",
+    "包含 Chrome/Edge 扩展、RSS 订阅、Python CLI、HTTP API 和六个只读 MCP 工具（ghostless-mcp）"
+   ],
+   "use_cases": [
+    "搜索 internship 或正式职位并查看招聘信息的日期历史",
+    "在本地用简历关键词匹配职位，并在 Tracker 中私下记录申请进度",
+    "自托管索引或通过 CLI、Docker 离线运行职位搜索"
+   ]
+  },
+  "sha": "13fb8bd702e3",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "739295e98893": {
+  "identity": {
+   "one_liner": "学术用单仓库配送路线规划工具，对比NN与NN+2-Opt启发式",
+   "review": "这是一个面向非商业学术研究的 Web 管理端，用于规划从单一配送点出发、遍历所有站点并返回的路线。它在同一张有向道路距离矩阵上对比最近邻基线与 NN+2-Opt 混合启发式，记录距离、节省量与计算耗时。技术栈为 Next.js、TypeScript、TiDB Cloud 与 Leaflet/OpenStreetMap。注意：启发式不保证全局最短路径，实时跟踪不在范围内，OSM 路网请求受服务商配额限制。",
+   "highlights": [
+    "在固定输入的有向道路距离矩阵上对比 NN 与 Hybrid NN + 2-Opt 两种路线结果",
+    "提供含登录认证的管理界面，支持仓库点、坐标订单与配送场景管理，并可用 Leaflet/OpenStreetMap 可视化路线",
+    "保存实验结果（路线距离、节省距离、计算时间、路线有效性），支持将批次数据导出为 CSV"
+   ],
+   "use_cases": [
+    "学术课程或毕业研究中的路线启发式算法实验与对比",
+    "单一配送点的包裹配送路线教学演示（可用合成订单）",
+    "冻结基准场景后重复验证算法在不同规模数据集（如 10/25/50 客户）上的表现"
+   ]
+  },
+  "sha": "739295e98893",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

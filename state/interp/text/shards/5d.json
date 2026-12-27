@@ -4185,5 +4185,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e0a56127b873": {
+  "identity": {
+   "one_liner": "包含两个 Spring Boot 应用的 PoC，对比 JPA 与 R2DBC 从 MySQL 流式读取百万记录发送至 Kafka",
+   "review": "该仓库实现 streamer-data-jpa 和 streamer-data-r2dbc 两个应用，均从 MySQL 读取 100 万条客户记录并写入 Kafka，用于对比两者的性能与资源利用。提供 Docker Compose 环境启动脚本、数据初始化脚本（支持 100k 至 1M 装载量），并通过 JConsole/cAdvisor 监控资源、Kafdrop 查看消息。README 还记录了各实现的示例响应时间，需 Java 25 及容器化工具。",
+   "highlights": [
+    "JPA 应用提供 naive 与基于 Java 8 Streams 的两种流式实现端点，R2DBC 应用提供流式端点",
+    "提供 init-mysql-db.sh 脚本初始化数据库，支持 0、100k、200k、500k、1M 装载量",
+    "支持 Maven 或 Docker 两种运行方式，配套 Kafdrop、cAdvisor/JConsole 监控与观察手段"
+   ],
+   "use_cases": [
+    "对比 Spring Data JPA 与 Spring Data R2DBC 在大批量数据流式读取场景下的表现",
+    "学习 MySQL 到 Kafka 的数据流式传输实现方式",
+    "搭建含 MySQL、Kafka、Zookeeper、Kafdrop 的本地实验环境进行资源监控实验"
+   ]
+  },
+  "sha": "e0a56127b873",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12321f21d657": {
+  "identity": {
+   "one_liner": "Java 事务性发件箱库，PostgreSQL 到 Kafka 的有序事件投递",
+   "review": "Tandem 是一个 Java 库，实现事务性发件箱模式：在同一数据库事务中向 outbox 表写入事件，由独立 relay 轮询并以 at-least-once、按聚合键有序的方式发布到 Kafka，不依赖 CDC 或 Kafka Connect。提供 Spring Boot 自动配置、Admin API、CLI 与 Micrometer/OpenTelemetry 可观测集成，支持 JPA 与 Spring Modulith 示例。适用于微服务中消除双写问题的场景，需 Java 17+ 与 PostgreSQL。",
+   "highlights": [
+    "在同一事务中写入领域变更与 outbox 行，relay 轮询并发布到 Kafka，at-least-once 且保持每聚合顺序",
+    "提供 Spring Boot 自动配置、Admin API（查询/重放/丢弃）、tandem-cli 命令行工具",
+    "内置 Micrometer 指标与 OpenTelemetry 追踪集成，README 附基准测试数据（600 事件/s 下 p99 87ms，1200-1400 事件/s 吞吐）"
+   ],
+   "use_cases": [
+    "微服务中需要将 PostgreSQL 数据变更可靠发布到 Kafka 的事件驱动架构",
+    "希望避免 CDC/Kafka Connect 运维成本、用纯 Java 库实现发件箱模式的团队",
+    "需要按聚合键严格保序投递事件的多写者场景"
+   ]
+  },
+  "sha": "12321f21d657",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "760fad9e52c2": {
+  "identity": {
+   "one_liner": "面向 AI 代理的免密访问网关，以本地隧道代理数据库与 SSH 连接",
+   "review": "Veilway 用 Rust 编写，以单个容器运行，内嵌 SQLite（WAL 模式），将数据库密码与 SSH 密钥加密保管，并为 AI 代理（如 Claude Code、Cursor、Codex）在 127.0.0.1 上开放本地端口，使标准 psql、mysql、redis-cli、curl、ssh 客户端可直接使用，代理本身不接触凭据。部署需 Node.js 22+ 或 Docker Compose，主密钥丢失则加密凭据无法恢复。",
+   "highlights": [
+    "原生线协议代理 PostgreSQL、MySQL、Redis、HTTP/1.1 与 SSH 五种协议，MCP 仅用于发现应用和开启本地隧道",
+    "凭据以 AES-256-GCM 加密封存，可接 HashiCorp Vault/OpenBao 做实时 secret:// 解析，并签发 5 分钟有效期的 SSH 用户证书",
+    "SFTP 与端口/代理转发默认关闭；sudo 场景下 veilway tty 弹出本地终端由用户自行输入密码，SSH 会话可在浏览器回放（仅记录屏幕输出）"
+   ],
+   "use_cases": [
+    "让 AI 编码代理查询数据库、调试 Linux 服务器，而无需将密码写入 .env 或暴露 ~/.ssh 私钥",
+    "从 OpenSSH、T-Shell、Tabby、FinalShell、WindTerm 等本地客户端批量导入主机配置供代理使用",
+    "团队共享数据库/服务器访问，成员或设备可在 1 秒内吊销并切断活跃连接"
+   ]
+  },
+  "sha": "760fad9e52c2",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

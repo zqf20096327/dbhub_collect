@@ -3994,5 +3994,95 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b81deddc2d01": {
+  "identity": {
+   "one_liner": "本地优先桌面数据库客户端，AI 代理的写入需在应用内审批、留痕并可撤销",
+   "review": "LiteDB 是支持 SQLite、PostgreSQL、MySQL/MariaDB、SQL Server 和 Oracle 的桌面客户端，基于 Tauri + Rust + React 构建。其核心机制是写入防护层：代理或人工的写入语句先显示行数与受影响行，点击 Approve 后才执行，审计日志记录执行者与审批者，并支持 Undo 回滚；内置 MCP 服务器供 Claude Code、Cursor 等接入，另含 SQL 编辑器、Text-to-SQL、表编辑器和 schema 图，提供 macOS/Windows/Linux 安装包。需注意与 .NET 嵌入式数据库 litedb-org/LiteDB 同名。",
+   "highlights": [
+    "代理的写入在应用内显示确切行数与受影响行，点击 Approve 后才执行，且写入运行时被限制在批准的行数内",
+    "内置 MCP 服务器（--mcp 启动，无需 Node），审计日志记录每条语句的作者与审批者，Undo 可回滚任何来源的变更",
+    "支持连接级个人数据掩码、生产连接只读标签、SSH 隧道、SSL 模式，以及 OpenAI/Anthropic/Gemini/Ollama 等的 Text-to-SQL 与 pgvector 语义搜索"
+   ],
+   "use_cases": [
+    "将 Claude Code、Cursor 等 MCP 代理接入本地或生产数据库，所有写入需人工审批并保留可撤销审计记录",
+    "需要打开多 GB 的 SQLite 文件或通过 SSH 隧道连接 PostgreSQL/Supabase 等数据库的日常查询与表格编辑",
+    "用本地模型（如 qwen2.5-coder:7b 经 Ollama）做 Text-to-SQL，配合内置基准评估生成准确率"
+   ]
+  },
+  "sha": "b81deddc2d01",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95c3d2a399fe": {
+  "identity": {
+   "one_liner": "面向小企业的营销规划系统，按七个关卡推进并基于真实数据验证",
+   "review": "GURU 是一个面向小企业的自托管营销规划与分析平台，支持连接 Yandex Direct、Metrika 和 Webmaster。它将营销流程组织为七个关卡（从基线到预测），每个关卡的就绪状态由其区块计算得出，前端为 Leptos WASM 单页应用，后端为单一 Rust 二进制，需 PostgreSQL 存储。",
+   "highlights": [
+    "将营销流程划分为七个关卡，每个关卡就绪度由区块计算，导航器指向下一个缺失步骤",
+    "提供基于自身历史数据的预测功能，并按上次偏差进行修正",
+    "后端为单一 Rust 二进制（serve/migrate/openapi/create-user 子命令），客户端由 OpenAPI 契约生成"
+   ],
+   "use_cases": [
+    "小企业按阶段推进营销项目：从目标设定、关键词与单位经济测算，到流量准备度验证和投放实施",
+    "基于 Metrika 目标和 CRM 对账，进行变更前后同口径周期的效果对比与假设检验",
+    "自托管部署并配合 Grafana/Prometheus/Loki 运行，用于营销数据的定期快照与报告"
+   ]
+  },
+  "sha": "95c3d2a399fe",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c7372972b5d": {
+  "identity": {
+   "one_liner": "开源的 Windows/Linux 网络监控与应用防火墙工具，支持按应用屏蔽与限速。",
+   "review": "Nettle 是一个运行于 Windows 10/11 和 Linux 5.15+ 的网络监控工具，用于查看每个应用的实时流量、屏蔽应用连接和设置上下行速度限制，并提供本地设备扫描、流量历史记录与数据用量提醒。它由 Rust 和 Tauri 构建，数据保存在本机，无账号和云端组件。Linux 版包含后台服务、nettle 命令和桌面应用；需管理员权限运行。限制：屏蔽仅作用于单个程序文件路径，不支持 macOS。",
+   "highlights": [
+    "提供按应用的实时下载速度图表、连接详情（主机名、国家、端口用途）与按应用/主机/国家的流量历史",
+    "支持按应用设置传入/传出连接的屏蔽规则（永久或限时）以及独立的上下行速度限制",
+    "支持通过 SSH 管理远程 Linux 服务器、本地网络设备扫描，以及带锁定的只读查看模式"
+   ],
+   "use_cases": [
+    "查看各应用的网络流量来源与用量，跟踪数据套餐消耗",
+    "对指定应用临时屏蔽联网或限制上下行带宽",
+    "在单台窗口中监控家庭或网络中的多台 Windows/Linux 电脑与服务器"
+   ]
+  },
+  "sha": "6c7372972b5d",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74e990860388": {
+  "identity": {
+   "one_liner": "纯 Rust 实现的桌面 SQL/DAX 编辑器，含 13 引擎连接、血缘追踪、CLI 与 MCP 服务",
+   "review": "Streamline Studio 提供 SQL 与 DAX 编辑、跨栈数据血缘追踪、ER 图、36 条规则的最佳实践分析及 VertiPaq 模型查看，面向使用 Power BI/Fabric 及多种数据库的数据从业者。以纯 Rust 实现 13 种引擎的连接协议，支持桌面应用、VS Code 扩展和 CLI/MCP 三种使用方式。注意 1.2.0 macOS 版为 ad hoc 签名，未经 Apple 公证，Gatekeeper 可能拦截。",
+   "highlights": [
+    "支持 13 种引擎的原生连接，包括 Power BI/Fabric、SQL Server、Athena、Snowflake、BigQuery、DuckDB 等，各引擎均提供对应协议与执行计划/诊断读取",
+    "以桌面应用、VS Code/Cursor 扩展、CLI 与 MCP 服务器三种形式运行，凭据存于操作系统 Keychain/Credential Manager"
+   ],
+   "use_cases": [
+    "需要将 Power BI 报表视觉对象追溯回上游数据源并查看血缘图的团队",
+    "需要在一个工具中连接多种数据库引擎执行 SQL/DAX 查询并查看执行计划的开发者",
+    "需要在 CI 或脚本中通过 CLI/MCP 执行查询与无界面检查（如 fabric-items、e2e-lineage 命令）的场景"
+   ],
+   "softened": [
+    "highlights:『Best』删条x1"
+   ]
+  },
+  "sha": "74e990860388",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

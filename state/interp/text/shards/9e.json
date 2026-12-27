@@ -4295,5 +4295,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9bd44ed240e9": {
+  "identity": {
+   "one_liner": "面向 AI 代理的本地记忆系统，以 MCP 服务器形式提供持久化存储与语义检索。",
+   "review": "Mnemo Cortex 是一个运行在本地的 MCP 服务器，为 AI 代理提供持久记忆：写入时将内容分为精炼笔记与会话日志两层，支持语义搜索、加密 USB 同步与代理间消息。通过 stdio 供 Claude Code、LM Studio 等本地客户端使用，ChatGPT 经由带鉴权的 REST 网关接入，服务器本身不暴露公网。",
+   "highlights": [
+    "以 MCP 服务器运行，支持 stdio 传输的本地客户端，ChatGPT 通过带鉴权与限流的 REST 网关接入",
+    "写入时分两层存储：按八类分类的精炼笔记与默认不参与召回的原始会话日志",
+    "包含语义搜索、结构化键值事实库、USB 离线同步（可选 AES-256）及代理间消息组件"
+   ],
+   "use_cases": [
+    "为多代理工作流提供跨会话、跨代理的共享记忆",
+    "在无云依赖的本地环境中管理代理上下文",
+    "对需要精确键值查询的场景使用结构化事实库，配合语义搜索"
+   ]
+  },
+  "sha": "9bd44ed240e9",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51942bed2f07": {
+  "identity": {
+   "one_liner": "开源 MCP 服务器，用本地 SQLite 文件为 AI 代理提供共享记忆、任务与人工审批",
+   "review": "Loredesk 是一个 MCP 服务器，把知识（OKF 格式 Markdown+YAML）、任务和代理—人工问答循环存进单个本地 SQLite 文件，通过 `npx loredesk` 启动并带 Web UI 与 REST API。面向持久化业务代理（销售、运营、支持）及编码代理，当前版本 v0.8.3，MIT 协议。核心不调用 LLM，不运行代理，无需 API key。",
+   "highlights": [
+    "支持 MCP（stdio 与 HTTP）和 REST API 连接，包含 31 个 MCP 工具，知识以 OKF v0.2 概念（Markdown + YAML frontmatter）读写",
+    "任务可分配给 agent:* 或 human:*，采用租约式认领防止重复工作，每次写入带 history/diff/revert 版本记录",
+    "数据存储于单个 SQLite 文件，亦支持 PostgreSQL 17 后端；提供 OKF bundle 导入导出与 10 种启动模板"
+   ],
+   "use_cases": [
+    "多代理团队共享知识库与任务协作（如 SaaS 工程、开源维护、销售、支持流程）",
+    "代理需要人工决策时挂起任务、经 Web UI 或代理获取答案后继续执行",
+    "通过 --public-read 发布只读知识台供匿名浏览，写入端使用 Bearer token"
+   ]
+  },
+  "sha": "51942bed2f07",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c57a5b70dd13": {
+  "identity": {
+   "one_liner": "Windows 本地工具，用 SQLite FTS5 全文检索 Codex 与 Antigravity 历史会话",
+   "review": "一款 Windows 桌面工具，用于检索本机 OpenAI Codex 与 Google Antigravity（Gemini）的历史对话，提供按来源、项目、标题和正文的搜索。它以只读模式读取本地 SQLite 记录并建立独立的 FTS5 索引，支持单字搜索；找到后可通过深链或 codex resume / agy CLI 接续会话。需本机已有对应记录，CLI 接续另需 Windows Terminal 与相关 CLI。",
+   "highlights": [
+    "以 SQLite 只读模式（mode=ro、query_only=ON）读取 ~/.codex 与 ~/.gemini/antigravity，建立独立 FTS5 trigram 索引，支持单字符/短词检索",
+    "支持通过 codex://threads/<id> 深链或 Windows Terminal 中的 codex resume 打开 Codex 会话；通过 antigravity://open?project=<project_id> 打开 Antigravity 项目，已装 agy CLI 时可经 CLI 接续",
+    "界面仅监听本机回环地址并使用随机会话令牌；可从 Releases 下载免 Python 的 Windows x64 ZIP 运行，或以 Python 3.10+ 从源码启动"
+   ],
+   "use_cases": [
+    "本地 Codex / Antigravity 历史对话较多、需按正文关键词（含中英文单字）快速定位早期会话时",
+    "需要从搜索结果直接跳回原桌面会话或用 codex resume / agy CLI 接续对话时",
+    "希望在不改动原始聊天数据库的前提下建立本地搜索索引与收藏时"
+   ]
+  },
+  "sha": "c57a5b70dd13",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4bf20ff1ba63": {
+  "identity": {
+   "one_liner": "基于 SQLite 与 Bun 的小群体实时多人应用平台，由 AI 代理在审批后渐进构建。",
+   "review": "CatBoat 是一个供家庭、俱乐部、小团队使用的实时协作应用运行环境：成员通过私人链接邀请进入，代理可通过专属链接读写页面并提交变更，每次变更需所有者在预览（数据副本）后批准方可生效。数据与代码存于单个 SQLite 文件或 PostgreSQL 数据库，支持撤销、图片文件与计算字段；不适合面向成千上万陌生人的公开站点。",
+   "highlights": [
+    "实时同步：一人写入，他人立即看到",
+    "AI 代理经专属链接可读写页面内容，但不可邀请成员或批准应用变更",
+    "应用与数据存于自有的单个 SQLite 文件或 PostgreSQL 数据库，支持撤销"
+   ],
+   "use_cases": [
+    "家庭或俱乐部共同维护清单、菜单等共享页面",
+    "小团队协作工具，成员各见自己的部分（如咖啡店前后台）",
+    "与 AI 代理同场互动的应用，如桌面角色扮演游戏主持"
+   ]
+  },
+  "sha": "4bf20ff1ba63",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

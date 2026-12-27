@@ -4440,5 +4440,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "103f67950166": {
+  "identity": {
+   "one_liner": "自托管协作工作区，整合文档、数据库、白板、聊天与音视频通话",
+   "review": "Flowplan 是一个开源工作区软件，在单个页面树中组合文档、多视图数据库、白板、日志、项目管理、表单与聊天通话功能。可单容器配 SQLite 运行，团队规模扩大时可切换 PostgreSQL 并以集群模式部署；提供 OIDC/LDAP 单点登录、两步验证等安全选项。README 自称是 Notion 与 Confluence 的开源替代品，适合希望在自有服务器运行协作空间的团队。采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "单容器部署支持 SQLite，也可用 PostgreSQL、Redis 与 S3 以集群模式扩展，并提供 Helm Chart",
+    "内置块编辑器、27 种属性类型的数据库（表格/看板/日历/时间线等视图）、白板与每日日志",
+    "支持从 Notion、Confluence、Obsidian 等导入，导出为 Markdown、CSV、Word、PDF"
+   ],
+   "use_cases": [
+    "团队在自有服务器上部署文档与知识库协作空间",
+    "需要数据库视图（看板、日历、时间线）管理项目工单与冲刺",
+    "需要聊天与音视频通话（可配 LiveKit 支持最多 100 人会议与录制）的场景"
+   ]
+  },
+  "sha": "103f67950166",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a0d22570d42": {
+  "identity": {
+   "one_liner": "Rust 实现的 Postgres 兼容数据库，为每个 AI 代理提供即时可弃分支",
+   "review": "Kvist 是一个用 Rust 从零编写的 Postgres 协议兼容数据库，核心机制是写时复制分支：每个 AI 代理获得独立的分支、连接串和密码，改动只写入增量，分支可重置、删除或设 TTL 自毁。适合本地或自托管环境中给编码代理提供真实数据沙盒。限制：不支持触发器和多数 Postgres 扩展，仅内置 vector、pg_trgm 和部分 pgcrypto。首个正式版尚未发布，目前需 cargo 从源码安装。",
+   "highlights": [
+    "分支基于写时复制，创建 1000 个分支仅增加约 1 MB 磁盘，分支只存储被修改的部分",
+    "兼容 Postgres 协议，可用 psql、Prisma、Drizzle、sqlx 等工具连接，内置向量与全文检索且索引随分支复制",
+    "提供 branch exec、--ttl 自毁、MCP server、REST API 与仪表盘等分支管理方式，可从 pg_dump 导入数据"
+   ],
+   "use_cases": [
+    "为编码代理按任务创建独立数据库分支，运行迁移或测试后重置或删除",
+    "通过 MCP server 让代理创建、查询、比较和重置分支而不改动 main",
+    "在 CI 或本地通过 branch exec 在一次性分支上运行测试命令"
+   ]
+  },
+  "sha": "6a0d22570d42",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

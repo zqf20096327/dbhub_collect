@@ -4599,5 +4599,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3a9c4484cba2": {
+  "identity": {
+   "one_liner": "基于 Calico 缓冲池增强 pgvector 向量检索的 PostgreSQL 扩展",
+   "review": "pgvectorfast 是基于 pgvector 的 PostgreSQL 扩展，通过将默认共享缓冲管理器替换为 Calico 缓冲池（数组式页翻译、无锁乐观读、HNSW 邻居组预取），并在高维场景启用 MorphCache 自适应量化缓存，加速向量相似检索与分析查询。需 PostgreSQL 18/19、非 LTO 构建及调试符号，重启后需重新执行 calico.activate()。",
+   "highlights": [
+    "保留 pgvector 全部 SQL、磁盘格式兼容，支持 vector/halfvec/bit/sparsevec 类型与 hnsw/ivfflat 索引",
+    "以 Calico 缓冲池替代 PostgreSQL 共享缓冲管理器，含数组式页翻译、锁自由乐观读与工作负载感知预取",
+    "MorphCache 对 dim>=256 的 HNSW 搜索在共享内存缓存压缩向量与图结构，无需重建索引或改表结构"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 内运行高维向量相似检索与 RAG 应用的团队",
+    "包含向量索引遍历与分析扫描/连接的混合负载场景",
+    "受内存带宽与随机 I/O 限制的大规模 HNSW 查询服务"
+   ]
+  },
+  "sha": "3a9c4484cba2",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c51a9062bc32": {
+  "identity": {
+   "one_liner": "面向《上古卷轴4：湮灭》模组俄语化的命令行翻译工具，借助SQLite翻译记忆与1C语料索引降低令牌消耗",
+   "review": "该工具用于将 ESP-ESM Translator 导出的模组 XML 从英文翻译为俄语，通过 Python CLI 与 AI 代理协同完成：prepare 命令拆分翻译队列，代理按 SKILL.md 执行翻译，最后生成 _ru.xml 供回导入游戏。内置 1C 术语库匹配、翻译记忆库（SQLite）、术语表和断点续翻机制，支持本地模型（LM Studio/llama-server）或云端模式。适用于希望将 Oblivion 模组俄语化的模组玩家与翻译者，需 Python 3.10+ 环境。",
+   "highlights": [
+    "内置 1C 术语库与翻译记忆库（main_tm.sqlite），完全匹配的字符串可自动以 Auto-TM 状态填充，不消耗令牌",
+    "支持按实体/任务/对话/书籍/脚本等类别拆分翻译（--only 参数），并提供术语表准备、进度续翻、版本更新对比（update-preview/update）等子命令",
+    "提供 mod-translation-qa 质检流程与 export-review/import-review 人工校对通道，支持 cloud/hybrid 云端模式（需配置 API 密钥与费用上限 --max-cost-usd）"
+   ],
+   "use_cases": [
+    "将 Oblivion 模组文本从英文翻译为俄语并回导入游戏",
+    "为已翻译的母模组（main mod）追加 DLC 或补丁，复用既有术语与翻译记忆",
+    "模组更新后基于旧版翻译生成新版译文，预览可复用与需补译的内容"
+   ]
+  },
+  "sha": "c51a9062bc32",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

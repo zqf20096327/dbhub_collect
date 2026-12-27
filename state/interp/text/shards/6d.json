@@ -4236,5 +4236,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f37e6fbf87dd": {
+  "identity": {
+   "one_liner": "本机读取桌面聊天客户端 4.x 本地数据并提供检索 MCP 服务的工具",
+   "review": "ChatVault MCP 在本地解密桌面聊天客户端 4.x 的 SQLCipher 数据库，建立副本索引后通过 MCP（默认 50 个工具，精简模式 40 个）、REST API 和 CLI 提供查询能力。主要支持 macOS 4.0-4.2，Windows/Linux 处于测试阶段且需自备数据库密钥。默认只读，发送、语义搜索、防撤回等功能需手动开启，GPL-3.0 协议，Python ≥3.10。",
+   "highlights": [
+    "支持全局搜索、上下文查看、时间线、卡片消息读取，语义搜索由本机 Ollama 生成向量，防撤回监听需提前开启",
+    "包含图片解密查看、OCR 文字索引、Whisper 语音转写、PDF/Office 文件正文提取及媒体导出",
+    "提供多账号隔离（独立配置、密钥与 MCP 实例，故障关闭防串号校验）、隐藏名单、脱敏、只读模式和防提示词注入"
+   ],
+   "use_cases": [
+    "通过 Claude Code、Cursor 等 MCP 客户端以自然语言查询、整理和总结本地聊天记录",
+    "导出聊天数据为 Obsidian、HTML、CSV 或 JSONL，生成离线 HTML 报告",
+    "后台增量同步聊天数据，配合关键词提醒规则触发通知或 Webhook"
+   ]
+  },
+  "sha": "f37e6fbf87dd",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7de6a1a17290": {
+  "identity": {
+   "one_liner": "基于 postgis/postgis 的 Docker 镜像，内置百余个 PostgreSQL 扩展",
+   "review": "该项目发布基于 postgis/postgis 的 Docker 镜像，额外打包一百多个扩展（含 MobilityDB、多种 FDW、pg_cron、TimescaleDB 等），发布于 Docker Hub 与 GHCR。标签遵循 `X-Y.Z` 格式对应 PostgreSQL 与 PostGIS 版本，另有 `-full` 变体包含 Citus、PL/Java 等重型扩展。自 3.7 版起默认不预加载任何库，需通过 `SHARED_PRELOAD_LIBRARIES` 环境变量按需启用。仅提供 amd64 架构，跟随上游 Debian 标签。",
+   "highlights": [
+    "在 postgis/postgis 基础上额外包含一百多个扩展，涵盖 FDW、pgaudit、pglogical、pgmq、pgrouting 等",
+    "提供 `SHARED_PRELOAD_LIBRARIES` 环境变量（支持 `all`/`legacy` 预设）在每次启动时按需启用需预加载的库",
+    "标签按 PostgreSQL 大版本与 PostGIS 大小版本组合（如 `14-3.7` 至 `18-3.7`），另有 `-full` 变体包含 Citus、DocumentDB、PL/Java、PL/R 等重型扩展"
+   ],
+   "use_cases": [
+    "需要开箱即用的地理空间 PostgreSQL 环境（PostGIS、MobilityDB、pgrouting、ogr_fdw）的容器化部署",
+    "需要同时使用多个扩展（如 pg_cron、TimescaleDB、oracle_fdw/mysql_fdw/mongo_fdw、PoWA）且不逐个编译安装的场景",
+    "通过 Docker 运行带有逻辑复制、审计、分区等预加载型扩展的 PostgreSQL 实例"
+   ]
+  },
+  "sha": "7de6a1a17290",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40da6dba7b5b": {
+  "identity": {
+   "one_liner": "零依赖的确定性 RLVR 环境库，用 SQLite 账本状态（约 0.11ms）为工具型智能体评分",
+   "review": "CADELYT 是面向工具型智能体的 RLVR 环境库，运行时零依赖，需 Python 3.11+，MIT 许可。旗舰环境 supportdesk 提供一张工单和六个原生工具，每次工具调用在内存 SQLite 账本上执行参数化 SQL；终态时校验器读取最终行与审计日志，与隐藏 TaskSpec 逐项比对，奖励为各检查项的合取（通过为 1.0，否则 0.0），文本不参与评分。适合需要可复现强化学习环境的 RL/GRPO 训练与评估场景。",
+   "highlights": [
+    "零运行时依赖，内置 160 项测试，MIT 许可，校验路径约 0.11ms（README 所述基准）",
+    "supportdesk 环境提供 50 个 seed-42 确定性任务（10 种场景）、6 个原生工具与 P1-P6 数据库派生策略",
+    "校验器基于账本状态与因果审计日志输出 machine-readable 失败类别（如 phantom_refund、blind_action_missing_*、retry_loop），并提供 train/eval_fresh 防记忆化切分"
+   ],
+   "use_cases": [
+    "为工具型 LLM 智能体的 GRPO/RLVR 训练提供确定性奖励环境",
+    "需要不依赖 LLM-as-a-judge 的可复现评估基准",
+    "测试智能体对提示注入、重复退款、越权退款等策略违规的处理能力"
+   ]
+  },
+  "sha": "40da6dba7b5b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

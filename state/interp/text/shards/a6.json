@@ -3988,5 +3988,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f25e99da2203": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的 AI 代理决策记忆工具，以代码实体为键存储理由与被否方案",
+   "review": "Selvedge 用于记录编码代理的决策理由、被否决方案与实体历史，并按函数、数据库列、路由或依赖等实体作为查询键，供后续会话检索。记录存于项目内 .selvedge/ 下的本地 SQLite，代理可通过本地 stdio MCP 或 CLI 连接，切换工具时数据保留在同一存储中；仅能召回显式保存的记录，不验证其真实性，检索不做 LLM 调用。适用于个人开发者与团队。",
+   "highlights": [
+    "支持通过本地 stdio MCP 或 CLI 保存和检索决策记录，存储为项目内本地 SQLite 数据库",
+    "以函数、数据库列、API 路由、依赖等代码实体作为查询键，支持拒绝记录、替代方案、回滚与 supersede 链条",
+    "提供 Agent Trace v0.1.0 格式的 export/import 交换，setup 预设覆盖 claude-code、codex、copilot、cursor、gemini、windsurf"
+   ],
+   "use_cases": [
+    "会话结束后仍需查回某段代码当初的设计理由与被排除方案",
+    "团队在多个编码工具或多次会话间传递已记录的决策上下文",
+    "用 changeset 标签（如 add-stripe-billing）跨表、环境变量、路由和函数汇总一次任务的决策"
+   ]
+  },
+  "sha": "f25e99da2203",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bfc3da9259f": {
+  "identity": {
+   "one_liner": "基于 pg-promise 的 Postgres LISTEN/NOTIFY 通知监听库",
+   "review": "pg-listener 是面向 Node.js 开发者的 Postgres 通知监听库，要求项目使用 pg-promise v12 及以上作为对等依赖。核心机制是通过 listen 方法订阅频道并接收事件，支持迭代器方式消费消息；内置基于 retry-async 的自动重连，重试次数与延迟可通过 retryAll/retryInit 配置，默认指数延迟最多重试 5 次。自身无外部依赖。",
+   "highlights": [
+    "支持 listen 方法订阅多个频道，通知可通过回调事件或 async 可迭代对象消费",
+    "内置自动重连，基于 retry-async，可通过 retryAll/retryInit 自定义重试参数，默认指数延迟重试 5 次",
+    "listen 结果中包含 notify 方法，可在同一连接上发送通知，也支持传入空频道列表仅维护发送通知的连接"
+   ],
+   "use_cases": [
+    "需要订阅 Postgres LISTEN 频道并自动重连保持监听连接的 Node.js 应用",
+    "希望以 async 迭代器或 RxJs 集成方式消费数据库通知事件的项目",
+    "长时间运行且托管在易断连环境（如 AWS）中、需要 keepAlive 维持监听连接的服务"
+   ]
+  },
+  "sha": "7bfc3da9259f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

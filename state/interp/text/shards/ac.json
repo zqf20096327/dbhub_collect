@@ -4295,5 +4295,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b4631d146f37": {
+  "identity": {
+   "one_liner": "面向 Rust/Tokio 的嵌入式键值存储，基于 LSM-tree，无需服务器进程",
+   "review": "TurboKV 是嵌入 Rust 应用的键值存储，供 Tokio 异步程序在本地目录上读写有序字节键，无需独立服务器。核心机制包括 WriteBatch 原子批量更新、take 原子读取并删除、流式扫描；提供 Durable/Paranoid/Fast 三种持久化预设。限制：每个目录独占打开，磁盘读取与压缩在调用线程同步执行，需硬件 AES。",
+   "highlights": [
+    "支持原子批量写入、take 单操作读取并删除、流式分页扫描",
+    "提供三种持久化级别：Durable（WAL 追加）、Paranoid（sync_all 落盘）、Fast（无 WAL 内存可见）",
+    "用 Verus 对 WAL 恢复、SSTable 编解码、compaction、范围迭代等模块进行形式化验证"
+   ],
+   "use_cases": [
+    "需要嵌入 Tokio 异步应用、无服务器进程的本地键值存储场景",
+    "高写入吞吐且进程崩溃后可恢复的任务队列或作业认领",
+    "缓存或可再生数据（Fast 模式）、以及要求落盘屏障的关键写入（Paranoid 模式）"
+   ]
+  },
+  "sha": "b4631d146f37",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ead74cb334a": {
+  "identity": {
+   "one_liner": "自托管个人文档知识库，经审核标注流程组织文档并支持搜索与报告生成",
+   "review": "StruInfo 是一个自托管的个人文档知识库，用于接收资料、整理文档、检索内容和生成报告。文档需经审核、拆分、标注后确认发布，原文、草稿与确认版本分别保存。AI、联网、定时等功能按配置可选启用。基于 Docker Compose 与 PostgreSQL 18 运行，当前仅支持单所有者、单实例，PDF 导入需含文本层。",
+   "highlights": [
+    "综合搜索先返回文字结果再补充语义匹配，可选库内加网页联合检索",
+    "手动操作与 AI 共用接口，原文、草稿和确认版本分别保存",
+    "报告支持站内发布、Markdown 导出和浏览器打印 PDF"
+   ],
+   "use_cases": [
+    "个人资料的接收、审核与结构化标注管理",
+    "基于本地文档的知识库问答与联网研究",
+    "从已整理内容生成并导出报告"
+   ]
+  },
+  "sha": "0ead74cb334a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c5986b331af1": {
+  "identity": {
+   "one_liner": "面向直播粉丝社区的全栈开源项目：虎牙实时数据看板与8座可Fork共建的主播内容站。",
+   "review": "该项目面向直播公会与粉丝社区，包含实时虎牙数据看板、8座主播独立内容站、B站切片聚合与水友协作后台。技术栈为 Node.js + PostgreSQL 16（pg_trgm 中文检索），前端无构建依赖，支持 Docker Compose 部署。粉丝可只改分站并免数据库本地预览；MIT 协议仅覆盖原创源代码，主播肖像等素材不适用。",
+   "highlights": [
+    "采集器订阅虎牙 WebSocket 实时推送，500ms 批量写入 PostgreSQL 16，支持 5 分钟 Make-before-break 无缝重连与明细滚动清理",
+    "8 座主播站位于 stars/ 目录，共用主站会员登录、权限与投稿审核，其中 7 座已被社区认领共建",
+    "提供 node dev-preview.mjs 免数据库实时预览、完整本地全栈运行与 Docker Compose 三种启动方式"
+   ],
+   "use_cases": [
+    "粉丝在已有分站上 Fork 接力开发主播内容站并提交 PR",
+    "社区查看虎牙直播间实时弹幕、高光分析与消费榜单",
+    "管理员通过 RBAC 后台进行内容审核、下架与 B站定点 UP 主切片采集"
+   ]
+  },
+  "sha": "c5986b331af1",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "486652fa4b74": {
+  "identity": {
+   "one_liner": "1C:Enterprise 虚拟机内瓶颈诊断工具，提供 90 项可执行探针覆盖点击到磁盘",
+   "review": "这是一个面向 1C:Enterprise 的诊断配置，在虚拟机内部运行可复现实验，通过 90 项探针（10 组）定位性能瓶颈环节，覆盖 BSL 代码、SQL 查询、事务提交与磁盘 I/O。目标用户为 1C 与数据库管理员、性能工程师。启动仅需一个测试数据库，无需管理程序管理员权限或主机代理；项目处于 alpha 阶段，接口与数据格式可能无兼容性变更。",
+   "highlights": [
+    "包含 90 项探针，分为 10 组，覆盖从用户界面、BSL 代码、SQL 查询、事务提交到磁盘的完整链路",
+    "常规运行会保存诊断护照、观察记录、结论与细化计划；R1 自动步骤与 TX 核心已在 runner 中运行",
+    "支持文件型信息库（开发者许可）与 Docker 服务器信息库（Rust LicenseService）两种测试台模式"
+   ],
+   "use_cases": [
+    "用户反馈 1C 卡顿时，用 7 项快速检查定位是磁盘、CPU、SQL 还是代码环节",
+    "文档保存缓慢时，测量数据库 commit 时长并与卷上带 flush 的写入耗时对比",
+    "负载下响应变慢时，测量单个 rphost 的承载量并对照集群工作分配情况"
+   ]
+  },
+  "sha": "486652fa4b74",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

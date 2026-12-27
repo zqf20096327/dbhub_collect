@@ -4089,5 +4089,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b0e2da8ed785": {
+  "identity": {
+   "one_liner": "浏览器端分批导入大型 MySQL 转储的 PHP 工具，可续传",
+   "review": "BigDump 是一个 PHP 工具，用于在执行时间受限的 Web 服务器上通过浏览器导入大型 MySQL 转储文件。核心机制是将导入拆分为多个会话批次以绕过超时限制，支持刷新或重启后续传。面向共享主机用户等需要导入大体积 SQL 文件的场景。要求 PHP 8.1+、MySQLi 扩展，提供 PHAR 单文件部署方式，支持 .sql/.gz/.bz2/.csv 格式。",
+   "highlights": [
+    "支持 .sql、.gz、.bz2、.csv 四种文件格式，通过分批（staggered）导入绕过 PHP 执行时间限制，中断后可从上一批次恢复",
+    "提供单文件 PHAR 发行版，支持浏览器和命令行两种运行方式；附带独立 CLI 工具可将逐条 INSERT 重写为多值批量 INSERT",
+    "配置项包含基于可用内存的动态批次大小调节（最高 1,500,000 行/批）、性能档案（conservative/aggressive）、SSE 实时进度、导入历史、continue_on_error 模式及 pre/post-queries"
+   ],
+   "use_cases": [
+    "共享主机等有严格 PHP 执行时间限制的服务器上导入大型 MySQL/MariaDB 转储文件",
+    "需要导入 gzip/bzip2 压缩 SQL 文件或 CSV 数据到指定表的场景",
+    "希望在浏览器中实时查看导入进度、并在中断（浏览器刷新或服务器重启）后续传导入的操作流程"
+   ]
+  },
+  "sha": "b0e2da8ed785",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98bf288cd79f": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 编码代理 Shell 命令拦截钩子，运行前预览后果、备份并可回滚",
+   "review": "Termaxa 是一个单二进制 Rust 工具，作为钩子嵌入 Claude Code、Codex、Cursor、Copilot CLI、Hermes Agent 等代理的命令执行路径。对每条命令按仓库内策略判定 allow/ask/deny，解析复合命令逐段评估，运行前复制文件、钉住 ref、导出表以便 rollback 回滚；会话内熔断器统计跨写法的破坏性意图，决策记录入哈希链日志。安装支持 brew、cargo、winget、scoop，可先以 observe 模式观察再切换 enforce。",
+   "highlights": [
+    "对 rm -rf、git reset --hard、force push、DROP 等命令在执行前生成后果预览并创建可回滚备份",
+    "按策略文件判定命令，复合命令按 && || ; | 分段评估并以最危险段为准",
+    "熔断器按意图统计跨 shell 的破坏性尝试（默认阈值 2），决策写入仅追加的哈希链日志"
+   ],
+   "use_cases": [
+    "无人值守运行 AI 编码代理的项目，需要拦截破坏性 shell 命令",
+    "先以 observe 模式收集代理命令历史，再决定哪些规则放入 enforce 策略",
+    "需要事后回滚被 git reset --hard 丢弃的未提交修改或被覆盖的远程分支"
+   ]
+  },
+  "sha": "98bf288cd79f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02ff387317dc": {
+  "identity": {
+   "one_liner": "沈阳理工大学学生自建的非官方校园服务 App，集成课表、成绩、社区与 AI 助手",
+   "review": "SYLUlive 是面向沈阳理工大学学生的非官方 Android 校园应用，由学生自主开发维护，提供课表、成绩、GPA、考试安排、食堂评价、社区、竞赛组队等模块。客户端用 Flutter，服务端用 Go/Gin，另含 Python RAG 服务与 pgvector 数据库；个人教务数据正转向设备侧本地处理。研究生教务仅支持登录与课表，考试日程需手动维护或 JSON 导入。",
+   "highlights": [
+    "包含课表、成绩/GPA、考试、培养方案、食堂评价、社区、竞赛组队等模块，支持 Android 桌面小组件与匿名发帖、二手、失物招领等社区功能",
+    "技术栈为 Flutter 客户端、Go/Gin/GORM 服务端、PostgreSQL/pgvector 数据库、Python LangChain RAG 服务，并通过 HTTPS 与本地教务客户端对接学校系统",
+    "个人教务访问正向设备侧迁移，课表成绩优先本地获取保存；学校密码与 Cookie 不进入日志、AI、MCP 或备份"
+   ],
+   "use_cases": [
+    "沈阳理工大学学生查询课表、成绩、考试安排与学业进度",
+    "浏览食堂评价、参与校园社区、竞赛组队与二手/失物招领信息交流",
+    "需要校园 AI 助手回答校园政策类问题的场景"
+   ]
+  },
+  "sha": "02ff387317dc",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64c762107674": {
+  "identity": {
+   "one_liner": "基于 Rails 8 的模块化单体 API 基础框架，容器隔离部署，Apache 2.0 开源。",
+   "review": "RexOne Core 是一个 Rails 8 API 起步框架，内置 Devise JWT 认证、层级 IAM/RBAC、Stripe 订阅支付、Solid Queue 后台任务、Action Cable WebSocket、Garage S3 存储与监控面板。采用模块化单体架构，按 api、media、db 等容器隔离部署，配套 Docker 与 dev.sh 一键启动脚本，提供 OpenAPI 3.0 文档和架构、部署、维护等文档。面向使用 Rails 构建 веб 与移动端产品后端的团队。",
+   "highlights": [
+    "提供 Devise JWT 认证、层级 IAM/RBAC、Stripe 订阅与 entitlement 状态机、Solid Queue 后台任务和 Action Cable WebSocket",
+    "实现 API-first 模块化单体架构，后端工作负载以 api、waka、media、db、garage 等容器隔离部署，通过 ./scripts/dev.sh 启动",
+    "包含 OpenAPI 3.0 规范与 Swagger UI、数据库 schema 文档、架构文档、部署（Contabo VPS + Coolify）与维护文档"
+   ],
+   "use_cases": [
+    "为新的 Web/移动端产品搭建带认证、权限、计费的后端 API 起点",
+    "需要后台任务队列、WebSocket 实时通信和自托管 S3（Garage）存储的项目",
+    "需要 OpenAPI 文档、监控面板与生产部署/维护流程文档支撑的 Rails 团队"
+   ]
+  },
+  "sha": "64c762107674",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ed1271a74e7": {
+  "identity": {
+   "one_liner": "以清单驱动的多 AI 代理技能与设置共享安装器",
+   "review": "该仓库用 manifest 与 canonical/skills 集中管理技能源，为 Codex、Claude、DeepSeek、GitHub Copilot、OpenCode 等多个代理生成适配器并安装，支持部分安装、遗留检测与已装技能校验，面向组合数学与图论等研究工作流。README 标明为实验性个人配置，Windows 原生目标变更仅限 dry-run。",
+   "highlights": [
+    "支持 Codex、Claude、DeepSeek、GitHub Copilot、OpenCode、Grok、Kimi Code 等多代理目标，跨 Linux/macOS/Windows 运行",
+    "以 canonical/skills 为技能源，生成 per-agent 适配器，支持 symlink/reference/copy 安装模式与部分安装",
+    "内置研究工作流模板（文献综述、论文评审、Lean 形式化等）及多代理编排与验证门机制"
+   ],
+   "use_cases": [
+    "在多台机器上为多个 AI 代理统一安装与同步技能配置",
+    "组合数学/图论研究中的文献综述、论文评审与 Lean 形式化工作流",
+    "多代理协作任务：生成模板、分角色代理、验证并合并结果"
+   ]
+  },
+  "sha": "9ed1271a74e7",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

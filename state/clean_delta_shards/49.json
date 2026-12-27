@@ -50281,5 +50281,1643 @@
    ]
   ],
   "at": "2026-12-24"
+ },
+ "08b150cebbd8+2": {
+  "fn": "MyKarpenko/PostgreSQL-Explorer-for-SSMS",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Registered Servers and the registration dialog"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "For a walk through every feature with screenshots, see the feature tour."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "|SSMS feature|PostgreSQL Explorer|"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    35,
+    14,
+    35,
+    [
+     "|**Registered Servers**|**Tools / View > PostgreSQL Registered Servers**: PostgreSQL > Local Server Groups > nested groups > servers. New / Edit / Duplicate / Delete, **Move To** (right-click) or **drag & drop** servers and groups between groups, Rename / Delete Group, Test Connection, Export (JSON, never includes passwords).|",
+     "|**Import Registered Servers**|Bring in your existing connections from **pgAdmin 4**, **DataGrip**, **DBeaver** or another PostgreSQL Explorer export. You preview them first and tick what to import, and re-importing updates entries in place.|",
+     "|**Object Explorer**|A connected server is added as a root node in SSMS's own Object Explorer: Server > Databases > Schemas / System Schemas / Extensions > Tables, Views, Materialized Views, Foreign Tables, Functions, Procedures, Trigger Functions, Aggregates, Sequences, Types, Domains. Tables expand to Columns (PK / FK / type / nullability), Keys, Constraints, Indexes (method, size, **clustered**, INVALID), Triggers and Partitions; the table tooltip says whether it is clustered (`CLUSTER ... USING`) or a plain heap. Server > **Security** > Users / Roles / System Roles, **Replication**, **Management** > Server Log, and **PostgreSQL Agent** (pg_cron jobs).|",
+     "|**Context menus**|New Query, Select Top 1000 Rows, Count Rows, Size / Stats, **Script X as CREATE / DROP / DROP And CREATE** for tables (with or without indexes), indexes (one or all), keys, constraints, triggers, sequences, types, domains, functions, procedures, extensions, users and roles; Maintenance (VACUUM, ANALYZE, REINDEX CONCURRENTLY, CLUSTER, REFRESH MATERIALIZED VIEW) to a query window; database **Reports** (sequence usage, table size and vacuum status, unused / invalid indexes, privileges by role); Refresh, Copy name, Disconnect.|",
+     "|**Properties dialogs**|SSMS-style dialogs (page list, **Script** drop-down, a live **SQL** page as in pgAdmin, OK / Cancel) for the **server** (general info, installed extensions and preload libraries, vacuum settings, all settings, vacuum activity and wraparound age, PostgreSQL Agent setup), **tables** (rename / schema / owner / comment, columns, constraints, indexes, size and tuple stats, **effective autovacuum settings** you can edit per table, permissions grid), **databases** (owner, template, encoding, locale, tablespace, connection limit, permissions, per-database settings, size and largest tables), **sequences**, **views** and materialized views (check option, security barrier / invoker), **functions and procedures** (volatility, parallel, strict, security definer, cost, `search_path`), **indexes** (fill factor, usage), **triggers** (enable / disable / replica / always, rename), **schemas**, **extensions** (update to a newer version along the extension's own update paths, move a relocatable one to another schema, member objects), **users and roles**, and **jobs**. **New Database**, **New Table** and **New User / New Role** too, and **Delete** for a database. Every change can be scripted first; OK applies the same script.|",
+     "|**Users and roles**|pgAdmin's pages (General, Definition, Privileges, Membership, Parameters) plus **Database Access**: pick schemas and an access level and it grants on existing objects **and future ones**, via `ALTER DEFAULT PRIVILEGES FOR ROLE <owner> IN SCHEMA ...` for the roles that actually create objects there. **Securables** (object privileges grid) and **Default Privileges** pages edit grants directly. Passwords are hashed client-side to a SCRAM-SHA-256 verifier, so the plain password never reaches the script, server logs or `pg_stat_statements`.|",
+     "|**PostgreSQL Agent**|SQL Server Agent-style jobs on **pg_cron**: Jobs folder, New Job / Job Properties (General, Steps, Schedules with presets and a plain-English description, History), enable / disable, script as CREATE / DROP, job history from `cron.job_run_details`, and a **Job Activity Monitor** window (status, last outcome, last and next run, recent runs per job). Server Properties > PostgreSQL Agent scripts the setup (`shared_preload_libraries`, `cron.database_name`, `CREATE EXTENSION`); on Amazon RDS / Aurora it tells you what to set in the parameter group.|",
+     "|**Query window**|Tabbed like `SQLQueryN.sql`. Execute the selection or the whole script, Cancel, switch database, multiple result grids, a Messages tab (NOTICEs, row counts, errors with DETAIL / HINT / POSITION), elapsed time, a max-rows cap, and NULLs highlighted. **History** lists every query run against the server (searchable, newest first, the last 2,000 kept on this computer with password literals redacted); double-click one to reopen it. Also on the server and database menus as *Query History*. Right-click a result grid for **Copy** (Ctrl+C), **Copy with Headers** (Ctrl+Shift+C), Copy Column Names, **Select All**, **View Value...** (also double-click; pretty-prints JSON) and **Save Results As...** (CSV, tab-delimited or JSON; headers follow SSMS's *Include column headers when saving the results*).|",
+     "|**Execution plans**|**Estimated Plan** (Ctrl+L) and **Include Actual Plan** (Ctrl+M), as in SSMS. Graphical plan with operator cost %, actual time, actual vs estimated rows, arrows sized by row count and warning icons, plus Properties, Text and JSON views. *Open in PEV2* is also available.|",
+     "|**Format SQL**|**Format SQL** button, right-click menu or **Ctrl+K, Ctrl+Q** (as in SSMS 22.7+; Ctrl+K, Ctrl+D also works). This is a PostgreSQL-aware formatter that **follows your SSMS SQL Formatter settings** (*Tools > Options > SQL Formatter*): keyword / function / identifier casing, aligned or indented clause bodies, comma placement, indentation, multiline lists and new-line rules. Strings, `$tag$` bodies, quoted identifiers and comments are never changed. It formats the selection, or the whole script; Ctrl+Z undoes it.|",
+     "|**Edit Top 200 Rows**|Right-click a table > **Edit Top 200 Rows** (200 / 1000 / 5000 / all, optional WHERE). Edit cells, add rows, select a row header and press Delete; changed cells are highlighted. **Save Changes** (Ctrl+S) runs everything in one transaction, and an UPDATE / DELETE that no longer matches the row you read (someone else changed it) rolls everything back. **Script Changes** opens the same SQL in a query window. Needs a primary key or a unique NOT NULL index; read-only registrations get the script instead.|",
+     "|**Import / Export Data**|Right-click a table > **Export Data...** (CSV / TSV, header, NULL text, editable query) or **Import Data...** (preview, column mapping by name or position, optional TRUNCATE first). Both use client-side `COPY ... TO STDOUT / FROM STDIN`, so they work on RDS / Aurora. An import is one transaction: a bad row rolls back everything and the error names the file record.|",
+     "|**Back Up / Restore**|Database > **Tasks > Back Up... / Restore...**: dialogs over your own `pg_dump` / `pg_restore` / `psql` (found on PATH, under `Program Files\\PostgreSQL`, pgAdmin's runtime, or a folder you pick). Custom, directory, tar and plain formats, schema / data only, schema and table filters, `--clean`, `--no-owner`, single transaction, parallel jobs; the exact command is shown and can be copied. The password goes in the environment, never on the command line. Restoring a dump from PostgreSQL 17+ tools into a 16 or older server filters out `SET transaction_timeout` automatically. **Generate Scripts** (Database > Tasks, or right-click a schema) runs `pg_dump --format=plain` for the whole database, some schemas or some tables, schema only or with data as INSERT statements, in dependency order, into a new query window, the clipboard or a file; psql-only lines (`\\restrict`) are dropped so the script runs in the query window.|",
+     "|**Search Objects**|Database > **Search Objects...**: find tables, views, functions, types, indexes, triggers, schemas (columns and constraints optional) by name with `*` / `?` wildcards, optionally inside view and function definitions. Double-click jumps to the object in Object Explorer.|",
+     "|**View Dependencies**|Right-click a table, view, sequence, function or type > **View Dependencies**: objects that depend on it, or that it depends on, as an expanding tree from `pg_depend` (view rules and column defaults folded into their view / table).|",
+     "|**Script Table as**|Right-click a table > **Script Table as > CREATE To / DROP To / DROP And CREATE To / SELECT To > New Query Editor Window / Clipboard**, controlled by SSMS-style **Scripting Options**.|",
+     "|**Activity Monitor**|Overview tiles for CPU, memory, swap, disk space and I/O, sessions, transactions/sec, cache hit and top wait; a **Resource Waits** tab; a **Locks** tab (`pg_locks` with the blocking chain); a **Top Queries** tab from `pg_stat_statements`; live `pg_stat_activity` with blocking, waits and transaction/query age. Right-click a session to **Cancel Query** (`pg_cancel_backend`) or **Kill Session** (`pg_terminate_backend`).|",
+     "|**Logical replication**|Server > **Replication** > **Replication Slots** (type, plugin, active or not, WAL retained) and **Replication Status** (role, connected standbys and subscribers with lag, slots, subscriptions, WAL receiver). Database > **Publications** (tables with their column lists and row filters, or the schemas of a `TABLES IN SCHEMA` publication) and **Subscriptions** (enabled / disabled, tables ready, last message, each table's sync state). **Script X as CREATE / DROP / DROP And CREATE** for publications, subscriptions and slots; *New Publication...*, Enable / Disable and Refresh Publication open a script in a query window. Subscription scripts reuse the existing slot (`create_slot = false, copy_data = false`) and show the password as `***`.|",
+     "|**Server Log**|Server > **Management > Server Log** (or *View Server Log*). Lists the log files (`pg_ls_logdir`), marks the current one, and shows the last 1,000 / 5,000 / 10,000 lines or the whole file (`pg_read_binary_file`), with errors in red and warnings in orange, an **Errors and warnings only** filter that keeps their DETAIL / HINT / STATEMENT lines, a text filter, auto refresh every 5 s and Save As. Select a line to see its whole entry. Needs `logging_collector = on` and `pg_monitor` / `pg_read_server_files` (or superuser). On Amazon RDS / Aurora it reads the logs through your AWS CLI profile (`describe-db-log-files`, `download-db-log-file-portion`).|",
+     "|**Multi-server query**|Right-click a server group > **New Query (N servers)**. Every batch runs on all servers in the group (including nested groups) in parallel. Results are merged into one grid with a leading **Server Name** column, as with SSMS group queries. The status bar turns pink so you can always tell you're in a group query.|",
+     "|**Theme**|Follows the SSMS light / dark / blue theme.|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    35,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "Server groups"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    42,
+    37,
+    42
+   ],
+   [
+    "replace",
+    42,
+    46,
+    42,
+    44,
+    [
+     "Object Explorer with a PostgreSQL server: Databases, Security (Users, Roles, System Roles) and PostgreSQL Agent",
+     " New Table\" width=\"260\">"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    44,
+    47
+   ],
+   [
+    "replace",
+    49,
+    50,
+    47,
+    48,
+    [
+     "Table context menu: Select Top 1000 Rows, Count Rows, Size / Stats, Script Table as, Maintenance, Properties"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    61,
+    48,
+    59
+   ],
+   [
+    "replace",
+    61,
+    62,
+    59,
+    60,
+    [
+     "|Action|SSMS shortcut|What runs|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    60,
+    61
+   ],
+   [
+    "replace",
+    63,
+    65,
+    61,
+    63,
+    [
+     "|**Estimated Plan**|Ctrl+L|`EXPLAIN (COSTS, VERBOSE, FORMAT JSON)` for each statement. **Nothing is executed.**|",
+     "|**Include Actual Plan** (toggle) + Execute|Ctrl+M, then F5|`EXPLAIN (ANALYZE, COSTS, VERBOSE, BUFFERS, FORMAT JSON)` for each statement. **The query is executed** but no rows are returned. Statements that can't be explained (`SET`, `CREATE TEMP TABLE`, ...) run normally, so later statements see their effect.|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    68,
+    63,
+    66
+   ],
+   [
+    "replace",
+    68,
+    69,
+    66,
+    67,
+    [
+     "Actual execution plan with a row-estimate warning and the Properties pane"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    72,
+    67,
+    70
+   ],
+   [
+    "replace",
+    72,
+    73,
+    70,
+    71,
+    [
+     "Estimated execution plan"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    78,
+    71,
+    76
+   ],
+   [
+    "replace",
+    78,
+    79,
+    76,
+    77,
+    [
+     "- **PEV2:** *Open in PEV2...* copies the plan JSON to the clipboard and opens a local `pev2.html` that you download once. It runs entirely in your browser and nothing is uploaded."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    87,
+    77,
+    85
+   ],
+   [
+    "replace",
+    87,
+    88,
+    85,
+    86,
+    [
+     "|SSMS option|PostgreSQL output|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    86,
+    87
+   ],
+   [
+    "replace",
+    89,
+    101,
+    87,
+    99,
+    [
+     "|Include descriptive headers|`--` header with object, server, database and date|",
+     "|Schema qualify object names|`schema.table` everywhere, including FK targets and types|",
+     "|Include IF NOT EXISTS clause|`IF NOT EXISTS` / `IF EXISTS`|",
+     "|Script extended properties|`COMMENT ON TABLE / COLUMN / INDEX / CONSTRAINT`|",
+     "|Script owner / Script permissions|`ALTER TABLE ... OWNER TO`, `GRANT ...` from the ACL|",
+     "|Script primary keys / unique keys / check constraints|inline `CONSTRAINT ...` (check includes `EXCLUDE`)|",
+     "|Script foreign keys|`ALTER TABLE ... ADD CONSTRAINT ... FOREIGN KEY` after the CREATE|",
+     "|Script indexes / triggers / statistics|non-constraint indexes, `CREATE TRIGGER`, `CREATE STATISTICS`|",
+     "|Script defaults / Include identity property / Include collation|column `DEFAULT`, `GENERATED ... AS IDENTITY`, `COLLATE`|",
+     "|Script partition schemes|`CREATE TABLE ... PARTITION OF ... FOR VALUES ...` for each partition|",
+     "|Script file groups / data compression options|`TABLESPACE` / `WITH (fillfactor, autovacuum_*...)`, `USING <access method>`|",
+     "|*(PostgreSQL only)* Script row-level security|`ENABLE ROW LEVEL SECURITY` + `CREATE POLICY`|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    110,
+    99,
+    108
+   ],
+   [
+    "replace",
+    110,
+    111,
+    108,
+    109,
+    [
+     "1. the system_stats extension (Linux and Windows);"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    115,
+    109,
+    113
+   ],
+   [
+    "replace",
+    115,
+    116,
+    113,
+    114,
+    [
+     "**Resource Waits** lists what active sessions wait on (Lock, LWLock, IO, IPC, CPU ...), with sessions now, share of the total and what each wait usually means. With pg_wait_sampling installed it shows the server's own sampled wait time; otherwise it samples `pg_stat_activity` on every refresh."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    131,
+    114,
+    129
+   ],
+   [
+    "replace",
+    131,
+    132,
+    129,
+    130,
+    [
+     "Import Registered Servers menu: pgAdmin 4, DataGrip, DBeaver, PostgreSQL Explorer file"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    133,
+    130,
+    131
+   ],
+   [
+    "replace",
+    133,
+    134,
+    131,
+    132,
+    [
+     "|Source|What's read|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    132,
+    133
+   ],
+   [
+    "replace",
+    135,
+    139,
+    133,
+    137,
+    [
+     "|**pgAdmin 4**|A `servers.json` you export from pgAdmin (*Tools > Import/Export Servers > Export*)|Name, group, host, port, maintenance DB, user, SSL mode, comment|",
+     "|**DataGrip**|Every project in DataGrip's recent-projects list and `~/DataGripProjects`, plus global data sources: `.idea/dataSources.xml` + `dataSources.local.xml`|DataGrip **AWS Secrets Manager** data sources (`AWS.SecretId`, `AWS.RegionId`, `AWS.CredentialId=profile:<name>`) become Secrets Manager registrations that use the same AWS profile. `getUrlFromSecret` entries take their host from the secret. DataGrip folders become groups.|",
+     "|**DBeaver**|`%APPDATA%\\DBeaverData\\workspace6\\*\\.dbeaver\\data-sources*.json`|Connections, folders, SSL. DBeaver keeps user names in its encrypted credentials file, so you set the user after importing.|",
+     "|**PostgreSQL Explorer**|A file made with *Export*|Round-trips everything except passwords|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    144,
+    137,
+    142
+   ],
+   [
+    "replace",
+    144,
+    145,
+    142,
+    143,
+    [
+     "Import from pgAdmin: four servers found and ticked"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    143,
+    144
+   ],
+   [
+    "replace",
+    146,
+    147,
+    144,
+    145,
+    [
+     "Imported servers under a pgAdmin group in PostgreSQL Registered Servers"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    156,
+    145,
+    154
+   ],
+   [
+    "replace",
+    156,
+    157,
+    154,
+    155,
+    [
+     "New Table dialog, General page"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    160,
+    155,
+    158
+   ],
+   [
+    "replace",
+    160,
+    164,
+    158,
+    160,
+    [
+     "New User dialog with General, Definition, Privileges, Membership, Parameters, Database Access, Securables, Default Privileges and SQL pages",
+     " Users showing the new user\" width=\"240\">"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    167,
+    160,
+    163
+   ],
+   [
+    "replace",
+    167,
+    171,
+    163,
+    165,
+    [
+     "Server Properties, PostgreSQL Agent page with the pg_cron status",
+     "PostgreSQL Agent context menu: New Job, View History, Enable / Properties"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    176,
+    165,
+    170
+   ],
+   [
+    "replace",
+    176,
+    177,
+    170,
+    171,
+    [
+     "Edit Server Registration with Allow write sessions (default is read-only)"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    180,
+    171,
+    174
+   ],
+   [
+    "replace",
+    180,
+    181,
+    174,
+    175,
+    [
+     "Authentication modes"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    175,
+    176
+   ],
+   [
+    "replace",
+    182,
+    183,
+    176,
+    177,
+    [
+     "|Mode|How it works|What's stored|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    177,
+    178
+   ],
+   [
+    "replace",
+    184,
+    187,
+    178,
+    181,
+    [
+     "|Password|You're prompted on first connect. *Remember password* saves it to Windows Credential Manager (`SsmsPgExplorer/<id>`).|Credential Manager only, never the JSON file|",
+     "|AWS Secrets Manager|Runs `aws secretsmanager get-secret-value` with your AWS CLI / SSO profile. Fields left blank on the registration (host, port, user, dbname) are filled from the secret.|Nothing (kept in memory for 10 minutes)|",
+     "|RDS IAM token|Runs `aws rds generate-db-auth-token` with your AWS CLI / SSO profile.|Nothing (kept in memory for 10 minutes)|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    181,
+    182
+   ],
+   [
+    "replace",
+    188,
+    189,
+    182,
+    183,
+    [
+     "If the SSO session has expired, the error message includes the `aws sso login --profile ` command to run."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    201,
+    183,
+    195
+   ],
+   [
+    "replace",
+    201,
+    214,
+    195,
+    196,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    216,
+    196,
+    198
+   ],
+   [
+    "replace",
+    216,
+    217,
+    198,
+    199,
+    [
+     " `aws configure sso` writes these blocks for you interactively."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    227,
+    199,
+    209
+   ],
+   [
+    "replace",
+    227,
+    229,
+    209,
+    211,
+    [
+     " - Secrets Manager mode: `secretsmanager:GetSecretValue` on the secret, plus `kms:Decrypt` if the secret uses a customer-managed KMS key.",
+     " - RDS IAM mode: `rds-db:connect` on `arn:aws:rds-db:<region>:<account>:dbuser:<db-resource-id>/<db-user>`. The database user must also be granted `rds_iam`."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    240,
+    211,
+    222
+   ],
+   [
+    "replace",
+    240,
+    241,
+    222,
+    223,
+    [
+     "1. Download `SsmsPgExplorer.vsix` from the latest release."
+    ]
+   ],
+   [
+    "equal",
+    241,
+    245,
+    223,
+    227
+   ],
+   [
+    "replace",
+    245,
+    246,
+    227,
+    228,
+    [
+     "SSMS Tools menu with PostgreSQL Registered Servers, New PostgreSQL Query and Re-attach to Object Explorer"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    299,
+    228,
+    281
+   ],
+   [
+    "replace",
+    299,
+    300,
+    281,
+    282,
+    [
+     "- Ideas: see docs/ROADMAP.md."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    302,
+    282,
+    284
+   ],
+   [
+    "replace",
+    302,
+    307,
+    284,
+    285,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    285,
+    286
+   ],
+   [
+    "replace",
+    308,
+    311,
+    286,
+    287,
+    [
+     "MIT. See LICENSE. The VSIX redistributes Npgsql (PostgreSQL License), Community.VisualStudio.Toolkit (Apache-2.0) and several .NET libraries (MIT); see THIRD-PARTY-NOTICES.txt, which is also included in the package."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    316,
+    287,
+    292
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "9d0e05573f51+2": {
+  "fn": "maciejdrazkowski/eliczydlo",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "eLiczydło "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    5,
+    [
+     " Otwarty program księgowy dla polskich małych firm. ",
+     " Faktury w KSeF, JPK_V7M, KPiR dla jednoosobowej działalności i pełna księgowość spółki z o.o., ",
+     " w oknie na Windows i Linuksie albo w przeglądarce."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    11,
+    6,
+    13,
+    [
+     " Strona ·",
+     " Instalacja na Windows ·",
+     " Instalacja na Linuksie ·",
+     " Instalacja na serwerze ·",
+     " Zrzuty ekranu ·",
+     " Historia zmian ·",
+     " Licencja MIT"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    13,
+    14
+   ],
+   [
+    "replace",
+    12,
+    21,
+    14,
+    17,
+    [
+     " Testy",
+     " Instalator Windows",
+     " Instalacja serwera"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    17,
+    18
+   ],
+   [
+    "replace",
+    22,
+    31,
+    18,
+    19,
+    [
+     " Okno eLiczydła: pulpit fikcyjnej firmy z siedmioma krokami rozliczenia miesiąca i najbliższymi terminami ustawowymi"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    51,
+    19,
+    39
+   ],
+   [
+    "replace",
+    51,
+    52,
+    39,
+    40,
+    [
+     "Każdą funkcję z poleceniami i przepisami opisuje `docs/FUNKCJE.md`."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    60,
+    40,
+    48
+   ],
+   [
+    "replace",
+    60,
+    61,
+    48,
+    49,
+    [
+     "Gdy program zna przypadek, ale nie umie go policzyć, odmawia i podaje przepis. Pełna lista: `docs/FUNKCJE.md`."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    64,
+    49,
+    52
+   ],
+   [
+    "replace",
+    64,
+    74,
+    52,
+    54,
+    [
+     " Faktury sprzedaży w oknie Okno: faktury sprzedaży ze statusem wysyłki i numerem KSeF. ",
+     " Podatki Okno: zaliczka na PIT z opisem, skąd się wzięła. "
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    54,
+    55
+   ],
+   [
+    "replace",
+    75,
+    76,
+    55,
+    59,
+    [
+     " Dziennik spółki Okno: dziennik spółki z o.o. ",
+     " Pulpit strony Strona: pulpit z siedmioma krokami miesiąca. ",
+     "",
+     "Pozostałe zrzuty okna, strony i pracy z księgą na serwerze: `docs/ZRZUTY.md`."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    59,
+    62
+   ],
+   [
+    "replace",
+    79,
+    84,
+    62,
+    67,
+    [
+     "- **Windows:** instalator `.exe`, bez Pythona i bez uprawnień administratora: `docs/INSTALACJA-WINDOWS.md`.",
+     "- **Linux (Ubuntu, Kubuntu):** paczka z wydania albo skrypt ze źródeł, bez roota: `docs/INSTALACJA-LINUX.md`.",
+     "- **Własny serwer:** strona w przeglądarce, kopie zapasowe i pobieranie z KSeF według harmonogramu: `docs/INSTALACJA-SERWERA.md`. Okno na komputerze może pracować z księgą na tym serwerze.",
+     "- **Ze źródeł:** Python 3.14, konfiguracja i pierwsze polecenia: `docs/URUCHOMIENIE.md`.",
+     "- **Serwer MCP do odczytu** dla klientów MCP: `docs/MCP-ODCZYT.md`."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    89,
+    67,
+    72
+   ],
+   [
+    "replace",
+    89,
+    90,
+    72,
+    73,
+    [
+     "Przed operacją na prawdziwej bazie zrób zrzut (`backup zrzut`). KSeF w środowisku `prod` przyjmuje faktury nieodwołalnie. Lukę w zabezpieczeniach zgłoś prywatnie, według `SECURITY.md`."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    95,
+    73,
+    78
+   ],
+   [
+    "replace",
+    95,
+    97,
+    78,
+    80,
+    [
+     "- **Chcesz pomóc:** jak uruchomić testy i przygotować zmianę, opisuje `CONTRIBUTING.md`, a zasady pracy nad kodem `AGENTS.md`.",
+     "- **Historia zmian:** `CHANGELOG.md`."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    103,
+    80,
+    86
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "44e11915c102+2": {
+  "fn": "OpenPoker4all/OpenPoker",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "OpenPoker "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     " The open-source platform for poker, casino games and private clubs. ",
+     "Play free, run your own club, or build a game for one. "
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "replace",
+    5,
+    11,
+    5,
+    9,
+    [
+     " CI status",
+     " Latest release",
+     " License: AGPL-3.0-only",
+     " Pull requests welcome"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    19,
+    10,
+    15,
+    [
+     " Play now ·",
+     " Run it locally ·",
+     " Documentation ·",
+     " Contribute ·",
+     " Get help"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    15,
+    16
+   ],
+   [
+    "replace",
+    20,
+    23,
+    16,
+    17,
+    [
+     " A full six-player Hold"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    17,
+    19
+   ],
+   [
+    "replace",
+    25,
+    26,
+    19,
+    20,
+    [
+     "app, and the macOS desktop app. **OpenPlayers.live** is the official"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    20,
+    22
+   ],
+   [
+    "replace",
+    28,
+    33,
+    22,
+    27,
+    [
+     "|I want to|What you get|Start here|",
+     "|---|---|---|",
+     "|**Play**|Poker, tournaments and casino games, free, in the browser or on a phone|Play now · Player guide|",
+     "|**Run a club**|A club page, members, private games and club chips|Organizer guide|",
+     "|**Build**|A free local copy to change, and a marketplace for your plugins|Quick start · Creator guide|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    27,
+    30
+   ],
+   [
+    "replace",
+    36,
+    39,
+    30,
+    31,
+    [
+     " Watch the 60-second film: Who owns the table?"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    41,
+    31,
+    33
+   ],
+   [
+    "replace",
+    41,
+    43,
+    33,
+    35,
+    [
+     "tell us what's missing.",
+     " The film's images are AI-generated and its narration is an AI version of the founder's voice. 18+. "
+    ]
+   ],
+   [
+    "equal",
+    43,
+    52,
+    35,
+    44
+   ],
+   [
+    "replace",
+    52,
+    53,
+    44,
+    45,
+    [
+     "Poker lobby: game tabs at the top, five Hold'em stakes in the middle, and a preview of the selected table on the right"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    60,
+    45,
+    52
+   ],
+   [
+    "replace",
+    60,
+    61,
+    52,
+    53,
+    [
+     "Pot-Limit Omaha table on the flop: four hole cards, the pot in the middle and the Fold, Check and Bet buttons"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    68,
+    53,
+    60
+   ],
+   [
+    "replace",
+    68,
+    69,
+    60,
+    61,
+    [
+     "Tournament list with start times, buy-ins, entries and guaranteed prizes, beside the filters"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    75,
+    61,
+    67
+   ],
+   [
+    "replace",
+    75,
+    76,
+    67,
+    68,
+    [
+     "Casino lobby with the latest wins and the table games"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    68,
+    69
+   ],
+   [
+    "replace",
+    77,
+    80,
+    69,
+    72,
+    [
+     "|Roulette|Slots|",
+     "|---|---|",
+     "|Roulette with the wheel on the left and the betting board on the right|Olympus Gold slot after a spin|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    86,
+    72,
+    78
+   ],
+   [
+    "replace",
+    86,
+    87,
+    78,
+    79,
+    [
+     "Three phones showing the poker lobby, a table and the tournament list"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    79,
+    80
+   ],
+   [
+    "replace",
+    88,
+    89,
+    80,
+    81,
+    [
+     " Every screenshot shows the real app with demo players and Play Money. "
+    ]
+   ],
+   [
+    "equal",
+    89,
+    106,
+    81,
+    98
+   ],
+   [
+    "replace",
+    106,
+    107,
+    98,
+    99,
+    [
+     "A club's public page with its members, rating and buttons to play or open the club cashier"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    109,
+    99,
+    101
+   ],
+   [
+    "replace",
+    109,
+    110,
+    101,
+    102,
+    [
+     "fee before you confirm it. **Read the organizer guide**"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    102,
+    103
+   ],
+   [
+    "replace",
+    111,
+    112,
+    103,
+    104,
+    [
+     "Organizer workspace with tabs for members, games, transfers, payments and membership"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    118,
+    104,
+    110
+   ],
+   [
+    "replace",
+    118,
+    119,
+    110,
+    111,
+    [
+     "**Read the creator guide**"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    111,
+    112
+   ],
+   [
+    "replace",
+    120,
+    121,
+    112,
+    113,
+    [
+     "Creator Studio with the Submit a plugin button and the steps to a release"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    125,
+    113,
+    117
+   ],
+   [
+    "replace",
+    125,
+    126,
+    117,
+    118,
+    [
+     "request charges nothing. **Read the marketplace guide**"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    118,
+    119
+   ],
+   [
+    "replace",
+    127,
+    128,
+    119,
+    120,
+    [
+     "Marketplace catalog with categories, search and cards for three services"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    131,
+    120,
+    123
+   ],
+   [
+    "replace",
+    131,
+    133,
+    123,
+    125,
+    [
+     "You need Node.js 26+ and",
+     "pnpm 10.32.1, on macOS, Linux or WSL."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    144,
+    125,
+    136
+   ],
+   [
+    "replace",
+    144,
+    145,
+    136,
+    137,
+    [
+     "Ctrl+C. The CLI guide covers the other commands."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    165,
+    137,
+    157
+   ],
+   [
+    "replace",
+    165,
+    166,
+    157,
+    158,
+    [
+     "configuration."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    183,
+    158,
+    175
+   ],
+   [
+    "replace",
+    183,
+    184,
+    175,
+    176,
+    [
+     "the scale plan and architecture."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    176,
+    177
+   ],
+   [
+    "replace",
+    185,
+    193,
+    177,
+    185,
+    [
+     "|Path|Contents|",
+     "|---|---|",
+     "|`app/src`|React client|",
+     "|`app/server`|HTTP API, WebSocket hub, game engines, SQLite, tests|",
+     "|`app/electron`|Desktop shell|",
+     "|`deploy`|Docker Compose, DNS, backups and monitoring|",
+     "|`docs`|Guides, architecture and design records|",
+     "|`tools`|Asset generators and maintenance scripts|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    196,
+    185,
+    188
+   ],
+   [
+    "replace",
+    196,
+    204,
+    188,
+    196,
+    [
+     "|For|Start here|",
+     "|---|---|",
+     "|Players|Player guide|",
+     "|Organizers|Organizer guide|",
+     "|Creators|Creator guide, marketplace guide|",
+     "|Contributors|Contributing, open-source guide, CI|",
+     "|Operators|Deployment, configuration, monitoring, releases|",
+     "|Everyone|All documentation, feature tour, platform overview, business model, changelog|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    213,
+    196,
+    205
+   ],
+   [
+    "replace",
+    213,
+    221,
+    205,
+    206,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    206,
+    207
+   ],
+   [
+    "replace",
+    222,
+    232,
+    207,
+    208,
+    [
+     "OpenPoker is licensed under AGPL-3.0-only, with retained"
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "13962d540f6b+2": {
+  "fn": "velrod-dev/velrod",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    9,
+    4,
+    5,
+    [
+     "License: Apache 2.0"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    35,
+    5,
+    31
+   ],
+   [
+    "replace",
+    35,
+    39,
+    31,
+    33,
+    [
+     " Project canvas ",
+     " A commerce platform on its project"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    33,
+    34
+   ],
+   [
+    "replace",
+    40,
+    44,
+    34,
+    36,
+    [
+     " Cluster creation ",
+     " A finished cluster setup: each node"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    36,
+    37
+   ],
+   [
+    "replace",
+    45,
+    49,
+    37,
+    39,
+    [
+     " Fixing node issues ",
+     " Issues found on a cluster"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    52,
+    39,
+    42
+   ],
+   [
+    "replace",
+    52,
+    53,
+    42,
+    43,
+    [
+     "On a Linux server (amd64 or arm64) with Docker Engine, run `deploy/install.sh`:"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    64,
+    43,
+    54
+   ],
+   [
+    "replace",
+    64,
+    65,
+    54,
+    55,
+    [
+     "1. Put `compose.yaml` in a directory of its own, with a `.env` beside it that only you can read (`chmod 600 .env`):"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    89,
+    55,
+    79
+   ],
+   [
+    "replace",
+    89,
+    90,
+    79,
+    80,
+    [
+     "- `VELROD_TLS_CERT_FILE` and `VELROD_TLS_KEY_FILE`: your own certificate and its key, as paths inside the container. Mount the directory that holds them, not the files, into the `api` service, as `compose.yaml` shows, and make the key readable by UID 65532. Renewals need no restart."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    126,
+    80,
+    116
+   ],
+   [
+    "replace",
+    126,
+    128,
+    116,
+    117,
+    [
+     "Velrod is released under the Apache License 2.0. Contributions are welcome: fork the repository and open a pull request."
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
  }
 }

@@ -3787,5 +3787,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5a89b88dc3b7": {
+  "identity": {
+   "one_liner": "基于自举 LLVM 语言的本地 LLM 与多模态推理引擎，编译 TypeScript 语法生成原生静态二进制。",
+   "review": "Vok 将 TypeScript/Vok 代码经 LLVM 编译为无 Python 依赖的静态原生二进制，并提供本地 LLM 服务（OpenAI/Anthropic/MCP API）与图像、视频、语音、3D 多模态推理 CLI，附带 VokDB 数据库与实时 Web 应用能力。当前为 0.y.z 开发者预览版，语法与 ABI 在 1.0 前仍会变动。",
+   "highlights": [
+    "单个原生二进制提供 OpenAI/Anthropic/MCP 兼容 API 与 /monitor 仪表盘，支持 CUDA/ROCm/Metal/CPU",
+    "在进程内运行 25+ 原生多模态模型家族，覆盖图像生成、带音频视频、3D GLB/高斯泼溅、语音克隆与 OCR",
+    "编译产物为约 984 KiB 的静态 ELF（纯 SDK 场景不依赖 glibc），值采用写时复制并拒绝调用点可变别名（E_BORROW）"
+   ],
+   "use_cases": [
+    "在本地 GPU（8 GB 笔记本到 H100、Apple Silicon）上运行 LLM 服务而无需 Python 环境",
+    "通过 CLI 在 GPU 上端到端生成/编辑图像、放大视频、导出 3D 模型或合成语音",
+    "将 TypeScript 代码编译为独立原生二进制并构建服务端渲染的实时 Web 应用与 VokDB 数据服务"
+   ]
+  },
+  "sha": "5a89b88dc3b7",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8a6b172e6db": {
+  "identity": {
+   "one_liner": "支持 PostgreSQL/MySQL/SQLite/Redis 的跨平台桌面数据库客户端",
+   "review": "Datum 是一款运行于 macOS、Windows 和 Linux 的桌面数据库客户端，连接 PostgreSQL、MySQL、SQLite 和 Redis。UI 用 TSX 编写并调用各平台原生视图渲染，数据层为 Rust（crates/core），包含驱动、凭据、历史、SQL 风险检查等模块。支持 MCP 供 Claude Code/Cursor 查询已配置连接，写操作默认需审批；构建需 Rust ≥ 1.97 与 nsh CLI。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、Redis 四种数据库，覆盖 macOS、Windows、Linux 三平台",
+    "内置 SQL 风险检查，ALTER TABLE 等语句执行前提示是否复制表并阻塞写入；SQLite 改列时自动生成表重建脚本",
+    "可在本机 127.0.0.1 提供 MCP 服务，密码不离开 Datum；连接可设为只读/读写/关闭（默认对 AI 不可见），写操作需审批、记录日志且可撤销"
+   ],
+   "use_cases": [
+    "需要在同一桌面客户端管理多种数据库（含 Redis 键值数据表格化编辑）的开发者",
+    "希望让 Claude Code 或 Cursor 通过 MCP 访问本地配置的数据库连接、并对写操作保留审批控制",
+    "需要查看表关系图、编辑 JSONB 字段或执行结构变更前评估风险的数据库维护工作"
+   ]
+  },
+  "sha": "a8a6b172e6db",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "124c0e96f1d6": {
+  "identity": {
+   "one_liner": "本地运行的个人自主代理平台，含任务、记忆、多代理与审批审计机制",
+   "review": "LEO 是一个用 Python 编写的个人 AI 代理平台，可运行在笔记本或 VPS 上，以 MIT 协议开源。用户提供任务后，涉及敏感操作时在对话中审批确认。它支持终端、浏览器仪表盘、桌面应用及 Telegram/WhatsApp 等多渠道接入，配置保存在本地 leo.yaml。注意：代理以操作系统用户权限运行 Shell 命令，使用远程模型提供商时请求会离开本机。",
+   "highlights": [
+    "支持多模型提供商选择，通过 leo onboard 向导完成配置，密钥以 0600 权限存储在本地",
+    "提供任务收据（结果、证据、耗时、用量）、定时任务、分层记忆和带独立工具与权限的专家代理",
+    "提供 CLI（leo chat/tui/serve）、Web 仪表盘、Telegram 集成及 /update 等聊天命令"
+   ],
+   "use_cases": [
+    "在个人主机上运行代理执行文本整理、备忘提醒等日常任务，并对敏感步骤逐条审批",
+    "通过 VPS 部署并连接 Telegram，在手机上聊天、切换模型和审批请求",
+    "让多个专家代理分工处理如故障排查与回归测试建议等多代理协作任务"
+   ]
+  },
+  "sha": "124c0e96f1d6",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

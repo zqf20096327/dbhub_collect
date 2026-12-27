@@ -4406,5 +4406,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3a2f165ee22b": {
+  "identity": {
+   "one_liner": "Terraform 风格的 PostgreSQL 声明式 schema 迁移 CLI 工具",
+   "review": "pgschema 是一个面向 PostgreSQL 的命令行工具，采用声明式工作流：用 dump 导出当前 schema 为 SQL 文件，编辑后由 plan 生成迁移 DDL，再经 apply 执行。apply 支持并发变更检测、事务自适应执行和锁超时控制，无需迁移历史表或影子数据库。仅支持 PostgreSQL 15-19，Windows 不支持（可用 WSL）。由 Bytebase 赞助，提供 llms.txt 供 AI 代理集成。",
+   "highlights": [
+    "提供 dump/plan/apply 三步声明式工作流，自动对比编辑后 schema 与线上库生成迁移 DDL",
+    "支持 RLS 策略、分区表、部分索引、约束触发器、域类型、列级授权等 Postgres 特有对象",
+    "内置嵌入式 Postgres 实例做迁移验证，无需额外部署影子数据库"
+   ],
+   "use_cases": [
+    "以纯 SQL 文件版本化管理 Postgres schema 并声明式应用变更",
+    "在 CI/CD 流程中先预览 plan 再应用 schema 变更",
+    "构建 AI 辅助数据库工具时通过 llms.txt 接入代理或 RAG 流程"
+   ]
+  },
+  "sha": "3a2f165ee22b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1369d929c9e2": {
+  "identity": {
+   "one_liner": "Go 单二进制 + React SPA 的自托管个人 AI 工作台，集成对话、智能体与工作区。",
+   "review": "Badseed 是一个用 Go + SQLite 单二进制和 React SPA 构建的自托管 AI 工作台，适合部署在个人服务器或 NAS 上。它将多模型对话、带沙箱工作区的智能体、资料检索、自动化工作流和改试卷助手整合在同一系统中。模型服务采用自带 Key 的 OpenAI 兼容接入，数据存储在单个数据目录内，支持本地构建和 Docker Compose 两种部署方式。",
+   "highlights": [
+    "提供每用户隔离的工作区，智能体可在沙箱内读写文件、运行命令、调用技能/MCP/LSP，支持 Plan 只读模式、审批、快照与逐文件回滚",
+    "基于 SQLite FTS5 的资料/笔记/记忆统一检索，可选接入自带 embedding 实现关键词加向量混合检索",
+    "通过环境变量配置，提供 OpenAPI 3.1 契约、badseed-cli、Go SDK 与 Prometheus 指标接口"
+   ],
+   "use_cases": [
+    "在自有服务器或 NAS 上自托管个人 AI 助手，接入自己的模型、搜索与语音服务",
+    "需要智能体在受控沙箱工作区中执行文件编辑、代码索引与 Git 操作的开发任务场景",
+    "教师批量批改试卷并导出 XLSX 成绩、跟踪班级考试趋势的教学场景"
+   ]
+  },
+  "sha": "1369d929c9e2",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed1abacad348": {
+  "identity": {
+   "one_liner": "本地优先的数据分析工作区，集成 SQL、笔记本、看板与演示文稿",
+   "review": "Miracle 是一个本地优先的数据分析工作区，提供 SQL 编辑器、Jupyter 笔记本、可编辑看板和演示文稿视图，数据存储在本地。支持连接 ClickHouse、Trino，或用内置 DuckDB 直接读取 Parquet 文件；可接入 Codex CLI、Claude Code 等 AI 代理协作编辑，并通过 Git 分支管理其改动。提供桌面应用与本地服务器两种运行形式，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持连接 ClickHouse、Trino，以及在内置 DuckDB 中直接查询 exports/ 目录下的 Parquet 文件",
+    "看板支持图表、数据透视表、备注与公式，可导出为独立 HTML 页面或 PDF",
+    "可接入本地安装的 Codex CLI 或 Claude Code，代理改动可通过 Git PR 审核并汇总到独立分支"
+   ],
+   "use_cases": [
+    "对 ClickHouse 或 Trino 数据编写 SQL 查询并即时查看结果",
+    "用看板组织图表、表格与注释，构建分析报告或演示文稿",
+    "无外部数据库环境下使用 DuckDB 快速分析本地 Parquet 数据"
+   ]
+  },
+  "sha": "ed1abacad348",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0146509c9831": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的本地优先决策记录与事件追溯工具，基于 SQLite 存储",
+   "review": "Trace 在项目 `.trace/` 目录下的 SQLite 存储中记录目标、任务、决策、事件等，供 AI 编码代理通过 CLI 或 MCP 读写。决策按层级组织，通过 `applies_to` 路径通配符绑定代码范围，代理无法直接修改用户权限的决策，只能提交提案。支持 ed25519 签名身份验证、seed 导入导出与合并。`trace` 二进制需 CGO 和 C 编译器构建，支持 linux/darwin amd64 与 arm64 及 windows amd64。",
+   "highlights": [
+    "提供分层决策记录机制，决策通过 applies_to 路径通配符绑定代码范围，代理变更用户权限决策只能生成提案",
+    "包含 append-only 事件历史，代理通过 trace record 或 MCP trace_record 报告动作，trace timeline 按插入顺序读取",
+    "支持 seed 导出/导入与 --merge 合并，保留短 id（D1/T1/G1）并报告 UUID 冲突重映射"
+   ],
+   "use_cases": [
+    "多代理/多会话协作开发中，让后续会话在编辑前读取已确立的决策规则及其理由",
+    "从 git 提交、markdown/ADR 文档或会话记录中批量提取决策候选，经人工审核后导入",
+    "需要将决策图提交到仓库并在克隆后恢复的团队工作流"
+   ]
+  },
+  "sha": "0146509c9831",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4299,5 +4299,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "89801a9fb141": {
+  "identity": {
+   "one_liner": "基于 Node.js、Express 与 SQLite 的 IPTV 频道与播放列表管理面板",
+   "review": "IPTV-Manager 是一个自托管的 IPTV 管理面板，用于导入 M3U 和 Xtream 源，整理频道、电影和剧集并生成个人播放列表，同步 EPG 节目单。面向有自建服务器需求的用户，支持 Docker、Debian/Ubuntu systemd 及 Proxmox LXC 部署。项目声明为教育用途，本身不包含任何频道或订阅，需用户接入自己有权限使用的服务。",
+   "highlights": [
+    "支持导入 M3U 与 Xtream 源，按小时、日、周计划同步目录，并可为账号池分配流媒体线路",
+    "提供 Web 播放器播放直播、回看、电影和剧集，可导出 M3U 播放列表、创建带过期时间的分享链接，支持 HDHomeRun 与实验性的 Stalker/MAG",
+    "包含用户连接数限制、IP 规则、速率限制、区域限制、JWT 会话与 Helmet 安全头等访问控制；可选 Redis 用于跨实例的活跃流跟踪"
+   ],
+   "use_cases": [
+    "自托管服务器上聚合多个 IPTV 源并按用户/分类定制播放列表",
+    "需要定时同步频道目录与 EPG 节目指南并生成 M3U 导出或限时分享链接的家庭或小型多用户环境",
+    "需通过 Docker Compose、Debian/Ubuntu systemd 或 Proxmox LXC 部署并配合反向代理使用的场景"
+   ]
+  },
+  "sha": "89801a9fb141",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27a39823e023": {
+  "identity": {
+   "one_liner": "Rust 编写的本地多智能体任务看板，用租约认领任务并附带 MCP 服务器。",
+   "review": "harbormaster 是面向单机上多智能体协作的本地协调看板，由 Rust 编写，处于 alpha 阶段。它包含 crewlog 存储库（提供 Turso 嵌入式与 Postgres 两种后端，notes 追加表与按版本认领的 tasks 表）和 harbormaster 守护进程（通过回环 TCP 端口收发换行分隔 JSON），另有 harbormaster-mcp 供 MCP 客户端连接。安装需 Rust 1.95+，通过 cargo install 指定版本号。README 明确其不是长期记忆工具，且数据库文件格式不保证跨 turso 版本兼容，升级前需备份。",
+   "highlights": [
+    "crewlog 库提供 Store trait，支持 TursoStore（嵌入式）与 PgStore（Postgres，经 sqlx）两种后端，任务由单一所有者按版本认领",
+    "harbormaster 二进制将所有写入经单一写入队列处理，在回环 TCP 端口上以换行分隔 JSON 应答，支持 harbormaster backup 在服务器运行时备份",
+    "提供 harbormaster-mcp 服务器，可配置到 Claude Code 等 MCP 客户端"
+   ],
+   "use_cases": [
+    "单机多个 AI 智能体共享任务看板，通过租约机制避免重复认领同一任务",
+    "框架开发者在 Rust 代码中嵌入共享笔记与安全任务认领能力",
+    "通过 MCP 协议让任意语言的智能体连接运行中的看板服务"
+   ]
+  },
+  "sha": "27a39823e023",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4919,5 +4919,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8c7104c0279e": {
+  "identity": {
+   "one_liner": "面向 DSH 的跨会话记忆插件，七层 SQLite 存储加 BM25 检索",
+   "review": "meow-memory 是 DeepSeek Harness（DSH）的插件，将记忆按 soul/user/project/fact/lesson/topic/rules 七层存入 SQLite，首轮注入长期记忆块，之后按关键词检索命中注入，并支持空闲时段的 dream 整理。适用于在 DSH 中使用并需要跨会话保存记忆的场景。依赖 node:sqlite 与 esbuild 产物，无原生模块，需 dsh 0.1.1–0.1.5 环境；许可证为 MITNC-1.0，非 OSI 定义的开源许可。",
+   "highlights": [
+    "七层 SQLite 记忆结构（soul/user/project/fact/lesson/topic/rules），写入自动去重合并，memory_search 支持 BM25 × 近期权重及 level/project/status/days 过滤",
+    "按窗口 dream 整理：窗口空闲 ≥3 小时触发三轮处理，峰时（默认北京时间 09:00–12:00、14:00–18:00）抑制，也可通过 /dream 或 memory_dream 手动触发",
+    "提供 memory_remember/memory_search/memory_project/memory_find_similar/memory_read/memory_update/memory_dream/memory_home 八个工具；运行时探测宿主能力，兼容 dsh 0.1.1–0.1.5"
+   ],
+   "use_cases": [
+    "为 DSH 会话提供跨会话的记忆持久化与检索",
+    "多项目并行工作时按 project 参数锚定当前项目的记忆注入与检索",
+    "长会话经压缩后自动重注入记忆快照，避免丢失已查阅内容"
+   ]
+  },
+  "sha": "8c7104c0279e",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd720a898101": {
+  "identity": {
+   "one_liner": "自托管的工程上下文图谱，将代码、基础设施与归属信息关联并给出带证据的回答",
+   "review": "Eshu 是一个自托管的上下文图谱系统，用 Go 编写，以只读方式采集代码、Terraform/K8s、云资源、文档与事故等来源，写入 Postgres 并经 reducer 关联成 Neo4j 图谱，通过 Console、CLI、HTTP API 和 219 个 MCP 工具对外提供带 truth 级别标签（exact/derived/partial/fallback）与证据引用的回答。部署依赖 Postgres 与 Neo4j，提供 Docker Compose 与 Helm 两种方式；快速路径是零凭据的 eshu demo up 演示环境。README 明确说明 Compose 栈使用占位密码与公开密钥，仅限本地评估，不适用于共享网络。",
+   "highlights": [
+    "支持 20 种编程语言及 Terraform、Kubernetes、Helm 等基础设施格式的符号、调用链、导入等代码情报分析",
+    "提供 219 个只读 MCP 工具，通过 Streamable HTTP 供 Claude、Codex、Cursor、VS Code 等 AI 客户端调用",
+    "每个回答携带 wire 级 truth.level 标签（exact/derived/partial/fallback），缺失证据时报告 missing_evidence 而非猜测"
+   ],
+   "use_cases": [
+    "变更影响评估：在改动落地前查询 blast radius、共享依赖与直接/传递关系",
+    "代码到云的溯源：追踪源码到云基础设施的路径，缺失桥接证据时明确报告未解析环节",
+    "AI 辅助开发：通过 MCP 为 AI 助手提供带引用与置信标签的组织级事实"
+   ]
+  },
+  "sha": "bd720a898101",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

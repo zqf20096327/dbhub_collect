@@ -4062,5 +4062,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "033a656bf863": {
+  "identity": {
+   "one_liner": "基于 Laravel 的虚拟航空公司运营管理 PHP 应用",
+   "review": "phpVMS 是一个用于搭建并模拟航空公司的 PHP 应用，基于 Laravel 框架实现，支持用户注册、浏览管理员创建的航班计划以及提交飞行报告。部署需 PHP 8.4.1 及指定扩展，支持 PostgreSQL/MySQL/MariaDB，可选 Redis；官方提供 Docker Compose 生产栈与基于 Laravel Sail 的开发环境，并通过 Addon Kit 模板支持插件扩展。",
+   "highlights": [
+    "提供 Docker Compose 生产部署栈（FrankenPHP 镜像 + 调度器 + 队列 worker），可选启用 Laravel Octane worker 模式",
+    "提供基于 Laravel Sail 的开发环境与 mise 管理的 PHP 版本配置",
+    "提供 phpVMS Addon Kit 模板仓库，用于插件的配置、测试与打包"
+   ],
+   "use_cases": [
+    "搭建虚拟航空公司站点，管理航班计划与飞行员注册",
+    "接收并记录飞行员提交的飞行报告",
+    "基于 Addon Kit 开发 phpVMS 扩展插件"
+   ]
+  },
+  "sha": "033a656bf863",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c5dd3e2769a": {
+  "identity": {
+   "one_liner": "订单风险预检工具，含浏览器端预检、OIDC 团队工作区与一行式 MCP 安全代理。",
+   "review": "TradeGate 提供三项能力：纯浏览器端的持仓 CSV 风险预检（数据不上传）、带四眼审批与 SHA-256 审计链的团队工作区（仅记录纸面审批，不下真实单），以及用 policy.yaml 包装任意 MCP 券商服务器的本地代理。内置券商适配器仅限 paper/sandbox，拒绝实盘端点；不包含交易策略。面向需要在 AI 代理下单前做风控检查的个人与团队。",
+   "highlights": [
+    "一行式 MCP stdio 代理支持 6 类券商 profile，提供 policy.yaml 声明式策略、人工审批门（Slack/Telegram/Discord）、latching kill switch 与 SHA-256 审计链及 CLI 校验器（tradegate verify）",
+    "Order Preflight 在浏览器内完成，支持 Zerodha Kite CSV 与本地 on-device AI（LanguageModel/Prompt API），持仓数据不落 Web Storage 或 cookie",
+    "Team Workspaces 基于 OIDC 与 PostgreSQL 16，提供 owner/reviewer/member/viewer 四种角色与一次性邀请，审批为纸面记录不下单"
+   ],
+   "use_cases": [
+    "在让 AI 代理通过 MCP 调用券商下单前，本地加一层策略检查、重复请求抑制与人工审批",
+    "个人投资者导入真实持仓 CSV，在不上传数据的前提下检查现金影响与集中度上限",
+    "团队以四眼审批流程记录纸面审批与不可篡改审计日志"
+   ]
+  },
+  "sha": "0c5dd3e2769a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df378e3e1055": {
+  "identity": {
+   "one_liner": "全栈金融与车队遥测仪表盘，集成行情、AIS、复式账本与OCR",
+   "review": "RetailTrack 是一个基于 Next.js 14 的全栈仪表盘，整合加密货币实时行情（Binance WebSocket）、MapLibre 船舶 AIS 追踪、经 Prisma 接 TiDB/MySQL 的复式总账、Tesseract.js 票据 OCR 与浏览器端语音转写。Kafka 适配器将 AIS、ADS-B、Traccar、CCXT 数据规范化写入 TimescaleDB。前端需 npm install 并配置数据库与 AISStream 密钥，摄入栈经 Docker Compose 启动，默认演示凭据仅限本地开发。",
+   "highlights": [
+    "复式总账支持正数金额校验，并为每条分录生成 SHA-256 防篡改哈希",
+    "Kafka 适配器规范化 AIS、ADS-B、Traccar 与 CCXT 市场数据流并持久化到 PostgreSQL/TimescaleDB",
+    "票据 OCR 与语音转写在浏览器端运行，文本在连接账本 API 前不上传"
+   ],
+   "use_cases": [
+    "需要将船舶/车辆遥测流与财务账本集中在同一仪表盘查看的团队",
+    "本地搭建含 Kafka、TimescaleDB 的多源数据摄入管道进行开发验证",
+    "在浏览器端对票据照片做 OCR 并将结果录入复式账本"
+   ]
+  },
+  "sha": "df378e3e1055",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

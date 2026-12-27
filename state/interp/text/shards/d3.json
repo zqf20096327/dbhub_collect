@@ -4273,5 +4273,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ecc8981a5ac9": {
+  "identity": {
+   "one_liner": "面向编码代理的自托管上下文层：符号链接的记忆、代码索引与文档检索。",
+   "review": "ClickHouse Loom 是一个开源（Apache-2.0）、自托管的 MCP 服务器，为 Claude Code、Codex、Cursor 等代理提供持久化、与代码符号链接的记忆，代码变更时自动标记过时记忆。数据存储于 ClickHouse，可通过 MCP、HTTP、Python 或 TypeScript SDK 访问。提供单机 Loom Lite（内嵌 chDB，无需 Docker）与 Docker/Kubernetes 团队部署两种方式；README 注明这不是 ClickHouse 官方支持的产品。",
+   "highlights": [
+    "记忆与代码符号链接，代码移动或重命名后链接可跟随定义，并标记 moved/changed/missing 等状态",
+    "提供代码索引（定义、调用者、变更影响）、带引用的文档搜索（支持 PDF、.docx、.pptx）与决策记录、运行历史",
+    "支持多用户部署：命名空间、角色、token 鉴权；代理经 MCP、HTTP、Python/TypeScript SDK 访问"
+   ],
+   "use_cases": [
+    "个人开发者在本地用 Loom Lite（无需 Docker，Node.js 22.15+ 或 Python 3.12/3.13 运行）为编码代理保存跨会话记忆",
+    "团队通过 Docker 或 Kubernetes（Helm chart）自托管共享记忆，供多代理工作流使用",
+    "为代理应用提供按用户隔离的记忆存储，以及带来源引用的知识问答"
+   ]
+  },
+  "sha": "ecc8981a5ac9",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58a90e7db1ff": {
+  "identity": {
+   "one_liner": "单容器自托管日志聚合器，收集 Docker 与 syslog 日志并提供搜索与告警",
+   "review": "LogShed 是一个以单容器运行的家庭实验室日志工具，内置 syslog 服务器（1514 端口，UDP/TCP，IPv4/IPv6）、本地 Docker 日志采集与 HTTP 摄取接口，日志存于 SQLite（FTS5），默认保留 14 天。面向家庭网络和个人服务器，README 明确说明不适用于多租户或高流量企业场景。通过 Docker Compose 启动，设置管理员密码后即可使用。",
+   "highlights": [
+    "内置 syslog 服务器接收 OPNsense、Synology、TrueNAS、Proxmox 等设备日志，并支持本地与远程 Docker 主机容器日志采集及 HTTP /api/v1/ingest 摄取",
+    "支持按主机、应用、严重级别和相对时间过滤的实时流与搜索，提供告警规则、静默源检测、Apprise 通知（100+ 服务）与每日摘要",
+    "可选接入 Gemini、OpenAI、Claude 等提供商解释错误日志，发送前遮蔽常见密钥；默认不发送遥测"
+   ],
+   "use_cases": [
+    "集中查看路由器、NAS、虚拟化主机和 Docker 容器的家庭实验室日志",
+    "对错误模式、日志风暴或停止发送日志的源设置告警通知",
+    "在备份或升级等维护窗口通过 Home Assistant、REST API 或 MCP 自动静默告警"
+   ]
+  },
+  "sha": "58a90e7db1ff",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5cc64edf15de": {
+  "identity": {
+   "one_liner": "用 Rust 重建的 Moqui 业务应用框架，以 XML 构件描述应用并内置 Postgres 单二进制运行",
+   "review": "MR Moqui 将 Moqui 框架以 Rust 重建，应用由 XML 编写的实体、服务、界面等构件组成，框架提供持久化、事务、安全、搜索、REST 等。构建产物为携带嵌入式 Postgres 的单一二进制。项目尚未发布 0.1.0，数据模型与存储布局不稳定且不做迁移，官方要求仅在开发机上运行，不得暴露于互联网。适合在开发环境试用其 XML 构件开发模式的开发者。",
+   "highlights": [
+    "应用以 XML 构件编写（实体、服务、界面、表单、ECA 规则、REST、数据文件），脚本用 JavaScript",
+    "构建为单个二进制，内置嵌入式 Postgres，无配置时使用，也可配置外部 Postgres 或 MySQL；同一屏幕定义可渲染为网页、Vue/Quasar 客户端、终端 UI、PDF、CSV、XLSX",
+    "包含管理应用、邮件/聊天/音视频通信、白板与电子表格、地图、CalDAV/CardDAV/WebDAV/SFTP 同步、Git 托管与 CI、本地模型引擎，以及桌面和 Android 客户端"
+   ],
+   "use_cases": [
+    "在开发机上通过克隆、构建、运行快速获得一个含应用（Marble ERP、IronStone BOSS/PASS）的可运行系统",
+    "以 XML 实体/服务/界面构件及可选 Rust 原生组件编写业务应用组件",
+    "部署为单服务器、容器，或通过共享数据库协调的集群与边缘节点"
+   ]
+  },
+  "sha": "5cc64edf15de",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c08f1d0422fe": {
+  "identity": {
+   "one_liner": "自托管的分布式 Durable Objects 运行时，每个对象为一格附 SQLite 数据库。",
+   "review": "cellobjects 是 celld 的社区延续版，由 CellObjects 维护，与 Deno、Cloudflare 无关联。它是一个守护进程，在你自己的机器上运行 Cloudflare Workers 应用：Workers、Durable Objects、KV、Queues、D1、R2、Cron Triggers 与静态资源，从既有 wrangler.json 部署。每个对象是一个 cell，即带独立 SQLite 数据库的命名服务器；状态存于 S3 兼容、GCS 或 Azure Blob 存储桶，节点通过条件写入桶获得 cell 所有权，无需成员协议或共识服务。当前为 beta 版，新节点以 Go 编写，JavaScript 引擎沿用 celld 的 Rust 引擎，官方兼容页列有各服务的差异。",
+   "highlights": [
+    "每提交一次 SQLite 写入即生成 LTX 复制格式数据，单节点经上传桶证明持久，双节点以上通过节点间转发更早证明持久",
+    "实现 Workers、Durable Objects（SQLite 存储、alarms、休眠 WebSocket）、KV、Queues、D1、R2、Cron Triggers、静态资源等服务，缺失服务在部署或首次使用时明确拒绝",
+    "协调协议以 TLA+ 规约并经模型检查，同一 Workers/Durable Objects 程序在 workerd 与 celld 上输出需一致；每次变更经人工阅读测试后合入"
+   ],
+   "use_cases": [
+    "聊天室或实时文档：每个房间/页面一个 cell，所有连接经同一 cell，消息按相同顺序传递",
+    "AI 代理：每个代理一个 cell，含记忆，写入时唤醒，休眠时近乎零成本",
+    "后台任务：立即响应、延迟处理，失败任务回队列重试，或为每客户分配独立 SQLite 数据库的 cell"
+   ]
+  },
+  "sha": "c08f1d0422fe",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed2c6b6b131a": {
+  "identity": {
+   "one_liner": "基于 YouTube Data API v3 的评论采集、毒性评分与 EDA 分析流水线",
+   "review": "该项目实现从 YouTube 抓取评论与视频元数据的 ETL 流程：经 Pydantic 逐行校验、pandas 批量清洗后，用词库或 Detoxify 模型打毒性分，结果写入 SQLite 与 CSV，并提供 Streamlit 仪表盘展示按频道、主题、播放量的毒性分布。仅采集顶层评论，主题由标题关键词推断。适合学习 ETL 实践与文本分析的用户。",
+   "highlights": [
+    "通过 YouTube Data API v3 拉取评论与视频元数据，支持按视频 ID 或频道句柄配置采集范围",
+    "双层校验与清洗：Pydantic 逐行校验记录，pandas 批量去重、类型转换与文本规范化",
+    "提供 lexicon 与 transformer（Detoxify）两种可切换的毒性评分后端，结果存入 SQLite 与 CSV"
+   ],
+   "use_cases": [
+    "学习或复用一条完整的评论数据 ETL + EDA 流水线实现",
+    "对指定频道或视频的评论进行毒性分布的探索性分析",
+    "以词库或深度学习模型对评论文本进行批量毒性评分"
+   ]
+  },
+  "sha": "ed2c6b6b131a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4294,5 +4294,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ecbb720617d5": {
+  "identity": {
+   "one_liner": "MCP 协议下的 AI 代理本地长期记忆服务器，单一 SQLite 文件存储，无内置生成模型。",
+   "review": "CPersona 是一个 MCP 服务器，让 Claude Code、Codex、Cursor 等 MCP 客户端跨会话读写记忆。记忆保存在用户本地的单个 SQLite 文件中，存储与检索过程不调用生成式模型；其 reconstruct 工具在返回结果时引用所依据的存储记录。检索结合向量、全文与关键词搜索，缺 embedding 服务时降级为关键词并在结果中标注。适合需要代理持久化决策与上下文的开发者，MIT 许可。",
+   "highlights": [
+    "以单个 SQLite 文件在本地存储记忆，支持 sqlite3 .backup 备份，无账号、无云端依赖",
+    "检索同时运行向量、全文与关键词搜索，可匹配确切名称、标识符和错误字符串，支持日语等无空格文字",
+    "通过 project_id 与 channel 实现多个代理和项目共享同一数据库而互不混淆，并提供只读 dashboard 查看存储内容"
+   ],
+   "use_cases": [
+    "为编码代理（Claude Code、Codex、Cursor、VS Code 等）提供跨会话的决策与上下文记忆",
+    "从 ChatGPT/Gemini/Claude 记忆、MEMORY.md 或 Obsidian 库迁移既有记忆且不改动原文件",
+    "需要在无云端、无外部数据库环境下运维代理记忆并可用 dashboard 审计内容的场景"
+   ]
+  },
+  "sha": "ecbb720617d5",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66b05dae9996": {
+  "identity": {
+   "one_liner": "让 AI 助手检查应用状态、执行被授权操作并验证结果的 Python 框架",
+   "review": "Jizaihou 提供一套用于让 AI 助手读取应用状态、执行已获授权的动作并核对结果的工具链，基于自研的 Jizai Reality Protocol（JRP）与应用通信，并提供 Computer Use 工具定位屏幕按钮等操作。核心仅依赖 Python 3.15+ 标准库。适合开发需访问应用或游戏状态的助手与自动化工具的开发者。注意：除 MIT 白名单文件外，仓库采用 PolyForm Noncommercial 许可，商业使用需事先书面授权。",
+   "highlights": [
+    "通过 JRP 协议向助手暴露应用的可读状态与可执行操作，支持只读连接和 MCP 访问",
+    "内置 Computer Use 工具，可在授权下于游戏窗口中定位并点击界面元素；遇结果不确定的动作会停止自动重试",
+    "核心仅使用 Python 3.15+ 标准库，可运行本地内存演示而无需游戏或 AI 模型"
+   ],
+   "use_cases": [
+    "为游戏（如 Stardew Valley、RPG Maker MV/MZ）编写可被 AI 助手查询和操作的 mod 集成",
+    "在本地验证助手执行动作前后应用状态的变化，如物品数量与游戏时钟读数的比对",
+    "本地监控进程与日志以判断任务是否完成，并支持跨窗口的审批流程"
+   ]
+  },
+  "sha": "66b05dae9996",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

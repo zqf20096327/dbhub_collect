@@ -4034,5 +4034,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "38416b28cd88": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 代理认知记忆数据库，支持衰减、合并与矛盾检测",
+   "review": "YantrikDB 是一个面向 AI 代理的记忆数据库，用 Rust 编写，Apache-2.0 协议。它提供带可配置半衰期的时间衰减、显式触发的记忆合并（db.think 的 run_consolidation）以及基于抽取关系的矛盾检测，默认用本地 SQLite 存储，也可作为 HTTP 服务器或 openraft HA 集群运行。README 自带多条修正说明：早期基准用了模拟器，吞吐数据也已撤下且读负载塌陷问题仍未修复。",
+   "highlights": [
+    "以库（pip/cargo）、MCP 服务器（15 个记忆工具）、HTTP 二进制（Docker，2-voter+1-witness HA）三种形态运行",
+    "记忆支持可配置半衰期的时间衰减，合并由 think 工具显式触发，矛盾检测按抽取的关系键进行并有两类已知限制",
+    "提供 AES-256-GCM 静态加密、每租户配额、Prometheus 指标、运行时死锁检测及 /admin Studio 管理控制台"
+   ],
+   "use_cases": [
+    "通过 MCP 为 Claude Code/Cursor/Windsurf 等客户端接入持久记忆与自动回忆",
+    "多节点/多租户部署共享记忆的 HTTP 集群场景",
+    "Python 或 Rust 应用内嵌记忆引擎（embedding_dim 可配，可接 SentenceTransformer）"
+   ]
+  },
+  "sha": "38416b28cd88",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc21e99ca879": {
+  "identity": {
+   "one_liner": "用 Python 从零实现的小型编程语言，含词法/语法分析、字节码编译器与虚拟机",
+   "review": "Bibo 是一个用 Python 3.10+ 从零实现的编程语言，包含词法分析器、解析器、字节码编译器、栈式虚拟机和快速后端，共约 10,800 行无依赖代码。它为学习语言实现的人编写，代码刻意保持可通读。标准库约 1,900 行由 Bibo 自身编写，含 web、sqlite 等 10 个模块；提供 REPL、模块加载器和 648 个测试。v1.0.0 为首个稳定版本。",
+   "highlights": [
+    "实现约 10,800 行 Python、无第三方依赖，包含 lexer、parser、字节码编译器、参考栈 VM 和快速后端",
+    "标准库由 Bibo 自身编写，含 math、text、json、web、sqlite 等 10 个模块，附 648 个测试和 VS Code 扩展",
+    "web 工具内置请求体大小限制（默认 2 MB，超限返回 413）和 CSRF 校验，模板默认对值进行转义"
+   ],
+   "use_cases": [
+    "学习编译器、虚拟机和语言实现的完整流程，代码规模可从头读到尾",
+    "编写小型脚本和带模板、SQLite、会话的 Web 应用",
+    "配合 REPL 与土耳其语/英语文档进行语言入门教学"
+   ]
+  },
+  "sha": "bc21e99ca879",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4247,5 +4247,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "273264b6e168": {
+  "identity": {
+   "one_liner": "运行在 Go 进程内的自托管认证库，内置 OAuth 2.1 授权服务器与 MCP 授权",
+   "review": "theauth-go 是以库形式嵌入 Go 服务的认证模块，提供密码登录（Argon2id）、magic link、passkeys、TOTP、OAuth 2.1/OIDC 授权服务器、SAML SP、SCIM 及 MCP 授权（RFC 9728）。数据存储于用户自有的 SQLite/Postgres/MySQL 或内存中，MIT 协议且无托管服务。需 Go 1.26；SQLite 存储、MCP 资源服务器、DPoP、PAR 等为实验性，Postgres/MySQL 存储与 SAML/SCIM 为 beta。",
+   "highlights": [
+    "提供 OAuth 2.1 授权服务器（授权码+PKCE、refresh 轮换、客户端凭证、token exchange、动态注册），通过 mcpresource 模块实现 RFC 9728 保护资源元数据与工具 scope 守卫",
+    "支持多种登录方式：Argon2id 密码、magic links、邮件/短信验证码、12 个社交登录 provider、WebAuthn passkeys、TOTP 恢复码",
+    "以纯 http.Handler 暴露，可直接嵌入 net/http、chi、Gin、Echo、Fiber；存储支持内存、SQLite、Postgres、MySQL 或契约测试套件校验的自定义后端"
+   ],
+   "use_cases": [
+    "为 Go 应用添加登录、会话与多因素认证，用户数据保留在自有数据库中",
+    "在进程内运行 MCP 授权服务器，为 MCP 工具提供 OAuth 2.1 发现、PKCE 与 scope 防护",
+    "为企业客户提供 SSO 与用户预配场景（SAML 2.0 SP、SCIM 2.0、组织与 RBAC beta）"
+   ]
+  },
+  "sha": "273264b6e168",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aed171788efb": {
+  "identity": {
+   "one_liner": "单二进制 Rust 版 Tesla 数据记录器，兼容 TeslaMate 数据库",
+   "review": "TeslaMate-RS 是用 Rust 编写的单二进制 Tesla 数据记录工具，兼容官方 TeslaMate 的 PostgreSQL 数据库结构与加密令牌，无需 Grafana，内嵌 Web 界面与 25 个官方仪表盘。支持 TOU 电价、GPX/CSV 导出、MQTT/Home Assistant 状态。适用于已有 TeslaMate 数据、希望在树莓派或 NAS 等低内存设备上运行的用户；依赖 PostgreSQL 15–19。",
+   "highlights": [
+    "单二进制实现，内嵌 25 个官方 TeslaMate 仪表盘及月报，无需外部 Grafana 容器",
+    "兼容官方 PostgreSQL schema 与 AES.GCM.V1 加密令牌，支持迁移后回滚",
+    "支持 TOU 地理围栏电价、GPX 1.1/CSV 导出、实时 MQTT/Home Assistant 状态"
+   ],
+   "use_cases": [
+    "在树莓派、512 MB VPS 或 NAS 等低内存设备上记录 Tesla 行驶与充电数据",
+    "复用现有 TeslaMate PostgreSQL 数据库而无需重新登录",
+    "按地理围栏配置峰谷电价并计算充电成本"
+   ]
+  },
+  "sha": "aed171788efb",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

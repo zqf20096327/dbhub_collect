@@ -4099,5 +4099,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bbd8163ac9f7": {
+  "identity": {
+   "one_liner": "开源数据库后台管理系统，AI 先出原型再生成 TypeScript 页面到仓库",
+   "review": "AntelopeJS DMS 是连接 Postgres、MySQL/MariaDB 或 MongoDB 的自托管后台管理面板。开发流程为：AI 助手（运行用户自己的 Claude Code 或 Codex 账号）先在 /mockup 页面绘制原型，用户批注确认后由 Build it 一次性写入真实 TypeScript 代码到用户仓库。内置 42 个构建块、每表 14 条 API 路由，默认只读，权限精确到动作。助手仅是开发工具，不随生产运行。",
+   "highlights": [
+    "为每张表生成列表页（网格/卡片/看板/分组列表）及搜索、筛选、导出等功能",
+    "通过构建器工具生成代码，仅在项目整体可编译时才写入文件",
+    "内置登录、成员邀请、两步验证、多租户与 SaaS 模式的账户体系"
+   ],
+   "use_cases": [
+    "为现有产品数据库快速生成后台管理页面",
+    "内部工具与客户项目中可替换模块的后台基座",
+    "新项目从模板起步同时构建数据表与后台页面"
+   ]
+  },
+  "sha": "bbd8163ac9f7",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb8e4bdc2afa": {
+  "identity": {
+   "one_liner": "基于 Kysely 的类型安全数据层，提供仓库模式、查询插件与执行器拦截。",
+   "review": "Kysera 是一组 TypeScript 库（13 个包加 CLI），在 Kysely 之上提供仓库模式、函数式查询、事务助手与插件拦截，支持软删除、审计、时间戳和行级安全。它把数据库 schema 和驱动的定义留给使用者，源码接口即为唯一事实；原始 Kysely 实例和裸 SQL 会绕过执行器拦截。适用于已采用 Kysely、需要结构化数据访问层的 TypeScript 服务，支持 PostgreSQL、MySQL、SQLite 和 MSSQL，需 Node.js 22+ 或 Bun 1.0+，以 Kysely 为 peer dependency，从 registry.omnitron.dev 安装。",
+   "highlights": [
+    "提供 @kysera/executor 共享执行层，按固定优先级顺序拦截查询构建器，插件含 soft-delete、audit、timestamps、rls",
+    "包含仓库模式（@kysera/repository）与函数式 DAL（@kysera/dal），支持带 savepoint 的事务、upsert、原子状态转换和 Zod 验证适配器",
+    "支持 PostgreSQL/MySQL/SQLite/MSSQL 四种方言，迁移运行器带咨询锁与 sha256 校验，CLI 提供 doctor、live-DB 代码生成和 RLS DDL 生成"
+   ],
+   "use_cases": [
+    "已使用 Kysely 的 TypeScript 服务需要软删除、审计历史或行级安全等横切数据操作",
+    "多数据库（PostgreSQL、MySQL、SQLite、MSSQL）项目需要统一的分页、错误解析与迁移管理",
+    "需要通过 CLI 从现有数据库生成类型化 Database 接口或做迁移校验与环境诊断的团队"
+   ]
+  },
+  "sha": "fb8e4bdc2afa",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f3ccaf1661f": {
+  "identity": {
+   "one_liner": "将 Hermes Agent 接入 Nextcloud Talk 的自托管机器人桥接服务",
+   "review": "该项目是一个连接 Nextcloud Talk 与 Hermes Agent 的桥接程序，用 Python 编写，支持 Docker、systemd 和 AppAPI 部署。管理员配置 Hermes 模型、用户/房间/工具权限后，授权用户可在 Talk 房间中发送自然语言请求并跟进。需自备 Hermes 安装、HTTPS 路由和 Talk bot webhook；语音转录、PDF 处理、持久记忆等均为可选功能，需额外依赖；原生 Gateway 集成处于实验阶段。",
+   "highlights": [
+    "通过 Talk bot webhook 收发消息，支持按房间排序的后台任务队列、进度通知和任务状态查看命令",
+    "支持可配置的用户/房间/档案/工具权限，受保护操作需经认证用户批准；可选 SQLite 记忆、语音转录（ffmpeg+whisper.cpp）、PDF 文本提取（Poppler）",
+    "提供源码、systemd、Docker、AppAPI 安装方式，以及实验性的原生 Hermes Gateway 适配器和可选的 Team Mode"
+   ],
+   "use_cases": [
+    "自托管 Nextcloud 的个人或团队在 Talk 房间内向 AI 助手提问、跟进对话",
+    "通过语音消息或上传 PDF 触发转录与文本提取类请求",
+    "由管理员配置权限后，在指定房间内执行已授权工具任务与定时通知推送"
+   ]
+  },
+  "sha": "7f3ccaf1661f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef065f1848f7": {
+  "identity": {
+   "one_liner": "通过 Discord 远程控制 Antigravity/Codex CLI 的 Python 网关",
+   "review": "该项目是一个运行在 Discord 上的网关机器人，用于远程调用 Google Antigravity CLI（agy）与 OpenAI Codex CLI（codex）。每个 Discord 频道在 state.json 中保存独立的 conversation_id 以维持会话连续，支持实时流式回复、双向文件附件传输、MCP 记忆服务及 SQLite FTS5 历史检索。需 Python 3.11+、宿主机已安装并登录对应 CLI，经 setup.sh 安装后可用 systemd 服务后台运行。",
+   "highlights": [
+    "支持通过专用频道或 DM 远程控制 Antigravity CLI（agy）与 OpenAI Codex CLI（codex），每个频道维护独立 conversation_id 实现持久会话",
+    "提供实时流式输出（超 2000 字符自动拆分）、双向文件/图片附件传输，并包含针对 .env 和私钥文件的安全拦截",
+    "内置 MCP 记忆服务器与 SQLite FTS5 会话检索（/search）、会话压缩（/compact）、模型切换（/model）、配额查询（/usage）等命令"
+   ],
+   "use_cases": [
+    "在手机或桌面 Discord 上远程操控主机上的 Antigravity/Codex CLI 执行任务",
+    "多服务器、多频道场景下需要按频道隔离持久会话的机器人部署",
+    "需要搜索历史会话、跨会话共享记忆文件（SOUL.md/MEMORY.md 等）的 AI 代理使用场景"
+   ]
+  },
+  "sha": "ef065f1848f7",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44e11915c102": {
+  "identity": {
+   "one_liner": "开源虚拟筹码扑克平台，含游戏服务器、网页与桌面客户端",
+   "review": "OpenPoker 提供运行在线扑克室所需的组件：游戏服务器、Web/手机应用和 macOS 桌面应用，支持德州、奥马哈、Short Deck 等玩法及轮盘、二十一点等娱乐场游戏，全部使用无现金价值的 Play Money。面向玩家、俱乐部组织者与插件创作者三类用户。技术栈为 React 19 + Node.js + SQLite，需 Node.js 26+ 与 pnpm 运行，许可证为 AGPL-3.0-only。",
+   "highlights": [
+    "服务端负责发牌、结算与余额变动，所有余额变更通过事务性账本，客户端仅渲染结果",
+    "支持 Hold'em、四/五/六张底牌的底池限制奥马哈、Short Deck、Fast Fold 等玩法，以及锦标赛、俱乐部私局和插件市场机制",
+    "基于 React 19 + TypeScript + Vite 的客户端，Node.js 游戏服务器使用 WAL 模式 SQLite，通过 Traefik 提供 HTTPS 与 WebSocket"
+   ],
+   "use_cases": [
+    "本地运行沙盒环境体验或自建扑克俱乐部页面，托管私人现金桌与锦标赛",
+    "以 Play Money 免费游玩扑克与娱乐场游戏，包括手机浏览器或安装应用",
+    "开发者基于插件市场构建游戏、主题或工具并提交贡献"
+   ]
+  },
+  "sha": "44e11915c102",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

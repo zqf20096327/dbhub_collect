@@ -4448,5 +4448,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4e212ea8f0c9": {
+  "identity": {
+   "one_liner": "本地零依赖的 AI 代理长期记忆库，单 SQLite 文件存储，写入时不调用 LLM。",
+   "review": "Teresis 是一个开源记忆提供组件和 MCP 服务器，将事实以键值槽位形式保存在本机单个 SQLite 文件中，更新时保留历史版本。它面向 Hermes Agent、Claude Code、Codex、Cursor 等 MCP 客户端及自建脚本，可通过 MCP、HTTP、CLI、Python API 访问。默认无外部依赖、无需 API 密钥，可选 Ollama 等嵌入服务实现语义搜索，另有可选的 C++ mmap 引擎。",
+   "highlights": [
+    "写入记忆不调用 LLM，键值槽位更新时旧值保留在历史中，支持 --as-of 与按日期范围召回",
+    "提供 BM25 词干检索加 trigram 容错匹配，可通过 TERESIS_EMBED 接入 Ollama 或 OpenAI 兼容服务实现语义检索",
+    "多个代理通过 WAL 模式并发读写同一文件；存储前自动脱敏 API 密钥、令牌等敏感内容，并附带本地 Web 界面 Studio 用于检查、对比冲突和恢复历史版本"
+   ],
+   "use_cases": [
+    "让多个编码助手（Claude Code、Codex、Cursor 等）共享同一份本地长期记忆文件",
+    "为键控事实（如数据库版本、会议地点变更）维护最新值与历史时间线",
+    "通过 teresis sessions sync 索引本地 Hermes、Claude Code、Codex 会话记录，在任务中途切换代理时回溯此前请求与回复"
+   ]
+  },
+  "sha": "4e212ea8f0c9",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

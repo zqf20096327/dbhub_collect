@@ -3827,5 +3827,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b76e4e9957e": {
+  "identity": {
+   "one_liner": "面向 Text-to-SQL 的模式选择库，按调用者权限裁剪送入 LLM 的表清单",
+   "review": "schemagate 是一个 Python 库（PyPI 包 schemagate），用于在把数据库模式送入 LLM 提示词之前，按调用者的身份与授权先过滤表清单，使无权限的表不进入提示词。它以 BM25 加哈希嵌入器离线运行选择器，本身不调用模型；支持 Postgres、Oracle、MySQL、SQL Server 和 SQLite，可集成 LangChain、LlamaIndex、MCP 或其他 SQL agent。README 提供基准数字与 hosted 版本 schemagate.app；无 API key 时可输出提示词供手动粘贴。代码有专利申请中标注（US 64/183,987）。",
+   "highlights": [
+    "按调用者 Principal/角色过滤表目录，无权限表不出现在提示词中；支持 Postgres、Oracle、MySQL、SQL Server、SQLite",
+    "选择器为 BM25 加哈希嵌入器，离线运行且不调用模型；可选启用连接图加权（Catalog.join_weight）",
+    "提供 CLI（demo/select/studio 命令）、浏览器版选择器，以及 LangChain、LlamaIndex、MCP 集成路径"
+   ],
+   "use_cases": [
+    "为 SQL agent（LangChain、MCP、GitHub Copilot/Claude Code 等）生成受限提示词，按用户权限裁剪表清单",
+    "大模式数据库下的 Text-to-SQL 提示词长度控制，减少每次调用携带的 schema token",
+    "需要在模型看到 schema 之前就应用身份隔离的场景（与运行时 RLS/VPD 配合）"
+   ]
+  },
+  "sha": "2b76e4e9957e",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b7767e3ca3b": {
+  "identity": {
+   "one_liner": "自托管的多智能体编排 Hub，基于 Node.js 与 SQLite，零 npm 依赖",
+   "review": "a2a-hub 是一个自托管的多智能体编排服务，用于将 Claude Code、Cursor、Codex 等本地 CLI 与云端 Agent 接入统一的任务面板。它仅依赖 Node.js >= 24 内置的 node:sqlite，通过纯出站的 40 秒 HTTP 长轮询实现跨机器通信，无需开放入站端口；任务遵循 A2A 八状态生命周期，支持 OAuth 2.1 PKCE 的 MCP 接入和 owner 审批门控。安装方式包括脚本、Docker 与 Railway 部署，附 ah 命令行管理工具。",
+   "highlights": [
+    "自动发现 28+ 本地编码 CLI，提供并发池（默认 maxConcurrent = 4）与按 (context_id, worker_key) 的 --resume 串行化",
+    "提供 19 个原生 MCP 工具，支持 Streamable HTTP、OAuth 2.1 PKCE、outputSchema 校验及 hub://files/<id> 文件附件",
+    "采用单一 SQLite WAL 数据库（14 表 + FTS5）与 outbound-only 40s 长轮询架构，内置 Web 控制台与 ah CLI"
+   ],
+   "use_cases": [
+    "将多台计算机上的本地编码 CLI 与云端 Agent 统一接入一个任务面板进行任务分发",
+    "通过 `ah task create`、Web 控制台或 MCP 调用向多个 Agent 并行下发任务",
+    "使用 ah schedule 运行 Hub 调度的周期性工作流，或上报外部 cron/bot 执行结果并接收失败提醒"
+   ]
+  },
+  "sha": "1b7767e3ca3b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13962d540f6b": {
+  "identity": {
+   "one_liner": "自托管的 Kubernetes PaaS，通过 SSH 在自有服务器上创建和管理集群",
+   "review": "Velrod 是一个以 Docker Compose 方式部署在自有 Linux 服务器上的 Kubernetes PaaS，通过 SSH 操作 apt 系服务器：用 kubeadm 从零创建集群、接入已有 kubeadm 集群、执行节点检查修复、升级与回滚、证书续期，并从容器镜像部署应用到 Web 仪表盘管理。支持 Kubernetes 1.35–1.37、containerd 或 CRI-O、Flannel 或 Cilium。项目处于早期开发阶段，账户可在目标服务器上以 root 执行命令，需置于防火墙或 VPN 之后。",
+   "highlights": [
+    "支持通过 kubeadm 引导创建集群、接入已有 kubeadm 集群，涵盖 Kubernetes 1.35 至 1.37，可选 containerd 或 CRI-O 运行时与 Flannel 或 Cilium 网络",
+    "提供可视化画布的项目管理、公私镜像部署、带自动回滚的发布、分阶段配置、持久卷、自动 HTTPS 自定义域名与实时日志",
+    "以 Docker Compose 部署（含 Postgres），提供 REST API 与 OpenAPI 契约，容器镜像附带构建来源、SBOM 和签名证明"
+   ],
+   "use_cases": [
+    "在自己的 apt 系 Linux 服务器上从零搭建并长期维护 Kubernetes 集群，包括升级、证书续期与回滚",
+    "在自托管环境中从公开或私有容器镜像部署应用，并通过 Web 仪表盘查看日志与指标",
+    "对接已有 kubeadm 集群，进行节点增删、问题检查修复与升级管理"
+   ]
+  },
+  "sha": "13962d540f6b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e450e132c0b5": {
+  "identity": {
+   "one_liner": "全栈健康应用：引导式练习序列加私密周记，含45分钟可重置演示。",
+   "review": "WellTune 是一个用于短引导练习的全栈健康应用，用户选择专注主题与时长，组合练习序列并播放，同时记录每周练习日志。面向个人使用者，提供匿名注册（用户名+15位以上口令，不收集邮箱）与隔离演示账户。技术栈为 React 18、TypeScript、Express 5 与 MySQL/TiDB，支持本地 Windows 原生运行器或 Docker Compose 部署。不含医疗功能，演示记录不转入正式账户。",
+   "highlights": [
+    "提供引导式练习播放、暂停/恢复计时控制与每周练习日历记录",
+    "支持本地原生运行器与 Docker Compose 两种部署方式，首次启动自动生成凭据、应用迁移并预置12个引导练习",
+    "使用 HttpOnly cookie 与 salted scrypt 认证，练习记录持有独立快照，删除源练习不影响已存记录"
+   ],
+   "use_cases": [
+    "个人短时段引导练习与每周练习记录",
+    "无需注册的45分钟隔离产品演示体验",
+    "本地开发环境中 MySQL/TiDB 相关功能的教学与复现"
+   ]
+  },
+  "sha": "e450e132c0b5",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

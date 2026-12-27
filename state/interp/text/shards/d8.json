@@ -4492,5 +4492,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "944f04330a3f": {
+  "identity": {
+   "one_liner": "自托管 Git 代码托管平台，为 AI 编码代理提供检查点、溯源与安全回退。",
+   "review": "VibeGit 是运行在标准 Git 之上的自托管代码托管服务，面向使用 AI 编码代理（Codex、Claude、Cursor 等）的开发者。核心机制包括：基于临时 GIT_INDEX_FILE 的未提交工作区快照、CAS 比较交换式安全回退、存储在 refs/notes/vibe 的会话元数据（session_id/agent/model/prompt_hash，不存原始提示词）、多代理隔离 worktree 与顺序执行合并队列。运行依赖 Node.js >= 24 与 Git >= 2.28，零运行时 npm 依赖，SQLite + 裸仓库存储，提供 vg CLI、HTTP API 和 16 工具的 MCP stdio 服务器；README 自述当前为单节点架构。",
+   "highlights": [
+    "支持暂存区、未暂存和未跟踪文件的非破坏性检查点快照，检查点以 refs/vibe/checkpoints 引用锚定，回退前创建 vibe/safety/* 安全分支并使用 expected_sha 比较交换更新",
+    "通过 refs/notes/vibe 以 JSON 形式记录 AI 溯源元数据（session_id、agent、model、prompt_hash），提供支持 AI 感知的 blame 视图",
+    "内置 16 工具 MCP stdio 服务器、vg CLI 与 REST API，配合标准 git http-backend 运行，原生 git clone/push/pull 与常规 Git 客户端无需插件即可使用"
+   ],
+   "use_cases": [
+    "AI 编码代理循环开发中需要捕获未提交工作区状态并在出错时安全回退的本地或服务器端工作流",
+    "多个 AI 代理并行开发同一仓库时需要分支与 worktree 隔离、合并队列顺序执行的团队场景",
+    "需要追溯代码变更的会话来源（代理、模型、提示词哈希）且不愿存储原始提示词文本的自托管代码托管部署"
+   ]
+  },
+  "sha": "944f04330a3f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4573,5 +4573,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0d8b307bc982": {
+  "identity": {
+   "one_liner": "为 Claude Code 与 Codex 提供事件溯源、类型化、本地 SQLite 的项目记忆与审计工具",
+   "review": "CogniKernel 从会话转录中提取结构化主张（决策、约束、废弃方案）存入项目本地 SQLite 库，通过 Claude Code 四个钩子和 MCP 供后续或跨工具会话检索。检索以 FTS5 BM25 为主、融合可选稠密嵌入，含 AST 骨架图。提供 why 命令追溯主张证据，支持群体代理审计。编码器约 270 MB 可选，缺失时退回词法检索；升级 0.3.0 需迁移至 schema 28。",
+   "highlights": [
+    "从转录提取类型化主张（决策/硬软约束/废弃方案）存入项目 SQLite，决策键关联并支持授权更正取代旧主张",
+    "注册 SessionStart、UserPromptSubmit、PreToolUse、Stop 四个 Claude Code 钩子，并通过 MCP 提供跨工具（Codex）读取",
+    "检索为 FTS5 BM25 与可选稠密嵌入的 RRF 融合，含类型限制的 prohibition_search 与 PageRank 排序的 AST 骨架图；群体审计追踪重复报告、独立核查与争议"
+   ],
+   "use_cases": [
+    "跨会话或跨 Claude Code/Codex 切换时恢复项目的决策、约束与已废弃方案上下文",
+    "审计多个代理的评审报告，将每条主张追溯到其证据来源与实际运行的测试",
+    "在多决策、多弯路、长期演进的项目中减少代理会话初期的定向读取次数"
+   ]
+  },
+  "sha": "0d8b307bc982",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a508f46cbf2b": {
+  "identity": {
+   "one_liner": "把本地编码会话桥接到 Slack、Discord、Telegram 聊天总部的 CLI 工具",
+   "review": "GetTomo 是一个基于 Bun/TypeScript 的 CLI，将本地运行的编码代理会话连接到 Slack、Discord 或 Telegram 中的聊天总部。用户可创建带名字、角色和私有记忆的团队成员，由 leader 拆分任务并汇总回复。状态以 POSIX 0600 文件和 SQLite 存于本地，无托管后端；终端运行时默认只读，需 --edit 才写入隔离 Git worktree。",
+   "highlights": [
+    "通过 pair <CODE>、/start 和 @GetTomo bind 将 Slack、Discord、Telegram 绑定为聊天总部，支持按成员名字和头像显示回复",
+    "提供 /whats-going-on、/daily-review、/team、/tasks 等零 token 斜杠命令，并支持在 commands.yaml 中添加自定义只读模板",
+    "支持 Paseo、Orca、Herdr、Rex、T3 Code 等运行时，团队数据以 POSIX 0600 权限的 SQLite 等本地文件存储"
+   ],
+   "use_cases": [
+    "在 Slack、Discord 或 Telegram 中查看和指挥本地机器上运行的多个编码会话",
+    "由 leader 成员（如 @engineering）拆分任务给多个 teammate 并行执行并汇总单一回复",
+    "通过隔离 Git worktree 编辑与预览式 PR 投递（gettomo deliver 到 GitHub）"
+   ]
+  },
+  "sha": "a508f46cbf2b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

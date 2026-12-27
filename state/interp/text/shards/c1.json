@@ -4116,5 +4116,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f93fa44942d2": {
+  "identity": {
+   "one_liner": "Rails 应用的 Mermaid ERD 生成 Gem，输出单个自包含 HTML 文件。",
+   "review": "该 Gem 读取 Rails 应用的 schema（表、列、键、注释与关系），生成包含 Tailwind、Mermaid 和 Vue 内联代码的单文件 HTML 查看器，可在浏览器中选择模型并导出 Mermaid 代码、SVG 或 PNG。通过 Gemfile 安装并在 Rakefile 中注册任务后运行。输出文件包含 schema 信息，分享时应与 schema 本身同等对待；支持 Rails 5.2–8.1。",
+   "highlights": [
+    "生成约 4 MB 的单个自包含 HTML 文件，前端依赖全部内联，可离线打开",
+    "支持通过 mermaid_erd:print 任务将 erDiagram 源码输出到 stdout 以接入其他工具",
+    "提供 ignore_tables 正则过滤和 viewer_defaults 默认视图配置，查看器支持 12 种界面语言"
+   ],
+   "use_cases": [
+    "为 Rails 项目生成数据库实体关系图文档，供开发团队在浏览器中查看和筛选模型",
+    "将生成的 HTML 文件分享给没有 Rails 环境的人员，或部署到 Web 服务器供访问",
+    "通过 print 任务配合 mmdc 等工具将 ERD 源码转换为 SVG 等格式"
+   ]
+  },
+  "sha": "f93fa44942d2",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68f767891607": {
+  "identity": {
+   "one_liner": "Rust 嵌入式键值存储，每 5 毫秒同步落盘，兼作 AI 代理长期记忆库",
+   "review": "kiban-omega 是 Rust 编写的嵌入式键值存储，同时面向 AI 代理记忆场景：搜索合并向量、BM25、实体图与时间四路信号，支持双时态过滤与删除。热层采用 64 字节 pocket 槽位的无锁哈希表，每 5 毫秒记录窗口内键的最终值。热层仅支持带 AVX2 的 Linux x86-64；Python 侧提供 MCP 服务器与 PyPI 预编译包。",
+   "highlights": [
+    "两级存储设计：无锁哈希表热层加有序索引冷层，每 5 毫秒日志记录每个键的最终值",
+    "代理记忆搜索合并向量（TurboQuantIndex）、BM25、PageRank 实体图与时间信号，权重可配置",
+    "支持双时态时间旅行过滤、真删除后清除文件文本、提供 durability token 确认落盘"
+   ],
+   "use_cases": [
+    "为 Claude Code 等 AI 代理提供进程内长期记忆，无需独立服务器",
+    "需要持久化高频键值读写的嵌入式场景",
+    "多会话共享记忆库，配合 Ollama 本地嵌入模型进行语义检索"
+   ]
+  },
+  "sha": "68f767891607",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35eac8246da0": {
+  "identity": {
+   "one_liner": "基于 Vue 3 与 Firebase 的离线优先私人日志 PWA",
+   "review": "Tidbits 是一个用于记录日常小事的私人日志应用，以可安装 PWA 形式运行，支持离线读写，联网后通过用户自己的 Firebase 项目同步。技术上采用 Vue 3、Pinia、Vue Router、Vite，后端使用 Google 登录、Firestore 与 Firebase Hosting，无自建服务器。需注意条目非端到端加密，Firebase 项目管理者可在控制台读取内容；JSON 导出目前不能重新导入。",
+   "highlights": [
+    "支持快速记录时刻：笔记或对话形式，可附引用、地点、时段与标签；图片上传前在本地压缩并去除位置数据",
+    "离线优先：断网可读写，恢复联网后同步；可选 4 位 PIN 应用锁（仅存设备端加盐哈希）",
+    "支持按日分组的 Timeline、标签/地点/渠道筛选、月度热力图，以及 JSON 导出与 Gmail 草稿形式的导入"
+   ],
+   "use_cases": [
+    "在手机上随时记录对话片段、地点、照片等日常小事，离线也能写入",
+    "自建 Firebase 项目部署，通过 Firestore 安全规则实现按用户隔离的私人日志",
+    "从既有日志（如 Gmail 草稿形式保存的记录）导入并集中管理"
+   ]
+  },
+  "sha": "35eac8246da0",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

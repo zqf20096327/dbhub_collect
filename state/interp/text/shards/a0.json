@@ -4400,5 +4400,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6bfb9ddf8ace": {
+  "identity": {
+   "one_liner": "基于 Plaid API 的命令行工具，将银行和信用卡交易同步到本地 SQLite 数据库。",
+   "review": "plaid-sync 是一个用 Python 3 编写的命令行程序，通过 Plaid API 获取银行和信用卡的交易与余额数据并写入本地 SQLite 数据库。它内置简易 webserver 处理 Plaid Link 流程，用于新账户链接和凭证刷新；默认使用 Plaid 的 cursor-based /sync 接口，也可通过 --date-range-sync 按日期区间同步。作者本人将数据转成 beancount 日志配合 Fava 使用，数据也可直接用 SQLite JSON 查询语法检索。受 Plaid 低层套餐限制，无法同步投资或贷款类账户交易；安装方式为克隆仓库并手动配置依赖，尚未提供 pip 安装。",
+   "highlights": [
+    "同步银行/信用卡交易和余额到本地 SQLite 数据库，支持 cursor-based /sync 与日期区间两种同步方式",
+    "内置简易 webserver 处理 Plaid Link 流程，支持新账户链接、凭证刷新和向已有登录添加新账户",
+    "支持通过账户掩码或 account_id 在配置中过滤要存储的账户，过滤不匹配时输出警告"
+   ],
+   "use_cases": [
+    "查询个人消费数据（如外出就餐频率、杂货支出、特定商家消费记录）",
+    "将交易数据处理为 beancount 日志文件，配合 Fava 或 beancount Python API 使用",
+    "需要本地保存并自主查询银行交易数据的工作流"
+   ]
+  },
+  "sha": "6bfb9ddf8ace",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3a474af0db0": {
+  "identity": {
+   "one_liner": "Antigravity 本地遥测与配额监控工具，只读 SQLite 分析账单",
+   "review": "AgyMate 是面向 Antigravity 用户的本地伴侣工具，以严格只读模式（mode=ro + query_only）读取本地 SQLite 数据，通过本地回环接口提供实时配额监控、上下文增长检查、按项目维度的等价 API 成本聚合，并支持 Markdown 导出、多配置文件隔离和原生 MCP App。以单一纯 Go 二进制分发，覆盖 macOS/Linux（Tier 1）与 Windows（Beta）。",
+   "highlights": [
+    "以只读模式读取本地 Antigravity SQLite 数据库，仅与 127.0.0.1 回环接口通信，不修改官方客户端二进制",
+    "聚合按项目工作区、模型、账号维度的等价 API 成本（USD/CNY）与订阅 ROI，支持通过 pricing.json 自定义模型费率",
+    "导出 Digest/Full Markdown 会话与 Handoff Prompt，配额警报支持 Telegram 及 Slack/Discord/飞书/钉钉等 Webhook"
+   ],
+   "use_cases": [
+    "监控 Antigravity 账号的 5 小时/每周配额消耗与燃尽速率，接收低配额和恢复通知",
+    "按项目工作区查看等价 API 成本与 Pro/Ultra 订阅 ROI 统计",
+    "在多账号或多项目场景下使用隔离沙箱配置文件管理不同环境"
+   ]
+  },
+  "sha": "b3a474af0db0",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04069b2cf945": {
+  "identity": {
+   "one_liner": "将大学课程文档转为课程、抽认卡与复习计划的自托管学习平台，AI 回答附来源页引用",
+   "review": "StudyFlow AI 是一个自托管 Web 应用，用于把用户上传的 PDF、扫描件和照片整理为模块、章节和课程，并生成抽认卡、测验与考前复习计划。技术栈为 Node.js 20+、Express 5、SQLite 与 React 19，AI 功能依赖 Claude API 密钥（配置于服务器端，浏览器不接触密钥）。界面支持法语、英语和阿拉伯语（RTL），可作为 PWA 安装到手机。部署需持久化磁盘，data/ 目录需自行备份。",
+   "highlights": [
+    "AI 回答附带课程源页链接，AI 被要求在课程未覆盖时说明而非编造",
+    "抽认卡基于课程内定义生成，按间隔重复算法复习",
+    "提供考前 3 天的 Rattrapage 复习计划，含倒计时与优先级排序"
+   ],
+   "use_cases": [
+    "将大学课程的 PDF、讲义、扫描件统一整理为可搜索的课程库",
+    "考前复习：生成测验、限时模拟考试和最后几天的复习计划",
+    "个人或小范围自托管部署（通过 Tailscale Funnel 或带持久磁盘的容器主机）"
+   ]
+  },
+  "sha": "04069b2cf945",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

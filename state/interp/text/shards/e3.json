@@ -4454,5 +4454,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d2b4444cff00": {
+  "identity": {
+   "one_liner": "单容器自托管的 GreenCloud 促销 KVM 库存监控工具，轮询抓取并发 SMTP 补货邮件。",
+   "review": "这是一个面向想抢购 GreenCloud 低价 KVM 促销机的个人用户，用 Go 编写、以单个 scratch 容器运行的库存监控工具。它定期抓取商品页并以 span.qty 节点为库存依据，遇 Cloudflare 挑战或限流即暂停采集并发告警，不自动下单；内置 SQLite 存储、Web 看板、SMTP 通知、代理池轮询与访问鉴权，镜像目标不超过 50 MB。",
+   "highlights": [
+    "单进程容器同时提供后台轮询、SQLite 存储与 Web 看板，页面每 5 秒刷新",
+    "防误报机制：仅以页面 qty 节点判定库存，异常响应整轮拒收，同一补货事件只发一封邮件",
+    "支持 http/https/socks5 代理池轮询与故障切换，SMTP 密码与代理密码经 AES-256-GCM 加密存储"
+   ],
+   "use_cases": [
+    "个人自托管监控 GreenCloud Budget KVM 促销机库存并通过邮件接收补货提醒",
+    "需要通过代理池轮询出口 IP 进行抓取的场景",
+    "需要本地留存库存变动历史、发信记录与系统日志供事后排查"
+   ]
+  },
+  "sha": "d2b4444cff00",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

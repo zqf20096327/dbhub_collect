@@ -52271,5 +52271,1386 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "6d842ef7b5b7+2": {
+  "fn": "muimsd/tilefeed",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "CI",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    13,
+    4,
+    13
+   ],
+   [
+    "replace",
+    13,
+    22,
+    13,
+    14,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    28,
+    14,
+    20
+   ],
+   [
+    "replace",
+    28,
+    29,
+    20,
+    21,
+    [
+     "|Tool|Approach|How tilefeed differs|"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    21,
+    22
+   ],
+   [
+    "replace",
+    30,
+    34,
+    22,
+    26,
+    [
+     "|**pg_tileserv**|Serves tiles on-the-fly from PostGIS, no caching or pre-generation.|tilefeed pre-generates tiles into MBTiles for predictable latency and CDN-friendly serving.|",
+     "|**Martin**|Full-featured tile server with many backends, but more complex to deploy.|tilefeed is a focused pipeline that generates, serves, and incrementally updates MBTiles.|",
+     "|**t-rex**|Similar pre-generation approach but tightly coupled to its own built-in HTTP server.|tilefeed decouples generation from serving — use the built-in server or bring your own.|",
+     "|**Tippecanoe cron**|Periodic full re-runs via cron or CI. Misses real-time updates and wastes work.|tilefeed adds incremental updates via PostgreSQL LISTEN/NOTIFY, regenerating only affected tiles.|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    38,
+    26,
+    30
+   ],
+   [
+    "replace",
+    38,
+    41,
+    30,
+    33,
+    [
+     "- Four generation backends: Tippecanoe, GDAL (ogr2ogr), the native Rust MVT encoder, and in memory",
+     "- Memory backend: `generation_backend = \"memory\"` reads each layer from PostGIS once and cuts every tile from RAM in parallel, within a memory budget (with a fallback to native or Tippecanoe when the data doesn't fit), holding low-zoom tiles to a size and feature limit; `generation_backend = \"auto\"` (recommended) builds in memory when the data fits and by chunks or tile by tile when it doesn't, with as many tiles at once as memory allows; it can also pre-build an on-demand source's low zooms in the background",
+     "- Tiles on demand: `generation_backend = \"on_demand\"` skips generation and renders each tile from PostGIS the first time it is requested, for datasets too large to tile up front"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    33,
+    34
+   ],
+   [
+    "replace",
+    42,
+    44,
+    34,
+    36,
+    [
+     "- Sources at runtime: an opt-in admin API adds, replaces and removes sources while `serve` runs, each with its own database role and NOTIFY channel, for one process serving many tenants",
+     "- Per-layer zoom ranges (`min_zoom`/`max_zoom`) within a source, honoured by every backend and by incremental updates"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    36,
+    37
+   ],
+   [
+    "replace",
+    45,
+    51,
+    37,
+    43,
+    [
+     "- Watching source files: a source read from a GeoPackage, shapefile or other file through OGR_FDW regenerates when the file changes (`watch_files`)",
+     "- TLS to PostgreSQL (`sslmode`, `sslrootcert`) for managed databases such as Supabase, Neon, RDS and Cloud SQL",
+     "- Built-in HTTP tile server with ETag caching, CORS, configurable `Cache-Control`, and TileJSON 3.0.0",
+     "- Map preview at `/`: every source on a MapLibre map, framed on the data, with feature popups and live updates as rows change",
+     "- In-memory tile cache for `serve`, cleared tile by tile as updates land, and per source when another process writes the MBTiles",
+     "- Derived geometry layers: auto-generated label points (point on surface, centroid, or your own point column) and boundary lines from polygons"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    43,
+    46
+   ],
+   [
+    "replace",
+    54,
+    59,
+    46,
+    51,
+    [
+     "- Storage backends: local copy, S3, Mapbox Studio, custom command",
+     "- Webhook notifications with HMAC-SHA256 signing and configurable cooldown",
+     "- Server-Sent Events (`GET /events`) for live tile refresh in frontends, optionally filtered to the map's viewport so a client only hears about changes it can see",
+     "- Prometheus metrics (`GET /metrics`) for tile serving, generation, updates, webhooks, and publishing",
+     "- PMTiles export for static hosting on S3/R2/any CDN — no tile server needed"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    69,
+    51,
+    61
+   ],
+   [
+    "replace",
+    69,
+    72,
+    61,
+    64,
+    [
+     "- PostgreSQL with PostGIS extension",
+     "- Tippecanoe — only if using `generation_backend = \"tippecanoe\"` (default)",
+     "- GDAL — only if using `generation_backend = \"gdal\"`"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    121,
+    64,
+    113
+   ],
+   [
+    "replace",
+    121,
+    122,
+    113,
+    114,
+    [
+     "Requires Rust 1.70+ and `protoc` (protobuf compiler)."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    127,
+    114,
+    119
+   ],
+   [
+    "replace",
+    127,
+    133,
+    119,
+    120,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    137,
+    120,
+    124
+   ],
+   [
+    "replace",
+    137,
+    138,
+    124,
+    125,
+    [
+     "Download from GitHub Releases:"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    125,
+    126
+   ],
+   [
+    "replace",
+    139,
+    140,
+    126,
+    127,
+    [
+     "|Platform|Binary|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    127,
+    128
+   ],
+   [
+    "replace",
+    141,
+    146,
+    128,
+    133,
+    [
+     "|Linux x86_64|`tilefeed-x86_64-unknown-linux-gnu`|",
+     "|Linux ARM64|`tilefeed-aarch64-unknown-linux-gnu`|",
+     "|macOS Apple Silicon|`tilefeed-aarch64-apple-darwin`|",
+     "|macOS Intel|`tilefeed-x86_64-apple-darwin`|",
+     "|Windows x86_64|`tilefeed-x86_64-pc-windows-msvc`|"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    157,
+    133,
+    144
+   ],
+   [
+    "replace",
+    157,
+    165,
+    144,
+    145,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    190,
+    145,
+    170
+   ],
+   [
+    "replace",
+    190,
+    191,
+    170,
+    171,
+    [
+     "Feature ids."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    198,
+    171,
+    178
+   ],
+   [
+    "replace",
+    198,
+    241,
+    178,
+    179,
+    [
+     "…（43 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    243,
+    179,
+    181
+   ],
+   [
+    "replace",
+    243,
+    244,
+    181,
+    182,
+    [
+     "See full configuration reference for all options."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    251,
+    182,
+    189
+   ],
+   [
+    "replace",
+    251,
+    258,
+    189,
+    190,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    276,
+    190,
+    208
+   ],
+   [
+    "replace",
+    276,
+    284,
+    208,
+    209,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    297,
+    209,
+    222
+   ],
+   [
+    "replace",
+    297,
+    298,
+    222,
+    223,
+    [
+     "admin API reference for the endpoints, JSON shapes, status"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    302,
+    223,
+    227
+   ],
+   [
+    "replace",
+    302,
+    303,
+    227,
+    228,
+    [
+     "|Doc|Description|"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    304,
+    228,
+    229
+   ],
+   [
+    "replace",
+    304,
+    313,
+    229,
+    238,
+    [
+     "|Configuration Reference|All config fields, sections, and generation backends|",
+     "|Tippecanoe Settings|Fine-tuning Tippecanoe tile generation|",
+     "|Memory Backend|Generating in memory: `auto`, budgets, jobs, tile limits, pre-building on-demand sources|",
+     "|Tile Serving|Built-in HTTP server, SSE, webhooks, and external alternatives|",
+     "|Admin API|Adding, replacing and removing sources at runtime|",
+     "|Metrics|Prometheus metrics, scrape setup, and example queries|",
+     "|PMTiles Export|Single-file archives for static hosting|",
+     "|Derived Layers|Auto-generated label points and boundary lines|",
+     "|OGR_FDW Integration|Using external data sources via PostgreSQL FDW|"
+    ]
+   ],
+   [
+    "equal",
+    313,
+    324,
+    238,
+    249
+   ],
+   [
+    "replace",
+    324,
+    325,
+    249,
+    250,
+    [
+     "Notifications sent while the LISTEN connection is down are lost, so after reconnecting tilefeed brings every source up to date: on-demand sources drop what they rendered, generated sources are regenerated and swapped in while their current tiles are served (updates made meanwhile held and applied on top), and admin sources serving a file have their stored tiles redrawn. No restart needed; see After a lost connection."
+    ]
+   ],
+   [
+    "equal",
+    325,
+    327,
+    250,
+    252
+   ],
+   [
+    "replace",
+    327,
+    330,
+    252,
+    253,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    253,
+    254
+   ],
+   [
+    "delete",
+    331,
+    332,
+    254,
+    254
+   ],
+   [
+    "equal",
+    332,
+    333,
+    254,
+    255
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "611726b5c978+2": {
+  "fn": "kopper42/simmer",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "The home screen: recipe cards with pictures, tags and a search box"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    12,
+    10,
+    12,
+    [
+     "|A recipe: ingredients with tick boxes, steps with highlighted ingredients, cookware and timers|Cooking view on a phone: one step at a time, in large type|",
+     "|The optional meal plan: a week of recipes, leftovers and notes by day, and a shelf of meals without a day|The optional shopping list on a phone: what to buy, by aisle, with the recipes each line is for|"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    15,
+    13,
+    15,
+    [
+     "- **Plain text in git.** Each recipe is a Cooklang file. Every change",
+     " is a commit, and the collection is yours without an export."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     " step at a time on a phone or tablet."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    21,
+    18,
+    21,
+    [
+     " recipe's ingredients or your own lines, amounts of the same food are added up, and staples",
+     " you always have are left out. It can be kept in sync with Home Assistant or a CalDAV list",
+     " app. Off by default."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     " shelf for meals without a day, and a shopping list built from the week. Off by default."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    23,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     " anything between."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     " questions about a recipe, using an endpoint you name. Off by default."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    27,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     " recipes, read-only or read-write."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    33,
+    29,
+    33
+   ],
+   [
+    "replace",
+    33,
+    34,
+    33,
+    34,
+    [
+     "||Default|Or|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    34,
+    35
+   ],
+   [
+    "replace",
+    35,
+    42,
+    35,
+    42,
+    [
+     "|**Run it**|Docker|Bare metal (Linux)|",
+     "|**Recipes**|Local git: a repository on the server's disk|Any git host: GitHub, GitLab, or your own server|",
+     "|**Database**|SQLite|PostgreSQL|",
+     "|**AI**|Off|A local model or a frontier one, through any OpenAI-compatible endpoint; presets for hosted providers|",
+     "|**Shopping lists**|Off|On in Settings, for the accounts you choose; how they work|",
+     "|**Meal plan**|Off|On in Settings, for the accounts you choose; how it works|",
+     "|**Access**|Anyone reads, a login to change|Kiosk with no login, or fully private|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    66,
+    42,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     "docs/INSTALL.md has the packages to"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    71,
+    67,
+    71
+   ],
+   [
+    "replace",
+    71,
+    72,
+    71,
+    72,
+    [
+     "you say otherwise (docs/INSTALL.md)."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    74,
+    72,
+    74
+   ],
+   [
+    "replace",
+    74,
+    75,
+    74,
+    75,
+    [
+     "<https://github.com/kopper42/simmer>. docs/AI_INSTALL.md has the exact"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    79,
+    75,
+    79
+   ],
+   [
+    "replace",
+    79,
+    84,
+    79,
+    84,
+    [
+     "- Install: Docker, Podman, a NAS, PostgreSQL, behind HTTPS, or from source",
+     "- Configure: access, login, storage, AI features, MCP, backup",
+     "- All documents",
+     "- Status and limits: version 0.x; what has and has not been tested",
+     "- Contributing and security"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    86,
+    84,
+    86
+   ],
+   [
+    "replace",
+    86,
+    88,
+    86,
+    87,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "32a7814e7894+2": {
+  "fn": "surya-koritala/Hallow",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "Hallow"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    1,
+    2
+   ],
+   [
+    "replace",
+    8,
+    11,
+    2,
+    3,
+    [
+     " Ultra-fast telemetry router that cuts observability &amp; SIEM bills up to 95%. "
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    3,
+    4
+   ],
+   [
+    "replace",
+    12,
+    21,
+    4,
+    9,
+    [
+     " CI",
+     " Apache-2.0",
+     " Rust 1.97+",
+     " #![forbid(unsafe_code)]",
+     " v0.27.0"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    26,
+    9,
+    14
+   ],
+   [
+    "replace",
+    26,
+    34,
+    14,
+    20,
+    [
+     "|Metric|Verified Result|",
+     "|:---|:---|",
+     "|**Throughput & Cloud Cost**|**14.97M spans/s** (`46.83 Gbps`, **$0.047/TB**) on `c7gn.4xlarge` (93.7% of 50G NIC); **1.11M ev/s** `syslog_udp` via 8-ring `io_uring` (`1.77×` faster / `-23.8 pp` fewer drops than Tokio); **2.53M ev/s** (ingest, 1M-event burst, ~160 B events) mixed Syslog+HEC+PII at **$0.20/TB** ingest-based (**3.2×** faster ingest speed than Vector, **13.3×** faster ingest speed / `23.6×` less CPU than Cribl Stream); **907.6k ev/s** delivered (0.25 s burst) Kubernetes CRI+PII edge tailing in **`26.7 MiB` cgroup RAM** via `--profile edge` (**15.1×** faster than Fluent Bit `v3.2.10` with lower RAM, **10.5×** faster / `8.5×` less RAM than Vector `v0.64.0`, **14.5×** faster / `6.0×` less RAM than OTel Collector `v0.167.0`, `0` OOMs at `128 MiB`).|",
+     "|**Bounded Memory & Durability**|**0 B** steady-state hot-path allocations; **491M-event 1-hr soak** inside `512 MiB` RAM (`+0.68 MiB/hr` drift, `0` OOMs). Verified live on **k3s Kubernetes Helm** (`1.92 s` forced pod `SIGKILL` HA failover), **zero-downtime rolling upgrades** (`v0.25 → v0.26`: `100.0%` sequenced delivery, `153 ms` leader handoff, `0` drops), & 6-node AWS chaos soak (**`2.70M / 2.70M`** ClickHouse WAL durability).|",
+     "|**Telemetry Volume Firewall**|**90–95%** trace cut with **100% error & slow recall** + exact RED metrics; **99.89%** metric cardinality quarantine; **99.99%** Drain log storm folding; single-pass PII redaction (Mask, SHA-256, NIST FF1 FPE).|",
+     "|**Hardening & Safety**|`#![forbid(unsafe_code)]`, **160M ASan fuzz executions** across 16 untrusted parsers (`0` crashes), **95%+ line coverage**, optional Linux `--features io-uring` and `--features fips` (FIPS 140-3).|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    37,
+    20,
+    23
+   ],
+   [
+    "replace",
+    37,
+    45,
+    23,
+    29,
+    [
+     "|Layer|Built-In Support|",
+     "|:---|:---|",
+     "|**Sources (31+)**|OTLP (gRPC, HTTP Protobuf & JSON), Prometheus Pull Scraper (K8s Pod Discovery + OpenMetrics), Host Metrics (`/proc`), Linux `systemd-journald`, K8s Events, CRI/Docker Container Log Tailer, Unix Domain Socket (`SOCK_STREAM`/`SOCK_DGRAM`), Syslog (UDP/TCP/TLS), Splunk HEC & S2S v3/v4, Datadog, Elastic Beats (Lumberjack v2) & `_bulk`, Fluentd/Fluent Bit (MessagePack), Loki, PromRW (Snappy), StatsD/DogStatsD, InfluxDB Line, Graphite, NetFlow/IPFIX, GELF, SNMP Traps, Kafka/Redpanda (+ Avro & SASL `SCRAM-SHA-256`/`512`, `OAUTHBEARER`, `AWS_MSK_IAM`), NATS JetStream, AWS CloudWatch Logs, Kinesis & S3+SQS, GCP Pub/Sub, Azure Event Hubs, Windows WEF XML & native binary `.evtx`, 10 SaaS REST Collectors (`Okta`, `CrowdStrike`, `M365`, `GitHub`, `Wiz`, `Cloudflare`, ...).|",
+     "|**Transform & Firewall**|Zero-alloc `EventTape` (JSON, KV, CSV, Syslog, CEF, LEEF, XML, multiline), compiled **`Hallow-QL` v2** (**105** builtins, `if`/`? :`/`in`, IPv4/IPv6 CIDR, URL, UA, JSON/KV, crypto, dates), OCSF/ECS/CIM presets, stateful `window_aggregate` & `correlate`, compiled OTLP `[metric_transforms]` (drop/keep/rename/relabel/downsample), single-pass PII firewall, `GeoIP2` MMDB / IOC / K8s / Cloud / Async Redis & HTTP enrichment, tail sampling, HLL cardinality firewall, SIMD Drain log folding.|",
+     "|**Destinations & Lakes (30+)**|ClickHouse (`ArrowStream`, `RowBinary` & `JSONEachRow`), OTLP (`otlp_grpc` HTTP/2 & `otlp_http`), OpenSearch & AWS CloudWatch Logs (native AWS SigV4 + IRSA/IMDSv2/ECS IAM chain), GCP Cloud Logging (auto Metadata OAuth2), Azure Monitor DCR (auto IMDS OAuth2), Elasticsearch, Splunk (HEC & S2S), Datadog (Logs & Series), Grafana Loki, Prometheus Remote Write, Kafka/Redpanda (`RecordBatch v2` Zstd, SASL `PLAIN`/`SCRAM-SHA-256`/`512`/`OAUTHBEARER`/`AWS_MSK_IAM` + TLS/mTLS), NATS, Kinesis, Pub/Sub, Event Hubs, Syslog, Snowflake, BigQuery, Microsoft Sentinel, LogScale, Google SecOps, Slack, PagerDuty, Webhooks (all with `HTTP_PROXY`/`HTTPS_PROXY`/`CONNECT` tunnel support), Tri-Signal S3/GCS/Azure Zstd Parquet + Iceberg REST + **Distributed Pipe Cold Lake Search (`hallow search --query`)** + `hallow replay`.|",
+     "|**Control Plane & Ops**|Embedded SolidJS Web Console (`:9090` standalone / `:9095` `hallow leader`, mobile drawer), Distributed Pipe Lake Search + **Scheduled Cold-Lake Alerts** (Webhook/Slack/PagerDuty) + Saved Queries + CSV/JSON Export & SVG Timechart, **Pure-Rust Kubernetes CRD Operator (`hallow operator`, `HallowPipeline`/`HallowSource`/`HallowDestination`)**, **OpenTelemetry OpAMP** server (`POST /v1/opamp`) & Fleet tab, in-browser `hallow test` runner (`POST /api/v1/test`), Visual Pipeline Builder, 8 1-click Solution Packs, Live SSE Capture & Before/After Preview, Active-Standby HA Leader (object-store CAS), Canary rollouts & 1-click Rollback, GitOps sync, RBAC + OIDC/SAML 2.0/mTLS X.509, hash-chained audit log, Vault/AWS SM/KMS/K8s secrets, zero-downtime hot-reload, `hallow doctor`, `hallow test`, `hallow migrate` (`cribl`/`vector`/`otel`/`fluent-bit`), Helm umbrella stack, Windows Service installer & Grafana dashboard.|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    29,
+    32
+   ],
+   [
+    "replace",
+    48,
+    57,
+    32,
+    33,
+    [
+     " Hallow Architecture"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    33,
+    36
+   ],
+   [
+    "replace",
+    60,
+    67,
+    36,
+    37,
+    [
+     " Hallow AWS EC2 Benchmarks vs Vector, Cribl Stream & OpenTelemetry Collector"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    37,
+    39
+   ],
+   [
+    "replace",
+    69,
+    72,
+    39,
+    40,
+    [
+     "**K8s CRD Operator & Cold-Lake Alerts (v0.27)** · **Kafka OAUTH/MSK IAM, Rolling Upgrade & Windows E2E (v0.26)** · **K8s Helm Chaos, UDP `io_uring` & Console (v0.25)** · **`Hallow-QL` v2, Dist Search & CloudWatch (v0.24)** · **Edge `--profile edge` & Auth Proof (v0.23)** · **4-Agent Edge & Tri-Signal/OpAMP (v0.22)** · **Cold Search & Metrics (v0.21)** · **Edge & Multi-Ring `io_uring` (v0.20)** · **46.8 Gbps Ceiling & 6-Node Chaos (v0.19)** · **Mixed Pipeline & 1-Hr Soak (v0.15)** · **3-Way Fan-Out & Replay** · **Multi-Protocol Sources** · **PII & Transforms** · **12M Spans/s Silicon** · OOM Storm · Cardinality Bomb · 3-Node Cluster"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    80,
+    40,
+    48
+   ],
+   [
+    "replace",
+    80,
+    87,
+    48,
+    49,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    94,
+    49,
+    56
+   ],
+   [
+    "replace",
+    94,
+    99,
+    56,
+    57,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    108,
+    57,
+    66
+   ],
+   [
+    "delete",
+    108,
+    110,
+    66,
+    66
+   ],
+   [
+    "equal",
+    110,
+    112,
+    66,
+    68
+   ],
+   [
+    "replace",
+    112,
+    116,
+    68,
+    72,
+    [
+     "- **Docs & Migration Site:** Hallow Docs, Cribl/Vector Guides & Sizing Calculator · JSON Schema · Compatibility Policy",
+     "- **Configuration:** `deploy/hallow.example.toml` · RFC-0001: Slab Arena · ADR-0002: Iceberg REST",
+     "- **Live Verification:** `./scripts/check.sh` (`>=95%` coverage) · `v0.17` Live Vendor & AWS E2E Report · CI runs live ClickHouse, Loki, Redis & S3 HA containers on every PR",
+     "- **Project:** Changelog · Contributing · Security · Apache-2.0 License"
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "9ed1271a74e7+2": {
+  "fn": "hoanganhduc/ai-agents-skills",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    8,
+    [
+     " <a href=\"https://www.buymeacoffee.com/hoanganhduc\" target=\"_blank\" rel=\"noopener noreferrer\">",
+     " Buy Me A Coffee",
+     " </a>",
+     " <a href=\"https://ko-fi.com/hoanganhduc\" target=\"_blank\" rel=\"noopener noreferrer\">",
+     " Ko-fi",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    8,
+    9
+   ],
+   [
+    "replace",
+    11,
+    17,
+    9,
+    15,
+    [
+     "Python",
+     "Platforms",
+     "Agents",
+     "Docs",
+     "Status",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    22,
+    15,
+    20
+   ],
+   [
+    "replace",
+    22,
+    23,
+    20,
+    21,
+    [
+     "> see the introductory blog post."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    52,
+    21,
+    50
+   ],
+   [
+    "replace",
+    52,
+    53,
+    50,
+    51,
+    [
+     " document parsers, public databases, and retrieval helpers"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    109,
+    51,
+    107
+   ],
+   [
+    "replace",
+    109,
+    171,
+    107,
+    169,
+    [
+     "- docs/source/index.md: docs-site landing page and",
+     " task-oriented navigation.",
+     "- docs/installation.md: install, dry-run, conflict,",
+     " and migration modes.",
+     "- docs/skills.md: skill catalog and descriptions.",
+     "- docs/artifacts.md: optional templates, instruction",
+     " docs, personas, and",
+     " entrypoint aliases.",
+     "- docs/profiles.md: selectable profiles such as",
+     " `research-core`, `full-research`, `complete-restore`, and `course-management`.",
+     "- docs/course-management.md: Classroom50, Canvas,",
+     " Google Classroom, and local roster DB agent skills (manual page).",
+     "- docs/external-dependencies.md: opt-in,",
+     " pinned host-local provisioning for the Course Management Toolkit and VNU",
+     " eOffice application packages (manual page).",
+     "- docs/dependencies.md: logical tools, current Linux/Windows extra",
+     " software, Python packages, Node packages, and manual integrations.",
+     "- docs/lean-formalization.md: ordinary Lean/Lake,",
+     " local or authorized remote execution, and separate evidence gates.",
+     "- docs/research-jobs.md: job choices, bounded recovery,",
+     " pending verification, and resumption.",
+     "- docs/lax-formalization.md: per-paper Lean/Lax",
+     " setup, independent verification, CI, secondary Zenodo archives, and migration.",
+     "- docs/lax-paper-workflow.md: executable job runbook",
+     " for a new public repository, selected Lean reuse, TeX sanitation, paper versions",
+     " and controller-bound readiness. Generated from the canonical workflow template.",
+     "- docs/paper-companion-workflow.md: job",
+     " runbook for the companion repository and website of one paper, with the",
+     " approval steps. Generated from the canonical workflow template.",
+     "- docs/lean-formalization-benchmarks.md:",
+     " dated Lean benchmark survey and the separate bounded Lax workflow test.",
+     "- docs/restore-target-contract.md: restore",
+     " target contract and evidence requirements.",
+     "- docs/workflow-overview.md: how agents, skills, runtimes, and research",
+     " tools connect during real workflows.",
+     "- docs/multi-agent-examples.md: multi-agent process examples, spawn/wait",
+     " lifecycle, and available research templates.",
+     "- docs/submission-venue-selector-plan.md: implementation plan for the",
+     " fully automated submission venue selector skill.",
+     "- docs/system-profile.md: sanitized maintainer-system profile and how local",
+     " tools map to skills.",
+     "- docs/agent-locations.md: supported agent config, skill, template, command,",
+     " persona, and tool-shim locations.",
+     "- docs/surfaces.md: generated target-surface support",
+     " states, render mechanisms, and claim basis.",
+     "- docs/local-library-profiles.md: local Zotero/Calibre",
+     " discovery, profile selection, and mutation safety rules.",
+     "- docs/audit-and-migration.md: audit output, staged migration, unmanaged",
+     " local skill handling, and Windows-native verification notes.",
+     "- docs/openclaw-integration-plan.md: gated OpenClaw integration plan,",
+     " risk fixes, and acceptance criteria.",
+     "- docs/openclaw-install-target-plan.md: restricted OpenClaw-as-install-target",
+     " policy, v2 skill-file gate, phases, and tests.",
+     "- docs/verification.md: installed-artifact verification model.",
+     "- docs/architecture.md: manifest-to-target rendering,",
+     " install modes, artifact classes, and safety boundaries.",
+     "- docs/windows.md and docs/linux.md:",
+     " platform-specific command and dependency notes.",
+     "- docs/troubleshooting.md: common install, audit,",
+     " launcher, migration, and verification cases.",
+     "- docs/uninstall-rollback.md: scoped uninstall",
+     " and rollback behavior."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    210,
+    169,
+    208
+   ],
+   [
+    "delete",
+    210,
+    211,
+    208,
+    208
+   ],
+   [
+    "equal",
+    211,
+    212,
+    208,
+    209
+   ],
+   [
+    "delete",
+    212,
+    213,
+    209,
+    209
+   ],
+   [
+    "equal",
+    213,
+    227,
+    209,
+    223
+   ],
+   [
+    "replace",
+    227,
+    228,
+    223,
+    224,
+    [
+     "for creation of `~/.chatgpt-local-coder` during an approved install. See Agent Locations."
+    ]
+   ],
+   [
+    "equal",
+    228,
+    235,
+    224,
+    231
+   ],
+   [
+    "replace",
+    235,
+    242,
+    231,
+    232,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    253,
+    232,
+    243
+   ],
+   [
+    "replace",
+    253,
+    258,
+    243,
+    244,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    262,
+    244,
+    248
+   ],
+   [
+    "replace",
+    262,
+    263,
+    248,
+    249,
+    [
+     "Windows. This checks path/layout behavior, not native mutation."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    328,
+    249,
+    314
+   ],
+   [
+    "replace",
+    328,
+    330,
+    314,
+    316,
+    [
+     " `python3 -m installer.ai_agents_skills <command> ...` are direct POSIX",
+     " entrypoints for installer CLI commands when debugging wrapper behavior."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    316,
+    317
+   ],
+   [
+    "replace",
+    331,
+    335,
+    317,
+    321,
+    [
+     " `install`, `verify`, `smoke`, `rollback`, `uninstall`, `runtime-smoke`,",
+     " `installed-runtime-smoke`, `lifecycle-test`, `list-skills`, `list-artifacts`,",
+     " `describe`, `describe-artifact`, `provision-external`,",
+     " `provision-skill-python`, `verify-skill-python`, and `docs-check`."
+    ]
+   ],
+   [
+    "equal",
+    335,
+    336,
+    321,
+    322
+   ],
+   [
+    "replace",
+    336,
+    338,
+    322,
+    324,
+    [
+     " `static-check`, `sanitize-check`, `test`, and `release-check`; run them",
+     " through `make` or `./make.ps1`, not as installer CLI commands."
+    ]
+   ],
+   [
+    "equal",
+    338,
+    407,
+    324,
+    393
+   ],
+   [
+    "replace",
+    407,
+    408,
+    393,
+    394,
+    [
+     "Browse the skill profiles."
+    ]
+   ],
+   [
+    "equal",
+    408,
+    428,
+    394,
+    414
+   ],
+   [
+    "replace",
+    428,
+    429,
+    414,
+    415,
+    [
+     "Browse the artifact profiles."
+    ]
+   ],
+   [
+    "equal",
+    429,
+    456,
+    415,
+    442
+   ],
+   [
+    "replace",
+    456,
+    457,
+    442,
+    443,
+    [
+     "Browse the complete skill catalog."
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
  }
 }

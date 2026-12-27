@@ -4169,5 +4169,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "aca364f71de8": {
+  "identity": {
+   "one_liner": "面向 AI 助手的本地求职查询技能，覆盖中国校招、实习、社招与招聘日历",
+   "review": "Job Radar 是一个通过 Skill 或本地 MCP 接入 AI 助手的求职数据查询工具，基于本地数据集检索岗位要求、来源链接与招聘日历。查询需 Python 3.11+ 环境并在支持本地工具的客户端运行；首次使用需安装命令行工具并下载数据，查询不涉及简历上传或代投。数据来自公开采集，过期条目需回原站核实。",
+   "highlights": [
+    "提供 CLI 与 stdio MCP 共九个查询工具，覆盖岗位搜索、详情、变化、公司对比、趋势、日历与统计，默认返回 JSON，支持 zh/en/ja/ko/es/fr/de/ru 八种语言摘要",
+    "内置本地数据集：截至统计时间含 384,245 条岗位记录（默认可见 301,143 条）、5,606 条招聘日历，接入 2,202 个启用来源",
+    "支持按城市、岗位类型、学历、届次过滤，可按截止日或最近观测时间排序，未写明的条件标记为“待核实”"
+   ],
+   "use_cases": [
+    "在支持本地工具的 AI 助手中以自然语言查询中国校招、实习、社招岗位的要求、截止日与投递入口",
+    "比较多个岗位的学历、出勤、时长等硬性条件，并引用招聘原文与来源链接进行核对",
+    "通过 CLI 直接检索或查看数据采集状态与统计口径"
+   ]
+  },
+  "sha": "aca364f71de8",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "813cff06d7ee": {
+  "identity": {
+   "one_liner": "Go 编写的单二进制数据库迁移工具，原生支持单 schema 与多租户迁移",
+   "review": "migrator 是用 Go 编写的数据库迁移与演进工具，支持 PostgreSQL、MySQL、MS SQL Server 和 MongoDB。它将共享迁移与租户迁移分开管理，可一次将迁移应用到所有租户 schema，并通过 create-tenant 一步新建租户，变更记录在版本历史中。提供 CLI、HTTP/GraphQL 服务和 Go 库三种运行方式，迁移文件可读取自磁盘、S3、GCS 或 Azure Blob。适用于采用 schema-per-tenant 架构的 SaaS 团队及需要在 CI/Kubernetes 中执行迁移的场景。",
+   "highlights": [
+    "将迁移文件分为 singleMigrations 与 tenantMigrations 两类，共享迁移应用一次，租户迁移应用到每个租户 schema，支持 create-tenant 一步创建新租户",
+    "以单个 Go 二进制发布（约 30 MB Docker 镜像，amd64/arm64），提供 CLI、HTTP/GraphQL 服务器（含健康检查与 Prometheus 指标）和 pkg/migrator Go 库三种使用方式",
+    "包含数据库锁、SHA-256 校验和检查与 repair、可选 *.undo.* 回退迁移、version/tenant/migration 三种事务模式，迁移文件可来自磁盘、S3、GCS 或 Azure Blob"
+   ],
+   "use_cases": [
+    "schema-per-tenant 多租户 SaaS 应用的数据库迁移与租户开通",
+    "在 Kubernetes Job、Helm hook、init container 或 GitHub Actions 等流水线中以一次性任务执行迁移",
+    "将迁移能力以 Go 库形式嵌入应用二进制（配合 //go:embed 打包迁移文件）"
+   ]
+  },
+  "sha": "813cff06d7ee",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

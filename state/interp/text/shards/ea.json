@@ -4596,5 +4596,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e90fcd66ead4": {
+  "identity": {
+   "one_liner": "嵌入应用的 PostgreSQL 模式静态检查库，检测索引与表结构反模式。",
+   "review": "pg-index-health 是一个 Java 编写的 PostgreSQL 模式检查库，扫描数据库结构以发现常见的模式级反模式。它可在单元测试和 CI 中以测试形式运行，也可在生产环境运行时收集索引、表和序列的健康数据及膨胀情况。自 0.61.0 起检查不依赖数据库驱动，通过 PgConnection 接口工作，提供 JDBC 与 R2DBC 两种连接工件，并附 Spring Boot 测试 starter。",
+   "highlights": [
+    "提供 StandardChecksOnHost / StandardChecksOnCluster 获取全部内置检查，并支持用户自定义数据库结构检查",
+    "提供 JDBC 和 R2DBC 连接工件，支持单主机与多主机 URL，可在多主机间定位主库",
+    "提供 pg-index-health-test-starter 与 pg-index-health-r2dbc-test-starter 两种 Spring Boot 测试 starter"
+   ],
+   "use_cases": [
+    "在单元/功能测试或 CI 中以标准测试方式校验数据库结构是否符合最佳实践",
+    "在生产环境运行时收集索引、表和序列的健康数据并进行膨胀监控",
+    "通过 Spring Boot starter 在应用测试中集成模式检查"
+   ]
+  },
+  "sha": "e90fcd66ead4",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35c6fab53af2": {
+  "identity": {
+   "one_liner": "自托管的 Lidarr 元数据服务器，以 Go 单二进制+SQLite 响应 Lidarr 元数据请求",
+   "review": "该项目提供一个容器，替代 Lidarr 默认调用的云端元数据服务，响应 Lidarr 所需的全部路由。数据集基于 MusicBrainz CC0 dumps 预构建（约290万艺人、440万专辑），首次启动自动下载并校验，之后可离线运行；仅当启用 -fallback 时才会向 MusicBrainz 发起实时查询。适合自托管 Lidarr、希望元数据来源可控的用户。资源占用低（空闲约14MB内存），需约9GB磁盘存放数据集。",
+   "highlights": [
+    "单个 Go 二进制读取只读 SQLite，响应以 MBID 为键的预计算 JSON，搜索基于 FTS5",
+    "支持 -dataset-refresh 定时更新数据集且不中断请求，下载失败时保留原数据集",
+    "提供 /ui 并排控制台，同时对比本服务、官方云服务与 MusicBrainz 的响应"
+   ],
+   "use_cases": [
+    "为家庭服务器上的 Lidarr 提供本地元数据来源，减少对外部服务的依赖",
+    "无法稳定访问 api.lidarr.audio 的网络环境下运行 Lidarr",
+    "需要离线运行 Lidarr 元数据查询的场景"
+   ]
+  },
+  "sha": "35c6fab53af2",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4484,5 +4484,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "32a7814e7894": {
+  "identity": {
+   "one_liner": "纯 Rust 单二进制遥测路由器，聚合日志、指标与追踪并转发至 SIEM、可观测平台或数据湖",
+   "review": "Hallow 是一个约 21 MiB 的单二进制遥测路由器，用于采集日志、指标与追踪数据，进行转换、PII 处理、采样与过滤后转发至 SIEM、可观测厂商或对象存储的 Parquet 数据湖。README 声称可削减最高 95% 的追踪量并保留全部错误数据，同时将 100% 原始遥测归档。适用于需要在数据进入付费平台前做路由与削减的运维与安全团队。支持二进制安装、Docker 与 Kubernetes Helm 部署，含嵌入式 Web 控制台与 CRD Operator。注意上述削减与吞吐数据均为 README 标注的基准结果，未经独立验证。",
+   "highlights": [
+    "支持 31+ 种来源（OTLP、Syslog、Splunk HEC、Kafka、云日志服务等）与 30+ 种目的地（ClickHouse、OTLP、Snowflake、Sentinel、S3/GCS/Azure Parquet 湖等）",
+    "内置 Hallow-QL 转换语言（105 个内置函数）、尾采样、基数防火墙、日志风暴折叠与单遍 PII 处理（Mask、SHA-256、FPE）",
+    "使用 #![forbid(unsafe_code)]，提供可选 io_uring 与 FIPS 140-3 特性；控制面包含 Web 控制台、OpAMP 服务端、Kubernetes CRD Operator、RBAC/OIDC/SAML/mTLS 与哈希链审计日志"
+   ],
+   "use_cases": [
+    "在遥测数据发送至可观测厂商或 SIEM 前进行路由、过滤、采样与 PII 处理，以控制存储与账单用量",
+    "将全部原始日志、指标与追踪以 Zstd Parquet 归档到 S3/GCS/Azure，并通过 Iceberg REST 或 `hallow search` 查询冷数据",
+    "作为日志/遥测汇聚层替代或迁移自 Cribl、Vector、OTel Collector、Fluent Bit（提供 `hallow migrate` 工具）"
+   ]
+  },
+  "sha": "32a7814e7894",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

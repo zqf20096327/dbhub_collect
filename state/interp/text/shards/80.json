@@ -4347,5 +4347,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bf1206c6f96c": {
+  "identity": {
+   "one_liner": "预装多种外部数据包装器扩展的 Postgres 镜像集合，用于跨数据源 SQL 查询。",
+   "review": "该项目将 mysql_fdw、oracle_fdw、mongo_fdw、redis_fdw 等多种 FDW 扩展编译打包进官方 Postgres 镜像，并提供集成全部 FDW 的 Datero 引擎镜像。用户可通过 CREATE EXTENSION 启用扩展、配置外部数据源凭据后，在单条 SELECT 语句中访问异构数据源。适合需要在 Postgres 内联合查询多类数据库的团队；部分镜像（如 sqlite_fdw）已标记弃用，改由 duckdb_fdw 支持替代。",
+   "highlights": [
+    "提供单个 FDW 镜像与集成全部 FDW 的 datero_engine 镜像两类构建产物",
+    "支持 MySQL、MariaDB、Oracle、SQLite、MongoDB、MSSQL、Redis、DuckDB 及任意有 JDBC 驱动的数据源",
+    "标签按 <postgres_version>_fdw<fdw_version> 命名，兼容矩阵列出各版本包含的 FDW 版本"
+   ],
+   "use_cases": [
+    "在 Postgres 中用 SQL 联合查询多种异构数据库（SQL/NoSQL）",
+    "借助 duckdb_fdw 用 SQL 查询 JSON、Excel、Parquet 等文件类型",
+    "作为 Datero 数据平台的引擎镜像，配合其 GUI 配置数据源连接与 SQL 编辑器"
+   ]
+  },
+  "sha": "bf1206c6f96c",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e4652f4c495": {
+  "identity": {
+   "one_liner": "面向单人开发团队的 .NET 全栈 Web 框架，以 C# 单一代码库实现 UI、数据与部署",
+   "review": "Rask 是构建在 ASP.NET Core 与 EF Core 之上的 .NET 全栈框架，面向独立开发者或小团队，用单一代码库、单服务器交付 Web 产品。UI 为返回 HTML 树的 C# 组件，支持服务端渲染（经 WebSocket 推送状态差异）或 WebAssembly 运行；认证、任务、邮件、缓存、Outbox 等记录存放在应用自身的 SQLite 数据库中，无需消息代理或 Redis。当前为 pre-1.0，API 可能在小版本间变动。",
+   "highlights": [
+    "提供 C# 组件模型，组件为返回 HTML 树的类，支持服务端渲染与 `--template wasm` 生成浏览器端 WebAssembly 应用两种模式",
+    "内置认证、后台任务、事务性邮件、Outbox 事件、缓存、多租户、全文检索与文件存储，均基于应用自身的 SQLite 数据库（生产默认启用 WAL 与 Litestream 备份）",
+    "CLI 提供 `rask new` / `rask dev` / `rask db` / `rask deploy` 命令，部署支持通过 SSH 将裸 VPS 配置为 Docker + 自动 HTTPS 并零停机切换"
+   ],
+   "use_cases": [
+    "单人或小团队用 C# 单一代码库开发并部署完整的 Web 产品",
+    "需要免维护消息代理、Redis 等第二服务，将任务队列、事件与缓存集中于单一 SQLite 数据库的项目",
+    "已安装 .NET SDK 的项目通过添加 Rask.Server / Rask.Wasm 包引入框架能力"
+   ]
+  },
+  "sha": "4e4652f4c495",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

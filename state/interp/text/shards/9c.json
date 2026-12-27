@@ -4622,5 +4622,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d8caa2485d56": {
+  "identity": {
+   "one_liner": "基于本地 markdown 笔记 [[wikilinks]] 图结构的 MCP 记忆服务器",
+   "review": "该工具将用户已有的 markdown 笔记文件夹（兼容 Obsidian vault）建立本地索引，通过向量搜索定位入口笔记并沿其中已写好的 [[wikilinks]] 进行图式跳转召回，供 Claude Code、Cursor、Codex 等 MCP 客户端在会话中查询。索引为本地文件，无需 API 密钥；仅读取笔记不修改。需 Python 3.12 环境，首_run 下载约 1.1 GB 搜索模型，冷启动召回超时默认 180 秒。",
+   "highlights": [
+    "以笔记中已有的 [[wikilinks]] 作为图结构，向量搜索找入口、链接跳转做关联召回",
+    "以 MCP 服务器形式接入 Claude Code、Cursor、Codex 等，亦提供 sgm-ask --ab CLI 对比直搜与链接召回结果",
+    "索引存本地 SQLite 文件，支持 [lite]（ONNX Runtime，约 155 MB）与 torch 后端，两后端索引互查兼容"
+   ],
+   "use_cases": [
+    "让编码助手在会话中检索用户自己维护的 markdown/Obsidian 笔记内容",
+    "查找仅靠向量搜索难以命中的、需经由笔记间链接跳转才能到达的笔记",
+    "本地离线索引场景：不依赖云端记忆服务且不改动原笔记"
+   ]
+  },
+  "sha": "d8caa2485d56",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "829d0c83e0a8": {
+  "identity": {
+   "one_liner": "在 SQL Server 内运行的存储过程式 AI 索引调优工具，通过自有 Azure OpenAI 端点生成并验证索引建议。",
+   "review": "该工具以单个 T-SQL 存储过程 sp_AIIndexTuner 形式部署在用户数据库中：收集索引诊断信息（缺失索引、重复与重叠索引、使用统计），发送到用户自有的 Azure OpenAI 部署，将建议写入表并可按验证结果创建索引。需要 SQL Server 2025 或支持 sp_invoke_external_rest_endpoint 的 Azure/Fabric 数据库。注意：有效载荷包含查询文本和部分列值；目前仅支持 OpenAI 模型；尚未在 Azure SQL Database 与 Fabric SQL Database 上完成实测。",
+   "highlights": [
+    "提供 @CollectOnly 模式仅收集诊断数据，不调用 AI 端点；默认模式只生成建议不改动索引，CREATE 模式才可创建已验证的新索引并支持 @AllowDropIndex、@MaxNewIndexes、@MinPriority、@MinConfidence 等阈值控制",
+    "每次运行记录到 AIIndexTuner.Run/RunLog 表，包含状态、错误信息、版本和会话信息，被中断的运行由后续运行标记为 Abandoned",
+    "提供 Uninstall.sql 完整卸载，保留工具创建的索引并可通过 UndoDDL 回滚单个索引"
+   ],
+   "use_cases": [
+    "在 SQL Server 2025 或 Azure SQL Managed Instance 上通过 SQL Server Agent 作业定期收集索引建议并入库审阅",
+    "DBA 想在应用索引变更前查看建议的优先级、置信度、理由、脚本和大小估算",
+    "仅在用户数据库范围内试点索引调优（工具拒绝系统数据库、复制分发库、SSISDB 等数据库）"
+   ]
+  },
+  "sha": "829d0c83e0a8",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

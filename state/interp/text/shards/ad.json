@@ -4120,5 +4120,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a5095b36c16a": {
+  "identity": {
+   "one_liner": "面向 SQL 数据库的隐私优先 MCP 服务器，在服务端脱敏后再交予 AI 客户端",
+   "review": "dbmcp 是一个面向 MySQL、MariaDB、PostgreSQL 和 SQLite 的 MCP 服务器，默认只读，并在服务端对查询结果做脱敏（替换为带键 token 以保持等值可比较）后再返回给 AI 客户端。它内置 51 种数据类型检测，支持按列名定义脱敏规则，提供 objects/read/write/explain 四个工具。安装支持脚本、npm、Docker、Cargo，通过 stdio 或 HTTP 传输接入 MCP 客户端。",
+   "highlights": [
+    "默认开启脱敏：邮箱、电话、银行卡号、身份证号、API 密钥等 51 种内置类型在服务端被替换为带键 token，等值保持一致，支持计数、分组与连接；可选本地模型识别人名、地名、公司名",
+    "列规则跟随数据：指定列后，别名、表达式、视图、CTE、join、union 等路径取到的值均被重写；无法证明安全的语句在执行前被拒绝",
+    "默认只读模式，隐藏 write 工具；拦截会回显受规则保护值的数据库错误，结果以不可信数据方式围栏以降低提示注入风险"
+   ],
+   "use_cases": [
+    "将 Claude Desktop、Cursor、Claude Code 等 MCP 客户端接入生产或含敏感数据的数据库，进行只读查询与分析",
+    "需要数据脱敏/GDPR 合规约束下的 AI 辅助数据访问，避免敏感值进入 AI 客户端上下文",
+    "通过 SSH 堡垒机或 HTTP 传输（含 bearer token 认证）远程访问多个数据库实例"
+   ]
+  },
+  "sha": "a5095b36c16a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "484aa750b204": {
+  "identity": {
+   "one_liner": "基于 XFS reflink 写时复制的 SQL Server 数据库分支工具",
+   "review": "SqlBranch 是一个 .NET CLI 工具，用于为开发、集成测试和 AI 代理提供可写的 SQL Server 数据库分支。它先用备份构建一次镜像（可在封存前运行脱敏脚本），之后每个分支以写时复制方式共享镜像块，创建只需数秒和约几百 KB 磁盘。依赖 Docker 与 .NET 10 SDK，运行 SQL Server Developer 版，仅监听 127.0.0.1，明确声明不用于生产数据。",
+   "highlights": [
+    "分支为镜像文件的写时复制克隆（XFS reflink），创建约 0.4 秒、约 300 KB 自有数据，实测上限 50 GB",
+    "支持从 .bak 备份、SQL 脚本构建镜像，BACPAC 与云备份 URL 为预览功能",
+    "提供 SqlBranch.Testing 包与 GitHub Action，每个测试可获得独立数据库分支，支持 reset/rm 与 --ttl 临时分支"
+   ],
+   "use_cases": [
+    "为每个开发者或 Pull Request 提供真实数据量的私有数据库分支，在 CI 中验证迁移脚本",
+    "集成测试中替代小型种子数据库，每个测试用例使用独立的全量数据副本",
+    "为 AI 代理提供可运行迁移和破坏性查询、可随时重置或删除的沙盒数据库"
+   ]
+  },
+  "sha": "484aa750b204",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

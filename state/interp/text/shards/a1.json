@@ -4005,5 +4005,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6c1926a8cc03": {
+  "identity": {
+   "one_liner": "自托管 VietQR 收款确认工具，读取本人银行账户交易并经 webhook 通知网站",
+   "review": "Mypay 是一个用 Rust 编写、内嵌 SQLite 的自托管程序：为客户生成 VietQR 码，通过登录用户自己的网银读取交易记录匹配到账，并通过 webhook 通知网站，不经过支付中介、不保管资金。提供带密码保护的 Dashboard、Webhook 重试队列、Telegram/Discord/邮件通知、模拟银行测试模式及 MCP server。README 明确说明其不使用银行官方 API，可能违反银行条款，密码以明文存于本地配置文件，Vietcombank 和 Techcombank 经真实转账验证，其余银行仅用样例数据测试。",
+   "highlights": [
+    "支持十家越南银行，Vietcombank 与 Techcombank 已完成真实转账到 webhook 的测试，其余仅以样例数据运行",
+    "Webhook 每次发送均记录，失败约一天内重试，并可在 Dashboard 手动重发",
+    "包含 MCP server，可供 Claude 等 AI 工具读取交易并生成支付请求；支持嵌入 Node.js 应用"
+   ],
+   "use_cases": [
+    "个人网站或小型电商需要在自己收款账户上确认 VietQR 转账到账",
+    "使用 Claude、Cursor 等 AI 编程工具集成支付请求 API 的开发者",
+    "希望在 Node.js 应用内嵌入收款确认而单独部署服务的场景"
+   ]
+  },
+  "sha": "6c1926a8cc03",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "859fb8558b4e": {
+  "identity": {
+   "one_liner": "本地 CLI，将五家零售商订单同步至 Monarch 并按比例分摊税费",
+   "review": "itemize 是用 Go 编写的本地命令行工具，从 Walmart、Costco、Amazon、Target 和 Home Depot 抓取订单，匹配 Monarch 中已入账的交易，按比例分摊税费后拆分为预算分类。分类先用本地规则和 SQLite 缓存，仅未见过的条目调用 LLM。适用于使用 Monarch 记账并在这些零售商购物的用户。注意它会在发布版本中收集匿名遥测，可用环境变量关闭。",
+   "highlights": [
+    "支持 Walmart、Costco、Amazon、Target、Home Depot 五家零售商的线上与店内订单，含多账户和退款匹配",
+    "分类流程按顺序执行本地规则、SQLite 缓存，最后才调用 OpenAI/Claude 等 LLM 后端（含 Ollama 本地模型）",
+    "在 ±$0.01、±5 天容差内匹配交易，拆分时按类目小计比例分摊税费并附加明细备注"
+   ],
+   "use_cases": [
+    "将五家零售商的购物明细按条目拆分并归入 Monarch 预算分类，税费按比例分摊",
+    "通过 cron 定期同步订单，SQLite 记录已处理订单避免重复拆分",
+    "使用本地规则与缓存控制 LLM 调用成本，或完全使用本地模型离线分类"
+   ]
+  },
+  "sha": "859fb8558b4e",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "107cf9d88ca9": {
+  "identity": {
+   "one_liner": "基于 Docker 微服务的宏观经济数据分析 AI 交互仪表盘",
+   "review": "该项目以多页 Streamlit 仪表盘为前端，通过 Docker Compose 运行 FastAPI 微服务集群，提供宏观指标查询、时间序列预测、聚类分析、新闻 RAG 问答与沙箱代码执行，数据覆盖世界银行、Yahoo Finance、Binance、FRED 与 Eurostat 等来源。需 NVIDIA GPU 与 OpenAI 兼容 LLM API；首次启动需 1-2 小时下载并入库数据。",
+   "highlights": [
+    "预置 70+ 世界银行指标、90+ Yahoo Finance 代码、150+ 图表，并包含 30000+ 篇文章的新闻 RAG 语料库",
+    "通过 NVIDIA Triton 托管预测模型（ARIMA、Prophet、Chronos、XGBoost 等）与聚类模型（KMeans、DBSCAN 等）的推理",
+    "AI 聊天支持多模态输入：音频经 Whisper 转写、文档经 docling 转 Markdown、图像转发至视觉模型"
+   ],
+   "use_cases": [
+    "在本地浏览器中交互式浏览和查询世界银行、FRED、Eurostat 等宏观数据集",
+    "对宏观经济时间序列运行预测与聚类分析，并由 AI 分析师代理按需补充下载数据",
+    "基于新闻语料库进行 RAG 检索问答，并上传文档、图片或语音进行多模态分析"
+   ]
+  },
+  "sha": "107cf9d88ca9",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

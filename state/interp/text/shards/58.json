@@ -5071,5 +5071,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3ec73e33cd6a": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL + ClickHouse 的能源组合持久化数据库",
+   "review": "EnergyDB 用于持久化存储能源组合数据，将资产层级树、电网拓扑边和三维时间序列（实际值与带版本预测）存放在同一关联系统中：结构存于 PostgreSQL，数值存于 ClickHouse，元素以 UUID7 作为主键实现 Python 对象的往返持久化。提供 dry_run 结构变更预览、知识时间查询、命名空间多租户等接口。面向使用 Python 3.12+ 处理能源资产与预测数据的开发者，需部署 PostgreSQL 15+ 与 ClickHouse。",
+   "highlights": [
+    "存储资产层级、电网拓扑与三维时间序列，结构存 PostgreSQL、数值存 ClickHouse",
+    "支持 dry_run=True 预览结构变更（TreeDiff）及按知识时间的 as-of 查询",
+    "提供同步 Client 与 AsyncClient，支持 pint 单位换算与命名空间多租户视图"
+   ],
+   "use_cases": [
+    "存储风电、光伏等能源组合的资产结构与量测数据",
+    "管理带版本修订的电力预测并做 as-of 回测查询",
+    "描述资产间的线路、变压器等电网连接拓扑"
+   ]
+  },
+  "sha": "3ec73e33cd6a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af7e4bc72a7a": {
+  "identity": {
+   "one_liner": "Yii Database 的 SQLite 驱动，供 PHP 连接和操作 SQLite 数据库",
+   "review": "该包是 Yii Database 生态的 SQLite 驱动，用于在 PHP 中操作 SQLite 数据库。它提供数据库连接类、命令构建器类，以及将数据库表和行表示为 PHP 对象的类集合。支持 SQLite 3 及以上版本，依赖 pdo_sqlite 和 mbstring 扩展，要求 PHP 8.1 至 8.6，通过 Composer 安装，采用 BSD 许可证发布。",
+   "highlights": [
+    "包含数据库连接类、命令构建器类以及将数据库表和行表示为 PHP 对象的类集合",
+    "支持 SQLite 3 或更高版本，兼容 PHP 8.1 至 8.6",
+    "通过 Composer 安装（composer require yiisoft/db-sqlite），依赖 pdo_sqlite 与 mbstring 扩展"
+   ],
+   "use_cases": [
+    "在 PHP 8.1+ 项目中通过 Yii Database 访问 SQLite 3 数据库",
+    "以 PHP 对象方式表示 SQLite 的表和行数据",
+    "为 Yii3 项目接入 SQLite 存储并使用查询构建能力"
+   ]
+  },
+  "sha": "af7e4bc72a7a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eea6dcfb487a": {
+  "identity": {
+   "one_liner": "从 CSV 仓库库存同步 Wildberries FBS 库存的 Python 服务",
+   "review": "该服务读取仓库导出的 CSV 库存文件，扣除活跃 FBS 订单后计算可售数量，经预览确认后更新 Wildberries 库存。面向使用 Wildberries FBS 履约并依赖 1C 等系统导出库存的卖家。内置熔断机制：检测到批量归零或文件缺失时需人工确认才写入；SQLite 记录历史供 FastAPI 面板查看。",
+   "highlights": [
+    "CSV 解析支持 BOM、CP1251 编码及重复/异常行处理，多仓库与 multi-SKU 计算",
+    "支持 dry-run 预览，熔断机制在库存批量归零或文件过期时冻结写入并要求确认",
+    "API 客户端含重试、批次二分隔离问题项及基于限流响应头的自适应限速"
+   ],
+   "use_cases": [
+    "按计划从仓库 CSV 自动同步库存至 Wildberries 并扣除活跃订单",
+    "同步前预览库存变更并核查异常记录",
+    "处理 Честный ЗНАК SGTIN 标记码与发货流程"
+   ]
+  },
+  "sha": "eea6dcfb487a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

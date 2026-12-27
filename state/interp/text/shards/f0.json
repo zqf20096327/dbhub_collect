@@ -4364,5 +4364,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ab0244acd087": {
+  "identity": {
+   "one_liner": "面向小初高全学段的学科无关 AI 智慧教学平台，配置驱动、可离线部署。",
+   "review": "SmartKBS 是一个覆盖教、学、练、评、管五条主线的 K12 教学平台，包含题库与组卷、考试、课堂活动、学情分析等功能。学科、年级、题型与提示词均由配置驱动，内置小学至高中 12 个年级，无学科硬编码。AI 接入 DashScope、DeepSeek 与本地 Ollama，检索采用三级降级并标注引用来源；数据存于本地 SQLite，可完全离线部署，支持 Windows 桌面版一键安装、源码包与 Git 三种方式，采用 AGPL-3.0 许可证。本版按单校私有化场景设计。",
+   "highlights": [
+    "提供题库、智能组卷、在线考试、作业自动批改、课堂投票/抢答/抽问/白板等教学功能，按教·学·练·评·管五条主线组织",
+    "AI 生成与检索支持云端（DashScope/DeepSeek）与本地 Ollama 三档切换，检索按云端知识库、本地文库、大模型三级降级并标注引用来源",
+    "数据存于本地 SQLite 与本地目录，可完全离线部署；学科、年级、题型、称号、提示词全部配置化，无学科硬编码"
+   ],
+   "use_cases": [
+    "中小学整校私有化部署，含内网或断网环境下的全离线运行",
+    "教研组共用一套题库、进度与学情数据",
+    "单教师轻量使用，通过桌面版一键安装运行"
+   ]
+  },
+  "sha": "ab0244acd087",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ca6331afadc": {
+  "identity": {
+   "one_liner": "基于 GCP 的批量数据平台：Postgres 经 GCS 入 BigQuery，dbt 建模，Airflow 编排。",
+   "review": "Feira 是一个运行在 Google Cloud 上的批量数据平台，将公开的 Olist 电商数据集从 Postgres 经 GCS（Parquet 快照）加载到 BigQuery，用 dbt 构建星型模型，Airflow 按 02:00 主 DAG 顺序触发三个子 DAG。每步幂等，支持本地 DuckDB 运行 dbt 模型，并附带基于 Ollama 的只读 SQL 问答助手。适合数据工程学习者与需要可复现 ELT 流程示例的用户。",
+   "highlights": [
+    "数据分 raw/staging/marts 三层：8 张源表原样入 raw，dbt 生成 7 个视图与 8 维度/事实表加 8 个 BI 服务表",
+    "每个步骤幂等：重跑同日期覆盖同 GCS 路径，BigQuery 加载采用替换而非追加",
+    "附本地问答助手：将问题转为仅限 mart_olist 的只读 SELECT，在独立进程运行并带时间/内存/行数限制"
+   ],
+   "use_cases": [
+    "在 GCP 上搭建 Postgres→GCS→BigQuery 的 ELT 流程示例",
+    "本地（DuckDB）学习与测试 dbt 星型模型与数据测试",
+    "为 Metabase 仪表盘提供分主题的数据集市表"
+   ]
+  },
+  "sha": "3ca6331afadc",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

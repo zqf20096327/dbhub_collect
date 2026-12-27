@@ -3985,5 +3985,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7a8a90fff8c2": {
+  "identity": {
+   "one_liner": "面向本地运行的论文问答助手，答案逐句标注引文并剔除无出处内容",
+   "review": "DeepScholar 是一个基于 FastAPI、Next.js 与 PostgreSQL/pgvector 的研究论文问答应用，支持完全本地运行（Ollama）或接入 OpenAI。其检索管线包含向量与关键词混合搜索（RRF 融合）、BM25 重排序、逐篇论文检索与覆盖检查；生成阶段要求每条论断带 [N] 标记，后处理会删除无引文句子并根据实际使用的标记重建引文列表。README 注明无鉴权、单用户单机设计，仅支持含文本层的 PDF。",
+   "highlights": [
+    "混合检索：向量搜索与关键词搜索经 Reciprocal Rank Fusion 合并，再用 Okapi BM25 以 0.6/0.4 权重重排",
+    "引文对账机制：从答案中实际使用的 [N] 标记重建引文列表，并删除无标记的事实性句子",
+    "PDF 上传时用 PyMuPDF 提取文本并提取标题、作者、方法、数据集、指标、局限等结构化元数据，支持知识图谱与论文对比视图"
+   ],
+   "use_cases": [
+    "对本地 PDF 论文库提问并要求答案带可核查的行内引文",
+    "多篇论文的方法、数据集、指标、局限性横向对比",
+    "检索质量追踪：每次问答记录检索精度并展示分析与 30 天趋势"
+   ]
+  },
+  "sha": "7a8a90fff8c2",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71460d8a75a3": {
+  "identity": {
+   "one_liner": "Go TiDB v8.5.8 SQL 读路径的 Rust 移植版，作为只读节点与 Go TiDB 同集群运行",
+   "review": "tidb-rs 是 Go TiDB v8.5.8 SQL 层的 Rust 移植，逐块忠实移植并标注来源函数与行号，覆盖 MySQL 协议、解析器、优化器与读路径执行器。它以只读节点形式与 Go TiDB 同集群运行，写、DDL、ANALYZE 仍由 Go TiDB 处理，结果需与 Go 逐语句比对一致。适合参与移植工程、做只读查询验证或研究的开发者；未移植能力以 error 1235 显式返回。",
+   "highlights": [
+    "移植覆盖读路径：MySQL 协议、会话与系统变量、解析器、逻辑/物理优化器（cost model v2、基数估计、ranger、join reorder）及多种执行器（IndexLookUp、hash/merge/index join、Apply、聚合、TopN、CTE、EXPLAIN ANALYZE 等）",
+    "每个移植函数标注 `// go: <Func> L1|L2` 源位置，进度以结果与 Go 逐语句一致为准，未移植路径统一返回 error 1235 并指明所等待的块",
+    "提供 docs/architecture、CONSTITUTION.md、specs/Dxx.y 规格体系、govec 差分测试与 tracker 进度页等工程化配套设施"
+   ],
+   "use_cases": [
+    "在 TiDB 集群中作为只读查询节点，承接读请求并与 Go TiDB 逐语句结果比对",
+    "研究 Go TiDB 优化器与执行器的 Rust 对应实现（代码含逐函数来源标注与块规格 specs/Dxx.y-*）",
+    "运行 TPC-H / 点查 / hash 聚合等与 Go v8.5.8 的对照性能与正确性基准（tools/ab，nightly/weekly）"
+   ]
+  },
+  "sha": "71460d8a75a3",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

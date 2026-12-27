@@ -62561,5 +62561,285 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "f6771c97502a+2": {
+  "fn": "everhush/cloud-ogh",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Cloud-OGH is an independently deployable cloud service designed for compatible local-first streaming applications such as OGH, keeping core media capture, encoding, RTMP/RTMPS multistreaming, and local recordings on users' devices while providing cloud-backed capabilities through an open Cloud Services Interface (CSI)."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Report an issue · Community · AI usage policy"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    13,
+    5,
+    13
+   ],
+   [
+    "replace",
+    13,
+    15,
+    13,
+    14,
+    [
+     "Licensed under the Apache License, Version 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "261fcc41065d+2": {
+  "fn": "tcolo/rustyelephant",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "PORTING.md for the method and status). The built-in catalogs"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    11,
+    6,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "(see License). Nothing comes from pgrust."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    19,
+    12,
+    19
+   ],
+   [
+    "replace",
+    19,
+    21,
+    19,
+    21,
+    [
+     " PostgreSQL v3 wire protocol. It has PostgreSQL's SQL grammar, type rules, error",
+     " codes and output formatting."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    24,
+    22,
+    24,
+    [
+     " OrioleDB, PostgreSQL's alternative",
+     " storage engine, in place of the heap."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     " system catalogs (psql's `\\d`, drivers, ORMs), ALTER TABLE and savepoints."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    38,
+    26,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "trusted to be the role they say they are (see Logging in)."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    47,
+    39,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "|OrioleDB concept|rustyelephant (`rustyelephant-core::storage`)|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    48,
+    49
+   ],
+   [
+    "replace",
+    49,
+    54,
+    49,
+    54,
+    [
+     "|Index-organized tables|Each table is a B+-tree keyed by its primary key, or by a hidden ctid when it has none. Leaf tuples are the rows (`btree.rs`).|",
+     "|Dual pointers|A downlink points to an in-memory page or to a storage block. Pages load on demand, and clean, fully frozen pages are evicted back to storage pointers. There is no buffer mapping table.|",
+     "|Undo-log MVCC|The newest version stays in the page. Older versions form a chain of undo records that readers follow to the version their snapshot sees. Transaction ids (oxid) are 64-bit, and snapshots use commit sequence numbers (CSN). Undo is trimmed once no snapshot needs it, and page compaction removes dead rows, so there is no VACUUM.|",
+     "|Row locks|The writer of the newest version holds the row. A conflicting writer rolls its statement back, waits for that transaction, then runs it again with a new snapshot (read committed) or fails with 40001 (repeatable read). `SELECT ... FOR UPDATE` and its relatives are kept in memory, by row, until the transaction ends. A waits-for graph detects deadlocks (40P01).|",
+     "|Row-level WAL|Each commit writes its row changes as one group with a checksum and syncs before acknowledging. A torn tail is detected and ignored (`wal.rs`).|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    59,
+    54,
+    59
+   ],
+   [
+    "replace",
+    59,
+    62,
+    59,
+    62,
+    [
+     "|Secondary indexes|Each index is its own tree. An entry is the indexed values followed by the primary key, with no payload, and entries are versioned like rows. A lookup finds entries, then fetches rows by primary key. Every UNIQUE constraint gets an index, and uniqueness is checked against the newest entries: a live one is a violation, and one written by a running transaction means waiting for it.|",
+     "|TOAST|Each table with large values has a second tree for them. A row of more than 2 kB has its largest values compressed (PostgreSQL's pglz); if that is not enough, they move to the TOAST tree in chunks of 2 kB, keyed by primary key, column, version and number of the chunk. Chunks go through the undo log and the WAL like rows, before their row, so rollback, snapshots and recovery need nothing else. An update that leaves a large value alone does not touch its chunks. Scans read only the large values of the columns that a query needs. `STORAGE`, `COMPRESSION pglz` and `toast_tuple_target` work as in PostgreSQL (`toast.rs`, `pglz.rs`).|",
+     "|System trees|Table and index definitions live in a catalog tree, so CREATE, DROP and TRUNCATE TABLE and CREATE and DROP INDEX are transactional.|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    75,
+    62,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "|Crate / module|PostgreSQL counterpart|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    76,
+    77
+   ],
+   [
+    "replace",
+    77,
+    89,
+    77,
+    89,
+    [
+     "|`rustyelephant-core::scan`|`src/backend/parser/scan.l` and the UESCAPE part of `parser.c`|",
+     "|`rustyelephant-core::parser`, `ast`|`gram.y`, `nodes/parsenodes.h`|",
+     "|`rustyelephant-core::analyze`|`parser/analyze.c`, `parse_expr.c`, `parse_coerce.c`, `parse_agg.c`, `parse_target.c` (plus a minimal planner)|",
+     "|`rustyelephant-core::optimizer`|moving conditions down, pulling subqueries up, matching conditions with indexes (`prepjointree.c`, `clauses.c`, `indxpath.c`)|",
+     "|`rustyelephant-core::planner`|the choice of scans, join order and join methods by cost: `initsplan.c`, `equivclass.c`, `joinrels.c`, `joinpath.c`, `pathkeys.c`, `pathnode.c`|",
+     "|`rustyelephant-core::costsize`, `selfuncs`, `explain_cost`|`optimizer/path/costsize.c`, `clausesel.c`, `utils/adt/selfuncs.c`, `like_support.c` (row estimates and costs)|",
+     "|`rustyelephant-core::explain`|`commands/explain.c`, `explain_state.c`, `explain_format.c`|",
+     "|`rustyelephant-core::plan`|`nodes/primnodes.h`, `nodes/plannodes.h`|",
+     "|`rustyelephant-core::exec`|`executor/nodeAgg.c`, `nodeNestloop.c`, `nodeSort.c`, `execExprInterp.c` …|",
+     "|`rustyelephant-core::types`, `numeric`, `funcs`|`utils/adt/*` (int, float, varlena, bool, numeric.c)|",
+     "|`rustyelephant-core::pgtype`, `typecmds`, `domains`, `adt::rowtypes`|`utils/cache/typcache.c`, `commands/typecmds.c`, `catalog/pg_enum.c`, `utils/adt/enum.c`, `domains.c`, `rowtypes.c`|",
+     "|`rustyelephant-core::acl`, `roles`, `aclcat`, `scram`|`catalog/aclchk.c`, `utils/adt/acl.c`, `commands/user.c`, `catalog/pg_shdepend.c`, `common/scram-common.c`, `libpq/auth-scram.c`, `libpq/crypt.c`|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    89,
+    90
+   ]
+  ],
+  "at": "2026-12-27"
  }
 }

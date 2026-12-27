@@ -50292,5 +50292,438 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "1be64c58b1c7+2": {
+  "fn": "watchlog-light/watchlog",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**Website** · **Live demo** · Docs · Install guide · Changelog · Blog"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "A Kubernetes cluster's overview in the live demo: the problems that need attention, nodes, pods, restarts, traffic, CPU and memory, and the services, certificates and scheduled jobs found on it"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    11,
+    7,
+    11
+   ],
+   [
+    "replace",
+    11,
+    13,
+    11,
+    13,
+    [
+     "- **Ready-made views.** Cluster overview, nodes, workloads, pods with restart and OOM reasons, events; and on Linux servers, every systemd service, process group and container (Linux servers). Press ⌘K to jump to any of them by name.",
+     "- **Why it broke.** Every alert and problem gets its probable cause in one sentence, with the evidence behind it: \"web fails because api was scaled to 0: nothing answers its calls.\" Twelve fixed rules over what WatchLog already collects, across the service map, on Kubernetes and Linux servers; the same line in Slack, Telegram and email. The same facts give the same answer, with no scores; the Problems page lists every open problem with its cause. See probable cause."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    15,
+    13,
+    15
+   ],
+   [
+    "replace",
+    15,
+    18,
+    15,
+    18,
+    [
+     "- **Certificates and scheduled jobs.** Every TLS certificate your ports, Services and Ingress hosts present, with an alert 14 days before it expires; every systemd timer, cron job and Kubernetes CronJob, with an alert when one fails, misses a run or runs far longer than usual. Found by themselves; a cron job's command line never leaves the server (certificates and scheduled jobs).",
+     "- **Your own metrics, on dashboards you build.** Send the numbers your apps and exporters report (a Prometheus `/metrics` endpoint, Prometheus remote write, or one HTTP call): orders, failed payments, queue depth, the last good backup. Each sits on the workload or server it belongs to; put them on dashboards made of widgets, pin them, alert on them, and tell WatchLog about your deploys from CI. No query language (Your metrics).",
+     "- **Logs when you need them, and sizes that fit.** A container's last lines on its page, streamed and never stored (logs on demand). Requests and limits compared with what each container really uses, in plain sentences (right-sizing)."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    18,
+    19
+   ],
+   [
+    "replace",
+    19,
+    21,
+    19,
+    21,
+    [
+     "- **A small, read-only agent.** Under 64 MB of memory and 1 % of a core. It never reads Secrets, ConfigMaps, environment values or payloads; see what it can access.",
+     "- **For your team.** Owners, Admins and Viewers, invited by email; an MCP server and a REST API for your AI assistant and scripts, read-only. WatchLog Cloud is in Claude's connector directory."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    23,
+    21,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "PostgreSQL's page in the live demo: \"Right now\" says one query became nine times slower, names the statement and the service that sends it, beside transactions, mean query time, lock waits and connections"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "A Linux server fleet's overview in the live demo: crash-looping containers and other problems, the host's CPU and memory, the services, certificates and systemd timers found on it"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "Look around yourself in the live demo: read-only, no sign-up."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    53,
+    28,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     "The install guide covers requirements, PodSecurity, more clusters, upgrades (never with manual steps) and uninstalling."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    54,
+    57
+   ],
+   [
+    "replace",
+    57,
+    62,
+    57,
+    62,
+    [
+     "- Install · Configuration · WatchLog Cloud (beta) · Security: what the agent can access · FAQ",
+     "- Probable cause · Container logs on demand · Right-sizing hints · Certificates and scheduled jobs · Your metrics and dashboards · Egress watch · What changed (Pro) · Vitals (Pro) · Uptime and status pages (Cloud) · Alerts and notifications · Ask your cluster (MCP) · REST API",
+     "- Applications: Redis · PostgreSQL · MySQL and MariaDB · MongoDB · Nginx · Traefik · RabbitMQ · Kafka",
+     "- Specification and architecture decisions",
+     "- Contributing · Security policy · Code of conduct"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    62,
+    65
+   ],
+   [
+    "replace",
+    65,
+    75,
+    65,
+    75,
+    [
+     "|Path|What|",
+     "|-------------------------|-------------------------------------------------------|",
+     "|`agent/`|Go agent (node, cluster and Docker modes) and eBPF code|",
+     "|`backend/`|Node.js 24 + TypeScript + Fastify API and alert worker|",
+     "|`web/`|Vue 3 + Vite dashboard|",
+     "|`packages/design-tokens/`|Colour tokens, Tailwind theme, logo|",
+     "|`packages/api-types/`|API types shared with the dashboard|",
+     "|`ee/`|Enterprise modules (commercial licence)|",
+     "|`deploy/`|Docker Compose files, Helm charts and end-to-end tests|",
+     "|`docs/`|Spec, decisions, security, user docs and release notes|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    89,
+    75,
+    89
+   ],
+   [
+    "replace",
+    89,
+    96,
+    89,
+    96,
+    [
+     "|Service|Local address|",
+     "|----------------|-------------------------------------------------------|",
+     "|Dashboard (Vite)|http://localhost:4088 (`WATCHLOG_WEB_PORT`)|",
+     "|Backend API|http://127.0.0.1:4080/api/v1/health|",
+     "|PostgreSQL|`postgres://watchlog:watchlog@127.0.0.1:54320/watchlog`|",
+     "|VictoriaMetrics|http://127.0.0.1:8428|",
+     "|Redis|`redis://127.0.0.1:63790`|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    101,
+    96,
+    101
+   ],
+   [
+    "replace",
+    101,
+    102,
+    101,
+    102,
+    [
+     "Real data for the dev stack: one Lima VM with a kind cluster (`kind-demo`: the demo app in namespace `shop`, failing pods in `wl-test`) and a Docker host (containers that are unhealthy, exited, OOM-killed, crash-looping and CPU-limited, plus a small Compose app). Their agents are built from your checkout and report to `pnpm dev`."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    107,
+    102,
+    107
+   ],
+   [
+    "replace",
+    107,
+    111,
+    107,
+    108,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    121,
+    108,
+    118
+   ],
+   [
+    "replace",
+    121,
+    128,
+    118,
+    119,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    148,
+    119,
+    139
+   ],
+   [
+    "replace",
+    148,
+    153,
+    139,
+    140,
+    [
+     "Everything outside `ee/` is licensed under the GNU Affero General Public License v3.0 only. The eBPF programs in `agent/internal/ebpf/bpf/` are dual-licensed `GPL-2.0-only OR MIT`, as the kernel requires a GPL-compatible licence. Code in `ee/` is under a separate commercial licence. Contributors sign the CLA."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    155,
+    140,
+    142
+   ],
+   [
+    "replace",
+    155,
+    156,
+    142,
+    143,
+    [
+     "As seen on Open Source Alternatives"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    158,
+    143,
+    145
+   ],
+   [
+    "replace",
+    158,
+    160,
+    145,
+    146,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "35c6fab53af2+2": {
+  "fn": "NC1107/lidarr-metadata-provider",
+  "clean_ver": "2",
+  "raw_lines": 33,
+  "ops": [
+   [
+    "equal",
+    0,
+    33,
+    0,
+    33
+   ],
+   [
+    "replace",
+    33,
+    34,
+    33,
+    34,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    34,
+    35
+   ],
+   [
+    "replace",
+    35,
+    39,
+    35,
+    39,
+    [
+     "|Disk|9GB for the dataset, and room for a second copy (~18GB) while an update downloads, since the old one keeps serving until the new one is verified|",
+     "|RAM, idle|~14MB|",
+     "|RAM, normal searches|~15MB|",
+     "|RAM, ten concurrent worst-case artist pages|~22MB|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    46,
+    39,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "docs/BUILDING.md has the full numbers."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    54,
+    47,
+    54
+   ],
+   [
+    "replace",
+    54,
+    55,
+    54,
+    55,
+    [
+     "You can build the dataset yourself if you'd rather not use my images, the pipeline is the same code I run, see docs/BUILDING.md."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    98,
+    55,
+    98
+   ],
+   [
+    "replace",
+    98,
+    100,
+    98,
+    99,
+    [
+     "GPL-3.0. The structs in `internal/skyhook` are ported from lidarr (GPL-3.0). Metadata comes from musicbrainz under CC0. `Lidarr/LidarrAPI.Metadata` has no license, so it is read-only behavioural reference and none of its code is reused."
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
  }
 }

@@ -3919,5 +3919,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b63a41ff9f9b": {
+  "identity": {
+   "one_liner": "本地优先的牙科诊所 MIS，含 3D 牙位图、CBCT/DICOM 阅片与 AI 助手，运行于 PostgreSQL。",
+   "review": "DENTE 是一个 TypeScript monorepo 牙科诊所管理系统，覆盖牙位图记录、CBCT 阅片、排班、账务与患者门户，面向单椅到多分支诊所。数据存于本地 PostgreSQL，支持 IndexedDB 离线 outbox 与局域网热备；账务以 BIGINT 戈比整数记账。README 大量数据（表数、路由数等）标注为 2026-12-26 在 main 分支测量所得，使用前宜自行核验。",
+   "highlights": [
+    "提供 3D FDI 牙位图与基于 Cornerstone3D/WebGL2 的 CBCT MPR、曲面断层重建与种植体定位工具",
+    "以 BIGINT 整数最小货币单位实现发票、分笔支付、退款与医生薪酬核算",
+    "支持 Web/PWA、Electron 桌面与 Capacitor Android 三端运行，含 Gemini 语音听写与离线 STT 回退的 AI 助手框架"
+   ],
+   "use_cases": [
+    "单椅到 1-3 椅的小型诊所在本地硬件上运行完整的临床与账务管理",
+    "需要在断网环境下继续接诊记录和收银的诊所前台与椅旁场景",
+    "在浏览器内直接查看 CBCT/DICOM 影像并进行 MPR 阅片与种植规划"
+   ]
+  },
+  "sha": "b63a41ff9f9b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12d96b1468b5": {
+  "identity": {
+   "one_liner": "chord 存储的 PostgreSQL 后端，通过 SQL 方言层翻译适配",
+   "review": "chord-postgres 为 @earendil-works/chord 提供基于 node-postgres 的 SqliteDatabase 实现，使 chord 应用与 pi-durable 可运行在 Postgres 上。其关键机制是一个方言翻译层：将 chord 1.8.0 生成的 SQLite 语句逐条翻译，未识别的构造直接抛错而非发送给 Postgres；事务通过队列串行化并配合 advisory lock 保证多写者安全。唯一依赖是 pg 包。",
+   "highlights": [
+    "提供方言翻译层，将 chord 生成的 SQLite 语句翻译为 Postgres 语句，未识别构造抛出 UnsupportedSqlError",
+    "通过操作队列和 Postgres advisory lock 实现事务串行化，适配 chord 的 SqliteDatabase 契约",
+    "postgresStorage 一次调用即可为 pi-durable 提供 Storage，声明表、outbox、export/import 均在 Postgres 上运行"
+   ],
+   "use_cases": [
+    "将 chord 应用部署到 Postgres 数据库环境",
+    "为运行于 Node 的 pi-durable 应用提供 Postgres 存储",
+    "需要将 chord store 的 DDL 迁移随事务提交或回滚的场景"
+   ]
+  },
+  "sha": "12d96b1468b5",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "481785e7de86": {
+  "identity": {
+   "one_liner": "为 muOS 掌机追踪游玩时长与电池损耗的自托管观测工具",
+   "review": "muos-observer 是面向 muOS Andromeda 掌机用户的开源观测工具，记录游玩时长、生成 Wrapped 风格 1080x1350 分享卡片，并测量待机/睡眠时的电池损耗率。数据存于本地 SQLite，无云账户。支持 LAN 拉取与 HTTPS 推送两种传输方式，可通过 Docker、二进制或 demo 模式运行，要求 muOS 2606.0 或更新版本。",
+   "highlights": [
+    "提供内置 Web UI、/wrapped 分享卡片和 /metrics Prometheus 端点，demo 子命令可在无掌机时启动内存示例服务器",
+    "Battery Lab 按 confirmed_sleep 等类别分类离线区间，计算 %/h 损耗率与 7 晚中位数，并标注置信度",
+    "支持 MQTT 自动发现接入 Home Assistant，并提供 Prometheus/Grafana、Zabbix、Loki 等 sink 预设"
+   ],
+   "use_cases": [
+    "居家局域网环境下通过 muOS Web Dashboard 轮询采集掌机的游玩与电池数据",
+    "在树莓派或家用服务器上用 Docker 运行，配合 Grafana 查看睡眠掉电曲线",
+    "通过 HTTPS 推送脚本在移动热点等外网环境回传遥测数据，数据留在自建服务器"
+   ]
+  },
+  "sha": "481785e7de86",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

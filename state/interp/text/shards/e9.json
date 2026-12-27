@@ -4988,5 +4988,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6d842ef7b5b7": {
+  "identity": {
+   "one_liner": "基于 PostGIS 与 GDAL 文件的动态矢量瓦片生成与 HTTP 服务工具",
+   "review": "tilefeed 是用 Rust 编写的矢量瓦片管线，从 PostGIS 或经 OGR_FDW 接入的 GDAL 文件生成 MBTiles，并通过 PostgreSQL LISTEN/NOTIFY 实现受影响瓦片的增量重编码，内置支持 ETag 与 TileJSON 的 HTTP 服务。提供 Tippecanoe、GDAL、原生 Rust、内存及按需五种生成后端，支持 PMTiles 导出。前置依赖 PostgreSQL + PostGIS，默认后端需 Tippecanoe。",
+   "highlights": [
+    "提供 Tippecanoe、GDAL、原生 Rust、内存与 on_demand 五种生成后端，并支持 PostgreSQL LISTEN/NOTIFY 驱动的增量瓦片更新",
+    "内置 HTTP 服务，支持 ETag 缓存、CORS、TileJSON 3.0.0、SSE 实时刷新与 Prometheus 指标",
+    "支持运行时通过 admin API 增删数据源、S3/Mapbox Studio 等发布后端、PMTiles 导出及 inspect/validate/diff 诊断 CLI"
+   ],
+   "use_cases": [
+    "从 PostGIS 图层预生成 MBTiles 并通过内置 HTTP 服务或 CDN 提供矢量瓦片",
+    "数据表经触发器更新后仅重生成受影响瓦片的增量更新场景",
+    "经 OGR_FDW 读取 GeoPackage、shapefile 等文件并在文件变更时重新生成瓦片"
+   ]
+  },
+  "sha": "6d842ef7b5b7",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

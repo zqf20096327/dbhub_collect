@@ -4251,5 +4251,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5676e6ecc717": {
+  "identity": {
+   "one_liner": "基于 Rust 的分片 Blob 存储服务器，以 SQLite 为后端并兼容 Redis 协议。",
+   "review": "Blobasaur 是一个用 Rust 编写的二进制大对象存储服务器，每个分片使用独立的 SQLite 数据库，通过一致性哈希分布数据，并以 RESP2 协议对接标准 Redis 客户端。它面向需要在受信任内部网络中存储和读取 Blob 的使用者；提供 TTL、命名空间、压缩、分片迁移及 Prometheus 指标。需注意其不含身份验证或 ACL，仅适合绑定内网接口。",
+   "highlights": [
+    "实现 Redis 协议（RESP2），支持 GET/SET/DEL/EXISTS/TTL/EXPIRE 及 HGET/HSET/HSETEX 等哈希命令，兼容 redis-py 等标准客户端",
+    "数据分片存储于多个 SQLite 数据库，支持通过 shard migrate 命令在不同分片配置间迁移并校验数据完整性",
+    "支持可配置的落盘压缩（none/gzip/zstd/lz4/brotli）、键 TTL 与后台过期清理、基于哈希的命名空间，并暴露 Prometheus 格式监控指标"
+   ],
+   "use_cases": [
+    "在内部受信任网络中部署二进制大对象（Blob）的存储与读取服务",
+    "以 Redis 客户端协议访问、但需要落盘持久化存储的后端场景",
+    "需要调整分片数量进行扩容，并执行分片数据迁移的部署"
+   ]
+  },
+  "sha": "5676e6ecc717",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bfc01bd5de6": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 NestJS 的 Monorepo 学校管理平台，覆盖招生、教务、财务与沟通。",
+   "review": "该仓库是一个学校行政管理平台的 Monorepo，前端为 Next.js 仪表盘，后端为 NestJS HTTP API，面向管理学生、家长、教职工信息及财务、校园服务、报表的学校场景。本地基础设施通过 docker-compose 启动 PostgreSQL 17、Redis 7、RustFS、Mailpit，并附 pgweb、RedisInsight、Bull Board 管理界面；多租户表使用 RLS 规则，应用本身仍运行在宿主机上。",
+   "highlights": [
+    "提供覆盖招生、教务、人员、财务、校园服务、沟通与报表模块的管理平台",
+    "通过 npm run infra:up 一键启动 Postgres、Redis、RustFS (S3)、Mailpit 等本地依赖服务",
+    "支持数据库迁移与开发环境种子数据脚本，多租户表采用 RLS 规则"
+   ],
+   "use_cases": [
+    "需要本地搭建并调试学校管理系统全栈环境的开发场景",
+    "涉及招生、学籍、考勤、缴费、考试等学校行政流程的信息化建设",
+    "使用 Postgres、Redis、BullMQ、S3 兼容存储组合的后端基础设施实践"
+   ]
+  },
+  "sha": "1bfc01bd5de6",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "382af26819cb": {
+  "identity": {
+   "one_liner": "面向印尼CPNS 2026考生的免费SKD模拟考试平台，基于Next.js 15与Prisma构建。",
+   "review": "JalurASN是一个面向印尼CPNS 2026考生的免费SKD模拟考试Web应用，提供10套共1.100道含解析的TWK/TIU/TKP练习题，实现服务器计时、自动保存、逐题讨论、弱项分析与排行榜等功能。采用Next.js 15、Prisma与PostgreSQL，使用email+密码登录（scrypt哈希、JWT会话），题库存于JSON文件并有校验脚本。README注明题目为自主编写而非BKN官方真题，且暂无邮件找回密码功能，密码重置需通过命令行完成。",
+   "highlights": [
+    "提供10套模拟试卷共1.100道TWK/TIU/TKP题目，每题附解析并支持逐题讨论",
+    "实现CAT式考试界面：服务器计时、自动保存、标记存疑与110题导航，并按SKD评分规则（TWK/TIU答对得5分、TKP选项1-5权重）计算各组件得分与及格线对比",
+    "题库以JSON文件存储，附带校验脚本检查每包110题、ID唯一、选项完整及TKP权重为1-5排列"
+   ],
+   "use_cases": [
+    "CPNS考生进行SKD模拟练习并查看按组件得分、薄弱子项与百分位的结果分析",
+    "运维者部署自建考试站点，需Node.js 20.11+与PostgreSQL数据库",
+    "项目维护者通过JSON格式编辑题目并运行校验脚本更新题库"
+   ]
+  },
+  "sha": "382af26819cb",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

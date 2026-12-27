@@ -4025,5 +4025,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d7d668ebb3ee": {
+  "identity": {
+   "one_liner": "单二进制的日志搜索分析库，用 SQL/PPL 查询本地文件与 S3 数据",
+   "review": "LynxDB 是一个面向日志、安全事件和 AI 遥测的开源搜索分析数据库，以单个二进制运行。用户可用 SQL 或 OpenSearch PPL 查询本地 NDJSON 文件、stdin、S3 上的 Parquet 文件或 Iceberg 表；同一二进制可单次查询后退出，也可作为服务器持续摄取。服务器默认监听 localhost:3100，支持 NDJSON、Elasticsearch _bulk、OpenTelemetry 日志、Splunk HEC 和 syslog。项目处于活跃开发期，API、存储格式和查询行为可能在版本间变化。",
+   "highlights": [
+    "支持 SQL 和 OpenSearch PPL 两种查询语言，可查询本地文件、stdin、S3 上的 Parquet 文件和 Apache Iceberg 表",
+    "同一二进制可单次查询退出或作为服务器运行，服务器接受 NDJSON、Elasticsearch _bulk、OpenTelemetry 日志、Splunk HEC 和 syslog 等摄取格式",
+    "index-lake 命令可为 Parquet/Iceberg 数据写入本地或 S3 的可选索引，原始对象保持不变"
+   ],
+   "use_cases": [
+    "在本地或 stdin 上对 NDJSON 日志文件运行 SQL/PPL 统计查询",
+    "直接查询 S3 归档的 Parquet/Iceberg 日志分区",
+    "部署服务器进行持续日志摄取，将日志保留在磁盘或迁移到 S3 存储"
+   ]
+  },
+  "sha": "d7d668ebb3ee",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7fa28a5ef62": {
+  "identity": {
+   "one_liner": "为 Flutter 提供基于 Supabase 的聊天后端实现及可选聊天 UI。",
+   "review": "flutter_supabase_chat_core 是 Flyer Chat 项目中的 Flutter 聊天后端包，基于 Supabase（Postgres + RLS + Realtime）实现房间、成员、消息、附件、已读回执、表情回应、正在输入提示和在线状态。它实现 flutter_chat_core 的 ChatController 接口，配合 flutter_chat_ui 2.x 使用，也可自选 UI。面向需要在 Flutter 应用中接入聊天功能的开发者，数据库通过 example/utils 下的 SQL 脚本初始化，消息表按周分区。",
+   "highlights": [
+    "支持单聊与群聊房间、群成员管理、消息回复/编辑/转发/置顶/搜索，消息类型覆盖 flutter_chat_core 全部类型",
+    "通过 Supabase Realtime Broadcast 和 Presence 实现消息同步、正在输入提示与在线状态，支持乐观发送与失败重试",
+    "数据库表、存储桶和 Realtime 通道均受 Postgres RLS 保护；消息表用 pg_partman 按周分区，ID 为 UUIDv7"
+   ],
+   "use_cases": [
+    "使用 Flutter + Supabase 开发需要单聊/群聊功能的移动应用",
+    "需要多工作区/组织隔离聊天的场景（通过 scoping hooks）",
+    "已有聊天 UI 想替换为 Supabase 后端，或使用 flutter_chat_ui 快速搭建界面"
+   ]
+  },
+  "sha": "b7fa28a5ef62",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "124c272987eb": {
+  "identity": {
+   "one_liner": "TypeScript 授权库，进程内校验 RBAC/ABAC/字段级权限并输出决策原因",
+   "review": "Rolebook 是面向 TypeScript 应用的开源授权库，核心在应用进程内运行，对调用方提交的事实数据执行 RBAC、ABAC、字段级权限与有界关系检查，并通过 check() 返回决策码、explain() 追溯评估规则。可选的 Sharing 包在自有的 PostgreSQL 或 SQLite 数据库中存储成员、邀请与审计记录，并提供 Go、Python、Rust 的 HTTP SDK。需注意事实数据由应用提供且无法自行验证来源，输入非法时按拒绝处理。",
+   "highlights": [
+    "核心零运行时依赖，进程内执行检查，无网络调用和遥测",
+    "支持 RBAC、ABAC、字段级权限、有界关系继承与委托权限检查",
+    "可选包在自有 PostgreSQL 或 SQLite 数据库中存储成员、邀请与审计历史，提供 Go、Python、Rust HTTP SDK"
+   ],
+   "use_cases": [
+    "按工作区/项目向用户授予不同角色，并邀询单个资源协作者且到期失效",
+    "向客户展示记录时隐藏计费等敏感字段",
+    "限制 AI 代理代表用户执行的操作并校验其工具调用"
+   ]
+  },
+  "sha": "124c272987eb",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

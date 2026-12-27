@@ -4425,5 +4425,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4e340429d085": {
+  "identity": {
+   "one_liner": "将 ioBroker 数据点历史数据存储到 SQL 数据库的适配器。",
+   "review": "ioBroker.sql 是 ioBroker 平台的适配器，用于将数据点的历史值写入 SQL 数据库，支持 SQLite、MySQL/MariaDB、PostgreSQL 和 Microsoft SQL Server。用户在实例配置中选择数据库并测试连接后，适配器自动建库建表；再对单个数据点启用记录即可。SQLite 为单文件、无需安装，适用于几十个数据点的规模；自托管 MySQL 依赖 Docker。适配器内置 Sentry 异常上报，可在文档所述方式下关闭。",
+   "highlights": [
+    "支持 SQLite、MySQL/MariaDB、PostgreSQL 和 MS SQL Server 四种数据库后端，自动创建数据库及表",
+    "提供数据点级记录设置：去抖时间、阻断时间、仅记录变化值、最小差值、保留时长、RAM 缓存数量等",
+    "PostgreSQL 专有选项包含写入窗口批量提交、synchronous_commit=off、服务端聚合查询"
+   ],
+   "use_cases": [
+    "为 ioBroker 数据点持久化历史数据，供管理界面表格/图表查看及 vis 中 Flot、eCharts 图表读取",
+    "在脚本中通过 getHistory 读取数据点历史值，长区间数值聚合可下推到 PostgreSQL 执行",
+    "无独立数据库服务器时用 SQLite 单文件存储；有 Docker 环境时启用自托管 MySQL 容器"
+   ]
+  },
+  "sha": "4e340429d085",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6771c97502a": {
+  "identity": {
+   "one_liner": "面向本地优先流媒体应用的独立云服务，经 CSI 接口提供云能力",
+   "review": "Cloud-OGH 是可独立部署的云服务，为 OGH 等本地优先直播应用提供云端能力，媒体采集、编码、RTMP/RTMPS 多路推流与本地录制仍保留在用户设备上。README 列出的能力均处于 Planned 状态：CSI 接口、参考提供方服务及候选云工作流，尚未宣布正式发布；采用 Apache-2.0 许可。",
+   "highlights": [
+    "通过开放的 Cloud Services Interface（CSI）提供可信发现、OAuth/PKCE 浏览器授权回调与账号级能力发现等契约",
+    "支持本地优先架构：核心媒体采集、编码、RTMP/RTMPS 多路推流和本地录制留在用户设备",
+    "计划包含参考提供方服务，覆盖注册登录、令牌交换、同意管理与能力上报"
+   ],
+   "use_cases": [
+    "为本地优先直播应用接入云端授权与能力发现",
+    "研究或搭建托管流媒体工作流（如跨平台聊天集成、转写、字幕、高光等候选场景）",
+    "部署独立的提供方参考服务进行 CSI 协议对接"
+   ]
+  },
+  "sha": "f6771c97502a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

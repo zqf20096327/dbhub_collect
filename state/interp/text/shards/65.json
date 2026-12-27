@@ -4173,5 +4173,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f270694d5c1f": {
+  "identity": {
+   "one_liner": "自托管 Zalo 内驻留 AI 代理，支持多账号、17 工具与 MCP 扩展。",
+   "review": "该项目在 Zalo 平台内运行自托管 AI 代理，支持个人账号（经 zca-js 非官方库）与官方 Bot 账号两种通道，单进程可混跑多账号且每账号独立配置。含 17 个内置工具、外部 MCP 客户端、RAG 知识库（SQLite FTS5）、定时任务与滚动摘要记忆。个人通道存在账号被封风险，README 建议仅用副号；Bot 通道因 API 限制仅 7 个工具可用。",
+   "highlights": [
+    "单进程多账号，支持个人账号（QR 登录）与官方 Bot 账号（Token 登录）两种通道并存",
+    "提供 17 个内置工具（网页搜索、文件解析、图片生成、文档生成、定时任务等），并可作为 MCP 客户端接入外部 HTTP MCP 服务器",
+    "内置 Hono + React Web 管理面板；LLM 提供方无锁定，支持任意 OpenAI 兼容端点或 Anthropic"
+   ],
+   "use_cases": [
+    "在 Zalo 个人或群聊中部署可联网搜索、读文档、定时报送的助手",
+    "为主人/客服场景搭建知识库问答（docx/xlsx/pdf/txt/md 经 FTS5 检索）",
+    "通过 MCP 服务器扩展外部工具，并按 agent 粒度控制工具与权限"
+   ]
+  },
+  "sha": "f270694d5c1f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f0c42f3a00a": {
+  "identity": {
+   "one_liner": "Blood 语言的 MongoDB 驱动，客户端共享连接池并支持 BSON/结构体解码。",
+   "review": "mongo.blood 为 Blood 语言提供 MongoDB 客户端，一个 Client 在多个任务间共享连接池，查询可返回 BSON 文档或解码为 Blood 结构体。README 标注其尚未可用于生产，因依赖未经审计的 TLS 与加密实现；已在 MongoDB 7.0 单机与副本集上测试，拒绝 4.2 以下服务器，分片集群不支持事务。",
+   "highlights": [
+    "单个 mongo.Client 在任务间共享连接池，查询可解码为 Blood 结构体",
+    "支持游标、投影、更新、聚合、索引、事务（需副本集）与可从保存令牌恢复的 change streams",
+    "提供 mongo.Fake 用于无服务器的回复脚本化测试；连接池大小、超时与重试等选项可配置"
+   ],
+   "use_cases": [
+    "在 Blood 项目中读写 MongoDB（插入、查询、更新、聚合、索引）",
+    "通过事务与 change streams 处理副本集上的多文档操作与事件订阅",
+    "配合 mongo.Fake 编写不依赖真实服务器的单元测试"
+   ]
+  },
+  "sha": "5f0c42f3a00a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a08f033a2877": {
+  "identity": {
+   "one_liner": "自托管邮件营销平台，通过自行接入的发信服务投递邮件，运行于 Docker 与 PostgreSQL",
+   "review": "Mailquilt 是一个 AGPLv3 许可的开源邮件平台，覆盖新闻通讯、自动化流程和事务性邮件，提供界面与发送逻辑，邮件投递由用户自行接入的发信服务完成（如 SMTP、Amazon SES）。数据存储使用 PostgreSQL，镜像支持本地磁盘或 S3 兼容存储。通过 Docker Compose 部署，需配置 HTTPS 反向代理；当前版本为 v0.9.0，README 标注其尚未到达 v1.0.0。",
+   "highlights": [
+    "提供可视化/MJML/HTML 模板、列表与 Segment 定向、时区定时发送、打开与点击跟踪及退订页面",
+    "内置 Amazon SES、Mailgun、Postmark、SendGrid 及 SMTP（含 Resend、Cloudflare Email 预设）等多种 Provider 连接方式",
+    "支持双选确认订阅、同意日志与 GDPR 导出，并提供多来源（Mailchimp、Klaviyo、Substack 等）文件导入与地址校验"
+   ],
+   "use_cases": [
+    "在自有服务器上运行邮件营销与新闻通讯发送，投递经由自选的 SMTP 或 SES 等服务",
+    "需要订阅表单、双选确认与同意记录以配合合规流程的联系人列表管理",
+    "通过可视化流程构建器搭建自动化触达，并调用事务性消息 API 发送系统通知邮件"
+   ]
+  },
+  "sha": "a08f033a2877",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4434,5 +4434,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1d8706c068fc": {
+  "identity": {
+   "one_liner": "全栈传统文化研究平台，本地确定性内核排盘并支持 AI 会诊模块",
+   "review": "Augur 是一个 Nuxt 4 / Vue 3 / SQLite 架构的独立 Web 平台，提供子平八字、紫微斗数、梅花易数排盘、两师独立会诊与 12 部公版古籍（约 187 万字）检索阅读。排盘与古籍检索由 packages/core 本地确定性内核完成，AI 会诊（Mastra）为可替换模块，未配置模型密钥时回退本地规则运行。需 Node.js ≥ 22.5 与 npm ≥ 10，当前处于 0.3.4 版本。",
+   "highlights": [
+    "确定性内核 @augur/core 实现八字、紫微、梅花排盘与历法计算，默认引擎离线可用，AI 会诊未配置密钥时回退本地规则",
+    "收录 12 部公版古籍全文约 187 万字，支持繁简归一检索、章节阅读与引文回原文核对，另含 13 条术语知识库词条",
+    "敏感数据采用 AES-256-GCM 加密入库，安全网关前置校验问事创建与 Agent 入口，并附内容与架构边界门禁脚本"
+   ],
+   "use_cases": [
+    "需要本地确定性程序生成八字、紫微、梅花盘面的排盘与研究场景",
+    "基于公版古籍做限定书目检索、章节阅读与引文核对的传统文化文献查阅",
+    "部署自托管问事会诊平台，可选择性接入 OpenAI 兼容网关的大模型服务"
+   ]
+  },
+  "sha": "1d8706c068fc",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e05acebd9b32": {
+  "identity": {
+   "one_liner": "内嵌于进程的 Rust 商务引擎，基于单 SQLite 文件运行订单、支付、订阅等全流程",
+   "review": "StateSet iCommerce 是一个以 Rust 编写、嵌入进程运行的商务与 ERP 运行时，覆盖订单、库存、结账、退款、订阅与复式记账，数据落在一个 SQLite 文件（或 Postgres）中，无需托管控制面或 API 密钥。它面向需要自主执行交易的开发者与 AI Agent 场景，通过默认拒绝的 Trust Kernel、128 位精确十进制预算、幂等命令和 SHA-256 审计链约束 Agent 花费行为；写操作默认仅预览，需 --apply 才生效。提供 MCP 服务与 11 种语言绑定。",
+   "highlights": [
+    "在进程内对单个 SQLite 文件运行订单、支付、退款、订阅、库存与复式记账功能，支持离线与气隙环境",
+    "为 AI Agent 提供默认拒绝权限模型、128 位精确十进制预算、幂等命令与离线可验证的 SHA-256 审计链",
+    "提供 MCP 服务器（本地 stdio 与 Streamable HTTP）及 11 种语言绑定，写操作默认仅预览，需显式 --apply 授权"
+   ],
+   "use_cases": [
+    "在 CI 或本地进程中嵌入完整商务运行时，不依赖托管服务",
+    "让 Claude Desktop、Cursor 等 MCP 客户端在预算与权限约束下执行商务操作",
+    "自托管小型店铺：店面、结账、退货、订阅与审计均可由一条 CLI 命令启动"
+   ]
+  },
+  "sha": "e05acebd9b32",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fa6f59f1ec0a": {
+  "identity": {
+   "one_liner": "以代码方式定义套餐与权益的服务，基于 PostgreSQL 存储",
+   "review": "Threshold 旨在将套餐与权益规则以代码定义，经 CI 以迁移方式发布，供应用查询客户可用功能与配额。目前处于 pre-1.0 阶段：已实现请求认证授权、迁移事务与 ledger 记录、dry run 等，但权益检查、HTTP 服务、CLI/SDK 均未实现。迁移前会进行类型检查，迁移要么全部生效要么不生效。",
+   "highlights": [
+    "每个请求经 API key 认证并由权限或所有权授权后执行，密钥、角色、绑定与所有权由 gateway 统一管理",
+    "迁移在单事务中校验名称、校验和与顺序并记入 ledger，支持 dry run 且不做任何写入",
+    "由多个 @thresholdkit/* 包组成：gateway 声明应用、postgres 提供连接池与行级安全、engine 实现迁移应用与目录读取"
+   ],
+   "use_cases": [
+    "希望在代码仓库中管理套餐与权益规则变更并通过 CI 发布的团队",
+    "需要请求认证授权、迁移事务与 PostgreSQL 行级安全配合的自托管服务场景",
+    "参与本项目开发，通过 Vite+ (vp) 运行检查、测试与集成测试（需 Docker 或 Podman 提供 PostgreSQL 容器）"
+   ]
+  },
+  "sha": "fa6f59f1ec0a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54065314376e": {
+  "identity": {
+   "one_liner": "本地优先的开源任务/笔记/番茄钟/习惯管理器，基于 SQLite 存储，支持 AI 与 MCP。",
+   "review": "TickLite 是 MIT 协议的本地优先任务管理应用，覆盖 Windows（Tauri v2 + Rust + Svelte 5）与 Android（Kotlin），数据存储于本地 SQLite WAL + FTS5，可完全离线运行。内置 AI 代理采用 Proposal-First 机制，硬编码禁止 11 类删除操作，并提供原生 MCP 服务器（stdio + HTTP）与可选的 VPS 多账户同步服务（最多 10 个隔离账户）。适合希望数据本地存放、需要自托管同步的用户。",
+   "highlights": [
+    "客户端数据存于本地 SQLite WAL + FTS5，桌面端托盘后台约 40 MB 内存，可 100% 离线运行",
+    "内置 AI 代理支持 7 种提供方、25 项白名单操作，硬编码 Core Delete Ban 禁止 11 类删除操作，并提供一键原子回滚",
+    "提供原生 MCP 服务器（17 个工具、7 个资源，stdio 与本地 HTTP 传输），以及可选的自托管 VPS 同步服务器（最多 10 个租户隔离账户）"
+   ],
+   "use_cases": [
+    "在 Windows 与 Android 上离线管理任务、笔记、番茄钟与习惯追踪",
+    "通过自托管 VPS 同步服务器实现 PC 与手机的多设备、多账户数据同步",
+    "通过 MCP 协议将 Claude Desktop、Cursor 等外部 AI 工具连接到本地任务数据库进行读写"
+   ]
+  },
+  "sha": "54065314376e",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

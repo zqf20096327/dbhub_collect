@@ -4962,5 +4962,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "de23d047da8a": {
+  "identity": {
+   "one_liner": "自托管分布式任务调度与编排器，基于 Docker 执行舰队运行定时/手动工作流",
+   "review": "Chronoverse 是一个面向自有基础设施的自托管分布式任务调度与编排系统，用 Go 编写，采用消息驱动的微服务架构：HTTP API 网关、gRPC 领域服务、Kafka 事件流、多个 worker，以及 PostgreSQL、ClickHouse、Redis、Meilisearch 等存储组件。它支持 cron 定时（IANA 时区）与手动触发工作流，在 Docker 节点上执行容器化任务并保留日志。部署提供 Docker Compose 与 Kubernetes（Kustomize）两种方式；README 指出 Kubernetes 运行时要求每个节点有 Docker Engine，containerd-only 集群不受支持。",
+   "highlights": [
+    "提供 HTTP 仪表盘/API 与按用户、工作流、任务、通知、分析划分的 gRPC 微服务，Kafka 在组件间传递工作流、任务、日志与分析事件",
+    "实现重放安全执行机制：幂等键、工作流 generation、事务性 outbox、持久任务租约、Redis 协调的镜像拉取锁与 worker 重试",
+    "任务日志存于 ClickHouse 并由 Meilisearch 建索引，支持搜索、原始日志下载、流过滤、行选择分享与 SSE 实时输出；默认启用 TLS/mTLS、CSRF 与 Ed25519 JWT"
+   ],
+   "use_cases": [
+    "在自有基础设施上运行按 cron 表达式定时触发或按需手动触发的容器化工作流",
+    "需要保留、搜索、实时查看与下载任务执行日志（stdout/stderr）并按工作流配置日志保留期的场景",
+    "基于 kind/minikube 风格本地集群验证或以 Kustomize overlay 在生产 Kubernetes 上部署自托管调度栈"
+   ]
+  },
+  "sha": "de23d047da8a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a01a2a14683": {
+  "identity": {
+   "one_liner": "Kotlin 编写的 PostgreSQL 驱动栈，直连 Wire Protocol v3.2",
+   "review": "Octavius 是一组 Kotlin 库，包含直连 Wire Protocol v3.2 的驱动、SQL 优先的数据访问层和 schema 迁移器，共六个构件统一版本发布。它保留 Connection/DataSource 形态但自身实现协议，不代理 pgjdbc。要求 Java 21+、Kotlin 2.4+、PostgreSQL 18+（旧版在登录时被拒绝），核心驱动无 Spring 依赖，Spring 集成为独立构件。",
+   "highlights": [
+    "驱动直接实现 Wire Protocol v3.2，支持 COPY、LISTEN/NOTIFY、Large Objects、TLS 与逻辑复制",
+    "client 提供会话作用域、线程绑定事务、查询构建器与 dynamic_dto",
+    "migrations 支持 V/R 命名的 .sql 文件与 Kotlin 类，含校验和、advisory lock 与自维护的历史表"
+   ],
+   "use_cases": [
+    "Kotlin 2.4+ 项目直连 PostgreSQL 18+ 的应用开发",
+    "Spring Boot 4.x 项目中通过 driver-spring-integration 集成",
+    "需要 SQL 文件/Kotlin 类形式管理 schema 迁移的应用"
+   ]
+  },
+  "sha": "3a01a2a14683",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

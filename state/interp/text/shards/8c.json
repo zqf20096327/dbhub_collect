@@ -3888,5 +3888,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb1fbb3df01c": {
+  "identity": {
+   "one_liner": "SQL 支撑的 TypeScript/Node.js 虚拟 Actor 库，状态存于现有数据库",
+   "review": "Solid Objects 是面向 TypeScript 与 Node.js 的 SQL 支撑虚拟 actor 库：每个 actor 拥有稳定标识，状态、邮箱、重试、提醒存储在应用已有的 SQLite、PostgreSQL 或 MySQL 中，同一 actor 的方法调用按顺序逐个执行。后台工作需进程调用 runtime.run(signal)，已提交的工作持久保存在 SQL 中；另有浏览器模块运行时基于 SQLite WASM 与 OPFS。要求 Node.js 24.4+、ESM。",
+   "highlights": [
+    "同一 actor 身份的调用按顺序执行，不同身份可并发运行；状态与提醒、消息、效果随一次成功提交一并写入 SQL",
+    "支持 SQLite、PostgreSQL、MySQL，无需独立的 actor 服务、消息代理或新数据存储",
+    "提供浏览器运行时（SQLite WASM + OPFS），并通过 transmit 模块向服务器以 at-least-once 方式排空事务效果 outbox"
+   ],
+   "use_cases": [
+    "多 Node.js 进程并发操作同一资源（如票务占座）且需要防止超卖的场景",
+    "需要状态在进程崩溃或重启后保留并继续完成后台工作（如崩溃恢复、重启后恢复提醒）的场景",
+    "浏览器本地优先应用：actor 状态在页面刷新后保留，离线写入在网络恢复后与服务端对账（后端可为 Node 或 Ruby）"
+   ]
+  },
+  "sha": "eb1fbb3df01c",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "76cc25711095": {
+  "identity": {
+   "one_liner": "用 C++ 从零编写的开源 MMORPG，将持久世界作为分布式系统模拟。",
+   "review": "nanoMMO 是一个用 C++ 从零构建的开源 MMORPG 项目，配有视频系列记录开发过程，定位为教育性工程实践。客户端与服务端通过 protobuf over TLS/TCP/UDP 通信，账号存于 MySQL，登录经 Redis 交接，世界服务器经 Consul 注册，用 Docker Compose 编排，并以 Prometheus、Loki、Tempo、Pyroscope、ClickHouse 和 Grafana 组成生产式可观测体系。角色、建筑等资产由代码与数据生成而非外部模型文件。",
+   "highlights": [
+    "客户端（含浏览器 WebSocket 网关）与登录服务器、多个世界服务器之间通过 TLS 上的 protobuf（TCP/UDP）交换消息，协议定义于 common/protocol/nanommo.proto",
+    "集成 MySQL（账号与玩家存档）、Redis（登录交接与玩家数据）、Consul（世界注册）、ClickHouse（游戏事件）及 Prometheus/Loki/Tempo/Pyroscope/Grafana 可观测栈，由 docker compose 提供",
+    "游戏画面资产由数学与 C++ 代码生成（drawn from code），支持桌面客户端、浏览器客户端和机器人（bots），含测试、clang-tidy、ASan/UBSan/TSan、模糊测试与覆盖率检查"
+   ],
+   "use_cases": [
+    "学习 MMO 类分布式游戏服务器的架构：登录/世界服务器分离、服务发现、数据持久化与可观测性",
+    "作为从客户端渲染到服务端运维的完整工程教学素材，配合其视频系列与架构决策记录、复盘文档使用",
+    "研究代码生成资产（drawn from code）与 AI/强化学习在游戏世界中的集成实验"
+   ]
+  },
+  "sha": "76cc25711095",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e04326fe6051": {
+  "identity": {
+   "one_liner": "自托管的有线电视客户与月度收费管理系统，FastAPI+React+PostgreSQL，Docker 部署",
+   "review": "这是一个面向独立本地有线电视运营商的自托管 Web 应用，用于管理客户档案、月度账单生成、现金/UPI 收款和财务流水。技术栈为 FastAPI、React 18、PostgreSQL 16，通过 Docker Compose 部署在本地机器，可在局域网内运行。金额采用 Numeric(12,2) 精度，账本按时间序记录，收款可附审计备注冲正。交互式安装脚本尚在路线图中，目前需手动按 Docker Compose 步骤部署。",
+   "highlights": [
+    "支持按客户名、手机号或机顶盒号检索订阅者，账单按月幂等生成以避免同一周期重复开票",
+    "提供按时间序的 Khata 流水账，多付金额自动结转为下期预存款，交易冲正须附审计备注",
+    "内置 Argon2id 密码哈希、登录限流、非 root 容器、Nginx 安全头，以及基于 systemd 定时器和 GPG 公钥加密的夜间数据库备份"
+   ],
+   "use_cases": [
+    "印度等地区独立有线电视运营商记录数百户住宅订阅者并按月收取现金/UPI 订阅费",
+    "需要在无持续互联网连接的本地局域网环境中运行客户与收款管理系统",
+    "希望客户与财务数据保留在本地机器上，并配合外部 USB 存储进行加密备份的场景"
+   ]
+  },
+  "sha": "e04326fe6051",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

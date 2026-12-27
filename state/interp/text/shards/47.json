@@ -4335,5 +4335,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f74e646c18cf": {
+  "identity": {
+   "one_liner": "面向 MySQL/TiDB/PostgreSQL 的离线 SQL 审计引擎，提供 CLI、CI 集成与 MCP 服务接口。",
+   "review": "DeltaScope 是用于 MySQL、TiDB、PostgreSQL（及 ClickHouse）DDL/DML 变更的 SQL 审计工具，以 Go 编写，可离线运行或连接数据库获取元数据。面向需要将 SQL 审计嵌入 CI/CD 流程或通过 MCP 接入 AI 工具链的开发与运维团队。它输出 verdict、blocker/notice 等结构化结果，支持 preset 策略配置与 overrides 覆盖；无连接审计时 coverage.status 为 unverified，表示证据缺失而非通过。",
+   "highlights": [
+    "支持 CLI 审计单条 SQL、Goose/dbmate 迁移文件及带数字前缀的迁移目录，可用 --git-diff 只审 PR 变更文件",
+    "输出 markdown、json、sarif、github-actions、github-summary、gitlab-codequality 六种格式，并提供 GitHub Actions composite action",
+    "提供 --preset（safety/standard 等）内置策略、config init 生成起步配置，核心引擎与 CLI/JSON/YAML/MCP 接口遵循 SemVer 兼容承诺"
+   ],
+   "use_cases": [
+    "在 CI 流水线中对迁移文件或 PR 变更的 SQL 执行自动审计并按 --fail-on 阈值决定是否阻断",
+    "通过 npx 启动 deltascope-mcp，为支持 MCP 的 AI 客户端提供 SQL 审计能力",
+    "将 SARIF 或 GitLab Code Quality 报告发布到代码扫描/质量平台，进行 SQL 变更的静态审查"
+   ]
+  },
+  "sha": "f74e646c18cf",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff43cede75bb": {
+  "identity": {
+   "one_liner": "单文件表格编辑器，表格、视图与仪表盘合一，供人与 AI 代理共同编辑",
+   "review": "Kition Table 是 Kition 生态中的表格组件，将表格、视图、仪表盘存于单个 .ktable 文件（ZIP 格式）。其 Rust 引擎编译为 WebAssembly 在浏览器中运行编辑器，也可 headless 方式通过 MCP 工具服务 AI 代理，写入时携带读取的版本号，检测到依赖内容已被他人修改即拒绝提交。支持嵌入自有网页、CSV/TSV/Excel/ODS 导入，采用 Apache-2.0 协议。",
+   "highlights": [
+    "支持文本、数字、日期、单选/多选、复选框、评分、附件、跨表链接、lookup、rollup、公式与 AI 字段等类型化字段",
+    "提供 grid、kanban、gallery、calendar 四种视图及含计数、图表、表格的仪表盘",
+    "引擎为 Rust 编译的 WebAssembly，在 Web Worker 中运行；同一引擎以 headless 方式提供 table_inspect、table_run、table_check 等 MCP 工具"
+   ],
+   "use_cases": [
+    "在自有网页中嵌入表格编辑器，使用自己的存储与用户体系",
+    "通过 kition CLI 将 .ktable 文件所在目录以 MCP 服务形式接入 Claude、Cursor、Codex 等 MCP 客户端，供代理读写表格",
+    "导入 CSV/TSV/Excel/ODS 数据构建销售管道、内容日历等表格与仪表盘"
+   ]
+  },
+  "sha": "ff43cede75bb",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "56e3b21ccaab": {
+  "identity": {
+   "one_liner": "基于 Python/pywebview/SQLite 的 Windows 离线背单词软件，内置六级考试词书。",
+   "review": "WordBook 是一款 Windows 离线背单词软件，基于 Python、pywebview 和 SQLite 构建，内置四级、六级、考研、雅思、托福和 GRE 六本词书，合计 16,195 个单词。数据保存在本地 vocab.db 中，进度、笔记和收藏不上传服务器。提供 ZIP 便携版直接运行 WordBook.exe，开发者也可用 Python 3.11+ 从源码构建。第三方词书数据来自 kajweb/dict 与 ECDICT，各自适用原有许可。",
+   "highlights": [
+    "内置六本考试词书（四级、六级、考研、雅思、托福、GRE），并附带 340 多万词条的离线英汉词典和 145 条词缀表，均支持离线查询",
+    "支持卡片式背词、易混词手动关联对照、自动分组（同根词族/形近易混/同近义词）、个人笔记与释义修正",
+    "学习进度、收藏、笔记和关联保存在本地 data 目录（vocab.db、associations.db 等），备份通过复制 data 文件夹完成"
+   ],
+   "use_cases": [
+    "备考四级、六级、考研、雅思、托福或 GRE 的 Windows 用户离线背单词",
+    "需要在无网络环境下查词、查词缀或对照易混词的场景",
+    "开发者或自定义词库使用者：可通过脚本按 kajweb/dict 的 JSON 格式导入词书或扩充现有学习库"
+   ]
+  },
+  "sha": "56e3b21ccaab",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

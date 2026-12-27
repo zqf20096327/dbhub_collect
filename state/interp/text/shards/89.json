@@ -3719,5 +3719,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a7ef849b23c4": {
+  "identity": {
+   "one_liner": "PHP 博客引擎，基于 Feathers 多类型投稿与模块扩展机制",
+   "review": "Chyrp 是一个自托管的博客引擎，运行于 PHP 并支持 MySQL/MariaDB、PostgreSQL 或 SQLite 数据库。它通过 Feathers 系统定义帖子类型，支持 feathers、modules、themes 和 localizations 四类扩展。安装可通过浏览器运行 install.php、php install.php 命令行或 Composer create-project 完成，升级需备份后运行 upgrade.php。要求 PHP 8.3 及以上版本。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、SQLite 三种数据库，MySQL 下以 utf8mb4 存储文本",
+    "内置八种 Feathers（Text、Photo、Quote、Link、Video、Audio、Chat、File）和十八个模块（含 Sitemap、Markdown、reCAPTCHA、WordPress Post Types Importer 等）",
+    "提供浏览器表单与命令行两种安装方式，命令行选项可用环境变量及密码文件替代"
+   ],
+   "use_cases": [
+    "自托管个人博客或 tumblelog（介于博客与轻量 Tumblr 式站点之间）",
+    "需要多作者、分类、标签、评论、点赞及草稿/私密/定时帖的小组博客",
+    "需通过 feathers/modules/themes 扩展定制帖子类型与站点功能的场景"
+   ]
+  },
+  "sha": "a7ef849b23c4",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc5e96c8d753": {
+  "identity": {
+   "one_liner": "Rust 编写的关系数据库，实现 MS SQL Server 的 TDS 协议与 T-SQL",
+   "review": "casSQL 是用 Rust 编写的关系数据库，实现 MS-TDS 7.4/8.0 协议和 T-SQL，使 SSMS、sqlcmd 及 ODBC/JDBC/.NET 驱动可直接连接，自带 WAL、MVCC 存储、.bak 备份、RBAC 与 SQL Agent，并附带图形工具 cas Management Studio。当前为 v0.2.2 Alpha/Beta，适用于开发、测试、自动化和轻量负载；README 明确提示不要作为唯一不可丢失数据的存储，恢复测试覆盖进程崩溃但未覆盖物理断电。",
+   "highlights": [
+    "实现 MS-TDS 7.4/8.0 协议与 T-SQL，SqlClient、ODBC 17/18、JDBC 和 SMO 库已在 Windows 上通过测试",
+    "提供自有存储引擎，包含 WAL 与 MVCC，支持 .bak 备份与 RESTORE，含 RBAC、SQL Agent、Docker 镜像及 Windows/macOS/Linux 安装包",
+    "README 记录 T-SQL 审计结果（462 条命令：247 PASS、76 PARTIAL、131 UNSUPPORTED）及各版本测试数量与未测试项"
+   ],
+   "use_cases": [
+    "需要 SSMS、sqlcmd 或 ODBC/JDBC/.NET 驱动直连的本地开发、验证与自动化环境",
+    "兼容 SQL Server 协议的轻量负载场景",
+    "通过 cas Management Studio 图形化管理数据库"
+   ]
+  },
+  "sha": "cc5e96c8d753",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86ac4976b013": {
+  "identity": {
+   "one_liner": "自托管银行账户与交易查看器，聚合 SimpleFIN 数据",
+   "review": "该项目是一个自托管的银行账户和交易查看工具，使用 Python、FastAPI、HTMX 和 SQLite 构建。用户通过 Docker Compose 部署，需在 SimpleFIN Bridge 等服务器上先关联银行账户获取 setup token。页面始终从本地数据库加载，后台按配置间隔同步连接数据，首次同步拉取 90 天历史。需注意 SECRET_KEY 更换会使已存储的银行凭据不可读，且只支持单实例运行。适合希望通过 SimpleFIN 聚合多银行数据的个人用户。",
+   "highlights": [
+    "支持 SimpleFIN 数据提供商，并提供用于演示和 CLI 试用的 Demo Bank（不联系真实银行）",
+    "包含 Web 应用（账户、后台同步、交易流）和命令行客户端（finance 命令），以 uv workspace 管理",
+    "后台按 SYNC_INTERVAL_MINUTES 定时同步，首次拉取 90 天历史，后续从上次成功同步前两周重新拉取"
+   ],
+   "use_cases": [
+    "自托管环境下聚合查看多个 SimpleFIN 关联的银行账户与交易",
+    "通过 finance CLI 命令行快速查询或编写脚本处理交易数据",
+    "使用 Demo Bank 生成的样例数据试用或演示功能"
+   ]
+  },
+  "sha": "86ac4976b013",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a09511c3d00": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的插件集，让业务系统主动通知、按员工权限应答并走人审批",
+   "review": "Biz AI 是一组运行在 DeepSeek Harness（DSH）代理运行时上的插件，配套 Bridge v1 HTTP 协议与 YAML manifest。业务系统通过小型桥接接入后，代理能按 manifest 声明的角色与权限读取数据、向指定员工发送通知和审批卡片，AI 的修改以提案形式等待人工确认。模型默认 DeepSeek，也可在 DSH 中配置其他模型，Bridge v1 本身不依赖具体模型。运行需 Node 22.19+ 与 pnpm 10。",
+   "highlights": [
+    "以 YAML manifest 定义 AI 可读内容、可调用工具与授权上限，未声明的能力不可用，部署前由校验器检查",
+    "通过短期 delegation token 以提问员工本人的权限读取业务数据，审批操作由代码而非提示词约束",
+    "内置五个示例场景（日报、设备巡检、IT 工单、库存、考勤），并提供 52 项 Bridge v1 一致性自动检查与本地演示脚本（pnpm demo）"
+   ],
+   "use_cases": [
+    "为已有业务系统（如采购、巡检、工单）添加聊天内的定向通知与一键审批流程",
+    "在企业 IM（Slack、LINE、飞书、企业微信、钉钉、Teams 等）中部署按员工权限应答的 AI 助手",
+    "以一张数据库表加一个 YAML 文件快速搭建可供 AI 代理操作的最小业务系统"
+   ]
+  },
+  "sha": "4a09511c3d00",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

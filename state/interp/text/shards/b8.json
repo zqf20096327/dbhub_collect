@@ -3868,5 +3868,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9de53c48e1bc": {
+  "identity": {
+   "one_liner": "面向 Django 5.1+ 的 SQLite 生产环境配置工具包",
+   "review": "dj-lite 用于在 Django 项目中以 SQLite 运行生产环境，通过 sqlite_config 函数或自带数据库后端生成一组 PRAGMA 配置（如 WAL、synchronous=NORMAL）及事务模式 IMMEDIATE 等默认值，各参数均可通过关键字参数或 OPTIONS 调整。需要 Django 5.1+。README 还提示并行测试时使用内存测试数据库以避免 WAL 文件未复制导致的报错。",
+   "highlights": [
+    "提供 sqlite_config 函数与 Django 数据库后端两种接入方式，默认配置包含 journal_mode=WAL、synchronous=NORMAL、temp_store=MEMORY、mmap_size 等参数",
+    "每个参数（base_dir、file_name、transaction_mode、cache_size、pragmas 等）均可通过关键字参数或 OPTIONS 覆盖，pragmas 可追加额外 PRAGMA 语句",
+    "通过 pip、uv、poetry 等安装，在 settings.py 中导入即可使用默认配置"
+   ],
+   "use_cases": [
+    "小到中型 Django 项目使用 SQLite 部署生产环境",
+    "需要在 TOML 等无法调用 Python 的配置文件中设置数据库",
+    "调整 SQLite 事务锁定行为或连接初始化命令以处理并发读写场景"
+   ]
+  },
+  "sha": "9de53c48e1bc",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

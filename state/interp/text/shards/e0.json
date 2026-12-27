@@ -4402,5 +4402,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c9ebf3a04d84": {
+  "identity": {
+   "one_liner": "本地运行的AI辅助事件智能平台，含确定性NLU分诊与HITL处置流程",
+   "review": "ExecutionOps 是一个独立开发的学生作品集项目，用于在本地对模拟 SRE 事件进行分诊与处置演示。它提供确定性规则 NLU、缺失指标权重再分配的 0-100 风险评分、TF-IDF 运行手册检索、NetworkX 爆炸半径图、7 阶段人机协同处置工作流及 FastAPI RBAC 接口。处置动作为模拟 dry-run，Webhook 尚未做 HMAC 签名校验，依赖图为静态模拟拓扑。",
+   "highlights": [
+    "提供两种分诊模式：零持久化的快速文本解释，以及带 0-100 风险评分与 SQLite/PostgreSQL 持久化的详细指标分析",
+    "实现 7 阶段 HITL 处置流程（Detect→Analyse→Recommend→Approve→Simulate→Verify→Audit），含 dry-run 回滚模拟",
+    "支持 Alertmanager/generic webhook 幂等去重、Prometheus 文本与 OpenTelemetry JSON 解析，并提供 viewer/operator/approver 三角色 RBAC 与 JWT 认证"
+   ],
+   "use_cases": [
+    "本地演示与研究事件分诊、风险评分与人机协同处置工作流",
+    "通过 6 场景回放模拟器和 168 条合成事件评估脚本复现 NLU 与检索评测",
+    "以 CLI 分析器或 FastAPI webhook 接入模拟告警与遥测数据进行实验"
+   ]
+  },
+  "sha": "c9ebf3a04d84",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e179d7a86ae8": {
+  "identity": {
+   "one_liner": "自带 HTTP 引擎的 Swift 服务端框架，支持 HTTP/1.1、2、3 与类型化处理器",
+   "review": "Garuda 是基于自研 HTTP 引擎（Vega 运行时）的 Swift 服务端框架，处理 HTTP/1.1、HTTP/2 与 HTTP/3，不依赖 Foundation 和 SwiftNIO。处理器为 async 闭包，通过类型化提取器读取请求、验证规则前置执行。面向在 Linux 或 macOS 上用 Swift 编写服务端应用的开发者，需 Swift 6.2 及以上，MIT 许可，通过 Swift Package 引入。",
+   "highlights": [
+    "实现 HTTP/1.1、HTTP/2（TLS 与明文）和 HTTP/3 over QUIC，TLS 1.2/1.3 基于 BoringSSL 或 OpenSSL 3，支持 SNI 多证书与不重启重载",
+    "提供类型化提取器（Path、Query、Body、Form、Multipart、State），支持 Validated 校验规则并以 422 汇总返回，及 OpenAPI 3.1 文档生成与 Swagger UI",
+    "包含 PostgreSQL、Redis（含 Cluster 与 Sentinel）、SQLite 数据库产品，可断点续传上传、WebSocket、WebTransport、SSE 流式传输，以及跨分片的限速、Prometheus 指标、分布式追踪等运维能力"
+   ],
+   "use_cases": [
+    "需要 HTTP/2/HTTP/3（QUIC）与 TLS/ACME 证书管理的 Swift 服务端 API 服务",
+    "涉及流式响应、SSE、WebSocket 或 WebTransport 的实时应用（如聊天、LLM token 中继）",
+    "使用 PostgreSQL/Redis/SQLite 并需要限流、会话、认证等应用中间件的生产服务"
+   ]
+  },
+  "sha": "e179d7a86ae8",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8750f6716fb8": {
+  "identity": {
+   "one_liner": "数据库工程基础教学仓库，提供 SQL 实验与 ACID 课程",
+   "review": "这是一个数据库工程基础教学项目，包含四个 SQL 实验，分别模拟转账中断、查询索引、座位并发争用和副本延迟场景，并附公共课程大纲及 ACID 样例课程。实验使用 SQLite 或 PostgreSQL 在临时表中运行，附预期结果；文档站点基于 Node.js 与 VitePress，可在本地开发或构建静态站点。",
+   "highlights": [
+    "提供四个 SQL 实验：回滚验证、查询计划对比、最后座位预留、副本延迟追踪",
+    "提供 ACID 课程与公共课程大纲，每个实验包含预期结果",
+    "文档站点基于 VitePress，支持 npm 本地开发与静态构建"
+   ],
+   "use_cases": [
+    "学习事务与 ACID 概念的数据库初学者教学",
+    "在 SQLite/PostgreSQL 会话中手动运行实验验证事务行为",
+    "部署文档站点作为课程页面浏览实验内容"
+   ]
+  },
+  "sha": "8750f6716fb8",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4144,5 +4144,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5319a135f06e": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 的跨会话本地记忆插件，写入经审批门并留审计。",
+   "review": "dsh-memento 是面向 DeepSeek Harness 的社区插件，基于 node:sqlite 在本地存储跨会话记忆，采用 user/agent 双轨 × 双层级结构并按 agentPreset 隔离，每轨每层设硬字符预算。所有写入经服务内审批门，注入会话的冻结快照附带来源标签；核心零网络、零遥测。适用于需要本地留存、可审计记忆的 DSH 用户，兼容 DSH 0.4.0-alpha.1 版本线。",
+   "highlights": [
+    "基于 node:sqlite 的零依赖本地存储（WAL、0600 权限），核心无网络、无凭据、无遥测",
+    "所有写路径经服务内审批门，writePolicy（ask/auto/off）对模型不可见，被拒写入同样记入审计表",
+    "每轨每层硬字符预算，超限返回 BUDGET_EXCEEDED，不静默截断；注入快照带 [source]/[scope] 来源标签"
+   ],
+   "use_cases": [
+    "为 DSH 会话提供跨会话记忆留存与任务感知召回",
+    "通过 stdio MCP 服务器以只读模式供外部 MCP 客户端检索记忆库",
+    "经内置适配器接入 mem0、hermes-memory-md、claude-code-memory-md 数据格式"
+   ]
+  },
+  "sha": "5319a135f06e",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6dcb68b280b": {
+  "identity": {
+   "one_liner": "一套端到端加密的生产力应用与本地编码代理集成的工作区",
+   "review": "Prefill 将 Notes、Journal、Tasks、Drive、Docs、Sheets、Books 七个应用整合在同一账号下，数据在设备端加密并共享存储池。后端为单一 Rust API，前端为 React 单应用按 URL 加载模块，PostgreSQL 17 跑在 Docker 中。所有应用可通过 @prefill/cli 无界面操作，加密解密与 Web 端使用同一零知识保险库。需 Rust、Node.js 24+、pnpm、Docker 环境。",
+   "highlights": [
+    "七个应用（Notes、Journal、Tasks、Drive、Docs、Sheets、Books）共享账号与存储池，数据在设备端加密",
+    "提供 @prefill/cli 命令行工具，全部应用可无界面运行，加密与 Web 端使用同一零知识保险库",
+    "技术栈为 React 前端 + 单监听器 Rust API + Docker 中的 PostgreSQL 17，支持 AI 代理发现（AGENTS.md、llms.txt）"
+   ],
+   "use_cases": [
+    "希望以命令行或 AI 代理操作笔记、任务、表格等生产力应用的用户",
+    "需要本地运行自托管生产力套件进行开发或测试的场景",
+    "阅读 PDF 和 EPUB 时需要加密标注与高亮的场景"
+   ]
+  },
+  "sha": "b6dcb68b280b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

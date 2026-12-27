@@ -4074,5 +4074,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d391f28c18fd": {
+  "identity": {
+   "one_liner": "基于 axum 的 Rust Web 框架，从单个 struct 生成管理后台、REST API 与数据表。",
+   "review": "Rustango 是一个面向 SaaS 开发的 Rust Web 框架，运行在 axum 0.8 与 tokio 上，支持 PostgreSQL、MySQL、SQLite 三种数据库。开发者定义一个带 #[derive(Model)] 的 struct，即可生成数据表、管理后台页面与 JSON API。框架内置 ORM、迁移、登录认证与多租户（每租户独立数据库或 PostgreSQL schema）等组件，除 ORM、查询构建器与迁移外，其余均以 cargo feature 开关提供。当前版本为 0.99，作者说明 1.0 前的 minor 版本仍可能破坏兼容性。",
+   "highlights": [
+    "单个 Rust struct 经 derive 宏生成数据表、迁移、管理后台页面与 REST API，API 支持分页、过滤、搜索并生成 OpenAPI 文档",
+    "内置多租户支持：可为每个租户创建独立数据库，或使用 PostgreSQL 的独立 schema；后台任务队列存储在应用数据库中",
+    "认证部分覆盖密码、会话、TOTP 两步验证、passkey、OIDC、API key 与 JWT，含角色与权限；文件存储支持 S3、R2、B2、MinIO、Azure 及本地目录"
+   ],
+   "use_cases": [
+    "需要管理后台与 REST API 的多租户 SaaS 产品开发",
+    "带有登录认证与后台管理界面的内部工具",
+    "需要 Admin、ORM 与迁移一体化方案的 Rust Web 应用（README 同时说明单一简单接口场景直接用 axum 即可）"
+   ]
+  },
+  "sha": "d391f28c18fd",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "805ec4caced4": {
+  "identity": {
+   "one_liner": "基于 marimo Host Protocol 的本地多引擎响应式数据工作区",
+   "review": "mori 是一个本地数据工作区，为 marimo 响应式 notebook 的线协议提供多种运行时主机（DuckDB、SQLite、JavaScript、C++、Lua、Malloy、Hurl、R、Python 及复合文档），通过浏览器视图或无头工具打开同一文档。项目处于实验阶段，使用 pixi 管理依赖，通过 `pixi run setup` 与 `pixi run build-web` 构建后可本地启动演示或托管自有文件，并支持通过 MCP 接入编码代理。",
+   "highlights": [
+    "在复合 `.mori` 文档中通过 `%%sql`、`%%js`、`%%cpp` 等单元格共享同一依赖图，跨运行时传递标量与 Apache Arrow 表",
+    "Web 应用以最多三个并排窗格（Notebook、Canvas、Graph、Database 等）查看同一文档，窗格跟随同一实时事件流",
+    "通过 `mori mcp` 在 stdio 或 Streamable HTTP 上以 MCP 协议暴露运行中的主机文档，供代理读取指南、编辑运行单元格并渲染 PNG"
+   ],
+   "use_cases": [
+    "在同一依赖图中混合多引擎（SQL、JavaScript、Lua、Malloy、R 等）探索数据",
+    "通过 MCP 让 Claude Code、Codex 等编码代理编辑和运行响应式文档",
+    "将 DuckDB、SQLite、CSV、JSON、Parquet 等数据源作为响应式 SQL 文档托管并查询导出"
+   ]
+  },
+  "sha": "805ec4caced4",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

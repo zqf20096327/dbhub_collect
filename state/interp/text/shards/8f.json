@@ -4204,5 +4204,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "411d92416dc7": {
+  "identity": {
+   "one_liner": "JVM 上的 SQL 解析器，将 SQL 语句解析为可遍历的 Java 对象树。",
+   "review": "JSqlParser 读取 SQL 文本并生成由 Java 类构成的层次结构，可通过 Visitor 模式遍历，也支持以 fluent API 从 Java 对象构建语句并输出 SQL 文本。语法面向 SQL 标准及多种数据库方言，包含 SELECT、DML、DDL 及各数据库专有语句。提供 getFeatures() 语句分类接口，可用于在语句到达数据库前做只读校验。",
+   "highlights": [
+    "将 SQL 语句解析为 Java 类的层次结构，支持 Visitor 模式遍历，并可反向从 Java 对象生成 SQL 文本",
+    "一套语法覆盖 SQL 标准及多种 RDBMS 方言，包括 MySQL、PostgreSQL、Oracle、SQL Server、SQLite、DuckDB、Snowflake 等",
+    "解析语句后可通过 getFeatures() 获取语句特征分类，无需二次解析或编写 Visitor"
+   ],
+   "use_cases": [
+    "在 JVM 应用中解析、遍历或改写 SQL 语句并重新输出为 SQL 文本",
+    "在数据库交互前校验语句类型，如保护只读客户端",
+    "处理含嵌套子查询、绑定参数、窗口函数及多数据库专有语法的 SQL"
+   ]
+  },
+  "sha": "411d92416dc7",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04521eb78785": {
+  "identity": {
+   "one_liner": "PHP 数据库抽象层，通过驱动适配与 SQL 修饰符统一多数据库访问接口",
+   "review": "Dibi 是一个 PHP 数据库抽象层库，用于屏蔽 PHP 各数据库访问函数之间的差异，提供统一接口。面向需要在 MySQL、PostgreSQL、SQLite、SQL Server 等数据库间切换的 PHP 开发者。核心机制是查询修饰符体系（%s、%i、%and、%in 等）实现参数化查询与 SQL 构建，支持事务（含嵌套 savepoint）、异常分类，并可接收已有 PDO 对象。Dibi 6.0 要求 PHP 8.2 及以上。",
+   "highlights": [
+    "支持 mysqli、PDO、PostgreSQL、SQLite、SQL Server 等多种驱动，连接错误与约束违规以 Dibi 异常类抛出",
+    "提供 %s/%i/%and/%or/%in/%v/%m/%by 等修饰符系统，用于参数化查询、数组条件组装与排序构建",
+    "支持事务函数（嵌套时生成 savepoint）、手动 begin/commit/rollback，以及 %lmt/%ofs 等 LIMIT/OFFSET 特殊修饰符"
+   ],
+   "use_cases": [
+    "PHP 项目中需要以统一接口访问多种数据库的场景",
+    "需要以参数化和修饰符方式构建 SQL、避免拼接参数的查询代码",
+    "已有 PDO 对象并希望以异常方式统一处理数据库错误的代码迁移"
+   ]
+  },
+  "sha": "04521eb78785",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bca4c46c129a": {
+  "identity": {
+   "one_liner": "腾讯云FDE（TCCP）认证备考系统，内置615题题库、模拟考与Docker部署。",
+   "review": "该项目是为腾讯云人工智能前沿部署工程师（FDE/TCCP）认证备考者提供的开源刷题与模拟考试系统，采用MIT协议开源全部题库JSON、10章速记笔记与源码。技术栈为React 18 + Node.js 22 + 原生node:sqlite，支持Docker单命令部署（amd64/arm64双架构），数据存储于SQLite本地卷。README声明项目与腾讯云官方无隶属关系，题库为社区自编整理。",
+   "highlights": [
+    "提供615道练习题（含408单选、207多选）、10套固定模拟卷、随机标准卷及后5章200道高阶专项题，题库JSON全量开源并支持Web端批量JSON导入",
+    "支持选项乱序时解析字母自动同步、连对1～10次自动移出错题本、模考成绩本地存档与分章诊断回顾，界面还原Prometric考场样式并提供倒计时与标旗功能",
+    "内置10章高频考点速记与全文检索、考点标签跳转刷题，首次启动Docker容器自动导入题库、笔记与模拟卷数据"
+   ],
+   "use_cases": [
+    "备考腾讯云FDE/TCCP认证考试，按章节练习、专项强化与120分钟整卷模考自检",
+    "使用Docker或Node.js 22在PC、NAS、树莓派等设备本地自托管刷题服务",
+    "将开源题库JSON二次加工为Anki闪卡、小程序题库，或通过PR扩充题库"
+   ]
+  },
+  "sha": "bca4c46c129a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ec1a5b18e87": {
+  "identity": {
+   "one_liner": "开源多租户智能 CRM，集中管理 WhatsApp 会话并结合 RAG 与人机协同治理。",
+   "review": "KronFlow 是 Blandskron 开发的开源 CRM 平台，用于集中管理 WhatsApp 对话、联系人与商业机会，并提供带企业上下文的 RAG 和 Human-in-the-Loop 治理。每个租户使用独立的 PostgreSQL 模式，前后端分别为 FastAPI 与 Angular 21。通过 Docker Compose 可本地启动标准或演示部署，AI 供应商可配置 Groq 或本地模式。",
+   "highlights": [
+    "采用 schema-per-tenant 多租户架构，每个企业使用独立 PostgreSQL 18 模式，包含哈希链审计与多表自动保留策略",
+    "提供 RAG 溯源模拟器、同意记录账本、人工控制会话（CAS）及 AI 操作的 at-most-once 审批流程",
+    "通过 Baileys 连接器以扫码配对 WhatsApp 账户，注册 ACEPTO/BAJA 同意信息并转发智能体回复"
+   ],
+   "use_cases": [
+    "需要将 WhatsApp 客户对话与商业机会管道集中管理的企业",
+    "要求租户数据隔离、GDPR 类数据操作（导出/更正/限制/删除）与隐私合规文档的场景",
+    "部署需要人工审批 AI 操作、可验证 RAG 上下文的智能体客服或销售自动化流程"
+   ]
+  },
+  "sha": "1ec1a5b18e87",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "846274cdfa7c": {
+  "identity": {
+   "one_liner": "基于只读 REST 快照的 Apache Flink 作业诊断与离线回放工具",
+   "review": "StreamDoctor 通过 Flink REST API 以 GET 方式采集指标快照，在本地生成可交互 HTML 报告，用于排查反压、Watermark 停滞、Kafka 源端积压、数据倾斜和 Checkpoint 失败，并可将发现定位到算子、子任务和采样轮次。无需安装 agent、修改作业或重启集群；提供 CLI 与 Windows 桌面包，快照可离线回放，diff 命令支持 CI 门禁退出码。分析器需 Java 17+ 运行，源码构建使用 JDK 21 与 Maven 3.9。",
+   "highlights": [
+    "通过只读 GET 请求采集 Flink REST 指标，本地保存 JSON 快照并生成离线 HTML 报告，不修改作业、不安装 agent",
+    "提供 list/probe/watch/capture/diagnose/diff/timeline 等子命令，diff 支持 Markdown/JSON 导出及 --fail-on-new 等 CI 退出码",
+    "内置故障实验库（5 组套件、20 个窗口）供离线回放，覆盖慢写、热点键、Checkpooint 超时、Watermark 停滞等场景"
+   ],
+   "use_cases": [
+    "作业结束后依据留存快照回放和定位反压、Watermark 停滞、Checkpoint 失败等问题",
+    "对比基线窗口与当前窗口，验证修复效果并导出 Markdown 交接文档或 CI 门禁 JSON",
+    "在不接入生产集群改动的前提下，用示例数据离线学习 Flink 诊断排查流程"
+   ]
+  },
+  "sha": "846274cdfa7c",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

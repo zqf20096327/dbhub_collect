@@ -4046,5 +4046,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "74f644046cd3": {
+  "identity": {
+   "one_liner": "浏览器端 SQLite 库，WebAssembly 执行 SQL，OPFS 实现持久化",
+   "review": "web-sqlite-js 是一个 JavaScript/TypeScript 库，用于在浏览器中运行 SQLite，无需数据库服务器。它通过 Web Worker 中的 WebAssembly 执行 SQL，并使用 Origin Private File System（OPFS）在同一浏览器的同源配置下于页面刷新后保留数据库。运行依赖安全上下文及 COOP/COEP 响应头以启用跨源隔离；清除站点数据会移除数据库。适用于需要在客户端进行持久化存储的 Web 应用开发者。",
+   "highlights": [
+    "通过 Web Worker 执行 SQL，数据库文件以 OPFS 持久化存储，每个版本对应独立文件（如 1.0.0.sqlite3）",
+    "内置互斥锁实现命令顺序执行，支持原子事务（出错自动回滚）与基于语义化版本的 schema 迁移系统，含哈希校验和两级验证",
+    "提供 debug 模式、通过 onLog() 的结构化日志订阅，以及 v2.3.1 中可供控制台和 DevTools 检查已打开数据库的 API"
+   ],
+   "use_cases": [
+    "Web 应用需要在浏览器端持久化保存结构化数据并在刷新后继续使用",
+    "需要在前端管理数据库 schema 版本演进与迁移的项目",
+    "开发过程中需要查看查询耗时、绑定参数及执行日志的场景"
+   ]
+  },
+  "sha": "74f644046cd3",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97079f8448ac": {
+  "identity": {
+   "one_liner": "开源 Go 全栈框架：一次声明数据模型，生成 API、策略引擎、工作流与 MCP 服务器。",
+   "review": "z0 是一个基于 Go 和 PostgreSQL 的开源 Web 框架。开发者声明数据类型与操作后，框架生成 OpenAPI 3.1 API、HATEOAS 响应、MCP 服务器、策略引擎、工作流引擎及 OIDC 登录模块，规则与工作流以数据形式存储并可通过 API 修改。项目尚未发布 1.0，模块与规则语法处于实验阶段，README 称部分代码由 AI 编写并配有自动化测试和 Lean 4 形式化证明。适合经营业务并用 AI 或开发者构建应用的用户。",
+   "highlights": [
+    "从声明的数据类型生成带 OpenAPI 3.1 文档的 Web API，响应中包含 HATEOAS 操作链接",
+    "内置策略引擎（默认关闭、由规则放行）和工作流引擎，支持等待、撤销、定时执行，保存时对应用进行校验",
+    "提供 MCP 服务器供 AI 代理使用 open 和 run 两个工具操作应用，代理操作计入其授权人的身份与权限"
+   ],
+   "use_cases": [
+    "构建需要权限控制、审批流和变更历史等功能的业务应用（如 README 中示例 ERP 覆盖报价到薪资的场景）",
+    "让 AI 编码代理只编写业务特有部分，权限检查等通用逻辑由框架统一处理",
+    "开发需要人类用户与 AI 代理在同一套规则下访问的应用"
+   ]
+  },
+  "sha": "97079f8448ac",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

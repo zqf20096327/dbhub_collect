@@ -4077,5 +4077,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a994f0e5f9e3": {
+  "identity": {
+   "one_liner": "TypeORM 扩展库：建库、迁移、漂移检测、锁与种子数据",
+   "review": "typeorm-extension 是一个面向 TypeORM 项目的扩展工具包，提供数据库创建/删除、schema 漂移检测、迁移锁、实体写锁、数据库错误分类和种子数据功能，可通过 CLI 或代码调用，兼容 NestJS。依赖 TypeORM ^1.1.3，仅支持 ESM，需 Node.js >=22。适用于多副本同时启动、需要在部署流程中统一管理数据库初始化的项目。",
+   "highlights": [
+    "支持 postgres、mysql、mariadb、mssql、oracle、mongodb、cockroachdb、better-sqlite3 等驱动的数据库创建与 synchronize",
+    "提供 withDatabaseLock 迁移锁、assertSchemaMatchesMetadata 漂移检测和数据库错误分类函数",
+    "内置 seeder 类与工厂机制，可通过 seed run/seed create 命令执行与生成，支持按 seeder 追踪运行"
+   ],
+   "use_cases": [
+    "多副本同时启动时需避免迁移竞态的服务部署",
+    "CI/CD 流程中在部署前校验迁移与实体元数据是否一致",
+    "需要可重复执行的测试/开发数据填充流程"
+   ]
+  },
+  "sha": "a994f0e5f9e3",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6125a71139da": {
+  "identity": {
+   "one_liner": "Rust/Axum 编写的无状态 URL 短链接服务，仅依赖 PostgreSQL",
+   "review": "该项目用 Rust（Axum 0.8 + SQLx）实现公开的 URL 短链接服务，不需要 Redis 和会话令牌，仅靠 PostgreSQL 15 运行。短键基于数据库 id 编码为 base62 并加随机前后缀；缓存使用进程内 moka TinyLFU 而非外部 L2。支持 iOS/Android 深链与商店回退、Open Graph 预览、点击 webhook 等功能，提供网页 UI 和公开 POST /v1/urls 接口。采用 MIT 许可证，运行需 Rust 1.88+ 和 Docker。",
+   "highlights": [
+    "短键格式为前缀(2)+base62(id)+后缀(2)，在 I/O 前用栈缓冲零分配解析，相同内容复用已有链接",
+    "支持 iOS/iPadOS/Android 深链、平台回退、Open Graph/Twitter Card 标签生成及每次访问的异步点击 webhook",
+    "内置 Fetch Metadata CSRF 防御、URL 白名单、SHA-256 固定 CSP、GCRA 速率限制和 webhook SSRF 防护"
+   ],
+   "use_cases": [
+    "需要同时跳转网页与应用深链（含应用商店回退）的短链接服务",
+    "希望仅用 PostgreSQL 部署、不引入 Redis 的自托管短链服务",
+    "需要通过 webhook 接收每次访问事件（short_key、user_agent）的点击追踪场景"
+   ]
+  },
+  "sha": "6125a71139da",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3fd3a7327a4": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展目录与构建工具，提供目录查询、JSON API 及 RPM/DEB 打包构建。",
+   "review": "pgext 是一个 Go 编写的 PostgreSQL 扩展编目与构建工具，也是 pgext.cloud 网站的实现。它维护包含约 2,978 条扩展条目的目录数据，收集 APT/RPM 仓库元数据并生成包可用性矩阵，还能依据 Pigsty 配方从源码构建 RPM/DEB 包。目录数据存储于 PostgreSQL，Web 资源嵌入二进制；支持 PG15–19 和多种 EL/Debian/Ubuntu 目标平台。",
+   "highlights": [
+    "提供 2,978 条扩展目录、467 个包家族的可用性矩阵，覆盖 PG15–19 与 16 种 Linux OS/架构组合",
+    "pgext serve 以 Web 应用与 JSON 查询 API 暴露目录，Web 资源嵌入二进制、数据存于 PostgreSQL",
+    "可依据 Pigsty 配方直接从源码构建并校验 RPM/DEB 包，支持 --pg 指定多个大版本、--plan 预演构建"
+   ],
+   "use_cases": [
+    "按类别、许可证、语言或 PostgreSQL 版本查找扩展，并获取依赖、预加载与兼容性信息用于安装规划",
+    "在 EL 9/10、Debian、Ubuntu 主机或容器上为 PG15–19 构建扩展的 RPM/DEB 软件包",
+    "部署本地目录服务或通过公开 JSON API 查询扩展文件列表与包矩阵"
+   ]
+  },
+  "sha": "d3fd3a7327a4",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd61972e8908": {
+  "identity": {
+   "one_liner": "基于 WP-CLI 别名在 WordPress 各环境间同步数据库与内容目录的 CLI 工具",
+   "review": "wp-cli-move 是一个 WP-CLI 包，通过 pull/push 命令在两个 WordPress 环境间同步数据库、uploads、主题、插件、mu-plugins 和语言文件，依赖 SSH、rsync 和 WP-CLI 别名。适合管理多环境 WordPress 站点的开发者。同步前自动备份将被覆盖的数据库，支持 --dry-run、表排除配置和备份保留策略；目录同步使用 rsync --delete 镜像，需注意源端缺失文件会在目标端被删除。",
+   "highlights": [
+    "提供 pull/push/restore 命令，可按 --db、--uploads、--themes、--plugins、--mu-plugins、--languages、--all 标志组合同步内容",
+    "同步或恢复数据库前自动在 .wp-move/backups 目录生成压缩备份，备份路径与保留数量可通过 wp-cli.yml 配置",
+    "支持 --dry-run 预演命令、move.database.exclude 排除表（支持通配符），目录同步排除 .git/、node_modules/ 和 .DS_Store"
+   ],
+   "use_cases": [
+    "在本地开发环境与远程生产/预发布环境之间拉取或推送数据库和上传文件",
+    "脚本化部署流程中仅同步数据库与 uploads，主题插件由 Composer 管理部署",
+    "同步前排除日志、会话、缓存等仅属于单一环境的数据库表"
+   ]
+  },
+  "sha": "cd61972e8908",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

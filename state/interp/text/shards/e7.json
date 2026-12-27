@@ -4519,5 +4519,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0c2d15f628ff": {
+  "identity": {
+   "one_liner": "自包含 .NET 10 本地工作区 MCP 守护进程，以五道安全门连接云端 AI 与本地仓库。",
+   "review": "Haspra 是运行于 Windows/Linux/macOS 的自包含 .NET 10 MCP 守护进程，供需要让 Gemini Web、CLI、Cursor 等云端 AI 客户端访问本地仓库的用户使用。它通过 OAuth 2.1 或静态 Bearer PAT 认证，仅允许白名单仓库访问，并内置 localhost 管理面板用于审批队列与遥测。支持一键安装脚本、Cloudflare Tunnel 自动配置及本地桌面审批通知。",
+   "highlights": [
+    "提供五道安全门机制：双认证 Bearer、不可覆盖的工作区白名单与路径边界防护、按工作区策略（AskApprove/ReadOnly）、带倒计时的本地审批队列、原子 TOCTOU 写入与 SQLite WAL 审计日志",
+    "双端口 Kestrel 隔离架构：5100 端口公开 MCP 与 OAuth 2.1（路由白名单、速率限制），5101 端口仅限 localhost 的管理面板（CSRF nonce、严格 CSP、零外部 CDN 依赖）",
+    "支持通过 haspra setup 自动生成 Cloudflare Tunnel 配置，并提供 Caddy/Nginx 反向代理示例；安装脚本经 SHA-256 校验且无需 .NET Runtime"
+   ],
+   "use_cases": [
+    "需要让 Gemini Web 通过 Remote MCP + OAuth 2.1 安全访问本地代码仓库的个人开发者",
+    "需要在本地与云端 AI 之间对文件写入、子进程执行等变更操作进行人工审批的工作流",
+    "使用 Cloudflare Tunnel 或反向代理在本地仓库与云 AI 客户端之间建立 HTTPS 通道的部署场景"
+   ]
+  },
+  "sha": "0c2d15f628ff",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

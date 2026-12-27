@@ -4062,5 +4062,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "200ae4f63157": {
+  "identity": {
+   "one_liner": "基于 FUSE 与内容寻址存储的文件系统，为 AI Agent 提供临时工作区与共享提交历史",
+   "review": "LayerFS 是一个基于 FUSE 实现的文件系统（版本 2.0.1，MIT 许可），为多个 AI Agent 提供各自可写的临时 Workspace，底层共享已提交的历史存储。它采用写时复制与去重的提交机制，支持分支、回退与合并，提交冲突会被拒绝。命令行所有调用需声明 caller，支持 macOS、Linux 与 Windows WSL2；README 明确说明尚未声称断电持久性，不可重建的数据需另行备份。",
+   "highlights": [
+    "每个 Agent 挂载完整可写 Workspace，提交时只写入变更内容并去重存储",
+    "支持分支、递归 fork、回退与合并，对已变更文件的提交以 Conflict 拒绝",
+    "提供 SQLite（单机单文件）与 PostgreSQL（多机共享）两种 Store，命令行支持 --json 输出，并提供 Node SDK 与 MCP server"
+   ],
+   "use_cases": [
+    "多个 Agent 并行开发同一项目、各自分支提交并合并的协调场景",
+    "需要快照、回退或递归 fork 文件系统历史的任务探索（如 MCTS 类流程）",
+    "依赖随挂载即时可用、避免重复安装 node_modules 的沙箱构建与测试"
+   ]
+  },
+  "sha": "200ae4f63157",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b003896e3fc6": {
+  "identity": {
+   "one_liner": "跨 AI 编码代理的共享决策记忆工具，本地单文件存储并同步给各代理。",
+   "review": "crag 是一个面向 AI 编码代理的记忆工具：代理在会话中记录决策笔记，并按需注入到后续其他代理的会话中，避免同一决策被不同工具反复更改。它以本地单文件形式运行，无需账户、可离线工作；团队共享与 GitHub \"ask me first\" 检查需自建小型服务器。支持 Claude Code、Codex、GitHub Copilot 等 10 个工具。许可证为 FSL-1.1-ALv2，两年后转为 Apache 2.0。",
+   "highlights": [
+    "支持 Claude Code、Codex、GitHub Copilot、Gemini CLI、Devin 等 10 个编码工具，运行于 Windows、macOS、Linux 和 FreeBSD",
+    "所有笔记存储为一个本地文件，无需账户、可离线工作、不调用 AI 服务，笔记在写入的计算机上签名",
+    "提供 GitHub 检查：涉及已标记 \"ask me first\" 决策相关文件的 pull request 需等待指定人员批准；数据在离开本机前加密"
+   ],
+   "use_cases": [
+    "多工具切换使用的开发者：避免一个代理的决策被另一个代理撤销",
+    "团队协作：成员通过共享服务器让各自代理了解彼此的决策记录",
+    "保护关键配置：对涉及敏感决策的文件变更要求人工审批后才能合并"
+   ]
+  },
+  "sha": "b003896e3fc6",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

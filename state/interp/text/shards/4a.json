@@ -4450,5 +4450,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d7234f8d2f66": {
+  "identity": {
+   "one_liner": "本地邮件、聊天与日历归档工具，基于 SQLite 与 DuckDB 提供检索与分析。",
+   "review": "msgvault 是一个本地优先的开源归档工具，用于将邮件、聊天、日历、会议、联系人等内容同步或导入到自有硬件上，底层由 SQLite 和 DuckDB 存储与查询。用户可通过浏览器、TUI、CLI、HTTP API 或 MCP 连接 AI 助手访问归档。项目处于 Alpha 阶段，API、存储格式与 CLI 参数可能变动；可选 AI 功能需另行配置并征得同意。",
+   "highlights": [
+    "支持同步邮件、聊天、日历、联系人等多类数据源，并可通过导入 API 导入本地导出内容",
+    "提供关键词搜索、可选语义搜索以及通过 Docbank 搜索附件文档与图像",
+    "支持 SQL 查询、去重、备份，远程删除时保留已归档消息与附件"
+   ],
+   "use_cases": [
+    "将长期积累的邮件与聊天记录归档在自有设备上并离线检索",
+    "整合同一人的多个地址与句柄，维护联系人档案与关系信息",
+    "通过 SQL 或 MCP 接入自有工具与 AI 代理查询消息历史"
+   ]
+  },
+  "sha": "d7234f8d2f66",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44b27e6840a4": {
+  "identity": {
+   "one_liner": "聚合 CVE 与 PoC 数据的零 API 开源索引库，每日自动更新。",
+   "review": "Exploit-Index 是一个通过 GitHub Actions 每日聚合多来源漏洞数据的仓库，读取 CVEProject/cvelistV5、Nuclei、Exploit-DB、Metasploit、Vulhub、CISA KEV 和 EPSS 等数据，生成规范化的 JSON 索引。据其统计表列出 198,304 条 CVE 记录，风险评分基于 KEV、EPSS、CVSS、PoC 证据等因子。使用方式为直接下载 JSON 文件并用 jq 等本地工具查询，无需 API 密钥。",
+   "highlights": [
+    "提供覆盖 1999 年起的 CVE 索引，README 统计表列出 198,304 条记录，其中标注 1,788 条在 CISA KEV 中",
+    "通过 GitHub Actions 每 24 小时聚合并规范化来自 cvelistV5、Nuclei、Exploit-DB、Metasploit、Vulhub、CISA KEV 与 EPSS 的数据",
+    "以压缩 JSON 格式发布数据，可直接用 curl 与 jq 等标准工具本地查询，不依赖 API 密钥"
+   ],
+   "use_cases": [
+    "安全团队或渗透测试人员批量检索 CVE 是否存在公开 PoC、Nuclei 模板或 Exploit-DB 条目",
+    "结合 CISA KEV 与 EPSS 字段做漏洞优先级排序与补丁排查",
+    "将 JSON 数据接入 RAG 系统或威胁情报自动化流程进行本地查询"
+   ]
+  },
+  "sha": "44b27e6840a4",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef7afd72084d": {
+  "identity": {
+   "one_liner": "用 Rust 编写的 AI 代理开源记忆与知识系统，提供 MCP 服务",
+   "review": "Keep 是面向 AI 编码代理（Claude Code、Codex、Copilot CLI 等）的记忆与知识系统，基于两个原语：可版本化、可回滚的 Markdown 记忆文件，以及带双时间戳（有效时间/认知时间）与来源引用的追加式事实记录。通过 MCP（stdio）或 HTTP 提供服务，当前处于研究预览阶段，附自带基准测试框架。安装可用官方脚本，本地存储为单文件 SQLite，可选 Postgres/pgvector 或 Qdrant。",
+   "highlights": [
+    "记忆文件支持不可变修订、compare-and-swap 合并、diff、回滚与撤销",
+    "知识层为双时间事实模型，含 active/superseded/disputed 状态及字符级来源引用",
+    "存储后端支持内存、SQLite、pgvector 和 Qdrant，并有共享一致性测试套件"
+   ],
+   "use_cases": [
+    "为编码代理提供跨会话的记忆与项目约定",
+    "需要事实可溯源、可审计的代理知识记录",
+    "离线运行记忆基准评测与消融实验"
+   ]
+  },
+  "sha": "ef7afd72084d",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

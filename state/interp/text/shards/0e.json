@@ -4239,5 +4239,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bdd670b4fcf1": {
+  "identity": {
+   "one_liner": "汇总 ClickHouse 发布会、meetup 与大会演讲幻灯片并提供全文检索的站点仓库",
+   "review": "ClickHouse Theater 收集来自 ClickHouse 发布电话、meetup 与会议演讲的幻灯片，供浏览与检索。面向需要查找 ClickHouse 相关演讲内容的用户。关键机制：主站提供即时全文搜索，索引由 Python 脚本生成，SVG 幻灯片经 rsvg-convert 渲染后用 Claude 转写（无 API 密钥时回退 tesseract OCR），并由 GitHub Action 在每次推送 master 时自动重建索引。",
+   "highlights": [
+    "主页面提供跨全部幻灯片的即时全文搜索，基于 build-search-index.py 生成的 search-index.js",
+    "SVG 幻灯片用 rsvg-convert 渲染并以 Claude 转写文字，无 API 密钥时回退 tesseract OCR，结果缓存于 ocr-cache.json",
+    "搜索索引与 sitemap.xml 由 GitHub Action 在每次推送 master 时自动重建提交"
+   ],
+   "use_cases": [
+    "查找 ClickHouse 发布会、meetup 或会议演讲中的特定幻灯片内容",
+    "浏览和检索 ClickHouse 官方演讲材料存档",
+    "复用演讲 deck 时按规范更新标题、描述、canonical 链接与 og 元数据"
+   ]
+  },
+  "sha": "bdd670b4fcf1",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1aafd8edecbb": {
+  "identity": {
+   "one_liner": "基于 Next.js 的个人作品集网站，内容存于 PostgreSQL，经管理后台在线编辑",
+   "review": "这是一个可在线编辑的个人作品集网站：简历、项目、经历、技能等内容存于 PostgreSQL，通过 GitHub OAuth 保护的管理后台进行 CRUD 编辑，配合 ISR 按需刷新生效，无需重新部署。技术栈为 Next.js 16、React 19、TypeScript、Drizzle ORM、Tailwind v4，图片经 Vercel Blob 存储。需要 PostgreSQL ≥14、Node.js 26、pnpm 及 GitHub OAuth App；仅 README 中指定的 GitHub 用户 id 可进入后台。",
+   "highlights": [
+    "所有栏目内容存于 PostgreSQL，通过管理后台在线 CRUD 编辑，支持 ISR 按需再验证，无需重新部署",
+    "包含 283 个 Vitest 单元测试、10 个 Playwright 端到端测试，以及路由内容断言、逐路由 JS 体积/TTFB 预算和 Lighthouse ≥0.90 门禁",
+    "GitHub 仓库数据（stars、forks、语言等）缓存于 Postgres，TTL 24 小时，故障时回退到最后已知的有效数据；支持浅色/深色/跟随系统主题加五套品牌配色"
+   ],
+   "use_cases": [
+    "搭建内容可通过后台在线维护、无需改代码重部署的个人作品集网站",
+    "需要展示 GitHub 项目实时元数据（stars、语言、README 摘录）的开发者主页",
+    "需要访客提交推荐语并经管理员审核后展示的个人站点"
+   ]
+  },
+  "sha": "1aafd8edecbb",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4718c5cee79": {
+  "identity": {
+   "one_liner": "基于 Roslyn 将 .NET 解决方案索引到 SQLite 的 MCP 代码语义图工具",
+   "review": "Lurp 是一个 .NET 全局工具，通过 Roslyn 将解决方案编译并索引到 SQLite，存储符号、类型化关系、源码位置与证据等级，供 AI 代理通过 CLI 或 MCP 查询上下文胶囊、影响面、语义差异等。支持 Windows 和 Linux，需 .NET 10 运行时；索引需能构建目标方案的 SDK，且建议先执行 dotnet restore。多目标项目按联合索引，保留最近 3 个快照。",
+   "highlights": [
+    "提供 context、impact、diff、query、search、grep、outline、dead-candidates 等 CLI 命令及 9 个 MCP 只读工具，通过 --enable-write-tools 可注册 lurp_index",
+    "每条事实携带证据等级（compiler_proved 到 runtime_unknown），上下文胶囊按字节预算（24,000/40,000）截断并附 continue_with 后续查询请求",
+    "通过框架适配器将 DI、路由、MediatR、EF Core 等框架中介关系建模为普通类型化事实，支持快照间语义 diff"
+   ],
+   "use_cases": [
+    "为接入 MCP 的 AI 代理（如 Claude Desktop、Cursor、VS Code）提供 .NET 代码库的持久化语义检索，替代逐轮重新搜索解析",
+    "在修改前查询符号的影响可达性（impact），或在两个快照之间查看语义变更（diff）",
+    "列举编译诊断、死代码候选或框架表面（控制器路由、DI 组合根、EF Core 映射）以辅助代码审查"
+   ]
+  },
+  "sha": "e4718c5cee79",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

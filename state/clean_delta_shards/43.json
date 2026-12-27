@@ -54624,5 +54624,1110 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "5f0c42f3a00a+2": {
+  "fn": "infinitytmbots/mongo.blood",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "MongoDB driver for Blood. A single `mongo.Client` shares a connection pool across tasks. Each query can return a BSON document or decode directly into a Blood struct."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Documentation · API reference · Integration tests · Changelog"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    9,
+    5,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "Tested with MongoDB 7.0 on standalone servers and replica sets. Atlas, sharded deployments and other MongoDB versions remain unverified. See the limits."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    25,
+    10,
+    25
+   ],
+   [
+    "replace",
+    25,
+    38,
+    25,
+    26,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    46,
+    26,
+    34
+   ],
+   [
+    "replace",
+    46,
+    55,
+    34,
+    35,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    69,
+    35,
+    49
+   ],
+   [
+    "replace",
+    69,
+    82,
+    49,
+    50,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    93,
+    50,
+    61
+   ],
+   [
+    "replace",
+    93,
+    94,
+    61,
+    62,
+    [
+     "If the connection drops after MongoDB applies `$inc`, repeating the update could add another ten copies. Check `e.is_outcome_unknown()` before retrying. The error guide covers lost replies, duplicate keys and partial writes."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    97,
+    62,
+    65
+   ],
+   [
+    "replace",
+    97,
+    102,
+    65,
+    70,
+    [
+     "- Connection settings include the pool size, timeouts and retry options.",
+     "- Read and write covers cursors, projections, updates, aggregation and indexes.",
+     "- Transactions require a replica set. Use the session's collections and keep external side effects outside the block because it can run again.",
+     "- Change streams can resume from a saved token. Save it after handling the event.",
+     "- Test without a server shows how to script replies with `mongo.Fake`. It records commands but doesn't store documents or evaluate filters."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    70,
+    71
+   ],
+   [
+    "replace",
+    103,
+    105,
+    71,
+    72,
+    [
+     " Rust driver equivalents "
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    72,
+    73
+   ],
+   [
+    "replace",
+    106,
+    107,
+    73,
+    74,
+    [
+     "|`mongodb` crate|This library|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    74,
+    75
+   ],
+   [
+    "replace",
+    108,
+    118,
+    75,
+    83,
+    [
+     "|`Client::with_uri_str(url).await?`|`mongo.Client.connect(url)?`, which also checks that a server answers|",
+     "|`client.database(\"app\").collection::<User>(\"users\")`|`client.collection(\"app\", \"users\")`, with the type at each read|",
+     "|`users.find(doc! {}).sort(..).await?`|`users.find(bson.doc(), mongo.FindOptions { sort: .. })?`|",
+     "|`cursor.try_next().await?`|`cursor.next<User>()?`|",
+     "|`cursor.advance().await?`, `cursor.current()`|`cursor.advance()?`, `cursor.current()?`|",
+     "|`session.start_transaction().and_run(..).await?`|`session.with_transaction { s => .. }?`|",
+     "|`users.watch().await?`|`users.watch([])?`|",
+     "|`ErrorKind`|`mongo.Error`|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    125,
+    83,
+    90
+   ],
+   [
+    "replace",
+    125,
+    126,
+    90,
+    91,
+    [
+     "Connection and authentication details · Report a vulnerability privately"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    129,
+    91,
+    94
+   ],
+   [
+    "replace",
+    129,
+    130,
+    94,
+    95,
+    [
+     "The driver rejects servers older than 4.2. TLS connections require TLS 1.3, and SCRAM-SHA-256 passwords must use printable ASCII. Transactions on sharded clusters, GridFS and load balancers are unsupported."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    135,
+    95,
+    100
+   ],
+   [
+    "replace",
+    135,
+    136,
+    100,
+    101,
+    [
+     "Run `blood pkg lock` once, then `blood check`, `blood lint *.blood internal/*.blood` and `blood test`. Set `MONGODB_SPECS` to a specifications checkout for the supported fixtures. `MONGO_TEST_DNS=1` enables public DNS lookups."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    101,
+    102
+   ],
+   [
+    "replace",
+    137,
+    138,
+    102,
+    103,
+    [
+     "Linux CI starts disposable MongoDB 7 servers with this script. Run it from the repository root with Docker and OpenSSL."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    103,
+    104
+   ],
+   [
+    "replace",
+    139,
+    140,
+    104,
+    105,
+    [
+     "|Command|What it exercises|Loopback ports|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    105,
+    106
+   ],
+   [
+    "replace",
+    141,
+    144,
+    106,
+    109,
+    [
+     "|`bash .github/scripts/integration.sh replica`|Replica set operations, injected failures, zstd, snappy and zlib|37198|",
+     "|`bash .github/scripts/integration.sh failover`|Secondary reads and a primary election|37211–37213|",
+     "|`bash .github/scripts/integration.sh tls`|SCRAM login and certificate checks|37201|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    146,
+    109,
+    111
+   ],
+   [
+    "replace",
+    146,
+    147,
+    111,
+    112,
+    [
+     "> Set `MONGO_TEST_URL` manually only for a **disposable deployment**. The live tests write and drop databases named `blood_mongo_*`, configure failpoints and can force a primary stepdown on replica sets with at least three members."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    112,
+    113
+   ],
+   [
+    "replace",
+    148,
+    149,
+    113,
+    114,
+    [
+     "Issues · MIT license · Independent of MongoDB and the Blood team."
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "7b1dcbd342e1+2": {
+  "fn": "TheGuyDangerous/Syncy",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    4,
+    0,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     "Syncy desktop app with the Dashboard and Folders screens"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    10,
+    3,
+    8
+   ],
+   [
+    "replace",
+    10,
+    16,
+    8,
+    14,
+    [
+     "CI",
+     "Release",
+     "License: MPL-2.0",
+     "Go",
+     "Desktop",
+     "Platforms"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    14,
+    15
+   ],
+   [
+    "replace",
+    17,
+    20,
+    15,
+    16,
+    [
+     "Install · What works · Roadmap board · Contributing"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    22,
+    16,
+    18
+   ],
+   [
+    "replace",
+    22,
+    23,
+    18,
+    19,
+    [
+     "> **Syncy is an early version. Keep another copy of your files.** Known faults can bring an old version of a file back over a newer one, and deleted files return. Fixing this comes first: see wave 1 to 5 of the roadmap."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    39,
+    19,
+    35
+   ],
+   [
+    "replace",
+    39,
+    59,
+    35,
+    55,
+    [
+     "|Feature|Status|Issue|",
+     "|---|---|---|",
+     "|Pair devices with an invite code|Works||",
+     "|Encrypted connection, fixed identity per device|Works||",
+     "|Send only the changed parts of a file|Works||",
+     "|Two-way sync|Works for new and edited files||",
+     "|Check every file after the transfer|Works||",
+     "|Find devices on the local network|Works: folders are compared every 30 seconds||",
+     "|Sync over the internet|In progress: needs an open port or a router that opens one, off by default||",
+     "|Keep both versions in a conflict|In progress: copies are kept, the choice in the app is missing|#101, #102|",
+     "|More than two devices|In progress: an old device can bring old files back|#101|",
+     "|Send only and Receive only folders|Works||",
+     "|Pause a folder|In progress: the engine obeys it, the button in the app is missing|#93|",
+     "|Sync at the moment a file changes, and Sync now|Planned|#97|",
+     "|Deleted and renamed files|Planned: deleted files come back|#105|",
+     "|Continue a broken transfer|Planned: it starts again|#107|",
+     "|Choose which friend gets which folder|Planned: every friend you accept gets every folder you add|#106|",
+     "|Leave out files (`.syncyignore`)|Planned|#108|",
+     "|Dates, permissions, empty folders|Planned|#110|",
+     "|Compression, several files at once, speed limits|Planned|#111|"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    64,
+    55,
+    60
+   ],
+   [
+    "replace",
+    64,
+    76,
+    60,
+    72,
+    [
+     "|Feature|Status|Issue|",
+     "|---|---|---|",
+     "|Desktop app with tray, light and dark themes|Works||",
+     "|AI assistant with your own key: explain a conflict|Works, off by default|#102|",
+     "|AI assistant: look through the logs|Planned|#99|",
+     "|Earlier versions of a file|In progress: kept and listed, not yet restored from the app|#98|",
+     "|Sync state, progress and errors|Works||",
+     "|History and Logs screens|Planned|#99|",
+     "|Live picture of devices and transfers|Planned|#109|",
+     "|Engine without a window (`syncyd`)|Works||",
+     "|Command line, service files, Docker image|Planned|#104|",
+     "|Android app|In progress: screens exist, it does not sync yet|#100, #103|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    72,
+    75
+   ],
+   [
+    "replace",
+    79,
+    85,
+    75,
+    81,
+    [
+     "|System|Engine|App|Installer|",
+     "|---|---|---|---|",
+     "|Windows, 64-bit|Works|Works|`.exe` and `.msi`, not signed|",
+     "|macOS, Apple silicon and Intel|Works|Works|`.dmg`, not signed|",
+     "|Linux, x86-64|Works|Works|`.AppImage`, `.deb`, `.rpm`|",
+     "|Android|Planned (#100)|In progress (#100)|`.apk`, not usable yet|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    90,
+    81,
+    86
+   ],
+   [
+    "replace",
+    90,
+    91,
+    86,
+    87,
+    [
+     "Download the file for your system from the Releases page. All releases are test versions. The newest one, v0.0.12-alpha, is older than the design in the picture above. To get that, build it yourself."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    87,
+    88
+   ],
+   [
+    "replace",
+    92,
+    93,
+    88,
+    89,
+    [
+     "The installers are not signed yet (#113), so Windows and macOS warn you. Only go on when the file comes from the Releases page of this repository. Releases after v0.0.12 come with a `SHA256SUMS.txt` to check it, and with the engine alone (`syncyd`)."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    120,
+    89,
+    116
+   ],
+   [
+    "replace",
+    120,
+    121,
+    116,
+    117,
+    [
+     "Do not install the `.apk` yet. It cannot connect to anything. See #100."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    129,
+    117,
+    125
+   ],
+   [
+    "replace",
+    129,
+    130,
+    125,
+    126,
+    [
+     "How this works over the internet and where it does not: docs/remote-sync.md."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    133,
+    126,
+    129
+   ],
+   [
+    "replace",
+    133,
+    134,
+    129,
+    130,
+    [
+     "You need Go, Rust and Node, see CONTRIBUTING.md for the versions."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    160,
+    130,
+    156
+   ],
+   [
+    "replace",
+    160,
+    168,
+    156,
+    157,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    170,
+    157,
+    159
+   ],
+   [
+    "replace",
+    170,
+    178,
+    159,
+    167,
+    [
+     "|Part|Technology|",
+     "|---|---|",
+     "|Engine|Go|",
+     "|Connection|QUIC, TLS 1.3, an Ed25519 key per device|",
+     "|Finding devices|mDNS on the local network, invite code with addresses elsewhere|",
+     "|Data|SQLite, SHA-256, parts cut by content|",
+     "|Desktop app|Tauri 2 (Rust) with React|",
+     "|Android app|Flutter|"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    187,
+    167,
+    176
+   ],
+   [
+    "replace",
+    187,
+    188,
+    176,
+    177,
+    [
+     "More: ARCHITECTURE.md and the DeltaSync Protocol."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    190,
+    177,
+    179
+   ],
+   [
+    "replace",
+    190,
+    195,
+    179,
+    180,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    180,
+    181
+   ],
+   [
+    "replace",
+    196,
+    198,
+    181,
+    182,
+    [
+     "Mozilla Public License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "70f8a8d330b4+2": {
+  "fn": "MortyYJT/melbourne-marketplace",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "The v1.1.0 release pairs a Chinese desktop storefront with a Java 21 API."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    12,
+    8,
+    9,
+    [
+     " Campus marketplace with fictional items"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    20,
+    9,
+    17
+   ],
+   [
+    "replace",
+    20,
+    21,
+    17,
+    18,
+    [
+     "Use the personal center to edit your default"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    26,
+    18,
+    23
+   ],
+   [
+    "replace",
+    26,
+    27,
+    23,
+    24,
+    [
+     "Dark inbox with example notifications"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    24,
+    25
+   ],
+   [
+    "replace",
+    28,
+    29,
+    25,
+    26,
+    [
+     "Screenshots use fictional accounts and local data. See the changelog"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    39,
+    26,
+    36
+   ],
+   [
+    "replace",
+    39,
+    40,
+    36,
+    37,
+    [
+     "Open the local preview."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    44,
+    37,
+    41
+   ],
+   [
+    "replace",
+    44,
+    46,
+    41,
+    43,
+    [
+     "keys and Enter to choose, or Escape to keep your previous selection. Open the sofa to try the photo gallery.",
+     "The publish editor supports cover selection,"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    51,
+    43,
+    48
+   ],
+   [
+    "replace",
+    51,
+    52,
+    48,
+    49,
+    [
+     "items. The images and location data are served locally."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    56,
+    49,
+    53
+   ],
+   [
+    "replace",
+    56,
+    57,
+    53,
+    54,
+    [
+     "The v1 Nginx entry point serves `web/demo.html` at"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    63,
+    54,
+    60
+   ],
+   [
+    "replace",
+    63,
+    64,
+    60,
+    61,
+    [
+     " outgoing offers and trades there."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    61,
+    62
+   ],
+   [
+    "replace",
+    65,
+    66,
+    62,
+    63,
+    [
+     " make an offer or request free pickup. Sellers see offers by listing."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    63,
+    64
+   ],
+   [
+    "replace",
+    67,
+    69,
+    64,
+    66,
+    [
+     " the buyer confirms the reservation. Only then are selected contacts shared.",
+     " Both parties confirm after the offline handover."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    66,
+    67
+   ],
+   [
+    "replace",
+    70,
+    72,
+    67,
+    69,
+    [
+     " party acts. Messages support unread filtering, categories on the current",
+     " page and links back to the relevant record."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    69,
+    70
+   ],
+   [
+    "replace",
+    73,
+    75,
+    70,
+    72,
+    [
+     "See the requirements, architecture,",
+     "API contracts and release gates."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    97,
+    72,
+    94
+   ],
+   [
+    "replace",
+    97,
+    98,
+    94,
+    95,
+    [
+     "and changes to contact channels. See the roadmap for the"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    106,
+    95,
+    103
+   ],
+   [
+    "replace",
+    106,
+    116,
+    103,
+    113,
+    [
+     "|Environment variable|Value|",
+     "|---|---|",
+     "|`SPRING_DATASOURCE_URL`|PostgreSQL JDBC URL for the disposable database|",
+     "|`SPRING_DATASOURCE_USERNAME`|Database role with permission to apply migrations|",
+     "|`SPRING_DATASOURCE_PASSWORD`|Password for that role|",
+     "|`MARKETPLACE_AUTH_PUBLIC_KEY`|File URI for the RSA public key in X.509 PEM format|",
+     "|`MARKETPLACE_AUTH_PRIVATE_KEY`|File URI for the matching PKCS#8 PEM private key|",
+     "|`MARKETPLACE_AUTH_ORIGIN`|Exact trusted HTTPS origin, including any non-default port, with no path or trailing slash|",
+     "|`MARKETPLACE_AUTH_REDIS_ADDRESS`|URI of the authentication Redis instance|",
+     "|`MARKETPLACE_AUTH_REDIS_PASSWORD`|Redis password if the instance requires one|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    136,
+    113,
+    133
+   ],
+   [
+    "replace",
+    136,
+    137,
+    133,
+    134,
+    [
+     "See the v1 service configuration for the separate"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    143,
+    134,
+    140
+   ],
+   [
+    "replace",
+    143,
+    144,
+    140,
+    141,
+    [
+     "QQ Mail SMTP and Resend"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    149,
+    141,
+    146
+   ],
+   [
+    "replace",
+    149,
+    157,
+    146,
+    154,
+    [
+     "|Variable|Purpose|",
+     "|---|---|",
+     "|`MARKETPLACE_EMAIL_DRAIN_ENABLED`|Defaults to false. Explicitly enable only after checking pending deliveries.|",
+     "|`MARKETPLACE_EMAIL_PROVIDER`|Choose `qq` for QQ SMTP or `resend` (default)|",
+     "|`MARKETPLACE_EMAIL_QQ_ADDRESS`|Public QQ mailbox address, also used for SMTP login|",
+     "|`MARKETPLACE_EMAIL_QQ_CODE`|Dedicated QQ Mail SMTP authorization code, supplied only at runtime|",
+     "|`MARKETPLACE_EMAIL_TOKEN`|Resend API key with sending permission|",
+     "|`MARKETPLACE_EMAIL_FROM`|Sender address on a verified Resend domain|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    193,
+    154,
+    190
+   ],
+   [
+    "replace",
+    193,
+    195,
+    190,
+    192,
+    [
+     "and 11911. Use an isolated Docker host. See the baseline evidence",
+     "for the file mode dependency and the contract checks"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    197,
+    192,
+    194
+   ],
+   [
+    "replace",
+    197,
+    198,
+    194,
+    195,
+    [
+     "The former web client, legacy deployment scripts and performance report"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    200,
+    195,
+    197
+   ]
+  ],
+  "at": "2026-12-27"
  }
 }

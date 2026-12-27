@@ -4153,5 +4153,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fc66e20bcd75": {
+  "identity": {
+   "one_liner": "通过只读 SQLite 快照将 iMessage 同步到本地归档并提供搜索的 CLI 工具",
+   "review": "imsgcrawl 是一个 macOS/Linux 命令行工具，读取 Apple Messages 数据库的只读快照并同步进本地归档库，提供查看会话、读取消息、文本搜索和导出联系人等子命令。输出支持 --json 供脚本和 agent 调用；文本输出会转义终端控制符。默认读取 ~/Library/Messages/chat.db，运行可能需要完整磁盘访问权限。",
+   "highlights": [
+    "通过 sync 命令将 Messages 快照合并入本地 SQLite 归档，支持 tombstone 记录删除、编辑与撤回以追加式修订事件保存",
+    "全部子命令支持 --json 输出，文本输出将终端转义序列和 Unicode 行分隔符渲染为可见转义",
+    "提供 status、chats、messages、search、contacts export 等命令，默认输出有条数限制，可用 --all 取消"
+   ],
+   "use_cases": [
+    "在本地检索和浏览 iMessage 历史消息与会话",
+    "为脚本或 AI agent 提供结构化（--json）的消息读取与搜索接口",
+    "导出联系人显示名与规范化电话号码"
+   ]
+  },
+  "sha": "fc66e20bcd75",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d729328d8fc9": {
+  "identity": {
+   "one_liner": "Go 语言工具库集合与基于代码生成的 Web 框架",
+   "review": "GotRo 是一个 Go 库集合与 Web 框架，由旧框架 gokil 重写而来，当前 Web 目标为基于 Fiber 的 W2，附带可选的 Breeze 路由生成器。库按单字母命名分包（A/S/D/W2 等），提供 Clickhouse、PostgreSQL、Redis、Tarantool 等数据库适配器，可通过 godoc 查看注释与示例。MySQL 适配器尚不可用。安装使用 go get 或 go mod tidy。",
+   "highlights": [
+    "提供按单字母命名的工具包，覆盖数组、字符串、时间、数据库、日志、Web 等类型转换与功能函数",
+    "内置多个数据库适配器，包括 Clickhouse、ElasticSearch、Meilisearch、PostgreSQL、Redis 和 Tarantool，部分附带迁移工具",
+    "W2 框架基于 Fiber 并采用代码生成方式，模板语法支持 #{foo} 风格插值"
+   ],
+   "use_cases": [
+    "需要统一封装多种数据库（OLAP、OLTP、全文搜索、缓存）访问的 Go 后端项目",
+    "沿用或迁移自 gokil 框架的旧有 Go 项目",
+    "需要短函数名工具库（如类型转换、字符串处理）的 Go 日常开发"
+   ]
+  },
+  "sha": "d729328d8fc9",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19b479cdebdb": {
+  "identity": {
+   "one_liner": "本地优先的单用户 AI 学习材料生成与阅读工作台",
+   "review": "AI Edu 2.0 是面向单用户的本地优先工作台，通过自然语言任务生成教程、练习、试卷等学习材料，并保留材料证据、执行 correctness-only 质检、支持任务暂停恢复与多设备阅读。技术栈为 Next.js、FastAPI 与 SQLite，支持上传 PDF、DOCX 等多种格式资料。质检范围限于题答正确性，教学效果等维度保持未验证状态。",
+   "highlights": [
+    "支持从自然语言需求生成教程、练习、试卷等六类学习产出，题答按同项配对保存",
+    "质检固定运行 correctness_only.v1，检查生成题目与答案正确性，发现错误时生成 RepairDirective 定向修复并复检",
+    "任务支持暂停、恢复、幂等键与 unknown 调用隔离，记录每次模型调用的耗时、token 与费用"
+   ],
+   "use_cases": [
+    "个人学习者根据自身目标与时间生成定制教程并离线阅读",
+    "基于自有资料（PDF、DOCX、Markdown 等）生成带原文追溯的学习材料",
+    "通过照片上传将编程题目转为可运行、可复算的训练题包"
+   ]
+  },
+  "sha": "19b479cdebdb",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02445726c2a1": {
+  "identity": {
+   "one_liner": "Headless 模式的 X.com 情报采集与增长分析 MCP 引擎，内置 GraphQL 与 SQLite 知识库。",
+   "review": "X-Intel 是面向 AI Agent 与开发者的 X.com 数据采集工具，通过内置 GraphQL 操作字典、纯 Python 离线 txid 签名与 guest_token 自动轮换实现免 API Key、免浏览器的 HTTP 查询，并提供 34 个 MCP 工具与 4 个资源，经 Stdio/HTTP 双通道接入 Claude Code、Cursor 等 17 款客户端。数据落盘本地 SQLite FTS5 知识库，支持 Watchlist 增量同步与 Markdown 简报导出。运行需 Python 3.10+，克隆仓库安装依赖即可使用；部分功能（粉丝列表、个人时间线等）仍需提供登录 Cookie。",
+   "highlights": [
+    "内置 862 个 GraphQL 操作字典（含 603 个只读 Query），通过纯 HTTP 调用，支持免登录搜人、搜列表、全球热榜等操作",
+    "提供 34 个 MCP 工具与 4 个结构化资源，兼容 Stdio 与 Streamable HTTP 双通道，附 CLI 与 FastAPI OpenAPI 接口",
+    "本地 SQLite FTS5 知识库支持中英文混合全文检索、数据去重落盘、Watchlist 定时监控与 Markdown 简报导出"
+   ],
+   "use_cases": [
+    "在 Claude Code、Cursor 等 AI 客户端中通过 MCP 调用 X.com 搜索、博主画像、帖子线程等查询工具",
+    "对特定博主、列表或关键词建立 Watchlist 定时增量监控，采集数据存入本地知识库并导出情报简报",
+    "基于推文 velocity 指标（每小时/每分钟曝光、热度档位）查询高流速新帖与账号增长进度数据"
+   ]
+  },
+  "sha": "02445726c2a1",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

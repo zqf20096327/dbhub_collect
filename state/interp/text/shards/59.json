@@ -3699,5 +3699,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cabf13973898": {
+  "identity": {
+   "one_liner": "Blood 编写的单文件版本化嵌入式数据库，提供分支、三方合并与向量检索",
+   "review": "BloodDB 是一个用 Blood 语言从零编写的嵌入式单文件版本化数据库，文件格式为 .bdb。它自动为每次编辑记录版本，支持可写分支、字段级 diff、三方合并、O(1) 快照，以及 BM25 与精确余弦向量检索，并可通过 MCP、CLI、Python/C 绑定和 Node SDK 接入 AI 代理。当前为 v0.6.0 实验版本，仅验证 macOS arm64 与 Linux x86_64，单写者、明文存储且无 ANN 索引。",
+   "highlights": [
+    "单文件内原生支持版本历史、可写分支、diff 与受守卫的三方合并，快照开销为 1 GiB 数据库 4.5 KiB",
+    "在同一原子批次中写入 JSON、文本、字节、f32 向量与有向边，并跨分支或历史快照执行精确余弦检索",
+    "提供原生 CLI、C/Python 绑定、Node ESM SDK、WASM 离线运行与 MCP 工具，无外部运行时依赖"
+   ],
+   "use_cases": [
+    "为 AI 代理提供可分支、可回滚的本地代理记忆存储",
+    "需要版本化与时间旅行查询的本地应用数据管理",
+    "通过 MCP 或技能文件让代理执行快照-分支-合并工作流"
+   ]
+  },
+  "sha": "cabf13973898",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5369088d0cc0": {
+  "identity": {
+   "one_liner": "模拟巴西支付流程的教学网关，离线演示 Pix、Boleto、卡与钱包及欺诈审核。",
+   "review": "White 是一个用于学习巴西支付流程的教学沙盒，模拟 Pix、Boleto、信用卡、借记卡及数字钱包交易，并演示举报、审核、封禁与全额退款流程。浏览器版可直接在 GitHub Pages 运行，数据仅存于当前标签页；本地版基于 Node.js 与 SQLite，提供 HTTP API 和持久化历史。作者明确声明不含真实风控评分或银行对接，不构成 PCI DSS、LGPG 等合规认证。",
+   "highlights": [
+    "支持 Pix、Boleto、信用卡、借记卡及 Apple Pay、Google Pay 的模拟支付，含 Normal、Decline、Alert 三种场景",
+    "实现举报、审核（驳回或确认欺诈）、商户封禁与全额模拟退款，退款与审计事件在同一数据库事务中提交",
+    "本地版提供 127.0.0.1:8787 的 HTTP API，使用参数化 SQL、Host/Origin 校验、CSP 及每分钟 240 次调用限制"
+   ],
+   "use_cases": [
+    "离线学习 Pix 结算、Boleto 承兑等巴西支付方式的流转过程",
+    "演练欺诈举报、审核决策、商户封禁与退款处理的完整流程",
+    "通过本地 API 和 SQLite 历史，自行测试支付网关的状态流转与审计日志"
+   ]
+  },
+  "sha": "5369088d0cc0",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8aff21711980": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编程 Agent Token 用量追踪工具，含灵动岛组件与 README SVG",
+   "review": "Token Island 通过增量解析本地日志文件，统计 Claude Code、Codex、OpenCode 等 Agent 的 Token 用量与估算花费，并在 macOS 灵动岛展示、支持 14 天柱状图和多维度切换。适用于使用多种 AI 编程工具并希望留存本地数据记录的用户。原始日志留在本地，可选部署 Cloudflare Workers 或 Node 云端生成公开看板。",
+   "highlights": [
+    "增量解析 Claude Code、Codex、OpenCode、DeepSeek Harness、Google Antigravity 的本地日志，汇总输入/缓存/输出/推理 Token 及按公开价目表估算花费",
+    "macOS 原生灵动岛组件，支持 14 天柱状图、Models/Agent Apps/Projects 三维度切换及条目展开",
+    "可选部署 Cloudflare Workers + D1 或 Node + SQLite 云端，生成 badge.svg、card.svg、chart.svg 及 /u/:user 公开看板"
+   ],
+   "use_cases": [
+    "在同一台 Mac 上使用多个 AI 编程 Agent，需要统一查看每日 Token 用量与估算花费",
+    "在 GitHub README 中嵌入徽章、名片、图表，可选择实时 URL 或导出静态 SVG",
+    "自行托管云端服务，聚合多台设备的用量数据并控制看板公开级别"
+   ]
+  },
+  "sha": "8aff21711980",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "efa42ed9ba6a": {
+  "identity": {
+   "one_liner": "Python AI代理的本地执行与恢复层，提供策略检查、SQLite恢复与审计日志",
+   "review": "BrapAI 是面向 Python AI 代理的本地执行与恢复层，处于开发者预览阶段（alpha，Python 3.10+，Apache-2.0）。它通过网关校验工具调用的名称、参数与目标，按策略返回放行、拦截或挂起，并将运行步骤、审批与哈希链事件记录到本地 SQLite；中断后依据记录区分可安全重试与需人工核查的操作。支持 MCP 网关、CLI 与 Python SDK 三种接入方式，本地核心不发送遥测。README 提示：外部写入结果不确定时仍需人工检查，防护评测基于项目自建的小型测试集。",
+   "highlights": [
+    "提供 Check/Decide/Record/Recover 四阶段流程：策略检查、BLOCK/HOLD 决策、SQLite 哈希链事件记录与中断恢复规划",
+    "支持 MCP 网关接入多个客户端（如 Codex、Claude Code、Cursor 等），并可通过 Python SDK 包裹执行动作的函数",
+    "提供 CLI 演示（brapai demo）生成 brapai.sqlite 数据库与 brapai-audit.html 审计报告，演示不发真实邮件"
+   ],
+   "use_cases": [
+    "需要为 Python 代理的工具调用添加本地策略检查、审批与拦截的集成场景",
+    "需要代理工作流中断后依据 SQLite 记录恢复进度并避免重复写入的场景",
+    "需要哈希链事件日志用于审计和检查代理行为来源（如来自不可信 PDF 的请求）的场景"
+   ]
+  },
+  "sha": "efa42ed9ba6a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1eb0f6c9ae65": {
+  "identity": {
+   "one_liner": "基于两阶段工具调用 Agent 的 GitHub PR 智能代码评审平台",
+   "review": "这是一个全栈 GitHub PR 评审平台：输入公开 PR 链接后异步生成分层变更总结、风险识别与行级证据校验，并输出交互式 Diff 定位与 Markdown 报告。后端为 Spring Boot 4 + MySQL + Redis，前端为 React 19 + TypeScript。评审采用两阶段 Agent：先总结再通过只读工具补跨文件上下文，无法定位到行号与证据的问题会丢弃或降级。需自行配置模型 Key，或用 fake provider 无 Key 联调。",
+   "highlights": [
+    "两阶段 Agent 管线：分层总结后由只读工具（read_file、find_callers、read_tests）按固定 head_sha 检索跨文件上下文，无 Shell 与任意网络访问",
+    "行号与证据强校验：通过 IssueValidationService 与 PatchLineIndex 校验文件归属与新增行号命中，无法定位的候选问题自动丢弃或降级",
+    "提供 fake 模拟引擎（pr.ai.provider=fake）与 Playwright 端到端联调套件，无模型密钥可跑通全链路"
+   ],
+   "use_cases": [
+    "对公开 GitHub PR 链接做异步评审，生成风险清单、行级 Diff 标注与 Markdown 导出报告",
+    "无模型密钥环境下进行本地确定性联调与 Playwright 端到端测试",
+    "通过 ECharts 看板查看评审活跃节奏、任务状态占比与耗时趋势等数据"
+   ]
+  },
+  "sha": "1eb0f6c9ae65",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4412,5 +4412,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ae0350ad64a0": {
+  "identity": {
+   "one_liner": "Swift 内嵌加密数据库：Codable 结构体存入 AES-256 加密本地文件，无需服务器与 SQL。",
+   "review": "BlazeDB 是运行在 Swift 应用内的嵌入式加密数据库，将 Codable 结构体以 AES-256-GCM 加密页写入本地文件，支持事务、写前日志崩溃恢复和 SwiftUI 属性包装器自动刷新列表，并通过 C 接口供 Go 等语言使用。适用于 iOS/macOS/Linux 单进程本地数据。需注意：README 警告 2.8.2 版本在正常使用中可能丢失或更改数据，且尚未经过独立安全审计。",
+   "highlights": [
+    "记录默认以 AES-256-GCM 加密页存储，打开数据库必须提供密码",
+    "提供事务（提交/回滚）、写前日志崩溃恢复，以及命令行工具 blazedb 查看和编辑数据文件",
+    "提供 SwiftUI 属性包装器，数据增删改时列表自动更新；经 C 接口可从 Go 等语言调用"
+   ],
+   "use_cases": [
+    "设备端的笔记、任务、日志、离线目录等结构化数据存储",
+    "需要默认加密、无额外配置的本地数据场景",
+    "由单一应用或单一服务持有文件的场景（如后台服务写入、Linux 服务器或树莓派上的任务队列）"
+   ]
+  },
+  "sha": "ae0350ad64a0",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1baed83fc67": {
+  "identity": {
+   "one_liner": "Telegram 聊天摘要与归档问答机器人，基于 Telethon 采集与本地 RAG 检索",
+   "review": "ChatSum 是一个 Telegram 机器人，通过 Telethon 读者账号采集聊天消息，调用 LLM 生成带原始消息链接的主题摘要，并对已索引的聊天归档提供带 [S#] 引用的问答。UI 使用 aiogram，检索采用 SQLite FTS5 与 ONNX Runtime 本地嵌入的混合 RRF 融合。用户额度按处理消息数计费，可用 Telegram Stars 充值。需 Python 3.14，MIT 许可。",
+   "highlights": [
+    "支持按按钮、定时计划或聊天内提及（Guest Mode）触发摘要，输出到 Telegram、Telegraph 或 HTML/Markdown 文件",
+    "RAG 管线使用本地 ONNX 嵌入（intfloat/multilingual-e5-small，CPU 推理）、FTS5 + 向量搜索 + RRF 融合（k=60），答案引用由数据库构建并经验证器校验",
+    "支持 Google/Gemini、OpenRouter 等 OpenAI 兼容提供商，含 API 密钥轮换、备用模型、APScheduler 定时、CSV 备份恢复与 pytest 测试"
+   ],
+   "use_cases": [
+    "将大量 Telegram 群聊消息整理成带原文链接的主题摘要",
+    "对已索引的聊天归档进行带可验证引用的问答检索",
+    "按计划定时生成并发送聊天摘要报告"
+   ]
+  },
+  "sha": "d1baed83fc67",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1522405405c": {
+  "identity": {
+   "one_liner": "Rust 编写的 Telegram 群组机器人，集成引用贴纸、声誉追踪与每日游戏",
+   "review": "该机器人面向 Telegram 群组管理员与成员，基于 Rust（teloxide）与 PostgreSQL 19，自托管运行。功能模块包括统计与词频分析（/stat、/top）、声誉与评分系统（+/- 回复）、QuotLy 风格引用贴纸生成（tiny-skia 原生渲染 WebP）、每日游戏、晚間摘要（默认 21:55）及可选的 5 标签页 Mini App（默认关闭）。引用贴纸支持 Telegram 多种消息类型格式化渲染。",
+   "highlights": [
+    "提供 QuotLy 风格引用生成，支持 glass/classic 两种样式、部分引用、相复合并，以及投票、语音、视频笔记、地理位置等多种消息类型的卡片渲染",
+    "实现基于 PostgreSQL 19 的群组统计与文本归档，包含词频统计、成就系统（20 项）、声誉机制与 /privacy、/forget_me 等隐私控制命令",
+    "包含每日游戏、晚间摘要（可接入 OpenAI 兼容 API）、inline 模式以及可选的 Telegram Mini App（需设置 WEBAPP_ENABLED=true）"
+   ],
+   "use_cases": [
+    "群组管理员希望为 Telegram 群提供消息引用转贴纸、成员声誉与活跃统计功能",
+    "自托管部署场景下运行包含游戏、摘要与词典等模块的多合一群组机器人",
+    "需要通过 Mini App 或 inline 模式查看群统计、成就卡片与引用贴纸搜索"
+   ]
+  },
+  "sha": "a1522405405c",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "261fcc41065d": {
+  "identity": {
+   "one_liner": "用 Rust 逐模块移植 PostgreSQL 19.0 源码的关系数据库服务器",
+   "review": "该项目将 PostgreSQL 移植到 Rust，兼容目标为 PostgreSQL 19.0，通过差异测试对齐真实服务器的目录布局、psql 输出与错误信息。存储引擎不移植 heap，而是采用 OrioleDB 设计：B+ 树索引组织表、undo-log MVCC、行级 WAL 与写时复制检查点，因而无 VACUUM。目前尚有未移植部分，如无锁页读取、undo 日志持久化与页压缩。适合需要 PostgreSQL 协议与行为的 Rust 实现使用者。",
+   "highlights": [
+    "通过 PostgreSQL v3 线协议接受 psql 和普通驱动连接，提供 PostgreSQL 的 SQL 语法、类型规则、错误码与输出格式",
+    "存储引擎采用 OrioleDB 设计：B+ 树表、undo-log MVCC、行级 WAL、写时复制检查点，无 VACUUM",
+    "内置目录（pg_type、pg_proc 等）由 PostgreSQL 19.0 目录数据生成，支持 TOAST、二级索引、分区、ACL/SCRAM 认证"
+   ],
+   "use_cases": [
+    "需要以 PostgreSQL 线协议和 19.0 兼容行为运行的 Rust 数据库服务器的开发与测试环境",
+    "研究 PostgreSQL 解析器、优化器、执行器模块的 Rust 对应实现的场景",
+    "需要 OrioleDB 式存储设计（无 VACUUM、undo MVCC）的实验部署"
+   ]
+  },
+  "sha": "261fcc41065d",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "119a12ec598f": {
+  "identity": {
+   "one_liner": "轻量级自托管云盘，用 Go 实现，提供文件存储、分享与团队协作功能",
+   "review": "Orrby 是一个用 Go 编写的自托管文件云服务，通过 Docker 部署，文件可存于本地磁盘或 S3。它面向个人与团队场景，包含上传断点续传、浏览器预览、分享链接、团队空间、配额、LDAP/Entra ID/SSO 登录、加密备份等能力。注意浏览器预览与播放仅支持 README 列出的格式，视频预览等组件依赖单独的 Tools 容器。",
+   "highlights": [
+    "支持断点续传上传、整文件夹上传、浏览器内预览图片/PDF/文本/Markdown/音视频及 ZIP/TAR 压缩包内容查看",
+    "提供带有效期、密码、下载次数限制的免账号分享链接，以及不暴露文件夹内容的投递链接",
+    "面向团队实现用户/组管理、文件夹级权限、配额、操作日志（保留 180 天）及 Active Directory/LDAP/Entra ID/OpenID Connect 登录"
+   ],
+   "use_cases": [
+    "个人或家庭实验室（homelab）自托管文件存储与分享",
+    "小团队按部门划分团队空间、配额与文件夹权限的协作文件管理",
+    "对接已有 Active Directory/LDAP 或 Entra ID 的企业内部网盘部署"
+   ]
+  },
+  "sha": "119a12ec598f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

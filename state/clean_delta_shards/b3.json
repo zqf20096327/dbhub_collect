@@ -52380,5 +52380,1691 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "a5b3948becef+2": {
+  "fn": "micro-harness/micro-harness",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Micro Harness"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    1,
+    8
+   ],
+   [
+    "replace",
+    10,
+    18,
+    8,
+    14,
+    [
+     "Python",
+     "Dependencies",
+     "Version: v0.3.1",
+     "License: MIT",
+     "Stars",
+     "Views"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    33,
+    14,
+    29
+   ],
+   [
+    "delete",
+    33,
+    35,
+    29,
+    29
+   ],
+   [
+    "equal",
+    35,
+    41,
+    29,
+    35
+   ],
+   [
+    "replace",
+    41,
+    93,
+    35,
+    36,
+    [
+     "…（52 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    100,
+    36,
+    43
+   ],
+   [
+    "delete",
+    100,
+    102,
+    43,
+    43
+   ],
+   [
+    "equal",
+    102,
+    115,
+    43,
+    56
+   ],
+   [
+    "replace",
+    115,
+    137,
+    56,
+    57,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    163,
+    57,
+    83
+   ],
+   [
+    "delete",
+    163,
+    165,
+    83,
+    83
+   ],
+   [
+    "equal",
+    165,
+    172,
+    83,
+    90
+   ],
+   [
+    "replace",
+    172,
+    175,
+    90,
+    93,
+    [
+     " - Deferred all heavy modules inside `harness/__init__.py` via `__getattr__`.",
+     " - Used `@dataclass(slots=True)` for `Message`, `ToolCall`, `ToolResult`, `StreamEvent`, `Usage`, `LogicalAgentState`, and `ResourceRecord`.",
+     " - Result: `2,000` logical swarm agents occupy just `789.4 KB` (`0.39 KB`/agent)."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    93,
+    94
+   ],
+   [
+    "replace",
+    176,
+    179,
+    94,
+    97,
+    [
+     " - Enabled `PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA temp_store = MEMORY; PRAGMA cache_size = -16384;`.",
+     " - Added reentrant `with mm.batch():` transaction coalescing (`_maybe_commit()`).",
+     " - Result: `1,000` L1 appends dropped from `257.79 ms` -> `171.36 ms` unbatched, and **`21.49 ms` batched** (~`8x` faster)."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    97,
+    98
+   ],
+   [
+    "replace",
+    180,
+    183,
+    98,
+    101,
+    [
+     " - Popped parsed provider dicts out of `_RAW_CACHE` once loaded into `_PROFILE_CACHE` (eliminating duplicate dicts in RAM).",
+     " - Cached serialized OpenAI tool schemas in `ToolRegistry._schemas_cache` (invalidated only on register/dispose).",
+     " - Result: `catalog.load_10k_lookups` improved `82.37 ms` -> **`22.09 ms` (`3.7x` faster)**."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    101,
+    102
+   ],
+   [
+    "replace",
+    184,
+    188,
+    102,
+    106,
+    [
+     " - `tracemalloc` profiling of `runtime.mock_100_turns` revealed `Message.from_dict()` and `json.loads(\"[]\")` allocated ~75% of transient memory across 2,928 message instantiations.",
+     " - Skipped `json.dumps`/`json.loads` when `tool_calls` is empty (`\"[]\"`), built `Message(...)` directly in `recent_session_messages()`, and avoided copying empty `images`/`metadata` dicts.",
+     " - Lowered default `EventBus.max_event_history` from `2048` to `512` (4x smaller steady-state replay ring).",
+     " - Result: `runtime.mock_100_turns` trimmed peak Python heap to **`1,579.5 KB`** (`40.3 MB` total RSS incl. CPython) and `agent.run` to **`+48.0 KB` RSS Δ**."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    191,
+    106,
+    109
+   ],
+   [
+    "replace",
+    191,
+    192,
+    109,
+    110,
+    [
+     "|Benchmark|Run 16 Baseline (ms)|Run 17 Opt (ms)|Run 19 Peak Py (KB)|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    110,
+    111
+   ],
+   [
+    "replace",
+    193,
+    202,
+    111,
+    120,
+    [
+     "|`cold_import`|22.05|8.50|545.1|`+0.0%` after hot-reload, extensions & adaptation|",
+     "|`catalog.load_10k_lookups`|82.37|22.09|1,270.4|225 providers / 1,708 models|",
+     "|`memory.l1_1000_appends`|257.79|171.36|39.3|Individual commits|",
+     "|`memory.l1_1000_batched`|n/a|21.49|33.5|**8x faster** via `with mm.batch():`|",
+     "|`memory.l2_500_inserts`|206.99|94.98|32.0|SQLite FTS5|",
+     "|`memory.l2_100_fts_queries`|40.76|28.78|26.6|Top-K BM25|",
+     "|`memory.l3_100_bfs_queries`|73.79|42.50|31.9|Bounded depth-2 BFS|",
+     "|`swarm.spawn_2000_agents`|38.53|22.52|789.4|`~0.39 KB`/logical agent|",
+     "|`runtime.mock_100_turns`|536.87|282.06|1,579.5|`~40.3 MB` total process RSS|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    209,
+    120,
+    127
+   ],
+   [
+    "delete",
+    209,
+    211,
+    127,
+    127
+   ],
+   [
+    "equal",
+    211,
+    213,
+    127,
+    129
+   ],
+   [
+    "replace",
+    213,
+    214,
+    129,
+    130,
+    [
+     "Terminal-Bench Task Score Comparison"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    130,
+    131
+   ],
+   [
+    "replace",
+    215,
+    216,
+    131,
+    132,
+    [
+     "microharness v0.1.0 vs v0.2.0-dev"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    219,
+    132,
+    135
+   ],
+   [
+    "replace",
+    219,
+    222,
+    135,
+    136,
+    [
+     "- **`v0.2.0-dev` speed & token compression**: Turn-1 `repo_pulse`, batched `read_files`/`multi_edit`, `verify_cmd` fusion, 4-pass `seek_sequence`, `run_python_batch`, read deduplication, and `microCompact` cut tool calls by up to **62.5%** and input tokens by up to **64.4%** (`73/73` Python tests, `5/5` TUI tests, `39.69 MiB` peak RSS). See BENCHMARK_REPORT_v0.1.0.md for the full tables."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    227,
+    136,
+    141
+   ],
+   [
+    "replace",
+    227,
+    228,
+    141,
+    142,
+    [
+     "|Tier|CPU|RAM|Storage|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    142,
+    143
+   ],
+   [
+    "replace",
+    229,
+    232,
+    143,
+    146,
+    [
+     "|**Absolute Minimum** (server + headless CLI)|1 vCPU (x64 / ARM64)|**128 MB** free (~40 MB RSS used)|**50 MB**|Raspberry Pi Zero 2 W, \\$5 VPS, or micro container|",
+     "|**Peak Harness Performance** (server + TS TUI + SQLite WAL + 10k logical swarm)|**2 vCPU**|**256 MB** free (512 MB total w/ Node.js TUI)|**200 MB** SSD|Keeps SQLite WAL cache (`16 MB`) fully resident with zero contention|",
+     "|**With Local Offline Mirage** (optional local vision)|**4 cores**|**2-4 GB**|**2 GB**|Only required if using local `cactus.Mirage()` instead of API vision|"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    235,
+    146,
+    149
+   ],
+   [
+    "delete",
+    235,
+    237,
+    149,
+    149
+   ],
+   [
+    "equal",
+    237,
+    239,
+    149,
+    151
+   ],
+   [
+    "replace",
+    239,
+    245,
+    151,
+    155,
+    [
+     "- REFERENCE.md - Complete living manual of CLI flags, env vars, all 16 REST/SSE endpoints, 18 event types, `Runtime`/`Agent` params, 20 built-in tools, hot-reload plugin API, adaptation, and TUI shortcuts.",
+     "- cookbook.md - Step-by-step developer integration guide.",
+     "- benchmark.md - Full historical log of Runs 1-19.",
+     "- SOUL.md & personality.yaml - Decoupled agent identity, voice, and per-role swarm overlays."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    247,
+    155,
+    157
+   ],
+   [
+    "replace",
+    247,
+    252,
+    157,
+    158,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    253,
+    158,
+    159
+   ],
+   [
+    "replace",
+    253,
+    255,
+    159,
+    160,
+    [
+     "MIT License. Copyright (c) 2026 TrixSec. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "8dd78b47a87e+2": {
+  "fn": "sciactive/nymphjs",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Nymph.js "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    9,
+    1,
+    9
+   ],
+   [
+    "replace",
+    9,
+    15,
+    9,
+    15,
+    [
+     " - on **MySQL**",
+     " - **PostgreSQL**",
+     " - or **SQLite3**",
+     " - with an **API** Server",
+     " - a **PubSub** Server",
+     " - and a **front end client library**"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    20,
+    16,
+    20,
+    [
+     " - with granular **access controls**",
+     " - ability based **permissions**",
+     " - two factor **authentication**",
+     " - and **LDAP** integration"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    26,
+    21,
+    26,
+    [
+     " - with a powerful, programmatic **query language**",
+     " - atomic, nested **transactions**",
+     " - and **full text** search",
+     " - that can be used **from the browser**",
+     " - with a client-safe **query parser**"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "Nymph.js is the framework that powers the Port87 email service. It also powers Nephele's deduplication adapter."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    35,
+    28,
+    35
+   ],
+   [
+    "replace",
+    35,
+    36,
+    35,
+    36,
+    [
+     " Nymph.js provides an optional user and group manager called Tilmeld that secures your app based on granular permission controls."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    36,
+    39
+   ],
+   [
+    "replace",
+    39,
+    40,
+    39,
+    40,
+    [
+     " Nymph.js' publish/subscribe server makes it easy to build collaborative apps. Subscribe to queries from the client and be updated when the data changes."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    43,
+    40,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     " Nymph.js supports atomic, nested transactions to ensure data integrity. Either the whole transaction is written to the database, or none of it is."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    44,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     " Nymph.js comes with as little or as much as you need. Whether you just want the object graph layer, or you want a whole setup with the API/PubSub servers, access controls, and client."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    59,
+    48,
+    59
+   ],
+   [
+    "replace",
+    59,
+    119,
+    59,
+    60,
+    [
+     "…（60 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    125,
+    60,
+    66
+   ],
+   [
+    "replace",
+    125,
+    126,
+    66,
+    67,
+    [
+     "Nymph is ACID compliant. It supports nested, atomic transactions, ensuring your object graph stays consistent."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    139,
+    67,
+    80
+   ],
+   [
+    "replace",
+    139,
+    140,
+    80,
+    81,
+    [
+     "You can start using Nymph.js with just the `@nymphjs/nymph` package and one of the drivers, `@nymphjs/driver-mysql`, `@nymphjs/driver-postgresql`, or `@nymphjs/driver-sqlite3`. Check out the readme for the Nymph package."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    81,
+    82
+   ],
+   [
+    "replace",
+    141,
+    142,
+    82,
+    83,
+    [
+     "You can also set up an API Server to use Nymph on the client, a PubSub Server to receive updates for queries, and an identity management system to provide user registration and access controls."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    145,
+    83,
+    86
+   ],
+   [
+    "replace",
+    145,
+    146,
+    86,
+    87,
+    [
+     "Check out the user guide, available both here and online, for information about how to use Nymph.js."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    149,
+    87,
+    90
+   ],
+   [
+    "replace",
+    149,
+    150,
+    90,
+    91,
+    [
+     "- Nymph"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    91,
+    92
+   ],
+   [
+    "replace",
+    151,
+    152,
+    92,
+    93,
+    [
+     " The Nymph package provides the base level classes and utilities to query the database, save data to it, and define different data types."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    93,
+    94
+   ],
+   [
+    "replace",
+    153,
+    154,
+    94,
+    95,
+    [
+     " - Drivers"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    95,
+    96
+   ],
+   [
+    "replace",
+    155,
+    156,
+    96,
+    97,
+    [
+     " - MySQL Driver"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    97,
+    98
+   ],
+   [
+    "replace",
+    157,
+    158,
+    98,
+    99,
+    [
+     " The MySQL driver lets you configure Nymph to query and save data to a MySQL database."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    99,
+    100
+   ],
+   [
+    "replace",
+    159,
+    160,
+    100,
+    101,
+    [
+     " - PostgreSQL Driver"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    101,
+    102
+   ],
+   [
+    "replace",
+    161,
+    162,
+    102,
+    103,
+    [
+     " The PostgreSQL driver lets you configure Nymph to query and save data to a Postgres database."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    163,
+    103,
+    104
+   ],
+   [
+    "replace",
+    163,
+    164,
+    104,
+    105,
+    [
+     " - SQLite3 Driver"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    105,
+    106
+   ],
+   [
+    "replace",
+    165,
+    166,
+    106,
+    107,
+    [
+     " The SQLite3 driver lets you configure Nymph to query and save data to a SQLite3 database. This includes an in memory SQLite3 database."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    107,
+    108
+   ],
+   [
+    "replace",
+    167,
+    168,
+    108,
+    109,
+    [
+     " - Servers"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    109,
+    110
+   ],
+   [
+    "replace",
+    169,
+    170,
+    110,
+    111,
+    [
+     " - HTTP API Server"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    111,
+    112
+   ],
+   [
+    "replace",
+    171,
+    172,
+    112,
+    113,
+    [
+     " The API server lets you configure an endpoint for the Nymph.js Client to query and push data to. The server provides this endpoint as an Express middleware, which can be used in a new or existing Express (or compatible) server."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    113,
+    114
+   ],
+   [
+    "replace",
+    173,
+    174,
+    114,
+    115,
+    [
+     " - PubSub Server"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    115,
+    116
+   ],
+   [
+    "replace",
+    175,
+    176,
+    116,
+    117,
+    [
+     " The PubSub server provides a WebSocket server that allows Nymph to publish changes and the Nymph.js Client to subscribe to those changes. You can subscribe to individual entities, entity queries, or UIDs."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    117,
+    118
+   ],
+   [
+    "replace",
+    177,
+    178,
+    118,
+    119,
+    [
+     " - Client"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    119,
+    120
+   ],
+   [
+    "replace",
+    179,
+    180,
+    120,
+    121,
+    [
+     " The Nymph.js Client allows you to query and push data to a Nymph API server from the browser or Node.js. You can also subscribe to entities and queries on a Nymph PubSub server and be notified of changes."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    181,
+    121,
+    122
+   ],
+   [
+    "replace",
+    181,
+    182,
+    122,
+    123,
+    [
+     "- Tilmeld"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    123,
+    124
+   ],
+   [
+    "replace",
+    183,
+    184,
+    124,
+    125,
+    [
+     " Tilmeld (the d is silent) is an identity management, access control, and authentication system for Nymph. It allows creation and management of users and groups, including the ability to manage multiple domains. It provides strict access controls to protect entities from unauthorized access/modification. It allows for granting and revoking ad hoc abilities to users and groups, then checking for those abilities. It provides authentication services, with support for two factor auth and LDAP, and features protection against XSRF attacks."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    125,
+    126
+   ],
+   [
+    "replace",
+    185,
+    186,
+    126,
+    127,
+    [
+     " - Tilmeld Client"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    127,
+    128
+   ],
+   [
+    "replace",
+    187,
+    188,
+    128,
+    129,
+    [
+     " The Tilmeld Client lets you register, login, and perform user account related functions remotely on a Nymph.js API server."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    189,
+    129,
+    130
+   ],
+   [
+    "replace",
+    189,
+    190,
+    130,
+    131,
+    [
+     " - Tilmeld Components"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    191,
+    131,
+    132
+   ],
+   [
+    "replace",
+    191,
+    192,
+    132,
+    133,
+    [
+     " The Tilmeld Components are front end registration/login, account recovery, account details, and password change components built with Svelte and SMUI."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    133,
+    134
+   ],
+   [
+    "replace",
+    193,
+    194,
+    134,
+    135,
+    [
+     " - Tilmeld Setup"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    135,
+    136
+   ],
+   [
+    "replace",
+    195,
+    196,
+    136,
+    137,
+    [
+     " The Tilmeld Setup App allows administrators to create, modify, and delete users and groups and configure how Tilmeld works. It also acts as the endpoint for email address verification."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    137,
+    138
+   ],
+   [
+    "replace",
+    197,
+    198,
+    138,
+    139,
+    [
+     "- Entity Sorter"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    139,
+    140
+   ],
+   [
+    "replace",
+    199,
+    200,
+    140,
+    141,
+    [
+     " The Entity Sorter lets you sort entities by their properties, including hierarchically."
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    141,
+    142
+   ],
+   [
+    "replace",
+    201,
+    202,
+    142,
+    143,
+    [
+     "- Query Parser"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    203,
+    143,
+    144
+   ],
+   [
+    "replace",
+    203,
+    204,
+    144,
+    145,
+    [
+     " The Query Parser is a utility for creating complex NymphQL queries from a simple text input. Essentially, it turns a string into a NymphQL query."
+    ]
+   ],
+   [
+    "equal",
+    204,
+    205,
+    145,
+    146
+   ],
+   [
+    "replace",
+    205,
+    206,
+    146,
+    147,
+    [
+     "- GUID / Unique Code Generator"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    207,
+    147,
+    148
+   ],
+   [
+    "replace",
+    207,
+    208,
+    148,
+    149,
+    [
+     " The GUID and unique code generators are used to generate new GUIDs for entities and various random unique strings."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    211,
+    149,
+    152
+   ],
+   [
+    "replace",
+    211,
+    212,
+    152,
+    153,
+    [
+     "Nymph was started in 2009 as part of a framework called Pines. In 2012, it was spun off into its own project, and in 2021, it was migrated to Node.js and renamed Nymph.js. As part of Pines, it powered TECHsmart's entire ERP system for over a decade."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    153,
+    154
+   ],
+   [
+    "replace",
+    213,
+    214,
+    154,
+    155,
+    [
+     "Nymph.js now powers the Port87 email service, and is maintained by SciActive Inc."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    155,
+    156
+   ],
+   [
+    "replace",
+    215,
+    216,
+    156,
+    157,
+    [
+     "Nymph.js adheres to the SciActive Human Contribution Policy."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    157,
+    158
+   ],
+   [
+    "replace",
+    217,
+    218,
+    158,
+    159,
+    [
+     "Seal of Human Authorship"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    226,
+    159,
+    167
+   ],
+   [
+    "delete",
+    226,
+    227,
+    167,
+    167
+   ],
+   [
+    "equal",
+    227,
+    228,
+    167,
+    168
+   ],
+   [
+    "delete",
+    228,
+    240,
+    168,
+    168
+   ]
+  ],
+  "at": "2026-12-27"
+ },
+ "9d581c0838c8+2": {
+  "fn": "remcostoeten/skriuw",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Skriuw logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Skriuw "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " skriuw (verb) ",
+     " /skrɪu̯/, Frisian, \"to write.\" "
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    17,
+    7,
+    11,
+    [
+     " A local-first notes app for writing, journaling, and linking notes together. ",
+     " It runs offline on macOS, Windows, and Linux and needs no account. ",
+     " Signing in turns on sync and lets you continue in the browser, ",
+     " which runs the same Rust core compiled to WebAssembly."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    11,
+    12
+   ],
+   [
+    "replace",
+    18,
+    44,
+    12,
+    36,
+    [
+     " <img",
+     " src=\"https://shieldcn.dev/github/remcostoeten/skriuw/release.svg?font=jetbrains-mono\"",
+     " alt=\"release\"",
+     " />",
+     " <img",
+     " src=\"https://shieldcn.dev/github/remcostoeten/skriuw/ci.svg?font=jetbrains-mono\"",
+     " alt=\"CI\"",
+     " />",
+     " <img",
+     " src=\"https://shieldcn.dev/github/remcostoeten/skriuw/license.svg?font=jetbrains-mono\"",
+     " alt=\"license\"",
+     " />",
+     " <img",
+     " src=\"https://shieldcn.dev/badge/storage-local--first-black.svg?font=jetbrains-mono\"",
+     " alt=\"storage local-first\"",
+     " />",
+     " <img",
+     " src=\"https://shieldcn.dev/badge/core-Rust-black.svg?font=jetbrains-mono&logo=rust\"",
+     " alt=\"core Rust\"",
+     " />",
+     " <img",
+     " src=\"https://shieldcn.dev/badge/web-WebAssembly-black.svg?font=jetbrains-mono&logo=webassembly\"",
+     " alt=\"web WebAssembly\"",
+     " />"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    36,
+    37
+   ],
+   [
+    "replace",
+    45,
+    51,
+    37,
+    38,
+    [
+     " Writing a note in Skriuw with the slash menu, a #tag and an @note link, the same note as raw Markdown, a card moving across the Books board, and the workspace in six themes"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    38,
+    39
+   ],
+   [
+    "replace",
+    52,
+    53,
+    39,
+    42,
+    [
+     " The browser build at skriuw.com/app. The screens come from the app; the camera moves and transitions were added afterwards. The desktop app is the same renderer on the same Rust core. ",
+     "",
+     "Your workspace is a SQLite database on your machine. Typing updates the screen in the same frame, without waiting for the disk, a server, or an account. A browser build runs at skriuw.com/app without an install. It lacks some desktop features, listed in the platform table."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    63,
+    42,
+    52
+   ],
+   [
+    "replace",
+    63,
+    64,
+    52,
+    53,
+    [
+     "FEATURES.md. ARCHITECTURE.md"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    53,
+    54
+   ],
+   [
+    "replace",
+    65,
+    66,
+    54,
+    55,
+    [
+     "docs/performance-contract.md defines the"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    70,
+    55,
+    59
+   ],
+   [
+    "replace",
+    70,
+    71,
+    59,
+    60,
+    [
+     "The latest GitHub release"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    143,
+    60,
+    132
+   ],
+   [
+    "replace",
+    143,
+    144,
+    132,
+    133,
+    [
+     "`apps/mobile/`. It uses the same Rust core, editor, and"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    148,
+    133,
+    137
+   ],
+   [
+    "replace",
+    148,
+    149,
+    137,
+    138,
+    [
+     "`tools/packaging/mobile`."
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    138,
+    139
+   ],
+   [
+    "replace",
+    150,
+    151,
+    139,
+    140,
+    [
+     "Until then, skriuw.com/app installs to a home screen"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    178,
+    140,
+    167
+   ],
+   [
+    "replace",
+    178,
+    179,
+    167,
+    168,
+    [
+     "secret (details)."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    184,
+    168,
+    173
+   ],
+   [
+    "replace",
+    184,
+    185,
+    173,
+    174,
+    [
+     "(details). With it off, synced"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    187,
+    174,
+    176
+   ],
+   [
+    "replace",
+    187,
+    188,
+    176,
+    177,
+    [
+     "skriuw.com/privacy."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    202,
+    177,
+    191
+   ],
+   [
+    "replace",
+    202,
+    205,
+    191,
+    194,
+    [
+     "docs/development.md. Contributions start at",
+     "CONTRIBUTING.md. Report security issues through",
+     "SECURITY.md instead of a public issue."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    194,
+    195
+   ],
+   [
+    "replace",
+    206,
+    207,
+    195,
+    196,
+    [
+     "Framework-independent v2 helpers live in `packages/shared`."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    211,
+    196,
+    200
+   ],
+   [
+    "replace",
+    211,
+    212,
+    200,
+    201,
+    [
+     "lives in `v1-final/` and is frozen at `0.25.0`. You can still install it:"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    223,
+    201,
+    212
+   ],
+   [
+    "replace",
+    223,
+    224,
+    212,
+    213,
+    [
+     "`desktop-v0.25.0` release."
+    ]
+   ],
+   [
+    "equal",
+    224,
+    228,
+    213,
+    217
+   ],
+   [
+    "replace",
+    228,
+    229,
+    217,
+    218,
+    [
+     "in `v1-final/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    218,
+    219
+   ],
+   [
+    "replace",
+    230,
+    231,
+    219,
+    222,
+    [
+     "xxx, ",
+     "Remco Stoeten ",
+     "<small>MIT</small>"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    232,
+    222,
+    223
+   ],
+   [
+    "replace",
+    232,
+    237,
+    223,
+    224,
+    [
+     "PS: Anthropic sponsored six months of Claude Max through their Claude for Open Source program. An abandoned Svelte Markdown project originally inspired Skriuw's UI. I can no longer find it, so if you recognize it, please get in touch so I can give proper credit."
+    ]
+   ]
+  ],
+  "at": "2026-12-27"
  }
 }

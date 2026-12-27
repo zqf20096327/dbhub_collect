@@ -3916,5 +3916,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "94ebfcf9df51": {
+  "identity": {
+   "one_liner": "面向 .NET 11 的加密单文件 SQL 数据库，内嵌与 gRPC 服务器双模式",
+   "review": "SharpCoreDB 是用纯托管 .NET 代码实现的嵌入式 SQL 数据库，将数据存储为单个 .scdb 文件，并在页面层使用 AES-256-GCM 加密，无需依赖 SQLCipher 原生二进制。它提供 SQLite 兼容的 SQL 语法，面向需要静态加密以及从嵌入式使用过渡到 gRPC 服务器部署的 .NET 团队。值得注意的是，服务器模式会对每个数据库的写入进行序列化，因此它不适合作为高并发写入服务器的替代方案。通过 NuGet 分发，采用 MIT 许可证。",
+   "highlights": [
+    "提供单文件（.scdb）与目录两种存储布局，页面级 AES-256-GCM 加密，含密钥管理与只读打开模式",
+    "支持 ACID 事务、WAL、savepoint，以及 joins、CTE、窗口函数、RETURNING、ON CONFLICT 等 SQL 能力，可切换 Native/SQLite/PostgreSQL/T-SQL 方言",
+    "在同一文件内提供向量索引（FLAT、HNSW、DISKANN/Vamana）、BM25 混合检索（倒数排序融合）与 GraphRAG；通过 ADO.NET、EF Core、Dapper、gRPC 及 PostgreSQL-wire 端点接入"
+   ],
+   "use_cases": [
+    "需要在单文件数据库上实现静态加密、且不希望分发平台相关 SQLCipher 二进制的 .NET 应用",
+    "同一数据文件需同时覆盖嵌入式访问与网络化/服务器部署的项目",
+    "希望在单个加密数据库文件内完成向量检索、BM25 混合搜索与 GraphRAG 的 AI 应用"
+   ]
+  },
+  "sha": "94ebfcf9df51",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c91291ecc983": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管 PaaS 面板，经 mTLS gRPC 代理管理服务器与应用部署",
+   "review": "OpenOxide 是部署在自有 Linux 服务器上的自托管部署面板，用 Rust 实现，数据存于 SQLite，无需外部数据库。它连接 Git 仓库后构建应用并以 Docker 运行，也支持 Compose 栈、Swarm 集群和多种数据库，通过 Traefik 提供域名路由与自动 TLS。各服务器运行 openoxide-host 代理，经 mTLS 出站连接面板（可回退 SSH），无需开放入站端口。项目处于 pre-1.0 阶段，预编译包目前仅限 x86_64。",
+   "highlights": [
+    "支持从 GitHub、GitLab、Gitea、Bitbucket、任意 Git URL、Docker 镜像或上传压缩包获取源码，使用 Dockerfile、Nixpacks、buildpacks 等方式构建",
+    "支持 PostgreSQL、MySQL、MariaDB、MongoDB、Redis、libSQL 数据库，可对 S3 兼容存储执行定时备份与面板内恢复",
+    "服务器代理通过 mTLS 出站连接面板，静态单二进制，更新校验 SHA-256，代理离线时可回退 SSH"
+   ],
+   "use_cases": [
+    "在自有服务器或家庭实验室（NAT 环境）上部署 Web 应用与数据库",
+    "管理多台服务器的 Docker Swarm 集群、防火墙、监控与终端",
+    "通过工作区、审计日志、多种通知渠道进行团队协作运维"
+   ]
+  },
+  "sha": "c91291ecc983",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "744994d194db": {
+  "identity": {
+   "one_liner": "本地运行的 AI 编码工具令牌用量与费用看板，按仓库/会话/模型归集。",
+   "review": "RepoSpend 是一个本地优先的仪表盘，读取 Codex、Claude Code、GitHub Copilot、Gemini CLI、Antigravity、OpenCode 等客户端的本地日志与 SQLite 数据，按 Git 仓库、会话、模型和命令统计令牌用量并按 API 费率估算成本，面向使用多种 AI 编码工具并希望按项目核查用量的开发者。通过 `npx repospend` 运行（Node.js 24，或 22.12+ 且带内置 SQLite），浏览器打开 localhost:2005，无需账号或云同步；订阅配额读取需借助已登录工具，无本地记录则无法导入。Apache-2.0 许可。",
+   "highlights": [
+    "扫描本地日志与 SQLite 数据（含压缩的 Codex .jsonl.zst），不修改源文件，无遥测与云端上传",
+    "按 Git 仓库、会话、模型、来源分组用量，提供 Cost lab 费率对比、Capacity 配额读取、Efficiency 重复消耗检查与命令失败诊断",
+    "支持 JSON/CSV/Markdown 导出，可在 Settings 本地自定义费率卡（含历史日期定价）"
+   ],
+   "use_cases": [
+    "排查某仓库或会话导致的令牌用量激增，追溯至具体命令与失败重试",
+    "对比多个客户端的用量分布，按仓库生成周报（可省略敏感组名的预览版）",
+    "以同一份请求记录在 API 费率下重定价，估算各模型费用并检查本地配额重置时间"
+   ]
+  },
+  "sha": "744994d194db",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

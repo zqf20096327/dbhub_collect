@@ -4644,5 +4644,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "71e7b4bb1624": {
+  "identity": {
+   "one_liner": "Postgres.js 是基于 ES6 标签模板的 Node.js PostgreSQL 客户端库",
+   "review": "Postgres.js 是一个运行于 Node.js 18+、Bun、Cloudflare Workers 的 PostgreSQL 客户端库（Deno 经 Node 兼容层运行），以 ES6 标签模板字符串为核心机制：参数在插值前被替换为 $1、$2 协议占位符并单独发送，由数据库端处理转义与类型转换。参数类型由服务器根据查询决定，支持 Temporal 类型写入与自定义类型解析器，支持动态列选择和动态插入。安装方式为 npm install postgres，是零依赖的 ES 模块。",
+   "highlights": [
+    "使用标签模板字面量在插值前处理查询参数，参数以协议占位符形式单独发送，由数据库处理转义与类型转换",
+    "支持 postgres:// 连接串或选项对象配置连接，选项可回退到 psql 同名环境变量",
+    "支持 Temporal 类型（Instant、PlainDate、Duration 等）按对应 PostgreSQL 类型写入，并可通过 types 配置自定义解析器"
+   ],
+   "use_cases": [
+    "Node.js、Bun、Cloudflare Workers 应用中执行参数化 PostgreSQL 查询",
+    "需要动态构建列选择、插入字段的查询场景",
+    "需要在查询中写入 Temporal 时间类型或自定义类型解析的场景"
+   ]
+  },
+  "sha": "71e7b4bb1624",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91277a4c3b46": {
+  "identity": {
+   "one_liner": "开源跨平台数据库桌面客户端，内置自然语言生成 SQL 的助手 Biscuit。",
+   "review": "DataPup 是基于 Electron 的桌面数据库客户端，支持 macOS、Windows 和 Linux。它连接 PostgreSQL、MySQL、MariaDB、ClickHouse 服务器，以及 SQLite、DuckDB 本地文件，提供 SQL 编辑、自动补全、表格浏览编辑与 CSV/JSON/SQL 导出。可选助手 Biscuit 使用用户自己的 OpenAI、Claude、Gemini 或 OpenRouter API 密钥生成查询，默认不共享数据行。安装包尚未签名。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、ClickHouse 服务器连接及 SQLite、DuckDB 本地文件",
+    "内置 Biscuit 助手用自然语言生成 SQL，失败时提供修正建议，用户决定是否执行",
+    "提供查询历史、保存查询、只读连接模式及密码与 API 密钥的系统钥匙串加密"
+   ],
+   "use_cases": [
+    "用自然语言探索数据库表结构并生成查询的开发者",
+    "浏览、筛选、编辑表格数据并导出为 CSV/JSON/SQL",
+    "通过只读连接安全查看生产或共享数据库"
+   ]
+  },
+  "sha": "91277a4c3b46",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "384fa3815ee8": {
+  "identity": {
+   "one_liner": "基于 djb cdb 的字符串键值数据库，支持 JSON 与数组查询",
+   "review": "SDB 是一个以字符串为键值单位的磁盘存储数据库，基于 djb 的 cdb 代码修改而成，其文件格式将键长编码为 1 字节、值长 3 字节，使库文件比原 cdb 更小。它以独立二进制和库两种形式分发，附带 sdbtypes Vala 库，可在 sdb 或 memcache 实例上实现多种数据结构，适合需要在 C 项目中嵌入键值存储并读写 JSON/数组的开发者。",
+   "highlights": [
+    "基于 cdb 的磁盘存储，提供原子数据库同步，并以 PIC 与非 PIC 两种模式编译出动态库和静态库",
+    "支持数组语法糖与 JSON 解析/读取（js0n.c），可通过点路径读取嵌套键值",
+    "提供命令行前端、memcache 客户端与服务端（mcsdbd），并包含 vala、luvit、newlisp、nodejs 绑定"
+   ],
+   "use_cases": [
+    "在 C/C++ 项目中以库形式嵌入轻量键值存储",
+    "通过命令行对磁盘数据库或内存数据执行键值、数组与 JSON 路径读写",
+    "使用 mcsdbd 部署基于 sdb 磁盘后端的 memcache 服务"
+   ]
+  },
+  "sha": "384fa3815ee8",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1be64c58b1c7": {
+  "identity": {
+   "one_liner": "面向 Kubernetes、Docker 和 Linux 服务器的开源监控，单 agent 自动发现服务并给出故障原因",
+   "review": "WatchLog 是一个自托管的 IT 基础设施监控平台，通过单个只读 agent 采集 Kubernetes 集群、Docker 容器和 Linux 服务器的指标，自动发现数据库、消息队列和 Web 服务器，并以固定规则为告警生成一句可能原因。安装提供 Helm chart、deb/rpm 包和 Docker Compose；代码由 Go agent、Node.js 后端和 Vue 3 前端组成，采用 AGPL-3.0 许可，另有商业许可的企业模块。",
+   "highlights": [
+    "通过 eBPF 采集服务间连接、失败连接、连接延迟与 DNS 错误，无需修改应用代码",
+    "自动发现 Redis、PostgreSQL、MySQL、MongoDB、Nginx、Traefik、RabbitMQ 和 Kafka，提供各自页面与默认告警",
+    "基于十二条固定规则为每个告警和问题生成一句可能原因及证据，推送至 Slack、Telegram、邮件或 webhook"
+   ],
+   "use_cases": [
+    "需要快速安装、无需手写查询或自建仪表盘的 Kubernetes 集群与 Linux 服务器监控",
+    "对自建 PostgreSQL、MySQL、Kafka 等组件的问题定位，如行锁持有会话、消费者组成员丢失、上游 5xx",
+    "TLS 证书到期与 cron/systemd 定时任务失败的自动告警"
+   ]
+  },
+  "sha": "1be64c58b1c7",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72b7d589a82d": {
+  "identity": {
+   "one_liner": "单二进制 C++20 自托管 BaaS，自动生成 REST API 并内置认证、实时与后台。",
+   "review": "MantisBase 是一个用 C++20 编写的自托管后端服务，单个二进制即可提供自动生成的 REST CRUD 接口、JWT 认证、SSE/WebSocket 实时推送、文件上传和位于 /mb 的 Svelte 管理面板。数据层支持 SQLite（默认）与 PostgreSQL，v0.5 已移除 MySQL。可通过预编译二进制、Docker、源码构建运行，也可作为 C++ 库嵌入或经 pip 包在 Python 中调用。",
+   "highlights": [
+    "创建表后即时生成 CRUD、查询、expand 和批量端点，认证采用 JWT（密码或邮箱一次性码）",
+    "支持 SSE 与 WebSocket 实时流及用户频道、JavaScript 迁移与扩展路由、Prometheus 指标和快照备份",
+    "提供 CMake 子模块嵌入、C++ 开发包（头文件+共享库）与 Python 绑定（CPython 3.10–3.14）"
+   ],
+   "use_cases": [
+    "为桌面应用或独立服务器快速搭建带认证和文件上传的后端",
+    "将后端作为 C++ 库嵌入自身应用，或在 Python 中调用实体、认证与实时功能",
+    "需要 SQLite/PostgreSQL 存储、SSE/WebSocket 推送和 Web 管理面板的自托管部署场景"
+   ]
+  },
+  "sha": "72b7d589a82d",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "954ce769b9e2": {
+  "identity": {
+   "one_liner": "本地 SQLite 证据数据库，将论断锚定到特定文档版本的引文",
+   "review": "WarpBeam 是一个面向人类研究者和 AI agent 的本地 SQLite 证据库。它把每条论断链接到具体文档修订版中的精确段落（wb1: 引文格式，绑定 domain+doc_id+revision+sha256+chunk_id），当源文档变更或撤回时追踪依赖并标出需复核的论断。提供 MCP stdio、Python SDK、CLI 和单用户回环 HTTP 接口，运行于 Python 3.11–3.13 且无第三方运行时依赖。限制：单主机单写入者架构，不含在线同步。",
+   "highlights": [
+    "修订版钉定引文：引用绑定文档 ID、修订号、SHA-256 和段落 ID，文档重写或撤回不会静默重绑旧论断",
+    "基于 FTS5 的分域隔离读取，允许列表查询在连接级临时表上进行，跨域 IDF 无泄漏；含 reader/reviewer 角色的最小权限 ACL",
+    "支持 MCP stdio、零依赖 Python SDK、CLI 和单用户 HTTP；可经 SourceMap 将外部索引（GraphRAG、Neo4j、向量库）的 chunk ID 映射回经修订验证的引文"
+   ],
+   "use_cases": [
+    "技术文档语料中的论断溯源：源版本更新或撤回后定位受影响的引用",
+    "为 AI 客户端（Codex、Claude Code 等 MCP 宿主）提供带权限控制和修订验证的证据查询层",
+    "多读者 ACL 场景下的本地知识库，需避免未授权文档影响搜索排序"
+   ]
+  },
+  "sha": "954ce769b9e2",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

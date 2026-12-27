@@ -4151,5 +4151,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3a19cce78213": {
+  "identity": {
+   "one_liner": "监控订阅配额并在闲置额度内调度排队任务的任务调度器",
+   "review": "Redline 是一个 macOS 菜单栏应用加 CLI/无头服务，监控 Codex、Claude 等订阅的 5 小时与每周配额窗口，在额度临近重置且用户赶不上消耗节奏时，从队列中启动编码代理任务（Codex CLI、Claude Code、Pi 或任意命令），任务在 Git worktree 或 DevX 会话中隔离运行，结果、产物与日志保留在本地 SQLite。每轮决策记录 RUN/WAIT/UNKNOWN 及原因；自动派发默认关闭，保留额度（reserve）供交互使用。本地运行，无云依赖。",
+   "highlights": [
+    "读取与 CLI 相同的 5 小时和每周配额窗口，按策略与 pace gap 决定 RUN/WAIT/UNKNOWN 并记录原因",
+    "在 Git worktree 或 DevX 会话中隔离运行任务，保留结果、产物与生命周期日志",
+    "内置 MCP 服务器，代理可查询配额、检查队列、添加任务；另提供 Claude Code 本地插件"
+   ],
+   "use_cases": [
+    "在配额重置前消化积压任务：补测试、重构、依赖升级、文档整理",
+    "在 Linux 服务器上无头运行，夜间利用闲置额度派发任务",
+    "通过 MCP 让编码代理在对话中查询额度、入队任务"
+   ]
+  },
+  "sha": "3a19cce78213",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

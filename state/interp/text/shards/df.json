@@ -4384,5 +4384,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a98ab757d0ab": {
+  "identity": {
+   "one_liner": "Go 编写的自托管 OAuth2/OIDC 身份提供者，单二进制+SQLite 运行",
+   "review": "Autentico 是用 Go 实现的自托管 OAuth2/OIDC 身份提供者，把登录、MFA、Passkey、会话管理、令牌签发和管理 UI 编译为一个二进制，状态存于单个 SQLite 文件，无需外部数据库或缓存。支持 Authorization Code + PKCE、RS256 JWT、OIDC Discovery、TOTP、Back-Channel Logout 等。README 明确指出其局限：SQLite 写入串行化、单实例不能跨主机，不提供 SCIM、LDAP 联合等企业功能。",
+   "highlights": [
+    "支持 OAuth2 Authorization Code + PKCE、Refresh Token、Token Introspection/Revocation、OIDC Discovery 与 JWK Set，JWT 默认 RS256 签名",
+    "支持 WebAuthn Passkey、TOTP MFA 和三种可在运行时切换的认证模式（password / password_and_passkey / passkey_only）",
+    "内置 React 管理界面与只读 LDAP（可选择项），并提供与 Keycloak 兼容的协议路径"
+   ],
+   "use_cases": [
+    "为自托管服务、内部工具或小型产品提供 OAuth2/OIDC 登录，集中管理用户与会话",
+    "需要真实 OIDC 提供者的 CI/测试环境（README 称启动约 375ms，可用作测试 fixture）",
+    "需要 Passkey/TOTP 等多因素认证且不想维护多组件身份基础设施的独立开发者或小团队"
+   ]
+  },
+  "sha": "a98ab757d0ab",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1e9f093686a": {
+  "identity": {
+   "one_liner": "面向AI代理的本地离线记忆层，双线程仿生架构基于ONNX与SQLite WAL",
+   "review": "Mnemostroma 是运行在本机的 AI 代理记忆层，通过 Observer 旁路自动捕获决策与约束信息，压缩后按 5 层记忆模型分级存储并随时间衰减。核心默认驻留内存，经 PersistenceLayer 异步写入 SQLite WAL，声称检索延迟约 20ms、守护进程约 100MB RSS。提供 MCP Server（stdio/SSE）、HTTP 适配器、MITM 代理等接入方式，面向使用 AI 代理的开发者与机器人场景，要求 Python 3.12–3.14，setup 需下载约 300MB 模型。",
+   "highlights": [
+    "双流异步管线（Observer 写入、代理只读），含 5 层记忆与基于 Ports/Repository 适配器的六边形架构",
+    "提供 MCP Server（stdio+SSE）、HTTP Read Adapter（:8762）、HTTPS 透传/作用域 MITM 代理（:8764/:8767）多种接入通道",
+    "全离线运行，支持 Linux/macOS/Windows 安装与开机自启，附浏览器扩展与系统托盘"
+   ],
+   "use_cases": [
+    "为跨会话的 AI 代理（如 Claude Code）保留决策与上下文记忆",
+    "机器人或边缘设备上需要本地低延迟记忆管理的场景",
+    "通过浏览器扩展或隧道为 Web 聊天注入历史上下文"
+   ]
+  },
+  "sha": "f1e9f093686a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a28bf69f084f": {
+  "identity": {
+   "one_liner": "基于 FastAPI 的自托管 RAG 检索后端，将文档转为带引用的可搜索段落",
+   "review": "Pagelore 是一个自托管的 RAG 检索层，把文件、网页、S3 存储和文本处理为可检索、带引用的知识段落，供聊天机器人、Agent 等 AI 应用通过 REST 或 MCP 调用。它只做语义检索，不用 LLM 生成答案；运行依赖 FastAPI 与 PostgreSQL，向量库、嵌入模型和重排器均可通过配置更换。安装需先配置环境文件再运行 run.sh。",
+   "highlights": [
+    "支持 24 种加载器和 266 种文件扩展名，可从上传、网页抓取、S3 等来源摄取文档，并提供 Sync 增量同步",
+    "提供向量、BM25 关键词与混合搜索，13 种重排器，以及基于实体图的 Graph RAG（Personalized PageRank，实体可由 GLiNER 或规则提取，无需 LLM）",
+    "内置按文档的用户/组访问权限、API 密钥作用域管理、评测工具（hit rate、MRR、nDCG 等），兼容 9 种向量库与 18 种嵌入提供方"
+   ],
+   "use_cases": [
+    "为聊天机器人或 Agent 搭建带页码/章节引用的文档问答检索层",
+    "需要按用户或组控制文档可见范围的多用户知识库检索服务",
+    "通过 MCP 让 IDE 或客户端工具直接搜索和添加文档"
+   ]
+  },
+  "sha": "a28bf69f084f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1552511e9870": {
+  "identity": {
+   "one_liner": "分析 SQL Server 执行计划的 Windows GUI 工具，附 SSMS 22 扩展",
+   "review": "一款用于分析 SQL Server 执行计划的 GUI 应用，提供桌面版与替换 SSMS 22 内置视图的扩展。它可从文件、剪贴板或服务器读取估算/实际计划，解析与渲染分离为独立库，可嵌入 Windows 应用或网页。README 称其面向任何规模与复杂度的计划，并给出自测性能数据。需 Windows 10/11 x64 与 .NET Framework 4.7.2+；构建需 DevExpress 许可密钥。扩展安装用仓库内 PowerShell 脚本，因微软不支持第三方扩展，SSMS 更新可能使其失效，此时回退到原生视图。",
+   "highlights": [
+    "读取文件、剪贴板或服务器的估算/实际计划，支持 SQL Server 2008 R2 至 2025 与 Azure SQL",
+    "自动检查计划中的 40+ 类常见问题（溢出、估算偏差、内存授予、缺失索引等），并生成缺失索引脚本",
+    "提供计划对比、死锁图逐步回放、计划匿名化、导出交互式网页；Core/Render 库可嵌入应用"
+   ],
+   "use_cases": [
+    "分析包含数千算子的大型执行计划，定位高开销算子与警告",
+    "在 SSMS 22 中以自定义查看器打开 .sqlplan 文件与执行计划标签页",
+    "将执行计划渲染能力嵌入自有 Windows 应用或网页服务"
+   ]
+  },
+  "sha": "1552511e9870",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d379efce1dfb": {
+  "identity": {
+   "one_liner": "基于 Godot 4.8 扩展的引擎发行版，内置 GDX 测试工具与 C# 批处理绑定",
+   "review": "Godot Enhanced 是在 Godot 4.8 基础上构建的引擎发行版，面向使用 AI 代理做游戏测试和用 C# 开发的团队。它内置 GDX 工具，可在编辑器（Ctrl+Shift+F12）打开 UI 检视界面，让代理发送输入、截取 PNG 并检查场景状态；C# 侧提供 209 个类型共 2,960 个批量访问函数，并提供 .NET 11、SQLite 的 Mono Web 导出模板。README 中的对比数据为特定测试条件下的实测结果，且多处注明类型化 GDScript 仍更快。",
+   "highlights": [
+    "提供 GDX 工具：运行游戏后发送输入、截取 PNG、读取场景树与游戏数据，相同命令可在无 MCP 服务器的 shell 中运行",
+    "生成的 C# 绑定包含 2,960 个跨 209 个类型的批量访问函数，如 NodeTransformBatch、CanvasItem.SetVisibleBatch，需在主线程按 ID 顺序传入可复用缓冲区",
+    "提供 .NET 11 单线程/多线程、Debug/Release 四种 Mono Web 导出模板，支持 SQLite；含 Windows 韩文输入法补丁"
+   ],
+   "use_cases": [
+    "让 Codex、Claude Code 等 AI 代理运行游戏、执行特定输入序列并校验存档、背包计数等游戏数据",
+    "需要将同一 .NET 11 C# 游戏项目导出到浏览器（WebAssembly/Mono Web）的项目",
+    "批量更新数百上千个节点位置或 Modulate 等属性，且节点间无先后依赖的场景"
+   ]
+  },
+  "sha": "d379efce1dfb",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f37d9755e131": {
+  "identity": {
+   "one_liner": "免费开源的 macOS 每日写作应用，以 750 字目标驱动日志与小说写作",
+   "review": "Wordhoard 是一款面向 macOS 的免费开源写作应用，供写日志和小说的人每日使用。它以每日字数目标（默认 750 字，可调整）为核心机制，日志与稿件共享计数，并提供统计、徽章、历史版本回溯与纸质书风格导出。数据以 SQLite 存于本地，支持 iCloud 同步；需 macOS 14 及以上。",
+   "highlights": [
+    "提供每日字数目标、日历打卡、定时提醒与 68 种徽章；打字、听写及粘贴少于 100 词均计入，删除当日内容会扣减，导入的旧稿不计入",
+    "支持将书籍/剧本/日志导出为 PDF、ePub、Word、Markdown、HTML 等格式，PDF 支持六种页面尺寸并做断字与两端对齐；可打开 Word、OpenDocument、RTF、Markdown、Fountain 等格式",
+    "数据保存在本地 SQLite 文件并保留最多 14 份每日备份，无账户、无广告，统计计数均在本地完成；自编译版本不含 iCloud 同步"
+   ],
+   "use_cases": [
+    "每日写晨间笔记或日记，通过字数目标与打卡记录保持写作习惯",
+    "长篇小说创作：以单页长文组织章节场景，利用历史版本找回旧稿，用字数进度估算完稿日期",
+    "剧本写作（Fountain 格式即时排版）与书籍排版导出，生成平装书样式 PDF 或标准投稿格式的 Word 文件"
+   ]
+  },
+  "sha": "f37d9755e131",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

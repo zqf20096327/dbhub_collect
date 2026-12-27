@@ -4131,5 +4131,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c829f9554129": {
+  "identity": {
+   "one_liner": "自托管安全图谱：以 ClickHouse 存储云、代码与身份关系并支持 MCP 供智能体调查",
+   "review": "Vulngraph 是一个 Apache-2.0 的自托管安全图谱系统，将云资源、代码仓库、身份与权限及其风险发现汇成一张图，运行于 ClickHouse 并带内存图遍历，提供内嵌 Web UI 与只读 Cypher。面向产品安全、云安全和检测响应团队；智能体经 MCP 以 OAuth 或 API Key 接入，修复方案须由人审批后以限时会话执行。要求 Docker Compose v2.24+ 与约 6 GB 内存，也提供无数据库的 CLI 快速扫描。",
+   "highlights": [
+    "连接 AWS、GCP、Azure、Oracle Cloud、Kubernetes、GitHub、Cloudflare、Okta 与 Google Workspace，包含约 950 项姿势检查、66 种提权技术与包 CVE 匹配（OSV、CISA KEV、EPSS）",
+    "智能体经 MCP 使用确定性工具、只读 Cypher 与调查技能，按范围受限访问，每项修复须经人审批，以每操作限定的 15 分钟 AWS 会话执行并审计",
+    "无 LLM 亦可运行：清单、图查询与确定性评分不产生推理费用，0-100 风险评分基于影响范围、可利用性与图谱上下文，并区分未测与未知状态"
+   ],
+   "use_cases": [
+    "跟踪攻击路径：从互联网暴露面到管理员角色的可达性调查，以及漏洞包所在工作负载与来源仓库的关联追踪",
+    "产品安全将软件与仓库映射到暴露的工作负载；检测响应团队运行计划图检测并审批智能体提出的修复",
+    "CI 中检查 Terraform 计划，并对接已有 Falco、Tetragon、Sysdig Secure 或 GuardDuty 传感器的运行时事件"
+   ]
+  },
+  "sha": "c829f9554129",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "caa7e2d51b74": {
+  "identity": {
+   "one_liner": "供 AI 代理审阅 SQL Server 执行计划的插件，读取 .sqlplan/Query Store 导出并出具证据式诊断",
+   "review": "这是一个面向 ChatGPT、Codex 和 Claude 的插件/技能包，用于审阅 SQL Server 执行计划文件（.sqlplan/showplan XML）与 Query Store 导出。它区分实际计划与估计计划、定位估计偏差的起始算子、按自耗时和逻辑读取排序成本，并识别溢出、隐式转换等模式。附带 PowerShell 采集脚本和可独立运行的 Python 摘要脚本；不连接服务器，需用户自行提供计划文件，部分结论需实际计划支持。",
+   "highlights": [
+    "读取 .sqlplan / showplan XML 及 Query Store 导出，区分实际计划与估计计划",
+    "识别溢出、内存授予、隐式转换、标量 UDF、统计信息过期等计划问题模式",
+    "按自耗时与逻辑读取排序成本，标注估计偏差起始算子"
+   ],
+   "use_cases": [
+    "分析客户端环境导出的执行计划文件并生成带证据的审阅报告",
+    "无 AI 环境下用 plan_digest.py 单独生成计划摘要",
+    "从 Query Store 或计划缓存批量导出 Top 计划用于离线诊断"
+   ]
+  },
+  "sha": "caa7e2d51b74",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

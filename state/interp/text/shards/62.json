@@ -4614,5 +4614,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fd262c4aa83f": {
+  "identity": {
+   "one_liner": "纯 TypeScript 的单文件无模式文档数据库，MongoDB 风格 API，仅索引驻留内存",
+   "review": "pocket-db 是一个面向本地工具的嵌入式文档数据库，以单个 .pdb 文件持久化数据。写入采用追加方式，读取按字节偏移定位文档，只有索引保留在内存中。API 为 MongoDB 风格的同步接口，安装无需原生编译。适用于 CLI 工具、Electron 桌面应用等单进程场景；README 指出它不适用于多进程同时写同一文件或需要聚合管道的场景。",
+   "highlights": [
+    "纯 TypeScript 实现的 ESM 包，无原生依赖，要求 Node.js ≥ 18",
+    "追加式写入，每次查询返回文档的独立副本，仅索引驻留内存、文档按需从磁盘读取",
+    "提供 open() 时重放日志重建状态、compact() 回收空间，以及 durable/serialization/maxReadBytes/encryptionKey 等选项"
+   ],
+   "use_cases": [
+    "需要 MongoDB 风格查询的 CLI 工具、脚本与本地服务器",
+    "桌面与 Electron 应用中无原生模块重编译需求的持久化存储",
+    "离线优先原型、结构化缓存与插件数据存储"
+   ]
+  },
+  "sha": "fd262c4aa83f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1fc41e95fc0f": {
+  "identity": {
+   "one_liner": "自托管A股监控与决策支持工作台，集成行情、自选、回测、交易日志与AI分析代理",
+   "review": "Stock Sentinel 是一个自托管的A股监控与决策支持工具，提供多源行情、自选股分组、交易时段通知、AST白名单表达式回测、交易日志（含净值、回撤、相对沪深300超额收益）及基于 ReAct 的 AI 分析代理。后端用 FastAPI 与 SQLite，前端为原生 JS 单页仪表盘，数据本地持久化，适合本地或私有服务器运行学习研究用途。",
+   "highlights": [
+    "行情源按腾讯→雪球→东方财富→AkShare 顺序自动回退，含熔断与服务健康指标",
+    "策略回测支持 IC/ICIR 因子分析、分层回测与样本外滚动测试，并计入费用、滑点与复利",
+    "AI 代理以 ReAct 编排 30+ 语义工具，覆盖分析顾问、信号复核、盘后复盘等六种场景，SSE 流式输出工具调用轨迹"
+   ],
+   "use_cases": [
+    "本地或私有服务器上自托管运行，进行A股行情监控与交易时段提醒",
+    "用因子分析与费用滑点模拟对交易策略做历史回测",
+    "以交易日志记录买卖、净值曲线与回撤，并结合 LLM 生成复盘分析"
+   ]
+  },
+  "sha": "1fc41e95fc0f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62182fb15c2f": {
+  "identity": {
+   "one_liner": "数据私有的健身教练全栈工作台，Express+React+SQLite 单文件存储，含可检索知识库。",
+   "review": "面向个人健身教练与小型工作室的单机全栈应用，用于管理会员档案、排课、训练与饮食方案。核心机制包括基于 tesseract.js 的本机 OCR 建档识别、导入 Word/PDF 等文档生成带出处检索的知识库（BM25+权重）、scrypt+JWT 多账号认证与多租户隔离。限制：SQLite 单文件单进程，适合几十位会员规模；建议由规则引擎生成而非大模型。",
+   "highlights": [
+    "支持导入 .docx/.pdf/.txt/.md 构建知识库，自动切章归类打标，检索结果附出处与适用说明",
+    "内置 tesseract.js 本机 OCR，图片不出机器，识别结果仅作为建议值，教练勾选确认",
+    "数据存于 SQLite 单文件，含软删除回收站、乐观锁与多租户 user_id 隔离"
+   ],
+   "use_cases": [
+    "个人教练或小工作室本地管理会员档案、训练计划与课程安排",
+    "将解剖、营养等专业书籍导入为可检索、可引用的资料库并关联到具体会员",
+    "通过截图或体测单照片快速建档，减少手工录入"
+   ]
+  },
+  "sha": "62182fb15c2f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

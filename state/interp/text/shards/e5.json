@@ -3978,5 +3978,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "81cde0dd6576": {
+  "identity": {
+   "one_liner": "自托管的开源工作区，供人类与 AI 代理共享聊天、任务、知识与审批流",
+   "review": "Deft 是一个可自托管的开源工作区（AGPL v3，当前为 Alpha），让团队成员与 AI 代理在聊天、任务、知识、日历和审批中共用上下文。核心机制是知识捕获后由内置代理 Defty 依据工作区上下文提议任务，经人工审批后落为任务记录并留存审批历史。支持 Docker Compose 部署（Linux amd64 预构建镜像），四个密钥必填，AI 供应商可选，未配置时仍可作普通工作区使用。",
+   "highlights": [
+    "提供实时聊天、任务看板/表格/时间线/日历、Drive 文件、知识图谱和只读 ICS 订阅等完整工作区功能",
+    "内置 Defty 工作流与 MCP 个人连接（支持 Codex、Claude、ChatGPT 等），配审批分级、信任级别、令牌作用域与操作回执",
+    "AI 配置供应商中立：支持 OpenAI、Anthropic、OpenRouter、OpenAI 兼容端点及本地 Ollama 类供应商；无密钥时基础功能仍可用"
+   ],
+   "use_cases": [
+    "团队希望将聊天中的讨论沉淀为知识页，并让 AI 基于该上下文提议、经人工审批后生成任务",
+    "需要为个人 AI 客户端（Claude、ChatGPT、Codex 等）提供受权限约束的工作区读写访问",
+    "在受控环境试点部署一个人类与代理协作的内部平台，数据由自己托管"
+   ]
+  },
+  "sha": "81cde0dd6576",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65bb0f06d136": {
+  "identity": {
+   "one_liner": "自托管网络配置备份与监控门户，集成SNMP、DCIM机架图与FreeRADIUS AAA",
+   "review": "BdREN VAULT 是一个基于 Python、Django 与 PostgreSQL 构建的免费自托管网络配置管理（NCM）平台，面向网络运维团队，提供四类工作流：SSH 定时/按需备份多厂商设备配置并逐行比对版本、SNMPv2c 只读监控电源与 CPU 与端口、维护 DCIM 机架立面图、由 FreeRADIUS 独立应答设备登录认证。系统设计为只读，不向设备发送修改命令；安装通过 git clone 后执行 deploy/install.sh 完成。",
+   "highlights": [
+    "通过 SSH 备份 Cisco、Huawei、Juniper、MikroTik、Fortinet、Arista、HPE、BDCOM、V-SOL、TP-Link 等设备的运行配置，保留每个版本（含 SHA-256 校验和）并支持任意两版本逐行对比与 CSV/PDF 变更报告",
+    "纯 Python 实现只读 SNMPv2c（GetRequest/GetNextRequest/GetBulkRequest，不发送 SET），监控电源状态、CPU 利用率与物理端口 Up/Down，并支持 IF-MIB 端口表与告警",
+    "集成 FreeRADIUS 实现设备登录 AAA 控制，Web 应用重启或更新期间认证由 FreeRADIUS 独立响应；所有登录以会话形式记录命令与配置变更"
+   ],
+   "use_cases": [
+    "需要统一备份与版本比对多厂商交换机、路由器、防火墙和 OLT 配置的网络运维团队",
+    "需要记录设备登录会话、按用户/设备/级别控制登录权限的 RADIUS/AAA 管理场景",
+    "需要维护机房机柜 U 位与资产、电源/空间容量规划的 DCIM 记录场景"
+   ]
+  },
+  "sha": "65bb0f06d136",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "362cb19e54d3": {
+  "identity": {
+   "one_liner": "自托管个人理财应用，内置 FinTS/HBCI 客户端直连德国银行，数据存单个 SQLite 文件",
+   "review": "这是一个面向德国银行账户的自托管个人理财应用，使用 Elixir 和 Phoenix LiveView 构建，通过自带的 FinTS/HBCI 客户端直接连接银行，不经过第三方聚合服务，所有数据保存在单个 SQLite 文件中。支持 Docker 部署和 macOS 应用两种运行方式，并提供 MCP 端点供 AI 助手接入。连接 FinTS 需自行向德国银行业联合会注册产品 ID；界面为德语。",
+   "highlights": [
+    "内置原生 FinTS/HBCI 客户端（PIN/TAN、解耦应用确认、Verification of Payee），支持余额查询、交易拉取、SEPA 转账、PDF 对账单，以及 comdisplay 和 Trade Republic 持仓",
+    "支持导入 CSV、QIF、OFX/QFX、MT940、camt 和 MoneyMoney 数据库，并提供分类、规则（MoneyMoney 风格语法）、拆分、重复检测等功能",
+    "提供仪表盘、现金流、预算、储蓄目标、流动性预测、订阅/合同检测、资本收益汇总等报告；可选 SQLCipher 加密、自动会话锁定、夜间备份"
+   ],
+   "use_cases": [
+    "管理德国银行账户：直接通过 FinTS 同步余额与交易并执行 SEPA 转账",
+    "从其他记账工具（如 MoneyMoney）或各种格式文件导入历史数据",
+    "个人或家庭在自有服务器上自托管运行，配合 Docker 或 macOS 应用本地使用"
+   ]
+  },
+  "sha": "362cb19e54d3",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

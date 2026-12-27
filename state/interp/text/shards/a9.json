@@ -4653,5 +4653,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f35871573e16": {
+  "identity": {
+   "one_liner": "原生 Rust 编码代理框架，含 CLI/TUI/桌面端、MCP/ACP 与 /swarm 多代理",
+   "review": "fcode 是用 Rust 编写的编码代理运行框架，提供 CLI、Ratatui TUI 和 Tauri v2 桌面端，三者通过单一守护进程共享一个 append-only SQLite 事件日志以保持状态同步。支持 MCP 客户端/服务端与 ACP 协议，内置 /swarm 多代理协调和基于 OS 的 shell 沙箱。采用 AGPL-3.0 许可，需 Rust 1.90+，可通过安装脚本、Homebrew、Scoop 或 cargo 安装。",
+   "highlights": [
+    "单守护进程持有 append-only SQLite 日志，CLI、TUI、桌面端与 ACP/MCP 客户端基于同一日志保持同步",
+    "文件写入使用 LINE#HASH 锚点并在修改前自动生成检查点；shell 命令通过 Landlock（Linux）、Seatbelt（macOS）、AppContainer（Windows）沙箱执行",
+    "内置 /swarm 协调机制（编排器、规划器、跨家族评审者、git worktree 工作代理），支持逻辑文件锁与评审否决；提供 6 个零凭据 MCP 预设"
+   ],
+   "use_cases": [
+    "需要在终端 CLI、TUI 与桌面端之间共享同一会话状态的本地编码代理工作流",
+    "接入 OpenAI、Anthropic、Gemini、Ollama、vLLM 等 330+ 供应商或本地模型服务器的 BYOK 场景",
+    "通过 /swarm 在多个 git worktree 中运行带文件锁与评审机制的多代理代码修改任务"
+   ]
+  },
+  "sha": "f35871573e16",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "31be875ae32f": {
+  "identity": {
+   "one_liner": "本地优先的桌面媒体库，扫描、浏览、检索并播放视频、照片与音频。",
+   "review": "Meguri 是一款基于 Electron、React 与 SQLite 的桌面应用，用于管理本机已有的视频、照片和音频文件。它对指定文件夹做递归加增量扫描，用内置 ffmpeg 生成缩略图，文件只读不改；标签、评分、笔记等元数据按文件内容跟踪，跨平台支持 Windows、Linux 与 macOS。",
+   "highlights": [
+    "递归扫描任意文件夹并按内容跟踪移动与重命名，标签和评分随文件保留；内置 ffmpeg 为视频、图片和音频生成缩略图",
+    "提供 Discovery、时间线、胶片条、2D/3D 标签图谱、贡献热力图等多种浏览视图，以及全屏自动连播播放器",
+    "支持手机远程访问（二维码配对、限私有网络或 Tailscale）和 PC 之间只读浏览对方共享的工作区"
+   ],
+   "use_cases": [
+    "为磁盘中散落的本地视频、照片、音频文件建立可检索、可打标签的媒体索引",
+    "在电视或沙发上通过手机或平板浏览、播放同一局域网内电脑上的媒体库",
+    "在多台 PC 间只读访问彼此共享的工作区，播放或下载文件"
+   ]
+  },
+  "sha": "31be875ae32f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "584f778c0714": {
+  "identity": {
+   "one_liner": "Rust 编写的原生数据库客户端，含桌面应用、CLI 与 MCP 服务器",
+   "review": "querydo 是一个桌面应用和命令行工具，用于 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、MongoDB 和 Qdrant，用 Rust 编写并以 GPU 绘制界面，仅支持 macOS 和 Linux。它无账号、无云服务，密码保存在本机钥匙串；支持只读连接、语句发送前服务器端检查、手动提交事务，并提供 MCP 服务器供 AI 代理读取表结构并校验 SQL。项目当前为 beta 状态，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持 7 种数据库的直连、TLS 或 SSH 隧道连接（含跳板机与 ~/.ssh/config），连接可设为只读，无 WHERE 的 UPDATE/DELETE、DROP、TRUNCATE 会先询问；语句在运行前可向服务器请求错误检查",
+    "结果网格可滚动查看一百万行并就地排序、过滤、搜索，取消操作直接发送到服务器；支持导出 CSV/TSV/JSON/JSON Lines/INSERT 及跨连接复制表",
+    "内置 MCP 服务器，代理可查找表、读取结构并让服务器检查查询，但无工具可执行查询或返回数据行；CLI 工具 qd 与应用共享保存的连接"
+   ],
+   "use_cases": [
+    "开发者在 macOS 或 Linux 上通过单一客户端连接和编辑多种关系型与非关系型数据库",
+    "通过只读连接和语句检查机制在访问生产数据库时限制写入类操作",
+    "为 Claude Code、Codex、Cursor 等 AI 编码代理配置 MCP 服务器，使其基于真实表结构编写 SQL 并由服务器校验错误"
+   ]
+  },
+  "sha": "584f778c0714",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

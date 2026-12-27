@@ -4058,5 +4058,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "20d28d4e8791": {
+  "identity": {
+   "one_liner": "开源后端即服务平台，集成认证、PostgreSQL 数据库、存储与消息发送",
+   "review": "Nuvix 是一个自托管后端平台，提供认证、PostgreSQL 数据库、文件存储和消息四类服务，统一权限模型贯穿各模块。数据库支持文档、托管（自动生成 CRUD 和行级安全策略）、非托管三种模式。核心 API 服务基于 Fastify 构建，客户端通过 npm 安装 @nuvix/client SDK 接入。依赖 Docker 运行，许可协议为 FSL-1.1-Apache-2.0。",
+   "highlights": [
+    "数据库提供文档、托管、非托管三种模式，托管模式自动生成行级安全策略，同一项目内可混用",
+    "认证模块包含 OAuth/Social 登录、MFA、会话管理、团队角色与权限控制",
+    "存储支持本地及 S3 兼容驱动，与数据库共用同一权限规则体系"
+   ],
+   "use_cases": [
+    "需要统一管理认证、数据库、文件存储的消息服务的应用开发",
+    "依赖 Docker 的本地或私有基础设施自托管部署",
+    "需要存储嵌入向量并在每次请求执行访问控制规则的数据管线场景"
+   ]
+  },
+  "sha": "20d28d4e8791",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "782f0847fd09": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的开发流程插件，用 39 条命令以退出码驱动 PDLC 各阶段",
+   "review": "pdlc-skills 将 PDLC（需求→设计→测试先行→实现→评审→发布）拆为 39 条命令，各阶段产物落盘至 docs/ 并维护每特性状态机。步骤是否通过由脚本读取真实命令退出码判定，而非模型自述。支持 Claude Code 插件形式安装，也可在 Codex、Cursor 等加载 Agent Skills 标准的工具中使用；发布环节需人工确认。",
+   "highlights": [
+    "提供 39 条覆盖 PRD、TDD、代码评审、发布、部署与回顾的命令，产物写入 docs/ 并以每特性状态文件记录进度",
+    "通过 pdlc-checks.sh、pdlc-advance.sh、pdlc-state-lint.sh 三层脚本校验退出码、状态迁移与状态文件契约，无法运行的命令记为 null 而非通过",
+    "包含慢 SQL、EXPLAIN、死锁与长事务检查（MySQL/PostgreSQL）、质量报告、存量项目只读扫描，以及 /pdlc-help 命令推荐"
+   ],
+   "use_cases": [
+    "在 AI 编码代理中按需求→设计→测试先行→实现→评审的顺序构建功能或修复缺陷，每步产物可 git diff 审计",
+    "需求与设计确定后，让测试→实现→评审环节无人值守运行（支持多特性并行、各自 git worktree），失败或无进展时停止",
+    "对无文档的存量代码库做只读扫描生成健康报告与基线文档，或发布前生成覆盖度、E2E、lint 与性能预算的红绿质量报告"
+   ]
+  },
+  "sha": "782f0847fd09",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

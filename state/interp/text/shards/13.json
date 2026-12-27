@@ -4636,5 +4636,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d5a78a7d661f": {
+  "identity": {
+   "one_liner": "Rust + GPUI 原生 HTTP 客户端，含 Flow DSL 与 MCP 服务器",
+   "review": "该项目提供基于 Rust 与 GPUI 的桌面 API 客户端，并用 .http 与 .flow.yaml 纯文本文件描述 HTTP 调用加 SQL 断言的端到端测试流程。配套无头 CLI postman-g 可在 CI 运行回归套件，其 mcp 子命令向 AI 代理暴露 schema、check、run 三个操作。SQL 数据源需通过 --datasources 提供，可用 --policy 限制目标或 --disable-run 仅做校验。",
+   "highlights": [
+    "桌面端基于 Rust 与 GPUI 实现，可在可视化编辑器中运行 Flow 并查看各步骤耗时与响应",
+    "Flow DSL 支持 HTTP 调用与 SQL 断言组合，支持 SQLite/MySQL 方言，请求文件与工作流可在拉取请求中以纯文本评审",
+    "CLI 内置 stdio MCP 服务器，提供 schema、check、run 三个接口，支持 --datasources、--policy、--disable-run 选项"
+   ],
+   "use_cases": [
+    "在 CI 中运行包含 HTTP 调用与数据库断言的端到端回归测试（如 checkout 后校验 SQLite 发票记录）",
+    "通过 MCP 客户端（Claude Code、Codex、Cursor 等）让 AI 代理查找 JSON Schema、校验并执行 Flow 文件",
+    "团队以 Git 管理的 .http 与 .flow.yaml 文件形式协作评审 API 请求与测试工作流"
+   ]
+  },
+  "sha": "d5a78a7d661f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8dd78b47a87e": {
+  "identity": {
+   "one_liner": "Node.js 与浏览器端的对象图数据持久化与访问控制框架",
+   "review": "Nymph.js 是面向 Node.js 和浏览器的应用数据与访问框架，将 JSON 实体组成对象图并持久化到 MySQL、PostgreSQL 或 SQLite3，通过 NymphQL 查询语言进行检索。它包含 HTTP API 服务器、PubSub 服务器、浏览器客户端，以及身份管理组件 Tilmeld。项目由 SciActive Inc 维护，截至 2026 年仍在持续开发。",
+   "highlights": [
+    "以实体-属性-值模型将对象图映射到 MySQL、PostgreSQL 或 SQLite3 数据库，支持原子嵌套事务与全文搜索",
+    "提供 Express 中间件形式的 HTTP API 服务器、WebSocket PubSub 服务器及浏览器/Node.js 客户端",
+    "Tilmeld 组件提供用户与组管理、细粒度访问控制、能力授权、双因素认证与 LDAP 集成"
+   ],
+   "use_cases": [
+    "在服务端与客户端使用同一数据模型进行实体查询与推送的应用开发",
+    "需要用户注册、权限控制与订阅数据变更通知的协同类应用",
+    "只需对象图持久层的轻量场景，或包含 API/PubSub 服务器与访问控制的完整架构场景"
+   ]
+  },
+  "sha": "8dd78b47a87e",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4efa60f4bfa1": {
+  "identity": {
+   "one_liner": "Go 编写的 ActivityPub 微博客服务器，从 SQLite 单机到分布式部署",
+   "review": "mycroblog 的服务器 my 用 Go 实现，支持 ActivityPub 联邦。可从单二进制加 SQLite 起步，扩展到 PostgreSQL、任务队列、流代理及分离的 web/worker 进程。内置语音房间、活动组织、审核（举报/域名屏蔽/审计日志）、Stripe 或 PAY.JP 付费方案，并提供插件、webhook 和 Go/TypeScript 客户端库。文档在 mycroblog.dev，采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "支持 ActivityPub 联邦，可与 Mastodon、Misskey、GoToSocial 等互相关注、发帖、引用帖和自定义表情回应",
+    "从单二进制加 SQLite 起步，可迁移到 PostgreSQL、Cloud Tasks、Valkey、Pub/Sub、S3/GCS 及多 web/worker 进程",
+    "内置审核机制：举报与申诉、域名屏蔽、审计日志，以及供外部程序预审帖子和注册的决策钩子"
+   ],
+   "use_cases": [
+    "在小型虚拟机或 scale-to-zero 容器上自托管联邦微博客服务器",
+    "需要语音房间、活动报名和成员付费方案等社区功能的站点",
+    "需要通过插件、webhook、OAuth 应用或 Go/TypeScript 库进行二次开发的部署"
+   ]
+  },
+  "sha": "4efa60f4bfa1",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52f563fc67d3": {
+  "identity": {
+   "one_liner": "自托管家庭食谱盒，AI 从照片/网页提取食材与步骤",
+   "review": "Rezeptkiste 是一个自托管的家庭食谱管理应用，基于 SvelteKit + SQLite，用 Docker 运行。用户拍摄食谱卡片或链接网页，由 Gemini、Claude 等 OpenAI 兼容 API 提取食材和步骤（支持花体字与旧手写体），原始照片保留。提供份数换算、烹饪计时器、剩余食材找菜谱、周计划、购物清单、PDF 导出、最多八种语言翻译等功能，德英双语界面（文档为德语）。可经邀请链接创建家庭成员账户，部署需 Docker、域名及 80/443 端口，内置 Caddy 处理 HTTPS；1.6.0 起支持单容器及 NAS 部署。",
+   "highlights": [
+    "支持以照片（含多页）、PDF、网页或粘贴文本录入食谱，可识别 Fraktur 字体和旧手写体，原始照片保留",
+    "提供份数换算、旧式与美制单位转换、步骤勾选、计时器、面包烘焙流程、剩余食材匹配食谱、周计划与购物清单等可开关功能",
+    "支持 OpenAI 兼容 API 与多 AI 供应商故障切换，含 OpenID Connect 登录、Mealie 导入、JSON 批量导入导出、夜间备份、REST 接口及 Home Assistant 集成"
+   ],
+   "use_cases": [
+    "家庭在自建服务器上集中管理食谱，成员通过邀请链接共建共用",
+    "将手写或印刷的纸质食谱卡片数字化为结构化食谱",
+    "结合 Home Assistant 在仪表盘显示周计划、购物清单和烹饪计时器"
+   ]
+  },
+  "sha": "52f563fc67d3",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

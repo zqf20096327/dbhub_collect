@@ -4527,5 +4527,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a9758d8b6496": {
+  "identity": {
+   "one_liner": "Rust 编写的嵌入式多模态数据库，列式存储引擎内支持向量、全文、时序与空间索引。",
+   "review": "MoteDB 是以单一 Rust 库形式嵌入应用的 SQL 数据库，面向具身智能与机器人数据场景，支持向量（DiskANN）、全文（BM25）、空间（i-Octree）与时序数据，并提供 MVCC 快照隔离、WAL 崩溃恢复、MCAP 导入、ASOF JOIN 与数据集快照等能力。提供 Python/JS 绑定，可在 Rust 侧通过 `cargo add motedb` 引入。当前处于 pre-1.0 阶段：Rust embedding API 与存储引擎已稳定，SQL 表面与多语言 FFI 仍在演进。",
+   "highlights": [
+    "单一嵌入式库提供列式存储、ACID 事务、向量检索（DiskANN）、BM25 全文检索与 3D 空间索引（i-Octree），支持 RRF 混合检索与 ASOF JOIN、EPISODE 表等 SQL 扩展",
+    "提供 MCAP 机器人数据导入（CLI 与 Python API，按 topic 建表、_uid 去重支持断点续导）、数据集快照（COMMIT/EXPORT DATASET）与 `db.doctor()` 运维自检",
+    "零拷贝 mmap 读取、morsel 并行执行、zstd 压缩（compact 模式约缩小 40-50% 磁盘）、无守护进程嵌入运行；发布 Python 与 npm 包"
+   ],
+   "use_cases": [
+    "具身智能与机器人数据管理：MCAP 录制导入、关节状态时序与视频帧的 ASOF 对齐、轨迹 episode 分段检索",
+    "多模态混合检索应用：BM25 与向量检索的 RRF 融合查询、空间 KNN/半径搜索",
+    "边缘/嵌入式部署：作为单库嵌入应用（含 arm64 交叉编译测试），内存与磁盘占用可配置"
+   ]
+  },
+  "sha": "a9758d8b6496",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60129b62b2ff": {
+  "identity": {
+   "one_liner": "Swift 编写的 Apple Mail MCP 服务器，提供 65 个工具，经 SQLite 索引本地邮件实现毫秒级搜索。",
+   "review": "che-apple-mail-mcp 是运行在 macOS 上的 Apple Mail MCP 服务器，面向在 Claude 等 MCP 客户端中管理邮件的用户。它直接读取 Mail 本地 SQLite 存储与 .emlx 文件实现搜索和导出，写入操作（撰写、回复、移动、标记等）经 Mail 应用的 AppleScript 或直连 IMAP/SMTP 完成。需要手动授予完全磁盘访问、自动化等权限；可设置 CHE_MAIL_APP_ACCESS=never 禁止控制 Mail 应用。以 Developer ID 签名并公证的 Swift 二进制发布，亦可通过 Claude 插件市场安装。",
+   "highlights": [
+    "提供 65 个 MCP 工具，覆盖读取、搜索、批量导出 Markdown、邮箱/规则/签名管理和草稿发送",
+    "搜索走本地 SQLite 索引，覆盖主题/发件人/收件人/日期字段，单次批量操作最多处理 50 封邮件",
+    "撰写操作不通过 AppleScript 注入邮件正文，避免引用块包裹；二进制经 Developer ID 签名并公证"
+   ],
+   "use_cases": [
+    "让 MCP 客户端搜索、读取和批量导出 Mac 上 Mail 已同步的大量本地邮件（README 提及支持 25 万封以上规模）",
+    "通过 MCP 客户端撰写、回复、转发邮件及管理邮箱、规则、签名和 VIP 发件人",
+    "配合 /archive-mail 命令族执行邮件归档工作流，或在受限环境下以 IMAP/SMTP 直连发送草稿"
+   ]
+  },
+  "sha": "60129b62b2ff",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

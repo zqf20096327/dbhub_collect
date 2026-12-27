@@ -4710,5 +4710,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e94b8d57f33b": {
+  "identity": {
+   "one_liner": "本体驱动的代码库索引与查询服务，解析源码为本地图数据库并通过 MCP 提供查询工具。",
+   "review": "CodeExplorer 是一个用 Rust 实现的代码库索引与查询工具，将多语言仓库解析后写入本地 SQLite 数据库（.ce/graph.db），并内置 Cypher-to-SQL 编译器。它通过 CLI 和 stdio MCP 服务器暴露相同的 19 个工具，供开发者和接入 Claude Code、Cursor 等 AI 代理调用，用于调用链追踪、影响分析和数据血缘查询。安装方式包括 Homebrew、GitHub Releases 预编译包和 VS Code 扩展，运行无需 .NET/JVM/Node 运行时或外部图数据库。README 标注性能数据（如 2.5M 行仓库约 30 秒索引），为作者自述基准结果。",
+   "highlights": [
+    "提供 CLI 与 stdio MCP 服务器两种入口，暴露 19 个对应工具，支持符号查找、调用链、影响分析、数据血缘与只读 Cypher 查询",
+    "将多语言仓库增量索引到本地 SQLite 数据库，内置 Cypher-to-SQL 编译器，无需外部图数据库服务",
+    "支持语义不变门（Semantic Invariant Gates）：YAML 声明规则配合 SHA-256 基线棘轮，在 CI 中检测新增结构性违规"
+   ],
+   "use_cases": [
+    "为 AI 编码代理（MCP 客户端）提供仓库级调用图、服务契约和数据血缘等上下文",
+    "在 CI 中以声明式规则校验跨服务、分层与数据所有权约束，并使用基线棘轮管控存量违规",
+    "在 VS Code 中查看服务拓扑、部署与 CI/CD 流程图，并导出 Mermaid/C4 图表"
+   ]
+  },
+  "sha": "e94b8d57f33b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aaf1ccfeaf51": {
+  "identity": {
+   "one_liner": "Oracle Coherence 的 Python 缓存客户端，基于 gRPC 与集群通信",
+   "review": "该库使 Python 应用能作为缓存客户端访问 Oracle Coherence 集群，通过 gRPC 作为网络传输。提供 Map 风格的 NamedCache 接口及集群侧查询、聚合、EntryProcessor 等操作。要求 Python 3.11+，以及配置了 gRPCProxy 的 Coherence CE 22.06.11+ 或商业版 14.1.1.2206.11+，coherence.ai 模块需 24.09.2+。",
+   "highlights": [
+    "提供 Map 风格接口操作缓存条目，包含 put/get/remove/clear 等方法",
+    "支持集群侧查询、聚合、过滤及 EntryProcessor 条目处理",
+    "支持注册监听器接收缓存条目变更、Map 生命周期及会话生命周期事件"
+   ],
+   "use_cases": [
+    "Python 微服务需要读写 Coherence 集群中的缓存数据",
+    "应用需在条目变更或会话断开重连时接收事件通知",
+    "多语言团队通过 JSON/Java 序列化机制跨 Coherence API 共享数据"
+   ]
+  },
+  "sha": "aaf1ccfeaf51",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

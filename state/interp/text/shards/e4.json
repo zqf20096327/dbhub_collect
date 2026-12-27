@@ -4255,5 +4255,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bdfda48200b9": {
+  "identity": {
+   "one_liner": "面向 JS/TS、Electron、WASM 等多种制品格式的反 AI 逆向防护 MCP 服务与 CLI。",
+   "review": "BLA 是开源防御工具，用于保护自有软件发布物免受 AI 逆向代理分析，支持 JS/TS、Electron ASAR、WASM、SQLite、GGUF/Safetensors、Android DEX、原生二进制等格式。提供 CLI 一键加固（audit→protect→verify 流程）、MCP 接入编码代理的闭环编排、以及 Vite/Rollup/Webpack/esbuild 打包插件。要求 Node.js ^22.23.4 或 >=24，需自测加固后的构建产物，仅限用于自有或授权软件。",
+   "highlights": [
+    "提供 harden/verify CLI 流程，自动发现 dist、.asar、.wasm、.sqlite、.safetensors 等构建产物；--apply 仅覆盖识别到的构建输出，原始文件保留在项目外",
+    "通过 `npx bla-agents setup` 注册 MCP 后，宿主代理可编排 bla_weave_plan、bla_harden、bla_verify 等工具形成闭环，并在应用前征求确认",
+    "提供 Vite/Rollup/Webpack/esbuild 打包期插件，处理 JS chunk 并以 VLQ v3 蜜罐 SourceMap 替换输出的 SourceMap"
+   ],
+   "use_cases": [
+    "业务逻辑需发布到用户可控设备，且可对加固后版本运行自身测试套件的团队",
+    "希望在构建期通过打包插件保护 JS chunk 与 SourceMap 的前端/桌面应用流水线",
+    "将加固流程接入 Claude Code、Cursor 等编码代理的 MCP 工作流"
+   ]
+  },
+  "sha": "bdfda48200b9",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a224e91f2f4": {
+  "identity": {
+   "one_liner": "基于 SQLite/PostgreSQL 的 TypeScript 内嵌属性图库，支持 Zod 建模与混合检索",
+   "review": "TypeGraph 是一个 TypeScript 图库，将属性图建模与本体支持嵌入现有 SQLite 或 PostgreSQL 数据库，无需独立图服务。开发者用 Zod 定义节点和边，通过 fluent API 做类型安全查询，支持向量与全文混合检索及双时态历史读取。适用于需要在应用数据库内实现图语义的团队；README 明确其不面向分布式图处理或十亿级规模场景。",
+   "highlights": [
+    "用 Zod 定义节点与边，通过 fluent TypeScript API 提供 compile-time 类型安全的关系遍历",
+    "支持 pgvector、sqlite-vec 及 libSQL/Turso 原生向量上的向量与混合检索，并支持 valid-time/recorded-time 双时态读取",
+    "包含本体机制（subClassOf、implies、inverseOf、disjointWith）与 Graph Extensions 运行时 schema 演进，可在不重新部署的情况下从 agent 提议的 JSON 演进 schema"
+   ],
+   "use_cases": [
+    "知识图谱与 RAG 上下文建模",
+    "可审计的 agent 记忆、决策回放与双时态取证",
+    "身份/权限等以关系为主的领域建模，或希望不加额外图基础设施的应用"
+   ]
+  },
+  "sha": "1a224e91f2f4",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7d2c64956c4": {
+  "identity": {
+   "one_liner": "基于 Postgres+pgvector 的自托管 AI 记忆库，支持混合检索与 MCP 接入。",
+   "review": "Memory Vault 是一个将决策、对话、笔记等上下文持久化到单一 PostgreSQL 数据库（含 pgvector）的记忆系统。它通过 MCP 暴露 recall、remember、forget 等工具供 Claude 在会话中读写记忆，也提供 REST API、Web 仪表盘和基于 LM Studio 的本地 LLM 聊天。实体关系由 spaCy 在 CPU 上自动抽取，无需额外向量数据库。默认数据库密码写在仓库中，部署时需自行修改。",
+   "highlights": [
+    "在同一 Postgres 数据库中实现向量、全文与关系数据的混合检索（向量+全文+RRF）",
+    "通过 MCP（FastMCP，stdio）向 Claude 暴露七个工具及 spaces/stats 资源；purge_forgotten 只计数并返回命令，不直接删除",
+    "嵌入（all-MiniLM-L6-v2）与实体抽取（spaCy en_core_web_sm）均可在无 GPU 的 CPU 上运行；数据存储于 Docker 卷并持久保留"
+   ],
+   "use_cases": [
+    "在 Claude Desktop 或 Claude Code 会话中保存并检索项目决策、对话与笔记",
+    "通过本地 LLM（LM Studio）以问答方式查询自有记忆并查看来源引用",
+    "经 REST API 将记忆层集成到自建 AI 应用，用 memory spaces 按项目划分命名空间"
+   ]
+  },
+  "sha": "c7d2c64956c4",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5e15e29b15f": {
+  "identity": {
+   "one_liner": "按主题分文件夹组织的 Python 中文/西语教学示例与项目代码库",
+   "review": "该仓库以西班牙语编写，收集作者学习 Python 的课程材料，每个文件夹对应一个独立主题，覆盖从变量、循环等基础内容到图形界面、数据库和自动化。面向从零开始的学习者，可按目录顺序学习或按需查阅。基础示例无需额外依赖，其余通过 pip 安装；部分示例在 Windows 环境开发，依赖 Windows 程序的示例（如 Outlook）在其他平台不可运行。",
+   "highlights": [
+    "按基础、集合、函数、面向对象、文件与数据库、练习、Tkinter 等主题划分目录，每个文件夹可独立运行",
+    "示例涵盖 MySQL、MariaDB、SQL Server、SQLite 数据库连接，以及 pandas、OpenCV、PyQt5 等库的用法",
+    "外部服务密钥通过环境变量（如 DB_PASSWORD、TWILIO_AUTH_TOKEN）读取，代码风格使用 Ruff 检查并在每次 push 时校验"
+   ],
+   "use_cases": [
+    "从零学习 Python 基础语法，配合已解答练习与分步引导实践",
+    "按需查阅 Tkinter 控件、数据库连接、自动化脚本等专题示例",
+    "参考视频下载、WhatsApp 消息发送、文件重命名等自动化项目代码"
+   ]
+  },
+  "sha": "d5e15e29b15f",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

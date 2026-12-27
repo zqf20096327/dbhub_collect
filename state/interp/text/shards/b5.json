@@ -3871,5 +3871,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cf063f39f842": {
+  "identity": {
+   "one_liner": "Rust 编写的 Windows 本地快速启动器，CPUI 软件渲染，SQLite 存储",
+   "review": "Raptim 是运行于 Windows 的桌面快速启动器，用于集中管理程序、文件、文件夹、网址、系统应用及 42 项 Windows 系统功能。采用 Rust 与随仓 vendored 的 CPUI 0.4.0 纯 CPU 软件渲染构建，不依赖 WebView；数据保存在本地 SQLite WAL 单库。支持贴边停靠自动隐藏、全局热键呼出与拼音检索，仅限 Windows 10/11 x64。",
+   "highlights": [
+    "支持按名称、别名和备注搜索，含中文全拼、首字母与多关键词匹配；窗口可停靠屏幕边缘或四角自动隐藏，经全局热键、鼠标中键、悬停贴边或托盘等方式呼出",
+    "原生构建不依赖 WebView 或外部运行库，发布单文件体积 4.92 MiB（0.3.9 实测），数据保存于同级目录 raptim.db，支持 --data-dir 指定与在线备份恢复",
+    "支持从 Rolan 1.x、Maye、Maye Lite 导入分组与项目，提供 80%–150% 界面缩放、中英双语界面热切换及 GitHub Release 一键原地更新"
+   ],
+   "use_cases": [
+    "将常用程序、文件、网址和 Windows 系统功能集中到一个贴边收纳、快捷键呼出的本地启动器中管理",
+    "需要按拼音检索中文项目名称，或使用全键盘流操作启动项目的场景",
+    "从 Rolan、Maye 等外部启动器迁移数据，或需要便携模式、数据随 EXE 同级目录存放的离线使用场景"
+   ]
+  },
+  "sha": "cf063f39f842",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9dbf3990a242": {
+  "identity": {
+   "one_liner": "自托管家庭藏书目录，支持条码/整架照片扫描与元数据自动抓取。",
+   "review": "Shelf 是一个自托管的家庭媒体收藏编目应用，覆盖书籍、音乐、影视、视频游戏和桌游。用户可用手机摄像头或 USB/蓝牙条码扫描器录入藏品，也可拍摄整个书架由视觉模型识别批量导入，并从 Open Library、TMDb、IGDB、BoardGameGeek 抓取元数据与封面。技术栈为 FastAPI + SQLite + HTMX，打包为单个 Docker 容器，运行于本地网络，提供多用户、多书库、借出追踪、重复项合并、盘点审计等功能，UI 支持多语言翻译。",
+   "highlights": [
+    "提供 8 种扫描模式（添加、心愿单、借出、归还、移动、盘点、查询、快速评分），支持摄像头和硬件条码扫描器",
+    "照片批量导入：拍摄书架照片，由视觉模型（Anthropic API、OpenAI 兼容端点或本地 Ollama）读取书脊并识别封面",
+    "单个 Docker 容器运行，SQLite 存储，数据保留在本地 ./data/ 目录，API 凭据加密密钥不存于数据库"
+   ],
+   "use_cases": [
+    "用条码扫描器或手机批量录入家庭藏书、影碟、游戏和桌游收藏",
+    "家庭成员共享编目：借出追踪、儿童阅读记录、重复购买检查",
+    "为保险文档生成按存放位置分组的收藏估值报告（需 ISBNdb 集成）"
+   ]
+  },
+  "sha": "9dbf3990a242",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de7f813f1d5b": {
+  "identity": {
+   "one_liner": "自托管高校学生信息系统，以版本化招生蓝图与角色化 MCP 为核心机制。",
+   "review": "KoAkademy 是一个面向高校的开源自托管学生信息系统（SIS），将招生、排课、成绩、学费管理整合进单一 Laravel 单体应用，工作流以菲律宾高校流程为起点。核心机制是 Enrollment Blueprints：招生规则可起草、模拟、分阶段发布与回滚，进行中的招生保留其启动时的规则版本；另提供按调用者角色与权限暴露工具的 MCP 服务端，供 AI 客户端接入。技术栈为 PHP 8.5、Laravel 13、Filament 5、React 19/Inertia v3，生产环境使用 PostgreSQL 与 Redis，本地开发用 SQLite。项目处于 Beta 阶段，存在未解决的安全审计问题，官方建议先在隔离环境用测试数据运行。",
+   "highlights": [
+    "提供版本化的 Enrollment Blueprints，支持招生规则的资格检查、模拟、分阶段发布与回滚；进行中的招生保留其启动时的策略版本",
+    "内置 MCP 服务端，按调用者角色和权限暴露工具，高影响变更需预览和显式确认",
+    "采用模块化 Laravel 单体架构，包含管理员面板、React 门户、后台任务和可选模块（图书馆、库存、出纳等），共享同一应用与授权模型"
+   ],
+   "use_cases": [
+    "高校管理员、教务注册处（registrar）、教师和学生管理招生、排课、成绩与学费账务",
+    "在规则生效前起草和模拟招生资格、材料、费用与审批流程的变更",
+    "通过角色限定的 MCP 将 AI 客户端接入系统，执行受权限约束的查询与操作"
+   ]
+  },
+  "sha": "de7f813f1d5b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c44cf7b707c6": {
+  "identity": {
+   "one_liner": "Go 编写的自托管在线评测系统后端，基于 Redis 流的异步判题流水线。",
+   "review": "SOJ 是自托管在线评测系统的 Go 后端，含 API、worker、judge-agent、migrate 四个进程，用于题目管理、比赛与自动判题；前端在独立仓库 SOJ-web。提交后 API 返回 202，判题经 Redis 流异步执行，结果写入 PostgreSQL。依赖 PostgreSQL、MinIO、Redis，支持 C/C++17/Go/Java/Node.js/Python 3/Rust 七种语言，沙箱可选 fake、process 或 docker（gVisor）。通过 make up 可用 Compose 单机启动。",
+   "highlights": [
+    "提供四个进程：soj-api（Gin REST API）、soj-worker（调度与重试）、soj-judge-agent（沙箱判题）、soj-migrate（数据库迁移）",
+    "支持 7 种语言，语言以目录加 language.yaml 方式定义；沙箱可在 fake/process/docker（gVisor）之间切换",
+    "仅 judge-agent 可访问 Docker socket，运行用户代码的容器不持有 socket 或凭据；提供 Prometheus 指标端点"
+   ],
+   "use_cases": [
+    "搭建支持题目、比赛与自动判题的自托管 OJ 平台",
+    "以 Docker Compose 单机部署完整判题流水线并做端到端验证（make smoke）",
+    "需要异步判题、按语言限流或可替换沙箱运行时的评测场景"
+   ]
+  },
+  "sha": "c44cf7b707c6",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a50bc0503e3": {
+  "identity": {
+   "one_liner": "基于 Next.js、FastAPI 与 OceanBase 的公共自行车租赁管理系统课程实验平台",
+   "review": "西安交通大学《数据库前沿技术》课程作业项目，实现用户、射频卡、自行车、充值终端管理及租车扣费、充值、历史记录查询。前端 Next.js、后端 FastAPI 与 SQLAlchemy，统一使用 OceanBase 数据库。提供一键启动脚本、Docker Compose 部署文件，并包含六表 CRUD、批量造数、索引与 JOIN 优化、并发控制、恢复及 Paxos 等实验脚本与 LaTeX 报告生成流程。",
+   "highlights": [
+    "实现用户、射频卡、自行车、充值终端管理及租车归还扣费、充值与历史记录查询功能",
+    "提供 start_local.sh 一键启动 OceanBase 容器与前后端，并附两套 Docker Compose 部署文件",
+    "包含六表 CRUD、每表 10 万条批量数据、索引与多表 JOIN 优化、1/10/100 客户端并发、B+ 树与 Paxos 测试等实验脚本，结果输出至 results/course/"
+   ],
+   "use_cases": [
+    "用于《数据库前沿技术》课程作业的完整应用与实验流程演示",
+    "在本地或容器环境中搭建 OceanBase 数据库实验平台，运行索引优化、并发控制与恢复实验",
+    "作为前后端（Next.js + FastAPI）连接 OceanBase 的课程示例参考"
+   ]
+  },
+  "sha": "5a50bc0503e3",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

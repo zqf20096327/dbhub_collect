@@ -4137,5 +4137,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1548f508fd22": {
+  "identity": {
+   "one_liner": "基于字段探针的 Go 类型化 ORM，编译期检查列引用",
+   "review": "ant 是一个 Go ORM，支持 PostgreSQL、MySQL、MariaDB、SQLite 和 SQL Server。它通过字段探针（指向 struct 字段的指针）构建查询，无需字符串列名和代码生成，可捕获拼写错误和类型不匹配。需要 Go 1.27 及以上版本；变更跟踪会在大量读取时带来约 12% 的额外内存开销。配套提供迁移工具、go vet 分析器和测试辅助。",
+   "highlights": [
+    "查询中的条件、连接、投影、聚合、子查询、CTE、窗口函数等由编译器检查列引用，拼写错误为编译错误",
+    "提供变更跟踪、无条件的 UPDATE/DELETE 防护、N+1 查询检测的测试、基于 struct 生成的纯 SQL 迁移",
+    "支持事务保存点、隔离级别、重试、读写副本、软删除、乐观并发控制等生命周期功能"
+   ],
+   "use_cases": [
+    "希望在编译期发现查询中列名或关系拼写错误、且不想引入代码生成步骤的 Go 项目",
+    "需要变更跟踪、按列写入更新及多数据库（PostgreSQL/MySQL/MariaDB/SQLite/SQL Server）支持的团队",
+    "需要迁移检查、Prometheus/OpenTelemetry 集成与 Docker 测试容器等工程化配套的数据库应用"
+   ]
+  },
+  "sha": "1548f508fd22",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d41860bba4ce": {
+  "identity": {
+   "one_liner": "自托管局域网文本与文件传输服务，单 Go 服务器内置 Web 应用",
+   "review": "Ferry 是面向私有网络内设备的自托管文本与文件共享服务，采用单个 Go 服务器加内置 Web 应用的架构，浏览器即可作为客户端，iOS 与 Android 原生应用为可选。部署依赖 Docker 与 Compose v2，使用 SQLite 存储，历史记录与原始文件保留在服务器端。README 明确指出服务仅提供 HTTP，需在可信网络中使用，且发布版镜像有 64 MiB 单文件限制。",
+   "highlights": [
+    "单个 Go 服务器内置 Web 应用，浏览器即可作为客户端收发文本、链接和文件",
+    "支持搜索、收藏、标签、过滤与共享时间线，可导出含原始附件的内容",
+    "提供作用域 API Token 与可选 Agent 时间线用于接入自有工具"
+   ],
+   "use_cases": [
+    "同一局域网内设备之间传输文本、链接、照片和文件",
+    "homelab 或私有网络中搭建无云账号的共享内容历史",
+    "通过 API Token 将自有脚本或连接器接入共享时间线"
+   ]
+  },
+  "sha": "d41860bba4ce",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a3d6f2ab74b": {
+  "identity": {
+   "one_liner": "面向 Spin & Go 的本地开源扑克数据追踪器，基于 Tauri+SQLite。",
+   "review": "SpinTracker 是一款 MIT 许可的开源扑克追踪桌面应用，读取牌室保存的手牌历史并写入本地 SQLite，生成统计、漏招检测、EV 分析、牌局重放与范围研究功能。面向 Spin & Go、Heads-Up 及倍数赛制的玩家。仅提供 Windows 安装包（64 位，Windows 10+），数据不上传，支持 Winamax、Betclic、Unibet 三个牌室。",
+   "highlights": [
+    "支持手牌历史自动导入、漏招检测、逐街牌局重放、13×13 范围研究网格与自定义统计条件",
+    "全部数据存储于本地 SQLite 数据库，无账号、无云端、无遥测",
+    "可选 Windows 桌面 HUD，仅读取本地导入的手牌历史，内置网格编辑器与七个预置模板"
+   ],
+   "use_cases": [
+    "Spin & Go 玩家复盘自己的手牌历史，按位置、筹码深度、倍数等维度查看统计",
+    "构建自定义翻前范围，并通过测验与间隔复习进行训练",
+    "在 Winamax 或 Unibet 牌桌上叠加基于本地手牌数据计算的对手统计 HUD"
+   ]
+  },
+  "sha": "4a3d6f2ab74b",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42b4d793e59c": {
+  "identity": {
+   "one_liner": "自托管的 Telegram MCP 服务器，为 AI 代理提供本地 SQLite FTS5 全文检索消息。",
+   "review": "Gramgrep 是一个自托管 MCP 服务器，供 Claude Code、Cursor、Codex 等 MCP 客户端读取 Telegram 消息。它将消息同步到本地 SQLite FTS5 索引，支持 search 与 sql 工具跨账号查询、语音转写、视频帧与文档读取。默认仅暴露只读工具，可通过聊天 ID 允许列表进一步限制访问；发送等写操作需显式开启。",
+   "highlights": [
+    "提供 search、sql、batch、messages、media、chats 等只读工具，batch 单次可执行最多 8 个读取步骤并支持字段选择",
+    "支持多账号、本地 SQLite FTS5 镜像增量同步，运行于 stdio 或 Streamable HTTP，可用 Docker 或 systemd 部署",
+    "在 Telegram Premium 下无需外部 API 密钥即可生成语音转写；可选 ffmpeg/ffprobe 提取视频帧"
+   ],
+   "use_cases": [
+    "让 AI 代理搜索和检索 Telegram 聊天记录、论坛话题、频道评论及附件",
+    "查询语音消息的文字转写或从视频消息提取特定帧画面",
+    "在多个 MCP 客户端之间共享一个自托管的 Telegram 访问服务"
+   ]
+  },
+  "sha": "42b4d793e59c",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

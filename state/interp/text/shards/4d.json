@@ -3785,5 +3785,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b0b1c8bc52dc": {
+  "identity": {
+   "one_liner": "AI Agent 的追踪、评估与 CI 门禁平台，将生产失败固化为回归测试。",
+   "review": "Tracely 是一个自托管的开源平台，用于采集 AI Agent 追踪数据、评估运行并将其固化为可在 CI 中重放的回归测试。提供 Python SDK 与 OTLP/HTTP 接入，支持严格重放、多轮对抗场景、PR 门禁与 Slack 告警。基于 FastAPI、ClickHouse、Postgres、Redis/Celery 构建并通过 Docker Compose 部署；内置缺工具、执行错误检查无需模型密钥。",
+   "highlights": [
+    "支持通过 Docker Compose 自托管，Python SDK 可自动插桩，其他语言可用 OTLP/HTTP 发送追踪",
+    "提供 tracely replay / simulate / gate 三种 CLI 检查方式，可在 GitHub Actions 中拦截未通过门禁的 PR",
+    "包含失败聚类晋升为回归用例、基于 OpenRouter 的 LLM 评审、MCP 服务器与 Slack/邮件/webhook 告警功能"
+   ],
+   "use_cases": [
+    "排查线上 Agent 失败并重放多步调用时间线",
+    "将重复出现的失败模式固化为 CI 回归门禁",
+    "在发布前用对抗性多轮场景测试 Agent 行为"
+   ]
+  },
+  "sha": "b0b1c8bc52dc",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "25b5d308fb0a": {
+  "identity": {
+   "one_liner": "基于 Go 与 MyGo 纯 Go 零 CGO 构建的原生桌面邮件客户端，支持 macOS 与 Windows。",
+   "review": "Plume 是一个开源桌面邮件客户端，面向需要管理多个邮箱的个人用户。它基于 Go 与 MyGo 构建，全程 CGO_ENABLED=0 编译，通过 IMAP/SMTP 收发邮件，支持 Gmail、Outlook（OAuth2 PKCE）、QQ、163 及任意 IMAP 邮箱。内置 SQLite（WAL+FTS5）本地缓存、IMAP IDLE 实时推送、AI 摘要（DeepSeek/OpenAI 等接口）与可选本地 CLI。README 提供的性能数据采样自 Apple Silicon Mac 三账号场景，采用 GPL-3.0 协议。",
+   "highlights": [
+    "纯 Go 零 CGO 实现，支持 macOS（Apple Silicon 与 Intel）与 Windows；README 记录的安装包体积为 7.6–8.8 MB",
+    "支持多账号 IMAP/SMTP 收发、OAuth2 PKCE、IMAP IDLE 实时推送及不支持 IDLE 时的长连接降级保活",
+    "内置本地 FTS5 全文检索、SQLite 缓存与空间清理、本地验证码离线识别，以及可接入 DeepSeek/OpenAI/Ollama 等接口的 AI 摘要与快捷回复"
+   ],
+   "use_cases": [
+    "在 macOS 或 Windows 桌面上统一管理多个 IMAP/SMTP 邮箱（含 Gmail、Outlook/Microsoft 365 OAuth2 接入）",
+    "需要本地全文检索、自动分类规则、空间清理与离线验证码提取的日常邮件处理",
+    "配置 AI 模型接口生成邮件摘要与回复建议，或通过本地 CLI 以脚本方式批量整理邮件"
+   ]
+  },
+  "sha": "25b5d308fb0a",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

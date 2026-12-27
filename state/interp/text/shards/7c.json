@@ -3802,5 +3802,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "865f3cb215ae": {
+  "identity": {
+   "one_liner": "面向 Omi CV1 吊坠的自托管零云端语音记忆系统",
+   "review": "Citta 是一个 Apache-2.0 许可的自托管服务端，配套 Android 应用，用于读取 Omi CV1 吊坠经 BLE 与 SD NAND 录制的音频。它在本地 CPU 上运行 Parakeet、faster-whisper、IndicConformer 等 ASR 模型，将转录存入 SQLite（FTS5 + sqlite-vec 混合检索），并提供 /mcp 接口、HMAC webhook、PDF/MD/TXT 导出与可选的 3.0.27-citta 自定义固件。部署方式为 docker compose，需 Android 12+ 与 FW >= 3.0.20 的 CV1 硬件；不含 iOS 客户端。",
+   "highlights": [
+    "本地运行多语言 ASR（Parakeet-TDT-0.6B-v3、faster-whisper、IndicConformer-600M），原始音频仅内存中解码，不落盘",
+    "SQLite 内嵌混合检索：FTS5 关键词 + sqlite-vec 向量（multilingual-e5-small 384 维）4 路 RRF 融合，支持 /v1/ask 查询",
+    "提供认证 /mcp 服务器（5 个工具）、HMAC-SHA256 webhook、PDF/MD/TXT/JSON 导出，及可选 3.0.27-citta 固件启用 IMU 与 Wi-Fi 6 扫描"
+   ],
+   "use_cases": [
+    "Omi CV1 持有者希望不经云端、在本地设备上转录并检索吊坠录音",
+    "需要离线 SD 录音的多语言（欧洲、印度语系及语码转换）语音识别与说话人门控",
+    "想通过 MCP 将佩戴录音的对话记忆接入外部 AI 助手或自建应用"
+   ]
+  },
+  "sha": "865f3cb215ae",
+  "source": "readme",
+  "generated_at": "2026-12-27",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
