@@ -3717,13 +3717,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T00:10:54Z",
+  "collected_at": "2026-12-29T05:25:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
+  "pushed_at": "2026-12-28",
   "stars": 35,
   "tree": {
    "sha": "fb0499ea361e36f98fcef077d003c681ce441326",
-   "etag": "W/\"df6a1000cb2a1d5426cd613ba573933408df1b50774b555a2fc4dde7b74828cb\"",
+   "etag": "W/\"a1ed7fd9a2f7ced7d40c12c50d15bfcf4b588afaae84a3728f540d2fc6ab106f\"",
    "truncated": false,
    "path_count": 78,
    "matched": [
@@ -6417,13 +6417,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T03:11:58Z",
+  "collected_at": "2026-12-29T04:59:08Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-24",
-  "stars": 258,
+  "pushed_at": "2026-12-28",
+  "stars": 257,
   "tree": {
-   "sha": "d81d1c09098838695ebf5e55d45db2b7cc9ff183",
-   "etag": "W/\"9ae722a0f67a351ada1498bff83b56cb4669597e010b91b1db2bf3a2dbb3f1b6\"",
+   "sha": "fad0a884a0fb442a638b5e58fbdf6967d84cd44a",
+   "etag": "W/\"619e346159687bad3c797e36bcbb6502c3de464b33317e7966386313ec2f7b4d\"",
    "truncated": false,
    "path_count": 151,
    "matched": [
@@ -8117,28 +8117,32 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-02T20:50:21Z",
+  "collected_at": "2026-12-29T05:23:11Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-01",
-  "stars": 38,
+  "pushed_at": "2026-12-28",
+  "stars": 39,
   "tree": {
-   "sha": "11ed4e4ea0aa216f50763f9302b2fa4facfaf8e5",
-   "etag": "W/\"c9ffb45cf849bf855096665e4e4e5a6d6f69aed9e3e00e491720c21bb512f7d9\"",
+   "sha": "c7e1efed636c2670cb2a99bfa08d1333983563cc",
+   "etag": "W/\"665f381e06f34219bf04400f518802cc2c01bf175f24d21dc737c028f3cad98b\"",
    "truncated": false,
-   "path_count": 213,
+   "path_count": 337,
    "matched": [
     "Cargo.toml",
+    "Dockerfile",
     ".github/workflows/ci.yml",
-    ".github/workflows/codeql.yml"
+    ".github/workflows/codeql.yml",
+    ".github/workflows/docker-build.yml",
+    ".github/workflows/longmemeval-fixture.yml",
+    ".github/workflows/release-native-checksums.yml"
    ]
   },
   "files": [
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "319d27a22b9418b36b9e0583ee5c6165e71f96a0",
+    "blob_sha": "8a3bfe11995508deaa1951fd8f55f3dbb30de18b",
     "ecosystem": "cargo",
-    "bytes": 2111,
+    "bytes": 3062,
     "names": [
      "clap",
      "serde",
@@ -8148,7 +8152,7 @@
      "rand",
      "rusqlite",
      "tokio",
-     "mcp_rs",
+     "rmcp",
      "futures",
      "walkdir",
      "regex",
@@ -8170,8 +8174,15 @@
      "quick-xml",
      "csv",
      "encoding_rs",
-     "serde_yml",
-     "toml"
+     "yaml_serde",
+     "toml",
+     "axum",
+     "tokio-rustls",
+     "rcgen",
+     "hyper",
+     "hyper-util",
+     "tower-service",
+     "postgres"
     ],
     "dev": [
      "criterion",
@@ -8180,16 +8191,44 @@
     ]
    },
    {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "48bfe5f817b188d3596174cc1257de973d57d323",
+    "bytes": 2695,
+    "images": [
+     "rust:1-trixie",
+     "debian:trixie-slim"
+    ]
+   },
+   {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "0d04aa1e94865379d8d960a0372b22d0a703c1f2",
-    "bytes": 8910
+    "blob_sha": "265ab9237ecf36f6d459d6c6b830c35364421756",
+    "bytes": 9475
    },
    {
     "path": ".github/workflows/codeql.yml",
     "kind": "ci",
-    "blob_sha": "1fcffd9a6ff77037a4c91fc9583773d36753ee6e",
-    "bytes": 4775
+    "blob_sha": "99951a4187daf51e2c1c66ef99f181f7d4768785",
+    "bytes": 4771
+   },
+   {
+    "path": ".github/workflows/docker-build.yml",
+    "kind": "ci",
+    "blob_sha": "5aa0f9b2ad7ca5e125ac98ddcee215c05e10d71a",
+    "bytes": 1102
+   },
+   {
+    "path": ".github/workflows/longmemeval-fixture.yml",
+    "kind": "ci",
+    "blob_sha": "f1d4a2494e0e892474ffc3d70beb3e2479d1f6dc",
+    "bytes": 2745
+   },
+   {
+    "path": ".github/workflows/release-native-checksums.yml",
+    "kind": "ci",
+    "blob_sha": "147e938f73367749f7663432b1f54e47d5f8a2f5",
+    "bytes": 2674
    }
   ],
   "clues": {
@@ -8199,10 +8238,46 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": [
+    ".claude-plugin/.mcp.json",
+    ".claude-plugin/README.md",
+    ".claude-plugin/marketplace.json",
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/README.md",
+    ".codex-plugin/hooks.json",
+    ".codex-plugin/plugin.json",
+    ".cursor-plugin/README.md",
+    ".cursor-plugin/marketplace.json",
+    ".cursor-plugin/mcp.json",
+    ".cursor-plugin/plugin.json",
     "src/dialect.rs",
     "tests/dialect_coverage_test.rs",
     "tests/dialect_hardness_test.rs",
     "tests/dialect_test.rs",
+    "tests/plugin_manifest_test.rs",
+    ".agents/plugins/marketplace.json",
+    ".claude-plugin/commands/audit.md",
+    ".claude-plugin/commands/help.md",
+    ".claude-plugin/commands/init.md",
+    ".claude-plugin/commands/mine.md",
+    ".claude-plugin/commands/search.md",
+    ".claude-plugin/commands/status.md",
+    ".claude-plugin/hooks/hooks.json",
+    ".claude-plugin/hooks/mempal-precompact-hook.sh",
+    ".claude-plugin/hooks/mempal-session-end-hook.sh",
+    ".claude-plugin/hooks/mempal-stop-hook.sh",
+    ".claude-plugin/hooks/mempal_hook_run.sh",
+    ".codex-plugin/hooks/mempal-hook.sh",
+    ".codex-plugin/hooks/mempal_hook_run.sh",
+    ".claude-plugin/skills/mempalace-logstream/SKILL.md",
+    ".claude-plugin/skills/mempalace-recall/SKILL.md",
+    ".claude-plugin/skills/mempalace-task/SKILL.md",
+    ".claude-plugin/skills/mempalace/SKILL.md",
+    ".codex-plugin/skills/audit/SKILL.md",
+    ".codex-plugin/skills/help/SKILL.md",
+    ".codex-plugin/skills/init/SKILL.md",
+    ".codex-plugin/skills/mine/SKILL.md",
+    ".codex-plugin/skills/search/SKILL.md",
+    ".codex-plugin/skills/status/SKILL.md",
     "coverage-final/html/coverage/Users/Eduardo/mempalace-rs/src/dialect.rs.html",
     "coverage/html/coverage/Users/Eduardo/mempalace-rs/src/dialect.rs.html"
    ]
@@ -10649,13 +10724,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-21T02:09:02Z",
+  "collected_at": "2026-12-29T05:35:24Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-19",
+  "pushed_at": "2026-12-28",
   "stars": 20,
   "tree": {
    "sha": "c12c9c35beefb1e4cdcf1009924d27310180bade",
-   "etag": "W/\"64e2ed6573ddabc9e204fb92f9b462e3b8ba81b23f2665adc1ee957f586eb5dc\"",
+   "etag": "W/\"fbc5ff3764f1c7f986c494ebfc40f21a04a06a32a5de724afaef6c0629029b6a\"",
    "truncated": false,
    "path_count": 543,
    "matched": [
@@ -13303,13 +13378,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T03:40:40Z",
+  "collected_at": "2026-12-29T05:37:59Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-24",
+  "pushed_at": "2026-12-28",
   "stars": 17,
   "tree": {
    "sha": "f31028301c5a19c2f7b79f590016dd292a954af7",
-   "etag": "W/\"c4c29c36728d4933227c1bbf1fd4a87c1f454eb0341a1d58a7aeabaf9c9be924\"",
+   "etag": "W/\"51cb17456ebc788b475516b7a3ff086f7d630b6a82be062b38994ab680afddd9\"",
    "truncated": false,
    "path_count": 227,
    "matched": [
@@ -14318,13 +14393,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T23:44:22Z",
+  "collected_at": "2026-12-29T05:42:05Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-26",
+  "pushed_at": "2026-12-28",
   "stars": 14,
   "tree": {
    "sha": "51e731826215619f554e7970305c816978df7c4a",
-   "etag": "W/\"7699019e93a0dbaa88749d1c161a9aa770f2076b6fc84ddc7e6cb9dc7bf12d4f\"",
+   "etag": "W/\"dcaedea95abbb7219832c0965a1e24a98aff4adabb40d13a97fd11562820ff1f\"",
    "truncated": false,
    "path_count": 3608,
    "matched": [
@@ -15550,13 +15625,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T23:40:16Z",
+  "collected_at": "2026-12-29T04:36:54Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
+  "pushed_at": "2026-12-28",
   "stars": 7033,
   "tree": {
-   "sha": "8c8b7868a5b572786c766e44ad7725d40a1e04d8",
-   "etag": "W/\"2e92c20dcd161b656431276580db2f681c73ed2be3183a5cf2e893152ce497a7\"",
+   "sha": "20eba67577b80220d892301df79928e2f167e92a",
+   "etag": "W/\"d01f65c78d60ca027d86434b280e32c039bbd85c47a96b9438c0dcc9831f1c77\"",
    "truncated": false,
    "path_count": 1576,
    "matched": [
@@ -18749,15 +18824,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T23:53:19Z",
+  "collected_at": "2026-12-29T05:58:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-26",
+  "pushed_at": "2026-12-28",
   "stars": 3,
   "tree": {
-   "sha": "d85a971bdbbed2cd64fbf736e0e0f8ea748c97fc",
-   "etag": "W/\"5305c3e224054aaac3fed68075b44bbb3e1e35eaa98b019c7d44ff9d5e42c2f8\"",
+   "sha": "236847244ac1dd3bf7d633933e8d4ac0fad51ef4",
+   "etag": "W/\"f79410552a21aab3857438288b14a6a23737e199f8f8844b960afa0636a55def\"",
    "truncated": false,
-   "path_count": 1948,
+   "path_count": 2101,
    "matched": [
     "go.mod",
     "contrib/audit/go.mod",
@@ -18785,6 +18860,7 @@
     "examples/ui-page/web/package.json",
     "contrib/ui/web/packages/sdk/package.json",
     "compose.yaml",
+    "cmd/z0/template/Dockerfile.tmpl",
     ".github/workflows/check.yml",
     ".github/workflows/publish-sdk.yml"
    ]
@@ -18832,11 +18908,12 @@
    {
     "path": "contrib/audit/go.mod",
     "kind": "dep",
-    "blob_sha": "697ca0b63bb2e1fa9d050d77f1f8d58c9a6282c2",
+    "blob_sha": "df303f3a6be6f1df7a88549956acca77fc872c7c",
     "ecosystem": "go",
-    "bytes": 1611,
+    "bytes": 1605,
     "names": [
-     "github.com/agentum-cloud/z0"
+     "github.com/agentum-cloud/z0",
+     "github.com/jackc/pgx/v5"
     ],
     "dev": [
      "ariga.io/atlas",
@@ -18850,7 +18927,6 @@
      "github.com/hashicorp/hcl/v2",
      "github.com/jackc/pgpassfile",
      "github.com/jackc/pgservicefile",
-     "github.com/jackc/pgx/v5",
      "github.com/jackc/puddle/v2",
      "github.com/mitchellh/go-wordwrap",
      "github.com/modelcontextprotocol/go-sdk",
@@ -18871,9 +18947,9 @@
    {
     "path": "contrib/identity/go.mod",
     "kind": "dep",
-    "blob_sha": "5cfbb042b7313b8c97b07ec59ae6335911374e5d",
+    "blob_sha": "520360548e9f3d101eb17d185afed26ffbb807b0",
     "ecosystem": "go",
-    "bytes": 1698,
+    "bytes": 1700,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/mail",
@@ -18912,9 +18988,9 @@
    {
     "path": "contrib/mail/go.mod",
     "kind": "dep",
-    "blob_sha": "6e731f22a70d50d1230b8ffc397298caa3de51df",
+    "blob_sha": "3d9d0c7b665bc2070cf0c141ebe93dcf2e765462",
     "ecosystem": "go",
-    "bytes": 1603,
+    "bytes": 1604,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/jackc/pgx/v5"
@@ -18951,9 +19027,9 @@
    {
     "path": "contrib/settings/go.mod",
     "kind": "dep",
-    "blob_sha": "eaeb9d4fbc227e788da11d735a9ea8a30e53848a",
+    "blob_sha": "bf62c412d207ed710ffde20d4cccc398ed601d00",
     "ecosystem": "go",
-    "bytes": 1595,
+    "bytes": 1596,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/jackc/pgx/v5",
@@ -18990,9 +19066,9 @@
    {
     "path": "contrib/storage-s3/go.mod",
     "kind": "dep",
-    "blob_sha": "6fc5027265a66e62a71af8d8e288e5f9c8fc1c97",
+    "blob_sha": "60f9e3c5fc2358c74a84e2159bfb62fb012846a6",
     "ecosystem": "go",
-    "bytes": 3681,
+    "bytes": 3682,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/aws/aws-sdk-go-v2",
@@ -19067,9 +19143,9 @@
    {
     "path": "contrib/ui/go.mod",
     "kind": "dep",
-    "blob_sha": "66bf8448ebe25a2f164b93f194b249482f8b674c",
+    "blob_sha": "85c312171cf936a7479a4169e6d7c5aa9b32c1ca",
     "ecosystem": "go",
-    "bytes": 1577,
+    "bytes": 1578,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/jackc/pgx/v5",
@@ -19106,9 +19182,9 @@
    {
     "path": "examples/erp/go.mod",
     "kind": "dep",
-    "blob_sha": "aec68ddd515d51cc42359d72d369ce6c18093df7",
+    "blob_sha": "fb10d3a0664dd4381dfa181d52288b038160631e",
     "ecosystem": "go",
-    "bytes": 2270,
+    "bytes": 2276,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/audit",
@@ -19151,9 +19227,9 @@
    {
     "path": "examples/frontend-server/go.mod",
     "kind": "dep",
-    "blob_sha": "ec00b0572b5f13f0417cec75a391c69c9cac5373",
+    "blob_sha": "1622360a15b02da13493c0f3429508c8378d5ae6",
     "ecosystem": "go",
-    "bytes": 1765,
+    "bytes": 1901,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/identity",
@@ -19161,6 +19237,7 @@
     ],
     "dev": [
      "ariga.io/atlas",
+     "github.com/agentum-cloud/z0/contrib/mail",
      "github.com/agext/levenshtein",
      "github.com/apparentlymart/go-textseg/v13",
      "github.com/apparentlymart/go-textseg/v15",
@@ -19207,9 +19284,9 @@
    {
     "path": "examples/identity/go.mod",
     "kind": "dep",
-    "blob_sha": "8a80597866268a127f7f5b9cd6fd89a58476a6f1",
+    "blob_sha": "5b71ad35023ae8562379a226f80b94fdcef732b6",
     "ecosystem": "go",
-    "bytes": 2006,
+    "bytes": 2010,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/identity",
@@ -19250,9 +19327,9 @@
    {
     "path": "examples/memberships/go.mod",
     "kind": "dep",
-    "blob_sha": "fbe54f59043ea4eff34c9381d42f54b32101cba4",
+    "blob_sha": "2b03cd6d27a7e8de2f4fb5ae53e850b59fb30a3f",
     "ecosystem": "go",
-    "bytes": 1610,
+    "bytes": 1611,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/jackc/pgx/v5"
@@ -19289,9 +19366,9 @@
    {
     "path": "examples/oidc-keycloak/go.mod",
     "kind": "dep",
-    "blob_sha": "4a7104ad8856f23c6c9355f6b1f9d26f87d3bd6f",
+    "blob_sha": "aaf9e95b9b5bac82ba9e5196b10487059e7d586a",
     "ecosystem": "go",
-    "bytes": 1746,
+    "bytes": 1748,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/identity",
@@ -19329,9 +19406,9 @@
    {
     "path": "examples/orders/go.mod",
     "kind": "dep",
-    "blob_sha": "ac8f5660f972dca1f261da202f60a5e7fe040940",
+    "blob_sha": "89c3c37c9848f549b07794b2fd99b5d8540a8817",
     "ecosystem": "go",
-    "bytes": 1723,
+    "bytes": 1680,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/ui",
@@ -19369,9 +19446,9 @@
    {
     "path": "examples/outbox/go.mod",
     "kind": "dep",
-    "blob_sha": "83a2ac6e67a4c1c43ed11841b5fbe39668056eb3",
+    "blob_sha": "94f823d753cb7ff6ea411d2c7fba5e72a3b50f44",
     "ecosystem": "go",
-    "bytes": 1605,
+    "bytes": 1606,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/jackc/pgx/v5"
@@ -19408,9 +19485,9 @@
    {
     "path": "examples/pos-mcp/go.mod",
     "kind": "dep",
-    "blob_sha": "1bb595446dae38283bb4f010360ac3067ca19672",
+    "blob_sha": "0c6e8af25341cebb2530d4c358120c512819c440",
     "ecosystem": "go",
-    "bytes": 1594,
+    "bytes": 1595,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/jackc/pgx/v5",
@@ -19447,9 +19524,9 @@
    {
     "path": "examples/refund/go.mod",
     "kind": "dep",
-    "blob_sha": "63a5f2a0fae78d1dca5fe9ca4f0d193abffe7d78",
+    "blob_sha": "a524cb561d8925015bcd95f04590b7dfac2cd7eb",
     "ecosystem": "go",
-    "bytes": 1605,
+    "bytes": 1606,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/jackc/pgx/v5"
@@ -19486,9 +19563,9 @@
    {
     "path": "examples/relations/go.mod",
     "kind": "dep",
-    "blob_sha": "d08b73c1759b390182631b7a8c701da9d93bb6f7",
+    "blob_sha": "19e405091b9d61358873f9c7f076660ee4cf9aae",
     "ecosystem": "go",
-    "bytes": 1608,
+    "bytes": 1609,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/jackc/pgx/v5"
@@ -19525,9 +19602,9 @@
    {
     "path": "examples/saas/go.mod",
     "kind": "dep",
-    "blob_sha": "99cc6bf90ef968a21e37af11d9548b9b6a59ef4b",
+    "blob_sha": "68634ea25753ac013c3651cd64fa47ba610f12a1",
     "ecosystem": "go",
-    "bytes": 2023,
+    "bytes": 2027,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/audit",
@@ -19568,9 +19645,9 @@
    {
     "path": "examples/settings-approval/go.mod",
     "kind": "dep",
-    "blob_sha": "955dc56c9edf4cf1365ac45c47428f180df60dd5",
+    "blob_sha": "591b00a4ac570fd7f0a3b2cc9900cc03d4a72620",
     "ecosystem": "go",
-    "bytes": 1737,
+    "bytes": 1739,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/settings",
@@ -19608,9 +19685,9 @@
    {
     "path": "examples/ui-page/go.mod",
     "kind": "dep",
-    "blob_sha": "6ac6c4cc0a5554f74c1635bec2832c7f91f9fbaf",
+    "blob_sha": "b7cecc40e2b5f06246398a90b8eef1ddd0863ec9",
     "ecosystem": "go",
-    "bytes": 1736,
+    "bytes": 1738,
     "names": [
      "github.com/agentum-cloud/z0",
      "github.com/agentum-cloud/z0/contrib/ui",
@@ -19648,9 +19725,9 @@
    {
     "path": "internal/z0vet/go.mod",
     "kind": "dep",
-    "blob_sha": "2885e295feeadb8553aaa8a902d0bbba55438cdc",
+    "blob_sha": "b831da95be57c594e7d5fb11ac50d4bb1f17a921",
     "ecosystem": "go",
-    "bytes": 505,
+    "bytes": 506,
     "names": [
      "github.com/agentum-cloud/z0",
      "golang.org/x/tools"
@@ -19663,9 +19740,9 @@
    {
     "path": "contrib/ui/web/package.json",
     "kind": "dep",
-    "blob_sha": "586dce7e5656a3e8008a32bb86ddafc2ec876aba",
+    "blob_sha": "e87dc435dddebcbd18bace0e0d2f65fe625b3f59",
     "ecosystem": "npm",
-    "bytes": 3076,
+    "bytes": 3142,
     "names": [
      "@agentum-cloud/z0-sdk",
      "class-variance-authority",
@@ -19715,9 +19792,9 @@
    {
     "path": "examples/ui-page/web/package.json",
     "kind": "dep",
-    "blob_sha": "5dd62fff149d547a3c67d779f3b37a6aaa23fdf0",
+    "blob_sha": "efff245db6f463cafc8b3cc889813ea6cc1d24f1",
     "ecosystem": "npm",
-    "bytes": 466,
+    "bytes": 467,
     "names": [
      "@agentum-cloud/z0-ui",
      "react",
@@ -19736,9 +19813,9 @@
    {
     "path": "contrib/ui/web/packages/sdk/package.json",
     "kind": "dep",
-    "blob_sha": "1c19648a81efa267d2d6249978e14da7beed005b",
+    "blob_sha": "535d6ad5fb0273cc50011e743758072261a3e4a5",
     "ecosystem": "npm",
-    "bytes": 892,
+    "bytes": 893,
     "names": [
      "openapi-fetch"
     ],
@@ -19750,8 +19827,8 @@
    {
     "path": "compose.yaml",
     "kind": "image",
-    "blob_sha": "1c19149d6930a66c9d1e56b632af915225cc4eb4",
-    "bytes": 2393,
+    "blob_sha": "8c742c4bcd400221c964c544c0e27f5e97bd3084",
+    "bytes": 2724,
     "images": [
      "postgres:18.7",
      "ghcr.io/cloudnative-pg/pgbouncer:1.26.2@sha256:8f0205cc5aa3d5ee98a28183f41459a4d47cf83c7fa1a9b93ee19734d5c3e18d",
@@ -19760,10 +19837,19 @@
     ]
    },
    {
+    "path": "cmd/z0/template/Dockerfile.tmpl",
+    "kind": "image",
+    "blob_sha": "b8b6c2b8aab19f61dcd1ce38cb16ea362cb7ca8a",
+    "bytes": 502,
+    "images": [
+     "{{.Golang}}"
+    ]
+   },
+   {
     "path": ".github/workflows/check.yml",
     "kind": "ci",
-    "blob_sha": "8ea1b105747841cf15de5f95955140541ff929fa",
-    "bytes": 4426
+    "blob_sha": "e8e509755c23c411dc24d4f0be9f5395e778795b",
+    "bytes": 5633
    },
    {
     "path": ".github/workflows/publish-sdk.yml",
@@ -20173,6 +20259,141 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": []
+  },
+  "fail_count": 0
+ },
+ "indhujaya2014-web/MADRASS-TEA-ATTI-SMART-CAFE": {
+  "fn": "indhujaya2014-web/MADRASS-TEA-ATTI-SMART-CAFE",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-29T04:23:44Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-27",
+  "stars": 0,
+  "tree": {
+   "sha": "4c304cbe437094f88eda2abf6b75d204eeadd8fb",
+   "etag": "W/\"c39f64640e49ce7610c4705588b7cc3ebd53c971ed57cc8857a7ce1ff957ec70\"",
+   "truncated": false,
+   "path_count": 28,
+   "matched": [
+    "MADRASS_TEA_ATTI_TiDB/requirements.txt"
+   ]
+  },
+  "files": [
+   {
+    "path": "MADRASS_TEA_ATTI_TiDB/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "0c2578b7587295c406c6f54625273483b847b999",
+    "ecosystem": "pypi",
+    "bytes": 262,
+    "names": [
+     "fastapi",
+     "uvicorn",
+     "jinja2",
+     "python-multipart",
+     "sqlalchemy",
+     "pymysql",
+     "python-dotenv",
+     "pandas",
+     "numpy",
+     "scikit-learn",
+     "openpyxl",
+     "reportlab",
+     "plotly",
+     "passlib"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "GUNNN8/Obsidiary": {
+  "fn": "GUNNN8/Obsidiary",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-29T04:27:28Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-25",
+  "stars": 3,
+  "tree": {
+   "sha": "0ced40e42b7042edc383b459ebfea702af1361c4",
+   "etag": "W/\"3704e400ad00ff4755820a2f59a41c9a792eec1a9bd5d232a357abbad208cb87\"",
+   "truncated": false,
+   "path_count": 127,
+   "matched": [
+    "package.json",
+    "packages/dsh-obsidiary/package.json",
+    ".github/workflows/ci.yml",
+    ".github/workflows/publish.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "a16f51ecf18b0b4c95c338bd2b3945ac64f32675",
+    "ecosystem": "npm",
+    "bytes": 2341,
+    "names": [
+     "@modelcontextprotocol/sdk",
+     "yaml",
+     "zod"
+    ],
+    "dev": [
+     "@modelcontextprotocol/ext-apps",
+     "@types/node",
+     "esbuild",
+     "typescript"
+    ]
+   },
+   {
+    "path": "packages/dsh-obsidiary/package.json",
+    "kind": "dep",
+    "blob_sha": "73b3ec0a8bedf1650de5514900c95068837d0e67",
+    "ecosystem": "npm",
+    "bytes": 930
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "610d87af9afd97a8552d89af10203f1810bb9118",
+    "bytes": 1842
+   },
+   {
+    "path": ".github/workflows/publish.yml",
+    "kind": "ci",
+    "blob_sha": "ced8cb94c30432ff82051de132df302618c65e0a",
+    "bytes": 1583
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [
+    "README.zh-CN.md"
+   ],
+   "docs_matrix": [],
+   "paths": [
+    "docs/mcp-and-adapters.md",
+    "src/dsh-plugin.ts",
+    "tests/adapters-and-hooks.test.ts",
+    "src/adapters/connect.ts",
+    "src/adapters/templates.ts"
+   ],
+   "matrix_urls": [
+    "https://img.shields.io/badge/Protocol-MCP%20%2B%20MCP%20Apps-6366f1.svg",
+    "https://modelcontextprotocol.io/"
+   ]
   },
   "fail_count": 0
  }

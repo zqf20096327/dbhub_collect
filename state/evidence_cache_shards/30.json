@@ -3438,20 +3438,22 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T23:53:55Z",
+  "collected_at": "2026-12-29T05:58:57Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-26",
+  "pushed_at": "2026-12-28",
   "stars": 3,
   "tree": {
-   "sha": "8daf5511fed02bae701cee47090de124dd7f9b04",
-   "etag": "W/\"a28ca766600fc293f31de778fe73707a41d972c163f06df654cd7cf69c3fcb1b\"",
+   "sha": "9db45426b0b21ee9264a4097de6ed86ef69ac437",
+   "etag": "W/\"8026552da6a6795b5d930dc4f94384ee5a26b3637f07bfe9c968c8404a2fe238\"",
    "truncated": false,
-   "path_count": 1213,
+   "path_count": 2214,
    "matched": [
     "package.json",
     "pyproject.toml",
     "agfs/go.mod",
+    "cache_runtime/go.mod",
     "agfs/sdk/go.mod",
+    "benchmarks/swebench/requirements.txt",
     "plugins/deepseek-harness/package.json",
     "plugins/openclaw/package.json",
     "plugins/opencode/package.json",
@@ -3460,6 +3462,9 @@
     "compose.yaml",
     "agfs/Dockerfile",
     "docker/Dockerfile.compose",
+    "docker/Dockerfile.cv",
+    "docker/Dockerfile.cv.dockerignore",
+    "docker/Dockerfile.m3-runner",
     "docker/Dockerfile.openclaw",
     "docker/Dockerfile.standalone"
    ]
@@ -3480,11 +3485,12 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "c03d45718b3f8700cdd1fc6f5a98dd363633613a",
+    "blob_sha": "066902c0f3f01cd3e41ac02d9cd332cae430d008",
     "ecosystem": "pyproject",
-    "bytes": 4225,
+    "bytes": 7246,
     "names": [
      "psycopg2-binary",
+     "pymysql",
      "pyagfs",
      "openai",
      "apscheduler",
@@ -3499,6 +3505,7 @@
      "python-dotenv",
      "json-repair",
      "jsonschema",
+     "markdown-it-py",
      "rank-bm25",
      "nltk",
      "mcp"
@@ -3507,10 +3514,11 @@
    {
     "path": "agfs/go.mod",
     "kind": "dep",
-    "blob_sha": "899cb51da8c5d9f1b2f99e389191d7c7a398c172",
+    "blob_sha": "e251f3d8aa836d21219a981704922f46156cbb73",
     "ecosystem": "go",
-    "bytes": 1850,
+    "bytes": 2303,
     "names": [
+     "github.com/alicebob/miniredis/v2",
      "github.com/aws/aws-sdk-go-v2",
      "github.com/aws/aws-sdk-go-v2/config",
      "github.com/aws/aws-sdk-go-v2/credentials",
@@ -3521,6 +3529,7 @@
      "github.com/google/uuid",
      "github.com/hashicorp/go-immutable-radix",
      "github.com/mattn/go-sqlite3",
+     "github.com/ogmemory/cache-runtime",
      "github.com/sirupsen/logrus",
      "github.com/tetratelabs/wazero",
      "github.com/zeebo/xxh3",
@@ -3528,6 +3537,7 @@
     ],
     "dev": [
      "filippo.io/edwards25519",
+     "github.com/alicebob/gopher-json",
      "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
      "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
      "github.com/aws/aws-sdk-go-v2/internal/configsources",
@@ -3542,9 +3552,30 @@
      "github.com/aws/aws-sdk-go-v2/service/ssooidc",
      "github.com/aws/aws-sdk-go-v2/service/sts",
      "github.com/aws/smithy-go",
+     "github.com/cespare/xxhash/v2",
+     "github.com/dgryski/go-rendezvous",
      "github.com/hashicorp/golang-lru",
      "github.com/klauspost/cpuid/v2",
+     "github.com/redis/go-redis/v9",
+     "github.com/yuin/gopher-lua",
      "golang.org/x/sys"
+    ]
+   },
+   {
+    "path": "cache_runtime/go.mod",
+    "kind": "dep",
+    "blob_sha": "00af79ad1de6a29ebf4ec175dc4534370d2c232e",
+    "ecosystem": "go",
+    "bytes": 414,
+    "names": [
+     "github.com/alicebob/miniredis/v2",
+     "github.com/redis/go-redis/v9"
+    ],
+    "dev": [
+     "github.com/alicebob/gopher-json",
+     "github.com/cespare/xxhash/v2",
+     "github.com/dgryski/go-rendezvous",
+     "github.com/yuin/gopher-lua"
     ]
    },
    {
@@ -3555,11 +3586,22 @@
     "bytes": 51
    },
    {
+    "path": "benchmarks/swebench/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "b94e7d5eb6e337028bef9f21c4fcaa4b7c0e84de",
+    "ecosystem": "pypi",
+    "bytes": 103,
+    "names": [
+     "swebench",
+     "pyyaml"
+    ]
+   },
+   {
     "path": "plugins/deepseek-harness/package.json",
     "kind": "dep",
-    "blob_sha": "ec848ebc228b2c78ea1ed2ca144fefbd87f011e1",
+    "blob_sha": "8f24d1c31f68cfd791819f2e2be354728bb48d50",
     "ecosystem": "npm",
-    "bytes": 1341,
+    "bytes": 1386,
     "names": [
      "@deepseek-ai/cordis",
      "@deepseek-ai/dsh-llm",
@@ -3575,9 +3617,9 @@
    {
     "path": "plugins/openclaw/package.json",
     "kind": "dep",
-    "blob_sha": "28f4f4d8a216fcb210dfc091800f4bb3ee1428b5",
+    "blob_sha": "2351d302c9f18d1358d256f70ae7b2f09e45715d",
     "ecosystem": "npm",
-    "bytes": 941
+    "bytes": 1008
    },
    {
     "path": "plugins/opencode/package.json",
@@ -3629,13 +3671,38 @@
    {
     "path": "docker/Dockerfile.compose",
     "kind": "image",
-    "blob_sha": "4e6a48e9f65a12f4549a929af129741b35bf4377",
-    "bytes": 3431,
+    "blob_sha": "718a96c06b3d9e47baa4eb3025d2b3ffd6bc8951",
+    "bytes": 4793,
     "images": [
      "${GO_BASE_IMAGE}",
      "${PYTHON_BASE_IMAGE}",
      "agfs-deps",
      "python-deps"
+    ]
+   },
+   {
+    "path": "docker/Dockerfile.cv",
+    "kind": "image",
+    "blob_sha": "1983d9719be2cf304810e70862ee94e3ea29456a",
+    "bytes": 2140,
+    "images": [
+     "python:3.11-slim-bookworm",
+     "base"
+    ]
+   },
+   {
+    "path": "docker/Dockerfile.cv.dockerignore",
+    "kind": "image",
+    "blob_sha": "4738f2108a1f4589d1155f0812cba9d343466e42",
+    "bytes": 244
+   },
+   {
+    "path": "docker/Dockerfile.m3-runner",
+    "kind": "image",
+    "blob_sha": "e912738aa8a2a5e94b840d0274e13f51d8b66535",
+    "bytes": 4263,
+    "images": [
+     "${OGMEM_BASE_IMAGE}"
     ]
    },
    {
@@ -3650,8 +3717,8 @@
    {
     "path": "docker/Dockerfile.standalone",
     "kind": "image",
-    "blob_sha": "931a244276ec59fcfd91d783e7f71aa44d43dad7",
-    "bytes": 3777,
+    "blob_sha": "2c88b36c457be91553caf95d9ac42246b2bc9f47",
+    "bytes": 5133,
     "images": [
      "python:3.11-slim-bookworm",
      "golang:1.25-bookworm",
@@ -3663,39 +3730,60 @@
    "changelog": [],
    "readme_i18n": [
     "README_zh.md",
+    "deploy/README.cv.md",
     "deploy/README.standalone-upgrade.md",
     "deploy/compose/README_zh.md",
-    "deploy/user-quickstart/README_zh.md",
-    "plugins/agent-plugins/README_zh.md"
+    "deploy/user-quickstart/README_zh.md"
    ],
    "docs_matrix": [
-    "docs/integrations/mcp-protocol-compatibility.md"
+    "docs/integrations/apis/mcp-protocol-compatibility.md",
+    "docs/integrations/apis/mcp-protocol-compatibility_zh.md"
    ],
    "paths": [
+    "fs/sql_adapter/mysql_dialect.py",
     "fs/sql_adapter/opengauss_dialect.py",
+    "fs/sql_adapter/opengauss_empty_text_upgrade.sql",
     "fs/sql_adapter/postgresql_dialect.py",
     "agfs/pkg/plugins/queuefs/sqlite_backend.go",
     ".claude-plugin/marketplace.json",
+    "m3/control_adapter.py",
+    "plugins/__init__.py",
     "scene/adapters.py",
     ".agents/plugins/marketplace.json",
     "cli/commands/plugin_config.py",
-    "docs/integrations/agent-plugins-acceptance.json",
-    "docs/integrations/agent-plugins.md",
-    "docs/integrations/plugin-config.md",
     "fs/agfs_adapter/__init__.py",
     "fs/agfs_adapter/agfs_context_fs.py",
     "fs/agfs_adapter/agfs_trace_store.py",
+    "fs/agfs_adapter/archive_receipts.py",
+    "fs/agfs_adapter/client.py",
+    "fs/agfs_adapter/dreaming.py",
+    "fs/agfs_adapter/node_scanner.py",
+    "fs/agfs_adapter/pathlock.py",
+    "fs/agfs_adapter/pathlock_renewal.py",
+    "fs/agfs_adapter/pathlock_request.py",
+    "fs/agfs_adapter/space_bridge.py",
     "fs/sql_adapter/__init__.py",
+    "fs/sql_adapter/column_upgrade.py",
     "fs/sql_adapter/db_schema.sql",
+    "fs/sql_adapter/db_schema_mysql.sql",
     "fs/sql_adapter/dialect.py",
+    "fs/sql_adapter/driver.py",
+    "fs/sql_adapter/feedback_store.py",
+    "fs/sql_adapter/graph_schema.sql",
     "fs/sql_adapter/model_usage_store.py",
     "fs/sql_adapter/node_scanner.py",
     "fs/sql_adapter/outbox_receipt.py",
+    "fs/sql_adapter/pagination.py",
     "fs/sql_adapter/pool.py",
+    "fs/sql_adapter/relation_endpoints.py",
+    "fs/sql_adapter/resource_identity.py",
     "fs/sql_adapter/schema.py",
     "fs/sql_adapter/session_mutation.py",
+    "fs/sql_adapter/space_events.sql",
     "fs/sql_adapter/sql_context_fs.py",
     "fs/sql_adapter/sql_trace_store.py",
+    "fs/sql_adapter/tenant_fence.py",
+    "fs/sql_adapter/tenant_rls.py",
     "plugins/agent-plugins/README.md",
     "plugins/agent-plugins/README_zh.md",
     "plugins/agent-plugins/config.example.json",
@@ -3703,6 +3791,9 @@
     "plugins/agent-plugins/plugin.json",
     "plugins/claude-code/README-EN.md",
     "plugins/claude-code/README.md",
+    "plugins/codex/README.md",
+    "plugins/deepagents/__init__.py",
+    "plugins/deepagents/middleware.py",
     "plugins/deepseek-harness/.env.example",
     "plugins/deepseek-harness/INSTALL-ZH.md",
     "plugins/deepseek-harness/README.md",
@@ -3711,12 +3802,13 @@
     "plugins/deepseek-harness/package-lock.json",
     "plugins/deepseek-harness/package.json",
     "plugins/hermes/README.md",
-    "plugins/ogmemory/README.md",
     "plugins/openclaw/ENV.md",
     "plugins/openclaw/README.md",
+    "plugins/openclaw/artifact-recall-session.test.js",
     "plugins/openclaw/capture-recall.test.js",
     "plugins/openclaw/compact.test.js",
     "plugins/openclaw/compaction-boundary.js",
+    "plugins/openclaw/first-view-externalization.test.js",
     "plugins/openclaw/index.js",
     "plugins/openclaw/openclaw.plugin.json",
     "plugins/openclaw/package-lock.json",
@@ -3735,8 +3827,11 @@
     "plugins/qwenpaw/README.md",
     "plugins/qwenpaw/__init__.py",
     "plugins/qwenpaw/client.py",
+    "plugins/qwenpaw/flush.py",
     "plugins/qwenpaw/plugin.json",
     "plugins/qwenpaw/plugin.py",
+    "plugins/zcode/README-EN.md",
+    "plugins/zcode/README.md",
     "tests/e2e/agent_plugin_locomo.py",
     "tests/e2e/run_agent_plugin_smoke.py",
     "tests/e2e/run_claude_code_plugin_locomo.py",
@@ -3752,6 +3847,11 @@
     "agfs/pkg/handlers/plugin_handlers.go",
     "agfs/pkg/plugin/plugin.go",
     "agfs/pkg/plugin/utils.go",
+    "docs/integrations/agents/agent-plugins-acceptance.json",
+    "docs/integrations/agents/agent-plugins.md",
+    "docs/integrations/agents/agent-plugins_en.md",
+    "docs/integrations/agents/plugin-config.md",
+    "docs/integrations/agents/plugin-config_en.md",
     "plugins/agent-plugins/scripts/doctor.mjs",
     "plugins/agent-plugins/scripts/package.py",
     "plugins/agent-plugins/servers/config.mjs",
@@ -3759,11 +3859,25 @@
     "plugins/agent-plugins/tests/proxy.test.mjs",
     "plugins/claude-code/.claude-plugin/plugin.json",
     "plugins/claude-code/hooks/hooks.json",
+    "plugins/claude-code/prompts/code_policy_injection.txt",
     "plugins/claude-code/scripts/call_add_session_message.py",
     "plugins/claude-code/scripts/call_after_turn.py",
     "plugins/claude-code/scripts/call_compose.py",
+    "plugins/claude-code/scripts/call_filter_bash.py",
+    "plugins/claude-code/scripts/call_filter_read.py",
+    "plugins/claude-code/scripts/code_policy.py",
     "plugins/claude-code/scripts/ogm_plugin_request.py",
+    "plugins/claude-code/scripts/render_code_policy.py",
     "plugins/claude-code/scripts/stop_detach.sh",
+    "plugins/claude-code/scripts/tool_output_delivery.py",
+    "plugins/codex/.codex-plugin/plugin.json",
+    "plugins/codex/hooks/hooks.json",
+    "plugins/codex/scripts/ogmemory_codex_hook.py",
+    "plugins/deepagents/_compat/deepagents_init.py",
+    "plugins/deepagents/_compat/deepagents_middleware.py",
+    "plugins/deepagents/_compat/integrations_init.py",
+    "plugins/deepseek-harness/adapters/dsh-0.2.1-rc.2.js",
+    "plugins/deepseek-harness/lib/adapter.js",
     "plugins/deepseek-harness/lib/client.js",
     "plugins/deepseek-harness/lib/config.js",
     "plugins/deepseek-harness/lib/pending-queue.js",
@@ -3776,10 +3890,13 @@
     "plugins/deepseek-harness/lib/writeback.js",
     "plugins/deepseek-harness/scripts/acceptance-wsl.mjs",
     "plugins/deepseek-harness/scripts/check.mjs",
+    "plugins/deepseek-harness/scripts/pack.mjs",
     "plugins/deepseek-harness/tests/auto-memory-env.mjs",
     "plugins/deepseek-harness/tests/client.test.mjs",
     "plugins/deepseek-harness/tests/config.test.mjs",
+    "plugins/deepseek-harness/tests/dsh-adapter.test.mjs",
     "plugins/deepseek-harness/tests/live-recall.test.mjs",
+    "plugins/deepseek-harness/tests/pack.test.mjs",
     "plugins/deepseek-harness/tests/plugin.test.mjs",
     "plugins/deepseek-harness/tests/recall.test.mjs",
     "plugins/deepseek-harness/tests/tools.test.mjs",
@@ -3788,9 +3905,6 @@
     "plugins/deepseek-harness/tests/writeback.test.mjs",
     "plugins/hermes/ogmemory/__init__.py",
     "plugins/hermes/ogmemory/plugin.yaml",
-    "plugins/ogmemory/.codex-plugin/plugin.json",
-    "plugins/ogmemory/hooks/hooks.json",
-    "plugins/ogmemory/scripts/ogmemory_codex_hook.py",
     "plugins/opencode/lib/compose.mjs",
     "plugins/opencode/lib/config.mjs",
     "plugins/opencode/lib/http-client.mjs",
@@ -3808,70 +3922,24 @@
     "plugins/opencode/tests/redaction-trace.test.mjs",
     "plugins/opencode/tests/release.test.mjs",
     "plugins/opencode/wrappers/ogmemory.js",
+    "plugins/zcode/.zcode-plugin/plugin.json",
+    "plugins/zcode/hooks/hooks.json",
+    "plugins/zcode/scripts/capture.py",
+    "plugins/zcode/scripts/ogm_plugin_request.py",
+    "plugins/zcode/scripts/ogmemory_zcode_hook.py",
+    "plugins/zcode/scripts/recall.py",
+    "plugins/zcode/scripts/state.py",
+    "plugins/zcode/scripts/trace_redaction_rules.json",
+    "tests/unit/billing/test_sql_dialects.py",
     "tests/unit/claude_plugin/__init__.py",
+    "tests/unit/claude_plugin/test_code_memory_plugin.py",
     "tests/unit/claude_plugin/test_plugin_scripts.py",
+    "tests/unit/claude_plugin/test_tool_output_hooks.py",
     "tests/unit/cli/test_plugin_config.py",
     "tests/unit/codex_plugin/test_codex_plugin.py",
     "tests/unit/codex_plugin/test_hook_utf8.py",
     "tests/unit/e2e/test_agent_plugin_locomo.py",
-    "tests/unit/fs/test_sql_dialect.py",
-    "tests/unit/hermes_plugin/test_ogmemory_provider.py",
-    "tests/unit/providers/test_chroma_adapter.py",
-    "tests/unit/providers/test_milvus_adapter.py",
-    "tests/unit/qwenpaw_plugin/test_plugin.py",
-    "tests/unit/scene/test_adapter_query_scope.py",
-    "tests/unit/scene/test_adapter_recovery.py",
-    "tests/unit/scene/test_adapters.py",
-    "agfs/pkg/plugin/api/bridge.go",
-    "agfs/pkg/plugin/api/host_fs.go",
-    "agfs/pkg/plugin/api/host_http.go",
-    "agfs/pkg/plugin/api/plugin_api.go",
-    "agfs/pkg/plugin/api/wasm_instance_pool.go",
-    "agfs/pkg/plugin/api/wasm_plugin.go",
-    "agfs/pkg/plugin/config/validation.go",
-    "agfs/pkg/plugin/loader/loader.go",
-    "agfs/pkg/plugin/loader/loader_unix.go",
-    "agfs/pkg/plugin/loader/loader_windows.go",
-    "agfs/pkg/plugin/loader/registry.go",
-    "agfs/pkg/plugin/loader/wasm_loader.go",
-    "agfs/pkg/plugins/gptfs/gptfs.go",
-    "agfs/pkg/plugins/gptfs/gptfs_test.go",
-    "agfs/pkg/plugins/heartbeatfs/heartbeatfs.go",
-    "agfs/pkg/plugins/hellofs/README.md",
-    "agfs/pkg/plugins/hellofs/hellofs.go",
-    "agfs/pkg/plugins/httpfs/httpfs.go",
-    "agfs/pkg/plugins/kvfs/README.md",
-    "agfs/pkg/plugins/kvfs/kvfs.go",
-    "agfs/pkg/plugins/localfs/localfs.go",
-    "agfs/pkg/plugins/localfs/localfs_test.go",
-    "agfs/pkg/plugins/memfs/README.md",
-    "agfs/pkg/plugins/memfs/memfs.go",
-    "agfs/pkg/plugins/memfs/memoryfs.go",
-    "agfs/pkg/plugins/memfs/memoryfs_test.go",
-    "agfs/pkg/plugins/proxyfs/README.md",
-    "agfs/pkg/plugins/proxyfs/proxyfs.go",
-    "agfs/pkg/plugins/queuefs/README.md",
-    "agfs/pkg/plugins/queuefs/backend.go",
-    "agfs/pkg/plugins/queuefs/db_backend.go",
-    "agfs/pkg/plugins/queuefs/queuefs.go",
-    "agfs/pkg/plugins/s3fs/README.md",
-    "agfs/pkg/plugins/s3fs/cache.go",
-    "agfs/pkg/plugins/s3fs/client.go",
-    "agfs/pkg/plugins/s3fs/marker_mode_test.go",
-    "agfs/pkg/plugins/s3fs/s3fs.go",
-    "agfs/pkg/plugins/serverinfofs/README.md",
-    "agfs/pkg/plugins/serverinfofs/serverinfofs.go",
-    "agfs/pkg/plugins/sqlfs/README.md",
-    "agfs/pkg/plugins/sqlfs/backend.go",
-    "agfs/pkg/plugins/sqlfs/cache.go",
-    "agfs/pkg/plugins/sqlfs/sqlfs.go",
-    "agfs/pkg/plugins/sqlfs2/README.md",
-    "agfs/pkg/plugins/sqlfs2/backend.go",
-    "agfs/pkg/plugins/sqlfs2/backend_mysql.go",
-    "agfs/pkg/plugins/sqlfs2/backend_sqlite.go",
-    "agfs/pkg/plugins/sqlfs2/backend_tidb.go",
-    "agfs/pkg/plugins/sqlfs2/sqlfs2.go",
-    "agfs/pkg/plugins/streamfs/README.md"
+    "tests/unit/fs/test_mysql_dialect.py"
    ]
   },
   "fail_count": 0
@@ -5151,13 +5219,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-20T21:23:03Z",
+  "collected_at": "2026-12-29T04:51:44Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-20",
-  "stars": 604,
+  "pushed_at": "2026-12-28",
+  "stars": 605,
   "tree": {
    "sha": "180121b98710be20230327aef42ef2691574c7a9",
-   "etag": "W/\"f01a6fecc2caa617a7148829c8e2bcf3ea7354caeafd53f48ce826e8daee61f4\"",
+   "etag": "W/\"a436436e0e1fd178a0b519789b5e69aa85cf23993eedce4546b5237aedf353b8\"",
    "truncated": false,
    "path_count": 5524,
    "matched": [
@@ -5966,13 +6034,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T03:17:09Z",
+  "collected_at": "2026-12-29T05:05:39Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-24",
+  "pushed_at": "2026-12-26",
   "stars": 137,
   "tree": {
-   "sha": "ed6b858a786e963a27dbed7172aead163c04cf2a",
-   "etag": "W/\"cc3803eca62762ff9e3ffc268b1f4fcbfec041ccae96fc1bd4d8b10d7059c6b2\"",
+   "sha": "20e6c4d44ff9801564aabc30d0e8ccc887261800",
+   "etag": "W/\"9a49dbecef563e0f728711c38370ffb92b5e896035031fdcb68cd72dbde9c8a4\"",
    "truncated": false,
    "path_count": 17685,
    "matched": [
@@ -6759,15 +6827,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T23:23:47Z",
+  "collected_at": "2026-12-29T05:05:04Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-26",
-  "stars": 143,
+  "pushed_at": "2026-12-28",
+  "stars": 144,
   "tree": {
-   "sha": "fdcfa4ae3c7187a98d1cc7a79e5a4bcac625928e",
-   "etag": "W/\"e0e892f97376a7e15f41744f6c8aca6823fd007eb60f410c265df3427d830c65\"",
+   "sha": "f8f12ac2d235ae7c8d7c0c8e1f3e7c9329e50b6e",
+   "etag": "W/\"634e4ef2f6fdcebf47552c106bfa3fdf2a4027dcca7659cf71d09ea3beb94cd8\"",
    "truncated": false,
-   "path_count": 509,
+   "path_count": 513,
    "matched": [
     "Cargo.toml",
     "docs/package.json",
@@ -6812,7 +6880,7 @@
    {
     "path": "crates/codemark-agents/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "656053470121f374222e9b7d3b53ac2fe2f8b688",
+    "blob_sha": "3bb085ecf23979e6c71fb3fa5d992d9ef9f1b647",
     "ecosystem": "cargo",
     "bytes": 738,
     "names": [
@@ -6830,7 +6898,7 @@
    {
     "path": "crates/codemark-cli/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "399a56068f9e3654d782066d2d0d4d749dfc556c",
+    "blob_sha": "9c7afcd89f2cd1861e1a108de4e8c1f7beb905f8",
     "ecosystem": "cargo",
     "bytes": 4140,
     "names": [
@@ -6879,7 +6947,7 @@
    {
     "path": "crates/codemark-core/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "e2c9fff445cb6dc67ce099618415f1c31b654f6b",
+    "blob_sha": "95e29d7140d74b23cac962ef1a65f65789d2db19",
     "ecosystem": "cargo",
     "bytes": 2466,
     "names": [
@@ -6921,9 +6989,9 @@
    {
     "path": "crates/codemark-tui/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "9ce8cfdba73e067ba4adce0358f1bfb33bcaf463",
+    "blob_sha": "6cd72168e95f7d0e35e4a6f54273fa537a1fa72a",
     "ecosystem": "cargo",
-    "bytes": 2977,
+    "bytes": 3080,
     "names": [
      "ratatui",
      "crossterm",
@@ -6952,17 +7020,21 @@
      "reqwest",
      "tracing",
      "tracing-subscriber",
-     "tracing-appender"
+     "tracing-appender",
+     "nucleo-matcher",
+     "globset"
     ],
     "dev": [
      "tempfile",
+     "git2",
+     "serde_json",
      "insta"
     ]
    },
    {
     "path": "crates/codetours-server/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "e946f1349df728753f502baafc3a487d93e0be5f",
+    "blob_sha": "5f4c25417d99f05a65e7d8417493eef6121266fb",
     "ecosystem": "cargo",
     "bytes": 1257,
     "names": [
@@ -7310,13 +7382,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-25T03:18:15Z",
+  "collected_at": "2026-12-29T05:07:19Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-23",
+  "pushed_at": "2026-12-28",
   "stars": 123,
   "tree": {
-   "sha": "0ba830b5d0e8f0f584d4ae05f6c3c64327d8d626",
-   "etag": "W/\"82df6b111bac374eb920c118623c77c2a47a90b33ddc181edf14dfe5bc70be2e\"",
+   "sha": "a109f8176a7f753a862f76257f828bf67c1c2784",
+   "etag": "W/\"2c63403920fe10c7e596a87b75107350d6648e036ba3916d2aa9079e7bcd8226\"",
    "truncated": false,
    "path_count": 515,
    "matched": [
@@ -8336,13 +8408,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T23:21:49Z",
+  "collected_at": "2026-12-29T05:01:51Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-26",
+  "pushed_at": "2026-12-28",
   "stars": 195,
   "tree": {
    "sha": "aa84fd97d6d5d1bea1b3b6e3a1974e4d259f37f2",
-   "etag": "W/\"acf5be6baff6c8598064876a4d3d9a35c06bb832a30fc23e245b93749652783c\"",
+   "etag": "W/\"bed1721e4bb2ed39af783a1185c3a2b5ef7dc55a42885b382b409de71f0c5dfa\"",
    "truncated": false,
    "path_count": 1110,
    "matched": [
@@ -9400,13 +9472,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-21T01:55:17Z",
+  "collected_at": "2026-12-29T05:28:55Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-18",
+  "pushed_at": "2026-12-28",
   "stars": 29,
   "tree": {
-   "sha": "5c86bed7f5c6158caaf0ecbf0d29b354e70b43b4",
-   "etag": "W/\"f6cb7162cee8d789044a0e7c791954d3e12ffa2ce7c2c8db703d7f4e05331672\"",
+   "sha": "01051bbfb2b86131022a6cd93b480a972106a126",
+   "etag": "W/\"561cd45edd708880a7bac2da7059dc2d53e7f9ddde0aa32ad6c5673411e0c292\"",
    "truncated": false,
    "path_count": 32,
    "matched": [
@@ -9418,9 +9490,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "f005cb07c91c00cef9093681444abe3becec4ea5",
+    "blob_sha": "24b2c37bd6c83059ec2192c4a244bfdbf4f1614c",
     "ecosystem": "npm",
-    "bytes": 1410,
+    "bytes": 1411,
     "names": [
      "@electric-sql/pglite",
      "apexcharts",
@@ -12186,15 +12258,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T00:26:54Z",
+  "collected_at": "2026-12-29T05:50:15Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
+  "pushed_at": "2026-12-28",
   "stars": 10,
   "tree": {
-   "sha": "25d4f6c2ffd91004a6778fbaedb4b31b8d49f43c",
-   "etag": "W/\"fe535e2e7d263ed04335fae004fb3531d939c159d72a93bc016ac1e5cfd55b12\"",
+   "sha": "6d60712820a6c816c86b52bc72313e38e963d5bd",
+   "etag": "W/\"f3d47641cf0e9e15acf63262822749bf62cf3313b4ac832a146890a071fad907\"",
    "truncated": false,
-   "path_count": 1407,
+   "path_count": 1411,
    "matched": [
     "pyproject.toml",
     "frontend/package.json",
@@ -14821,13 +14893,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T23:49:26Z",
+  "collected_at": "2026-12-29T05:51:34Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-26",
+  "pushed_at": "2026-12-28",
   "stars": 10,
   "tree": {
    "sha": "212ec562bb2e882f12dd17185f3f59aa4dbc55c4",
-   "etag": "W/\"4e2adf81a76432f18c57e7b9bd9dd850dd68d69c3fc99172a6f2e1e71fa71262\"",
+   "etag": "W/\"32c92380a92cc731e59cfe8e94a2b5da9dbd65125ebd26263df20090ea622c36\"",
    "truncated": false,
    "path_count": 1421,
    "matched": [
@@ -15733,15 +15805,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-20T20:46:41Z",
+  "collected_at": "2026-12-29T05:58:58Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-17",
+  "pushed_at": "2026-12-28",
   "stars": 3,
   "tree": {
-   "sha": "0e5e71369521ecb6914d688e4b8882939228cf5c",
-   "etag": "W/\"cbbb960a60f9366bf45a8be86ad5f90b48939ad07f929634d6e612c415a8e64b\"",
+   "sha": "8552f3c0f263322f3cc3f5c6f5023d91209686a7",
+   "etag": "W/\"dde283ed4547ea3ef000bc856e5902816f01517c2b7ff5cde2e193c8f6c015cd\"",
    "truncated": false,
-   "path_count": 147,
+   "path_count": 160,
    "matched": [
     "package.json",
     "apps/api/package.json",
@@ -15806,11 +15878,12 @@
    {
     "path": "apps/web/package.json",
     "kind": "dep",
-    "blob_sha": "3b884241e8ee4384adeb860842d8cf753e707dbf",
+    "blob_sha": "30b6ed99d50868e4bf9507b1f1145ff2618f2463",
     "ecosystem": "npm",
-    "bytes": 1467,
+    "bytes": 1496,
     "names": [
      "@app/api",
+     "@app/core",
      "@app/ui",
      "@codemirror/autocomplete",
      "@codemirror/commands",
@@ -15866,9 +15939,9 @@
    {
     "path": "packages/core/package.json",
     "kind": "dep",
-    "blob_sha": "a2447f00d775c7879e29e8fb4a22bc5a3dec609f",
+    "blob_sha": "55c44515e451622e12053e6d83833427d30271e0",
     "ecosystem": "npm",
-    "bytes": 746,
+    "bytes": 791,
     "names": [
      "@aws-sdk/client-s3",
      "acorn",
@@ -15917,8 +15990,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "c8692a4f11bf527f5f2283abaa3a445b8ab6924f",
-    "bytes": 828
+    "blob_sha": "1567066c007d13565fc351848462f7c5daf8e3cd",
+    "bytes": 1332
    },
    {
     "path": ".github/workflows/release.yml",
@@ -16034,32 +16107,36 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-26T00:27:02Z",
+  "collected_at": "2026-12-29T05:38:49Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-25",
-  "stars": 10,
+  "pushed_at": "2026-12-29",
+  "stars": 16,
   "tree": {
-   "sha": "6e94ce7bd3accac67fecc03d8c9b100c50ee828a",
-   "etag": "W/\"983e47fe59f03e98121e9d4f7f1b27e0f372befbd74a68c2373e4aa42b557aff\"",
+   "sha": "1398335d1df2e03d3dfa2e42b5ceadc0db9b40df",
+   "etag": "W/\"7458a353fd8791e10cd0999a74614038e3788a9a6721ac6dd990baa012b9dbed\"",
    "truncated": false,
-   "path_count": 303,
+   "path_count": 336,
    "matched": [
     "pyproject.toml",
     "Dockerfile",
     "docker-compose.yml",
     ".github/workflows/ci.yml",
+    ".github/workflows/installer-smoke.yml",
     ".github/workflows/nightly.yml",
+    ".github/workflows/publish-ghcr.yml",
+    ".github/workflows/publish-pypi.yml",
     ".github/workflows/release-drafter.yml",
-    ".github/workflows/release-on-push.yml"
+    ".github/workflows/release.yml",
+    ".github/workflows/security.yml"
    ]
   },
   "files": [
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "9b6e8eba2ca3c0c008f6557bd0b1c8b4e2015f66",
+    "blob_sha": "11ceb3aca5dc46fd325f03fc16414a18fc986430",
     "ecosystem": "pyproject",
-    "bytes": 3558,
+    "bytes": 6189,
     "names": [
      "fastapi",
      "uvicorn",
@@ -16070,35 +16147,29 @@
      "redis",
      "pydantic",
      "pydantic-settings",
-     "sentence-transformers",
      "prometheus-fastapi-instrumentator",
      "numpy",
      "cachetools",
      "langdetect",
      "structlog",
-     "FlagEmbedding",
-     "scikit-learn",
      "opentelemetry-sdk",
      "opentelemetry-exporter-otlp-proto-grpc",
      "opentelemetry-instrumentation-fastapi",
      "opentelemetry-instrumentation-sqlalchemy",
      "opentelemetry-instrumentation-redis",
-     "cyrtranslit",
-     "boto3",
-     "pyarrow",
-     "fasttext-wheel",
      "pgvector",
      "opentelemetry-api",
      "opentelemetry-instrumentation",
      "aiofiles",
-     "pytest-mock"
+     "aiohttp",
+     "PyYAML"
     ]
    },
    {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "83e80429116d59fc5b0a59b0168a6f0e706fb504",
-    "bytes": 2834,
+    "blob_sha": "9b359f1c61c62d8631d182e2d842fc92e624d67a",
+    "bytes": 3398,
     "images": [
      "python:${PYTHON_VERSION}-slim"
     ]
@@ -16106,8 +16177,8 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "09d7c64f6ea334612d3818e33be882603bbc8bb5",
-    "bytes": 13233,
+    "blob_sha": "85b8f0c10fdd3b1e4539ce0e70bbce12e5679f39",
+    "bytes": 14854,
     "images": [
      "${APP_IMAGE:-oriahs:dev}",
      "pgvector/pgvector:pg16",
@@ -16124,14 +16195,32 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "2c3b7b9afaaae7482f560cf4354cd1ddff23ad29",
-    "bytes": 4899
+    "blob_sha": "3ee4d2d8f97560c850b3239491bd18edb795ef70",
+    "bytes": 6064
+   },
+   {
+    "path": ".github/workflows/installer-smoke.yml",
+    "kind": "ci",
+    "blob_sha": "5296e880e0a3c089cf273925fe03d37480e4fbb3",
+    "bytes": 3374
    },
    {
     "path": ".github/workflows/nightly.yml",
     "kind": "ci",
-    "blob_sha": "3851a7206460e5bbfab69975de063e26deeb1c19",
-    "bytes": 10074
+    "blob_sha": "70fc78266e53d1b79bb14afafbe36e383a69a932",
+    "bytes": 10204
+   },
+   {
+    "path": ".github/workflows/publish-ghcr.yml",
+    "kind": "ci",
+    "blob_sha": "cf36d7dbd90c9b74c182238d668035392698d0be",
+    "bytes": 5024
+   },
+   {
+    "path": ".github/workflows/publish-pypi.yml",
+    "kind": "ci",
+    "blob_sha": "da04a725109048fc3054c297c6ecc4fad1c993f4",
+    "bytes": 2806
    },
    {
     "path": ".github/workflows/release-drafter.yml",
@@ -16140,10 +16229,139 @@
     "bytes": 524
    },
    {
-    "path": ".github/workflows/release-on-push.yml",
+    "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "e4dbf263bfe921398fe0e63a52166bd454c7cf11",
-    "bytes": 1392
+    "blob_sha": "cd6e0a009d1ba44679ed4c05edc27081507d252b",
+    "bytes": 4047
+   },
+   {
+    "path": ".github/workflows/security.yml",
+    "kind": "ci",
+    "blob_sha": "2cf468765ab1ecc6c6e0d2f937fb3d9d72ad313f",
+    "bytes": 4852,
+    "images": [
+     "oriahs:security"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "tradelocal-ai/tradelocal-sdk": {
+  "fn": "tradelocal-ai/tradelocal-sdk",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-29T04:25:57Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-27",
+  "stars": 10,
+  "tree": {
+   "sha": "360f55265e10a267c428fef3d9e0a00ee2330e30",
+   "etag": "W/\"281e69933f50d5d71d0f5dfdb3be17e8cb63c01c2b2599eedef3bbb35dc37a1e\"",
+   "truncated": false,
+   "path_count": 83,
+   "matched": []
+  },
+  "files": [],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": [
+    "BUILD_A_PLUGIN.md",
+    "schemas/adapter.schema.json",
+    "plugins/broker-ibkr/adapter.json",
+    "plugins/broker-ibkr/manifest.json",
+    "plugins/broker-ninjatrader/adapter.json",
+    "plugins/broker-ninjatrader/manifest.json",
+    "plugins/broker-projectx/adapter.json",
+    "plugins/broker-projectx/manifest.json",
+    "plugins/broker-schwab/adapter.json",
+    "plugins/broker-schwab/manifest.json",
+    "plugins/broker-tradingview/adapter.json",
+    "plugins/broker-tradingview/manifest.json",
+    "plugins/broker-tradovate/adapter.json",
+    "plugins/broker-tradovate/manifest.json",
+    "plugins/ema-crossover-atr-strategy/manifest.json",
+    "plugins/ema-crossover-atr-strategy/plugin.py",
+    "plugins/ema-crossover-atr-strategy/strategy.js",
+    "plugins/ema-crossover-atr-strategy/strategy.json",
+    "plugins/ema-ribbon-study/indicator.js",
+    "plugins/ema-ribbon-study/manifest.json",
+    "plugins/example-chart-study/manifest.json",
+    "plugins/example-chart-study/plugin.py",
+    "plugins/example-declarative-panel/manifest.json",
+    "plugins/example-declarative-panel/panel.json",
+    "plugins/example-tet-data-provider/manifest.json",
+    "plugins/example-tet-data-provider/plugin.py",
+    "plugins/local-gateway-reference/connector.json",
+    "plugins/local-gateway-reference/manifest.json",
+    "plugins/local-gateway-reference/plugin.py",
+    "plugins/momentum-regime-scanner/manifest.json",
+    "plugins/momentum-regime-scanner/plugin.py",
+    "plugins/momentum-regime-scanner/scanner.js",
+    "plugins/momentum-regime-scanner/scanner.json",
+    "plugins/multi-target-1r-and-avwap-tool/chart_tool.js",
+    "plugins/multi-target-1r-and-avwap-tool/chart_tool.json",
+    "plugins/multi-target-1r-and-avwap-tool/manifest.json",
+    "plugins/obsidian-london-orb-pack/manifest.json",
+    "plugins/obsidian-london-orb-pack/pack.json",
+    "plugins/revenge-risk-and-grade-rule/grader.js",
+    "plugins/revenge-risk-and-grade-rule/grader.json",
+    "plugins/revenge-risk-and-grade-rule/manifest.json",
+    "plugins/revenge-risk-and-grade-rule/plugin.py",
+    "plugins/session-levels-lite/indicator.js",
+    "plugins/session-levels-lite/manifest.json",
+    "plugins/session-levels-lite/panel.js",
+    "plugins/tradelocal-edgar-events/manifest.json",
+    "plugins/tradelocal-edgar-events/plugin.py",
+    "plugins/tradelocal-news-calendar/manifest.json",
+    "plugins/tradelocal-news-calendar/plugin.py",
+    "plugins/trader-review-prompts/manifest.json",
+    "plugins/trader-review-prompts/prompts.json",
+    "plugins/watchlist-ema-rsi-alert/alert.js",
+    "plugins/watchlist-ema-rsi-alert/alert.json",
+    "plugins/watchlist-ema-rsi-alert/manifest.json",
+    "plugins/watchlist-ema-rsi-alert/plugin.py"
+   ]
+  },
+  "fail_count": 0
+ },
+ "trippusultan/kith": {
+  "fn": "trippusultan/kith",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-29T04:28:57Z",
+  "default_branch": "main",
+  "pushed_at": "2026-11-29",
+  "stars": 3,
+  "tree": {
+   "sha": "efcbaf8f38464c6119f01834659bda46026b46a3",
+   "etag": "W/\"287cf5d7847968a7676f47654d3f3275bd5d44396cac9cc17ed6038bb592a26b\"",
+   "truncated": false,
+   "path_count": 322,
+   "matched": [
+    "package.json"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "64c486c05d38259013552b2b8d69296f34e2a35b",
+    "ecosystem": "npm",
+    "bytes": 339
    }
   ],
   "clues": {
