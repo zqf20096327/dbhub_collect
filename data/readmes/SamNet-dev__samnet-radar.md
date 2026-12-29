@@ -16,7 +16,7 @@
 
 **SamNet Radar** is a lightweight, self-hosted ADS-B aviation telemetry platform powered by a single-station **1090 MHz SDR receiver (Raspberry Pi Zero + `readsb`)** in the **Dallas–Fort Worth (DFW / DAL)** metroplex, continuously recording aircraft telemetry since **December 15, 2025**.
 
-It pairs a fast dark-mode radar map (`tar1090`-inspired custom UI) with a **SQLite WAL longitudinal archive** (`40,951+` unique airframes and `485,000+` minute snapshots), a multi-chart **Stats & Insights Dashboard**, a rate-limited **FastAPI JSON API**, and an **auto-updating Open DFW Aviation Dataset** committed daily via GitHub Actions.
+It pairs a fast live map with a **SQLite WAL longitudinal archive** (`40,951+` unique airframes and `485,000+` minute snapshots), a **Stats page**, a rate-limited **FastAPI JSON API**, and an **auto-updating Open DFW Aviation Dataset** committed daily via GitHub Actions.
 
 > [!NOTE]
 > **Live Project Pages:**
@@ -26,29 +26,26 @@ It pairs a fast dark-mode radar map (`tar1090`-inspired custom UI) with a **SQLi
 
 ---
 
-## 📸 Visual Tour — Finished UI
+## 📸 Visual Tour
 
-### 1. Live Radar Map (`/radar/`)
-Dark-themed interactive airspace view with altitude-coded aircraft markers, flight tracks, quick receiver counters, and one-click navigation to **Stats & API** and **Home**.
+### 1. Live Map (`/radar/`)
+Every plane in range on a full-screen map, with a list beside it. Search by flight, tail number or type, filter by kind, and open a plane to see its photo, height, speed and history. Brighter planes fly higher. Rain radar, antenna range, light and satellite maps, airport arrivals and departures, and the forecast are one click away.
 
 ![SamNet Radar Live Map](docs/screenshots/radar-map.png)
 
-### 2. Traffic Overview & Fleet Mix (`/radar/stats/`)
-Real-time KPI cards, 3-hour deduplicated daily airframe activity timeline (`2025-12-15` to present), and aircraft type breakdowns.
+### 2. Stats (`/radar/stats/`)
+How many planes came today, every day since the start as a calendar, the busiest hours and weekdays, and a search over every plane ever seen.
 
 ![SamNet Radar Stats Overview](docs/screenshots/stats-overview.png)
 
-### 3. Deep Airspace Insights, Winds Aloft & 360° Polar Reach (`/radar/stats/`)
-Hall of Fame extremes (`3,319` single-day peak on `2026-03-26`), Fleet Loyalty tiers (One-Time Visitors vs. Frequent Locals), Day-of-Week seasonality, Central Time Traffic Banks, Military/Heavy Spotter Log, ADS-B derived Upper-Air Winds (`TAS` vs `GS` vectors), 24-sector Polar RF reception envelope, Airline Market Share, and a 365-day activity heatmap.
+Further down: airlines, new and rare visitors, military types, and how far the antenna hears in each direction.
 
-![SamNet Radar Insights and Polar Reach](docs/screenshots/stats-insights.png)
+![SamNet Radar Rare Visitors and Airlines](docs/screenshots/stats-insights.png)
 
-### 4. Built-In API Access & Live Request Playground (`/radar/stats/` → API Tab & `/radar/api-docs/`)
-Embedded interactive endpoint explorer, copy-ready `curl` / Python / JavaScript snippets, live JSON tester, and real-time API traffic telemetry.
+### 3. API Page (`/radar/api-docs/`)
+Every endpoint can be tried on the page. Ready-to-copy examples for the terminal, JavaScript, Python and Home Assistant.
 
-![SamNet Radar Stats API Tab](docs/screenshots/stats-api-tab.png)
-
-![SamNet Radar Standalone API Docs](docs/screenshots/api-docs.png)
+![SamNet Radar API Page](docs/screenshots/api-docs.png)
 
 ---
 
@@ -60,9 +57,9 @@ flowchart LR
     COLLECT -->|WAL Writes| DB[("SQLite Archive<br/>radar_stats.sqlite3<br/>Since 2025-12-15")]
     COLLECT -->|Static JSON Snapshots| WEB["Nginx Static Assets<br/>/radar/ + /radar/stats/"]
     DB --> API["FastAPI Service (Uvicorn)<br/>backend/radar_api.py<br/>127.0.0.1:8099"]
-    API -->|Rate-Limited Proxy<br/>5 req/s + 10 conn/IP| NGINX["Nginx Edge + HTTP 429"]
+    API -->|"Rate-Limited Proxy<br/>5 req/s + 10 conn/IP"| NGINX["Nginx Edge + HTTP 429"]
     NGINX -->|HTTPS| USERS["Browsers, Scripts & Apps"]
-    NGINX -->|Every 2 weeks (1st & 15th)| GHA["GitHub Actions<br/>scripts/sync_open_data.py"]
+    NGINX -->|"Every 2 weeks (1st & 15th)"| GHA["GitHub Actions<br/>scripts/sync_open_data.py"]
     GHA -->|CSV + JSON Commits| REPO["data/ Open DFW Dataset<br/>(CC BY 4.0)"]
 ```
 
@@ -163,7 +160,14 @@ Edit `.env` with your local `readsb` / `tar1090` `aircraft.json` URL, station la
 
 ### 2. Deploy Static UI & Services
 
-1. Copy [`web/radar/`](web/radar/), [`web/stats/`](web/stats/), and [`web/api-docs/`](web/api-docs/) to `/var/www/html/radar/`.
+1. Put your place, coordinates and airports in [`web/kit/config.js`](web/kit/config.js), then copy the pages. They are plain HTML, CSS and JavaScript: there is no build step.
+   ```bash
+   sudo mkdir -p /var/www/html/radar/{kit,stats/data,api-docs}
+   sudo cp web/radar/index.html /var/www/html/radar/
+   sudo cp web/kit/* /var/www/html/radar/kit/
+   sudo cp web/stats/index.html /var/www/html/radar/stats/
+   sudo cp web/api-docs/index.html /var/www/html/radar/api-docs/
+   ```
 2. Install the systemd unit [`deploy/systemd/samnet-radar-api.service`](deploy/systemd/samnet-radar-api.service):
    ```bash
    sudo cp deploy/systemd/samnet-radar-api.service /etc/systemd/system/

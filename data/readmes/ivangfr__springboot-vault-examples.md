@@ -52,10 +52,33 @@ This script will:
 
 ## Running Tests
 
-In a terminal, make sure you are in the `springboot-vault-examples` root folder, and run the following command:
-```bash
-./mvnw clean test
-```
+- In a terminal, make sure you are inside the `springboot-vault-examples` root folder.
+- Run the following commands to execute the tests for each module:
+
+  - **book-service**
+    ```bash
+    ./mvnw clean test --projects :book-service
+    ```
+
+  - **student-service**
+    ```bash
+    ./mvnw clean test --projects :student-service
+    ```
+
+  - **movie-service**
+    ```bash
+    ./mvnw clean test --projects :movie-service
+    ```
+
+  - **restaurant-service**
+    ```bash
+    ./mvnw clean test --projects :restaurant-service
+    ```
+
+- Alternatively, to run all tests at once:
+  ```bash
+  ./mvnw clean test
+  ```
 
 ## Code Formatting
 
@@ -84,6 +107,10 @@ To remove all Docker images created by this project, go to a terminal and, insid
 ```bash
 ./remove-docker-images.sh all
 ```
+
+## How to optimize PNG screenshots in documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
 
 ## Support
 

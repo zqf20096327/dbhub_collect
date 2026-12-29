@@ -56,7 +56,7 @@ server, in one SQLite file you can back up and move.
 | *VayuShield* | *VayuAnalytics* |
 
 The screenshots are retaken from a fresh install by the
-[screenshots workflow](.github/workflows/screenshots.yml) every two hours.
+[screenshots workflow](.github/workflows/screenshots.yml) once a day at 00:23 UTC.
 
 ## Why VayuPress
 
@@ -303,6 +303,13 @@ supply-chain scan. Every gate, and what it does not prove, is in
   how they are numbered, built and signed in [docs/RELEASES.md](docs/RELEASES.md).
 - **Next:** the rest of the console in the 13 languages; 21 more languages
   in January 2027.
+- **20 February 2027 — VayuQrypt and AIRS.** VayuQrypt is a standalone
+  open-source cryptographic infrastructure programme, with VayuPress as its
+  first planned adopter rather than a dependency. AIRS (Autonomous
+  Intelligence-Resistant Security) is a research programme for bounded
+  authority, containment and evidence across AI agents and delegated
+  workflows. Both are planning documents, not shipped features or security
+  certifications.
 
 ## Licence
 

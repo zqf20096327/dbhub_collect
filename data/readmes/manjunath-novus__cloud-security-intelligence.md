@@ -53,6 +53,8 @@ Requests carry an HttpOnly session cookie and an active organization ID. The bac
 
 ## Detection rules
 
+Discovery writes require an active account. Both scan endpoints apply the Azure rules only to active Azure accounts. Inactive accounts and other providers remain available for historical review. An ineligible write returns HTTP 409 before inventory or findings change.
+
 | Rule | Trigger | Severity | Weight |
 |---|---|---|---:|
 | AZ-STORAGE-001 | Storage account allows public blob access | Critical | 25 |
@@ -200,7 +202,11 @@ Organization-scoped endpoints require `X-Organization-Id` and a valid session; w
 | PATCH | /api/iam/remediations/{id}/review |
 | POST | /api/iam/remediations/{id}/verify |
 
+The findings response includes a `summary` with severity, status, inventory source and resource types across every matching page. These counts include resolved findings unless filtered out. The posture summary's `openBySeverity` excludes resolved findings.
+
 When submitting an IAM scan, supply the current state of each included principal. An explicit `assignments` list replaces that principal’s existing grants. An empty list clears them. Omitting the field preserves their current grants. Principals absent from a scan remain in the account snapshot.
+
+The IAM API accepts one pending or approved request per workspace, identity and rule. Duplicate requests and competing decisions return HTTP 409. Rejection or verification allows a future request. PostgreSQL row locks coordinate competing API writes.
 
 ## Testing
 

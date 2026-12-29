@@ -19,21 +19,21 @@ Every installation starts empty and generates its own passwords. This repository
 
 ## How well it finds memories
 
-On every push, CI installs Hipocampo from scratch and writes 101 fictional memories in English, Portuguese and Spanish: an online shop and its code, a bakery, a community garden, an astronomy club and, in a second project, a dental clinic on similar topics. Then it asks 201 questions worded differently from the memories and checks whether the right memory shows up in the first three results. 25 of the questions have no answer in any memory, to check that the hooks stay silent. This run used the local reranker, without a Claude Haiku key:
+On every push, CI installs Hipocampo from scratch and writes 101 fictional memories in English, Portuguese and Spanish: an online shop and its code, a bakery, a community garden, an astronomy club and, in a second project, a dental clinic on similar topics. Then it asks 201 questions worded differently from the memories and checks whether the right memory shows up in the first three results. 25 of the questions have no answer in any memory, to check that the hooks stay silent. These are the numbers without a Claude Haiku key, when nothing rereads the results:
 
 | Kind of question | Questions | First result | Top 3 |
 |---|---:|---:|---:|
-| Same meaning, other words | 53 | 89% | 92% |
-| A detail from the text | 18 | 94% | 94% |
+| Same meaning, other words | 53 | 77% | 92% |
+| A detail from the text | 18 | 83% | 94% |
 | Just a few keywords | 15 | 100% | 100% |
-| A code identifier, such as `ERR_STOCK_LOCK` | 20 | 100% | 100% |
+| A code identifier, such as `ERR_STOCK_LOCK` | 20 | 80% | 100% |
 | Current memory, not the one it replaced | 11 | 100% | 100% |
-| Question in another language | 33 | 82% | 88% |
+| Question in another language | 33 | 39% | 64% |
 | Without accents | 11 | 100% | 100% |
-| Another project covers the same topic | 15 | 93% | 100% |
-| **All with an answer** | **176** | **92%** | **95%** |
+| Another project covers the same topic | 15 | 87% | 93% |
+| **All with an answer** | **176** | **77%** | **90%** |
 
-With 176 questions the true top 3 rate lies between 91% and 97% (95% confidence interval). A replaced memory never came first. For the 25 questions with no answer, the hooks (score 0.6 or more) stayed silent 21 times, and for the answerable ones they showed the right memory 60% of the time. The weak spot is a question in one language for a memory written in another. The questions and memories are in [scripts/search-quality.json](scripts/search-quality.json). To measure on your own computer, run `node scripts/search-quality.mjs` on a throwaway installation, because it writes the fictional memories into the database.
+With 176 questions the true top 3 rate lies between 84% and 93% (95% confidence interval). A replaced memory never came first. Without a key the results carry no score, so the hooks stay silent on every question and the agent has to search. The weak spot is a question in one language for a memory written in another. The questions and memories are in [scripts/search-quality.json](scripts/search-quality.json). To measure on your own computer, run `node scripts/search-quality.mjs` on a throwaway installation, because it writes the fictional memories into the database.
 
 ## Install on your computer
 
@@ -62,7 +62,7 @@ In the dashboard's **Install** tab, use **Copy request** and paste the text into
 
 ## Claude Haiku (optional)
 
-With no key at all, everything works with local models: search is reranked by bge-reranker-v2-m3 and the curator does only the maintenance that needs no model.
+With no key at all, nothing leaves your server: search compares meaning and words with the local BGE-M3 model and answers in that order, the hooks deliver the rules and the project state but suggest no memories on each message, and the curator does only the maintenance that needs no model.
 
 With your own Anthropic key in `ANTHROPIC_API_KEY` in `.env`, Claude Haiku reranks searches, writes the context and keywords of each memory, rewrites weak searches and splits large memories in the curator. Search gets more precise, but:
 

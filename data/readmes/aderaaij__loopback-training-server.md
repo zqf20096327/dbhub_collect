@@ -2,10 +2,13 @@
 
 [![CI](https://github.com/aderaaij/loopback-training-server/actions/workflows/ci.yml/badge.svg)](https://github.com/aderaaij/loopback-training-server/actions/workflows/ci.yml)
 [![Docker image](https://github.com/aderaaij/loopback-training-server/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/aderaaij/loopback-training-server/actions/workflows/docker-publish.yml)
+[![Star this repository on GitHub](https://img.shields.io/github/stars/aderaaij/loopback-training-server?style=social)](https://github.com/aderaaij/loopback-training-server)
 
 **A self-hosted running coach for Claude, ChatGPT or another AI assistant.** The assistant you already use connects to the built-in MCP endpoint and does more than read your data: the training plan it writes becomes structured workouts on your Apple Watch, and each finished run comes back linked to the workout it was planned as. Loopback Server keeps your runs, sleep and recovery data from Apple Health next to your plans, and a web dashboard shows the same data to athletes and admins.
 
 It is the server half of **Loopback – Running Coach**, an open-source app for iPhone and Apple Watch.
+
+<a href="https://apps.apple.com/app/loopback-running-coach/id6833410252"><img src=".github/assets/download-on-the-app-store.svg" alt="Download Loopback – Running Coach on the App Store" height="40"></a>
 
 **Website: [loopback.ardenlab.dev](https://loopback.ardenlab.dev/)**
 
@@ -15,7 +18,7 @@ It is the server half of **Loopback – Running Coach**, an open-source app for 
 
 Built with FastAPI, PostgreSQL, SQLAlchemy, and React. The MCP (Model Context Protocol) endpoint is part of the same container and needs no setup of its own.
 
-> **This is the server half of a two-part system — you also need the [Loopback iOS app](https://github.com/aderaaij/loopback-training-app).** The app is what feeds the server: it syncs Apple HealthKit workouts and daily health metrics to it, and installs queued workouts on Apple Watch. The server runs fine on its own (API, dashboard, MCP), but without the app only what you import from files gets in, there is no daily health data, and nothing gets workouts onto your watch. The app installs from the **[public TestFlight beta](https://testflight.apple.com/join/fV73tucs)** (iOS 26), or builds from source.
+> **This is the server half of a two-part system — you also need the [Loopback iOS app](https://github.com/aderaaij/loopback-training-app).** The app is what feeds the server: it syncs Apple HealthKit workouts and daily health metrics to it, and installs queued workouts on Apple Watch. The server runs fine on its own (API, dashboard, MCP), but without the app only what you import from files gets in, there is no daily health data, and nothing gets workouts onto your watch. The app installs from the **[App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252)** (iOS 26), or builds from source.
 
 > **Naming note:** this is the companion server for the Loopback running app — no relation to the [LoopBack](https://loopback.io) Node.js framework or Rogue Amoeba's Loopback audio tool. The technical name used throughout the codebase (packages, containers, DB) is `training-api`.
 
@@ -39,6 +42,7 @@ Built with FastAPI, PostgreSQL, SQLAlchemy, and React. The MCP (Model Context Pr
 - **Training load** — How hard the weeks actually were, worked out from the workouts already stored: effort (1–10) times minutes, per day and per week over every activity, and the last seven days against the athlete's usual week. On the dashboard's overview and for the coach (`get_training_load`). It describes what was done; it is not a risk score, and workouts without an effort score are counted beside it instead of guessed
 - **Device inventory** — Track what workouts are currently on the user's Apple Watch
 - **Missed workout feedback** — Record and query feedback when users miss scheduled workouts, with pattern detection for coaching
+- **Optional sessions** — The coach can plan a session as one the athlete may leave out, such as an extra easy run for a good week. It goes on the watch and counts like any other when it is done. When its day passes without it, it is not a missed session: the app does not ask why, the coach's list of missed workouts leaves it out, and the dashboard's calendar shows it as optional
 - **Training plans** — Create and manage training plans with goals, guardrails, phases, and athlete context stored as flexible JSONB metadata (a race the plan builds to is one of its goals, and plan reads list the plan's races), plus an explicit completion flow (rating + feedback fed back to the coaching context); a block built ahead of time starts by itself on its start date
 - **Looking back on a plan** — A summary of any plan, worked out from what was recorded: each week's distance, the first week against the best and the last, the longest run, VO2 max and resting heart rate over the plan, and its goals with what was measured for them (`GET /api/plans/{id}/summary`). The coach reads the same figures (`get_plan_summary`) and saves its review of the block on the plan (`save_plan_review`). The phone app and the dashboard show both on a finished plan
 - **Scheduling & calendar** — Attach a recurring weekly cadence to a plan and query a unified calendar that merges queued runs with scheduled strength sessions, flagging conflicts
@@ -94,7 +98,7 @@ One instance serves a household: a handful of accounts, all data scoped per user
 
 1. As `admin`, open **Users → Invite someone**. You get a link, which you can copy, share, or show as a QR code to someone next to you. It works once and for seven days, and you can withdraw it under **Waiting invitations** until it is used. The admin account itself has no training screens, so for your own training **invite yourself**: the dialog has a link that opens the invitation in the browser you are in.
 2. Whoever opens the link picks **their own username and password** and is signed in to the dashboard at once, on a page that walks them through the next two steps. The admin never sees the password. The link opens the dashboard, so it works where the dashboard does: the device opening it has to be able to reach the server (same network, or your VPN on), and the address in the link is the one your dashboard is open at unless you change it in the dialog. A link to a server their device cannot reach opens nothing at all, not even a page that says why, so check what your way of exposing the server asks of them before you send it: nothing for a public address, a good deal for a tailnet or another VPN (see [What each person needs](#what-each-person-needs)). The dialog reads the address in the link and lists what it can tell from it.
-3. Each athlete connects the **[iOS app](https://github.com/aderaaij/loopback-training-app)** ([TestFlight beta](https://testflight.apple.com/join/fV73tucs)). The quick way is a QR code: in the dashboard, open **Settings → Phone app → Show QR code**, then tap **Scan QR Code** on the app's sign-in screen and point it at the screen. Nothing is typed: the app shows the account and the server it is about to connect to, and on your say-so gets a token of its own. The code works once and for five minutes, and the address in it is the one the dashboard is open at, so open the dashboard at an address the phone can reach too (not `localhost`), or correct the address shown under the code. Typing the server URL, username and password into the app works as before.
+3. Each athlete connects the **[iOS app](https://github.com/aderaaij/loopback-training-app)** ([App Store](https://apps.apple.com/app/loopback-running-coach/id6833410252)). The quick way is a QR code: in the dashboard, open **Settings → Phone app → Show QR code**, then tap **Scan QR Code** on the app's sign-in screen and point it at the screen. Nothing is typed: the app shows the account and the server it is about to connect to, and on your say-so gets a token of its own. The code works once and for five minutes, and the address in it is the one the dashboard is open at, so open the dashboard at an address the phone can reach too (not `localhost`), or correct the address shown under the code. Typing the server URL, username and password into the app works as before.
 4. Optional AI-coach access: each athlete connects their own assistant from the dashboard (**Settings → AI coach → Connect**; see [MCP Server](#mcp-server)).
 
 An account can still be made by hand (**Users → Create by hand**, where you choose the username and the password and pass them on). That is how another admin is added: an invitation only ever makes an ordinary account.
@@ -482,11 +486,11 @@ Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/api/queue` | Queue a structured workout (response carries an additive `validation` key with schedule warnings) |
+| `POST` | `/api/queue` | Queue a structured workout (response carries an additive `validation` key with schedule warnings). `optional: true` makes it a session the athlete may leave out: not done, it does not count as missed |
 | `POST` | `/api/queue/batch` | Queue several workouts at once → `{items, validation}` envelope |
 | `GET` | `/api/queue` | List queue items (filter by `status`) |
 | `GET` | `/api/queue/pending` | List pending items |
-| `PATCH` | `/api/queue/{id}` | Edit a queue item's fields |
+| `PATCH` | `/api/queue/{id}` | Edit a queue item's fields. `optional` can be changed on a session in any status: nothing of it is on the watch |
 | `PATCH` | `/api/queue/{id}/status` | Update item status (`pending` / `fetched` / `synced` / `completed` / `skipped`) |
 | `DELETE` | `/api/queue/{id}` | Delete a queue item |
 | `GET` | `/api/workouts/queue` | App-facing: get pending workouts as WorkoutKit compositions |
@@ -510,7 +514,7 @@ Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `PUT` | `/api/workouts/inventory` | Sync full on-device workout snapshot (idempotent replace) |
-| `GET` | `/api/workouts/inventory` | Get stored inventory |
+| `GET` | `/api/workouts/inventory` | Get stored inventory. Each row says whether the session is `optional` |
 
 ### Missed Workout Feedback
 
@@ -539,7 +543,7 @@ Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `GET` | `/api/schedule/calendar?from=&to=` | Unified timeline merging queued runs + scheduled strength sessions, each with a `conflict` flag. At most two years at a time |
+| `GET` | `/api/schedule/calendar?from=&to=` | Unified timeline merging queued runs + scheduled strength sessions, each with a `conflict` flag; a run also says whether it is `optional`. At most two years at a time |
 
 ### Plan Notes
 

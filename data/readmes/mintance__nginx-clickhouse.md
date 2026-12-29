@@ -4,8 +4,8 @@
 [![Share on Reddit](https://img.shields.io/badge/share-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/submit?url=https://github.com/mintance/nginx-clickhouse&title=nginx-clickhouse%20-%20NGINX%20logs%20to%20ClickHouse)
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/mintance/nginx-clickhouse.svg)](https://pkg.go.dev/github.com/mintance/nginx-clickhouse)
-[![Go Report Card](https://goreportcard.com/badge/github.com/mintance/nginx-clickhouse)](https://goreportcard.com/report/github.com/mintance/nginx-clickhouse)
 [![CI](https://github.com/mintance/nginx-clickhouse/actions/workflows/test.yml/badge.svg)](https://github.com/mintance/nginx-clickhouse/actions/workflows/test.yml)
+[![Coverage](https://codecov.io/gh/mintance/nginx-clickhouse/graph/badge.svg)](https://codecov.io/gh/mintance/nginx-clickhouse)
 [![License: Apache 2](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/mintance/nginx-clickhouse/blob/master/LICENSE)
 [![Docker Pulls](https://img.shields.io/docker/pulls/mintance/nginx-clickhouse.svg)](https://hub.docker.com/r/mintance/nginx-clickhouse/)
 [![GitHub issues](https://img.shields.io/github/issues/mintance/nginx-clickhouse.svg)](https://github.com/mintance/nginx-clickhouse/issues)
@@ -27,6 +27,7 @@ Simple NGINX access log parser and transporter to ClickHouse database. Uses the 
 - **Circuit breaker** to fast-fail when ClickHouse is persistently down
 - **Bulk loading** (`-once`) — read an entire log file and exit
 - **Stdin support** (`-stdin`) — pipe or stream logs from other tools
+- **Parse preview** (`-parse`) — see what each log line becomes, offline, before deploying a config
 - **Graceful shutdown** — flushes buffer on SIGTERM/SIGINT or EOF
 - `/healthz` endpoint for Kubernetes liveness/readiness probes
 - Prometheus metrics: buffer size, flush latency, parse errors, circuit breaker state
@@ -270,7 +271,7 @@ Create a table matching your column mapping. This schema uses compression codecs
 CREATE TABLE metrics.nginx (
     TimeLocal     DateTime    CODEC(Delta(4), ZSTD(1)),  -- delta on sequential timestamps
     Date          Date        DEFAULT toDate(TimeLocal),
-    RemoteAddr    IPv4,                                   -- 4 bytes; use IPv6 for mixed traffic
+    RemoteAddr    IPv6,                                   -- IPv4 is stored as ::ffff:a.b.c.d (use IPv4 if you have no IPv6 clients)
     RemoteUser    String      CODEC(ZSTD(1)),
     Request       String      CODEC(ZSTD(1)),
     Status        UInt16,
@@ -297,6 +298,8 @@ ORDER BY (Status, TimeLocal)
 TTL TimeLocal + INTERVAL 180 DAY                          -- adjust retention as needed
 SETTINGS ttl_only_drop_parts = 1;                         -- drop whole parts, not row-by-row
 ```
+
+Values are converted to the column type. `-` and missing numbers are stored as 0, or as `NULL` in nullable columns. When NGINX tries several upstreams, numeric `upstream_*` fields are summed and `upstream_status` keeps the last status; use a `String` column to keep the text as logged. Rows that can't be stored are skipped, logged, and counted in `nginx_clickhouse_lines_not_processed_total`.
 
 ## Prometheus Metrics
 
@@ -447,14 +450,14 @@ Map enrichment fields to ClickHouse columns using the `_` prefix in the column m
 | `_url_extension` | File extension from the request URL (e.g., `GET /app.js?v=1` → `js`) |
 | `_is_bot` | `1` if the user agent is a bot/crawler, `0` otherwise |
 | `_bot_name` | Bot identifier (e.g., `Googlebot`, `GPTBot`), empty if not a bot |
-| `_bot_class` | Bot category: `search`, `social`, `ai`, `seo-tool`, `monitor`, `scraper` |
+| `_bot_class` | Bot category: `search`, `social`, `ai`, `seo-tool`, `monitor`, `scraper`, `other` |
 | `_browser` | Browser name (e.g., `Chrome`, `Firefox`, `Safari`) |
 | `_browser_version` | Browser major version (e.g., `120`) |
 | `_os` | Operating system (e.g., `Windows`, `Linux`, `macOS`) |
 | `_device_type` | Device class: `desktop`, `mobile`, `tablet`, `smarttv`, `console`, `unknown` |
 | `_extra.<key>` | Arbitrary key-value pairs from the `enrichments.extra` map |
 
-User-agent enrichments (`_is_bot`, `_bot_name`, `_bot_class`, `_browser`, `_browser_version`, `_os`, `_device_type`) are powered by [go-ua-parser](https://github.com/motiv8-team/go-ua-parser), which provides 313+ named bot signatures with heuristic fallback detection. Results are cached via sharded LRU for high throughput.
+User-agent enrichments (`_is_bot`, `_bot_name`, `_bot_class`, `_browser`, `_browser_version`, `_os`, `_device_type`) are powered by [go-ua-parser](https://github.com/motiv8-team/go-ua-parser), which provides 1,150+ named bot signatures with heuristic fallback detection. Results are cached via sharded LRU for high throughput.
 
 ## Filtering & Sampling
 
@@ -617,6 +620,35 @@ All checks passed.
 ```
 
 Validates: config syntax, log file existence, ClickHouse connectivity, database/table existence, and column mapping against the actual table schema. Exits with code 1 if any check fails.
+
+## Parse Preview (`-parse`)
+
+`-check` confirms the config loads. `-parse` shows what it does to real lines. It reads log lines from stdin and prints one JSON object per line with the raw parsed fields, the value each ClickHouse column would receive (enrichments included), mapped fields that are missing or invalid, and which filter rule (if any) drops it. Nothing is sent to ClickHouse, and no connection is needed.
+
+```sh
+tail -n 20 /var/log/nginx/access.log | ./nginx-clickhouse -config_path=config/config.yml -parse
+```
+
+Output (one line per log entry, formatted here for readability):
+```json
+{
+  "line": 1,
+  "fields": {"remote_addr": "66.249.66.1", "request": "GET /health HTTP/1.1", "status": "200", "request_time": "0.001", "...": "..."},
+  "columns": {"RemoteAddr": "66.249.66.1", "Status": 200, "StatusClass": "2xx", "IsBot": "1", "BotName": "Googlebot", "TimeLocal": "2026-11-03 10:00:00", "Upstream": null},
+  "missing": ["upstream_response_time"],
+  "filter": {"kept": false, "rule": 0, "expr": "request contains \"/health\""}
+}
+```
+
+- `error` (with `raw`) appears instead when a line doesn't match `log_format` or isn't valid JSON.
+- `missing` lists mapped source fields the line doesn't contain. This usually means `log_format` and `columns` disagree.
+- `invalid` lists mapped source fields whose value can't be converted, such as text in a numeric field.
+- A `null` column value is stored as `NULL` in nullable columns and as `0` or `""` in others. Non-nullable date columns reject the row instead.
+- `filter` appears when filters are configured. `rule` is the index of the dropping rule (`-1` = kept). Sampled rules are assumed to apply their action, and their indices are listed in `sampled`, since the real outcome is random. A rule whose expression fails on the line is listed in `errors` and keeps the line.
+
+`-parse` doesn't see your table, so it can't catch problems that depend on column types, such as an IPv6 client in an `IPv4` column. Rows rejected for those reasons are logged when the service inserts them. It also shows numeric fields as numbers, while a `String` column stores the text as logged.
+
+Exits with code 1 if any line failed to parse, had missing or invalid fields, or made a filter expression fail, so it can also gate config changes in CI. Pipe through `jq` to dig in, e.g. `... -parse | jq 'select(.filter.kept == false)'`.
 
 ## Contributing
 

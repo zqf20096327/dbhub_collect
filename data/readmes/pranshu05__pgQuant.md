@@ -17,12 +17,13 @@ pgQuant is a PostgreSQL extension written in Rust with `pgrx` that brings quanti
 
 **Returns** ([docs/returns.md](docs/returns.md))
 - `pgquant_simple_returns` and `pgquant_log_returns` over a price query, plus the single-pair `pgquant_simple_return` / `pgquant_log_return`.
+- Weighted portfolio return series and compounded equity curves from a price query (`pgquant_portfolio_returns`).
 - `pgquant_cumulative_simple_return`, `pgquant_cumulative_log_return`, `pgquant_annualize_simple`, `pgquant_annualize_log`.
 
 **Risk** ([docs/risk.md](docs/risk.md))
-- Value at Risk and expected shortfall: historical (`pgquant_var_historical`, `pgquant_es_historical`), Gaussian (`pgquant_var_gaussian`, `pgquant_es_gaussian`), Student-t (`pgquant_var_t`, `pgquant_es_t`), and Cornish-Fisher with skew and excess kurtosis (`pgquant_var_cf`, `pgquant_es_cf`).
+- Value at Risk and expected shortfall: historical (`pgquant_var_historical`, `pgquant_es_historical`), filtered historical simulation (`pgquant_var_fhs`, `pgquant_es_fhs`), Gaussian (`pgquant_var_gaussian`, `pgquant_es_gaussian`), Student-t (`pgquant_var_t`, `pgquant_es_t`), and Cornish-Fisher with skew and excess kurtosis (`pgquant_var_cf`, `pgquant_es_cf`).
 - Gaussian VaR and ES of a portfolio from its weights and a covariance matrix (`pgquant_portfolio_var_es`).
-- Rolling VaR and ES over a window (`pgquant_rolling_var_es`) and VaR backtesting (`pgquant_var_backtest`).
+- Rolling VaR and ES over a window (`pgquant_rolling_var_es`) and backtesting for VaR (`pgquant_var_backtest`) and ES (`pgquant_es_backtest`).
 - Drawdown and risk-adjusted ratios: `pgquant_max_drawdown`, `pgquant_drawdown_stats`, `pgquant_calmar`, `pgquant_sharpe`, `pgquant_sortino`, `pgquant_alpha`, `pgquant_beta`, `pgquant_tracking_error`, `pgquant_information_ratio`.
 
 **Volatility** ([docs/volatility.md](docs/volatility.md))
@@ -34,7 +35,10 @@ pgQuant is a PostgreSQL extension written in Rust with `pgrx` that brings quanti
 - Sample covariance, flattened or as a matrix (`pgquant_sample_cov`, `pgquant_sample_cov_matrix`).
 - Rolling sample covariance matrices over aligned observation windows (`pgquant_rolling_cov_matrix`).
 - Ledoit-Wolf shrinkage towards a scaled identity and towards constant correlation (`pgquant_shrinkage_cov_lw`, `pgquant_shrinkage_cov_lw_matrix`, `pgquant_shrinkage_cov_cc`).
+- Oracle Approximating Shrinkage (`pgquant_shrinkage_cov_oas`, `pgquant_shrinkage_cov_oas_matrix`).
 - EWMA (RiskMetrics-style) covariance (`pgquant_ewma_cov`, `pgquant_ewma_cov_matrix`).
+- Spectral covariance diagnostics for PSD classification, numerical rank, eigenvalues and conditioning (`pgquant_covariance_diagnostics`).
+- Nearest correlation matrix repair by Higham's alternating projections, for correlation matrices that are not positive semidefinite (`pgquant_nearest_correlation`).
 
 **Factors** ([docs/factors.md](docs/factors.md))
 - Cross-sectional portfolio sorts (`pgquant_portfolio_sort`) and SMB, HML, WML and combined factor construction (`pgquant_construct_smb`, `pgquant_construct_hml`, `pgquant_construct_wml`, `pgquant_construct_ff_factors`).
@@ -54,7 +58,11 @@ pgQuant is a PostgreSQL extension written in Rust with `pgrx` that brings quanti
 
 ### One-line script (Linux)
 
-The install script reads your `pg_config`, picks the matching pre-compiled binary from the latest release, and copies it into place.
+The install script reads your `pg_config`, picks the matching pre-compiled binary from the latest release, verifies its SHA-256 checksum against the release's `SHA256SUMS` file, and copies it into place.
+
+Required commands: `pg_config`, `curl`, `jq`, `sha256sum`, and `unzip`.
+
+The installer aborts before extraction or installation if the checksum is missing, invalid, or does not match the downloaded archive. Releases without a `SHA256SUMS` file are not supported by the installer.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/pranshu05/pgQuant/main/install.sh | bash

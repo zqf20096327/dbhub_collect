@@ -28,6 +28,8 @@ on, upload them to Pinboard, and open the board locally so I can pin comments.
 
 2. **Review visually and drop pins or highlight boxes**
 
+   The canvas loads visible images as you pan. With FFmpeg and its libwebp encoder on the server, large PNG and JPEG screenshots use smaller WebP previews until you zoom in. Previews are cached in `~/.pinboard/previews/` and can be deleted while the server is stopped. Without the encoder, Pinboard serves originals.
+
    Zoom and pan across screens and viewports, click to drop a numbered pin — or **click and drag** to highlight a region — and attach reference screenshots via paste, drop, or file picker.
 
 3. **Let your agent fix and push the next revision**
@@ -94,8 +96,15 @@ Verify the installation:
 
 ```bash
 pinboard --version
-pinboard status
+pinboard status --json
 ```
+
+The installer leaves running servers alone. Batch preview and publish require `batch-v1` in
+`health.capabilities`, even when the CLI and server versions match. If it is missing, wait
+until shared sessions are idle. For a standalone daemon, run `pinboard stop && pinboard start`
+after installation. If a service manager owns the server, restart it through that manager.
+Installers that manage a service should finish replacing all runtime files before starting
+it, then verify `batch-v1` with `pinboard status --json` or `GET /api/health`.
 
 ---
 

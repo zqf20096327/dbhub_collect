@@ -7,6 +7,7 @@ To accomplish this, A.I. is used throughout the development project, including t
 <p align="center">
   <a href="https://github.com/nanoMMO/nanoMMO/releases/latest"><img src="https://img.shields.io/github/v/release/nanoMMO/nanoMMO?style=for-the-badge&amp;label=Download&amp;color=e8553e" alt="Download the latest release"></a>
   <a href="https://nanommo.github.io/play/"><img src="https://img.shields.io/badge/LIVE-Web%20Client-2ea44f?style=for-the-badge" alt="LIVE Web Client"></a>
+  <a href="https://discord.gg/VN4FYCXth5"><img src="https://img.shields.io/badge/Discord-Join%20the%20chat-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join the chat on Discord"></a>
 </p>
 
 <p align="center">
@@ -14,8 +15,7 @@ To accomplish this, A.I. is used throughout the development project, including t
   <a href="docs/networking.md">Explore the architecture</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="https://www.youtube.com/playlist?list=PLJcOiy0pkaG4">Watch the series</a> ·
-  <a href="https://nanommo.github.io">Website</a> ·
-  <a href="https://nanommo.github.io/nanoMMO/">Documentation</a>
+  <a href="https://nanommo.github.io">Website and documentation</a>
 </p>
 
 <div align="center">
@@ -28,7 +28,8 @@ To accomplish this, A.I. is used throughout the development project, including t
   <a href="https://github.com/nanoMMO/nanoMMO/actions/workflows/ci.yml"><img src="https://img.shields.io/github/check-runs/nanoMMO/nanoMMO/main?nameFilter=sanitize%20%28asan%29&amp;label=ASan%20%2B%20UBSan" alt="AddressSanitizer and UBSan"></a>
   <a href="https://github.com/nanoMMO/nanoMMO/actions/workflows/ci.yml"><img src="https://img.shields.io/github/check-runs/nanoMMO/nanoMMO/main?nameFilter=sanitize%20%28tsan%29&amp;label=TSan" alt="ThreadSanitizer"></a>
   <a href="https://github.com/nanoMMO/nanoMMO/actions/workflows/ci.yml"><img src="https://img.shields.io/github/check-runs/nanoMMO/nanoMMO/main?nameFilter=fuzz&amp;label=fuzzing" alt="Fuzzing"></a>
-  <a href="https://nanommo.github.io/nanoMMO/coverage/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fnanommo.github.io%2FnanoMMO%2Fcoverage%2Fbadge.json" alt="Coverage"></a>
+  <a href="https://huggingface.co/nenuadrian"><img src="https://img.shields.io/badge/Hugging%20Face-trained%20models-FFD21E?logo=huggingface&amp;logoColor=black" alt="The trained models on Hugging Face"></a>
+  <a href="https://nanommo.github.io/coverage/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fnanommo.github.io%2Fcoverage%2Fbadge.json" alt="Coverage"></a>
 </div>
 
 Long-term questions:
@@ -81,8 +82,8 @@ Long-term questions:
     <td width="50%" align="center"><a href="docs/screens/scorched-earth.webp"><img src="docs/screens/scorched-earth.webp" alt="Scorched Earth blows up around Adrian"></a><br><sub>Scorched Earth blows up around Adrian</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/screens/sigma-cut.webp"><img src="docs/screens/sigma-cut.webp" alt="Gawain cuts a Σ in the air with a greatsword, the first of three sword skills shaped after Greek letters"></a><br><sub>Gawain cuts a Σ in the air with a greatsword, the first of three sword skills shaped after Greek letters</sub></td>
-    <td width="50%" align="center"><a href="docs/screens/whirlwind.webp"><img src="docs/screens/whirlwind.webp" alt="Whirlwind catches a circle of skeletons"></a><br><sub>Whirlwind catches a circle of skeletons</sub></td>
+    <td width="50%" align="center"><a href="docs/screens/omega-cut.webp"><img src="docs/screens/omega-cut.webp" alt="Gawain cuts an Ω in the air with a greatsword, one of two sword skills shaped after Greek letters"></a><br><sub>Gawain cuts an Ω in the air with a greatsword, one of two sword skills shaped after Greek letters</sub></td>
+    <td width="50%" align="center"><a href="docs/screens/constellation.webp"><img src="docs/screens/constellation.webp" alt="Nimue strikes the Bone Colossus from six places with Constellation, which joins them with stars"></a><br><sub>Nimue strikes the Bone Colossus from six places with Constellation, which joins them with stars</sub></td>
   </tr>
   <tr>
     <td width="50%" align="center"><a href="docs/screens/world-boss.webp"><img src="docs/screens/world-boss.webp" alt="The Bone Colossus charges at a player in the desert of the Ashlands"></a><br><sub>The Bone Colossus charges at a player in the desert of the Ashlands</sub></td>
@@ -155,8 +156,15 @@ has the full list).
 ## Get started
 
 [Getting started](docs/getting-started.md) goes from a clone to playing, a step at a time, on macOS
-and Ubuntu 24.04, with what each error means. The short version takes you as far as the login
-server.
+and Ubuntu 24.04, with what each error means. A coding agent can take you through it, whether you
+want to play, run a server or contribute, once you give it this prompt.
+
+```text
+Set up nanoMMO with me from https://github.com/nanoMMO/nanoMMO
+and read skills/nanommo/SKILL.md first.
+```
+
+The short version takes you as far as the login server.
 
 ```bash
 git clone https://github.com/nanoMMO/nanoMMO.git
@@ -220,16 +228,17 @@ The game and the systems around it are open to read, from the messages a client 
 reasons behind each design choice.
 
 <p align="center">
-  <a href="docs/screens/architecture.webp"><img src="docs/screens/architecture.webp" alt="The architecture in columns. The desktop client, the bots and the browser client through its WebSocket gateway reach the login server and the worlds Ember and Frost over protobuf on TLS, TCP and UDP. The servers share Redis and Consul and keep players in MySQL, which the saver fills from Redis, while the recorder sends events to ClickHouse. Prometheus, Alloy, Pyroscope, Alertmanager, Loki and Tempo watch it all for Grafana's dashboards, beside mvGPT, which writes the stories, and smollerGraph, which checks the content"></a><br>
+  <a href="docs/screens/architecture.webp"><img src="docs/screens/architecture.webp" alt="The architecture in columns. The desktop client, the bots and the browser client through its WebSocket gateway reach the login server, the worlds Ember and Frost and the Campus Martius of both over protobuf on TLS, TCP and UDP. The servers share Redis and Consul, pass their chat on through a stream in Redis, and keep players in MySQL, which the saver fills from Redis, while the recorder sends events to ClickHouse. Prometheus, Alloy, Pyroscope, Alertmanager, Loki and Tempo watch it all for Grafana's dashboards, beside mvGPT, which writes the stories, and smollerGraph, which checks the content"></a><br>
   <sub>The clients, the servers and what runs beside them, as <code>compose.yaml</code> runs them</sub>
 </p>
 
 - [Networking](docs/networking.md) explains how clients and servers exchange game messages.
+- [Anti-cheat](docs/anti-cheat.md) lists what the servers check and what a modified client gets when it breaks a rule.
 - [Saving players](docs/saving.md) follows player data through Redis and MySQL.
 - [Code style and checks](docs/checks.md) covers tests, static analysis, sanitizers and fuzzing.
 - [Patterns in the code](docs/patterns.md) lists the design patterns that the code follows, with the book chapters and articles that explain them.
 - [Algorithms in the code](docs/algorithms.md) lists the algorithms and data structures from Sedgewick and Wayne's *Algorithms, 4th Edition* that the code uses, with links to the book's site.
-- [AI](docs/ai/README.md) covers the storyteller, the reinforcement learning that taught a spider to walk, and the plan for agents that change a world as it runs.
+- [AI](docs/ai/README.md) covers the storyteller, the reinforcement learning that taught a spider to walk, and the plan for agents that change a world as it runs. The [trained models](docs/ai/models.md) are on Hugging Face.
 - [Architecture decisions](docs/decisions/README.md) record the choices behind the game and their trade-offs.
 - [Postmortems](docs/postmortems/README.md) document failures and what was learned from them.
 
@@ -258,7 +267,7 @@ playing on two worlds.
 
 ## Catalog preview
 
-[Explore the full catalogue](https://nanommo.github.io/about/#in-the-game) to see the skills in motion and inspect the maps up close.
+[Explore the full catalogue](https://nanommo.github.io/catalogue/) to see the skills in motion and inspect the maps up close.
 
 ### Items
 
@@ -442,6 +451,11 @@ Pull requests are welcome, whether they fix a bug, add a test or bring a feature
 to have. [CONTRIBUTING.md](CONTRIBUTING.md) lists where to find a small task, shows how to add a
 monster with the game open and without a compiler, and says what happens to a pull request once you
 open it.
+
+### Contributors
+
+- [ak5352](https://github.com/ak5352), [pull requests](https://github.com/nanoMMO/nanoMMO/pulls?q=is%3Apr+author%3Aak5352)
+- [nenuadrian](https://github.com/nenuadrian), [pull requests](https://github.com/nanoMMO/nanoMMO/pulls?q=is%3Apr+author%3Anenuadrian)
 
 ## Licence
 

@@ -9,6 +9,7 @@ SQL Server Express Edition has no SQL Server Agent, and for anything less than E
 - **Backing up** your databases on a schedule (FULL, DIFF and LOG), with checksums, to a shared backup folder. That includes the system databases (master, model, msdb) and databases in SIMPLE recovery, so one tool covers every database.
 - **Log shipping** to one or more secondary servers, keeping an up-to-date copy of the database.
 - **Failing over** your databases to a secondary replica if the primary server needs maintenance or has failed, directly from the dashboard.
+- **Moving a database** to another server, with a short interruption at a time you choose.
 - **Test restores**: on a schedule, restoring your newest backups on another server to prove they work, timing it, and optionally checking the copy for corruption.
 - **Alerting** (using [Pushover](https://pushover.net/)) when a managed server goes down or something needs your attention.
 - **Webhooks**: calling a URL of your choice when a server or the backup share has been unreachable for a while, for example to start an automation.
@@ -39,6 +40,8 @@ SQL Server Express Edition has no SQL Server Agent, and for anything less than E
 - [SQL Server requirements](#sql-server-requirements)
 - [How it works](#how-it-works)
 - [Failover, step by step](#failover-step-by-step)
+- [Moving a database to another server](#moving-a-database-to-another-server)
+- [Pinned backups](#pinned-backups)
 - [Test restores](#test-restores)
 - [Jobs](#jobs)
 - [Webhooks](#webhooks)
@@ -83,10 +86,13 @@ Mostly-On is published as a container image, `ghcr.io/strdco/mostly-on`. The dem
 
    | Field | Value |
    |---|---|
-   | Name / Host | `sql1`, `sql2` or `sql3` |
+   | Host | `sql1`, `sql2` or `sql3` |
    | SQL login | `mostly_on` |
-   | SQL password | your `MOSTLY_ON_SQL_PASSWORD` |
+   | Password | your `MOSTLY_ON_SQL_PASSWORD` |
+   | Display name | `sql1`, `sql2` or `sql3` (filled in from the host) |
    | Shared backup folder, as this SQL Server sees it | `/var/opt/mssql/backup` |
+
+   The last step, the setup script, is already done on the demo servers.
 
 - [ ] Connect to one of the SQL Server containers with SSMS or your tool of choice (localhost, ports 14331, 14332 or 14333) and create a database. It will appear on the **Overview** page, under your server's **Not managed** list.
 - [ ] Click the database's on/off toggle switch, and follow the on-screen instructions to manage the database. This starts the process of backing up the database.
@@ -141,7 +147,7 @@ A log-shipped database has one folder, whichever server is its primary. A **back
 
 ![One shared backup folder on a file server or NAS. Mostly-On sees it as /backup, sql1 (SQL Server in a Linux container) as /var/opt/mssql/backup, and sql2 (SQL Server on Windows) as a UNC path. sql1 writes backups to it, sql2 reads and restores them, and Mostly-On creates folders and deletes expired backups.](docs/images/shared-backup-folder.png)
 
-**The folder can have a different path on each machine.** When you register a server, you tell Mostly-On where the folder is *as that SQL Server sees it*. This is important when your database server runs in a container where, for example, `/var/opt/mssql/backup` might map to an SMB share. If the controller has it somewhere other than what you've configured as `BACKUP_ROOT`, set that path on the server too.
+**The folder can have a different path on each machine.** When you register a server, you tell Mostly-On where the folder is *as that SQL Server sees it*. This is important when your database server runs in a container where, for example, `/var/opt/mssql/backup` might map to an SMB share. If the controller has it somewhere other than what you've configured as `BACKUP_ROOT`, set that path on the server too (on its page, **Edit**, **Backup folders**).
 
 **Who needs access.** Everything that uses the folder must be able to create folders and files in it, and to read and delete what the others wrote:
 
@@ -151,6 +157,30 @@ A log-shipped database has one folder, whichever server is its primary. A **back
 When that isn't the case, backups fail with *Operating system error 5 (Access is denied)*, or Mostly-On logs that it could not delete old backup files.
 
 To set it up, NFS or SMB, follow the [setup guides](#deploying).
+
+### Backup files that are hidden in Windows
+
+When SQL Server on Linux (in a container or installed) backs up to an SMB share, the finished file can end up with the *hidden* attribute. File Explorer then doesn't show it by default, so the folder looks empty, while `ls` on Linux lists the file as usual. The backup itself is fine, and restores work.
+
+It comes from how the file is written: SQL Server writes the backup under a temporary name, gives it its final name, and deletes the temporary one. Linux's SMB client can mark a file as hidden when it deletes it, and here both names are the same file.
+
+Mostly-On clears the attribute a few seconds after each backup it takes. That needs the share mounted in the Mostly-On container (`SHARE_ACCESS=filesystem`, the default). It doesn't touch older files, and it can't do it with [`SHARE_ACCESS=sql`](#reaching-the-share-through-sql-server). To clear those yourself, run this on Windows:
+
+```bat
+attrib -H \\fileserver\sqlbackup\*.bak /S
+attrib -H \\fileserver\sqlbackup\*.trn /S
+```
+
+or this on a Linux machine that has the share mounted with SMB (it needs the `attr` package):
+
+```sh
+# Is this file hidden? 0x22000000 means yes, 0x20000000 means no.
+getfattr -n user.cifs.dosattrib -e hex /mnt/sqlbackup/Sales/FULL/<file>.bak
+
+# Clear it on every backup file:
+sudo find /mnt/sqlbackup -type f \( -name '*.bak' -o -name '*.trn' \) \
+  -exec setfattr -n user.cifs.dosattrib -v 0x20000000 {} +
+```
 
 ---
 
@@ -173,6 +203,8 @@ Mostly-On sends only the path **relative** to the shared folder (`Sales/LOG/Sale
 **Why a second certificate.** `xp_create_subdir` and `xp_delete_file` only run for members of `sysadmin`, even inside a procedure signed with `CONTROL SERVER`. With `SHARE_ACCESS=sql`, and only then, the setup script therefore signs `create_folder` and `delete_backup_file`, and only those two, with a second certificate, `mostly_on_files`, whose login is in `sysadmin`. Its private key is removed right after signing, both procedures call no other module and no dynamic SQL, they accept only the relative path in Mostly-On's own form, and `xp_delete_file` also refuses any file that is not a SQL Server backup. Mostly-On's own login still has no server role.
 
 **Free space of the share.** With `SHARE_ACCESS=sql` it is not read: the controller has no mount, and the SQL Servers have no supported way to read the free space of a share.
+
+**Hidden files on an SMB share.** Backups written by SQL Server on Linux can be hidden when you look at the share from Windows. With `SHARE_ACCESS=sql`, Mostly-On can't clear that, because SQL Server has no supported way to change a file's attributes. The backups work as usual; see [Backup files that are hidden in Windows](#backup-files-that-are-hidden-in-windows) for how to clear it yourself.
 
 **Full share, on any server.** When a backup fails because its destination is full (error 3202 with *There is not enough space on the disk* or *No space left on device*), Mostly-On raises a *Backup share full* alert for that server, next to the backup's own failure. With `SHARE_ACCESS=sql` it is the only warning about a full share, and it clears once those backups succeed again.
 
@@ -199,6 +231,7 @@ Everything is set through environment variables (see `.env.example`). Everything
 | `ADMIN_USER` | | `admin` | The first user's name (see `ADMIN_PASSWORD_HASH`). |
 | `PUBLIC_URL` | | `http://localhost:8080` | The address people use to reach the dashboard. Used for the cross-site request check and for links in notifications. |
 | `COOKIE_SECURE` | | on for `https://` | Mark the login cookie Secure. |
+| `TRUST_PROXY` | | `0` | How many reverse proxies are in front of Mostly-On, usually `1`. Mostly-On then reads each person's own address from `X-Forwarded-For`, so that people behind the proxy don't share one limit on failed logins. Leave it at `0` without a proxy. See [HTTPS](setup/mostly-on-container.md#7-recommended-https). |
 | `SESSION_TTL_HOURS` | | `12` | How long a login lasts. |
 | `TZ` | | `UTC` | Time zone for schedule times such as "daily at 01:30". |
 | `LOG_LEVEL` | | `info` | `debug`, `info`, `warn` or `error`. Logs are JSON lines on stdout. |
@@ -243,7 +276,7 @@ What that means in practice:
 - **They can still do what failover needs.** That includes overwriting a database and taking one offline, which is the job itself. The procedures accept **every user database on the server**, not only the ones Mostly-On manages. Whoever controls Mostly-On (its dashboard, or its SQL login) can therefore disrupt any user database on the server; protect both accordingly.
 - **Database owners are kept.** A restored database would otherwise belong to Mostly-On's login. When a copy is brought online at failover, it gets its original owner back if that login exists on the server: matched by SID first, then by name. If neither exists, it gets `sa`, and an event tells you how to fix it; a later failover to that server gives it back to its owner once the login exists. Any other database (one that Mostly-On didn't restore or hand to `sa` itself) always keeps its owner.
 
-Each [setup guide](#deploying) ends with the same steps: create a login for Mostly-On, register the server, then download its setup script on the server's page (under **Setup**) and run it as a sysadmin. Running the setup again is always safe.
+Each [setup guide](#deploying) ends with the same steps: create a login for Mostly-On, register the server, then download its setup script (the last step of registering it, or the **Setup** button at the top of the server's page) and run it as a sysadmin. Running the setup again is always safe.
 
 The **Servers** page shows whether each server is ready. A new version of Mostly-On may need a newer script, and so does changing a server's backup folder or undo-file folder in Mostly-On (the helper procedures only use the folders the script was run with), or switching to `SHARE_ACCESS=sql`. The page (and an alert) will tell you, and backups and failovers on that server will wait until you have run it again. The template is [`sql/mostly-on-helpers.sql`](sql/mostly-on-helpers.sql); review it before you run it.
 
@@ -255,7 +288,7 @@ The **Servers** page shows whether each server is ready. A new version of Mostly
 
 - **Compression.** Backups are compressed where the SQL Server edition allows: Enterprise, Standard and Developer Edition. Express and Web Edition can't create compressed backups. Every edition can restore both, and a backup chain can mix them, like after a failover between a Standard and an Express server.
   - On SQL Server 2022 and later, the server's `backup compression algorithm` setting applies. If you set it to `QAT_DEFLATE`, every server that restores those backups needs Intel QAT set up (software mode is enough, but it isn't available on Linux), or its restores will fail with error 17441.
-- At most **2 backup/restore operations run at a time** on each SQL Server. Change this default under Settings (**SQL Servers connections**), or give a server a custom value (server, **More options**).
+- At most **2 backup/restore operations run at a time** on each SQL Server. Change this default under Settings (**SQL Servers connections**), or give a server a custom value (on the server's page, **Edit**).
   - Health checks and other short queries have their own connections and never wait, so a busy server is never reported unreachable.
   - Failovers and rollbacks never wait. A scheduled backup or a restore that is still waiting when a failover or rollback needs its database gives way, and runs again later.
 - **Shipping.** After every log backup, each secondary restores it (`WITH NORECOVERY`, or `STANDBY` for a readable copy). Readers of a readable copy are forcibly disconnected when a restore happens. The "behind" number on the dashboard shows how far the replica has been restored.
@@ -273,8 +306,9 @@ The **Servers** page shows whether each server is ready. A new version of Mostly
   - Only a readable (STANDBY) copy can be queried. Readers are forcibly disconnected at every restore. To prevent this, press **Pause sync**.
 
   ![With a 60-minute delay and log backups every 15 minutes, a delayed secondary is always between 60 and 75 minutes old](docs/images/delayed-secondary.png)
-- **Retention.** Old backup files are deleted after the number of days you define (Settings), per backup type; a database can have its own, overriding, values. Files required by a secondary are always kept even after the retention period. Backups from dropped databases are subject to the same retention policies. A database you stop managing yourself keeps its files until you delete them.
+- **Retention.** Old backup files are deleted after the number of days you define (Settings), per backup type; a database can have its own, overriding, values. Files required by a secondary are always kept even after the retention period, and so are [pinned backups](#pinned-backups). Backups from dropped databases are subject to the same retention policies. A database you stop managing yourself keeps its files until you delete them.
 - FULL backups are always kept at least as long as DIFF and LOG backups, as those would be useless without the FULL they build on; Mostly-On will refuse settings that would break this rule.
+- **Descriptions.** When a name like `md_01` doesn't tell you what a database is, press **Add description** on the database's page and write it down: the customer, say. An **(i)** next to the database's name on the Overview and on the server's page then shows it as a tooltip. A database dropped and created again under the same name starts without one.
 - **Alerts.** Mostly-On alerts you once when a problem starts, then reminds you every few hours while it lasts, and sends one notice when it is resolved. Alerts cover:
   - a server is unreachable;
   - a database is not in the state it should be (not while a database on a server with automatic management is gone: that is a drop, most likely, and an event says so);
@@ -285,7 +319,8 @@ The **Servers** page shows whether each server is ready. A new version of Mostly
   - an old primary is out of sync, or is accepting writes (split brain);
   - a failover or other operation failed;
   - a [test restore](#test-restores) failed, or CHECKDB found corruption in it;
-  - free space is low on the backup share, or in a server's data drive (see **Disk space** below);
+  - free space is low on the backup share, or in a server's data drive, or that drive will be full within 7 days (see **Disk space** below);
+  - a database is about to reach the size limit of SQL Server Express (see **Size limit** below);
   - a server's TLS certificate expires in less than 7 days, or has expired. The reminder for this one comes once a day. The **Servers** list shows the most pressing thing about each server's encryption, and the server's page all of it: whether the connection is encrypted, who issued the certificate, whether its name matches, and how long it is valid. SQL Server's own self-signed certificate shows in amber but raises no alert: it is valid for 30 years and renewed at every start.
 
   ![With log backups every 15 minutes, a secondary is normally up to 15 minutes old. With an alert threshold of 10 minutes, Mostly-On alerts once it is more than 25 minutes old](docs/images/alert-threshold.png)
@@ -296,6 +331,10 @@ The **Servers** page shows whether each server is ready. A new version of Mostly
   - The **no log backups** warning stays: switch such a database to SIMPLE recovery instead.
   - A read-only database marked this way is warned about again if it becomes writable, and managing a database removes its mark.
 - **Disk space.** Mostly-On watches the free space on the backup share (as the controller sees it; not with `SHARE_ACCESS=sql`, see [Reaching the share through SQL Server](#reaching-the-share-through-sql-server)) and on each server's data and log volumes (`sys.dm_os_volume_stats`). It turns amber below 10 GB or 10% free, whichever is larger, and red below 2 GB or 5%; on a small volume, at half and a quarter at most. Both raise an alert. On the Overview, a database with files on a low volume shows a **disk space** chip, and so does its server; the server's page lists every volume.
+  - A data or log volume is also amber when it will be full **within 7 days** at the rate it has grown lately, however much is free now. That needs 3 to 4 days of history first. It is not done for the backup share: that one grows until the retention period has passed, and then levels out.
+- **Size limit.** SQL Server Express allows 10 GB of data files per database (50 GB from SQL Server 2025). Log files don't count. Mostly-On alerts you when a database will reach that **within 14 days** at the rate it has grown lately (which needs a week of history), or is at 95% of it already, and shows a **size limit** chip on the Overview. This covers databases Mostly-On does not manage, and databases on other editions with a secondary on Express.
+  - It counts the size of the files, which is what SQL Server limits. There may still be free space inside them.
+  - Growth means growth in both halves of the period Mostly-On looks back on (28 days for databases, 14 for volumes), so restoring a large database once does not raise an alert.
 - **Crash safety.** Every multi-step job (failovers, adding or reinitializing a secondary) is recorded step by step. After a restart, an interrupted job is never continued on its own: **Problems now** on the Activity page shows exactly where it stopped, what to check, and offers **Resume** or **Mark resolved**.
 
   ![Problems now on the Activity page with an interrupted "Add secondary" of ActivityDemo: the FULL backup and the preparation of sql2 done, the restore of the FULL on sql2 interrupted at 10 percent, two steps pending, and the buttons Resume and Mark resolved](docs/images/activity-interrupted.png)
@@ -312,7 +351,7 @@ On servers where databases are more frequently created and dropped, **Manage dat
 - **New databases are managed by themselves.** A user database is managed a minute after it appears, so an application has time to set it up (switch it to FULL recovery, for example). Turning it on also manages the user databases already on the server that Mostly-On does not manage yet; the dialog lists them first.
 - **Databases are log-shipped to the server you choose.** A database in FULL recovery gets a secondary once its first FULL backup has completed. Databases not in FULL recovery are backed up only.
 - **Servers are paired.** Configuring sql1 to automatically ship to sql2 will also set sql2 to ship back to sql1. This is relevant in case of a failover, in which case the primary and secondary roles will reverse.
-- **Dropped databases stop being managed.** A managed database that has been gone from its server for 30 minutes (Settings, **Monitoring**) is no longer managed. Until then, the Overview shows it as **dropped**, with no alerts or backups. Backups are kept until the retention policy removes them. A database dropped and created again under the same name counts as a new database.
+- **Dropped databases stop being managed.** A managed database that has been gone from its server for 30 minutes (Settings, **Monitoring**) is no longer managed. Until then, the Overview shows it as **dropped**, with no alerts or backups. Backups are kept until the retention policy removes them. Pinned backups stay until you delete the files yourself. A database dropped and created again under the same name counts as a new database.
 - **What it leaves untouched:** System databases, a database with the name of a log-shipped database on another server (a log-shipped name is taken on every server), and databases you stopped managing yourself (until you manage them again). Databases you manage by hand never get a secondary automatically.
 
 ---
@@ -369,6 +408,35 @@ For server maintenance, you can fail over all log-shipped databases by clicking 
 - If the chosen server runs a newer SQL Server version, the old server cannot receive its log backups afterwards; the dialog warns about this per database.
 - If one failover is unsuccessful, the rest will wait; you can resume the batch when the problem is fixed.
 
+## Moving a database to another server
+
+To take a database to another server for good, press **Move…** on the database's page and choose the server. Mostly-On does what you would otherwise do by hand (add a secondary, fail over, remove the old primary) as one job:
+
+1. Copies the database to the new server [from a backup](#which-backup-a-copy-starts-from), and restores the log backups taken since. The database stays in use, and new log backups keep the copy up to date.
+2. Waits for the switch, if you asked for that.
+3. Takes a log backup and restores it on the new server, so that little is left to copy.
+4. Switches over: a failover [with a tail-log backup](#with-a-tail-log-backup-no-data-lost), so nothing is lost. Users are disconnected during this step only.
+5. Once the database is online on the new server, drops the old copy, or keeps it as a secondary.
+
+You choose **when to switch over**: as soon as the copy is ready, at a set time (within 14 days), or when you press **Switch over now** on the database's page. While it waits you can also **cancel**: the database stays where it is, and the copy the move made is dropped. Restarting Mostly-On doesn't end the wait. But if the copy isn't ready at the set time, or Mostly-On isn't running then, the move doesn't switch over later by itself: more than 10 minutes late, it stops, and you decide when to resume it.
+
+The dialog checks the new server first: that it runs the same or a newer SQL Server version, has room for the files, doesn't already have a database with that name, and that the data files fit the size limit if it runs Express Edition.
+
+- **What moves along:** the database's schedules, retention, jobs and other settings in Mostly-On. Its other secondaries follow the new server.
+- **What doesn't:** logins, SQL Server Agent jobs, linked servers, and your applications' connection strings. Create the logins on the new server before the switch, and point the applications there after it.
+- **Moving to a newer version is an upgrade.** The database can't go back to the older version afterwards, so the old copy can't be kept as a secondary.
+- **FULL recovery only.** Databases that are managed as backups only (like those in SIMPLE recovery) can't be moved this way, because the last changes are copied with log backups.
+
+### Which backup a copy starts from
+
+When you move a database, add a secondary or reinitialize one, the dialog says which backup the copy starts from. **Automatic** picks the quickest way:
+
+- **The backups already taken** (the newest FULL, its newest DIFF, and the log backups since), if restoring the DIFF and the log backups takes no longer than the last FULL took to back up, or less than half a minute. This puts no extra load on the primary.
+- **A new DIFF backup** on top of the newest FULL, if there are too many or too large log backups to restore. The DIFF replaces them all.
+- **A new FULL backup**, if there is no FULL yet, a backup file is missing, another tool took a log backup that Mostly-On doesn't have, or the newest DIFF is already more than half the size of the FULL.
+
+The estimate counts the number of log backups as well as their size, because each file takes a moment to restore however small it is. Mostly-On uses the times it has measured on that server. To choose yourself, open **More…** in the dialog.
+
 ## Restoring to a point in time
 
 Someone deleted the wrong rows at 14:03? On the database's page, press **Restore…**, pick the point in time (type the date and time to the second, in your browser's time zone, or drag the slider across the restorable range) and choose what to do. The dialog shows the points in time you can restore to, depending on the recovery model and what backups are available. The slider's last stop is **Now**: the copy then holds every change up to when you press **Restore**, however long the dialog was open.
@@ -394,6 +462,32 @@ The tail-log backup and the other backups from after the point in time stay on t
 Click the **Remove** button on a server to stop managing it.
 
 A removed server is no longer contacted or listed, and nothing on the SQL Server itself is changed. The backups it took stay usable until retention deletes them. Registering a server under the same name later brings its record back, with the new connection details.
+
+---
+
+## Pinned backups
+
+Some databases need to go back to the same known state now and then: a test environment between test rounds, or any database if an upgrade goes wrong. Pin a FULL backup, and Mostly-On keeps it until you unpin it, however old it gets. Putting the database back to it takes one button, with no point in time to choose.
+
+**To pin a backup**, on the database's page:
+
+- **Backup**, **Full backup (pinned)…** takes a new one now. Give it a name if you like, such as *Before release 4.2*.
+- Or turn on the **Pinned** switch of a FULL backup you already have: **Show more…**, *Backup history*. Choose **Full backups only** there if log backups crowd the list.
+
+**To restore one**, press **Restore…** next to it under *Pinned backups*, and type the database's name to confirm. The database goes back to exactly that backup.
+
+> [!WARNING]
+> Restoring a pinned backup replaces the database: **every change made since that backup disappears**, and everyone using the database is disconnected. To be able to come back to how it is now, take another pinned backup first.
+
+- **Checked first.** Mostly-On makes sure the file is there, is the backup it took, and can be read by that server before it disconnects anyone.
+- **Secondaries follow.** They are restored to the same backup, then carry on with the next log backup.
+- **Any user database,** also one in SIMPLE recovery that is otherwise only backed up. In FULL recovery, a tail-log backup is taken first, as in a rollback. In SIMPLE recovery there are no log backups, so the changes made since the last FULL backup are not in any backup.
+- **As often as you like,** and in any order: after going back to an older pinned backup, you can still go forward to a newer one.
+- **FULL backups only.** For any other moment, use [Restore…](#restoring-to-a-point-in-time).
+- **System databases** can be pinned, but Mostly-On never restores them.
+- A pinned backup of an earlier database with the same name (dropped and created again) is kept, but has to be restored by hand.
+
+Unpinning deletes nothing by itself: the backup is subject to retention again, so an old one goes at the next clean-up.
 
 ---
 
@@ -572,6 +666,7 @@ The integration suite uses those three files too. It starts its own isolated com
 10. Switch the log-shipped database to BULK_LOGGED recovery: an alert says that it gets no log backups. Back in FULL recovery, shipping catches up and the alert resolves.
 11. Back up master on both servers and a SIMPLE database (backups only): each server gets its own folder, LOG backups are skipped until the database is in FULL recovery, and secondaries and restores are refused.
 12. Turn on automatic management for sql1, shipping to sql2, and check that sql2 is paired back. A new database on each server is managed and shipped to the other. Drop one: no alert while it is gone, then it is no longer managed, its copy on the secondary is dropped and its backup files are still there. Created again, it is managed again. The compose test file shortens the waits (`MOSTLY_ON_TEST_AUTO_SECONDS`).
+13. Move a database to the other server, starting from the backups already taken: the copy has every log backup before it counts as ready, and the database stays in use while the move waits, also across a controller restart; after the switch every row is there and the old copy is gone. Move it back from a new DIFF, and keep the old copy as a secondary. Take a log backup outside Mostly-On, and check that a third move takes a new FULL by itself; cancel it: only its copy is dropped.
 
 The complete test takes several minutes. Set `IT_KEEP=1` to leave the stack running afterwards for a look around, and `IT_REUSE=1` to rerun against it.
 
@@ -594,7 +689,7 @@ This is a mixed list of intentional design choices and possible future improveme
 - **Old undo files of readable secondaries stay behind.** A readable (STANDBY) copy needs an undo file (`.tuf`) in its standby folder, which is the server's data folder unless you set another one. Each time such a copy starts over (it is added, reinitialized or rolled back, or switched to readable), Mostly-On gives it a new undo file, `<database>.<date and time>.tuf`, and the previous one stays in the folder.
   - Why: SQL Server refuses to overwrite an undo file left behind by an earlier copy unless the login is a sysadmin (error 3441, "its standby file was inaccessible"), and nothing inside SQL Server can delete it.
   - The files are small. You can delete old ones by hand, but never the one the copy uses now: it is the one changed most recently, because it is rewritten at every restore. Deleting the file in use makes the next restore fail.
-- **Backups-only databases are never restored by Mostly-On.** Restore them by hand from their `<database>@<server>` folder. Restoring master needs the SQL Server started in single-user mode; see Microsoft's documentation.
+- **Backups-only databases have no point-in-time restore.** Mostly-On only restores their [pinned backups](#pinned-backups), and never a system database. Restore anything else by hand from their `<database>@<server>` folder. Restoring master needs the SQL Server started in single-user mode; see Microsoft's documentation.
 - **model usually gets LOG backups every 5 minutes.** On most editions model is in FULL recovery, so that new databases start in FULL recovery too. Its log backups are tiny; switch its LOG schedule off on its page if you don't want them. Don't switch model to SIMPLE recovery: new databases would start in SIMPLE.
 - **A log-shipped name is taken on every server.** A log-shipped database is one database on every server, so a database with the same name on another server cannot be managed, not even as backups only.
 - **A test restore's time is the restore's own, but not alone on the server.** Two test restores never overlap, but backups, log shipping restores and CHECKDB of other databases on that server can still slow it down.

@@ -3,8 +3,8 @@
 [![Release](https://img.shields.io/github/v/release/dgahagan/shelf)](https://github.com/dgahagan/shelf/releases)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dangahagan/shelf)](https://hub.docker.com/r/dangahagan/shelf)
 [![CI](https://github.com/dgahagan/shelf/actions/workflows/test.yml/badge.svg)](https://github.com/dgahagan/shelf/actions/workflows/test.yml)
-[![Unit tests](https://img.shields.io/badge/unit%20tests-27656%20passing-brightgreen)](https://github.com/dgahagan/shelf/actions/workflows/test.yml)
-[![E2E tests](https://img.shields.io/badge/e2e%20tests-2205%20passing-brightgreen)](https://github.com/dgahagan/shelf/actions/workflows/test.yml)
+[![Unit tests](https://img.shields.io/badge/unit%20tests-28128%20passing-brightgreen)](https://github.com/dgahagan/shelf/actions/workflows/test.yml)
+[![E2E tests](https://img.shields.io/badge/e2e%20tests-2362%20passing-brightgreen)](https://github.com/dgahagan/shelf/actions/workflows/test.yml)
 [![License: AGPL-3.0](https://img.shields.io/github/license/dgahagan/shelf)](LICENSE)
 [![Translation status](https://hosted.weblate.org/widget/shelf-library/svg-badge.svg)](https://hosted.weblate.org/engage/shelf-library/)
 
@@ -236,6 +236,7 @@ each option before anything is sent.
 - **Valuation report** — location-grouped, print-ready report of your collection's list-price value for insurance documentation ([print view](screenshots/valuation-report-print.png)); prices via ISBNdb
 - **Price alerts** — Shelf checks the list price of wishlisted books nightly through ISBNdb and sends each library's owners and members a digest when one drops past your threshold; list price, not used-market price. See [Price alerts](docs/user-guide/wishlist-and-store-mode.md#price-alerts)
 - **Buy links** — wishlisted books and the missing volumes of a series can show Bookshop.org and Amazon links carrying your own affiliate tags, and an untagged Open Library link that supports the Internet Archive; Shelf earns nothing, and nothing shows until you enter a tag or tick Open Library under Settings → Library → Buy links. See [Buy links](docs/user-guide/wishlist-and-store-mode.md#buy-links)
+- **Custom links** — add your own "look it up" links to every item page, such as your public library or another app you host, with the title, author or ISBN filled in. See [Custom links](docs/user-guide/settings.md#custom-links)
 - **Display currency** — pick from 20 currencies under Settings → Collection and every value surface follows. This is formatting, not conversion: Shelf never converts amounts between currencies, so the figure ISBNdb returns is the figure shown
 - **CSV import/export** — bulk operations and backups
 - **Portable archive** — export your whole collection as a single zip (items, tags, the location tree, game platforms, series, your reads, checkouts, physical copies, private items, **and your cover art**) and merge it back into a Shelf instance that reads the archive's format version without refetching a single cover. No credentials or instance-specific data are included, so it's the safe way to move servers or hand your library to someone else — unlike a database backup, which carries password hashes and encrypted API keys but no covers at all. Importing previews first: you see how many items are new, how many are already yours, how each duplicate was matched (exactly on ISBN or UPC, or heuristically on title and author), and you can leave parts of the archive out before anything is written. Trash travels too: what you deleted arrives in Trash on the other side, with its deletion date, and an import never moves a live item to Trash
@@ -338,7 +339,7 @@ Shelf queries free, public APIs to look up book and game information — no API 
 
 | Source | What it provides | API key required? |
 |--------|-----------------|-------------------|
-| [Deutsche Nationalbibliothek](https://portal.dnb.de) | German (978-3) ISBNs, consulted before the rest: title, author, publisher, year, language; cover art | No |
+| [Deutsche Nationalbibliothek](https://portal.dnb.de) | German (978-3) ISBNs, consulted before the rest: title, author, publisher, year, language, series; cover art | No |
 | [BnF](https://catalogue.bnf.fr) (Bibliothèque nationale de France) | French-language (978-2, 979-10) ISBNs, consulted before the rest: title, subtitle, author, publisher, year, pages, language | No |
 | [Servizio Bibliotecario Nazionale](https://opac.sbn.it) | Italian (978-88, 979-12) ISBNs, consulted before the rest: title, subtitle, author, publisher, year, language | No |
 | [Biblioteca Nacional de España](https://catalogo.bne.es/view/sru/34BNE_INST) | Spain-issued (978-84, 979-13) ISBNs, consulted before the rest: bibliographic metadata; public SRU, CC0 catalogue metadata | No |
@@ -356,7 +357,7 @@ Shelf queries free, public APIs to look up book and game information — no API 
 | [ISSN Portal](https://portal.issn.org) | Periodical publications from an ISSN, resolved from a 977 barcode | No |
 | [Audnexus](https://github.com/laxamentumtech/audnexus) | Audible's catalogue by ASIN: audiobook covers, narrator, length, series and synopsis | No |
 
-Metadata lookups send only the ISBN, UPC or ASIN to these services. No personal data, account info, or collection details are transmitted.
+Metadata lookups send only the ISBN, UPC or ASIN to these services. For a German book with no series, Shelf asks the Deutsche Nationalbibliothek a second time, by the title and author it gave. No personal data, account info, or collection details are transmitted.
 
 ## Optional API Keys
 
@@ -425,7 +426,7 @@ make install-playwright   # downloads headless Chromium
 | `make check-actions` | Fail unless every pinned action's SHA is the commit its version tag points at |
 | `make check-licenses` | License compliance report |
 | `make check-secrets` | Scan tracked files for accidentally hardcoded secrets |
-| `make check-csrf` | Lint that raw `fetch()` calls send the CSRF token |
+| `make check-csrf` | Lint that raw `fetch()` calls send the CSRF token and that event streams open through `shelfStream()` |
 | `make check-base-path` | Lint that every URL a template or script emits carries `SHELF_BASE_PATH` |
 | `make check-colours` | Lint that every colour follows the light and the dark theme |
 | `make check-deleted` | Lint that every read of `items` goes through `items_live`, and every read of `item_copies` through `copies_live` |

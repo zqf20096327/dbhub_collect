@@ -2,25 +2,33 @@
 
 Gateway Discord bergaya **Hermes Agent** untuk mengontrol **Google Antigravity CLI (`agy`)** dan **OpenAI Codex CLI (`codex`)** langsung dari Discord (HP maupun desktop) lewat dedicated channel atau DM.
 
-> Unified repo: `agy_gateway/` (`--agent agy`) & `codex_gateway/` (`--agent codex`) dalam satu codebase & `.venv`, dengan systemd service dan `.env` masing-masing.
+Kedua bot memakai satu instalasi Python. Setiap bot punya konfigurasi, sesi, dan service sendiri.
+
+| Agen | Argumen | Konfigurasi | Sesi per channel | Unit systemd |
+| --- | --- | --- | --- | --- |
+| Antigravity | `--agent agy` | `.env.agy` | `state.agy.json` | `agy-gateway.service` |
+| Codex | `--agent codex` | `.env.codex` | `state.codex.json` | `codex-gateway.service` |
 
 ## Fitur
-- **Semua Channel atau Dedicated Channel & DM**: Secara default (jika `DISCORD_CHANNEL_IDS` dikosongkan), bot langsung aktif di **semua channel** di server (plus DM), dan tiap channel punya sesi `conversation_id` masing-masing.
-- **Multi-Server & Multi-Bot (`@mention` Mode + Backfill)**: Aktifkan `DISCORD_REQUIRE_MENTION=true` dengan `DISCORD_FREE_RESPONSE_GUILD_IDS` (server utama bebas chat tanpa tag, server lain wajib `@mention`). Bot otomatis diam jika user men-tag bot lain (seperti `@Hermes`), dan otomatis menarik pesan terbaru yang terlewat (*missed-message backfill*) saat disummon atau setelah bot lain membalas inline.
-- **Persistent Session (`--conversation`)**: Setiap channel menyimpan `conversation_id` sendiri di `state.json`, jadi chat nyambung terus.
-- **Live Streaming & Auto-Split**: Progress dan jawaban di-stream real-time ke Discord, otomatis dipecah jika lebih dari 2000 karakter tanpa merusak blok kode.
-- **Whitelist Keamanan**: Hanya `DISCORD_ALLOWED_USER_IDS` di `DISCORD_CHANNEL_IDS` (atau DM jika diizinkan) yang bisa memicu agent.
-- **Lampiran File/Gambar (Dua Arah)**: File/screenshot yang dikirim di Discord otomatis diunduh ke `.gateway_uploads/` dan diteruskan ke Antigravity; sebaliknya, baris `MEDIA:<path>` pada balasan Antigravity otomatis diunggah sebagai lampiran Discord (dengan blokir keamanan untuk `.env`/private keys).
-- **Share Hermes `SOUL.md`, `MEMORY.md`, & `USER.md` + `AGY_MEMORY.md`**: Bisa langsung pakai persona dan memori Hermes kamu (mode `readonly` anti-bentrok atau `readwrite`), dilengkapi persistent memory khusus Agy (`AGY_MEMORY.md`) serta MCP server (`agy_gateway/mcp_memory.py`) agar model bisa mandiri mencari sesi lama & menyimpan fakta lintas `/new`.
-- **Cross-Channel `#mention`**: Mention `#channel-lain` (atau thread) di dalam chat, bot otomatis menarik pesan terakhir dari channel tersebut sebagai konteks.
-- **Session Search (`/search` / `!search`) & Compact (`/compact` / `!compact`)**: Cari histori percakapan dari database FTS5 Antigravity (`conversation_summaries.db`) dan Hermes (`state.db`), atau ringkas sesi panjang ke context baru yang ringan.
-- **Pemilihan Model Interaktif**: Ketik `/model` atau `!model` untuk membuka dropdown pilihan model (atau gunakan autocomplete langsung di `/model <nama>`).
-- **Cek Sisa Limit (`/usage` / `/quota`)**: Pantau sisa kuota 5-jam dan mingguan untuk grup model Gemini (termasuk Argon) dan Claude/GPT langsung dari Discord, plus pemakaian context window aktif di `/status`.
-- **Commands (`/` atau `!`)**: `/new`, `/compact`, `/stop`, `/status`, `/model`, `/mode`, `/workdir`, `/resume`, `/reload`, `/curator`, `/search`, `/usage`, `/quota`, `/help`.
 
----
+- **Chat di server dan DM**. Isi `DISCORD_ALLOWED_USER_IDS` dengan ID pengguna yang diizinkan. Kosongkan `DISCORD_CHANNEL_IDS` untuk semua channel atau batasi ke ID tertentu. Atur DM dengan `DISCORD_ALLOW_DM`.
+- **Beberapa bot di satu server**. Gunakan `DISCORD_REQUIRE_MENTION=true` agar bot merespons tag. Pengecualian dapat diatur lewat `DISCORD_FREE_RESPONSE_GUILD_IDS` dan `DISCORD_FREE_RESPONSE_CHANNEL_IDS`. Untuk menyertakan konteks channel lain, sebut `#nama-channel`. Jika riwayat terlalu panjang, bot memprioritaskan pesan terbaru dan menampilkannya secara kronologis.
+- **Sesi dan progres**. Setiap agen menjalankan satu tugas per channel. Channel lain tetap bisa dipakai. Gunakan `/stop` untuk membatalkan dan `/new` untuk memulai sesi baru. Progres diperbarui langsung dan jawaban panjang dibagi mengikuti batas Discord.
+- **Lampiran**. Bot menyimpan file masuk di `.gateway_uploads/`. Codex menerima gambar lewat `-i`. Baris `MEDIA:<path>` pada hasil akhir meminta bot mengirim file ke Discord.
+- **Memori Hermes**. Keduanya mendukung `SOUL.md`, `USER.md`, dan `MEMORY.md` dalam mode `off`, `readonly`, atau `readwrite`. Antigravity juga menyediakan `AGY_MEMORY.md` dan server MCP di `agy_gateway/mcp_memory.py`.
 
-## 1. Setup Discord Bot (Sekali Saja)
+| Perintah Discord (awalan `/` atau `!`) | Tersedia di |
+| --- | --- |
+| `/new`, `/stop`, `/status`, `/model`, `/workdir`, `/resume`, `/usage`, `/quota`, `/help` | Keduanya |
+| `/mode`, `/compact`, `/reload`, `/curator`, `/search` | Antigravity |
+| `/effort`, `/sandbox` | Codex |
+
+Ketik `/model` tanpa argumen untuk membuka pilihan model. Di Antigravity, `/search` mencari histori Antigravity dan Hermes lewat SQLite FTS5. Perintah `/compact` memindahkan ringkasan ke sesi baru hanya setelah sesi itu berhasil dibuat.
+
+## 1. Siapkan bot Discord
+
+Jika menjalankan kedua agen, buat dua aplikasi Discord dan gunakan token yang berbeda.
+
 1. Buka [Discord Developer Portal](https://discord.com/developers/applications) → **New Application**.
 2. Masuk tab **Bot** → **Add Bot** → **Reset Token** → simpan token-nya.
 3. Di tab **Bot**, aktifkan **Message Content Intent** di bagian *Privileged Gateway Intents*.
@@ -32,35 +40,48 @@ Gateway Discord bergaya **Hermes Agent** untuk mengontrol **Google Antigravity C
 
 ---
 
-## 2. Konfigurasi & Jalankan Gateway
+## 2. Konfigurasi dan jalankan gateway
 
-### Prasyarat
-- Python 3.11+
-- [Google Antigravity CLI (`agy`)](https://antigravity.google) sudah terpasang dan login di mesin host
+Gunakan Python 3.11+ dan login ke CLI yang akan dipakai, [Antigravity](https://antigravity.google) atau [Codex](https://developers.openai.com/codex/cli/). Jalankan dari root repo.
 
 ```bash
-# 1. Buat virtualenv & install dependencies otomatis
-chmod +x setup.sh && ./setup.sh
-
-# Atau manual:
-# python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
-
-# 2. Jalankan wizard setup interaktif (mirip `hermes gateway setup`)
-./.venv/bin/python gateway.py setup
-
-# 3. Jalankan bot gateway
-./.venv/bin/python gateway.py start
+./setup.sh
 ```
 
-### Menjalankan 24/7 di Background (`systemd`)
-Wizard `setup` bisa langsung membuatkan `agy-gateway.service` sesuai user dan direktori kerja kamu, atau jalankan:
+Untuk instalasi baru, jalankan wizard sesuai agen. Alternatifnya, salin `.env.example` ke file konfigurasi agen dan isi secara manual.
+
 ```bash
-./.venv/bin/python gateway.py service
+./.venv/bin/python gateway.py --agent agy setup
+./.venv/bin/python gateway.py --agent codex setup
 ```
-Lalu aktifkan dengan:
+
+Jalankan masing-masing bot di terminal terpisah.
+
 ```bash
+./.venv/bin/python gateway.py --agent agy start
+./.venv/bin/python gateway.py --agent codex start
+```
+
+Untuk konfigurasi khusus, kedua CLI menerima `--env` dan `--env-file` saat `setup`, `start`, dan `service`. Misalnya, gunakan `./.venv/bin/python gateway.py --agent codex --env /srv/bots/.env.codex start`.
+
+### Upgrade dari versi lama
+
+- Wizard baru menulis ke `.env.agy` atau `.env.codex`. Jika file tersebut belum ada, `start` dan `service` dapat memakai `.env` lama sesuai `GATEWAY_AGENT` atau pengaturan CLI. File lama tanpa penanda agen dianggap milik Antigravity.
+- Saat pertama dijalankan, agen menyalin data dari `state.json` jika file sesi agen belum ada. Antigravity mengambil entri dengan `conversation_id` dan Codex mengambil entri dengan `thread_id`. File asal tetap utuh. ID yang sudah hilang dari file asal tidak dapat dipulihkan dari file itu.
+- Nilai lama `GATEWAY_STATE_FILE=state.json` juga memakai pemisahan otomatis. File sesi bawaan berada di direktori konfigurasi. Jika instalasi lama menyimpan sesi di tempat lain, isi `GATEWAY_STATE_FILE` dengan path absolut ke `state.json` lama agar migrasi berjalan di direktori itu. Untuk nama file khusus, gunakan path absolut berbeda bagi setiap agen.
+
+### Service systemd
+
+Buat ulang unit saat memperbarui instalasi lama agar perintah start mengunci pilihan agen dan file konfigurasi. Jalankan hanya baris untuk agen yang dipakai.
+
+```bash
+./.venv/bin/python gateway.py --agent agy service
+./.venv/bin/python gateway.py --agent codex service
 sudo cp agy-gateway.service /etc/systemd/system/
+sudo cp codex-gateway.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now agy-gateway
-sudo journalctl -u agy-gateway -f
+sudo systemctl enable --now codex-gateway
 ```
+
+Jika service sudah aktif, jalankan `sudo systemctl restart agy-gateway` atau `sudo systemctl restart codex-gateway` untuk menerapkan perubahan. Pantau log dengan `sudo journalctl -u agy-gateway -u codex-gateway -f`.

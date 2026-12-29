@@ -38,55 +38,55 @@ You can download .zip file with the latest build of the master branch from [Rele
 
 Arrows show how many rows were read and how many were really needed with color reveals bad estimates:
 
-![Execution Plan Viewer - Top operator](Docs/execution_plan_viewer_top_operator.png)
+![Execution Plan Viewer - Top operator](Samples/Images/execution_plan_viewer_top_operator.png)
 
 Duration, CPU and I/O reads under every operator, darker where heavier:
 
-![Execution Plan Viewer - Duration, CPU, I/O](Docs/execution_plan_viewer_cpu_io_duration_cost.png)
+![Execution Plan Viewer - Duration, CPU, I/O](Samples/Images/execution_plan_viewer_cpu_io_duration_cost.png)
 
 Compact plan hides everything that takes less than 1% of any resource:
 
-![Execution Plan Viewer - Compact plan](Docs/execution_plan_viewer_compact_plan.png)
+![Execution Plan Viewer - Compact plan](Samples/Images/execution_plan_viewer_compact_plan.png)
 
 Find the most expensive part of a huge plan at a glance and jump to it on the mini-map:
 
-![Execution Plan Viewer - Hot spots](Docs/execution_plan_viewer_hot_spots.png)
+![Execution Plan Viewer - Hot spots](Samples/Images/execution_plan_viewer_hot_spots.png)
 
 Tree map shows which operators take the most resources:
 
-![Execution Plan Viewer - Heavy operators](Docs/execution_plan_viewer_heavy_operators.png)
+![Execution Plan Viewer - Heavy operators](Samples/Images/execution_plan_viewer_heavy_operators.png)
 
 Tooltips show all details and highlight what caused a warning:
 
-![Execution Plan Viewer - Tooltip](Docs/execution_plan_viewer_tooltip.png)
+![Execution Plan Viewer - Tooltip](Samples/Images/execution_plan_viewer_tooltip.png)
 
 Statements grid quickly shows which parts of the code are the most expensive:
 
-![Execution Plan Viewer - Statements](Docs/execution_plan_viewer_statements.png)
+![Execution Plan Viewer - Statements](Samples/Images/execution_plan_viewer_statements.png)
 
 Overview compares the totals of all open plans in one table:
 
-![Execution Plan Viewer - Overview](Docs/execution_plan_viewer_overview.png)
+![Execution Plan Viewer - Overview](Samples/Images/execution_plan_viewer_overview.png)
 
 Indexes panel finds unused, duplicated and overlapping indexes on the server:
 
-![Execution Plan Viewer - Indexes](Docs/execution_plan_viewer_indexes.png)
+![Execution Plan Viewer - Indexes](Samples/Images/execution_plan_viewer_indexes.png)
 
 Compare two plans side by side, their statements are paired automatically:
 
-![Execution Plan Viewer - Compare map](Docs/execution_plan_viewer_compare_map.png)
+![Execution Plan Viewer - Compare map](Samples/Images/execution_plan_viewer_compare_map.png)
 
 Play the deadlock step by step, up to the victim:
 
-![Execution Plan Viewer - Deadlock](Docs/execution_plan_viewer_deadlock.png)
+![Execution Plan Viewer - Deadlock](Samples/Images/execution_plan_viewer_deadlock.png)
 
 Connect to a server and get estimated or actual plans:
 
-![Execution Plan Viewer - Server connect](Docs/execution_plan_viewer_server_connect.png)
+![Execution Plan Viewer - Server connect](Samples/Images/execution_plan_viewer_server_connect.png)
 
 The same diagram is available right inside SSMS:
 
-![Execution Plan Viewer - SSMS](Docs/execution_plan_viewer_ssms.png)
+![Execution Plan Viewer - SSMS](Samples/Images/execution_plan_viewer_ssms.png)
 
 
 ## Integration into SSMS
@@ -98,7 +98,7 @@ Only the chosen viewer does any work, so long scripts and large plans open quick
 
 Open in Execution Plan Viewer in the diagram's menu passes the plan to the desktop application, if it has been run on this computer at least once.
 
-SSMS is not needed for the build: the required assemblies are in `Libs\SSMS\`.
+SSMS is not needed for the build: the required assemblies are in `ExecutionPlan.SSMS\Libs\`.
 
 To install, update or `-Remove` the extension, close SSMS and run the script from the build folder:
 
@@ -178,10 +178,9 @@ Every plan is checked automatically for 40+ common issues:
 ## Requirements
 
 * Windows 10/11 x64 and .NET Framework 4.7.2 (or later)
-* Visual Studio 2022/2026 and DevExpress WinForms v25.2.8, SSMS 22 for `ExecutionPlan.SSMS`
-* DevExpress itself does not need to be installed: all required assemblies to run are in `Libs\`
+* Visual Studio 2022/2026, DevExpress WinForms v25.2.8, SSMS 22 for `ExecutionPlan.SSMS`
+* DevExpress itself does not need to be installed: the build takes its packages from nuget.org
 * DevExpress license key in `%AppData%\DevExpress\DevExpress_License.txt` without it the app is built as a trial
-* Run `Libs\NGen.cmd` once as administrator to precompile DevExpress libs to native code, so the app starts faster
 
 ## Tests
 

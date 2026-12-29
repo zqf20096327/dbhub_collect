@@ -301,5 +301,9 @@ console.log(`Found ${aspirin.length} aspirin products.`);
 * **Updates**: Continuously updated via automated synchronization pipelines.
 * **Contact**: [mahmoudfalous@gmail.com](mailto:mahmoudfalous@gmail.com).
 
+## Data source and limitations
+
+The records are compiled from publicly published Egyptian drug listings and price data. The CC BY 4.0 licence above covers this compilation, the cleaning and the structuring of that data. Rights in the underlying records belong to their original publishers, and no warranty is given about them. Prices and product availability change frequently, so verify against the official sources before relying on the data for anything critical.
+
   [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=github)](https://github.com/sponsors/mahmoudfalous)
 

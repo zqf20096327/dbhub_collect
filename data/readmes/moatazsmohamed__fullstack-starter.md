@@ -1,8 +1,34 @@
+<!-- project-profile:20261227:start -->
+<p align="center"><img src="docs/project-profile.svg" alt="Fullstack Starter: Start from a clean, Arabic-first foundation." width="100%" /></p>
+
+<div align="center">
+
+**قالب فل ستاك عربي RTL؛ نقطة بداية صغيرة ومنظمة بدل إعادة بناء الأساس كل مرة.**
+
+[Use template](https://github.com/moatazsmohamed/fullstack-starter) · [Database setup](compose.yaml) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+</div>
+
+## Project profile
+
+A reusable Next.js application template with a PostgreSQL-backed resource example, protected product administration and a local setup path.
+
+- Next.js App Router, React, TypeScript and Tailwind
+- Prisma/PostgreSQL example and JSON resources endpoint
+- Password-protected admin area, disabled until configured
+- Docker Compose development database, Vitest and CI
+
+**Repository status:** Template repository • sample resources, not a live commercial product.
+
+<!-- project-profile:20261227:end -->
+
+---
+
 # قالب فل ستاك | Fullstack Starter
 
-> **English:** An Arabic-first (RTL) full-stack starter. Next.js 16 (App Router), TypeScript, Tailwind CSS v4, PostgreSQL with Prisma, Vitest unit tests, a CI smoke test, and a password-protected admin area for products. No secrets are committed: copy `.env.example` to `.env` and fill the empty values locally. Quick start: `docker compose up -d --wait db && npm ci && npm run setup && npm run dev`.
+> **English:** An Arabic-first full-stack starter with bilingual RTL/LTR public resource pages at / and /en. Next.js 16 (App Router), TypeScript, Tailwind CSS v4, PostgreSQL with Prisma, Vitest unit tests, a CI smoke test, and a password-protected admin area for products. No secrets are committed: copy `.env.example` to `.env` and fill the empty values locally. Quick start: `docker compose up -d --wait db && npm ci && npm run setup && npm run dev`.
 
-قالب لمشروع **Next.js + Tailwind CSS (RTL) + TypeScript + PostgreSQL + Prisma**. الصفحة العربية تقرأ قائمة موارد من قاعدة البيانات، و`GET /api/resources` يقدّم نفس البيانات بصيغة JSON. يتضمن المشروع أيضًا لوحة مستقلة لإدارة المنتجات في `/admin`، ولا يعرض منتجاتك لزوار صفحة الموارد.
+قالب لمشروع **Next.js + Tailwind CSS (RTL) + TypeScript + PostgreSQL + Prisma**. الصفحتان العربية والإنجليزية تقرآن قائمة موارد واحدة من قاعدة البيانات، و`GET /api/resources` يقدّم نفس البيانات بصيغة JSON. يتضمن المشروع أيضًا لوحة مستقلة لإدارة المنتجات في `/admin`، ولا يعرض منتجاتك لزوار صفحة الموارد.
 
 ## ابدأ مشروعك
 
@@ -17,7 +43,7 @@ npm run setup
 npm run dev
 ```
 
-افتح العنوان الذي يطبعه `npm run dev`، ثم أضف `/api/resources` في آخره. المفروض تشوف عناوين الموارد التجريبية في الصفحة ونفسها في استجابة JSON. أمر `setup` يولّد عميل Prisma، ويطبّق الترحيلات المحفوظة، ويضيف بيانات المثال. تقدر تكرره على قاعدة التطوير.
+افتح العنوان الذي يطبعه `npm run dev` (العربية)، واختر English للانتقال إلى `/en`، ثم افتح `/api/resources` لعرض JSON. المفروض تشوف عناوين الموارد التجريبية في الصفحة ونفسها في استجابة JSON. أمر `setup` يولّد عميل Prisma، ويطبّق الترحيلات المحفوظة، ويضيف بيانات المثال. تقدر تكرره على قاعدة التطوير.
 
 **بدون Docker:** استخدم قاعدة PostgreSQL موجودة ومخصّصة للمشروع، وضع رابطها في `DATABASE_URL` داخل `.env`، وتخطّ أمر `docker compose`. لإيقاف قاعدة Docker استخدم `docker compose stop db`؛ البيانات تظل محفوظة في وحدة التخزين.
 
@@ -34,17 +60,25 @@ npm run dev
 
 فحص CI يشغّل مسار الدخول والإضافة والتعديل والحذف والخروج على قاعدة مؤقتة. لتشغيله محليًا، استخدم قاعدة اختبار محلية منفصلة ومجهزة بالترحيلات، وابنِ المشروع، ثم شغّل `RUN_ADMIN_SMOKE=1 npm run test:smoke`. لا تستخدم قاعدة إنتاج لهذا الأمر.
 
+## إدارة الموارد العامة | Resource editor
+
+بعد إعداد إدارة المنتجات بنفس كلمة المرور الموثوقة وتسجيل الدخول في `/admin`، افتح **الموارد** (`/admin/resources`). يمكنك حفظ الموارد العربية كمسودات وتعديلها ونشرها وأرشفتها واستعادتها؛ الحذف النهائي يتطلب الأرشفة والتأكيد. تظهر الموارد المنشورة فقط في الواجهتين العامتين و`GET /api/resources` دون تعديل بنية الاستجابة. صفحات الموارد محدودة العدد؛ قائمة الإدارة مقسمة إلى صفحات. يجب أن يكون المعرّف فريدًا وبأحرف لاتينية صغيرة وأرقام وشرطات (مثل `quick-start-guide`). لا تنشر سرًا أو معلومات خاصة في الموارد. الترجمات الثلاث في صفحة الإنجليزية مرتبطة بنصوص المثال الأصلية؛ أي نص جديد أو معدل يُعرض بالنص الأصلي مع إشارة اللغة. طبّق الترحيلات المرفقة قبل تشغيل التطبيق المحدّث.
+
+The editor uses the same closed-by-default single-admin session, exact Origin check, bounded form body and native POST/redirect workflow as the product panel. The resource API remains public and read-only. The integration smoke tests reject anonymous and cross-origin writes, duplicate identifiers and unconfirmed deletion, then verify the resource lifecycle in the public UI and API.
+
 ## فين تعدّل؟
 
-| المكان                                 | دوره                                                         |
-| -------------------------------------- | ------------------------------------------------------------ |
-| `src/app/page.tsx`                     | واجهة عربية من اليمين لليسار بـ Tailwind تعرض بيانات المثال  |
-| `src/app/api/resources/route.ts`       | نقطة قراءة JSON؛ جرّب `GET /api/resources?limit=1`            |
-| `src/lib/`                             | اتصال Prisma والاستعلام المشترك والتحقق من المدخلات          |
-| `prisma/schema.prisma`                 | نموذج البيانات والعلاقة بقاعدة PostgreSQL                    |
-| `prisma/migrations/` و`prisma/seed.ts` | الترحيلات وبيانات التطوير التجريبية                          |
-| `tests/`                               | اختبارات الوحدات وفحص فعلي يربط الصفحة والـAPI بقاعدة بيانات |
-| `.github/workflows/`                   | خطوات فحص المشروع على GitHub                                 |
+| المكان                                             | دوره                                                         |
+| -------------------------------------------------- | ------------------------------------------------------------ |
+| `src/app/(arabic)/page.tsx` و`src/app/en/page.tsx` | نقطتا الدخول للواجهة العامة العربية والإنجليزية              |
+| `src/components/public-resource-page.tsx`          | واجهة مشتركة متجاوبة بخصائص CSS المنطقية                     |
+| `src/lib/localization.ts`                          | نصوص الواجهة واتجاه اللغة وترجمات بيانات المثال              |
+| `src/app/api/resources/route.ts`                   | نقطة قراءة JSON؛ جرّب `GET /api/resources?limit=1`            |
+| `src/lib/`                                         | اتصال Prisma والاستعلام المشترك والتحقق من المدخلات          |
+| `prisma/schema.prisma`                             | نموذج البيانات والعلاقة بقاعدة PostgreSQL                    |
+| `prisma/migrations/` و`prisma/seed.ts`             | الترحيلات وبيانات التطوير التجريبية                          |
+| `tests/`                                           | اختبارات الوحدات وفحص فعلي يربط الصفحة والـAPI بقاعدة بيانات |
+| `.github/workflows/`                               | خطوات فحص المشروع على GitHub                                 |
 
 ## أوامر هتحتاجها
 
@@ -67,10 +101,79 @@ npm run dev
 - على بيئة البناء: `npm ci` ثم `npm run db:generate` ثم `npm run build`. في خطوة إصدار واحدة طبّق `npm run db:deploy` على قاعدة الهدف قبل تشغيل `npm start`. **لا تشغّل `db:seed` في الإنتاج** إلا إذا كنت تقصد إضافة البيانات التجريبية.
 - إعداد GitHub Actions للفحص وليس للنشر. يولّد كلمة مرور عشوائية لكل تشغيل، ويستخدم قاعدة مؤقتة ثم يحذفها؛ لا يحتاج إلى أسرار حسابك أو قاعدة الإنتاج. راجع تبويب **Actions** في المستودع الجديد وتأكد أن التشغيل مسموح. استخدم `package-lock.json` مع `npm ci` لإعادة تثبيت نفس الحزم.
 
-## واجهة Tailwind
+## واجهة متعددة اللغات | Bilingual UI
 
-الصفحة الرئيسية مبنية بأصناف Tailwind مع اتجاه RTL على مستوى `<html dir="rtl">`. استوردنا طبقتي `theme` و`utilities` فقط بدون طبقة إعادة الضبط (preflight)، علشان أنماط لوحة الإدارة في `admin.module.css` تفضل زي ما هي. لو عايز إعادة الضبط الكاملة، استبدل الاستيرادات في `src/app/globals.css` بـ `@import 'tailwindcss';` وراجع صفحات الإدارة بعدها.
+- صفحة `/` بالعربية (`lang="ar" dir="rtl"`) وصفحة `/en` بالإنجليزية (`lang="en" dir="ltr"`). يمكن مشاركة الرابط مباشرة واختيار اللغة من شريط التنقل، دون JavaScript مخصص أو إعدادات إضافية.
+- الواجهتان تعرضان نتائج الاستعلام نفسه؛ ترجمة العناصر التجريبية الثلاثة موجودة في `src/lib/localization.ts`. لو أضفت موردًا أو عدلت نصًا، يبقى النص الأصلي مع علامة اللغة والاتجاه في الواجهة الإنجليزية بدل استبداله بترجمة قديمة. لإضافة ترجمة حرّر جدول الأمثلة بما يطابق النص الأصلي.
+- تنسيق العدد يعتمد على `Intl.NumberFormat`؛ تصميم الصفحة يستخدم CSS منطقيًا للهوامش والمسافات والاتجاه. لا توجد حزمة جديدة، ولا ترحيلات إضافية، ولا تغيير على عقد API.
+- لوحة الإدارة في `/admin` تبقى عربية ومحمية بنفس إعداداتها. لا تعرض الصفحة العامة المنتجات.
+- Tailwind imports in `src/app/globals.css` retain theme and utilities without preflight; the public catalog uses a shared CSS module with logical properties. The Arabic admin styles are unchanged.
+- Run `npm test` for localization tests and `npm run test:smoke` after setup and build for both public locales and the existing API. The smoke test assumes the original seed examples are installed.
 
 ## الترخيص
 
 MIT. انظر ملف [LICENSE](LICENSE).
+
+## Maintainer handoff
+
+Before submitting a change, review [CONTRIBUTING.md](CONTRIBUTING.md) and the [CI workflow history](https://github.com/moatazsmohamed/fullstack-starter/actions). For a schema change, verify migrations and seed on a disposable database. For UI changes, check both Arabic RTL and English LTR. Keep secrets out of examples and report security problems via [SECURITY.md](SECURITY.md).
+
+## البحث وتصفح الموارد | Resource discovery
+
+الصفحتان `/` و`/en` تدعمان البحث عبر `?q=` والتنقل عبر `&page=2`. يستعلم البحث من PostgreSQL عن العنوان والوصف والمعرّف الأصلي، وتبحث الإنجليزية كذلك في ترجمة الأمثلة عندما يظل المصدر مطابقًا. تستخدم الواجهة معرّفات فريدة لكسر تعادل العناوين وصفحات من 6 عناصر؛ لا تغير واجهة JSON القديمة أو صلاحيات الإدارة.
+
+Search terms are literal (including SQL wildcard characters), limited to 80 characters and duplicate parameters ignored. Pagination is capped at 1,000 pages; narrow results if there are more. The selected query and page travel with the language switch. The existing `GET /api/resources?limit=` response stays unchanged. See [ROADMAP.md](ROADMAP.md) for numbered acceptance milestones.
+
+### صفحات تفاصيل الموارد | Resource detail routes
+
+Click any resource title to open its shareable detail page: Arabic `/resources/<slug>`, English `/en/resources/<slug>`. The locale switch stays on the same resource. Detail page metadata uses the displayed title and description, and untranslated content is marked with its original Arabic language/direction. Unknown or invalid slugs return a localized 404; temporary storage failures show a distinct unavailable state and request noindex.
+
+The first keyboard Tab reveals a skip link to the resource search. On detail pages use **Copy link** (Clipboard API, if allowed) or the direct link and browser address bar without JavaScript. Only public resource fields are read; the admin and JSON API retain their existing behavior.
+
+### Accessibility verification
+
+Detail breadcrumbs use localized semantic navigation and mark the current resource. The UI honors reduced motion. To run the optional, local-only Chromium accessibility check:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run setup
+npm run build
+npm run test:a11y
+```
+
+Use a disposable loopback PostgreSQL database and `SMOKE_HOST=127.0.0.1` (the same local-only environment as the smoke test). The check starts and stops the built app, runs axe WCAG A/AA rules on both public catalogs and detail routes, prints actionable rule targets on failure, checks accessible search labels and keyboard focus, tests 320 CSS px (the 1280px desktop at 400% reflow equivalent), and proves reduced-motion overrides applied. It prints accessibility-tree order for manual review. On restricted test machines optionally set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to an installed Chromium binary; no browser downloads are needed at runtime.
+
+Automated rule checks and accessibility-tree snapshots are not a full accessibility certification or native screen-reader speech test. Manual screen-reader review in both languages (Update 21) remains outstanding. See [Accessibility verification](docs/ACCESSIBILITY.md) for exact observed counts and the remaining native checklist.
+
+### Public SEO and optional English content
+
+Set `PUBLIC_SITE_URL` to the site's canonical HTTPS origin (loopback HTTP allowed locally), without a path, query, credentials or fragment. When unset/invalid, the sitemap is empty and robots omits the sitemap URL. When configured, `/sitemap.xml` includes only the two public catalogs and detail routes of up to 10,000 valid unique resource slugs (maximum 20,002 URLs); it excludes administration and search query URLs. `/robots.txt` disallows admin/API crawl paths but is not an authorization mechanism. Both languages have a local SVG favicon and localized metadata. Missing-resource pages use the locale layout title/description and Next’s noindex 404 behavior.
+
+For the translation columns, apply the checked-in idempotent deployment sequence `npm run db:deploy` before starting the new app. Migration 0003 adds nullable `titleEn` and `descriptionEn` and requires the pair to be absent or present together; it does not rewrite the original Arabic fields. Use the Arabic admin editor to fill both English fields or clear both. Existing posts that omit both English keys leave the translation unchanged on update. The existing public JSON API intentionally still returns the original slug/title/description contract. The existing three exact seed translations remain available as built-in copy when no authored translation exists.
+
+The protected integration smoke creates a random transaction-scoped schema with a pre-migration Arabic fixture, runs the exact old/new SQL, checks both original fields preserved, verifies a half-translation is rejected, and rolls back the probe. Run this only on a disposable loopback database; no production database or content is accessed.
+
+### Resource editor safety and reliability
+
+The admin list shows whether the English view uses an authored translation, an exact built-in sample, or original Arabic fallback. Admin search accepts bounded literal text across Arabic and English fields and slug with stable pagination; it does not mutate source records.
+
+With JavaScript enabled, create/edit forms enhance the existing same-origin POST route by requesting JSON response codes. Invalid fields have associated errors and focus, and unsuccessful validation keeps the typed draft in the form without logging, storing locally or echoing the submitted values in the URL/response. Native form POST remains available without JavaScript; unsuccessful native submission redirects to an error notice and may require retyping. No-JS drafts are not advertised as preserved.
+
+Migration 0004 adds a nonnegative revision starting at zero. Native and enhanced forms submit the loaded revision on edits/deletes. The backend performs an atomic update or delete by id + revision, increments revisions on successful updates, and returns conflict on stale or unversioned changes. If a conflict occurs, copy your draft before refreshing and reapply it after reviewing the latest record. Old open admin forms must refresh; the public JSON API contract remains unchanged. Apply the additive migrations using `npm run db:deploy` in authorized test environments and follow your own production deployment process.
+
+### Resource publication and archive
+
+The resource editor saves new entries as drafts. Choose **نشر المورد** to make a draft visible in both catalogs, details, the unchanged JSON API, and sitemap. **أرشفة المورد** immediately excludes a draft or published item from all those public surfaces while retaining its source, translation, slug and revision. Choose **استعادة كمسودة** to restore an archive privately; a separate publish action is required. Permanent deletion is only available for an archived entry and requires explicit confirmation. Archive is reversible, deletion is not. Never store secrets or sensitive records here even in drafts: this is not a private-document vault.
+
+Migration `0005_resource_publication` defaults existing records to `published` to preserve prior catalog behavior. The legacy authenticated create form payload without `initialStatus` remains compatible and publishes as before; the updated interface sends `initialStatus=draft`. State actions and deletion require an authenticated same-origin request with the current resource revision; a stale or invalid state transition reports conflict. Apply the additive migration before running updated application code. Validate using `RUN_ADMIN_SMOKE=1 npm run test:smoke` against a disposable loopback PostgreSQL database only.
+
+### Resource categories
+
+The public catalog supports one fixed category at a time (general, guides, frontend, backend), independently of text search. Categories have Arabic and English labels; malformed or repeated category query keys fall back to all categories. Existing resources retain their content, status and revision and default to General after the additive migration. Fresh seed entries have example categories; repeated seeds do not overwrite an administrator’s choice. Category changes in the admin editor use the same authenticated, origin-checked, revision-guarded route as other fields. Legacy edits that omit the category leave it unchanged; duplicate or unknown category inputs fail validation. The public resource JSON response is unchanged.
+
+### Product administration and reauthentication
+
+The protected Arabic product editor accepts ordinary or Arabic decimal digits and at most two fractional places, persists exact integer cents, and rejects duplicate fields. Enhanced submissions request JSON codes (no submitted field contents) with associated field feedback and focus; recoverable errors keep edits in memory. Native form POST remains supported with a general redirect notice. Bounded literal search on product name, description and ID is available using `/admin?q=...`; pagination preserves the query, uses a creation-time/ID tie-breaker, and caps requests at 1,000 pages.
+
+If the admin session expires, product and resource enhanced forms report HTTP 401 without writing. They retain the in-page draft and provide a link opening the same-origin login page in another tab. Sign in, return to the original tab, review the fields, and explicitly submit again; there is no automatic replay, URL/body echo, or persistent draft storage. Native forms redirect to an expired-session notice and may require retyping. Login targets only the product or resource admin pages; arbitrary destinations are ignored. The smoke test expires only its own synthetic session, verifies re-login and no mutation/replay, and checks product search and cents. The optional browser smoke additionally verifies mobile field feedback, draft recovery, and native no-JavaScript POST using a disposable loopback database.

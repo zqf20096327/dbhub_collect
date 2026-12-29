@@ -241,6 +241,16 @@ Get instances with vector field and calculate distance to a given vector, and fi
 Test.objects.alias(distance=CosineDistance('embedding', [3, 1, 2])).filter(distance__lt=5)
 ```
 
+## System checks
+
+`manage.py check` reports these errors of django-tidb, in addition to [the ones of Django](https://docs.djangoproject.com/en/dev/ref/checks/). To silence one, add its ID to [`SILENCED_SYSTEM_CHECKS`](https://docs.djangoproject.com/en/dev/ref/settings/#silenced-system-checks).
+
+- `django_tidb.E001`: `BigAutoRandomField` must define a `shard_bits` attribute.
+- `django_tidb.E002`: `BigAutoRandomField` `shard_bits` attribute must be an integer between 1 and 15.
+- `django_tidb.E003`: `BigAutoRandomField` must define a `range` attribute.
+- `django_tidb.E004`: `BigAutoRandomField` `range` attribute must be an integer between 32 and 64.
+- `django_tidb.E005`: Vector dimensions must be in the range [1, 16000].
+
 ## Supported versions
 
 - TiDB 6.5 and newer. CI tests the TiDB releases supported under the
@@ -262,10 +272,10 @@ Test.objects.alias(distance=CosineDistance('embedding', [3, 1, 2])).filter(dista
 
 ## Test
 
-Create your virtualenv with:
+The tests and lint use [uv](https://docs.astral.sh/uv/). Create your virtualenv with:
 
 ```bash
-$ python -m venv .venv
+$ uv venv
 $ source .venv/bin/activate
 ```
 
@@ -313,6 +323,16 @@ On a `stable/X.Y.x` branch, the default is the Django release in `.github/django
 
 ```bash
 $ DJANGO_TEST_APPS="basic delete" bash django_test_suite.sh
+```
+
+### Lint
+
+The versions of the lint tools are in the `lint` dependency group in `pyproject.toml`, and Dependabot updates them:
+
+```bash
+$ uv pip install --group lint
+$ flake8 --max-line-length 130 django_tidb tests *py
+$ black --diff --check django_tidb tests *py
 ```
 
 ## Migrate from previous versions

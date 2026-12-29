@@ -78,11 +78,11 @@ sequenceDiagram
     UI->>O: POST /orders with the paymentIntentId
     O->>O: order PENDING + outbox row, one transaction
     O-->>I: orders-topic (at least once)
-    alt every item in stock
-        I->>I: lock the products in name order, reserve, deduct
+    alt every line at the shop's price, and every item in stock
+        I->>I: lock the products in name order, check prices, reserve, deduct
         I-->>P: inventory-topic APPROVED
-    else not enough stock, an unknown product, or a product still locked after 3 tries of 3 s
-        I-->>P: inventory-topic REJECTED
+    else another price or total, not enough stock, an unknown product, or one still locked after 3 tries of 3 s
+        I-->>P: inventory-topic REJECTED, with the reason
     end
     P->>S: retrieve the PaymentIntent
     alt APPROVED, and the intent paid exactly this order
@@ -160,6 +160,31 @@ don't depend on each other.
 
 ---
 
+## The dashboard
+
+`/dashboard` is a control room for an admin and a shop for a customer. Both screenshots show the demo data of
+`scripts/dev/seed-dashboard-demo.sh`.
+
+![The admin's dashboard: what needs attention, sales of the last 30 days, and the saga drawn as a flow with its compensations](docs/images/dashboard-admin.png)
+
+The flow is drawn to scale from the audit trail: each step is the number of distinct orders that reached it, and what failed
+goes back through payment failed, stock released, payment refunded and cancelled. Order figures come from order-service and
+saga figures from audit-trail-service, each aggregated in SQL by the service that owns the data
+([ADR 19](docs/adr/0019-dashboard-read-model.md)).
+
+![The customer's page: the products as cards, and past orders below](docs/images/dashboard-shop.png)
+
+To see it with data, start the services once, then:
+
+```bash
+./scripts/dev/seed-dashboard-demo.sh          # about 60 days of orders and audit events; run it again to refresh them
+./scripts/dev/seed-dashboard-demo.sh --clean  # remove them
+```
+
+It only accepts a database on localhost, and sends nothing to Kafka.
+
+---
+
 ## Tech Stack
 
 ### Backend
@@ -187,6 +212,7 @@ don't depend on each other.
 | Technology | Version | Usage |
 |------------|---------|-------|
 | Angular | 21 | Single-page application |
+| Charts | — | Own SVG components (`shared/charts`), no library: keyboard, touch, a table for each |
 | PrimeNG | 21 | UI components (Aura theme) |
 | Stripe Elements | latest | Embedded, PCI-compliant payment UI |
 | Dark/Light Mode | — | Theme toggle (PrimeNG Aura) |
@@ -225,7 +251,7 @@ don't depend on each other.
 ### Saga Pattern (Choreography)
 Order placement runs a distributed saga across three services via Kafka (see the diagram above):
 1. `order-service` creates the order (PENDING) and an outbox row in one transaction → `orders-topic`
-2. `inventory-service` reserves the stock of every item, or rejects the order → `inventory-topic`
+2. `inventory-service` checks every price and the total against its own prices ([ADR 21](docs/adr/0021-prices-are-checked-by-inventory.md)) and reserves the stock of every item, or rejects the order → `inventory-topic`
 3. `payment-service` verifies the Stripe PaymentIntent (status, amount, currency, one order per intent) → `payment-topic`
 4. `order-service` marks the order CONFIRMED or CANCELLED
 5. On failure: reserved stock is released, and a captured payment is refunded
@@ -234,7 +260,7 @@ Order placement runs a distributed saga across three services via Kafka (see the
 Prevents dual-write between PostgreSQL and Kafka. The order and its `OutboxEvent` are written in a single database transaction. A relay sends pending events to Kafka every 5 s, waits for Kafka's acknowledgement, and only then marks them published: delivery is at least once, even if the broker is temporarily unavailable. A row that can never be sent is FAILED after 5 attempts and audited as `OUTBOX_EVENT_FAILED` ([ADR 16](docs/adr/0016-transactional-outbox-at-least-once.md)).
 
 ### Real-time Updates (SSE)
-The browser holds one persistent Server-Sent Events connection to `order-service`. When an order changes state (PENDING → CONFIRMED / FAILED), the update is pushed instantly — no polling, no WebSocket handshake overhead.
+The browser holds one persistent Server-Sent Events connection to `order-service`. When an order changes state (PENDING → CONFIRMED / FAILED), the update is pushed instantly — no polling, no WebSocket handshake overhead. Admins have a stream of all orders; an event makes their dashboard load its figures again, it never changes one itself ([ADR 20](docs/adr/0020-admin-order-stream.md)).
 
 ### JWT Gateway Authentication
 All JWT validation happens at the gateway. Downstream services receive `X-User-Email` and `X-User-Role` headers injected by the gateway — they never inspect the token directly. RBAC rules (e.g. `POST /products` requires `ADMIN`) are enforced before a request reaches any microservice.
@@ -260,7 +286,8 @@ Admin-only REST API with full event history, paginated and filtered on the serve
 ### Saga Timeline
 Every saga audit event carries the order id as its `correlationId`, so audit-trail-service can show one order's
 saga in order: `ORDER_CREATED → STOCK_DEDUCTED → PAYMENT_* → ORDER_*`, or the compensation with
-`STOCK_RESTORED` / `PAYMENT_REFUNDED`. In shop-ui an admin opens it from the audit trail or from an order on the
+`STOCK_RESTORED` / `PAYMENT_REFUNDED`. A cancelled order shows why inventory rejected it, for example
+`PRICE_MISMATCH`. In shop-ui an admin opens it from the audit trail or from an order on the
 dashboard (`/audit/orders/:orderId`); times are shown in the browser's time zone. Events recorded before the
 correlation id are matched by their entity ([ADR 18](docs/adr/0018-saga-timeline-correlation-id.md)).
 
@@ -356,7 +383,7 @@ Login uses email OTP. Locally, OTP emails are caught by Mailpit (http://localhos
   per email in 15 minutes (429). Both are audited as `USER_LOGIN_FAILED`.
 - The login page does not show demo credentials in production builds.
 - Anyone can register and use the shop as a **USER** (browse, cart, orders, Stripe test payments). The OTP is sent to the email you register with, so use an address you can read.
-- **ADMIN** features (product management and restock, audit trail, all customers' orders) are restricted to a single maintainer-owned account. There is no way to obtain the ADMIN role through the UI.
+- **ADMIN** features (the control room, product management and restock, audit trail, all customers' orders and transactions) are restricted to a single maintainer-owned account. There is no way to obtain the ADMIN role through the UI.
 - Payments run in Stripe **test mode**: use test cards such as 4242 4242 4242 4242 (success) or 4000 0000 0000 0002 (declined). No real money is charged.
 
 ---
@@ -436,18 +463,26 @@ POST /auth/login          — login   (returns JWT)
 
 GET  /products            — list products (Redis-cached)
 POST /products            — create product (ADMIN only)
+PUT  /products/{id}/restock — add units to its stock (ADMIN only)
 
 POST /orders              — place order
-GET  /orders              — list orders for authenticated user
+GET  /orders/my           — the authenticated user's orders
 GET  /orders/{id}         — get order by ID
-GET  /orders/stream       — SSE stream for real-time order updates
+GET  /orders/stream       — SSE stream of the user's own order updates
 
-GET  /transactions        — list payment transactions
-GET  /transactions/{id}   — get transaction by ID
+GET  /orders              — all orders (ADMIN only); optional: status, q (id, email or product), from, to (ISO instants),
+                            sort (createdAt|total,asc|desc), page, size (at most 200)
+GET  /orders/export       — the same selection as CSV, at most 5000 orders (ADMIN only)
+GET  /orders/stats        — figures of a period and the one before (ADMIN only): from, to, zone (e.g. Europe/Zurich)
+GET  /orders/stream/all   — SSE stream of every order placed and every status change (ADMIN only)
+
+GET  /transactions        — list payment transactions (ADMIN only)
+GET  /transactions/{id}   — get transaction by ID (ADMIN only)
 
 GET  /audit               — audit events, newest first (ADMIN only); optional filters:
                             q, eventType (repeatable), serviceName, userEmail, orderId, from, to (ISO instants)
 GET  /audit/orders/{id}/timeline — one order's saga events, oldest first (ADMIN only)
+GET  /audit/stats         — the saga in figures: orders per step and branch, durations, incidents (ADMIN only): from, to
 ```
 
 ### Swagger UI (direct service access)
@@ -482,6 +517,7 @@ online-shop/
 │   ├── ROLLBACK.md
 │   └── ROADMAP.md
 ├── scripts/
+│   ├── dev/seed-dashboard-demo.sh ← demo orders for the dashboard, local only
 │   ├── check-coverage.sh     ← coverage gate (90 %)
 │   ├── post-deploy-smoke.sh  ← health checks after a deploy
 │   └── create-admin.sh       ← provision first ADMIN post-deployment

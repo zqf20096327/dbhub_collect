@@ -66,6 +66,7 @@ The repository also contains core "on-chain" libraries providing key full-stack 
 | [convex-restapi](https://github.com/Convex-Dev/convex/tree/develop/convex-restapi/) | HTTP REST API server | [![Maven Central](https://img.shields.io/maven-central/v/world.convex/convex-restapi.svg?label=Maven%20Central)](https://search.maven.org/search?q=world.convex) | [![javadoc](https://javadoc.io/badge2/world.convex/convex-restapi/javadoc.svg)](https://javadoc.io/doc/world.convex/convex-restapi) |
 | [convex-java](https://github.com/Convex-Dev/convex/tree/develop/convex-java/) | Java client library | [![Maven Central](https://img.shields.io/maven-central/v/world.convex/convex-java.svg?label=Maven%20Central)](https://search.maven.org/search?q=world.convex) | [![javadoc](https://javadoc.io/badge2/world.convex/convex-java/javadoc.svg)](https://javadoc.io/doc/world.convex/convex-java) |
 | [convex-dlfs](https://github.com/Convex-Dev/convex/tree/develop/convex-dlfs/) | Distributed Lattice File System (WebDAV server) | [![Maven Central](https://img.shields.io/maven-central/v/world.convex/convex-dlfs.svg?label=Maven%20Central)](https://search.maven.org/search?q=world.convex) | [![javadoc](https://javadoc.io/badge2/world.convex/convex-dlfs/javadoc.svg)](https://javadoc.io/doc/world.convex/convex-dlfs) |
+| [convex-git](https://github.com/Convex-Dev/convex/tree/develop/convex-git/) | Experimental Git snapshots and transactional DLFS working copies for trusted local repositories | [![Maven Central](https://img.shields.io/maven-central/v/world.convex/convex-git.svg?label=Maven%20Central)](https://search.maven.org/search?q=world.convex) | [![javadoc](https://javadoc.io/badge2/world.convex/convex-git/javadoc.svg)](https://javadoc.io/doc/world.convex/convex-git) |
 | [convex-social](https://github.com/Convex-Dev/convex/tree/develop/convex-social/) | Social network primitives | [![Maven Central](https://img.shields.io/maven-central/v/world.convex/convex-social.svg?label=Maven%20Central)](https://search.maven.org/search?q=world.convex) | [![javadoc](https://javadoc.io/badge2/world.convex/convex-social/javadoc.svg)](https://javadoc.io/doc/world.convex/convex-social) |
 | [convex-benchmarks](https://github.com/Convex-Dev/convex/tree/develop/convex-benchmarks/) | JMH performance benchmarks | [![Maven Central](https://img.shields.io/maven-central/v/world.convex/convex-benchmarks.svg?label=Maven%20Central)](https://search.maven.org/search?q=world.convex) | [![javadoc](https://javadoc.io/badge2/world.convex/convex-benchmarks/javadoc.svg)](https://javadoc.io/doc/world.convex/convex-benchmarks) |
 | [convex-observer](https://github.com/Convex-Dev/convex/tree/develop/convex-observer/) | Network monitoring tools | [![Maven Central](https://img.shields.io/maven-central/v/world.convex/convex-observer.svg?label=Maven%20Central)](https://search.maven.org/search?q=world.convex) | [![javadoc](https://javadoc.io/badge2/world.convex/convex-observer/javadoc.svg)](https://javadoc.io/doc/world.convex/convex-observer) |
@@ -129,9 +130,11 @@ This installs `convex.jar` and adds a `convex` command to your PATH.
 **Docker:**
 
 ```bash
-docker pull convexlive/convex:latest
-docker run convexlive/convex peer start
+docker run --rm -p 8080:8080 --entrypoint java convexlive/convex:latest -jar convex.jar local start
 ```
+
+This starts a temporary local test network, with its REST API at http://localhost:8080.
+Press Ctrl+C to stop it; nothing is saved.
 
 **Build from source:**
 

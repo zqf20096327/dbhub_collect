@@ -45,6 +45,8 @@ in as a new member.
 Data lives in memory and is gone when the container stops. For real use, see
 [Deploy](#deploy).
 
+If you like it, star the repo. That is how other people find it.
+
 ## Features
 
 - **The full Excalidraw editor**, with auto-save. Images pasted into a drawing are stored too.
@@ -144,6 +146,7 @@ Docker Compose reads these from `.env`. Coolify sets them for you.
 | `IMAGE_UPLOADS_PER_MINUTE` | No | Image uploads allowed per minute, per IP, in each live drawing (default `30`). See [Environment variables](https://excaliself.com/docs/environment/#limits) |
 | `MAX_IMAGE_MB` | No | Largest image a drawing accepts, in MB, from `1` to `20` (default `4`) |
 | `LIVE_DRAWING_SEATS` | No | People who can be in one live drawing at once (default `25`) |
+| `UPDATE_CHECK` | No | `false` turns off the daily check for a new release (default `true`). The check sends only the version and counts running instances. See [Update check](https://excaliself.com/docs/environment/#update-check) |
 | `GOOGLE_*`, `MICROSOFT_*`, `OIDC_*`, `SSO_ALLOWED_DOMAINS`, `SSO_ONLY` | No | Single sign-on. See [Single sign-on](https://excaliself.com/docs/single-sign-on/) |
 | `PREVIEW_MODE` | No | `true` runs a throwaway instance for a pull request preview: an in-memory PGlite instead of Postgres, seeded with an admin and example drawings. It ignores `DATABASE_URL` and `BASE_URL` and makes `BETTER_AUTH_SECRET` optional. `/preview/login` signs in as the admin (`admin@example.com` / `preview-password`), `/preview/login?account=new` as a new member. Data is lost on restart. See [PR previews](./docs/pr-previews.md) |
 | `PREVIEW_HOSTS` | With `PREVIEW_MODE` behind a domain | Comma-separated hosts a preview answers on, e.g. `*.draw.example.com`. Auth refuses other hosts; localhost always works |
@@ -266,6 +269,7 @@ goes into fixes and releases.
 [MIT](./LICENSE). There is no promise of support or reviews for contributions,
 so feel free to fork it and make it yours.
 
-Built on [Excalidraw](https://github.com/excalidraw/excalidraw), MIT © Excalidraw.
+Built by [Maciej Zygmunt](https://zygmunt.xyz) on top of
+[Excalidraw](https://github.com/excalidraw/excalidraw), MIT © Excalidraw.
 Excaliself is not affiliated with Excalidraw. "Excalidraw" is a trademark of
 its owner; this project uses the open-source `@excalidraw/excalidraw` package.

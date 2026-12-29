@@ -25,12 +25,12 @@ The concept of durable execution assumes that a job can be transferred to anothe
    <dependency>
         <groupId>dev.jesproject</groupId>
         <artifactId>job-execution-system</artifactId>
-        <version>2.0.1</version>
+        <version>2.1.0</version>
    </dependency>
    ```
    Gradle:
    ```kotlin
-   implementation(group = "dev.jesproject", name = "job-execution-system", version = "2.0.1")
+   implementation(group = "dev.jesproject", name = "job-execution-system", version = "2.1.0")
    ```
 2. [Create and configure the database](db/readme.md)
 3. Add the `@EnableJobExecutionSystem` annotation to your application's main class.

@@ -263,7 +263,11 @@ with an explicit error instead of hanging.
 | BRIDGE_MCP_TRANSPORT | stdio (default) / streamable-http |
 | BRIDGE_MCP_HOST | MCP server host for streamable-http (default 127.0.0.1) |
 | BRIDGE_MCP_PORT | MCP server port for streamable-http (default 8765) |
-| BRIDGE_DEEPGRAM_API_KEY | Deepgram key: voice, audio and video notes (voice/audio/video_note) → text (optional; empty default = no transcription) |
+| BRIDGE_DEEPGRAM_API_KEY | Deepgram key: voice, audio and video notes (voice/audio/video_note) → text (optional; also used as fallback when `BRIDGE_LOCAL_STT_URL` is set) |
+| BRIDGE_LOCAL_STT_URL | optional local HTTP STT endpoint (e.g. `http://localhost:8735/v1/listen`); tried first, falls back to Deepgram on error |
+| BRIDGE_LOCAL_STT_TOKEN | optional Bearer token for `BRIDGE_LOCAL_STT_URL` |
+| BRIDGE_LOCAL_STT_LANGUAGE | language parameter sent to local STT (default `multi`) |
+| BRIDGE_LOCAL_STT_TIMEOUT_SEC | timeout in seconds for local STT before falling back to Deepgram (default `30.0`) |
 | BRIDGE_MEDIA_RETENTION_DAYS | 0 = keep forever (default); media files older than N days are deleted from disk, texts and file_id are kept |
 | BRIDGE_EDITOR_URL | HTTPS URL of the Mini App draft editor page (empty by default = editing disabled; you host `docs/editor.html` yourself — see [Editing drafts](#editing-drafts-mini-app)) |
 

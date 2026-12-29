@@ -22,14 +22,11 @@ o que a comunidade do OpenStreetMap mapeia.
 
 ## Situação
 
-Em 2026-11-11:
-
 | Item | Como está |
 |---|---|
-| Release mais recente | `dados-2026-11-10`, com dados de 2026-11-10 (20.809 radares no Brasil). O link `releases/latest/download/` aponta sempre para a mais nova |
-| Arquivos do repositório | Os do commit semanal de 2026-11-08 (`built_at` do [`catalogo.json`](catalogo.json)); o próximo sai a partir do domingo, 2026-11-15 |
-| Banco SQLite por estado | Entra a partir da próxima release: o código foi para o `main` em 2026-11-11, e as releases até `dados-2026-11-10` ainda não têm o `pardal-<UF>.sqlite.zst` |
-| Geração | A agendada de 2026-11-11 falhou; a [issue](https://github.com/Murkiriel/pardal/issues) "Geração falhando" fica aberta até a próxima passar, e a release anterior continua no ar |
+| Release mais recente | [Esta](https://github.com/Murkiriel/pardal/releases/latest): a data dos dados está no nome (`dados-AAAA-MM-DD`), e o link `releases/latest/download/` aponta sempre para a mais nova |
+| Arquivos do repositório | Os do último commit semanal (`built_at` do [`catalogo.json`](catalogo.json)) |
+| Fonte fora do ar ou geração com falha | Uma [issue](https://github.com/Murkiriel/pardal/issues) aberta diz qual; a última edição boa continua no ar |
 | Cadência | Geração todo dia, com release quando algum dado muda; commit no repositório uma vez por semana; releases guardadas por 90 dias, menos as semanais ([Geração e reprodutibilidade](#geração-e-reprodutibilidade)) |
 | Formato | CSV, GeoJSON, KML e GPX; SQLite (`schema_version` 1) na release; catálogo no `schema` 2 |
 
@@ -40,8 +37,8 @@ Os arquivos estão em dois lugares, no mesmo formato:
 - **no repositório** (`brasil/`, `estados/`, `catalogo.json`), atualizado uma vez por semana: bom para baixar um
   arquivo solto pelo navegador ou acompanhar o histórico;
 - **na release mais recente**, gerada todo dia em que algum dado muda: `pardal-<UF>.zip` (todos os arquivos do
-  estado, inclusive o `limites_trechos.csv`), `pardal-<UF>.sqlite.zst` (o estado num banco SQLite, a partir da
-  próxima release), `pardal-brasil.zip`, `pardal-brasil-radares.zip`, `catalogo.json` e `SHA256SUMS.txt`. O link
+  estado, inclusive o `limites_trechos.csv`), `pardal-<UF>.sqlite.zst` (o estado num banco
+  SQLite), `pardal-brasil.zip`, `pardal-brasil-radares.zip`, `catalogo.json` e `SHA256SUMS.txt`. O link
   `https://github.com/Murkiriel/pardal/releases/latest/download/pardal-<UF>.zip` traz sempre a mais nova.
 
 Num app: leia o `catalogo.json`, baixe só os estados de que precisa, confira o `sha256` de cada arquivo e só então
@@ -125,7 +122,7 @@ carregar tudo na memória (o Brasil inteiro, 1,4 milhão de pontos, leva cerca d
 
 | Coluna | Significado |
 |---|---|
-| `kind` | `FIXED` (radar de velocidade ou lombada eletrônica), `SECTION` (radar de trecho, com o fim em `end_lat,end_lng`), `RED_LIGHT` (avanço de sinal) |
+| `kind` | `FIXED` (radar de velocidade ou lombada eletrônica), `SECTION` (radar de trecho, o que mede a velocidade média entre dois pontos, com o fim em `end_lat,end_lng`; hoje nenhuma fonte do Brasil traz um), `RED_LIGHT` (avanço de sinal) |
 | `limit_kmh` | Limite fiscalizado, quando a fonte informa (veículo leve) |
 | `source` | De onde veio o ponto (`OSM`, `DNIT`, `ANTT`, `DER-SP`, `RIO`, `INMETRO`, `PRF`…). Quando mais de uma fonte traz o mesmo radar, elas vêm juntas com `+` (ex.: `DNIT+OSM`, confirmado por duas fontes independentes). `INMETRO` sozinho é um radar que só o cadastro de aferições do Inmetro conhece, com a posição tirada do endereço (ver as perguntas frequentes) |
 | `active` | `0` quando o radar está desativado ou com a aferição do Inmetro vencida |
@@ -243,9 +240,10 @@ Brasil, 17.391 deles passagens de nível; os perigos marcados com `hazard=*` ain
 
 **Pedágios (CSV, só por estado):** `lat,lng,kind,name,source`. As praças das rodovias federais concedidas vêm da ANTT
 (com o nome da praça, só as ativas) e as demais do OpenStreetMap (`barrier=toll_booth`, `highway=toll_gantry`); o
-mesmo pedágio nas duas fontes, a até 300 m, fica um só, com o nome da ANTT. `kind` = `PLAZA` (praça com cabine) ou
-`FREE_FLOW` (pórtico eletrônico, sem parar). Sem preço: as tabelas de tarifa publicadas estão desatualizadas. No
-`catalogo.json`, a entrada `tolls` (pacote no schema 4).
+mesmo pedágio nas duas fontes, a até 300 m, fica um só, com o nome da ANTT. Quando a ANTT dá a coordenada arredondada
+(duas casas decimais), a posição é a da praça do OSM que arredonda para o mesmo ponto (`source` = `ANTT+OSM`). `kind` =
+`PLAZA` (praça com cabine) ou `FREE_FLOW` (pórtico eletrônico, sem parar). Sem preço: as tabelas de tarifa publicadas estão
+desatualizadas. No `catalogo.json`, a entrada `tolls` (pacote no schema 4).
 
 **Trechos aptos ao radar portátil (CSV, só por estado):** `road,km_from,km_to,valid_from,wkt,speed_fines_12m`. A relação que a PRF
 publica (Res. Contran 798/2020, art. 7º): os trechos das rodovias federais onde a fiscalização de velocidade com
@@ -372,8 +370,8 @@ instalado e não se ele ainda opera, só entra o que o Inmetro confirma no mesmo
 **O que é um radar com fonte `INMETRO`?** O Inmetro registra todo medidor de velocidade aferido
 do país, com a velocidade e a validade da aferição, mas sem coordenada: só o endereço. Quando o
 endereço é "rua + número" ou um cruzamento, a posição vem do cadastro de endereços do IBGE (Censo
-2022). Se há um radar conhecido a até 100 m, é o mesmo: ele ganha `+INMETRO` na coluna `source`
-(aferição válida confirmada) e o limite, se não tinha. Se não há, sai um radar novo com
+2022); com o número, o ponto fica na rua do endereço, em frente à casa. Se há um radar conhecido a até 100 m, é o mesmo: ele ganha `+INMETRO` na coluna `source`
+(aferição válida confirmada) e o limite, se não tinha ou se o que tinha, só do OpenStreetMap, era maior. Se não há, sai um radar novo com
 `source=INMETRO`. A posição desses é a do endereço, menos exata que a das outras fontes: medida
 nas cinco capitais que têm lista oficial com coordenada, fica a 23 m do radar na mediana e a até
 100 m em 89% dos casos; cerca de 1 em cada 10 pode estar a mais de 100 m do lugar certo.
@@ -411,7 +409,7 @@ fontes e manter a mesma licença em bases derivadas.
 - **O repositório pode estar até uma semana atrás** da release mais nova; o `limites_trechos.csv` e o banco SQLite só
   existem na release.
 - **Fonte fora do ar** fica com a última leitura boa; a data do dado de cada fonte está em `source_dates`.
-- **Correções à mão** ([`gerador/correcoes.csv`](gerador/correcoes.csv), vazio hoje): um radar conferido no local ou num documento
+- **Correções à mão** ([`gerador/correcoes.csv`](gerador/correcoes.csv)): um radar conferido no local ou num documento
   do órgão pode sair ou trocar de limite, situação, sentido ou tipo. O `source` continua o da fonte, e a correção deixa de
   valer quando a fonte muda.
 
@@ -440,6 +438,7 @@ campo `source_dates` do `catalogo.json`, e a data de cada pacote, no campo `buil
 Se uma geração agendada falhar, a release anterior continua no ar e fica aberta uma
 [issue](https://github.com/Murkiriel/pardal/issues) "Geração falhando" até a próxima passar. Se a geração
 nem rodar, um segundo workflow (`vigia.yml`) abre a issue "Publicação parada" depois de 3 dias sem release nova.
+As duas só contam se foi o robô do Actions que as abriu: uma issue de outra pessoa com o mesmo título não cala o aviso.
 
 **Só a geração corrente é reproduzível.** O código, o Python 3.12, as dependências (todas, transitivas incluídas, com
 versão exata e hash: `gerador/requirements.in` → `gerador/requirements.txt`, instaladas com

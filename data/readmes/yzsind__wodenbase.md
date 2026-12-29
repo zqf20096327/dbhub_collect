@@ -38,14 +38,14 @@ indexes alongside native vector search.
 [23.83× speedup on 22 TPC-H-derived queries](#mysql-performance-comparison) ·
 [2.39× pgvector throughput at 32 GiB](#vector-retrieval)
 
-**[Download wodenbase 1.1.5](#quick-start)** · Released December 24, 2026 ·
-[Release notes and upgrade checks](docs/release-notes-1.1.5.md) ·
+**[Download wodenbase 1.2.0](#quick-start)** · Released December 27, 2026 ·
+[Release notes and upgrade checks](docs/release-notes-1.2.0.md) ·
 [Docker](#docker) · [Build from source](#build-from-source)
 
 ## Quick Start
 
-Download [wodenbase 1.1.5](https://github.com/yzsind/wodenbase/releases/tag/v1.1.5).
-Packages include `wodenbase`, `wodenbase-cli`, `wodenbase-backup` and license
+Download [wodenbase 1.2.0](https://github.com/yzsind/wodenbase/releases/tag/v1.2.0).
+Packages include `wodenbase`, `wodenbase-cli`, `wodenbase-backup`, `wodenbase_replication` and license
 materials. Linux packages include the systemd installer. Windows packages include
 the native service installer. Verify downloads with `SHA256SUMS`.
 
@@ -53,12 +53,12 @@ GitHub and the China download acceleration links provide identical files.
 
 | Platform | GitHub | China download acceleration |
 | --- | --- | --- |
-| macOS Apple Silicon | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.1.5/wodenbase-1.1.5-macos-arm64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.1.5/wodenbase-1.1.5-macos-arm64.tar.gz) |
-| Linux x86_64 (glibc 2.17+) | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.1.5/wodenbase-1.1.5-linux-x86_64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.1.5/wodenbase-1.1.5-linux-x86_64.tar.gz) |
-| Linux ARM64 (glibc 2.17+) | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.1.5/wodenbase-1.1.5-linux-arm64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.1.5/wodenbase-1.1.5-linux-arm64.tar.gz) |
-| Windows x64 | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.1.5/wodenbase-1.1.5-windows-x86_64.zip) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.1.5/wodenbase-1.1.5-windows-x86_64.zip) |
-| Build information | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.1.5/wodenbase-1.1.5-build-info.json) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.1.5/wodenbase-1.1.5-build-info.json) |
-| SHA-256 checksums | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.1.5/SHA256SUMS) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.1.5/SHA256SUMS) |
+| macOS Apple Silicon | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-macos-arm64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-macos-arm64.tar.gz) |
+| Linux x86_64 (glibc 2.17+) | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-linux-x86_64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-linux-x86_64.tar.gz) |
+| Linux ARM64 (glibc 2.17+) | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-linux-arm64.tar.gz) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-linux-arm64.tar.gz) |
+| Windows x64 | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-windows-x86_64.zip) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-windows-x86_64.zip) |
+| Build information | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/wodenbase-1.2.0-build-info.json) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/wodenbase-1.2.0-build-info.json) |
+| SHA-256 checksums | [Download](https://github.com/yzsind/wodenbase/releases/download/v1.2.0/SHA256SUMS) | [Download](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.2.0/SHA256SUMS) |
 
 ### Run a downloaded binary
 
@@ -149,7 +149,7 @@ client. Cargo uses the repository's pinned Rust 1.95.0 toolchain from
 for platform details.
 
 ```bash
-git clone --branch v1.1.5 https://github.com/yzsind/wodenbase.git wodenbase
+git clone --branch v1.2.0 https://github.com/yzsind/wodenbase.git wodenbase
 cd wodenbase
 cargo build --release --locked --bin wodenbase
 
@@ -468,6 +468,16 @@ Before moving an application, check three areas.
   to replay independent transactions or [native WAL replication](docs/native-replication.md)
   for a physical wodenbase standby.
 
+With source writes paused, [`wodenbase_replication copy`](clients/wodenbase_replication/README.md#direct-copy-from-mysql)
+streams MySQL databases into a fresh wodenbase destination, rereads both
+servers and reports differing rows and fields. Run
+[`wodenbase_replication diff`](clients/wodenbase_replication/README.md#compare-live-databases)
+to repeat this check without copying data or reading dump files.
+Use [`repair`](clients/wodenbase_replication/README.md#repair-wodenbase-rows)
+to reconcile Wodenbase with MySQL, including deletion of target-only rows.
+Preview the changes with `--dry-run`. The default is a single transaction.
+[Parallel repair](clients/wodenbase_replication/README.md#parallel-repair-and-large-reports)
+uses separate commits.
 See the [MySQL 8.0 compatibility matrix](docs/mysql80-compatibility.md) for
 supported SQL and protocols and the [migration guide](docs/mysql-migration.md)
 for validation, cutover and rollback.

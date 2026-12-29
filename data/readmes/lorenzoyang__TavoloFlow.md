@@ -78,8 +78,8 @@ kitchen, the pass and the bill.
 ![Guest menu, dish sheet and cart on a phone](docs/images/guest-en.webp)
 
 **One online order, start to finish** (about 25 seconds). A customer opens the restaurant's link,
-enters the delivery address and orders. In this example staff select the delivery fee and estimated
-delivery time before the order moves through the kitchen, the pass and the bill.
+enters the delivery address, sees the fee and orders. Staff accept by choosing an estimated
+delivery time. The order then moves through the kitchen, the pass and the bill.
 
 ![An online delivery: the customer orders, staff accept it, kitchen, pass and bill](docs/images/walkthrough-online-en.webp)
 
@@ -91,6 +91,12 @@ delivery, and the order status page.
 **Staff and owner**: Online orders, Pass, Bill and dish editing on a tablet.
 
 ![Online orders, Pass, Bill and dish editing on a tablet](docs/images/staff-en.webp)
+
+**Online-only restaurants** open directly in Orders. Staff and owners can accept an order,
+check its details and confirm handover and any payment in one place. At the estimated time the
+order moves to To complete. It stays open until someone confirms the outcome.
+
+![Pickup request and time choices in the online-only Orders tab](docs/images/online-only-en.png)
 
 **Themes**: five colour presets, chosen per restaurant by the platform administrator.
 

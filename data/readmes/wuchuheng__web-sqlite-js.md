@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://web-sqlite-js.wuchuheng.com" target="_blank">
-    <img src="vitepress-docs/public/web-sqlite-js.gif" alt="Running SQL in the Web SQLite browser playground" width="80%" style="border-radius: 10px;" />
+    <img src="https://web-sqlite-js.wuchuheng.com/web-sqlite-js.gif" alt="Running SQL in the Web SQLite browser playground" width="80%" style="border-radius: 10px;" />
   </a>
 </p>
 
@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/npm/v/web-sqlite-js.svg" alt="NPM Version" />
   </a>
   <a href="https://github.com/wuchuheng/web-sqlite-js/blob/main/LICENSE" target="_blank">
-    <img src="https://img.shields.io/github/license/wuchuheng/web-sqlite-js.svg" alt="License" />
+    <img src="https://img.shields.io/badge/license-MITNC--1.0-blue.svg" alt="MIT + NO CLAUDE (MITNC-1.0)" />
   </a>
   <a href="https://bundlephobia.com/package/web-sqlite-js" target="_blank">
     <img src="https://img.shields.io/bundlephobia/minzip/web-sqlite-js.svg" alt="Bundle Size" />
@@ -53,16 +53,18 @@ Web SQLite (`web-sqlite-js`) is a JavaScript and TypeScript library for running 
 
 ## Quick start
 
-Install the same release as the Playground in a browser app with a bundler.
+If you are upgrading from 2.3.x or 2.4.0-beta.0, [back up the old database directory](#release-and-development-versions) before switching.
+
+Install the library in a browser app with a bundler.
 
 ```bash
-npm install web-sqlite-js@2.3.1
+npm install web-sqlite-js
 ```
 
 For plain HTML, use the [CDN example](https://web-sqlite-js.wuchuheng.com/examples/cdn.html) or put the [usage example](#usage) in a module script and replace its import with this one.
 
 ```js
-import openDB from "https://cdn.jsdelivr.net/npm/web-sqlite-js@2.3.1/dist/index.js";
+import openDB from "https://cdn.jsdelivr.net/npm/web-sqlite-js@2.6.1/dist/index.js";
 ```
 
 Both approaches require a secure context (HTTPS or localhost) and the following response headers.
@@ -111,6 +113,41 @@ Expected output on each run in a fresh project, including after a reload:
 ```json
 [{ "id": 1, "username": "Alice", "email": "alice@example.com" }]
 ```
+
+## Export a SQLite file
+
+Use `db.export(options?: { signal?: AbortSignal }): Promise<File>` when your app needs a snapshot of the active main database. It returns a browser `File` without opening a download prompt.
+
+```js
+import openDB from "web-sqlite-js";
+
+const db = await openDB("notes");
+try {
+  await db.exec("CREATE TABLE IF NOT EXISTS notes(body TEXT)");
+  const file = await db.export();
+  console.log(file.name, file.type); // notes-0.0.0.sqlite3 application/vnd.sqlite3
+} finally {
+  await db.close();
+}
+```
+
+Use `file.stream().pipeTo(writable)` for an existing writable stream. Read `file.arrayBuffer()` only if a complete in-memory copy fits. The name includes the migration number, for example `notes-1.2.0.sqlite3`. The MIME type is `application/vnd.sqlite3`. A never-written database can be empty.
+
+- The connection queues the export with other operations. Call it after awaiting `db.transaction()`. Awaiting a second operation on the same connection inside a transaction callback would block that transaction. Finish any manual transaction first.
+- A SQLite read lock protects the copy. Writers may wait while bytes are captured. Later writes, rollback and closing the connection leave the returned File unchanged. A closed handle, unsupported journal mode such as WAL or OFF, or failed read rejects the operation. Pass `{ signal: controller.signal }` to cancel. The copy checks the signal between chunks.
+- The file contains only the current main database. Keep the metadata catalog, attached databases and historical files separately if needed. A physical copy can include free pages containing deleted data. Treat the whole file as sensitive.
+
+## Download the current database
+
+**New in 2.6.0.** Call `await db.download()` from a click handler to request a browser download of the same committed snapshot as `db.export()`. The suggested filename includes the migration version, for example `notes-1.2.0.sqlite3`.
+
+```js
+downloadButton.addEventListener("click", async () => {
+  await db.download();
+});
+```
+
+`db.download(options?: { signal?: AbortSignal }): Promise<void>` resolves after requesting the download. The browser controls the save location and may block the request. A resolved promise cannot confirm that a file reached disk. Pass `{ signal: controller.signal }` to cancel before dispatch. As with `db.export()`, wait for any transaction to finish first.
 
 ## Transactions
 
@@ -216,6 +253,14 @@ The library checks the recorded SQL for previous releases before applying a new 
 
 See [Database migrations](https://web-sqlite-js.wuchuheng.com/releases) for a worked example and rollback limits.
 
+### Release and development versions
+
+The app declares formal migrations in `openDB(name, { releases })`. Calling `db.devTool.release(config)` creates a **local development copy** and immediately switches the app to it. Both modes accept writes. The development copy stays active after reopening until you roll it back.
+
+To ship the change, save your SQL and any test rows you need. Roll back to the latest formal release, close the connection and append the configuration to the app's release list. Rollback permanently deletes newer development copies. The app applies the migration again from the last formal release.
+
+**Storage layout since 2.4.0-beta.1.** `openDB("notes")` starts with `notes/versions/0.0.0.sqlite3` and uses `notes/metadata.sqlite3` for history. The library reserves `0.0.0`. Use `0.0.1` or higher for your first migration. The old `notes.sqlite3/` directory remains separate. There is no automatic data transfer. Back up existing databases before switching.
+
 ### How It Works
 
 1. **Version Tracking**: Each release has a semantic version (e.g., "1.0.0")
@@ -233,7 +278,7 @@ See [Database migrations](https://web-sqlite-js.wuchuheng.com/releases) for a wo
 
 ## Inspect an open database
 
-With version 2.3.1, the console and [Chrome DevTools](https://web-sqlite-js.wuchuheng.com/devtools) can use the same live connection as your app. Open the [practice database](https://web-sqlite-js.wuchuheng.com/#practice), wait for the table to load and run this in the page console.
+The console and [Chrome DevTools](https://web-sqlite-js.wuchuheng.com/devtools) can use the same live connection as your app. Open the [practice database](https://web-sqlite-js.wuchuheng.com/#practice), wait for the table to load and run this in the page console.
 
 ```js
 console.log(Object.keys(window.sqlite));
@@ -243,16 +288,19 @@ console.table(await db.query("SELECT * FROM users ORDER BY id"));
 
 The key omits the final `.sqlite3`. Opening the same name twice in one window fails. Listen on `window` for `web-sqlite:ready`, `web-sqlite:opened` and `web-sqlite:closed`. Read [the current snapshot](https://web-sqlite-js.wuchuheng.com/api#window-sqlite) after subscribing so you also see connections opened earlier. Calling `close()` on one of these instances closes the app's connection.
 
-### DevTools beta
+### Inspect versions and run SQL
 
-The Playground uses the stable release. To try the inspection API in a test app, follow the [beta setup guide](https://github.com/wuchuheng/web-sqlite-js/blob/main/specs/DEVTOOLS_BETA.md). It covers commit notifications, ordered SQL results, version history and seed previews.
+Try the [inspection API](https://web-sqlite-js.wuchuheng.com/api#db-devtool) in the practice database. Use the connection from the console example above to inspect the current migration and run a query.
 
 ```ts
+console.log(await db.devTool.getInfo()); // Migration, library and SQLite versions
 const result = await db.devTool.execute("SELECT 1 AS ok");
 console.log(result.columns, result.rows); // ["ok"], [[1]]
 ```
 
 Console writes change the active database. Use `db.devTool.previewSeed(sql)` to test seed SQL on a disposable in-memory copy.
+
+For web pages, use the [Chrome DevTools extension](https://web-sqlite-js.wuchuheng.com/devtools). To inspect your own Chrome extension's offscreen document, [include the DevTools SDK in its development build](https://web-sqlite-js.wuchuheng.com/devtools#offscreen).
 
 ## Structured Logging
 
@@ -276,7 +324,7 @@ Multiple subscribers can listen at once. Each receives its own unsubscribe funct
 ## Deploy the documentation
 
 From a fresh checkout, run `npm ci` and `npm run docs:build`.
-The Playground and example checks use the exact npm version in `vitepress-docs/package.json`. The build checks that this README, Quick Start and the CDN sample use the same version. Verify the npm and CDN files before updating the pins together.
+The Playground, Quick Start and CDN sample use the published version in `vitepress-docs/package.json`. The package README tracks the release being built. Update the site after the new version is available from npm and the CDN.
 
 The build renders `vitepress-docs/diagrams/*.d2` with D2 v0.11.0 when available.
 Commit edited sources and their generated SVGs in `vitepress-docs/public/diagrams`
@@ -326,6 +374,10 @@ to `vitepress-docs/.env` if needed and configure SSH access. Verify
 existing non-hidden files there before extracting the archive.
 Run `npm run docs:deploy:self-hosted`. Configure both isolation headers on
 your web server.
+
+## License
+
+The source and documentation in this repository use [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). This source-available license includes restrictions on Anthropic and related parties. Third-party components retain their own licenses.
 
 ## Star History
 

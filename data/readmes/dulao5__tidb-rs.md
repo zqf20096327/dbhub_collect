@@ -21,14 +21,11 @@ The `tidb-server` binary runs the ported stack:
   instance plan cache, coprocessor cache, statistics and InfoSchema v2 caches. Anything not
   ported yet is an explicit boundary that returns error 1235 naming the block it waits for.
 
-The original prototype engine is deleted (#1627): every statement runs on the ported stack, or is
-refused with error 1235. `--new-stack=strict` is still accepted, without effect.
-Progress counts only statements the new stack runs with results equal to Go.
+Every statement runs on the engine ported from Go TiDB, or is refused with error 1235, which names
+the part that is not ported yet. Progress counts only statements that run with results equal to Go.
 
 Not ported (done by Go TiDB in the same cluster): writes and transactions beyond reads, DDL,
-ANALYZE. Not yet ported: TiFlash/MPP execution, hash join v2, the IndexMergeJoin executor, spilling to disk, window executors, JSON
-functions, generated columns, IndexMerge execution, cached/temporary tables, stale read,
-non-prepared plan cache. Live progress: <https://dulao5.github.io/tidb-rs-tracker/progress/>.
+ANALYZE. What is ported so far, block by block: <https://dulao5.github.io/tidb-rs-tracker/progress/>.
 
 ## Performance
 
@@ -51,7 +48,7 @@ syntax.
 
 ## Porting rules
 
-After the prototype, tidb-rs is ported from Go TiDB v8.5.8 by plan, block by block, keeping the Go
+tidb-rs is ported from Go TiDB v8.5.8 by plan, block by block, keeping the Go
 structure. The rules are in [CONSTITUTION.md](CONSTITUTION.md) (Chinese); the method and phases in
 [docs/porting/methodology.md](docs/porting/methodology.md); deliberate deviations from Go are listed in
 [specs/exceptions/](specs/exceptions/README.md). The Go source tree is pinned in `tidb-reference.lock` and
@@ -87,7 +84,7 @@ IDs used in docs, issues, PRs and code comments, and where each is defined:
 ```
 crates/<crate>      crates of the server; ranks and allowed dependencies in layers.toml
                     (server 16, session 15, executor 14, planner 13, ...; see docs/architecture)
-crates/poc/server   the tidb-server entry point (`tidb-server --help`)
+crates/server-bin   the tidb-server entry point (`tidb-server --help`)
 crates/parser       SQL parser ported from TiDB's parser.y (see crates/parser/README.md)
 third_party/tikv    TiKV's tidb_query_* crates, vendored unmodified; used as test oracles
 tools/ab            A/B harness: same queries on Go TiDB and tidb-rs, compares rows, column

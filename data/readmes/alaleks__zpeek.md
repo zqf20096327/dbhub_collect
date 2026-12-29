@@ -13,7 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/alaleks/zpeek" alt="MIT license"></a>
 </p>
 
-![zpeek terminal database client showing table browsing, SQL filtering, foreign-key preview, schema inspection, saved queries, and connection profiles](examples/demo.gif)
+![zpeek terminal database client showing horizontal scrolling, column hiding, row filtering, foreign-key navigation, schema inspection, view browsing, SQL autocomplete, and color-coded connections](examples/demo.gif)
 
 zpeek is a terminal user interface (TUI) and command-line SQL client for developers who want to work with databases without leaving the terminal. It runs locally or over SSH, starts in milliseconds, and has no runtime dependencies.
 
@@ -86,6 +86,8 @@ Run a query from a shell script and export CSV:
 
 ```sh
 zpeek prod -e 'select id, email from users limit 100' --format csv > users.csv
+# Or stream large results directly with constant memory and immediate first rows:
+zpeek prod -e 'select id, email from users' --format csv --stream > users.csv
 ```
 
 ### First 30 seconds
@@ -125,6 +127,10 @@ See the complete [usage guide](docs/usage.md) for commands, keybindings, browsin
 ## Design goals
 
 zpeek was built for a simple workflow: inspect a table, follow a relationship, run a query, and return to the code editor without switching to a heavy GUI. Connections and saved SQL stay in plain files, so the tool works well on a laptop, a server, or an SSH session.
+
+## Planned
+
+- [x] **Progressive results in the interactive SQL Editor.** Stream rows into the TUI as they arrive, with a bounded in-memory window and temporary spill file so large results remain navigable (`ctrl+o`) and exportable without retaining everything in memory.
 
 ## Contributing
 

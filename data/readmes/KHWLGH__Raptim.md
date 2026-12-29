@@ -44,11 +44,11 @@
 
 ## 项目简介
 
-Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统应用，也能把 42 项 Windows 系统功能和自定义按键组合添加为项目。窗口可停靠在屏幕边缘或四角自动隐藏，按快捷键或悬停停靠处即可呼出，输入名称或拼音就能打开目标。
+Raptim 可以集中管理常用的程序、文件、文件夹、网页、Steam 等应用链接和系统应用，也能把 42 项 Windows 系统功能和自定义按键组合添加为项目。窗口可停靠在屏幕边缘或四角自动隐藏，按快捷键或悬停停靠处即可呼出，输入名称或拼音就能打开目标。
 
 每项系统功能都有独立的内置图标，可以为单个项目自定义图标或恢复默认。设置快捷键项目时，可点击键帽录制框一键捕获，或通过「选择按键」与 `Win/Ctrl/Alt/Shift` 开关自由组合（只选单个修饰键可不选主键，如单独 `Win`），无需实际触发系统热键。
 
-程序使用 **Rust**、随仓 vendored 的 **CPUI 0.4.0（纯 CPU 软件渲染）** 和内置 **SQLite** 原生构建，不依赖 WebView 或外部运行库，也不做后台全盘扫描。配置、分组和图标都保存在本地。添加或刷新网址图标以及手动检查或一键原地更新时会联网。
+程序使用 **Rust**、随仓 vendored 的 **CPUI 0.4.0（纯 CPU 软件渲染）** 和内置 **SQLite** 原生构建，不依赖 WebView 或外部运行库，也不做后台全盘扫描。配置、分组和图标都保存在本地。添加或刷新网页图标以及手动检查或一键原地更新时会联网。
 
 > [!NOTE]
 > 支持 **简体中文** 与 **English** 双语界面及文档（首次启动自动匹配系统语言，可在「设置 → 常规」中实时切换），并提供 `80%–150%` 精细**界面大小缩放**（`5%` 步进，主窗口与设置窗口均支持 `Ctrl+=` / `Ctrl+-` / `Ctrl+0` 快捷调节）。
@@ -65,14 +65,14 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
     <td width="50%" valign="top">
       <strong>🔍 即时检索与全键盘流</strong><br />
       <sub><code>PINYIN · KEYBOARD</code></sub><br /><br />
-      按名称、别名和备注搜索，支持中文全拼、首字母和多关键词匹配。结果高亮匹配的名称，并提示命中的别名和备注。空搜索可查看本次运行最近打开的项目。
+      按名称、别名和备注搜索，支持中文全拼、首字母和多关键词匹配。结果高亮匹配的名称，并提示命中的别名和备注。输入关键词后按 Enter 打开首项，留空时用方向键选择最近打开的项目。按 Alt+1 至 Alt+9 直接打开对应结果，Ctrl+K 查看更多操作。
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <strong>📥 批量导入与维护整理</strong><br />
       <sub><code>DRAG-DROP · BATCH</code></sub><br /><br />
-      拖入文件和网址、扫描导入应用，或从外部启动器（<strong>Rolan 1.x</strong> / <strong>Maye / Maye Lite</strong>）一键导入分组与项目。用 Ctrl 或 Shift 配合单击跨分类多选，查看隐藏的已选项目，移除后 8 秒内可撤销。支持失效检查、重定位和路径转换。
+      把文件拖到程序图标上打开，拖到分类或空白处添加。绿框标出打开文件的程序，蓝框标出接收项目的分类，红框提示分类只读。可直接拖入 Steam 游戏快捷方式，或按 Ctrl+N 后拖入单个快捷方式、粘贴 <code>steam://run/730</code> 等链接，编辑后按 Ctrl+Enter 保存。支持扫描应用和从其他启动器（<strong>Rolan 1.x</strong> / <strong>Maye / Maye Lite</strong>）一键导入分组与项目。用 Ctrl 或 Shift 配合单击跨分类多选，查看隐藏的已选项目，移除后 8 秒内可撤销。支持失效检查、重定位和路径转换。
     </td>
     <td width="50%" valign="top">
       <strong>📌 贴边自动收纳与随时呼出</strong><br />
@@ -97,6 +97,26 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
 ## 界面预览
 
 <table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>拖到程序上打开</strong><br />
+      <sub>绿框和提示条会标出松手后打开文件的程序</sub><br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/main-file-drop.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/previews/light/main-file-drop.png" />
+        <img src="docs/previews/light/main-file-drop.png" alt="拖入文件时，绿框标出 VS Code" width="320" />
+      </picture>
+    </td>
+    <td width="50%" align="center">
+      <strong>添加 Steam 游戏</strong><br />
+      <sub>拖入桌面快捷方式或粘贴游戏链接，可设置搜索别名</sub><br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/editor-app-link.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/previews/light/editor-app-link.png" />
+        <img src="docs/previews/light/editor-app-link.png" alt="在添加项目窗口中填写 Steam 链接和 CS2 别名" width="420" />
+      </picture>
+    </td>
+  </tr>
   <tr>
     <td width="50%" align="center">
       <strong>分类瀑布流</strong><br />
@@ -195,7 +215,7 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
     </td>
     <td width="50%" align="center">
       <strong>宽窗居中搜索</strong><br />
-      <sub>宽窗下居中弹出限宽搜索框与结果卡片，保留添加与临时固定按钮</sub><br /><br />
+      <sub>按 Alt+1 至 Alt+9 直接打开对应结果，按 Ctrl+K 查看更多操作</sub><br /><br />
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/main-search-wide.png" />
         <source media="(prefers-color-scheme: light)" srcset="docs/previews/light/main-search-wide.png" />
@@ -228,52 +248,23 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
 </details>
 
 > [!TIP]
-> 运行 `powershell -File scripts/preview.ps1 -Preset all` 可在本地生成全部 32 个离屏预览场景（含外部数据导入、平铺卡片、宽窗搜索、纯图标网格、列表视图、扫描导入、失效检查与全部设置页）。详见[界面预览生成工具](docs/DEVELOPMENT.md#界面预览生成工具)。
+> 运行 `powershell -File scripts/preview.ps1 -Preset all` 可在本地离屏生成全部 34 个场景。追加 `-Scenes "main-file-drop,editor-app-link"` 可单独生成拖放与 Steam 链接示例。详见[界面预览生成工具](docs/DEVELOPMENT.md#界面预览生成工具)。
 
 ## 性能与轻量化实测
 
-单文件体积与依赖精简数据来自当前 `0.3.9` 工作区 `x86_64-pc-windows-gnu`（Zig CC，`scripts/verify.ps1 -Release` 含 `--remap-path-prefix`）发布构建实测，静默运行期与热路径数据来自同机 **300 条项目** 夹具基准（`scripts/perf-baseline.ps1`，完整前后对照及 `d2646b9` 历史可见启动基线见 [性能基准与边界](docs/PERFORMANCE.md)）。个人真实大库长期驻留及浏览器拖放、混合 DPI、贴边无闪展开、游戏勿扰等交互仍需人工真机验收。
+**Raptim 0.3.10 Windows x64** 的发布 ZIP 为 **2.53 MiB**，内含 **4.93 MiB** 的 `raptim.exe`、许可证和第三方声明。
 
-<table width="100%">
-  <tr>
-    <td width="25%" align="center">
-      <h3>4.92 MiB</h3>
-      <sub>0.3.9 单文件体积 · 7z 约 1.84 MiB</sub>
-    </td>
-    <td width="25%" align="center">
-      <h3>299 包</h3>
-      <sub>Cargo.lock 依赖数（原 562，↓ 46.8%）</sub>
-    </td>
-    <td width="25%" align="center">
-      <h3>2.93 MiB</h3>
-      <sub>--silent 夹具私有内存（0 ms 空闲 CPU）</sub>
-    </td>
-    <td width="25%" align="center">
-      <h3>0.009 ms</h3>
-      <sub>300 条拼音多词检索（9.2 µs/次）</sub>
-    </td>
-  </tr>
-</table>
+下表使用 0.3.10 的独立 Release 测试构建和合成数据，采集于 2026-12-27，处理器为 Intel Core Ultra 9 285H。静默启动取 6 次启动的中位数，核心操作取 5 轮测试的中位数。
 
-| 指标 | 实测基线 | 关键机制 |
+| 指标 | 实测 | 测量条件 |
 | --- | ---: | --- |
-| Release 单文件体积（`0.3.9` · GNU/Zig） | **4.92 MiB**（5,157,888 B） | `opt-level = "z"` + `lto = true` + `strip = true` + `--remap-path-prefix` + vendored CPUI 0.4.0 / `cpui-render 0.4.0`（`&mut dyn` 去单态化、无 `unicode-properties`）+ Windows WIC + 6.15 KiB 定点矢量路径（零 `resvg`）+ `.rsrc` 徽标直读 + SQLite 裁剪；较 `0.3.8`（5,238,784 B）↓ **79.0 KiB**，较 GNU Slint 基线（13.37 MiB）↓ **63.2%**，较 `0.2.3` MSVC Slint（12.77 MiB）↓ **61.5%** |
-| 7z（`-mx=9`）分发压缩体积 | **1.84 MiB**（1,933,445 B） | `.text` 3.92 MiB / `.rdata` 826.5 KiB / `.pdata` 101.0 KiB / `.rsrc` 64.0 KiB，较迁移前 ~4.71 MiB ↓ **60.8%** |
-| `Cargo.lock` 依赖包总数 | **299**（原 562） | ↓ **46.8%**（-263 包；Windows x64 第三方依赖 89 个），零 `slint` / `parley` / `resvg` / `image` / `png` / `flate2` / `url` / `idna` / `pinyin` / `cpui-icons` / `icu_segmenter*` / `unicode-properties` / `miniz_oxide` / `adler2` |
-| 静默启动与静置私有内存（300 条夹具） | **2.93 MiB**（**55.1 ms** 输入空闲） | `--silent` 2,996 KiB（8 线程、173 句柄、10 s 空闲 CPU **0 ms**，较 Slint 4,570 KiB ↓ **34.4%**）；历史 `d2646b9` 可见启动稳定后 **6.54 MiB**（6,702 KiB，↓ **42.6%** vs. 11,668 KiB） |
-| 36 图标视口解码（1,000 项，48 / 64 px）与元数据刷新 | **1.01 / 0.95 ms** · **0.253 ms** | WIC + SSE2 半透明反预乘与 L1 环形缓冲重采样，解码线程空闲 5 s 自动退出；`entries_meta` 走 `PRAGMA data_version` 覆盖索引快路径 |
-| 300 / 1,000 条拼音多词检索 | **0.009 / 0.031 ms**（6 组 55.4 / 188.0 µs） | 连续文本 Arena + 轻量 64 位指纹 + 提升式 SSE2 子串过滤（较 `d2646b9` 88.2 / 307.5 µs ↓ **37.2% / 38.9%**）；无变更 `sync` 降至 **7.9 / 25.8 µs**（↓ **54.9% / 59.4%**） |
-| 空闲展开唤醒 / 隐藏态轮询 / 置顶滑帧改框 | **0 Hz / 0 次 / 0 笔** | 贴边展开静止/固定态停用 62.5 Hz 空转轮询，无露边条收纳与隐藏态零轮询并回收共享缓存；「始终置顶」贴边滑动全程无改框写入 |
+| 静默启动到首次输入空闲 | **41.4 ms** | `--silent`，300 项、20 个分类 |
+| 私有内存 | **2.94 MiB** | 同一临时库，首次输入空闲后静置 3 秒 |
+| 全库搜索 | 每次均摊 **5.75 µs** | 300 项，索引已建好，每组 6 次查询 |
+| 全库搜索 | 每次均摊 **21.08 µs** | 1,000 项，相同的 6 次查询 |
+| 解析 500 条 HTTPS 链接 | 每批 **0.630 ms** | 在内存中解析文本并构造项目 |
 
-```mermaid
-xychart-beta
-    title "核心路径耗时优化降幅（300 条 / 7.34 MiB 图标，%）"
-    x-axis ["启动首帧", "全表读取", "启动读库", "列表刷新", "300条铺库"]
-    y-axis "耗时降低 (%)" 0 --> 100
-    bar [45.2, 85.2, 87.9, 97.3, 99.0]
-```
-
-> 完整对比基线（含 7.34 MiB 合成数据集）、图标管线细节及已验证并否决的优化方向，见[性能基准与边界](docs/PERFORMANCE.md)。
+构建参数、样本范围和复测方法见[性能基准与边界](docs/PERFORMANCE.md)与[原始数据](docs/perf-0.3.10.json)。
 
 ## 技术栈与架构概览
 
@@ -298,7 +289,7 @@ flowchart LR
 
 | 技术层 | 选型 | 选型原因 |
 | --- | --- | --- |
-| 核心语言与工作区 | Rust 1.92+（Edition 2024）多 crate 工作区 | 拆分为薄根二进制 `raptim`、零 UI 核心 `raptim-core`、编译期矢量图标 `raptim-icons-vec` 与前端 `raptim-cpui`；发布构建启用 `opt-level = "z"`、`lto = true`、`strip = true` 与 `--remap-path-prefix`，生成 4.92 MiB 单文件 `.exe` |
+| 核心语言与工作区 | Rust 1.92+（Edition 2024）多 crate 工作区 | 拆分为薄根二进制 `raptim`、零 UI 核心 `raptim-core`、编译期矢量图标 `raptim-icons-vec` 与前端 `raptim-cpui`；发布构建启用 `opt-level = "z"`、`lto = true`、`strip = true` 与 `--remap-path-prefix`，生成 4.93 MiB 单文件 `.exe` |
 | 界面与渲染 | Vendored CPUI 0.4.0 & `cpui-render 0.4.0`（Apache-2.0、CPU 软件渲染、`winit` 0.30、`softbuffer`、`AccessKit`、自定义 Fluent 主题） | 纯 Rust 即时模式 CPU 软件渲染，避开 WebView / Electron 的浏览器进程开销与 GPU 显存常驻；`vendor/cpui` 与 `vendor/cpui-render` 包含 Windows 集成补丁、显式 SSE2 混合、滚动像素搬移、零扫描字体直连、空闲 DIB 与共享缓存释放及 `&mut dyn` 去单态化优化 |
 | 图像与矢量图标 | Windows 原生 WIC + 纯 Rust 重采样器 + `raptim-icons-vec` | 直接调用系统 WIC 编解码 PNG/JPEG/ICO 并配合 SSE2 预乘 Alpha 重采样器，无需 `image` 依赖；42 项 Lucide 系统动作 SVG 在编译期降为静态定点矢量命令流（**6.15 KiB** `.rodata`，经无字体轻量 `VectorRasterizer` 光栅化，零 `resvg`） |
 | 本地存储 | `rusqlite`（内嵌 SQLite，WAL 模式） | 内置单文件数据库即可存下全部配置、分组和图标，不依赖外部服务；通过 `.cargo/config.toml` 裁掉 FTS、RTree、JSON1 等未用模块控制体积 |
@@ -311,9 +302,9 @@ flowchart LR
 
 ### 下载使用
 
-前往 [GitHub Releases](https://github.com/KHWLGH/Raptim/releases) 下载 `Raptim-0.3.9-windows-x64.zip` 和同版本的 `SHA256SUMS.txt`。在下载目录运行 `Get-FileHash .\Raptim-0.3.9-windows-x64.zip -Algorithm SHA256`，将结果与清单中同名文件的哈希对照（忽略大小写）。一致后解压并运行 `raptim.exe`。数据默认保存在同级目录的 `raptim.db` 中。从 0.3.5 起，后续版本可直接在「设置 → 数据与关于」中一键原地更新（仍保留手动下载兜底）。
+前往 [GitHub Releases](https://github.com/KHWLGH/Raptim/releases) 下载 `Raptim-0.3.10-windows-x64.zip` 和同版本的 `SHA256SUMS.txt`。在下载目录运行 `Get-FileHash .\Raptim-0.3.10-windows-x64.zip -Algorithm SHA256`，将结果与清单中同名文件的哈希对照（忽略大小写）。一致后解压并运行 `raptim.exe`。数据默认保存在同级目录的 `raptim.db` 中。
 
-从 0.1.6 升级前，请先备份数据库，退出程序后再替换 `raptim.exe`。旧版不识别新增的项目类型和设置字段，回退时请使用升级前的备份。
+**升级与回退**　升级前先备份数据库。0.3.5 至 0.3.9 可在「设置 → 数据与关于」检查更新并选择「立即更新」。手动升级时，先从托盘退出，再替换 `raptim.exe`。0.3.9 无法打开含 Steam 等应用链接的数据库。回退时请使用升级前的备份，详见[使用指南](docs/USAGE.md#数据备份与导出恢复)。
 
 ### 从源码构建
 
@@ -347,15 +338,16 @@ cargo run --release --locked
 | [技术架构](docs/ARCHITECTURE.md) | 模块划分、事件模型、SQLite 存储结构、防打扰状态机与窗口边界 |
 | [开发与构建](docs/DEVELOPMENT.md) | 环境要求、编译配置、无头验证脚本、测试边界与更新日志流程 |
 | [性能基准与边界](docs/PERFORMANCE.md) | 存储与启动实测数据、图标缓存策略及 DWM 合成器已知边界 |
-| [更新日志](CHANGELOG.md) | 版本发布索引与各版本变更记录（最新 [0.3.9](changelog/0.3.9/zh-CN.md) · [English](changelog/0.3.9/en-US.md)） |
+| [更新日志](CHANGELOG.md) | 版本发布索引与各版本变更记录（最新 [0.3.10](changelog/0.3.10/zh-CN.md) · [English](changelog/0.3.10/en-US.md)） |
 | [许可证 (Apache-2.0)](LICENSE) · [第三方组件](THIRD_PARTY_NOTICES.md) | Apache License 2.0 协议全文、直接依赖许可核查与内置资产归属 |
 
 <details>
 <summary>开发与本地无头验证命令</summary>
 
-仓库提供无需弹出窗口的本地验证脚本，可一键执行格式化检查、Clippy、单元测试与 Release 构建：
+日常可单独运行 `ui_flow`，用离屏界面和隐藏窗口检查常用操作。完整验证脚本和 CI 也会自动运行这组测试。
 
 ```powershell
+cargo test --workspace --locked --lib ui_flow # 快速检查搜索、快捷键、拖入、贴边和勿扰
 powershell -File scripts/verify.ps1           # 运行 fmt、clippy(-D warnings)、单元测试与 release 构建
 powershell -File scripts/verify.ps1 -Release  # 在 release 模式下执行完整验证
 ```

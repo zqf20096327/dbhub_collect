@@ -34,6 +34,7 @@
 | --- | --- |
 | **PostgreSQL** | SQL console, multi-result tabs, WHERE filter, FK navigation, ER diagrams, row counts, roles/grants DDL, tablespaces |
 | **SQL Server / MSSQL** | SQL console, Windows Auth & SQL Auth, ER diagrams, row counts, server/database principals, linked servers |
+| **MySQL / MariaDB** | SQL console, database and table browser, inline cell editing, read-only mode, query cancellation |
 | **MongoDB** | Find & aggregation pipelines, table & Extended JSON views, document CRUD, Atlas SRV & replica sets |
 | **Redis** | Key browser, scanner, inspector, command runner |
 | **RabbitMQ** | Queues, exchanges, bindings, message peek/publish |
@@ -54,6 +55,7 @@ Kestrel compiles to a single native binary with GPU-accelerated rendering (`gpui
 
 - **GPU-accelerated Islands UI (`gpui`)** with 5 built-in themes (Kestrel Dark, Kestrel Midnight, Kestrel Light, Tokyo Night, Catppuccin Mocha) and custom user themes (`themes/*.json`).
 - **Safety by default:** OS keyring secret storage, hard Read-Only mode, and Production write confirmation guardrails.
+- **In-app updates:** Official release builds check GitHub for new releases automatically and can download, verify with SHA-256, and install updates from the version menu (with an opt-out toggle).
 - **Local migration:** import connections from DataGrip (`dataSources.xml` / clipboard) and DBeaver (`.dbp` / local workspace) without sending credentials over the network.
 - **Optional Kestrel Copilot:** read-only, metadata-only by default (`never_send_row_values: true`) cross-datasource AI assistant with automatic secret and PII redaction plus Production approval gates.
 - **Pure `rustls` + `ring` TLS stack:** zero OpenSSL or `aws-lc-rs` dependencies, verified in CI by `scripts/check-tls-deps.sh`.
@@ -61,6 +63,10 @@ Kestrel compiles to a single native binary with GPU-accelerated rendering (`gpui
 ## Download & Demo Mode
 
 Pre-built binaries for **Windows (x86_64)**, **macOS (Apple Silicon & Intel)**, and **Linux (x86_64 & ARM64)** are published on [GitHub Releases](https://github.com/sequester0/kestrel/releases/latest).
+
+Official release builds check GitHub for new releases automatically (this can be turned off in the version menu). When an update is available and you choose to install it, Kestrel downloads the release asset, verifies its SHA-256 checksum, and then offers **Restart to Update** on Windows and Linux or opens the verified DMG installer on macOS.
+
+On macOS, drag Kestrel to **Applications** before opening it. The app is not notarized by Apple yet, so macOS may block the first launch. If the warning says Apple could not verify Kestrel and you downloaded it from the release page above, close the warning, open **System Settings > Privacy & Security**, and choose **Open Anyway** next to Kestrel. After an update, macOS may ask for your login password again before Kestrel can read saved connection passwords from the keychain.
 
 You can also try Kestrel with in-process demo providers and sample data, without any live services:
 

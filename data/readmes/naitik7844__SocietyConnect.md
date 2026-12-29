@@ -15,7 +15,7 @@
 SocietyConnect is built with **Flask**, **Flask-SQLAlchemy**, vanilla **HTML/CSS/JavaScript** (a clean glassmorphism theme) and **MySQL**. It covers the daily operations of a residential community: resident and staff directories, pre-approved gate passes with QR codes, a full owner/tenant billing and payments module, a complaint helpdesk with staff job tracking, a notice board and in-app notifications — with role-based dashboards for **Admin**, **Owner**, **Resident (tenant)**, **Security** and **Staff**.
 
 > **Try it live:** <https://society-connect-zeta.vercel.app>
-> Sign in at [/auth/login](https://society-connect-zeta.vercel.app/auth/login) — demo mode shows one-click quick-fill tiles for Owner, Resident and Security (see [Demo accounts](#-demo-accounts)).
+> Sign in at [/auth/login](https://society-connect-zeta.vercel.app/auth/login) using the accounts below (see [Demo accounts](#-demo-accounts)). Demo quick-fill tiles are opt-in via `DEMO_MODE=true` and are off by default.
 
 ---
 
@@ -151,7 +151,7 @@ All screenshots below were captured from the **live deployment** at <https://soc
 | **Gate Passes** | Pre-approve an expected visitor (name, phone, purpose, expected time, vehicle) and share the gate pass with its QR code; cancel passes that are no longer needed. |
 | **Complaints** | File complaints under Plumbing, Electrical, Security, Cleaning or Other, attach photos, follow the conversation with staff, rate resolved tickets and reopen if the fix didn't last. |
 | **Notices & Notifications** | Read pinned and active notices, mark them as read (single or all), open the notification bell to jump straight to bills, complaints or notices. |
-| **Account** | Edit profile details and change password; reset a forgotten password via a one-time reset link. |
+| **Account** | Edit profile details and change password; request a one-time password-reset link by email (admins can also trigger a temporary password). |
 
 ### 🛡️ Security (Gate Desk)
 
@@ -174,7 +174,7 @@ All screenshots below were captured from the **live deployment** at <https://soc
 - **RBAC everywhere** — every route is protected by role decorators and login is required by default.
 - **Notifications** — bell menu with unread counter, "mark all read", per-notification open and delete; sidebar badges for complaints, visitors and payments.
 - **PWA-ready** — web app manifest, icons, service worker and `/healthz` health check.
-- **Demo mode** — when `DEMO_MODE` is enabled (default on serverless), the login page shows one-click demo tiles and forgot-password falls back to an inline reset link when email is not configured.
+- **Demo mode** — when `DEMO_MODE=true` is explicitly enabled, the login page shows one-click demo tiles. It is off by default on every deployment; password resets are only delivered by email (or by an admin-triggered temporary password), never inline in the browser.
 - **Custom error pages** — friendly 401, 403, 404 and 500 templates.
 
 ---
@@ -272,13 +272,13 @@ Open **<http://localhost:5000>** and sign in at `/auth/login`.
 - **3 complaints**: an in-progress plumbing ticket with comments, a resolved electrical ticket rated 5★ and a pending cleaning ticket.
 - **1 expected gate pass** `GM-DEMO01` for Ramesh (Plumber) visiting `resident1` at 18:00 today.
 
-> **Live demo tiles:** with `DEMO_MODE` on, the login page shows one-click tiles for Owner, Resident and Security. Set `DEMO_ADMIN_PASSWORD` to also show an Admin tile. Set `DEMO_MODE=false` to hide the helper on a real deployment.
+> **Demo tiles are opt-in:** set `DEMO_MODE=true` to show one-click tiles for Owner, Resident and Security on the login page. Set `DEMO_ADMIN_PASSWORD` to also show an Admin tile. Leave `DEMO_MODE` unset (the default) on a real deployment. Never enable demo helpers on a deployment with real accounts or data.
 
 ---
 
 ## ⚙️ Environment variables
 
-Copy `.env.example` to `.env` and adjust as needed. Everything except `SECRET_KEY` and the database settings has a safe default.
+Copy `.env.example` to `.env` and adjust as needed. Local development works with the defaults (the dev `SECRET_KEY` fallback is used while `FLASK_ENV=development`); any non-development deployment must set its own `SECRET_KEY` and database settings. Sample/placeholder secret keys are rejected outside development.
 
 ### Core
 
@@ -287,8 +287,10 @@ Copy `.env.example` to `.env` and adjust as needed. Everything except `SECRET_KE
 | `FLASK_APP` | `run.py` | Flask entrypoint for the CLI |
 | `FLASK_ENV` | `development` | `development` enables debug mode |
 | `FLASK_DEBUG` | `0` | Set to `1` to run `run.py` with the reloader |
-| `SECRET_KEY` | — | **Required outside development.** Long random string; the app refuses to start without it in production. |
+| `SECRET_KEY` | — | **Required outside development.** Long random string; the app refuses to start without it (or with a published sample/placeholder value) in production. |
 | `HOST` / `PORT` | `127.0.0.1` / `5000` | Local server bind address |
+| `TRUST_PROXY` | `true` outside development | Honor `X-Forwarded-For` for auth rate limiting when behind Vercel/Nginx. Set `false` only when directly exposed to the internet. |
+| `TRUST_PROXY_HOPS` | `1` | Number of trusted reverse proxies in front of the app (use the rightmost forwarded IP matching this hop count) |
 | `COMPLAINT_OVERDUE_HOURS` | `24` | Hours after which an open complaint is flagged overdue |
 | `ASSET_VERSION` | `20261225a` | Cache-busting token appended to static asset URLs |
 
@@ -310,7 +312,7 @@ Copy `.env.example` to `.env` and adjust as needed. Everything except `SECRET_KE
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `UPLOAD_FOLDER` | `app/static/uploads` (`/tmp/...` on serverless) | Local upload directory when Supabase is not configured |
+| `UPLOAD_FOLDER` | `instance/uploads` (`/tmp/...` on serverless) | Local upload directory when Supabase is not configured. Kept outside the public static folder; legacy files in `app/static/uploads` remain readable via `/uploads/...` |
 | `SUPABASE_URL` | — | Supabase project URL — enables durable cloud uploads |
 | `SUPABASE_SERVICE_ROLE_KEY` | — | Supabase `service_role` key (server-side only — never expose to the browser) |
 | `SUPABASE_STORAGE_BUCKET` | `societyconnect` | Private bucket name |
@@ -333,7 +335,7 @@ Copy `.env.example` to `.env` and adjust as needed. Everything except `SECRET_KE
 | `BREVO_API_KEY` | — | Brevo API key (used when Resend is not set) |
 | `EMAIL_FROM` | `SocietyConnect <onboarding@resend.dev>` | Sender address |
 | `SENTRY_DSN` | — | Sentry DSN for error reporting (no-op when unset) |
-| `DEMO_MODE` | `true` on serverless, `false` locally | Shows demo login tiles and inline reset-link fallback |
+| `DEMO_MODE` | `false` | Opt-in: shows demo login tiles when explicitly set to `true` |
 | `DEMO_ADMIN_PASSWORD` | — | When set with `DEMO_MODE`, shows an Admin quick-fill tile with this password |
 | `INIT_ADMIN_PASSWORD` / `INIT_SECURITY_PASSWORD` / `INIT_RESIDENT_PASSWORD` | randomly generated | Passwords used by `scripts/init_db.py` for the three bootstrap accounts |
 
@@ -345,7 +347,7 @@ Copy `.env.example` to `.env` and adjust as needed. Everything except `SECRET_KE
 
 | Script | Purpose |
 | :--- | :--- |
-| `database/schema.sql` | Full DDL for all 27 tables (core, billing, complaints, notices, settings, auth). Safe to paste into TiDB / MySQL consoles. |
+| `database/schema.sql` | Full DDL for all 28 tables (core, billing, complaints, notices, settings, auth). Safe to paste into TiDB / MySQL consoles. |
 | `database/seed.sql` | Seeds the 5 roles (Admin, Owner, Resident, Security, Staff). |
 | `database/migrations/` | Versioned SQL migrations (`001_initial_schema`, `002_owner_tenant_billing`, `003_razorpay_gateway`). |
 | `scripts/init_db.py` | **Fresh setup:** drops & recreates the database, loads the schema and seed, generates 10 towers × 64 flats (640 flats) and creates `admin`, `security`, `resident`. |
@@ -507,9 +509,10 @@ Full route and endpoint documentation: [docs/API_DOCUMENTATION.md](docs/API_DOCU
 - **CSRF protection** on every state-changing form (Flask-WTF); the Razorpay webhook is the only CSRF-exempt endpoint and validates the HMAC signature instead.
 - **RBAC** via `@role_required(...)` decorators plus ownership checks on bills, complaints, gate passes, attachments and receipts.
 - **Payments** are always calculated server-side; Razorpay signatures are verified with HMAC-SHA256 and webhook events are processed idempotently.
-- **Uploads** are validated (type/size), stored under random names, served only through an authenticated `/uploads/<path>` route with `X-Content-Type-Options: nosniff`, and kept in a private Supabase bucket in production.
-- **Login throttling** locks an account temporarily after repeated failed attempts.
-- **Password reset** uses single-use, expiring tokens; the inline reset-link fallback only appears in demo mode when no email provider is configured.
+- **Uploads** are validated (type/size), stored under random names, served only through an authenticated `/uploads/<path>` route with a server-derived MIME type, `X-Content-Type-Options: nosniff`, a sandboxed CSP and download disposition for non-image/PDF files, and kept in a private Supabase bucket in production.
+- **Login throttling** is stored in the database (shared across serverless instances) and temporarily blocks repeated failed attempts per username/IP pair as well as per source IP.
+- **Password reset** uses single-use, expiring tokens delivered only by email (or an admin-triggered temporary password). The forgot-password response is always generic and never renders a reset link in the browser; changing or resetting a password invalidates existing sessions.
+- **Security headers & cookies** — CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` and `Permissions-Policy` are sent on responses; session and remember-me cookies use `Secure` (outside local development), `HttpOnly` and `SameSite=Lax`.
 - **Secrets** live only in environment variables — never commit `.env` or real credentials.
 
 ---
@@ -522,7 +525,7 @@ Full route and endpoint documentation: [docs/API_DOCUMENTATION.md](docs/API_DOCU
 | [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | Complete route and endpoint specification |
 | [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) | Local, Gunicorn/Nginx and Vercel deployment |
 | [docs/FREE_DEPLOYMENT.md](docs/FREE_DEPLOYMENT.md) | Free hosting with Vercel + TiDB Cloud + Supabase Storage |
-| [database/documentation/DATABASE_SCHEMA.md](database/documentation/DATABASE_SCHEMA.md) | All 27 tables, columns and relationships |
+| [database/documentation/DATABASE_SCHEMA.md](database/documentation/DATABASE_SCHEMA.md) | All 28 tables, columns and relationships |
 | [database/migrations/README.md](database/migrations/README.md) | Migration history and how to add a new migration |
 
 ---

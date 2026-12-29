@@ -2,14 +2,15 @@
   <a href="https://cellobjects.com/"><img src="docs/images/logo.png" width="300" alt="A cell divides into two, each with a database of its own"></a>
 </p>
 
-<h1 align="center">Mitosis</h1>
+<h1 align="center">MitosisJS</h1>
 
 <p align="center"><b>Self-hosted, distributed Durable Objects &amp; Workers, with a human team for dev &amp; review behind it.</b></p>
 
 <p align="center">
   <a href="https://cellobjects.com/">Website</a> ·
   <a href="#whats-new">What's new</a> ·
-  <a href="#fixed-for-the-next-release">Fixed for next release</a> ·
+  <a href="#fixed-in-this-version">Fixed in this version</a> ·
+  <a href="#before-you-update">Before you update</a> ·
   <a href="#how-complete-it-is">How complete it is</a> ·
   <a href="#install">Quickstart</a> ·
   <a href="docs/guarantees.md">Guarantees</a> ·
@@ -19,15 +20,15 @@
 
 ---
 
-Mitosis is a community-maintained continuation of
+MitosisJS is a community-maintained continuation of
 [celld](https://github.com/denoland/celld), the self-hosted, distributed
 Durable Objects runtime that Deno Land Inc. released under the Apache
-License 2.0. Deno removed the celld source on 2026-12-10. Mitosis is
+License 2.0. Deno removed the celld source on 2026-12-10. MitosisJS is
 maintained by [CellObjects](https://github.com/Cell-Objects) and is not
 affiliated with Deno Land Inc. or Cloudflare, Inc. Durable Objects is a
 trademark of Cloudflare, Inc.
 
-Mitosis is human reviewed and runs in production. A person reads and tests
+MitosisJS is human reviewed and runs in production. A person reads and tests
 every change before it lands.
 
 This version is a beta. Its node is new and written in Go; the engine that
@@ -38,7 +39,7 @@ homeservers on a two-node fleet since November 2026. See
 
 **Free to use, to change and to build on, also for a business.** The one thing you
 may not do is offer a product that competes with it, paid or free: a hosting
-platform, or a Mitosis under another name. See [License](#license).
+platform, or a MitosisJS under another name. See [License](#license).
 
 The program is called `cellobjects`, and its settings are `CELLOBJECTS_*`.
 
@@ -49,12 +50,18 @@ new: we wrote the node and the command line again, in Go.
 
 | In numbers | |
 | --- | --- |
-| **480 bugs fixed** | Found in celld, in its forks and in our own new code. Each has an entry in our bug list. |
+| **830 bugs fixed** | Found in celld, in its forks and in our own new code. Each has an entry in our bug list. |
 | **585 issues read** | Every issue of celld and of seven of its forks, checked one by one against our code. |
 | **43 forks searched** | 2,455 commits read, to learn which problems others ran into. |
-| **800+ small commits** | One step at a time, so that each step can be tested by itself. |
-| **4,000 tests** | And simulations that play crashes, lost messages and slow storage. |
+| **2,100 small commits** | One step at a time, so that each step can be tested by itself. |
 
+- **Workflows, Dynamic Workers, facets and `connect()`.** Four services that the first
+  Go version did not have. They are released now, while [the full tests are still
+  running](#how-complete-it-is).
+- **Several apps on one machine.** On a shared node (`--dedicated-apps`) each app has an
+  engine of its own, or shares one with [apps that it
+  trusts](docs/limitations.md#apps-that-share-an-engine). The commands take `--app`. Such a
+  node does not run Workflows, Dynamic Workers, cron triggers or apps of several Workers yet.
 - **Fast when many people come at once.** With a new lifecycle method,
   [`isolateStart`](docs/cloudflare-compat.md#handlers), your app prepares itself before
   a new copy of it takes the first request. In our test, 64 requests arrived together at
@@ -89,16 +96,25 @@ new: we wrote the node and the command line again, in Go.
 - **WebSockets, written new.** A visitor can connect to any machine and still reach
   their cell, and a cell can sleep while its connections stay open.
 - **Problems found elsewhere, solved here too.** celld lives on in many forks. We went
-  through what people reported and repaired there, checked it against Mitosis, and
+  through what people reported and repaired there, checked it against MitosisJS, and
   fixed what applied to us. Credits are in [NOTICE](NOTICE).
 
-## Fixed for the next release
+- **One app disturbs the others less.** What visitors hold together has limits, so a
+  crowd at one door leaves a machine the memory that it needs to save.
+- **An app reaches public addresses only**, until you [name an
+  exception](#before-you-update).
 
-These repairs are finished and tested on a branch. They are not in `main` yet:
-they come with the next release.
+## Fixed in this version
 
-**Workflows.** Workflows is under human review. These faults were found before
-its release, so no released version has them.
+About 380 bugs were fixed after the first Go version of 25 December. These are the
+ones that you could have noticed.
+
+Several reviews also looked at this version, some of them the way an attacker would.
+What they found and we repaired is not listed here, so that nobody can use it against
+a server that still runs an older version. Please [update](#before-you-update) soon.
+
+**Workflows.** These faults were found before its release, so no released
+version had them.
 
 - Restarting a workflow at a later step could run earlier steps again, even a
   payment.
@@ -123,6 +139,13 @@ its release, so no released version has them.
   all was well.
 - Deleting everything could delete nothing, without a word, while the cell was
   in the middle of reading.
+- After a full disk, a cell could stay broken until it was started again.
+- One value that was too large took the other saves of the same moment along,
+  and the answer still said that all was well.
+- One damaged file of a machine that had died kept all its cells shut, until
+  somebody removed the file.
+- After a cell was reset, its old connections could go on answering "saved" for
+  things that were not.
 
 **Order.**
 
@@ -131,6 +154,22 @@ its release, so no released version has them.
 - A chat room that passes its messages on to another cell could mix up their
   order.
 
+**Waiting for ever.**
+
+- A request that waited for something that another request had started could
+  wait for ever.
+- A cell that was stopped in the middle of its own reset never answered again.
+- Work that an app gave to `waitUntil()` was lost when the app had called itself.
+- `pipeTo()` into a stream that was already closed never ended.
+
+**Memory.**
+
+- An app with a slow memory leak made the cells beside it fail to read their data.
+- An app that keeps nearly all its memory from its first lines on never answered.
+  Now it does not start, and the message says why.
+- An alarm that needs too much memory was tried again and again, and disturbed the
+  cells beside it each time.
+
 **Deploys and renames.**
 
 - A deploy could stop a queue for five minutes, and jobs with a single try
@@ -138,11 +177,22 @@ its release, so no released version has them.
 - After a deploy, visitors to a busy room waited up to a minute, until
   everybody already in it had finished.
 - After an app was renamed, its scheduled jobs could run twice each time.
+- Two deploys at the same moment could leave queues and service bindings on the
+  new version, and everything else on the old one.
+- A cell that always had visitors kept its old code for as long as new versions
+  came less than a minute apart.
+- A background task that never ended kept the old version in memory after each
+  deploy. It has 10 minutes now.
+- A job sent to a queue at the moment of a deploy could report a failure although
+  it was stored, so a second try did it twice.
 
 **Alarms and uploads.**
 
 - After a machine died, some alarms rang a minute late. In our test with two
   machines it was 1 min 1 s before the repair, and 13 s after.
+- On a full disk, a finished alarm ran again many times a second, with every mail
+  or payment that it sends.
+- With a slow bucket, the uploads of one app could hold up everybody else.
 - An upload that broke off half-way looked complete to the other machine,
   which could keep half a file.
 - A visitor whose upload was refused early saw a broken connection instead of
@@ -152,6 +202,30 @@ its release, so no released version has them.
 
 - A Worker whose main handler uses `this`.
 - An app made of a great many small files.
+- An app made of several Workers that call each other, with
+  [service bindings](docs/services/service-bindings.md).
+- An answer keeps its headers, its cookies too, when one header holds half an emoji.
+- `WebAssembly.compile()` and `WebAssembly.instantiate()` with bytes.
+- Work that a method gave to `waitUntil()` goes on when the method throws.
+- `.assetsignore`, in the format of `.gitignore`.
+
+## Before you update
+
+- **Name what your app calls on the private network.** An app reaches public addresses
+  only, until `CELLOBJECTS_EGRESS_ALLOW` [names an
+  exception](docs/security.md#where-an-application-may-connect-to), such as
+  `localhost:5432`. A server that reaches the internet only through `HTTP_PROXY` needs
+  `CELLOBJECTS_EGRESS=open`.
+- **If a proxy stands in front**, let it write the visitor into `X-Forwarded-For`, and set
+  `CELLOBJECTS_TRUST_FORWARDED_HEADERS=1`. The
+  [lines for Caddy and nginx](docs/security.md#say-whether-a-proxy-stands-in-front) are ready
+  to copy. Without them every visitor seems to come from the proxy.
+- **Look at the first lines of your app.** One that waits there for a timer or the network
+  does not start any more. Before, it was served half done.
+- **Hidden files of a site stay private.** A file or folder whose name begins with a dot is
+  not published at the next deploy, `.well-known` excepted. `.assetsignore` can allow it.
+- **Replace the node and the engine together**, on all machines of the fleet in one go, and
+  after them the program `cellobjects` on your own computers.
 
 ## How complete it is
 
@@ -172,10 +246,10 @@ fleet bucket.
 | R2: reads, writes, lists, multipart uploads | Works | [`r2`](examples/r2) |
 | Cron Triggers: one run for each occurrence across the fleet | Works | [`cron`](examples/cron) |
 | Static assets: asset-only or with a Worker, `_headers`, `_redirects` | Works | [`static-assets`](examples/static-assets) |
-| Workflows | Releasing in 32h (26 December), under human review | |
-| Dynamic Workers | Releasing in 32h (26 December) | |
-| Facets of Durable Objects | Releasing in 32h (26 December) | |
-| Raw TCP with `connect()` | Releasing in 32h (26 December) | |
+| Workflows | New in this version, under human review; full tests running | [`workflow`](examples/workflow) |
+| Dynamic Workers, for code that you trust | New in this version; full tests running | [`dynamic-worker-tails`](examples/dynamic-worker-tails) |
+| Facets of Durable Objects | New in this version; full tests running | [`facets`](examples/facets) |
+| Raw TCP with `connect()` | New in this version; full tests running | |
 | Containers, Sandboxes, Python Workers | Not in the new node; `rust-final` has them as experiments | |
 
 A service that is not there is refused when you deploy or when you first use it, with
@@ -183,7 +257,7 @@ a message that says so. The [Cloudflare compatibility](docs/cloudflare-compat.md
 lists each gap in the services that work. A product that needs the Cloudflare network,
 a GPU, or a browser farm is out of scope.
 
-**Bugs that are left:** our list still has about 390 open entries, most of them small.
+**Bugs that are left:** our list still has about 475 open entries, most of them small.
 This version is a beta.
 
 ## What it is
@@ -242,10 +316,10 @@ code in production since. These points are about celld and
 - **Tested against Cloudflare's runtime.** The same Workers and Durable
   Objects programs ran on workerd and on celld, and the outputs had to
   match. Deterministic simulation and fault injection on live fleets
-  covered the rest. celld's own test suite was never published, so Mitosis
+  covered the rest. celld's own test suite was never published, so MitosisJS
   is building a [shared one](https://cellobjects.com/test-suite/).
 - **14 releases.** celld shipped v0.0.1 to v0.6.3 between August and
-  October 2026, and Mitosis keeps every one of them in its history.
+  October 2026, and MitosisJS keeps every one of them in its history.
 - **In production since November 2026.** celld v0.6.3 with our patches runs
   a two-node fleet behind two Matrix homeservers, one of them the
   [community chat](https://cellobjects.com/community/) on cellobjects.com.
@@ -253,7 +327,7 @@ code in production since. These points are about celld and
   read slowly was cut off after 30 to 47 seconds; it now resumes from the
   next byte. A cached route to a cell's owner expired every 20 to 30
   seconds, and renewing it cut slow cross-node D1 reads by about 80%.
-  These fixes come to Mitosis one commit each, through the review in
+  These fixes come to MitosisJS one commit each, through the review in
   [Contributions](#contributions).
 
 ## What can be built
@@ -303,7 +377,7 @@ code in production since. These points are about celld and
 
 ## Install
 
-Mitosis does not publish binaries yet. Build the three programs from source
+MitosisJS does not publish binaries yet. Build the three programs from source
 and put them side by side in one directory on your `PATH`:
 
 - `cellobjects`: the command line (`deploy`, `dev`, `d1`, `kv`, `r2`,
@@ -315,7 +389,7 @@ and put them side by side in one directory on your `PATH`:
 They run on Linux, x86-64 or ARM64. On a Mac they are meant for
 `cellobjects dev` only, and we have not tried them on one yet.
 
-You need Go 1.26 and Rust 1.98:
+You need Go 1.27 and Rust 1.98:
 
 ```sh
 git clone https://github.com/Cell-Objects/mitosis
@@ -431,21 +505,15 @@ cellobjects --bucket az://my-cells-container --listen 0.0.0.0:8080 \
   --internal-listen 10.0.0.12:8081 --advertise 10.0.0.12:8081
 ```
 
-A fleet runs one application, and every node loads its latest successfully
-committed deployment from `deploy/current.json`. `cellobjects deploy` invokes
-`esbuild` from `PATH` for Worker code, accepts the supported Wrangler config
-subset (including co-deployed or asset-only static assets), and writes the
-deployment objects directly, using the types in
-`go/internal/fleet/protocol`. Every node discovers owners and peers from
-bucket leases; there is no account or join service. Run `cellobjects --help` for
-the complete command line.
-
-An upgrade from v0.4.1 preserves the existing bucket and node data directories.
-Stop all old nodes, then start the new binaries with the same configuration.
-Startup upgrades the wake format automatically before a node serves traffic.
-Mixed versions cannot share a serving fleet.
-The [wake format contract](docs/guarantees.md#start-a-fleet-with-this-format)
-describes the startup checks and the boundary for existing fleet data.
+A fleet runs one application, or several on [shared
+nodes](docs/limitations.md#apps-that-share-an-engine), and every node loads the
+latest successfully committed deployment from `deploy/current.json`.
+`cellobjects deploy` invokes `esbuild` from `PATH` for Worker code, accepts the
+supported Wrangler config subset (including co-deployed or asset-only static
+assets), and writes the deployment objects directly, using the types in
+`go/internal/fleet/protocol`. Every node discovers owners and peers from bucket
+leases; there is no account or join service. Run `cellobjects --help` for the
+complete command line.
 
 Peer HTTP and the operator API use the internal listener. Put every
 advertised address on a trusted private network or an encrypted overlay such
@@ -459,6 +527,22 @@ requests carry a protocol version and depend on the trusted private network.
 Peer-control and reserved-cell operator requests use the fleet HMAC. This HMAC
 binds each body and supplies a clock limit and replay protection. Treat access
 to the bucket and its credentials as fleet administrator access.
+
+An application reaches public addresses only, with `fetch()`, WebSockets and
+`connect()` alike. To let it call a database or a helper program on the same
+machine or the private network, name it, with the host as the application writes
+it:
+
+```sh
+CELLOBJECTS_EGRESS_ALLOW=localhost:5432,10.0.0.5:6379
+```
+
+A server that reaches the internet only through `HTTP_PROXY` needs
+`CELLOBJECTS_EGRESS=open`, which opens everything that the server can reach, and
+mail through port 25 needs an entry such as `mail.example.com:25`. `cellobjects
+dev` is open, so an application on your own computer calls `localhost` as
+before. Read
+[where an application may connect to](docs/security.md#where-an-application-may-connect-to).
 
 ## Operate a fleet
 
@@ -592,7 +676,8 @@ The default is 128 MB, and it matches the limit of a Durable Object on
 Cloudflare; set `CELLOBJECTS_V8_HEAP_LIMIT_MB` to change it. Each hibernatable
 WebSocket client holds state in the heap, so the limit decides how many
 clients a cell can carry: approximately 50,000 at the default, and
-approximately 512 MB for 100,000.
+approximately 512 MB for 100,000. The bytes of `ArrayBuffer`s and WebAssembly
+lie outside the heap and have a limit of their own, twice that of the heap.
 
 An isolate above 90% of this limit refuses a new hibernatable WebSocket, and
 it accepts again when the use of the heap falls under 90%. An isolate that
@@ -613,7 +698,7 @@ is not necessary.
 
 ## Contributions
 
-Mitosis is human driven. Pull requests are open, and a person reads every one
+MitosisJS is human driven. Pull requests are open, and a person reads every one
 before it lands. Coding agents make it too easy to send a large, low-context
 change that costs a reviewer more time than it saves, so:
 
@@ -630,32 +715,32 @@ with [Report a vulnerability](https://github.com/Cell-Objects/mitosis/security/a
 public issue; see [SECURITY.md](SECURITY.md).
 
 You license your contribution to us and to everybody under the Apache License
-2.0, and we publish it as a part of Mitosis, under the licenses of Mitosis.
+2.0, and we publish it as a part of MitosisJS, under the licenses of MitosisJS.
 There is no contributor license agreement. Sign off each commit
 (`git commit -s`) to certify the
 [Developer Certificate of Origin](https://developercertificate.org).
 
-Changes made to celld before Mitosis were contributed under Deno Land Inc.'s
-own terms; this section covers Mitosis only.
+Changes made to celld before MitosisJS were contributed under Deno Land Inc.'s
+own terms; this section covers MitosisJS only.
 
 ## License
 
-Mitosis is under the [PolyForm Shield License 1.0.0](LICENSE). You may:
+MitosisJS is under the [PolyForm Shield License 1.0.0](LICENSE). You may:
 
 - build applications with it and run them on your own machines, on a VPS or in our
   cloud, for paying customers too;
 - change it, pass it on, and build products of your own with it, and sell them.
 
-You may not offer a product that competes with Mitosis or with a product that we
+You may not offer a product that competes with MitosisJS or with a product that we
 offer with it, whether for money or free of charge. That means a hosting platform
-for other people's code, or Mitosis under another name.
+for other people's code, or MitosisJS under another name.
 
 This is a summary; the terms are in [LICENSE](LICENSE). For another license, ask
 Reactive Technologies LLC, for now in the
 [community chat](https://cellobjects.com/community/) or on
 [Discord](https://discord.gg/wDDqhPJJp).
 
-If you change Mitosis, we would be glad to get the change as a pull request. You do
+If you change MitosisJS, we would be glad to get the change as a pull request. You do
 not have to send it.
 
 The code that comes from celld stays under the Apache License 2.0. It is in

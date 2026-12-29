@@ -27,7 +27,7 @@ Mypay là công cụ bạn tự chạy trên máy của mình để xác nhận 
 > - Mypay không dùng API chính thức của ngân hàng. Ngân hàng có thể đổi trang web làm Mypay ngừng chạy, hoặc khóa đăng nhập của bạn.
 > - Dùng Mypay có thể trái điều khoản của ngân hàng. Ví dụ, Vietcombank không cho khách hàng nhập thông tin đăng nhập vào ứng dụng không chính thức. Hãy đọc điều khoản của ngân hàng trước.
 > - Chỉ dùng với tài khoản của chính bạn. Đừng dùng Mypay để làm dịch vụ cho người khác, việc đó có thể cần giấy phép thanh toán. Xem [Miễn trừ trách nhiệm](#miễn-trừ-trách-nhiệm).
-> - Mật khẩu ngân hàng được lưu dạng chữ thường, không mã hóa, trong `config/config.yml` trên máy bạn. Ai đọc được file đó đều đăng nhập được vào ngân hàng của bạn.
+> - Mật khẩu ngân hàng được lưu trên máy bạn, [đã mã hóa](docs/vi/installation.md#mật-khẩu-được-mã-hóa) trong `config/config.yml`. Cách này bảo vệ khi lộ một bản sao của file, không bảo vệ được khi máy đã bị người khác chiếm quyền: Mypay phải đọc được mật khẩu thì họ cũng đọc được.
 > - Nên dùng một tài khoản phụ, để ít tiền và chỉ để nhận thanh toán.
 
 ## Tính năng

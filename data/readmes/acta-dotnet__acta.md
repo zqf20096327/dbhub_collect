@@ -23,7 +23,7 @@ Every job, step, wait, and schedule is a row in the PostgreSQL, SQL Server, or S
 There is no broker, sidecar, or separate server to run.
 It is free under Apache-2.0: no paid edition, no feature limits.
 
-> **Stable since 1.0.0.** The data model is frozen: the schema and the persisted codes change only by additive migrations, so every upgrade is a migration on the database you have.
+> **Stable since 1.0.0.** The data model is frozen: the schema and the persisted codes change only by additive migrations, so every upgrade runs on the database you have.
 > Storage a release candidate provisioned is drained and provisioned again first: the [release notes](./docs/release-notes.md#100) give the steps, which drop only what Acta created.
 > Bring a real workload; the evidence behind each tag is in the repository.
 
@@ -95,7 +95,7 @@ builder.Services.AddActa(j =>
     j.UseSqlite(sqlite =>
     {
         sqlite.ConnectionString = "Data Source=acta-local.db";
-        sqlite.MigrateOnStartup = true;   // local development only; in production a deploy step runs "jobs migrate"
+        sqlite.MigrateOnStartup = true;   // applies the schema at start; with a deploy step, run "jobs migrate" there instead
     });
     j.AddWorker<ShippingJobs>();
     j.AddCli();   // lets you ask the app about a job: dotnet run -- jobs explain <job-ref>
@@ -176,7 +176,7 @@ Each line links to a how-to: a small program you can run on your own machine.
 | [Save a record and start its job in one transaction](https://useacta.net/learn/029-enqueue-in-transaction) | `await jobs.EnqueueAsync(transaction, new ShipOrder(1042));` |
 | [Do the same in one EF Core save](https://useacta.net/learn/030-enqueue-with-ef-core) | `db.Enqueue(order, o => new ShipOrder(o.Id));` |
 | [Run a job once, later](https://useacta.net/learn/011-delayed-job) | `await jobs.ScheduleAsync(new ShipOrder(1042), TimeSpan.FromHours(1));` |
-| [Keep a repeated request from creating a second job](https://useacta.net/learn/010-idempotency-key) | `await jobs.EnqueueAsync(new ShipOrder(1042), o => o.IdempotencyKey("order-1042"));` |
+| [Keep a repeated request from creating a second job](https://useacta.net/learn/010-idempotency-key) | `await jobs.EnqueueAsync(new ShipOrder(1042), o => o.IdempotencyKey("ship-order:1042"));` |
 | [Run every day at a set hour in your time zone](https://useacta.net/learn/104-timezone-schedule) | `[Schedule("morning", "0 8 * * *", TimeZoneId = "Europe/Berlin")]` |
 | [Keep a schedule inside office hours](https://useacta.net/learn/112-office-hours) | `[Schedule("quarter-hourly", "*/15 * * * *", Availability = "office-hours")]` |
 | [Keep another system in sync](https://useacta.net/learn/109-continuous-synchronization) | `[Job("sync-orders", ScheduledDelivery = ScheduledDelivery.Permanent)]` |

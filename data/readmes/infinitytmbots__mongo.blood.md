@@ -2,10 +2,10 @@
 
 MongoDB driver for [Blood](https://blood-lang.org/). A single `mongo.Client` shares a connection pool across tasks. Each query can return a [BSON document](https://github.com/infinitytmbots/bson.blood) or decode directly into a Blood struct.
 
-[Documentation](https://infinitytmbots.github.io/mongo.blood/) · [API reference](docs/reference/index.md) · [Integration tests](#testing) · [Changelog](CHANGELOG.md)
+[Documentation](https://mongo.bloodpkgs.org/) · [API reference](docs/reference/index.md) · [Integration tests](#testing) · [Benchmarks](#benchmarks) · [Changelog](CHANGELOG.md)
 
 > [!WARNING]
-> **Not for production yet.** The driver relies on the unaudited TLS and cryptography in Blood 0.0.23 for encryption and authentication.
+> **Not for production yet.** The driver relies on the unaudited TLS and cryptography in Blood 0.0.25 for encryption and authentication.
 
 Tested with MongoDB 7.0 on standalone servers and replica sets. Atlas, sharded deployments and other MongoDB versions remain unverified. [See the limits](#limits).
 
@@ -24,10 +24,10 @@ Package {
     name: "app"
     entry: "app.main"
     deps: [
-        Dep { name: "bson", source: .Git { url: "https://github.com/infinitytmbots/bson.blood", tag: "v0.1.2" } }
+        Dep { name: "bson", source: .Git { url: "https://github.com/infinitytmbots/bson.blood", tag: "v0.1.3" } }
         Dep {
             name: "mongo"
-            source: .Git { url: "https://github.com/infinitytmbots/mongo.blood", tag: "v0.2.1" }
+            source: .Git { url: "https://github.com/infinitytmbots/mongo.blood", tag: "v0.2.2" }
             caps: [.Clock, .Fs, .Net, .Random]
         }
     ]
@@ -56,6 +56,24 @@ pub fn main() fails { std.sys.IoError, mongo.Error, bson.Error } {
 ```
 
 Run `blood run`. On an empty database it prints `Ada was born in 1815`. Keep `defer client.close()` in the function that owns the client. Blood also requires you to close cursors, sessions and change streams.
+
+## Benchmarks
+
+<!-- benchmarks:start -->
+
+Median **operations per second** across five rounds on Apple M4 Pro. Each driver sent one operation at a time to a local MongoDB 7.0.28 server.
+
+| Driver | Ping | Find | Insert | Update | Scan |
+|---|---:|---:|---:|---:|---:|
+| **mongo.blood** | 32,941 | 26,634 | 22,071 | 22,655 | 2,689 |
+| Rust | 23,508 | 17,331 | 18,724 | 16,954 | 1,751 |
+| Go | 29,529 | 22,864 | 19,874 | 17,972 | 1,246 |
+| Node.js | 21,250 | 14,579 | 21,218 | 18,433 | 1,212 |
+| PyMongo | 21,370 | 14,469 | 18,114 | 15,272 | 2,040 |
+
+<!-- benchmarks:end -->
+
+A scan reads 256 documents in four batches. Background load varied and the ranges overlap. [Full results and latency](benchmarks/results/results.md) · [Run the benchmarks](benchmarks/README.md)
 
 ## Examples
 

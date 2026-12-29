@@ -40,13 +40,7 @@ The repository is `medulla`. Package, CLI and API identifiers remain unchanged.
 <p align="center">
   <a href="https://knuckles-team.github.io/medulla/">Documentation</a> ·
   <a href="https://knuckles-team.github.io/medulla/capabilities/">Capabilities</a> ·
-  <a href="https://knuckles-team.github.io/medulla/interfaces/">Interfaces</a> ·
-  <a href="https://knuckles-team.github.io/medulla/status/">Status</a>
-</p>
-
-<p align="center">
-  <a href="https://knuckles-team.github.io/medulla/video/final.mp4">Narrated overview (about a minute)</a> ·
-  <img src="https://knuckles-team.github.io/medulla/video/poster.png" alt="Poster frame of the narrated Medulla overview" width="360">
+  <a href="https://knuckles-team.github.io/medulla/interfaces/">Interfaces</a>
 </p>
 
 ## Overview
@@ -73,10 +67,9 @@ their respective ecosystem projects.
 | Semantic constraints | OWL reasoning, SHACL validation, and ShEx shape validation |
 | Evidence-aware knowledge | Claims, provenance, confidence, contradiction handling, and bitemporal validity |
 | Durable operation | Commit-before-ack persistence, audit, change data capture, tenant isolation, and observability |
-| Distributed deployment | Single-node operation and an optional cluster build with replication and coordinated placement |
+| Deployment | One durable server; this version does not start a replicated deployment |
 
 Check the [capability matrix](https://knuckles-team.github.io/medulla/capabilities/)
-and [generated method ledger](https://knuckles-team.github.io/medulla/capabilities.generated/)
 for the current behavior of each operation.
 
 ## Packages
@@ -96,7 +89,7 @@ source distribution builds the extension modules and carries no server.
 - [Start here](https://knuckles-team.github.io/medulla/) for a guided engine tour.
 - [Interfaces](https://knuckles-team.github.io/medulla/interfaces/) explains UQL, SQL, SPARQL, Cypher, GraphQL, vectors, time-series, and clients.
 - [Architecture](https://knuckles-team.github.io/medulla/architecture/) covers query execution, reasoning, storage, and distribution.
-- [Deploy Medulla](https://knuckles-team.github.io/medulla/standalone_deployment/) covers durable server, TLS, containers, and clusters.
+- [Deploy Medulla](https://knuckles-team.github.io/medulla/standalone_deployment/) covers durable server, TLS, and containers.
 - [Operations](https://knuckles-team.github.io/medulla/operations/runbook/) covers day-two procedures and recovery.
 
 ## Architecture
@@ -157,7 +150,7 @@ Status: NOT RUNNING (no PID file)
 True 1
 ```
 
-For durable storage, authenticated clients, containers, TLS, or clustering,
+For durable storage, authenticated clients, containers, or TLS,
 continue with [Deploy Medulla](https://knuckles-team.github.io/medulla/standalone_deployment/).
 
 ## Contributing

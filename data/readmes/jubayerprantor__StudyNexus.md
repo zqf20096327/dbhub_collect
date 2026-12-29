@@ -4,16 +4,30 @@
 
 An offline-first, local-first desktop study workspace built with **Tauri v2**, **Rust**, **SQLite**, and **React**. Designed around a matte architectural hairline aesthetic (**Warm Carbon** dark mode and **Warm Alabaster** light mode), StudyNexus brings together focus execution, roadmap tracking, `.ics` scheduling, study analytics, and per-topic Markdown/KaTeX notes in a lightweight native desktop app.
 
+<p align="center">
+  <img src=".github/assets/today-dark.png" width="49%" alt="Today: the focus timer beside today's classes, tasks and roadmap goals, in the dark theme">
+  <img src=".github/assets/roadmap-dark.png" width="49%" alt="A roadmap with its milestones, finished topics and logged time">
+</p>
+<p align="center">
+  <img src=".github/assets/timetable-light.png" width="49%" alt="Timetable: a week of classes, study blocks and tasks, in the light theme">
+  <img src=".github/assets/analytics-light.png" width="49%" alt="Analytics: a map of study days, goals and this month's hours">
+</p>
+<p align="center"><sub>The real app with sample data. Dark and light themes are built in, and you can add your own.</sub></p>
+
 ---
 
 ## Key Features
 
-- **Today & Focus Timer:** Focus, Pomodoro, and Continuous modes with Strict Focus fullscreen mode (with quick Light/Dark toggle), clickable idle clock for quick duration presets, `>= 60s` Reset safeguard (`Discard` vs `Stop & Log`), `Skip break` in the main control row, monotonic crash-recovery checkpoints, `Xm left for streak` progress indicator, merged `.ics` classes (with bounded scroll) + inline-editable one-off tasks (`Past` indicator, `Move to tomorrow`, 5s **Undo** delete) in `TODAY'S PLAN`, Smart Time Input (`930`, `230p`), completion chime, and keyboard shortcuts (`Ctrl+K`, `Ctrl/Cmd + / - / 0 / Scroll`, Click-to-Record widget shortcut).
-- **Floating Companion Widget:** Mutually exclusive `Main <-> Widget` mode with a compact live timer bar, `2px` progress bar, themed grouped topic popover, expandable `TODAY'S PLAN` checklist synced live with the main window, theme toggle, and System Tray integration.
-- **Roadmaps, Notes & Study Sheet:** Milestone and topic tracking (`Move to Milestone…`, anchored `More`/`Less` actions, logged-time badges, 1-click quick-log when checking off topics without a timer), Markdown table import with copyable prompt, slide-out per-topic **Markdown + syntax-highlighted code blocks + offline KaTeX** notes drawer, dedicated **Notes & Resources** sub-tab (custom resource types & icons), and a compiled **Study Sheet** view with native Save As `.md` export.
-- **Timetable, Reminders, Analytics & Logs:** Weekly schedule with inline editing, **Select** bulk delete, local/remote `.ics` feed sync (`RRULE` expansion + 60-minute background auto-refresh), native OS Class/Task/Daily Streak reminder notifications, earned-freeze streak & scheduled rest-day tracking (`Standard` / `Strict` / `Flexible`), heatmaps/patterns/velocity analytics, and session logs with **`+ Log session`**, search, inline edit, bulk delete, and native Save As CSV/MD export.
-- **Custom Themes (`.sntheme`):** Portable JSON token packs with **Dark mode theme** / **Light mode theme** preferences, custom pack deletion, flash-free startup, live sync across both windows, native Save As starter template export, and optional backup/cloud theme sync.
-- **Dual Automatic Backup, Updates & Auto-Save Settings:** 6-tab auto-saved preferences (`General`, `Appearance`, `Focus`, `Streaks`, `System`, `Data & Backup`), native Save As JSON export/restore with pre-restore diff preview and one-click safety undo, automated compressed snapshots (`sn-backup-YYYYMMDD-HHmmss-desktop.json.gz`) to a **Local Sync Folder** (7-snapshot rotation) and/or **Google Drive (`drive.appdata`)** via OAuth 2.0 PKCE, and signed **in-app updates** from GitHub Releases (`Settings → General`; `.AppImage` on Linux; unsigned macOS builds may require manual `.dmg` fallback).
+- **Focus timer:** Focus, Pomodoro and Continuous modes, a fullscreen mode, and recovery of your session if the app or computer closes unexpectedly. Scroll over the timer or use the arrow keys to change the length of the next session.
+- **Today's plan:** today's classes, tasks and roadmap goals in one list. Unfinished tasks carry over as overdue, and finished ones move to **Completed**. Clearing a repeating task only hides it until its next day.
+- **Floating widget:** a small always-on-top timer and checklist that takes the place of the main window. Search all your topics, start one with **Focus**, or go straight to the fullscreen timer.
+- **Roadmaps:** milestones and topics with logged time, created by hand or from a Markdown table, and exported again to share or reuse. Each topic has its own notes (Markdown, code and offline KaTeX math) and links, and a **Study Sheet** puts them all in one document. Finished roadmaps can be archived.
+- **Timetable:** weekly classes and routines, repeats such as every 2 weeks or every month with an optional end date, single dates you can skip, and `.ics` calendars from a link or a file.
+- **Analytics and logs:** streaks with earned freezes and rest days, a study heatmap, weekly patterns, roadmap pace, and a searchable session log you can edit and export.
+- **Reminders:** system notifications for classes, tasks, study blocks and your daily streak.
+- **Themes:** Warm Carbon (dark), Warm Alabaster (light), and your own `.sntheme` files. The first launch matches your computer's light or dark setting.
+- **Backups and Undo:** export to a file, automatic backups to a folder, and optional Google Drive backup. Replacing or clearing your data saves a safety copy first, and most deletes can be undone for 8 seconds.
+- **Updates:** new versions are checked and installed from **Settings → General**. On Linux this needs the `.AppImage`, and on macOS you may have to install the new `.dmg` yourself.
 
 For detailed instructions on how every feature works and how to use it, see **[FEATURES.md](FEATURES.md)** and **[docs/SYNC_AND_PRIVACY.md](docs/SYNC_AND_PRIVACY.md)**.
 
@@ -47,7 +61,7 @@ Download the latest installers from **[GitHub Releases](https://github.com/jubay
        xattr -dr com.apple.quarantine /Applications/StudyNexus.app
        ```
      - *Why:* Apple requires paid notarization ($99/year Apple Developer Program) for apps downloaded outside the Mac App Store. Without it, macOS blocks the app the first time you open it.
-     
+
 ### Linux (`.AppImage` / `.deb` / `.rpm`)
 - **`.AppImage` (Recommended for in-app updates):**
   ```bash
@@ -56,6 +70,7 @@ Download the latest installers from **[GitHub Releases](https://github.com/jubay
   ```
   - *Note (Ubuntu 22.04+):* AppImages require FUSE (`sudo apt install libfuse2t64` or `libfuse2`). Only `.AppImage` supports in-app self-updates; `.deb` and `.rpm` update by downloading the new package.
 - **`.deb` (Debian/Ubuntu):** `sudo apt install ./StudyNexus_*.deb`
+- **`.rpm` (Fedora):** `sudo dnf install ./StudyNexus-*.rpm`
 - **Desktop environment notes:** GNOME requires an AppIndicator extension for system tray icons. Wayland restricts programmatic always-on-top / window positioning for the floating widget, and Linux display keep-awake is currently a no-op.
 
 ### Android (`StudyNexus-Mobile-*.apk`, Android 8.0+ / `arm64-v8a`)
@@ -68,9 +83,9 @@ Download the latest installers from **[GitHub Releases](https://github.com/jubay
 
 ## Google Drive Sync Setup (Optional)
 
-StudyNexus works **100% offline** with zero accounts. If you want encrypted-in-transit cross-device backups between Desktop and Android:
+StudyNexus works **100% offline** with zero accounts. To move your data between Desktop and Android, you can connect Google Drive. Backup files are not encrypted.
 
-1. Open **Settings → Data & Backup → Google Drive (appData)** and click **Connect Google Drive**.
+1. Open **Settings → Data & Backup → Google Drive** and click **Connect Google Drive**.
 2. Sign in with your Google account in the browser and approve the **`drive.appdata`** permission.
 3. **If Google shows *"Google hasn't verified this app"*:** click **`Advanced` → `Go to StudyNexus`**.
    - *Why:* Google displays this notice until OAuth app verification is finalized; StudyNexus only requests the restricted `drive.appdata` scope.
@@ -136,9 +151,19 @@ On Windows, release artifacts are generated under:
 # Rust core + Tauri database/IPC/timer recovery integration tests
 cargo test --workspace --offline
 
+# Frontend tests
+npm --prefix ui test
+
 # Frontend TypeScript check & production build
 npm --prefix ui run build
 ```
+
+### Smoke Test
+`--smoke-test` (or `STUDYNEXUS_SMOKE_TEST=1`) starts the built app with its own empty data, waits until Home shows its data, prints `SMOKE_TEST_OK` and closes with exit code `0`. It never opens your study data.
+```bash
+bash .github/scripts/smoke-test.sh target/release/studynexus-desktop.exe
+```
+Before a release is published, the **Desktop Smoke Tests** workflow installs and starts the Windows, macOS, `.deb`, `.AppImage` and `.rpm` packages this way.
 
 ---
 
@@ -147,21 +172,22 @@ npm --prefix ui run build
 ```text
 StudyNexus/
 ├── crates/core/          # Shared Rust domain logic (timer, streaks, .ics/RRULE calendar)
-├── src-tauri/            # Tauri v2 backend, SQLite migrations (0001–0007), IPC, backup & desktop shell
+├── src-tauri/            # Tauri v2 backend, SQLite migrations (0001–0009), IPC, backup & desktop shell
 │   ├── migrations/       # Versioned SQLite schema migrations
 │   ├── src/commands/     # Tauri IPC command handlers
 │   ├── src/db/           # SQLite repositories and JSON backup serializer
 │   └── tests/            # Database, repository, IPC, and timer recovery tests
 ├── ui/                   # React 19 + TypeScript + Vite + offline KaTeX frontend
 │   └── src/
-│       ├── components/   # BrandMark, SplashScreen, Titlebar, Sidebar, CommandPalette, CompanionWidget, FocusSanctuary, TopicDrawer, RoadmapDetailView, Icons, SmartTimeInput, ErrorBoundary, MarkdownMath
+│       ├── components/   # Shared controls, title bar, sidebar, widget, roadmap page and notes
 │       ├── screens/      # Today, Roadmaps, Timetable, Analytics, Logs, Settings
 │       ├── styles/       # Matte architectural hairline theme tokens & layout CSS
-│       └── utils/        # Formatting, .sntheme applier, completion chime & 5s delayed-delete undo
+│       └── utils/        # Formatting, themes, sounds, undo and other shared logic
 ├── docs/                 # Sync/privacy architecture & mobile parity handover
 ├── .github/
-│   ├── assets/           # GitHub social preview banner
-│   └── workflows/        # Cross-platform Tauri release & Discord notification workflows
+│   ├── assets/           # README pictures and social preview banner
+│   ├── scripts/          # Smoke test script
+│   └── workflows/        # CI, dependency checks, releases, installer smoke tests and Discord notifications
 ├── FEATURES.md           # Complete user & feature guide
 └── README.md
 ```

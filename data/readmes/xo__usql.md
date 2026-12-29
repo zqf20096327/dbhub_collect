@@ -79,13 +79,13 @@ the configuration files. On Linux and macOS, copy `usql.1` and
 `/usr/local/share/man/man5`. Then `man usql`, `man usql-commands` and
 `man usqlrc` show them.
 
-The executables of v0.22.1 are not signed. From v0.23.0, the Windows
+The executables of usql are not signed yet. From v0.23.0, the Windows
 executable is to be signed by SignPath Foundation, and the macOS executables
-are to be signed with a Developer ID and notarized by Apple. Free 
+are to be signed with a Developer ID and notarized by Apple. Free
 
 [...截断...]
 
-code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+ code signing provided by [SignPath.io](https://about.signpath.io), certificate by
 [SignPath Foundation](https://signpath.org). See the
 [Code signing policy](https://usql.app/project/code-signing-policy/).
 
@@ -212,4 +212,4 @@ $ docker run --rm -it --volume $(pwd)/data:/data docker.io/usql/usql:latest sqli
 Trying to pull docker.io/usql/usql:latest...
 Getting image source signatures
 Copying blob af48168d69d8 done   |
-Copying blob e
+Copying blob 

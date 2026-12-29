@@ -1,10 +1,10 @@
 {
  "aio-libs/aiomysql": {
   "commit_90d": 39,
-  "commit_7d": 3,
+  "commit_7d": 0,
   "rel_ver": "v0.3.2",
   "rel_pub": "2025-10-22",
-  "rel_days": 431,
+  "rel_days": 433,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -14,16 +14,17 @@
   "sec_ids": [
    "GHSA-r397-ff8c-wv2g(CVE-2025-62611,high)"
   ],
-  "contrib_n": 88,
+  "contrib_n": 89,
   "lang": {
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261227",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
-   "security": "20261227"
+   "commit": "20261229",
+   "release": "20261229",
+   "security": "20261227",
+   "contrib": "20261229"
   },
   "rel_notes": [
    {
@@ -43,7 +44,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"f157fac4a90051a0ef232103ebc986aed9dabc5de20bddd3068d4c407da9cf6e\"",
+   "release": "W/\"f16179191803601c63724772d0640b6023f7b78c460e0f12ace38d1a6eb123f2\"",
    "security": "W/\"45f1c9baa6ddbbc71d83d3d76b493c6b656a21a1897b73a53b94f6cffd1a04ad\""
   },
   "rel_dates": []
@@ -96,7 +97,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.8.0.4025",
   "rel_pub": "2026-12-04",
-  "rel_days": 23,
+  "rel_days": 25,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -173,11 +174,11 @@
   ]
  },
  "strelov1/freehire": {
-  "commit_90d": 2529,
-  "commit_7d": 165,
-  "rel_ver": "extension-v0.1.17",
-  "rel_pub": "2026-12-26",
-  "rel_days": 1,
+  "commit_90d": 2581,
+  "commit_7d": 193,
+  "rel_ver": "deploy-20261229-0134",
+  "rel_pub": "2026-12-29",
+  "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -193,70 +194,90 @@
    "HTML": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261226",
    "contrib": "20261226"
   },
   "rel_notes": [
    {
-    "t": "extension-v0.1.17",
-    "d": "2026-12-26",
-    "n": "Automated build from commit 34835488a0d06fe81d37cdaa8310496ee1696d74."
+    "t": "deploy-20261229-0134",
+    "d": "2026-12-29",
+    "n": "- Pre-flight: CI green on the target (36 checks success); no migrations, no new Meilisearch attribute or embedder, no new cmd shipped by the release (harvest-ats and harvest-role changed but are operator tools outside the release list), no new env vars needed (the SearchDB flags are unset, single-engine path); no release running, no backup running, pause switch off, no invalid indexes, load 8.\n- #6010 feat(search): rebuild companies and suggestions on both engines during SearchDB trials\n- Not verified: comp"
    },
    {
-    "t": "deploy-20261226-2031",
-    "d": "2026-12-26",
-    "n": "## Changes\n- #5955 docs(telemetry): say how to find a page crash by the code on the screen\n\n## How it was verified\n- Pre-flight: CI green on the target commit (all checks success or skipped); no migrations, no Meilisearch attribute changes, no new commands, no new routes, no new environment variables.\n- After the flip: the live color serves the target commit, the other holds the previous build; nginx reloaded with new workers, no emergency errors; the mail daemon runs from the new build.\n- Routes: /health 2"
+    "t": "deploy-20261229-0058",
+    "d": "2026-12-29",
+    "n": "- #6007 feat(search): confirm job changes in both engines for reversible SearchDB trials"
    },
    {
-    "t": "deploy-20261226-1944",
-    "d": "2026-12-26",
-    "n": "## Changes\n- #5952 fix(ingest): keep dualoo and karriereat crawling on quiet days\n\n## How it was verified\n- Pre-flight: CI green on the target (all check runs success or skipped); no migrations, no Meilisearch attribute changes, no new cmd/, no new routes, no new env vars; no release or dump running, load 13, no invalid indexes.\n- After the flip: the live color serves cc44d380c and the other the previous build; nginx reloaded (new workers, no emerg); daemons run from the new build.\n- Pages and API: /health "
+    "t": "web-v0.1.10",
+    "d": "2026-12-28",
+    "n": "* fix(web): keep late replies off the next job, answer slow sitemaps with 503 (#5863) (b85b256db)"
    },
    {
-    "t": "deploy-20261226-1905",
-    "d": "2026-12-26",
-    "n": "## Changes\n- #5951 fix(messaging): read a conversation's limit like every other list\n\n## How it was verified\n- pre-flight: CI green on 86ae3180c (all check runs success or skipped); no migrations, no Meilisearch changes, no new cmd, no new routes, no new env vars; no release or backup running, no invalid indexes, host load 11.8.\n- after the flip: the live color serves 86ae3180c, the previous build stays on the other color; nginx reloaded with new workers, no emerg; the mail daemon runs the new binary.\n- #59"
+    "t": "deploy-20261228-2355",
+    "d": "2026-12-28",
+    "n": "- Pre-flight: CI green on 62116b3 (40 check runs success or skipped). No migrations, no Meilisearch settings change, no new cmd, no routes outside /api. New env names are read only when the SearchDB flag is on; flag unset in production, so the Meilisearch path stays in use.\n- Not verified: SearchDB read path (flag off in production); first full search-drain run on the new build (still running at +25 minutes)."
    },
    {
-    "t": "deploy-20261226-1821",
-    "d": "2026-12-26",
-    "n": "## Changes\n- #5948 fix(jobs): limit the length of a posting's location\n- #5949 fix(deps): lift vite, domutils, css-what and postcss-selector-parser past new advisories\n- #5950 fix(events): open the pages of events that repeat a theme\n\n## How it was verified\n- Pre-flight: CI green on e472e87fb (every check success or skipped as no changes); no migrations, no Meilisearch attribute changes (settings drift 0), no new cmd, no new routes, no new env vars; no release or backup running, pause switch off, no invalid"
+    "t": "deploy-20261228-2318",
+    "d": "2026-12-28",
+    "n": "- #6003 feat(search): add opt-in SearchDB reads over persistent TCP (off unless enabled)\n- #6004 feat(search): replay acknowledged job changes after a SearchDB restore (new recovery tables; dormant unless SearchDB is enabled)\n- Pre-flight: CI green on the target (36 check runs, none failing). One migration (two new tables, plain CREATE TABLE IF NOT EXISTS, no DDL on existing tables) applied by the release; both tables exist after the flip. No search index setting changes, no new worker, no new route. New Se"
    },
    {
-    "t": "deploy-20261226-1757",
-    "d": "2026-12-26",
-    "n": "- #5947 test(db): vacuum until the jobs heap is all-visible"
+    "t": "deploy-20261228-1601",
+    "d": "2026-12-28",
+    "n": "## Changes\n- #5981 fix(web): use Infracircle's wide badge in the footer\n\n## How it was verified\n- Pre-flight: CI green on 78ac41aaa (22 success, 8 skipped, none failing). Flags: no migrations, no Meilisearch changes, no new cmd, no new routes, no new env vars; web-only change. Production healthy before the release (smoke 15/15, API 5xx share 0, p95 0.451 s).\n- After the flip: the live color serves 78ac41aaa, the other the previous build; nginx reloaded with new workers, no emerg; daemons run the new build.\n"
    },
    {
-    "t": "deploy-20261226-1654",
-    "d": "2026-12-26",
-    "n": "## Changes\n- #5943 refactor(api): drop copied helpers and repeated set-up from the handlers\n- #5944 refactor(web): drop duplicate blocks, dead code and repeated tests\n- #5945 refactor(billing): use the shared time, slice and test helpers\n\n## How it was verified\n- Pre-flight: CI green on the target commit. Flags: no migrations, no Meilisearch settings change (drift 0 before and after), no new cmd, no new routes, no new env vars. No other release or dump running, pause flag off, no invalid indexes, host load "
+    "t": "deploy-20261228-1435",
+    "d": "2026-12-28",
+    "n": "## Changes\n- #5980 feat(web): link to Freehire's Infracircle profile from the footer\n\n## How it was verified\n- Pre-flight: CI green on d7b7c1205 (22 checks success, 8 skipped, none failing); no migrations, no Meilisearch settings change, no new cmd, no new routes, no new env vars; web only, no Go code changed.\n- After the flip: the live color serves d7b7c1205, nginx reloaded with new workers and no emerg, daemons on the new build.\n- #5980: / and /jobs return 200 with the new footer link and the Hetzner sent"
    },
    {
-    "t": "deploy-20261226-1612",
-    "d": "2026-12-26",
-    "n": "- Release: one attempt, 10.5 min, exit 0. After the flip: live color serves 7862b9d2d, previous color holds 56d7dbabf, nginx workers newer than the flip, no emerg, daemons run the new build."
+    "t": "backend-v0.1.10",
+    "d": "2026-12-28",
+    "n": "* test(db): vacuum until the jobs heap is all-visible (#5947) (dfd9f0ae7)\n* fix(api): bound the offset and env ints to 32 bits (#5940) (56d7dbabf)\n* refactor(sources): read 55 more job boards through the shared helpers (#5934) (18dbbbf95)\n* refactor(sources): use the shared helpers in hubstafftalent to micro1 (#5931) (db941e1ea)\n* chore(dev): log in to Redis before pausing, and stop a claim test from deadlocking (#5911) (a3fddb377)\n* fix(shine): close postings that are over though the sitemaps still list th"
    },
    {
-    "t": "deploy-20261226-1513",
-    "d": "2026-12-26",
-    "n": "## Changes\n- #5920 web keeps what another tab saved in the profile's roles and skills\n- #5941 agent search reads the country of a named city as it was meant\n- #5940 API bounds the offset and numeric settings to 32 bits\n\n## How it was verified\n- Pre-flight: CI green on the target commit (all check runs success); no migrations, no search index settings changes, no new binaries, no new routes, no new settings.\n- After the flip: live build serves the target commit, web serves the new build, web server reloaded,"
+    "t": "deploy-20261227-2033",
+    "d": "2026-12-27",
+    "n": "## Changes\n- #5979 fix(ingest): restore the line breaks Workday encodes twice\n\n## How it was verified\n- Pre-flight: CI green on 189f83b98 (30 checks success, none failing). Flags: no migrations, no search settings change, no new env vars, no new routes, no new cmd (the backfill-descriptions tool changed, operator-run only).\n- After the flip: live color serves 189f83b98, previous color holds the previous build, nginx reloaded (12 new workers, no emerg), daemons on the new build. /jobs and /api/v1/jobs/facets"
    },
    {
-    "t": "deploy-20261226-1435",
-    "d": "2026-12-26",
-    "n": "- After the flip: both colors hold the expected builds (new live, previous one standby), nginx reloaded with 0 errors, daemons run the new build; /health, /jobs, /pricing, /companies, /api/v1/jobs 200; /auth/me and /me/feed 401."
+    "t": "deploy-20261227-1133",
+    "d": "2026-12-27",
+    "n": "## Changes\n- #5977 fix(web): offer only the specializations a search names\n- #5978 fix(agents): let the verify stack call the API as production does\n- #5974 test(search): cover the private header and the no-ads rule on personal answers\n\n## How it was verified\n- Pre-flight: CI green on the target (27 checks success, 8 skipped, 0 failing). Flags: no migrations, no search index settings, no new commands, no new routes, no new environment variables. Only web code (#5977) changes runtime behaviour; #5978 is deve"
    }
   ],
   "etag": {
-   "release": "W/\"9a422d0f26e594d812236d85e8a59805881af95b7b4fc1085ba3e77cf8975715\"",
+   "release": "W/\"78a8efe3cc2866a44ec7299af653589aff18b626588e14dc8eca039bc3d6c07a\"",
    "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
+   "2026-12-29",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-28",
+   "2026-12-28",
+   "2026-12-28",
+   "2026-12-28",
+   "2026-12-28",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-26",
+   "2026-12-27",
    "2026-12-26",
    "2026-12-26",
    "2026-12-26",
@@ -266,27 +287,7 @@
    "2026-12-26",
    "2026-12-26",
    "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-25",
-   "2026-12-26",
-   "2026-12-26",
-   "2026-12-25"
+   "2026-12-26"
   ]
  },
  "proofrock/ws4sqlite": {
@@ -294,7 +295,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.16.6",
   "rel_pub": "2025-10-31",
-  "rel_days": 422,
+  "rel_days": 424,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -342,7 +343,7 @@
   "commit_7d": 38,
   "rel_ver": "v1.41.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 10,
+  "rel_days": 12,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -431,7 +432,7 @@
   "commit_7d": 7,
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-12-19",
-  "rel_days": 8,
+  "rel_days": 10,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -496,7 +497,7 @@
   "commit_7d": 0,
   "rel_ver": "0.14.0",
   "rel_pub": "2025-05-21",
-  "rel_days": 585,
+  "rel_days": 587,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -522,7 +523,7 @@
  },
  "tailscale/sqlite": {
   "commit_90d": 2,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -553,7 +554,7 @@
   "commit_7d": 0,
   "rel_ver": "2.1.0",
   "rel_pub": "2020-01-10",
-  "rel_days": 2543,
+  "rel_days": 2545,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -578,7 +579,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.0",
   "rel_pub": "2021-04-21",
-  "rel_days": 2076,
+  "rel_days": 2078,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -607,7 +608,7 @@
   "commit_7d": 0,
   "rel_ver": "2.3.0",
   "rel_pub": "2018-10-22",
-  "rel_days": 2988,
+  "rel_days": 2990,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -629,11 +630,11 @@
   }
  },
  "turing-db/turingdb": {
-  "commit_90d": 1568,
-  "commit_7d": 134,
+  "commit_90d": 1249,
+  "commit_7d": 107,
   "rel_ver": "v3.1",
   "rel_pub": "2026-11-09",
-  "rel_days": 48,
+  "rel_days": 50,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -649,7 +650,7 @@
    "Shell": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "rel_notes": [
    {
     "t": "v3.1",
@@ -673,12 +674,12 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261226"
   },
   "etag": {
-   "release": "W/\"f36c94df5e00b4067210ec7a896c041583147e490b3d7e5771df205b7f162274\"",
+   "release": "W/\"97510324ca9e91e49f144d8a5ca0ad48bc65e07763a10d017d8b420f95f272bf\"",
    "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
@@ -692,7 +693,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.1",
   "rel_pub": "2025-09-05",
-  "rel_days": 478,
+  "rel_days": 480,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -747,7 +748,7 @@
   "commit_7d": 0,
   "rel_ver": "0.40.1",
   "rel_pub": "2026-05-04",
-  "rel_days": 237,
+  "rel_days": 239,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -775,7 +776,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.9.0",
   "rel_pub": "2018-12-15",
-  "rel_days": 2934,
+  "rel_days": 2936,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -846,7 +847,7 @@
   },
   "rel_n90": 1,
   "rel_pub": "2026-11-24",
-  "rel_days": 33,
+  "rel_days": 35,
   "rel_pre": false,
   "rel_notes": [
    {
@@ -859,7 +860,7 @@
  "pomm-project/pomm-bundle": {
   "rel_ver": "3.0.0",
   "rel_pub": "2020-10-18",
-  "rel_days": 2261,
+  "rel_days": 2263,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -878,7 +879,7 @@
  "VMDashboard/vmdashboard": {
   "rel_ver": "v19.01.03",
   "rel_pub": "2020-11-25",
-  "rel_days": 2223,
+  "rel_days": 2225,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -899,7 +900,7 @@
  "andrei-polukhin/pgdbtemplate": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2026-05-07",
-  "rel_days": 234,
+  "rel_days": 236,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -933,7 +934,7 @@
  "simonw/paginate-json": {
   "rel_ver": "1.0",
   "rel_pub": "2023-08-30",
-  "rel_days": 1215,
+  "rel_days": 1217,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1024,7 +1025,7 @@
  "jpazvd/wbopendata": {
   "rel_ver": "v18.8.0",
   "rel_pub": "2026-08-08",
-  "rel_days": 141,
+  "rel_days": 143,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1072,7 +1073,7 @@
  "TeamDerUntergang/Telegram-UserBot": {
   "rel_ver": "v3.4",
   "rel_pub": "2020-06-18",
-  "rel_days": 2383,
+  "rel_days": 2385,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1157,7 +1158,7 @@
  "ansible-collections/community.elastic": {
   "rel_ver": "latest",
   "rel_pub": "2024-04-18",
-  "rel_days": 983,
+  "rel_days": 985,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1339,7 +1340,7 @@
  "oceanbase/dify-on-mysql": {
   "rel_ver": "1.8.0",
   "rel_pub": "2025-09-16",
-  "rel_days": 467,
+  "rel_days": 469,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1399,7 +1400,7 @@
  "Lombiq/UI-Testing-Toolbox": {
   "rel_ver": "v15.0.0",
   "rel_pub": "2026-07-18",
-  "rel_days": 162,
+  "rel_days": 164,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1435,7 +1436,7 @@
  "LuckyIndraEfendi/Mangazuna": {
   "rel_ver": "3.1",
   "rel_pub": "2024-02-09",
-  "rel_days": 1052,
+  "rel_days": 1054,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1483,7 +1484,7 @@
  "pierreforstmann/pg_readonly": {
   "rel_ver": "1.0.6",
   "rel_pub": "2026-07-15",
-  "rel_days": 165,
+  "rel_days": 167,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1515,7 +1516,7 @@
  "circuitsacul/apgorm": {
   "rel_ver": "v1.0.0-b.14",
   "rel_pub": "2022-11-22",
-  "rel_days": 1496,
+  "rel_days": 1498,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1558,7 +1559,7 @@
  "JumpCodeFrog/telegram-shop-bot": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-09-25",
-  "rel_days": 93,
+  "rel_days": 95,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1606,7 +1607,7 @@
  "kbennett2000/lan-games": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-05-28",
-  "rel_days": 213,
+  "rel_days": 215,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1643,7 +1644,7 @@
  "raw-lab/NFixDB": {
   "rel_ver": "v2.1",
   "rel_pub": "2024-04-23",
-  "rel_days": 978,
+  "rel_days": 980,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1703,7 +1704,7 @@
  "SiavashGolchoobian/SqlDeep": {
   "rel_ver": "v3.0.0.7",
   "rel_pub": "2025-01-03",
-  "rel_days": 723,
+  "rel_days": 725,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1829,7 +1830,7 @@
  "Marco-Sulla/ewa": {
   "rel_ver": "v1.5.7",
   "rel_pub": "2019-05-29",
-  "rel_days": 2769,
+  "rel_days": 2771,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1880,16 +1881,16 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260929",
    "release": "20260929",
-   "security": "20261128",
+   "security": "20261229",
    "contrib": "20260929",
    "lang": "20260929"
   },
   "etag": {
-   "security": "\"c51be17cd7b55ac3d670eddea8e95696394819145e71f14999cd91c0658b7fd8\""
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "damarals/biblias": {
@@ -1897,7 +1898,7 @@
   "commit_7d": 7,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-06-12",
-  "rel_days": 198,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1909,16 +1910,17 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20261224",
    "release": "20261224",
-   "security": "20260929",
+   "security": "20261229",
    "contrib": "20260929",
    "lang": "20260929"
   },
   "etag": {
-   "release": "W/\"ca1add2fe6013bdca51595a89c7c975db72fb07aaf8b8947e909b4c97f06befe\""
+   "release": "W/\"ca1add2fe6013bdca51595a89c7c975db72fb07aaf8b8947e909b4c97f06befe\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   },
   "rel_dates": []
  },
@@ -1935,13 +1937,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20260929",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260929",
    "release": "20260929",
-   "security": "20260929",
+   "security": "20261229",
    "contrib": "20260929",
    "lang": "20260929"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "eimg/book-order-platform-SKILL": {
@@ -2160,13 +2165,16 @@
    "CSS": 9,
    "JavaScript": 4
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "pingcap/education": {
@@ -2183,13 +2191,16 @@
    "Python": 74,
    "Java": 26
   },
-  "enriched_at": "20261102",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20261102",
    "release": "20261102",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "jvanbuel/tidbits": {
@@ -2205,13 +2216,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "quuuudp/tidbHighPerf": {
@@ -2589,7 +2603,7 @@
  "DerKezorm/nexlore": {
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-10-06",
-  "rel_days": 82,
+  "rel_days": 84,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -2639,7 +2653,7 @@
  "Vincentkeio/clover-mail": {
   "rel_ver": "v2.0.2",
   "rel_pub": "2026-10-15",
-  "rel_days": 73,
+  "rel_days": 75,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2718,7 +2732,7 @@
  "directus/monospace-starter": {
   "rel_ver": "monoerp@0.1.1",
   "rel_pub": "2026-11-03",
-  "rel_days": 54,
+  "rel_days": 56,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2801,7 +2815,7 @@
  "catzoidhub/DevCatz": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-11-04",
-  "rel_days": 53,
+  "rel_days": 55,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2898,7 +2912,7 @@
   },
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-11-06",
-  "rel_days": 51,
+  "rel_days": 53,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3022,7 +3036,7 @@
   },
   "rel_ver": "1.1.2",
   "rel_pub": "2026-07-28",
-  "rel_days": 152,
+  "rel_days": 154,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3054,7 +3068,7 @@
   },
   "rel_ver": "v0.5.3",
   "rel_pub": "2026-12-05",
-  "rel_days": 22,
+  "rel_days": 24,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3128,7 +3142,7 @@
   },
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-12-18",
-  "rel_days": 9,
+  "rel_days": 11,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3187,7 +3201,7 @@
   },
   "rel_ver": "v0.118.67",
   "rel_pub": "2026-12-26",
-  "rel_days": 1,
+  "rel_days": 3,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -3249,6 +3263,103 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "zuhalsicim/sql-rewrite-scorecard": {
+  "etag": {
+   "release": "W/\"97073a356c2a98adb0e0d33726c72320ebc037d2bc139b143d9e148e2af4c350\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
+  },
+  "rel_ver": "v1.8.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-28",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-27",
+   "2026-12-25",
+   "2026-12-25",
+   "2026-12-22",
+   "2026-12-22",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-07"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.8.0",
+    "d": "2026-12-28",
+    "n": "Community-powered release of sql-rewrite-scorecard:\n\n- **Lean 4 formal proofs (#120 by @Meenu55):** constructive proofs for the correlated COUNT(*) = 0 counterexample and LEFT JOIN equivalence (0 sorry, 0 Classical.choice).\n- **SARIF 2.1.0 CLI output (#119 by @jivitesh07-ga):** emit GitHub Code Scanning SARIF diagnostics for blocked rewrites.\n- **JOIN ... ON 3VL checks (#116 by @divyanshu07-code):** extend rules 10, 15, and 16 to JOIN ... ON predicates.\n- **Quoted aggregate support (#106 by @srinath9121):**"
+   },
+   {
+    "t": "v1.7.0",
+    "d": "2026-12-27",
+    "n": "### Added\n- Rule 14 schema gate check for \\SUM(a) + SUM(b)\\ vs \\SUM(a + b)\\ on nullable and outer-joined columns across \\SELECT\\, \\HAVING\\, and \\CASE\\ branches (#24, #107 by @Tamanna1012).\n- Rule 10 self-comparison detection extended to \\CASE WHEN ... THEN\\ and \\HAVING\\ predicates including \\!=\\ / \\<>\\ (#90, #102 by @Anshieee).\n\n### Fixed\n- Resolve \\GROUP BY\\ expression shadowing false negatives when an outer alias shadows a base table column (#100 by @Anshieee)."
+   },
+   {
+    "t": "v1.6.0",
+    "d": "2026-12-27",
+    "n": "- **Examples & Oracle Coverage**: SQLAlchemy query-export example (#101), IS DISTINCT FROM SQLite oracle (#99), and PostgreSQL GENERATED ALWAYS AS STORED NOT NULL tests (#97), contributed by @Anshieee.\n- **Cross-Engine Verification Suite**: Reproducible 3VL NULL, IEEE-754, and 100k-row benchmark across SQLite, DuckDB, Polars, Apache DataFusion, and SQLGlot."
+   },
+   {
+    "t": "v1.5.0",
+    "d": "2026-12-27",
+    "n": "- **New SQLite oracles & examples**: EXCEPT/INTERSECT (#23, #69), SUM(a + b) (#79), correlated COUNT(*) = 0 (#80), COUNT(DISTINCT x) (#85, @Srujansa), plus Django (#61) and dbt (#49) examples\n- **MySQL & MariaDB schema reader (--dialect mysql)** with conservative nullability and collation tracking (#72, @Nandaninaulaa)\n- **Schema & AST improvements**: SQLite & PostgreSQL CHECK (col IS NOT NULL) constraints (#59, #67, @merna112) and single-table CTE passthrough (#50, @aaqilmohamedkt)"
+   },
+   {
+    "t": "v1.4.1",
+    "d": "2026-12-25",
+    "n": "The gate is on PyPI now:\n\n```sh\npip install sql-rewrite-scorecard\n```\n\nPlease update from 1.4.0, which allowed some unsafe rewrites. It read `NOT NULL` from the wrong table or column when a CTE or derived table has the name of a real table, and when `FROM t AS o(id, a)` renames the columns.\n\nThree rules read more queries, thanks to people who joined this month:\n\n- `x > 5 OR x <= 5` in rule 4, by @SanishDalvi (#46)\n- nullable columns in a `NOT IN` list in rule 7, by @jeremyjpj0916 (#51)\n- `y >= y` and `y <= "
+   },
+   {
+    "t": "v1.4.0",
+    "d": "2026-12-25",
+    "n": "PostgreSQL schema support, pre-commit hook, multiple paths for --sql-file, and trusted-publisher PyPI release workflow (gated behind PUBLISH_TO_PYPI=true)."
+   },
+   {
+    "t": "v1.3.1",
+    "d": "2026-12-22",
+    "n": "Tested with random queries on DuckDB 2.0.1: all 1,260 rewrites that the fixed gate allowed gave the same rows."
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-12-22",
+    "n": "[`engines/`](https://github.com/zuhalsicim/sql-rewrite-scorecard/tree/v1.3.0/engines) writes random queries about `NULL`, runs them on DuckDB, SQLite, sqlglot, DataFusion and Polars, and shrinks every disagreement to a few rows.\n- DuckDB and SQLite agreed on all 6,436 queries that both can run.\nPostgreSQL 19 gives the expected rows for all four queries. `python engines/compare.py --replay` shows them.\n[`study/`](https://github.com/zuhalsicim/sql-rewrite-scorecard/tree/v1.3.0/study) asks 16 models whether tw"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-08",
+    "n": "## What's Changed\r\n* Expand SQL 3VL Rewrite Guard to multi-rule Lean 4-backed checks (v0.2.0) by @zuhalsicim in https://github.com/zuhalsicim/sql-rewrite-scorecard/pull/12\r\n\r\n\r\n**Full Changelog**: https://github.com/zuhalsicim/sql-rewrite-scorecard/compare/v0.1.2...v0.2.0"
+   },
+   {
+    "t": "v0.1.2",
+    "d": "2026-12-08",
+    "n": "**Full Changelog**: https://github.com/zuhalsicim/sql-rewrite-scorecard/compare/v0.1.1...v0.1.2"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 32,
+  "lang": {
+   "Python": 91,
+   "Lean": 6,
+   "JavaScript": 2,
+   "HTML": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261229",
+  "dim_ts": {
+   "release": "20261229",
+   "security": "20261229",
+   "contrib": "20261229",
+   "lang": "20261229"
   }
  }
 }

@@ -44,7 +44,7 @@ Open a note you own in your workspace and select the clock icon at the top right
 ### From draft to publication
 
 - **Invite a reader.** In **Share**, grant view or edit access by activated Lutra ID, email or link. Web links open the document on its own. Open it from **Shared with me** to keep the workspace sidebar visible. New links default to collaborators only. Change access for each link independently without changing its URL. Disabling a link removes access granted through that link. Separate invitations stay valid. Editors can write together and leave comments on selected text. Click a colored number in the text to open a discussion, or the matching excerpt in the comments list to jump back to the text. Images they upload count toward the note owner's storage.
-- **Publish to your page.** Sign in, pick a username in **Settings → Public page**, then choose **Share → Publish**. Readers can visit `/u/username` or subscribe to `/u/username/rss`. Edits stay in the draft until you select **Update published version**. Unpublishing removes the public copy and keeps the draft.
+- **Publish to your page.** Sign in and choose **Share → Publish**. A public username is generated automatically and can be changed later in **Settings → Public page**. Readers can visit `/u/username` or subscribe to `/u/username/rss`. Edits stay in the draft until you select **Update published version**. Unpublishing removes the public copy and keeps the draft.
 - **Keep a copy.** Choose **Share → Export** to download Markdown, PDF, Word, or an image.
 
 <details>
@@ -65,6 +65,8 @@ If you go offline, keep editing an open personal note. Lutra caches edits in Ind
 Run **one Lutra server per data directory** behind an HTTPS reverse proxy with WebSocket support. The server keeps active editing sessions in memory.
 
 [Deployment guide](docs/deployment.md) · [Bare Node.js](docs/deployment.md#3-bare-nodejs) · [Backups and restore](docs/deployment.md#4-backups) · [Upgrades](docs/deployment.md#5-upgrades)
+
+The AI assistant on a note page can connect to Codex or Claude Code installed on your computer. The bridge does not require Magpie; installation and security boundaries are covered in the [Local AI Bridge guide](docs/local-ai-bridge.md).
 
 <details>
 <summary><strong>Deploy with Docker Compose</strong></summary>

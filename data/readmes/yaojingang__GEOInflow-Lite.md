@@ -140,7 +140,45 @@ done
 
 支持 Nginx、Apache、Caddy、IIS 和 JSON 格式的日志，会自动识别，日志切割后自动续读。
 
+### 同时统计网页和文档
+
+在「系统设置 → 统计方式 → 真人访问」选择「混合统计」。HTML 由网页脚本计数，服务器日志补充 PDF、DOC、DOCX 访问。转换为 PDF 的 Word 和没有扩展名的短链接都按实际响应类型识别。只记录成功的 GET，分段响应只取从字节 0 开始的请求。同一访客在 10 秒内重复打开同一路径计一次。日志无法提供阅读时长和滚动深度。
+
+在 Nginx 的 `http` 块定义格式，给需要统计的站点现有 `access_log` 指定这个格式，保留原路径和采集进程。按站点需要，可用 `map` 将响应类型限制为文档详情页，排除附件和管理接口。
+
+```nginx
+log_format gi_docs '$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent '
+                   '"$http_referer" "$http_user_agent" gi_type="$sent_http_content_type" '
+                   'gi_range="$sent_http_content_range" gi_dnt="$http_dnt" gi_gpc="$http_sec_gpc" gi_purpose="$http_sec_purpose"';
+```
+
+带阅读器的网站可在上述日志末尾追加 ` gi_attachment="$attachment"`，用 Nginx 的 `map` 生成标记。JSON 日志使用顶层字段 `gi_attachment`。
+
+- `0` 排除阅读器自动加载、内嵌打印等子请求。可依据浏览器的请求模式、目标类型和站内阅读器来源判断，避免同一次阅读多记浏览量。
+- `1` 允许直接打开或主动下载的文档，以及响应类型匹配的 PPT、PPTX、XLS、XLSX 和 ZIP。成功状态、分段、去重和隐私规则同样生效。
+- 省略该字段时沿用 PDF、DOC、DOCX 的统计范围。
+
+JSON 日志可以使用 `sent_http_content_type`、`sent_http_content_range`、`http_dnt`、`http_sec_gpc`、`http_sec_purpose`。普通 combined 日志缺少响应类型时仅用于爬虫统计。启用前请检查日志字段，并用 `nginx -t` 验证配置。
+
 网站在 CDN 后面时，日志里要有真实访客 IP，否则所有爬虫都会显示为「疑似伪造」。Nginx 可以在日志格式末尾加上 `"$http_x_forwarded_for"`，再到「系统设置」里打开「网站使用了 CDN」。
+
+### 为附件补充标题
+
+在「全部页面」和「抓取页面」中，网页脚本采集的标题优先。缺少标题时按站点和路径匹配资料目录，未匹配的常见附件显示去掉扩展名的文件名。标题下方保留完整网址。
+
+把路径和标题保存到 `titles.json`。路径使用报表中的站内路径，保留站点已配置的查询参数。共用下载接口的资料可以按参数分别命名。
+
+```json
+{"titles":{"/docs/guide.pdf":"使用指南","/download?doc=intro":"入门手册"}}
+```
+
+```sh
+node geoinflow.mjs admin titles --site SITE_ID
+node geoinflow.mjs admin titles-update --site SITE_ID --input titles.json
+node geoinflow.mjs admin titles-update --site SITE_ID --input titles.json --apply
+```
+
+每次仅更新传入的路径。把某个值设为 `null` 可移除对应标题。更新对历史报表和后续访问都生效，浏览量和抓取次数保持不变。
 
 ## 服务器要求
 

@@ -1,27 +1,34 @@
-# Awesome SQLite [![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists)
+# Awesome SQLite
 
-[![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) 
-[![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) 
-[![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) 
-[![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) 
-[![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ) <br />
-[![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) 
-[![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists)
+
+
+[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists) [![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ)
 
 > A curated list of tools, extensions, utilities, clients, libraries, and resources for SQLite — the world’s most widely deployed embedded database.
 
-## Contents
+## Table of Contents
 
 - [Core Tools](#core-tools)
 - [Extensions](#extensions)
 - [GUI Clients](#gui-clients)
 - [Command-Line Tools](#command-line-tools)
 - [Libraries](#libraries)
-- [Full-Text Search & Search Extensions](#full-text-search--search-extensions)
-- [ORMs & Query Builders](#orms--query-builders)
-- [Backup, Sync & Replication](#backup-sync--replication)
+  - [Python](#python)
+  - [JavaScript / Node.js](#javascript-nodejs)
+  - [Go](#go)
+  - [Rust](#rust)
+  - [Java / Kotlin](#java-kotlin)
+- [Full-Text Search & Search Extensions](#full-text-search-search-extensions)
+- [ORMs & Query Builders](#orms-query-builders)
+  - [Python](#python)
+  - [JavaScript / TypeScript](#javascript-typescript)
+  - [Go](#go)
+  - [Rust](#rust)
+- [Backup, Sync & Replication](#backup-sync-replication)
 - [Learning Resources](#learning-resources)
 - [Related Awesome Lists](#related-awesome-lists)
+- [Contribute](#contribute)
+- [License](#license)
 
 ## Core Tools
 
@@ -55,24 +62,29 @@
 ## Libraries
 
 ### Python
+
 - [sqlite3 (Standard Library)](https://docs.python.org/3/library/sqlite3.html) – Built-in SQLite interface.
 - [apsw](https://github.com/rogerbinns/apsw) – Thin wrapper directly exposing SQLite’s C API.
 - [Dataset](https://github.com/pudo/dataset) – Simplified database access layer.
 
 ### JavaScript / Node.js
+
 - [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) – Fast, synchronous SQLite for Node.
 - [sqlite3](https://github.com/TryGhost/node-sqlite3) – Asynchronous SQLite bindings.
 - [wa-sqlite](https://github.com/rhashimoto/wa-sqlite) – SQLite in WebAssembly.
 
 ### Go
+
 - [mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) – Primary Go driver for SQLite.
 - [modernc.org/sqlite](https://gitlab.com/cznic/sqlite) – Pure Go SQLite implementation.
 
 ### Rust
+
 - [rusqlite](https://github.com/rusqlite/rusqlite) – Idiomatic SQLite bindings for Rust.
 - [libsql-client](https://github.com/tursodatabase/libsql-client-rs) – Client for libSQL/Turso.
 
 ### Java / Kotlin
+
 - [SQLite JDBC](https://github.com/xerial/sqlite-jdbc) – SQLite JDBC driver.
 
 ## Full-Text Search & Search Extensions
@@ -84,20 +96,24 @@
 ## ORMs & Query Builders
 
 ### Python
+
 - [SQLModel](https://github.com/tiangolo/sqlmodel) – SQLAlchemy + Pydantic hybrid with SQLite-first support.
 - [Peewee](http://docs.peewee-orm.com/) – Lightweight, SQLite-friendly ORM.
 - [SQLAlchemy](https://www.sqlalchemy.org/) – Extensive ORM used across many SQLite projects.
 
 ### JavaScript / TypeScript
+
 - [Prisma](https://github.com/prisma/prisma) – Modern ORM with SQLite support.
 - [Drizzle ORM](https://github.com/drizzle-team/drizzle-orm) – TypeScript ORM optimized for SQLite.
 - [Kysely](https://github.com/koskimas/kysely) – Type-safe SQL query builder.
 
 ### Go
+
 - [GORM](https://github.com/go-gorm/gorm) – Popular Go ORM with SQLite support.
 - [sqlc](https://github.com/sqlc-dev/sqlc) – Type-safe code generation from raw SQL.
 
 ### Rust
+
 - [Diesel](https://github.com/diesel-rs/diesel) – Type-safe ORM supporting SQLite.
 - [SeaORM](https://github.com/SeaQL/sea-orm) – Async ORM with SQLite compatibility.
 
@@ -133,4 +149,4 @@ Pull requests that do not adhere to the contribution guidelines may be closed.
 
 ## License
 
-[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg)](http://creativecommons.org/licenses/by-sa/4.0/)
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)

@@ -25,9 +25,7 @@
   <a href="#docs">Docs</a>
 </p>
 
-<p align="center">
-  <img src="docs/assets/demo.svg" alt="An agent gets its own branch and deletes every user on it. The main branch still has all three users." width="860">
-</p>
+https://github.com/user-attachments/assets/a9b88ee4-426f-4358-81d9-6d080127ee7c
 
 Agents do better work with real data, but one bad command can ruin it. If they all share one test database, they also break each other's work.
 
@@ -35,18 +33,18 @@ With Kvist, every agent gets its own branch:
 
 - **Instant.** Creating 1,000 branches of a 100,000-row database took 59 ms on an M5 Mac.
 - **Tiny.** Those 1,000 branches added about 1 MB of disk. A branch only stores what the agent changes.
+- **Light.** A branch isn't another server. With 1,000 connections open, each writing to its own branch, one Kvist server used 68 MB of memory.
 - **Separate.** Each branch has its own connection string and password. An agent can't switch to another branch from SQL.
 - **Disposable.** Delete the branch when the task is done. There is nothing to restore.
 
+It works the same way for test runs, CI, preview environments and local development.
+
 ## Install
 
-> [!NOTE]
-> The first Kvist release is not published yet, so the installer, the Docker images and the Homebrew formula do not work today. Until then, build it with [Rust](https://rustup.rs) and a C compiler: `cargo install --locked --git https://github.com/elitan/kvist kvist-db`
-
-Install the prebuilt `kvistdb` binary (Linux x86\_64/arm64, Apple Silicon macOS) with SHA-256 verification:
+You need [Rust](https://rustup.rs) and a C compiler. The build takes a few minutes:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/elitan/kvist/main/scripts/install.sh | sh
+cargo install --locked --git https://github.com/elitan/kvist kvist-db
 kvistdb --listen 127.0.0.1:5433
 ```
 
@@ -56,7 +54,45 @@ Then connect from another terminal:
 psql "$(kvistdb branch url main)"
 ```
 
-Or run with Docker:
+### Or let your coding agent install it
+
+Paste this into Claude Code, Codex, Cursor or any other coding agent:
+
+```text
+Install Kvist on this machine. It is a Postgres-compatible database that
+gives every AI agent its own branch: https://github.com/elitan/kvist
+
+1. Install the kvistdb command. It needs Rust (https://rustup.rs) and a C
+   compiler, so ask me before you install those if they are missing:
+   cargo install --locked --git https://github.com/elitan/kvist kvist-db
+   Ensure ~/.cargo/bin is on PATH.
+2. Start this in the background: kvistdb --listen 127.0.0.1:5433
+   If the port is taken, use the next free one. Keep it on 127.0.0.1.
+3. Test it. Run "kvistdb branch create kvist_test", which prints a
+   connection string. Use it with psql to create a small table. Show me
+   that the table does not exist on main, using the connection string from
+   "kvistdb branch url main". Then run "kvistdb branch delete kvist_test".
+4. Tell me how to stop and restart it, and how to get the connection string
+   for main.
+5. Ask if I want you to add the Kvist instructions for agents, found in
+   README.md in the repo, to a project of mine.
+
+Do not change any of my existing projects or databases without asking.
+```
+
+<details>
+<summary>Installer, Docker and Homebrew (from the first release)</summary>
+
+> [!NOTE]
+> The first Kvist release is not published yet, so nothing in this section works today.
+
+The installer downloads a prebuilt `kvistdb` for Linux (x86\_64 and arm64) or macOS (Apple Silicon), and checks its SHA-256:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/elitan/kvist/main/scripts/install.sh | sh
+```
+
+With Docker:
 
 ```sh
 docker run -d --name kvistdb \
@@ -72,47 +108,6 @@ docker exec kvistdb kvistdb branch url main --data-dir /data
 ```
 
 To also install the full `kvist` server (dashboard, REST API and branch proxy), pass `--with-server` to the installer, use `ghcr.io/elitan/kvist:latest`, or use the [Homebrew formula](docs/self-hosting.md#homebrew).
-
-<details>
-<summary>Let your coding agent install it</summary>
-
-Paste this into Claude Code, Codex, Cursor or any other coding agent:
-
-```text
-Install Kvist on this machine. It is a Postgres-compatible database that
-gives every AI agent its own branch: https://github.com/elitan/kvist
-
-1. Install the prebuilt kvistdb binary with:
-   curl -fsSL https://raw.githubusercontent.com/elitan/kvist/main/scripts/install.sh | sh
-   Ensure ~/.local/bin is on PATH. If the download fails or this
-   OS/architecture has no prebuilt binary, ask me before cloning the repo to ~/kvist and running:
-   cargo install --locked --path crates/kvist-db
-2. Start this in the background: kvistdb --listen 127.0.0.1:5433
-   If the port is taken, use the next free one. Keep it on 127.0.0.1.
-3. Test it. Run "kvistdb branch create kvist_test", which prints a
-   connection string. Use it with psql to create a small table. Show me
-   that the table does not exist on main, using the connection string from
-   "kvistdb branch url main". Then run "kvistdb branch delete kvist_test".
-4. Tell me how to stop and restart it, and how to get the connection string
-   for main.
-5. Ask if I want you to add the Kvist instructions for agents, found in
-   README.md in the repo, to a project of mine.
-
-Do not change any of my existing projects or databases without asking.
-```
-
-</details>
-
-<details>
-<summary>Build from source (fallback)</summary>
-
-You need [Rust](https://rustup.rs) and a C compiler.
-
-```sh
-git clone https://github.com/elitan/kvist.git && cd kvist
-cargo install --locked --path crates/kvist-db
-kvistdb --listen 127.0.0.1:5433
-```
 
 </details>
 
@@ -161,7 +156,7 @@ Import a dump from PostgreSQL or Neon:
 pg_dump "$OLD_DATABASE_URL" | kvistdb import - --branch main
 ```
 
-Triggers don't work yet. [What the import skips and what it refuses](docs/branching.md#import-a-dump-from-postgresql-or-neon).
+[What the import skips and what it refuses](docs/branching.md#import-a-dump-from-postgresql-or-neon).
 
 ### Or let agents create their own
 
@@ -181,7 +176,7 @@ Never connect to the `main` database branch. For each task:
 
 ### Give agents tools instead
 
-`kvistdb mcp` is an [MCP](https://modelcontextprotocol.io) server with tools to create, query, compare, reset and delete branches. Agents can read and copy `main` with it, but not change it. For Claude Code:
+`kvistdb mcp` is an [MCP](https://modelcontextprotocol.io) server with tools to look at a schema, try out SQL, and create, query, compare, reset and delete branches. Agents can read and copy `main` with it, but not change it. For Claude Code:
 
 ```sh
 claude mcp add kvist -- kvistdb mcp
@@ -204,35 +199,56 @@ The `kvistdb branch`, `kvistdb import` and `kvistdb mcp` commands work with the 
 
 ### Works with your tools
 
-Use `psql`, Prisma, Drizzle, Kysely, `node-postgres`, `postgres.js`, `sqlx` or `tokio-postgres`. [What we test with each of them](docs/compatibility.md#drivers-and-orms). [Vector and full-text search](docs/sql.md#full-text-and-vector-search) are built in, and the indexes branch with your data.
+Use `psql`, Prisma, Drizzle, Kysely, `node-postgres`, `postgres.js`, `sqlx` or `tokio-postgres`. [What we test with each of them](docs/sql.md#drivers-and-orms). [Vector and full-text search](docs/sql.md#full-text-and-vector-search) are built in, and the indexes branch with your data.
+
+## Why we built it
+
+We have used [Neon](https://neon.com) for around two years and love the branching. But CPU, network traffic and lots of branches add up, and we want to host our data closer to our users in Sweden.
+
+Our first versions ran a real PostgreSQL server for every branch. Copying the data was quick, but each branch was one more server to start and keep running. So we wrote an engine where one server holds all the branches.
 
 ## How is it that fast?
 
-A new branch doesn't copy anything. It points to the same data as its parent, and only the parts an agent changes are written again. [Read about the architecture](docs/architecture.md).
+A new branch doesn't copy anything. It points to the same data as its parent, and only the parts an agent changes are written again.
 
 ## Why trust a new database?
 
-You should be skeptical. We wrote the storage engine and SQL layer from scratch in Rust, so we try hard to break them. Every change is tested against damaged files, failing disks, cut connections and answers recorded from PostgreSQL 18. From our larger runs:
+You should be skeptical. We wrote the storage engine and SQL layer from scratch in Rust, so we try hard to break them. Every change is tested against damaged files, failing disks, cut connections and answers recorded from PostgreSQL 18. We also did larger runs, on an earlier version:
 
 - **1,000,000 operations with 49,815 simulated crashes:** no corruption.
-- **Hermitage isolation tests:** 8 of 8 pass at `SERIALIZABLE`.
-- **sqllogictest subset:** 12,719 of 12,725 checks pass.
+- **[Hermitage](https://github.com/ept/hermitage) isolation tests:** 8 of 8 pass at `SERIALIZABLE`.
+- **[sqllogictest](https://www.sqlite.org/sqllogictest/) subset:** 12,719 of 12,725 checks pass.
 - **Five TPC-H queries:** same results as PostgreSQL 18.
 
-Run the storage tests yourself, with a smaller crash simulation and fuzzing:
+<details>
+<summary>Run them yourself</summary>
 
 ```sh
+# Storage tests, with a smaller crash simulation and fuzzing
 cargo test --release -p kvist-store
+
+# The full crash simulation. Allow more than 20 minutes and 5 GB of memory
+cargo test --release -p kvist-store dst_one_million_ops -- --ignored --nocapture
+
+# Isolation tests, and a comparison with your own PostgreSQL if initdb and pg_ctl are on your PATH
+cargo test -p kvist-db
+
+# Speed next to your own PostgreSQL, which also needs pgbench
+cargo run --release -p kvist-db --example bench_vs_postgres
+cargo run --release -p kvist-db --example official_pgbench_and_tpch
+
+# sqllogictest. Put its test files in .refs/sqllogictest/test first
+cargo run --release -p kvist-db --example official_sqllogictest
 ```
 
-[See all results and how to reproduce them](docs/benchmarks.md).
+</details>
 
 ## When not to use Kvist
 
 - **You run agents you don't trust on your own user account.** A connection string only opens its own branch, but an agent that can run `kvistdb` commands can get the one for `main`. Use a container or another user. See [how to keep an agent on its branch](docs/branching.md#keeping-an-agent-on-its-branch).
 - **You need a proven production database.** Kvist is young. Keep the original of any data you can't lose somewhere else.
-- **You need the most transactions per second.** In our `pgbench` runs, PostgreSQL was about 1.5× faster at reads and 2.5× faster at writes.
-- **You rely on triggers or many Postgres extensions.** Kvist speaks the Postgres protocol but is not Postgres. It has `vector`, `pg_trgm` and parts of `pgcrypto` built in, but doesn't support the rest. See [what works and what doesn't](docs/compatibility.md).
+- **You need the most transactions per second.** In our `pgbench` runs, PostgreSQL was about 1.5× faster at reads and 2.5× faster at writes, with 8 clients on an M5 Mac.
+- **You rely on many Postgres extensions.** Kvist speaks the Postgres protocol but is not Postgres. It has `vector`, `pg_trgm` and `rum` built in, and parts of `postgis`, `pgcrypto` and `uuid-ossp`, but no others. See [what works and what doesn't](docs/sql.md).
 
 ### Alternatives
 
@@ -245,12 +261,12 @@ cargo test --release -p kvist-store
 
 ## Docs
 
-- [Branching](docs/branching.md): commands, passwords and keeping agents on their branch
-- [SQL extras](docs/sql.md): time travel, live updates and search
-- [Self-hosting](docs/self-hosting.md): dashboard, REST API, security and configuration
-- [Compatibility](docs/compatibility.md): supported Postgres features and known gaps
-- [Benchmarks](docs/benchmarks.md): speed and correctness results
-- [Architecture](docs/architecture.md): how it works and how to contribute
+- [Branching](docs/branching.md): commands, passwords, imports and keeping agents on their branch
+- [SQL](docs/sql.md): what works, known gaps, time travel, search and other extras
+- [Self-hosting](docs/self-hosting.md): dashboard, REST API, backups, security and configuration
+- [TypeScript SDK](packages/README.md): live queries for Node and React
+
+To work on Kvist itself, run `just setup` once, `just check` after each change and `just verify` at the end. `just` lists the other commands, and [AGENTS.md](AGENTS.md) has the rules for the code.
 
 *Kvist* is Swedish for *twig*.
 

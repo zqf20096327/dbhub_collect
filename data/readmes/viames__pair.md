@@ -1,14 +1,21 @@
-![Pair — PHP framework. Codex companion.](https://raw.githubusercontent.com/viames/pair/main/.github/assets/cover-blue.jpg)
+![Pair — Build fast PHP apps with coding agents](https://raw.githubusercontent.com/viames/pair/main/.github/assets/cover-coding-agents.jpg)
 
 # Pair
 
-**A lightweight PHP framework for maintainable, server-rendered applications.**
+**Build fast PHP apps with coding agents**
+
+> [**Pair 5.0.0-alpha.2**](https://github.com/viames/pair/releases/tag/5.0.0-alpha.2) · [Try Pair 5](https://github.com/viames/pair/tree/v5#try-pair-5)
+>
+> Pair 5 is a development preview. Pair 4 is the stable line.
+
+Pair is an open-source PHP framework for server-rendered applications, with
+explicit architecture and no required frontend build step.
 
 [Website](https://viames.github.io/pair/) ·
 [Packagist](https://packagist.org/packages/viames/pair) ·
 [Documentation](https://github.com/viames/pair/wiki) ·
 [Starter project](https://github.com/viames/pair_boilerplate) ·
-[Coding agent plugins](https://github.com/viames/pair-plugin) ·
+[Pair plugin for coding agents](#pair-for-coding-agents) ·
 [Releases](https://github.com/viames/pair/releases) ·
 [Security](https://github.com/viames/pair/blob/main/SECURITY.md)
 
@@ -18,9 +25,30 @@
 [![License](https://poser.pugx.org/viames/pair/license)](https://packagist.org/packages/viames/pair)
 [![PHP requirement](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fviames%2Fpair%2Fmain%2Fcomposer.json&query=%24.require.php&label=PHP&color=777BB4)](https://github.com/viames/pair/blob/main/composer.json)
 
-> **Developing with Codex or another coding agent?** Install the [Pair companion plugin](https://github.com/viames/pair-plugin)
-> for six version-aware skills covering modules, APIs, forms, migrations and CRUD.
-> [Codex example](#pair-plugin-for-codex) · [Installation by agent](https://github.com/viames/pair-plugin#install)
+## Pair 5.0.0-alpha.2 benchmarks on Apple M4
+
+[Compare all six scenarios](https://viames.github.io/pair/docs/benchmarks/pair-5/) ·
+[Methodology, confirmation runs and CSV data](https://viames.github.io/pair/docs/benchmarks/pair-5/alpha2-m4/)
+
+The table shows median HTTP requests per second across five starts in the main
+series. The local test used Apple M4, PHP 8.5.12, four PHP-FPM workers and 16
+concurrent clients. Both Pair editions use the published `5.0.0-alpha.2` packages.
+Bold indicates the highest median in each column.
+
+| Framework | Public JSON | Escaped HTML | 20 public rows | API key | Bearer profile | Bearer + 20 orders |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pair 5 | 21,471 | **25,832** | 6,278 | **12,909** | **12,725** | 3,611 |
+| Pair 5 API | **22,954** | 25,264 | **6,416** | 11,761 | 12,681 | **3,742** |
+| Slim 4.16.3 | 20,425 | 22,988 | 5,443 | 12,294 | 12,442 | 3,593 |
+| CakePHP 5.4.6 | 13,404 | 15,417 | 5,771 | 9,053 | 9,580 | 3,278 |
+| Symfony 8.2.2 | 11,356 | 14,305 | 5,626 | 9,016 | 9,100 | 3,261 |
+| CodeIgniter 4.7.7 | 8,389 | 10,713 | 5,071 | 7,042 | 6,890 | 2,996 |
+| Laravel 13.49.0 | 4,806 | 5,456 | 3,570 | 4,462 | 4,411 | 2,248 |
+
+> The optional [Pair plugin](https://github.com/viames/pair-plugin) provides the
+> same six version-aware skills for Claude Code, Codex and other coding agents.
+> [Claude Code](#pair-plugin-for-claude-code) · [Codex](#pair-plugin-for-codex) ·
+> [Other agents](https://github.com/viames/pair-plugin#install)
 
 Pair is designed for small and medium PHP/MySQL applications where clear
 architecture, low operational overhead and long-term maintainability matter
@@ -34,10 +62,13 @@ AI-assisted workflows.
 [Quick start](#quick-start) · [Coding agents](#pair-for-coding-agents) · [Application development](#application-development) · [Requirements](#requirements) ·
 [Documentation](#documentation) · [Development](#development)
 
+<!-- website-guide -->
+
 ## Status
 
 | Line | Status | Use |
 | --- | --- | --- |
+| Pair 5 `v5` | Development preview | Try in a separate project |
 | Pair 4 releases | Stable | New and current applications |
 | Pair 4 `main` | Unreleased | Framework development and upcoming changes |
 | Pair 3 | Maintenance | Existing applications awaiting migration |
@@ -98,10 +129,19 @@ skills identify the installed Pair version and guide module development, API
 validation and access checks, forms, migration reviews and generated CRUD reviews.
 On-demand references cover authentication, ORM, integrations and upgrades.
 
-The [installation guide](https://github.com/viames/pair-plugin#install) covers
-Claude Code, GitHub Copilot CLI, Gemini CLI, Grok Build, Cursor and Google
-Antigravity. OpenCode and compatible JetBrains agents can load the same skills
-from the project's `.agents/skills/` directory.
+See the [installation guide](https://github.com/viames/pair-plugin#install) for
+GitHub Copilot CLI, Gemini CLI, Grok Build, Cursor and Google Antigravity.
+OpenCode and compatible JetBrains agents can load the same skills from the
+project's `.agents/skills/` directory.
+
+### Pair plugin for Claude Code
+
+```sh
+claude plugin marketplace add viames/pair-plugin
+claude plugin install pair@viames-pair
+```
+
+Start a new Claude Code session in your Pair project and invoke `/pair:pair`.
 
 ### Pair plugin for Codex
 
@@ -112,10 +152,11 @@ codex plugin marketplace add viames/pair-plugin
 codex plugin add pair@viames-pair
 ```
 
-Start a **new chat in your Pair project**, invoke `@Pair` and describe the task.
-For example:
+Start a new Codex chat in your Pair project and invoke `@Pair`.
 
-> @Pair Review the orders API's validation and access checks using the installed
+### Example request
+
+> Review the orders API's validation and access checks using the installed
 > Pair version, and run the relevant tests.
 
 The plugin supplies instructions and references. It uses the agent's existing tools

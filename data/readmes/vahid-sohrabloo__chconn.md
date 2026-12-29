@@ -277,6 +277,45 @@ pool, err := chpool.NewWithConfig(ctx, config)
 
 The pool implements the same `Select`, `Insert`, `Query`, `Exec` methods as a single connection.
 
+### HTTP
+
+A server that can be reached only over HTTP or HTTPS, such as behind a proxy, needs only another
+address. The rest of the program is the same, with `chconn` and with `chpool`:
+
+```go
+conn, err := chconn.Connect(ctx, "https://user:password@host:8443/mydb?compress=lz4")
+
+pool, err := chpool.New("http://user:password@host:8123/mydb")
+```
+
+- `http://` and `https://` use HTTP and HTTPS. The ports are 8123 and 8443 if there are none.
+- `clickhouse://` and `host=... port=...` use HTTP with port 8123, HTTPS with port 8443, and the
+  native protocol with any other port.
+- `Config.HTTP` says which one it is. Set it to `false` for a server that has the native protocol on
+  port 8123 or 8443, and `Config.TLSConfig` to `nil` if that is without TLS.
+- HTTPS checks the certificate, as `sslmode=verify-full`, unless there is another `sslmode`.
+- The path is the database. For a server behind a path, add `http_path`:
+  `https://host/mydb?http_path=/clickhouse`.
+
+Where the native port can be reached, it is the better choice. What differs over HTTP:
+
+| | Native | HTTP |
+|---|---|---|
+| Insert | one request | two: the first asks for the columns of the table |
+| Temporary tables, `SET` | for the next queries | gone after the query: use `Config.RuntimeParams` or the options of a query |
+| `OnProgress` | during the query | once |
+| `OnProfile`, `OnProfileEvent` | yes | an error |
+| `ReaderFunc`, `WriterFunc` | yes | an error |
+| `RawConn` | the connection | `nil` |
+| A result closed before its end | closes the `Conn`, or is read to its end for `Rows` | the `Conn` can be used again |
+| A result without rows | has its columns | has no columns |
+
+Parameters, settings and the query of an `Insert` are in the address of the request, so they can get
+into the logs of a proxy. A proxy in `HTTP_PROXY` is not used: `Config.DialFunc` says how the server
+is reached.
+
+The package `chhttp` is an older client for HTTP. It still works, and is deprecated.
+
 ### Supported Types
 
 | ClickHouse Type | Go Column |
@@ -449,6 +488,22 @@ type EventRow struct {
 func (t *EventColumns) Write(e *Event) {
 	t.ID.Append(e.ID)
 	t.Name.Append(e.Name)
+}
+```
+
+A `//chgen:row Event` line makes the generated `Write` take an `*Event`, and
+`Read` and `Iter` return an `Event`, in place of the row struct. Use it when
+another table stores the same rows with other column types: the row struct then
+only carries the tags, and `Event` must have every column field of it, with the
+same type.
+
+```go
+//chgen:name EventShardColumns
+//chgen:row Event
+//go:generate go tool chgen columns
+type EventShardRow struct {
+	ID    uint64  `db:"id" chtype:"UInt64"`
+	Score float32 `db:"score" chtype:"Int32" chconv:"int32"`
 }
 ```
 

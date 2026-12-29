@@ -54,14 +54,13 @@ The [kernel](engine/kernel/src/loop.rs) accepts a [model](engine/kernel/src/mode
 | **Commitments** · follow-ups | A rescheduled reminder reaches the local inbox once, at the new revision. | [Workbench guide](docs/products.md) · [Standalone CLI](docs/rehearsal.md#reschedule-a-reminder) |
 | **Handoff** · simulator | A matching receipt confirms the requested handoff. Physical operation stays disabled. | [Receipt tests](environments/physical/tests/handoff.rs) · [Hardware lockout](environments/physical/tests/lockout.rs) |
 
-The [workbench guide](docs/products.md) shows how to schedule a weekly check or attach a simulated handoff to a completed file check. See [how Jeeves tracks one goal](docs/planning/unified-agent.md) or [follow a decision through the source](docs/architecture.md).
+The [workbench guide](docs/products.md) shows how to schedule a weekly check or attach a simulated handoff to a completed file check. You can also [follow a decision through the source](docs/architecture.md).
 
 ## Help improve Jeeves
 
 A useful contribution can start with a single failing case. Can a session recover after an interrupted command? Does a long model name still fit at laptop width? Can another person reproduce the result without your credentials?
 
 - [Run the local checks](docs/rehearsal.md) or [inspect published evaluations](docs/evaluation.md). The reports identify the builds tested and separate passing tests from successful delivery.
-- Follow the [Harness plan](docs/planning/harness.md) for the eight changes after 0.2.0 and the checks behind them.
 - [Choose a first change](CONTRIBUTING.md) or [open an issue](https://github.com/ChrisVip001/Jeeves/issues/new/choose). English and Chinese are both welcome.
 - Report sensitive findings through the [private reporting process](SECURITY.md).
 

@@ -63,6 +63,8 @@ data = File.open('widgets.dbf', 'rb')
 widgets = DBF::Table.new(data)
 ```
 
+Any IO-like object that responds to `#read`, `#seek`, and `#pos` works.
+
 All errors raised by the library inherit from DBF::Error, so you can rescue
 the library as a unit:
 
@@ -125,15 +127,20 @@ widget.attributes
 ```
 
 Search for records using a simple hash format. Multiple search criteria are
-ANDed. Use the block form if the resulting record set is too big. Otherwise, all records are loaded into memory.
+ANDed. Note that find(:all) loads every matching record into memory and
+returns them as an Array, even when given a block. To process a large record
+set without materializing it, stream with each and filter yourself:
 
 ```ruby
-# find all records with slot_number equal to s42
-widgets.find(:all, slot_number: 's42') do |widget|
-  # the record will be nil if deleted, but not yet pruned from the database
-  if widget
-    puts widget.serial_number
-  end
+# find all records with slot_number equal to s42 (all matches are returned)
+widgets.find(:all, slot_number: 's42')
+
+# stream instead: memory stays flat no matter how many records match
+widgets.each do |widget|
+  # widget is nil if the record is deleted but not yet pruned from the database
+  next unless widget&.match?(slot_number: 's42')
+
+  puts widget.serial_number
 end
 
 # find the first record with slot_number equal to s42
@@ -262,11 +269,11 @@ class CreateBooks < ActiveRecord::Migration
 end
 ```
 
-If you have initialized the DBF::Table with raw data, you will need to set the
-exported table name manually:
+If you have initialized the DBF::Table with raw data, you will need to give the
+exported table name when opening it:
 
 ```ruby
-table.name = 'my_table_name'
+table = DBF::Table.new(StringIO.new('raw binary data'), name: 'my_table_name')
 ```
 
 ## Migrating to Sequel
@@ -295,11 +302,11 @@ Sequel.migration do
 end
 ```
 
-If you have initialized the DBF::Table with raw data, you will need to set the
-exported table name manually:
+If you have initialized the DBF::Table with raw data, you will need to give the
+exported table name when opening it:
 
 ```ruby
-table.name = 'my_table_name'
+table = DBF::Table.new(StringIO.new('raw binary data'), name: 'my_table_name')
 ```
 
 ## Command-line utility
@@ -348,6 +355,19 @@ require 'dbf'
 
 contacts = DBF::Database::Foxpro.new('contact_database.dbc').contacts
 my_contact = contacts.record(1).spouses_interests
+```
+
+Each access to a related table, such as `db.contacts`, opens the file again and
+returns a new `DBF::Table` with its own read position. Keep the table in a
+variable to read from it repeatedly. Use the block form, or call `#close`, to
+close the container and every table opened from it:
+
+```ruby
+DBF::Database::Foxpro.open('contact_database.dbc') do |db|
+  contacts = db.contacts
+  contacts.each { |contact| puts contact.spouses_interests if contact }
+end
+# the container and its tables are closed here
 ```
 
 ## dBase version compatibility
@@ -442,6 +462,9 @@ data. If you accept DBF uploads (for example in a web application), also:
 
 * DBF is read-only
 * Index files are not utilized
+* Tables are not thread-safe: a `DBF::Table` owns one IO with a moving read
+  position, so sharing one table across threads (for example between Puma
+  request threads) corrupts reads. Open a separate table per thread or request
 
 ## License
 

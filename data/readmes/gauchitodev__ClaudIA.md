@@ -35,7 +35,7 @@ La lista completa de comandos, con lo que hace cada uno, está en [docs/comandos
 **Grupo y moderación**
 
 - **Permisos reales**, no solo declarados: además de los admins de WhatsApp hay roles del bot por grupo (`.adminbot`, `.moderador`), y se modera solo hacia abajo.
-- **Advertencias** con antecedentes (`.antecedentes`; a la tercera, afuera; un admin los borra con `.clearantecedentes`), lista negra por grupo y global, silenciados, mensajes fijados con `.pin`, horario del grupo, bienvenida con las reglas, anti-links, `.antiubicacion`, `.antivistaunica` (borra los mensajes de ver una vez), `.antistickersonido` (borra los stickers con sonido, y los que manda Claudia ahí salen mudos) y `.antiflood` (a quien manda 8 mensajes en 10 segundos le avisa y, si sigue, lo advierte). Lo que borra la moderación no se contesta, no se guarda y no cuenta para nada.
+- **Advertencias** con antecedentes (`.antecedentes`; a la tercera, afuera; un admin los borra con `.clearantecedentes`), lista negra por grupo y global, silenciados, mensajes fijados con `.pin`, horario del grupo, bienvenida con las reglas, anti-links (`.antilink` muestra cómo están; un admin permite sitios, páginas o personas y prohíbe otros, con `*` para cualquier cosa: `.antilink prohibir *casino*`), `.antiubicacion`, `.antivistaunica` (borra los mensajes de ver una vez), `.antistickersonido` (borra los stickers con sonido, y los que manda Claudia ahí salen mudos) y `.antiflood` (a quien manda 8 mensajes en 10 segundos le avisa y, si sigue, lo advierte). Lo que borra la moderación no se contesta, no se guarda y no cuenta para nada.
 - **Interruptor maestro**: `.claudia off`, de los admins de WhatsApp o el dueño, apaga el bot del todo en un grupo: no lee, no contesta, no modera ni hace nada por su cuenta, cancela lo que esté en juego devolviendo lo apostado y deja quietos los plazos (préstamos, elecciones, publicaciones, encargos…). `.claudia on` lo prende, los plazos siguen desde donde estaban y saca a quien haya entrado de la lista negra. Mientras tanto solo andan `.claudia`, `.estado` y `.enviados`. `.banchat`, del dueño, ahora también frena la moderación y las tareas programadas.
 - **Silenciosa**: `.claudia mensajes off`, **solo del dueño del bot** (no de los admins del grupo), deja al bot leyendo y guardando todo en ese grupo pero sin participar en nada: no manda mensajes de ningún tipo (ni texto, reacciones o borrados), no modera, no corre comandos de nadie más ni tareas programadas, y solo responde en el grupo a `.claudia mensajes on` para reactivarlo (por privado sigue respondiéndole a su dueño). Los pedidos de la colmena sí la pueden leer de ahí, como de cualquier grupo prendido. Con `mensajes = "off"` en `config.toml`, todos los grupos nacen silenciosos hasta que el dueño los prende ahí con `.claudia mensajes on`; sin esa clave, cada grupo lo maneja como quiera el dueño desde el grupo mismo.
 - **El canal del bot**: `.mostrarcanal on`, de los admins de cada grupo (y del dueño del bot), hace que lo que el bot contesta a un comando y las fotos, videos y documentos que manda en ese grupo lleven abajo el link de su canal de WhatsApp, con su vista previa; con `.canalreenviado on`, en cambio, lo que contesta a un comando y los archivos (audios incluidos) salen como reenviados desde el canal, con «Forwarded». De las dos formas, a lo sumo cuatro veces por día (a la mañana, al mediodía, a la tarde y a la noche) en cada grupo, o las que elijan con `.mostrarcanal <número>`, o una vez cada tantos comandos con `.mostrarcanal cada <número>` (solo en lo que contesta a un comando, a cualquier hora), o en todo con `.mostrarcanal siempre` (las horas están en `MOSTRAR_CANAL`, en `lib/canal.js`). Lo que Claudia charla sale sin eso. El canal lo elige el dueño con `.setcanal <link del canal>` y lo saca con `.rmcanal` (o `.delcanal`); sin uno elegido, es el de `[canal]` en `config.toml`. Lo que sale arriba de lo reenviado, en lugar del nombre del canal, lo eligen en cada grupo sus admins (y el dueño) con `.setcanaltag <texto>` (por ejemplo `.setcanaltag HOLAAAAAA`); por privado, el dueño pone el de los grupos que no eligieron uno. `.setcanaltag` sin texto lo saca, y sigue aunque cambie de canal. `.mostrarcanal` y `.canalreenviado` vienen apagados en todos los grupos.
@@ -141,6 +141,14 @@ Lo mínimo:
 
 Las de Groq, OpenRouter, NVIDIA y Cerebras son el respaldo de la IA, y cada proveedor se usa solo si tiene su key. El resto es opcional y está explicado en el mismo archivo. `config.toml` está en `.gitignore` y nunca se sube.
 
+Para dejarlo otra vez como viene, desde la consola (no hay un comando de WhatsApp que lo haga):
+
+```sh
+npm run restaurar-config
+```
+
+Conserva el número, los owners y las claves de IA, y vuelve al default todo lo demás: los modelos, la voz, el canal, la tarjeta del grupo, las colmenas, `mensajes` y el texto de `.faggi`. Antes dice qué cambia y pregunta (con `npm run restaurar-config -- --si`, no pregunta). El archivo anterior queda al lado, como `config.toml.anterior-<fecha>`, con las claves adentro: no lo compartas. También sirve si `config.toml` quedó con un error y no se puede leer: rescata lo que puede y dice qué falta. No toca lo que cada grupo tiene en `.config`. Si el bot está corriendo, hay que reiniciarlo para que la tome.
+
 Los horarios del bot (la trivia, la pregunta del día, los cumpleaños, los cierres) van con la hora de Uruguay (`America/Montevideo`). Para usar otra zona, definí `TZ` en el entorno antes de arrancarlo; `.estado` muestra la que está usando.
 
 ### 4. Primer arranque y vinculación
@@ -152,7 +160,7 @@ npm start
 - **Con `numberBot` completo**, a los pocos segundos aparece `🔑 CÓDIGO DE VINCULACIÓN: XXXX-XXXX`. En el teléfono del bot: WhatsApp → Dispositivos vinculados → Vincular un dispositivo → *Vincular con el número de teléfono* y escribís el código.
 - **Con `numberBot` vacío**, aparece un QR en la terminal y se escanea desde el mismo menú. El primero dura un minuto y después va cambiando cada 20 segundos: se escanea el que esté en pantalla.
 
-La sesión queda guardada en `botSession/sesion.db` y no hay que volver a vincular. Si se cierra la sesión desde el teléfono, el bot borra esa carpeta y en el próximo arranque pide vincular de nuevo. **`botSession/` da acceso completo a la cuenta de WhatsApp: no la compartas ni la subas.** Por eso no va en los backups de la base. Para llevar el bot a otro lado se copia la carpeta entera, con el bot apagado: sus claves cambian con cada mensaje, y una copia de hace días ya no es la sesión que conoce WhatsApp.
+La sesión queda guardada en `botSession/sesion.db` y no hay que volver a vincular. Si se cierra la sesión desde el teléfono, el bot vacía esa carpeta y en el próximo arranque pide vincular de nuevo. **`botSession/` da acceso completo a la cuenta de WhatsApp: no la compartas ni la subas.** Por eso no va en los backups de la base. Para llevar el bot a otro lado se copia la carpeta entera, con el bot apagado: sus claves cambian con cada mensaje, y una copia de hace días ya no es la sesión que conoce WhatsApp.
 
 La base de datos se crea sola en `database/database.db`.
 
@@ -314,8 +322,26 @@ Esta es la foto de perfil que usamos para Claudia en WhatsApp:
 - [ClaudIA-CS1.6](https://github.com/NicolasBentancur/ClaudIA-CS1.6), de [@NicolasBentancur](https://github.com/NicolasBentancur): plugin de Counter-Strike 1.6 (AMX Mod X) basado conceptualmente en este proyecto. Lleva a Claudia al chat del juego, con IA, economía en URU Coins, casino y ajedrez en la ventana MOTD.
 - [ClaudIA-Minecraft](https://github.com/gauchitodev/ClaudIA-Minecraft), de [@gauchitodev](https://github.com/gauchitodev): plugin de Paper más un servicio en Node que importa la personalidad, la IA, la trivia, el clima y la RAE de este repo. Lleva a Claudia al chat de un server de Minecraft Java, con música de YouTube que suena para todos sin mods, UruCoins propias y un lobby para elegir mapas.
 
+## Foto de perfil alternativa
+
+Otra opción de foto de perfil, por si la querés usar en tu instalación. Es la que lleva la Claudia de staging, donde probamos las funciones nuevas:
+
+<p align="center">
+  <img src="assets/profile_picture_claudia_anime.jpg" height="120" alt="Claudia en versión anime, con cuernos, vincha con moño y las manos en los cachetes, hecha de luz y código verde brillante, dentro de un círculo sobre un fondo de caracteres que caen">
+</p>
+
+<p align="center"><sub>Imagen por <a href="https://github.com/Cristian-Sarazola">@Cristian-Sarazola</a>.</sub></p>
+
+<p align="center">
+  <img src="assets/claudia-onichan.png" width="250" alt="Mensaje de WhatsApp de Agustina Finocchietti, a las 02:13: «ay mira una claudia onichan»">
+</p>
+
+<p align="center"><sub>Agustina Finocchietti (<a href="https://github.com/iN1cB4rb">@iN1cB4rb</a>)</sub></p>
+
 ## Nota
 
 Es un proyecto personal, hecho a medida de un grupo en particular, así que no pretende ser una plantilla genérica. Si llegaste hasta el código, bienvenido/a: cualquier sugerencia suma.
 
 Las imágenes de `assets/` en las que aparece Bender, de *Futurama*, incluido el banner, las hizo [@TheShrekMaster](https://github.com/TheShrekMaster). No están cubiertas por la licencia MIT del código: los derechos de las imágenes son de su autor y los del personaje, de sus respectivos propietarios.
+
+Lo mismo vale para la foto de perfil en versión anime (`assets/profile_picture_claudia_anime.jpg`), que hizo [@Cristian-Sarazola](https://github.com/Cristian-Sarazola) y está inspirada en Kanna Kamui, de *Miss Kobayashi's Dragon Maid*.

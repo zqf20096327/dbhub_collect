@@ -20,7 +20,7 @@ Track your net worth and cash flow, on your own or as a family. Self-hosted, ent
 - **Did we get richer this year, or did prices and exchange rates move?** Net worth over time, and its real growth after inflation in the currency you spend in. [Example](docs/use-cases/wealth-change.md), [formula](docs/finance-rules.md#rule-4-real-net-worth-growth-real_growth_yoy)
 - **How much did we save ourselves, and how much grew on its own?** Savings and the savings rate per month, and the growth beyond them. [Example](docs/use-cases/monthly-savings.md), [formula](docs/finance-rules.md#growth-beyond-savings-growth_beyond_savings)
 - **How long would we last without income?** The emergency fund in months of spending. [Example](docs/use-cases/emergency-reserve.md), [formula](docs/finance-rules.md#rule-1-emergency-fund-emergency_months)
-- **When do we reach our goals, and can we afford this?** Goal dates from what you actually save; with the optional Claude advisor, a purchase or a loan weighed against your own numbers and sent to the family for a vote. [Goals](docs/use-cases/savings-goal.md), [A family decision](docs/use-cases/family-decision.md)
+- **When do we reach our goals, and can we afford this?** Goal dates from what you actually save; with the optional Claude advisor, a purchase or a loan weighed against your own numbers. [Goals](docs/use-cases/savings-goal.md), [A family decision](docs/use-cases/family-decision.md)
 
 ## Quick start
 
@@ -54,11 +54,6 @@ The data is kept in a Docker volume named after the folder (`monido_data`); `doc
 
 ![The same numbers on your phone. Every page works on a small screen, in light and dark.][Screens/en-US/phone]
 
-**Advisor** (optional): a decision with its consequences, voted on by the family
-
-![Advisor: a family proposal with its consequences and the votes](docs/use-cases/assets/UC-07-voter.png)
-
-
 ## How it works, and what it is not
 
 Once a month the family enters each account's month-end balance and, if you want the cash-flow figures, the month's income and expenses; Close month checks that every account is filled in and then adds the month to the dashboard. Only closed months count, every figure is computed by the app from what was entered, and every formula is written down in [Finance rules](docs/finance-rules.md).
@@ -73,15 +68,15 @@ How Monido compares with Kubera, the closest hosted net worth tracker, and with 
 | --- | --- | --- | --- | --- |
 | Price and licence | Free, MIT | $250 a year (Essentials), $2,500 (Black) | Free, MIT | Free to self-host, AGPLv3; paid cloud plan |
 | Self-hosted, open source | ✓ | ✗ hosted service | ✓ | ✓ |
-| Bank sync | ✗ by design: nothing connects to your bank; month-end balances take a few minutes, statements can go through Claude | ✓ Plaid, Yodlee, MX, Mastercard | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai | ✗ |
+| Bank sync | ✗ by design: nothing connects to your bank; month-end balances take a few minutes, CSV statements load on your device, others through Claude | ✓ Plaid, Yodlee, MX, Mastercard | ✓ SimpleFIN, Enable Banking, GoCardless, Akahu, Pluggy.ai | ✗ |
 | Multi-currency | ✓ | ✓ | ✗ | ✓ |
 | Per family member, ownership | ✓ an owner for every account, sign-in per person | Partial: ownership tags in Black only | ✗ shared budget files | ✗ a portfolio per user |
 | Investment performance | Partial: yearly return per account, no live prices | ✓ IRR | ✗ | ✓ live prices, benchmarks |
 | Loans and early repayment | ✓ schedules, early payments compared | Partial: debts, Fast Forward scenarios | Partial: balances | Partial: liabilities |
 | Real estate | ✓ valuations, equity | ✓ valued by address | Partial: an off-budget account | Partial: a manual asset |
 | Financial-health indicators | ✓ with thresholds and formulas | ✗ trends (Recap), projections (Fast Forward) | ✗ | Partial: portfolio risk rules, emergency fund |
-| AI assistant | Optional: your own Claude, family vote in Telegram | ✓ Claude, ChatGPT, Grok | ✗ community MCP servers only | ✓ MCP, experimental |
-| Import and export | ✓ CSV export, history import, statements through Claude | ✓ file import, spreadsheet export | ✓ QIF, OFX, QFX, CAMT.053, CSV; export | ✓ activities |
+| AI assistant | Optional: your own Claude | ✓ Claude, ChatGPT, Grok | ✗ community MCP servers only | ✓ MCP, experimental |
+| Import and export | ✓ CSV export, history and CSV statement import, statements through Claude | ✓ file import, spreadsheet export | ✓ QIF, OFX, QFX, CAMT.053, CSV; export | ✓ activities |
 | Mobile | Installable web app (PWA) | Installable web app (PWA) | Installable web app (PWA); iOS app in beta | Installable web app (PWA) |
 
 Competitor features as of November 2026, from their own websites and documentation; a correction is welcome as an [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose).
@@ -92,12 +87,12 @@ Competitor features as of November 2026, from their own websites and documentati
 - **Loans and property:** loan schedules, early-payment comparisons and property valuations.
 - **Goals and financial independence:** progress, forecasts, alternatives and the calculation behind each date.
 - **Financial health:** indicators with their thresholds and inputs; missing data is shown, never read as zero.
-- **For the family:** shared records, sign-in with a family password or per person through Telegram, rights per member, reminders and proposals in Telegram.
+- **For the family:** shared records, sign-in with a family password or per person through Telegram, rights per member, reminders in Telegram.
 - **Self-hosting:** backups and restore, all data exportable to CSV, change history with undo, multiple currencies, seven languages, light and dark themes.
 
 ## Privacy and AI
 
-Your data stays in the SQLite database on your server. The server itself sends out only a request for exchange rates (to Frankfurter, or to your own instance) and, once a day, the image name to check for updates (`UPDATE_CHECK=off` stops it); Telegram is contacted only if you turn it on. The core has no AI in it: the Claude advisor is off until you connect your own Claude account, and then your conversation and the numbers Claude asks for go to Anthropic through that account, never through the app.
+Your data stays in the SQLite database on your server. The server itself sends out only a request for exchange rates (to Frankfurter, or to your own instance), once a month a request for the official inflation of your currency's country (to the World Bank) and, once a day, the image name to check for updates (`UPDATE_CHECK=off` stops it); Telegram is contacted only if you turn it on. The core has no AI in it: the Claude advisor is off until you connect your own Claude account, and then your conversation and the numbers Claude asks for go to Anthropic through that account, never through the app.
 
 ## Project status
 
@@ -112,11 +107,7 @@ Monido is young: its public history starts in November 2026, it has one maintain
 
 ## Languages
 
-The interface is in English, Russian, German, Spanish, French, Brazilian Portuguese and Simplified Chinese. The German, Spanish, French, Portuguese and Chinese texts are machine translations waiting for native speakers to review them. Corrections are welcome: see [Translating](docs/translating.md).
-
-[![Translation status](https://hosted.weblate.org/widget/monido/svg-badge.svg)](https://hosted.weblate.org/engage/monido/)
-
-Translations are managed on [Weblate](https://hosted.weblate.org/engage/monido/): pick your language, fix or approve strings, and the changes come back to this repository as a pull request.
+The interface is in English, Russian, German, Spanish, French, Brazilian Portuguese and Simplified Chinese. The German, Spanish, French, Portuguese and Chinese texts are machine translations that no native speaker has reviewed yet. To correct one, open a pull request or an [issue](https://github.com/stanislav-petryashov/monido/issues/new/choose): see [Translating](docs/translating.md).
 
 ## Documentation
 

@@ -1,51 +1,81 @@
 # ![RattleSQL](.github/rattlesql.png)
 
-**Rebuilding SQLite in [Rattle](https://github.com/anthropics/rattle), a programming language from Anthropic.**
+[![PyPI](https://img.shields.io/pypi/v/rattlesql?label=PyPI&color=e8743b)](https://pypi.org/project/RattleSQL/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/RattleSQL/RattleSQL/reader.yml?branch=main&label=tests)](https://github.com/RattleSQL/RattleSQL/actions/workflows/reader.yml)
+[![License](https://img.shields.io/badge/license-MIT_or_Apache_2.0-blue)](#try-it)
 
-**v0.2.0 is read-only.** The CLI and experimental C, Python and Node.js drivers
-run a subset of `SELECT` without calling SQLite.
+**The formally verified drop-in replacement for SQLite.** Keep your files, your SQL and your app.
+Swap the engine for one whose rules are checked by mathematical proof, so they hold even for the
+inputs nobody thought to test.
 
-Our goal is an embedded database with proofs for reads, writes and crash recovery.
+<!-- today -->
+> **In development.** The latest release answers queries on SQLite files that nothing else has open. Writing, crash recovery and sharing exist as prototypes that only touch throwaway files.
+<!-- /today -->
 
-## Can one bit invent a row?
+**[rattlesql.dev](https://rattlesql.dev)** explains it with demos you can break.
 
-A file contains only Titan, ID `-1`. Drop one bit and
-`WHERE id = -129` returns Titan. [Try](https://rattlesql.dev/#proof) it.
+## Why proof?
 
-SQLite packs row IDs into one to nine bytes. Rattle [checks](docs/varint.md)
-our proof that the decoder gets the value and length right for every encoding.
+This line finds the middle of a list. Java shipped it, and it was wrong for
+[about nine years](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/).
 
-## Query the sample database
-
-[Try](https://rattlesql.dev/#demo) the demo or
-[download](https://github.com/RattleSQL/RattleSQL/releases/tag/v0.2.0) the SDK preview
-for Linux x86-64 (AVX2, glibc 2.34+). [Setup](examples/preview.md)
-
-```sh
-./rattlesql moons.db \
-  'SELECT * FROM moons WHERE id=128'
-# [128,"Titan","Saturn"]
+```java
+int mid = (low + high) / 2;
 ```
 
-Use a trusted, closed UTF-8 [snapshot](docs/cli.md#make-a-snapshot)
-in rollback journal mode. The reader cannot lock files or replay a WAL.
+Past a billion entries the sum overflows. Every smaller test passes. [Break it yourself](https://rattlesql.dev/#why).
 
-## How close are we to SQLite?
+RattleSQL needs a middle too. [Rattle](https://github.com/anthropics/rattle), Anthropic’s programming
+language, checks a proof that ours is right for **every** pair of numbers.
 
-<!-- reads -->
-Unmatched queries on [24 fixed reads](docs/features.md) · **23 → 9 → 0**
+## What if the power goes out?
 
-![v0.1.0 1/24, v0.2.0 15/24, main 24/24, Turso 0.8.4 24/24, SQLite 24/24](.github/reads.svg)
+![Titan and Europa hold 100 credits. A power cut halfway through a payment leaves 60. Reopening the database undoes the payment and brings back 100.](.github/power-cut.svg)
 
-All examples match on main.
-<!-- /reads -->
+Our write order always leaves the old data, the new data or everything needed to undo the change.
+[That’s proved](docs/transactions.md#any-commit-any-power-cut) for every commit our prototype can plan,
+on a model of a Linux disk. [Pull the plug](https://rattlesql.dev/#crash).
 
-## Kill the writer
+## How close is it?
 
-Titan sends Europa 40 credits. Kill the experimental writer after the debit
-and the file passes `integrity_check` with **40 credits missing**.
-Reopen it with its journal and SQLite restores all 100.
+<!-- progress -->
+| What SQLite does | Works | Matches SQLite | Proved |
+| --- | --- | --- | --- |
+| **Open SQLite files** | ◐ Partly | ● Yes | ◐ Partly |
+| **Find rows quickly** | ● Yes | ● Yes | ◐ Partly |
+| **Answer SQL** | ◐ Partly | ◐ Partly | ○ Not yet |
+| **Save changes** | ◐ Partly | ◐ Partly | ○ Not yet |
+| **Survive a crash** | ◐ Partly | ◐ Partly | ◐ Partly |
+| **Share a file** | ◐ Partly | ◐ Partly | ○ Not yet |
+| **Write-ahead log** | ◐ Partly | ◐ Partly | ◐ Partly |
+| **Use it from your code** | ◐ Partly | ◐ Partly | ○ Not yet |
+| **Everything else SQLite does** | ○ Not yet | ○ Not yet | ○ Not yet |
 
-[Try](https://rattlesql.dev/#crash) another crash point on [disposable files](docs/transactions.md).
+As of v0.2.2, 29 December 2026. [See what’s behind each answer](https://rattlesql.dev/#progress).
+<!-- /progress -->
 
-[Coverage](https://rattlesql.dev/coverage.html) · [Page reads](.github/page-map.svg) · [CLI](docs/cli.md) · [SDK](bindings/README.md) · [Roadmap](PLAN.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+## Try it
+
+Copy your app’s database, then let RattleSQL read the copy. You need Linux on x86-64 with AVX2.
+
+```sh
+pip install rattlesql
+```
+
+```python
+import sqlite3
+import rattlesql
+
+copy = sqlite3.connect("copy.db")
+sqlite3.connect("app.db").backup(copy)
+copy.execute("PRAGMA journal_mode = DELETE")
+copy.close()
+
+print(rattlesql.query("copy.db", "SELECT name FROM sqlite_schema WHERE type = 'table'"))
+```
+
+For the command line, C or Node.js, get the [SDK](https://github.com/RattleSQL/RattleSQL/releases/latest) and its [examples](examples/preview.md).
+
+See the [SQL guide](docs/cli.md), [roadmap](PLAN.md) and [contributing guide](CONTRIBUTING.md).
+SQLite disagrees? [Tell us](https://github.com/RattleSQL/RattleSQL/issues).
+Licensed under [MIT](LICENSE) or [Apache 2.0](LICENSE-APACHE).

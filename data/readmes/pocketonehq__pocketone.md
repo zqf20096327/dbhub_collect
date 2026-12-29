@@ -61,6 +61,8 @@ no runtime overhead.
 | **[Litestream](ext/litestream/README.md)** | Point-in-time restore: puts your database back as it was at any second of the last 72 hours, from System → Point-in-time restore or `pocketone litestream restore`. | On; `--litestream=false` turns it off |
 | **[Settings](ext/settings/README.md)** | One API for the settings your extensions keep (Litestream's bucket, Bulk Mail's sender). | On |
 | **[Key-Value Store](ext/kv/README.md)** | Named JSON values for your app's settings and state (`$kv` in page code), with no collection or migration. | On |
+| **[Scopes](ext/scopes/README.md)** | What accounts and API tokens may do: your code declares scopes and checks them (`$scopes` in code, `@request.auth.scopes` in API rules). | On |
+| **[Roles](ext/roles/README.md)** | Named sets of scopes, such as Editor, that a superuser makes and gives to your app's accounts. | On |
 | **[Pages](ext/pages/README.md)** (formerly PocketPages) | Server-rendered pages from a `pb_pages` folder. | On when `pb_pages` exists |
 | **[MCP](ext/mcp/README.md)** | An MCP endpoint at `/mcp` so agents can manage your app and call its tools. | On |
 | **[llms.txt](ext/llms-txt/README.md)** | A generated `/llms.txt` telling AI agents what your app is and how to reach it (MCP adds its section). | On; your own `llms.txt` replaces it |
@@ -117,6 +119,12 @@ listed in its README, and all are MIT.
 | **[Sandbox](ext/sandbox/README.md)** | Limits what one tenant can reach on a shared host: other tenants, the host's network and files, memory and CPU time ([how is this safe?](ext/sandbox/README.md#how-is-this-safe)). Required for Multitenant. |
 | **[Schedules](ext/schedules/README.md)** | Planned. Scheduled webhooks that wake sleeping instances (headed into Pocker). |
 
+**Watch your fleet**
+
+| Extension | Description |
+|---|---|
+| **[Fleet Map](ext/fleet-map/README.md)** | A live map, in both dashboards, of a fleet's edges and the requests they serve. |
+
 **Services for your instances**
 
 | Extension | Description |
@@ -164,6 +172,7 @@ Each hook has its own branch, stacked in this order; its diff shows just that ho
 | `OnFilesystemCreate` | Supply or wrap the storage and backups filesystems. | s3-fallback, litestream, s3redirect | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/filesystem-driver...core-hook/on-filesystem-create) |
 | `BaseAppConfig.AppMigrations` | Give an app its own migrations list, so several apps can share one process. | pocker, sandbox | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/on-filesystem-create...core-hook/app-migrations) |
 | `BaseAppConfig.OnLog` | Receive every log entry the app writes, e.g. for per-instance logs. | pocker | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/app-migrations...core-hook/on-log) |
+| `OnRequestAuthField` | Answer a rule that asks whether a field of the signed-in account has a value (`?=`), e.g. with only the scopes its API token is limited to. | scopes | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/on-log...core-hook/on-request-auth-field) |
 
 ### Bugfixes
 
@@ -177,6 +186,8 @@ Each hook has its own branch, stacked in this order; its diff shows just that ho
 | Cron stop races its ticker | Since PocketBase v0.42, stopping the cron scheduler (every app shutdown or `ClearBootstrap`) doesn't wait for its ticker goroutine, which reads the ticker as `Stop` sets it to nil: a data race, and a nil-pointer panic when `Stop` wins. Caught by `go test -race`. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/cron-stop-race) |
 | Realtime messages arrive out of order | Each realtime message is sent to a client on its own goroutine, so two quick changes to the same record can reach a subscriber in either order and the stale one can arrive last. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/realtime-send-order) |
 | Realtime client discard races its sends | Discarding a realtime client (every disconnect) closes its channel while messages may still be sent to it, a data race caught by `go test -race` that PocketBase hides by recovering the send's panic. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/subscriptions-discard-race) |
+| Parallel saves leave replaced files in storage | When several saves replace the same record's file at once, each deletes only the file it saw before its upload, so the files they overwrite from each other stay in storage with no record. Anyone allowed to update a file field can fill the disk this way. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/orphaned-uploads) |
+| Collection and owner auth middlewares race on first use | Concurrent authenticated requests can read and write the same default path parameter in `RequireSameCollectionContextAuth` and `RequireSuperuserOrOwnerAuth`. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/collection-auth-race) |
 
 MIT, like PocketBase.
 

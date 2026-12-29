@@ -23,11 +23,11 @@
   }
  },
  "baserow/baserow": {
-  "commit_7d": 33,
-  "commit_90d": 676,
+  "commit_7d": 44,
+  "commit_90d": 654,
   "rel_ver": "3.0.2",
   "rel_pub": "2026-12-17",
-  "rel_days": 10,
+  "rel_days": 12,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -45,7 +45,7 @@
    "GHSA-5hj2-hq66-h7gv(-,medium)"
   ],
   "contrib_n": 54,
-  "enriched_at": "20261227",
+  "enriched_at": "20261229",
   "lang": {
    "Python": 68,
    "JavaScript": 17,
@@ -55,9 +55,10 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261223",
-   "release": "20261224",
-   "security": "20261227"
+   "commit": "20261229",
+   "release": "20261229",
+   "security": "20261227",
+   "contrib": "20261229"
   },
   "rel_notes": [
    {
@@ -102,7 +103,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"44dc526fc3bce860427137595f894da64f6d3fda9edc06ada1689cf96a796224\"",
+   "release": "W/\"06fcc2d1c2b9090dba7749cfd3a1e02a5acf39dd0c7e4ef3da67a2ec6b3eaf72\"",
    "security": "W/\"e998e642fc664e9d1a5b2663abdd55baa22a76225125a43eb92abf7dc38e4064\""
   },
   "rel_dates": [
@@ -116,13 +117,13 @@
   ]
  },
  "wgzhao/Addax": {
-  "commit_90d": 225,
-  "commit_7d": 21,
-  "rel_ver": "6.5.1",
-  "rel_pub": "2026-12-25",
-  "rel_days": 2,
-  "rel_n90": 6,
-  "rel_pre": false,
+  "commit_90d": 224,
+  "commit_7d": 19,
+  "rel_ver": "2026.12-beta.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -136,14 +137,29 @@
    "Batchfile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261226",
    "contrib": "20261226"
   },
   "rel_notes": [
+   {
+    "t": "2026.12-beta.1",
+    "d": "2026-12-28",
+    "n": "> **Beta Release**: Ready for broader pre-production and pilot workloads on validated sources (`mysql`, `sqlserver`, `mongodb`, `elasticsearch`, `clickhouse` → `hdfswriter`).\n- In a 42.2M-row / 20-column / ~8.05 GiB MySQL → HDFS (ORC + LZ4, `channel=5`) benchmark:\n- **ClickHouse**: Scanned `Nullable(Int64)` min/max bounds via `*int64`-safe decoding so `splitPk` range splitting works; aligned split count calculation with `rdbms.Reader`; coerced numeric values to string and preserved fixed scale for `Deci"
+   },
+   {
+    "t": "2026.12-alpha.2",
+    "d": "2026-12-27",
+    "n": "Second alpha preview of the next-generation pure-Go (`CGO_ENABLED=0`) offline batch ingestion engine from the `next` branch, focused on real-world drop-in compatibility for JDBC Bridge, legacy MongoDB servers, job log behavior, and stringified boolean parameters.\n│       └── drivers/                       # Drop vendor JDBC driver JARs here\n- Pinned `go.mongodb.org/mongo-driver/v2` to `v2.3.1` (the highest v2 release supporting wire version 7 / MongoDB 4.0+) so `mongodbreader` and `mongodbwriter` wo"
+   },
+   {
+    "t": "2026.12-alpha.1",
+    "d": "2026-12-27",
+    "n": "- **Files & Storage**: Local `txtfile`/`jsonfile`/`excel`/`dbf`, S3, FTP/SFTP, HTTP, HDFS (including HA NameNode, Kerberos, and Hive 3.1-compatible ORC via `wgzhao/orc-go` & Parquet with `snappy`/`lz4`/`zstd`/`zlib`).\n- **Shared JDBC Bridge**: Optional `addax-jdbc-bridge` with bounded connection pooling and on-demand auto-start for long-tail proprietary JDBC drivers (e.g. DM, Kingbase, DB2).\n- **RDBMS / OLAP**: MySQL, PostgreSQL, Greenplum, SQL Server, Oracle (`go-ora`), ClickHouse, Doris, StarRocks, Databe"
+   },
    {
     "t": "6.5.1",
     "d": "2026-12-25",
@@ -178,18 +194,16 @@
     "t": "6.1.0",
     "d": "2026-09-18",
     "n": "- 491c739d2 chore(lib-rdbms): remove dead code and misleading comments (#1514)\nA new end-to-end suite (`e2e/`) assembles the real distribution, starts throwaway MySQL and PostgreSQL instances and asserts the result of every job under `e2e/cases/` — 18 cases covering RDBMS round trips, upserts, text/CSV, HDFS text/parquet/ORC, datetime and timezone handling, and `bit` columns in both directions.\n- d90c87413 fix(lib-rdbms): probe localtime support instead of trusting time scale metadata (#1515)\n- The auto p"
-   },
-   {
-    "t": "6.0.13",
-    "d": "2026-08-31",
-    "n": "- 3a9081ed8 fix(mongodbwriter): support authDb parameter for MongoDB authentication (#1488)\n- 85b757ee1 Bump com.databend:databend-jdbc from 0.4.0 to 0.4.6 (#1454)\n- 89c50a99b Bump io.netty:netty-handler in /plugin/reader/cassandrareader (#1456)\n- 541db3d6a fix: change column List type from String to Object in MongoDBWriter (#1472)\n- eddbd5d24 Bump docker/login-action from 4 to 4.5.2 (#1466)"
    }
   ],
   "etag": {
-   "release": "W/\"21e8b7d90810a57b8d602b0956931054dcb90612122f5dfc7729046f3ef2e8de\"",
+   "release": "W/\"7dbc004bda6bdbd9e016844c87cddae5dbeae6411675d94d23fa1985a444e6f7\"",
    "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
+   "2026-12-28",
+   "2026-12-27",
+   "2026-12-27",
    "2026-12-25",
    "2026-12-21",
    "2026-12-08",
@@ -203,7 +217,7 @@
   "commit_7d": 0,
   "rel_ver": "@panora/frontend-sdk@1.2.0",
   "rel_pub": "2024-07-27",
-  "rel_days": 883,
+  "rel_days": 885,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -232,7 +246,7 @@
   "commit_7d": 0,
   "rel_ver": "r3.3.9-2019-10-31",
   "rel_pub": "2019-10-31",
-  "rel_days": 2614,
+  "rel_days": 2616,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -256,11 +270,11 @@
   }
  },
  "ChatbotXIO/ChatbotX": {
-  "commit_90d": 588,
-  "commit_7d": 61,
+  "commit_90d": 567,
+  "commit_7d": 66,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-12-25",
-  "rel_days": 2,
+  "rel_days": 4,
   "rel_n90": 24,
   "rel_pre": false,
   "rel_none": false,
@@ -276,10 +290,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261226",
    "contrib": "20261226"
   },
@@ -336,7 +350,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"ff1ff1bc9030140424438713cdf993b45c0e47a7f7c7d02a74250cb36820fbfa\"",
+   "release": "W/\"23ac7aa86cd0ed41870b949d2db0472a6e019fa7b0bdcba06f2359ae289cbd28\"",
    "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
@@ -371,7 +385,7 @@
   "commit_7d": 0,
   "rel_ver": "1.18.4952",
   "rel_pub": "2019-01-11",
-  "rel_days": 2907,
+  "rel_days": 2909,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -470,7 +484,7 @@
   "commit_7d": 0,
   "rel_ver": "0.8.1",
   "rel_pub": "2026-10-31",
-  "rel_days": 57,
+  "rel_days": 59,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -544,7 +558,7 @@
   "commit_7d": 7,
   "rel_ver": "v1.24.0",
   "rel_pub": "2026-12-15",
-  "rel_days": 12,
+  "rel_days": 14,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -611,7 +625,7 @@
   "commit_7d": 20,
   "rel_ver": "v17.6.0-preview0014",
   "rel_pub": "2026-12-21",
-  "rel_days": 6,
+  "rel_days": 8,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -692,7 +706,7 @@
   "commit_7d": 19,
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-12-21",
-  "rel_days": 6,
+  "rel_days": 8,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -781,7 +795,7 @@
   "commit_7d": 0,
   "rel_ver": "0.1",
   "rel_pub": "2017-09-16",
-  "rel_days": 3389,
+  "rel_days": 3391,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -857,7 +871,7 @@
   "commit_7d": 4,
   "rel_ver": "v2.6.1",
   "rel_pub": "2026-12-22",
-  "rel_days": 5,
+  "rel_days": 7,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -907,7 +921,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.13.0",
   "rel_pub": "2024-01-07",
-  "rel_days": 1085,
+  "rel_days": 1087,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -983,7 +997,7 @@
  },
  "mmzeeman/esqlite": {
   "commit_90d": 11,
-  "commit_7d": 0,
+  "commit_7d": 2,
   "rel_ver": "0.10.0",
   "rel_none": false,
   "sec_n": 0,
@@ -996,18 +1010,18 @@
    "Erlang": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261227",
+  "enriched_at": "20261229",
   "rel_pub": "2026-10-25",
-  "rel_days": 63,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261227"
   },
   "etag": {
-   "release": "W/\"67a82d62c70e4ae6e50bba2bb2bc570961dff3e747dee7b335876b498612afc2\"",
+   "release": "W/\"ca96e3e9feea0b4590453a0589a89e55a11e801f112de4c6007158f9fb4cbeb2\"",
    "security": "\"160401ceafc50a0bc49d6ef1af3269b4dc0bec9f816c78d5d67470641e94286f\""
   },
   "rel_dates": [
@@ -1042,7 +1056,7 @@
   "commit_7d": 0,
   "rel_ver": "@sqlfx/sqlite@0.47.0",
   "rel_pub": "2024-05-05",
-  "rel_days": 966,
+  "rel_days": 968,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1093,7 +1107,7 @@
   "commit_7d": 0,
   "rel_ver": "0.5.12",
   "rel_pub": "2025-08-05",
-  "rel_days": 509,
+  "rel_days": 511,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1118,7 +1132,7 @@
  "gretard/sonar-sql-plugin": {
   "rel_ver": "1.4.0",
   "rel_pub": "2024-02-02",
-  "rel_days": 1059,
+  "rel_days": 1061,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1166,7 +1180,7 @@
  "belchior/sql_query_builder": {
   "rel_ver": "2.7.2",
   "rel_pub": "2026-07-16",
-  "rel_days": 164,
+  "rel_days": 166,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1200,7 +1214,7 @@
  "DEENUU1/meta-spy": {
   "rel_ver": "v1.4",
   "rel_pub": "2023-11-25",
-  "rel_days": 1128,
+  "rel_days": 1130,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1308,7 +1322,7 @@
  "jncraton/rebrickable-sqlite": {
   "rel_ver": "v1.0",
   "rel_pub": "2017-11-18",
-  "rel_days": 3326,
+  "rel_days": 3328,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1325,7 +1339,7 @@
  "joelseq/sqliteadmin-go": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2025-02-21",
-  "rel_days": 674,
+  "rel_days": 676,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1378,16 +1392,16 @@
   "sec_ids": [],
   "contrib_n": 46,
   "lang": {},
-  "enriched_at": "20261226",
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "enriched_at": "20261229",
+  "commit_90d": 2,
+  "commit_7d": 1,
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261226"
   },
   "etag": {
-   "release": "\"3d7a2811ccf01dc15e3300f73eb934b5d4743e21a0d2d050c125dadf550233e6\"",
+   "release": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\"",
    "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [],
@@ -1503,7 +1517,7 @@
  "ZettelGeist/zettelgeist": {
   "rel_ver": "1.1.5",
   "rel_pub": "2022-08-17",
-  "rel_days": 1593,
+  "rel_days": 1595,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1539,7 +1553,7 @@
  "Bikz/codex-chat": {
   "rel_ver": "v0.0.10",
   "rel_pub": "2026-03-14",
-  "rel_days": 288,
+  "rel_days": 290,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1560,7 +1574,7 @@
  "hatarist/homebrew-clickhouse": {
   "rel_ver": "bottle",
   "rel_pub": "2017-04-02",
-  "rel_days": 3556,
+  "rel_days": 3558,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1590,7 +1604,7 @@
  "oracle/weblogic-toolkit-ui": {
   "rel_ver": "v2.0.4",
   "rel_pub": "2026-06-05",
-  "rel_days": 205,
+  "rel_days": 207,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1729,7 +1743,7 @@
  "cploutarchou/codeIgniter-menu-manager": {
   "rel_ver": "v1.0",
   "rel_pub": "2020-01-04",
-  "rel_days": 2549,
+  "rel_days": 2551,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1782,7 +1796,7 @@
  "idealista/mysql_role": {
   "rel_ver": "4.5.6",
   "rel_pub": "2025-05-27",
-  "rel_days": 579,
+  "rel_days": 581,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1909,7 +1923,7 @@
  "shindesharad71/CRUD-PHP-JQuery-AJAX": {
   "rel_ver": "v1.0",
   "rel_pub": "2016-09-16",
-  "rel_days": 3754,
+  "rel_days": 3756,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1984,7 +1998,7 @@
  "jakublibik/readfine": {
   "rel_ver": "v0.19.0",
   "rel_pub": "2026-09-26",
-  "rel_days": 92,
+  "rel_days": 94,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -2031,7 +2045,7 @@
  "swstegall/Garlemald-Server": {
   "rel_ver": "v0.1.6",
   "rel_pub": "2026-06-12",
-  "rel_days": 198,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2064,7 +2078,7 @@
  "cybyd/cybyd": {
   "rel_ver": "1.2i1",
   "rel_pub": "2017-01-07",
-  "rel_days": 3641,
+  "rel_days": 3643,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2102,7 +2116,7 @@
  "Frezyx/storage_view": {
   "rel_ver": "0.1.0-dev.5",
   "rel_pub": "2026-02-28",
-  "rel_days": 302,
+  "rel_days": 304,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2123,7 +2137,7 @@
  "omarperacha/ps4-dataset": {
   "rel_ver": "v0.1.5",
   "rel_pub": "2023-03-23",
-  "rel_days": 1375,
+  "rel_days": 1377,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2311,7 +2325,7 @@
  "openstarterkit/nextjs-saas-starter-kit": {
   "rel_ver": "v2.3.3",
   "rel_pub": "2026-09-26",
-  "rel_days": 92,
+  "rel_days": 94,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2381,7 +2395,7 @@
  "EtienneLenoir/duckdb-vba": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-03-09",
-  "rel_days": 293,
+  "rel_days": 295,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2453,7 +2467,7 @@
  "benwmaddox/DataAccessGeneration": {
   "rel_ver": "v1.28.0",
   "rel_pub": "2023-10-20",
-  "rel_days": 1164,
+  "rel_days": 1166,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2564,7 +2578,7 @@
  "EntangledQuantum/Life_OS": {
   "rel_ver": "android-v1.4.0-beta",
   "rel_pub": "2026-09-04",
-  "rel_days": 114,
+  "rel_days": 116,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2631,7 +2645,7 @@
  "amagana8/ryu": {
   "rel_ver": "v0.3.1",
   "rel_pub": "2022-07-06",
-  "rel_days": 1635,
+  "rel_days": 1637,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2707,13 +2721,16 @@
    "Starlark": 38,
    "Makefile": 13
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "ViT4RGh0ST/planfly": {
@@ -2752,13 +2769,16 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "gabrielmaialva33/experimente-plus": {
@@ -2797,13 +2817,16 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "SeanRDC/Final-Project-Software-Engineering": {
@@ -3205,7 +3228,7 @@
  "amgix/amgix-server": {
   "rel_ver": "v1.6.6",
   "rel_pub": "2026-08-15",
-  "rel_days": 134,
+  "rel_days": 136,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -3283,7 +3306,7 @@
  "itworx/WorxForge": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-10-12",
-  "rel_days": 76,
+  "rel_days": 78,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3310,7 +3333,7 @@
  "platformatic/sqlite-js-stream": {
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-10-14",
-  "rel_days": 74,
+  "rel_days": 76,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3334,7 +3357,7 @@
  },
  "Dhani078/SIPASD": {
   "commit_90d": 189,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -3414,7 +3437,7 @@
  "Sapd/lumastra": {
   "rel_ver": "v0.1.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 53,
+  "rel_days": 55,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3458,7 +3481,7 @@
  "mokevnin/dbcleaner": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-20",
-  "rel_days": 68,
+  "rel_days": 70,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3530,7 +3553,7 @@
   },
   "rel_ver": "v0.13.0",
   "rel_pub": "2026-11-18",
-  "rel_days": 39,
+  "rel_days": 41,
   "rel_n90": 5,
   "rel_pre": true,
   "rel_none": false,
@@ -3681,7 +3704,7 @@
   },
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-12-09",
-  "rel_days": 18,
+  "rel_days": 20,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3725,7 +3748,7 @@
   },
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-12-08",
-  "rel_days": 19,
+  "rel_days": 21,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3773,7 +3796,7 @@
   },
   "rel_ver": "v0.43.2",
   "rel_pub": "2026-12-10",
-  "rel_days": 17,
+  "rel_days": 19,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -3913,7 +3936,7 @@
   },
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-12-13",
-  "rel_days": 14,
+  "rel_days": 16,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -4016,7 +4039,7 @@
   },
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-12-20",
-  "rel_days": 7,
+  "rel_days": 9,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -4092,7 +4115,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-12-23",
-  "rel_days": 4,
+  "rel_days": 6,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4118,6 +4141,46 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "vsingh55/homelab-ops": {
+  "etag": {
+   "release": "W/\"17a585edc53ec9289f367b25afaca675da12639e51ff6ba88336c205f0451cfa\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
+  },
+  "rel_ver": "v4.0.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-28"
+  ],
+  "rel_notes": [
+   {
+    "t": "v4.0.0",
+    "d": "2026-12-28",
+    "n": "- Rewrote README, handbook, ADRs, case studies, runbooks, and comments in plain English (removed inflated buzzwords and stale references).\nMajor platform revision moving from the single-node `k3s-prod` (VM 500) layout in `v3.0.0` to a 3-VM K3s cluster on Proxmox VE 9 with off-cluster observability and backups on Oracle Cloud Mumbai (`ap-mumbai-1`), dual-key SOPS (`age` + GCP Cloud KMS), Cloudflare Access SSO, a public read-only Glance telemetry portal (`platform.vijaysingh.cloud`), 7 vector diagrams, split "
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HCL": 40,
+   "Python": 26,
+   "CSS": 22,
+   "Shell": 12
+  },
+  "enriched_at": "20261229",
+  "dim_ts": {
+   "release": "20261229",
+   "security": "20261229",
+   "contrib": "20261229",
+   "lang": "20261229"
   }
  }
 }

@@ -10,7 +10,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/radix29/gossms.svg)](https://pkg.go.dev/github.com/radix29/gossms)
 [![Minimum Go version](https://img.shields.io/github/go-mod/go-version/radix29/gossms?label=Go%20%E2%89%A5)](go.mod)
 [![Latest release](https://img.shields.io/github/v/release/radix29/gossms?sort=semver)](https://github.com/radix29/gossms/releases)
-[![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/7YVKzB3vZ)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/JKdf7NQucR)
 
 
 goSSMS is a terminal-based SQL Server management application. It is distributed
@@ -60,18 +60,22 @@ specifics are in the wiki.
 
 Highlights: query editor with context-aware IntelliSense (including scalar UDFs)
 and results grid, Object Explorer,
-Activity Monitor (including blocking trees and Kill Process), reports, read-only
+Activity Monitor (including blocking trees and Kill Process), a deadlock viewer
+(**Tools > Deadlocks**), reports, read-only
 object, schema, login, user, database role and server role details, and Microsoft Fabric
 Data Warehouse support. A footer
-function-key bar (**Alt+1..9**, **Alt+0**) follows the focused pane. Details are
-in the wiki.
+function-key bar (**Alt+1..9**, **Alt+0**) follows the focused pane. A query
+window marks its open transactions; **Query > Commit/Rollback Transaction** end
+them. An option asks before a destructive statement runs. Details are in the wiki.
 
 Execution plans offer Plan, Tree, XML and Summary views with shared operator
 properties ([UI rules](docs/ui-rules.md)).
 
 ## Object Explorer
 
-Browse servers, databases and their objects as a tree. **Tools > Options >
+Browse servers, databases and their objects as a tree. **View > Search Objects**
+(**Ctrl+P**) finds one by name, column or definition and goes to it, or opens
+its definition at the text found. **Tools > Options >
 Tree style** switches between **[+]** boxes and classic **lines**, per theme.
 The Details pane lists the selected node's children and properties; Enter
 opens the selected item; the Classic theme puts each object's tree icon before
@@ -79,6 +83,7 @@ its name, as SSMS 2012 does. **Databases** lists each database's state, recovery
 model and allocated sizes. Fabric Warehouse databases show **Query Insights** in
 place of **Query Store**. Tables, views, procedures and functions have a
 read-only **Used by** folder listing referencing objects.
+An **External Data Source** whose Location is a folder on the SQL Server host or in Azure Storage (ADLS Gen2/OneLake) lists it in Details: Enter opens a subfolder, **/..** or Up goes up one, and right-click **Query** on a file opens an OPENROWSET over it (Azure Storage: Fabric DW only) ([limits](docs/open-threads.md)).
 Table and Schema Details show full-width Properties above folder tabs ([layout](docs/ui-rules.md)).
 Principal General and Login Status tabs use property readouts; list tabs retain grids ([UI rules](docs/ui-rules.md)).
 View, procedure and function Details show full-width SQL above lower results
@@ -121,8 +126,10 @@ Settings and the 30 most recent connections are saved automatically:
 - Windows: `%APPDATA%\gossms\config.json` (the Store build keeps its own copy
   under `%LOCALAPPDATA%\Packages\radix29.goSSMS_<id>\`)
 
-Tools > Options sets theme, SQL format style, column widths, max fetch rows,
-IntelliSense and more. Saved passwords are encrypted with AES-256-GCM using
+Classic is the default theme. Change it in Tools > Options or on the Connect
+dialog. Options also sets SQL format style, column widths, max fetch rows,
+IntelliSense and the SQL script folder for Open and first Save (blank uses the
+working directory). Saved passwords are encrypted with AES-256-GCM using
 `gossms.key` beside the config.
 
 ## Documentation
@@ -135,7 +142,7 @@ screenshots: **[the wiki](https://github.com/radix29/gossms/wiki)**.
 - [Releases and downloads](https://github.com/radix29/gossms/releases)
 - [Release notes](https://github.com/radix29/gossms/blob/main/RELEASE.md)
 - [Report an issue](https://github.com/radix29/gossms/issues)
-- [Discord server](https://discord.gg/7YVKzB3vZ)
+- [Discord server](https://discord.gg/JKdf7NQucR)
 
 ## Co-Author
 

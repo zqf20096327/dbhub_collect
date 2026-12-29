@@ -13,6 +13,7 @@ install as normal Arch packages, so they show up in the app launcher
 | <img src="https://raw.githubusercontent.com/FabianJ-L/omasql/main/pkgbuild/omasql.svg" width="40"> | **[Omasql](https://github.com/FabianJ-L/omasql)** | A keyboard-first SQLite client: SQL editor with completion, schema browser, row inspector, CSV/JSON export, and "Fix with AI" for failed statements (Claude, Codex, …). |
 | <img src="https://raw.githubusercontent.com/FabianJ-L/omatask/master/pkgbuild/omatask.svg" width="40"> | **[OmaTask](https://github.com/FabianJ-L/omatask)** | A task manager: processes grouped by app, CPU, memory, GPU, disk and network graphs, sensors and battery, startup apps, and systemd services. |
 | <img src="https://raw.githubusercontent.com/FabianJ-L/omatokens/master/pkgbuild/omatokens.svg" width="40"> | **[OmaTokens](https://github.com/FabianJ-L/omatokens)** | How many tokens your AI coding agents used (Claude Code, Codex, Gemini CLI, Qwen Code, OpenCode), by day, week and month, plus your Claude plan limits. Formerly *Token Tally*. |
+| <img src="https://raw.githubusercontent.com/FabianJ-L/omamark/main/pkgbuild/omamark.svg" width="40"> | **[Omamark](https://github.com/FabianJ-L/omamark)** | A benchmark: what your PC is good at, from CPU, SSD and compiling to graphics, AI training and local language models, and how it compares with your other PCs. |
 
 ## Install
 
@@ -69,7 +70,7 @@ GitHub version, so your own commits get installed.
 ## Uninstall
 
 ```sh
-sudo pacman -R omasql omatask omatokens
+sudo pacman -R omasql omatask omatokens omamark
 ```
 
 When the last Oma app is removed, `oma-update` goes with it.
@@ -78,7 +79,7 @@ When the last Oma app is removed, `oma-update` goes with it.
 
 Omarchy or another Arch Linux with Wayland. The install script pulls in what
 the apps need (`qt6-base`, `qt6-declarative`, `qt6-wayland`, and per app
-`sqlite`, `polkit`, …).
+`sqlite`, `polkit`, `fio`, `glmark2`, …).
 
 ## License
 

@@ -202,6 +202,8 @@ cp env.example .env        # fill in passwords, your domain and SMTP
 docker compose up -d --build
 ```
 
+To run published images instead of building them (from the first release on), see [Use the published images](docs/SELF_HOSTING.md#use-the-published-images).
+
 The full guide, with email, backups, updates and single sign-on: **[docs/SELF_HOSTING.md](docs/SELF_HOSTING.md)**. Every setting: [docs/SETTINGS.md](docs/SETTINGS.md).
 
 ### Run it locally for development
@@ -212,7 +214,7 @@ uv run cedesk migrate
 uv run cedesk create-workspace --name "Acme" --slug acme \
     --admin-email you@example.com --admin-name "Your Name"   # asks for a password
 uv run cedesk seed-demo               # optional: a demo workspace (acme-store) with agents and tickets
-uv run cedesk serve --reload          # API on http://127.0.0.1:8100, docs at /docs
+uv run cedesk serve --reload          # API on http://127.0.0.1:8100, Swagger at /api/docs
 cd frontend && cp .env.example .env.local && npm install && npm run dev   # web app on :3000
 ```
 

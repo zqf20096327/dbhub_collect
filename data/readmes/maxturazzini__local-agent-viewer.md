@@ -3,7 +3,7 @@
   <p align="center">
     <strong>Your local long-term memory for AI agent interactions.</strong>
     <br />
-    Every interaction you have with Claude Code, Codex CLI, Claude Desktop, and ChatGPT — parsed, classified, searchable, and visualized. Across all your machines.
+    Every interaction you have with Claude Code, Codex CLI, Google Antigravity, Claude Desktop, and ChatGPT — parsed, classified, searchable, and visualized. Across all your machines.
   </p>
 </p>
 
@@ -16,6 +16,10 @@
 </p>
 
 ---
+
+## What's new in 0.4.0
+
+**Google Antigravity** joins Claude Code, Codex, Claude Desktop and ChatGPT. `lav-parse` finds its conversations on its own and adds them to every view, with messages, tool calls, tokens, permission waits and subagents. Gemini models have prices, so you can compare what the work would cost at API rates across agents. Conversations from before 21 May 2026 are encrypted and stay out. [How it works](#parser-options) · [Changelog](docs/CHANGELOG.md#040--2026-12-27)
 
 ## What's new in 0.3.2
 
@@ -76,6 +80,7 @@ No cloud. No accounts. The core uses only the Python standard library.
 |-------|--------------|---------------|
 | **Claude Code** | JSONL | `~/.claude/projects/` |
 | **Codex** (CLI, Desktop, VS Code, ChatGPT Work Desktop) | JSONL | `~/.codex/sessions/` |
+| **Google Antigravity** (app, IDE, CLI), conversations since 21 May 2026 | SQLite | `~/.gemini/antigravity*/conversations/` |
 | **Claude Desktop (Cowork)** | JSONL | `~/Library/Application Support/Claude/local-agent-mode-sessions/` |
 | **ChatGPT** | JSON export | Manual (export folder with `conversations-NNN.json` files or a single `conversations.json`) |
 | **Cowork remote / Claude Code cloud** | JSONL via `claude --teleport` | Session ids from Claude Desktop (`remote-session-spaces.json`, logs) |
@@ -162,7 +167,7 @@ CLAUDE_AI_EXPORT_PATH=           # Folder of Anthropic claude.ai export (data-*-
 
 1. Use **Python 3.12 or newer** on each machine. If your virtual environment uses an older Python, create a new one and update any service paths.
 2. From the updated checkout, run `python -m pip install -e .` in the environment that runs LAV. Include the same extras you use, for example `python -m pip install -e ".[all]"`. In a multi-machine setup, upgrade agents before the collector.
-3. Restart the LAV services you run. Check **Settings → About** or `GET /api/health` for version `0.3.2`.
+3. Restart the LAV services you run. Check **Settings → About** or `GET /api/health` for version `0.4.0`.
 
 Existing databases work without a full reparse. For more precise historical timing, see [Reading Day View](#reading-day-view). Earlier Codex token totals can still be inflated. The per-request fix applies to newly parsed usage. See [LAV-99 in the changelog](docs/CHANGELOG.md) for details.
 
@@ -191,7 +196,8 @@ Run `lav-parse` regularly to import sessions before the source logs expire. Clau
 | Command | Description | Requires |
 |---------|-------------|----------|
 | `lav` | **Unified CLI** — query, search, KB management, sync, pricing | — |
-| `lav-parse` | Parse JSONL interactions (Claude Code, Codex, Desktop) | — |
+| `lav-parse` | Parse local interactions (Claude Code, Codex, Antigravity, Desktop) | — |
+| `lav-parse-antigravity` | Parse only Google Antigravity (`--full` rebuilds its rows) | — |
 | `lav-parse-chatgpt` | Parse ChatGPT export | `CHATGPT_EXPORT_PATH` |
 | `lav-parse-claude-ai` | Parse Anthropic claude.ai account export | `CLAUDE_AI_EXPORT_PATH` (or `--folder`) |
 | `lav-parse-cowork-remote` | Fetch (`--fetch`, via `claude --teleport`) and parse cloud Cowork / Claude Code sessions | `claude` CLI logged in to claude.ai (fetch only) |
@@ -263,6 +269,7 @@ lav-parse                        # incremental (default, fast) — includes Code
 lav-parse --project myProject    # parse one project only
 lav-parse --full                 # force full reparse
 lav-parse --exclude-codex        # skip Codex CLI sessions
+lav-parse --exclude-antigravity  # skip Google Antigravity conversations
 lav-parse --since 2026-06-01     # bounded re-read: widen the window, insert only
 
 lav-parse-chatgpt               # parse ChatGPT export
@@ -304,6 +311,17 @@ titles, counts by role, classification, the entity graph and vector search.
 Codex compresses rollouts older than about a week (`.jsonl.zst`). `--since`, `--full` and
 `lav backfill codex-roles` read them with the `zstandard` module (`python3 -m pip install -e ".[codex]"`)
 or the `zstd` command; without either they are skipped and counted.
+
+**Google Antigravity (LAV-122).** `lav-parse` reads every conversation the app keeps as
+`<id>.db`: messages, thinking, tool calls with their outcome, tokens per request, permission
+waits and subagents, which appear under the conversation that started them. A conversation is
+read again only when its file or its title changes. A step still running is left for the next
+run. The project is the folder the conversation was opened in, `antigravity_default` when there
+was none. Conversations from before 21 May 2026 are encrypted files (`<id>.pb`): LAV counts
+them and leaves them out. LAV opens the app's files read-only and adds nothing to its folder.
+Costs are API list prices, so they are an estimate on a Google AI plan, where usage is included
+or paid in credits. To read other folders, set `sources.antigravity_dirs` in
+`.claude/settings.local.json`.
 
 **`--since <ISO>` — bounded re-read.** An incremental parse only reads what arrived after the
 stored watermark. `--since` temporarily lowers that watermark so the parser re-reads a window
@@ -432,7 +450,7 @@ Every query supports four independent dimensions:
 | **Project** | Which codebase |
 | **User** | Which person |
 | **Host** | Which machine |
-| **Source** | Which agent (claude_code, codex_cli, cowork_desktop, cowork_remote, chatgpt, claude_ai) |
+| **Source** | Which agent (claude_code, codex_cli, antigravity, cowork_desktop, cowork_remote, chatgpt, claude_ai) |
 
 ### Date ranges
 
@@ -845,6 +863,7 @@ local-agent-viewer/
 │   │   ├── jsonl.py               # JSONL parser (Claude Code, Codex, Desktop)
 │   │   ├── chatgpt.py             # ChatGPT export parser
 │   │   ├── claude_ai.py           # claude.ai account export parser
+│   │   ├── antigravity.py         # Google Antigravity conversations (SQLite + protobuf)
 │   │   └── cowork_remote.py       # Cloud sessions via claude --teleport
 │   ├── classifiers/
 │   │   ├── openai_classifier.py   # OpenAI Structured Outputs classifier

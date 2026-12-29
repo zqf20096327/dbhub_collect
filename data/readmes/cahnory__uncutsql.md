@@ -108,22 +108,29 @@ npx uncutsql apply app.sqlite
 
 UncutSQL is built for **SQLite** and **PostgreSQL 18**. They are where the development effort
 goes: the goal is full coverage of their schema SQL. SQLite's [syntax report](docs/syntax-coverage/sqlite.md)
-reads 100% of its catalog and replay models 92.3% of it (all but attached databases and virtual tables); the reports measure both what parses and what replay models. A few SQLite forms outside the catalog are not parsed yet. PostgreSQL's
-[syntax report](docs/syntax-coverage/postgresql.md) reads 90.9% of its catalog and replay models
-90.5% of it; its role, database, tablespace, privilege, default privilege, owner, table, index, inheritance, partition, type, domain, collation, view, materialized view, sequence, schema, routine, aggregate, trigger, event trigger, rule, policy, extension, comment and extended statistics forms, operators, operator classes and families, casts, conversions, languages, transforms, access methods, text search objects, foreign data wrappers, servers, user mappings, foreign tables, publications, subscriptions and security labels, and its expressions parse and are modelled in full. A form not parsed yet is rejected with a file,
-line and column; a parsed form the model does not support yet is refused with its file and
-statement number. Neither is ever ignored. Roles, databases and tablespaces are checked in
-migrations, but `generate` does not manage them.
+reads and models 100% of its catalog; the reports measure both what parses and what replay models. A few SQLite forms outside the catalog are not parsed yet.
+
+PostgreSQL 18 is fully supported: its [syntax report](docs/syntax-coverage/postgresql.md) parses
+100% of the catalog and replay models 99.8% of it. The two exceptions are `IMPORT FOREIGN SCHEMA`,
+refused on purpose, and `ALTER TABLE … DETACH PARTITION … FINALIZE`, which is modelled but whose
+probes cannot be set up. `DO`, `CALL` and statements on large objects are also read and refused on
+purpose. See the [known limits](libs/postgresql/README.md#known-limits).
+
+A form that does not parse is rejected with a file, line and column; a parsed form the model does
+not support is refused with its file and statement number. Neither is ever ignored. Roles,
+databases and tablespaces are checked in migrations, but `generate` does not manage them.
 
 |                                            | SQLite         | PostgreSQL 18 |
 | ------------------------------------------ | -------------- | ------------- |
 | Tables, indexes, views                     | ✓              | ✓             |
+| Virtual tables (FTS5, R\*Tree and others)  | ✓              |               |
 | Materialized views, sequences, routines    |                | ✓             |
 | Triggers                                   | ✓              | ✓             |
 | Rules, policies, extended statistics       |                | ✓             |
 | Schemas as namespaces                      | `main`, `temp` | ✓             |
 | Check, format, diff                        | ✓              | ✓             |
 | Generate, apply and roll back migrations   | ✓              | ✓             |
+| Statements after the transaction           |                | ✓             |
 | Data migrations (drafts, `finalize`)       | ✓              | ✓             |
 | Extract the schema of an existing database | ✓              | ✓             |
 | Adopt an existing database, compact        | ✓              | ✓             |
@@ -302,6 +309,9 @@ export const addUser = (db: Kysely<DB>, email: string) =>
 
 The [code generation guide](docs/codegen.md) covers Kysely, Effect SQL, Zod, `@uncutsql/query`,
 [write limits](docs/codegen.md#write-limits), PostgreSQL driver settings and CI checks.
+
+The [continuous integration guide](docs/ci.md) covers `uncutsql ci`, the GitHub action, GitLab CI
+and git hooks.
 
 ## Packages
 

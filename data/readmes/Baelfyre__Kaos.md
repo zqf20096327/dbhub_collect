@@ -2,7 +2,7 @@
   <img src="./assets/branding/kontrolled-kaos-hero-banner.png" alt="Kontrolled Kaos: Dual K emblem and AI-Assisted Development Framework" width="100%" />
   <p><strong>Kontrolled Kaos</strong><br />AI-Assisted Development Framework</p>
   <p><a href="docs/setup/INSTALLATION.md">Install</a> | <a href="docs/reference/README.md">Documentation</a> | <a href="docs/reference/specialists/README.md">Specialists</a> | <a href="docs/governance/README.md">Governance</a> | <a href="CHANGELOG.md">Changelog</a></p>
-  <p><a href="https://github.com/Baelfyre/Kaos/releases/tag/v1.13.0"><img src="https://img.shields.io/badge/published-v1.13.0-blue" alt="Published release v1.13.0" /></a> <a href="https://github.com/Baelfyre/Kaos/actions/workflows/validate.yml"><img src="https://github.com/Baelfyre/Kaos/actions/workflows/validate.yml/badge.svg" alt="Validation status" /></a> <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></p>
+  <p><a href="https://github.com/Baelfyre/Kaos/releases/tag/v1.14.0"><img src="https://img.shields.io/badge/published-v1.14.0-blue" alt="Published release v1.14.0" /></a> <a href="https://github.com/Baelfyre/Kaos/actions/workflows/validate.yml"><img src="https://github.com/Baelfyre/Kaos/actions/workflows/validate.yml/badge.svg" alt="Validation status" /></a> <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></p>
 </div>
 
 ## From Orchestra to Kontrolled Kaos
@@ -21,7 +21,7 @@ Kontrolled Kaos coordinates AI-assisted development across specialists for archi
 
 Kontrolled Kaos is **not an AI model**. It works around compatible coding hosts and does not replace engineering judgment.
 
-**Current published release:** immutable GitHub release v1.13.0 (release ID 489887567) targets 6708b67be5d4170af535c4c2ab1a5c5421306eab. Package version 1.14.0 is an owner-authorized source candidate for the advisory 3D Asset Engineering workflow. Exact-candidate qualification and publication are pending.
+**Current published release:** [v1.14.0](https://github.com/Baelfyre/Kaos/releases/tag/v1.14.0), release ID 490833846, at `e753df338a58c4cb17281b63ebfefe3768347cb4`. Package version 1.14.1 is a source candidate for routing and continuity fixes. Qualification and publication are pending.
 
 The [v1.13.0 release record](docs/releases/v1.13.0-technology-stack-catalog-release-candidate.md) covers the trusted read-only Registry catalog and Cloak’s pinned UI/UX reference shelf. The [v1.12.4 release record](docs/releases/v1.12.4-adaptive-specialist-routing-release-candidate.md) covers routing recovery and adaptive specialist concurrency. Saver, Standard, and Extreme are resource preferences, not fixed specialist-count tiers; the explicit concurrency cap is a ceiling sized against independent work and eligible roles. Live provider capacity and automatic 429 backpressure remain unqualified. The [read-only public GitHub API data-handling addendum](docs/legal/V1_12_1_UTM_PUBLIC_GITHUB_API_ADDENDUM.md) describes the metadata requests and local-report boundaries; it does not enable that option automatically.
 
@@ -50,7 +50,7 @@ Conductor chooses the smallest useful specialist route. [Compatibility](docs/set
 | **Specialist coordination** | Focused roles, bounded execution, and handoffs | Tool access never creates permission |
 | **Assurance and governance** | Evidence-based validation and human-controlled boundaries | Passing tests never authorizes a merge |
 | **Technology stack fit** | `/compliance-registry catalog` reads the 12-matrix, 81-row catalog from trusted Registry release `registry-v0.5.0` | Reference-only guidance; Clockwork owns feasibility and final selection |
-| **3D asset workflows** | [3D Asset Engineering](skills/3d-asset-engineering/SKILL.md) guides stack selection, P0-P7 asset delivery, standards, and target checks | Advisory workflow; project contracts set acceptance, and Clockwork validates technical stack choices |
+| **3D asset workflows** | [3D Asset Engineering](docs/reference/3d-asset-engineering/README.md) guides stack selection, P0-P7 asset delivery, standards, and target checks | Advisory workflow; project contracts set acceptance, and Clockwork validates technical stack choices |
 | **Security and adversarial review** | [Cipher](skills/cipher/SKILL.md) provides scoped, evidence-based source review; [Dagger](skills/dagger/SKILL.md) supports authorized adversarial validation planning | Cipher runtime and live penetration testing remain unqualified; Dagger execution requires exact target-owner authorization, Conductor routing, a non-production target, and a passing guardrail |
 | **Optional visual refinement** | [Cloak](skills/cloak/SKILL.md) offers optional [8-point spacing and visual refinement](skills/cloak/VISUAL_REFINEMENT_8PT_GUIDE.md) | Advisory under project tokens, accessibility, and responsive behavior; rendered effectiveness needs rendered evidence |
 | **Supplemental UI/UX references** | The `/uiux-reference` command lets Cloak consult a pinned, category-routed reference shelf | Optional reference material; not a design gate, compliance rule, or dependency source |
@@ -91,7 +91,7 @@ Release governance uses a proportional [evidence-first relevance, validation, an
 
 ## Latest release
 
-**[Kontrolled Kaos v1.13.0](https://github.com/Baelfyre/Kaos/releases/tag/v1.13.0)** remains the latest published GitHub source/plugin release. The v1.14.0 candidate adds the advisory 3D Asset Engineering workflow and is not published yet. The Compliance Registry 3D catalog remains outside trusted Registry v0.5.0, and Kaos's pinned UI/UX reference snapshot still has 19 entries. See the [v1.14.0 release candidate](docs/releases/v1.14.0-3d-asset-engineering-workflow-release-candidate.md), [release history](docs/reference/releases/README.md), and [changelog](CHANGELOG.md).
+**[Kontrolled Kaos v1.14.0](https://github.com/Baelfyre/Kaos/releases/tag/v1.14.0)** is the latest published GitHub release. The v1.14.1 [source candidate](docs/releases/v1.14.1-routing-continuity-release-candidate.md) is pending qualification and publication. See the [release history](docs/reference/releases/README.md) and [changelog](CHANGELOG.md).
 
 ## Support
 

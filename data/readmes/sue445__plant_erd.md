@@ -1,8 +1,8 @@
 # PlantERD
 ERD exporter with [PlantUML](https://plantuml.com/) and [mermaid](https://mermaid-js.github.io/mermaid/) format
 
+[![Latest Version](https://img.shields.io/github/v/release/sue445/plant_erd)](https://github.com/sue445/plant_erd/releases)
 [![test](https://github.com/sue445/plant_erd/actions/workflows/test.yml/badge.svg)](https://github.com/sue445/plant_erd/actions/workflows/test.yml)
-[![build](https://github.com/sue445/plant_erd/actions/workflows/build.yml/badge.svg)](https://github.com/sue445/plant_erd/actions/workflows/build.yml)
 [![Coverage Status](https://coveralls.io/repos/github/sue445/plant_erd/badge.svg?branch=master)](https://coveralls.io/github/sue445/plant_erd?branch=master)
 [![Maintainability](https://qlty.sh/gh/sue445/projects/plant_erd/maintainability.svg)](https://qlty.sh/gh/sue445/projects/plant_erd)
 
@@ -85,8 +85,10 @@ Download latest binary from https://github.com/sue445/plant_erd/releases and `ch
 * `plant_erd` : for SQLite3, MySQL and PostgreSQL
 * `plant_erd-oracle` : for Oracle
 
+Prebuilt binaries are available for Linux, Windows and macOS.
+
 ### Setup for `plant_erd-oracle`
-`plant_erd-oracle` requires Basic Package or Basic Light Package in [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html)
+Building `plant_erd-oracle` with `make build-oracle` requires no C compiler or Oracle SDK. Connecting to Oracle requires the Basic Package or Basic Light Package in [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html)
 
 #### Example (Linux)
 ```bash
@@ -109,30 +111,6 @@ e.g.
 
 ```bash
 brew install InstantClientTap/instantclient/instantclient-basiclite
-
-OCI8_PREFIX="$(brew --prefix)/lib/"
-echo $OCI8_PREFIX
-
-vi oci8.pc
-```
-
-`oci8.pc` is following. (Replace `__REPLACE_WITH_OCI8_PREFIX__` with `$OCI8_PREFIX` )
-
-```
-prefix=__REPLACE_WITH_OCI8_PREFIX__
-libdir=${prefix}
-includedir=${prefix}/sdk/include/
-
-Name: oci8
-Description: Oracle Instant Client
-Version: 19.8
-Libs: -L${libdir} -lclntsh
-Libs.private:
-Cflags: -I${includedir}
-```
-
-```bash
-cp oci8.pc "$(brew --prefix)/lib/pkgconfig/"
 ```
 
 #### Example (Windows)

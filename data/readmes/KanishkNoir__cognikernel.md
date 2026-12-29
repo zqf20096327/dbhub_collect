@@ -12,6 +12,7 @@ source and see which tests actually ran.
 Open-source project memory and swarm auditing for AI coding agents.
 
 [![PyPI](https://img.shields.io/pypi/v/cognikernel.svg)](https://pypi.org/project/cognikernel/)
+[![PyPI Downloads](https://static.pepy.tech/personalized-badge/cognikernel?period=total&units=NONE&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/cognikernel)
 [![Python](https://img.shields.io/pypi/pyversions/cognikernel.svg)](https://pypi.org/project/cognikernel/)
 [![License](https://img.shields.io/github/license/KanishkNoir/cognikernel.svg)](LICENSE)
 
@@ -161,7 +162,7 @@ flowchart LR
 ```
 
 Captures stay linked to the claims they support. When processing falls behind,
-the development branch shows an [incomplete handoff](#incomplete-handoffs).
+CogniKernel shows an [incomplete handoff](#incomplete-handoffs).
 
 ## The four hook surfaces
 

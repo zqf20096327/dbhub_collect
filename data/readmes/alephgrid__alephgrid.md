@@ -10,11 +10,12 @@
 <p>
 <a href="https://github.com/alephgrid/alephgrid/stargazers"><img src="https://img.shields.io/github/stars/alephgrid/alephgrid?style=flat-square&labelColor=18181b&color=0a7a53&logo=github&logoColor=fafafa" alt="GitHub stars"></a>
 <a href="https://github.com/alephgrid/alephgrid/releases"><img src="https://img.shields.io/github/v/release/alephgrid/alephgrid?style=flat-square&labelColor=18181b&color=0a7a53" alt="Latest release"></a>
+<a href="https://app.circleci.com/pipelines/github/alephgrid/alephgrid?branch=main"><img src="https://img.shields.io/github/checks-status/alephgrid/alephgrid/main?style=flat-square&labelColor=18181b&label=tests&logo=circleci&logoColor=fafafa" alt="Tests on main, run on CircleCI"></a>
 <a href="https://www.npmjs.com/package/alephgrid"><img src="https://img.shields.io/npm/v/alephgrid?style=flat-square&labelColor=18181b&color=3f3f46&label=npm" alt="npm version"></a>
 <a href="https://pypi.org/project/alephgrid/"><img src="https://img.shields.io/pypi/v/alephgrid?style=flat-square&labelColor=18181b&color=3f3f46&label=pypi" alt="PyPI version"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-3f3f46?style=flat-square&labelColor=18181b" alt="Licence: Apache-2.0"></a>
-<a href="https://registry.modelcontextprotocol.io/?q=alephgrid"><img src="https://img.shields.io/badge/MCP_registry-listed-3f3f46?style=flat-square&labelColor=18181b&logo=modelcontextprotocol&logoColor=fafafa" alt="Listed in the MCP registry"></a>
-<a href="https://glama.ai/mcp/servers/alephgrid/alephgrid"><img src="https://img.shields.io/badge/Glama-listed-3f3f46?style=flat-square&labelColor=18181b" alt="Listed on Glama"></a>
+<a href="https://registry.modelcontextprotocol.io/?q=alephgrid"><img src="https://img.shields.io/badge/MCP_registry-listed-0a7a53?style=flat-square&labelColor=18181b&logo=modelcontextprotocol&logoColor=fafafa" alt="Listed in the MCP registry"></a>
+<a href="https://glama.ai/mcp/servers/alephgrid/alephgrid"><img src="https://glama.ai/mcp/servers/alephgrid/alephgrid/badges/score.svg" height="20" alt="Alephgrid MCP server: quality and maintenance score on Glama"></a>
 <img src="https://img.shields.io/badge/built_with-Rust_+_TypeScript-3f3f46?style=flat-square&labelColor=18181b&logo=rust&logoColor=fafafa" alt="Built with Rust and TypeScript">
 </p>
 
@@ -76,20 +77,24 @@ allows more. The server decides, not the agent.
 
 <sub>All pictures are recordings of the app with made-up data. Waiting time is cut. The agent here is a small script that speaks MCP.</sub>
 
+<!-- mcp-name: dev.alephgrid/alephgrid -->
 ## Quick start
 
-You need Rust 1.89 or newer and Node 20 or newer. The first build compiles DuckDB and takes
-several minutes.
+One command, on macOS and Linux (on Windows, use Docker or WSL). Nothing to build.
 
 ```sh
-git clone https://github.com/alephgrid/alephgrid && cd alephgrid
-(cd web && npm install && npm run build)
-cargo build --release
-./target/release/alephgrid            # opens http://127.0.0.1:7878
+npx alephgrid        # or: uvx alephgrid
+brew install alephgrid/tap/alephgrid   # Homebrew, then run: alephgrid
 ```
 
-Choose **Sample: US flights** for 10 million rows to try. To let an agent in, open a workbook,
-choose **Connect agent**, and copy the command it shows. For Claude Code it looks like this:
+It opens http://127.0.0.1:7878. Choose **Sample: US flights** for 10 million rows to try. With Docker:
+
+```sh
+docker run -p 7878:7878 -v alephgrid-data:/data ghcr.io/alephgrid/alephgrid
+```
+
+To let an agent in, open a workbook, choose **Connect agent**, and copy the command it shows. For
+Claude Code it looks like this:
 
 ```sh
 claude mcp add --transport http alephgrid http://127.0.0.1:7878/mcp \
@@ -98,11 +103,14 @@ claude mcp add --transport http alephgrid http://127.0.0.1:7878/mcp \
 
 `alephgrid --help` lists every option. What an agent reads goes to its model provider, under that provider's terms.
 
-**The published release**, for macOS and Linux (on Windows, use Docker or WSL):
+**From source.** You need Rust 1.89 or newer and Node 20 or newer. The first build compiles DuckDB
+and takes several minutes.
 
 ```sh
-npx alephgrid        # or: uvx alephgrid
-docker run -p 7878:7878 -v alephgrid-data:/data ghcr.io/alephgrid/alephgrid
+git clone https://github.com/alephgrid/alephgrid && cd alephgrid
+(cd web && npm install && npm run build)
+cargo build --release
+./target/release/alephgrid            # opens http://127.0.0.1:7878
 ```
 
 ## How it is built
@@ -116,9 +124,10 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## What works today
 
-- **Big tables:** scroll, sort, filter with counts, find and edit. Used with 20 million rows on a laptop with 8 GB of memory.
+- **Big tables:** scroll, sort, filter with counts, find and edit. Measured at 100 million rows on a 16 GB machine and at
+  1 billion rows on a 128 GB server: a page of rows shows in under 0.1 s at every size. [All numbers and limits](https://alephgrid.dev/performance/).
 - **Sheets:** formats, charts, merged cells, frozen panes, comments, XLSX and ODS in and out.
-- **Formulas:** 546 functions, checked by [2,395 test cases](docs/FORMULA_SCOREBOARD.md), and [your own](docs/FUNCTIONS.md) in formulas, SQL or Python.
+- **Formulas:** 561 functions, checked by [2,510 test cases](docs/FORMULA_SCOREBOARD.md), and [your own](docs/FUNCTIONS.md) in formulas, SQL or Python.
 - **Analysis:** summaries, pivots and charts without SQL, and a SQL workspace when you want one.
 - **Data:** files, connected Postgres and [MySQL](docs/MYSQL.md) tables, edits [sent back to Postgres](docs/SHEET_TOOLS.md#connected-tables) after you review them, and [ADBC drivers](docs/ADBC_AND_ARROW.md) that you allow.
 - **Agents:** [MCP tools](docs/MCP.md) to read and change a workbook, with undo, stop and a feed of every step.

@@ -6,7 +6,7 @@
 
 **Use your personal [Muse](https://muse.ai) web agent in any harness, with real [tool calling](#tools-and-structured-output).**
 
-Coding agents can read, edit, and run, not just chat. Use **[Pi](https://pi.dev)** and **[OpenCode](https://opencode.ai)** as native providers with no gateway to keep running, delegate tasks from **[Antigravity](https://antigravity.google)** and any **[MCP](https://modelcontextprotocol.io)** client, connect **[OpenBot](https://openbot.run/)**, **[Hermes](https://hermesagent.com/)**, and anything OpenAI-compatible through the local gateway, or use the **CLI and dashboard**.
+Coding agents can read, edit, and run, not just chat. Use **[Pi](https://pi.dev)** and **[OpenCode](https://opencode.ai)** as native providers with no gateway to keep running, delegate tasks from **[Antigravity](https://antigravity.google)** and any **[MCP](https://modelcontextprotocol.io)** client, connect **[OpenBot](https://openbot.run/)**, **[Hermes](https://hermesagent.com/)**, and anything OpenAI-compatible through the local gateway, or use the **CLI and dashboard**. The gateway also exposes image generation, image edits, and video generation over OpenAI-compatible endpoints.
 
 <a href="https://www.npmjs.com/package/muse-app"><img src="https://img.shields.io/npm/v/muse-app?label=npm" alt="npm version"></a>
 <a href="https://www.npmjs.com/package/muse-app"><img src="https://img.shields.io/npm/dm/muse-app" alt="npm downloads"></a>
@@ -143,6 +143,14 @@ context:
   account, so cache hits route back to it. If that account is unavailable or
   the chat was deleted outside muse-app, the full context is replayed into a
   fresh chat instead of failing the turn.
+- **Long-context overflow.** Past `overflowThresholdChars` (default 350,000
+  characters), older turns are attached as `conversation_history.txt` and
+  recent turns stay inline up to `overflowKeepRecentChars` (default 120,000).
+  An oversized latest turn or tool result is attached as `prompt_context.txt`
+  or `latest_turn.txt` with a bounded head/tail preview inline. Overflow sends
+  to a fresh side chat and deletes the old cached chat after success. Set
+  `overflowThresholdChars` to 0 to disable overflow; `maxPromptChars` (default
+  650,000) remains a hard safety cap with an explicit truncation marker.
 - **Recognizable titles.** Cached chats are titled
   `<client> session: <DB session id>` in Muse, so dashboard activity matches
   the Muse chat list.
@@ -166,6 +174,7 @@ One model ID is exposed: `muse-spark-1.3`, display name **Muse Spark 1.3**.
 - Max output: 131,072 tokens
 - Input modalities: text, image, audio, video, PDF
 - Output modality: text
+- Media endpoints: `/v1/images/generations`, `/v1/images/edits`, and `/v1/videos*` use the same agent to generate images and videos (see [Image and video generation](#image-and-video-generation))
 - Reasoning: one fixed effort (`medium`) is advertised so clients render
   progress; Muse decides effort server-side and `reasoning_effort` is ignored
 
@@ -181,9 +190,19 @@ back, but every request runs on the same upstream agent.
 - Parallel tool calls return together, with stable streaming indices
 - `response_format`: `{"type":"json_object"}` or
   `{"type":"json_schema", "json_schema": {"name": …, "schema": …}}`
+- Tools are rendered as compact signatures (`name(arg?: type) — description`)
+  with required/optional markers, enums, ranges, and parameter notes; full
+  JSON Schemas still drive local argument validation
+- Replies are salvaged from fenced JSON (including rendered language labels),
+  bare `{name, arguments}` payloads, inline-code `tool_calls` wrappers, XML
+  `<tool_call>` blocks, and JSON-string arguments; malformed envelopes still
+  go through repair and never leak as raw text
+- A single compatible dispatcher tool (for example `tool_call` with a `calls`
+  schema) wraps one unlisted deferred tool call; unknown-tool batches remain
+  barriers and ambiguous or incompatible dispatchers return the unknown-tool
+  validation error
 - Tool calls and structured output are validated locally; invalid replies
   trigger up to 2 repair prompts before an error is returned
-- Malformed tool envelopes never leak to the user as raw text
 - If Muse answers with its canned "can't help you with this request right
   now" sentence, the turn is retried up to 2 times in the same side chat
   (streaming holds the sentence back until the retry settles); if it
@@ -212,6 +231,17 @@ back, but every request runs on the same upstream agent.
 }
 ```
 
+### Image and video generation
+
+- `POST /v1/images/generations` and `POST /v1/images/edits` return one image and accept optional `size` (for example `1024x1024`), `output_format` (`png`, `jpeg`, `webp`), and `response_format` (`url` by default, or `b64_json`)
+- `POST /v1/videos` creates an asynchronous video task; poll `GET /v1/videos/:id`, download finished bytes from `GET /v1/videos/:id/content`, list with `GET /v1/videos`, and cancel with `DELETE /v1/videos/:id`
+- Edits accept reference images as JSON data URLs or raw base64 (`image` or `images`) or multipart files (`image`, `image[]`); up to 8 references, raster formats only, remote URLs are not fetched, and `mask` is rejected with `unsupported_parameter`
+- Videos accept an optional single reference image (`input_reference`) plus optional `seconds` (1–30) and `size`; `n` must be 1 everywhere and `mask` is unsupported
+- `size`, `seconds`, and `output_format` are hints to the agent; Muse chooses actual dimensions, duration, and container, so results can differ from the request, while `b64_json` and `/v1/media/:id` carry the real media type
+- Generated images are served from unguessable `GET /v1/media/:id` URLs and kept in memory (default TTL 1 hour, up to 128 entries and 256 MB); `b64_json` returns bytes directly without storing them
+- Each request runs in an ephemeral side chat recorded in the session ledger and deleted afterwards; generated workspace files are removed as well
+- Requests can take tens of seconds (longer for video); media routes require the same API key as the rest of `/v1/*` when one is configured
+
 ### Streaming
 
 - Chat Completions streams `chat.completion.chunk` events ending with
@@ -229,7 +259,11 @@ back, but every request runs on the same upstream agent.
 - Quota-aware routing: healthy accounts first, tight and exhausted accounts
   later, additional-token balances respected
 - Least-recently-used rotation with per-account weights
-- Cooldown for accounts that fail to connect, with fallthrough to the next
+- Type-aware account cooldowns: rejected logins wait for revalidation, quota
+  exhaustion waits for the reset or about an hour, and transient timeouts or
+  network errors retry immediately; failures fall through to healthy accounts
+- Runtime turn failures feed back into the pool, and successful turns clear
+  the account cooldown
 - Account and status responses never include Muse cookies or account tokens
 
 ### CLI
@@ -276,6 +310,8 @@ dashboard under Accounts → Add account.
 - `GET /v1/models` and `GET /v1/models/:id`
 - `POST /v1/chat/completions` (streaming SSE and non-streaming)
 - `POST /v1/responses` (streaming and non-streaming, `previous_response_id`)
+- `POST /v1/images/generations`, `POST /v1/images/edits` (JSON or multipart), and `GET /v1/media/:id`
+- `POST /v1/videos`, `GET /v1/videos`, `GET /v1/videos/:id`, `GET /v1/videos/:id/content`, and `DELETE /v1/videos/:id`
 - `GET /healthz` and `GET /readyz`
 - OpenAI-shaped errors and estimated token usage
 - API keys with expiry, disable/enable, rotation, and one-time secret display
@@ -303,6 +339,29 @@ Responses support `input` (string or item array), `instructions`, `tools`,
 `tool_choice`, `text.format`, `stream`, `store`, and `previous_response_id`.
 Stored responses live in memory for follow-ups (default TTL 1 hour, max 100)
 and do not persist across restarts.
+
+Generate and edit media through the same gateway:
+
+```bash
+curl http://127.0.0.1:18765/v1/images/generations \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"A minimal blue circle on a white background","size":"1024x1024"}'
+
+curl http://127.0.0.1:18765/v1/images/edits \
+  -F prompt='Make the circle green' \
+  -F image=@circle.png
+
+curl http://127.0.0.1:18765/v1/videos \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"A small red ball bouncing once","seconds":"4","size":"1280x720"}'
+```
+
+Image responses contain `url` or `b64_json` data items. Video creation returns
+a task object with `status` (`queued`, `in_progress`, `completed`, or `failed`);
+poll `GET /v1/videos/:id` until it finishes, then fetch
+`GET /v1/videos/:id/content`. The `url` in an image response and the content
+URL require the configured Bearer key when one is set. Image and video results
+stay in memory until their TTL expires or the gateway restarts.
 
 > [!TIP]
 > When adding muse-app as a custom provider in another client, keep the
@@ -363,6 +422,12 @@ each one.
   operational metadata.
 - Attachments above the inline limit are uploaded to the Muse VM workspace
   for that request; do not attach files you would not send to Muse.
+- Image and video prompts, reference images, and any reference files above the
+  inline limit are sent to Muse. Generated media is held in gateway memory only,
+  while ephemeral side chats and generated workspace files are cleaned up. Do
+  not send media or prompts you would not share with Muse.
+- `/v1/media/:id` URLs are unguessable but not independently authenticated:
+  when an API key is configured, fetching them requires the same Bearer key.
 - Admin sessions use an HttpOnly, SameSite=Strict cookie, with `Secure` added
   over HTTPS. Passwords are scrypt-hashed, logins are throttled, and
   cookie-authenticated mutations reject cross-site requests.
@@ -396,9 +461,24 @@ Connect page, or see the Uninstall section in its guide above. Removing
   and structured output are **prompt-emulated**, validated locally, with at
   most 2 repair nudges.
 - Sampling parameters (`temperature`, `top_p`, `max_tokens`) are ignored.
+- Image and video generation is agent-mediated through Muse's web agent and
+  its workspace tools, not a direct media API. Output dimensions, duration,
+  format, and prompt adherence are not guaranteed; `size`, `seconds`, and
+  `output_format` are hints, and generation can take tens of seconds.
+- Muse returns one image or video per request, so `n` must be 1; `mask` is
+  unsupported and image edits must describe the change in the prompt.
+- Generated media and video tasks are in-memory only (default TTL 1 hour, up
+  to 128 entries and 256 MB). Restarting the gateway or letting the TTL expire
+  discards them, so download results promptly.
+- Only raster reference images are accepted, up to 8 per image request and 1
+  per video request; remote URLs are not fetched. Generated workspace files are
+  cleaned up on a best-effort basis, and media generation uses extra Muse turns
+  and quota per request.
 - Token usage is estimated from character counts, not reported by Muse. On a
   cached turn `prompt_tokens` counts only the new delta sent to Muse; the
-  history already in the side chat is reported as `cached_tokens`.
+  history already in the side chat is reported as `cached_tokens`. Overflow
+  attachments are counted with the normal attachment estimate (file text is
+  capped per attachment), while reported context size stays uncapped.
 - Responses `previous_response_id` state is in-memory only and resets when
   the server restarts. Thread-cache state persists in SQLite.
 - This uses an unofficial internal protocol and may break if Muse changes
@@ -450,10 +530,6 @@ After promotion, the version you tested on `dev` may also be `latest`. If a
 newer dev build is installed before promotion and you want stable immediately,
 reinstall from `latest` explicitly: `npm install -g muse-app@latest`. That can
 be a downgrade; `muse-app update` never downgrades on its own.
-
-## Acknowledgements
-
-- Inspired by [gemini-app2api](https://github.com/ShawTim/gemini-app2api), which showed the app-to-API gateway pattern for coding agents.
 
 ## Contributing
 

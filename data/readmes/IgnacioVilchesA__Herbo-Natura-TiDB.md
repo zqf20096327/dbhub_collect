@@ -29,7 +29,7 @@ La aplicación define **2 tablas propias** almacenadas en MySQL en la nube (TiDB
 | `/` | Inicio | Pública | Presentación de la tienda y acceso al catálogo |
 | `/catalogo/` | Catálogo | Pública | Listado de productos con buscador por nombre sin distinguir tildes y botón para agregar al carrito |
 | `/carrito/` | Carrito | Pública | Productos agregados en sesión, botones para subir/bajar/quitar cantidad y total |
-| `/pagar/` | Pago de demostración | Pública | Selección de débito o crédito; descuenta stock en la base de datos (sin cobro real) |
+| `/pagar/` | Pago de demostración | Cliente autenticado | Requiere iniciar sesión (conservando el carrito); selección de débito o crédito y descuento de stock en la base de datos (sin cobro real) |
 | `/nosotros/` | Nosotros | Pública | Misión y visión de la tienda |
 | `/contacto/` | Contacto | Pública | Correo y mensaje de orientación |
 | `/productos/` | Lista de productos (CRUD) | Personal (`is_staff`) | Tabla de gestión con botones para crear, editar y eliminar |
@@ -107,7 +107,7 @@ Cuando el usuario entra a una dirección como `/productos/` (o `/catalogo/`):
 En las vistas de creación y edición, se usa `ProductoForm` (`HerboNatura/forms.py`) dentro de formularios con `method="post"` y `{% csrf_token %}`; al guardar o al confirmar la eliminación, la vista vuelve al listado con `redirect('lista_productos')`.
 
 ### Cuentas y permisos
-Los clientes pueden crear una cuenta desde `/registro/` indicando un correo electrónico válido y un nombre de usuario. Django valida la contraseña y la guarda usando su hash; el formulario no permite asignar permisos de personal. El catálogo, carrito y pago siguen disponibles para visitantes y clientes.
+Los clientes pueden crear una cuenta desde `/registro/` indicando un correo electrónico válido y un nombre de usuario. Django valida la contraseña y la guarda usando su hash; el formulario no permite asignar permisos de personal. El catálogo y el carrito siguen disponibles para visitantes; al presionar **Continuar al pago** en `/carrito/` (o acceder directamente a `/pagar/`), el sitio solicita iniciar sesión o crear una cuenta y redirige de vuelta a `/pagar/` conservando el carrito intacto.
 
 El listado y las acciones del CRUD (`lista_productos`, `crear_producto`, `editar_producto` y `eliminar_producto`) requieren una sesión iniciada y `user.is_staff`. Los visitantes se redirigen a `LOGIN_URL = "login"` (`/login/`) y los clientes autenticados reciben una respuesta 403. Crea y concede el rol de personal solo desde el entorno administrativo de confianza (`createsuperuser` o `/admin/`). `base.html` muestra el enlace de gestión únicamente al personal y mantiene el cierre de sesión mediante `POST` con CSRF.
 

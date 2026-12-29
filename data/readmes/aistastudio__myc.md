@@ -69,8 +69,8 @@ Install Bun: https://bun.sh
 Installation is one command:
 
 ```bash
-bun install -g @aistastudio/myc   # 5.13 MB compressed, 15.90 MB unpacked, 16 files; no models pulled
-myc --version                     # myc 0.6.9 (schema 1)
+bun install -g @aistastudio/myc   # 5.14 MB compressed, 15.91 MB unpacked, 16 files; no models pulled
+myc --version                     # myc 0.6.11 (schema 1)
 ```
 
 **Windows.** `npm install -g @aistastudio/myc` installs the native x64
@@ -120,18 +120,38 @@ Full command list: `myc --help`; details of each: `myc <command> --help`.
 ## Wiring agents
 
 Ask your coding agent to set up myc in the project. It can run `myc --json init --plan`
-to inspect detected languages, available harnesses and model download sizes, then
-ask for your choices in chat. For example, to set up Rust, Codex and the default
-embedding model, the agent can run:
+to inspect detected languages, harnesses, download sizes and setup options. The
+agent can ask in chat about the `AGENTS.md` block, lifecycle hooks and the
+optional Claude Code queue hook. To set up Rust, Codex and the default embedding
+model with the project instructions and hooks, the agent can run:
 
 ```bash
-myc --json init --grammars rust --agents codex --embed-model default
+myc --json init --grammars rust --agents codex --embed-model default --agents-md --hooks default
 myc code index
 ```
 
 Use `--grammars auto` to fetch grammars for the detected languages or `none`
 to skip that choice. `--agents` accepts a comma-separated list or `none`.
-`--embed-model none` skips downloading a model.
+`--embed-model default` prepares the model used by semantic recall. `none`
+skips the model download.
+
+`--agents-md` inserts or updates the marked myc block. `--hooks none` skips
+installing lifecycle hooks. `--queue-hook` remains a separate Claude Code
+option. The `wizard.wiring.confirmation_required` field lists the approvals
+the selected hosts may request. In Codex, trust the project and review new or
+changed hooks with `/hooks`. In Claude Code, accept workspace trust and approve
+the project MCP server if prompted. `myc doctor --hooks` reports installation
+and recorded executions after a session.
+In a linked worktree, `init` places the agent files in that worktree and uses
+the shared myc database in the main checkout.
+
+After setup, reconnect the agent's MCP session if it started before `init`.
+Call `myc_prime` with `{"diagnostics":true}` to verify the running server's
+version, open workspace and database, FTS5, vector index, and local ONNX inference.
+Run `myc reindex` after adding memory to populate the vector index, then use
+`myc_recall` with `mode: "bm25"` or `mode: "vec"` to verify retrieval. Inspect
+`mode_used` to see which search ran on that request. The first vector request
+can start the background embedder and report that it is warming up.
 
 `myc wire` writes only its own files in full and merges JSON configs node by
 node with a `.myc.bak` alongside; `CLAUDE.md` is never touched. Running it twice
@@ -492,8 +512,8 @@ last-writer-wins over whole records.
 
 **Guards are proved by mutation.** Every refusal and every invariant is
 accompanied by a mutation that removes it; a guard whose removal breaks no test
-is treated as absent. The full suite: 4317 pass / 3 fail / 27 skip
-(`bun test --timeout 30000`, 2026-12-26). See the test snapshot and failure names in [measurements.json](site/measurements.json).
+is treated as absent. The full suite: 4331 pass / 4 fail / 27 skip
+(`bun test --timeout 30000`, 2026-12-28). See the test snapshot and failure names in [measurements.json](site/measurements.json).
 
 ## What myc does
 

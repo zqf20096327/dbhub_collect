@@ -19,7 +19,7 @@ queues it through the same offline-safe outbox the interface uses. Give your age
 [`skills/tui-do/SKILL.md`](skills/tui-do/SKILL.md) and it knows how; see
 [For agents](#for-agents).
 
-> **Status: 1.2.** `v1.2.3` is published and is what the commands below install. Everything
+> **Status: 1.3.** `v1.3.0` is published and is what the commands below install. Everything
 > documented here works and is used daily against a real Vikunja;
 > [what's planned](#whats-planned--coming) is set out rather than left to be discovered.
 
@@ -67,6 +67,8 @@ Regenerate it with [`docs/demo/tui-do-agent.tape`](docs/demo/tui-do-agent.tape).
   stores, in your own colours, in process, with no external tools.
 - **Light and dark modes in three color sets**, remembered on each machine, or your
   terminal's own background.
+- **Panes you can resize** with `>` and `<`, or give the whole window with `z z`. Widths are
+  remembered on each machine.
 - **Tasks grouped by when they are due**: overdue, today, this week, later and no date.
 - **Due soon**, above your projects in the sidebar: every open task that is overdue or due
   within seven days, soonest first.
@@ -93,7 +95,7 @@ Raspberry Pi 5), Ubuntu 24.04 (Raspberry Pi 4 Model B). Your results may vary on
 releases and distributions.
 
 ```sh
-tag=v1.2.3
+tag=v1.3.0
 arch=$(uname -m)          # x86_64 or aarch64
 base=https://github.com/sjwasko/tui-do/releases/download/$tag
 
@@ -354,7 +356,7 @@ launch after upgrading lists what moved; `d` on that screen stops it appearing a
 | | |
 |---|---|
 | `n` | Add a task, in quick-add syntax |
-| `e` | Edit the selected task. In the form, `C-s` saves and `C-e` opens the title and description in `$VISUAL` or `$EDITOR` |
+| `e` | Edit the selected task. In the form, `C-s` saves and `C-e` opens the title and description in `$VISUAL` or `$EDITOR`, and Shift with an arrow resizes it. The arrows, `PgUp` and `PgDn` move through the description |
 | `t` | Mark done, or not done |
 | `p` / `d` | Set priority / due date |
 | `l` | Add or remove labels |
@@ -374,6 +376,9 @@ launch after upgrading lists what moved; `d` on that screen stops it appearing a
 | `z d` | Show or hide completed tasks |
 | `z t` | Light mode, dark mode, then your terminal's own colors |
 | `z c` | Color set: Vikunja blue, soft green or calm blue |
+| `>` / `<` | Widen / narrow the pane you are in |
+| `z z` | Give that pane the whole window, or go back to all of them |
+| `z =` | Ordinary sizes for the panes and the edit form |
 | `L` / `H` | Next / previous column layout |
 | `r`, `F5` | Sync: push, then fetch what changed |
 | `R` | Sync everything, so deletions made elsewhere are noticed |
@@ -637,7 +642,7 @@ For Claude Code, install it as a personal skill, available in every project:
 
 ```sh
 mkdir -p ~/.claude/skills/tui-do
-curl -fsSL https://raw.githubusercontent.com/sjwasko/tui-do/v1.2.3/skills/tui-do/SKILL.md -o ~/.claude/skills/tui-do/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/sjwasko/tui-do/v1.3.0/skills/tui-do/SKILL.md -o ~/.claude/skills/tui-do/SKILL.md
 ```
 
 For an agent that reads `AGENTS.md` instead, save the file anywhere and add one line to the

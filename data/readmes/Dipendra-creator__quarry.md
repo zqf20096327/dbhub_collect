@@ -9,6 +9,7 @@
   <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-6366F1?style=flat-square">
   <img alt="Written in Rust with GPUI" src="https://img.shields.io/badge/Rust-GPUI-F74C00?style=flat-square&logo=rust&logoColor=white">
   <img alt="MCP server included" src="https://img.shields.io/badge/MCP-server%20included-A855F7?style=flat-square">
+  <a href="https://x.com/DipendraBhardwa"><img alt="Follow @DipendraBhardwa on X" src="https://img.shields.io/badge/Follow-%40DipendraBhardwa-000000?style=flat-square&logo=x&logoColor=white"></a>
 </p>
 
 <h3>
@@ -40,6 +41,15 @@ paid version.
 - **AI is there if you want it, within limits you set.** It reads your schema, explains query
   plans and, unless you turn that off, asks before it changes anything. A connection can be
   hidden from AI tools, and the included MCP server can be held to the connections you name.
+
+<img src="docs/assets/demo.webp" alt="A demo in 67 seconds. Quarry joins orders from PostgreSQL, customers from MySQL and targets from an Excel file, and shows the result as a chart. Then a price is changed in the result of a join, saved and undone, a risky index is stopped, and a change that an AI agent asks for is denied." width="100%">
+
+<p align="center"><sub>Quarry 0.6.0 in 67 seconds, on made-up data.</sub></p>
+
+> [!NOTE]
+> **Why does my system warn me about Quarry?** The Windows packages aren't signed, and the macOS app isn't notarized by Apple. Both need a paid developer certificate, and Quarry is a free project that doesn't earn anything yet. Signing is one of the first things we'll pay for once it does.
+>
+> Until then, you can check what you're installing. All the code is in this repository, GitHub Actions builds every package from it, and `SHA256SUMS.txt` in each release lets you verify your download. The [Download section](#download) below shows how to open Quarry on macOS.
 
 > [!TIP]
 > Quarry is new and looking for its first regular users. If you try it, please
@@ -182,7 +192,20 @@ Credential Manager, the macOS Keychain or the Linux kernel keyring, under the se
 
 ## Try it in two minutes
 
-[`examples/demo.sql`](examples/demo.sql) creates a small, fictional shop in SQLite, so no
+**With Docker on your computer,** Quarry makes a database for you to try:
+
+1. Open Quarry and click **Pick a database…** under *Just for testing?* Later, find it under
+   **Create connection…** → **Just for testing…**
+2. Choose an engine. Quarry shows how big the download is, starts the server and fills a small,
+   made-up shop: customers, products and orders, linked to each other.
+3. It opens with a few queries to run, and with questions to ask the AI assistant.
+
+It works on this computer only: the server listens on `127.0.0.1`, where the user name and
+password are both `root`. If its port is taken, Quarry finds a free one and asks before it uses
+that. Stop or remove the database in the same window. Quarry only ever touches the containers
+it made. SQL Server needs you to accept Microsoft's terms first.
+
+**Without Docker,** [`examples/demo.sql`](examples/demo.sql) creates a small, fictional shop in SQLite, so no
 database server is needed.
 
 1. Open Quarry, click **Create connection…**, choose **SQLite** and type a path for a new
@@ -339,6 +362,34 @@ connection has limits for AI, AI tools do not see the workbench that holds its r
   it says that it does not know. **Check what it would do**, in the Run menu, looks without
   running. Turn the check off in Preferences.
 
+### Change history: earlier versions of every row
+
+<img src="docs/assets/screenshots/change-history.png" alt="The demo of change history. On the left, a small shop changes prices as another program. On the right, Quarry lists each change with the old and the new price, and a button puts all rows of one wrong statement back." width="100%">
+
+Turn it on for a table (right-click it, then **Change history…**), and the database keeps
+what a row held before each change, **whichever program makes it, even with Quarry closed**.
+Then see a row's versions side by side with how it is now, restore one of them, bring a
+deleted row back, or put back every row that one wrong `UPDATE` changed. For PostgreSQL and
+SQLite.
+
+- **See how it works** opens a demo on a small shop of its own. Your database is not touched.
+- **You choose how much is kept:** the last 10, 50 or 100 versions of each row, any other
+  number, or all of them. Columns can be left out, such as passwords.
+- **Who made it:** on PostgreSQL the database user, the program and its address. Your app's
+  own users all look the same to a database, so an app that wants its user in there runs
+  `SET quarry.app_user = 'priya'` first. SQLite knows none of this.
+- **What it adds:** triggers on the table, and a place of its own in the same database
+  (`quarry_history` on PostgreSQL, tables starting with `_quarry_history_` on SQLite). The SQL
+  is shown before you turn it on. Turning it off takes the triggers away, and you can delete
+  what was kept, for one row too.
+- **What it costs:** in our tests, less than a tenth of a millisecond more for one changed row,
+  about 2 seconds instead of a quarter of a second for a statement that changes 100,000 rows
+  on PostgreSQL, and a few hundred bytes for each version.
+- **What it is not:** an audit log for an auditor. Someone who may change the database can
+  change its history too. It starts when you turn it on and needs a primary key. Rows emptied
+  with `TRUNCATE` or replaced with SQLite's `INSERT OR REPLACE` cannot be brought back. If a
+  version cannot be written, PostgreSQL lets the change itself through.
+
 ### Tools for whole databases
 
 Open **Tools…** from the connections window or the menu. These work with PostgreSQL, MySQL,
@@ -389,7 +440,8 @@ MariaDB, SQL Server and SQLite.
   what this cannot stop.
 - **Five safe-mode levels.** Silent sends queries directly. Alert asks
   before sending. Safe requires typing the connection name. The "except read" variants
-  skip the prompt for `SELECT`/`SHOW`/`EXPLAIN`.
+  skip the prompt for `SELECT`/`SHOW`/`EXPLAIN`. They are about your own queries, and give
+  AI tools no rights.
 - **Workspace:** several connections in one window, preview tabs, tabs that come back with
   their connection, unsaved SQL included, an Items / Queries / History sidebar, a console log, a database switcher (<kbd>Ctrl</kbd>+<kbd>K</kbd>),
   Open Anything (<kbd>Ctrl</kbd>+<kbd>P</kbd>) and a process list (<kbd>Ctrl</kbd>+<kbd>.</kbd>) that says which session
@@ -521,15 +573,17 @@ claude mcp add quarry -- /Applications/Quarry.app/Contents/MacOS/quarry-mcp   # 
 
 Preferences → AI shows the exact command for your install.
 
-<img src="docs/assets/ai-flow.svg" alt="Diagram of how Quarry's AI works. Inside Quarry, you ask, the assistant calls Quarry's 24 tools, reads go straight to your database and changes wait for your approval. From any MCP client, agents reach the same tools through quarry-mcp and a localhost bridge. When Quarry is closed, quarry-mcp opens saved connections itself and only Silent connections accept changes." width="100%">
+<img src="docs/assets/ai-flow.svg" alt="Diagram of how Quarry's AI works. Inside Quarry, you ask, the assistant calls Quarry's 24 tools, reads go straight to your database and changes wait for your approval. From any MCP client, agents reach the same tools through quarry-mcp and a localhost bridge. When Quarry is closed, quarry-mcp opens saved connections itself and agents can only read." width="100%">
 
 - **While Quarry is open,** `quarry-mcp` attaches to the app through a token-protected
   localhost bridge. Agents work on the connections you have open, and their changes wait
   for your approval in the app. Tools that would close or switch a connection under your
   open tabs are not offered.
 - **When Quarry is closed,** it opens your saved connections itself. Nobody is there to
-  approve, so only connections in **Silent** safe mode accept changes; every other mode is
-  read-only for agents.
+  approve, so agents can only read, whatever a connection's safe mode. Open Quarry, and the
+  same agent can ask you.
+- **For scripts and tests,** `--allow-writes "Test shop"` lets one connection be changed
+  without asking. See [Write policy](docs/AI.md#write-policy).
 
 <details>
 <summary><b>The 24 tools</b></summary>
@@ -538,7 +592,7 @@ Preferences → AI shows the exact command for your install.
 | --- | --- |
 | `list_connections` | Saved and open connections, with driver, tag, safe mode and connected state |
 | `connect` / `disconnect` | Open or close a connection |
-| `save_connection` | Create or update a connection; the password goes to the keychain |
+| `save_connection` | Save a new connection; the password goes to the keychain |
 | `list_databases` / `switch_database` | Databases on the server |
 | `list_schemas` | Schemas (PostgreSQL) |
 | `list_tables` | Tables, views, materialized views, functions, procedures and sequences |
@@ -709,6 +763,7 @@ Not there yet:
 
 - [ ] Drivers: DuckDB, Oracle, Redshift, Greenplum, Vertica, Cassandra,
       Snowflake, BigQuery, libSQL/Turso, Cloudflare D1, DynamoDB, Elasticsearch
+- [ ] Change history for MySQL, MariaDB and SQL Server
 - [ ] Redis Cluster and Sentinel
 - [ ] Map view
 - [ ] Plugins, more UI languages

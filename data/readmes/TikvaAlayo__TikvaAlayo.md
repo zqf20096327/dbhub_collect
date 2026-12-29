@@ -9,6 +9,29 @@
   - [https://github.com/TikvaAlayo/Email_Analysis](https://github.com/TikvaAlayo/Email_Analysis-)
 
 
+<h2>🛡️ GRC Engineering Portfolio</h2>
+
+<p>
+Explore my hands-on Governance, Risk and Compliance engineering projects, demonstrating practical experience in cloud security, Infrastructure as Code, Compliance as Code, and automated evidence collection.
+</p>
+
+<ul>
+  <li>AWS & Google Cloud Security Controls</li>
+  <li>Terraform & Infrastructure as Code (IaC)</li>
+  <li>NIST 800-53 Control Mapping</li>
+  <li>Automated Compliance Evidence Collection</li>
+  <li>Security Control Validation</li>
+  <li>Compliance Automation</li>
+</ul>
+
+<a href="https://tikva-alayo-grc-portfolio.creativealbum19.chatgpt.site">
+  <img src="https://img.shields.io/badge/View_My_Interactive_Portfolio-0078D4?style=for-the-badge" alt="View My Interactive Portfolio">
+</a>
+
+<a href="https://github.com/TikvaAlayo/cgep-labs">
+  <img src="https://img.shields.io/badge/View_Source_Code-181717?style=for-the-badge&logo=github" alt="View Source Code">
+</a>
+
 
 [linkedin]: https://www.linkedin.com/in/tikva-alayo-danzinger-b3b906185/
 

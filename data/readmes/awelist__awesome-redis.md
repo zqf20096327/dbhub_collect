@@ -1,27 +1,30 @@
-# Awesome Redis [![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists)
+# Awesome Redis
 
-[![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) 
-[![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) 
-[![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) 
-[![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) 
-[![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ) <br />
-[![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) 
-[![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists)
+
+
+[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists) [![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ)
 
 > A curated list of tools, libraries, extensions, modules, GUI clients, and resources for Redis — the in-memory data store used for caching, vector search, pub/sub, streams, real-time apps, and AI workloads.
 
-## Contents
+## Table of Contents
 
 - [Core](#core)
 - [Clients](#clients)
-- [Modules & Extensions](#modules--extensions)
+  - [JavaScript / TypeScript](#javascript-typescript)
+  - [Python](#python)
+  - [Go](#go)
+  - [Rust](#rust)
+  - [Java](#java)
+- [Modules & Extensions](#modules-extensions)
 - [Vector Search](#vector-search)
 - [GUI Clients](#gui-clients)
 - [CLI Tools](#cli-tools)
-- [ORMs & Data Modeling](#orms--data-modeling)
-- [Caching & Queues](#caching--queues)
+- [ORMs & Data Modeling](#orms-data-modeling)
+- [Caching & Queues](#caching-queues)
 - [Learning Resources](#learning-resources)
 - [Related Awesome Lists](#related-awesome-lists)
+- [Contribute](#contribute)
+- [License](#license)
 
 ## Core
 
@@ -33,20 +36,25 @@
 ## Clients
 
 ### JavaScript / TypeScript
+
 - [redis](https://github.com/redis/node-redis) – Official Node.js client.
 - [ioredis](https://github.com/luin/ioredis) – Robust Redis client with cluster and sentinel support.
 
 ### Python
+
 - [redis-py](https://github.com/redis/redis-py) – Official Python client.
 - [aioredis](https://github.com/aio-libs/aioredis-py) – Async Redis client for Python.
 
 ### Go
+
 - [go-redis](https://github.com/redis/go-redis) – Official Go client.
 
 ### Rust
+
 - [redis-rs](https://github.com/redis-rs/redis-rs) – Rust client for Redis.
 
 ### Java
+
 - [Jedis](https://github.com/redis/jedis) – Java Redis client.
 - [Lettuce](https://github.com/lettuce-io/lettuce-core) – Scalable Java Redis client with async support.
 
@@ -118,4 +126,4 @@ Pull requests that do not adhere to the contribution guidelines may be closed.
 
 ## License
 
-[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg)](http://creativecommons.org/licenses/by-sa/4.0/)
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)

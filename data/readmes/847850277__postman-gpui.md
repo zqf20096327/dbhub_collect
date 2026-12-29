@@ -8,12 +8,11 @@ with a **Git-native, AI-friendly Flow toolchain for HTTP + SQL end-to-end (E2E) 
 [Download for macOS, Windows & Linux](https://github.com/847850277/postman-gpui/releases) · [Installation](docs/installation.md) · [MCP Quick Start](#connect-an-mcp-client) · [中文](README-zh.md)
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/tour-en-static.svg">
-  <img src="assets/readme/tour-en.svg" alt="Interface tour: Home, HTTP, Body, History, Search, Environments, cURL, Save, Cookies, Shortcuts, layouts and Flows">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/tour-en-poster.png">
+  <img src="assets/readme/tour-en.gif" alt="Interface tour: Home, HTTP, Body, History, Search, Environments, cURL, Save, Cookies, Shortcuts, layouts and Flows">
 </picture>
 
-*The tour uses sample data. Published builds may lag behind [the source](https://github.com/847850277/postman-gpui).
-Check your version’s release notes and build metadata. See the [release runbook](docs/releasing.md).*
+[HD MP4](assets/readme/tour-en.mp4) · *The tour uses sample data. Published builds may lag behind [the source](https://github.com/847850277/postman-gpui). Check your version’s release notes and build metadata. See the [release runbook](docs/releasing.md).*
 
 - **Native GPUI desktop** — Get fast, interactive HTTP debugging without Electron overhead.
   Build and run Flows in the visual editor, then inspect each step’s timing and response.
@@ -50,10 +49,18 @@ You can also [install with Cargo](docs/installation.md#install-with-cargo) or
 In GitHub Actions, use [setup-postman-g](docs/installation.md#github-actions).
 Run `postman-g --help` to check the installation.
 
-## HTTP → SQL → HTTP in 20 lines
+## HTTP → SQL → HTTP in 24 lines
 
-Take `order_id` from the checkout response, assert that SQLite has exactly one invoice
-for that order, then reuse the invoice number (`scalar`) to fetch it over HTTP.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/e2e-demo-poster.png">
+  <img src="assets/readme/e2e-demo.gif" alt="Codex validates a checkout Flow via postman-g mcp. The test checks the POST response, the SQLite invoice row and the GET response. A one-cent error fails CI.">
+</picture>
+
+[HD MP4 (23s)](assets/readme/e2e-demo.mp4) · Run backend E2E tests in CI. Chain HTTP requests, check responses with JSONPath and verify stored rows with parameterized SQL on SQLite, MySQL or PostgreSQL.
+
+Check that checkout returns `paid` and extract `order_id`. In SQLite, verify that the order has
+exactly one invoice with `status: issued` and `amount_cents: 4900`. Export its number as `invoice_no`,
+then fetch the invoice over HTTP and check that its order ID and status match.
 
 ```yaml
 schema_version: 2
@@ -62,20 +69,24 @@ flow:
   name: Verify checkout
   steps:
     - {id: checkout, kind: http, method: POST,
-       url: "https://shop.example/checkout",
-       checks: [{kind: status, equals: 201}],
+       url: "http://127.0.0.1:8080/checkout",
+       headers: [{name: Content-Type, value: application/json}],
+       body: {kind: json, value: {literal: {amount_cents: 4900}}},
+       checks: [{kind: status, equals: 201},
+                {kind: jsonpath, path: $.status, equals: {literal: paid}}],
        exports: [{name: order_id, path: $.order_id}]}
-    - id: invoice
-      kind: sql
-      datasource: db
-      dialect: sqlite
-      sql: SELECT number FROM invoices WHERE order_id = :id
-      params: {id: {step: checkout, output: order_id}}
-      assertions:
-        - {actual: {kind: row_count}, predicate: eq, expected: {literal: 1}}
+    - {id: invoice, kind: sql, datasource: db, dialect: sqlite,
+       sql: "SELECT number, status, amount_cents FROM invoices WHERE order_id = :id",
+       params: {id: {step: checkout, output: order_id}},
+       assertions: [{actual: {kind: row_count}, predicate: eq, expected: {literal: 1}},
+         {actual: {kind: cell, row: 0, column: status}, predicate: eq, expected: {literal: issued}},
+         {actual: {kind: cell, row: 0, column: amount_cents}, predicate: eq, expected: {literal: 4900}}],
+       exports: {invoice_no: {projection: {kind: cell, row: 0, column: number}}}}
     - {id: fetch, kind: http, method: GET,
-       url: {concat: ["https://shop.example/invoices/", {step: invoice, output: scalar}]},
-       checks: [{kind: status, equals: 200}]}
+       url: {concat: ["http://127.0.0.1:8080/invoices/", {step: invoice, output: invoice_no}]},
+       checks: [{kind: status, equals: 200},
+                {kind: jsonpath, path: $.order_id, equals: {step: checkout, output: order_id}},
+                {kind: jsonpath, path: $.status, equals: {literal: issued}}]}
 ```
 
 Save as `checkout.flow.yaml` and check all three steps without sending requests or opening a database.

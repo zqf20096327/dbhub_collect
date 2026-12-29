@@ -22,8 +22,11 @@ Building or embedding tinySQL requires Go **1.27.3 or newer**.
 go run ./cmd/tinysql -mode csv :memory: "SELECT 'hello' AS message;"
 ```
 
-See the [CLI guide](docs/cli-guide.md#run-a-script) for SQL files, output
-formats, and persistent databases.
+Try the [map viewport](demos/README.md#map-viewport) or
+[filtered vector retrieval](demos/README.md#filtered-vector-retrieval)
+examples in memory. Both include the expected rows. See the
+[CLI guide](docs/cli-guide.md#run-a-script) for script execution, output
+formats and persistent databases.
 
 ### Embed in a Go application
 
@@ -81,6 +84,7 @@ and the [language bindings guide](docs/language-bindings.md).
 | Write and inspect SQL | [SQL examples](demos/sql/showcase.sql), [function reference](https://simonwaldherr.github.io/tinySQL/docs/reference/functions.html), [query analyzer](docs/query-analyzer.md) |
 | Import, batch, and analyze data | [Supported file formats](docs/file-formats.md), [file queries](cmd/query_files/README.md), [cached inserts](docs/cached-inserts.md), [analytical snapshots](docs/analytical-snapshots.md) |
 | Store binary files and verify checksums | [BLOB storage, encoding and digest compatibility](docs/blob-vector-performance.md#images-audio-and-other-binary-files) |
+| Migrate local GIS and RAG stores | [SQLite content, FTS5 queries and binary embeddings](docs/sqlite-retrieval.md) |
 | Build a search or RAG pipeline | [BM25, vector search, and hybrid retrieval](docs/rag-guide.md) |
 | Persist and serve a database | [Storage modes and backups](docs/storage-guide.md), [HTTP/gRPC server](cmd/server/README.md) |
 | Validate scripts and operate a daemon | [SQL checks in CI](docs/cli-guide.md#run-a-script), [Admin flush and Prometheus metrics](cmd/tinysqld/README.md#http-api) |
@@ -115,7 +119,7 @@ internals, compatibility, and workload-specific benchmarks.
 - Use one writer process per database. [Server replicas](docs/cluster.md) are
   asynchronous; sharding, automatic failover, multi-primary writes, and
   distributed transactions are not supported.
-- Composite PRIMARY/UNIQUE/FOREIGN KEY, ATTACH/DETACH, VACUUM, partial indexes,
+- Composite UNIQUE and FOREIGN KEY constraints, ATTACH/DETACH, VACUUM, partial indexes,
   generated columns, and data-modifying CTE bodies are not supported. CHECK,
   `ON CONFLICT (target) DO UPDATE` and SAVEPOINT work, with the limits described
   in [SQL feature gaps](docs/sql-feature-gaps.md#constraints-upserts-and-savepoints).

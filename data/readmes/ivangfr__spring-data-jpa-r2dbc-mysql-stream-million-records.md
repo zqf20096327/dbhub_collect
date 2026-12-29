@@ -84,7 +84,7 @@ flowchart LR
     ./create-kafka-topics.sh
     ```
 
-  - To initialize the `MySQL` database and to create two `Kafka` topics:
+  - To initialize the `MySQL` database:
     ```bash
     ./init-mysql-db.sh 1M
     ```
@@ -177,7 +177,7 @@ Previously, during the [Start Environment](#start-environment) step, we initiali
 
 ### Streaming customer records
 
-In another terminal, call the following `curl` commands to trigger the streaming of customer records from `MySQL` to `Kafka`. At the end of the `curl` command, the total time it took (in seconds) to process will be displayed.
+In another terminal, call the following `curl` commands to trigger the streaming of customer records from `MySQL` to `Kafka`. At the end of the response, the total time taken (in seconds) will be displayed.
 
 We can monitor the number of messages and the messages themselves being streamed using [Kafdrop – Kafka Web UI](https://github.com/obsidiandynamics/kafdrop) at http://localhost:9001
 
@@ -200,27 +200,27 @@ We can monitor the number of messages and the messages themselves being streamed
 
 ### Sample 
 
-A sample simulation running the applications with Maven and using the `JConsole` tool:
+Below is a sample simulation running the applications with Maven and using the `JConsole` tool:
 
 - **streamer-data-jpa**
 
   _Naive implementation_
   ```text
-  Response Time: 44.655927s
+  Response Time: 48.816559s
   ```
-  ![jconsole-jpa-stream-naive](documentation/jconsole-jpa-stream-naive.jpg)
+  ![jconsole-jpa-stream-naive](documentation/jconsole-jpa-stream-naive.png)
 
   _Better implementation_
   ```text
-  Response Time: 46.709996s
+  Response Time: 64.304938s
   ```
-  ![jconsole-jpa-stream](documentation/jconsole-jpa-stream.jpg)
+  ![jconsole-jpa-stream](documentation/jconsole-jpa-stream.png)
 
 - **streamer-data-r2dbc**
   ```text
-  Response Time: 52.828097s
+  Response Time: 84.730880s
   ```
-  ![jconsole-r2dbc-stream](documentation/jconsole-r2dbc-stream.jpg)
+  ![jconsole-r2dbc-stream](documentation/jconsole-r2dbc-stream.png)
 
 ## Useful commands & links
 
@@ -249,12 +249,47 @@ A sample simulation running the applications with Maven and using the `JConsole`
   docker compose down -v
   ```
 
+## Running Tests
+
+- In a terminal and inside the `spring-data-jpa-r2dbc-mysql-stream-million-records` root folder, run the commands below:
+
+  - Both modules
+    ```bash
+    ./mvnw clean test
+    ```
+
+  - streamer-data-jpa
+    ```bash
+    ./mvnw clean test --projects streamer-data-jpa
+    ```
+
+  - streamer-data-r2dbc
+    ```bash
+    ./mvnw clean test --projects streamer-data-r2dbc
+    ```
+
+## Code Formatting
+
+- To check that the source code follows the formatting rules, run:
+  ```bash
+  ./mvnw spotless:check
+  ```
+
+- To fix formatting violations, run:
+  ```bash
+  ./mvnw spotless:apply
+  ```
+
 ## Cleanup
 
 To remove all Docker images created by this project, go to a terminal and, inside the `spring-data-jpa-r2dbc-mysql-stream-million-records` root folder, run the following script:
 ```bash
 ./remove-docker-images.sh
 ```
+
+## How to optimize PNG screenshots in documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
 
 ## Support
 

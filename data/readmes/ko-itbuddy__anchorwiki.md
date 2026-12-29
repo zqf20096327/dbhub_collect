@@ -6,11 +6,41 @@
 
 AI 에이전트는 대화가 초기화되거나 요약될 때마다 어제 정한 결정을 잊고, 비슷한 이름을 추측으로 이어 틀린 답을 내며, 같은 실수로 밤새 토큰을 태웁니다. 사람이 관리하는 위키는 다음 날부터 낡고, 클라우드 AI 코드 위키에는 사내 비공개 저장소를 올리기 어렵습니다.
 
-**AnchorWiki**는 **내 컴퓨터 안에서 정적 분석으로 여러 저장소의 코드·문서·티켓·화면·작업 일지를 하나로 잇고, 모든 답에 `파일:줄 번호·커밋 해시`를 걸어 주는 로컬 KAG 지식 베이스**입니다. 서버도, 벡터 DB도, 별도 API 키도 없습니다. 확인되지 않은 말에는 반드시 `미확인`이라고 적습니다.
+**AnchorWiki**는 **내 컴퓨터 안에서 정적 분석으로 여러 저장소의 코드·문서·티켓·화면·작업 일지를 하나로 잇고, 모든 답에 `파일:줄 번호·커밋 해시`를 걸어 주는 로컬 KAG(지식 증강 생성) 지식 베이스**입니다. 서버도, 벡터 DB도, 필수 API 키도 없습니다(선택형 저비용 Jev 분류기는 기본으로 공개 위키에서만 동작하며, 비공개 개인 위키는 사용자가 직접 허용하고 회사 위키는 `deny_kbs`로 최우선 차단할 수 있습니다). 확인되지 않은 말에는 반드시 `미확인`이라고 적습니다.
 
-## 60초 시작 — AI 플러그인으로 바로 쓰기 (권장)
+## 60초 시작 — 자동 설치 · 업데이트 · 깔끔 삭제 (Claude Code · Codex · Antigravity)
 
-저장소마다 AnchorWiki를 clone할 필요가 없습니다. 에이전트에 플러그인을 한 번만 설치하면 어느 프로젝트 폴더에서나 평소 말로 묻고, 교훈을 남기고, 변경 영향을 확인할 수 있습니다.
+한 줄 설치를 실행하면 `anc` CLI 설치와 동시에 내 컴퓨터에 초기화된 **Claude Code(`claude`), Codex CLI(`codex`), Antigravity(`agy`)**를 자동 감지해 **14개 스킬 · 5개 훅 · 서브에이전트 · 지시문**을 한 번에 설정합니다(Codex는 첫 설치 후 `/hooks` 1회 허용, 각 AI 도구 재시작).
+
+```sh
+# macOS · Linux 자동 설치 (CLI + Claude Code · Codex · Antigravity 플러그인·스킬·훅 자동 설정)
+curl -fsSL https://raw.githubusercontent.com/ko-itbuddy/anchorwiki/main/install.sh | sh
+
+# Windows (PowerShell) 자동 설치
+irm https://raw.githubusercontent.com/ko-itbuddy/anchorwiki/main/install.ps1 | iex
+
+# 파서 패키지 1회 준비
+anc install parsers --yes
+```
+
+설치 뒤에는 아래 세 명령으로 모든 AI 도구의 스킬·훅·플러그인을 한 번에 관리합니다.
+
+```sh
+anc self plugins --yes        # 설치된 AI 도구(claude·codex·agy) 플러그인·스킬·훅 자동 설치·동기화
+anc self update               # CLI + 모든 AI 도구 플러그인·훅·위키 pre-push 훅을 한 번에 최신 버전으로 업데이트
+anc self uninstall --dry-run  # 제거할 프로그램·플러그인·훅과 보존될 위키(KB)·일지·GitHub 자료 미리 보기 (--yes로 깔끔 제거)
+```
+
+**AI에게 그대로 시키기 (복사해서 붙여 넣기)**
+
+| 하고 싶은 일 | AI에게 보낼 문장 |
+|---|---|
+| **설치 · 자동 설정** | `macOS/Linux면 "curl -fsSL https://raw.githubusercontent.com/ko-itbuddy/anchorwiki/main/install.sh \| sh", Windows면 "irm https://raw.githubusercontent.com/ko-itbuddy/anchorwiki/main/install.ps1 \| iex" 를 실행해 AnchorWiki와 내 AI 도구(Claude Code, Codex, Antigravity) 플러그인·스킬·훅을 자동 설정하고, "anc install parsers --yes" 와 "anc doctor --no-lsp" 결과를 알려줘.` |
+| **업데이트** | `"anc self update" 와 "anc doctor --no-lsp" 를 실행해 AnchorWiki와 설치된 모든 AI 도구(Claude Code, Codex, Antigravity) 플러그인·스킬·훅을 최신 버전으로 맞추고 결과를 알려줘.` |
+| **깔끔 삭제** | `먼저 "anc self uninstall --dry-run" 으로 제거될 프로그램·AI 플러그인·훅 목록과 그대로 보존되는 내 위키(KB)·작업 일지·GitHub 자료를 보여 주고, 확인하면 "anc self uninstall --yes" 로 깔끔하게 제거해줘.` |
+
+<details>
+<summary><b>플러그인만 수동으로 개별 설치할 때</b></summary>
 
 ```sh
 # Claude Code
@@ -24,24 +54,20 @@ codex plugin add anchorwiki@anchorwiki-marketplace
 # Antigravity (agy) · Gemini CLI (압축을 푼 폴더 경로)
 agy plugin install <폴더>
 gemini extensions install <폴더>
-
-# 파서 패키지 1회 준비
-anc install parsers --yes
 ```
 
-자세한 설정과 주의점은 [AI 플러그인으로 설치하기](docs/guide/install.md#ai-플러그인으로-설치하기)에 있습니다.
+</details>
 
-**터미널 한 줄 설치 (macOS · Linux CLI)**
+자세한 설정과 주의점은 [설치 · 업데이트 · 삭제 가이드](docs/guide/install.md#ai-플러그인으로-설치하기)와 [스킬·훅·프롬프트 가이드](docs/guide/hooks-and-prompts.md)에 있습니다.
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/ko-itbuddy/anchorwiki/main/install.sh | sh
-```
+**두 가지 사용법**
 
-Windows는 현재 `git clone` + `uv`를 사용합니다. AI에게 설치를 맡기려면:
+| | 여는 방법 | 언제 쓰나 |
+|---|---|---|
+| 협업 세션 | `anc claude` / `anc codex` / `anc agy` | 위키를 만들고 고치고 검토할 때 |
+| 플러그인 | 일하던 폴더에서 AI 도구를 평소처럼 실행 | 내 코드에서 일하다가 위키에 묻거나 적을 때 |
 
-```text
-https://github.com/ko-itbuddy/anchorwiki 를 현재 폴더에 clone 하고, `uv run scripts/install.py --verify` 를 실행해 검증 결과를 한국어로 알려줘.
-```
+협업 세션은 [AnchorWiki 폴더에서 AI 도구 열기](docs/guide/open-ai.md)에서 설명합니다.
 
 <details>
 <summary><b>AI 없이 내장 쇼핑몰 예제로 5분 체험 · 실제 5단 출력 보기</b></summary>
@@ -86,7 +112,7 @@ AI 에이전트는 이 결과를 읽어 신뢰도 표시(`[confirmed:model]`, `[
 
 </details>
 
-## 핵심 1 · 화면에서 테이블까지 정적 근거 · 영향 추적 · 위키 간 연결
+## 핵심 1 · 화면에서 테이블까지 정적 근거(Provenance) · 영향 추적 · 위키 간 연결
 
 ```sh
 anc answer "check_refund_window 지우면 어디가 깨져?"
@@ -97,20 +123,22 @@ anc answer --every-kb "환불 규정이 뭐야?"
 anc link add rule.refund_api team-docs rule.refund_policy --rel refers_to
 ```
 
-- **화면 → API → 함수 → 테이블 연결:** 요청이 어느 서버의 어느 함수를 거쳐 어떤 테이블을 읽고 쓰는지 단계마다 근거를 겁니다.
-- **멀티홉 영향(`1b`) · `CRUD` · `NULL` 흐름(`1c`):** 지우거나 바꾸면 닿는 화면·API·예약 작업·큐와 열이 빌 때의 전파 경로까지 정적으로 추적합니다.
-- **추측 금지 & 변경 즉시 감지(`4b`):** 이름이 비슷하다고 잇지 않고 못 이은 곳은 `gap`으로 남깁니다. 원본이 바뀌면 AI 호출 0회로 SHA-256을 대조해 옛 내용과 지금 내용을 나란히 보여 줍니다.
+- **화면 → API → 함수 → 테이블 연결:** 요청이 어느 서버의 어느 함수를 거쳐 어떤 테이블을 읽고 쓰는지 단계마다 결정론적 인용(Deterministic Citation)으로 근거를 겁니다.
+- **멀티홉 영향(`1b`) · `CRUD` · `NULL` 흐름(`1c`):** 지우거나 바꾸면 닿는 저장소 간 영향 그래프(Cross-Repo Impact Graph / 변경 파급 범위, 화면·API·예약 작업·큐)와 열이 빌 때의 전파 경로까지 정적으로 추적합니다.
+- **추측 금지 & 변경 즉시 감지(`4b`):** 이름이 비슷하다고 잇지 않고 못 이은 곳은 `gap`으로 남깁니다(환각 방지 그라운딩). 원본이 바뀌면 AI 호출 0회로 SHA-256을 대조해 정적 드리프트 감지(Static Drift Detection)로 옛 내용과 지금 내용을 나란히 보여 줍니다.
 - **위키 간 연결 (`anc link`):** 상대 위키 원문을 복사하지 않고 고유 `kb.id`로 `refers_to`/`same_as` 연결을 관리하며, `C20_links`가 `same`·`changed`·`gone`·`unchecked` 상태를 감시합니다. GitHub·GitLab·사내 Git이 섞이거나 이름이 겹쳐도 `--as <별칭>`으로 충돌 없이 잇습니다.
 - **외부 도구 & 보안 경계:** Figma·Confluence·Jira를 함께 잇습니다. AnchorWiki 프로그램 자체는 코드를 외부로 보내지 않으며, AI 에이전트로 질문할 때만 읽은 내용이 그 AI 제공사 약관을 따라 전송됩니다.
+- **선택형 키워드 분류기 (Jev, 기본 꺼짐):** 색인·조회·영향 추적·변경 감지·점검은 모두 API 키 없이 로컬에서 끝납니다. 기본 `use = "jev"`는 **공개(`public`) 위키**의 키워드 매핑(`anc words --ask`)만 허용하고, 개인 비공개 위키는 사용자가 가드로 보호되는 `keyword-chooser.toml`에 `allow_private = true` 또는 `allow_kbs = ["<이름>"]`으로 직접 opt-in할 때만 씁니다(회사 위키는 `deny_kbs`로 최우선 차단, 이름의 단어와 키워드 이름만 전송, 코드·경로·본문 제외). 자세한 내용: [Jev 분류기](docs/reference.md#선택형-키워드-분류기-jev)
+- **분야·제외 필터, 실행 상태, 깔끔한 제거:** `anc query`/`anc answer`에서 `--category`/`--only`, `--exclude-category`, `--exclude-source`로 원하는 영역만 빠르게 거르고, 플러그인 훅이 `SessionStart` 배너와 `anc`/`kb-*` 실행 상태·소요 시간을 보여 줍니다. `anc self uninstall --dry-run`으로 플러그인·훅·캐시·LSP를 정리할 때도 위키·작업 일지·GitHub 자료는 절대 지우지 않습니다.
 
 ## 핵심 2 · 틀린 길로 밤새지 않는 자가 발전 루프 (`anc log`)
 
-**잘못된 방향으로 밤새 수십만 토큰을 태우는 것보다, 시작 전 0.5초·수백 토큰으로 맞는 길을 짚고 가는 편이 훨씬 싸고 빠릅니다.**
+**잘못된 방향으로 밤새 수십만 토큰을 태우는 것보다, 시작 전에 맞는 길을 짚고 가는 편이 훨씬 싸고 빠릅니다.**
 
 | 교훈 없이 작업할 때 | `anc log` 자가 발전 루프와 함께할 때 |
 |---|---|
-| 1. 토큰을 아낀다며 지난 실수를 안 보고 바로 착수 | 1. 시작 전 `anc log lessons --files <수정 파일>` **0.5초·수백 토큰** 호출 |
-| 2. 이미 겪었던 환경·예외 함정을 다시 밟음 | 2. **지금 만지는 파일에 걸린 교훈 최대 3줄**만 정확히 주입 |
+| 1. 토큰을 아낀다며 지난 실수를 안 보고 바로 착수 | 1. 시작 전 `anc log lessons --files <수정 파일>` 호출 |
+| 2. 이미 겪었던 환경·예외 함정을 다시 밟음 | 2. **지금 만지는 파일에 걸린 교훈만 원문 그대로**(원본 위치·전체 가운데 몇 건인지·클러스터 승격) 정확히 주입(컨텍스트 엔지니어링) |
 | 3. 틀린 가설로 밤새 돌며 시간·토큰을 날리고 원복 | 3. 첫 턴부터 맞는 방향으로 진행해 재작업 차단 |
 
 ```sh
@@ -122,7 +150,7 @@ anc log ask --when 7d
 anc log share <id> --to @team-lessons
 ```
 
-시키지 않아도 수정 요청·반복 실패를 즉시 기록하고, 적은 세션이 스스로 확정하지 못하도록 독립 검토를 거치며, 교훈을 적은 뒤 코드가 바뀌면 낡았다고 경고합니다. 기존 확정 교훈을 덮어쓰지 않고 `--corrects`로 제안합니다. 자세한 내용: [작업 일지와 교훈](docs/work-log.md)
+시키지 않아도 수정 요청·반복 실패를 즉시 기록하고, 적은 세션이 스스로 확정하지 못하도록 멀티에이전트 적대적 검증(독립 검토)을 거치며, 교훈을 적은 뒤 코드가 바뀌면 낡았다고 경고합니다. 사용자가 적거나 확정한 교훈은 사용자의 말 없이는 뒤집히지 않습니다(`--corrects`와 `--said`). 자세한 내용: [작업 일지와 교훈](docs/work-log.md)
 
 ## 다른 위키·코드 지식 도구와 비교
 
@@ -133,7 +161,7 @@ anc log share <id> --to @team-lessons
 | **근거·환각 통제** | 수동 링크 | 추측 혼재 가능 | "근처" 청크 제시 | 프롬프트 의존 | **`파일:줄·커밋` 고정 + `미확인`/`gap` 분리** |
 | **변경 다음 날 신선도** | 즉시 낡음 | 재색인 전 옛 설명 | 구/신 청크 혼재 | 직접 수정 전까지 유지 | **AI 0회 SHA-256 비교·옛/새 나란히 대조** |
 | **다중 레포·티켓·화면** | 문서만 분리 | 단일 레포 중심 | 코드 청크 위주 | 폴더 메모 위주 | **다중 Git + Figma·Confluence·Jira 통합** |
-| **교훈·자가 발전** | 수동 정리 | 없음 | 없음 | 파일 비대화·토큰 급증 | **`anc log` 파일별 3줄 호출·유통기한 경고** |
+| **교훈·자가 발전**(에피소드·절차 기억) | 수동 정리 | 없음 | 없음 | 파일 비대화·토큰 급증 | **`anc log lessons` 맞는 교훈을 원문 그대로, 안 보여 준 개수까지·유통기한 경고** |
 
 **정직한 선택 기준**
 - **잘 맞는 곳:** 여러 저장소·정책 문서·티켓을 AI 에이전트와 매일 정확히 조회하고 검증하는 팀.
@@ -143,9 +171,9 @@ anc log share <id> --to @team-lessons
 
 1. [팀 지식 베이스 시작하기](docs/guide/start-a-team-kb.md) · 2. [저장소 연결·지도 그리기](docs/guide/connect-repositories.md) · 3. [빈 곳 채우기](docs/guide/fill-gaps.md) · 4. [물어보기](docs/guide/ask.md) · 5. [바뀐 뒤에 맞추기](docs/guide/update.md)
 6. [답에 붙는 표시 읽기](docs/guide/badges.md) · 7. [다른 도구에서 옮겨 오기](docs/guide/import-items.md) · 8. [위키 나누기 vs 하나로 묶기](docs/guide/one-wiki-or-many.md)
-9. [작업 일지와 교훈](docs/work-log.md) · 10. [회사 환경·Git 서비스별 보안 설정](docs/guide/company-security.md) · 11. [대용량 파일·클라우드 저장소 (git-annex · S3 · NCP · Drive)](docs/guide/large-files.md)
+9. [작업 일지와 교훈](docs/work-log.md) · 10. [회사 환경·Git 서비스별 보안 설정](docs/guide/company-security.md) · 11. [대용량 파일·클라우드 저장소 (git-annex · S3 · NCP · Drive)](docs/guide/large-files.md) · 12. [스킬·훅 동작과 실전 프롬프트 가이드](docs/guide/hooks-and-prompts.md)
 
-더 자세한 규격: [자세한 설정](docs/reference.md) · [아키텍처](docs/architecture.md) · [RAG vs CAG vs KAG](docs/rag-vs-cag-vs-kag.md) · [변경 기록](CHANGELOG.md) · [기여하기](CONTRIBUTING.md)
+더 자세한 규격: [자세한 설정](docs/reference.md) · [아키텍처](docs/architecture.md) · [RAG vs CAG vs KAG](docs/rag-vs-cag-vs-kag.md) · [변경 기록](https://github.com/ko-itbuddy/anchorwiki/blob/main/CHANGELOG.md) · [기여하기](CONTRIBUTING.md)
 
 <details>
 <summary><b>필요한 것 · 언어 서버 · 검증 범위</b></summary>
@@ -215,9 +243,9 @@ erDiagram
   }
   evidence {
     text row_key PK "무엇의 근거인지"
+    integer seq PK "몇 번째 근거"
+    text kind "근거의 종류"
     text source FK "어느 소스에서"
-    text locator_json "파일과 줄"
-    text anchor_json "커밋이나 버전, 원문 해시"
   }
   review {
     text row_key PK "무엇을 봤는지"
@@ -233,7 +261,9 @@ erDiagram
 
 <!-- /tables -->
 
-원본은 Git에 저장하는 `dumps/*.sql` 텍스트이고, 검색용 `kb.db`(SQLite)는 각 컴퓨터에서 이 파일로 다시 만듭니다. 원문 전체는 Git에 올라가지 않으며 위치·해시·요약만 공유됩니다.
+팩의 종류마다 그 종류의 표가 따로 있어, 종류마다 다른 값은 JSON 한 칸이 아니라 값마다 칸 하나에 둡니다. 팩이 모르는 값은 그런 값을 위한 표에 들어갑니다.
+
+원본은 Git에 저장하는 `dumps/*.sql`(`sqldump-6`, JSON 컬럼 0개) 텍스트이고, 검색용 `kb.db`(SQLite)는 각 컴퓨터에서 이 파일로 다시 만듭니다. 모든 조회는 헥사고날 `StorePort`를 거치며 기본으로 상주 데몬 없는 로컬 SQLite(커버링 인덱스·배치 `IN` 페칭)를 쓰고, 도메인·애플리케이션 로직을 바꾸지 않고 외부 RDBMS 어댑터를 연결할 수 있습니다. 원문 전체는 Git에 올라가지 않으며 위치·해시·요약만 공유됩니다.
 
 </details>
 

@@ -26,8 +26,8 @@ visitor can actually read today. People operate this repository and agents
 write its code.
 
 - **Every change passes gates before it lands.** Change profiling and
-  heavy-tier admission, coverage regression, property laws, a JSDoc ratchet,
-  secrets and security scans, SAST
+  heavy-tier admission, coverage regression, property laws, compiled code
+  examples, secrets and security scans, SAST
   ([`.github/workflows/check.yml`](.github/workflows/check.yml)). Ratchets
   only tighten.
   In October 2026 that let 900+ agent-authored PRs merge to `main`, up from
@@ -114,9 +114,8 @@ Honest status, not a launch deck.
 
 The north star is **Prose-to-Proof in front of Tom**: a real attorney doing
 real work in a shipped surface. Priority lives in
-[`docs/ROADMAP.md`](docs/ROADMAP.md). Packet lifecycle lives in each tracked
-`goals/<slug>/ops/manifest.json`; `bun run beep goals index` renders the local,
-untracked portfolio view.
+[`docs/ROADMAP.md`](docs/ROADMAP.md). Each goal's status is the first
+line of its `goals/<slug>/SPEC.md`.
 
 ---
 
@@ -201,12 +200,11 @@ and the [reference workspace runbook](docs/runbooks/reference-workspace.md).
 
 There is a `goals/` directory. There is an `explorations/` directory.
 
-I use agents to write packets for agents to implement. The agent researches.
-The agent writes the plan. The agent executes. The agent reflects. The
-reflection improves the next packet.
+I use agents to write goals for agents to implement. The agent researches.
+The agent writes the plan. The agent executes. Then the goal is deleted.
 
 ```txt
-explorations/   fuzzy front end
+explorations/   loose ideas
 goals/          the things we actually committed to, deleted once done
 ```
 
@@ -215,8 +213,8 @@ If this concerns you, remember: the alternative was me doing it manually at
 every PR are for.
 
 Shipping that recursion without lying to git is
-[`bun run beep yeet`](packages/tooling/tool/cli/README.md). Feature branch.
-Proof. PR. Hosted checks. No `wip` on `main`.
+[`bun run beep pr`](packages/tooling/tool/cli/README.md). Feature branch.
+Push. PR. Hosted checks. No `wip` on `main`.
 
 ---
 
@@ -227,7 +225,7 @@ read, and the onboarding doc, not a four-command fantasy.
 
 ```bash
 bun install
-bun run beep yeet verify          # the real quality bar
+bun run check                     # types; CI holds the real quality bar
 bun run beep create-package --help # how a workspace package starts
 ```
 
@@ -256,7 +254,7 @@ Binding law: [`standards/ARCHITECTURE.md`](standards/ARCHITECTURE.md).
    does not type-check.
 4. **Search live source before inventing a helper.** The symbol you want is
    probably already named.
-5. **Publish through Yeet.** `main` is PR-only.
+5. **Publish with `beep push` and `beep pr`.** `main` is PR-only.
 
 Human contribution and vulnerability reporting:
 [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md).
@@ -265,7 +263,7 @@ Agent law: [`AGENTS.md`](AGENTS.md).
 First-party work lives under `packages/`, `apps/`, `goals/`,
 `explorations/`, `standards/`, and the authored `docs/` tree. The gitignored
 `.repos/` links point at a reference workspace that
-`bun run beep refs provision` sets up; see
+`machine-tools refs provision --checkout .` sets up; see
 [`docs/runbooks/reference-workspace.md`](docs/runbooks/reference-workspace.md).
 
 ---

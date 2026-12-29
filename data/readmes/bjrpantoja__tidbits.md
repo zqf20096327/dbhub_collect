@@ -80,10 +80,6 @@ npx firebase-tools deploy --only hosting
 - There is no text search.
 - There are no automated tests.
 
-## How it was made
-
-Designed and directed by Bianca Pantoja, and built with [Claude Code](https://claude.com/claude-code).
-
 ## License
 
 [MIT](LICENSE)

@@ -191,8 +191,11 @@ Get them from **[GitHub Releases](https://github.com/BerryUIKI/Omera/releases/la
 | **Linux** | x86_64 | Debian | `Omera_<version>_amd64.deb` |
 | **Linux** | x86_64 | RPM | `Omera-<version>-1.x86_64.rpm` |
 | **Browser** | Chrome / Edge | Extension | `omera-capture-<version>.zip` |
+| **Windows** | x86_64 | CLI | `omera-cli-<version>-windows-x64.zip` |
+| **macOS** | Apple Silicon (arm64) | CLI | `omera-cli-<version>-macos-aarch64.zip` |
+| **Linux** | x86_64 | CLI | `omera-cli-<version>-linux-x64.zip` |
 
-The matrix covers Windows x64, macOS Apple Silicon and Linux x64. Intel macOS and a portable ZIP are not published. The capture extension is packaged separately from the installer and keeps its own manifest version.
+The matrix covers Windows x64, macOS Apple Silicon and Linux x64. Intel macOS and a portable ZIP are not published. The capture extension is packaged separately from the installer and keeps its own manifest version. The `omera-cli` archives carry the CLI binary and `LICENSE`, are signed with the same `.minisig` key as the installers, and are not bundled by the desktop installer; see [docs/CLI.md](docs/CLI.md#release-archives) for the MCP configuration path on each platform.
 
 ---
 
@@ -229,14 +232,16 @@ The site under `site/` is plain HTML and CSS on the same token layer as the appl
 
 ## Roadmap
 
-<a href="docs/screenshots/roadmap_status_dark.svg#gh-dark-mode-only"><img alt="Omera roadmap at 1.0.0: eighteen milestones complete, two in progress. Milestone 23 shipped the 1.0 identity; reference to generation was deferred past 1.0.0." src="docs/screenshots/roadmap_status_dark.svg" width="100%"></a>
-<a href="docs/screenshots/roadmap_status_light.svg#gh-light-mode-only"><img alt="Omera roadmap at 1.0.0: eighteen milestones complete, two in progress. Milestone 23 shipped the 1.0 identity; reference to generation was deferred past 1.0.0." src="docs/screenshots/roadmap_status_light.svg" width="100%"></a>
+<a href="docs/screenshots/roadmap_status_dark.svg#gh-dark-mode-only"><img alt="Omera roadmap after 1.1.1: twenty milestones complete, two in progress. Milestone 25 added desktop multi-library switching on main; reference to generation was deferred past 1.0.0." src="docs/screenshots/roadmap_status_dark.svg" width="100%"></a>
+<a href="docs/screenshots/roadmap_status_light.svg#gh-light-mode-only"><img alt="Omera roadmap after 1.1.1: twenty milestones complete, two in progress. Milestone 25 added desktop multi-library switching on main; reference to generation was deferred past 1.0.0." src="docs/screenshots/roadmap_status_light.svg" width="100%"></a>
 
-**Shipped.** 1.1.0 on 2026-12-25 (CLI and MCP access, Milestone 24). 1.0.0 shipped on 2026-12-13; eighteen milestones are complete and Milestone 24 adds the CLI/MCP surface.
+**Shipped.** 1.1.1 on 2026-12-26 (native macOS window chrome). 1.1.0 shipped on 2026-12-25 with CLI and MCP access (Milestone 24), and 1.0.0 shipped on 2026-12-13.
+
+**On `main`, unreleased.** Milestone 25, desktop multi-library switching: list, create, register, switch and remove libraries, with per-library thumbnail, backup and cloud state.
 
 **Open.** Milestone 15 (video) is code complete and waits on real-media validation. Milestone 17 (ComfyUI studio) has pipeline depth left.
 
-**Next.** Milestones 18 and 19 follow the release — the LAN web companion and colour analytics — with colour analytics first, because Eagle palettes are already captured on import. *Reference to generation* joins them.
+**Next.** Milestone 26 is the single-writer team workflow (remote roots, read-only linked folders, `omera-cli` release assets, curation in portable manifests); Milestone 27 is long-term team studio collaboration with accounts and permissions. Milestones 18 and 19 — the LAN web companion and colour analytics — and *reference to generation* follow; see [TEAM_LIBRARIES_AND_COLLABORATION_PLAN.md](docs/TEAM_LIBRARIES_AND_COLLABORATION_PLAN.md).
 
 [Full checklist →](docs/ROADMAP.md)
 

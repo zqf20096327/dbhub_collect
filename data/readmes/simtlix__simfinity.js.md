@@ -46,19 +46,20 @@ For builds and hosting, see the [website maintainer guide](docs/.vitepress/READM
   - [Embedded vs Referenced Relationships](#embedded-vs-referenced-relationships)
   - [Querying Relationships](#querying-relationships)
 - [Validations](#-validations)
-  - [Field-Level Validations](#field-level-validations)
+  - [Field-Level Validations](#field-level-validations-manual)
   - [Type-Level Validations](#type-level-validations)
   - [Custom Validated Scalar Types](#custom-validated-scalar-types)
   - [Custom Error Classes](#custom-error-classes)
 - [Optimistic concurrency](#optimistic-concurrency)
 - [State Machines](#-state-machines)
-- [Controllers & Lifecycle Hooks](#️-controllers--lif
+- [Controllers & Lifecycle Hooks](#️-controlle
 
 [...截断...]
 
-ecycle-hooks)
+rs--lifecycle-hooks)
   - [Hook Parameters](#hook-parameters)
   - [After-commit callbacks](#after-commit-callbacks)
+  - [Entity change subscriptions](#entity-change-subscriptions)
 - [Query Scope](#-query-scope)
   - [Overview](#overview)
   - [Defining Scope](#defining-scope)
@@ -67,7 +68,7 @@ ecycle-hooks)
   - [Scope for Get By ID Operations](#scope-for-get-by-id-operations)
   - [Scope Function Parameters](#scope-function-parameters)
 - [Authorization](#-authorization)
-  - [Quick Start](#quick-start-1)
+  - [Quick Start](#quick-start)
   - [Permission Schema](#permission-schema)
   - [Rule Helpers](#rule-helpers)
   - [Policy Expressions (JSON AST)](#policy-expressions-json-ast)
@@ -124,4 +125,4 @@ ecycle-hooks)
 npm install @simtlix/simfinity-js graphql@^16.11.0 mongoose@^9.13.4
 ```
 
-**Prerequisites**: Simfinity.js requires `mongoose` and `graphql` as peer dependencies. Keep them within the ranges above so your application and Simfinity share a single Mongoose and GraphQL instan
+**Prerequisites**: Simfinity.js requires `mongoose` and `graphql` as peer dependencies. Keep them within the ranges above so your

@@ -38,6 +38,7 @@ Antares is still under active development and new features arrive with every rel
 - Create, edit and delete databases, schemas and tables, including indexes, foreign keys, check constraints and comments.
 - Manage views (and PostgreSQL materialized views), triggers, stored procedures, functions and scheduled events.
 - See the tables of a schema and their relations in a diagram.
+- Compare the structure of two schemas, also of different connections, see what would lose data, check which rows would stop the changes and generate the script that makes them equal.
 - Import and export SQL dumps.
 - Manage the users of the server and their privileges (all engines except SQLite).
 - Generate large amounts of fake data to fill tables for testing.
@@ -226,6 +227,9 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center"><a href="https://devlion.co/"><img src="https://avatars.githubusercontent.com/u/23627990?v=4?s=100" width="100px;" alt="Kiril Goldenshteyn"/><br /><sub><b>Kiril Goldenshteyn</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=kirildevlion" title="Code">💻</a></td>
       <td align="center"><a href="https://github.com/DaniilPak"><img src="https://avatars.githubusercontent.com/u/101089638?v=4?s=100" width="100px;" alt="I'am"/><br /><sub><b>I'am</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=DaniilPak" title="Code">💻</a></td>
       <td align="center"><a href="https://alanchan-io.github.io/"><img src="https://avatars.githubusercontent.com/u/296804560?v=4?s=100" width="100px;" alt="Alan Chan"/><br /><sub><b>Alan Chan</b></sub></a><br /><a href="#translation-alanchan-io" title="Translation">🌍</a></td>
+      <td align="center"><a href="https://github.com/wycoding"><img src="https://avatars.githubusercontent.com/u/26541259?v=4?s=100" width="100px;" alt="waya"/><br /><sub><b>waya</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=wycoding" title="Code">💻</a></td>
+      <td align="center"><a href="https://claniel.me/"><img src="https://avatars.githubusercontent.com/u/63687337?v=4?s=100" width="100px;" alt="Claniel"/><br /><sub><b>Claniel</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=Claniel" title="Code">💻</a></td>
+      <td align="center"><a href="https://github.com/baimocn"><img src="https://avatars.githubusercontent.com/u/268815273?v=4?s=100" width="100px;" alt="baimo"/><br /><sub><b>baimo</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=baimocn" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>

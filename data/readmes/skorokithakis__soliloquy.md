@@ -1,5 +1,7 @@
 # Soliloquy
 
+[![Vibe-coded: 6 out of 10](https://skorokithakis.github.io/viberater/keys/6.svg)](https://skorokithakis.github.io/viberater/)
+
 A small, lightweight, private forum for work discussions and friendly chats.
 
 Soliloquy is made for long-form discussion: long posts, long replies and deep

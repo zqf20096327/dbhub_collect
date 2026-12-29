@@ -15,7 +15,7 @@
 
 <br>
 
-Self-hosted notes with the layout and habits of Google Keep: quick notes, checklists, labels, colours and images. It installs on phones as a web app (PWA), works fully offline and syncs between devices within moments when online. One small server keeps everything in one directory, so a backup is a copy of that directory.
+Self-hosted notes inspired by Google Keep: quick notes, checklists, labels, colours and images. It installs on phones as a web app (PWA), works fully offline and syncs between devices within moments when online. One small server keeps everything in one directory, so a backup is a copy of that directory.
 
 > **Note:** K-Notes is heavily vibe-coded: most of its code was written with an AI assistant and only partly reviewed by a human. It is fine for everyday notes, but it is not recommended for critical systems or anywhere lost or wrong data could cause harm. Keep backups.
 
@@ -235,7 +235,7 @@ People can then pick it under Settings → Profile.
 
 ## Development
 
-You need Python 3.14 with [uv](https://docs.astral.sh/uv/), Node 26 with pnpm 12, [just](https://just.systems/) and Docker.
+You need Python 3.15 with [uv](https://docs.astral.sh/uv/), Node 26 with pnpm 12, [just](https://just.systems/) and Docker.
 
 ```sh
 just setup                                       # install dependencies of both sides
@@ -256,6 +256,18 @@ Open http://localhost:5173 exactly: `127.0.0.1` is a different address to the br
 
 How it is built and why is described in [docs/SPEC.md](docs/SPEC.md). See [CONTRIBUTING.md](CONTRIBUTING.md) before sending changes.
 
+## Third-party software
+
+K-Notes is built on open-source libraries and the Geist typeface. Their licenses and copyright notices are listed in the app under Settings → About → Third-party notices, and at `/third-party-notices.txt` on every instance. The list is generated when the image is built.
+
+## Security
+
+Please report vulnerabilities privately, not in public issues. How to do it is described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT, see [LICENSE.md](LICENSE.md).
+
+<br>
+
+<sub>K-Notes is an independent project inspired by Google Keep. It is not affiliated with, endorsed by or sponsored by Google. Google Keep is a trademark of Google LLC.</sub>

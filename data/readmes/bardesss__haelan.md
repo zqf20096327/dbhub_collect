@@ -22,16 +22,15 @@ package, the image and the command are all `haelan`.
      page is built from. Do not edit between the markers by hand: a test regenerates this and fails
      when it disagrees. -->
 <!-- screenshots:start -->
-![The Hælan dashboard on a past day, Wednesday 2 September: a line of what is worth noting, a skin temperature well above the usual; the night's time asleep, its sleep stages and the seven nights up to it against your usual, beside a recovery score between resting heart rate and HRV gauges; the day's steps, active minutes and heart rate, beside the week's totals and averages.](assets/screenshots/dashboard.png)
+![The Hælan dashboard on a past day, Wednesday 2 September: a line of what is worth noting, a skin temperature well above the usual; the night's time asleep, its sleep stages and the seven nights up to it against your usual, beside a recovery score between resting heart rate and HRV gauges; the day's steps, active minutes, distance, active energy, zone minutes and heart rate, beside the week's totals and averages.](assets/screenshots/dashboard.png)
 
 ![The Activity page for August: the month's average daily steps against the usual for a month, with how many days were usual, higher or lower and the busiest day, above active minutes per week, distance, floors and active energy, each against its own usual, and active minutes per day by intensity.](assets/screenshots/activity.png)
 
 <sub>Dashboard and Activity above; [One night](assets/screenshots/night.png),
 [One workout](assets/screenshots/workout.png), [Records](assets/screenshots/records.png),
 [Recovery](assets/screenshots/recovery.png), [Health](assets/screenshots/health.png),
-[Logbook](assets/screenshots/logbook.png), [Sources](assets/screenshots/sources.png) and
-[Phone glance](assets/screenshots/android-glance.png) as well. All ten show generated data, not
-anybody's real health history.</sub>
+[Logbook](assets/screenshots/logbook.png) and [Sources](assets/screenshots/sources.png) as well. All
+nine show generated data, not anybody's real health history.</sub>
 <!-- screenshots:end -->
 
 ## What it does
@@ -73,9 +72,10 @@ A few people on one instance, each with their own account, their own sources and
 admin invites them. In the app nobody sees another person's health data, the admin included; whoever
 runs the machine can open the database.
 
-### Eighteen typed tools for an AI agent
+### Twenty-one typed tools for an AI agent
 
-An agent you choose can read one person's data over [MCP](TOOLS.md), and cannot write. It connects
+An agent you choose can read one person's data over [MCP](TOOLS.md), and cannot write. Ask it how
+your health is doing over any period, or start from one of four ready-made questions. It connects
 with a token you create under **Settings -> AI access**, which expires after 30, 90 or 365 days.
 Whatever the agent reads goes to the company that runs its model.
 
@@ -145,7 +145,7 @@ builds a Debian container without Docker. Run it on the Proxmox VE host:
 
 <!-- x-release-please-start-version -->
 ```
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/bardesss/haelan/v2.31.0/proxmox/ct/haelan.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/bardesss/haelan/v2.35.0/proxmox/ct/haelan.sh)"
 ```
 <!-- x-release-please-end -->
 
@@ -155,10 +155,26 @@ reports are welcome in [#232](https://github.com/bardesss/haelan/issues/232).
 
 ## The Android companion app
 
-The app reads Health Connect on the phone and sends the readings to your instance. It opens on the
-same overview as the web dashboard, and shows the last one it saw when the instance is out of reach.
-Use it instead of Google, or beside it: a workout that arrives both ways is shown once. It is also
-the only way a workout's route gets in, because Google's API does not return one.
+The app reads Health Connect on the phone and sends the readings to your instance. The dashboard,
+sleep, recovery, activity, health, weight, body age, nutrition, the logbook and the records each
+have a compact page in the app. The settings, the status of your sources and all the detail of a
+page open as the website's page inside it. When the instance is out of reach, the app's own pages
+show the last figures they saw. Use it instead of Google, or beside it: a workout that arrives both
+ways is shown once. It is also the only way a workout's route gets in, because Google's API does not
+return one.
+
+<!-- Written by `pnpm readme:screenshots`, like the block at the top. -->
+<!-- app-screenshots:start -->
+<p>
+  <img src="assets/screenshots/android-dashboard.png" width="200" alt="The app's dashboard: a week of days to choose from, a recovery score well below the usual with HRV and resting heart rate, a skin temperature worth noting, last night's time asleep with its stages, and the day's steps beside the six days before it. A button to log something sits over a bar with Dashboard, Sleep, Recovery, Activity and More.">
+  <img src="assets/screenshots/android-sleep.png" width="200" alt="Last night in the app: 7 hours 50 minutes asleep, above the usual, beside the six nights before it, then the sleep stages from 23:22 to 07:30 with the time in deep sleep, light sleep, REM and awake, each against its usual range.">
+  <img src="assets/screenshots/android-activity.png" width="200" alt="One walk in the app: its route drawn over streets, houses and a park, as it looks once an admin has turned the map on, a pace of 11:55 per kilometre, slower than the usual, beside the walks before it, then distance, time, heart rate and load, each against its usual range.">
+  <img src="assets/screenshots/android-logbook.png" width="200" alt="The Logbook in the app: a week of days to choose from, five faces for how the day felt with Good marked, and a chip for each kind of event, such as travel, alcohol and sauna, with Caffeine counted once.">
+</p>
+
+<sub>Dashboard, Sleep, One activity and Logbook. All four show generated data, not anybody's real
+health history. The streets under a route are off until an admin turns the map on.</sub>
+<!-- app-screenshots:end -->
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%7B%22id%22%3A%22com.haelan.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fbardesss%2Fhaelan%22%2C%22author%22%3A%22bardesss%22%2C%22name%22%3A%22H%C3%A6lan%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EAndroid%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D">
   <img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png"
@@ -167,7 +183,8 @@ the only way a workout's route gets in, because Google's API does not return one
 
 There is no Google Play listing. Every app release carries a signed APK, and
 [Obtainium](https://github.com/ImranR98/Obtainium) installs it and keeps it up to date; the button
-fills in the right settings. The phone needs Android 8.0 or later. Then open the app, grant the
+fills in the right settings. The phone needs Android 8.0 or later and an ARM processor, which nearly
+every phone has. Then open the app, grant the
 Health Connect permissions, and sign in with the address of your instance and your own username.
 
 [The Android app](docs/android.md) covers routes, workouts that arrive twice and what the phone
@@ -281,7 +298,7 @@ off until you turn them on:
 
 - **Updates**: the server asks GitHub for the newest release every six hours. The request says
   nothing about you or your version.
-- **Map under routes**: the page fetches map tiles from [OpenFreeMap](https://openfreemap.org), which
+- **Map under routes**: the website and the app fetch map tiles from [OpenFreeMap](https://openfreemap.org), which
   then sees where each route you open starts and ends. That is usually your home.
 - **AI access**: an agent you give a token reads your data and passes it to its model.
 

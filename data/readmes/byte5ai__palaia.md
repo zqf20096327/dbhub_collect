@@ -41,8 +41,9 @@ Think Home Assistant, for your AI tools.
 </p>
 
 > [!NOTE]
-> **palaia v3 is a release candidate (`3.0.0-rc24`).** Everything below works and is
-> tested. Try it, keep backups, and [tell us what breaks](https://github.com/byte5ai/palaia/issues).
+> **palaia v3 is here (`3.0.1`).** Something not working? [Tell us](https://github.com/byte5ai/palaia/issues).
+> Want to try what comes next? The test version of the next release is `3.1.0-rc3`
+> ([what is new and how to get it](v3/docs/release-notes/3.1.0-rc3.md)).
 > palaia v2 is [retired](#already-using-palaia-v2) and gets critical fixes only.
 
 ## What it does for you
@@ -53,7 +54,8 @@ Think Home Assistant, for your AI tools.
 - **Bring the memory you already have.** Tell any connected AI "bring my old memory
   into palaia". It brings notes and memories over from close to 40 tools, apps and
   memory services, such as Claude Code, ChatGPT, OpenClaw, Obsidian, Notion, Evernote,
-  Apple Notes, Mem0 and Zep, and shows you what it would import before it does. Large
+  Apple Notes, Mem0 and Zep, and shows you what it would import before it does. From
+  basic-memory, Mem0, Zep and six others palaia reads directly, without an export. Large
   imports run on your palaia server until they are done, also with the chat or browser
   closed ([how](v3/site/docs/src/content/docs/bring-your-memory.md)).
 - **Filed by the AI you already pay for.** palaia files and tidies your memory with
@@ -137,7 +139,7 @@ docker run -d --name palaia \
   --restart unless-stopped \
   --security-opt no-new-privileges:true --cap-drop ALL \
   --read-only --tmpfs /tmp --tmpfs /run \
-  ghcr.io/byte5ai/palaia:beta
+  ghcr.io/byte5ai/palaia:stable
 docker run -d --name palaia-addons --entrypoint palaia --workdir / --user 0:0 --network none \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v palaia_addons_control:/run/palaia-addons \
@@ -147,7 +149,7 @@ docker run -d --name palaia-addons --entrypoint palaia --workdir / --user 0:0 --
   --restart unless-stopped \
   --security-opt no-new-privileges:true --cap-drop ALL --cap-add CHOWN \
   --read-only --tmpfs /tmp \
-  ghcr.io/byte5ai/palaia:beta supervisor
+  ghcr.io/byte5ai/palaia:stable supervisor
 ```
 
 The second command starts the add-on supervisor. It lets palaia run the add-ons you install from its store; it is the only palaia container with access to Docker, and it has no network.
@@ -161,8 +163,7 @@ palaia's setup opens by itself and takes it from there: your first memory, your
 account, cloud access if you want it, your first AI app. No config files, and no
 more commands after these two.
 
-Once `3.0.0` is final, use `:stable` instead of `:beta`. When an update is out, the
-dashboard shows the commands that install it, ready to copy.
+When an update is out, the dashboard shows the commands that install it, ready to copy.
 
 **Other ways to install**
 
@@ -175,10 +176,6 @@ dashboard shows the commands that install it, ready to copy.
 | A Linux server you already use | Over SSH, run `curl -fsSL https://get.palaia.ai \| sh`. It shares Docker and Tailscale and leaves your other services running; `PALAIA_CHECK=1` before `sh` only shows what it would change ([details](v3/site/docs/src/content/docs/install.md#on-a-server-that-already-runs-other-things)) |
 | Umbrel, CasaOS, Runtipi, TrueNAS SCALE | [Packages are ready](v3/deploy/stores/); until they are in the official catalogs, use the command above |
 | Docker Compose or Portainer | [`docker-compose.yml`](v3/deploy/docker-compose.yml) |
-
-<!-- rc-channel-note -->
-> **Release candidate:** the files and packages in this table pin `ghcr.io/byte5ai/palaia:stable`,
-> which does not exist until `3.0.0` is final. Until then, change `:stable` to `:beta` in whatever you use.
 
 Stuck? See [Your first shared memory](v3/site/docs/src/content/docs/first-shared-memory.md)
 for a walkthrough with screenshots, or [troubleshooting](v3/site/docs/src/content/docs/troubleshooting.md).
@@ -252,7 +249,7 @@ five languages:
 - **[Documentation](v3/site/docs/src/content/docs/index.md):** getting started, connecting each tool, backup and restore, troubleshooting.
 - **[How it works](v3/docs/how-it-works.md):** the full feature list, the architecture, the test evidence behind the claims, and when palaia is not the right fit.
 - **[Security](v3/SECURITY.md)** and the [threat model](v3/docs/security/threat-model.md).
-- **[What is left before 3.0.0](v3/RELEASING.md)** and [what shipped](v3/CHANGELOG.md).
+- **[What shipped](v3/CHANGELOG.md)** and [how a release is made](v3/RELEASING.md).
 - **For contributors:** [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`v3/README.md`](v3/README.md) for the dev setup.
 
 ## Already using palaia v2?

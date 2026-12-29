@@ -5,7 +5,7 @@
 **Lexical + vector channels, transactional outbox, cross-encoder rerank, OTel tracing, A/B framework, and nightly offline eval — production-ready out of the box.**
 
 [![CI](https://github.com/Reider85/OriaHS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Reider85/OriaHS/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Reider85/OriaHS?include_prereleases&label=release)](https://github.com/Reider85/OriaHS/releases)
+[![Release](https://img.shields.io/github/v/release/Reider85/OriaHS?label=release)](https://github.com/Reider85/OriaHS/releases)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-async-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -16,7 +16,7 @@
 [![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-distributed%20tracing-000000.svg?logo=opentelemetry&logoColor=white)](https://opentelemetry.io/)
 [![Status: Production-Ready](https://img.shields.io/badge/status-production--ready-brightgreen.svg)](#-development-phases)
 
-[Features](#-features) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Phases](#-development-phases) · [API](#-api-contracts) · [Observability](#-observability) · [Testing](#-testing-and-quality) · [Contributing](./CONTRIBUTING.md)
+[Features](#-features) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Installers](#6-one-file-installers-ps-15) · [GHCR](#5-run-from-ghcr-ps-14) · [Phases](#-development-phases) · [API](#-api-contracts) · [Observability](#-observability) · [Testing](#-testing-and-quality) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
 
 > **Full guide:** [analitics/README.md](./analitics/README.md)
 
@@ -220,11 +220,109 @@ docker compose exec postgres psql -U postgres -d orlahs -c "CREATE EXTENSION IF 
 ### 3. Local development (hot-reload)
 
 ```bash
-uv sync                 # creates .venv and installs dependencies
+uv sync                 # creates .venv and installs dependencies (+ all extras for dev)
 uv run uvicorn app.main:app --reload --port 8000
+# or via the public CLI:
+uv run oriahs-api serve --reload
 ```
 
 Verify: `curl http://localhost:8000/health/live` → `{"status":"alive"}` ✅
+
+### 4. Install from PyPI (PS-13)
+
+```bash
+pip install oriahs                  # core API only (no torch / ML stack)
+pip install "oriahs[all]"           # full production feature set
+oriahs-api version                  # installed package version
+oriahs-api serve --host 0.0.0.0 --port 8000
+```
+
+| Extra | Adds | When to use |
+|---|---|---|
+| *(base)* | FastAPI, asyncpg, SQLAlchemy, Qdrant, Redis, OTel, Prometheus | API / client schemas only |
+| `embedding` | `sentence-transformers` | bge-m3 query & document vectorization |
+| `rerank` | `FlagEmbedding` (pulls `torch`) | `bge-reranker-v2-m3` cross-encoder rerank |
+| `eval` | `scikit-learn`, `pyarrow`, `boto3` | nightly offline eval, Parquet/S3 archive |
+| `langid` | `fasttext-wheel`, `cyrtranslit` | FastText language ID + transliteration |
+| `all` | all of the above | full deployment (default in Docker image) |
+
+Public API: `oriahs.*` is the stable, semver-governed contract
+(`create_app`, `get_settings`, `AppConfig`, `SearchRequest`, `SearchResponse`,
+`IndexRequest`, `IndexResponse`, `AuthContext`, `__version__`); `app.*` is internal.
+See [`docs/public_api.md`](./docs/public_api.md) for details and the full list of
+`oriahs-*` console scripts.
+
+### 5. Run from GHCR (PS-14)
+
+Container images are published to `ghcr.io/reider85/oriahs` on release tags and
+`main` (`linux/amd64` + `linux/arm64`). Images carry OCI labels, SLSA build
+provenance, a CycloneDX SBOM attestation and a keyless cosign signature.
+
+| Tag | Meaning |
+|---|---|
+| `0.1.0`, `0.1`, `0` | Stable semver release (`latest` is set **only** on stable tags) |
+| `sha-<short>` | Commit SHA of any published push (tag or `main`) |
+| `edge` | Latest push to `main` |
+| `latest` | Latest stable release tag |
+
+The image path is lowercase (`ghcr.io/reider85/oriahs`) because Docker
+rejects uppercase repository names, even though the GitHub owner is `Reider85`.
+
+The GHCR package may be private by default. Make it **Public** in
+GitHub → Packages → `oriahs` → *Package settings*, or authenticate first:
+
+```bash
+echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_USER" --password-stdin
+```
+
+Run the published image without building locally (`.env` with your own secrets is
+still required; copy `.env.example` and set the mandatory auth/PII secrets):
+
+```bash
+export APP_IMAGE=ghcr.io/reider85/oriahs:0.1.0
+export APP_PULL_POLICY=always
+docker compose --profile app up -d
+docker compose run --rm migrate
+docker compose run --rm init-qdrant
+```
+
+The default `APP_IMAGE=oriahs:dev` + `APP_PULL_POLICY=build` keeps local
+`docker compose` / `scripts/infra_up.*` working with **no** GHCR login.
+
+Verify the signed image and its attestations:
+
+```bash
+docker pull ghcr.io/reider85/oriahs:0.1.0
+gh attestation verify oci://ghcr.io/reider85/oriahs:0.1.0 --repo Reider85/OriaHS
+cosign verify ghcr.io/reider85/oriahs:0.1.0 \
+  --certificate-identity-regexp 'https://github.com/Reider85/OriaHS/\.github/workflows/publish-ghcr\.yml@.*' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+Every stable GitHub Release also attaches `wheel`, `sdist`, `SHA256SUMS`,
+`sbom.cdx.json`, and the self-contained installer bundle (`docker-compose.yml`,
+`qdrant_collections.yaml`, `env.example`); verify downloads with
+`sha256sum -c SHA256SUMS`.
+Python distributions are published to PyPI (see section 4), not to GitHub Packages.
+
+### 6. One-file installers (PS-15)
+
+No clone needed — download a single installer and run it:
+
+```bash
+./install.sh --dry-run      # Linux/macOS
+python install.py           # Python 3.11+, stdlib only
+.\install.ps1 -DryRun       # Windows PowerShell 5.1+/7
+```
+
+The installer resolves the latest stable release (or `--version X.Y.Z`),
+verifies SHA-256 checksums of the release artifacts, generates random secrets
+in `~/.oriahs/.env`, pulls `ghcr.io/<owner>/oriahs:<version>`, boots the stack,
+runs migrations/init-qdrant, waits for `/health/ready` and prints the bootstrap
+admin API key once. Flags are identical across all three files (`--version`,
+`--dir`, `--api-port`, `--non-interactive`, `--dry-run`, `--no-start`,
+`--image`, `--upgrade`, `--repo`). See [`docs/installer.md`](./docs/installer.md)
+for upgrade, uninstall and security details.
 
 ---
 
@@ -487,6 +585,29 @@ Source: `app/observability/metrics.py`.
 - **`/metrics`**: опционально защищён `METRICS_TOKEN` (`Authorization: Bearer <token>` или `X-Metrics-Token`); в `prod` токен обязателен, Prometheus передаёт его через `${METRICS_TOKEN}`. Дополнительно рекомендуется ограничить доступ к `/metrics` на уровне сети (внутренняя сеть / firewall / ingress).
 - **Документация**: `/docs`, `/redoc`, `/openapi.json` отключаются флагом `API_DOCS_ENABLED=false`.
 
+### Production config checklist (PS-16)
+
+При `ENVIRONMENT=prod` `AppConfig` проходит fail-fast валидацию **при создании настроек** (до открытия соединений и загрузки ML-моделей). Ошибка перечисляет все проблемные поля по именам, **не печатая значения секретов**, и приложение не стартует.
+
+Обязательные отличия от `.env.example` (все значения — уникальные случайные секреты, не published-дефолты):
+
+| Поле | Требование в `prod` |
+|---|---|
+| `DEBUG` | `false` (SQL `echo` в prod отключён всегда) |
+| `POSTGRES_PASSWORD` | не пустой и не `postgres` / `admin` / `password` |
+| `REDIS_PASSWORD` | не пустой и не `redis` / `admin` / `password` (в compose Redis поднимается с `--requirepass`) |
+| `MIGRATION_SNAPSHOT_S3_ACCESS_KEY`, `MIGRATION_SNAPSHOT_S3_SECRET_KEY`, `SEARCH_EVENTS_S3_ACCESS_KEY`, `SEARCH_EVENTS_S3_SECRET_KEY` | не пустые и не `minioadmin` |
+| `AUTH_ENABLED`, `AUTH_ALLOW_ANONYMOUS_DEV`, `AUTH_KEY_PEPPER` | `true`, `false`, уникальный ключ ≥32 символов (PS-01) |
+| `SEARCH_EVENTS_HASH_QUERY_TEXT`, `PII_HASH_KEY` | `true`, уникальный ключ ≥32 символов (PS-03) |
+| `QDRANT_API_KEY` | обязателен при не-loopback `QDRANT_URL` (в т.ч. `http://qdrant:6333`) |
+| `CORS_ORIGINS`, `CORS_ALLOW_CREDENTIALS` | явный список без `"*"` (PS-02) |
+| `METRICS_TOKEN` | не пустой и не published-дефолт (PS-02) |
+| `GRAFANA_PASSWORD` | не пустой и не `admin` |
+
+Пул и таймауты задаются в `.env` через `POSTGRES_POOL_SIZE` (10), `POSTGRES_MAX_OVERFLOW` (20), `POSTGRES_POOL_TIMEOUT_SECONDS` (30), `POSTGRES_POOL_RECYCLE_SECONDS` (1800), `POSTGRES_POOL_PRE_PING` (true), `POSTGRES_CONNECT_TIMEOUT_SECONDS` (5), `POSTGRES_COMMAND_TIMEOUT_SECONDS` (30), `POSTGRES_STATEMENT_TIMEOUT_MS` (30000), `QDRANT_TIMEOUT_SECONDS` (10), `QDRANT_SEARCH_TIMEOUT_SECONDS` (1.5), `REDIS_SOCKET_TIMEOUT_SECONDS` (5), `REDIS_SOCKET_CONNECT_TIMEOUT_SECONDS` (2), `REDIS_HEALTH_CHECK_INTERVAL_SECONDS` (30), `REDIS_RETRY_ON_TIMEOUT` (true). Они применяются в `app/db/session.py`, `app/db/redis_client.py`, `app/search/qdrant_client.py`.
+
+Однострайниковые инсталляторы (`install.py` / `install.sh` / `install.ps1`, PS-15) генерируют все секреты CSPRNG автоматически; для ручного деплоя задавайте их через env или mounted secrets, не коммитя `.env`.
+
 ### Grafana dashboards (8)
 
 - 4 MVP: throughput, latency, error rate, outbox lag.
@@ -585,6 +706,7 @@ uv run pytest                               # unit + integration + e2e
 | [`docs/schema_drift.md`](./docs/schema_drift.md) | Schema drift contract (PR-14) |
 | [`C03_IMPLEMENTATION_REPORT.md`](./C03_IMPLEMENTATION_REPORT.md) | Circuit breaker report (C-03) |
 | [`AGENTS.md`](./AGENTS.md) | Guideline for AI agents |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Release history and SemVer rules |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Contributor guide |
 
 ---

@@ -1,10 +1,10 @@
 {
  "APIJSON/APIJSON": {
-  "commit_7d": 5,
-  "commit_90d": 98,
+  "commit_7d": 11,
+  "commit_90d": 104,
   "rel_ver": "8.5.0-preview",
   "rel_pub": "2026-12-13",
-  "rel_days": 14,
+  "rel_days": 16,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -13,14 +13,14 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 94,
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "lang": {
    "Java": 100
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261226",
    "contrib": "20261226"
   },
@@ -57,7 +57,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"3a35a3e3336dbd2b20d98ee9c4035358acaf87ca1fd50d2b3cbdf8716868802e\"",
+   "release": "W/\"e13ae7caab08499ce55553dcd454a791ba4b1749eca793c1e809142eac58bbfb\"",
    "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
@@ -71,7 +71,7 @@
   "commit_90d": 0,
   "rel_ver": "v2.4.2",
   "rel_pub": "2024-09-20",
-  "rel_days": 828,
+  "rel_days": 830,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -101,7 +101,7 @@
   "commit_90d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2014-01-21",
-  "rel_days": 4723,
+  "rel_days": 4725,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -127,7 +127,7 @@
   "commit_90d": 299,
   "rel_ver": "v0.20.0",
   "rel_pub": "2026-10-25",
-  "rel_days": 63,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -177,13 +177,13 @@
   ]
  },
  "fujibee/agmsg": {
-  "commit_90d": 253,
-  "commit_7d": 0,
-  "rel_ver": "v1.11.0-rc.7",
-  "rel_pub": "2026-12-25",
-  "rel_days": 2,
+  "commit_90d": 251,
+  "commit_7d": 22,
+  "rel_ver": "v1.10.1",
+  "rel_pub": "2026-12-29",
+  "rel_days": 0,
   "rel_n90": 30,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -197,13 +197,34 @@
    "Python": 3,
    "Rust": 3
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261223",
-   "release": "20261225",
-   "security": "20261226"
+   "commit": "20261229",
+   "release": "20261229",
+   "security": "20261226",
+   "contrib": "20261229"
   },
   "rel_notes": [
+   {
+    "t": "v1.10.1",
+    "d": "2026-12-29",
+    "n": "## [1.10.1] - 2026-12-29\n\n### Fixed\n- sync: sending no longer stalls on a team with a long history. In 1.10.0 the sync engine's read-state step slowed down as a team's history grew, whenever a member had an unread message of its own: about 5 s per cycle at 2,000 messages, and with tens of thousands of messages a cycle could run for minutes, during which nothing was sent (8 to 11 minutes on Windows and 4 minutes on a Mac at 48,500 messages). No message was lost; each one went out once the cycle finished. Tha"
+   },
+   {
+    "t": "v1.11.0-rc.9",
+    "d": "2026-12-28",
+    "n": "- A read-only open of install.db never silently reads as agmsgd being off (#2361)\n- The scheduler line sets PATH for node and sqlite3; a muse-hook host joins its member as type muse (#2190)"
+   },
+   {
+    "t": "v1.11.0-rc.8",
+    "d": "2026-12-28",
+    "n": "## [1.11.0-rc.8] - 2026-12-28\n\n[1.11.0-rc.8]: https://github.com/fujibee/agmsg/compare/v1.11.0-rc.7...v1.11.0-rc.8"
+   },
+   {
+    "t": "v1.10.0",
+    "d": "2026-12-28",
+    "n": "## [1.10.0] - 2026-12-27\n\n### Upgrade notes\n- If you sync a team with a server, agmsgd now runs its sync engine. The update moves the engines that agmsg started itself under agmsgd and says so in one line, with the command to go back (`remote.sh sync mode standalone`). If agmsgd was not running, the update starts it for this and says so; it is not registered to start at login.\n- A sync engine run by your own systemd user unit (`agmsg-remote-sync-<team>.service`) keeps its team: the update starts that unit a"
+   },
    {
     "t": "v1.11.0-rc.7",
     "d": "2026-12-25",
@@ -233,33 +254,17 @@
     "t": "v1.11.0-rc.2",
     "d": "2026-12-24",
     "n": "## [1.11.0-rc.2] - 2026-12-24\n\n[1.11.0-rc.2]: https://github.com/fujibee/agmsg/compare/v1.11.0-rc.1...v1.11.0-rc.2"
-   },
-   {
-    "t": "v1.11.0-rc.1",
-    "d": "2026-12-24",
-    "n": "- The scheduler line sets PATH for node and sqlite3; a muse-hook host joins its member as type muse (#2190)"
-   },
-   {
-    "t": "v1.9.6",
-    "d": "2026-12-24",
-    "n": "## [1.9.6] - 2026-12-24\n\n### Upgrade notes\n- Codex: the first Codex start in each project after the update rewrites the agmsg entries of that project's `.codex/hooks.json`. Other entries in the file are kept. This happens on every platform. On Windows it is what puts the byte-copy fix below into effect.\n- agmsgd: a seat that agmsgd refuses now shows up where you look. After the update, doctor, the seat's own session start, `agmsg delivery status` and the `send` notice may name a seat that has been refused f"
-   },
-   {
-    "t": "v1.10.0-rc.28",
-    "d": "2026-12-23",
-    "n": "Prerelease of agmsg 1.10. Install with `npx agmsg@next install`. The `latest` tag stays on 1.9.5.\n\n## Fixes\n\n### Approving a machine on a split server\n\nThis covers servers where approval and data live on different addresses, such as agmsg cloud (#2328).\n\n- When the first token from the data server cannot be bought after an approval, the line now says why. A passing failure is tried again within a few seconds.\n- The data server's address is recorded before the token is bought. Running the command again then "
-   },
-   {
-    "t": "v1.10.0-rc.27",
-    "d": "2026-12-17",
-    "n": "## [1.10.0-rc.27] - 2026-12-17\n\nPrerelease. Install with `npx -y agmsg@1.10.0-rc.27 install` (or `install --update`).\n\n### A team that keeps its own key, on a new computer\n- When the server holds no key for the team, `remote pull` now opens with \"the team was pulled; its key is not on this computer yet (the server holds no copy of it), and sync starts once the key is installed\", followed by the route. Before, it opened with \"the server holds no key for this team yet; nothing was installed\", which read as an"
    }
   ],
   "etag": {
-   "release": "W/\"4a152561794c6c4ee09779f291cfa0b1579cccb3268efc5a5cf69c4103ea18d9\"",
+   "release": "W/\"560106c76a1c64f8e571f6fd4f3367aaa6c3458c4f25615d1a503d324a12380d\"",
    "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
+   "2026-12-29",
+   "2026-12-28",
+   "2026-12-28",
+   "2026-12-28",
    "2026-12-25",
    "2026-12-25",
    "2026-12-25",
@@ -285,11 +290,7 @@
    "2026-12-05",
    "2026-12-05",
    "2026-12-05",
-   "2026-12-05",
-   "2026-12-04",
-   "2026-12-04",
-   "2026-12-04",
-   "2026-12-04"
+   "2026-12-05"
   ]
  },
  "akumuli/Akumuli": {
@@ -297,7 +298,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.80",
   "rel_pub": "2020-05-21",
-  "rel_days": 2411,
+  "rel_days": 2413,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -345,11 +346,11 @@
   }
  },
  "CUBRID/cubrid": {
-  "commit_90d": 895,
-  "commit_7d": 180,
+  "commit_90d": 1155,
+  "commit_7d": 141,
   "rel_ver": "v10.2.19",
   "rel_pub": "2026-11-24",
-  "rel_days": 33,
+  "rel_days": 35,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -365,7 +366,7 @@
    "Yacc": 2,
    "Perl": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "rel_notes": [
    {
     "t": "v10.2.19",
@@ -399,12 +400,12 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261226"
   },
   "etag": {
-   "release": "W/\"772151cb495d75e4030275c4025826d5d46b1683c3ff7a3ed4912ef5651c3669\"",
+   "release": "W/\"b5410c9881858e281482d282d6955a39da74a40b0dadcf589224d950efff2721\"",
    "security": "\"5a238c54eee2d2a5611d6ef39903854bf345ab768b3121a72720789bee938f96\""
   },
   "rel_dates": [
@@ -419,7 +420,7 @@
   "commit_7d": 0,
   "rel_ver": "V1_6_10",
   "rel_pub": "2025-09-29",
-  "rel_days": 454,
+  "rel_days": 456,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -494,7 +495,7 @@
   "commit_7d": 0,
   "rel_ver": "V1.3",
   "rel_pub": "2026-10-15",
-  "rel_days": 73,
+  "rel_days": 75,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -546,7 +547,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.0.RC",
   "rel_pub": "2019-05-02",
-  "rel_days": 2796,
+  "rel_days": 2798,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -575,7 +576,7 @@
   "commit_7d": 96,
   "rel_ver": "7.0.13",
   "rel_pub": "2026-11-10",
-  "rel_days": 47,
+  "rel_days": 49,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -635,7 +636,7 @@
   "commit_7d": 0,
   "rel_ver": "5.1.1",
   "rel_pub": "2020-12-31",
-  "rel_days": 2187,
+  "rel_days": 2189,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -730,7 +731,7 @@
   "commit_7d": 0,
   "rel_ver": "v7.0.0",
   "rel_pub": "2021-12-08",
-  "rel_days": 1845,
+  "rel_days": 1847,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -783,7 +784,7 @@
  "frafra/postgresql2websocket": {
   "rel_ver": "v0.2",
   "rel_pub": "2020-12-09",
-  "rel_days": 2209,
+  "rel_days": 2211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -802,7 +803,7 @@
  "gajus/pg-formatter": {
   "rel_ver": "v2.0.8",
   "rel_pub": "2024-12-18",
-  "rel_days": 739,
+  "rel_days": 741,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -821,7 +822,7 @@
  "FarhanAliRaza/django-hawkeye": {
   "rel_ver": "0.4.0",
   "rel_pub": "2026-01-07",
-  "rel_days": 354,
+  "rel_days": 356,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -839,7 +840,7 @@
  "egovernments/egov-smartcity-suite": {
   "rel_ver": "2.1.0.RELEASE",
   "rel_pub": "2017-06-04",
-  "rel_days": 3493,
+  "rel_days": 3495,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -860,7 +861,7 @@
  "zhoutk/goTools": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2018-06-27",
-  "rel_days": 3105,
+  "rel_days": 3107,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -890,7 +891,7 @@
  "kevincardwell/galley": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-09-23",
-  "rel_days": 95,
+  "rel_days": 97,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -949,7 +950,7 @@
  "ralforion/orionbelt-analytics": {
   "rel_ver": "v2.0.3",
   "rel_pub": "2026-08-31",
-  "rel_days": 118,
+  "rel_days": 120,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1051,7 +1052,7 @@
  "mpazik/Binder": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-09-21",
-  "rel_days": 97,
+  "rel_days": 99,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1105,7 +1106,7 @@
  "kurotych/sqlant": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2025-11-22",
-  "rel_days": 400,
+  "rel_days": 402,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1138,7 +1139,7 @@
  "ClimateWatch-Vizzuality/climate-watch": {
   "rel_ver": "v.2.22.0",
   "rel_pub": "2023-01-04",
-  "rel_days": 1453,
+  "rel_days": 1455,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1159,7 +1160,7 @@
  "hassio-addons/app-phpmyadmin": {
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-08-24",
-  "rel_days": 125,
+  "rel_days": 127,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1234,7 +1235,7 @@
  "termaxa/termaxa": {
   "rel_ver": "v0.19.5",
   "rel_pub": "2026-09-26",
-  "rel_days": 92,
+  "rel_days": 94,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1297,7 +1298,7 @@
  "isdaniel/pg-walstream": {
   "rel_ver": "v0.9.0",
   "rel_pub": "2026-09-20",
-  "rel_days": 98,
+  "rel_days": 100,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1421,7 +1422,7 @@
  "viddexa/imdbmovies": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2023-08-13",
-  "rel_days": 1232,
+  "rel_days": 1234,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1495,7 +1496,7 @@
  "abdelrahman-tarek-0/Discord-Cloud-Database": {
   "rel_ver": "v2.6.0",
   "rel_pub": "2024-01-07",
-  "rel_days": 1085,
+  "rel_days": 1087,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1544,7 +1545,7 @@
  "PNNL-Comp-Mass-Spec/DB-Schema-Export-Tool": {
   "rel_ver": "v2.0.8957",
   "rel_pub": "2024-07-11",
-  "rel_days": 899,
+  "rel_days": 901,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1562,7 +1563,7 @@
  "alib8b8/aflare": {
   "rel_ver": "v0.12.0",
   "rel_pub": "2026-08-30",
-  "rel_days": 119,
+  "rel_days": 121,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -1637,7 +1638,7 @@
  "yaminbkk/NexusMem": {
   "rel_ver": "v0.11.0",
   "rel_pub": "2026-09-27",
-  "rel_days": 91,
+  "rel_days": 93,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1674,7 +1675,7 @@
  "xerenahmed/DatabaseExecutor": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2023-01-12",
-  "rel_days": 1445,
+  "rel_days": 1447,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1733,7 +1734,7 @@
  "cmackenzie1/pgxpool-prometheus": {
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-01-06",
-  "rel_days": 355,
+  "rel_days": 357,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1767,7 +1768,7 @@
  "moinulmoin/threadlens": {
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-07-23",
-  "rel_days": 157,
+  "rel_days": 159,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1787,7 +1788,7 @@
  "andrehertwig/admintool": {
   "rel_ver": "v1.1.7.2",
   "rel_pub": "2019-06-19",
-  "rel_days": 2748,
+  "rel_days": 2750,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1847,7 +1848,7 @@
  "hrishikeshdkakkad/fluidbox": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-08-15",
-  "rel_days": 134,
+  "rel_days": 136,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -1981,7 +1982,7 @@
  "nurturenature/jepsen-powersync": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-08-06",
-  "rel_days": 508,
+  "rel_days": 510,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2039,7 +2040,7 @@
   "rel_n90": 0
  },
  "hhhweihan/EasyTshark": {
-  "commit_90d": 11,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -2055,13 +2056,16 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20260929",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260929",
    "release": "20260929",
-   "security": "20260929",
+   "security": "20261229",
    "contrib": "20260929",
    "lang": "20260929"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "haileyok/cocoon": {
@@ -2069,8 +2073,8 @@
   "commit_7d": 38,
   "rel_ver": "v0.17.0-atmos.7",
   "rel_pub": "2026-12-17",
-  "rel_days": 10,
-  "rel_n90": 22,
+  "rel_days": 12,
+  "rel_n90": 21,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -2085,16 +2089,17 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20261220",
    "release": "20261220",
-   "security": "20260929",
+   "security": "20261229",
    "contrib": "20260929",
    "lang": "20260929"
   },
   "etag": {
-   "release": "W/\"49c5b21c81e67f0cbaebb5f80e57f697330917d446e147bcc9498647ad77e2b4\""
+   "release": "W/\"49c5b21c81e67f0cbaebb5f80e57f697330917d446e147bcc9498647ad77e2b4\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   },
   "rel_dates": [
    "2026-12-17",
@@ -2196,7 +2201,7 @@
  "orefkov/v8sqlite": {
   "rel_ver": "Release_1_0_0_9",
   "rel_pub": "2026-01-14",
-  "rel_days": 347,
+  "rel_days": 349,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2240,7 +2245,7 @@
  "Devolutions/ahtola": {
   "rel_ver": "v0.9.0",
   "rel_pub": "2026-09-15",
-  "rel_days": 103,
+  "rel_days": 105,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -2343,7 +2348,7 @@
  "Mereithhh/guandan-lab": {
   "rel_ver": "v0.3.0-beta.23",
   "rel_pub": "2026-08-22",
-  "rel_days": 127,
+  "rel_days": 129,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2378,13 +2383,16 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "fuhrdan/OpsForge": {
@@ -2449,13 +2457,16 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "Icemap/tiara": {
@@ -2472,13 +2483,16 @@
    "Python": 99,
    "Dockerfile": 1
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "takaya-okamoto/SHIBA": {
@@ -2497,13 +2511,16 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "Calebpyn/open-pos": {
@@ -2942,7 +2959,7 @@
  "wc985732-lang/qq-live-digest": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-06",
-  "rel_days": 82,
+  "rel_days": 84,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3152,7 +3169,7 @@
  "Jonny-Marcos/PlanMilT": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2024-12-11",
-  "rel_days": 746,
+  "rel_days": 748,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3402,7 +3419,7 @@
   },
   "rel_ver": "v1.3.2",
   "rel_pub": "2026-11-22",
-  "rel_days": 35,
+  "rel_days": 37,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -3485,7 +3502,7 @@
   },
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 32,
+  "rel_days": 34,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3523,7 +3540,7 @@
   },
   "rel_ver": "v4.3.4",
   "rel_pub": "2026-12-20",
-  "rel_days": 7,
+  "rel_days": 9,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -3670,7 +3687,7 @@
   },
   "rel_ver": "v2.4",
   "rel_pub": "2026-11-27",
-  "rel_days": 30,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3708,7 +3725,7 @@
   },
   "rel_ver": "v0.8.5",
   "rel_pub": "2026-11-18",
-  "rel_days": 39,
+  "rel_days": 41,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3809,7 +3826,7 @@
   },
   "rel_ver": "v1.91",
   "rel_pub": "2026-12-15",
-  "rel_days": 12,
+  "rel_days": 14,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3952,7 +3969,7 @@
   },
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-12-22",
-  "rel_days": 5,
+  "rel_days": 7,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4029,7 +4046,7 @@
   },
   "rel_ver": "v1.1.2",
   "rel_pub": "2026-12-25",
-  "rel_days": 2,
+  "rel_days": 4,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4070,7 +4087,7 @@
   },
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-12-25",
-  "rel_days": 2,
+  "rel_days": 4,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -4141,5 +4158,150 @@
    "lang": "20261225"
   },
   "rel_n90": 0
+ },
+ "Daniel-KK-world/RelayForge": {
+  "etag": {
+   "release": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 98,
+   "Mako": 1,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261229",
+  "dim_ts": {
+   "release": "20261229",
+   "security": "20261229",
+   "contrib": "20261229",
+   "lang": "20261229"
+  }
+ },
+ "CinderDesk/cinderdesk": {
+  "etag": {
+   "release": "W/\"8f93502808cb21bd345039c12428d938034236fabf9c8c27ea3968b9993167fb\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
+  },
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 19,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-02",
+   "2026-12-02",
+   "2026-11-28",
+   "2026-11-24"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.3.1",
+    "d": "2026-12-10",
+    "n": "**Full Changelog**: https://github.com/CinderDesk/cinderdesk/compare/v1.3.0...v1.3.1"
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-12-10",
+    "n": "**Full Changelog**: https://github.com/CinderDesk/cinderdesk/compare/v1.2.0...v1.3.0"
+   },
+   {
+    "t": "v1.2.0",
+    "d": "2026-12-10",
+    "n": "**Full Changelog**: https://github.com/CinderDesk/cinderdesk/compare/v1.1.1...v1.2.0"
+   },
+   {
+    "t": "v1.1.1",
+    "d": "2026-12-03",
+    "n": "- Dual-engine backfill migration (`sqlite/0010_seal_stale_audit_rows.sql`, `postgres/0008_seal_stale_audit_rows.sql`) sealing legacy unclosed pre-auth and restarted-host rows."
+   },
+   {
+    "t": "v1.1.0",
+    "d": "2026-12-03",
+    "n": "- Passwords are stored per-user in `user_device_credentials` (SQLite migration `0009` / PostgreSQL migration `0007`) encrypted with CinderDesk's `MasterKey` (`HKDF-SHA256` + `XChaCha20-Poly1305`, zero RSA, zero plaintext `localStorage`), with fallback to the user's Personal Address Book saved password."
+   },
+   {
+    "t": "v1.0.1",
+    "d": "2026-12-02",
+    "n": "- Changes persist to `system_settings` (SQLite & PostgreSQL), hot-reload the `:21116/udp` STUN responder immediately via lock-free atomic state in `RuntimeHub` (zero restart), and immediately sync to `GET /admin/api/setup` / **Setup Guide** with credentials redacted.\n- **Backend (`sqlite/audits.rs` & `postgres/audits.rs`)**: When `action=\"close\"` seals a session, correlated pre-auth `action=\"new\"` rows (`session_id IS NULL | '' | '0'`) on the same `(target_peer_id, conn_id)` within the handshake window now "
+   },
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-02",
+    "n": "- Embedded **SQLite** (WAL mode) or **PostgreSQL 16+** with advisory leader-lock Active-Standby HA failover.\n1. Back up your database together with `<data-dir>/id_ed25519` and `<data-dir>/master.key`.\n2. In PostgreSQL Active-Standby HA, stop or upgrade **standby** nodes first, then upgrade and start the **primary** node."
+   },
+   {
+    "t": "v0.5.0",
+    "d": "2026-11-28",
+    "n": "- `Rust Lint, Unit/Integration & Dual-Engine (SQLite + PostgreSQL 16) Conformance`: full workspace tests passing on SQLite + live `postgres:16-alpine` (including HA failover drill, PG lock-order barrier concurrency, and clean-node backup/restore drills)\nFormal Phase 2 release completing **P2-1 through P2-6**: enterprise authentication (Password Policy, TOTP 2FA, Multi-Provider OIDC SSO), Device Admission Control & Live Session Kick, Group/ACL Governance & Shared Address Books, and the Audit Workbench (Strea"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-11-24",
+    "n": "- Embedded SQLite (WAL mode, split read/write pools, coalesced presence flush) with rework-free schema, HKDF + `v1:<b64>` AEAD secret envelope (`master.key`), and idempotent `cinderdesk import-hbbs` migration from legacy `db_v2.sqlite3`.\nFirst formal release covering **M0–M3**: a pure-Rust, single-binary RustDesk server (`hbbs` + `hbbr`), full client & admin HTTP API, dual-engine storage (**SQLite** + **PostgreSQL 16+**), and an embedded React 19 SPA console.\n- **M3 · PostgreSQL Parity, Fail-Closed HA & "
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 66,
+   "TypeScript": 30,
+   "JavaScript": 4,
+   "Dockerfile": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261229",
+  "dim_ts": {
+   "release": "20261229",
+   "security": "20261229",
+   "contrib": "20261229",
+   "lang": "20261229"
+  }
+ },
+ "AskAric/askaric.github.io": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "etag": {
+   "release": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Astro": 63,
+   "JavaScript": 17,
+   "CSS": 16,
+   "TypeScript": 5
+  },
+  "enriched_at": "20261229",
+  "dim_ts": {
+   "commit": "20261229",
+   "release": "20261229",
+   "security": "20261229",
+   "contrib": "20261229",
+   "lang": "20261229"
+  }
  }
 }

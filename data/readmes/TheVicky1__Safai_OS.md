@@ -506,6 +506,11 @@ SafaiOS is built with care by an open-source community dedicated to autonomous m
     <td align="center"><a href="https://github.com/manishaaasini"><img src="https://avatars.githubusercontent.com/u/117998650?v=4&s=128" width="64" alt="manishaaasini"/><br /><sub><b>@manishaaasini</b></sub></a></td>
     <td align="center"><a href="https://github.com/Rohiitgoswamii"><img src="https://avatars.githubusercontent.com/u/147621781?v=4&s=128" width="64" alt="Rohiitgoswamii"/><br /><sub><b>@Rohiitgoswamii</b></sub></a></td>
   </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/Anik-Chowdhury"><img src="https://avatars.githubusercontent.com/u/54977516?v=4&s=128" width="64" alt="Anik-Chowdhury"/><br /><sub><b>@Anik-Chowdhury</b></sub></a></td>
+    <td align="center"><a href="https://github.com/TotallyLe1gitAccount"><img src="https://avatars.githubusercontent.com/u/161236064?v=4&s=128" width="64" alt="TotallyLe1gitAccount"/><br /><sub><b>@TotallyLe1gitAccount</b></sub></a></td>
+    <td align="center"><a href="https://github.com/supriya150207"><img src="https://avatars.githubusercontent.com/u/217093487?v=4&s=128" width="64" alt="supriya150207"/><br /><sub><b>@supriya150207</b></sub></a></td>
+  </tr>
 </table>
 <!-- CONTRIBUTORS-LIST:END -->
 

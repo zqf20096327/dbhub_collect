@@ -7,8 +7,7 @@
 Welcome to `zcached`, a nimble and efficient in-memory caching system resembling databases like Redis. This README acts as a comprehensive guide, aiding in comprehension, setup, and optimal utilization.
 
 ![zig](https://img.shields.io/badge/Zig-v0.17.1-0074C1?logo=zig&logoColor=white&color=%230074C1)
-![tests](https://github.com/sectasy0/zcached/actions/workflows/zcached-tests.yml/badge.svg)
-![build](https://github.com/sectasy0/zcached/actions/workflows/zcached-build.yml/badge.svg)
+![build and tests](https://github.com/sectasy0/zcached/actions/workflows/zcached-tests.yml/badge.svg)
 
 ## Introduction
 `zcached` aims to offer rapid, in-memory caching akin to widely-used databases such as Redis. Its focus lies in user-friendliness, efficiency, and agility, making it suitable for various applications requiring swift data retrieval and storage.
@@ -63,14 +62,20 @@ logs, Docker, systemd, monitoring, and recovery checks.
 
 Storage uses `Memory -> Fabric -> Shard`. Fabric hashes keys onto
 `.memory.shard_count` shards (default 16); each shard owns a separate heap,
-map, and reader/writer lock. `.memory.default_capacity` (default 64) is the
-initial number of entries per shard. The shard count must be positive and
-is fixed for the lifetime of the store.
+debug-allocator-backed buddy pool, map, and reader/writer lock.
+`.memory.default_capacity` (default 64) is the initial number of entries per
+shard. `.memory.allocator_pool_size` reserves a reusable power-of-two pool per
+shard (default 512 KiB). `.memory.pool_growth_chunk` adds another backing chunk
+when an individual shard exhausts its pool (default 128 KiB); zero disables
+growth. Requests larger than a chunk fall back to that shard's debug allocator.
+After the configured 30-second cooldown, empty growth chunks can be reclaimed
+when pool utilization falls below 25%; one pass removes at most 50% of capacity.
+The shard count must be positive and is fixed for the lifetime of the store.
 
 `.memory.limit` limits live requested bytes across all shards, including
 map capacities but excluding allocator metadata. Zero falls back to the legacy
-`.max_memory`; both default to zero (unlimited). As before, writes are rejected
-once the current usage reaches the limit, so an accepted write can exceed it.
+`.max_memory`; both default to zero (unlimited). Shard allocations reserve
+against a shared atomic budget; temporary staging can require extra headroom.
 AOF recovery temporarily bypasses the limit to replay historical writes without
 dropping data. The limit applies again to new writes after recovery.
 COPY and RENAME lock both shards in index order and copy data into the
@@ -101,9 +106,9 @@ shared shard locks and must be released with `deinit()`, even on early exit.
   just-completed save is always retained, even if the system clock moved
   backwards or an existing filename has a future timestamp. Use a dedicated
   directory. On startup, the newest valid snapshot is restored first. When
-  AOF is enabled, the AOF is then replayed over that state, so its later changes
-  take precedence. AOF disabled means snapshot-only recovery. If there is no
-  valid snapshot, recovery begins with the AOF.
+  AOF is enabled, its complete-state baseline takes precedence over that
+  snapshot. Legacy journals without a baseline are replayed with a warning
+  before a baseline is installed. AOF disabled means snapshot-only recovery.
 - `.log.level` filters operational messages (`.debug`, `.info`, `.warning`,
   `.@"error"`). `log_network_payloads` separately controls payload logs and is
   disabled by default because request and response data may contain secrets.
@@ -116,7 +121,9 @@ shared shard locks and must be released with `deinit()`, even on early exit.
   ordinary TLS clients do not need client certificates.
 
 ## Usage
-While `zcached` lacks a CLI, you can utilize nc (netcat) from the terminal to send commands to the server.
+Use `zcached-cli` for one-shot command execution, or send framed requests
+over TCP as shown below. zcached uses its own protocol and is not wire-compatible
+with standard Redis clients.
 
 #### SET
 Set a key to hold the string value. If key already holds a value, it is overwritten, regardless of its type.

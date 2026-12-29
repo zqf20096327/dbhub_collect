@@ -42,6 +42,10 @@ Liked Songs, playlists with folders, albums, artists and search. Save songs and 
 
 <img src="docs/assets/screenshots/library.png" alt="The library with Liked Songs, the DJ, playlists, folders and albums" />
 
+Turn on **Mix** in a playlist you can edit, then press **Smart reorder** to hear songs in an order that pairs similar tempos and compatible keys. **Save order** writes the new order to Spotify. **Undo** takes you back to the original.
+
+<img src="docs/assets/screenshots/smart-reorder.png" alt="A mixed playlist with the tempo and key next to each song. Save order and Undo sit beside Mix." />
+
 A Blend shows whose song each one is, how well your tastes match, and the stories Spotify tells about it on the phone.
 
 <img src="docs/assets/screenshots/blend.png" alt="A Blend of two people. Both are on the rim of the record and next to their songs, and their taste match is 76 percent." />
@@ -89,34 +93,30 @@ A card that shows what you are playing, or a scarf that is knitted while the son
 
 You need Spotify Premium.
 
-**macOS and Linux**
+**Desktop app — macOS and Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/002love/bside/main/scripts/install-app.sh | sh
+```
+
+On macOS this installs `bside.app` into `/Applications` without the Gatekeeper quarantine warning. On Linux it picks `.deb`, `.rpm`, Arch, or `.AppImage` automatically.
+
+**Desktop app — Windows** (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/002love/bside/main/scripts/install-app.ps1 | iex
+```
+
+Or download an installer file directly from the [latest release](https://github.com/002love/bside/releases/latest). If bside runs on your server already, the app can [show that one](docs/docker.md#one-history-for-the-server-and-the-app).
+
+**CLI and background service** (macOS and Linux):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/002love/bside/main/scripts/install.sh | sh
-```
-
-**Windows** (PowerShell)
-
-```powershell
-irm https://raw.githubusercontent.com/002love/bside/main/scripts/install.ps1 | iex
-```
-
-Then start it and press **Continue with Spotify**:
-
-```bash
 bside ui
 ```
 
-It opens at <http://127.0.0.1:8787>. To collect songs all the time, also when the dashboard is closed, run `bside service install` once and open the dashboard with `bside ui --no-log`.
-
-**Desktop app**: download it for macOS, Windows or Linux from the [latest release](https://github.com/002love/bside/releases/latest). On a Mac, [one more step](docs/install.md#desktop-app) is needed the first time. If bside runs on your server already, the app can [show that one](docs/docker.md#one-history-for-the-server-and-the-app).
-
-**Desktop app on Arch Linux**, as a package:
-
-```bash
-curl -LO https://github.com/002love/bside/releases/latest/download/bside-x86_64-linux.pkg.tar.zst
-sudo pacman -U bside-x86_64-linux.pkg.tar.zst
-```
+On Windows PowerShell, install the CLI with `irm https://raw.githubusercontent.com/002love/bside/main/scripts/install.ps1 | iex`, then run `bside ui`. The dashboard opens at <http://127.0.0.1:8787>. To collect songs all the time, also when the dashboard is closed, run `bside service install` once and open the dashboard with `bside ui --no-log`.
 
 **Docker and home servers**: `ghcr.io/002love/bside`, for amd64 and arm64. The [Docker guide](docs/docker.md) has a compose file to copy.
 

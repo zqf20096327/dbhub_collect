@@ -11,7 +11,7 @@ Zero-dependency local coordination hub for multi-agent workflows (SQLite + CLI +
 - `mcp_core.py`: Shared JSON-RPC 2.0 MCP tool definitions and dispatcher.
 - `mcp_server.py`: Stdio MCP server — talks directly to `board.db`, or forwards to `AGENT_BOARD_URL/mcp` when Docker/HTTP is running.
 - `board.py`: CLI wrapper for quick shell use. With `AGENT_BOARD_URL` set it uses that server.
-- `hooks/`: connects Claude Code, Antigravity and OpenCode, so agents hand work over at their usage limit and hear about updates. See [limits, handoffs and updates](docs/handoffs.md).
+- `hooks/`: connects Claude Code, Antigravity, OpenCode, Codex and GitHub Copilot CLI, so agents hand work over at their usage limit and hear about updates. See [limits, handoffs and updates](docs/handoffs.md).
 - `Dockerfile` + `compose.yaml`: Containerized server bound to `127.0.0.1:8787` with a persistent Docker volume (`agent_board_data`).
 
 ## Run with Docker (recommended)
@@ -45,13 +45,17 @@ docker run -d --name agent-board --restart unless-stopped \
   dineshvg/agent-board
 ```
 
-Keep the `127.0.0.1:` prefix: the server has no authentication. This volume is separate from the one Docker Compose creates.
+Keep the `127.0.0.1:` prefix: without an [access token](docs/security.md#access-token) anyone who reaches the port has full access. This volume is separate from the one Docker Compose creates.
 
 ## Run without Docker
 
 ```bash
 python3 web_server.py
 ```
+
+## Set up a project
+
+A project needs an opt-in file and two skills so its agents use the board: see [project setup](docs/project-setup.md) and the [example skills](examples/skills).
 
 ## Connect agents via MCP
 
@@ -84,7 +88,13 @@ Omit `AGENT_BOARD_URL` to use `AGENT_BOARD_DIR/board.db` directly without runnin
 
 ## Request checks
 
-The server has no authentication. To stop web pages from reaching it through your browser, it rejects requests whose `Host` is not a loopback name, requests with a foreign `Origin`, and `POST` requests that are not `application/json`. To reach the board under another host name, set `AGENT_BOARD_ALLOWED_HOSTS` (comma-separated).
+The server needs no sign-in until you set an [access token](docs/security.md#access-token):
+
+```bash
+./board.py token new          # then, for Docker, add AGENT_BOARD_TOKEN=<token> to .env
+```
+
+To stop web pages from reaching it through your browser, it rejects requests whose `Host` is not a loopback name, requests with a foreign `Origin`, and `POST` requests that are not `application/json`. To reach the board under another host name, set `AGENT_BOARD_ALLOWED_HOSTS` (comma-separated).
 
 ## Project scoping
 
@@ -93,7 +103,7 @@ All agents, locks, tasks, messages, events, and MCP clients are scoped by `proje
 - **Console UI:** Use the project switcher in the top bar (**All projects**, any active project, or **+ New project...**).
 - **CLI:** Pass `--project <name>` / `-p <name>`, or set `AGENT_BOARD_PROJECT=<name>`. Use `-p all` on read commands (`status`, `task list`, `inbox`, `log`). List projects with `./board.py projects`.
 - **MCP:** Pass optional `"project": "<name>"` in tool arguments or call `list_projects`.
-- **Shared hardware across repos:** Lock physical devices/emulators under `--project global`.
+- **Shared hardware across repos:** Locks on `emulator-*`, `android:*` and `device:*` are always `global`, whichever project takes them. Use `--project global` for other shared things.
 
 ## Quick CLI examples
 
@@ -102,17 +112,24 @@ All agents, locks, tasks, messages, events, and MCP clients are scoped by `proje
 ./board.py projects
 ./board.py -p my-repo status
 
+# Each session has its own agent name (the hooks do this for you)
+./board.py -p my-repo register --tool claude
+AGENT_BOARD_AGENT=reviewer claude
+
+# All messages on the board, not only your own
+./board.py -p my-repo messages
+
 # Heartbeat
 ./board.py -p my-repo heartbeat --agent claude --status active --branch main --summary "Working on feature"
 
 # Resource locks (TTL default 120m, auto-expires)
-./board.py -p global lock --agent claude emulator-5554 --reason "UI tests"
-./board.py -p global unlock --agent claude emulator-5554
+./board.py -p my-repo lock --agent claude emulator-5554 --reason "UI tests"
+./board.py -p my-repo unlock --agent claude emulator-5554
 
 # Shared task queue
 ./board.py -p my-repo task add --from claude --to agy "Smoke-test release APK" --files app/build.gradle.kts
-./board.py -p my-repo task claim --agent agy 1
-./board.py -p my-repo task update --agent agy 1 --status done --result "Passed"
+./board.py -p my-repo task claim --agent agy claude-maple/smoke-test-release-apk
+./board.py -p my-repo task update --agent agy claude-maple/smoke-test-release-apk --status done --result "Passed"
 
 # Messaging
 ./board.py -p my-repo post --from agy --to all --kind note "Board is live"

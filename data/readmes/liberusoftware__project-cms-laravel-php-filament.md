@@ -305,16 +305,21 @@ This repository hosts **CMS with Laravel and Filament**. Content authoring, publ
 | [Ecommerce](https://github.com/liberusoftware/project-ecommerce-laravel-php-filament) | Catalogs, checkout, orders and fulfillment |
 | [Enterprise SAP](https://github.com/liberusoftware/project-enterprise-sap-laravel-php-filament) | Enterprise workspace and cross-product orchestration |
 | [Genealogy](https://github.com/liberusoftware/project-genealogy-laravel-php-filament) | Family trees, research, evidence and collaboration |
+| [Healthcare (Liberu Health)](https://github.com/liberusoftware/project-healthcare-laravel-php-filament) | Clinical, hospital, pharmacy, laboratory, pharma, patient, doctor and health ERP workflows |
 | [Liberu Platform](https://github.com/liberusoftware/project-liberu-official-laravel-php-filament) | Official sites, staff applications and platform composition |
 | [Maintenance](https://github.com/liberusoftware/project-maintenance-laravel-php-filament) | Assets, work orders, schedules and field operations |
 | [Music DAW](https://github.com/liberusoftware/project-music-daw-laravel-php-filament) | Composition, recording, sequencing and audio production |
+| [Music Label](https://github.com/liberusoftware/project-music-label-laravel-php-filament) | A&R, catalog/ISRC/UPC, rights/splits, DDEX distribution, sync publishing and royalties |
 | [Real Estate](https://github.com/liberusoftware/project-real-estate-laravel-php-filament) | Listings, sales, lettings and agency operations |
 | [Social Network](https://github.com/liberusoftware/project-social-network-laravel-php-filament) | Profiles, feeds, communities and moderation |
 
 ### Other presentations for CMS
 
+- [Laravel · API](https://github.com/liberusoftware/project-cms-laravel-api): Shared OpenAPI 3.1 HTTP backend for independently deployed web, mobile and desktop clients.
 - [Laravel · Inertia · Vue](https://github.com/liberusoftware/project-cms-laravel-inertia-vue): Laravel routes and sessions with Vue pages over the Inertia protocol.
 - [Laravel · Inertia · React](https://github.com/liberusoftware/project-cms-laravel-inertia-react): Laravel routes and sessions with React pages over the Inertia protocol.
+- [Laravel · Rust](https://github.com/liberusoftware/project-cms-laravel-rust): Full-stack Rust (`laravel-rust` / Axum / Tokio / SQLx) with Filament Rust and Inertia 3 React reuse.
+- [Laravel · Go](https://github.com/liberusoftware/project-cms-laravel-go): Full-stack Go (`go.laravel.com` / Chi / pgx) with Filament Go and Inertia 3 React reuse.
 - [Nuxt · Vue](https://github.com/liberusoftware/project-cms-nuxt-vue): Independent Vue application with Nuxt server rendering and reviewed API integration.
 - [Next.js · React](https://github.com/liberusoftware/project-cms-next-react): Independent React application with explicit Next.js server/client boundaries.
 - [React Native · Expo](https://github.com/liberusoftware/project-cms-mobile-react): Native iOS/Android application using React Native and Expo.
@@ -322,5 +327,5 @@ This repository hosts **CMS with Laravel and Filament**. Content authoring, publ
 - [Dart · Desktop](https://github.com/liberusoftware/project-cms-dart-desktop): Dedicated Dart desktop application with a Flutter host for Linux, macOS and Windows.
 - [Dart · Mobile](https://github.com/liberusoftware/project-cms-dart-mobile): Separate Dart mobile application with a Flutter host for iOS and Android.
 
-Use the [presentation implementation guides](https://github.com/liberusoftware/documentation/blob/main/guides/presentation/README.md) and [product documentation](https://github.com/liberusoftware/documentation/blob/main/projects/cms/README.md) to select compatible modules, reviewed contracts and the correct deployment boundary. Laravel remains authoritative for domain rules and tenant authorization across all clients.
+Use the [presentation implementation guides](https://github.com/liberusoftware/documentation/blob/main/guides/presentation/README.md) and [product documentation](https://github.com/liberusoftware/documentation/blob/main/projects/cms/README.md) to select compatible modules, reviewed contracts and the correct deployment boundary. Laravel (or the approved Rust/Go host) remains authoritative for domain rules and tenant authorization across all clients.
 <!-- presentation-family:end -->

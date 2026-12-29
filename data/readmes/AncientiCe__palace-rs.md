@@ -593,10 +593,11 @@ Run `palace <command> --help` for every flag.
 |---|---|
 | `palace export` / `palace import <file>` | Back up or restore drawers as JSON (embeddings are rebuilt on import) |
 | `palace prune --older-than-days <n>` | Delete old drawers (`--dry-run` to preview) |
-| `palace repair` | Re-embed drawers that are missing vectors |
+| `palace repair` | Re-embed drawers that are missing vectors (`--mode deleted-text` clears text that releases up to 0.20.20 left in the file after deleting) |
 | `palace upgrade-embeddings` | Re-embed everything with the active model (`--refresh-preferences` for preference spans) |
 | `palace embeddings …` | List, estimate, migrate to, verify, cut over to, or roll back [embedding models](#embedding-models) |
 | `palace migrate [path]` | Import Python MemPalace (default `~/.mempalace`) or another palace database ([migrating](docs/migrating.md)) |
+| `palace migrate --claude-mem [--dry-run]` | Import claude-mem's observations and session summaries, or preview it ([migrating](docs/migrating.md#from-claude-mem)) |
 | `palace compress` | Compress drawers to the AAAK dialect |
 
 **Servers**
@@ -998,7 +999,9 @@ convention question account for the difference.
   you read and post. Set `PALACE_SLOW_SEARCH_DISABLED=1` to turn it off.
 - **Back up** with `palace export`, or copy `palace.db`.
 - **Delete** a single memory with `palace_forget`, or everything by removing
-  `~/.palace`.
+  `~/.palace`. Deleted text is overwritten in `palace.db` and its log, not just
+  hidden from search. Copies you made earlier (exports, backups of
+  `palace.db`) still contain it.
 
 Palace stores whatever you mine. Exclude secrets with `.gitignore` before you
 mine a repository.
@@ -1119,6 +1122,43 @@ example, see [`examples/basic_usage.rs`](examples/basic_usage.rs)
 (`cargo run --example basic_usage`). `palace::palace::Palace::search_with_provenance` returns
 the same score details as the MCP tools.
 
+### Encryption at rest
+
+Off by default, and only in the crate: the `palace` command and MCP server do
+not open encrypted palaces. Turn on the `encryption` feature and pass a 256-bit
+key from your own key store:
+
+```toml
+palace-rs = { version = "0.20", default-features = false, features = ["encryption"] }
+```
+
+```toml
+# .cargo/config.toml of your app, required by the feature
+[env]
+LIBSQLITE3_FLAGS = "-DSQLCIPHER_CRYPTO_CUSTOM=aws_lc_sqlcipher_setup"
+```
+
+```rust
+use palace::{encryption::EncryptionKey, palace::PalaceBuilder};
+
+let palace = PalaceBuilder::new()
+    .encryption_key(EncryptionKey::from_bytes(key))
+    .build()?;
+```
+
+SQLCipher encrypts the whole file and its log with AES-256: text, embeddings,
+keyword index and knowledge graph. A wrong key or a changed page is refused,
+and Palace never falls back to an unencrypted file. `encryption::copy_palace`
+turns encryption on or off for an existing palace, or changes its key.
+
+It protects a stolen, copied or backed-up file. It does not limit what your app
+shows to an AI agent, and code that can read the key can read the palace, so
+keep the key out of environment variables and files. `config.json`,
+`identity.txt` and exports are not encrypted. With this feature, a few words of
+a deleted memory can stay in the file, readable only with the key if the palace
+is encrypted; `db::purge_deleted_text` rewrites the file without them. A lost
+key means lost memories.
+
 ---
 
 ## 🧪 Development
@@ -1138,9 +1178,15 @@ it. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and
 
 ## 🚚 Coming from another memory tool
 
-Python MemPalace imports in one command, `palace migrate`: drawers, diaries,
-the knowledge graph and tunnels. For other tools, mine the originals. See
-[docs/migrating.md](docs/migrating.md).
+**claude-mem:** `palace migrate --claude-mem` imports its observations and
+session summaries with their dates and projects. Add `--dry-run` to see what it
+would add first. They are filed as AI-written summaries, apart from your
+verbatim memories.
+
+**Python MemPalace:** `palace migrate` imports drawers, diaries, the knowledge
+graph and tunnels.
+
+For other tools, mine the originals. See [docs/migrating.md](docs/migrating.md).
 
 ---
 

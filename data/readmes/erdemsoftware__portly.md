@@ -2,7 +2,7 @@
 
 <h1 align="center">Portly</h1>
 <p align="center">
-  Fast, portable, open-source local web development environment for Windows<br>
+  Fast, portable, open-source local web development environment for Windows, macOS and Linux<br>
   <sub>by <a href="https://erdemsoftware.com">Erdem Software</a> · MIT · no ads, no tracking</sub>
 </p>
 
@@ -12,7 +12,7 @@
 ---
 
 <p align="center"><img src="assets/screenshots/en-services.png" width="49%" alt="Services"> <img src="assets/screenshots/en-projects.png" width="49%" alt="Projects"></p>
-<p align="center"><img src="assets/screenshots/en-qr.png" width="49%" alt="Open a project on your phone with a QR code"> <img src="assets/screenshots/en-newproject.png" width="40%" alt="New project"></p>
+<p align="center"><img src="assets/screenshots/en-qr.png" width="49%" alt="Open a project on your phone with a QR code"> <img src="assets/screenshots/en-newproject.png" width="34%" alt="New project"></p>
 
 Portly runs Apache or Nginx, PHP, MySQL or MariaDB, PostgreSQL, MongoDB, Redis, Memcached, Node.js, Mailpit, Composer, Adminer and phpMyAdmin from a single folder. No installer needed and nothing installed into Windows by default: no Windows services (an optional service mode, off unless you switch it on in Settings > Features, can run the stack as a service), no registry clutter. It even works from a USB stick.
 
@@ -57,7 +57,7 @@ Portly runs Apache or Nginx, PHP, MySQL or MariaDB, PostgreSQL, MongoDB, Redis, 
 
 | Download | System | Updates | Packages |
 |---|---|---|---|
-| `Portly-x.y.z-win10-11-setup.exe` or `Portly-x.y.z-windows-x64.zip` | Windows 10 / 11 (64-bit) | **Yes**: app + package catalog | Latest: PHP 8.5, MySQL 8.4 LTS / 26.x, Apache 2.4, Node 24 LTS ... |
+| `Portly-x.y.z-win10-11-setup.exe` or `Portly-x.y.z-windows-x64.zip` | Windows 10 / 11 (64-bit) | **Yes**: app + package catalog | Latest: PHP 8.5, MariaDB 11.8 LTS / MySQL 8.4 LTS, Apache 2.4, Node 24 LTS ... |
 | `.dmg` / `.zip` | macOS (Apple Silicon and Intel) | **Yes** | PHP with Xdebug, Caddy, Apache, Nginx, MySQL, PostgreSQL, MongoDB, Redis, Memcached, Mailpit, Node.js |
 | `.AppImage` / `.deb` / `.tar.gz` | Linux (x64 and arm64) | **Yes** | The same as macOS, plus MariaDB on x64 |
 | `Portly-1.2.3-win7-8.zip` (Legacy) | Windows 7 SP1 / 8 / 8.1 (64-bit) | **No** (frozen catalog) | Last versions that run on Windows 7: PHP 8.2, MySQL 5.7, Apache 2.4 VS16, Node 13 |
@@ -74,11 +74,11 @@ One line in the terminal, no sudo. It downloads the file for your system, checks
 curl -fsSL https://raw.githubusercontent.com/erdemsoftware/portly/main/tools/install.sh | sh
 ```
 
-Or download the `.dmg`, `.AppImage`, `.deb` or `.tar.gz` from [Releases](https://github.com/erdemsoftware/portly/releases). Everything lives in `~/Portly`, and projects open at `https://name.localhost` without touching the hosts file. The macOS app is not notarized by Apple yet: the command above handles this; after opening a downloaded `.dmg`, right-click Portly.app > Open the first time.
+Or download the `.dmg`, `.AppImage`, `.deb` or `.tar.gz` from [Releases](https://github.com/erdemsoftware/portly/releases). Everything lives in `~/Portly`, and projects open at `https://name.localhost` without touching the hosts file. The macOS app is not notarized by Apple yet: the command above handles this. If you open a downloaded `.dmg` instead, macOS blocks the first start: go to System Settings > Privacy & Security and click Open Anyway.
 
 ## Quick start
 
-1. Download the setup or the zip from [Releases](https://github.com/erdemsoftware/portly/releases) and install or unzip it to a folder **without spaces**, e.g. `C:\Portly`.
+1. Download the setup or the zip from [Releases](https://github.com/erdemsoftware/portly/releases) and install or unzip it to a folder **without spaces**, e.g. `C:\Portly`. On Windows you can also run `winget install ErdemSoftware.Portly`, or use Scoop: `scoop bucket add erdemsoftware https://github.com/erdemsoftware/scoop-bucket`, then `scoop install erdemsoftware/portly`.
 2. Run `Portly.exe`. The recommended packages are preselected on the first start: click **Install selected**.
 3. Click **Start all**.
 4. Create a folder in `www`: `www\shop` becomes `https://shop.portly`. A folder named like a domain (`www\example.com`) opens as `https://example.com`, so URLs stay the same when you go live; a Local / Live switch on its card brings back the live site on your PC, while the local copy keeps working at `https://example.com.portly`.
@@ -89,7 +89,7 @@ Or download the `.dmg`, `.AppImage`, `.deb` or `.tar.gz` from [Releases](https:/
 Portly\
 ├─ Portly.exe            the app
 ├─ lang\  templates\     languages and config templates (renewed by updates)
-├─ bin\                  packages: bin\php\php-8.5.12-..., bin\mysql\mysql-8.4.11-winx64 ...
+├─ bin\                  packages: bin\php\php-8.5.13-..., bin\mariadb\mariadb-11.8.9-winx64 ...
 ├─ etc\                  generated configuration (rewritten at every start)
 ├─ usr\                  your settings, own templates, SSL authority (never touched by updates)
 ├─ data\                 databases (one folder per MySQL series)
@@ -101,13 +101,12 @@ To change a config template, copy it from `templates\` to `usr\templates\` and e
 
 ## Build from source
 
-Requirements: any .NET SDK 6 or newer (the app targets .NET Framework 4.8, so it runs on Windows 7 SP1 – 11 without extra runtimes). With Inno Setup installed, `build.ps1` also makes the setup programs.
+Requirements: the .NET 10 SDK. Portly 2 (Windows 10 / 11, macOS, Linux) is in `src/Portly.Desktop`; the Legacy edition for Windows 7 / 8 is in `src/Portly` and targets .NET Framework 4.8. The release packages are made by `tools/package-windows.ps1` and `tools/package-unix.sh`.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1            # both editions -> dist\
-dotnet build src\Portly\Portly.csproj -c Release              # Windows 10/11 edition only
-dotnet build src\Portly\Portly.csproj -c Release -p:Edition=Legacy
-dotnet run --project tests\Portly.SmokeTest -c Release        # end-to-end test on test ports
+```sh
+dotnet build src/Portly.Desktop -c Release                           # app -> build/desktop
+dotnet run --project tests/Portly.CoreTests -c Release               # engine tests
+dotnet build src/Portly/Portly.csproj -c Release -p:Edition=Legacy   # Windows 7 / 8 edition
 ```
 
 Architecture: [docs/02-mimari.md](docs/02-mimari.md), releasing: [docs/03-yayinlama.md](docs/03-yayinlama.md) (Turkish).

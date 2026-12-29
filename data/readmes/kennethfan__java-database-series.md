@@ -5,18 +5,20 @@
 - **在线索引页（GitHub Pages）**：<https://kennethfan.github.io/java-database-series/>
 - **文章仓库（含文章、配图与构建脚本）**：<https://github.com/kennethfan/java-database-series>
 
-**系列路线**：MySQL（12 篇完成）→ TiDB（10 篇规划）→ PolarDB for MySQL（8 篇规划），共 3 个子系列 / 30 篇（核心 15 + 扩展 15）。
+**系列路线**：MySQL（12 篇完成）→ TiDB（10 篇完成）→ PolarDB for MySQL（8 篇规划），共 3 个子系列 / 30 篇（核心 15 + 扩展 15）。当前 2/3 子系列、22/30 篇、约 11.74 万字。
 
 ---
 
 ## 当前状态
 
-- **MySQL 子系列**：12 篇全部完成（核心 5 + 扩展 7），57595 中文字、72 张代码截图、36 张内容配图；源码基线 MySQL 8.0.40。
+- **MySQL 子系列**：12 篇全部完成（核心 5 + 扩展 7），58032 中文字、72 张代码截图、41 张内容配图；源码基线 MySQL 8.0.40。
   - 子系列索引：[mysql/00-索引.html](./mysql/00-索引.html)
   - 知识地图：`mysql/00-索引-figs/fig1-map.png`
   - 与中间件系列的关系：原 `java-middleware-series/mysql/` 于 2026-12-25 整体迁入，文章正文与代码截图保持原样，仅调整品牌归属、索引链接与构建脚本路径。
-- **TiDB 子系列**：10 篇（5 核心 + 5 扩展）规划中，下一站；大纲见总纲第三部分。
-- **PolarDB for MySQL 子系列**：8 篇（5 核心 + 3 扩展）规划中；大纲见总纲第四部分。
+- **TiDB 子系列**：10 篇全部完成（核心 5 + 扩展 5），59363 中文字、60 张代码截图、60 张内容配图；源码基线 v8.5.8（TiDB/TiKV/PD/TiFlash/TiFlow）。
+  - 子系列索引：[tidb/00-索引.html](./tidb/00-索引.html)
+  - 知识地图：`tidb/00-索引-figs/fig1-map.png`
+- **PolarDB for MySQL 子系列**：8 篇（5 核心 + 3 扩展）规划中，下一站；大纲见总纲第四部分。
 
 ## 目录结构
 
@@ -27,13 +29,19 @@ java-database-series/
 ├── 00-索引-figs/               # 全局知识地图 + 封面
 ├── gen_global_index_figs.py / gen_global_index_cover.py / build_global_index_html.py
 ├── mobile_fig.py               # 手机版 560px 竖排单栏配图公共库
-└── mysql/                      # MySQL 12 篇 + 子系列索引 + 构建/配图脚本
+├── mysql/                      # MySQL 12 篇 + 子系列索引 + 构建/配图脚本
+│   ├── 00-索引.{src.md,md,html}
+│   ├── 01-InnoDB页结构.{src.md,md,html}
+│   ├── build_mysql_code.py / build_mN_html.py
+│   ├── gen_mN_cover.py / gen_mN_figs.py
+│   └── 01-InnoDB页结构-figs/ ... (代码图、内容图、web/*.jpg、封面)
+└── tidb/                       # TiDB 10 篇 + 子系列索引 + 构建/配图脚本
     ├── 00-索引.{src.md,md,html}
-    ├── 01-InnoDB页结构.{src.md,md,html}
-    ├── ...
-    ├── build_mysql_code.py / build_mN_html.py
-    ├── gen_mN_cover.py / gen_mN_figs.py
-    └── 01-InnoDB页结构-figs/ ... (代码图、内容图、web/*.jpg、封面)
+    ├── 01-整体架构.{src.md,md,html}
+    ├── ... / 10-MySQL兼容与迁移.*
+    ├── build_tidb_code.py / build_tN_html.py
+    ├── gen_tN_cover.py / gen_tN_figs.py
+    └── 0N-*-figs/ ... (代码图、内容图、web/*.jpg、封面)
 ```
 
 ## 双文件约定
@@ -54,6 +62,9 @@ cd mysql && python3 build_m1_html.py
 
 # MySQL 子系列索引
 cd mysql && python3 build_mysql_index_html.py
+
+# TiDB 子系列索引与配图
+cd tidb && python3 gen_tidb_index_figs.py && python3 gen_tidb_index_cover.py && python3 build_tidb_index_html.py
 
 # 数据库系列全局索引与配图
 python3 gen_global_index_figs.py

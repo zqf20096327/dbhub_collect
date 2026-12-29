@@ -34,3 +34,13 @@ docker compose -f docker/docker-compose.test.yml up -d
 ```
 
 PowerShell 中设置环境变量：`$env:DATLUMA_TEST_MYSQL_URL = "mysql://root:datluma@127.0.0.1:3306/datluma_test"`
+
+## 许可
+
+Copyright 2026 大连博渊数字科技有限公司。源代码以 [Apache License 2.0](LICENSE) 发布，可以免费使用（包括商业用途）、修改和分发。
+
+- 该许可不包括“DATLUMA”“数览”名称、Logo 和吉祥物形象的使用权，见 [NOTICE](NOTICE)。
+- 安装包里的第三方组件适用各自的许可，其中部分数据库驱动不是开源软件，见 [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) 和[安装包补充条款](licenses/BINARY-TERMS.txt)。
+- 依赖有变化时，运行 `node scripts/gen-licenses.mjs` 更新开源库声明。
+
+问题反馈：<https://github.com/byteswalk/datluma/issues>。商务合作、授权和安全漏洞请发邮件到 <contact@boyuanshuzi.com>，漏洞请不要公开提 issue。

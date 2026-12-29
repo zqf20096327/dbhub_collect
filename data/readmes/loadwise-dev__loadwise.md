@@ -7,11 +7,11 @@
 
 [![npm](https://img.shields.io/npm/v/loadwise)](https://www.npmjs.com/package/loadwise) [![check](https://github.com/loadwise-dev/loadwise/actions/workflows/check.yml/badge.svg)](https://github.com/loadwise-dev/loadwise/actions/workflows/check.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/loadwise-dev/loadwise/badge)](https://scorecard.dev/viewer/?uri=github.com/loadwise-dev/loadwise) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17450/badge)](https://www.bestpractices.dev/projects/17450) [![license](https://img.shields.io/npm/l/loadwise?cacheSeconds=3600)](https://github.com/loadwise-dev/loadwise/blob/main/LICENSE)
 
-**[npm package](https://www.npmjs.com/package/loadwise)** · **[Documentation](https://loadwise.mintlify.app/)** · **[Accuracy](https://github.com/loadwise-dev/loadwise/blob/main/bench/corpus/reviews/0.12.3.md)** · **[Sponsor](https://github.com/sponsors/IbrahimHafez1)**
+**[npm package](https://www.npmjs.com/package/loadwise)** · **[Documentation](https://loadwise.mintlify.app/)** · **[Accuracy](https://github.com/loadwise-dev/loadwise/blob/main/bench/corpus/reviews/0.13-candidate.md)** · **[Sponsor](https://github.com/sponsors/IbrahimHafez1)**
 
 Loadwise checks TypeScript and JavaScript projects for performance, reliability, maintainability, security and accessibility problems. It runs locally without a config file or an API key. Source scans keep your code on your machine by default.
 
-If `report.ts` loops over orders and calls `loadOrder()`, each call might run a database query in `orders.ts`. Loadwise follows the import and points to both locations.
+If `report.ts` loops over orders and calls `loadOrder()`, each call might run a database query in `orders.ts`. Loadwise follows the import and points to both locations. This rule is [hidden by default](https://loadwise.mintlify.app/false-positives#rules-hidden-by-default), so add `--all-findings` to see it.
 
 ```text
 report.ts:6:43 [service-query-in-loop #683b1ea79177] high
@@ -24,6 +24,8 @@ See [the two files and a batched rewrite](#why-use-it-alongside-an-ai-reviewer) 
 
 > **Pre-1.0.** Rule IDs, CLI flags, the JSON report and the config schema can change in a minor release (see [CHANGELOG.md](https://github.com/loadwise-dev/loadwise/blob/main/CHANGELOG.md)). False-positive reports are the most useful feedback: [open one](https://github.com/loadwise-dev/loadwise/issues/new?template=false-positive.yml).
 
+> **Coming from 0.12?** This README describes Loadwise 0.13. If `npx loadwise --version` reports 0.12, upgrade to 0.13 once npm offers it, or [build from source](CONTRIBUTING.md#prerequisites) to try it before then. Read [Upgrade to 0.13](https://loadwise.mintlify.app/guides/upgrade-0.13) before upgrading.
+
 ## Quick start
 
 Use **Node.js 22.24.0 or later**. Run these read-only commands from your project folder.
@@ -35,30 +37,30 @@ npx loadwise explain --list --checker perf     # browse rule IDs
 npx loadwise fix                               # preview automatic edits
 ```
 
-To pin an exact version in the project, run `npm install --save-dev --save-exact loadwise`. A [smaller install](https://loadwise.mintlify.app/checkers/performance#optional-dependencies) with `--omit=optional` keeps JavaScript and TypeScript checks but omits the native compiler and ast-grep polyglot checks.
+To pin an exact version in the project, run `npm install --save-dev --save-exact loadwise`. Do not install with `--omit=optional`: the scan engine is an [optional package for your platform](https://loadwise.mintlify.app/checkers/performance#engine-package), and Loadwise cannot scan without it. Packages exist for Windows 10 or later, macOS 13 or later and Linux, on x64 and ARM64.
 
-Use `npx loadwise check --uncommitted` to limit findings to locally changed lines. Opt-in crash reporting stays off unless you run `npx loadwise --report-crashes check`, set `LOADWISE_CRASH_REPORTS=1` or configure a valid `LOADWISE_SENTRY_DSN`.
+Use `npx loadwise check --uncommitted` to limit findings to locally changed lines. Opt-in crash 
 
-The [browser demo](https://loadwise.192-248-182-211.sslip.io/) includes a saved Loadwise 0.9.0 sample with no recorded engine. For a reproducible comparison, run `npx loadwise --version` and check `engine` in `npx loadwise perf --json` locally.
+[...截断...]
+
+reporting stays off unless you run `npx loadwise --report-crashes check`, set `LOADWISE_CRASH_REPORTS=1` or configure a valid `LOADWISE_SENTRY_DSN`.
+
+The [browser demo](https://loadwise.192-248-182-211.sslip.io/) includes a saved Loadwise 0.9.0 sample. Current versions can report differently, so compare with `npx loadwise check` on your machine.
 
 <details>
 <summary><b>See the CLI workflow in four screenshots</b></summary>
 
-![Step 1 of 4: loadwise check --only perf,rel reports one
+![Step 1 of 4: loadwise check --only perf,rel --all-findings reports one performance finding, array-repeated-membership in products.ts, and zero reliability findings](https://raw.githubusercontent.com/loadwise-dev/loadwise/refs/heads/main/docs/assets/cli-workflow-1-check.png)
 
-[...截断...]
+![Step 2 of 4: loadwise fix --only perf --all-findings previews replacing allowed.includes with a Set lookup](https://raw.githubusercontent.com/loadwise-dev/loadwise/refs/heads/main/docs/assets/cli-workflow-2-preview.png)
 
- performance finding, array-repeated-membership in products.ts, and zero reliability findings](https://raw.githubusercontent.com/loadwise-dev/loadwise/refs/heads/main/docs/assets/cli-workflow-1-check.png)
+![Step 3 of 4: loadwise fix --apply --only perf --all-findings applies the fix, and the next check reports zero findings](https://raw.githubusercontent.com/loadwise-dev/loadwise/refs/heads/main/docs/assets/cli-workflow-3-apply.png)
 
-![Step 2 of 4: loadwise fix --only perf previews replacing allowed.includes with a Set lookup](https://raw.githubusercontent.com/loadwise-dev/loadwise/refs/heads/main/docs/assets/cli-workflow-2-preview.png)
-
-![Step 3 of 4: loadwise fix --apply --only perf applies the fix, and the next check reports zero findings](https://raw.githubusercontent.com/loadwise-dev/loadwise/refs/heads/main/docs/assets/cli-workflow-3-apply.png)
-
-![Step 4 of 4: loadwise check --format html saves 24 findings from a larger scan to an HTML report](https://raw.githubusercontent.com/loadwise-dev/loadwise/refs/heads/main/docs/assets/cli-workflow-4-html-report.png)
+![Step 4 of 4: The HTML report shows zero findings across both selected checkers](https://raw.githubusercontent.com/loadwise-dev/loadwise/refs/heads/main/docs/assets/cli-workflow-4-html-report.png)
 
 Step through it with Previous and Next buttons on the [docs site](https://loadwise.mintlify.app/).
 
-_The four screenshots come from [the 0.10.2 development tree](https://github.com/loadwise-dev/loadwise/commit/359fe09f2ff6fab689d028cccb209adcf057cb16) and use two sample projects. The capture did not record the selected compiler._
+_These excerpts use a local 0.13.0-rc.1 build and one sample project. The `--all-findings` flag includes the lower-confidence membership check. Before applying the fix, verify that the allowed list stays unchanged during the loop._
 
 </details>
 
@@ -100,15 +102,4 @@ Checkers: rel
 Both findings point to the same review-marked fix. Use the first ID in your report to preview the edit. After reviewing the diff, apply it.
 
 ```sh
-npx loadwise fix --only rel --id 245ca194d514 --dry-run
-npx loadwise fix --only rel --id 245ca194d514
-```
-
-In this example, rerunning `npx loadwise check --only rel` clears both findings. Loadwise skips accessibility on projects without frontend sources.
-
-### Try it on a bundled example
-
-From a project with `loadwise` installed, copy an example to a disposable file and scan it:
-
-```sh
-node -e "require('node:fs').copyFileSync(require.resolve('loadwise/examples/slow.ts'), 'loadwise-demo.ts', require('node:fs').constants.C
+npx loadwise f

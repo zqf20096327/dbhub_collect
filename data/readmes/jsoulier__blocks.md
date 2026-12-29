@@ -15,7 +15,7 @@ Tiny Minecraft clone in C and HLSL using the new SDL3 GPU API ([click here to pl
 - Blocks and sprites
 - Basic lighting
 - Day and night cycle
-- Sound effects and music
+- Sound effects
 
 ### Building
 

@@ -46,7 +46,7 @@ Installing `ox` brings the engine along, on macOS, Linux and Windows:
 curl -fsSL https://openclis.com/install.sh | sh -s -- ox
 ```
 
-A server that only does work for your other machines needs no screen. There, `openclis install ox-runtime` is enough. The programs are also attached to each [release of ox](https://github.com/monolexai/ox/releases).
+A server that only does work for your other machines needs no screen. There, `openclis install ox-runtime` is enough. On such a server write `ox-runtime` in place of `ox` for sign-in, settings, `status`, `start` and `stop`. The programs are also attached to each [release of ox](https://github.com/monolexai/ox/releases).
 
 Sign in on the machine that will call the model. For a Codex account, run these commands one at a time and complete the browser sign-in when prompted.
 
@@ -67,13 +67,15 @@ Closing the window leaves the conversation available. Open `ox` again to return 
 
 ## Connect your machines
 
-Sign in to the same Monolex account on each machine. That is the whole setup.
+Sign in to the same Monolex account on each machine.
 
 ```sh
 monosystem login
 ```
 
 `monosystem` is installed with OX.
+
+The machine that does the work needs a model of its own. Sign in to a provider there as the user who runs the service, for example with `ox-runtime login openai-codex-device`, and check it with `ox-runtime logged-in`. A ready local model works too.
 
 A machine takes tasks while its service runs. `ox` starts it, and you can [keep it running](https://docs.monolex.ai/guides/ox-machines#keep-ox-running-on-a-server). The machines find each other by themselves. Name one in your request.
 
@@ -83,7 +85,7 @@ Compare the answer with the line in the file. One conversation can use several m
 
 ### What may another machine do here?
 
-By default an agent from another of your machines may use every tool and folder, as if you had started it there. A setting on the receiving machine lowers that.
+By default an agent from another of your machines may read, write and run commands in every folder you can use there. A setting on the receiving machine lowers that.
 
 ```sh
 ox settings remote_agents folder
@@ -91,8 +93,8 @@ ox settings remote_agents folder
 
 | Setting | What an agent from another machine may do |
 | --- | --- |
-| `full` | Use every tool and folder. This is the default. |
-| `folder` | Read and write files in one folder, without `bash`. Choose it with `remote_agents_folder`. |
+| `full` | Use `read`, `ls`, `find`, `grep`, `write`, `edit` and `bash` in every folder. This is the default. On Windows `bash` needs [Git for Windows](https://git-scm.com/downloads/win). |
+| `folder` | Read and write files in one folder, without `bash`. Choose it with `remote_agents_folder`. Without that setting it is the home folder. |
 | `off` | Nothing. The asking machine is told that remote agents are off. |
 
 ### What crosses the connection?
@@ -101,7 +103,9 @@ Account signaling helps the peers find each other. Once the direct channel opens
 
 ### What if the connection drops?
 
-The machines connect again by themselves. The child goes on, and its answer arrives on the original task, also after either service restarts. Wait for it before asking again. Repeating a task can repeat its effects.
+The machines connect again by themselves. The child goes on, and its answer arrives on the original task. Wait for it before asking again. Repeating a task can repeat its effects.
+
+Stopping or restarting the service on the machine that does the work can end the child. Then look at its result and at the files it has already changed, and ask only for what is left.
 
 In one two-Mac run, a lost acknowledgement led to two deliveries of the same result. The parent recorded it once. In a separate Mac/Linux study, two parent sessions shared one direct channel per run. All eight replies reached the correct parent. Six met every requested condition. In two replies the child supplied eleven of twelve requested characters. **A receipt can establish delivery. Checking the answer requires the original evidence.**
 
@@ -140,7 +144,7 @@ cargo build --release --locked --manifest-path ox-runtime/Cargo.toml --bin ox-ru
 OX_RUNTIME_BIN="$PWD/ox-runtime/target/release/ox-runtime" ox
 ```
 
-The last line opens an installed `ox` with the engine you built. To build both, see [ox](https://github.com/monolexai/ox#build-from-source). See [runtime sockets](NATIVE-RUNTIME-SOCKETS.md) to select a separate root.
+The last line opens an installed `ox` with the engine you built. To try it beside your existing conversations, first set `OX_HOST_ROOT` to the full path of a new, empty folder in that terminal. To build both, see [ox](https://github.com/monolexai/ox#build-from-source). See [runtime sockets](NATIVE-RUNTIME-SOCKETS.md) to select a separate root.
 
 ## Contributing
 

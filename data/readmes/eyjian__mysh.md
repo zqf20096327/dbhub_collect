@@ -92,6 +92,9 @@ mysh --driver postgres -h 127.0.0.1 -P 5432 -u postgres -p mydb
 # Or use a DSN string
 mysh root:password@tcp(127.0.0.1:3306)/mydb           # MySQL
 mysh postgres://postgres:password@127.0.0.1:5432/mydb  # PostgreSQL
+
+# Save connection defaults so that a bare `mysh` works
+mysh init   # creates ~/.mysh.yaml from a commented template
 ```
 
 ### Command Line Flags
@@ -105,6 +108,7 @@ mysh postgres://postgres:password@127.0.0.1:5432/mydb  # PostgreSQL
 | `-p` | (empty) | Database password |
 | `-d` | (empty) | Default database |
 | `-N` | off | Don't write column names in results |
+| `-w`, `--read-write` | off | Allow write statements (INSERT/UPDATE/DELETE/DDL...). By default mysh runs **read-only**: only queries such as `SELECT`/`SHOW`/`DESCRIBE`/`EXPLAIN` are allowed |
 | `--config` | `~/.mysh.yaml` | Config file path |
 | `--ssh-host` | — | SSH tunnel host (jump server) |
 | `--ssh-port` | `22` | SSH tunnel port |
@@ -426,7 +430,7 @@ connection:
 
 ## Configuration
 
-Configuration file: `~/.mysh.yaml`
+Configuration file: `~/.mysh.yaml`. Create it with `mysh init` (a commented template; an existing file is never overwritten).
 
 ```yaml
 # Connection defaults
@@ -526,7 +530,7 @@ Theme values use [lipgloss](https://github.com/charmbracelet/lipgloss) style syn
 | `\get <name>` | Show session variable value |
 | `\gx` | Execute last query with vertical output |
 | `\help`, `\h`, `\?` | Show help |
-| `\history [pattern]` | Search/show command history |
+| `\history [pattern]` | Search/show command history; `\history -c` clears it |
 | `\l`, `\list`, `\databases` | List all databases |
 | `\mouse` | Toggle mouse mode |
 | `\pipe`, `\| <cmd>` | Pipe last query result to a system command |

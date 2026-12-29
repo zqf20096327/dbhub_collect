@@ -95,12 +95,13 @@ deciding **which opportunity deserves your time**.
 | **Learned affinity** | Likes, saves, dismissals and applications adjust recommendations by category, tag and kind of opportunity. |
 | **Clear interactions** | Like, save, dismiss, interesting, applied, enrolled and completed, with an append-only history. |
 | **Add any link** | `sentri add URL` detects the platform, reads public metadata (Open Graph / JSON-LD), and keeps the URL even when the page blocks reading. |
-| **Connectors** | RSS/Atom (including Google News, Mastodon, Bluesky and YouTube feeds), iCalendar (Luma, Meetup), GitHub (repositories and *good first issues*), Hacker News, GDG, Devpost, Kaggle, Peruanos.dev, hack0.dev, dev.events, Get on Board and Remotive (remote jobs worldwide). Ranking favors your city, country and region without hiding the rest of the world; LinkedIn, Indeed, Glassdoor, Wellfound and Jooble stay pending authorization (see `docs/sources.md`). |
+| **Connectors** | RSS/Atom (including Google News, Mastodon, Bluesky and YouTube feeds), iCalendar (Luma, Meetup), GitHub (repositories and *good first issues*), Hacker News, GDG, Devpost, Kaggle, Peruanos.dev, hack0.dev, dev.events, Get on Board, Remotive (remote jobs worldwide) and Himalayas (remote jobs by country and seniority). Ranking favors your city, country and region without hiding the rest of the world; LinkedIn, Indeed, Glassdoor, Wellfound and Jooble stay pending authorization (see `docs/sources.md`). |
 | **Cards per kind** | Jobs show salary, modality and skills; events show date, organizer and place; communities show city and links; news shows topic, author and classification. What cards show is configurable. |
 | **Rich details** | Description with its paragraphs and lists, key facts, image (with a full-screen viewer), author, notes, edit history and custom fields. |
 | **Configurable dashboard** | Choose which widgets and metrics appear, their order, and a detailed or compact layout. |
 | **Calendar** | Month, week, day and agenda views; schedule an opportunity's dates without signing up for anything. |
 | **GitHub › My Projects** | Your repositories with activity states and their criteria, detected technologies with evidence (detected vs. inferred), a technology profile (recurrent, new, fading, and tiers from predominant to mentioned) and rule-based recommendations that say why. The feed matches that profile against each opportunity (`Match: Rust + PostgreSQL + Remote`), the **Recommended** view gathers what matches you, and `x` excludes a repository or a wrongly detected technology. Read-only, incremental, quota-aware and usable offline. See [docs/github.md](docs/github.md). |
+| **GitHub › Explore** | Open source projects to discover: for you, most stars gained this week or month, and similar to each of your repositories — always saying why. |
 | **GitHub › Open Source & Contributions** | Projects you star or follow with their activity, releases and cadence; good first issues and help-wanted issues scored against your stack with visible reasons. Follow, ignore, save and notes stay local — your stars are never changed. The optional token lives in the system keyring (`sentri github auth set`). |
 | **Declarative configuration** | Profile, interests, scoring weights and sources in a commented `config.toml`, also editable from the TUI. Adding an interest needs no code. |
 | **Background daemon** | Periodic collection with a single-instance lock, crash recovery and a systemd unit. |
@@ -109,52 +110,80 @@ deciding **which opportunity deserves your time**.
 
 ## Installation
 
-Linux, macOS and Android (Termux):
+SENTRI is a single executable. Each [release](https://github.com/HustavoJhon/sentri/releases)
+has a ready-made build for every system below: no Rust, Cargo or
+administrator rights needed, and once installed it starts without an
+internet connection. The installers pick the right build, check its SHA-256
+against `SHA256SUMS` and install it for your user.
+
+**Linux and macOS**
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/HustavoJhon/sentri/main/install.sh | sh
 ```
 
-Windows 10/11 (PowerShell):
+**Windows 10/11** (PowerShell or Windows Terminal)
 
 ```powershell
 irm https://raw.githubusercontent.com/HustavoJhon/sentri/main/install.ps1 | iex
 ```
 
-Or from a clone: `git clone https://github.com/HustavoJhon/sentri.git && cd sentri && ./install.sh`
-(`.\install.ps1 -Method source` on Windows).
+**Android (Termux)**
 
-| System | Architectures | Status |
+```sh
+pkg upgrade && pkg install curl
+curl -fsSL https://raw.githubusercontent.com/HustavoJhon/sentri/main/install.sh | bash
+```
+
+Then open a new terminal and run `sentri`. The first run walks you through
+setup.
+
+| System | Architectures | Installs to | Status |
+|---|---|---|---|
+| Linux (Arch, Debian, Ubuntu, Fedora…; glibc ≥ 2.35) | x86_64, aarch64 | `~/.local/bin` | x86_64 used daily on a real machine; aarch64 tested in CI only |
+| macOS 11+ | Apple silicon, Intel | `~/.local/bin` | tested in CI only; not yet on a real Mac |
+| Windows 10/11 | x86_64 (ARM64 emulated) | `%LOCALAPPDATA%\Programs\sentri\bin` | tested in CI; not yet on a real machine |
+| Android (Termux) | aarch64, x86_64 | `$PREFIX/bin` | x86_64 tested in a Termux container; aarch64 not yet on a phone |
+
+Known limits:
+
+- **Termux** has no keyring: Google Calendar sync is not available there,
+  and the GitHub token is read from an environment variable (`token_env`).
+- **macOS** builds are not signed or notarized. Installed with the installer
+  (`curl`) they run normally; a copy downloaded with a browser is blocked by
+  Gatekeeper until you run `xattr -d com.apple.quarantine sentri`.
+- **Windows, macOS and Termux** have been tested in CI and, for Termux and
+  Windows, in a container and under Wine, but not yet on a real computer or
+  phone.
+
+What each status means and where your data lives: [docs/platforms.md](docs/platforms.md).
+
+If the install directory is not on your PATH, the installer **asks** before
+adding it to your bash, zsh or fish startup files (or, on Windows, your user
+PATH); without a terminal to ask in it changes nothing and prints the line to
+add. It never touches an existing configuration or database.
+
+| | Linux, macOS, Termux | Windows |
 |---|---|---|
-| Linux (Arch, Debian, Ubuntu, Fedora…; glibc ≥ 2.35) | x86_64, aarch64 | x86_64 used daily; both tested in CI |
-| macOS | Apple silicon, Intel | tested in CI |
-| Windows 10/11 | x86_64 | tested in CI (CLI and installer); the TUI is not yet tested on a real machine |
-| Android (Termux) | aarch64, x86_64 | x86_64 tested in a real Termux container; aarch64 builds but is experimental |
+| Installed version | `sentri --version` | `sentri --version` |
+| Check the installation | `sentri doctor` | `sentri doctor` |
+| Update to the latest release | `sentri update` | `sentri update` |
+| Install a given version | `curl -fsSL …/install.sh \| sh -s -- --tag v0.10.0` | `& ([scriptblock]::Create((irm …/install.ps1))) -Tag v0.10.0` |
+| Uninstall (keeps your data) | `curl -fsSL …/install.sh \| sh -s -- --uninstall` | `& ([scriptblock]::Create((irm …/install.ps1))) -Uninstall` |
 
-What each level means, where data lives on each system and the known
-limits (for example, Termux has no keyring): [docs/platforms.md](docs/platforms.md).
+`…` stands for `https://raw.githubusercontent.com/HustavoJhon/sentri/main`.
+Updates and uninstalls never delete your configuration, database, calendar,
+cache or logs. Deleting them takes `--purge` (`-Purge`) and a confirmation.
 
-The installer works for your user only (no `sudo` or administrator) and walks
-through six visible steps: system check, install, PATH, verification and
-first launch. It puts `sentri` in `~/.local/bin` (`$PREFIX/bin` in Termux,
-`%LOCALAPPDATA%\Programs\sentri\bin` on Windows). If that directory is not on
-your PATH yet, it adds it for **bash, zsh or fish**, keeping a backup of the
-file and never adding the same line twice; on Windows it asks before changing
-your user PATH. It tells you when a new terminal is needed, and it never
-touches an existing configuration or database.
+To install by hand, download your system's archive and `SHA256SUMS` from the
+[latest release](https://github.com/HustavoJhon/sentri/releases/latest),
+check the sum and copy `sentri` (`sentri.exe`) to a directory on your PATH.
+From a clone with Rust 1.89+: `./install.sh` (`.\install.ps1 -Method source`
+on Windows), or `cargo install --locked --path crates/sentri-cli`.
 
-| | |
-|---|---|
-| **Published builds** | Linux, macOS, Windows and Termux, verified against `SHA256SUMS`; no Rust needed. *No version has been published yet*, so for now the installer builds from source. |
-| **From source** | Needs Rust 1.89+ and a C compiler (SQLite is compiled in). The installer runs `cargo build --release --locked`. With Cargo directly: `cargo install --locked --path crates/sentri-cli`. Always pass `--locked`. |
-| **Check** | `sentri doctor`: binary, PATH, other copies, configuration, data, and how to update or remove it. |
-| **Update** | `sentri update` (same method and directory as last time; `--check` only prints the commands, `--no-pull` rebuilds a checkout as it is). Or `./install.sh --update` / `install.ps1 -Update`. |
-| **Uninstall** | `./install.sh --uninstall` / `install.ps1 -Uninstall`: keeps configuration, database and cache unless you add `--purge` / `-Purge`. |
-| **Quiet installs** | `--no-animation`, `--no-color` / `NO_COLOR=1`, `--quiet`; there is no animation in CI or pipes. |
-
-Everything else, including Windows and Termux details, offline installs,
-exit codes and troubleshooting, is in [docs/installation.md](docs/installation.md).
-Building from source on each system: [docs/building.md](docs/building.md).
+Everything else, including the installers' options, offline installs, exit
+codes and troubleshooting, is in [docs/installation.md](docs/installation.md);
+building from source on each system in [docs/building.md](docs/building.md).
 
 To run without installing:
 
@@ -240,7 +269,7 @@ sentri backup ~/backups/sentri.db
 | `sentri edit ID` | Corrects or completes fields; `--set field=value` and `--reset field`. |
 | `sentri feed --view …` | Feed filtered by section: `discover`, `news`, `jobs`, `courses`, `events`, `hackathons`, `scholarships`, `volunteering`, `open-source`, `travel`… |
 | `sentri search …` | Searches as in the TUI (`org:`, `place:`, `tag:`, `tech:`, phrases) with the same filters as the feed. |
-| `sentri feed …` filters | `--search`, `--technology`, `--country`, `--region`, `--city`, `--remote`, `--global`, `--modality remote\|hybrid\|onsite\|global`, `--category`, `--kind`, `--status new\|read\|saved\|…\|upcoming`, `--source <kind or name>`, `--date`, `--from/--to YYYY-MM-DD`, `--sort relevance\|newest\|soonest\|deadline\|interests\|technology\|location\|category\|source`. They combine; invalid values list the valid ones. |
+| `sentri feed …` filters | `--search`, `--technology`, `--country`, `--region`, `--city`, `--remote`, `--global`, `--modality remote\|hybrid\|onsite\|global`, `--language spanish\|english\|any`, `--category`, `--kind`, `--status new\|read\|saved\|…\|upcoming`, `--source <kind or name>`, `--date`, `--from/--to YYYY-MM-DD`, `--sort relevance\|newest\|soonest\|deadline\|interests\|technology\|location\|category\|source\|trending`. They combine; invalid values list the valid ones. |
 | `sentri show ID` | Details and relevance explanation. |
 | `sentri like/save/dismiss ID` | Toggles an interaction. |
 | `sentri mark/unmark ID FLAG` | Status: `applied`, `enrolled`, `completed`, `interesting`… |
@@ -250,10 +279,14 @@ sentri backup ~/backups/sentri.db
 | `sentri collect` | Collects now from the enabled sources. |
 | `sentri daemon` | Collects in the background (made for systemd). |
 | `sentri terminal` | Shows the detected terminal, graphics protocol, image renderer and why. |
+| `sentri locate` | Suggests where you are; `--city NAME` or `--save` stores it. |
+| `sentri level LEVEL` | Sets your developer level (`trainee`, `junior`, `mid`, `senior`, `lead`), used to rank jobs. |
+| `sentri language LANGUAGE` | Shows only `spanish` or only `english` (`any` for both); `--language` does it for one list. |
 | `sentri onboarding` | Opens the setup wizard again the next time the TUI starts (answers are kept). |
 | `sentri config init/path/check` | Manages and validates the configuration. |
 | `sentri doctor` | Checks the installation: binary, PATH, other copies, configuration and data; prints how to update or uninstall. |
 | `sentri update` | Updates SENTRI the way it was installed; keeps configuration, database and cache. |
+| `sentri clean` | Frees disk space (build files over 5 GB, old images and copies); `--check` only shows it. Your data is kept. |
 | `sentri backup FILE` | Consistent copy of the database. |
 
 </details>
@@ -273,7 +306,7 @@ sentri backup ~/backups/sentri.db
 | `z` | View the image full screen (`Esc` closes) |
 | `n` | Add a link |
 | `/` | Search as you type (`org:`, `place:`, `tag:`, `tech:`… fields) |
-| `f` | Filter panel: kind, place, modality, status, date, source, sort |
+| `f` | Filter panel: kind, place, modality, language, status, date, source, sort |
 | `X` | Clear every filter |
 | `:` `Ctrl-p` | Command palette |
 | `S` | Change order: relevance, newest, soonest, deadline, interests, location |

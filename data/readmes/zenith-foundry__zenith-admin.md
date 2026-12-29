@@ -11,12 +11,9 @@
 
 ---
 
-## 文档与演示
+## 文档
 
-| | 地址 |
-| --- | --- |
-| 文档站 | <https://zenith-foundry.github.io/zenith-admin/> |
-| 演示站 | <https://zenith-foundry.github.io/zenith-admin/demo/>（账号 `admin` / 密码 `123456`，无需后端） |
+<https://zenith-foundry.github.io/zenith-admin/>
 
 ---
 
@@ -273,7 +270,7 @@
 
 ### 开发工具
 
-- **开发工具**：Swagger UI 与 OpenAPI JSON；请假 / 支付 / 任务端到端示例；Demo 模式免后端预览绝大多数页面（终端等宿主机能力除外）；Electron 三端桌面应用
+- **开发工具**：Swagger UI 与 OpenAPI JSON；请假 / 支付 / 任务端到端示例；Electron 三端桌面应用
 
 ---
 
@@ -286,13 +283,13 @@ Zenith Admin 专为 AI 辅助开发场景设计，让 GitHub Copilot、Claude、
 | [`AGENTS.md`](./AGENTS.md) | AI 工具的"项目说明书"，包含架构约定、常用命令与注意事项 |
 | [`.agents/skills/zenith/`](.agents/skills/zenith) | Zenith 项目 Skill：CRUD、模块修改、异步任务、排错与发布工作流 |
 
-在支持 Skills 的 AI 工具中描述需求，即可自动完成 **Schema → 迁移 → 类型 → 路由 → 前端页面 → Mock 数据** 的端到端生成。详见文档站：[AI 辅助开发](https://zenith-foundry.github.io/zenith-admin/ai/)。
+在支持 Skills 的 AI 工具中描述需求，即可自动完成 **Schema → 迁移 → 类型 → 路由 → 前端页面** 的端到端生成。详见文档站：[AI 辅助开发](https://zenith-foundry.github.io/zenith-admin/ai/)。
 
 ---
 
 ## 快速开始
 
-**前置条件**：Node.js 26.15.1+（<27）、pnpm 12.30.1、PostgreSQL、Redis
+**前置条件**：Node.js 26.15.1+（<27）、pnpm 12.31.0、PostgreSQL、Redis
 
 ### 1. 安装依赖
 
@@ -300,7 +297,7 @@ Zenith Admin 专为 AI 辅助开发场景设计，让 GitHub Copilot、Claude、
 pnpm install
 ```
 
-仓库通过 `packageManager` 固定 pnpm 12.30.1；未安装时先执行 `npm install --global pnpm@12.30.1`。
+仓库通过 `packageManager` 固定 pnpm 12.31.0；未安装时先执行 `npm install --global pnpm@12.31.0`。
 
 ### 2. 配置环境变量
 

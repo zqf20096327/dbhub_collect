@@ -6,9 +6,13 @@
 
 **[Website](https://zaimzamzuri.my/venturi/)** · **[Try the demo](https://zaimzamzuri.my/venturi/demo/)** · [Set up](#set-up-in-minutes) · [Every feature](#every-feature) · [Payment methods](#payment-methods) · [Install](#install) · [License: AGPL-3.0](LICENSE)
 
-[![Tests](https://github.com/zaimzamzuri/venturi/actions/workflows/tests.yml/badge.svg)](https://github.com/zaimzamzuri/venturi/actions/workflows/tests.yml) [![Latest release](https://img.shields.io/github/v/release/zaimzamzuri/venturi?label=latest&color=c23a1c)](https://github.com/zaimzamzuri/venturi/releases/latest)
+[![Tests](https://github.com/zaimzamzuri/venturi/actions/workflows/tests.yml/badge.svg)](https://github.com/zaimzamzuri/venturi/actions/workflows/tests.yml) [![Latest release](https://raw.githubusercontent.com/zaimzamzuri/zaimzamzuri/badges/venturi.svg)](https://github.com/zaimzamzuri/venturi/releases/latest)
 
 </div>
+
+<!-- why: made by readme-art/usp/readme.py -->
+<p align="center"><a href="https://zaimzamzuri.my/venturi/demo/chat.html"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/why-1-dark.svg"><img src=".github/readme/why-1-light.svg" width="268" alt="A sales page that answers. Typos and all, in 7 languages. It needs no AI, and no chat costs you anything."></picture></a> <a href="https://zaimzamzuri.my/venturi/#why-ads"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/why-2-dark.svg"><img src=".github/readme/why-2-light.svg" width="268" alt="Every sale reaches your ads. Sent from your server too, past ad blockers, and counted once."></picture></a> <a href="https://zaimzamzuri.my/venturi/#why-back"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/why-3-dark.svg"><img src=".github/readme/why-3-light.svg" width="268" alt="Buyers who stopped come back. They get an email with their saved order, ready to pay."></picture></a></p>
+<!-- /why -->
 
 ```sh
 git clone https://github.com/zaimzamzuri/venturi.git
@@ -31,14 +35,14 @@ git clone https://github.com/zaimzamzuri/venturi.git
 For people who sell with ads: online sellers, marketers running Facebook, TikTok and Google ads, and agencies that run shops for their clients.
 
 - **Your ad money lands on a page that's already built.** When you publish, Venturi writes each page as a ready file. A visit reads that file: no database, no session, nothing to wait for. Pages stay fast when an ad sends a crowd.
-- **Every lead and sale reaches your ads, past ad blockers too.** Switch on Meta or TikTok and each lead and sale is also sent from your server, with the same event id as the browser's, so iPhones and ad blockers don't hide it and it counts once. Google Analytics and Google Ads get them from the page, each order counted once.
-- **Win back the buyers who didn't pay.** Someone who filled in the order form but stopped at the payment page gets a friendly email with a button to their saved order, ready to pay, and a discount code if you want one: the link applies it. Buyers who left only a phone number wait in a list with a WhatsApp button, the message typed in.
-- **Fewer parcels that come back.** Cash-on-delivery buyers confirm or cancel their order from a link before you ship. Numbers with parcels sent back before show a warning, and numbers you block, or with too many refusals, are asked to pay another way.
-- **See which ads pay.** Import what each campaign spent, or have Meta and TikTok send it every night, and e
+- **Eve
 
 [...截断...]
 
-ach campaign shows the sales its ads brought, its ROAS and cost per order, and Paying or Losing against your break-even ROAS. Orders find their campaign by its ID, so renaming a campaign doesn't break the numbers.
+ry lead and sale reaches your ads, past ad blockers too.** Switch on Meta or TikTok and each lead and sale is also sent from your server, with the same event id as the browser's, so iPhones and ad blockers don't hide it and it counts once. Google Analytics and Google Ads get them from the page, each order counted once.
+- **Win back the buyers who didn't pay.** Someone who filled in the order form but stopped at the payment page gets a friendly email with a button to their saved order, ready to pay, and a discount code if you want one: the link applies it. Buyers who left only a phone number wait in a list with a WhatsApp button, the message typed in.
+- **Fewer parcels that come back.** Cash-on-delivery buyers confirm or cancel their order from a link before you ship. Numbers with parcels sent back before show a warning, and numbers you block, or with too many refusals, are asked to pay another way.
+- **See which ads pay.** Import what each campaign spent, or have Meta and TikTok send it every night, and each campaign shows the sales its ads brought, its ROAS and cost per order, and Paying or Losing against your break-even ROAS. Orders find their campaign by its ID, so renaming a campaign doesn't break the numbers.
 - **Ship without copying addresses.** Switch on Couriers and book EasyParcel or Delyva from the order, at your own account's prices, or tick many orders at once. The order is marked sent with its tracking number, the buyer follows the parcel on a page in your look, and cash on delivery is marked paid when it's delivered.
 - **Tax and invoices done for you.** Charge SST, VAT or GST, and give every paid order a numbered invoice the buyer opens as a page or a PDF. In Malaysia, send e-invoices to LHDN MyInvois, the monthly consolidated one included.
 - **More from every buyer.** An order bump on the order form, one-click upsells and downsells after it, and discount codes. With Stripe, CHIP, Paystack and Flutterwave, a buyer who paid by card says yes to an upsell without typing the card again.
@@ -49,16 +53,4 @@ ach campaign shows the sales its ads brought, its ROAS and cost per order, and P
 - **Know when a split test is really won.** Each version shows how sure you can be that it beats the original, and Studio says in one sentence when to pick a winner, when to wait, and about how many more visitors it takes.
 - **Nothing to pay per funnel, contact or store.** Venturi is free software. Run several stores from one install, each on its own domain or under a folder of your site.
 - **Every word, block and colour is yours.** Reword any text a buyer reads, per store. Pages in 7 languages. Your own HTML, CSS and tracking code for a store or for one page, and your own CSS classes on any block.
-- **No surprises with money.** A payment counts only when the payment service confirms exactly the amount and currency of that order, and a sale counts once, however many times the service confirms it.
-- **Your data stays with you.** Pages, orders and contacts are files and rows on your server. Venturi doesn't call home: it only talks to the payment services and modules you switch on.
-- **Backups that leave the server.** Back up the shop daily, sealed with a passphrase only you know, to Amazon S3, Cloudflare R2, Backblaze B2 or your own SFTP server. Restoring asks twice and can be undone, and a sealed copy moves the shop to a new server with its payment keys still working.
-
-<br>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/band-02-dark.svg"><img src=".github/readme/band-02-light.svg" width="830" alt="Section 2 of 7: Fast and light"></picture>
-
-## Fast, and light on your server
-
-A published page is a file Venturi wrote once, when you pressed Publish. Every visitor after that gets the file.
-
-<p><picture><source media="(prefers-color-scheme: dark)" srcset=".
+- **No surprises with money.** A payment counts only when the payment service confir

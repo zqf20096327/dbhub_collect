@@ -142,7 +142,7 @@ Contributions are warmly welcomed! PACT is designed to be one of the most welcom
 
 ### 🌟 Why Contribute to PACT OS?
 
-- **⚡ Zero-Database Friction**: Run the full application and all **169 automated test suites** locally right away using `.env.example`—no cloud database setup required.
+- **⚡ Zero-Database Friction**: Run the full application and all **170 automated test suites** locally right away using `.env.example`—no cloud database setup required.
 - **🎯 Highly Scoped Micro-Issues**: Tasks touch **one file** (max two) with zero complex business logic, no database migrations, and clear verification steps.
 - **🚀 Fast Maintainer Reviews**: First-time contributor pull requests receive priority review from core maintainers (target turnaround under 48 hours).
 - **🏛️ Permanent Recognition**: Every merged contribution is permanently acknowledged in [**CONTRIBUTORS.md**](CONTRIBUTORS.md) and on the [**GitHub Contributors Graph**](https://github.com/TheVicky1/Pact_OS/graphs/contributors).
@@ -323,6 +323,7 @@ Comprehensive technical specifications, system architectures, and operational ru
 | 🌟 [**Master Documentation**](docs/PACT_MASTER_DOCUMENTATION.md) | Central comprehensive technical and product reference |
 | 📖 [**Product Vision**](docs/PRODUCT.md) | Vision, dual taglines, product philosophy, and core principles |
 | 📋 [**Feature Inventory**](docs/FEATURES.md) | Authoritative inventory of all 14 core product modules |
+| [**Notifications**](docs/NOTIFICATIONS.md) | Payloads, proposed web push setup, and quiet-hours design |
 | 🏗️ [**Architecture**](docs/ARCHITECTURE.md) | Next.js 16 App Router architecture, server boundaries, and data flow |
 | 🗄️ [**Data Model**](docs/DATA_MODEL.md) | Relational entity schemas, constraints, indexes, and RLS policies |
 | 🔌 [**Integrations**](docs/INTEGRATIONS.md) | Google Calendar, GitHub, LeetCode, and Codeforces connectors |
@@ -365,11 +366,11 @@ PACT is built with care by an open-source community dedicated to personal master
 
 <div align="center">
 
-[![Contributors Count](https://img.shields.io/github/contributors/TheVicky1/Pact_OS?style=for-the-badge&color=d4af37)](https://github.com/TheVicky1/Pact_OS/graphs/contributors)
+[![Contributors Count](https://img.shields.io/badge/Contributors-90%2B-d4af37?style=for-the-badge)](https://github.com/TheVicky1/Pact_OS/graphs/contributors)
 
-[![PACT Contributors](https://contrib.rocks/image?repo=TheVicky1/Pact_OS)](https://github.com/TheVicky1/Pact_OS/graphs/contributors)
+[![PACT Contributors](https://contrib.rocks/image?repo=TheVicky1/Pact_OS&max=100)](https://github.com/TheVicky1/Pact_OS/graphs/contributors)
 
-*A huge thank you to all 89+ developers who have contributed to PACT OS!*
+*A huge thank you to all 90+ developers who have contributed to PACT OS!*
 
 👉 [**View all contributors on GitHub**](https://github.com/TheVicky1/Pact_OS/graphs/contributors) • [**Contributors Hall of Fame**](CONTRIBUTORS.md)
 

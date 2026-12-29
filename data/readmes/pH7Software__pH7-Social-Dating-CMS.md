@@ -129,14 +129,17 @@ version, and database connection before importing the schema.
 
 ### Local evaluation with Docker
 
-Use Docker Compose to try the development branch on your own computer.
-Docker supplies PHP, MySQL and the web server. For a public site, follow
-the [production instructions](#production).
+Try the development branch on your computer with two fictional accounts.
+For a public site, follow the [production instructions](#production).
 
-```console
-git clone https://github.com/pH7Software/pH7-Social-Dating-CMS.git
-cd pH7-Social-Dating-CMS
-docker compose up --build --wait
+You’ll need Git and Docker Compose v2 or newer. Start Docker and check that
+port 8080 is free. Run the following in Bash or Zsh. Git downloads the latest
+source into a new `ph7-trial` folder and skips the older revisions.
+
+```sh
+git clone --depth 1 https://github.com/pH7Software/pH7-Social-Dating-CMS.git ph7-trial &&
+cd ph7-trial &&
+docker compose up --build --wait &&
 docker compose exec php php _install/create-install-token.php
 ```
 
@@ -160,13 +163,24 @@ mail service. You can still sign in if the welcome email fails.
    Users → Add User** for a second account you control. This keeps the
    same-IP registration limit in place. Use separate browser sessions or
    sign out between accounts.
-2. **As the second member**, find the first profile, send a private message
-   and check that the first member receives it. Try blocking the sender and
-   check what they can still do.
-3. **Test moderation** by reporting a test profile. As an administrator,
+2. **Check the signup offer.** Sign in as the member who used the public
+   form. Open **Settings → Membership Details** and check the plan and
+   expiration date. Does that match your offer? In **Messages → Compose**,
+   send a test message to the other member’s username. Switch to the
+   recipient’s account, open the message in **Messages → Inbox** and select
+   **Reply**. Send a response and check that it reaches the first member’s
+   inbox. Stop if either account sees an upgrade prompt.
+3. **Check the permissions** if either result surprises you. In the admin
+   panel, open **User/Admin → Users → Browse** and note each member’s group
+   ID. Match the IDs under **Billing → Memberships List**. Choose **Edit**
+   and check **Send Mails** for the sender and **Read Mails** for the
+   recipient. For an unexpected starting plan, open the **Billing** menu
+   and check **Default Membership Group**. Try blocking the sender and
+   see what changes.
+4. **Test moderation** by reporting a test profile. As an administrator,
    open **User/Admin → Users → Reports** and check that the report points
    to the right profile.
-4. **As the owner**, open **Launch readiness** in the admin dashboard. Review
+5. **As the owner**, open **Launch readiness** in the admin dashboard. Review
    the server checks and record the steps you tried. Check mail delivery and
    restore a backup on staging before inviting anyone.
 
@@ -197,6 +211,8 @@ before installing or upgrading.
 ## From install to launch
 
 Sign in at the admin URL saved during installation (by default `/admin123/`).
+[If the sign-in form keeps returning](docs/QUICK_START.md#if-admin-sign-in-keeps-looping),
+check the site address and browser session.
 
 1. **Branding:** Settings → General, Meta Tags/Homepage Texts, and your theme.
 2. **Registration:** Settings → Registration; choose activation and moderation
@@ -275,6 +291,12 @@ theme and enabled configuration.
 Search existing issues before opening a bug report. Use Discussions for setup
 questions and ideas. Report vulnerabilities privately as described in
 `SECURITY.md`.
+
+**Running a community?** What took the most work last month?
+[Email me one example](mailto:hello@ph7builder.com?subject=pH7Builder%20operator%20review)
+if you’d like to help shape pH7Builder. What happened last time, how did you
+handle it and how often did it come up? Leave out member details, logs and
+payment references. Let me know if you’re open to a follow-up question.
 
 ## Contributing
 

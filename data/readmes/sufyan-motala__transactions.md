@@ -135,7 +135,9 @@ such as having to sign in again, the next one makes a second request for 90 days
 so transactions from the last 90 days that were missed during the problem are
 recovered. That is repeated at most once a day until it succeeds with no such
 problem left, so they can take up to about a day to appear after the bank is
-fixed. If only that request fails, the rest is still stored. Malformed records don't count as such a problem. Pending transactions
+fixed. If only that request fails, the rest is still stored. Malformed records don't count as such a problem. An
+account whose whole transaction list is malformed gets the last 90 days again once the list is readable. If the list is
+malformed or missing in that longer request only, it is tried again once a day for two weeks, then given up. Pending transactions
 that the provider stops returning are removed, unless the provider reported a
 problem that may cover them. A malformed transaction (or transaction list) only
 holds back pending transactions of its own account, not the whole bank
@@ -161,8 +163,12 @@ common with one whose credentials no longer work, it continues that one, keeping
 history and which of its banks and accounts are hidden, instead of showing everything
 twice. This also works if the server moved from SimpleFIN v1 to v2 meanwhile, unless an
 account's name changed too and it has too few matching recent transactions to show that
-it is the same one. It is checked at each sync during the first day; if it only succeeds
-at a later one, an account that either connection was showing by then stays shown.
+it is the same one. If the provider doesn't describe a moved bank yet when the connections
+are joined, its accounts show twice until it does. The first sync that describes the bank
+then joins the two copies of each account if their transactions clearly match; otherwise
+they stay separate.
+The check for a revoked connection is made at each sync during the first day; if it only
+succeeds at a later one, an account that either connection was showing by then stays shown.
 Accounts that the new token doesn't cover keep their history but stop updating; if it
 covers one later, that account's last 90 days are fetched again. A connection that still
 works is never replaced, so connecting the same accounts twice does show them twice. If
@@ -202,10 +208,11 @@ isn't supported.
 
 SimpleFIN responses are size-capped, since the server is whoever the setup token
 names: the claim response at 64 KiB and the accounts response at 16 MiB and
-500,000 JSON values, room for tens of thousands of transactions per 90 days. A
-larger body is refused as a provider error, as is any response that declares a
-compressed `Content-Encoding` (requests send `Accept-Encoding: identity`), so a
-compression bomb can't fill the app's memory. Responses are parsed one at a time in
+500,000 JSON values, room for tens of thousands of transactions per 90 days, with
+at most 1,000 accounts and 1,000 connections. A larger response is refused as a
+provider error, as is any response that declares a compressed
+`Content-Encoding` (requests send `Accept-Encoding: identity`), so a compression
+bomb can't fill the app's memory. Responses are parsed one at a time in
 a separate thread, so a large one pauses the app only briefly while it is parsed.
 
 ### Spending totals and preferences
@@ -309,11 +316,14 @@ uv run finance view --days 30                # recent transactions, newest first
 | `accounts` | `--json`: print JSON instead of a table. |
 | `view` | `--days`, `-d` (default `30`): days of history, at most 36500. `--json`: print JSON instead of a table. |
 
-The `view` table shows dates in your system time zone (`TZ` overrides it).
+The `view` table shows each amount with its currency, and dates in your system
+time zone (`TZ` overrides it).
 JSON output keeps amounts exact as strings and dates in ISO 8601, in UTC.
 `accounts --json` prints an object with `connections`, `accounts` and `issues`;
-`view --json` prints one with `transactions` and `issues`. Warnings from the
-provider are printed to stderr, so JSON can be piped straight into `jq`.
+`view --json` prints one with `transactions` and `issues`. Each transaction has
+the `currency` of its account (`null` if the account is unknown); don't add up
+amounts across currencies. Warnings from the provider are printed to stderr, so
+JSON can be piped straight into `jq`.
 
 Exit codes: `0` on success; `1` when the command fails (nothing configured,
 unreadable config or key, unknown provider, or a provider error), with the reason
@@ -459,7 +469,20 @@ To restore:
 2. Put the same `SECRET_KEY` in `.env`.
 3. Replace the database with the backup, and delete any stale
    `transactions.db-wal` and `transactions.db-shm` beside it. For example, with
-   a temporary container: `docker compose run --rm --no-deps -v "$PWD:/backup" --entrypoint sh web -c "rm -f /data/transactions-web/transactions.db-*; cp /backup/transactions-backup.db /data/transactions-web/transactions.db"`.
+   a temporary container, which also works on a new server where the app has never run:
+
+   ```bash
+   docker compose run --rm --no-deps -T --entrypoint sh web -c '
+     mkdir -p /data/transactions-web && cd /data/transactions-web &&
+     cat > restore.tmp && test -s restore.tmp &&
+     python -c "import sqlite3 as s; assert s.connect(\"restore.tmp\").execute(\"PRAGMA integrity_check\").fetchone()[0] == \"ok\"" &&
+     rm -f transactions.db-* && mv restore.tmp transactions.db
+   ' < transactions-backup.db
+   ```
+
+   The backup is readable only by you, and the container's user may be a different
+   one, so your shell passes it in. If the backup is missing or damaged, the command
+   fails and leaves the current database as it was.
 4. Start the app: `docker compose up -d`. Migrations run on startup, so a backup
    from an older version is upgraded; a backup from a newer version is not
    supported.

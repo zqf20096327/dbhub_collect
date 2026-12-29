@@ -22,7 +22,7 @@ you can use them independently of Desktop.
 | Bank feeds and payments | Review staged Plaid transactions, collect invoices through Stripe, and reconcile approved vendor payments through Wise. [Bank feeds](docs/bank-feeds.md) · [Stripe collections](docs/payment-collection.md) · [Vendor disbursements](docs/disbursements.md) |
 | Cash reporting | Run cash-basis income statements and compare cash forecasts built from postings, open items, and schedules. [Cash basis and forecasts](docs/beankeeper/references/commands.md#cash-basis-and-cash-forecast) |
 | Operating records | Track project costs and billable time, reconcile employee expenses, depreciate fixed assets, and value FIFO stock. [Projects](docs/beankeeper/references/commands.md#project-accounting) · [Expense claims](docs/expense-claims.md) · [Fixed assets](docs/fixed-assets.md) · [Inventory](docs/inventory.md) |
-| Payroll and tax | Import reviewed aggregate payroll, reconcile UK VAT on GBP documents, and prepare a 2025 US contractor worksheet. [Payroll](docs/beankeeper/references/commands.md#import-finalized-payroll) · [UK VAT](docs/document-vat.md) · [Contractor worksheet](docs/contractor-tax.md) |
+| Payroll and tax | Import reviewed aggregate payroll, reconcile UK VAT on GBP documents, prepare a 2025 US contractor worksheet, track S corporation shareholder and partner basis, limit rental losses, and prepare Form 1065 with Schedules K-1. [Payroll](docs/beankeeper/references/commands.md#import-finalized-payroll) · [UK VAT](docs/document-vat.md) · [Contractor worksheet](docs/contractor-tax.md) · [Owner basis](docs/owner-basis.md) · [Passive losses](docs/passive-losses.md) · [Form 1065](docs/form-1065.md) |
 
 The CLI and MCP tool catalog expose these workflows with their applicable
 grants. Provider credentials and private evidence files are configured on the
@@ -44,16 +44,16 @@ The CLI’s private transaction writer requires a validated `Transaction` and pr
 that its company’s posting date falls in an open period. `JournalEntry` checks
 entry currency as entries are added, and `JournalEntry::post()` requires at least
 two entries with equal debit and credit totals. Account lookup, journal
-validation, and the period check run in the savepoint that writes the posting.
+validation, and the period check run in the savepoint that writes th
+
+[...截断...]
+
+e posting.
 Balance and closed-period failures return `VALIDATION` (exit code 3).
 
 ### Retries are safe
 
-Agents retry. Import scripts fail mid-batch. `--reference` takes a non-empty string (a bank reference number, a stateme
-
-[...截断...]
-
-nt row hash, whatever), trims surrounding whitespace, and stores it verbatim as a key unique per company. By default, subsequent posts with that reference are rejected with the existing transaction ID. With `--on-conflict skip`, an exact journal retry returns the existing transaction and a changed journal returns `REFERENCE_CONFLICT`.
+Agents retry. Import scripts fail mid-batch. `--reference` takes a non-empty string (a bank reference number, a statement row hash, whatever), trims surrounding whitespace, and stores it verbatim as a key unique per company. By default, subsequent posts with that reference are rejected with the existing transaction ID. With `--on-conflict skip`, an exact journal retry returns the existing transaction and a changed journal returns `REFERENCE_CONFLICT`.
 
 ### The agent gets structured feedback, not text to parse
 
@@ -96,7 +96,4 @@ These protections detect tampering against the stored chain; they are not signat
 
 `bk key init` creates a local trust root inside an encrypted ledger.
 `bk agent issue --name claude --public-key "$AGENT_PUBLIC_KEY" --ttl 8h` issues
-an attestation. Supply it with `--agent-token` or `BK_AGENT_TOKEN` to record its
-verified `agent_uri` and `token_jti` on new postings and audit rows. `txn show`,
-`audit log --agent URI`, and JSON `meta.agent` expose attribution; `agent list`
-and `agent revoke URI_O
+an attestation. Supply it with `--agent-to

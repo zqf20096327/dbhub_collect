@@ -1,125 +1,155 @@
 # LeanETRM: Open Source ETRM (Energy Trading and Risk Management)
 
-**An open source ETRM being built for front-to-back commodity trading.**
+LeanETRM is an open source platform for recording energy trades, valuing them and
+measuring their risk. Companies that buy, sell or move energy use this kind of
+software, called an ETRM, to answer everyday questions: what do we hold, what is it
+worth, what happens if prices move, and what must be delivered or paid?
 
-The product scope spans **power, gas, crude, LNG and NGLs, in multiple currencies**:
-trade capture, physical operations, valuation and risk, settlements, inventory
-costing and financial accounting. Current implementation covers bounded parts
-of that workflow. NGL operations, full parcel/cargo accounting, ISO charge
-reconciliation remain planned, alongside
-the accounting gaps below. See the [practitioner coverage map](docs/front-to-back-coverage.md).
+It covers parts of that work today for power, natural gas, crude oil and LNG:
+trade capture, price curves, valuation, risk, physical scheduling and settlement.
+It runs on standard, unmodified PostgreSQL, with a .NET backend and a browser
+interface.
 
-The Daybreak sunrise in the sidebar links to the workspace home page.
-Choose **Theme** in the workspace header for Daybreak Grid (the default),
-Foundry Daybreak or Energy Grid. All three are free and each has a light and
-dark mode. See the [visual system](docs/blotter-desk.md#visual-system).
+> **Status:** ready to explore and test with synthetic data, not ready for live
+> trading. See [status and limits](#status-and-limits).
 
-LeanETRM runs on a standard, unmodified PostgreSQL database. Exact quantity and
-cash arithmetic, explicit numerical policies and retained source lineage make
-calculations auditable; corrections never overwrite history. Traders, schedulers,
-risk, settlements and accounting teams—and their authorized AI agents—share the
-same retained business facts and explicit capability boundaries.
+## Try it
 
-> **Status:** an implemented baseline with a controlled hosted deployment and
-> bounded verification. See the [verified release](docs/hosted-pilot.md#verified-release-baseline)
-> for the deployed version and limits. Use synthetic data for local previews;
-> broader workflows and installation-specific production qualification remain open.
+You need Git and Docker. There is nothing to sign up for.
 
-For a worked PPA example, follow the [PPA tester guide](docs/experimental-ppa-testing.md)
-for synthetic booking, graphical break-even pricing and settlement previews.
+```sh
+git clone https://github.com/trustygenius/leanetrm.git
+cd leanetrm
+docker build -f deploy/preview.Dockerfile -t leanetrm-preview .
+docker run --rm -it -p 127.0.0.1:8080:8081 leanetrm-preview
+```
 
-Merged on `master` (PR #531 and PR #554; deployment qualification remains
-separate):
-[P&L](docs/trading-pnl.md) supports original endpoint knowledge, common-cutoff
-restatement, table-backed FX reporting and North American/European reporting
-clocks; [D552](docs/decisions.md#d552--first-class-user-supplied-fx-tables-connected-fx-conversion-symmetric-fx-risk-and-the-fx-markets-workspace)
-adds persisted user-supplied FX spot/forward tables (`0520`), explicit
-money/unit-price conversion, connected `fx_convert` curves, base/up/down FX
-Delta and Gamma, Blotter/P&L/Portfolio Risk reporting translation and the
-**Markets → FX markets** workspace;
-[D553](docs/decisions.md#d553--positive-quote-multipliers-across-regional-commodity-modules-captured-iana-dst-gas-day-clocks-and-multi-currency-display-hygiene)
-admits positive sub-unit quote multipliers (such as UK NBP pence/`therm_ec`) and
-captured IANA DST gas-day clocks (`0521`) across regional commodity modules;
-[D563](docs/decisions.md#d563--durable-fx-risk-job-table-pinning-and-persisted-fx_convert-custom-curve-nodes)
-adds durable `risk.jobs` / `risk-worker` FX table pinning and persisted
-`fx_convert` custom curve nodes (`0529`);
-[D564](docs/decisions.md#d564--regional-exchange-intake-quote-multipliers-exact-therms-and-dst-power-interval-import)
-adds positive `quote_multiplier` exchange intake, exact `therm_ec`/`therm_us`
-(refusing bare `"therm"`), regional CSV/JSON settlement parsers/proxies
-(AECO/NBP/TTF/EEX) and EPEX SPOT 60m/15m 23h/24h/25h DST power interval import
-(`0530`); and
-[D565](docs/decisions.md#d565--cross-currency-sidedinstrument-legs-and-bookable-fx-forward-and-fx-swap-hedges)
-adds cross-currency `SidedInstrument` legs (`CurrencyCashSide`), bookable
-`FxForwardInstrument` and `FxSwapInstrument` hedges with D417/D516 cross-book
-unit reuse, D542 `trading_ledger.fx_trade_revisions` + official view,
-`MultiCurrencyDefaultDiscounting`, Blotter explicit `fxValuation`, FX-only
-sensitivity risk with durable `instrument_fx_v1` worker pinning and the
-presentation-only FX deal ticket / inspection UI (`0531`). Cross-currency
-commodity settlement, quanto/compo/cross-currency HRCO payoffs (Phase 4A), FX
-maturity cash-settlement lifecycle,
+1. When the log prints `PREVIEW_URL`, open <http://127.0.0.1:8080>. Use that exact
+   address; `localhost` is refused.
+2. You start as a read-only user. Open **Profile → Preview access**, choose
+   **Trader** and select **Switch demo user**.
+3. The Blotter, the list of trades, opens. Select **Run query** to see 33 sample
+   trades.
+
+The preview creates its own database of made-up data and deletes it when you press
+Ctrl+C. On Windows, clone with `git clone -c core.autocrlf=false`, or the build fails.
+To run it without Docker, see the [Quickstart](#quickstart). For a longer example, the
+[PPA tester guide](docs/experimental-ppa-testing.md) books and prices a power purchase
+agreement.
+
+## Main ideas
+
+**Trades are built from reusable parts:** Side → Instrument → Trade → Book →
+Portfolio.
+
+- A **Side** is one part of a contract, such as paying a fixed price or receiving a
+  market price. It owns its schedule and its valuation.
+- An **Instrument** combines Sides and is always valued for one unit. Futures and
+  exchange-traded options have no Sides.
+- A **Trade** holds a quantity of one or more instruments.
+- A **Book** groups trades, and a **Portfolio** groups books.
+
+See the [instrument contract](docs/instrument-contracts.md).
+
+**Quantity stays out of the calculation.** An instrument is valued once for each
+price scenario, and the result is then multiplied by the quantity of every holding.
+In a [synthetic benchmark](docs/risk-benchmark.md), 50,000 holdings of one instrument
+needed three valuations: base, price up and price down. The benchmark measures
+calculation only, not database or service throughput.
+
+**History is never overwritten.** Each business fact records when it applied and when
+it became known. If a price for Monday is corrected on Wednesday, you can still see
+what Monday looked like with Tuesday's knowledge. See
+[historical context](docs/context.md).
+
+**Risk changes the market, never the trades.** A price shock is a layer over the
+original prices, and the portfolio is valued again through the same code. Curves form
+a graph, so a change recalculates only what depends on it. See the
+[risk engine](docs/risk-engine.md) and
+[connected curves](docs/connected-calculation.md).
+
+**People and AI agents use the same operations.** Both work within explicit
+permissions, and an agent's business proposals need a person's approval. See
+[assistant operations](docs/assistant-workspace.md).
+
+The [architecture](docs/architecture.md) describes these contracts in full.
+
+## Status and limits
+
+LeanETRM is a working baseline, not a finished product. "Implemented" in the
+inventory below means that a feature works within the limits its guide states.
+
+Not in this version:
+
+- **Accounting:** journals, a general ledger and period close.
+- **Regulatory reporting:** no reports for any jurisdiction.
+- **Power market settlement:** processing of ISO statements and charge codes.
+- **Physical operations:** natural gas liquids (NGLs)
 
 [...截断...]
 
- full
-[lifecycle/population qualification](docs/pnl-lifecycle-qualification.md) and
-hosted deployment remain open.
+, and full voyage, terminal and
+  tank accounting for crude and LNG.
+- **Live data:** licensed exchange, broker and market-data feeds.
 
-The mandatory [instrument contract](docs/instrument-contracts.md) requires every
-financial product to derive from `Instrument`. Futures and exchange-traded options
-are the only Side-free products; all others must compose concrete Sides that own
-their schedules and PV. Independent signed memberships and trade quantities remain
-separate. Implemented composition and remaining qualification work are
-recorded in [the plan](docs/plan.md).
+Performance above 256 trades or positions has not been qualified, and any
+installation needs its own qualification before production use. The
+[coverage map](docs/front-to-back-coverage.md) compares what works with what remains
+for each desk and commodity, and the [verified release](docs/hosted-pilot.md#verified-release-baseline)
+records what has been checked in a controlled hosted deployment.
 
-Scoped API access (`D531`), bounded market reads (`D530`, `D560`), exchange file
-intake and live `Risk → Margin` views (`D532`), crude parcels and custody
-measurement (`D533`), landed-cost stages F1–F5 (`D544`, `D554`, `D566`, `D573`), ISO
-topology/LMPs and FTR/CRR obligations, options, ARRs and credit (`D548`, `D561`,
-`D567`), Raw SVI volatility surfaces with static-arbitrage checks (`D559`), and
-timezone presentation are merged on `master`. Margin estimates retain exact
-currency versions; daily VM requires explicit evidence. Computed crude
-measurements require trusted service attestation at the native write boundary.
-Hosted deployment qualification is tracked separately in [the plan](docs/plan.md).
+## How it is built
 
-## Core architecture
-
-Four foundational contracts govern storage, pricing and risk across every desk:
-
-1. **Bi-temporal ledger on stock PostgreSQL:** Every business fact and relationship
-   retains independent effective-time (`effective_from`/`effective_to`) and
-   commit-certified knowledge-time (`known_from`/`known_to`) coordinates on
-   unmodified PostgreSQL with `track_commit_timestamp=on`—never overwriting
-   history and never leaking later corrections or closes into earlier views
-   (D22–D26, D375). See [historical context and temporal data](docs/context.md)
-   and [architecture §7](docs/architecture.md#7-persistence-revisions-and-historical-replay).
-2. **Connected calculation graph:** Primitive quotes, basis spreads, rolling
-   contract selectors and custom curve recipes compile into one acyclic dependency
-   graph (`DependencyPlan` / `GraphSession<T>`) with lazy paged memoization,
-   reverse affected-closure traversal and copy-on-write frame advances. See
-   [connected curve calculation](docs/connected-calculation.md) and the
-   [graph kernel benchmark](docs/connected-graph-benchmark.md).
-3. **Immutable scenario layers and ephemeral runtime contexts:** Financial
-   contexts are constructed per authorized operation and released before commit
-   (no saved context stores, D434–D435). Price, clock and volatility shocks are
-   immutable sparse overlay layers (up to 64 levels deep) over admitted inputs;
-   risk applies shocks once to a shared scenario and asks the portfolio to value
-   through its normal `PV` contract. See [valuation context layers](docs/valuation-context-layers.md),
-   [runtime context cutover](docs/ephemeral-context-cutover.md) and
-   [nested scenarios](docs/risk-engine.md).
-4. **Unit instruments, reusable Sides and external quantity scaling:** Every
-   instrument values one normalized unit; signed quantities, books, parties and
-   lifecycle state stay outside on `Trade`. Economic parameters marked with
-   `[EconomicDefinition]` / `[IdentityField]` establish canonical equivalence so
-   identical instruments (and shared immutable `Side`s across instruments) are
-   evaluated once per affected scenario and scaled across applicable trades and
-   books (D11, D145–D147, D417, D516). See
-   [unit instruments and trade bindings](docs/instrument-contracts.md),
-   [architecture §3.1 & §5.2](docs/architecture.md#31-definition-identity-and-versions)
-   and the [shared scenario benchmark](docs/risk-benchmark.md).
+Most of the code is written and maintained by AI under the direction of the project's
+owner. [AGENTS.md](AGENTS.md) holds the rules the AI works under. New behavior starts
+with a failing test, and expected results are worked out independently of the code
+being tested. [Local verification and CI](docs/verification.md) lists the checks.
 
 ## Feature inventory
 
 Inventory checked against this source tree on **2026-12-08**, alongside the
 graphical capability and roadmap matrix audited on **2026-12-08**. Implemented
 capabilities are grouped below. Hosted activation is qualified separately; each
-linked guide
+linked guide defines the supported contract and limits.
+
+[![LeanETRM front-to-back capability and roadmap heatmap](docs/images/capability-roadmap.svg)](docs/roadmap.md)
+
+- **GitHub zoomable breakdown (static):** [Graphical capability & roadmap map](docs/roadmap.md)
+  (generated from [docs/roadmap-data.json](docs/roadmap-data.json) by `tools/render_roadmap.py`),
+  with expandable tables by practitioner role and by asset class, and
+  Known/Unknown Unknowns scoping gates.
+- **Interactive pivot explorer:** [leanetrm.com/roadmap](https://leanetrm.com/roadmap)
+  (paired site update; pivots by asset class, lifecycle stage, delivery horizon,
+  Known/Unknown Unknowns and a live Desk Fit Evaluator).
+
+### Trade capture and commercial controls
+
+- **Trade capture:** futures, listed American and European options on futures,
+  financial gas and power swaps, factor swaps, PPAs, ISO FTR/CRR/TCR/TCC
+  obligations ([D561](docs/iso-ftr-obligations.md)), capability-gated ISO
+  FTR/CRR options and LSE Auction Revenue Rights (ARRs)
+  ([D567](docs/iso-ftr-options-arrs-credit.md)), daily operating-day ISO Virtuals &
+  Convergence Bids (`INC`, `DEC`, PJM `UTC`, ERCOT `DAM PTP`;
+  [D574](docs/iso-virtuals-and-utc.md), merged in PR #560), and bookable FX Forwards and
+  FX Swaps (D565) with exact party references and
+  retained history. **New trade** groups
+  instruments by product family. From a supported
+  position in the Blotter, review an amendment or run trade risk; futures and
+  financial swaps also support close-out and quantity-adjustment drafts.
+  General termination and novation remain open; PPA termination has its own
+  supported contract. See the [Blotter workbench](docs/blotter-workbench.md)
+  and [FX curves and reporting-currency P&L](docs/fx-reporting-design.md).
+  Close-out creates an offsetting trade; it does not terminate the original.
+  The supported futures, option, swap and PPA booking paths admit up to 100,000
+  trades per workspace; the futures Blotter pivot admits up to 100,000 position
+  rows (D534). Performance above 256 trades or positions remains unqualified.
+- **Agreements, credit and confirmations:** versioned legal entities and
+  counterparties, executed agreements with retained PDF evidence, product-specific
+  credit clearance, and matched/disputed confirmations against the exact trade
+  revision. Booking and economic amendments check the applicable agreement and
+  clearance. Book/memo-only changes retain the earlier commercial confirmation.
+  See [the commercial desk workflow](docs/gas-facility-desk.md).
+- **Exchange futures:** exact product/series specifications, dated lot quantities,
+  execution price provenance, long/short lots and execution P&L. Native variation
+  margin, final settlement and qualified physical-delivery handoffs have explicit
+  lifecycle policies. See [exchange futures](docs/e

@@ -1,4 +1,17 @@
-![1C Bottleneck Benchmark — диагностический отчёт](docs/images/readme-hero.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme-hero-dark.svg">
+  <img alt="1C Bottleneck Benchmark — диагностический отчёт" src="docs/images/readme-hero.svg">
+</picture>
+
+<p align="center">
+  <a href="https://github.com/huxuxuya/1C_bottleneck_becnchmark/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/huxuxuya/1C_bottleneck_becnchmark?style=flat-square&label=release&color=0055A4"></a>
+  <a href="https://github.com/huxuxuya/1C_bottleneck_becnchmark/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/huxuxuya/1C_bottleneck_becnchmark/total?style=flat-square&color=0F766E"></a>
+  <a href="https://github.com/huxuxuya/1C_bottleneck_becnchmark/actions/workflows/ci-1c.yml"><img alt="1C CI" src="https://img.shields.io/github/actions/workflow/status/huxuxuya/1C_bottleneck_becnchmark/ci-1c.yml?branch=main&style=flat-square&label=1C%20CI"></a>
+  <a href="https://github.com/huxuxuya/1C_bottleneck_becnchmark/actions/workflows/sonar.yml"><img alt="Sonar BSL" src="https://img.shields.io/github/actions/workflow/status/huxuxuya/1C_bottleneck_becnchmark/sonar.yml?branch=main&style=flat-square&label=Sonar%20BSL"></a>
+  <img alt="1C:Enterprise 8.3/8.5" src="https://img.shields.io/badge/1C%3AEnterprise-8.3%20%2F%208.5-F59E0B?style=flat-square">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/huxuxuya/1C_bottleneck_becnchmark?style=flat-square"></a>
+  <img alt="Last Commit" src="https://img.shields.io/github/last-commit/huxuxuya/1C_bottleneck_becnchmark?style=flat-square&color=475569">
+</p>
 
 > [!WARNING]
 > **Статус проекта: `alpha` (активная разработка).** Интерфейс, структура отчётов, состав проб и форматы данных могут меняться без обратной совместимости.
@@ -12,7 +25,7 @@
 | **Для кого** | Администраторы 1С и СУБД, специалисты по производительности, инфраструктурные команды |
 | **Что проверяет** | Весь путь работы 1С: от клика и кода BSL до запросов SQL, фиксации транзакций и диска |
 | **Что нужно для старта** | Одна тестовая база 1С — без прав администратора гипервизора и без установки агентов на хост |
-| **Последняя сборка** | конфигурация `0.6.0` ([GitHub Releases](https://github.com/huxuxuya/1C_bottleneck_becnchmark/releases/latest)) · Native API `0.9.1` ([CMakeLists.txt](native/cpu-frequency/CMakeLists.txt)) · архив хешей до `0.0.12-alpha` ([sha256](releases/1C-Bottleneck-Benchmark-0.0.12-alpha.cf.sha256), [манифест](releases/0.0.12-alpha.json)) и `0.9.0` ([sha256](releases/CpuFrequencyProbe-0.9.0.zip.sha256)) |
+| **Последняя сборка** | актуальный `.cf` в [GitHub Releases](https://github.com/huxuxuya/1C_bottleneck_becnchmark/releases/latest) · Native API `0.9.1` ([CMakeLists.txt](native/cpu-frequency/CMakeLists.txt)) |
 
 ---
 
@@ -20,7 +33,10 @@
 
 Ниже — полный маршрут расследования простым языком. Начинаем с обычной жалобы пользователя, делаем быстрый срез из 7 проверок, а дальше спускаемся **только туда, где реально найдена проблема**.
 
-[![Поиск узкого места идёт сверху вниз: от жалобы к причине, без угадывания](docs/guest-diagnostics/test-tree.svg)](docs/guest-diagnostics/test-tree.md)
+<a href="docs/guest-diagnostics/test-tree.md"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/guest-diagnostics/test-tree-dark.svg">
+  <img alt="Поиск узкого места идёт сверху вниз: от жалобы к причине, без угадывания" src="docs/guest-diagnostics/test-tree.svg">
+</picture></a>
 
 [Подробный разбор каждой ветви и примеры →](docs/guest-diagnostics/test-tree.md)
 
@@ -30,7 +46,10 @@
 
 90 методик разделены на 10 понятных групп — от окна пользователя до хранилища и виртуализации. Это позволяет не смешивать медленный код 1С с ожиданием диска или потерей пакетов в сети.
 
-![90 готовых сценариев покрывают весь путь работы 1С — от клика до диска](docs/images/probe-coverage.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/probe-coverage-dark.svg">
+  <img alt="90 готовых сценариев покрывают весь путь работы 1С — от клика до диска" src="docs/images/probe-coverage.svg">
+</picture>
 
 [Открыть полный каталог 90 методик →](docs/probes/README.md)
 
@@ -41,13 +60,12 @@
 Скриншоты обновляются автоматически после каждого пуша в `main` по данным Windows CI.
 
 <!-- SCREENSHOTS:START -->
-*Актуальные скриншоты интерфейса (ревизия `0e45578`, обновлено 2026-12-26 22:28 UTC):*
+*Актуальные скриншоты интерфейса (ревизия `6d927c7`, обновлено 2026-12-28 20:00 UTC):*
 
 | Экран | Снимок |
 |---|---|
 | **Вкладка «Стенд»** | ![Вкладка «Стенд»](docs/images/ui-diagnosis.png) |
 | **Вкладка «Общие замеры»** | ![Вкладка «Общие замеры»](docs/images/ui-after-run.png) |
-| **Вкладка «Сравнение и эталоны»** | ![Вкладка «Сравнение и эталоны»](docs/images/ui-files-native.png) |
 <!-- SCREENSHOTS:END -->
 
 ---

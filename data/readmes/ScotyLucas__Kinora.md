@@ -10,6 +10,8 @@ Kinora is a single Go binary with an embedded web client, an SQLite database, an
 
 **iPhone, iPad, Mac and Apple TV:** [Kinora on the App Store](https://apps.apple.com/us/app/kinora/id6835940722) (one app for all four)
 
+**Android – closed beta on Google Play:** 1) [Join the testers' group](https://groups.google.com/g/kinoraclosetest), 2) [become a tester](https://play.google.com/apps/testing/io.github.scotylucas.kinora), 3) install Kinora from Google Play. Use the same Google account for all three steps.
+
 ![Home screen](docs/screenshots/05-home.png)
 
 ## Install with Docker (recommended)

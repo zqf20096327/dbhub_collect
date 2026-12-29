@@ -2,12 +2,11 @@
 
 **Give your AI agent memory that lasts — and see the cloud tokens it never had to spend.** Persistent sessions, knowledge graphs, local tool-routing, and an auditable savings meter. Memory is fully local and free.
 
-> **Current release: v20.24.3 — handoffs keep what you saved, and the upload says what did not arrive**
-> Loading or saving a project no longer empties parts of its handoff. When the local safety model is missing or gives no
-> answer, a text request that has to be checked goes to the cloud, if your plan and settings allow it, or is refused. If
-> you use local models through Ollama, open the dashboard after the update (`prism dashboard`, **Account & Settings**,
-> **Local AI**, **Models**): it says when the safety model is missing. Then restart your agents.
-> [What's new](#whats-new-in-v20243)
+> **Current release: v20.24.4 — Windows folder checks, protected rules and sign-in**
+> Factory checks linked folders on Windows. Prism keeps protected rules when the program
+> fetching them hangs after replying. A refused sign-in no longer stops a new server.
+> Codex asks once for your trust in the updated Prism hook (version 7).
+> [What's new](#whats-new-in-v20244)
 
 [![npm](https://img.shields.io/npm/v/prism-mcp-server?color=cb0000&label=npm)](https://www.npmjs.com/package/prism-mcp-server)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-00ADD8)](https://github.com/modelcontextprotocol/servers)
@@ -62,13 +61,13 @@ Then, in the dashboard:
    coder and reviewer, then **Save coding preference**.
 3. **3. Test** → Backend **Ollama**, Purpose **Coder** → **Test saved model**.
 
-![Dashboard Ollama models box: the same 35B Ollama model saved for coder and reviewer, store
+![Dashboard Ollama models box: the same 35B Ollama model saved for coder and reviewer, stored at 32.6 GiB, with a host RAM estimate of 19.1 GiB](docs/screenshots/local-ai-ollama-models.png)
+
+![Dashboard Test panel: a coder test on Ollama passed and the model replied LOCAL_READY](docs/screenshots/local-ai-ollama-test-code
 
 [...截断...]
 
-d at 32.6 GiB, with a host RAM estimate of 19.1 GiB](docs/screenshots/local-ai-ollama-models.png)
-
-![Dashboard Test panel: a coder test on Ollama passed and the model replied LOCAL_READY](docs/screenshots/local-ai-ollama-test-coder.png)
+r.png)
 
 ## How Prism compares
 
@@ -100,4 +99,12 @@ Prism Coder is an [MCP server](https://modelcontextprotocol.io) that gives Claud
 
 **Memory, the dashboard and direct use of local models need no account and no API keys, and work offline.**  
 Managed local inference (`prism_infer`) also needs the safety and decision policy that Synalux serves: Prism downloads it after you sign in to Synalux in the Prism dashboard (`prism dashboard`, Account), verifies it and keeps it on disk, so later calls also work offline. See [Local inference and the Synalux policy](#local-inference-and-the-synalux-policy).  
-Cloud sync, cloud answers and team features come with a Synalux account that includes them, through the [Synalux portal](https://syna
+Cloud sync, cloud answers and team features come with a Synalux account that includes them, through the [Synalux portal](https://synalux.ai).
+
+---
+
+## What Prism gives you
+
+- **Session memory that survives restarts** — resume projects with handoff notes,
+  recent work, open TODOs, and configurable quick, standard, or deep context.
+- **Local-first inference** — 

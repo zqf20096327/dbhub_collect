@@ -25,7 +25,7 @@ chroncal keeps your calendar data local and portable. The data follows the calen
 
 ## Features
 
-- **Interactive TUI** with month, week, day, and agenda views. Launch it on a given event with `chroncal --event`.
+- **Interactive TUI** with month, week, day, agenda, and year views. Launch it on a given event with `chroncal --event`.
 - **Omarchy menu bar** through [Chroncal Bar](https://github.com/DouglasdeMoura/chroncal-bar)
 - **Full CLI** for scripts and automation
 - **iCal import/export** with broad RFC 5545 coverage (VEVENT, VTODO, VJOURNAL, VALARM, VTIMEZONE)
@@ -80,13 +80,13 @@ Do not set `VERIFY_CHECKSUM=0` unless your environment cannot run checksum tools
 
 ```bash
 brew tap douglasdemoura/tap && brew install chroncal
-```
-
-Upg
+``
 
 [...截断...]
 
-rade:
+`
+
+Upgrade:
 
 ```bash
 brew update && brew upgrade chroncal
@@ -232,4 +232,4 @@ Upgrade:
 scoop update chroncal
 ```
 
-GoReleaser generates the manifes
+GoReleaser generates the m

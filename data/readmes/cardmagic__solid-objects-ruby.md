@@ -1,26 +1,12 @@
 # Solid Objects for Rails
 
 [![CI](https://github.com/cardmagic/solid-objects-ruby/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cardmagic/solid-objects-ruby/actions/workflows/ci.yml)
-[![gem](https://img.shields.io/gem/v/solid_objects)](https://rubygems.org/gems/solid_objects)
+[![Gem version](https://img.shields.io/gem/v/solid_objects)](https://rubygems.org/gems/solid_objects)
+[![Gem downloads](https://img.shields.io/gem/dt/solid_objects)](https://rubygems.org/gems/solid_objects)
+[![License: MIT](https://img.shields.io/github/license/cardmagic/solid-objects-ruby)](https://github.com/cardmagic/solid-objects-ruby/blob/main/MIT-LICENSE)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/cardmagic/solid-objects-ruby/badge)](https://scorecard.dev/viewer/?uri=github.com/cardmagic/solid-objects-ruby)
 
 **Open Source Durable Objects in your Rails app.**
-
-Solid Objects is a SQL-backed virtual actor library for Ruby on Rails, with
-durable state, ordered operations, and automatic activation. Each actor has a
-stable identity, and its state lives in the SQL database that your app already
-uses. [Virtual actors in Ruby on Rails](docs/virtual-actors.md) explains the
-model.
-
-**Status.** Version 1.0: the public API follows semantic versioning and does
-not break before 2.0. [Versioning](docs/versioning.md) gives the limits of the
-promise.
-
-**Production use.** One first-party application with more than 100,000 users
-runs it in production. That is a count of users, not a measure of load. The
-[benchmarks](docs/benchmarks.md) are development measurements.
-
-**It is not** Solid Queue, SolidJS, or the `service_actor` gem, and it is not
-affiliated with Rails or Cloudflare.
 
 In a shopping cart, paying twice at the same time is a big problem. The payment provider might time out, and your Rails site could be restarting before recovery finishes.
 
@@ -41,6 +27,28 @@ Solid Object Rails Actors elegantly fit anything where one identifiable thing mu
 
 And so much more.
 
+Solid Objects is a SQL-backed virtual actor library for Ruby on Rails, with
+durable state, ordered operations, and automatic activation. Each actor has a
+stable identity, and its state lives in the SQL database that your app already
+uses. [Virtual actors in Ruby on Rails](docs/virtual-actors.md) explains the
+model.
+
+**Correctness evidence.** Delivery is at least once, not exactly once. See the
+[race-condition guide](docs/guides/race-conditions.md), the
+[concurrent-process and restart-recovery checks](examples/quickstart/README.md#what-the-check-proves),
+and the [SQLite fencing check](docs/correctness.md#observe-fencing-with-two-supervisors-on-sqlite).
+External effects still require idempotency.
+
+**Status.** Version 1.0: the public API follows semantic versioning and does
+not break before 2.0. [Versioning](docs/versioning.md) gives the limits of the
+promise.
+
+**Production use.** One first-party application with more than 100,000 users
+runs it in production. That is a count of users, not a measure of load. The
+[benchmarks](docs/benchmarks.md) are development measurements.
+
+**It is not** Solid Queue, SolidJS, or the `service_actor` gem, and it is not
+affiliated with Rails or Cloudflare.
 
 ## Contents
 

@@ -20,6 +20,7 @@ The app was built with [Craft Anything](https://github.com/) from a single promp
 - **Saved queries with descriptive names.** Names can have spaces and several words ("Students per degree 2024"), and each saved query can be exported to a `.sql` script.
 - **Every trigger of a database in one list.** The *Triggers* category shows all triggers of the database with their table, timing and event, so you see at a glance what is implemented in each database.
 - **SQL autocomplete and syntax colours.** Suggestions as you type: SQL keywords, databases, tables, columns and the query's own aliases (`alias.` lists the columns of its table, `db.` its tables).
+- **Backups you can restore in parts.** The *Backup* button keeps a MySQL/MariaDB database in one compressed, verifiable file. Restore it whole or only the objects you choose, or extract it as an SQL script. Navicat's `.nb3` backups are read too.
 - **Read-only connections.** Open a connection with *Open (Read-only)* or Shift+double click and browse production without fear: grids, designs and the SQL editor keep reading, copying and exporting, while every write (INSERT, UPDATE, DELETE, DDL) is blocked, both in the interface and in a read-only server session. *Switch to Read/Write* changes the mode on the fly, keeping every open tab and query.
 - **Smart transfer of large tables.** Tables over 10,000 rows or 20 MB are detected automatically: they are created with only the primary key, the rows are loaded in pages sized to the data, and the secondary indexes are built at the end in a single `ALTER TABLE`. If the connection drops ("Lost connection…", "gone away"), navicraft reconnects and continues from the last copied row.
 - **Keyboard-driven data grid.** Arrows, Tab, Page Up/Down, Ctrl+Home/End and F2 to edit, like a spreadsheet. Select cells, rows or columns with Shift and Ctrl, even scattered non-contiguous cells, and Ctrl+C copies just the selection.
@@ -147,7 +148,7 @@ On Arch Linux, install it from the AUR: `yay -S navicraft-bin` (prebuilt) or `ya
 - Column widths fitted to the content and resizable with the mouse in every table.
 - Table designer (fields and indexes) that generates MySQL or PostgreSQL SQL. On MySQL / MariaDB also *Foreign keys*, *Checks* (CHECK), *Triggers*, *Options* (engine, auto increment, character set, collation, row format, statistics…) and *Comment*. If saving a new version of a trigger, foreign key or CHECK fails, the previous one is restored. The bar between the field list and its properties can be dragged; every text field has *Character set* and *Collation* combos.
 - SQL editor with syntax colours, Ctrl+R (or Ctrl+Enter) to run, and autocomplete of keywords, databases (DB), tables (TBL), columns (COL) and aliases (ALIAS), chosen with arrows, Enter or a click. It understands `DELIMITER`, reads every result set of a `CALL` and tells which statement of a script failed. It also opens external `.sql` files (*File → Open external file* and *Open recent*). The bar between editor and results can be dragged (double click: default height).
-- Query results in the same grid as tables: sticky titles, cell, row and column selection with Ctrl and Shift, sorting with a click on a title (without querying again; running the query again brings back its own `ORDER BY`) and *Export* to txt, csv or xlsx.
+- Query results in the same grid as tables: sticky titles, cell, row and column selection with Ctrl and Shift, sorting with a click on a title (without querying again; running the query again brings back its own `ORDER BY`) and *Export* with the same wizard as tables (txt, csv, json, xml, html, sql and xlsx).
 - Saved queries: *Save*, *Save as*, *Rename* and *Export to SQL* (a `.sql` script with an optional `USE`).
 - Editors for views, functions, procedures, events and triggers.
 - *Export to SQL* (right click on views, functions, triggers or events, or on the database): choose the objects and save a script with `CREATE OR REPLACE VIEW` (in dependency order), `DROP … IF EXISTS` and `DELIMITER $$`, optionally without the database prefix and the `DEFINER`.
@@ -157,12 +158,14 @@ On Arch Linux, install it from the AUR: `yay -S navicraft-bin` (prebuilt) or `ya
 - Create, edit and drop users and roles, in tabs: *General* (name, host, plugin, password), *Advanced* (hourly limits and SSL requirements), *Members* / *Member of* (role assignment), *Server privileges* (global), *Object privileges* (per database or table) and *SQL preview*. Only the changes are applied when saving.
 
 ### Import, export and transfer
-- Import and export wizards for txt, csv and xlsx.
+- Import wizard for txt, csv and xlsx.
+- Export wizard for txt, csv, json, xml, html, sql and xlsx: one or several tables at once, choice of columns, options for each format (delimiters, date order, decimal symbol, binary data as Base64 or hex, encoding, date suffix in the file name…), saved profiles and a final report with progress and *Cancel*.
 - Copy and paste tables between databases (structure only, or structure and data), one or several at once (Ctrl/Shift+click).
 - "Data transfer" dialog between different connections, with advanced options and profiles: foreign keys, checks, triggers, engine, character set (when unchecked, tables take the target's), table locks, single transaction, `INSERT IGNORE` / `REPLACE` / `DELAYED`, maximum statement size, BLOBs as hex, definer and emptying target tables. Large tables are read by primary key and INSERTs are split so they never exceed the target's `max_allowed_packet`; *Cancel* stops the copy after the current batch. "Drop target objects before creating" comes checked.
 - **Large tables** (more than 10,000 rows or 20 MB, estimated from the server statistics): created with only the primary key, loaded with relaxed checks and secondary indexes (`UNIQUE`, `KEY`, `FULLTEXT`) built at the end in one `ALTER TABLE`; on PostgreSQL an `ANALYZE` follows. Pages are read by primary key and sized to bring about 8 MB each, with longer network timeouts. If the source or target connection drops, the copy waits, reconnects (up to 4 attempts) and continues from the last copied row, without duplicates.
 - When done, the dialog shows how many errors there were, lets you see only the errors (with the SQL that failed) and export them to a `.txt` file, or save the whole log.
-- SQL dump of databases or tables, and running SQL files.
+- SQL dump of databases or tables, with a progress report, and running SQL files. MySQL/MariaDB dumps declare their character set, wrap the records of each table in `BEGIN` / `COMMIT` and load with the `mysql` client even when the texts hold NUL bytes. Before a MySQL/MariaDB dump a dialog offers optional extras: fixed `SQL_MODE`, `TIMESTAMP` in UTC, `UNIQUE_CHECKS` off, consistent read, portable collations, no `DROP TABLE` and several records per `INSERT`.
+- Backups of MySQL/MariaDB databases ("Backup" button): tables with their triggers, views, functions, procedures, sequences and events, in one compressed file (a TAR of gzip files with checksums). Choose the objects, restore all or some of them, extract them as SQL, save profiles. Restoring checks the whole file first and, unless told otherwise, backs up the database as it was. Navicat's `.nb3` backups can be restored and extracted too. They are kept in `~/.local/share/navicraft/backups`, or in the folder set in the options.
 
 ### Interface
 - *File*, *Edit*, *View*, *Favorites*, *Tools*, *Window* and *Help* menus with shortcuts (Ctrl+Q new query, Ctrl+W close tab, Ctrl+Shift+W close all, Ctrl+Shift+T close the active connection, F5 refresh…). *Help → Keyboard and mouse shortcuts* (F1) lists all of them. Hovering a tab shows its connection and database.
@@ -238,14 +241,16 @@ src/
   i18n.rs        interface language (system detection, tr())
   db.rs          database access (MySQL/MariaDB and dispatch to PostgreSQL and SQL Server)
   detect.rs      server type detection ("Automatic" mode)
+  backup.rs      backups of MySQL / MariaDB: create, extract, restore
   pg.rs          PostgreSQL support and SQL dump
   mssql.rs       SQL Server support and SQL dump
   readonly.rs    write detection for read-only connections
   users.rs       users, roles and privileges (MySQL/MariaDB)
   cnx.rs         import and export of connections (.ncx)
   settings.rs    preferences (language, theme, scale, columns, recent files) and settings folder
-  transfer.rs    table copy between databases/servers, import and export
-  fileio.rs      reading and writing txt, csv and xlsx
+  transfer.rs    table copy between databases/servers, import
+  export.rs      export to txt, csv, json, xml, html, sql and xlsx
+  fileio.rs      reading txt, csv and xlsx
   ssh.rs         SSH tunnels with the system OpenSSH
   tunnel.rs      built-in SSH client and HTTP / SOCKS5 proxies
   models.rs      data models

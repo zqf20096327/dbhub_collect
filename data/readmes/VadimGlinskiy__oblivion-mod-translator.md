@@ -12,9 +12,9 @@
 2. В ESP-ESM Translator откройте мод и экспортируйте текст в XML.
 3. Отправьте агенту сообщение, заменив пути на свои.
 
-> Прочитай SKILL.md и переведи `D:\Mods\MyMod.xml` для Oblivion на русский.
+> Используй навык oblivion-mod-translate, прочитай его SKILL.md и переведи `D:\Mods\MyMod.xml` для Oblivion на русский. Если перевод этого мода уже начат, продолжай его существующую work-папку через progress и не запускай prepare повторно.
 
-По умолчанию всё создаётся в `work\MyMod\` (резервная копия, очередь и итоговый `MyMod_ru.xml`), а исходник остаётся нетронутым. Если нужна другая папка или имя файла — просто допиши это в запросе.
+При первом запуске рабочая папка создаётся в `work\MyMod\` и содержит резервную копию, очередь и итоговый `MyMod_ru.xml`. При повторном запросе продолжайте в найденной существующей папке. Исходный XML остаётся нетронутым.
 
 <details>
 <summary>Если переводишь DLC, патч или дополнение к уже переведённому моду</summary>
@@ -25,8 +25,8 @@
 
 **Промпт агенту (для связки «основной мод + DLC»):**
 
-> Прочитай SKILL.md и переведи `D:\Mods\DLC.xml` для Oblivion на русский как дополнение к `work\Main`.<br>
-> Если `work\Main\main_tm.sqlite` ещё нет, сначала сделай `tm-import` из `work\Main\Main_ru.xml`. При `prepare` подключи `--tm "work\Main\main_tm.sqlite"` и `--extra-glossary "work\Main\glossary.json"`.
+> Используй навык oblivion-mod-translate и прочитай его SKILL.md. Переведи `D:\Mods\DLC.xml` на русский как дополнение к `work\Main`. Если у этого DLC уже есть work-папка, продолжи её через `progress`. Подготовку из следующей строки выполняй только при первом запуске DLC.<br>
+> Если `work\Main\main_tm.sqlite` ещё нет, сначала сделай `tm-import` из `work\Main\Main_ru.xml`. При первом `prepare` подключи `--tm "work\Main\main_tm.sqlite"` и `--extra-glossary "work\Main\glossary.json"`.
 
 **Если нужно запустить команды вручную:**
 
@@ -67,34 +67,36 @@ Set-Location oblivion-mod-translator
 <details>
 <summary>Готовые промпты (часть мода, глоссарий, оценка, обновление, QA)</summary>
 
-Все промпты рассчитаны на рабочую папку по умолчанию `work\<ИмяМода>\`.
+Для новой работы используется `work\<ИмяМода>\`. Уже начатый перевод продолжается в его существующей рабочей папке.
+
+Промпты перевода используют навык `oblivion-mod-translate`, а промпт проверки вызывает навык `mod-translation-qa`. Перед `prepare` проверь, есть ли для этого XML уже начатая работа. При наличии рабочей папки продолжай её через `progress` и не создавай новую. `prepare` используй только для подтверждённого первого запуска. Для новой версии продолжай с переводов старой через `update-preview` и `update`.
 
 **Только часть мода (`--only`):**
 
 | Категория | Что переводится | Готовый промпт |
 |---|---|---|
-| `entity` | Предметы, места, NPC, фракции | `Прочитай SKILL.md и переведи только сущности (--only entity) из D:\Mods\MyMod.xml для Oblivion на русский.` |
-| `quest` | Названия и стадии квестов | `Прочитай SKILL.md и переведи только квесты (--only quest) из D:\Mods\MyMod.xml для Oblivion на русский.` |
-| `dialogue` | Темы диалогов и реплики | `Прочитай SKILL.md и переведи только диалоги (--only dialogue) из D:\Mods\MyMod.xml для Oblivion на русский.` |
-| `book` | Книги, записки, терминалы | `Прочитай SKILL.md и переведи только книги (--only book) из D:\Mods\MyMod.xml для Oblivion на русский.` |
-| `script` | Сообщения из скриптов | `Прочитай SKILL.md и переведи только скрипты (--only script) из D:\Mods\MyMod.xml для Oblivion на русский.` |
+| `entity` | Предметы, места, NPC, фракции | `Используй навык oblivion-mod-translate, прочитай его SKILL.md и переведи только сущности (--only entity) из D:\Mods\MyMod.xml для Oblivion на русский. Если перевод этого мода уже начат, продолжай его существующую work-папку через progress и не запускай prepare повторно.` |
+| `quest` | Названия и стадии квестов | `Используй навык oblivion-mod-translate, прочитай его SKILL.md и переведи только квесты (--only quest) из D:\Mods\MyMod.xml для Oblivion на русский. Если перевод этого мода уже начат, продолжай его существующую work-папку через progress и не запускай prepare повторно.` |
+| `dialogue` | Темы диалогов и реплики | `Используй навык oblivion-mod-translate, прочитай его SKILL.md и переведи только диалоги (--only dialogue) из D:\Mods\MyMod.xml для Oblivion на русский. Если перевод этого мода уже начат, продолжай его существующую work-папку через progress и не запускай prepare повторно.` |
+| `book` | Книги, записки, терминалы | `Используй навык oblivion-mod-translate, прочитай его SKILL.md и переведи только книги (--only book) из D:\Mods\MyMod.xml для Oblivion на русский. Если перевод этого мода уже начат, продолжай его существующую work-папку через progress и не запускай prepare повторно.` |
+| `script` | Сообщения из скриптов | `Используй навык oblivion-mod-translate, прочитай его SKILL.md и переведи только скрипты (--only script) из D:\Mods\MyMod.xml для Oblivion на русский. Если перевод этого мода уже начат, продолжай его существующую work-папку через progress и не запускай prepare повторно.` |
 
 Категории можно сочетать через запятую, например `--only entity,quest,script`.
 
 **Только оценка объёма (`prepare`, без перевода):**
-> Прочитай SKILL.md и сделай только `prepare` для `D:\Mods\MyMod.xml` (Oblivion). Выведи сводку: всего записей, Auto-BDD, сколько чанков и слов осталось. Перевод пока не начинай.
+> Используй навык oblivion-mod-translate и прочитай его SKILL.md. Оцени `D:\Mods\MyMod.xml` без перевода. Если work-папка уже есть, возьми сводку через `progress`; запускай `prepare` только при подтверждённом первом запуске. Выведи сводку: всего записей, Auto-BDD, сколько чанков и слов осталось. Перевод пока не начинай.
 
 **Подготовка глоссария (до перевода диалогов):**
-> Прочитай SKILL.md, подготовь `D:\Mods\MyMod.xml` (Oblivion), разбери ключевые имена, локации, фракции и термины по базе 1С и собери `glossary.json`. Диалоги пока не переводи.
+> Используй навык oblivion-mod-translate и прочитай его SKILL.md. Найди work-папку этого мода. Если она уже есть, продолжи её через `progress`. Создай `glossary.json` только при его отсутствии и сохрани существующие записи и заметки при обновлении. Если работы ещё нет, подготавливай мод только после проверки, что это первый запуск. Диалоги пока не переводи.
 
 **Продолжить прерванный перевод:**
-> Прочитай SKILL.md и продолжи перевод `MyMod.xml` для Oblivion с места остановки.
+> Используй навык oblivion-mod-translate и прочитай его SKILL.md. Найди существующую work-папку для `MyMod.xml`, проверь `progress` и продолжи только незавершённые задания. Не запускай `prepare` повторно и не создавай новую папку.
 
 **Обновить перевод под новую версию мода:**
-> Прочитай SKILL.md и обнови перевод `MyMod` до `D:\Mods\MyMod_v2.xml`: сначала сделай `update-preview` и покажи, что переиспользовалось, а что нужно доперевести.
+> Используй навык oblivion-mod-translate и прочитай его SKILL.md. Возьми старую work-папку `MyMod` и запусти `update-preview` для `D:\Mods\MyMod_v2.xml`. Затем перенеси завершённые переводы через `update` и продолжи только оставшиеся задания.
 
 **Проверить готовый `_ru.xml` через `mod-translation-qa`:**
-> Прочитай SKILL.md навыка `mod-translation-qa` и проверь переведённый `MyMod_ru.xml`. Покажи критичные ошибки с контекстом соседних реплик, файл пока не патчь.
+> Используй навык `mod-translation-qa`, прочитай его SKILL.md и проверь переведённый `MyMod_ru.xml`. Покажи критичные ошибки с контекстом соседних реплик, файл пока не патчь.
 
 </details>
 
@@ -185,30 +187,25 @@ A/B-тест в двух пустых сессиях на **`thievery_DEE1AC14.x
 </details>
 
 <details>
-<summary>Обновление перевода при выходе новой версии мода</summary>
+<summary>Обновление перевода после новой выгрузки EET</summary>
 
-Если у мода вышла новая версия `Mod_v2.xml`, а старый перевод хранится в `work\v1`, **не возобновляйте** старую папку — используйте отдельные команды обновления. Старая папка `work\v1` и оба исходных XML остаются неизменными; отдельная установка QA не требуется.
+У повторной выгрузки EET может измениться суффикс из восьми шестнадцатеричных символов в имени XML. Для `LondonWorldSpace_AC4EA662.xml` стабильный ключ мода — `LondonWorldSpace`. Новые рабочие папки используют этот ключ. Старую папку с суффиксом ищут по `manifest.json`, а программа сохраняет её без изменений.
+
+Эти команды описывают работу агента. Пользователю не нужно запускать их вручную или переносить папки. Для уже начатого перевода агент сам проверит текущую работу через `progress`. При новом экспорте XML он сам выполнит предварительный просмотр и обновление. При пропуске `--work` программа сама выберет стабильную папку или следующую папку версии. В JSON-отчёте обновления поле `target_work` показывает выбранный путь. Повтор той же команды с тем же XML продолжит эту папку.
 
 ```powershell
-# 1. Предварительный просмотр без создания новой папки (read-only JSON-отчёт)
-python eet_tool.py update-preview "Mod_v2.xml" --previous-work "work\v1"
-
-# 2. Перенос проверенных совпадений в НОВУЮ рабочую папку (при обрыве можно повторить ту же команду)
-python eet_tool.py update "Mod_v2.xml" --previous-work "work\v1" --work "work\v2"
-
-# 3. Дальше — обычный цикл перевода только оставшихся/изменённых строк и сборка в новый XML
-python eet_tool.py progress --work "work\v2" --json
-python eet_tool.py next-task --work "work\v2" --pack-scenes --inline auto
-python eet_tool.py apply "Mod_v2.xml" --work "work\v2" --output "work\v2\Mod_v2_ru.xml"
+# Для старой папки work\LondonWorldSpace_ABCD0001 и нового файла LondonWorldSpace_AC4EA662.xml
+python eet_tool.py update-preview "LondonWorldSpace_AC4EA662.xml" --previous-work "work\LondonWorldSpace_ABCD0001"
+python eet_tool.py update "LondonWorldSpace_AC4EA662.xml" --previous-work "work\LondonWorldSpace_ABCD0001"
+# Возьмите путь target_work из JSON и продолжите перевод только в нём
+python eet_tool.py progress --work "<target_work>" --json
 ```
 
-- **Возобновление той же версии** (`work\v1` для `Mod_v1.xml`): `progress --work "work\v1" --json` -> `next-task`.
-- **Обновление на новую версию** (`Mod_v2.xml`): `update-preview` -> `update --previous-work "work\v1" --work "work\v2"`.
-- Конфликты (когда в `Mod_v2.xml` уже есть отличающийся перевод) и отклонённые проверкой строки сохраняются в `work\v2\update_conflicts.json` и не затирают существующий перевод.
+Старая рабочая папка и оба XML остаются неизменными. Совпадения по изменившемуся FormID переносятся только при уникальной структурной идентичности. Если текст или контекст изменились, запись остаётся в очереди. Неоднозначные совпадения автоматически не переносятся.
 
-Пример запроса агенту:
+Пример запроса агенту
 
-> Обнови перевод для `Mod_v2.xml` из старой папки `work\v1` в новую `work\v2`: сначала запусти `update-preview`, покажи счётчики, затем выполни `update` и допереведи только оставшиеся строки.
+> Продолжи перевод новой выгрузки `LondonWorldSpace_AC4EA662.xml` из существующей рабочей папки. Используй навык перевода нужной игры, сначала запусти `update-preview`, затем `update` без `--work`, возьми `target_work` из отчёта и продолжи перевод в этой папке. Сохрани прежнюю рабочую папку и не начинай перевод заново.
 
 </details>
 
@@ -226,13 +223,39 @@ python eet_tool.py apply "Mod_v2.xml" --work "work\v2" --output "work\v2\Mod_v2_
 
 </details>
 
+## Что нового в Core v2.0.0
+
+Основной цикл работы агента упрощён до **4 команд** (Python берёт на себя миграции, бэкапы, проверку глоссария и сборку):
+
+```powershell
+# 1. Продолжить существующий проект (с автомиграцией) или подготовить новый
+python eet_tool.py start "<mod.xml>" --work "<work>"
+
+# 2. Получить следующую партию
+python eet_tool.py next-task --work "<work>" --pack-scenes --inline auto
+
+# 3. Отправить ответ (файл или stdin через --response -) и сразу получить следующую задачу
+python eet_tool.py submit-task --work "<work>" --task-id "<id>" --response - --next --inline auto
+
+# 4. Финализация: glossary-sync -> apply -> verify-output -> опциональный --clean
+python eet_tool.py finalize "<mod.xml>" --work "<work>" --output "<work>\<mod_ru.xml>"
+```
+
+### Глоссарий, диагностика и обслуживание
+
+- **SQLite как единый источник истины** (`state/project.sqlite`, схема `v4`, версионируемые миграции `translator/migrations/` с автобэкапом через SQLite Backup API в `state/backups/`).
+- **Компактный `GLOSSARY.md` (`glossary-view:2`)** — только полезные термины, повторы `×N`, гендерные пары (`М`/`Ж`), контекстные значения и утверждённые компоненты (без технического шума и ложных `homonym`). Открытые конфликты вынесены в `reports/GLOSSARY_CONFLICTS.md`.
+- **Единое ядро `core v2.0.0`** — 24 общих модуля (`translator/core/`, `translator/profile/`, `translator/core/manifest.json`), двухуровневая проверка `tests/test_shared_contract.py`, 0 внешних Python-зависимостей.
+- **Команды глоссария и обслуживания:** `doctor [--repair]`, `glossary-migrate`, `glossary-lookup --term <t> [--evidence]`, `glossary-render`, `glossary-auto-resolve [--apply]`, `glossary-review-next [--group-series]`, `glossary-review-submit --response <file|->`, `glossary-sync [--apply]`, `glossary-history`, `glossary-rollback [--apply]`, `verify-output`, `work-clean [--dry-run]`.
+- Для новых проектов доступна чистая раскладка `v2`: `source/`, `state/{tasks,answers,backups}/`, `exports/translations/`, `reports/` (существующие папки `v1` работают без переименования).
+
 <details>
 <summary>Где что лежит</summary>
 
 | Путь | Что это |
 |---|---|
-| `eet_tool.py` | Точка входа CLI (`prepare`, `progress`, `next-task`, `submit-task`, `update-preview`, `update`, `audit`, `apply`). |
-| `translator/` | Ядро: очередь и аренда воркеров (`agent_queue.py`), состояние SQLite (`state.py`), маркеры (`transport.py`), нарезка книг (`book_split.py`), обновление версий (`mod_update.py`), провайдеры и цены (`providers.py`, `cost.py`). |
+| `eet_tool.py` | Точка входа CLI (`start`, `prepare`, `progress`, `next-task`, `submit-task`, `finalize`, `doctor`, `glossary-*`, `update-preview`, `update`, `audit`, `apply`, `verify-output`, `work-clean`). |
+| `translator/` | Ядро `v2.0.0` (`core/`, `profile/`, `migrations/`): единый источник SQLite (`glossary_store.py`, `state.py`), классификатор и представления (`glossary_classifier.py`, `glossary_view.py`), очередь и резервирование (`agent_queue.py`), надёжность и протокол (`project_reliability.py`, `project_state_machine.py`, `cli_protocol.py`, `domain_model.py`, `workspace_layout.py`), провайдеры и цены (`providers.py`, `cost.py`). |
 | `data/` | База официального перевода (`BDD_*.xml.gz` → `bdd.sqlite`) и память переводов (`tm.sqlite`). |
 | `config.example.json` + [docs/CONFIG.md](docs/CONFIG.md) | Шаблон настроек для локальной/облачной модели и описание всех полей. |
 | `SKILL.md` | Короткая инструкция для агента (правила игры, формат ответов, команды). |
@@ -247,3 +270,24 @@ python eet_tool.py apply "Mod_v2.xml" --work "work\v2" --output "work\v2\Mod_v2_
 **Другие игры:**
 
 [Morrowind](https://github.com/VadimGlinskiy/morrowind-mod-translator) · [Skyrim](https://github.com/VadimGlinskiy/skyrim-mod-translator) · [Fallout 3](https://github.com/VadimGlinskiy/fallout3-mod-translator) · [Fallout: New Vegas](https://github.com/VadimGlinskiy/vegas-mod-translator) · [Fallout 4](https://github.com/VadimGlinskiy/fallout4-mod-translator) · [Apache 2.0](LICENSE)
+
+<details>
+<summary>Автономная установка (Windows x64) и безопасное обновление одним промптом</summary>
+
+Готовый архив релиза: `oblivion-translate-<version>-windows-x64.zip` вместе с `.sha256` и манифестом `version.json`. Пользовательские проекты (`--work`) всегда хранятся вне заменяемой папки навыка.
+
+**Промпт установки / проверки:**
+> Найди последний стабильный релиз `oblivion-translate-*-windows-x64.zip` в GitHub Releases репозитория `oblivion-mod-translator`, сверь SHA-256 по файлу `.sha256`, распакуй во временный каталог и установи в `%USERPROFILE%\.agents\skills\oblivion-translate` (не перезаписывая папки проектов пользователя). При ошибке проверки оставь предыдущую рабочую версию.
+
+**Локальная сборка переносимого ZIP:**
+```powershell
+.\packaging\build_windows.ps1 -CreateZip
+```
+
+**Безопасное обновление / возврат версии (без затрагивания `--work`):**
+```powershell
+.\packaging\update_bundle.ps1 -InstallDir "<папка_навыка>" -CandidateDir "<новая_поставка>"
+.\packaging\update_bundle.ps1 -InstallDir "<папка_навыка>" -Rollback
+```
+
+</details>

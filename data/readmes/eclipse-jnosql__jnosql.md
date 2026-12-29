@@ -74,6 +74,18 @@ public class Product {
 }
 ----
 
+=== Persistence Validation
+
+JNoSQL validates persistence declarations (entities, identifiers, constructors, attributes, converters, inheritance,
+embeddables and Jakarta Data repositories) exclusively at compile time, with the annotation processor of
+`jnosql-mapping-validator`, which Mapping Core brings in transitively. Invalid declarations fail the build in the default
+`ERROR` mode; the compiler option `-Ajnosql.mapping.validation.mode` selects `WARN` or `OFF`. Java 21 `javac` discovers
+the processor from the classpath; since Java 23, including Java 25, the application build must activate annotation
+processing, for example with `<proc>full</proc>` in `maven-compiler-plugin`. JNoSQL's own compiler configuration is not
+inherited by applications. Nothing is validated additionally at startup or during persistence operations, and the
+runtime checks that existed before are unchanged. See the link:PERSISTENCE-VALIDATION.adoc[persistence validation guide]
+and its link:PERSISTENCE-VALIDATION.adoc#_repository_validation[repository validation] section.
+
 === Template API
 
 `Template` is the common Jakarta NoSQL persistence abstraction. CDI manages the injection of the configured persistence components:
@@ -466,6 +478,7 @@ The supporting services, the JNoSQL modules, and the database drivers needed dep
 * https://github.com/JNOSQL/demos-se[Java SE demos]
 * https://jakarta.ee/specifications/nosql/[Jakarta NoSQL], https://jakarta.ee/specifications/data/[Jakarta Data] and https://github.com/jakartaee/query[Jakarta Query] specifications
 * link:MAPPING.adoc[Mapping API] and the communication layer notes in this repository
+* link:PERSISTENCE-VALIDATION.adoc[Persistence validation], build-time validation of mapping declarations
 * link:MIGRATION.adoc[Migration guide], for upgrading from 1.0.0-b6 (Jakarta EE 9 package names and the reduced scope of Jakarta NoSQL)
 * link:CHANGELOG.adoc[Changelog]
 

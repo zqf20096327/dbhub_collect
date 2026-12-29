@@ -1,5 +1,7 @@
 # Container Manager
 
+<img src="site/logo.svg" alt="" width="64" height="64" align="right">
+
 <p>
 <a href="https://github.com/sourish4c/container-manager/actions/workflows/ci.yml"><img src="https://github.com/sourish4c/container-manager/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="https://github.com/sourish4c/container-manager/releases"><img src="https://img.shields.io/github/v/release/sourish4c/container-manager?label=release" alt="Latest release"></a>
@@ -18,13 +20,14 @@ installed on the hosts it manages. It only needs SSH access to them.
 
 - Website and demo: **[sourish4c.github.io/container-manager](https://sourish4c.github.io/container-manager/)**
   (the [demo](https://sourish4c.github.io/container-manager/demo/) runs with sample data and no backend)
+- Instagram: **[@container.manager](https://www.instagram.com/container.manager/)**
 - Container image: `ghcr.io/sourish4c/container-manager:latest` (amd64 and arm64)
 - New to it? **[DEPLOY.md](DEPLOY.md)** is the step-by-step deployment runbook, written for a human or an AI agent
 
-> **Status:** v1 works end to end against real hosts (discovery, actions, Slack alerts, image update
-> checks and workload updates have all been run on live Docker hosts and a live k3s cluster). It is young
-> software: read [Limitations](#limitations) and the [security model](docs/security.md) before exposing it
-> beyond a trusted network.
+> **Status:** The core workflows work end to end against real hosts (discovery, actions, Slack alerts,
+> image update checks and workload updates have all been run on live Docker hosts and a live k3s cluster).
+> It is young software: read [Limitations](#limitations) and the [security model](docs/security.md) before
+> exposing it beyond a trusted network.
 
 ![Overview page of Container Manager, light theme](docs/overview-light.png)
 
@@ -151,7 +154,7 @@ audit trail. The full detail for each of these is one click away in [Documentati
   ([terminals](docs/access.md#the-container-terminal)).
 - Scoped **API tokens** (`read` or `write`, optional expiry) for scripts and CI: `write` can run container,
   stack and workload actions, notes, mutes, update checks and volume-backup creation (`POST /api/containers/:id/volumes/backup`), while session-only routes
-  (tokens/auth, webhooks, hosts/clusters and deploys, catalog/compose edits, registry settings, backup centre and
+  (tokens/auth, webhooks, automations, hosts/clusters and deploys, catalog/compose edits, registry settings, backup centre and
   database/archive downloads, terminals and cleanup removals) require a browser login ([API tokens](docs/access.md#api-tokens)).
 - **Audit log** with actor, category, host, date range, free-text search and CSV export
   ([audit view](docs/access.md#audit-view)).
@@ -166,6 +169,10 @@ audit trail. The full detail for each of these is one click away in [Documentati
 
 **Data and views**
 
+- **Self-protection:** Container Manager detects its own container and refuses to stop, restart, update or recreate itself (including its Compose stack, restores, pause-for-volume-backup, GC removal, name collisions and automation targets) with HTTP `409` and error code `self_update_blocked`. The container and stack show a **This instance** badge; attempting **Update** (or viewing the container panel) shows a **Self-update blocked** warning with a copyable host-side upgrade command, and the update-available badge stays visible. Upgrade it from the host with `docker compose pull && docker compose up -d` (or `scripts/deploy-remote.sh` for a source build) or from another Container Manager instance ([updates](docs/updates.md#updating-container-manager-itself)).
+- **Schedule automations**: start, stop, restart or update one or more stacks and containers on a Docker
+  host on hourly, daily, weekly or cron schedules, with per-target results, run history and audit
+  ([automations](docs/automations.md)).
 - **Backup centre**: portable snapshots of stacks, containers and named volumes (compose folder, volumes,
   container config, database dumps) with a manual restore outline, scheduled plans (`Daily`, `Weekly`,
   `Every N hours` or cron) and retention (`3L 7D 4W 6M` for plans, 5 manual per source), run history,
@@ -188,13 +195,14 @@ audit trail. The full detail for each of these is one click away in [Documentati
 | [Tags](docs/tags.md) | Tagging hosts, stacks, containers, workloads and backups, role suggestions, and filtering by tag |
 | [Stacks and containers](docs/containers-and-stacks.md) | Compose editor and history, new stacks, single containers, notes |
 | [Backup centre](docs/backups.md) | Portable stack, container and volume snapshots, database dumps, plans and cron schedules, retention, runs, local/SFTP/SMB/S3 targets, encryption, import, verification and automatic restore |
+| [Automations](docs/automations.md) | Scheduled start, stop, restart and update actions for stacks and containers, run history and audit |
 | [Image updates](docs/updates.md) | How update checks work, what the badges mean, what the update buttons do |
 | [Kubernetes](docs/kubernetes.md) | Clusters, workloads, pod logs, cluster clean-up, workload image updates |
 | [Alerts](docs/alerts.md) | What fires an alert, mutes, maintenance windows, Slack and webhooks |
 | [Access and audit](docs/access.md) | Terminals, API tokens, password and sessions, the audit log |
 | [Volume and database backups](docs/data.md) | Volume archives on the host, the app database backup and restore, and daily copies |
 | [Ports, networks and lists](docs/map.md) | Port map and conflicts, Docker networks, paging and table columns |
-| [HTTP API](docs/api.md) | Every endpoint, with its parameters; the machine-readable [openapi.yaml](openapi.yaml) has all 132 operations |
+| [HTTP API](docs/api.md) | Every endpoint, with its parameters; the machine-readable [openapi.yaml](openapi.yaml) has all 139 operations |
 | [Security model](docs/security.md) | What the app can reach, what is stored where, how to expose it safely |
 | [Reverse proxy](docs/reverse-proxy.md) | Caddy, nginx and Traefik examples, and the settings a proxy needs |
 
@@ -232,7 +240,7 @@ flowchart LR
 
 **Hosts you manage**
 
-- Linux with `sshd` and Docker Engine. Developed and tested against Ubuntu hosts running Docker Engine 29.x with Compose 5.x. Other recent versions should work but are untested.
+- Linux with `sshd` and Docker Engine. Developed and tested against Ubuntu hosts running Docker Engine 29.x with Compose v2.x. Other recent versions should work but are untested.
 - An SSH user that can run `docker` without `sudo` (member of the `docker` group).
 - Docker Compose v2 (`docker compose`) or v1 (`docker-compose`) if you want stack updates. Compose files must be readable by that SSH user at the paths recorded in the container labels.
 
@@ -250,7 +258,7 @@ The published image is multi-arch (linux/amd64 and linux/arm64) and needs no bui
 ```bash
 mkdir container-manager && cd container-manager
 
-# 1. Fetch the compose file and the secret generator (encryption key, session secret, admin password, SSH keypair)
+# 1. Fetch the compose file and the secret generator (encryption key, admin password, SSH keypair)
 curl -fsSLO https://raw.githubusercontent.com/sourish4c/container-manager/main/docker-compose.ghcr.yml
 curl -fsSLO https://raw.githubusercontent.com/sourish4c/container-manager/main/scripts/init-secrets.sh
 bash init-secrets.sh
@@ -268,7 +276,7 @@ the common cases: as root it gives both folders to uid/gid 1000, and for a non-1
 `data/` to the same values.
 
 `docker-compose.ghcr.yml` and `docker-compose.yml` carry the same hardening (read-only root, `cap_drop: ALL`,
-384 MB memory limit, the five secrets); a test fails if they drift.
+384 MB memory limit, the four secrets); a test fails if they drift.
 
 Release assets are signed: every release carries a `SHA256SUMS` with a keyless signature from the release
 workflow and a provenance attestation per asset. [SECURITY.md](SECURITY.md#verifying-a-release) has the two
@@ -321,7 +329,6 @@ All settings are environment variables. Any secret can also be supplied as a fil
 | Variable | Default | Purpose |
 |---|---|---|
 | `CM_ENCRYPTION_KEY` / `_FILE` | required | Key material for encrypting host passwords and the Slack webhook |
-| `CM_SESSION_SECRET` / `_FILE` | required | Signs login session cookies |
 | `CM_ADMIN_PASSWORD` / `_FILE` | required | The single admin password |
 | `CM_SSH_KEY_FILE` | `/run/secrets/cm_ssh_key` | Private key used for key-based host logins |
 | `CM_SSH_PUB_FILE` | `/run/secrets/cm_ssh_key.pub` | Public key shown in the Add host dialog |
@@ -332,6 +339,7 @@ All settings are environment variables. Any secret can also be supplied as a fil
 | `CM_COOKIE_SECURE` | `false` | Set `true` when served over HTTPS |
 | `CM_TRUST_PROXY` | `false` | Set `true` behind a reverse proxy so client IPs are real (login rate limiting) |
 | `CM_BACKUP_ALLOW_ROOT` | `false` | Set `true` to allow backups and restores under `/root`; other protected system paths stay blocked |
+| `CM_SELF_CONTAINER_ID` | none | Optional 12–64 hex container-ID override for self-protection when the container hostname or mountinfo cannot be detected (custom hostname/non-standard runtime). Invalid values are ignored with a warning; the value goes stale if the container is recreated externally, so leave unset normally |
 | `CM_PUBLIC_URL` | none | Base URL used for links in Slack messages |
 | `CM_PROJECT_URL` | none | The project's own website, shown as *Website* in **Settings > About**. The repository, releases, image and security links are derived from `CM_UPDATE_URL` |
 | `CM_UPDATE_URL` | none | Feed for the footer's "Update available" dot, checked by the server every 6 h and by the UI every 30 min. GitHub: `https://api.github.com/repos/OWNER/REPO/releases/latest`. Gitea: `http://HOST:3000/api/v1/repos/OWNER/REPO/tags`. The app version is `version` in `api/package.json`; bump it, add a `CHANGELOG.md` entry and push a matching `vX.Y.Z` tag to release. The footer re-checks every 30 minutes, and **Settings > About** has a *Check now* button and links to the release and the changelog |
@@ -367,6 +375,7 @@ file applies again.
   non-critical container first.
 - Recreating a container rebuilds its settings from `docker inspect`; unusual options outside the
   supported set are refused or may not carry over, so check critical services after updating them.
+- **Container Manager cannot update its own container from inside itself.** The UI and API refuse self-mutations with `409` (`self_update_blocked`) to avoid stopping the process midway through a recreate; upgrade it from the host outside the container. Database restore (`Settings > Backup and restore`) is the one intentional self-restart and relies on `restart: unless-stopped`. Host shell/container terminal/SSH remain administrative escape hatches, not blocked by the guardrail.
 - **Cluster changes are deliberate:** workloads can be restarted, scaled, updated (restarted or
   pinned to the new digest) and individual pods deleted. There is no general YAML editing and no
   deleting of workloads.

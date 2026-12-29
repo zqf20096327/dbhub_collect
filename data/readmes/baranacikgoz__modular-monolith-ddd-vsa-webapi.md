@@ -219,7 +219,7 @@ Routes, scopes, events, requests, jobs and settings are written from the code by
 | Security headers | Configurable response headers from `securityHeaders.json`: `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. |
 | Reverse proxy support | Forwarded headers honoured only from configured trusted networks. |
 | Request and response logging | Size-capped body logging with per-path redaction for tokens, OTP codes, registrations, store applications and warehouse connection credentials, and path exclusions. |
-| Feature management | `Microsoft.FeatureManagement` with targeting and variants, plus a `.RequireFeature(...)` endpoint filter. |
+| Feature management | `Microsoft.FeatureManagement` with targeting and variants, plus a `.RequireFeature(...)` endpoint filter. The API document names the feature on the operation. |
 | Health checks | Separate live, ready, startup and dependency probes. PostgreSQL, RabbitMQ and Redis (when configured) gate readiness. Keycloak is reported on the dependency probe only, and only in a process that runs the IAM module, so an outage never takes the whole API out of rotation. |
 
 ### Notifications and background work
@@ -244,7 +244,7 @@ Routes, scopes, events, requests, jobs and settings are written from the code by
 
 | Capability | What you get |
 | :-- | :-- |
-| Real-infrastructure tests | xUnit v3 on Microsoft.Testing.Platform with Testcontainers (PostgreSQL, Keycloak), Respawn resets, test data that is the same on every run and NSubstitute for external APIs only. |
+| Real-infrastructure tests | xUnit v3 on Microsoft.Testing.Platform with Testcontainers (PostgreSQL, Keycloak), a reset of the database between tests, test data that is the same on every run and NSubstitute for external APIs only. |
 | CI matrix | Build, migration drift check, then one test job per module on separate runners. Release and hotfix branches, or a manual run with a tag, also build and push the Docker image. |
 | Load testing | A k6 suite with buyer, store owner, new store owner and admin scenarios (50 virtual users at peak). `make perf` runs it with the Aspire Dashboard open. |
 | Postman collection | `postman/ModularMonolith-API.postman_collection.json` covers the IAM, Products, Inventory and Notifications endpoints, including the HMAC-signed warehouse webhook. |
@@ -322,7 +322,7 @@ Everything goes through the Makefile.
 | Object storage | AWSSDK.S3 (any S3-compatible service) |
 | Spreadsheets | ExcelDataReader (reading `.xlsx` and `.xls` uploads) |
 | Providers | NetGSM (SMS), Brevo (email), Firebase Admin (push), reCAPTCHA |
-| Tests | xUnit v3, Testcontainers, Respawn, NetArchTest, NSubstitute, k6 |
+| Tests | xUnit v3, Testcontainers, NetArchTest, NSubstitute, k6 |
 
 ## Built for AI coding agents
 

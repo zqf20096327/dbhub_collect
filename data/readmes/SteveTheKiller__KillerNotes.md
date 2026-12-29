@@ -1,14 +1,17 @@
 <p align="center">
-  <a href="https://killernotes.net"><img src="docs/wordmark.png" height="180" alt="KillerNotes - Free Encrypted Notepad"></a>
+  <a href="https://killernotes.net"><picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/wordmark-light.png">
+    <img src="docs/wordmark.png" height="180" alt="KillerNotes: Free Encrypted Notes with Sync for Windows, Linux, and Android">
+  </picture></a>
 </p>
 
-A searchable, organized replacement for 80 Notepad tabs: rich notes in tabs, instant full-text search, checked backups, and optional AES-256 encryption for the whole database.
+A searchable, organized replacement for 80 Notepad tabs on Windows, Linux, and Android. Your notes save themselves, turn up as you type, and can be encrypted, backed up, and kept the same on all your devices.
 
 The [help page](https://killernotes.net/help.html) covers workflows and shortcuts, and the [technical page](https://killernotes.net/technical.html) covers storage, rendering, and security.
 
 ## Features
 
-- Rich text with images, tables, checklists, line numbers and spell check (on Windows), or Markdown notes from the same format bar
+- Rich text with images, tables, checklists, line numbers and spell check (on Windows and Linux), or Markdown notes from the same format bar
 - Tabs above or below the note, or in the title bar
 - Search as you type with filters (tag:, group:, title:, after:, before:, created:, in:trash), saved searches, and find and replace across notes
 - Nested groups, colored tags, pinned notes, templates, daily notes, and a group manager
@@ -16,6 +19,7 @@ The [help page](https://killernotes.net/help.html) covers workflows and shortcut
 - Markdown and HTML preview in Source, Rendered, or Split view, with no browser engine
 - Autosave, version history, a trash, and scheduled backups that are verified and can be test-restored
 - Several databases, each optionally encrypted with SQLCipher, with Lock now, auto-lock, and password-protected .knote and .kndb sharing
+- Sync between your computers and phones, off until you turn it on: end-to-end encrypted, paired by a code, and brought back with a recovery code
 - Offline dictation, SketchPad drawings, recordings, and the Killculator
 - Quick note from the tray, the jump list or Win+Alt+N, and Super+Alt+N on Linux
 - Import from Obsidian or any Markdown folder, open .md, .txt, .rtf, .log and .html files, and export everything as Markdown
@@ -54,8 +58,8 @@ choco install killernotes
 On Ubuntu and Debian, with apt:
 
 ```sh
-curl -fsSL https://packages.killertools.net/killertools.gpg | sudo tee /usr/share/keyrings/killertools.gpg > /dev/null
-curl -fsSL https://packages.killertools.net/killertools.sources | sudo tee /etc/apt/sources.list.d/killertools.sources > /dev/null
+sudo wget -nv -NP /usr/share/keyrings https://packages.killertools.net/killertools.gpg
+sudo wget -nv -NP /etc/apt/sources.list.d https://packages.killertools.net/killertools.sources
 sudo apt update
 sudo apt install killernotes
 ```
@@ -87,7 +91,7 @@ KillerNotes checks GitHub for a new version as it does on Windows. The AppImage 
 
 Download [KillerNotes.apk](https://github.com/SteveTheKiller/KillerNotes/releases/latest/download/KillerNotes.apk) on the phone and open it. Android asks once to allow installs from the app you downloaded it with. The app doesn't check for updates, so install a newer .apk over the old one. Your notes stay.
 
-It is a full editor, with encrypted notepads, groups and tags, Markdown, sketches, recordings, dictation on the phone itself, and the same themes and languages as on Windows. The note graph, templates, saved searches, folder import and the Markdown export of a whole notepad are only in the desktop apps. It doesn't sync. The phone opens a copy of a notepad from your PC, and changes stay in that copy.
+It is a full editor, with encrypted notepads, groups and tags, Markdown, sketches, recordings, dictation on the phone itself, and the same themes and languages as on Windows. The note graph, templates, saved searches, folder import and the Markdown export of a whole notepad are only in the desktop apps. Sync keeps the phone and your computers the same. Without it, the phone opens a copy of a notepad from your PC, and changes stay in that copy.
 
 ## Screenshots
 
@@ -97,15 +101,15 @@ It is a full editor, with encrypted notepads, groups and tags, Markdown, sketche
 <td width="50%"><img src="notes-landing/screenshots/03.png" alt="Sepulchre theme with the sidebar on the right and a Markdown runbook in Split view"><br><sub>Sepulchre, sidebar on the right: Split view shows Markdown source and the rendered page side by side.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="notes-landing/screenshots/04.png" alt="Dark theme with a teal accent, tabs on the bottom, and the tab card open"><br><sub>Dark in teal, tabs on the bottom: the tab card moves the tabs or closes the others.</sub></td>
-<td width="50%"><img src="notes-landing/screenshots/05.png" alt="Black theme with a red accent showing one note highlighted in thirteen languages with line numbers"><br><sub>Black in red: one note highlighted in thirteen languages, with line numbers.</sub></td>
+<td width="50%"><img src="notes-landing/screenshots/04.png" alt="Light theme with an orange accent, tabs on the bottom, and the tab card open"><br><sub>Light in orange, tabs on the bottom: the tab card moves the tabs or closes the others.</sub></td>
+<td width="50%"><img src="notes-landing/screenshots/05.png" alt="Black theme with a green accent showing one note highlighted in thirteen languages with line numbers"><br><sub>Black in green: one note highlighted in thirteen languages, with line numbers.</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="notes-landing/screenshots/09.png" alt="Dark theme with a purple accent, tabs in the title bar, and the sidebar hidden"><br><sub>Dark in purple: tabs in the title bar and the sidebar hidden.</sub></td>
 <td width="50%"><img src="notes-landing/screenshots/07.png" alt="98SE theme with a Markdown runbook in Source view and the editor card open"><br><sub>98SE: a Markdown runbook in Source view with the editor card.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="notes-landing/screenshots/06.png" alt="Malaise theme with SketchPad, Dictation waveform, and speech model chooser"><br><sub>Malaise: a rack diagram, recording waveform, and offline speech model chooser.</sub></td>
+<td width="50%"><img src="notes-landing/screenshots/06.png" alt="Mourning theme with SketchPad, Dictation waveform, and speech model chooser"><br><sub>Mourning: a rack diagram, recording waveform, and offline speech model chooser.</sub></td>
 <td width="50%"><img src="notes-landing/screenshots/14.png" alt="KillerNotes unlock screen with a password visibility control"><br><sub>Unlock an encrypted notebook or choose another database.</sub></td>
 </tr>
 </table>

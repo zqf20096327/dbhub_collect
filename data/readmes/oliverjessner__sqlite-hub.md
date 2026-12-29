@@ -94,23 +94,41 @@ The same generator is available through the [CLI](./docs/CLI.md) and [local API]
 
 ### Table Advisor
 
-The Table Advisor analyzes one table at a time and produces a deterministic, local health report. It does not call an external service; the result is derived from SQLite schema metadata, indexes, foreign keys, row counts, and column profiles from the active database.
+Opening a table shows schema findings for keys, indexes, defaults and naming. **Refresh schema** updates these findings without scanning the rows.
 
-For each table, SQLite Hub calculates a score, lists findings by severity, shows the evidence behind each finding, and includes copyable SQL suggestions where a direct fix is useful. The advisor can flag missing primary keys, foreign-key-like columns without constraints, join/filter columns without indexes, likely-unique values without a UNIQUE index, enum-like columns that could use a `CHECK` constraint, mostly-null columns, empty strings mixed with nullable text, timestamp columns that need defaults or update logic, and generic column names that hide intent.
+Choose **Analyze data** to profile committed rows in a separate read-only process. Progress counts completed columns. **Cancel** or leaving the view stops the analysis. SQLite Hub runs one table profile at a time and keeps the SQL Editor available. It remembers the time and scope of the last completed run for each table in the current database schema. Refreshing the page returns to schema findings.
+
+For a quick look, select **Sample the first 1,000 rows** before starting. Each column uses the same rows in rowid order or, for `WITHOUT ROWID` tables, primary key order. The sample can miss issues elsewhere. It produces no score, data-based SQL fixes or recommendations to enforce uniqueness or require values.
+
+A full analysis calculates the **Table health score**. It starts at 100 and drops by 20 points for each critical issue, 8 for each warning and 2 for each informational finding, down to a minimum of 0.
+
+**Issue severity** describes the finding. **Change risk** describes the proposed change. For example, a nullable column with no missing values is an informational finding. Enforcing `NOT NULL` can still be risky because applications may need to store `NULL` in the future. The advisor shows evidence for each finding and suggests SQL where a direct fix is useful.
+
+The advisor can flag likely-unique values without a UNIQUE index, enum-like values that could use a `CHECK` constraint, mostly-null columns and empty strings mixed with nullable text.
 
 ### Tables: Browse and Sheets
 
 [![SQLite Hub data browser](./frontend/assets/mockups/browse_1.webp)](./frontend/assets/mockups/browse_1.webp)
 
+Selecting a table in **Browse** or **Sheets** updates the address so you can reload or bookmark that table. The link includes the view, table name and local connection ID. File paths and filters stay out of the link. If another database is active, choose **Switch Database** to open the linked table. Older `#/data/…` bookmarks still work with the active database.
+
 Browse is the focused database view for scanning rows, filtering and sorting columns, opening the row editor, moving through pages, and exporting full tables as CSV, TSV, Markdown, JSON, or Parquet. Virtual and shadow tables are tagged in the table list, and shadow tables open read-only.
 
-Sheets provides a spreadsheet-like view at `#/sheets`. It loads more rows automatically while you scroll, keeps column headers and row numbers visible, and lets you edit writable cells directly. Primary-key and foreign-key columns show a lock in the header. Each column has a settings menu for sorting, inserting a column to either side, renaming, and deleting; column widths can be changed by dragging and are saved per database and table. At the end of a fully loaded table, **Add row** inserts a row using the table's SQLite defaults.
+Sheets provides a spreadsheet-like view at `#/sheets`. It keeps column headers and row numbers visible and lets you edit writable cells directly. Locks indicate editing restrictions and links mark foreign keys. Each column has a settings menu for sorting, inserting a column to either side, renaming and deleting. Drag column borders to resize them. Widths are saved per database and table.
+
+Choose **Add row** in the Sheets header to insert a row using SQLite defaults without scrolling to the end. **Show new row** opens the latest addition in the Row Editor, even if it falls outside the current filter. The header explains known restrictions such as a required column without a default. SQLite checks constraints and triggers when you insert the row.
+
+For more than 100 matching rows, drag the scrollbar to jump directly to a distant row. Sheets renders the visible rows with a small buffer and caches up to five pages of 100 rows. It reloads older pages on demand and keeps the active cell and its draft even when you scroll away. Browser Find searches only the rows currently on the page. Use a Browse filter to search the entire table before opening Sheets.
+
+Browse, Sheets and SQL results show badges for SQL `NULL` and empty strings (`EMPTY STRING`). The text `NULL` and the number `0` appear as plain values. In an editable, nullable column, choose **Set NULL** in Sheets (or press **Alt+Enter**) to save SQL `NULL` immediately. In the Row Editor, check **Set NULL** and review the change before applying it. Uncheck it to enter a value or save empty text.
 
 Use `Generate` in Browse to create local synthetic test rows from the current table schema. The generator respects required columns, foreign keys, simple `CHECK` constraints, and shows a preview before insertion.
 
 [![SQLite Hub synthetic data generator](./frontend/assets/mockups/browse_3_generate_data_modal.webp)](./frontend/assets/mockups/browse_3_generate_data_modal.webp)
 
 Browse also supports duplicating exports as a new table, searchable and hideable table navigation, page sizes up to 250 rows, and advanced filters with column/operator/value controls. Text filters support case-insensitive `contains`, `not contains`, and exact `equals` matching. Browse and Sheets remember hidden table navigation independently.
+
+Browse waits 200 ms after you stop typing. Press **Enter** to search immediately or clear the value to restore all rows. Changing the filter or leaving the page cancels the previous search. Results and totals come from the same read-only snapshot. You can use **Next** while Browse is still counting matches.
 
 Wide tables keep their horizontal scroll position when sorting causes the grid to re-render. Cells use compact previews for long values, BLOBs, and detected file paths, while exports retain complete BLOB content.
 
@@ -141,7 +159,18 @@ Write queries in a syntax-highlighted editor, execute them with the Run button o
 
 Query drafts survive reloads, query history can be searched and saved, and direct single-table `SELECT` results can be edited or deleted from the result grid when a stable row identity is available.
 
+For results over 100 rows, the grid renders a window of rows as you scroll. Use ↑, ↓, Home and End to move between rows. Enter opens an editable row and Escape returns to it. Sorting, column actions and **Export displayed rows** use the entire loaded result. The browser’s Find command can only search rows currently in the page.
+
 You can navigate to another view while a query runs. Leaving the editor does not cancel the query. The server runs SQL, chart queries, and exports in submission order on a background worker. The editor keeps its transaction and temporary tables across runs until you switch or close the database. The data browser uses a separate connection and sees committed changes.
+
+While **Transaction open** is visible, use **COMMIT** to save changes or **ROLLBACK** to discard them. Both actions keep the SQL draft. Switching databases asks you to commit, roll back, or cancel the switch and keep working. If the commit fails, SQLite Hub stays on the current database.
+
+**Query modified** means the SQL draft differs from the query that produced the grid. Choose the source before choosing an export format or duplicating the result as a table.
+
+- **Export displayed rows** is selected when a result is available. It keeps the grid order, the 5,000-row preview limit and any BLOB previews, even if the draft or database has changed. CSV, TSV, Markdown and JSON are generated in the browser. For Parquet, only the displayed columns and values go to the local server, subject to the 10 MiB JSON request limit.
+- **Run and export all** runs the current read-only SQL again on the active database. It exports the complete result, including full BLOBs, in query order. It can pick up later changes and is selected by default if there is no grid result.
+
+Displayed rows may contain uncommitted changes. **Run and export all** and Browse exports use the editor connection and can also include uncommitted changes, even when Browse displays only committed rows. Both export dialogs warn you while a transaction is open. Rolling back later cannot remove changes from a downloaded file.
 
 [![SQLite Hub query export](./frontend/assets/mockups/sql_editor_3_query_export_modal.webp)](./frontend/assets/mockups/sql_editor_3_query_export_modal.webp)
 
@@ -179,17 +208,26 @@ The editor shows which statement failed when SQLite can identify it. For example
 
 SQLite Hub stores query history per database. You can browse recent and saved tabs, search SQL, titles, and notes, assign titles and notes, mark useful queries as saved, delete history entries, load older entries, re-run previous queries, reopen them in the editor, and execute saved queries from the CLI.
 
+### Logs
+
+Logs combines SQL runs and access events for the active database. Server-wide MCP errors also appear here. The first page shows up to 80 entries. **Load More** keeps the original time window and excludes later arrivals so that new entries do not shift page boundaries. Select **Apply** to include the latest activity.
+
 ### Documents
 
 [![SQLite Hub Markdown documents](./frontend/assets/mockups/documents_1.webp)](./frontend/assets/mockups/documents_1.webp)
 
 Documents are local Markdown notes scoped to the active database. SQLite Hub creates a document folder per database. You can import `.md` files, export the current document as Markdown.
 
+The first nonempty preview loads the Markdown parser from the local SQLite Hub server. If loading fails, a basic preview stays available. Choose **Retry** to restore full formatting without leaving the editor.
+
 The preview supports regular Markdown, ordered and unordered lists, tables, code blocks, links, and clickable task-list checkboxes. Documents can also pull context from saved SQL Editor queries:
 
 - Insert Table opens a saved-query picker and inserts that query's result using the same Markdown table export logic as the SQL Editor.
+- **Insert Chart** adds a linked chart. The document shows the latest PNG published by Charts. Opening the document does not run SQL. The Markdown stores a path such as `![Revenue](/conn_example/chart/42.png)` that works across SQLite Hub port changes. The preview also recognizes older SQLite Hub loopback URLs without rewriting your notes.
 - Insert Note opens saved queries that have notes and inserts the selected note directly into the document.
 - Markdown Todo column exports from query results can create a new document without embedding the original SQL query.
+
+If an image is unavailable, open the source in Charts to publish it again. If the chart was deleted, use **Relink chart** in the preview to replace that image with another chart from the active database. Keep the image on its own line for this action. Markdown exports contain the link and require access to the original SQLite Hub publication.
 
 Documents also support Magic Snippets from the Insert menu:
 
@@ -207,9 +245,15 @@ Magic Snippets are managed blocks. When a document is opened, SQLite Hub refresh
 
 Text2Struct converts plain text into JSON, JSON Lines, CSV, TSV, Markdown tables, YAML, or SQLite SQL using custom schemas. Configure parsing, type conversion, validation, error collection, and deduplication in the Workspace view without opening a database. Generated SQLite SQL can be reviewed in the SQL Editor and is never executed automatically.
 
+After you change the input, schema, conversion settings or destination, **Output out of date** marks the last result. You can still copy or download that result in its original format. For SQLite, the filename keeps the original table name. Select **Convert** again to enable **Open in SQL Editor** with the updated SQL.
+
 ### Charts
 
 [![SQLite Hub charts](./frontend/assets/mockups/charts_1.webp)](./frontend/assets/mockups/charts_1.webp)
+
+Each card shows the source query and when it last ran for that chart. If the query returns more than 5,000 rows, the chart uses only the first 5,000. A yellow **Partial data** notice appears on the card and in both downloaded and published PNGs. Refine or aggregate the query to chart the full dataset.
+
+Linked charts in Documents show the latest published image. To update an older image, open the chart in Charts and let it render again.
 
 Create bar, line, pie/donut, and scatter charts from chartable `SELECT` query-history entries. Charts can be saved per query, edited, deleted, resized, reopened later, rendered from live query results, and exported as PNG. Every rendered chart is also published automatically to `/<databaseId>/chart/<chartId>.png`; the backing file is stored in `public/<databaseId>/charts/<chartId>.png` inside SQLite Hub's persistent application-state directory. Chart configuration supports compatible column selection, sorting, labels, legends, line smoothing, scatter series, and optional scatter point sizing.
 
@@ -231,13 +275,19 @@ Create bar, line, pie/donut, and scatter charts from chartable `SELECT` query-hi
 
 Create and edit SQLite tables from the UI. The Table Designer includes a searchable table list, validation and migration warnings, and controls for column names, SQLite types, `NOT NULL`, `UNIQUE`, primary keys, SQL defaults, foreign-key tables/columns, and check constraints. Existing composite unique constraints are surfaced as schema metadata.
 
-CSV, TSV, and JSON files can seed a new table draft and optionally fill the created table with imported rows. Every change produces a copyable live SQL preview that can be hidden or shown before the schema operation is applied.
+**Duplicate as table** opens a draft from the chosen SQL editor result or the filtered, sorted Browse export. It preserves SQLite values and their order, including `NULL`, empty strings, whitespace and numeric-looking text. Mixed columns use BLOB affinity so SQLite can store different types in the same column. The draft copies values and column names. It does not recreate source indexes, keys or constraints.
+
+Compare the source and target row counts before saving. Turn off **Fill** to create an empty table. If a displayed BLOB is incomplete, choose **Run and export all** for a fresh read of the full value. The original data stays untouched. Saving a draft is subject to the 10 MiB JSON request limit.
+
+CSV, TSV, and JSON file imports use separate type inference and can also fill a new table. Every change produces a copyable live SQL preview that can be hidden or shown before the schema operation is applied.
 
 ### Media Tagging
 
 [![SQLite Hub Media Tagging setup](./frontend/assets/mockups/media_tagging_setup_1.webp)](./frontend/assets/mockups/media_tagging_setup_1.webp)
 
-Configure a media table, path/status columns, tag table, mapping table, and the SQL queries that drive tagged and untagged queues. SQLite Hub can create the default tag and mapping tables, validate the setup, reset default queries, and preview image, video, and audio assets from paths scoped to the active database directory.
+Start with **Media Source**. Select a table with paths to images, videos or audio files inside the database folder. Choose the path column and the flag that records whether each row has been tagged. The setup checklist shows any remaining steps. Expand **Technical details** for validation messages.
+
+Review the SQL before creating the tag and join tables. The default join table links `media_assets(id)` to `media_tags(id)`. Both IDs must be unique. For another source or key, adapt the preview in the SQL Editor. You can customize the two queue queries, reset them to their defaults and save the configuration for this database.
 
 <p>
   <a href="./frontend/assets/mockups/media_tagging_setup_2_create_media_tagging_tag_table_modal.webp"><img src="./frontend/assets/mockups/media_tagging_setup_2_create_media_tagging_tag_table_modal.webp" alt="SQLite Hub create media tagging tag table modal" width="49%"></a>
@@ -263,6 +313,8 @@ The Settings view reports the installed SQLite Hub version and the actual SQLite
 
 Create verified local backups of the active SQLite database, compare backup contents with the current database, review backup metadata, edit backup notes, download backup files, restore verified backups, and delete managed backups from the Backups view. SQLite Hub stores backup files under its local app-state backup directory by connection id and keeps a `manifest.json` beside each database's backup files. Each backup is created through SQLite's backup API, hashed with SHA-256, and verified with `PRAGMA quick_check` before it is marked as verified.
 
+**Compare with current** reads a consistent snapshot of the committed database in a separate read-only process. For tables with a shared primary key or a non-null unique key, it compares rows in key order and keeps up to 25 examples per change type and table by default. The totals cover the entire table. Tables without an unambiguous key are marked as skipped. You can follow the table and row counters, choose **Cancel**, or press Escape to stop the comparison.
+
 SQLite Hub also proposes a safety backup before operations that can be hard to undo:
 
 - SQL Editor execution when the statement set contains `DROP TABLE`, `ALTER TABLE`, `CREATE TABLE`, `CREATE INDEX`, `CREATE VIEW`, `CREATE TRIGGER`, `DROP INDEX`, `DROP VIEW`, `DROP TRIGGER`, `REINDEX`, or `VACUUM`.
@@ -270,7 +322,11 @@ SQLite Hub also proposes a safety backup before operations that can be hard to u
 - SQL import into the currently active database when the dump is larger than 5 MB or contains more than 1,000 parsed SQL statements.
 - Restore from a managed backup, because the current active database file will be replaced.
 
-The safety dialog lets you create the backup and continue, continue without creating one, or cancel the operation.
+The safety dialog shows the age and creation date of the most recent verified backup still available for the active database. Rechecking an older backup does not reset its age. The dialog distinguishes a missing backup from a failed lookup.
+
+Before a restore, **Preview changes** compares the current committed database with the selected backup. Rows listed as removed would be lost on restore. The preview excludes skipped tables from row counts, but restoring replaces those tables too. **Back to restore** or Escape returns to the safety dialog without changing the database. You can then create a safety backup and continue, continue without creating one, or cancel.
+
+If a saved connection now points to a different file, the dialog shows both paths. Switching databases while the dialog is open invalidates the restore request. Closing the dialog while a safety backup is being created lets that backup finish and cancels the follow-up action.
 
 <p>
   <a href="./frontend/assets/mockups/backups_3_create_backup_modal.webp"><img src="./frontend/assets/mockups/backups_3_create_backup_modal.webp" alt="SQLite Hub create backup modal" width="49%"></a>
@@ -290,8 +346,14 @@ The database overview combines operational and schema information for the active
 - largest tables by row count and estimated size
 - database path, modification time, SQLite version, page size, freelist count, and encoding
 - schema-map statistics for foreign-key links, connected clusters, and isolated tables
-- integrity and quick-check results, access mode, user version, and schema version
+- the last manual integrity check, access mode, user version, and schema version
 - shortcuts to the SQL Editor, Structure view, and the database location in Finder
+
+File information and object counts appear first. Table statistics and the schema map load in the background. Document Magic Snippets that need database metadata skip these scans.
+
+Select **Run integrity check** to run SQLite's full `integrity_check` on a separate read-only connection. The check sees committed data and may take time on large files. **Not checked** means there is no recorded result for this file. SQLite Hub stores the last completed result and timestamp in its local app state. Run the check again after changes to verify the latest data.
+
+If a backup restore reports that Browse, Overview, Table Advisor or a backup comparison is still reading the database, retry when the reader finishes.
 
 ### Connections
 

@@ -2,7 +2,7 @@
 
 LionSQL is a **unified SQL superset (`PostgreSQL ∪ T-SQL`)** OLTP database engine—delivering native Microsoft SQL Server T-SQL (including stored procedures), PostgreSQL compatibility, dual storage engines, and sub-microsecond query execution in a single static binary with zero sidecars.
 
-[![Version](https://img.shields.io/badge/version-v0.98.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.99.0-blue.svg)](CHANGELOG.md)
 [![Go Version](https://img.shields.io/badge/Go-1.26%2B-00ADD8.svg?logo=go&logoColor=white)](go.mod)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)](README.md)
@@ -667,6 +667,27 @@ LionSQL strictly adheres to a **3-Stage Verification Pipeline** for every change
 3. **Commit Integrity**:
    - Conventional Commits format (`feat`, `fix`, `docs`, `refactor`, `test`).
    - Zero decorative emojis in code, logs, comments, and commit messages.
+
+---
+
+## Compatibility Boundaries & Intentional Differences (v1.0)
+
+- **Spec-Out (permanently excluded by architecture)**:
+  - Physical multi-database storage partitioning within one process (Model B logical 3-tier composite keys `__db_<db>_<schema>_<table>` on a single unified kernel is supported instead).
+  - 2PC distributed transactions and multi-master sharding (1-writer multi-reader WAL replication only).
+  - `READ UNCOMMITTED` dirty reads and 2PL shared read locks (non-blocking Read Committed / Snapshot Isolation only).
+  - Bidirectional scrollable cursors (`FETCH PRIOR`/`FIRST`/`LAST`/`ABSOLUTE`/`RELATIVE`; `FORWARD_ONLY` only).
+- **Post-1.0 Roadmap (`v1.1+`)**:
+  - **SQL & Schema**: Extended locale/collation packs (`notes/COLLATION_AND_LOCALE_PLAN.md`), cross-database `FOREIGN KEY` constraints, TVPs (`CREATE TYPE ... AS TABLE`), multi-statement TVFs, `AT TIME ZONE`, and `PARSE`/`TRY_PARSE`.
+  - **Security & Auth**: PGWire `SCRAM-SHA-256` authentication (v1.0 uses PBKDF2-HMAC-SHA-256 with 4,096 iterations and automatic legacy `salt:sha256` upgrade; enable TLS on exposed listeners), Webhook outbound SSRF blocking with `AllowPrivateNetworks` opt-in (`pkg/api/webhook.go`), admin file-path base-directory confinement (`validateAdminFilePath`, `pkg/api/handlers_admin.go`), URL query-string token scoping, and stricter handling of unauthenticated TDS `default:` packets.
+  - **Catalog & Isolation**: Migrating `pkg/catalog` global prefix keys to DB/schema-scoped maps (`pkg/catalog/catalog.go`, `synonym.go`), and blocking direct SQL access to internal `__db_*` physical table names.
+  - **Defensive Edge Cases**: `EncodeIndexKeyPart` normalization for embedded `\x00` / empty strings / `TypeDate` / `TypeUUID`, `proc.PlanCache` `PutByName` capacity cap, and minor `parseCTEs` / ANTLR `GetText()` / `sqlutil` edge cases.
+- **Intentional SQL Server Builtin Differences (`146/158`, `92.41%` exact string match; 0 calculation bugs)**:
+  - `ROUND(...)`: values match identically; trailing zeros are trimmed (PG-style `123.46`, `3`) rather than preserving SQL Server input `NUMERIC` scale (`123.4600`, `3.0`). Use `CAST(ROUND(...) AS DECIMAL(p, s))` when fixed display scale is required.
+  - `DATALENGTH(N'...')`: returns UTF-8 byte length (`6` for `N'한글'`) rather than UTF-16LE (`4`).
+  - `SQRT(-1)`, `ASIN(2)`, `ACOS(-2)`: raises canonical Windows SQL Server `Msg 3623` rather than returning `NaN`.
+  - `GREATEST` / `LEAST`: supported (SQL Server 2022+ & PG16 standard). `COALESCE(NULL, NULL)` returns `NULL` for PG/standard SQL compatibility.
+- Full matrix: [doc/TSQL_COMPATIBILITY_MATRIX.ko.md](doc/TSQL_COMPATIBILITY_MATRIX.ko.md)
 
 ---
 

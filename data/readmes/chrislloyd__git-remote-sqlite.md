@@ -15,7 +15,7 @@
 1. Prerequisites:
 
 * [Git](https://git-scm.com) >= 1.6.6
-* [SQLite](https://sqlite.org) >= 3.0.0
+* [SQLite](https://sqlite.org) >= 3.35.0
 
 2. Download and extract the latest release for your platform:
 
@@ -49,6 +49,14 @@ Pull it back:
 git pull sqlite://myapp.db main
 ```
 
+Or clone it:
+
+```bash
+git clone sqlite://myapp.db
+```
+
+The first push picks the default branch, which is the one you have checked out. To change it, [update HEAD](docs/schema.md).
+
 All done! Fancy.
 
 ### 2. Configure Repository Settings
@@ -76,7 +84,7 @@ git-remote-sqlite config myapp.db --unset receive.denyDeletes
 
 The [database schema](docs/schema.md) includes:
 
-- `git_objects` - stores all Git objects with their SHA, type, and data
+- `git_objects` - stores all Git objects with their SHA, type, size and data. The data is compressed, and often a delta, just as Git packs it
 - `git_refs` - tracks branches and tags
 - `git_symbolic_refs` - handles HEAD and other symbolic references
 
@@ -95,11 +103,11 @@ SQLite to S3
 
 ### How does performance compare to regular Git?
 
-For small-to-medium repositories, performance is comparable. The SQLite
-overhead is minimal for most operations. However:
-- Large repositories with thousands of objects may be slower
-- Pack files aren't implemented yet, so storage is less efficient
-- Clone operations might be slower than optimized Git servers
+About the same as a bare repository, for pushing and fetching a commit as well as for first
+pushes and clones. How long a push or fetch takes depends on what's new, not on how long the
+history is. A database is around a third bigger than a packed repository.
+
+Run `src/bench.py` to measure it on your own repositories.
 
 **git-remote-sqlite** is currently proitizing simplicity and trying new stuff over raw performance.
 
@@ -112,8 +120,9 @@ Yes! **git-remote-sqlite** is a standard Git remote helper. You can:
 
 ### Is the database format stable?
 
-The schema is documented in [docs/schema.md](docs/schema.md). While I may
-add tables (like pack support), I'll try not to break existing tables without an automatic migration plan.
+Not yet. The schema is documented in [docs/schema.md](docs/schema.md). A database from a version
+that stored objects differently is refused and left as it is. To move one, clone it with the version
+that made it, then push the clone to a new database.
 
 ### What about security?
 
@@ -129,6 +138,5 @@ Probably not. **git-remote-sqlite** is not 1.0 yet. It _definitely_ has bugs, pe
 ## TODO
 
 - [ ] Git hook support
-- [ ] Pack-file management
 - [ ] Full support for protocol commands
 - [ ] Performance profiling for large repos

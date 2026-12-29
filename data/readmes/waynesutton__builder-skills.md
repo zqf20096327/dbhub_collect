@@ -17,9 +17,9 @@ npx builder-skills
 
 | Skill | Use when |
 | --- | --- |
-| [workflow](skills/workflow/SKILL.md) | Multi step work. Triage, PRD, `task.md`, docs sync, lessons loop |
+| [workflow](skills/workflow/SKILL.md) | Multi step work. Triage, PRD, one task list, changelog, lessons loop |
 | [create-prd](skills/create-prd/SKILL.md) | Before a multi file feature, a schema change, or a hard bug |
-| [update-project-docs](skills/update-project-docs/SKILL.md) | A change landed. `/update` syncs the three docs from git and prints the commit message |
+| [update-project-docs](skills/update-project-docs/SKILL.md) | A change landed. `/update` syncs `changelog.md` from git, archives old entries, and prints the commit message |
 | [git-safety](skills/git-safety/SKILL.md) | Any git command that could discard work |
 | [avoid-feature-creep](skills/avoid-feature-creep/SKILL.md) | Scope is drifting past the request |
 | [what-i-need-from-you](skills/what-i-need-from-you/SKILL.md) | Every turn. Ends with the exact asks, logged by id in `prds/` |
@@ -63,7 +63,7 @@ $ npx builder-skills
 
 builder-skills 3.0.0
 Workflow
-   1  workflow               Triage, PRD, task.md, docs sync, lessons loop
+   1  workflow               Triage, PRD, one task list, changelog, lessons loop
    2  create-prd             Write a PRD in prds/ before non trivial work
    ...
 Skills to add [Enter = all, or 1,3,9 or 1-6]:

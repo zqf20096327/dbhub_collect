@@ -46,6 +46,7 @@ docker compose up --build
 - Demo app: `http://127.0.0.1:8080` (includes a one-click **Run All Scenarios** button plus individual routes for Distributed Checkout, SQL N+1 before/after, Slow SQL, Memory Growth & Release, HTTP Timeout, Exceptions, and Redis)
 - DevTools UI: `http://127.0.0.1:9090`
 - Select another PHP version with `PHP_VERSION=8.5 docker compose up --build` (supports `8.2`, `8.3`, `8.4`, `8.5`).
+- Add Jaeger + live OpenTelemetry OTLP/HTTP export with `docker compose -f docker-compose.yml -f docker-compose.otel.yml up --build` (Jaeger UI at `http://127.0.0.1:16686`).
 
 ### Option B: Zero-Docker Local Demo (Linux)
 
@@ -100,8 +101,8 @@ inspector-doctor
 ```text
 PHP CLI / PHP-FPM Worker (ext/modules/inspector.so, PHP 8.2-8.5 NTS)
   |  Zend Observer hooks (userland calls, Fibers, PDO, MySQLi, Redis, cURL, Errors)
-  |  Pre-allocated 16B EventBuffer + optional int64 memory side buffer
-  |  W3C traceparent + head/tail triggers + non-blocking fail-open AF_UNIX send (.itrace v8)
+  |  Pre-allocated 16B EventBuffer + optional memory & ZendMM alloc side buffers
+  |  W3C traceparent + head/tail triggers + non-blocking fail-open AF_UNIX send (.itrace v9)
   v
 inspectord (C++20 epoll collector + SQLite WAL v10 + HTTP/SSE API)
   |  /api/traces, /api/distributed/{trace_id}, /api/traces/{id}/diagnosis, /api/compare, /api/trends
@@ -115,10 +116,11 @@ DevTools Web UI (ui/, zero dependencies) + inspector-dump CLI + inspector-doctor
 - **Zero-config SQL profiling (PDO + MySQLi)**: hooks PDO and MySQLi OOP/procedural APIs, resolves application call sites skipping `/vendor/`, fingerprints SQL, and flags duplicate, slow, failing, and N+1 queries.
 - **Zero-config Redis profiling (`phpredis` + `Predis`)**: hooks `Redis`/`RedisCluster` and `Predis\Client`/`Pipeline` (even under `/vendor/`) with privacy-safe key pattern normalization, `AUTH`/`ACL`/`HELLO` redaction, cache hit/miss rate, pipeline batching, and repeated/blocking command detection.
 - **Sync and async outbound HTTP (`curl_exec`, `curl_multi_*`)**: traces Guzzle `CurlHandler` / `CurlMultiHandler` and Laravel `Http::pool()` with privacy-first URL sanitization, `DNS / TCP / TLS / TTFB / Download` phase timings, merged union wall time, and peak concurrency.
-- **W3C `traceparent` Distributed Tracing**: parses/inherits incoming `traceparent`, exposes `inspector_traceparent()` and `inspector_trace_context()`, supports opt-in automatic cURL header propagation (`inspector.propagate_traceparent=1` with host allowlist and zero app error/header interference), and renders cross-service Gantt waterfalls (`G`).
-- **Opt-in memory delta profiling**: enable `inspector.memory_enabled=1` to record aligned `int64_t` Zend memory snapshots for Fiber-aware net/self memory hotspots and Memory Growth / Memory Released Flame Graphs.
-- **Automated bottleneck analysis and Compare Insights**: deterministic 24-rule C++20 diagnosis engine across PHP, Database, Network, Redis, Memory, Errors, and truncation, plus line-shift-resilient before/after request comparison (`fixed`, `new`, `regressed`, `improved`, `incomplete`).
-- **Request History & Performance Trends**: SQLite endpoint normalization and aggregated `p50`/`p95`/`p99` latency, error rate, chronological regression trend, time-series chart, and top SQL/HTTP/Redis offenders across `15m` to `All` windows with zero PHP overhead.
+- **W3C `traceparent` Distributed Tracing & OpenTelemetry OTLP/HTTP Bridge**: parses/inherits incoming `traceparent`, exposes `inspector_traceparent()` and `inspector_trace_context()`, supports opt-in automatic cURL header propagation (`inspector.propagate_traceparent=1`), renders cross-service Gantt waterfalls (`G`), exports OTLP/HTTP JSON on demand (CLI `--otel`, API `/otlp`, Web UI), and streams live batches asynchronously to Jaeger / Grafana Tempo / OpenTelemetry Collector via `inspectord --otlp-endpoint` (`docs/ck28.md`).
+- **Opt-in memory delta & ZendMM allocator tracking**: enable `inspector.memory_enabled=1` for Fiber-aware net/self memory hotspots and Memory Growth / Memory Released Flame Graphs, or enable `inspector.alloc_tracking=1` to hook ZendMM `emalloc`/`erealloc` for cumulative `Alloc Bytes` and `Alloc Count` Flame Graphs that expose transient allocation churn.
+- **Automated bottleneck analysis and Compare Insights**: deterministic 26-rule C++20 diagnosis engine across PHP, Database, Network, Redis, Memory/Allocations, Errors, and truncation, plus line-shift-resilient before/after request comparison (`fixed`, `new`, `regressed`, `improved`, `incomplete`).
+- **Performance Assertions & CI Regression Gate (`.inspector.yml`)**: assert single-trace, before/after compare, and multi-trace batch (`p50`/`p95`/`p99`/`max`) performance budgets in `inspector-dump` with `text`/`json`/`markdown` PR reports and strict exit codes (`0`/`1`/`2`/`3`), monitor live route budgets in `inspectord --budgets` + Trends UI, or drop `examples/ci/perf-gate.yml` into GitHub Actions.
+- **Request History & Performance Trends**: SQLite endpoint normalization and aggregated `p50`/`p95`/`p99` latency, error rate, chronological regression trend, time-series chart, live route budget badges, and top SQL/HTTP/Redis offenders across `15m` to `All` windows with zero PHP overhead.
 - **Trigger-based Profiling**: head-based on-demand triggers (HTTP header, query param, cookie with constant-time `trigger_token`), URI glob `include_uris`/`exclude_uris`, fork-safe probabilistic `sample_rate`, programmatic `inspector_trigger()`, propagated `traceparent` sampling, and tail-based `trigger_slow_ms` / `trigger_memory_mb` / `trigger_on_error` / `trigger_on_n_plus_one` capture.
 - **Fail-open multi-worker PHP-FPM support**: fork-safe PID tracking, bounded non-blocking Unix domain socket writes so a stopped or stalled daemon never hangs PHP workers, and decoupled batched SQLite ingest with automatic retention cleanup.
 
@@ -195,20 +197,20 @@ inspector.propagate_hosts=127.0.0.1,localhost,*.internal
 
 Open `http://127.0.0.1:9090` to explore Performance Trends (`T`), Distributed Waterfall (`G`), and all 9 DevTools tabs (`1`-`9`, `?` for shortcuts):
 
-1. `Timeline / Flame Graph` (`1`): chronological Timeline, Left-Heavy Time / Memory Growth / Memory Released Flame Graphs, SQL, HTTP, Redis, and Error tracks, Perfetto JSON export.
+1. `Timeline / Flame Graph` (`1`): chronological Timeline, Left-Heavy Time / Memory Growth / Memory Released / Alloc Bytes / Alloc Count Flame Graphs, SQL, HTTP, Redis, and Error tracks, Perfetto JSON export.
 2. `Database` (`2`): PDO/MySQLi query timeline, N+1 and error alerts, SQL copy.
-3. `Hotspots` (`3`): sortable time and memory breakdown per function.
+3. `Hotspots` (`3`): sortable time, memory delta, and ZendMM allocation breakdown per function.
 4. `Call Tree` (`4`): virtualized expandable call hierarchy.
-5. `Compare` (`5`): pin a baseline to diff duration, memory, SQL, HTTP, Redis, errors, functions, and Insights.
+5. `Compare` (`5`): pin a baseline to diff duration, memory, allocations, SQL, HTTP, Redis, errors, functions, and Insights.
 6. `Network` (`6`): outbound HTTP waterfall, phase breakdown, host/endpoint groups, peak concurrency.
-7. `Insights` (`7`): ranked bottleneck diagnostics (24 rules), wall-clock breakdown, and one-click deep links into other tabs.
+7. `Insights` (`7`): ranked bottleneck diagnostics (26 rules), wall-clock breakdown, and one-click deep links into other tabs.
 8. `Errors` (`8`): caught/uncaught exceptions, PHP warnings/deprecations, `@`-suppressed visibility, stack traces, and Timeline jump.
 9. `Redis` (`9`): `phpredis` and `Predis` command timeline, normalized key groups, cache hit/miss rate, pipeline batches, and repeated/blocking alerts.
 10. `Distributed` (`G`): cross-service W3C `traceparent` Gantt waterfall with span linkage and one-click trace switching.
 
 ## CLI (`inspector-dump` & `inspector-doctor`)
 
-Inspect offline `.itrace` files (v1-v8 compatible) or verify your environment:
+Inspect offline `.itrace` files (v1-v9 compatible) or verify your environment:
 
 ```bash
 # Check PHP ABI, extension load, INI settings, socket, and daemon health
@@ -220,32 +222,47 @@ Inspect offline `.itrace` files (v1-v8 compatible) or verify your environment:
 # Machine-readable diagnosis JSON (matches GET /api/traces/{id}/diagnosis)
 ./build/cli/inspector-dump request.itrace --insights --json
 
-# Memory-sorted hotspots and call tree
+# Memory-sorted or allocator-sorted hotspots and call tree
 ./build/cli/inspector-dump request.itrace --hotspots --sort-mem --tree
+./build/cli/inspector-dump request.itrace --hotspots --sort-alloc
 
 # Before/after request diff (functions, SQL, HTTP, Redis, errors, and Compare Insights)
 ./build/cli/inspector-dump before.itrace --compare after.itrace
 
-# Export Chrome Trace / Perfetto JSON (PHP + SQL + HTTP + Redis + Errors tracks)
+# CI performance assertions (single trace, compare diff, or multi-trace batch + .inspector.yml)
+./build/cli/inspector-dump before.itrace --compare after.itrace \
+  --assert 'duration.regression_pct <= 10' \
+  --assert 'new_n_plus_one == 0' \
+  --assert 'new_sql_errors == 0' \
+  --format markdown
+
+./build/cli/inspector-dump ./traces-base/ --compare ./traces-pr/ \
+  --config .inspector.yml --warmup 1 --format markdown
+
+# Export Chrome Trace / Perfetto JSON or OpenTelemetry OTLP/HTTP JSON
 ./build/cli/inspector-dump request.itrace --chrome-trace trace.json
+./build/cli/inspector-dump request.itrace --otel trace-otlp.json
 ```
 
 ## HTTP API (`inspectord`)
 
 | Endpoint | Description |
 |---|---|
-| `GET /api/health` | Daemon health check and stored trace count |
+| `GET /api/health` | Daemon health check, stored trace count, `budgets_configured` flag, and live `otlp` bridge telemetry |
+| `GET /api/budgets` | Loaded `.inspector.yml` route budgets configuration (when `--budgets` is enabled) |
 | `GET /api/storage` | Storage usage, retention policy, and auto-cleanup stats |
 | `POST /api/storage/cleanup` | Run retention cleanup, incremental vacuum, and WAL checkpoint |
 | `GET /api/traces?limit=50&uri=...&pinned=1&triggered=1&errors=1&redis=1&trace_id=...` | List recent trace summaries (optional URI, pinned, triggered, error, Redis, and W3C trace ID filters) |
 | `GET /api/distributed/{trace_id}` | Cross-service W3C distributed trace waterfall and span linkage |
+| `GET /api/distributed/{trace_id}/otlp` | Unified multi-service OpenTelemetry OTLP/HTTP JSON export bundle |
 | `GET /api/traces/{id}` | Full trace detail (symbols, nodes, hotspots, SQL, HTTP, Redis, errors) |
 | `POST /api/traces/{id}/pin` | Pin a trace so auto-cleanup and default Clear preserve it |
 | `DELETE /api/traces/{id}/pin` | Unpin a trace |
-| `GET /api/traces/{id}/diagnosis` | On-demand 24-rule bottleneck diagnosis JSON |
+| `GET /api/traces/{id}/diagnosis` | On-demand 26-rule bottleneck diagnosis JSON |
 | `GET /api/traces/{id}/chrome-trace` | Perfetto / Chrome Trace JSON export |
+| `GET /api/traces/{id}/otlp` | Single-trace OpenTelemetry OTLP/HTTP JSON export |
 | `GET /api/compare?base=A&target=B` | Structured diff of functions, SQL, HTTP, Redis, errors, and Insights |
-| `GET /api/trends?window=1h&endpoint=...&sort=p95` | Aggregated `p50`/`p95`/`p99` latency, time-series buckets, endpoint rollups, and top SQL/HTTP/Redis offenders |
+| `GET /api/trends?window=1h&endpoint=...&sort=p95` | Aggregated `p50`/`p95`/`p99` latency, time-series buckets, endpoint rollups, live route budget status, and top SQL/HTTP/Redis offenders |
 | `GET /api/events` | Server-Sent Events stream for live trace and storage updates |
 | `DELETE /api/traces[?include_pinned=1]` | Clear unpinned traces by default (pass `?include_pinned=1` to delete pinned traces too) |
 
@@ -260,6 +277,7 @@ Starting with CK19, `inspectord` automatically cleans up unpinned traces using `
 | `inspector.enabled` | `0` | `SYSTEM` | Enable event recording and Zend Observer registration |
 | `inspector.mode` | `always_on` | `SYSTEM` | `always_on`, `deep`, or `observer_only` |
 | `inspector.memory_enabled` | `0` | `SYSTEM` | Opt-in per-span Zend memory snapshot capture (`int64_t` side buffer) |
+| `inspector.alloc_tracking` | `0` | `SYSTEM` | Opt-in ZendMM allocator-level tracking (`AllocSample` side buffer; exposes cumulative bytes & count) |
 | `inspector.socket` | `/tmp/php-inspector.sock` | `SYSTEM \| PERDIR` | Daemon Unix socket path (empty disables socket send) |
 | `inspector.socket_timeout_ms` | `10` | `SYSTEM \| PERDIR` | Bounded non-blocking send timeout in ms (`1..5000`) |
 | `inspector.trace_dir` | `""` | `SYSTEM \| PERDIR` | Output directory for `.itrace` files (empty disables file dump) |
@@ -306,17 +324,18 @@ make clean             # Remove build artifacts
 
 ## Layout
 
-- `core/`: Standalone C++20 runtime, W3C trace context & trigger engine, call-tree/memory/SQL/HTTP/Redis/error analyzers, 24-rule diagnosis engine, diff engine, `.itrace` v8 codec (v1-v8 compatible), and Unix socket transport (no Zend dependency).
+- `core/`: Standalone C++20 runtime, W3C trace context & trigger engine, call-tree/memory/alloc/SQL/HTTP/Redis/error analyzers, 26-rule diagnosis engine, diff & assertion engines, `.itrace` v9 codec (v1-v9 compatible), and Unix socket transport (no Zend dependency).
 - `ext/`: Thin C Zend extension (`inspector.so`, PHP 8.2-8.5 NTS), `noexcept` `extern "C"` bridge (`ext/inspector_bridge.cpp`), and PHPT tests.
 - `daemon/`: C++20 `inspectord` epoll collector, decoupled SQLite WAL ingest worker, and embedded HTTP/SSE server.
 - `cli/`: C++20 `inspector-dump` CLI tool.
 - `bin/`: Standalone `inspector-doctor` diagnostic CLI.
 - `scripts/`: ABI-verified release & source installer (`scripts/install.sh`).
-- `examples/demo/`: 3-service distributed PHP showcase (`gateway -> billing -> catalog`) with local and Docker Compose runners.
+- `examples/demo/`: 3-service distributed PHP showcase (`gateway -> billing -> catalog`) with local (`--budgets examples/demo/.inspector.yml`) and Docker Compose runners.
+- `examples/ci/`: Copy-paste GitHub Actions PR performance gate workflow (`examples/ci/perf-gate.yml`).
 - `docker/`: PHP 8.2-8.5 extension container definition (`docker/Dockerfile.php`).
 - `ui/`: Zero-dependency HTML/CSS/JS DevTools frontend.
 - `benchmarks/`: Core microbenchmarks, PHP/FPM overhead suites, and Laravel/MySQLi verification harnesses.
-- `docs/`: Detailed design notes, screenshots (`docs/assets/`), and checkpoint logs (`docs/ck01.md` through `docs/ck25.md`).
+- `docs/`: Detailed design notes, screenshots (`docs/assets/`), and checkpoint logs (`docs/ck01.md` through `docs/ck28.md`).
 
 ## Documentation, contributing, and security
 

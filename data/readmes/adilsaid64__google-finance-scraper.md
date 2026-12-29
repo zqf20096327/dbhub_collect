@@ -1,41 +1,55 @@
-# PortfolioTracker
+# google-finance
 
-A portfolio tracking project that tracks your portfolio
+A simple CLI for looking up quotes on Google Finance.
 
-## Installation
+## Install
 
 ```bash
-pip install portfoliotracker
+uv tool install git+https://github.com/adilsaid64/google-finance-scraper
+```
+
+Or with pipx:
+
+```bash
+pipx install git+https://github.com/adilsaid64/google-finance-scraper
 ```
 
 ## Usage
 
-```python
-from portfoliotracker import Portfolio, Position, Stock, display_portfolio_summary
-
-shop = Stock("SHOP", "TSE")
-google = Stock("GOOGL", "NASDAQ")
-msft = Stock("MSFT", "NASDAQ")
-baba = Stock("BABA", "NYSE")
-apple = Stock("AAPL", "NASDAQ")
-tesla = Stock("TSLA", "NASDAQ")
-
-portfolio = Portfolio(
-    [
-        Position(shop, 10),
-        Position(google, 20),
-        Position(apple, 20),
-        Position(tesla, 10),
-        Position(msft, 23),
-        Position(baba, 9),
-    ]
-)
-
-display_portfolio_summary(portfolio)
+```bash
+google-finance AAPL:NASDAQ SHOP:TSE EUR-USD BTC-USD
+google-finance --json AAPL:NASDAQ
 ```
 
-![alt text](image.png)
+Use the symbol format from Google Finance URLs: `TICKER:EXCHANGE` for stocks and indices, or `BASE-QUOTE` for currencies and crypto.
+
+## Python
+
+```python
+from google_finance import GoogleFinance, Quote, get_quote
+
+quote: Quote = get_quote("AAPL:NASDAQ")
+print(quote.price, quote.currency)
+
+with GoogleFinance() as client:
+    for symbol in ["AAPL:NASDAQ", "EUR-USD"]:
+        print(client.get_quote(symbol).price)
+```
+
+## Development
+
+```bash
+uv sync
+uv run google-finance AAPL:NASDAQ
+uv run pytest
+uv run ruff check
+uv run mypy src tests
+```
+
+## Notes
+
+Google Finance has no official API, so this tool can break when Google changes its pages. Check Google's terms before using it.
 
 ## License
 
-Apache-2.0 License.
+GPL-3.0

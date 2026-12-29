@@ -34,14 +34,14 @@ enough to learn how a database actually works, and serious enough to grow into m
   key-value engine (FoundationDB-style), not three engines bolted together.
 - **Multi-model** — raw strings, JSON documents, and schema-validated typed tables in the same
   database, even the same file.
-- **Readable by design** — the kernel is one file of under a thousand lines, roughly half of it
+- **Readable by design** — the kernel is one file of about 1,100 lines, roughly half of it
   explanatory prose; open the source and learn how a database
   actually works.
 - **Embeddable, zero dependencies** — `bun add @libredb/libredb` and go; nothing else to install or
   run.
 - **In-memory or durable** — `open()` for tests, `open({ path })` for a crash-safe, WAL-backed,
   fsync-on-commit file.
-- **TypeScript-native** — full types shipped, ESM-only, tree-shakeable, under 6 kB min+brotli.
+- **TypeScript-native** — full types shipped, ESM-only, tree-shakeable, under 6.5 kB min+brotli.
 - **Crash recovery you can trust** — 100% line coverage on the core, plus deterministic simulation
   testing that tortures the write-ahead log under a simulated crashing filesystem.
 - **Nothing hidden** — queries are plain in-engine scans, errors surface, and costs are obvious (O(n)
@@ -102,7 +102,7 @@ bunx jsr add @libredb/libredb
 **CDN** — every release is served from the npm registry by the usual CDNs. Pin a version:
 
 ```ts
-import { open, kv } from "https://esm.sh/@libredb/libredb@0.2.2";
+import { open, kv } from "https://esm.sh/@libredb/libredb@0.3.1";
 ```
 
 **Browser** — a dedicated entry that imports nothing from `node:`, so it bundles for the browser
@@ -143,23 +143,25 @@ Next.js / Astro setup — is in [`docs/BROWSER.md`](./docs/BROWSER.md).
 The package ships a `libredb` bin for inspecting and editing `.libredb` files — no code required:
 
 ```sh
-npx libredb inspect data.libredb          # namespaces, kinds, and table schemas
-npx libredb stats data.libredb            # file size and namespace counts
-npx libredb get data.libredb user:1       # print one value
-npx libredb scan data.libredb user:       # print key=value under a prefix
-npx libredb export data.libredb dump.json # dump every key as import-compatible JSON
-npx libredb set data.libredb user:1 Ada   # set a key
-npx libredb delete data.libredb user:1    # remove a key
-npx libredb import data.libredb seed.json # bulk-set from a JSON object, atomically
+npx @libredb/libredb inspect data.libredb          # namespaces, kinds, and table schemas
+npx @libredb/libredb stats data.libredb            # file size and namespace counts
+npx @libredb/libredb doctor data.libredb           # what is wrong with the file or its lock, if anything
+npx @libredb/libredb get data.libredb user:1       # print one value
+npx @libredb/libredb scan data.libredb user:       # print key=value under a prefix
+npx @libredb/libredb export data.libredb dump.json # dump every key as import-compatible JSON
+npx @libredb/libredb set data.libredb user:1 Ada   # set a key
+npx @libredb/libredb delete data.libredb user:1    # remove a key
+npx @libredb/libredb import data.libredb seed.json # bulk-set from a JSON object, atomically
 ```
 
 Read commands open the file read-only, so inspection never mutates it. Write commands take an
 advisory `<path>.lock` to refuse a second concurrent writer. A lock left by a writer that crashed on
-the same host is reclaimed automatically — no flag needed. Use `--force` only for a lock whose
-holder cannot be verified (an anonymous lock or one written on another host); it refuses a holder
-that is verifiably alive, so it cannot knowingly admit two live writers. The remaining risk is the
-unverifiable case: a live writer on another machine sharing the file can still be forced past, which
-can corrupt the file.
+the same host is reclaimed automatically, with no flag needed, and so is one left in a container that
+was killed and restarted. Use `--force` only for a lock whose holder cannot be verified (an anonymous
+lock, or one written on another host or in another container); it refuses a holder that is verifiably
+alive, so it cannot knowingly admit two live writers. The remaining risk is the unverifiable case: a
+live writer on another machine or in another container sharing the file can still be forced past,
+which can corrupt the file.
 
 Prefer a standalone binary with no Node or Bun installed? Each release attaches self-contained
 executables (Linux and macOS on x64 and arm64; Windows on x64) with `.sha256` checksums on its
@@ -291,23 +293,30 @@ The precise durability contract and the DST walkthrough are in
 
 Honesty about scale (comprehension is the budget in v1, not throughput):
 
-- **The whole store lives in memory** as one sorted array; the file on disk is the append-only log
+- **The whole store lives in memory** in sorted blocks; the file on disk is the append-only log
   that rebuilds it on open. The practical ceiling is data that comfortably fits in RAM — the test/dev
-  beachhead, not a server working set.
-- **Each `transact()` copies the store** before applying writes, so a per-row auto-commit loop is
-  quadratic in store size and will look hung on large seeds. **Wrap bulk loads in one `transact()`**
-  (or use `libredb import`, which already does): one copy, one fsync, one record for the whole batch.
+  beachhead, not a server working set. Count the data plus 750 to 1,200 bytes for each record under
+  Node, and 200 to 500 under Bun (measured with 100,000 to a million records of 100 B, and with a million
+  of 1 KB). The file is read a piece at a time, so its length costs time and not memory; only a single
+  transaction is read whole, however long it is. With 1 KB records under Node 24, 100 MB open in about 1
+  second, 500 MB in 5.5 and 1 GB in 12 when the keys were written in ascending order, and in 1, 7.5 and
+  20 when they were written in random order. Nothing else runs in the process meanwhile.
+- **Each `transact()` that writes to a file waits for the disk** (one fsync), so a loop with one commit
+  for each row will look hung on large seeds: 10,000 rows took 28 seconds here under Node 24, nearly
+  all of it fsync, and 0.04 in a single transaction. **Wrap bulk loads in one `transact()`** (or use
+  `libredb import`, which already does): one fsync, one record for the whole batch.
 - **No secondary indexes**: a `find`/`where` is an O(n) scan by design in v1.
-- **The log grows without bound** until compaction lands (tracked in
-  [#12](https://github.com/libredb/libredb-database/issues/12)); reopening replays the whole log.
+- **The log grows with every write**, not with the data, and reopening replays all of it.
+  `db.compact()` rewrites it to hold only the live data. When to do that is yours to decide: it runs
+  synchronously, and a file that has doubled since the last time is a fair sign.
 
 ## Documentation
 
 | Topic | Where |
 |-------|-------|
 | Lens guides (kv, document, relational, catalog) | [`docs/guides/`](./docs/guides/) |
-| Browser — embed in a web app with no backend (in-memory + OPFS) | [`docs/BROWSER.md`](./docs/BROWSER.md) |
-| CLI — inspect and edit `.libredb` files (`npx libredb`) | [`docs/CLI.md`](./docs/CLI.md) |
+| Browser — embed in a web app with no backend (in-memory + OPFS) | [`docs/BROWSER.md`](./docs/BROWSER.md) · [storage limits and persistence](./docs/BROWSER.md#7-storage-limits-and-persistence) |
+| CLI — inspect and edit `.libredb` files (`npx @libredb/libredb`) | [`docs/CLI.md`](./docs/CLI.md) |
 | Standalone binaries — download and run, no Node/Bun | [`docs/BINARY.md`](./docs/BINARY.md) |
 | Docker — run the CLI from a container | [`docs/DOCKER.md`](./docs/DOCKER.md) |
 | Architecture — the guided tour under the hood | [`ARCHITECTURE.md`](./ARCHITECTURE.md) |
@@ -318,19 +327,18 @@ Honesty about scale (comprehension is the budget in v1, not throughput):
 
 ## Project status & roadmap
 
-LibreDB is an **early beta** (`0.1.x`). The architecture is in place, every line of the core is
+LibreDB is an **early beta** (`0.x`). The architecture is in place, every line of the core is
 tested, and the durability contract above is enforced — but the API may still change before 1.0, and
 the recommended home is still test/dev data.
 
 - **Done:** the ordered key-value kernel (transactions, WAL with a versioned on-disk header, crash
-  recovery that refuses corruption and foreign files, an IO-failure latch, an exclusive open lock);
+  recovery that refuses corruption and foreign files, compaction, an IO-failure latch, an exclusive
+  open lock);
   the key-value, document, and relational lenses; the self-describing catalog; typed `LibreDbError`
   codes; the DST harness with IO-fault injection and binary fuzz; 100% line/function/statement
   coverage.
 - **Next:** secondary indexes and a richer query surface; more query operators; additional lenses;
-  WAL compaction/checkpointing
-  ([#12](https://github.com/libredb/libredb-database/issues/12)); real-browser OPFS verification
-  ([#10](https://github.com/libredb/libredb-database/issues/10)).
+  real-browser OPFS verification ([#10](https://github.com/libredb/libredb-database/issues/10)).
 
 ## The LibreDB family
 

@@ -55,11 +55,11 @@ tree, forms, the language, queries and reports, and the pitfalls.
 | Kind | Metadata objects |
 |---|---|
 | Reference data | Catalog (flat or hierarchical, with predefined items) · Enumeration · Constant · Chart of characteristic types |
-| Operations | Document — written, posted into registers, reposted, marked for deletion |
+| Operations | Document — written, posted into registers, reposted, marked for deletion · Document journal — documents of several kinds in one list · Sequence — up to which moment the postings are in order |
 | Registers | **Information** (periodic, with slices) · **Accumulation** (balances and turnovers, trigger-maintained totals) · **Accounting** (chart of accounts, double entry, correspondence, analytics addressed by kind) · **Calculation** (payroll: displacement, base, recalculation) |
 | Charts | Chart of accounts · Chart of calculation types (displacing, base and leading types) |
 | Processing and reports | Data tool · Report with its own composers · external data tools and reports |
-| Application-wide | Shared modules · shared forms, templates and commands · shared attributes · session parameters · feature options · roles · sections (the navigation panel) · languages · pictures · scheduled jobs |
+| Application-wide | Shared modules · shared forms, templates and commands · command groups · shared attributes · session parameters · feature options · event handlers · roles · sections (the navigation panel) · languages · pictures · scheduled jobs · HTTP services |
 
 ![A goods receipt's posting in the built-in language: stock and lot movements, an entry in each chart of accounts](docs/images/studio-posting-code.png)
 
@@ -99,28 +99,33 @@ builds this application from an empty base.
 
 ## Key features
 
-- **Query language** — `SELECT` over the business objects and over the registers' virtual tables
-  (`Balance`, `Turnovers`, `BalanceAndTurnovers`, `SliceLast` / `SliceFirst`, `DrCrTurnovers`,
-  `RecordsWithAccountDimensions`, `ActualActionPeriod`, `ScheduleData`, `Recalculation`); nested queries, temporary
-  tables and query packages, `TOTALS BY … HIERARCHY`, `CAST`, `VALUE`, parameters that keep their
-  type. A query runs as SQL on the server wherever the engine can prove it may, and in memory
-  otherwise — with the same answer.
+- **[Query language](docs/public/query-language.md)** — `SELECT` over the business objects, document journals, the
+  registration journal, a value table handed in, and the registers' virtual tables (`Balance`, `Turnovers`,
+  `BalanceAndTurnovers`, `SliceLast` / `SliceFirst`, `DrCrTurnovers`, `RecordsWithAccountDimensions`,
+  `ActualActionPeriod`, `ScheduleData`, `Base…`, `Recalculation`). A reference is followed by a dot, with no join
+  written. Joins of every kind, `UNION`, nested queries, `HAVING`, window functions; packages with temporary tables,
+  named results and `LOCK`; `TOTALS BY` with hierarchies, calendar periods and splits; `SELECT ALLOWED`.
+- **Query engine** — the text, LINQ, the report composer, lists and object reads all lower into one door, and the
+  rights and row restrictions stand there. What comes out is one structured description, never SQL written by hand,
+  and it has two executors: a renderer that spells it in the DBMS's own SQL, and a base in memory that runs it over
+  rows held in the process, for the sources no single database can read together. One translation feeds both, so the
+  answer does not depend on where a query ran.
 - **Report composer** — groupings, totals, cross tables, drill-down from a cell to the records
   behind it, parameters, and the user's own saved settings and variants. Output
-  to a spreadsheet document that prints, and exports to **Excel (`.xlsx`, read and write)** and
-  **Word (`.docx`, write)**.
+  to a spreadsheet document that prints, and exports to **Excel (`.xlsx`, read and write)**,
+  **Word (`.docx`, write)** and **PDF (write)**. Barcodes and QR codes, twenty types, are the platform's own.
 - **Scripting language** — two dialects over one compiler (**CES**, C-flavoured, the default; **VES**,
   keyword-fenced), procedures and functions, lambdas with closure capture, `try … except`,
   multi-line strings for query texts, **LINQ** (`from … where … join … group by … orderby … select`)
-  compiled into the bytecode, 106 built-in functions and 8 procedures. Bytecode of 82 opcodes, kept
+  compiled into the bytecode, 113 built-in functions and 8 procedures. Bytecode of 82 opcodes, kept
   in an ahead-of-time cache so a module compiles once per application version and engine.
 - **Studio** — metadata tree, form designer (drag a field onto a form and a bound control
   appears), code editor with IntelliSense, a query constructor that edits the query inside the
   literal the caret is in, a spreadsheet template editor, application compare, and a git panel.
   Every property carries its own help text.
 - **Debugger** — remote, over a WebSocket (ports 7700–7709): breakpoints with conditions, stepping, watches,
-  evaluation in the stopped frame; the studio attaches to a workspace on a file base, to a
-  workspace's session on its server, or to the web runtime.
+  evaluation in the stopped frame. The studio attaches to the process that holds the file base: a
+  workspace, or a web server's publication with debugging on.
 - **Access control** — rights per object and operation, folded across a user's roles. A role either
   *permits* (adds rights) or *restricts* (subtracts them, whatever the others grant), so a data
   separator is declared once instead of copied into every role. **Row-level security** is code in the
@@ -132,7 +137,7 @@ builds this application from an empty base.
   job runs once across a cluster; the platform's own housekeeping (totals folding and verification,
   Firebird sweep and backup) runs on the same manager.
 - **AI access over MCP** — an assistant's port in the studio and in the workspace, the tools in
-  the engine (one MCP server per client, on the file base's or the application server's side), about 140
+  the engine (one MCP server per client, on the file base's or the application server's side), about 150
   tools across the platform: read and edit metadata and modules; apply the application with a rehearsal; run code on the
   application; ask the data questions and compose reports; drive the debugger; read and write the
   registration journal. Protected by a token, listening on loopback by default; every call is
@@ -146,17 +151,22 @@ builds this application from an empty base.
   holds the clients' port in front of them: a base whose process falls takes only its own clients with
   it and is started again; the other bases do not notice. A console program or a service of the system
   (`appcluster --install` on Windows, a systemd unit on Linux). `appcluster-tray` shows each base's
-  server and starts, stops and restarts it — and starts the cluster itself when none runs.
+  server and starts, stops and restarts it — and starts the cluster itself when none runs. `appcluster-console` is where
+  the bases are added — a Firebird one in a folder, a PostgreSQL one on its server, made there when there is none —
+  changed and taken away, on this machine's cluster or another's, and a cluster of this machine is started
+  ([application-cluster.md](docs/public/application-cluster.md#adding-a-base)).
 - **Workspace** — `appworkspace` runs no code of the application: the server holds the session,
   its forms and documents, the client draws what it is answered and sends what the person did. One
   [client protocol](docs/public/client-protocol.md) — binary OES-RPC packets over WebSocket, or JSON-RPC
   over HTTP, to an application server; a file base is the same protocol in the client's own process. The
   studio, `appstudio`, works on the same protocol. See [thin-client.md](docs/public/thin-client.md).
-- **Databases** — Firebird (embedded, shipped with the distribution) and PostgreSQL for production;
+- **Databases** — Firebird 5 (embedded, shipped with the distribution) and PostgreSQL for production;
   ODBC; SQLite for tests and logging.
 - **Integration** — an application answers HTTP requests of its own ([HTTP services](docs/public/http-services.md))
-  and makes them ([HTTP and HTTPS client](docs/public/http-client.md)); [JSON](docs/public/json.md) and
-  [XML](docs/public/xml.md) are read and written by a script; COM objects on Windows; an application kept as a
+  and makes them ([HTTP and HTTPS client](docs/public/http-client.md)); a script reads and writes
+  [JSON](docs/public/json.md), [XML](docs/public/xml.md) and [ZIP archives](docs/public/zip.md) and sends
+  [mail](docs/public/mail.md), and speaks to a device — a payment terminal, a scale — over TCP or a serial port; COM
+  objects on Windows; an application kept as a
   [directory of text files](docs/public/application-files.md) for version control.
 - **Desktop look** — the controls are drawn by the platform itself (the Luna theme), in a light and a dark look
   taken from one [style](docs/public/style.md); its pictures are SVG, drawn at any scale.
@@ -262,7 +272,7 @@ the interface translations. On Linux the desktop programs need GTK 3 (`libgtk-3-
    (`Win32` or `Win64`).
 6. Run `appstudio.exe` to build an application, `appworkspace.exe` to work in it — or
    `launcher.exe` to pick a base first (it starts the same two programs). `appcluster.exe` serves the bases of a server folder with no
-   window, an `appserver.exe` process per base (`appcluster-tray.exe` shows and steers it); both
+   window, an `appserver.exe` process per base (`appcluster-tray.exe` shows and steers it, `appcluster-console.exe` adds its bases); both
    clients work in a base it serves, or in a file base.
 
 ### macOS
@@ -361,6 +371,7 @@ toolchain, and the jobs a desktop machine does not have:
 
 | Job | What it proves |
 |---|---|
+| Review rules | The change keeps the rules a script can check (`.github/lint.sh`), before any build |
 | Windows x64 (MSVC), Linux x64 (GCC), macOS 15 arm64 (Apple Clang) | The platform builds and the whole suite passes on three compilers and two architectures; every program links |
 | Firebird (Linux) | The Firebird driver against the embedded engine the packages ship |
 | PostgreSQL (Linux) | The PostgreSQL driver and dialect against a live server |
@@ -394,7 +405,7 @@ for all three platforms whenever it changed.
 
 ```
 enterprise/
-├── enterprise.sln            # MSBuild solution (30 projects, Mbed TLS, llhttp, LodePNG, lunasvg, libharu, expat, ICU, Scintilla and Lexilla among them)
+├── enterprise.sln            # MSBuild solution (30 projects, Mbed TLS, llhttp, LodePNG, lunasvg, zint, libharu, expat, ICU, Scintilla and Lexilla among them)
 ├── CMakeLists.txt            # the cross-platform build, tests included
 ├── CMakePresets.json         # the build presets, Debug and Release, per platform
 ├── Common.props              # Shared MSBuild properties (paths, platforms)
@@ -406,28 +417,29 @@ enterprise/
 ├── .github/workflows/        # CI (every push and pull request) and the nightly packages
 ├── lang/                     # interface translations: the template, and per language (ru, uk) the .po the programs read
 ├── syntaxHelper/             # the language reference the studio's help shows: every type and function, per language (en, ru, uk)
-├── examples/                 # example bases: an English demo of trading, payroll and accounting; a gallery of the controls
-├── tools/                    # the demo server's setup, the independent oracle for the accountant's tests
+├── examples/                 # the example base: an English demo of trading, payroll and accounting, kept as its unload
+├── tools/                    # the demo server's setup, the independent oracle for the accountant's tests, the pictures' preview
 ├── tests/                    # Google Test suites (built by CMake)
 ├── docs/                     # how we work, build, portability, architecture — start with docs/README.md
 │   └── private/              # PRIVATE submodule (design docs) — resolves for members of the
 │                             # organisation only and is empty for everyone else. The build never
 │                             # needs it, so links to docs/private/… will not open for you.
 └── src/
-    ├── 3rdparty/             # Git submodules: wxWidgets 3.3.4, Mbed TLS, Asio, llhttp, expat, LodePNG, lunasvg, libharu, ICU, Lexilla, date, cpp-httplib, nlohmann/json; Scintilla in the tree
+    ├── 3rdparty/             # Git submodules: wxWidgets 3.3.4, Mbed TLS, Asio, llhttp, expat, LodePNG, lunasvg, zint, libharu, ICU, Lexilla, nlohmann/json, cpp-httplib (the tests'); Scintilla in the tree
     └── engine/
         ├── core/             # What the engine and its clients share: values, strings, dates, nodes, the query text, the journal
         ├── backend/          # Core engine DLL
         │   ├── compiler/     # Lexer, parser, bytecode, interpreter, LINQ
-        │   ├── query/        # The query language: lower, render to SQL, run in memory (its text is read in core)
+        │   ├── query/        # The query engine: the one door, the lowering into it, the providers of sources, the schema diff (the text is read in core)
         │   ├── composition/  # The report composer
         │   ├── calculation/  # The calculation register's engine (displacement, base, recalculation)
-        │   ├── databaseLayer/# DB abstraction + drivers (Firebird, PostgreSQL, SQLite, ODBC)
+        │   ├── databaseLayer/# DB abstraction + drivers (Firebird, PostgreSQL, SQLite, ODBC); a query's renderer into SQL and the base in memory
         │   ├── metaCollection/  # Metadata: business objects, registers, charts, common objects
         │   ├── job/          # Scheduled and background jobs
         │   ├── session/      # Sessions, their registry and worker pools
         │   ├── lock/         # Record locks, cluster-wide
-        │   ├── sheetFormat/  # Spreadsheet import and export (.xlsx, .docx)
+        │   ├── sheetFormat/  # Spreadsheet import and export (.xlsx, .docx, .pdf)
+        │   ├── httpService/, served/  # HTTP services; the base's web addresses, an outside assistant's sign-in
         │   ├── debugger/     # Debug server/client (WebSocket)
         │   ├── moduleManager/
         │   ├── propertyManager/
@@ -444,6 +456,7 @@ enterprise/
         ├── appserver/        # The application server
         ├── appcluster/       # The application cluster: a server process per base, the port, restarts; a service
         ├── appcluster-tray/  # The cluster's tray: its servers and their verbs, starting the cluster
+        ├── appcluster-console/ # The clusters' console: their bases added, changed and taken away
         ├── coderunner/       # Script runner (its own code editor, no document behind it)
         └── simple-plugin/    # Example plugin
 ```
@@ -464,6 +477,7 @@ enterprise/
 | Network | Asio (standalone) + llhttp — the core's HTTP and WebSocket, server and client |
 | TLS and ciphers | Mbed TLS |
 | Pictures | LodePNG and lunasvg — the core reads, scales and writes PNG and draws SVG; the server has no wx image |
+| Barcodes | zint — a code laid out as a picture for a sheet, a PDF or a form |
 | PDF | libharu — a sheet written as the pages printing lays out, in the server's fonts (Liberation shipped) |
 | XML | expat — under the core's reader and writer, the application's files and the spreadsheet formats |
 | Language rules | ICU — a number in words in every language it knows; static in the core, its data inside it |

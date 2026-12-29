@@ -80,6 +80,34 @@ sessions](https://selvedge.sh/guides/verify-first-decision/) to test your setup.
 
 ---
 
+## What's new in v0.3.22
+
+**Faster prior-attempt lookup in dense decision histories.** The storage
+implementation indexes candidate matching within its existing read snapshot
+rather than repeatedly scanning the same history. The CLI and MCP retain their
+existing output contracts. In a matched synthetic hosted benchmark, 30 warm
+samples showed p95 lookup time reductions from 55.899 to 16.804 ms at 1,000
+events and from 4,029.351 to 106.794 ms at 10,000 events. These are workload-
+specific measurements, not production latency, model-token or billing claims.
+
+Agent Trace import distinguishes missing supersession targets from ambiguous
+ones while retaining atomic rejection of invalid trails. The SDK 1.x server
+also filters a narrowly identified malformed-request validation warning; this
+does not suppress all logs or establish a blanket privacy guarantee.
+No new runtime dependencies, database migrations or MCP tools.
+
+**Independent automated smoke test (December 28, 2026, 18:51 UTC).**
+[AddonAudit's report](https://addonaudit.com/addon/io-github-masondelan-selvedge/)
+records all eight checks passing for the published PyPI package `selvedge==0.3.22`.
+In its network-disabled sandbox, without credentials, the MCP handshake completed
+in 1,124 ms, eight tools were listed, and three separate no-argument read-only
+tool calls (`history`, `prior_attempts`, `stale_decisions`) answered without errors.
+See the [raw audit results](https://addonaudit.com/audits/io-github-masondelan-selvedge.json).
+This is a dated automated smoke test, not a security certification, a guarantee
+of correct decision recall on seeded data, or evidence of agent edits.
+
+---
+
 ## What's new in v0.3.21
 
 **Preserve more decision state when transferring Agent Trace records.**
@@ -97,26 +125,6 @@ that the supplied records are authentic. See the [Agent Trace contract](https://
 Package-description links now use durable URLs instead of repository-relative
 paths. The publishing workflow checks the release tag, source versions and
 built package metadata before uploading to PyPI.
-
----
-
-## What's new in v0.3.20
-
-**Recall recorded rollbacks even when their original attempt predates the store.**
-Standalone reverts, including Git imports, retain their original rationale and
-record ID. Paired reverts stay deduplicated; a targeted supersede reopens only
-its linked verdict.
-
-Ordinary CLI `prior-attempts --json` keeps its existing row fields and empty
-list. Opt into `--json-report` or MCP `output_format="report-v1"` for explicit
-query status, warnings and a bounded integrity check of the same read snapshot.
-An intact local chain does not prove correctness or complete history. Unknown
-checks preserve recalled evidence. See the [output contract](https://github.com/masondelan/selvedge/blob/main/docs/recall-output.md)
-for field definitions and work limits.
-
-No new runtime dependencies, migrations, tools or external services. Python 3.10
-compatibility remains in this patch; use supported Python 3.11–3.14 for new
-installations. Python 3.15 is not yet in Selvedge's tested matrix.
 
 ---
 
@@ -169,7 +177,7 @@ compare the workflows each project documents:
 Choose Selvedge when you want to record the stated reason, rejected or reverted
 approaches and explicit conditions for revisiting a specific code entity, then
 query those records from different agent clients through MCP or the CLI.
-In v0.3.21, the local SQLite store and ordinary retrieval need no account or LLM
+In v0.3.22, the local SQLite store and ordinary retrieval need no account or LLM
 calls; connected agents may still send retrieved context to their model
 providers. Agent Trace interchange preserves supported decision metadata,
 subject to its documented field mapping and validation limits.
@@ -801,7 +809,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0            # full history so commits can be matched
-      - uses: masondelan/selvedge@v0.3.21   # pin to a release tag (or @main for latest)
+      - uses: masondelan/selvedge@v0.3.22   # pin to a release tag (or @main for latest)
         with:
           since: 30d
           fail-under: "0.5"         # optional: fail below 50% coverage; omit to report only

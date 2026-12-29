@@ -42,12 +42,12 @@ Sign-in is with Google or GitHub, and the first sign-in asks for a username. A p
 
 ## Group Members
 
-| Member                | GitHub                                       | Contributions                                                                                                                 |
-| --------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Jevoel Orbilla        | [@Jevoel16](https://github.com/Jevoel16)     | Project lead and full-stack: API, money logic, live updates, React app, landing page, payment QRs, deployment, tests and docs |
-| Mark Leo Bagood       | [@MirkoLouis](https://github.com/MirkoLouis) |                                                                                                                               |
-| Chris Kibra           | [@kibrachris](https://github.com/kibrachris) |                                                                                                                               |
-| Alsodais Manonguiring | [@orcaaa01](https://github.com/orcaaa01)     |                                                                                                                               |
+| Member                | GitHub                                       | Contributions                                                                                                                                                                                              |
+| --------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jevoel Orbilla        | [@Jevoel16](https://github.com/Jevoel16)     | API and database, Google and GitHub sign-in, money and settle-up logic, live updates, React app, landing and info pages, payment QRs and confirmations, currencies, CSV report, deployment, tests and docs |
+| Mark Leo Bagood       | [@MirkoLouis](https://github.com/MirkoLouis) | Expense search and filters by category, payer and date range, on the server and in the Expenses tab, with links that keep the filters, plus their tests and docs                                           |
+| Chris Kibra           | [@kibrachris](https://github.com/kibrachris) | Optional passwords at sign-up, invite link previews and the invited sign-in page, payment QR section on the home page, header links on the public pages, web app manifest and icons, plus tests and docs   |
+| Alsodais Manonguiring | [@orcaaa01](https://github.com/orcaaa01)     | Guided tour as a dialog with an example for each step, category and monthly charts in the Summary tab, collapsible invite panel, group page heading and theme transitions                                  |
 
 ## Setup
 
@@ -70,7 +70,7 @@ Open http://localhost:5173 and sign in with Google or GitHub. The first sign-in 
 1. Create a group and send its invite link or QR code to the others; they can scan it from Join a group.
 2. Optionally add the InstaPay QR of each wallet or bank you use on the Account page, so people who owe you can pay the exact amount.
 3. Add expenses as they happen and pick how each one is split.
-4. Check the Balances tab for the fewest payments that settle up, use Show QR to pick one of the payee's QRs, and record each payment with its reference number once it is made.
+4. Check the Balances tab for the fewest payments that settle up, use Show QR to pick one of the payee's QRs (only the two of you can see them), and record each payment with its reference number once it is made.
 
 All settings are environment variables; [.env.example](.env.example) lists them for local, development and production use. Deploying is covered in [docs/deploy.md](docs/deploy.md).
 
@@ -109,9 +109,9 @@ All settings are environment variables; [.env.example](.env.example) lists them 
 
 ## Screenshots
 
-| Sign in                                                                                                                                  | Your groups                                                                                                           | Expenses                                                                                                                    |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| ![Sign-in page with Google and GitHub buttons with their logos, a theme switch, and an email and password form](docs/images/sign-in.png) | ![Groups list beside the forms to start a group or join one by code or by scanning a QR code](docs/images/groups.png) | ![Expenses tab listing each expense with its date, category, who paid, your share and the amount](docs/images/expenses.png) |
+| Sign in                                                                                                                                  | Your groups                                                                                                           | Expenses                                                                                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Sign-in page with Google and GitHub buttons with their logos, a theme switch, and an email and password form](docs/images/sign-in.png) | ![Groups list beside the forms to start a group or join one by code or by scanning a QR code](docs/images/groups.png) | ![Expenses tab with a search box and category, payer and date filters above the list of expenses, each with its date, category, who paid, your share and the amount](docs/images/expenses.png) |
 
 | Group balances: what you are owed, everyone's balance and the fewest payments to settle up                                                                                                              |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -120,6 +120,10 @@ All settings are environment variables; [.env.example](.env.example) lists them 
 | Pay with a QR: the payer picks one of the payee's wallets or banks and gets the exact amount                                                                                |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![Payment dialog: Dana Lim pays you 3,399.84 pesos, with a choice between GCash and Landbank above the QR code, and Share and Download buttons](docs/images/payment-qr.png) |
+
+| Spending summary by category and month, with a CSV download for any month                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Summary tab: a pie chart with the amount and percentage of each category, a bar chart of the last six months and a button to download a month as CSV](docs/images/summary.png) |
 
 | Dark mode                                                 | Phone (light and dark)                                                                                        |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -145,7 +149,7 @@ flowchart LR
 | Front end | React 19.3.1, React Router 7.18.5, Vite 8.3.8, plain CSS, Instrument Serif (self-hosted) |
 | QR codes  | qrcode-generator 2.0.4 (drawing), jsQR 1.4.0 (camera and photo scanning)                 |
 | Back end  | Node.js 26.13.1, Express 5.3.0, ws 8.23.0, Zod 4.6.7, TypeScript 6.0.3                   |
-| Database  | MySQL 8 locally, TiDB Cloud deployed, through mysql2 3.24.6                              |
+| Database  | MySQL 8 locally, TiDB Cloud deployed, through mysql2 3.27.0                              |
 | Hosting   | Vercel (static site, API and WebSocket in one function), TiDB Cloud                      |
 | Analytics | Vercel Web Analytics through @vercel/analytics 2.0.1                                     |
 | Tooling   | node:test through tsx 4.23.15, ESLint 10.15.0, Prettier 3.10.1, GitHub Actions           |

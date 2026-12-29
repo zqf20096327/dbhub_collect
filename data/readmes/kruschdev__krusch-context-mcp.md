@@ -293,4 +293,4 @@ npm run health
 
 ## License
 
-MIT © [kruschdev](https://github.com/kruschdev)
+MIT © kruschdev ([GitHub](https://github.com/kruschdev))

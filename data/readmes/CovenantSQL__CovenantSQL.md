@@ -111,6 +111,8 @@ CQL supports 2 kinds of consensus algorithm:
 1. DPoS (Delegated Proof-of-Stake) is applied in `Eventually consistency mode` database and also `Layer 1 (Global Consensus Layer)` in BlockProducer. CQL miners pack all SQL queries and its signatures by the client into blocks thus form a blockchain. We named the algorithm [`Xenomint`](https://github.com/CovenantSQL/CovenantSQL/tree/develop/xenomint). 
 2. BFT-Raft (Byzantine Fault-Toleranted Raft)<sup>[bft-raft](#bft-raft)</sup> is applied in `Strong consistency mode` database. We named our implementation [`Kayak`](https://github.com/CovenantSQL/CovenantSQL/tree/develop/kayak).  The CQL miner leader does a `Two-Phase Commit` with `Kayak` to support `Transaction`.<sup>[transaction](#transaction)</sup>
 
+In both modes only the miner leader accepts writes, and its followers answer reads.
+
 CQL database consistency mode and node count can be selected in database creation with command  `cql create '{"UseEventualConsistency": true, "Node": 3}'`
 
 ## Comparison
@@ -135,7 +137,7 @@ CQL database consistency mode and node count can be selected in database creatio
 
 - <a name="bft-raft">BFT-Raft</a>: A CQL leader offline needs CQL Block Producer to decide whether to wait for leader online for data integrity or promote a follower node for availability. This part is still under construction and any advice is welcome.  
 
-- <a name="transaction">Transaction</a>: Talking about `ACID`, CQL has full "Consistency, Isolation, Durability" and a limited `Atomicity` support. That is even under strong consistency mode, CQL transaction is only supported on the leader node. If you want to do "read `v`, `v++`, write `v` back" parallelly and atomically, then the only way is "read `v` from the leader, `v++`, write `v` back to leader"
+- <a name="transaction">Transaction</a>: A write request is executed as one transaction on every miner. The Go client sends the writes of a `sql.Tx` as one request when it is committed, and refuses reads in it. To read and change a value atomically, use one statement, such as `UPDATE t SET v = v + 1`. `last_insert_rowid()` and `changes()` start at 0 in each request. A query with `BEGIN`, `COMMIT` or `ROLLBACK` is refused.
 
 ### Network Stack
 
@@ -205,7 +207,7 @@ If you are a developper of password management tools just like [1Password](https
 
 #### IoT storage
 
-CQL miners are deployed globally, IoT node can write to nearest CQL miner directly.
+CQL miners are deployed globally, IoT nodes can write to a CQL miner directly.
 
 1. Cheaper: Without passing all the traffic through a gateway, you can save a large bandwidth fee. And, CQL is a shared economic database which makes storage cheaper.
 2. Faster: CQL consensus protocol is designed for Internet where network latency is unavoidable.

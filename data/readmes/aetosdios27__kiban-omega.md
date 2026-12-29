@@ -24,11 +24,9 @@
 
 <br>
 
-**For key-value workloads**, the hot tier reached **259 million operations per second** in the original 16-thread benchmark with 95% reads and 5% writes. The 5 ms epoch is a scheduling target. Use [durability tokens](#durability) to confirm a write has reached disk.
+**As a key-value store**, it does 259 million operations a second on a laptop, and it saves to disk while doing it. Microsoft's FASTER does 75 million when it saves, and 128 million when it doesn't. Writes reach the disk every 5 ms, and a [durability token](#durability) tells you when yours is there.
 
-kiban-omega logs the *final value* of each key once per 5 ms window, however many times and from however many cores it was written. This saves the most log space when writes concentrate on a small set of keys.
-
-**For agent memory**, search combines vectors, BM25, an entity graph and time. On 24 held-out [HERB products](#how-it-compares), the top 20 results contained **52.2% of the requested answer items**. See [recent measurements](#recent-measurements) for retrieval latency and crash recovery.
+**As a memory for AI agents**, it searches by meaning, words, connections and age at once, in 0.81 ms over 41,315 memories. It knows what is true now, what was true in March, and what changed in between. It all runs in your own process, with no server and no cloud.
 
 <p align="center">
   <picture>
@@ -42,7 +40,7 @@ kiban-omega logs the *final value* of each key once per 5 ms window, however man
   <i>Operations per second against Microsoft's <a href="https://github.com/microsoft/FASTER">FASTER</a> and its successor <a href="https://github.com/microsoft/garnet/tree/main/libs/storage/Tsavorite">Tsavorite</a>. 95% reads, 5% writes, 8-byte values, 16 threads on a laptop. With half writes it is 139 million, against 111 for FASTER in memory only and 36 with checkpoints. <a href="#in-memory">Details</a>.</i>
 </p>
 
-Data can also be larger than memory. In the original disk benchmark, with 4.3 GB of it and 1 GB of RAM, kiban-omega loads 1.5 times as fast as a tuned RocksDB and does 1.4 to 1.5 times as many mixed reads and writes. RocksDB is 7% ahead at plain reads from 16 threads, and uses less memory. [All results](#larger-than-memory).
+Data can also be larger than memory. With 4.3 GB of it and 1 GB of RAM, kiban-omega loads 1.5 times as fast as a tuned RocksDB and does 1.4 to 1.5 times as many mixed reads and writes. RocksDB is 7% ahead at plain reads from 16 threads, and uses less memory. [All results](#larger-than-memory).
 
 ## Getting started
 
@@ -95,6 +93,9 @@ let hits = db.search_cognitive(42, "where does Ana live?", &q, now, 5, HybridWei
 let march = TimeTravel { as_of_valid: Some(march), ..Default::default() };
 let hits = db.search_cognitive_time_travel(42, "where does Ana live?", &q, now, 5, HybridWeights::default(), march);
 
+// What changed? Lisbon before, Oslo after, in June.
+let moves = db.search_cognitive_changes(42, "when did Ana move?", &q, now, 5, HybridWeights::default(), None);
+
 // Say nothing before the memories behind it are on disk.
 let mut causes = CausalTokenVec::default();
 causes.record_token(token);
@@ -103,16 +104,18 @@ db.output_gate(&causes, || println!("Got it, Oslo."));
 
 The whole program is in [`examples/agent_memory.rs`](examples/agent_memory.rs).
 
-* **One search, four signals.** Meaning (vectors via centered 2-bit block-splitting `TurboQuantIndex` — 16× smaller codes than `f32`, 97.0% recall@10, no k-means rebuild pauses), words (exact BM25), connections (a graph of the people and things mentioned, walked with PageRank) and age are ranked together. The weights are yours to change.
-* **Facts can change.** A new version of a fact replaces the old one in the ranking without erasing it. Every memory records when it was true and when it was learned, so you can ask what held in March, or what the agent believed back then. Bitemporal time-travel filtering runs inside both text and vector search so newer facts do not crowd out historical ones.
+* **One search, four signals.** Meaning (vectors, compressed 16 times and still finding 97.0% of the true top 10), words (exact BM25), connections (a graph of the people and things mentioned, walked with PageRank) and age are ranked together. The weights are yours to change.
+* **Several projects, one memory.** Name the project a memory belongs to with `put_memory_scoped`, or `scope=` in Python. A search still covers everything, but if it has a vector, it prefers the projects the question is about and ranks near copies lower. With 24 products in one store, 5.8 points more of the answer's items were in the first 8,000 characters ([how it was measured](docs/cognitive-validation.md#6-several-projects-in-one-agent)).
+* **Facts can change.** A new version of a fact replaces the old one in the ranking without erasing it. Every memory records when it was true and when it was learned, so you can ask what held in March, or what the agent believed back then. Newer facts don't crowd out the old ones when you do.
 * **Forgetting is real.** `delete_memory` takes a memory out of search and out of every list, and if it was the latest version of a fact, the one before it counts again. `purge_deleted` then removes the text from the store's files. The tests delete memories and search every byte of every file for them.
 * **It can say it doesn't know.** Set a threshold, and a search with too little evidence returns nothing instead of the least bad guess.
 * **Replies wait for the disk, but you won't notice.** A write returns at once, and `output_gate` holds the reply until the memories behind it are durable. With a small local model, they already were in 20 of 20 turns: thinking takes longer than a sync.
 * **The 10 most recent and most important memories are always ready.** Listing them takes less than 0.1 µs.
+* **It can run in little RAM.** With `low_memory: true` the texts and the exact embeddings stay in a file, and searches return the same results. 100,000 memories with 384-dimensional embeddings then take 88 MiB of RAM instead of 341. The store needs more than twice the disk while it is open.
 
 ### How it compares
 
-The original Python comparison predates the SIMD and buffer changes. It used 2,640 memories, each with text and a 768-dimensional vector, stored one at a time and searched by vector from Python. Median of 3 runs:
+This comparison was run on an early version and has not been repeated since. It used 2,640 memories, each with text and a 768-dimensional vector, stored one at a time and searched by vector from Python. Median of 3 runs:
 
 | | stored per second | search | true top 5 found |
 | --- | ---: | ---: | ---: |
@@ -141,9 +144,9 @@ Give Claude Code a memory, in one line:
 $ claude mcp add memory --scope user -- uvx kiban-omega
 ```
 
-That needs [uv](https://docs.astral.sh/uv/), and nothing else: `v0.2.0` ships prebuilt wheels on PyPI with the compiled library included, so there is no Rust to install. Any other MCP client can run `uvx kiban-omega` too, and `pip install kiban-omega` gives you the Python bindings. Linux and macOS, Intel/AMD and ARM.
+That needs [uv](https://docs.astral.sh/uv/), and nothing else: the wheels on PyPI include the compiled library, so there is no Rust to install. Any other MCP client can run `uvx kiban-omega` too, and `pip install kiban-omega` gives you the Python bindings. Linux and macOS, Intel/AMD and ARM.
 
-The agent gets tools to remember, search, list and forget, and is told to look there before it starts on something. Any number of sessions can share a store, and Ollama embedding calls do not hold the store lock across sessions (`recent` stays at ~0.86 ms while another session embeds, down from 2,271 ms). It is kept in `~/.kiban-memory`, or wherever `KIBAN_OMEGA_DIR` says.
+The agent gets tools to remember, search, list and forget, and is told to look there before it starts on something. Any number of sessions can share a store, and one that is waiting for an embedding does not hold up the others. It is kept in `~/.kiban-memory`, or wherever `KIBAN_OMEGA_DIR` says.
 
 To search by meaning as well, add a model:
 
@@ -154,7 +157,7 @@ $ claude mcp add memory --scope user -e KIBAN_OMEGA_EMBED_MODEL=nomic-embed-text
 
 `KIBAN_OMEGA_EMBED_MODEL` is a model in [Ollama](https://ollama.com) (`ollama pull nomic-embed-text`), which runs on your machine. With it, "how should I talk to this user" finds "wants answers in plain English". Without it, or while Ollama is not running, search goes by words and by the people and things the agent names. Memories stored in the meantime get their vectors later. Setting another model replaces the vectors in the store.
 
-Ollama unloads a model after 5 idle minutes, and the next search has to wait until it is loaded again. So the server asks it to keep the model for an hour after each request, bringing idle search latency from 546 ms down to 34 ms. `KIBAN_OMEGA_OLLAMA_KEEP_ALIVE` sets another time, like `30m`, or `-1` for as long as Ollama runs. With `0` the server does not ask, and Ollama's own setting counts.
+Ollama unloads a model after 5 idle minutes, and the next search has to wait until it is loaded again. So the server asks it to keep the model for an hour after each request. A search then takes 34 ms instead of 546. `KIBAN_OMEGA_OLLAMA_KEEP_ALIVE` sets another time, like `30m`, or `-1` for as long as Ollama runs. With `0` the server does not ask, and Ollama's own setting counts.
 
 The Python method [`put_memories_cognitive_batch`](bindings/python/kiban_omega/__init__.py) accepts a contiguous NumPy `float32` matrix with one row per memory. Keep the buffer unchanged until the call returns. Batch writes are **non-atomic**. If one item fails, earlier items may already be stored.
 
@@ -190,6 +193,7 @@ The invariants that make this safe are written down at the top of [`kiban-pocket
 
 * A write is durable after its 5 ms epoch plus the time the disk takes to sync. When the disk cannot keep up, epochs last up to 80 ms, unless a thread is waiting for one.
 * `wait_durable(token)` returns when that write is on disk. `sync_all()` does the same for everything.
+* `commit(token, Durability::Normal)` returns as soon as the write is in the log file, without waiting for a sync. The write then survives `SIGKILL`. A power cut can take the last few milliseconds of writes, but none that an earlier sync covered. This is the guarantee of SQLite's `synchronous=NORMAL` in WAL mode. Agent memories and the ordered tier support it. Writes to the hot tier always wait for the sync.
 * After a crash, the hot tier comes back as it was at the end of one epoch, never older than one you were told was durable.
 * If an effect survived, so did its cause. A thread can't have seen a write that is gone after recovery.
 * Log records are chained and checksummed with BLAKE3. A torn tail is cut off.
@@ -209,32 +213,21 @@ kill -9 #3     5630000 writes confirmed   back in 154.1 ms   0 lost
 
 ## Performance
 
-### Recent measurements
+### Agent memory search
 
-The numbers below reflect `v0.2.0` (see [`docs/releases/v0.2.0.md`](docs/releases/v0.2.0.md) for the full release notes and breaking changes from `0.1.0`). Each row compares `v0.2.0` against its pre-release baseline on the same workload.
+| | Result | Measured on |
+| --- | ---: | --- |
+| Search by meaning, words, connections and age | **0.81 ms** | 41,315 memories, 768 dimensions |
+| True top 10 found by the compressed vector index | **97.0%** | the same |
+| Search with 8 workers at once | **0.55 ms**, p99 1.35 ms | 100,000 memories, 384 dimensions, inside Node.js |
+| Write with `Durability::Normal`, same test | **0.12 ms**, p99 0.27 ms | the same |
+| Search for what changed | **0.68 ms**, p99 0.93 ms | 13,850 memories |
+| Reopen after a crash | **22 ms** | 10,000 memories |
+| RAM with `low_memory` | **88 MiB** | 100,000 memories, 384 dimensions |
 
-**Cognitive search & recall (41,315 memories, 768 dims):**
+Times with a p99 next to them are medians. These come from the work on 0.2.0 and 0.3.0. The [release notes](docs/releases) say what changed in each version and by how much.
 
-| Workload | Before | v0.2.0 | Change |
-| --- | ---: | ---: | ---: |
-| Hybrid search (vectors + BM25 + graph + decay) | 12.2 ms | **0.81 ms** | 15× faster |
-| `TurboQuantIndex` vector recall@10 (2-bit, 16× smaller codes) | 77.8% | **97.0%** | +19.2 pp |
-| `TurboQuantIndex` worst single-insert stall | 1,201 ms | **4.9 ms** | no k-means rebuilds (5.1× faster ingest) |
-| Bitemporal time-travel top-10 accuracy (2% visibility) | 45.5% | **92.7%** | 10.8× faster |
-| Session & abstention caches right after writes | 189–217 ms | **1.2–3.6 ms** | 52×–185× faster, −93 MB RAM |
-
-**Storage engine, crash recovery, compaction, scans & MCP:**
-
-| Workload | Before | v0.2.0 | Change |
-| --- | ---: | ---: | ---: |
-| Crash/checkpoint reopen (10K tied-timestamp memories) | 37.3 s | **22 ms** | linear reopen, 19× faster cognitive writes |
-| Idle `compact()` (`enable_dedup` default `false`) | — | — | 22× faster, 414× lower write stall, unconditional sync |
-| `put` → `scan(10)` (incremental delta scan order) | — | — | 115× faster; chunked multi-shard scans up to 32× faster |
-| `set_embeddings` erases / buffered top-10 delete / hyperbolic band | — | — | 17× / 61× median / up to 23× faster |
-| MCP `recent` while another session embeds via Ollama | 2,271 ms | **0.86 ms** | non-blocking per-session embed calls |
-| MCP idle search (`KIBAN_OMEGA_OLLAMA_KEEP_ALIVE=1h` default) | 546 ms | **34 ms** | keeps embedding model warm |
-
-Small vector collections scan stored half-precision vectors directly; larger collections use the centered 2-bit block-splitting `TurboQuantIndex` (blocks of 32 vectors that split online, with no k-means training or rebuild pauses). In `v0.2.0`, `enable_dedup` defaults to `false` (dedup byte counters in `stats()` report `0` unless explicitly enabled) and obsolete manual sealing / approximate BM25 APIs were removed because exact BM25 now outperforms them.
+Small collections are searched exactly. Larger ones use a 2-bit index made of blocks of 32 vectors, which split as they fill up, so it never stops to rebuild.
 
 Run the two retrieval benchmarks separately on an idle machine:
 
@@ -243,11 +236,11 @@ cargo bench --bench cognitive_vector_perf
 cargo bench --bench hybrid_cognitive_perf
 ```
 
-The [HERB evaluation](tools/herb/run_herb.py) uses real questions and searches one product at a time. In a separate stress test, we searched all 32,984 chunks from the held-out products together. Across 648 questions, top-10 citation recall went from 5.27% to 5.32% and answer coverage from 31.52% to 31.91%. This harder workload has a different search space, so compare it only with its own baseline.
+The [HERB evaluation](tools/herb/run_herb.py) uses real questions and searches one product at a time.
 
 ### In memory
 
-The remaining performance tables and the chart above report the original comparison runs, before the changes measured above.
+The tables from here on, and the chart at the top, are from the original comparison runs in December 2026.
 
 Millions of operations per second. 5 million keys, 16 threads, one operation at a time, median of 5 runs. [FASTER](https://github.com/microsoft/FASTER) is the C++ version. [Tsavorite](https://github.com/microsoft/garnet/tree/main/libs/storage/Tsavorite) is its successor in C#, the store inside Microsoft Garnet.
 
@@ -314,7 +307,7 @@ Both races are in the repository: [`tools/hotrace`](tools/hotrace) and [`tools/d
 
 ### Reopening
 
-Reopening 5 million 64-byte values after an unclean exit, with a cold page cache, takes 0.57 s right after loading and 1.34 s after another 5 s of writes. Reopening cognitive stores is linear even on tied timestamps or small agents (22 ms on 10K tied memories, down from 37.3 s).
+Reopening 5 million 64-byte values after an unclean exit, with a cold page cache, takes 0.57 s right after loading and 1.34 s after another 5 s of writes. A store of 10,000 memories is back in 22 ms.
 
 Opening replays the log written since the last checkpoint. For a small store that log is kept short: with 100,000 keys, killed after 6 s of writing flat out, it was back in 0.1 to 0.3 s. A larger one may gather up to 4 GB of log, which can take 6 s to replay. Set `journal_checkpoint_bytes` lower to open faster, at the cost of some write speed. A long log is also replaced right after opening, so crashing again and again does not add up.
 
@@ -324,6 +317,8 @@ Measured on a laptop: Intel Core Ultra 9 185H, WD SN740 NVMe, btrfs on dm-crypt.
 
 * **Disk format upgrades are one-way.** The disk tier reads existing `KIBANRN2` runs and writes `KIBANRN3` runs. Once new runs are written, older readers cannot open the store. Back up the closed store before upgrading. Experimental v3 files written before `857de12` use an incompatible checksum.
 
+* **Earlier versions, 0.2.0 included, may refuse a store that this one has written.** This happens once a write arrives with `Durability::Normal` while an older one is being synced, as the log then has a layout they do not know. They also cannot read its checkpoints, and replay the log instead.
+* **`low_memory` relies on the page cache.** Searches read the exact embeddings from a file. They get much slower if the kernel has no RAM left to cache it. Opening a store replays the log every time. With 100,000 memories that takes 2.4 s instead of 1.3 s, and up to 490 MiB of RAM until it is done.
 * **It is young.** All results come from one laptop, and there are no known production users. If you run [`tools/hotrace`](tools/hotrace) or [`tools/diskrace`](tools/diskrace) on other hardware, please [open an issue](https://github.com/aetosdios27/kiban-omega/issues) with what you get, whoever wins.
 * **Data larger than RAM is opt-in.** By default the ordered tier keeps its keys and values in memory. `cold_on_disk: true` keeps them on disk instead, at about 2.4 bytes of memory per key. There is no way back, merging needs up to twice the space, and a read panics if the disk fails or a file is damaged.
 * **Nothing outruns the disk.** When data arrives faster than the disk takes it, writers are slowed down. Most waits are short, but while loading the 1 GB test above the longest was between 0.13 and 0.35 s, depending on the run.

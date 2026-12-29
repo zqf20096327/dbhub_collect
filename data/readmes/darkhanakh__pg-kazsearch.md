@@ -42,10 +42,11 @@ SELECT ts_lexize('pg_kazsearch_dict', 'алмаларымыздағы');
 - `elastic/`, the Elasticsearch analysis plugin. The Java side is a Lucene `TokenFilter` that calls the Rust library over JNI.
 - `cli/`, the `kazsearch` command for stemming, tracing a parse, and benchmarking without a database.
 - `snowball/kazakh.sbl`, a dictionary-free Kazakh algorithm in the Snowball language, for engines that cannot load a native library.
+- `examples/rerank.py`, BM25 in PostgreSQL followed by a cross-encoder.
 - `examples/hybrid-search.sql`, BM25 with [pg_textsearch](https://github.com/timescale/pg_textsearch) and dense vectors with [pgvector](https://github.com/pgvector/pgvector) fused in one SQL statement.
 - `eval/`, the corpus loader, the human-judged query sets, the KazQAD and Kaz-RAG harnesses, and the scripts that produce every number and chart in this file.
 
-The latest release is [v2.3.0](https://github.com/darkhanakh/pg-kazsearch/releases/tag/v2.3.0) (July 2026). The numbers in this file are measured on `main`, which also carries the stemmer fixes from pull requests #8 and #10 and the `keyboard = restore` option. Those ship with the next release; until then, build from source to get them.
+[CHANGELOG.md](CHANGELOG.md) lists what each release changes. The numbers in this file are measured with the stemmer in v2.4.0, except where a section names another version.
 
 ## Quickstart
 
@@ -58,7 +59,7 @@ docker exec -it kaz psql -U postgres -c "CREATE EXTENSION pg_kazsearch;" \
     -c "SELECT to_tsvector('kazakh_cfg', 'мектептеріміздегі оқушылардың');"
 ```
 
-You should see `'мектеп':1 'оқушы':2`. Tags `16` and `17` exist for the other supported majors. The images and the `.deb` packages are built for amd64 only, so on Apple Silicon add `--platform linux/amd64` or build from source. For a table, add a generated `tsvector` column and a GIN index:
+You should see `'мектеп':1 'оқушы':2`. Tags `16`, `17` and `19` exist for the other supported majors. The images and the `.deb` packages are built for amd64 only, so on Apple Silicon add `--platform linux/amd64` or build from source. For a table, add a generated `tsvector` column and a GIN index:
 
 ```sql
 ALTER TABLE articles ADD COLUMN fts tsvector
@@ -321,6 +322,39 @@ CREATE INDEX ON articles USING bm25 ((title || E'\n' || body))
 
 [`examples/hybrid-search.sql`](examples/hybrid-search.sql) has the full schema and the one-statement RRF query. `just hybrid-up` starts PostgreSQL 18 with all three extensions on port 55439.
 
+### Tune b when passages have uneven lengths
+
+BM25 divides a score by the length of the document, and `b` sets how strongly. pg_textsearch uses `b` = 0.75 by default. The KazQAD passages are very uneven: the median is 25 words without stopwords, and a passage that answers a test question has a median of 115. With `b` = 0.75 the top 10 fills with short fragments (median 36 words). `just eval-ranking` changes only `b` (k1=1.2) and writes `eval/results/kazqad_ranking.json`:
+
+| KazQAD split | Stemmer | nDCG@10, b=0.75 | nDCG@10, b=0.3 | Difference (95% CI) |
+| --- | --- | --- | --- | --- |
+| test (n=1,929) | no stemming | 0.143 | 0.233 | +0.090 [+0.081, +0.099] |
+| test (n=1,929) | pg_kazsearch | 0.209 | 0.302 | +0.093 [+0.085, +0.103] |
+| validation (n=548) | no stemming | 0.148 | 0.238 | +0.090 [+0.074, +0.106] |
+| validation (n=548) | pg_kazsearch | 0.209 | 0.315 | +0.106 [+0.089, +0.124] |
+
+On the news articles, which have a median of 162 words, the same change shows no measurable effect: −0.007 [−0.021, +0.005] Recall@10 and +0.006 [−0.025, +0.038] MRR@10 on `gold_v2`. So set `b` when you split documents into passages, and keep the default for whole articles:
+
+```sql
+CREATE INDEX ON passages USING bm25 (text)
+    WITH (text_config = 'public.kazakh_cfg', b = 0.3);
+```
+
+Values below 0.3 score slightly higher on KazQAD (0.316 at `b` = 0.1 on the test split). They almost switch length normalisation off, so check them on your own data first.
+
+### Re-rank the top results with a cross-encoder
+
+A cross-encoder reads the question and one passage together and scores how well they match. It is too slow for a whole collection, so BM25 finds 50 candidates and the model reorders them. This is the largest gain measured in this file. `just eval-ranking` runs [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3), a multilingual model that we did not fine-tune, on the KazQAD test split (n=1,929, k1=0.9, b=0.4):
+
+| Stemmer | nDCG@10, BM25 | nDCG@10, re-ranked | Difference (95% CI) | Questions with a relevant passage in the top 50 |
+| --- | --- | --- | --- | --- |
+| no stemming | 0.219 | 0.363 | +0.144 [+0.131, +0.156] | 55% |
+| pg_kazsearch | 0.288 | 0.445 | +0.157 [+0.144, +0.171] | 70% |
+
+Stemming still matters after re-ranking, by +0.082 [+0.069, +0.096] nDCG@10, because the model can only reorder what BM25 finds.
+
+Scoring 50 passages took about 1.5 seconds per question on an Apple M4 Pro. [`examples/rerank.py`](examples/rerank.py) does the two steps against the `docs` table from the hybrid example.
+
 ### Kaz-RAG, a second independent benchmark
 
 [Kaz-RAG-search-benchmark](https://github.com/Tim2190/Kaz-RAG-search-benchmark) is a Kazakh retrieval benchmark by another author, with 300 queries over 8,370 Kazakh Wikipedia passages in three categories. `just eval-external` runs pg_kazsearch through the benchmark's own tokenizer, BM25 (k1=1.5, b=0.75), metrics, and bootstrap at commit `08bc105`, changing only the stemmer. The no-stemming run and the run with the benchmark's own stemmer reproduce its published nDCG@10 to the last digit (0.690 and 0.754), which is the check that the harness is theirs and not ours.
@@ -385,7 +419,7 @@ Measured with the v2.3.0 release of the plugin (`python3 eval/run_eval_es.py`, `
 | gold_v2 (human, n=132) | Recall@10 | 0.524 | 0.451 |
 | | MRR@10 | 0.669 | 0.569 |
 
-The Elasticsearch run has not been repeated on `main`, because the plugin build needs a JDK that the measurement machine lacks. The stemmer inside the plugin is the same Rust crate, so the PostgreSQL results in this section use the current stemmer, but the Elasticsearch numbers themselves are from v2.3.0.
+The Elasticsearch run has not been repeated since, because the plugin build needs a JDK that the measurement machine lacks. The stemmer inside the plugin is the same Rust crate, so the PostgreSQL results in this section use the current stemmer, but the Elasticsearch numbers themselves are from v2.3.0.
 
 ### Snowball algorithm
 
@@ -434,15 +468,15 @@ With `kazsearch_stem`, all three forms return the same 156 articles. On tengrine
 Download the `.deb` for your PostgreSQL major from [GitHub Releases](https://github.com/darkhanakh/pg-kazsearch/releases) and install it:
 
 ```bash
-curl -LO https://github.com/darkhanakh/pg-kazsearch/releases/latest/download/postgresql-18-pg-kazsearch_2.3.0_amd64.deb
-sudo dpkg -i postgresql-18-pg-kazsearch_2.3.0_amd64.deb
+curl -LO https://github.com/darkhanakh/pg-kazsearch/releases/latest/download/postgresql-18-pg-kazsearch_2.4.0_amd64.deb
+sudo dpkg -i postgresql-18-pg-kazsearch_2.4.0_amd64.deb
 ```
 
 Then, in psql, `CREATE EXTENSION pg_kazsearch;`.
 
 ### PostgreSQL in Docker
 
-`ghcr.io/darkhanakh/pg-kazsearch:18` (also `:17` and `:16`) is the official `postgres` image plus the extension:
+`ghcr.io/darkhanakh/pg-kazsearch:18` (also `:19`, `:17` and `:16`) is the official `postgres` image plus the extension:
 
 ```yaml
 services:
@@ -463,7 +497,7 @@ COPY --from=kazsearch /usr/share/postgresql/18/tsearch_data/kaz_* /usr/share/pos
 
 ### PostgreSQL from source
 
-You need a Rust toolchain, `cargo-pgrx` 0.20.1, and the server headers for your PostgreSQL major:
+You need Rust 1.99.1 or newer, `cargo-pgrx` 0.20.1, and the server headers for your PostgreSQL major:
 
 ```bash
 cargo install --locked cargo-pgrx --version "=0.20.1"
@@ -479,10 +513,10 @@ cp data/tsearch_data/kaz_stems.dict data/tsearch_data/kaz_stems.dict.verbs data/
 
 ### Elasticsearch
 
-Elasticsearch loads a plugin only on the exact version it was built for, so each release ships one ZIP per supported version (`8.17.0`, `8.17.10`, `8.18.8`, `8.19.18`). Each ZIP bundles the native library for linux/amd64 and linux/aarch64 and the lexicon:
+Elasticsearch loads a plugin only on the exact version it was built for, so each release ships one ZIP per supported version (`8.17.0`, `8.17.10`, `8.18.8`, `8.19.27`). Each ZIP bundles the native library for linux/amd64 and linux/aarch64 and the lexicon:
 
 ```bash
-bin/elasticsearch-plugin install https://github.com/darkhanakh/pg-kazsearch/releases/latest/download/analysis-kazsearch-2.3.0-es8.18.8.zip
+bin/elasticsearch-plugin install https://github.com/darkhanakh/pg-kazsearch/releases/latest/download/analysis-kazsearch-2.4.0-es8.18.8.zip
 ```
 
 The plugin registers the `kazsearch_stem` token filter:
@@ -525,7 +559,7 @@ For an Elasticsearch version that has no ZIP, build one. You need a Rust toolcha
 
 ```bash
 just es-native                                          # Rust cdylib into the plugin resources
-just es-build                                           # elastic/java/build/distributions/analysis-kazsearch-2.3.0.zip
+just es-build                                           # elastic/java/build/distributions/analysis-kazsearch-2.4.0.zip
 cd elastic/java && gradle bundlePlugin -PesVersion=8.18.8   # stamp a specific ES version
 ```
 
@@ -632,6 +666,7 @@ To reproduce the benchmarks, link or scrape the corpus into `data/corpus/article
 | `just es-load-corpus && just es-eval` | `eval/results/report_es.json` |
 | `just eval-snowball` | `eval/results/snowball.json` |
 | `just eval-prior` | `eval/results/prior_stemmers.json` |
+| `just eval-ranking` | `eval/results/kazqad_ranking.json` |
 | `python3 scripts/gen_readme_charts.py` | the PNG files in `docs/img/` |
 
 `just eval-kazqad`, `just eval-prior`, `just eval-external`, and `just eval-snowball` fetch what they need into `.cache/` on the first run. The KazQAD files are pinned by SHA-256, the Kaz-RAG checkout at commit `08bc105`, and the Snowball compiler at commit `6389c79`. `just eval-kazqad` needs `uv` and about 4 GB of memory.

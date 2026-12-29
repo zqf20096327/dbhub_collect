@@ -6,6 +6,8 @@ the network transport.
 
 ### Features
 * Familiar `Map`-like interface for manipulating entries
+* [Near caches](#near-caches) for repeated single-key and bulk reads
+* [Read-only Continuous Query Caches](#continuous-query-caches) for local reads of a filtered result
 * Cluster-side querying and aggregation of map entries
 * Cluster-side manipulation of map entries using `EntryProcessors`
 * Registration of listeners to be notified of map mutations
@@ -78,8 +80,10 @@ conversion for some operations. Serialization errors fail the operation without 
 
 POF supports single and bulk reads and writes, previous values, key listeners and selected query controls.
 Use JavaScript `number` for signed 32-bit integers, `bigint` for signed 64-bit integers,
-and fractional numbers for doubles. Strings, booleans, `Buffer` (Binary) and `Uint8Array`
-(byte array) are also supported. The POF bindings reject dates and decimals to avoid losing precision.
+and fractional numbers for doubles. Use `new pof.Float64(1)` when a whole number must be a
+Double. The [POF value guide](POF.md#values-and-keys) covers explicit widths, lists, maps,
+`Buffer` (Binary), typed arrays and indexed records. Dates and decimals remain unsupported
+as typed application inputs.
 
 Use `cache.encoded()` to exchange framed POF values. Keys still use the session's typed
 bindings. A `PofFrame` owns its bytes and checks a complete POF root without constructing
@@ -96,6 +100,8 @@ if (current !== null) console.log(current.toBuffer()) // independent copy
 
 A miss returns `null`. A framed POF null (`1564`) remains a frame. `set` returns the previous frame
 or `null` for an empty response. `getAll` omits missing keys and `setAll` takes a Map of frames.
+To cache reads locally, open a separate handle with `await frames.near({ maxBytes: 65536 })`.
+See [encoded near caching](POF.md#encoded-near-caching) for invalidation and ownership.
 Access requires POF format. The server can still convert values for a different storage serializer.
 See the [split-member checks](test/pof/README.md#measuring-binary-pass-through).
 
@@ -109,9 +115,77 @@ const count = await scores.aggregate(high, Aggregators.count())
 const values = await scores.values(high, new SafeComparator())
 ```
 
+### Range filters
+
+`Filters.between('age', 17, 21)` and `new filter.BetweenFilter('age', 17, 21)`
+include both endpoints. Each omitted flag defaults to `true`. The direct
+constructor previously excluded omitted bounds. To keep the old open interval,
+pass `false, false`. For ages 17 through 20, pass `true, false`.
+
+Use `bigint` bounds for POF Long fields, for example
+`Filters.between('balance', 42n, 100n)`.
+
+### Ordering query results
+
+JSON and POF support natural order, property extraction, reversal and tie breakers.
+For example, sort by ascending balance, then descending owner within a balance.
+
+```js
+const { ChainedComparator, ExtractorComparator, InverseComparator } = require('@oracle/coherence')
+const order = new ChainedComparator([
+  new ExtractorComparator('balance'),
+  new InverseComparator(new ExtractorComparator('owner'))
+])
+const rows = await accounts.entries(Filters.always(), order)
+```
+
+`new SafeComparator(false)` places nulls last in natural order. Pass a delegate
+as the first argument to wrap another ordering. The proxy sorts the results.
+Use a proxy with [the Java sorting fix](https://github.com/oracle/coherence/issues/228)
+for object properties and numeric ordering. Older proxies can compare serialized
+bytes, omit ties or reject property access.
+
+### Ordered indexes
+
+For range filters, use `await accounts.addIndex(Extractors.extract('owner'), true)`
+to index the extracted owner names in natural order. An optional third argument,
+such as `new SafeComparator()`, compares those names directly. A comparator that
+extracts `owner` again would try to read that property from each string.
+Specify a result comparator separately when you need sorted query results.
+
+### Streaming query results
+
+Use `streamKeys`, `streamEntries` or `streamValues` to read rows as they arrive.
+Each method accepts an optional filter (all entries by default) and an options
+object. Entries and values accept a server-side comparator. All three accept
+an `AbortSignal`.
+
+```js
+const options = { comparator: new SafeComparator(), signal: AbortSignal.timeout(5000) }
+for await (const score of scores.streamValues(high, options)) {
+  console.log(score) // Two keys with the same score produce two rows.
+}
+```
+
+The first read starts one RPC. The iterator uses the gRPC readable's bounded
+buffer and preserves the order and multiplicity of the rows the proxy sends.
+A terminal RPC error rejects iteration after earlier rows. Only normal
+exhaustion confirms success. Use `break` to stop early or abort the signal
+to cancel a pending read. The session request deadline includes connection
+readiness. There is no automatic replay.
+
+The existing `keys()`, `entries()` and `values()` methods keep their set
+semantics. Streaming cannot recover rows or errors omitted by an older proxy.
+
+### Additional POF controls
+
 The [POF control list](test/pof/README.md#supported-controls) covers comparisons,
 composite filters, property extraction, indexes, natural ordering and Count.
 Use `bigint` operands for Long fields. Unsupported controls reject the request locally.
+See [key and POF field extraction](POF.md#key-and-pof-field-extraction) for key queries,
+binary field projections and indexed updates.
+For vector-capable CE releases, see [native POF similarity search](POF.md#vector-search)
+for typed vectors, document chunks, distance algorithms and binary quantization indexes.
 POF supports key, all-entry and filtered map listeners. Use `Filters.event(predicate, mask)`
 to specify transitions explicitly. For an ordinary predicate, the client requests all
 matching event types. Lite subscriptions can share a full payload with other listeners.
@@ -267,6 +341,75 @@ await map.forEach((value, key) => console.log(key + ': ' + value))
 // prints all of the entries
 ```
 
+#### Near Caches
+
+Use `await cache.near()` to keep frequently read entries in memory. It opens
+an independent read handle on a `NamedCache` or `NamedMap`. The ordinary handle
+continues to send reads, writes and queries to the server. JSON and POF are
+supported. The only mode is `invalidate`.
+
+```js
+const scores = session.getCache('scores')
+const near = await scores.near({
+  mode: 'invalidate', maxEntries: 1000, maxBytes: 16 * 1024 * 1024,
+  ttlMillis: 60000, maxInFlight: 256
+})
+try {
+  const score = await near.get('Ada')
+  const team = await near.getAll(['Ada', 'Lin'])
+  const guest = await near.getOrDefault('Grace', 0)
+  console.log(score, team.size, guest, near.stats)
+} finally {
+  await near.close()
+}
+```
+
+The example shows the defaults. Limits are positive integers.
+
+- Creation waits for the server to acknowledge an all-entry lite listener.
+  Insert, update, delete and expiry events invalidate affected keys. A shared
+  listener can request full values. The near cache ignores event values.
+- `get` returns `null` on a miss. `getOrDefault` uses the default only on
+  absence. `getAll` returns only present keys, including stored nulls.
+  The cache retains neither misses, caller defaults nor failed responses.
+  Concurrent reads share pending requests and bulk reads fetch only missing keys.
+- The least recently used entries leave when either resident limit is reached.
+  For typed reads, `maxBytes` counts the ASCII key identity (cache prefix plus base64) and
+  encoded value bytes. Encoded POF handles count the two wire frames instead. Oversized rows are served without retention. Returned
+  values are decoded separately for each caller. JSON keys without a stable
+  wire identity bypass the near cache.
+- `maxInFlight` limits the number of keys in active fills per handle. Larger
+  bulk reads run in batches. The resident budget excludes outstanding requests,
+  caller results and JavaScript object overhead.
+- `ttlMillis` bounds the local lifetime from insertion. Hits do not extend it.
+  Expiration is checked on access and is independent of the server TTL.
+  A detected listener gap clears the front and reads bypass it until the
+  subscription is acknowledged again. Truncation also clears all entries.
+- Writes through the same session invalidate affected keys before dispatch
+  and again on completion, including conditional failures and timeouts.
+  This covers bulk operations, entry processors and encoded POF writes.
+  Clear, truncate and processors with unknown keys flush the whole front.
+  A write through another format of the same cache also flushes the front.
+- **Visibility is eventual.** Remote writes become visible as events arrive.
+  An overlapping read can still return an earlier value. Invalidation prevents
+  a delayed reply from warming the cache. A timed-out write may commit later,
+  and silent event loss can leave stale data until local expiration.
+  Use `scores.get(key)` for an authoritative read.
+- `close()` releases just this front and is safe to repeat. Release of the
+  backing handle, cache destruction and session close retire its fronts.
+  Reopening a cache with the same name starts with a fresh front.
+
+Each read of `near.stats` returns an immutable snapshot for this handle.
+`hits` and `misses` count eligible lookups per key, deduplicating stable
+keys within a bulk request. Joining an outstanding load counts as a miss.
+`bypasses` counts reads while the subscription is unavailable and JSON keys
+without stable identities. These reads do not count as misses.
+`evictions`, `expirations` and `invalidations` count resident entries
+removed by capacity, local TTL and invalidation respectively. Discarding
+a pending fill does not count as a removal. `residentEntries` and
+`residentBytes` use the same accounting as the limits above and drop to
+zero on close.
+
 #### Querying the Map
 
 Coherence provides a rich set of primitives that allow developers to create advanced queries against
@@ -308,6 +451,94 @@ await map.keys(Filters.arrayContains('hobbies', 'gardening'))
 await map.values(Filters.not(Filters.arrayContains('hobbies', 'gardening')))
 // [{name: "Fred Jones", age: 56, hobbies: ["racing", "golf"]}]
 ```
+
+#### Continuous Query Caches
+
+Use `await cache.view(predicate, options)` on a `NamedCache` or `NamedMap` to keep a
+filtered set of entries in memory. Creation waits for the server to acknowledge
+both subscriptions, return the initial query and reconcile changes observed
+during loading. The view captures the predicate once. The initial query, both
+subscriptions, repairs and replacement snapshots all use that same predicate.
+
+You can combine comparisons with `Filters.like`, `regex`, `present`, `contains`,
+`containsAny` and `containsAll`. For example,
+`Filters.like(Extractors.key(), 'order!_%', '!')` selects string keys starting
+with the literal prefix `order_`. Use identity, property or chained property
+extractors on values or keys. Direct [POF paths](POF.md#key-and-pof-field-extraction)
+such as `Extractors.pof(1, 'Long').fromKey()` require a POF session and POF storage.
+
+The view rejects method calls, multi-extractors, custom subclasses, event filters,
+paging and query-only key restrictions before subscribing. Ordinary backing
+queries retain their existing extractor support.
+
+```js
+const { Filters, Extractors } = require('@oracle/coherence')
+const scores = session.getCache('scores')
+const view = await scores.view(Filters.greater(Extractors.identity(), 10), {
+  maxEntries: 10000, maxBytes: 8 * 1024 * 1024, maxDirtyKeys: 1000
+})
+try {
+  view.on('reset', metrics => console.log('Reloading', metrics.lastCause))
+  view.on('state', metrics => console.log(metrics.state))
+  console.log(view.size, view.has('Ada'), view.get('Ada'))
+  for await (const [name, score] of view) console.log(name, score)
+} finally {
+  await view.close()
+}
+```
+
+- Reads are synchronous and local. `get` returns `undefined` for absence and
+  `null` for a present null. `has` distinguishes those cases. Changing a returned
+  key or value leaves the view unchanged. Write through the backing cache.
+- `view.entries()` and `for await ... of view` capture the current generation.
+  The first advance snapshots its row references. Ordinary updates leave this
+  iteration stable. A reset or close invalidates the iterator, so discard any
+  partial result and start a new iteration after `await view.whenReady()` succeeds.
+- **Consistency is eventual.** While `ready`, the view serves the last committed
+  data during ordinary repairs. An acknowledged write can precede its event.
+  `whenReady()` waits for a usable view and cannot guarantee read-your-writes.
+  Use a fresh server query when the result must reflect a completed write.
+- To repair the view, the client queries the server for up to 256 changed keys
+  at a time under one deadline. It stages all chunks before updating the view.
+  POF restrictions retain the type of each validated key, including numeric
+  width, signed zero, Binary and registered records. JSON restrictions use
+  strings, booleans and 32-bit integers. A batch containing another supported
+  JSON key uses one full filtered query and applies only the requested rows.
+- A detected event gap, truncate or repair failure withdraws the image. Reads
+  throw while `recovering`. The client rebuilds from the server and signals
+  `ready` after reconciliation. Events have no replay guarantee. Silent losses
+  can leave stale data until a reload. Set `verifyIntervalMillis` to opt into
+  periodic full reloads, which also interrupt reads.
+- Pass an `AbortSignal` as `signal` to cancel creation or close the view.
+  `close()` is idempotent and waits for cleanup. Other views and cache listeners
+  retain their subscriptions. Release, destruction and session close also end
+  the view. Reads throw and `whenReady()` rejects in `closed` and `failed`.
+
+By default a view allows 100,000 entries, 64 MiB of encoded working data and
+4,096 pending keys. `timeoutMillis` defaults to 30,000 for a synchronization
+or repair. Pending work exceeding its budget triggers recovery. Oversized
+resident results, exhausted retries or a synchronization timeout fail the
+view. Creation rejects if the initial load fails.
+
+`view.metrics` is a frozen snapshot. A `state` event carries a snapshot on
+each transition. A `reset` event carries the snapshot at the start of recovery.
+`view.ready` is shorthand for `view.state === 'ready'`.
+
+| Metric | Meaning |
+| --- | --- |
+| `state` | `ready`, `recovering`, `closed` or `failed` |
+| `residentEntries` | Published rows, zero while unavailable |
+| `residentBytes` | ASCII key identities including cache prefix and base64, plus encoded values |
+| `pendingKeys` | Distinct keys queued or in flight, counting a repeated key once |
+| `resyncCount` | Successful full reloads after the initial load |
+| `lastCause` | Most recent recovery trigger or capacity failure, initially `undefined` |
+
+The working byte budget also covers queued keys and staged rows. It excludes
+JavaScript object overhead, caller-owned copies and references retained by open
+iterators. Finish or break out of iterations promptly.
+
+See the runnable [JavaScript](test/view/example.js) and [TypeScript](test/view/example.mts)
+examples and [write churn comparison](test/view/README.md).
 
 #### Aggregation
 

@@ -23,7 +23,7 @@ It is especially useful in local and dev environments, where the schema changes 
 - **Sandbox.** Run test data through an empty copy of a data flow and see what every view does to it. Type, paste, generate or copy rows. Off by default. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox)
 - **MCP server for AI agents.** Let an agent explore your schema, data lineage, table stats and differences between two databases. Read-only, and off by default. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/MCP-Server)
 - **Search.** Find tables and columns, fields of `Nested` columns and values of `Enum` columns with `Ctrl+F`.
-- **Nested and Enum columns.** Expand them into a row per field or value, at any depth. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage#nested-and-enum-columns)
+- **Nested, Tuple and Enum columns.** Expand them into a row per field or value, at any depth. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage#nested-tuple-and-enum-columns)
 - **Live table stats.** Check size, rows, parts and last modified on demand, or the refresh state of refreshable materialized views.
 - **Multiple environments.** Switch between several databases, on the same or different servers.
 - **Secure connections.** Connect over TLS with a public or private certificate authority, with mutual TLS, or with a client certificate login. Optional. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections)
@@ -156,6 +156,8 @@ npm run down         # stops and removes the whole dev project: ClickHouse and a
 
 `local:up` and `release:up` use different ports, so both can run at the same time to compare. `dev:up` leaves ClickHouse running after you stop the dev server; `npm run down` removes it.
 
-To test a specific published version, set `CH_FLOW_VERSION` first, e.g. `CH_FLOW_VERSION=0.5.0` (PowerShell: `$env:CH_FLOW_VERSION = '0.5.0'`).
+To test a specific published version, set `CH_FLOW_VERSION` first, e.g. `CH_FLOW_VERSION=1.0.0` (PowerShell: `$env:CH_FLOW_VERSION = '1.0.0'`).
+
+To find your way around the code, start with [One schema model, built by own ClickHouse parser](docs/adr/0001-schema-model.md): it explains how ch-flow reads a schema and where to look for what.
 
 Before opening a PR run `npm test`, `npm run lint` and `npm run typecheck`.

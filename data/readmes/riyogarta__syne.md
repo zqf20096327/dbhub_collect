@@ -835,6 +835,14 @@ All configuration lives in the `config` table. Change via conversation or `updat
 | `memory.guard_enabled` | `true` | Memory guard on/off (`/guard`) |
 | `citation.enabled` | `true` | Citation check on/off (`/citation`) |
 | `security.keep_rejected_drafts` | `false` | Keep rejected drafts in `turn_stats.rewrites.rejected` (`/drafts`) |
+| `chess.opponent` | `"off"` | Chess opponent: `off`, `model` or `stockfish` (`/chess`; Stockfish: `sudo apt install stockfish`) |
+| `chess.level` | `5` | Stockfish level 1-20: 1-19 = Elo 1350-3150 (+100 per level), 20 = full strength (`/chess`) |
+| `chess.analysis` | `true` | Analysis and comment after every move on/off (`/chess`) |
+| `chess.undo` | `false` | Undo on request on/off (`/chess`) |
+| `chess.judge_depth` | `18` | Stockfish depth for judging moves and analyse (8-30) |
+| `chess.threads` | `0` | Stockfish threads, 0 = auto (half the cores, max 4) |
+| `chess.hash_mb` | `128` | Stockfish hash in MB |
+| `chess.max_time` | `3` | Stockfish seconds per move at level 20 (levels 1-19: 1 s) |
 | `kg.extract_enabled` | `true` | Background KG extraction on/off (`/kgextract`) |
 | `abilities.self_modification_enabled` | `false` | Ability creation by Syne (`/createability`) |
 

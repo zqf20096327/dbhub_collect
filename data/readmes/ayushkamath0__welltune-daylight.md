@@ -1,6 +1,6 @@
 # WellTune
 
-**[Open WellTune](https://welltune-daylight.vercel.app)** · Create an account, sign in or try the isolated 45-minute demo
+**[Open WellTune](https://welltune-daylight.vercel.app)** · Try the isolated 45-minute sample week first. No account required.
 
 [![Verify WellTune](https://github.com/ayushkamath0/welltune-daylight/actions/workflows/verify.yml/badge.svg)](https://github.com/ayushkamath0/welltune-daylight/actions/workflows/verify.yml)
 
@@ -11,6 +11,10 @@ A full-stack wellness app for short guided routines. Choose a focus and a time b
 ![Today with Morning quiet and the weekly practice calendar](docs/desktop.png)
 
 **Engineering highlight** — A composite MySQL index reduced median trial p95 by **90–91%** for a weekly query across two local runs on 100,000 synthetic records. [See the method, query plans and raw samples](docs/benchmarks.md).
+
+**Ownership** · The academic team built the original app. I worked on registration validation and startup reliability. This later portfolio release adds isolated demos and practice snapshots. See the detailed credits below.
+
+**Practice recovery** · Closing the player cancels only an unfinished practice. After an interrupted save, retry the same check-in or close to check its status. Completed history requires explicit journal deletion. Local validation passed 37 Node tests with disposable MySQL and eight browser runs across two access modes. [Regression tests](tests/core.test.mjs) · [Browser fault injection](tools/browser.mjs). The earlier release evidence below retains its original counts.
 
 ## Personal accounts
 

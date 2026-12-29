@@ -9,7 +9,7 @@ A database client for the terminal and the desktop, with a broker that lets AI a
 
 ![DBCrust desktop app: schema explorer, SQL editor and results](docs/public/screenshots/gui-query.png)
 
-**Works with** PostgreSQL, MySQL/MariaDB, SQLite, ClickHouse, MongoDB, Elasticsearch, Redis/Valkey, SQL Server, Amazon Redshift, libSQL/Turso, InfluxDB and White Dragon, plus Parquet, CSV and JSON files. DuckDB, S3, DynamoDB and CloudWatch Logs are available when you [build from source](https://clement-tourriere.github.io/dbcrust/user-guide/development/#build-features).
+**Works with** PostgreSQL, MySQL/MariaDB, SQLite, ClickHouse, MongoDB, Elasticsearch, Redis/Valkey, SQL Server, Amazon Redshift, libSQL/Turso, InfluxDB and White Dragon, plus Parquet, CSV and JSON files. DuckDB, Oracle, S3, DynamoDB and CloudWatch Logs are available when you [build from source](https://clement-tourriere.github.io/dbcrust/user-guide/development/#build-features).
 
 ## Install
 
@@ -116,7 +116,7 @@ Everything else is in the [documentation](https://clement-tourriere.github.io/db
 
 ## Development
 
-With [mise](https://mise.jdx.dev/) and Rust 1.94 or later:
+With [mise](https://mise.jdx.dev/) and Rust 1.94 or later (1.99 for the desktop app):
 
 ```bash
 mise install

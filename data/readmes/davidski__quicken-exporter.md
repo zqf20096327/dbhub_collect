@@ -1,0 +1,273 @@
+# Quicken exporter
+
+> Create a [SQLite](https://www.sqlite.org/) database from your Quicken Classic
+> for Windows data, giving you free (as in speech) access to your data.
+
+I've been a Quicken user for over 30 (!) years and have a truly stupid amount of
+data in the program. Getting access to it in a form I can analyze and blend with
+other data sources has long been a goal of my recovering data scientist persona.
+
+With your data in SQLite, you can explore it in your browser, write your
+own queries, build custom reports, import it into other financial programs, or
+ask an AI agent questions about your finances.
+
+![The year-in-review deck cycling through its slides: spending, top categories and payees, taxes, portfolio return and holdings for a sample household](docs/images/wrapped.gif)
+
+*The year-in-review deck, showing a sample household's export.*
+
+## Features
+
+The exporter captures the following data from your Quicken QDF file:
+
+- **Transactions** - Spending and investment transactions, splits, categories,
+  tags, notes, flags, and attachment details (the attachment files
+  themselves with `-ExportAttachments`).
+- **Accounts** - Account subtypes, IRA designations, tax-deferred and single
+  mutual fund flags, credit card limits, reconciliations, and balance history.
+- **Investments** - Securities with types, asset classes, CUSIPs, price
+  history and settings such as average cost. Cost basis, lot-to-sale matches
+  and open lots, for realized and unrealized gains by lot.
+- **Categories** - Category groups and tax-line assignments, with tax-line
+  labels from the `TAX.SCD` file in your Quicken installation.
+- **Budgets** - Calendar-year and fiscal-year budgets, including custom start
+  months and the category group each budget line belongs to.
+- **Loans** - Lender, original balance and term, rate and payment history,
+  the saved payment split, and the linked payment schedule.
+- **Scheduled transactions** - Bills, deposits, and transfers from Bills &
+  Income.
+- **Paychecks** - Saved paycheck definitions.
+- **Reports** - Saved report definitions.
+
+You can rerun exported saved reports to produce TSV, CSV, or XLSX output (see
+[reproduce a saved report](#reproduce-a-saved-report)).
+
+You can also export data from the deprecated (but still working) Quicken
+Home Inventory into a standalone SQLite database.
+
+[Validation](docs/validation.md) documents a check of the export against a
+test data file with known contents.
+
+## Getting started
+
+### Requirements
+
+- A Windows 10 or 11 host with Quicken installed (both include the .NET
+  Framework 4.x the helpers need).
+- `uv` (for example, `winget install --id=astral-sh.uv --exact`).
+- Windows PowerShell 5.1, included with Windows. The scripts have been
+  reviewed for PowerShell 7 compatibility but not yet tested on it.
+
+### Quick install from the latest release
+
+The bundle includes several precompiled x86 helpers. Run them only if you trust
+the code and release process, or build them yourself from a
+[source checkout](#running-from-a-source-checkout). The accompanying SHA-256
+detects download mismatches. It does not prove the helpers match the published
+source.
+
+> [!WARNING]
+> Each export replaces any existing database at the `-OutputSqlite` path.
+
+Download the [latest release](https://github.com/davidski/quicken-exporter/releases/latest),
+extract it to a stable location, import the module, and run an export. To
+check the download before extracting it, run
+`(Get-FileHash .\qdf-export-bundle.zip).Hash` after downloading and compare the
+result with the hash in `qdf-export-bundle.zip.sha256` on the release page.
+
+```powershell
+Invoke-WebRequest -OutFile .\qdf-export-bundle.zip `
+  -Uri https://github.com/davidski/quicken-exporter/releases/latest/download/qdf-export-bundle.zip
+Expand-Archive -LiteralPath .\qdf-export-bundle.zip -DestinationPath C:\Tools
+Import-Module 'C:\Tools\QdfExport\QdfExport.psd1'
+Export-QdfFinancial -QdfPath 'C:\path\to\QData.QDF' `
+  -OutputSqlite 'C:\path\to\quicken.sqlite'
+```
+
+You now have a SQLite database containing your Quicken data.
+[Explore it in your browser](#browser-dashboard),
+[run your own queries](#roll-your-own-queries), or
+[connect an AI agent](#using-ai-agents).
+
+For password-protected files, date ranges, attachment files
+(`-ExportAttachments`) and other settings, see
+[export options](docs/export-options.md).
+
+### Running from a source checkout
+
+From the repository root, run the PowerShell wrapper:
+
+```powershell
+.\scripts\windows\Export-QdfFinancial.ps1 `
+  -QdfPath 'C:\path\to\QData.QDF' `
+  -OutputSqlite .\output\quicken.sqlite
+```
+
+This reads `C:\path\to\QData.QDF` and writes `output\quicken.sqlite`.
+
+The wrapper compiles the C# helpers from `scripts/windows` on demand. This
+uses the .NET Framework compiler included with Windows, so no additional installs
+are needed.
+
+## Explore your data
+
+### Browser dashboard
+
+![Spending tab of the browser dashboard, showing monthly outflows for a sample household](docs/images/dashboard.png)
+
+*The browser dashboard, from the same export.*
+
+Open `demos\dashboard.html` in your installed bundle (for example
+`C:\Tools\QdfExport\demos\dashboard.html`) in a browser.
+Click **Choose SQLite export** and select the SQLite file you created, such
+as `output\quicken.sqlite`. All analysis happens only in your browser. The
+database is never uploaded or saved by the dashboard. Select the file again
+after making a new export to refresh the dashboard. From a source checkout,
+open [`demos/dashboard.html`](demos/dashboard.html) instead.
+
+The same folder has a year-in-review deck (`wrapped.html`), open tax lots and
+realized gains (`lots.html`) and a register view (`register.html`). To use
+the pages on another computer, copy the whole `demos` folder, including
+`vendor`. See [`demos/`](demos/README.md) for details.
+
+![Checking register for a sample household, with running balances and an expanded paycheck split](docs/images/register.png)
+
+*The register view for a sample household.*
+
+### Load it into another app
+
+Scripts in [`integrations/`](integrations/README.md) convert your export into
+other self-hosted personal finance apps. They are experimental and best-effort:
+checked against real and synthetic data, but not in depth, so expect some
+adjustment for your file.
+
+### Roll your own queries
+
+The export is a plain SQLite file, so any client built on SQLite 3.37 or later
+works: the `sqlite3` shell, DB Browser for SQLite, DuckDB, or Python's built-in
+`sqlite3` module.
+Open it read-only (`sqlite3 -readonly quicken.sqlite`) so a stray statement
+can't change it. The next export replaces the file anyway.
+
+[docs/sqlite-schema.md](docs/sqlite-schema.md) describes every table and view,
+the conventions to know before writing your own queries (exact money columns,
+splits, joins), and example queries.
+[docs/export-scope.md](docs/export-scope.md) lists Quicken data the export
+leaves out on purpose.
+
+### Reproduce a saved report
+
+You can rerun many Quicken saved reports, including Net Worth, Transaction,
+Spending by Category and Capital Gains, against the export. `Get-QdfReport`
+lists your saved reports and `Export-QdfReport` writes one as TSV, CSV or XLSX:
+
+```powershell
+Import-Module 'C:\Tools\QdfExport\QdfExport.psd1'
+Get-QdfReport -Database C:\Exports\quicken.sqlite
+Export-QdfReport `
+  -Database C:\Exports\quicken.sqlite `
+  -Output C:\Exports\report.tsv `
+  -Report 'Grocery expenses'
+```
+
+See [saved reports](docs/saved-reports.md) for the supported report types,
+their limitations, and the Python script for other platforms.
+
+### Using AI agents
+
+AI agents may send your financial information to their providers, even when
+they open the database read-only. Check what your agent shares before giving
+it access to your export.
+
+The [`quicken-sqlite-query` skill](skills/quicken-sqlite-query/SKILL.md) helps
+agents query your export read-only.
+
+Install the query skill globally with the [Skills CLI](https://skills.sh/docs/cli):
+
+```sh
+npx skills add davidski/quicken-exporter --skill quicken-sqlite-query --global
+```
+
+After installing the skill, set `QUICKEN_DB_PATH` to your export's path, or
+give the path in your request. Then try a question like this:
+
+> How has my spending on groceries changed over the last five years?
+
+Update or remove it later with `npx skills update --global` or
+`npx skills remove --global quicken-sqlite-query`.
+
+## Additional workflows
+
+### Schedule exports and update releases
+
+To run the export as a Windows scheduled task, including for a protected QDF
+or a network-share destination, and to update the installed bundle, see
+[docs/scheduled-exports.md](docs/scheduled-exports.md).
+
+### Home Inventory
+
+Export a QHI file to SQLite:
+
+```sh
+uv run --script scripts/export_qhi_sqlite.py \
+  "/path/to/your/QHI.IDB" "/path/to/home_inventory.sqlite"
+```
+
+[docs/qhi-sqlite-schema.md](docs/qhi-sqlite-schema.md) describes the output.
+
+### Other export inputs
+
+To convert an extraction kept with `-KeepExtraction` on another platform, or to
+read an already-decrypted QDF with no Windows host, see
+[docs/other-inputs.md](docs/other-inputs.md).
+
+## How it works
+
+1. The PowerShell module makes a temporary copy of your QDF. The exporter
+   works only on that copy. Quicken's libraries never open your original file.
+   Opening the copy can modify it even when you make no edits or save: Quicken
+   performs routine housekeeping and can make other changes, including to
+   scheduled-transaction links.
+2. Small C# helpers load the libraries of your installed Quicken, so Quicken
+   itself reads the snapshot, and write its records and streams to an
+   extraction directory. This is why the export needs Windows and Quicken,
+   and why the helpers are 32-bit, like Quicken.
+3. Python decodes those records, following the layouts in the
+   [Quicken QDF format](https://github.com/davidski/quicken-qdf-format)
+   reference. It writes the decoded records to a SQLite database shaped for
+   analysis. This step runs on any platform (see
+   [Other export inputs](docs/other-inputs.md)).
+
+Home Inventory is simpler: a Python script reads the `QHI.IDB` file directly,
+on any platform.
+
+See [docs/sqlite-schema.md](docs/sqlite-schema.md) for the financial schema and
+[docs/qhi-sqlite-schema.md](docs/qhi-sqlite-schema.md) for Home Inventory.
+
+## Not supported
+
+- Follow-up alert dates (Quicken stores them outside the QDF).
+- Detailed loan-payment and net-paycheck budget calculations.
+- Quicken for Mac. QMac uses an encrypted SQLite DB.
+  [quicken-mac-mcp](https://github.com/dweekly/quicken-mac-mcp) may help connect
+  it to AI agents and other tools. I have no affiliation with the Mac MCP project.
+
+## AI disclosure
+
+AI does a lot of the work here, especially the tedious scripts and Windows
+particulars. I work with the agents to keep the slop down, review their work,
+and validate the results. While these are tools I use myself, YMMV. Always
+keep backups.
+
+## Contact
+
+Use [issues](https://github.com/davidski/quicken-exporter/issues) for questions,
+bugs, and feature requests so others can benefit. Email
+[code@deadheaven.com](mailto:code@deadheaven.com) about private or sensitive
+matters. Never post your financial information to GitHub!
+
+## License and boundaries
+
+This project helps licensed Quicken users access their own data. It does not
+redistribute Quicken software or bypass licensing or access controls. Quicken
+is a trademark of Quicken Inc. This project is not affiliated with or endorsed
+by Quicken Inc. See [LICENSE](LICENSE).

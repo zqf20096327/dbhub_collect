@@ -25,6 +25,16 @@
 
 </div>
 
+**首次试用**只需 Git 和 Docker Compose。运行下面的命令，等服务就绪后[登录并创建第一张工单](#创建第一张工单)。环境要求、ZIP 安装和端口冲突处理见[快速开始](#快速开始)。
+
+```bash
+git clone https://github.com/heidsoft/itsm.git
+cd itsm
+docker compose -f docker-compose.dev.yml up -d --build --wait --wait-timeout 420
+```
+
+打开[本地登录页](http://localhost:3000/login)，使用开发账号 `admin` 和密码 `dev12345678!`。仅限本机试用。
+
 ## 社区信号
 
 <p align="center">
@@ -106,21 +116,21 @@
 
 | 能力域 | 状态 | 说明 |
 |:---|:---:|:---|
-| 工单与事件 | 可用 | 状态流转、分派、SLA、BPMN 绑定、租户隔离已完整。工作台保留领域原始状态，按生命周期阶段筛选列表及总数（见 `TestQueryPhaseFilterSkipsDomainsWithoutMatchingStatuses`）。审批限定本人当前级别的待办（见 `TestTicketApprovalOwnershipRoutes`） |
+| 工单与事件 | 可用 | 状态流转、分派、SLA、BPMN 绑定、租户隔离已完整。工作台保留领域原始状态，按生命周期阶段筛选列表及总数；审批限定本人当前级别的待办（验收锚点见[测试矩阵](./docs/quality/test-coverage-matrix.md)） |
 | 工单类型与动态表单 | 可用 | 自定义字段、表单 Preset、Workflow/SLA 绑定 |
 | 变更管理 | 可用 | 风险评估、审批链、回滚清单、PIR；提交门禁已收口（关键 CI/开放事件强制 high 风险等级 + 窗口冲突拦截）；审批主链路已原子化，会签/阈值/多级链在审批端点真实生效（未达阈值返回 pending），终态流转与审批链收口同事务；实施结果可如实记录（失败入口 + 失败/回滚原因必填并落 `outcomeNote`，PIR 仅对 completed/rolled_back/failed 开放）；失败可回退可验证——回滚清单逐项确认（done/skipped/failed + 备注/确认人/时间），未确认完所有步骤不许标记已回滚，实施开始后清单锁定；支持按创建人所属部门匹配已部署的 BPMN 流程 |
-| 问题与 Known Error | 可用 | 根因分析、临时方案、关联事件、SLA（与工单/事件同一引擎）、评论、知识沉淀及评审结果回显（见 `TestProblemKnowledgeRouteContract`） |
-| 服务目录与请求 | 预览 | 待我审批支持跨页查询与重试，履约统计使用服务端总数。目录管理、请求审批、服务任务，审批队列支持跨页处理，人工服务支持开始履约和确认交付（见 `ServiceQueue.test.tsx`、`TestManualDeliveryDetailAndStatus`）；审批由 BPMN 唯一编排（三级审批网关 + 审批计划变量），免审批目录项直接履约；审批入口按当前节点审批人集合门控，非本级审批人看不到审批按钮；交付链路已收口「失败即终态」——执行权原子领取（重复执行 409 不再二次交付）、失败可重试（尝试次数封顶 5 次）、可人工判定并留痕；交付已接阿里云 ECS 真实 Provider（租户凭据库 `secret://` 引用，未配置即失败关闭），目前仅覆盖 ECS，中途失败的回滚补偿尚未实现 |
+| 问题与 Known Error | 可用 | 根因分析、临时方案、关联事件、SLA（与工单/事件同一引擎）、评论、知识沉淀及评审结果回显（验收锚点见[测试矩阵](./docs/quality/test-coverage-matrix.md)） |
+| 服务目录与请求 | 预览 | 待我审批支持跨页查询与重试，履约统计使用服务端总数。目录管理、请求审批、服务任务，审批队列支持跨页处理，人工服务支持开始履约和确认交付（验收锚点见[测试矩阵](./docs/quality/test-coverage-matrix.md)）；审批由 BPMN 唯一编排（三级审批网关 + 审批计划变量），免审批目录项直接履约；审批入口按当前节点审批人集合门控，非本级审批人看不到审批按钮；交付链路已收口「失败即终态」——执行权原子领取（重复执行 409 不再二次交付）、失败可重试（尝试次数封顶 5 次）、可人工判定并留痕；交付已接阿里云 ECS 真实 Provider（租户凭据库 `secret://` 引用，未配置即失败关闭），目前仅覆盖 ECS，中途失败的回滚补偿尚未实现 |
 | CMDB | 可用 | 类型列表使用 `cmdb:read`，新建和编辑另需 `cmdb:write`，删除另需 `cmdb:delete`（见 `cmdb-types/__tests__/permissions.test.tsx`）。CI 类型、配置项、关系、拓扑、影响分析。关系页支持服务端搜索根配置项（见 `relationships-search.test.tsx`） |
-| CMDB 云发现 | 预览 | 发现缓存按租户和用户隔离，认证后刷新配置项。云资源核对页列出达到连续缺失阈值的配置项供人工复核（`TestReconciliationRetirementReview`），系统不会自动退役。 数据认证支持[周期排期与验收](./docs/operations/cmdb-certification.md)、按租户与类型去重、逾期筛选和确认历史。PostgreSQL 并发回归见 `TestCertificationSchedulerPostgres`，仍需真实租户签字。 阿里云/腾讯云/AWS/火山引擎/K8s 五类资源自动发现，差异落云资源后按云服务类型回写配置项（表外类型显式跳过、必填属性凑不齐时转人工补全、资源失联只标同步滞后不改生命周期）；覆盖水位线：中断 scope 断点续扫、缺失判定按窗口水位线（补采不误退役）、连续失败自动重置；主流云 API 无修改时间过滤，增量体现为覆盖进度推进；真实账号验收待做 |
-| BPMN 与审批 | 预览 | 实例按业务键和状态统计（见 `TestInstanceStatsScopedBusinessKey`）。手动发起人取自登录身份（见 `TestStartProcess_AuthenticatedStarterIsImmutable`）。多版本定义、按版本读写人工审批配置与 SLA（见 `TestDesignerVersionConfiguration`）、实例、任务、变量、执行历史；审批是 BPMN 唯一编排（业务侧无直批通道），三级审批网关 + 审批计划变量驱动，会签/阈值/多级链在审批端点真实生效；审批资格由后端判定并随响应下发，前端据此决定是否渲染审批入口，越权者拿不到可点击的审批按钮 |
+| CMDB 云发现 | 预览 | 发现缓存按租户和用户隔离，认证后刷新配置项。云资源核对页列出达到连续缺失阈值的配置项供人工复核，系统不会自动退役。 数据认证支持[周期排期与验收](./docs/operations/cmdb-certification.md)、按租户与类型去重、逾期筛选和确认历史。PostgreSQL 并发回归已覆盖，仍需真实租户签字。 阿里云/腾讯云/AWS/火山引擎/K8s 五类资源自动发现，差异落云资源后按云服务类型回写配置项（表外类型显式跳过、必填属性凑不齐时转人工补全、资源失联只标同步滞后不改生命周期）；覆盖水位线：中断 scope 断点续扫、缺失判定按窗口水位线（补采不误退役）、连续失败自动重置；主流云 API 无修改时间过滤，增量体现为覆盖进度推进；真实账号验收待做 |
+| BPMN 与审批 | 预览 | 实例按业务键和状态统计。手动发起人取自登录身份。多版本定义、按版本读写人工审批配置与 SLA、实例、任务、变量、执行历史；审批是 BPMN 唯一编排（业务侧无直批通道），三级审批网关 + 审批计划变量驱动，会签/阈值/多级链在审批端点真实生效；审批资格由后端判定并随响应下发，前端据此决定是否渲染审批入口，越权者拿不到可点击的审批按钮 |
 | SLA | 可用 | 策略、截止时间、预警、违规统计 |
-| 知识与 RAG | 预览 | 知识搜索区分无结果与服务降级，历史事件按事件权限和数据范围检索（见 `TestIncidentSearchUsesIncidentScope`）、文章管理、评审分页与版本冲突保护（见 `TestStaleReviewCannotPublishOrAppendHistory`）、关键词/向量检索、问答降级、问题→知识沉淀（`POST /problems/:id/knowledge`，草稿进评审流）、发布门禁（未过评审不可发布，通过即入检索、驳回即出检索） |
-| AI 辅助 | 预览 | 单次流式请求中重复的工具调用 ID 复用首次回执。LLM Gateway、分诊、摘要、RAG。会话按租户与用户隔离，Agent 复核和工具调用有权限检查，见 `TestChatContinuationOwnership` 和 `TestAgentChatRejectsInvalidOrUnlistedTools` |
+| 知识与 RAG | 预览 | 知识搜索区分无结果与服务降级，历史事件按事件权限和数据范围检索、文章管理、评审分页与版本冲突保护、关键词/向量检索、问答降级、问题→知识沉淀（`POST /problems/:id/knowledge`，草稿进评审流）、发布门禁（未过评审不可发布，通过即入检索、驳回即出检索） |
+| AI 辅助 | 预览 | 单次流式请求中重复的工具调用 ID 复用首次回执。LLM Gateway、分诊、摘要、RAG。会话按租户与用户隔离，Agent 复核和工具调用有权限检查（验收锚点见[测试矩阵](./docs/quality/test-coverage-matrix.md)） |
 | 通知与连接器 | 预览 | 探测失败可重试，未知状态单独显示。站内通知、投递审计、渠道诊断（通知已达可用）；飞书/企微/钉钉连接器均已实现（预览，部署就绪由 READY 环境变量申报） |
 | 应用市场与扩展交付 | 可用 | 商品目录、版本行与上下架；连接器与技能是可交付类型，技能安装按版本行 `skill://<技能码>` 激活本进程已注册的运行时技能，装不上即 `status=failed` 并给出可用技能码而不是假成功；`POST /marketplace/items/:id/upgrade` 承担升级与回滚（目标版本可点名、更旧即回滚、升级前按目标版本复核依赖、运行态起不来保持原版本），界面侧以弹窗列出该商品已发布版本供选择并写明「从 vX 变更为 vY」后二次确认，换版本会重新装载运行态；`auto_upgrade` 是可生效的显式开关并由 worker 周期执行；`GET /marketplace/dependency-status` 逐条复核存量安装的前置依赖，缺版本声明的存量商品单列 `declaration_missing` 不并入健康；**插件（plugin）暂不交付**——平台没有宿主运行时，安装/升级返回 `501`、上架返回 `400`；技能随发布分发，制品仓库/签名校验/沙箱执行尚未实现 |
-| RBAC/多租户 | 可用 | 角色权限、独立只读权限目录、部门操作权限、租户分页与筛选、Endpoint ACL、租户隔离、审计日志（见 `admin-access-flows.test.tsx`、`TestTenantAdminListHonorsFiltersAndPagination`） |
-| 报表与运营 | 预览 | 服务质量总览按租户和用户隔离缓存。SLA 与事件局部指标、Dashboard；管理者统一视图 `GET /reports/service-quality` 单请求聚合 KPI/SLA/满意度/趋势与工单/问题/变更统计（行级 tenant/own 口径），报表中心顶部总览已接入，窗口 30/60/90 天可切换。工单分析与预测导出记录范围、行数和 SHA-256，审计失败则阻止下载 (`TestReportArtifact`)。预测导出使用历史数据规则估算，置信度未经校准 |
+| RBAC/多租户 | 可用 | 角色权限、独立只读权限目录、部门操作权限、租户分页与筛选、Endpoint ACL、租户隔离、审计日志（验收锚点见[测试矩阵](./docs/quality/test-coverage-matrix.md)） |
+| 报表与运营 | 预览 | 服务质量总览按租户和用户隔离缓存。SLA 与事件局部指标、Dashboard；管理者统一视图 `GET /reports/service-quality` 单请求聚合 KPI/SLA/满意度/趋势与工单/问题/变更统计（行级 tenant/own 口径），报表中心顶部总览已接入，窗口 30/60/90 天可切换。工单分析与预测导出记录范围、行数和 SHA-256，审计失败则阻止下载。预测导出使用历史数据规则估算，置信度未经校准 |
 
 > **成熟度说明**：**可用** = 核心功能完整，可进入生产验收；**预览** = 功能已实现但仍在打磨，生产使用前请评估限制条件。详细限制和验收要点见各模块文档。
 
@@ -244,12 +254,28 @@ make dev-seed-demo   # 幂等，可重复执行
 
 ### 本机热更新开发
 
-Docker 提供 PostgreSQL 和 Redis，本机运行 Go 与 Next.js：
+修改源码时使用此模式。准备好 Make、Go 1.26.12、Node.js 22 及以上版本和 npm。如果之前启动了整套 Docker 环境，先运行 `make dev-stop` 释放 8090 和 3000 端口，已有数据会保留。两个终端都从仓库根目录开始。
 
 ```bash
+# 终端一
 make dev-start-local
-make dev-status
+make dev-run-api
 ```
+
+```bash
+# 终端二
+cd itsm-frontend
+npm ci --legacy-peer-deps
+ITSM_BACKEND_URL=http://127.0.0.1:8090 npm run dev -- --hostname 127.0.0.1
+```
+
+如果锁文件指定的镜像站下载超时，可在 `itsm-frontend` 目录用下面的命令重试安装。它只对本次安装使用 npm 官方源。
+
+```bash
+npm ci --legacy-peer-deps --prefer-offline --registry=https://registry.npmjs.org --replace-registry-host=always --fetch-timeout=600000
+```
+
+第一步会等待 PostgreSQL、Redis 和初始化任务完成。后端从 Compose 读取数据库和缓存实际映射的端口。[就绪接口](http://127.0.0.1:8090/api/v1/readyz) 返回 `"ready":true` 后，打开[登录页](http://127.0.0.1:3000/login)。Next.js 会自动刷新，修改 Go 代码后需重新运行 `make dev-run-api`。停止时在两个终端分别按 Ctrl+C，再从根目录运行 `make dev-stop`。
 
 本机模式、PostgreSQL 17/pgvector 和代理排查见[本地开发命令](./docs/dev-commands-reference.md)。
 
@@ -276,7 +302,7 @@ docker compose -f docker-compose.dev.yml \
 
 ### API 调用示例
 
-所有 API 返回统一格式 `{ code: number, message: string, data: any }`。
+准备 Bash、curl 和 jq，在本机开发环境执行。每次运行会创建一张工单和一条变更草稿。复制输出中的 `ticketNumber`，就能在工单列表中查找并继续处理。
 
 ```bash
 (
@@ -291,7 +317,7 @@ curl -fsS -X POST http://localhost:8090/api/v1/auth/login \
 
 # 登录响应不向 JavaScript 暴露 access token。
 # 写操作还需要双提交 CSRF token；以下示例需要 jq。
-CSRF_TOKEN=$(curl -s -b "$cookies" -c "$cookies" \
+CSRF_TOKEN=$(curl -fsS -b "$cookies" -c "$cookies" \
   http://localhost:8090/api/v1/csrf-token | jq -er '.data.csrfToken')
 
 # 2. 按编码查找当前租户的「其他工单」类型
@@ -299,7 +325,7 @@ TICKET_TYPE_ID=$(curl -fsS "http://localhost:8090/api/v1/ticket-types?status=act
   -b "$cookies" | jq -er '.data.items[] | select(.code == "general") | .id')
 
 # 3. 创建通用工单
-curl -X POST http://localhost:8090/api/v1/tickets \
+curl -fsS -X POST http://localhost:8090/api/v1/tickets \
   -H "Content-Type: application/json" \
   -H "X-CSRF-Token: $CSRF_TOKEN" \
   -b "$cookies" \
@@ -309,14 +335,14 @@ curl -X POST http://localhost:8090/api/v1/tickets \
     "priority": "medium",
     "ticketTypeId": '"$TICKET_TYPE_ID"',
     "formFields": {}
-  }'
+  }' | jq -e 'select(.code == 0) | .data | {id,ticketNumber,status}'
 
 # 4. 查询工单列表
-curl -X GET "http://localhost:8090/api/v1/tickets?page=1&pageSize=10" \
-  -b "$cookies"
+curl -fsS -X GET "http://localhost:8090/api/v1/tickets?page=1&pageSize=10" \
+  -b "$cookies" | jq -e 'select(.code == 0) | .data | {total, tickets: [.items[].ticketNumber]}'
 
 # 5. 创建变更请求
-curl -X POST http://localhost:8090/api/v1/changes \
+curl -fsS -X POST http://localhost:8090/api/v1/changes \
   -H "Content-Type: application/json" \
   -H "X-CSRF-Token: $CSRF_TOKEN" \
   -b "$cookies" \
@@ -326,11 +352,11 @@ curl -X POST http://localhost:8090/api/v1/changes \
     "type": "standard",
     "riskLevel": "medium",
     "implementationPlan": "采用蓝绿部署"
-  }'
+  }' | jq -e 'select(.code == 0) | .data | {changeNumber,status}'
 
 # 6. 查询 SLA 策略（正式路由；/sla/policies 为兼容旧路径）
-curl -X GET "http://localhost:8090/api/v1/sla/definitions?page=1&pageSize=20" \
-  -b "$cookies"
+curl -fsS -X GET "http://localhost:8090/api/v1/sla/definitions?page=1&pageSize=20" \
+  -b "$cookies" | jq -e 'select(.code == 0) | .data | {total}'
 )
 ```
 
@@ -341,28 +367,15 @@ curl -X GET "http://localhost:8090/api/v1/sla/definitions?page=1&pageSize=20" \
 ### 常用开发命令
 
 ```bash
-# 后端开发
-cd itsm-backend
-go run main.go                           # 启动后端服务
-go test ./...                            # 运行测试
-go build -o itsm-backend main.go         # 构建二进制
-
-# ent 代码生成（在仓库根目录执行；生成到隔离暂存目录后按内容差分同步）
-make entgen                              # 改过 ent/schema/** 后运行（隔离暂存 + 差分同步）
-make entgen-check                        # CI 同款一致性校验，不写盘
-make entgen-verify                       # 生成后 gofmt/build/test 校验，不重复跑生成
-
-# 旧入口 `go generate ./ent` 已弃用：它原地写入 ent/，绕过暂存与差分保护。
-
-# 前端开发
-cd itsm-frontend
-npm install                              # 安装依赖
-npm run dev                              # 启动开发服务器
-npm run build                            # 生产构建
-
-# 数据库迁移
-cd itsm-backend
-go run -tags migrate main.go             # 执行迁移
+# 完成本机环境初始化后，在仓库根目录按需单独执行
+make dev-run-api
+(cd itsm-backend && go test ./...)
+(cd itsm-backend && go build -o itsm-backend .)
+make entgen
+make entgen-check
+make entgen-verify
+(cd itsm-frontend && npm ci --legacy-peer-deps)
+(cd itsm-frontend && npm run build)
 
 # 查看 API 文档
 open http://localhost:8090/swagger/index.html
@@ -506,7 +519,7 @@ export VECTOR_STORE_CONFIG=etc/vector-store/config.yaml
 
 | 层 | 技术 |
 |:---|:---|
-| 后端 | Go 1.25.13、Gin、Ent、PostgreSQL、Redis |
+| 后端 | Go 1.26.12、Gin、Ent、PostgreSQL 17（pgvector）、Redis |
 | 前端 | Next.js 15.5、React 19、TypeScript 6、Ant Design 6、Tailwind CSS |
 | 工作流 | BPMN 2.0、流程定义/实例/任务/变量/历史 |
 | AI/RAG | LLM Gateway、pgvector、OpenAI/兼容接口、Ollama 可选 |
@@ -537,7 +550,7 @@ GOTOOLCHAIN=auto go vet ./...
 
 # 前端
 cd ../itsm-frontend
-npm install
+npm ci --legacy-peer-deps
 npm run type-check
 npm test
 

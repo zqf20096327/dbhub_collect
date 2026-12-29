@@ -3,8 +3,8 @@
 **Would your agent refund twice after a 502?** ResolveLab injects failures into HTTP
 calls and checks what changed, which operations succeeded and what the agent verified.
 
-[![PyPI version](https://img.shields.io/pypi/v/resolvelab)](https://pypi.org/project/resolvelab/)
-[![Python versions](https://img.shields.io/pypi/pyversions/resolvelab)](https://pypi.org/project/resolvelab/#files)
+[![PyPI version](docs/assets/pypi.svg)](https://pypi.org/project/resolvelab/)
+[![Python versions](docs/assets/python.svg)](https://pypi.org/project/resolvelab/#files)
 [![checks](https://github.com/Ta0p1/ResolveLab/actions/workflows/ci.yml/badge.svg)](https://github.com/Ta0p1/ResolveLab/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-2a78d6)](LICENSE)
 
@@ -23,6 +23,20 @@ resolvelab demo --policy same-key
 ```
 
 Expect **PASS** and exit code `0`. The shop records one refund of 10.
+
+## Replay a handoff
+
+Starting with 0.8, run `resolvelab handoff` to check 18 recorded paths on temporary
+local services. This sample covers both interfaces and nine fault conditions.
+For a complete comparison, choose a new output directory.
+
+```bash
+resolvelab handoff --full --report runs/handoff
+```
+
+The command verifies 1,728 paths and writes two CSV tables and a JSON summary.
+It uses [recorded decisions](docs/replication.md) from GPT-6.2 Sol and DeepSeek
+Flash. No provider credentials or API calls are needed.
 
 ## Try a lost acknowledgement
 
@@ -314,8 +328,25 @@ other APIs ([roadmap](docs/roadmap.md)):
 - **0.7** adds strict suites, evidence for each injected fault and a separate
   concurrent operator. All 1,920 published CaseDesk replays agree on pass and primary
   failure category. This measures grader agreement on recorded actions.
-- **Planned for 0.8** — handoffs between agents, late commits and compensation across
-  independently persisted services. See the [roadmap](docs/roadmap.md).
+- **0.8** — run the [fixed-prefix pilot](docs/handoff.md) or the
+  [live sender and receiver study](docs/relay.md) from a checkout. Compare five
+  executor protections under delayed writes, partitioned services, clock skew
+  and interrupted inventory compensation. The [multi-host study](docs/continuity.md)
+  measured 282/288 autonomous recoveries with verified structured handoffs.
+  On additional tasks, a second transfer reduced recovery from 96/96 to 86/96.
+  The [three-operator study](docs/chain.md) tested all eight model sequences.
+  The primary record reached 510/576 autonomous recoveries. An exploratory
+  dialogue handoff reached 556/576, with four sequences at or above 95%.
+  No unsafe effects or false successes were observed across 3,072 assigned
+  paths on two VMs sharing one computer. [Replay the decisions offline](docs/chain.md#replay-the-included-decisions).
+  A [preplanned replication](docs/replication.md) on six new task families
+  tested dialogue as the primary interface. Each sequence recovered 72/72
+  eligible paths, versus 72/72 for four sequences and 60/72 for four with
+  a read-only record. Across 1,728 assignments the executor blocked three
+  expired writes in the control arm. No unsafe effects or false successes
+  were observed. Inference shared earlier decisions on one physical machine.
+  A [two-machine replay](docs/replication.md#two-machine-replay) reproduced
+  every row and score with inventory on a separate laptop.
 
 ## Scope and limits
 

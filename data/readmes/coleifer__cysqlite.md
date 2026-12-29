@@ -21,11 +21,12 @@ cysqlite supports standalone builds or dynamic-linking with the system SQLite.
 * Row objects with dict-like access
 * Schema introspection utilities
 * Asyncio support
-* Easy to create fully self-contained builds
+* Self-contained wheels, including SQLCipher and sqlite3mc variants.
+* Easy to create fully self-contained custom builds
 
 ### Performance
 
-![](https://media.charlesleifer.com/blog/photos/cysqlite-bench-0.png)
+![](https://media.charlesleifer.com/blog/photos/cysqlite-bench-1.png)
 
 ### Installing
 
@@ -34,6 +35,16 @@ the module:
 
 ```shell
 pip install cysqlite
+```
+
+Wheels embedding [SQLCipher](https://github.com/sqlcipher/sqlcipher) or
+[SQLite3 Multiple Ciphers](https://github.com/utelle/SQLite3MultipleCiphers)
+in place of SQLite are published under their own names. All three install the
+same `cysqlite` module, so install only one:
+
+```shell
+pip install cysqlite-sqlcipher
+pip install cysqlite-sqlite3mc
 ```
 
 cysqlite can be installed from a source distribution (sdist) which will link

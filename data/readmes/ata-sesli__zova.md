@@ -12,15 +12,16 @@ traversal, transaction-aware app events, bound object/vector/graph stores,
 diagnostics, salvage, backup, compact copy, restore, and a trusted extension
 host foundation.
 
-Current package version: `2.0.0-alpha.2`.
+Current package version: `2.0.0-alpha.3`.
 
 This is a prerelease of Zova 2.0: its API, ABI and storage format may still
 change before 2.0.0, and a database it wrote may then not open or migrate. Keep
 the originals and backups of your data. The latest stable release is 1.6.1. The
-[release notes](.github/release-notes/v2.0.0-alpha.2.md) list what changed since
-2.0.0-alpha.1 and the known limits, and
-[those of 2.0.0-alpha.1](.github/release-notes/v2.0.0-alpha.1.md) what changed
-since 1.6.1.
+[release notes](.github/release-notes/v2.0.0-alpha.3.md) list what changed since
+2.0.0-alpha.2 and the known limits. Those of
+[2.0.0-alpha.2](.github/release-notes/v2.0.0-alpha.2.md) and
+[2.0.0-alpha.1](.github/release-notes/v2.0.0-alpha.1.md) list what changed
+before that, since 1.6.1.
 
 Zova `1.0.0` established the stable native 1.x contract. The current
 `.zova` file `format_version` is `16`, and the
@@ -111,7 +112,7 @@ See the
 
 ## Install
 
-`2.0.0-alpha.2` is a prerelease, so package managers install it only when you
+`2.0.0-alpha.3` is a prerelease, so package managers install it only when you
 name it. Without a version, the commands below install 1.6.1, whose API and
 storage format differ from this document.
 
@@ -126,32 +127,32 @@ npm install zova-js@next
 Rust:
 
 ```sh
-cargo add zova@2.0.0-alpha.2
+cargo add zova@2.0.0-alpha.3
 ```
 
 or:
 
 ```toml
 [dependencies]
-zova = "2.0.0-alpha.2"
+zova = "2.0.0-alpha.3"
 ```
 
 Python:
 
 ```sh
-uv add "zova==2.0.0-alpha.2"
+uv add "zova==2.0.0-alpha.3"
 ```
 
 or:
 
 ```sh
-python -m pip install "zova==2.0.0-alpha.2"
+python -m pip install "zova==2.0.0-alpha.3"
 ```
 
 Go:
 
 ```sh
-go get github.com/ata-sesli/zova/bindings/go/v2@v2.0.0-alpha.2
+go get github.com/ata-sesli/zova/bindings/go/v2@v2.0.0-alpha.3
 ```
 
 The Go binding uses cgo over Zova's C ABI. The released module carries the
@@ -160,7 +161,7 @@ prebuilt C ABI library for each supported platform; see [Go](#go).
 C ABI:
 
 ```sh
-# Download a matching zova-v2.0.0-alpha.2-<platform>-c-abi archive
+# Download a matching zova-v2.0.0-alpha.3-<platform>-c-abi archive
 # from the GitHub Release, or build it locally:
 zig build c-abi
 ```
@@ -168,7 +169,7 @@ zig build c-abi
 CLI:
 
 ```sh
-# Download a matching zova-v2.0.0-alpha.2-<platform>-cli archive
+# Download a matching zova-v2.0.0-alpha.3-<platform>-cli archive
 # from the GitHub Release, or build it locally:
 zig build
 zig-out/bin/zova --help
@@ -181,9 +182,9 @@ Zova vendors SQLite. You do not need a system SQLite installation.
 | Path | Main Command | Needs Zig | Needs Rust | Needs C Compiler | Notes |
 |---|---|---:|---:|---:|---|
 | JavaScript / TypeScript | `bun add zova-js@next` / `npm install zova-js@next` | no | no | no | prebuilt Node-API 8 packages for Node 22/24 and Bun |
-| Rust | `cargo add zova@2.0.0-alpha.2` | no | yes | yes | `zova-sys` compiles the matching generated-C platform package with Clang |
-| Python | `uv add "zova==2.0.0-alpha.2"` / `pip install "zova==2.0.0-alpha.2"` | no | no | no | stable-ABI wheels are published for Linux x86_64/arm64, macOS arm64 and Windows x86_64, and tested on CPython 3.13/3.14; PyPI source builds are not supported |
-| Go | `go get github.com/ata-sesli/zova/bindings/go/v2@v2.0.0-alpha.2` | no | no | yes, cgo | 1.5.0 and later carry prebuilt `libzova_c.a` for Linux x86_64/arm64, macOS arm64 and Windows x86_64 (MinGW), and 1.5.0 to 1.6.1 also for macOS x86_64; 1.4.0 and earlier need a release C ABI archive |
+| Rust | `cargo add zova@2.0.0-alpha.3` | no | yes | yes | `zova-sys` compiles the matching generated-C platform package with Clang |
+| Python | `uv add "zova==2.0.0-alpha.3"` / `pip install "zova==2.0.0-alpha.3"` | no | no | no | stable-ABI wheels are published for Linux x86_64/arm64, macOS arm64 and Windows x86_64, and tested on CPython 3.13/3.14; PyPI source builds are not supported |
+| Go | `go get github.com/ata-sesli/zova/bindings/go/v2@v2.0.0-alpha.3` | no | no | yes, cgo | 1.5.0 and later carry prebuilt `libzova_c.a` for Linux x86_64/arm64, macOS arm64 and Windows x86_64 (MinGW), and 1.5.0 to 1.6.1 also for macOS x86_64; 1.4.0 and earlier need a release C ABI archive |
 | C ABI | release archive or `zig build c-abi` | no, if using a release archive | no | no, if using a release archive | static C ABI library and `zova.h` |
 | Zig | package source | yes | no | yes | native API |
 | CLI | release archive or `zig build` | no, if using a release archive | no | no, if using a release archive | source-built or prebuilt command line tool |
@@ -525,26 +526,57 @@ database no longer opens until it has their new paths:
   zova relocate-stores main.zova object-store:default=/new/objects.zova vector-store:images=/new/images.zova
   ```
 
-  Close every handle of the database first. Move a store's `-wal` file, if it
-  has one, together with the store. The command moves, copies and deletes no
-  file, and it can be repeated. It refuses a file that is not the bound store,
-  a set that still has another copy of the store at the recorded path, and a
-  copy that a commit across several files shows to be older. The other copy may
-  stay if it belongs to the database that this one is a
-  [file copy of](docs/concurrency.md#cross-file-commit-protocol). The command cannot
-  recognize an older copy when only commits of that one store followed; then
-  it prints `proven=false` and a warning for that file, as it does for any file
-  whose size or modification time differs from the last clean close, or whose
-  WAL file still held commits after it. An older copy that has the size and the
+  Close every handle of the database first. If a store has a `-wal` or a `-zwal`
+  file beside it, or both, move every one of them together with the store: they can
+  hold the last commits. Do not overwrite one that is already there. The command
+  moves, copies and deletes no file, and it can be repeated. It refuses a file that
+  is not the bound store, a set that still has another copy of the store at the
+  recorded path, and a copy that a commit across several files shows to be older.
+  The other copy may stay if it belongs to the database that this one is a [file
+  copy of](docs/concurrency.md#cross-file-commit-protocol). The command cannot
+  recognize an older copy when only commits of that one store followed; then it
+  prints `proven=false` and a warning for that file, as it does for any file whose
+  size or modification time differs from what Zova left, or whose WAL file still
+  held commits after the last close. An older copy that has the size and the
   modification time of the newest file prints `proven=true`: one made within the
-  same clock tick (15.6 ms on some Windows versions) as the last write, or one
-  whose modification time was set to match.
+  same clock tick (15.6 ms on some Windows versions) as the last write, or one whose
+  modification time was set to match.
+
+  A store may have taken the old name of another one, and two may have swapped
+  their names: name all of them in one call. Each `-wal` and `-zwal` file must be
+  beside the file of its own store. If the command knows that one is not, or that
+  it has the wrong one of the two suffixes, it refuses it and says where it
+  belongs.
+
+  After a crash it cannot always know whose commits such a file holds. There are
+  four cases: the store's last commit was the one that began or restarted its WAL;
+  the database was opened again, and crashed again before another commit to that
+  store; a relocation was killed before it saved the new paths; or
+  `<main>-cwal-snap` was deleted. What the command does then depends on the new
+  name of the store:
+
+  - **Another store had it before:** the command refuses the file, even a correct
+    one. Put every file back at its old name, together with its own `-wal` and
+    `-zwal` files, open and close the database once, and move the files again. A
+    prepared transaction that is still undecided keeps its WAL: resolve it before
+    you close the database.
+  - **No store had it before:** the command may accept a WAL of another store, and
+    then the stores can have each other's commits. Only `proven=false` tells it.
+    Check in this case that each file is beside its own store before you run the
+    command.
+
+  If the command finds a WAL at the old name and another one at the new name, it
+  says which of them the store used last, if it can tell. Keep both until the
+  database opens.
 
   If the database refuses to open because a store file was changed or replaced
   outside Zova, and that file is the one to use, give the command the file's
-  present path, and name every store that was changed. On a replication source,
-  accepting a file that was changed since the last clean close interrupts the
-  replication history.
+  present path, and name every store that was changed. If the file has a WAL with
+  commits beside it, the command refuses it:
+  [A store file that was replaced](docs/concurrency.md#a-store-file-that-was-replaced)
+  says what to do. On a replication source,
+  accepting a file that was changed since the database was last used interrupts
+  the replication history.
 
   While a prepared transaction holds the main database, the command fails with
   `Busy` and changes nothing. Then put a symbolic link to each moved file at its
@@ -558,8 +590,20 @@ database no longer opens until it has their new paths:
   On Windows, creating a symbolic link needs developer mode or an administrator;
   moving the files back to their recorded paths works as well.
 
-If a store file is lost for good, the database cannot be opened any more, and no
-command removes the lost store from it: restore the database from a backup.
+If the file of a store is lost for good, restore a backup of the whole database
+from before the loss. Without one, [`zova salvage`](#diagnostics-and-salvage)
+copies what the other files hold into a new database. Or remove the store, so that
+this database opens again without it:
+
+```sh
+zova drop-lost-stores main.zova object-store:images --confirm-data-loss
+```
+
+This gives up all data of the store for good, also commits that were only in its
+WAL file. Name every store whose file is lost. `--relocate` saves the new path of
+a store that was moved, and `--commit-prepared` or `--abort-prepared` resolves a
+prepared transaction that is in the way, in the same step. See
+[Removing a lost store](docs/concurrency.md#removing-a-lost-store).
 
 A database can bind up to 30 stores, several of one kind, each under a name of
 1 to 32 characters of `a-z`, `0-9` and `_` that starts with a letter. [Named
@@ -584,11 +628,11 @@ lists every store of the kind in slot order, `default` included, each with its
 (text: one `store: name=… slot=… path=… store_id=…` line each). With `--name`,
 `info` prints the same fields for that store, plus its `name`.
 
-The same create, bind, split, unbind, info and relocate operations are in the C
-ABI (`zova_database_create_store`, `zova_database_bind_store`,
+The same create, bind, split, unbind, info, relocate and drop operations are in
+the C ABI (`zova_database_create_store`, `zova_database_bind_store`,
 `zova_database_split_store`, `zova_database_unbind_store`,
-`zova_database_bound_store_info` and `zova_database_relocate_stores`) and in
-every native binding.
+`zova_database_bound_store_info`, `zova_database_relocate_stores` and
+`zova_database_drop_lost_stores`) and in every native binding.
 
 `bind` validates the store file before it updates the main database's binding
 metadata. It never replaces a binding: a kind and name that are already bound
@@ -641,8 +685,8 @@ across a crash, and a read transaction sees every file at one commit. See
 
 Replacing or restoring a single file of a set outside Zova's APIs is
 unsupported. An open refuses [some
-cases](docs/concurrency.md#a-store-file-that-was-replaced), but not one after a
-power loss or a killed process. Copy a set with `backup`.
+cases](docs/concurrency.md#a-store-file-that-was-replaced), but not all, for
+example not every one after a power loss. Copy a set with `backup`.
 
 This is local, manual storage placement. It is not distributed storage or cloud
 sync, and Zova does not look for a moved store file by itself.
@@ -696,7 +740,7 @@ Zova supports collection create/info/list/delete, vector CRUD, batch upsert,
 exact search, candidate-filtered search, search-by-id, and inclusive distance
 thresholds.
 
-Search is exact and flat-scan in `2.0.0-alpha.2`. It is good for local datasets,
+Search is exact and flat-scan in `2.0.0-alpha.3`. It is good for local datasets,
 offline ranking, deterministic tests, and SQL-filter-first workflows. It is not
 yet an ANN engine for million-scale low-latency search.
 
@@ -871,9 +915,13 @@ open database handle, or shared by every handle of one pool. They are delivered
 to subscription queues after commit. Rollback discards pending notifications.
 Savepoint rollback discards inner pending notifications; savepoint release
 preserves them for the outer scope.
-SQL `zova_notify(...)` participates in this model when transactions/savepoints
-are opened through Zova helpers; raw SQL transaction scopes that Zova cannot
-track are rejected instead of guessed.
+Outside a transaction, SQL `zova_notify(...)` inside a statement that writes is
+delivered when that statement succeeds and dropped when it fails; in a query it
+is delivered at once.
+`notify` and SQL `zova_notify(...)` participate in this model when
+transactions/savepoints are opened through Zova helpers; in raw SQL transaction
+scopes, which Zova cannot track, both are rejected instead of guessed. After a
+`Conflict` ended the transaction, both fail with `Conflict` until the rollback.
 
 In-memory databases support the full event model with no changes:
 
@@ -1182,18 +1230,73 @@ zova salvage --dry-run app.zova
 application's writers and never change the database. When that open is refused,
 they report its error and exit with code 3. What each command verifies:
 
-- `check` runs SQLite's `quick_check` on main and on every bound store.
-- `check --deep` also runs Zova's own diagnostics (bound stores, extensions,
+- `check` runs SQLite's `quick_check` on main and on every bound store. It also
+  reads each store's epoch, its commit counter, and names a store whose epoch is
+  malformed: every write to such a store fails.
+- `check --deep` runs SQLite's `integrity_check` on every file in place of
+  `quick_check`. It also runs Zova's own diagnostics (bound stores, extensions,
   objects and chunks, vectors, graphs, and a CWAL set's commit state) and
   verifies the CHECK constraints of every ordinary table in main and in every
   bound store, Zova's own tables included.
-- `doctor` runs the same checks as `check --deep` and adds a summary of the
-  database and suggested actions.
+- `doctor` runs the same checks as `check --deep`, but with `quick_check`, and
+  adds a summary of the database and suggested actions.
 
-`quick_check` evaluates the CHECK constraints too. It fails on a row that breaks
-one, and on a constraint it cannot evaluate, such as one that calls an
-application-defined function the CLI does not have. `check`, `check --deep` and
-`doctor` then exit with code 4 and do not name the constraint.
+`check --deep` and `doctor` read the whole set at one moment. If they cannot,
+because an error while reading a file ended that read, or because the database
+was not written with the cross-file commit protocol, they go on without it and
+say so with a line `one_moment: false`; a commit made meanwhile can then look
+like damage. Their JSON reports always have the field `one_moment`.
+
+What they find in a file that a disk or a copy damaged:
+
+| Damage | `check` | `doctor` | `check --deep` |
+| --- | --- | --- | --- |
+| A page that is not a valid SQLite page, or belongs to nothing | yes | yes | yes |
+| A table with more or fewer rows than its index has entries | yes | yes | yes |
+| An object whose bytes do not match its hash, or a vector or graph record that breaks Zova's rules | no | yes | yes |
+| An old row in the place of a newer one, when an index has another value for it | no | in some of Zova's own tables | yes |
+| An entry too many in an index with a `WHERE` clause | no | no | no |
+| An old value in a column that no index has | no | no | no |
+| An old table page together with its old index pages | no | no | no |
+
+`integrity_check` does not count the entries of an index with a `WHERE` clause;
+`REINDEX` builds such an index again. The last two look like a healthy, older
+database, so no check of the file can find them. Only a comparison with a backup
+can.
+
+`integrity_check` looks up every row in every index, so it takes longer than
+`quick_check` on a large file. When it finds damage, `check --deep` exits with
+code 4 and prints the file and SQLite's first finding, such as
+`in the object_store "default" (objects.zova): row 3 missing from index
+sqlite_autoindex__zova_chunks_1`; JSON has it in `"message"`. A check that stops
+because another connection holds a lock, or for lack of memory or an I/O error,
+says `did not finish` and exits with code 3: it says nothing about the file.
+
+An index can use a function that only the application has, in an expression, a
+`WHERE` clause or a generated column. The CLI cannot compare such an index with
+its table. `check --deep` then runs `quick_check` on that file and
+`integrity_check` on its other tables, and names the table in an
+`index_not_verified` warning. The result stays ok. If the function comes from an
+extension, pass `--extension` to have the index checked.
+
+An application can also replace a collation or function that SQLite has, such as
+`NOCASE` or `lower()`. An index that uses it then looks damaged to the CLI:
+
+- **A collation:** `check --deep` compares the column values in the index with those
+  in the table. If they are equal, only the order of the index is in doubt. The
+  result stays ok, with an `index_not_verified` warning that names the index: it
+  could not be verified without the application. If queries miss rows, run
+  `REINDEX` in the application. If the values differ, the file is damaged.
+- **A function** in an expression, a `WHERE` clause or a generated column, and a
+  collation in the primary key of a `WITHOUT ROWID` table: nothing in the file can
+  tell, so `check --deep` fails with code 4. Its message says that the replacement
+  can be the reason. Run `PRAGMA integrity_check` in the application to find out.
+
+`quick_check` and `integrity_check` evaluate the CHECK constraints too. They
+fail on a row that breaks one, and on a constraint they cannot evaluate, such as
+one that calls an application-defined function the CLI does not have. `check`,
+`check --deep` and `doctor` then exit with code 4 and do not name the
+constraint.
 
 After it, `check --deep` and `doctor` read each constraint from its table's
 `CREATE TABLE` text and evaluate it, which costs one extra scan of each table
@@ -1206,7 +1309,7 @@ with code 4, as for an issue. Constraints of Zova's own tables are named by
 their position in the table (`#1`, `#2`, ...), not by their expression.
 
 `doctor` reads a database without CWAL through a read-only SQLite connection,
-which does not load CHECK constraints. There `quick_check` passes, and the
+which does not load CHECK constraints. There SQLite's check passes, and the
 constraint pass reports each broken one as a `check_constraint` issue, with the
 table, the constraint and up to three rowids.
 
@@ -1232,6 +1335,13 @@ The report counts them per store (`store_user_sql`), with the rows it could not
 copy as skipped. A listed store that is bound to another database now is not
 copied, and the report names it (`store_of_another_database`).
 
+A store whose file is missing is left out too. The report lists its kind, name
+and path under `missing_stores` and calls the salvage incomplete
+(`store_missing`). Everything that the store held is lost to the copy, and so are
+graph nodes, with their edges, that refer to an object or a vector in it. The
+other files may disagree about the last commit that wrote more than one file. If
+the file was only moved, use `zova relocate-stores` instead.
+
 An application's rows keep their rowids, graph nodes and edges keep their keys,
 and FTS5 and R-Tree tables are copied with their index; the internal tables of
 such a table are not counted. Key-value entries are copied one by one and
@@ -1256,6 +1366,16 @@ after `compact`, `auto_vacuum` is `incremental` in the copy. Since v1.0.0, salva
 graph-aware and extension-aware: it copies valid graph topology, skips invalid
 graph nodes or edges, and lets trusted extension hooks recover their own private
 storage.
+
+Salvage reads the source at one moment, also in a dry run, so other programs may
+keep writing to it. (Before 2.0.0-alpha.4 the copy could hold a part of a commit
+that another program made meanwhile.) If it cannot hold such a read, it goes on
+without one and says so with a line `one_moment: false`; the copy may then mix
+the states before and after a commit made during the salvage. That happens to a
+set that Zova refuses to open, to a set of several files without CWAL, and after
+an error while reading a file. The JSON output always has the field
+`one_moment`. While salvage runs, the source's WAL
+[can grow](docs/concurrency.md#operating-notes-for-wal).
 
 A split, a backup, a compact and a restore keep the keys of graph nodes and
 edges too.
@@ -1341,14 +1461,14 @@ Rust users normally use the safe crate:
 
 ```toml
 [dependencies]
-zova = "2.0.0-alpha.2"
+zova = "2.0.0-alpha.3"
 ```
 
 The lower-level raw FFI crate is available as:
 
 ```toml
 [dependencies]
-zova-sys = "2.0.0-alpha.2"
+zova-sys = "2.0.0-alpha.3"
 ```
 
 `zova` exposes `Database` for single-owner code and `SharedDatabase` for an
@@ -1376,13 +1496,13 @@ native library can be supplied through `ZOVA_LIB_DIR`.
 Install from PyPI:
 
 ```sh
-uv add "zova==2.0.0-alpha.2"
+uv add "zova==2.0.0-alpha.3"
 ```
 
 or:
 
 ```sh
-python -m pip install "zova==2.0.0-alpha.2"
+python -m pip install "zova==2.0.0-alpha.3"
 ```
 
 The Python package is a PyO3/maturin extension backed by the Rust `zova` crate.
@@ -1410,7 +1530,7 @@ session APIs, application SQL functions, and linked plugins. See the
 Install:
 
 ```sh
-go get github.com/ata-sesli/zova/bindings/go/v2@v2.0.0-alpha.2
+go get github.com/ata-sesli/zova/bindings/go/v2@v2.0.0-alpha.3
 ```
 
 Import:
@@ -1596,7 +1716,7 @@ SQLite's default.
 
 ## Current Boundaries
 
-Published Zova `2.0.0-alpha.2` does not include:
+Published Zova `2.0.0-alpha.3` does not include:
 
 - binding-level app-registered extension authoring APIs
 - ANN indexes such as HNSW or IVFFlat
@@ -1691,7 +1811,7 @@ Zova publishes several release artifact types:
 - A GitHub Release source archive.
 - Rust crates on crates.io: `zova-sys` and `zova`.
 - Python stable-ABI wheels on PyPI.
-- A Go module tag: `bindings/go/v2.0.0-alpha.2`, for the module path
+- A Go module tag: `bindings/go/v2.0.0-alpha.3`, for the module path
   `github.com/ata-sesli/zova/bindings/go/v2`. It points at a child of the
   release commit that adds prebuilt `libzova_c.a` files under
   `bindings/go/native/`.
@@ -1726,13 +1846,13 @@ Clang and a platform linker/SDK; only explicit `ZOVA_SOURCE_DIR` builds need Zig
 Maintainer source-package command:
 
 ```sh
-scripts/package-release.sh 2.0.0-alpha.2
+scripts/package-release.sh 2.0.0-alpha.3
 ```
 
 Maintainer local distribution command for crates.io:
 
 ```sh
-scripts/distribute-release.sh 2.0.0-alpha.2
+scripts/distribute-release.sh 2.0.0-alpha.3
 ```
 
 Python is wheel-only and is published through the **Publish Release** workflow,

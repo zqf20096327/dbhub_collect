@@ -1,11 +1,11 @@
 {
  "VictoriaMetrics/VictoriaMetrics": {
-  "commit_7d": 28,
-  "commit_90d": 378,
+  "commit_7d": 3,
+  "commit_90d": 353,
   "rel_ver": "v1.159.0",
   "rel_pub": "2026-12-21",
-  "rel_days": 6,
-  "rel_n90": 16,
+  "rel_days": 8,
+  "rel_n90": 14,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 15,
@@ -21,8 +21,8 @@
    "GHSA-7277-c249-gccp(-,medium)",
    "GHSA-vw9j-rqhg-qff9(-,medium)"
   ],
-  "contrib_n": 398,
-  "enriched_at": "20261227",
+  "contrib_n": 412,
+  "enriched_at": "20261229",
   "lang": {
    "Go": 88,
    "TypeScript": 9,
@@ -32,12 +32,13 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261223",
-   "release": "20261224",
-   "security": "20261227"
+   "commit": "20261229",
+   "release": "20261229",
+   "security": "20261227",
+   "contrib": "20261229"
   },
   "etag": {
-   "release": "W/\"8699675921914b36b2bd7cd6800bb14bbe4044fd2436402f7dc91500bf65b3fd\"",
+   "release": "W/\"1c01022411548d9b4b12585068083183d1dbb9f78d6a7ebc414245d2e74ab5ee\"",
    "security": "W/\"091bdb7acd162e4c698e6a98cbcb521856ea579bcd9f603eeecf22fef5833e0f\""
   },
   "rel_dates": [
@@ -48,15 +49,13 @@
    "2026-10-26",
    "2026-10-20",
    "2026-10-12",
-   "2026-09-28",
    "2026-12-21",
    "2026-12-07",
    "2026-11-23",
    "2026-11-09",
    "2026-10-26",
    "2026-10-20",
-   "2026-10-12",
-   "2026-09-28"
+   "2026-10-12"
   ],
   "rel_notes": [
    {
@@ -112,11 +111,11 @@
   ]
  },
  "FalkorDB/FalkorDB": {
-  "commit_7d": 34,
-  "commit_90d": 377,
-  "rel_ver": "v6.4.0",
-  "rel_pub": "2026-12-15",
-  "rel_days": 12,
+  "commit_7d": 47,
+  "commit_90d": 402,
+  "rel_ver": "v6.4.1",
+  "rel_pub": "2026-12-28",
+  "rel_days": 1,
   "rel_n90": 17,
   "rel_pre": false,
   "rel_none": false,
@@ -125,7 +124,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 72,
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "lang": {
    "Rust": 47,
    "Python": 28,
@@ -135,16 +134,17 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261226",
-   "release": "20261226",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261208",
    "contrib": "20261226"
   },
   "etag": {
-   "release": "W/\"5bfe9af07f7071ae3509f1d495c23ebb39c8404211425bd6d07108b00db031db\"",
+   "release": "W/\"f0ae01767c9153b77b82ead19c1993bb55d43c4d56c34890efdf6c42f2f9011f\"",
    "security": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\""
   },
   "rel_dates": [
+   "2026-12-28",
    "2026-12-15",
    "2026-12-15",
    "2026-12-10",
@@ -160,10 +160,14 @@
    "2026-10-15",
    "2026-10-08",
    "2026-10-01",
-   "2026-09-30",
-   "2026-09-29"
+   "2026-09-30"
   ],
   "rel_notes": [
+   {
+    "t": "v6.4.1",
+    "d": "2026-12-28",
+    "n": "- **Graphs with the same name in different Redis databases no longer conflict.** In 6.4.0, creating `social` in database 1 made every write to `social` in database 0 fail.\n6.4.1 is a drop-in replacement for 6.4.0, with the same servers and RDB format.\n- A query or a replicated write can no longer crash the server with a very deeply nested list or map. Nesting is limited to 4,096 levels, and going past it returns `Value nesting exceeds the maximum depth of 4096`. A UDF result with an array too long for `JS_H"
+   },
    {
     "t": "v6.4.0",
     "d": "2026-12-15",
@@ -208,11 +212,6 @@
     "t": "v6.0.4",
     "d": "2026-11-05",
     "n": "* `dbms.functions` type unions and the `fulltext.drop` error are spelled like 4.x (#3280)\n* Loading a 4.x RDB keeps every index type of an attribute; a RANGE index on an attribute that also has a FULLTEXT index is no longer dropped (#3514)\n# FalkorDB v6.0.4\n**Full Changelog**: https://github.com/FalkorDB/FalkorDB/compare/v6.0.3...v6.0.4"
-   },
-   {
-    "t": "v4.22.3",
-    "d": "2026-10-28",
-    "n": "Redis's global lock and tries again. While a writer is waiting, new read\n# FalkorDB 4.22.3\nfrom the index every time the index was rebuilt from an RDB: on restart,\ncreate a duplicate. The fix is in RediSearch (FalkorDB/RediSearch#31), which\nA write query used to take Redis's global lock and then wait, still holding\nquery waits for the graph write lock before releasing Redis's global lock and\n- RediSearch updated to include the index fix above. (#3513)\n**Full Changelog**: https://github.com/FalkorDB/FalkorDB"
    }
   ]
  },
@@ -221,7 +220,7 @@
   "commit_90d": 40,
   "rel_ver": "v10.0.0",
   "rel_pub": "2026-10-08",
-  "rel_days": 80,
+  "rel_days": 82,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -426,7 +425,7 @@
   "commit_7d": 4,
   "rel_ver": "v3.0.21",
   "rel_pub": "2026-12-16",
-  "rel_days": 11,
+  "rel_days": 13,
   "rel_n90": 22,
   "rel_pre": false,
   "rel_none": false,
@@ -534,7 +533,7 @@
   "commit_7d": 0,
   "rel_ver": "0.15.0",
   "rel_pub": "2026-10-22",
-  "rel_days": 66,
+  "rel_days": 68,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -601,7 +600,7 @@
   "commit_7d": 0,
   "rel_ver": "2.1.0",
   "rel_pub": "2026-10-20",
-  "rel_days": 68,
+  "rel_days": 70,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -664,7 +663,7 @@
   "commit_7d": 0,
   "rel_ver": "0.2.1",
   "rel_pub": "2026-03-01",
-  "rel_days": 301,
+  "rel_days": 303,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -691,7 +690,7 @@
   "commit_7d": 0,
   "rel_ver": "0.4.0",
   "rel_pub": "2025-11-20",
-  "rel_days": 402,
+  "rel_days": 404,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -746,7 +745,7 @@
  "segasai/q3c": {
   "rel_ver": "v2.0.5",
   "rel_pub": "2026-08-08",
-  "rel_days": 141,
+  "rel_days": 143,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -767,7 +766,7 @@
  "jeyrce/ishare": {
   "rel_ver": "v1.0.3-final",
   "rel_pub": "2024-04-22",
-  "rel_days": 979,
+  "rel_days": 981,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -788,7 +787,7 @@
  "PraxisMapper/PraxisMapper": {
   "rel_ver": "Release13",
   "rel_pub": "2025-03-04",
-  "rel_days": 663,
+  "rel_days": 665,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -823,7 +822,7 @@
  "ngudbhav/TriCo-electron-app": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2023-01-22",
-  "rel_days": 1435,
+  "rel_days": 1437,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -886,7 +885,7 @@
  "rejot-dev/rejot": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2025-05-19",
-  "rel_days": 587,
+  "rel_days": 589,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -934,7 +933,7 @@
  "oracle/navarkos": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2017-12-06",
-  "rel_days": 3308,
+  "rel_days": 3310,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -985,7 +984,7 @@
  "Galarzaa90/tibiawiki-sql": {
   "rel_ver": "v9.0.0",
   "rel_pub": "2026-07-22",
-  "rel_days": 158,
+  "rel_days": 160,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1083,7 +1082,7 @@
  "verygoodplugins/mcp-local-wp": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-01-04",
-  "rel_days": 357,
+  "rel_days": 359,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1101,7 +1100,7 @@
  "Yupcha/memXT": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-07-18",
-  "rel_days": 162,
+  "rel_days": 164,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1122,7 +1121,7 @@
  "NoelDeMartin/soukai": {
   "rel_ver": "v0.7.1",
   "rel_pub": "2025-12-14",
-  "rel_days": 378,
+  "rel_days": 380,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1219,7 +1218,7 @@
  "CairnCMS/cairncms": {
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-08-29",
-  "rel_days": 120,
+  "rel_days": 122,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1297,7 +1296,7 @@
  "pg-tools/pgcompare": {
   "rel_ver": "v1.2.4",
   "rel_pub": "2026-05-10",
-  "rel_days": 231,
+  "rel_days": 233,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1331,7 +1330,7 @@
  "NtimYeboah/laravel-database-trigger": {
   "rel_ver": "v8.5.0",
   "rel_pub": "2025-02-24",
-  "rel_days": 671,
+  "rel_days": 673,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1392,7 +1391,7 @@
  "SvenskaSpel/cobra-policytool": {
   "rel_ver": "v1.1.6",
   "rel_pub": "2019-05-23",
-  "rel_days": 2775,
+  "rel_days": 2777,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1453,7 +1452,7 @@
  "mbarre/schemacrawler-additional-lints": {
   "rel_ver": "1.06.11",
   "rel_pub": "2020-12-07",
-  "rel_days": 2211,
+  "rel_days": 2213,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1537,7 +1536,7 @@
  "paperhive/octonom": {
   "rel_ver": "v1.0.0-alpha.4",
   "rel_pub": "2017-08-28",
-  "rel_days": 3408,
+  "rel_days": 3410,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1572,7 +1571,7 @@
  "ZeroCoolHacker/FactoryManagment": {
   "rel_ver": "1",
   "rel_pub": "2019-03-22",
-  "rel_days": 2837,
+  "rel_days": 2839,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1590,7 +1589,7 @@
  "boxed-code/laravel-scout-database": {
   "rel_ver": "1.2",
   "rel_pub": "2021-05-23",
-  "rel_days": 2044,
+  "rel_days": 2046,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1635,7 +1634,7 @@
  "NotCompsky/rscraper": {
   "rel_ver": "0.4.0",
   "rel_pub": "2020-08-04",
-  "rel_days": 2336,
+  "rel_days": 2338,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1656,7 +1655,7 @@
  "yamdev07/HotelManagement": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-02-06",
-  "rel_days": 324,
+  "rel_days": 326,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1733,7 +1732,7 @@
  "huaweicloud-samples/database-gaussdb-hibernate-orm": {
   "rel_ver": "7.0.1",
   "rel_pub": "2025-07-09",
-  "rel_days": 536,
+  "rel_days": 538,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1797,13 +1796,16 @@
    "PHP": 99,
    "HTML": 1
   },
-  "enriched_at": "20260929",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260929",
    "release": "20260929",
-   "security": "20260929",
+   "security": "20261229",
    "contrib": "20260929",
    "lang": "20260929"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "Dicklesworthstone/mcp_agent_mail_rust": {
@@ -1811,7 +1813,7 @@
   "commit_7d": 96,
   "rel_ver": "v0.3.41",
   "rel_pub": "2026-11-21",
-  "rel_days": 36,
+  "rel_days": 38,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1827,16 +1829,17 @@
    "Python": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20261224",
    "release": "20261224",
-   "security": "20260929",
+   "security": "20261229",
    "contrib": "20260929",
    "lang": "20260929"
   },
   "etag": {
-   "release": "W/\"f402747e3a9a7258136b4bba9e13e1f4a06c9637f8c823bd899a2531cac6fd1c\""
+   "release": "W/\"f402747e3a9a7258136b4bba9e13e1f4a06c9637f8c823bd899a2531cac6fd1c\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   },
   "rel_dates": [
    "2026-11-21",
@@ -1901,7 +1904,7 @@
  "cdeust/Cortex": {
   "rel_ver": "v4.23.5",
   "rel_pub": "2026-09-23",
-  "rel_days": 95,
+  "rel_days": 97,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1933,7 +1936,7 @@
  "mcollina/sqlite-pool": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-08-13",
-  "rel_days": 136,
+  "rel_days": 138,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1997,7 +2000,7 @@
  "codenamev/claude_memory": {
   "rel_ver": "v0.13.2",
   "rel_pub": "2026-06-27",
-  "rel_days": 183,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2128,13 +2131,16 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "uskyu/game-boosting-platform": {
@@ -2174,13 +2180,16 @@
    "Go": 98,
    "Makefile": 2
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "YVM-1109/Budgetbuddy-Finance-Tracking-Application": {
@@ -2200,13 +2209,16 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20260930",
    "release": "20260930",
-   "security": "20260930",
+   "security": "20261229",
    "contrib": "20260930",
    "lang": "20260930"
+  },
+  "etag": {
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
   }
  },
  "sboorlagadda/artmark": {
@@ -2650,7 +2662,7 @@
   "commit_7d": 0,
   "rel_ver": "1.8.2320",
   "rel_pub": "2025-10-17",
-  "rel_days": 436,
+  "rel_days": 438,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2885,7 +2897,7 @@
   "commit_7d": 5,
   "rel_ver": "v5.1.1",
   "rel_pub": "2026-12-17",
-  "rel_days": 10,
+  "rel_days": 12,
   "rel_n90": 13,
   "rel_pre": false,
   "rel_none": false,
@@ -3085,7 +3097,7 @@
   },
   "rel_ver": "v0.1.0-alpha.1",
   "rel_pub": "2026-11-07",
-  "rel_days": 50,
+  "rel_days": 52,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -3123,12 +3135,12 @@
   "commit_90d": 492,
   "commit_7d": 0,
   "etag": {
-   "release": "W/\"f74cbb4319906d266dc62b7453aa6788cb2913cc8da1cf55bd4881487ce66599\"",
+   "release": "W/\"7f503b958aedaaaafb4aa1a317940d45d84d05a0336a1984d36885ac690406e3\"",
    "security": "\"94eeeab27b6341769075417309712d7496ad8ab5c308f94ade8d64dd3fe54db1\""
   },
   "rel_ver": "v3.0.0-native-test",
   "rel_pub": "2026-11-16",
-  "rel_days": 41,
+  "rel_days": 43,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3154,10 +3166,10 @@
    "C++": 2,
    "Shell": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261117",
    "contrib": "20261117",
    "lang": "20261117"
@@ -3395,8 +3407,8 @@
   },
   "rel_ver": "v0.2.9",
   "rel_pub": "2026-11-21",
-  "rel_days": 36,
-  "rel_n90": 14,
+  "rel_days": 38,
+  "rel_n90": 13,
   "rel_pre": false,
   "rel_none": false,
   "rel_dates": [
@@ -3492,7 +3504,7 @@
   },
   "rel_ver": "v2.6.18a1",
   "rel_pub": "2026-11-22",
-  "rel_days": 35,
+  "rel_days": 37,
   "rel_n90": 30,
   "rel_pre": true,
   "rel_none": false,
@@ -3720,7 +3732,7 @@
   },
   "rel_ver": "v1.11.0",
   "rel_pub": "2026-06-27",
-  "rel_days": 183,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3752,7 +3764,7 @@
   },
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-12-18",
-  "rel_days": 9,
+  "rel_days": 11,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3805,7 +3817,7 @@
   },
   "rel_ver": "v0.3.2",
   "rel_pub": "2023-01-28",
-  "rel_days": 1429,
+  "rel_days": 1431,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3833,7 +3845,7 @@
   },
   "rel_ver": "v1.0.6",
   "rel_pub": "2026-12-16",
-  "rel_days": 11,
+  "rel_days": 13,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3922,7 +3934,7 @@
   },
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-12-19",
-  "rel_days": 8,
+  "rel_days": 10,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3967,7 +3979,7 @@
   },
   "rel_ver": "v0.1.10",
   "rel_pub": "2026-12-19",
-  "rel_days": 8,
+  "rel_days": 10,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -4061,7 +4073,7 @@
   },
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-12-09",
-  "rel_days": 18,
+  "rel_days": 20,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -4266,5 +4278,104 @@
    "lang": "20261222"
   },
   "rel_n90": 0
+ },
+ "structured-world/coordinode": {
+  "etag": {
+   "release": "W/\"080d3c71d03bef88b77e16e345006f87eb79e37d58c64e11c915aa99b53a6bf5\"",
+   "security": "\"e0f7426cce84a698eed3f78e6b7fc02f50c2e11782ac7bf1a43e3ca8b261cfcc\""
+  },
+  "rel_ver": "v0.20.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 3,
+  "rel_n90": 14,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-26",
+   "2026-12-22",
+   "2026-12-21",
+   "2026-12-20",
+   "2026-12-13",
+   "2026-12-09",
+   "2026-12-07",
+   "2026-12-03",
+   "2026-11-20",
+   "2026-10-24",
+   "2026-10-18",
+   "2026-10-17",
+   "2026-10-13",
+   "2026-10-06"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.20.0",
+    "d": "2026-12-26",
+    "n": "- *(server)* wait for a new leader off the database\n- *(server)* take the database to itself for no request\n- *(query)* wait for an index build off the database\n- *(server)* await a standalone transaction's causal start off the database\n- *(server)* release the database while a schema call waits"
+   },
+   {
+    "t": "v0.19.0",
+    "d": "2026-12-22",
+    "n": "### Added\n\n- *(query)* serve edges identified by their own property\n- *(schema)* identify edges by a BINARY property\n\n### Documentation\n\n- *(query)* describe TargetDedup without a private link\n- *(storage)* describe TableMetrics without a private link\n- *(storage)* say what an edge property delete projects\n\n### Fixed\n\n- *(storage)* keep an opening store inside its hard limit\n- *(server)* run held transactions as their principal\n- *(query)* hold a path's property map on every hop\n- *(cdc)* read an instance w"
+   },
+   {
+    "t": "v0.18.0",
+    "d": "2026-12-21",
+    "n": "### Added\n\n- *(access)* bind client entries to verified principals\n- *(wire)* identify clients by verified certificate\n\n### Documentation\n\n- *(config)* state what max_connections limits on each port\n- *(storage)* drop the private helper link from check_store\n\n### Fixed\n\n- *(server)* keep the API docs free of private links\n- *(server)* name the client access wherever a server is started\n- *(server)* build the REST port's serving in its task\n- *(tls)* compile fixes and test helper wording\n- *(tls)* separate t"
+   },
+   {
+    "t": "v0.17.0",
+    "d": "2026-12-20",
+    "n": "- *(server)* remove the paged read tests' database directory"
+   },
+   {
+    "t": "v0.14.0",
+    "d": "2026-12-13",
+    "n": "- *(server)* drive the causal-bound session test by the oracle, not the host clock"
+   },
+   {
+    "t": "v0.13.0",
+    "d": "2026-12-09",
+    "n": "### Added\n\n- *(consistency)* [**breaking**] a read waits within its deadline or refuses at once\n\n### Fixed\n\n- *(routing)* a routed begin keeps its deadline and cancel to the open\n- *(embed)* admit a durable causal read once its bound is synced\n- *(client)* name every reason the server sends\n- *(storage)* a commit without writes answers with what its view saw\n- *(client)* refuse a passed-on read whose time already ran out\n- *(storage)* scope label schema claims by namespace\n- *(embed)* wait on events, within"
+   },
+   {
+    "t": "v0.12.0",
+    "d": "2026-12-07",
+    "n": "### Added\n\n- *(client)* one causal session per client, ready schema in one call\n- *(session)* a session commit can wait its turn on its keys\n- *(txn)* a host commit can wait its turn on its keys\n- *(pg)* statement_timeout and a timer for each statement\n- *(consistency)* wait for a closed bound before an aligned view\n- *(query)* a command waits for a slot within its time\n- *(query)* a statement runs within its own timeout\n- *(consistency)* ordinary commands wait for the state they need\n- *(client)* publish t"
+   },
+   {
+    "t": "v0.11.0",
+    "d": "2026-12-03",
+    "n": "### Added\n\n- *(storage)* adopt lsm-tree 8.0 and expose its new settings\n- *(schema)* compare documents by content, declare unordered members\n- *(client)* read from the nearest member of a group\n- *(replication)* forward a read its member is behind for, once\n- *(embed)* namespaces, principals and access control behind `tenancy`\n- *(embed)* an issuer belongs to the principal that enrolled it\n- *(embed)* admit a principal's statements only while it holds a right\n- *(namespace)* per-namespace data-block compres"
+   },
+   {
+    "t": "v0.10.1",
+    "d": "2026-11-20",
+    "n": "- *(embed)* consumer registrations with retention in the database\n- *(raft)* carry the history domain with every database image\n- *(storage)* hold the database to a strict total footprint limit\n- *(embed)* physical backup of the whole database\n- *(pg)* run PostgreSQL wire statements in the member's slots\n- record each statement once, in the database's advisor\n- *(embed)* a cut's view is lost with its database\n- *(embed)* bench the open of a database that keeps a checkpoint"
+   },
+   {
+    "t": "v0.9.0",
+    "d": "2026-10-24",
+    "n": "### Added\n\n- *(storage)* wire the remaining lsm-tree 6.0 controls\n- *(storage)* one I/O budget for compaction and scrub\n- *(routing)* read a routed answer as its rows are asked for\n- *(embed)* run a host's commands through any member\n- *(embed)* one error contract for local and routed calls\n- *(session)* run transactions on the session in arrival order\n- *(transactions)* client-drawn UUID transaction IDs\n- *(cluster)* route operation calls to the leader between members\n- *(cluster)* serve clients through an"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 99,
+   "TypeScript": 1,
+   "Shell": 0,
+   "Python": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261229",
+  "dim_ts": {
+   "release": "20261229",
+   "security": "20261229",
+   "contrib": "20261229",
+   "lang": "20261229"
+  }
  }
 }

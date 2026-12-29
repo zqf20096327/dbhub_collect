@@ -117,8 +117,14 @@ flowchart LR
 | `krwl run` | End-to-end pipeline: discover (or `--file` / `--profile`) → enrich → deduplicate → export |
 | `krwl inspect <url>` | Crawl a single site right now and print extracted Instagram, socials, emails, phones & address |
 | `krwl discover` | Query OpenStreetMap by preset or raw OSM `key=value` tag in any city, region, country, or `--bbox` |
+| `krwl uk-solar` | Harvest official UK solar registers (**MCS Certified**, **RECC**, **HIES**) with automatic corporate email-domain website recovery (zero API keys) |
+| `krwl geocode-uk` | Bulk geocode UK & Jersey postcodes in SQLite via the free Postcodes.io API (100/batch) |
+| `krwl dedupe` | Merge duplicate SQLite records by MCS/RECC/HIES/Companies House ID, host, phone, or name+postcode before/after crawling |
+| `krwl companies-house --csv <file>` | Stream the free 5.7M-row UK Companies House bulk CSV in constant memory with built-in 0-100 buying-power scoring |
+| `krwl export --preset <default\|directory\|sales>` | Export outreach rows, rich directory payloads (images/brands/services/accreditations), or website/CRM sales audit sheets |
+| `krwl geocode-uk` | Bulk geocode UK & Channel Islands postcodes in SQLite via free Postcodes.io (100/batch, zero API keys) |
 | `krwl import <file>` | Import seed URLs or places from `.txt`, `.csv`, `.jsonl`, or `.json` into SQLite |
-| `krwl enrich` | Resumable worker pool crawling pending websites in SQLite |
+| `krwl enrich` | Resumable worker pool crawling pending websites in SQLite (extracts contacts, socials, logos/hero images, CMS/CRM opportunity audit & solar signals) |
 | `krwl export` | Export deduplicated, suppression-filtered records to CSV, JSONL, or JSON |
 | `krwl stats` | Show database counts and Instagram/email/phone coverage |
 | `krwl suppress` | Manage opt-out suppressions (`krwl suppress add email\|domain\|phone <value>`) |
@@ -131,7 +137,18 @@ Pass any preset to `--query` (or any raw OpenStreetMap tag like `amenity=animal_
 * `animal_shelter` (aliases: `dog_shelter`, `tierheim`), `animal_boarding`, `vet`, `pet_shop`
 * `accountant`, `lawyer`, `dentist`, `doctor`, `pharmacy`
 * `restaurant`, `cafe`, `bakery`, `hotel`, `gym`, `hairdresser`
-* `plumber`, `electrician`, `real_estate`, `charity`, `all_businesses`
+* `plumber`, `electrician`, `solar` (aliases: `solar_installer`, `solar_panels`, `photovoltaic`, `pv`), `real_estate`, `charity`, `all_businesses`
+
+### UK Solar Official Registers Quickstart (Zero API Keys)
+
+Harvest every certified UK solar installer from **MCS Certified**, **RECC**, and **HIES**, bulk-geocode missing postcodes via Postcodes.io, crawl websites for contacts, imagery, and CMS/CRM opportunity signals, and export CSV:
+
+```bash
+krwl uk-solar --sources mcs,recc,hies --db .krwl/uk-solar.db
+krwl geocode-uk --db .krwl/uk-solar.db
+krwl enrich --db .krwl/uk-solar.db --concurrency 8 --subpages 3
+krwl export --db .krwl/uk-solar.db --out out/uk-solar.csv
+```
 
 ### Export Columns (CSV)
 

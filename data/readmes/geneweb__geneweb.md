@@ -18,16 +18,33 @@
 > dictionaries (`base.inx` and `base.dat`). A rebuilt base cannot be read
 > by an older version. See [CHANGES.md](CHANGES.md) for details.
 
+> [!IMPORTANT]
+> **Your bases seem to have disappeared after the update? They are still in
+> your former version.** It kept them in its own `bases` folder, next to `gw`;
+> since 7.1.0-beta3 they are in a folder that the updates do not touch:
+>
+> - **Windows**: `geneweb\bases` in your Documents;
+> - **macOS and Linux**: `~/.local/share/geneweb/bases`.
+>
+> Before you delete the former version, export its bases to `.gw` files, create
+> them again with the new `gwsetup`, then copy their `.gwf` files and images.
+> **On macOS, do not drag the new `GeneWeb.app` over the former one**, which
+> has your bases inside: `GeneWeb_install.command` copies them first.
+
 > [!WARNING]
 > **Is your GeneWeb server open to the Internet? Update it.** All the
 > versions published before 7.1.0-beta3 are affected, also the ones you
-> downloaded long ago: behind a reverse proxy, a visitor can take over the
-> session of a wizard and, since 7.0.0, read some text files of the server.
+> downloaded long ago: a visitor can read some text files of the server and,
+> behind a reverse proxy, take over the session of a wizard.
 > The versions built from `master` before 23 December 2026 also gave the
 > dates of private persons (since 10 May) and the password files (since
 > 6 September): in this last case, change the passwords after the update.
-> The fixes are in `master` and will be in 7.1.0-beta3. A GeneWeb used only
-> at home is not concerned. See [CHANGES.md](CHANGES.md#security).
+>
+> **At home too, replace your former version.** While its `gwsetup` is running,
+> a page of any web site can act on your computer; a malicious one can also
+> reach a base without password.
+>
+> All this is fixed in 7.1.0-beta3. See [CHANGES.md](CHANGES.md#security).
 
 ---
 
@@ -63,6 +80,29 @@ What sets GeneWeb apart:
 > [!WARNING]
 > **Export backups of your databases in `.gw` format before installing a new version!**
 
+### Download
+
+**[Download the latest release](https://github.com/geneweb/geneweb/releases/latest)**
+for Linux, macOS, or Windows.
+
+With Docker, copy the example [docker-compose.yml](docker/docker-compose.yml).
+
+### First steps
+
+- **Windows**: run the installer. It starts GeneWeb and opens it in your
+  browser; the Start menu then has its shortcuts.
+- **macOS**: open the `.dmg` file, double-click `GeneWeb_install.command`, then
+  start GeneWeb from the Applications.
+- **Linux**: extract the archive, then run `./gwd.sh` and, to create or import
+  a base, `./gwsetup.sh`.
+
+Your genealogy is at [localhost:2317](http://localhost:2317), and `gwsetup`,
+which creates, imports and exports the bases, at
+[localhost:2316](http://localhost:2316).
+
+The files are not signed, so Windows and macOS may warn at the first start.
+An archive without installer is also available for each system.
+
 <details>
 <summary><strong>Building from source</strong></summary>
 
@@ -74,36 +114,6 @@ You need [OCaml](https://ocaml.org) 4.14.4+ and
 opam install . --deps-only
 make distrib
 ```
-
-</details>
-
-### Download
-
-**[Download the latest release](https://github.com/geneweb/geneweb/releases/latest)**
-for Linux, macOS, or Windows.
-
-### First steps
-
-1. **Extract** the downloaded archive to a folder of your choice
-2. **Launch** the application:
-   - Linux: run `./gwd.sh` in a terminal
-   - macOS: double-click `geneweb.command`
-   - Windows: double-click `START.htm`
-3. **Open** your browser at [http://localhost:2317](http://localhost:2317)
-
-You're ready for your genealogical journey.
-
-<details>
-<summary><strong>macOS security note</strong></summary>
-
-macOS may block applications from unidentified developers. To authorize GeneWeb:
-
-1. Right-click on `gwd` and `gwsetup` in the `gw` folder
-2. Select "Open" from the context menu
-3. Click "Open" in the security dialog
-
-This only needs to be done once. After that, `geneweb.command` will work
-normally.
 
 </details>
 
@@ -139,7 +149,7 @@ to a private HTTPS address, and back up the bases.
 
 - **[User documentation](https://geneweb.tuxfamily.org/wiki/GeneWeb)** —
   Getting started guides, tutorials, and reference
-- **[API reference](http://geneweb.github.io/geneweb/)** —
+- **[API reference](https://a2line.github.io/geneweb/)** —
   Generated documentation for developers
 - **[Architecture overview](https://geneweb.github.io/)** —
   Technical introduction (by [OCamlPro](https://ocamlpro.com/))
@@ -155,6 +165,7 @@ to a private HTTPS address, and back up the bases.
 
 Found a bug or have a feature request?
 [Open an issue](https://github.com/geneweb/geneweb/issues) on GitHub.
+For a security flaw, see [SECURITY.md](SECURITY.md) instead.
 
 ---
 

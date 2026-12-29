@@ -1,51 +1,57 @@
-# Awesome SQL [![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists)
+# Awesome SQL
 
-[![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) 
-[![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) 
-[![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) 
-[![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) 
-[![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ) <br />
-[![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) 
-[![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists)
+
+
+[![Awesome Lists](https://srv-cdn.himpfen.io/badges/awesome-lists/awesomelists-flat.svg)](https://github.com/brandonhimpfen/awesome-lists) [![Support Open Work](https://img.shields.io/badge/Support-Open%20Work-0A0A0A?style=flat&logo=github)](https://github.com/brandonhimpfen/support) [![GitHub Sponsor](https://srv-cdn.himpfen.io/badges/github/github-flat.svg)](https://github.com/sponsors/brandonhimpfen) [![Buy Me a Coffee](https://srv-cdn.himpfen.io/badges/buymeacoffee/buymeacoffee-flat.svg)](https://buymeacoffee.com/brandonhimpfen) [![Ko-Fi](https://srv-cdn.himpfen.io/badges/kofi/kofi-flat.svg)](https://ko-fi.com/brandonhimpfen) [![X](https://srv-cdn.himpfen.io/badges/twitter/twitter-flat.svg)](https://x.com/ListsAwesome) [![Facebook](https://srv-cdn.himpfen.io/badges/facebook-pages/facebook-pages-flat.svg)](https://www.facebook.com/awesomelists) [![PayPal](https://srv-cdn.himpfen.io/badges/paypal/paypal-flat.svg)](https://www.paypal.com/donate/?hosted_button_id=3LLKRXJU44EJJ)
 
 > A curated list of SQL databases, tools, clients, query builders, learning resources, extensions, and ecosystem utilities for working with structured data and relational databases.
 
-## Contents
+## Table of Contents
 
 - [Databases](#databases)
 - [GUI Clients](#gui-clients)
 - [CLI Tools](#cli-tools)
 - [Extensions](#extensions)
 - [Drivers](#drivers)
-- [ORMs & Query Builders](#orms--query-builders)
-- [SQL Linters & Formatters](#sql-linters--formatters)
+  - [JavaScript / TypeScript](#javascript-typescript)
+  - [Python](#python)
+  - [Go](#go)
+  - [Rust](#rust)
+- [ORMs & Query Builders](#orms-query-builders)
+  - [JavaScript / TypeScript](#javascript-typescript)
+  - [Python](#python)
+  - [Go](#go)
+  - [Rust](#rust)
+- [SQL Linters & Formatters](#sql-linters-formatters)
 - [Learning Resources](#learning-resources)
 - [Related Awesome Lists](#related-awesome-lists)
+- [Contribute](#contribute)
+- [License](#license)
 
 ## Databases
 
-- **PostgreSQL** – Powerful open-source relational database.  
+- **PostgreSQL** – Powerful open-source relational database.
   https://www.postgresql.org/
 
-- **MySQL** – Widely used relational database.  
+- **MySQL** – Widely used relational database.
   https://www.mysql.com/
 
-- **MariaDB** – Community-driven fork of MySQL.  
+- **MariaDB** – Community-driven fork of MySQL.
   https://mariadb.org/
 
-- **SQLite** – Lightweight, file-based SQL database.  
+- **SQLite** – Lightweight, file-based SQL database.
   https://sqlite.org/
 
-- **SQL Server** – Microsoft’s relational database engine.  
+- **SQL Server** – Microsoft’s relational database engine.
   https://www.microsoft.com/sql-server/
 
-- **CockroachDB** – Distributed SQL database with PostgreSQL compatibility.  
+- **CockroachDB** – Distributed SQL database with PostgreSQL compatibility.
   https://github.com/cockroachdb/cockroach
 
-- **TiDB** – Distributed SQL database compatible with MySQL.  
+- **TiDB** – Distributed SQL database compatible with MySQL.
   https://github.com/pingcap/tidb
 
-- **DuckDB** – In-process OLAP SQL database optimized for analytics.  
+- **DuckDB** – In-process OLAP SQL database optimized for analytics.
   https://github.com/duckdb/duckdb
 
 ## GUI Clients
@@ -76,42 +82,50 @@
 ## Drivers
 
 ### JavaScript / TypeScript
+
 - [pg](https://github.com/brianc/node-postgres) – PostgreSQL driver.
 - [mysql2](https://github.com/sidorares/node-mysql2) – MySQL client.
 - [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) – SQLite client.
 
 ### Python
+
 - [psycopg](https://github.com/psycopg/psycopg) – PostgreSQL driver.
 - [mysqlclient](https://github.com/PyMySQL/mysqlclient) – MySQL driver.
 - [sqlite3](https://docs.python.org/3/library/sqlite3.html) – Built-in SQLite driver.
 
 ### Go
+
 - [lib/pq](https://github.com/lib/pq) – PostgreSQL driver.
 - [go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) – MySQL driver.
 - [mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) – SQLite driver.
 
 ### Rust
+
 - [sqlx](https://github.com/launchbadge/sqlx) – Async SQL framework.
 - [postgres](https://github.com/sfackler/rust-postgres) – PostgreSQL driver.
 
 ## ORMs & Query Builders
 
 ### JavaScript / TypeScript
+
 - [Prisma](https://github.com/prisma/prisma) – Type-safe ORM with SQL migrations.
 - [Drizzle ORM](https://github.com/drizzle-team/drizzle-orm) – SQL-first TypeScript ORM.
 - [Sequelize](https://github.com/sequelize/sequelize) – Mature ORM for SQL databases.
 - [Kysely](https://github.com/koskimas/kysely) – Type-safe SQL query builder.
 
 ### Python
+
 - [SQLModel](https://github.com/tiangolo/sqlmodel) – FastAPI-focused ORM.
 - [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy) – Leading Python ORM.
 - [Peewee](https://github.com/coleifer/peewee) – Lightweight ORM.
 
 ### Go
+
 - [GORM](https://github.com/go-gorm/gorm) – Go ORM built on top of database/sql.
 - [sqlc](https://github.com/sqlc-dev/sqlc) – Generate type-safe Go code from SQL.
 
 ### Rust
+
 - [Diesel](https://github.com/diesel-rs/diesel) – Type-safe ORM.
 - [SeaORM](https://github.com/SeaQL/sea-orm) – Async ORM with migrations.
 
@@ -152,4 +166,4 @@ Pull requests that do not adhere to the contribution guidelines may be closed.
 
 ## License
 
-[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg)](http://creativecommons.org/licenses/by-sa/4.0/)
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)

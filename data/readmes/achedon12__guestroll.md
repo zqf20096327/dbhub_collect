@@ -80,7 +80,7 @@ Three minutes: a guest taking photos, the hosts' admin, the QR code designer, th
 - ❤️ **Hearts**: when the hosts share the album, guests put a heart on the photos they love. Counts only, never who gave them.
 - 🤳 **Find my photos**, if the server and the hosts turn it on: a guest takes a selfie and sees the album's photos they appear in. With their explicit consent, analysed on your server only, selfies never kept, face data deleted after the event.
 - 🔒 Guests see their own photos and can delete them; the hosts decide whether to share the album with everyone. The album belongs to the hosts.
-- 🌍 English, French, Italian, Spanish, German, Portuguese and Dutch, picked from the phone's language, switchable on the page.
+- 🌍 English, French, Italian, Spanish, German, Portuguese, Dutch and Traditional Chinese, picked from the phone's language, switchable on the page.
 - 🌗 Light and dark themes.
 
 **For hosts**
@@ -142,6 +142,9 @@ Open `http://localhost:3000/admin`, sign in with that email and password, create
 > reverse proxy with a certificate before the event. The
 > [deployment guide](docs/deployment.md) has copy-paste setups for Caddy, Traefik
 > and nginx.
+
+On a NAS, ready files install it on [CasaOS / ZimaOS](docs/deployment.md#casaos-and-zimaos)
+and [TrueNAS SCALE](docs/deployment.md#truenas-scale).
 
 ### With Docker Compose
 

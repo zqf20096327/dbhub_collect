@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest"><img src="https://img.shields.io/badge/Release-v3.5.2%20%7C%20Desktop%20v1.2.2-0066FF?style=for-the-badge" alt="Release v3.5.2 | Desktop v1.2.2"></a>
+  <a href="https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest"><img src="https://img.shields.io/badge/Release-v3.5.2%20%7C%20Desktop%20v1.3.0-0066FF?style=for-the-badge" alt="Release v3.5.2 | Desktop v1.3.0"></a>
   <a href="https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest"><img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-2ea44f?style=for-the-badge" alt="Platforms"></a>
   <a href="#danh-sách-41-công-cụ-mcp"><img src="https://img.shields.io/badge/MCP%20Tools-41%20(24%20Read%20%2B%2017%20Send)-7c3aed?style=for-the-badge" alt="41 MCP Tools"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/Privacy-Local--First%20%26%20Kill%20Switch-111827?style=for-the-badge" alt="Local-First Privacy"></a>
@@ -22,9 +22,9 @@
 
 <p align="center">
   <a href="#tải-ứng-dụng-desktop-macos--windows"><strong>Tải App Mac & Windows</strong></a> ·
+  <a href="#cách-2-chạy-247-trên-máy-chủ-gói-phần-mềm-vps-linux-zalo-dot"><strong>Cài VPS Linux (zalo-dot)</strong></a> ·
   <a href="#demo-thực-tế">Xem Demo</a> ·
   <a href="#tính-năng-nổi-bật">Tính năng</a> ·
-  <a href="#chọn-cách-cài-đặt">Cách cài đặt</a> ·
   <a href="#danh-sách-41-công-cụ-mcp">41 Công cụ MCP</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="SECURITY.md">Bảo mật</a>
@@ -36,11 +36,11 @@
 
 Không cần VPS. Không cần cài Python hay Node.js. Không cần gõ dòng lệnh. **Tải về, quét QR Zalo, và kết nối ChatGPT Dot chỉ trong 3 bước.**
 
-| Nền tảng | Bộ cài khuyên dùng | Tải trực tiếp (`Desktop v1.2.2`) | Ghi chú |
+| Nền tảng | Bộ cài khuyên dùng | Tải trực tiếp (`Desktop v1.3.0`) | Ghi chú |
 | --- | --- | --- | --- |
-| **macOS (Apple Silicon M1/M2/M3/M4)** | Bộ cài `.dmg` | [**Tải Zalo-Dot-1.2.2-macOS-arm64.dmg**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-1.2.2-macOS-arm64.dmg) | Kéo thả vào **Applications** ([bản `.zip`](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-1.2.2-macOS-arm64.zip)) |
-| **Windows 10 / 11 (64-bit)** | Bộ cài 1-click `.exe` | [**Tải Zalo-Dot-Setup-1.2.2-Windows-x64.exe**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-Setup-1.2.2-Windows-x64.exe) | Tự tạo shortcut Desktop & tự khởi động |
-| **Windows 10 / 11 (Portable)** | Chạy ngay không cần cài | [**Tải Zalo-Dot-Portable-1.2.2-Windows-x64.exe**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-Portable-1.2.2-Windows-x64.exe) | Phù hợp chạy thử hoặc lưu USB |
+| **macOS (Apple Silicon M1/M2/M3/M4)** | Bộ cài `.dmg` | [**Tải Zalo-Dot-1.3.0-macOS-arm64.dmg**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-1.3.0-macOS-arm64.dmg) | Kéo thả vào **Applications** ([bản `.zip`](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-1.3.0-macOS-arm64.zip)) |
+| **Windows 10 / 11 (64-bit)** | Bộ cài 1-click `.exe` | [**Tải Zalo-Dot-Setup-1.3.0-Windows-x64.exe**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-Setup-1.3.0-Windows-x64.exe) | Tự tạo shortcut Desktop & tự khởi động |
+| **Windows 10 / 11 (Portable)** | Chạy ngay không cần cài | [**Tải Zalo-Dot-Portable-1.3.0-Windows-x64.exe**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/Zalo-Dot-Portable-1.3.0-Windows-x64.exe) | Phù hợp chạy thử hoặc lưu USB |
 | **Kiểm tra toàn vẹn tệp** | Mã băm SHA-256 | [**SHA256SUMS.txt**](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest/download/SHA256SUMS.txt) | Xem đầy đủ trên [GitHub Releases](https://github.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/releases/latest) |
 
 > Xem hướng dẫn cài đặt & sử dụng chi tiết bằng tiếng Việt tại [desktop/HUONG_DAN_SU_DUNG.md](desktop/HUONG_DAN_SU_DUNG.md).
@@ -74,7 +74,8 @@ Mỗi ngày công việc trên Zalo bị phân mảnh giữa hàng chục chat 1
 
 | Nhóm tính năng | Khả năng nổi bật |
 | --- | --- |
-| **Ứng dụng Desktop Mac & Windows (`v1.2.2`)** | Đóng gói sẵn Node 22 + Python 3.12 + `cloudflared`. Quét QR ngay trong app, xuất file `Zalo-Dot-ChatGPT-Plugin.zip` chỉ với 1 nút bấm, hỗ trợ **Tailscale Funnel** giữ link cố định miễn phí vĩnh viễn. |
+| **Ứng dụng Desktop Mac & Windows (`v1.3.0`)** | Đóng gói sẵn Node 22 + Python 3.12 + `cloudflared` + trọn bộ 41 công cụ MCP (`Bridge v3.5.2`). Quét QR ngay trong app, xuất file `Zalo-Dot-ChatGPT-Plugin.zip` chỉ với 1 nút bấm, hỗ trợ **Tailscale Funnel** giữ link cố định miễn phí vĩnh viễn. |
+| **Gói phần mềm VPS Linux (`zalo-dot` CLI + `.deb` / `.tar.gz`)** | Cài 1 dòng cho Ubuntu/Debian (tự cài Node 22, Python Pillow, JXL/Poppler/FFmpeg, đủ 4 token 256-bit, 8 systemd services + maintenance timer, gắn `PORTAL_PUBLIC_URL`). Quản trị toàn diện qua `/usr/local/bin/zalo-dot` (`doctor`, `mode`, `kill-switch`, `tunnel`, `doorbell`, `export-plugin`, `backup`, `upgrade`). |
 | **Hàng chờ công việc & lọc nhóm thông minh** | Tách bạch luồng `live` và lịch sử `sync`; phân loại `waiting_for_me` / `waiting_for_them`; nhận diện `@mention` trong nhóm để bỏ qua tin chỉ tag người khác; tự cập nhật trạng thái khi bạn trả lời từ điện thoại (`selfListen`). |
 | **Hỗ trợ Zalo Official Account (OA) & Chưa đọc** | Tự động nhận diện tên và hội thoại Zalo OA (`getMiniProfiles`, `oa_hook`), liệt kê riêng qua `zalo_list_oas`, đọc đánh dấu chưa đọc trực tiếp từ Zalo qua `zalo_list_unread`, và hỗ trợ trả lời trực tiếp cho OA. |
 | **Tìm kiếm toàn văn & Đọc tệp đa định dạng** | Tìm kiếm siêu nhanh SQLite FTS5 theo từ khóa, tên người/nhóm/OA; giải mã ảnh JXL → JPG; trích xuất văn bản từ PDF/DOCX/TXT/CSV/JSON/MD; **tự render trang PDF scan thành ảnh gửi trực tiếp cho Dot**; hỗ trợ tải tệp gốc PDF/Excel qua Zalo CDN (`.dlfl.vn`, `.zalo.cloud`); trình xem media `/m/<id>` streaming HTTP Range & dọn rác tự động `maintenance.py`. |
@@ -98,16 +99,51 @@ Phù hợp cho **mọi người dùng** muốn cài nhanh trong 2 phút mà khô
    - Bấm **`3. Copy câu lệnh kích hoạt`** → dán vào khung chat với Dot.
 4. *(Tùy chọn miễn phí)* Bật **Tailscale Funnel** ngay trên Trang chính của app để có **link HTTPS cố định vĩnh viễn** — tắt máy bật lại Dot vẫn tự kết nối mà không cần mua tên miền hay VPS.
 
-### Cách 2 (Chạy 24/7 trên máy chủ): Tự triển khai Linux / VPS
+### Cách 2 (Chạy 24/7 trên máy chủ): Gói phần mềm VPS Linux (`zalo-dot`)
 
-Phù hợp cho người dùng muốn bridge hoạt động 24/7 trên Ubuntu/Linux, quản trị qua **Tailscale Serve** (tailnet-only) và kết nối qua **OpenAI Secure MCP Tunnel**:
+Phù hợp cho người dùng muốn bridge hoạt động 24/7 trên Ubuntu/Debian VPS, quản trị qua **Tailscale Serve** (tailnet-only), **OpenAI Secure MCP Tunnel** và công cụ CLI `zalo-dot`:
 
-- **Cài tự động bằng AI Agent (A → Z):** Copy kịch bản cài đặt kỹ thuật trong [AI_AGENT_SETUP_PROMPT.md](AI_AGENT_SETUP_PROMPT.md) cho AI Agent của bạn (Antigravity, Claude Code, Cursor, Codex...), sau đó xác minh kết nối đầu cuối bằng bộ kiểm thử kỹ thuật tại [AI_AGENT_DOT_TEST_CASES.md](AI_AGENT_DOT_TEST_CASES.md).
-- **Cài 1 dòng trên Ubuntu 24.04 LTS:**
+- **Cài 1 dòng (nhanh nhất — hỗ trợ cả Wizard tương tác lẫn truyền cờ tự động):**
   ```bash
-  sudo OWNER_TAILSCALE_LOGIN=you@example.com bash deploy/install.sh
+  # Chạy tương tác (tự hỏi email Tailscale, chế độ chạy và gợi ý cài Tailscale nếu chưa có)
+  curl -fsSL https://raw.githubusercontent.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/main/deploy/install.sh | sudo bash
+
+  # Hoặc cài tự động 1 lệnh (bật sẵn chế độ live với đủ 41 công cụ MCP, Kill Switch vẫn TẮT mặc định)
+  curl -fsSL https://raw.githubusercontent.com/thaivan2425-glitch/zalo-personal-dot-bridge-public/main/deploy/install.sh | sudo bash -s -- --tailscale-login you@example.com --mode live
   ```
-- **Bật báo tin tức thì qua Gmail/Dotmail (tùy chọn):** Xem hướng dẫn cấu hình tại [docs/doorbell.md](docs/doorbell.md).
+- **Hoặc cài từ gói phần mềm đóng gói (`.deb` / `.tar.gz`):**
+  ```bash
+  # Cài trên Ubuntu/Debian bằng gói .deb
+  sudo apt install ./zalo-dot-bridge_3.5.2_all.deb
+  sudo zalo-dot setup --tailscale-login you@example.com --mode live
+
+  # Hoặc cài từ gói .tar.gz trên mọi Linux systemd
+  tar -xzf zalo-dot-vps-3.5.2-linux.tar.gz && cd zalo-dot-vps-3.5.2-linux
+  sudo ./install.sh --tailscale-login you@example.com --mode live
+  ```
+
+<details>
+<summary><strong>Danh sách lệnh quản trị VPS bằng <code>zalo-dot</code> CLI (bấm để xem)</strong></summary>
+
+| Lệnh | Công dụng |
+| --- | --- |
+| `sudo zalo-dot status` | Xem trạng thái 8 service + timer, phiên Zalo, Portal URL, Kill Switch & Doorbell |
+| `sudo zalo-dot doctor` | Kiểm tra chẩn đoán đầy đủ: deps, quyền `600`/`700`, loopback-only, Tailscale Funnel OFF, và xác nhận đủ **41 công cụ MCP** (`24 RO + 17 Send`) |
+| `sudo zalo-dot mode <live\|eval\|status>` | Chuyển chế độ chạy thật (bật Zalo + 41 MCP) hoặc chế độ thử nghiệm an toàn qua systemd drop-in |
+| `sudo zalo-dot kill-switch <on\|off\|status>` | Bật/tắt tức thì công tắc gửi tin Zalo qua API (0 ms downtime) |
+| `sudo zalo-dot tunnel setup-openai` | Cấu hình & khởi chạy 2 OpenAI Secure MCP Tunnel (`readonly` + `send`, quyền `600`) |
+| `sudo zalo-dot doorbell setup\|on\|off\|status` | Cấu hình SMTP Gmail/Dotmail báo tin tức thì và bật/tắt nhanh |
+| `zalo-dot export-plugin --ro-url ... --send-url ...` | Xuất file `Zalo-Dot-ChatGPT-Plugin.zip` (gộp hoặc `--mode split`) trực tiếp từ VPS |
+| `sudo zalo-dot rotate-tokens` | Đổi mới cả 4 khóa 256-bit và tự khởi động lại dịch vụ |
+| `sudo zalo-dot backup [file.tar.gz]` | Sao lưu online an toàn SQLite + cấu hình + session (`chmod 600`) |
+| `sudo zalo-dot upgrade [url\|tar.gz\|dir]` | Nâng cấp mã nguồn mới mà giữ nguyên 100% DB, session, token & cấu hình |
+| `sudo zalo-dot logs [api\|bridge\|portal\|ro\|send\|tunnels\|all]` | Xem nhật ký trực tiếp theo từng dịch vụ |
+| `sudo zalo-dot uninstall [--purge]` | Gỡ dịch vụ sạch sẽ (giữ lại dữ liệu trừ khi thêm `--purge`) |
+
+</details>
+
+- **Cài tự động bằng AI Agent (A → Z):** Copy kịch bản cài đặt kỹ thuật trong [AI_AGENT_SETUP_PROMPT.md](AI_AGENT_SETUP_PROMPT.md) cho AI Agent của bạn, sau đó xác minh bằng [AI_AGENT_DOT_TEST_CASES.md](AI_AGENT_DOT_TEST_CASES.md).
+- **Bật báo tin tức thì qua Gmail/Dotmail (tùy chọn):** Xem hướng dẫn chi tiết tại [docs/doorbell.md](docs/doorbell.md).
 
 ---
 
@@ -212,8 +248,15 @@ Xem chi tiết mô hình bảo mật tại [SECURITY.md](SECURITY.md).
 python3 tests/smoke_test.py
 python3 tests/doorbell_test.py
 python3 tests/security_desktop_test.py
+python3 tests/vps_package_test.py
 ```
-Cả 3 bộ kiểm thử chạy trên dữ liệu giả lập cục bộ và in dòng bắt đầu bằng `PASS:` khi thành công.
+Cả 4 bộ kiểm thử chạy trên dữ liệu giả lập cục bộ và in dòng bắt đầu bằng `PASS:` khi thành công.
+
+### Tự đóng gói bộ cài VPS Linux (`.deb` & `.tar.gz`) từ mã nguồn
+```bash
+bash deploy/build-vps-package.sh
+# Kết quả trong dist-vps/: zalo-dot-bridge_3.5.2_all.deb, zalo-dot-vps-3.5.2-linux.tar.gz, SHA256SUMS.txt
+```
 
 ### Tự build ứng dụng Desktop (macOS & Windows) từ mã nguồn
 ```bash

@@ -126,8 +126,14 @@ The body, the other headers and a Node.js version are in the
   costliest tenth make up. Name the person with `user_ref` (`userRef` in
   TypeScript, `UserRef` in .NET): your own id for them, never an email address.
   [Try it in the demo](https://heek1.github.io/pulse/projects/demo/users/).
-- **Models** shows what each model costs, how fast it answers (median and p95)
-  and how often it fails, over the last hour, day, week or month.
+- **Errors** gathers failures that are the same into one, whatever order number
+  or id their messages carry: how often it happened, when it was first seen,
+  whom it hit, and whether it is new. An error opens on its last traces, each at
+  the step where it started.
+  [Try it in the demo](https://heek1.github.io/pulse/projects/demo/errors/).
+- **Models** shows what each model costs, how fast it answers (median and p95),
+  how soon the first token of a streamed answer arrives and how often it fails,
+  over the last hour, day, week or month.
 - **Prompts** sets the versions of a prompt template side by side: calls,
   errors, the share of answers people found helpful, cost and tokens per call,
   median and p95 latency, and each evaluator's pass rate, with a sentence on
@@ -161,17 +167,18 @@ The body, the other headers and a Node.js version are in the
 
 ## Quick start
 
-You need Docker. The first build takes a few minutes.
+You need Docker. This downloads the newest release's images, for Intel and Arm,
+and starts them.
 
 ```bash
 git clone https://github.com/Heek1/pulse.git && cd pulse
-make up FAKE_GITHUB=1
+make start FAKE_GITHUB=1
 ```
 
 1. Open <http://localhost:3000>, choose **Sign in with GitHub** and pick a user.
    `FAKE_GITHUB=1` signs you in with a fake GitHub that only your machine can
    reach. For real accounts, put a GitHub OAuth App in `.env` (see
-   [`.env.example`](.env.example)) and run `make up`.
+   [`.env.example`](.env.example)) and run `make start`.
 2. Your first sign-in creates a project called `default`. Open its
    **Settings**, create an API key and copy it.
 3. Send it traffic. `PULSE_API_KEY=pk_... make demo` sends the demo's support
@@ -199,6 +206,12 @@ make up FAKE_GITHUB=1
    const openai = pulse.wrap(new OpenAI()); // every model call becomes a span
    ```
 
+   If LangChain, LangGraph or the Vercel AI SDK makes your model calls, one line
+   records them all: see [LangChain](sdk/python#langchain-and-langgraph) for
+   Python, the [AI SDK](sdk/typescript#vercel-ai-sdk) and
+   [LangChain](sdk/typescript#langchain-and-langgraph) for TypeScript, and two
+   [examples](examples) that run without a model key.
+
    Any other language can post to the
    [ingest API](docs/api/ingest.md), and apps already instrumented with
    OpenTelemetry can point their OTLP exporter at `/v1/traces`, or at port 4317
@@ -207,7 +220,9 @@ make up FAKE_GITHUB=1
    ([how](docs/api/ingest.md#opentelemetry-otlp)).
 
 Without `make` (on Windows, for example), start the same stack with
-`docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.fake-github.yml up -d --build --wait`.
+`docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.fake-github.yml up -d --pull always --no-build --wait`.
+To run the code you have checked out instead of a release, use `make up`, which
+builds it; the first build takes a few minutes.
 
 ### Upgrading
 
@@ -216,10 +231,14 @@ Without `make` (on Windows, for example), start the same stack with
 docker compose exec postgres pg_dump -U pulse -Fc -f /tmp/pulse.dump pulse
 docker compose cp postgres:/tmp/pulse.dump pulse.dump
 
-git fetch --tags
-git switch --detach v1.1.0
-make up  # or: docker compose up -d --build --wait
+git pull
+make start  # or: docker compose up -d --pull always --no-build --wait
 ```
+
+To stay on one version, name it in `.env`, for example `PULSE_VERSION=1.1.0`.
+Each image is signed: `gh attestation verify
+oci://ghcr.io/heek1/pulse-api:1.1.0 --repo Heek1/pulse` checks that this
+repository's release workflow built it.
 
 The database migrates before the API starts, and batches that were waiting in
 the queue are stored by the new version. Migrations only go forward: to return
@@ -268,7 +287,7 @@ tests/      unit tests, Testcontainers integration tests and the k6 load test
 sdk/        the Python, TypeScript and .NET SDKs
 web/        the Next.js dashboard, the landing page and the static demo
 deploy/     Docker Compose files
-examples/   the traffic simulator
+examples/   the traffic simulator, and agents on LangGraph and the Vercel AI SDK
 docs/       architecture, threat model, operations, API references and decision records
 ```
 
