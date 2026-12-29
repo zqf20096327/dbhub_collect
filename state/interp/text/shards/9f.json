@@ -4297,5 +4297,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8c047ddfe1a2": {
+  "identity": {
+   "one_liner": "面向编码代理的 Markdown 工作流技能集，可按包或单条安装",
+   "review": "该仓库包含 53 个以 Markdown 编写的技能指南和 39 个 Claude Code 插件包，覆盖 Python 库构建、PostgreSQL 迁移、调试、UI 设计与数据审查等场景，支持 Claude Code、Codex、Cursor 和 GitHub Copilot 四种代理，通过 skills CLI 或 Claude marketplace 命令安装。技能内容可读，浏览器二进制和 lint 工具为独立前提条件。",
+   "highlights": [
+    "每个技能均为 Markdown 文件，安装前可直接阅读",
+    "通过 npx skills CLI 选择单个技能，或通过 Claude 插件市场安装整包",
+    "覆盖 Python、Go、Swift、Rust、Scala、浏览器扩展等语言与工作流"
+   ],
+   "use_cases": [
+    "搭建含 src/ 布局、pytest、Ruff 和 GitHub Actions 的 Python 库",
+    "用 Playwright 验证 UI 交互，如焦点行为与动画",
+    "审查图表与派生指标，核查 join 重复匹配和分母口径"
+   ]
+  },
+  "sha": "8c047ddfe1a2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "549eb4528b67": {
+  "identity": {
+   "one_liner": "华为云 AI 编程代理插件，通过 MCP、技能与安全防护集成云工具",
+   "review": "华为云官方发布的 AI 编程代理插件，安装后为 AI 代理提供华为云知识、CLI 工具（KooCLI）与安全防护能力。通过 npx 一条命令安装到 OpenCode、Codex、CodeArts、DSH 等多个目标代理，并支持任何兼容 MCP 的代理。要求 Node.js >= 22.19；支持 doctor/status/update/uninstall 生命周期命令。",
+   "highlights": [
+    "提供 install/doctor/status/update/uninstall 命令，支持十余个目标代理与自动检测机制",
+    "通过 MCP server（stdio 或远程 HTTP）与技能、CLI 工具向代理提供华为云操作能力",
+    "配置安全钩子拦截凭据读取、环境变量导出与未批准的 hcloud 写操作"
+   ],
+   "use_cases": [
+    "让 AI 编程代理安全地构建、部署和运维华为云资源",
+    "在多个代理环境中统一安装与管理华为云 MCP 工具链",
+    "在 CI/平台注入凭据场景下通过保留的环境变量与运行时切换工具管理账号"
+   ]
+  },
+  "sha": "549eb4528b67",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d33675412241": {
+  "identity": {
+   "one_liner": "Azuser 是跨平台桌面应用，无需 T-SQL 管理 Azure SQL 登录与数据库用户角色",
+   "review": "Azuser 是面向开发者和数据库管理员的桌面工具，用于在单一窗口中管理跨多个数据库的 SQL 登录及其角色。它通过登录—用户—角色三层机制生成数据库用户并应用角色变更，仅支持九种固定数据库角色，不支持自定义角色和直接授权；部分保存按逐项提交，失败可重试。基于 Avalonia 和 .NET 11 构建，支持 Windows、macOS 和 Linux，采用 MIT 许可。",
+   "highlights": [
+    "按登录名、默认数据库、创建日期等排序查找登录，添加登录后直接进入角色编辑器",
+    "逐条提交角色变更，单条失败时保留已生效的修改，可修复后重试",
+    "提供 Windows x64、Linux x64、macOS（Intel 与 Apple silicon）自包含可执行文件，源码构建与离线测试套件"
+   ],
+   "use_cases": [
+    "为跨多个数据库访问的服务账号集中配置只读或读写等固定角色",
+    "在不编写 T-SQL 的情况下创建登录并生成对应的数据库用户",
+    "审查各数据库中同一登录的角色分配并批量保存修改"
+   ]
+  },
+  "sha": "d33675412241",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb10e26898db": {
+  "identity": {
+   "one_liner": "面向 LLM 的 SQL Server 性能调优技能集，含 30 个技能、979 项检查。",
+   "review": "该项目提供一组 Claude Code 技能与远程 MCP 服务器，用于分析 SQL Server 各类诊断材料：T-SQL 源码、执行计划、等待统计、Query Store、死锁 XML、阻塞链、WSFC 日志、Always On AG 健康数据、ERRORLOG、SPN/Kerberos 配置、内存与磁盘计数器等，并包含一个将混合产物路由到对应技能的编排器。技能由 AI 生成，作者注明检查目录和阈值需由人类 DBA 在真实负载上验证。安装方式为在 claude.ai 连接器中添加其 MCP URL，或作为 Claude Code 技能使用。",
+   "highlights": [
+    "包含 30 个技能、共 979 项检查，覆盖 T-SQL 审查、执行计划分析、等待统计、死锁诊断、Query Store、索引建议等环节",
+    "提供 agentic 编排器（可经 /sql-triage 调用），将混合诊断产物路由到对应专项技能并输出整合报告",
+    "支持通过 claude.ai 自定义连接器接入托管在 Cloudflare Workers 上的远程 MCP 服务器"
+   ],
+   "use_cases": [
+    "对慢查询、执行计划回归或阻塞/死锁事件进行基于产物的离线分析",
+    "审查 Always On AG、WSFC 集群、SPN/Kerberos 与加密基础设施的配置与日志",
+    "评估 SQL Server 版本迁移就绪度及两时段工作负载对比（基线 vs 当前）"
+   ]
+  },
+  "sha": "eb10e26898db",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f684455c8c5": {
+  "identity": {
+   "one_liner": "嵌入式多模型数据库，以有序键值核心支撑键值/文档/关系三套API",
+   "review": "LibreDB 是用 TypeScript 编写的嵌入式多模型数据库，核心是一个有序键值内核（约1100行单文件），键值、文档、关系三种 API 作为其上的轻量视图实现。支持内存运行或经 WAL 与 fsync 的文件持久化，零运行时依赖，仅支持 ESM，面向 Bun 与 Node 22+。定位为早期 beta，适用于测试与开发环境，不支持二级索引与多进程并发访问。",
+   "highlights": [
+    "单一有序键值核心支撑键值、文档、关系三种 API，三种模型可共存于同一文件",
+    "提供内存模式与基于 WAL、CRC-32 校验和及 fsync 的崩溃恢复文件持久化模式",
+    "提供 CLI（inspect/stats/doctor）、独立二进制、Docker 镜像及浏览器构建（含 OPFS 适配）"
+   ],
+   "use_cases": [
+    "为测试和本地开发提供持久化多模型存储",
+    "在 TypeScript/Bun/Node 应用中嵌入零基础设施的小型数据库",
+    "通过阅读小型代码库学习数据库内部机制"
+   ]
+  },
+  "sha": "2f684455c8c5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6191e4d5d32": {
+  "identity": {
+   "one_liner": "单文件 SQLite WAL 记忆引擎，Rust 实现的 9 工具 MCP 服务器",
+   "review": "Psionic 是用 Rust 编写的 AI Agent 长期记忆引擎，将五路混合检索（FTS5 BM25、罕见词、子串/trigram、实体图、int8 余弦向量）封装在单个 SQLite WAL 文件内，并以 9 工具 MCP 服务器形式接入 Claude Code、Codex、Cursor 等客户端。提供本地二进制、Docker 自托管守护进程与托管云三种运行方式；README 标注 1.6 ms 本地检索与 LongMemEval-S 99.20% MET 封存结果。本地嵌入依赖可选的 ONNX BGE-small。",
+   "highlights": [
+    "单文件 SQLite WAL 存储，内置 FTS5 BM25、实体图与 int8 余弦向量的五路混合检索",
+    "提供 9 工具 stdio MCP 服务器与 HTTP/Streamable HTTP 自托管守护进程",
+    "可选进程内 ONNX BGE-small 本地嵌入与纯 Rust int8 量化"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor 等 MCP 客户端接入共享长期记忆库",
+    "自托管或本地单文件部署记忆服务，无需云端依赖",
+    "通过 CLI 的 retain/recall/reflect 命令管理与检索记忆条目"
+   ]
+  },
+  "sha": "e6191e4d5d32",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

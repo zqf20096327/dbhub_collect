@@ -4408,5 +4408,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9f885556597b": {
+  "identity": {
+   "one_liner": "基于 GitHub API 检测失效星标仓库并整理 Lists 的开源工具",
+   "review": "Stard 用于分析 GitHub 用户的星标仓库：为每个仓库生成 0-10 健康分，标记已归档仓库并给出活跃替代项目，同时支持将星标整理进 GitHub Lists 并同步、添加标签/笔记/评分。通过 npx 或 Docker 运行，令牌留在本地或自有服务器，无需托管第三方服务。",
+   "highlights": [
+    "提供仓库健康评分（0-10，依据最近提交、issue 关闭比例、贡献者、star 增长和最近发布计算），归档仓库计 0 分，并为失效仓库列出活跃替代项目",
+    "支持将星标分类到 GitHub Lists 并双向同步，可手动操作或由 Claude Code/Codex 通过 API 建议",
+    "可通过 npx（需 Node.js 20+ 与 GitHub CLI 登录）或 Docker（单容器 aio 镜像或三容器 Compose）运行，支持密码、OIDC 登录保护，暴露 /api/* 供 AI 代理调用"
+   ],
+   "use_cases": [
+    "批量清理多年积累的星标仓库，将数百个星标按 Lists、标签、评分整理并同步回 GitHub",
+    "识别已归档或停止维护的星标项目，并寻找仍在活跃维护的同类替代仓库",
+    "自托管运行，令牌保存在本地或自有服务器，通过端口代理、密码或 OIDC 控制访问"
+   ]
+  },
+  "sha": "9f885556597b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "371243a2c723": {
+  "identity": {
+   "one_liner": "连接 Apple Mail 的 MCP 服务器，提供 65 个工具及 SQLite 本地毫秒级邮件搜索。",
+   "review": "该项目是一个面向 macOS Apple Mail 的 MCP 服务器，用 Swift 实现。它通过三种路径访问邮件：直接读取 Mail 本地 SQLite 与 .emlx 存储（读取、搜索、导出），经 AppleScript 调用 Mail 应用（撰写、回复、移动等写操作），以及通过 IMAP/SMTP 直连服务器发送草稿。读取需要完全磁盘访问权限，撰写需要辅助功能权限；数据新鲜度取决于 Mail 最近一次同步。供在 MCP 客户端中管理邮件的用户使用，通过 claude plugin 命令安装。",
+   "highlights": [
+    "提供 65 个工具，覆盖账户/邮箱列表、邮件读取与搜索、附件保存、批量 Markdown 导出、规则/签名/VIP 管理等",
+    "搜索直接读取 Mail 本地 SQLite 存储，支持按主题/发件人/收件人/日期查询，批量操作每次最多 50 封邮件",
+    "写入路径不经 AppleScript 注入正文，草稿可通过 IMAP/SMTP 直连发送（append_draft 后经 send_draft）"
+   ],
+   "use_cases": [
+    "在 MCP 客户端中搜索、读取和批量导出本地邮件为 Markdown",
+    "通过自然语言指令撰写、回复、转发、移动或标记邮件",
+    "管理邮箱规则、签名、VIP 发件人等 Mail 配置项"
+   ]
+  },
+  "sha": "371243a2c723",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b61e88fed309": {
+  "identity": {
+   "one_liner": "Rust/Python 嵌入式工作流编排引擎，仅依赖 PostgreSQL 或 SQLite",
+   "review": "Cloacina 是面向 Rust 与 Python 的工作流编排引擎，可嵌入应用运行，也可部署为多租户服务。其唯一硬依赖是数据库（PostgreSQL 或 SQLite，按连接 URL 运行时选择），无需外部消息队列。提供持久化工作流与进程内计算图两种执行原语，使用 Apache 2.0 许可证。",
+   "highlights": [
+    "提供持久化工作流和进程内计算图两种执行原语，二者共享运行时可组合",
+    "支持自动重试、故障恢复、原子任务完成提交与心跳驱动的过期认领恢复",
+    "通过 #[task]/#[workflow] 宏在编译期校验任务依赖和数据流"
+   ],
+   "use_cases": [
+    "在 Rust 或 Python 应用内嵌运行需要跨进程重启存活的任务流水线",
+    "部署 cloacina-server 作为多租户控制平面，通过 HTTP/WebSocket API 与 Web UI 操作打包工作流",
+    "基于 PostgreSQL schema 隔离的多租户任务执行部署"
+   ]
+  },
+  "sha": "b61e88fed309",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb099341ba3a": {
+  "identity": {
+   "one_liner": "自托管的 A2A 多智能体编排中枢，基于 Node.js 与 SQLite，无需依赖",
+   "review": "a2a-hub 是一个自托管的多智能体编排中枢，将 Claude Code、Codex、Gemini 等本地 CLI 与云端 Agent 连接到统一任务面板，由所有者审批关键步骤。运行要求 Node.js >= 24 与 SQLite WAL，无 npm 运行时依赖，任务遵循 A2A 8 状态生命周期，跨机网络仅使用出站 40 秒 HTTP 长轮询。适用于需要在不同机器上统一调度本地与云端 AI 编程工具、并保留人工审批环节的开发者。",
+   "highlights": [
+    "自动发现 28+ 本地编码 CLI（Claude Code、Codex、Gemini、Cursor 等），带并发池与按 (context_id, worker_key) 的 --resume 串行化",
+    "内置 19 个原生 MCP 工具，支持 Streamable HTTP、OAuth 2.1 PKCE 与 hub://files/<id> 文件附件",
+    "零 npm 依赖，单 SQLite WAL 数据库（14 表 + FTS5），仅出站的 40 秒 HTTP 长轮询，无需开放入站端口"
+   ],
+   "use_cases": [
+    "在 Web Console 或 ah CLI 中向多台本地/远程计算机并行分发编码任务",
+    "让 Claude Code、Cursor 等客户端通过 MCP 端点临时控制 Hub 并调用 a2a_dispatch_task",
+    "用 ah schedule 配置定期 Hub 派发工作流，或通过 Tailscale/Cloudflare 将家庭 Hub 暴露为公网 HTTPS"
+   ]
+  },
+  "sha": "cb099341ba3a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

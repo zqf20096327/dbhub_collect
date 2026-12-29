@@ -4225,5 +4225,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3d1d88560417": {
+  "identity": {
+   "one_liner": "基于 Laravel 的持久化网页游戏（PBBG）可部署宿主平台",
+   "review": "该项目是运行于 Laravel 生态的可部署宿主，将玩家、任务、战斗、制作、背包、公会、市场交易、成就、排行榜等游戏领域模块与 Liberu 基础组件组合而成，面向想部署和二次开发网页游戏的开发者。模块与主题以独立版本的 Composer 包形式安装到受 Git 跟踪的 /modules 与 /themes 目录；运行要求 PHP 8.5、Laravel 13.x、Filament 5.x、Livewire 4.x，可通过 install.sh 进行本地、Docker 或 Kubernetes 部署。",
+   "highlights": [
+    "包含八种角色职业、39 条剧情任务、97 个示例物品，以及含 60 个 NPC 和可选 PvP 对决的战术竞技场",
+    "以 liberu-module/liberu-theme 类型的 Composer 包组织模块与主题，通过 config/modules.php 选择启用的能力图并提供 module:features/module:status 查询命令",
+    "CI 要求配置源码达到 100% 行覆盖率，包含针对清单、依赖方向、包所有权与表现层边界的架构测试"
+   ],
+   "use_cases": [
+    "部署一套包含任务、战斗、公会与市场交易等系统的持久化网页游戏",
+    "基于 Composer 模块架构开发自有游戏模块与主题并独立发布版本",
+    "通过 Filament 管理面板与 Livewire 游戏组件管理玩家、公会及游戏内容"
+   ]
+  },
+  "sha": "3d1d88560417",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fc32ac2424e": {
+  "identity": {
+   "one_liner": "面向 AI 代理的自托管 SQL 防火墙，用数据库 AST 解析、作用域读和回滚控制写操作",
+   "review": "Claix Core 是部署在 AI 代理与数据库之间的 SQL 防火墙：Retrieve 提供带列掩码的作用域读，Guard 用数据库自身 AST 解析语句并按 Git 中的 YAML 规则放行或拒绝，Rollback 以反向 SQL 存档已放行的写入。支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite，提供 HTTP 与 MCP stdio 两种接口。规则评估不调用模型；回滚功能需按 guard 显式启用。",
+   "highlights": [
+    "Guard 基于数据库 AST 解析 SQL 并按 YAML 权限规则裁决，规则存放于 Git，评估过程不调用模型",
+    "Rollback 在写入事务中捕获反向 SQL（.sql.gz），支持按 task_id 逆序回滚 DML、DDL 及混合任务链",
+    "Retrieve 通过派生表内的列掩码（email、last4、phone、prefix、redact）改写 PII，支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite 五种引擎"
+   ],
+   "use_cases": [
+    "为通过 MCP 或 HTTP 访问数据库的 AI 代理提供受限读路由与写操作审批",
+    "对已放行的 DML/DDL 写入生成反向 SQL 存档，供事后验证或按任务链回滚",
+    "用 claix doctor --audit 以只读会话扫描数据库角色权限、RLS 缺口与 PII 列等暴露面"
+   ]
+  },
+  "sha": "6fc32ac2424e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e5362e706f4": {
+  "identity": {
+   "one_liner": "自托管的销售漏斗与结账系统，PHP+MySQL 实现，页面预生成为静态文件。",
+   "review": "Venturi 是一个运行在自有服务器上的开源（AGPL-3.0）销售漏斗和结账系统，面向投放广告的在线卖家、营销人员和代运营机构。发布时将页面写为静态文件，访问时无需查数据库或建立会话；订单、支付、货到付款确认、发票等均在同一系统内完成。安装方式为克隆仓库或下载 zip 后将 web root 指向 public/ 目录，浏览器打开即触发安装器，README 含 cPanel 主机步骤。",
+   "highlights": [
+    "发布时将每个页面写为现成文件，访问时直接读取文件，不查数据库、不建会话",
+    "内置 14 种支付方式（含 Stripe、PayPal、Razorpay 等）及货到付款和银行转账，支持一键 upsell/downsell 和订单加购",
+    "支持从服务器端发送 Meta 和 TikTok 转化事件，与浏览器事件使用同一 event id；可从订单页预约 EasyParcel 或 Delyva 发货"
+   ],
+   "use_cases": [
+    "通过 Facebook/TikTok/Google 广告投放销售落地页与订单表单的卖家",
+    "需要货到付款预确认、退货风险提示和待付买家挽回邮件流程的电商",
+    "需要订阅制收费、会员内容页和联盟佣金结算的课程或会员业务"
+   ]
+  },
+  "sha": "6e5362e706f4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4476,5 +4476,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "118ab0ecca3b": {
+  "identity": {
+   "one_liner": "用 C 和 HLSL 基于 SDL3 GPU API 实现的小型 Minecraft 复刻",
+   "review": "Blocks 是一个用 C 和 HLSL 编写、基于 SDL3 GPU API 的小型 Minecraft 复刻项目，支持桌面、Web 和 Android 三端构建。README 提供了 Windows、Linux、Web（需 emsdk）和 Android Studio 四种构建路径，着色器已预编译。适合作为 SDL3 GPU API 的示例代码阅读或在其上运行体验体素世界玩法。",
+   "highlights": [
+    "支持 Desktop、Web 和 Android 三个平台，提供键盘鼠标、手柄和触屏三种操控方式",
+    "包含程序化世界生成、异步区块加载、持久化世界、物理、基础光照和昼夜循环等功能",
+    "支持 Windows、Linux、Web（emscripten）和 Android 四条构建路径，着色器已预编译"
+   ],
+   "use_cases": [
+    "作为 SDL3 GPU API 与 HLSL 着色器开发的 C 语言示例项目进行阅读学习",
+    "在桌面、浏览器或 Android 设备上运行体验体素类游戏",
+    "参考其异步区块加载、程序化世界生成等机制的具体实现"
+   ]
+  },
+  "sha": "118ab0ecca3b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e25a09c08a8": {
+  "identity": {
+   "one_liner": "自托管的 VietQR 收款确认工具，通过读取本人银行账户交易记录核实到账",
+   "review": "Mypay 是一个用 Rust 编写的自托管程序，为顾客生成 VietQR 码后读取用户本人银行账户的交易记录来匹配转账，并通过 webhook 通知网站。资金直接进入用户账户，程序不经手款项。安装提供一键脚本和 Docker（amd64/arm64），内置 SQLite，提供越南语/英语界面。README 明确说明其不使用银行官方 API，使用可能违反银行条款，Vietcombank 与 Techcombank 经过真实转账测试，其余银行仅在样本数据下运行。",
+   "highlights": [
+    "支持读取 10 家越南银行账户，内置 SQLite 存储，无需 Redis 或消息队列等额外服务",
+    "Webhook 发送记录可保存，失败后约一天内自动重试，并可从 Dashboard 手动重发",
+    "提供 Telegram/Discord/邮件通知、伪银行模拟环境、MCP server 以及可嵌入 Node.js 应用的 createMypay()"
+   ],
+   "use_cases": [
+    "个人网站或小店在无支付中介的情况下接收 VietQR 转账并自动确认到账",
+    "用模拟银行或 /demo 页面在连接真实账户前测试完整收款流程",
+    "通过 MCP server 让 Claude 等 AI 工具读取交易记录并生成付款请求"
+   ]
+  },
+  "sha": "6e25a09c08a8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de0c0a460a98": {
+  "identity": {
+   "one_liner": "面向 CloudNativePG 的 Kubernetes operator，自动验证备份可恢复性并演练灾难恢复。",
+   "review": "cnpg-mint 是一个 Kubernetes operator，通过 RecoveryPolicy/RecoveryRun CRD 在隔离的 quarantine 命名空间中周期性恢复 PostgreSQL 备份，运行 pg_amcheck 结构完整性检查与只读 SQL 断言，测量 RTO/RPO 并导出 Prometheus 指标。支持 CNPG-I 插件（barman-cloud、pgBackRest）与 CSI VolumeSnapshot 恢复源。项目处于 Alpha（v1alpha1）阶段，CRD 与 Helm values 可能变动，要求使用只读备份凭据。",
+   "highlights": [
+    "支持 CNPG-I 备份插件（barmanObjectStore、pgBackRest、通用外部集群插件）及纯冷/混合 CSI VolumeSnapshot 恢复，含 WAL 追平",
+    "验证 worker 执行 pg_amcheck B-tree/heap 完整性检查、可选 pg_dump 目录校验与 fail-closed 只读 SQL 断言（默认 statementTimeout 30s）",
+    "从恢复日志、backup_label.old 或 VolumeSnapshot 时间戳提取三层 RPO 与实测 RTO，可配置阈值并导出 Prometheus SLA 指标"
+   ],
+   "use_cases": [
+    "为 CloudNativePG 集群的定时备份建立自动恢复验证与 DR 演练流水线",
+    "通过 targetTimeOffset 滚动验证 PITR 目标点，覆盖较旧的基础备份与中间链 WAL 回放",
+    "在多数据库隔离命名空间中按序列化队列运行演练，由 Reaper 自动清理孤儿集群与 Job"
+   ]
+  },
+  "sha": "de0c0a460a98",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3bdf45efa315": {
+  "identity": {
+   "one_liner": "面向 Laravel Rust 的非官方多租户包，按租户隔离数据库并每查询校验归属。",
+   "review": "该包为 Laravel Rust（Laravel 的 Rust starter kit）应用提供多租户支持：每个租户使用独立数据库，支持 PostgreSQL、MySQL 或 SQLite，请求、队列任务或命令执行时均针对对应租户数据库，无法确定租户时报错而非猜测。版本与 laravel-rust 严格一一配对，需同步升级。项目为非官方 beta 阶段，与 Laravel 无隶属关系。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite 上的每租户独立数据库，另有共享数据库模式（实验性）",
+    "可通过子域名、域名、路径或请求头识别租户；PostgreSQL 与 MySQL 支持每租户独立数据库角色登录",
+    "租户级的队列任务、缓存、存储、广播、会话及 Impersonation、维护模式、备份等能力"
+   ],
+   "use_cases": [
+    "基于 Laravel Rust 构建的 SaaS 多租户应用",
+    "需要每租户独立数据库（含独立数据库角色）隔离的项目",
+    "需按子域名、域名、路径或请求头区分租户的应用"
+   ]
+  },
+  "sha": "3bdf45efa315",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

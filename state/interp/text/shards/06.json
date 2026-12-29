@@ -4423,5 +4423,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1c912d31deef": {
+  "identity": {
+   "one_liner": "开源数据库 GUI 客户端，支持 PostgreSQL、MySQL、SQLite、ClickHouse 等多种数据库",
+   "review": "BloodQL 是一个 MIT 协议开源的桌面数据库 GUI 客户端，运行于 macOS（Apple Silicon）和 x86-64 Linux。它支持 PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Convex 等数据源，提供表格浏览、查询编辑、仪表盘、schema 对比、查询计划分析等功能，并可通过 MCP 接入 Claude Code、Codex 等 AI 代理。可通过脚本、Homebrew、Nix、deb/rpm/AppImage 安装。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Convex、Cloudflare D1 等多种数据源",
+    "提供仪表盘构建、schema 对比生成 SQL、查询计划分析、电子表格式编辑、SSH 连接等功能",
+    "通过 MCP 支持接入 Claude Code、Codex、Cursor、VS Code 等代理，行变更操作需用户确认"
+   ],
+   "use_cases": [
+    "开发者浏览、查询和编辑多种数据库中的数据",
+    "将 SQL 查询结果制作为图表或仪表盘",
+    "对比两个环境（如 staging 与 production）的 schema 差异并生成同步 SQL"
+   ]
+  },
+  "sha": "1c912d31deef",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "59afde418da1": {
+  "identity": {
+   "one_liner": "以原生 TDS 协议连接 SQL Server 的 DuckDB 扩展，支持目录集成与查询下推。",
+   "review": "该扩展让 DuckDB 通过自实现的 TDS 协议直接连接 Microsoft SQL Server，无需 ODBC/JDBC 驱动。面向需要在 DuckDB 中查询、写入 SQL Server 数据的用户。提供 ATTACH 挂载、WHERE 与远程下推、BCP 批量加载、DML 与事务，还能离线读取 .bak/.trn 备份文件。当前为实验性项目，API 可能随版本变化；要求 SQL Server 2019+，字符串比较遵循列排序规则而非 DuckDB 字节比较。",
+   "highlights": [
+    "原生实现 TDS 协议（含 TLS 证书校验），无外部 ODBC/JDBC 依赖；支持 Azure AD、Kerberos/SSPI 认证与 DuckDB secret 管理",
+    "提供 DuckDB 目录集成与查询下推：WHERE 条件翻译为 T-SQL，远程下推可将连接、聚合、ORDER BY/LIMIT 等合并为单条 T-SQL 在 SQL Server 执行",
+    "支持 INSERT/UPDATE/DELETE、CTAS、基于 BCP 协议的 COPY 批量导出、事务，以及无需 SQL Server 实例即可读取 .bak/.trn 备份文件内容"
+   ],
+   "use_cases": [
+    "在 DuckDB 中直接查询和分析已挂载的 SQL Server 数据库表",
+    "通过 COPY/BCP 在 DuckDB 与 SQL Server 之间批量导入导出数据",
+    "无 SQL Server 实例环境下读取本地或 s3://、https:// 上的 .bak/.trn 备份文件中的表数据与事务日志"
+   ]
+  },
+  "sha": "59afde418da1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd3a0614b80a": {
+  "identity": {
+   "one_liner": "自托管的 Slack Nebula mesh VPN 控制面，负责证书签发、主机管理与配置分发。",
+   "review": "nebula-mesh 是 Slack Nebula overlay 网络的管理层，用于集中完成证书签发、CA 轮换、主机注册与配置分发，面向自托管 Nebula 的运维者。它由 Go 编写的 nebula-mgmt 服务端和 nebula-agent 客户端两个静态二进制组成，数据存于 SQLite，Web UI 使用 htmx 实现。移动端经二维码加入，私钥不离开主机；远程访问需自行终止 TLS，纯文本暴露须显式开启开关。",
+   "highlights": [
+    "提供 Web UI、REST API 与 CLI 三种操作界面，PKI 生命周期含 AES-256-GCM 信封加密存储的按操作者隔离 CA、证书签发与黑名单吊销、CA 轮换（手动一键或后台自动）",
+    "主机通过一次性令牌注册，agent 轮询并以临时文件加 fsync 加 rename 的方式原子写入配置后经 SIGHUP 重载 Nebula；iOS/Android 通过自包含二维码包加入",
+    "支持每网络声明式防火墙规则与按主机入站规则、多 overlay 地址、listen_host/mtu/unsafe_routes 等每主机参数覆盖、审计日志、/healthz /readyz /metrics 端点与证书到期告警"
+   ],
+   "use_cases": [
+    "在一台 VM 上集中管理多台 Nebula 主机的证书签发、轮换与配置分发",
+    "通过二维码包让 iOS/Android 移动设备注册进 mesh 网络",
+    "以 OIDC 账号、TOTP 双因素与按操作者隔离 CA 的方式让多名运维者共用一个控制面"
+   ]
+  },
+  "sha": "dd3a0614b80a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b48fb5dd2804": {
+  "identity": {
+   "one_liner": "单容器自托管音乐串流服务，Spotify 风格界面，Next.js + SQLite 架构",
+   "review": "Spotless 是一个自托管音乐流媒体服务，用 Docker 单容器部署，指向本地音乐文件夹即可运行，内置 SQLite 数据库且音频文件只读不写。它为家庭用户提供 Spotify 风格的多配置界面，支持 MP3/FLAC 等格式扫描、10 段均衡器、Subsonic API 移动端接入，以及可选的 Lidarr/Spotify/Last.fm 集成。首个创建的配置即为管理员，服务器设置对其余用户隐藏。",
+   "highlights": [
+    "支持 MP3、FLAC、M4A、AAC、OGG、OPUS、WAV 格式扫描，提取标签与内嵌专辑封面，多碟专辑按碟序排列",
+    "通过 OpenSubsonic API 兼容 Amperfy、Symfonium、DSub 等移动应用，并用 ffmpeg 按客户端请求码率实时转码",
+    "提供多用户配置（各带独立密码、喜好、播放列表与统计）、自适应流媒体音质（Auto 模式随网络降档续播）及 10 段图形均衡器"
+   ],
+   "use_cases": [
+    "家庭内网部署，为多个成员提供各自独立的听歌档案、播放列表与统计",
+    "已拥有本地音乐库（含 FLAC 大文件）的用户，需在浏览器、桌面应用或 Subsonic 移动端访问",
+    "希望用 Lidarr 补全专辑、用 Last.fm 记录 scrobble、或接入本地 LLM 生成歌单与电台式口播的用户"
+   ]
+  },
+  "sha": "b48fb5dd2804",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "863a0136feb1": {
+  "identity": {
+   "one_liner": "用 Python 从零实现的小型编程语言，含词法、编译器、VM 与 Web 工具",
+   "review": "Bibo 是一门用 Python 3.10+ 从零编写的编程语言，实现约 19,700 行、无第三方依赖，包含词法分析器、解析器、字节码编译器、栈式 VM、快速执行后端、REPL、格式化器、语言服务器与模块加载器。面向想学习语言实现原理的用户及小型脚本、Web 应用开发者；标准库大部分用 Bibo 自身编写，可兼作阅读材料。",
+   "highlights": [
+    "实现包含词法分析器、解析器、字节码编译器、栈式 VM、快速后端、REPL、格式化器与语言服务器，共约 19,700 行 Python 代码且无第三方依赖",
+    "标准库含 math、text、web、sqlite、json、numeric 等模块，大部分以 Bibo 语言自身编写，并提供 py、native、net、gui 等扩展模块",
+    "测试套件含 797 项测试，附带 VS Code 扩展、VM 调试器、函数性能分析工具与模糊测试语料"
+   ],
+   "use_cases": [
+    "学习编译器、虚拟机与语言实现的原理（代码规模可通读）",
+    "编写小型脚本与内置 web/sqlite 模块的 Web 应用",
+    "通过 py 模块调用已安装的 Python 包（如 Tkinter、NumPy）实现互操作"
+   ]
+  },
+  "sha": "863a0136feb1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c15c574c9083": {
+  "identity": {
+   "one_liner": "本地运行的 Spotify 听歌记录追踪桌面应用，用 Rust 与 Tauri 构建",
+   "review": "Runout 是一款运行于 Windows、macOS 和 Linux 的桌面应用，用于统计 Spotify 听歌历史，提供总分钟数、热门艺人、连续收听天数和逐条播放时间线等页面。它通过系统媒体控制实时记录本机播放，并可导入 Spotify 数据导出文件、同步 ListenBrainz 或 Last.fm；历史以 SQLite 文件保存在本机，无需注册登录。注意：应用未代码签名，Windows 版经过手工验证，macOS/Linux 版未在真机测试，且无手机应用。",
+   "highlights": [
+    "通过 Windows 媒体控制、Linux MPRIS 或 macOS AppleScript 实时记录本机播放，无需 Spotify 登录",
+    "支持导入 Spotify 数据导出文件、ListenBrainz/Last.fm 同步及 CSV 文件导入，同一播放多来源只计一次",
+    "历史存储为本机 SQLite 文件，应用无服务器、无注册、无追踪，采用 MIT 许可证"
+   ],
+   "use_cases": [
+    "统计并浏览本机及多设备的 Spotify 收听时长、热门艺人与播放时间线",
+    "导入 Spotify 官方数据导出文件，查看账号全时期的历史记录",
+    "配合 ListenBrainz 或 Last.fm 记录手机等其他设备上的播放"
+   ]
+  },
+  "sha": "c15c574c9083",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

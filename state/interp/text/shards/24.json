@@ -4013,5 +4013,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eedbdeba10e1": {
+  "identity": {
+   "one_liner": "自托管的 LLM 多智能体渗透测试平台，以双图架构记录证据链",
+   "review": "ARTEX 是一个自托管的 LLM 驱动渗透测试平台：planner 将目标拆解为 intent，worker 调用真实工具执行，结果写回资产图与探索图两张关联图，发现项可绑定录制的请求/响应作为证据。支持 Anthropic/OpenAI 兼容端点或本地 Ollama，经 scope 规则、审批门与预算控制自主行为，采用 AGPL-3.0 协议，需 Docker 部署。",
+   "highlights": [
+    "双图架构：跨任务共享的资产图与按任务的探索图通过锚点关联，支持资产测试覆盖统计",
+    "录制 MITM 代理与浏览器扩展捕获 HTTP 流量，发现项与请求/响应证据绑定",
+    "自主行为受人工审批、argv-prefix 规则、scope/deny 门控及 token/turn 预算限制"
+   ],
+   "use_cases": [
+    "自托管环境下对授权范围内的目标执行自主化渗透测试任务",
+    "需要将发现项与原始 HTTP 请求/响应证据关联存档的安全测试流程",
+    "多 LLM 提供方配置下的 worker 轮换与故障转移测试执行"
+   ]
+  },
+  "sha": "eedbdeba10e1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74b38fc434a0": {
+  "identity": {
+   "one_liner": "基于 KSP 编译期代码生成的 Android SQLite 数据库层，无反射",
+   "review": "SqliteMagic 是面向 Kotlin Android 项目的 SQLite 数据库层，通过 KSP 在编译期为 @Table 数据类生成类型安全的扩展函数与 SQL DSL，运行时不使用反射。支持协程与 RxJava 的查询观察、事务、全文检索（FTS4/FTS5）、触发器和自动 schema 迁移。需 Android API 24+、Kotlin 2.3+；3.x 未发布到公共仓库，需从源码构建并发布到本地或自托管 Maven。",
+   "highlights": [
+    "通过 KSP 在编译期生成代码，运行时不使用反射；SQL-first Kotlin DSL 由编译器检查子句顺序、列类型与可空性",
+    "支持协程与 RxJava 2/3 的查询观察及一次性异步操作，提供 withTransaction 事务支持",
+    "提供设备 SQLite 与应用内置 SQLite 两种驱动选择，支持 FTS4/FTS5 全文检索、SQL 触发器与视图"
+   ],
+   "use_cases": [
+    "使用 Kotlin 并依赖 KSP 的 Android 应用中的本地 SQLite 数据持久化",
+    "需要可观察查询（表变更时重新发射）的响应式数据层场景",
+    "需要 SQLite 全文检索、触发器或视图的 Android 项目"
+   ]
+  },
+  "sha": "74b38fc434a0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3061542b7919": {
+  "identity": {
+   "one_liner": "开源能源交易与风险管理（ETRM）平台，基于 PostgreSQL 与 .NET 构建。",
+   "review": "LeanETRM 用于记录、估值电力、天然气、原油和 LNG 的能源交易并计量其风险，覆盖交易捕获、价格曲线、风险、物理调度与结算等环节。架构上采用 Side→Instrument→Trade→Book→Portfolio 的可复用组合结构，业务事实保留生效与获知双时间线（历史不被覆盖），价格冲击作为曲线图层叠加重估。README 标注其定位为可探索测试的工作基线，含合成数据演示；不支持监管报告、总账会计与实时行情，256 笔以上交易的性能未经验证。代码大部分由 AI 在项目所有者指导下编写维护。",
+   "highlights": [
+    "支持期货、上市期权、金融气/电掉期、PPA、ISO FTR/CRR 等义务及 Virtuals、FX 远期/掉期等交易类型的捕获",
+    "价格曲线以图结构组织，价格冲击仅重算受影响的依赖项；估值与数量分离，按场景估值后乘以持仓数量",
+    "每个业务事实记录生效时间与获知时间，支持按历史知识状态回溯查询"
+   ],
+   "use_cases": [
+    "使用合成数据探索和测试能源交易记录、估值与风险度量流程",
+    "买卖或运输电力、天然气、原油、LNG 的企业评估 ETRM 功能覆盖",
+    "通过 PPA 测试指南等文档了解购电协议定价与入账流程"
+   ]
+  },
+  "sha": "3061542b7919",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52e0522a4560": {
+  "identity": {
+   "one_liner": "预测性快照缓存库，按访问历史提前准备数据并限制刷新频率",
+   "review": "CacheOnCue 是一个预测性快照缓存项目：根据访问历史调度源读取，将快照写入存储，授权请求可直接读取并后台验证更新，同时按数据源限制刷新频率。提供 Kotlin、Java、Python、Go、TypeScript、C# 六种 SDK，Apache 2.0 协议，当前为 3.0.0 预发布版本，标注为源码预览阶段，需本地构建并使用合成数据测试。",
+   "highlights": [
+    "六种语言 SDK（Kotlin/Java/Python/Go/TypeScript/C#），标准预测无需训练模型，另有可选的本地 CatBoost 排序模块",
+    "内置读取策略对比（直接读/缓存旁路/定时刷新/预测准备）与按数据源的流量限制机制",
+    "发布模拟测量结果：1200 万账户场景下 98.32% 的月首开有保存的快照可用"
+   ],
+   "use_cases": [
+    "账单/账户类首屏只读展示：先显示带验证时间的快照，后台核对当前版本",
+    "需要在访问高峰前按预测计划预生成数据的业务系统",
+    "希望控制源系统流量、按源容量启用定时准备的场景"
+   ]
+  },
+  "sha": "52e0522a4560",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4bec88b1359": {
+  "identity": {
+   "one_liner": "开源敏捷开发环境，看板协调人与 AI 代理跨机器交接协作。",
+   "review": "OwlSpace 是一个面向人员与其 AI 代理的开源看板工作区（Agentic Development Environment）。用户通过 owlspace CLI 在自有机器上接入 Claude Code、Codex、Gemini CLI、OpenCode 等运行时，各运行时保留自己的工具、凭证与审批流程。技术上采用 WebSocket 网关加无状态 Rust Core 加 PostgreSQL 17 的架构，支持 Docker Compose 自托管或使用托管云。服务端组件采用 AGPLv3 许可，开源构建不发送遥测数据，商用需联系官方获取许可。",
+   "highlights": [
+    "支持接入 Claude Code、Codex、Gemini CLI、OpenCode 等代理运行时，运行时保留各自的工具、凭证与审批机制",
+    "提供跨看板的卡片依赖图（DAG）、Decision Gates 调度暂停、Remote MCP 作用域访问授权",
+    "由 WebSocket Gateway、无状态 Rust Core 与 PostgreSQL 17 组成，支持 Docker Compose 自托管与托管云两种部署方式"
+   ],
+   "use_cases": [
+    "小团队在多台机器上协调人员与 AI 代理之间的任务交接与依赖管理",
+    "为多个 AI 代理集中组织 Instructions、Memory、Skills 等共享上下文并通过调度或事件触发唤醒代理",
+    "通过 Remote MCP 让外部工具在授权范围内操作卡片、讨论与文件"
+   ]
+  },
+  "sha": "c4bec88b1359",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4549,5 +4549,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cf86d2743595": {
+  "identity": {
+   "one_liner": "将 CSV、JSON、Parquet、XLSX 等文件载入内存 SQLite 并用 SQL 查询的 Go 库",
+   "review": "filesql 是一个 Go 库，通过 database/sql 接口（无 cgo）将 CSV、TSV、LTSV、JSON、JSONL、Parquet、XLSX、ACH、Fedwire 文件加载为内存 SQLite 表，表名取自文件名。支持跨格式 join、MySQL/PostgreSQL/GoogleSQL 方言翻译、从 embed.FS 读取，并提供 prep 包在入表前做清洗校验。数据超出内存时 README 建议改用 DuckDB。",
+   "highlights": [
+    "支持 9 种文件格式及 gz、bz2、xz、zst 等压缩包装，可从路径、目录、io.Reader 和 embed.FS 加载",
+    "通过 WithDialect 以 MySQL、PostgreSQL 或 GoogleSQL 语法书写查询，翻译为 SQLite 执行，超出翻译范围的构造会报出行列位置",
+    "提供 DumpDatabase、EnableAutoSave 写回 csv/tsv/ltsv，支持 UTF-8、Shift-JIS、EUC-JP、ISO-2022-JP、UTF-16 编码"
+   ],
+   "use_cases": [
+    "用 SQL（含 join、CTE、json_extract）查询本地多格式数据文件",
+    "在入表前用 prep 包对行做修剪、大小写规范、默认值填充与校验",
+    "与 sqlc、GORM、sqlx、ent 等常见 Go 数据库工具配合使用（仓库提供示例目录）"
+   ]
+  },
+  "sha": "cf86d2743595",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "561bd4d0d808": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的银行财务聚合 REST 平台，含离线 UPI 网状结算引擎",
+   "review": "FinFlow-Core 是一个基于 Spring Boot 3.3.5 与 Java 17 构建的财务记录与聚合 REST 服务，面向需要个人财务 API 与离线支付结算参考实现的开发者。核心机制为 Spring Security 6 JWT 无状态认证、PostgreSQL 存储，以及离线 UPI 网状结算：报文经 AES-256-GCM 加密并由中间 BLE 中继设备转发后上传服务器，服务器以 SHA-256 摘要 CAS 去重保证一次入账。项目提供 Docker Compose 部署、31 项自动化测试、Swagger 在线沙箱及本地压测脚本；README 标注的压测数据基于内存 H2 本地环境。",
+   "highlights": [
+    "提供认证、分类、交易、月度分析与离线网状结算五组 REST 端点，支持 JWT Bearer 鉴权与按用户隔离数据",
+    "离线结算采用 RSA-OAEP + AES-256-GCM 混合加密、数字签名、nonce 与 24 小时有效期校验，并基于密文 SHA-256 摘要的 CAS 去重机制",
+    "使用 Docker 多阶段构建部署，附带 ./mvnw clean test 测试套件（含 30 线程并发测试）与 scripts/load_test.py 压测脚本"
+   ],
+   "use_cases": [
+    "个人收入/支出记录与月度汇总、分类占比等财务分析 API 场景",
+    "研究零联网环境下加密报文中继转发与服务器端幂等结算机制的参考实现",
+    "学习 Spring Security 6 JWT Lambda DSL 配置、JPQL 聚合查询与多阶段 Docker 构建的示例工程"
+   ]
+  },
+  "sha": "561bd4d0d808",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8009822bcb8": {
+  "identity": {
+   "one_liner": "为 Claude Code 提供本地项目记忆层，通过 hook 拦截重复错误。",
+   "review": "harness-memory 从用户的编码会话中提取纠正、失败修复与决策，存为本地规则。九个 Claude Code hook 记录对话到本地账本，后台 worker 通过用户自己的 claude CLI 提取结构化事实；当代理再次要执行相关命令时，PreToolUse hook 先提示，第二次会话确认后则直接拒绝调用。数据存于仓库内 .harness-memory/ 及 ~/.harness-memory/，凭据写入前被脱敏。需 Node.js 20+ 与 Claude Code，当前为 0.6.0-rc.5，仅支持 Claude Code。",
+   "highlights": [
+    "九个 hook 记录会话到本地账本，hook 本身不调用模型；唯一网络调用是通过用户已登录的 claude CLI 完成的规则提取",
+    "首次命中仅提示，第二次会话确认后在 PreToolUse 阶段拒绝工具调用；PreToolUse 永不返回 allow",
+    "提供 hm memory:list/why/reject/add 命令管理规则，手动添加的规则不会被自动流程修改；凭据在写入前脱敏"
+   ],
+   "use_cases": [
+    "希望某个会话中被纠正的错误（如用错测试命令）在后续会话中被自动拦截或提醒的开发者",
+    "需要在团队或个人项目中沉淀命令级规则、并保持数据与规则全部本地存储的工作流",
+    "无账户、无遥测要求下使用 Claude Code 的本地优先环境"
+   ]
+  },
+  "sha": "a8009822bcb8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed1af9f45790": {
+  "identity": {
+   "one_liner": "本地 SQLite 项目记忆与代码索引 MCP 服务，供编程助手跨会话使用",
+   "review": "这是一个运行在本地的 MCP 服务器，为 Codex、Claude Code、Cursor 等编程助手提供项目记忆、代码检索与任务管理能力。基于 SQLite WAL 与 FTS5/n-gram 索引，用 Tree-sitter 解析多语言符号关系，数据默认存放于项目目录 .project-context 下。适合希望助手保留项目决定、未完成任务的开发者；依赖自建本地服务，无托管方案。",
+   "highlights": [
+    "使用 SQLite WAL 与 FTS5、Unicode n-gram 合并排名，通过 Tree-sitter 索引 TypeScript/Python/Go/Rust/Java/C++ 等语言的符号与导入、调用、继承关系",
+    "提供跨会话任务与检查点、结构化记忆类型与作用域、待审核记忆候选及记忆图谱查询",
+    "内置本地工作台与 MCP 监测看板，支持索引升级、备份、JSONL 导出、完整性诊断与遮蔽敏感行"
+   ],
+   "use_cases": [
+    "使用多个 MCP 客户端开发同一项目，需要共享已确认的决策、约定和未完成任务状态",
+    "大型仓库中按 Token 预算组装任务相关代码上下文，辅助解释、调试与影响分析",
+    "需要本地留存检索调用统计、Codex 用量对比及任务更新历史的项目管理场景"
+   ]
+  },
+  "sha": "ed1af9f45790",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -58893,5 +58893,245 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "111e69793b0f+2": {
+  "fn": "sahadev381/ledgersheet-retail-shop-excel-erp",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Data is stored locally in **SQLite** — no cloud account or Firebase project required. Phase 1 Nepal compliance (BS dates, PAN/VAT settings, fiscal-year numbering, Tax Invoice v2), Phase 2 double-entry accounting (journal, ledgers, trial balance, P&L, balance sheet, aging, stock valuation), Phase 3 VAT/TDS (inclusive/exclusive tax math, registers, VAT worksheet, credit/debit notes, TDS withholding/config and tax deposits), Phase 4 online storefront + orders (public `/shop?shop=<slug>` catalog and COD checkout; confirming an order creates the sale, deducts stock and posts accounting), Phase 5 POS + barcode/camera scan, staff roles (Owner/Manager/Cashier + manager PIN), SaaS trial/subscription locking, inventory batches & alerts, daily automatic DB backups, product photos (auto-resized thumbnails) + printable QR labels, estimates, party payments & named money accounts (Cash/Bank/eSewa/Khalti/Fonepay), price tiers (Retail/Wholesale/MRP), sales returns, party ledger with WhatsApp reminders, a Reports section (P&L, Udhaaro aging, item-wise profit, low-stock reorder, VAT/TDS), and a visual storefront builder (blocks, themes, draft → publish) are built in; see docs/nepal-compliance-plan.md for the roadmap and docs/saas-deployment.md for hosting."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    11,
+    8,
+    11,
+    [
+     "|Login|Dashboard|",
+     "|---|---|",
+     "|Login|Dashboard|"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    15,
+    12,
+    15,
+    [
+     "|Quick POS|Inventory (photos, QR labels, batches)|",
+     "|---|---|",
+     "|POS|Inventory|"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    19,
+    16,
+    19,
+    [
+     "|Reports|Accounting (double-entry)|",
+     "|---|---|",
+     "|Reports|Accounting|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    23,
+    20,
+    23,
+    [
+     "|Public web shop|",
+     "|---|",
+     "|Web shop|"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    26,
+    23,
+    26
+   ],
+   [
+    "replace",
+    26,
+    32,
+    26,
+    32,
+    [
+     "|Layer|Tech|",
+     "|---|---|",
+     "|Frontend|React 19, TypeScript, Vite 8, Tailwind CSS v4, lucide-react, recharts, SheetJS (`xlsx`)|",
+     "|Backend|Express 4 + Node's built-in `node:sqlite` (`server/`)|",
+     "|Auth|Local username + password accounts; scrypt password hashes, SQLite-backed sessions in an `httpOnly` cookie|",
+     "|Database|SQLite file at `data/ledgersheet.db` (WAL mode)|"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    53,
+    32,
+    53
+   ],
+   [
+    "replace",
+    53,
+    63,
+    53,
+    63,
+    [
+     "|Script|What it does|",
+     "|---|---|",
+     "|`bun run dev`|Start API + Vite dev server together|",
+     "|`bun run dev:server`|Start only the API server (auto-restarts on changes)|",
+     "|`bun run dev:web`|Start only the Vite dev server|",
+     "|`bun run start`|Production mode: Express serves `dist/` and the API on port 8787|",
+     "|`bun run build`|Build the frontend into `dist/`|",
+     "|`bun run test:api`|End-to-end API smoke test (temp DB, 1002 assertions incl. accounting, VAT/TDS, storefront, staff-role, POS, SaaS-subscription, inventory-batch, daily-backup, product-photo, coupon/tracking/frontpage, estimate/money-account/price-tier, reports, web-shop Phase A and builder draft/publish acceptance invariants)|",
+     "|`bun run test:dates`|AD↔BS conversion, fiscal-year and amount-in-words checks (5156 assertions)|",
+     "|`bun run lint`|TypeScript typecheck (`tsc --noEmit`)|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    68,
+    63,
+    68
+   ],
+   [
+    "replace",
+    68,
+    73,
+    68,
+    73,
+    [
+     "|Variable|Default|Purpose|",
+     "|---|---|---|",
+     "|`API_PORT`|`8787`|Port for the Express API (Vite's `/api` proxy reads the same variable)|",
+     "|`HOST`|`127.0.0.1`|Interface the API binds to|",
+     "|`LEDGERSHEET_DB`|`data/ledgersheet.db`|SQLite database file path (`:memory:` supported for tests)|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    119,
+    73,
+    119
+   ],
+   [
+    "replace",
+    119,
+    138,
+    119,
+    120,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    144,
+    120,
+    126
+   ],
+   [
+    "replace",
+    144,
+    174,
+    126,
+    156,
+    [
+     "|Method|Route|Purpose|",
+     "|---|---|---|",
+     "|`POST`|`/api/auth/register`|`{ username, password, shopName? }` → creates account + shop, sets session cookie|",
+     "|`POST`|`/api/auth/login`|`{ username, password }`|",
+     "|`POST`|`/api/auth/logout`|Destroys session|",
+     "|`GET`|`/api/auth/me`|Current user|",
+     "|`GET` / `PUT`|`/api/profile`|Shop profile & compliance settings (`shopName`, `pan`, `vatRegistered`, `address`, `taxRate`, `vatReturnFrequency`, `priceIncludesVat`, `invoicePrefix`); `PUT` accepts partial updates|",
+     "|`GET`|`/api/workbook`|Products, sales, purchases, expenses, customers, suppliers, scratch cells|",
+     "|`GET` / `PUT`|`/api/bill-template`|Bill designer template|",
+     "|`POST` / `PATCH` / `DELETE`|`/api/products[/:id]`, `/api/expenses[/:id]`, `/api/customers[/:id]`, `/api/suppliers[/:id]`|CRUD|",
+     "|`POST` / `DELETE`|`/api/sales`, `/api/sales/:id`|Create / delete sale (create deducts stock atomically)|",
+     "|`PATCH`|`/api/sales/:id/status`|`{ status, paymentMethod }` (voiding restocks)|",
+     "|`POST` / `DELETE`|`/api/purchases`, `/api/purchases/:id`|Create / delete purchase order|",
+     "|`PATCH`|`/api/purchases/:id/status`|`{ status, paymentStatus }` (Received adds stock)|",
+     "|`PUT`|`/api/scratch-cells/:cellKey`|Save/clear a formula cell|",
+     "|`POST`|`/api/import/products`, `/api/import/sales`, `/api/import/expenses`|Batch import `{ rows: [...] }`|",
+     "|`POST`|`/api/seed-sample`|Load the 10-record demo dataset (also (re)builds its accounting entries)|",
+     "|`GET`|`/api/accounting/summary`|Overview: accounts, TB, P&L, BS, inventory/AR/AP GL-vs-document checks (`from`, `to`, `asOf`)|",
+     "|`GET`|`/api/accounting/accounts`|Chart of accounts with debit/credit totals and balances (`asOf`)|",
+     "|`GET`|`/api/accounting/trial-balance`|Trial balance rows + balanced flag (`asOf`)|",
+     "|`GET`|`/api/accounting/profit-loss`|Income, COGS, gross profit, operating expenses, net profit (`from`, `to`)|",
+     "|`GET`|`/api/accounting/balance-sheet`|Assets / liabilities / equity incl. unclosed current earnings (`asOf`)|",
+     "|`GET`|`/api/accounting/journal`, `/api/accounting/journal/:id`|Journal vouchers with lines (`from`, `to`, `accountId`, `sourceType`, `limit`)|",
+     "|`POST`|`/api/accounting/journal`|Manual journal voucher `{ date, narration?, lines: [{ accountId, debit?, credit?, narration? }] }`|",
+     "|`GET`|`/api/accounting/ledger/:accountId`|Account ledger with opening/closing balance (`from`, `to`)|",
+     "|`GET`|`/api/accounting/cash-book`|Cash/bank book (`accountId` optional, defaults to Cash; `from`, `to`)|",
+     "|`GET`|`/api/accounting/aging`|AR/AP aging buckets (`partyType=customer\\|supplier`, `asOf`)|",
+     "|`GET`|`/api/accounting/stock-valuation`|Weighted-average stock valuation and GL-vs-stock-ledger check (`asOf`)|",
+     "|`POST`|`/api/accounting/receipts`|Customer receipt `{ saleId, amount, mode, date, reference? }`|",
+     "|`POST`|`/api/accounting/supplier-payments`|Supplier payment `{ purchaseId, amount, mode, date, reference? }`|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    176,
+    156,
+    158
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

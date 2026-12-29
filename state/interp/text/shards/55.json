@@ -4599,5 +4599,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e76c4bddcf3f": {
+  "identity": {
+   "one_liner": "Overflow 是一个基于 GitHub issue/PR 的互助信用账本，用于交换 LLM 订阅空闲工作量。",
+   "review": "Overflow 为开源项目维护者提供一个共享记账系统：在自己有剩余 LLM 订阅额度时替他人解决 issue 赚取积分，积分耗尽时可花积分请他人解决自己的 backlog。不涉及金钱和代币。适用于个人及小型团队；要求发起方以'Done when'评论明确完成标准，且仅由赞助方在合并后按标签和评论结算积分。界面仅支持英文，时间均以 UTC 显示。",
+   "highlights": [
+    "支持通过 GitHub OAuth 登录，注册仓库时自动安装 webhook，也可通过 GitHub App 以最小权限方式注册",
+    "结算记录标签事件、赞助方评论、合并提交和 diff 指纹，数字可从 GitHub 复现，并配审计流程（audit/warn/recalibrate/ban）",
+    "提供 API 令牌、账本读取端点及供 agent harness 使用的 MCP 端点；支持通过带 api 作用域令牌的 GitLab 身份注册 GitLab 项目"
+   ],
+   "use_cases": [
+    "有闲置 LLM 订阅额度的开源贡献者想为他人解决 issue 以积累信用",
+    "维护者 backlog 积压、自身精力不足时，用已积累积分请社区成员处理 issue",
+    "小团队希望以 issue 标签目录和合并时定价机制在成员间交换开发工作量"
+   ]
+  },
+  "sha": "e76c4bddcf3f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c2a487d872c7": {
+  "identity": {
+   "one_liner": "WP-CLI 数据库操作扩展，读取 wp-config.php 凭据执行 MySQL/MariaDB 操作",
+   "review": "该包是 WP-CLI 的数据库命令扩展，提供 wp db 命令集，用于创建、删除、重置、检查、修复数据库及执行 SQL 查询。凭据从 wp-config.php 的 DB_HOST/DB_NAME 等常量读取，底层调用 mysql、mysqlcheck 等 MySQL/MariaDB 客户端二进制，query 命令在客户端缺失时可回退到 WordPress 的 wpdb。适用于使用 WP-CLI 管理 WordPress 站点的开发与运维场景。",
+   "highlights": [
+    "提供 wp db create/drop/reset/clean/check/optimize/repair/cli/query/prefix 等子命令",
+    "数据库凭据自动读取 wp-config.php，也可通过 --dbuser/--dbpass 覆盖",
+    "wp db query 无客户端二进制时回退到 WordPress wpdb 执行，并支持 --skip-sql-mode-compat 调整 SQL 模式"
+   ],
+   "use_cases": [
+    "在命令行中对 WordPress 站点数据库执行建库、删库、重置等操作",
+    "通过 wp db query 运行 SQL 文件或单条查询进行调试",
+    "运行 mysqlcheck 实现数据库的检查、优化与修复"
+   ]
+  },
+  "sha": "c2a487d872c7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "546de287fcd6": {
+  "identity": {
+   "one_liner": "面向 Node.js 与 Bun 十种框架的统一限流中间件，内置多存储后端。",
+   "review": "hitlimit 是用于 Node.js 与 Bun 的限流库，以中间件形式接入 Express、Fastify、Hono、NestJS、Koa、Elysia、Bun.serve 等框架，提供内存、Redis、Postgres、MongoDB、MySQL、SQLite 等存储后端。安装为 npm 包 @joint-ops/hitlimit 或 @joint-ops/hitlimit-bun，MIT 许可，无第三方运行时依赖。README 提示项目尚新，建议使用者自行跑基准验证。",
+   "highlights": [
+    "提供单一 API 接入十个框架与多种运行时，内存与网络存储下配置选项保持一致",
+    "默认输出 RateLimit-*、X-RateLimit-*、Retry-After 标准响应头与 JSON 429 响应体，支持 trustProxy 代理预设与 IPv6 /56 子网计数",
+    "支持内存、Redis、Postgres、MongoDB、MySQL、SQLite 存储，内存存储键数上限默认 100,000"
+   ],
+   "use_cases": [
+    "需要在不同 Node.js/Bun 框架间使用同一套限流配置的 HTTP 服务",
+    "使用 Redis、Postgres 等网络存储进行多实例共享限流计数的部署",
+    "位于 Cloudflare、Vercel、AWS 等代理之后、需按真实客户端 IP 计数的 API 服务"
+   ]
+  },
+  "sha": "546de287fcd6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb229f4b8b42": {
+  "identity": {
+   "one_liner": "TradeLocal.ai 的 MIT 官方 SDK，用于构建本地代理与确定性插件",
+   "review": "该 SDK 为 TradeLocal.ai 交易平台提供插件与本地代理开发支持：包含 11 类规范插槽的 JSON Schema、校验器与自测 CLI、只读 MCP 服务器、3 个声明式示例代理及 21 个入门插件。代理层基于声明式 JSON 并只能调用白名单只读工具，插件层支持 JS/Python 实现指标、回测、扫描、告警等。宿主核心为闭源应用，本地数据存于用户自有 SQLite 数据库。",
+   "highlights": [
+    "定义 11 类规范插槽，插件与代理以显式 kind 字段区分，覆盖指标、面板、数据源、经纪商连接、告警、策略回测、扫描、评级、图表工具与打包主题",
+    "提供 JSON Schema Draft 2020-12 校验、纯标准库 AST 安全校验器、端到端自测 CLI，以及只读 JSON-RPC 2.0 stdio MCP 服务器（7 资源/4 工具/4 提示）",
+    "附带 3 个纯声明式 JSON 示例代理和 21 个覆盖全部插件插槽的入门插件，含零依赖技术分析辅助模块 ta.mjs"
+   ],
+   "use_cases": [
+    "为 TradeLocal.ai 开发自定义图表指标、面板、选股规则与零未来函数回测策略",
+    "通过 CSV 适配器或本地回环连接经纪商数据，构建告警与交易日志评级规则",
+    "以声明式 agent.json 配置受限模式下的本地代理，用于复盘审计、盘前准备与论点预演"
+   ]
+  },
+  "sha": "fb229f4b8b42",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b18b51f833d": {
+  "identity": {
+   "one_liner": "支持 MySQL/PostgreSQL 的终端 SQL 客户端，提供语法高亮与上下文自动补全。",
+   "review": "mysh 是一个用 Go 编写的命令行数据库客户端，用于交互式操作 MySQL 和 PostgreSQL。它在标准 CLI 交互之上实现实时 SQL 语法高亮、基于表/列元数据缓存的自动补全、多行编辑和结果导出（CSV/JSON/Markdown）。默认运行于只读模式，写操作需通过 --read-write 开启；发布为无 CGO 依赖的静态二进制，可经脚本、go install 或 GitHub Releases 安装。",
+   "highlights": [
+    "提供实时 SQL 语法高亮与基于 schema 元数据缓存的关键词、表名、列名补全",
+    "支持结果导出为 CSV/JSON/Markdown、\\pipe 管道、\\watch 定时重执行及 \\for 分表循环执行",
+    "默认只读模式，显式事务绑定独立连接，并支持经 SSH 跳板机的端口转发连接"
+   ],
+   "use_cases": [
+    "需要语法高亮、自动补全和持久历史记录的 MySQL/PostgreSQL 日常查询与巡检",
+    "通过 SSH 跳板机连接内网数据库并执行只读查询的场景",
+    "对物理分表批量执行同一条 SQL，或定时监控查询结果变化的运维操作"
+   ]
+  },
+  "sha": "4b18b51f833d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

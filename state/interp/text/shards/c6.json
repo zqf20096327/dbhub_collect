@@ -4821,5 +4821,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "21001a72cbd6": {
+  "identity": {
+   "one_liner": "PostgreSQL 18 扩展，用增量视图维护实现自动刷新的流表",
+   "review": "pg_trickle 是一个 PostgreSQL 18+ 扩展，用于定义随基础表变化自动更新的流表。机制上采用增量视图维护（IVM），基于差分数据流思路，行变更时只计算该行对查询结果的影响，高变更率时自动回退为全量重算。需要 PostgreSQL 18 与 pgrx 构建，Apache 2.0 许可，当前未发布 1.0 稳定版，API 和配置项可能在次版本间变动。面向应用开发者、DBA 和数据工程师等角色。",
+   "highlights": [
+    "提供四种刷新模式（AUTO/DIFFERENTIAL/FULL/IMMEDIATE），其中 IMMEDIATE 在基础表 DML 同一事务内维护流表",
+    "支持含 JOIN、聚合、窗口函数、集合运算、CTE（含 WITH RECURSIVE）、LATERAL、子查询的 SQL，流表可依赖其他流表形成按拓扑序刷新的 DAG",
+    "默认基于语句级 AFTER 触发器进行变更捕获，不要求 wal_level=logical 或复制槽；可基于 Citus 分布式表定义流表"
+   ],
+   "use_cases": [
+    "需要物化视图随基础表 INSERT/UPDATE/DELETE 自动保持最新，避免手动 REFRESH 或轮询的场景",
+    "多个流表相互依赖形成 DAG、需按拓扑序自动传播变更的分析管道",
+    "基于 Citus 分布式源表构建并协同放置结果表的分布式环境"
+   ]
+  },
+  "sha": "21001a72cbd6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47c43a6ff580": {
+  "identity": {
+   "one_liner": "本地优先的终端工作追踪器，结合 TUI、CLI 与后台守护进程",
+   "review": "Crona 是面向开发者的本地优先工作追踪工具，用 Go 编写，提供 Bubble Tea 终端界面、可脚本化 CLI 和后台守护进程，数据存于本地 SQLite。功能涵盖任务规划、番茄专注会话、趋势回顾与 PDF 等格式导出。可通过 Homebrew、Nix、Scoop 或 GitHub Releases 安装；提醒与闹钟仅在守护进程运行时生效，macOS 菜单栏伴侣应用处于 beta 阶段。",
+   "highlights": [
+    "提供 TUI、可脚本化 CLI 和后台守护进程三种交互形态，数据存于本地 SQLite",
+    "包含任务列表、习惯、番茄钟、专注/健康趋势回顾等视图，支持 JSON 输出的守护进程检查命令",
+    "通过 Homebrew、Nix flake、Scoop 和 GitHub Releases 分发，可生成 zsh/bash/fish 补全"
+   ],
+   "use_cases": [
+    "开发者在终端中规划任务、追踪专注会话与习惯打卡",
+    "离线或本地优先环境下记录工作并生成周期性总结报告",
+    "通过 CLI 脚本或 daemon JSON 接口将工作数据集成到自有流程"
+   ]
+  },
+  "sha": "47c43a6ff580",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b4c737e20997": {
+  "identity": {
+   "one_liner": "进程内嵌入式 PostgreSQL 方言数据库，以 PostgreSQL v3 线协议对外提供服务",
+   "review": "Bloodgres 是一个以 Blood 语言从零实现、非 PostgreSQL 分支的嵌入式数据库，支持以库链接（Rust/C11/C++20）、小于 1 MiB 的零导入 WASM 模块或独立服务进程三种方式运行，未改动的 PostgreSQL 驱动与框架可直接连接。内置 pgvector、HNSW 索引和亚毫秒级 COW 分支，采用进程内多会话 MVCC 与仅重做的紧凑 WAL。限制包括每库仅单一 public schema、不支持第三方可加载扩展与自动副本故障转移。适用于嵌入式、本地优先、边缘与 CI 测试场景。",
+   "highlights": [
+    "提供 PostgreSQL v3.0 线协议接口，Laravel for Rust、tokio-postgres、psycopg 3、JDBC、Prisma、Drizzle、psql 及 pg_dump/pg_restore 可直接连接",
+    "内置 pgvector 支持（vector(N) 类型、<=> / <-> 运算符及持久化 HNSW 索引），提供亚毫秒级快照分支（server.branch_server <1 ms）",
+    "以预构建库发布于 crates.io/npm/JSR/PyPI，WASM 模块小于 1 MiB（gzip）且零宿主导入；亦可从源码构建（需 Blood 0.0.23、Rust 1.88+、Clang 16+）"
+   ],
+   "use_cases": [
+    "在 CI 测试中以进程内或快照分支方式运行应用测试（配合 #[laravel::test] 等框架测试隔离）",
+    "在浏览器或边缘 worker 中以 WASM 模块内嵌运行数据库",
+    "需要向量检索（pgvector/HNSW）的应用内嵌存储"
+   ]
+  },
+  "sha": "b4c737e20997",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

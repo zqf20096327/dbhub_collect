@@ -4383,5 +4383,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "efb6ce099c02": {
+  "identity": {
+   "one_liner": "Terraform 风格的 PostgreSQL 声明式 schema 迁移 CLI 工具",
+   "review": "pgschema 是一个 CLI 工具，用户通过 dump 提取当前数据库 schema 为 SQL 文件，编辑后用 plan 对比线上库生成迁移 DDL，再以 apply 执行。它只支持 PostgreSQL（15-19 版本），采用声明期望状态的工作流而非手动编号迁移文件，不需要迁移历史表和独立影子库，内部使用嵌入式 Postgres 实例。适合以纯 SQL 管理表结构并需要 plan/apply 流程的开发团队。",
+   "highlights": [
+    "提供 dump/plan/apply 三个命令，声明式生成并执行 schema 迁移 DDL",
+    "支持 RLS 策略、分区表、部分索引、约束触发器、domain 类型、列级权限等 Postgres 特有对象",
+    "应用变更时包含并发变更检测、事务自适应执行与锁超时控制；提供 llms.txt 文件用于 AI 工作流"
+   ],
+   "use_cases": [
+    "将数据库 schema 以纯 SQL 文件纳入版本控制并声明式应用变更",
+    "在 CI/CD 流程中以 plan 预览、apply 执行的方式管理 Postgres schema 变更",
+    "迁移中需追踪 RLS、分区、触发器等 Postgres 特有对象的场景"
+   ]
+  },
+  "sha": "efb6ce099c02",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8facfcebaad1": {
+  "identity": {
+   "one_liner": "三服务微架构预约聊天机器人：Next.js前端、Express/PostgreSQL后端与FastAPI+LangChain对话服务",
+   "review": "TeraLeads 是一个由 Docker Compose 编排的三服务预约系统：用户经 Next.js 前端登录后与 AI 助手对话完成预约，而非填表。Express 后端负责 JWT 认证、限流与预约 REST API，并将消息转发给 FastAPI 服务；后者通过 LangChain 调用 OpenAI 或 Anthropic 模型，按会话维护状态与记忆，预约信息齐全后回调后端写入 PostgreSQL。需配置 JWT_SECRET 与 LLM API 密钥；WebSocket 前端工具已存在但后端尚无 WS 服务，聊天目前走 REST。",
+   "highlights": [
+    "在 LLM 之上运行结构化预约流程，按会话独立维护对话状态与记忆，通过 LLM_PROVIDER 在 OpenAI 与 Anthropic 之间切换",
+    "Express 后端提供 JWT 认证（bcrypt 哈希）、限流、请求校验与预约 CRUD/可约时间查询 API，配有 SQL schema、索引、种子数据与 node-pg-migrate 迁移",
+    "各服务有独立测试（Jest/Supertest、Testing Library、Playwright、pytest），Swagger 与 FastAPI 自动文档，Compose 文件含健康检查与共享网络"
+   ],
+   "use_cases": [
+    "需要以自然对话替代表单填写完成预约流程的场景",
+    "需要前后端与 AI 服务分离、可 Docker Compose 一键启动的多服务架构参考",
+    "需要多 LLM 提供商可切换并带会话记忆的对话应用开发样例"
+   ]
+  },
+  "sha": "8facfcebaad1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

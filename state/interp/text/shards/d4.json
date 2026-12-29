@@ -3961,5 +3961,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9f647ff92d02": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的本地 SQLite 跨会话记忆插件，写入经审批门并留审计。",
+   "review": "dsh-memento 为 DeepSeek Harness 提供跨会话记忆能力接缝，数据以 user/agent 两轨、两层作用域按 agentPreset 隔离存储于本地 SQLite（WAL、0600）。所有写入经服务内审批门（writePolicy ask/auto/off），注入模型前生成冻结快照。适合使用 DSH 并需持久化与审计记忆的开发者；依赖 Node 24/26 与 DSH 0.4.x，写满不截断而返回错误。",
+   "highlights": [
+    "提供 ctx.memory 服务、memory/memory_recall 工具、/memory 命令与只读 stdio MCP 服务器",
+    "两轨×两层×按 agentPreset 隔离，每轨每层设硬字符预算，超限返回 BUDGET_EXCEEDED 不静默截断",
+    "核心零网络、零凭据、零遥测，声明权限含 network:none 与 credentials:none"
+   ],
+   "use_cases": [
+    "需要跨会话持久化工作区/用户偏好记忆并保留审计记录的 DSH 会话",
+    "通过 npx dsh-memento-mcp 以只读方式从外部 MCP 客户端检索本地记忆库",
+    "经由协议适配器接入 mem0 或 memory.md 形式的纯数据记忆来源"
+   ]
+  },
+  "sha": "9f647ff92d02",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d39d641db93": {
+  "identity": {
+   "one_liner": "本地 AI API 网关，统一代理多提供商密钥与订阅",
+   "review": "TPX（基于 yetone/magpie 分支）是运行在本机的 AI API 网关，监听 127.0.0.1:9208，支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 和 Gemini 四种协议并相互转换，将 Claude Code、Codex 等代理的请求路由到用户添加的 API 密钥、订阅账号或本地模型。用 SQLite 记录 token 计数，支持按优先级的负载均衡。适合同时使用多个代理/多个提供商的用户；仅用单一代理单一账号的用户无需它。macOS 包未做开发者签名/公证。",
+   "highlights": [
+    "网关监听 127.0.0.1:9208，支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Gemini 协议，包含流式、工具调用与推理内容的相互转换",
+    "支持将 Claude Code 运行在 ChatGPT 订阅、Codex 运行在 Claude 订阅等交叉组合，额度用尽时按路由组切换到下一账号或提供商",
+    "提供本地隐私掩码功能（默认关闭），在请求离开本机前将密钥、邮箱等值替换为占位符并在回复中还原，记录仅存内存"
+   ],
+   "use_cases": [
+    "同时使用多个 AI 编码代理（Claude Code、Codex、Gemini CLI 等）并希望统一管理多家提供商密钥与订阅",
+    "多个账号额度轮换：某账号配额耗尽时由下一账号或路由组中其他模型/提供商接管",
+    "需要在提示词离开本机前对密钥、令牌、邮箱等敏感值进行掩码处理的本地开发环境"
+   ]
+  },
+  "sha": "6d39d641db93",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0bc3ca958329": {
+  "identity": {
+   "one_liner": "PHP 编写的浏览器端 MySQL 大型 SQL 转储分批导入工具",
+   "review": "BigDump 是一个 PHP 工具，用于在执行时间受限的 Web 服务器上通过浏览器导入大型 MySQL 转储文件。它采用分批（staggered）导入方式，每批控制在 PHP 超时限制内，中断后可从上一批恢复。支持 .sql、.gz、.bz2 和 .csv 格式，提供单文件 PHAR 分发、SSE 实时进度、导入历史和 CLI 优化工具。要求 PHP 8.1+、MySQLi 扩展及 uploads/ 目录写权限，适合需要绕过 PHP 执行时间限制导入大文件的运维人员。",
+   "highlights": [
+    "支持 .sql、.gz、.bz2、.csv 格式，采用分批导入并在浏览器刷新或服务器重启后恢复进度",
+    "提供单文件 PHAR 分发（约 478 KB）与独立 CLI 工具，可将单条 INSERT 语句改写为多值批量 INSERT",
+    "内置性能配置（conservative/aggressive 两种模式）、基于可用内存的自动批次调参，以及可选的 continue_on_error 模式"
+   ],
+   "use_cases": [
+    "在共享主机等有严格 PHP 执行时间限制的环境中导入大型 MySQL 转储文件",
+    "导入部分语句可能失败的大型转储或损坏转储（开启 continue_on_error 后继续执行并收集警告）",
+    "在导入数据库前用 CLI 工具对 SQL 文件做 INSERT 批量合并预处理"
+   ]
+  },
+  "sha": "0bc3ca958329",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "676a979bf431": {
+  "identity": {
+   "one_liner": "自托管的小型群聊服务器，用Rust和Tauri构建，提供文字与语音房间。",
+   "review": "Linger是一个自托管聊天应用，一人运行服务器、朋友安装客户端连接，提供文字房间、语音房间、私信、文件分享、屏幕共享和好友列表。采用Rust、Tauri和React构建，服务端为单个二进制文件加一个SQLite数据库，支持Windows、Linux、Android和iPhone。项目处于0.5.8测试阶段，尚非端到端加密，语音跨网络场景仍在验证中。",
+   "highlights": [
+    "服务端为单个二进制文件、一个SQLite数据库和一个上传文件夹，数据可备份和迁移，许可证为AGPL-3.0，不收集遥测数据",
+    "支持文字房间、语音房间（含静音、按键说话、单人音量）、屏幕共享（30/60帧）、500 MB文件上传，上传媒体会去除EXIF和GPS信息",
+    "客户端覆盖Windows、Linux、Android、iPhone（macOS可从源码构建），包含26个主题、消息反应、投票、公告板和全文搜索"
+   ],
+   "use_cases": [
+    "朋友小组需要一个由其中一人自托管、无第三方公司参与的聊天与语音场所",
+    "用户希望对话数据存储在自控服务器上，可通过完整导出功能在浏览器中离线查看公开房间和自己的私信",
+    "需要多人同时语音并共享屏幕或单个窗口，且语音内容不被录制的场景"
+   ]
+  },
+  "sha": "676a979bf431",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ee1409e2f38": {
+  "identity": {
+   "one_liner": "自托管家庭社交网络，用 Docker 运行于自有服务器，分享照片与动态",
+   "review": "Famlin 是一个面向单个或多个家庭的自托管社交应用，用于分享动态、照片视频、里程碑、投票、行程和故事。部署方式为 Docker Compose 单栈，可装在 NAS、VPS 或家用服务器上，仅受邀成员可访问。项目处于 pre-1.0 阶段且使用 AI 辅助开发，升级前需阅读 release notes 中的破坏性变更说明。",
+   "highlights": [
+    "支持帖子、里程碑、投票、带 RSVP 的事件、行程日志、共享相册、24 小时故事及家庭/一对一聊天",
+    "可链接 Immich 相册并使用其人脸识别按人物筛选照片，上传内容保留在自有服务器",
+    "支持邮箱密码、OpenID Connect（Google、Microsoft、Authentik、Keycloak 等）和 Apple 登录，含定时备份与恢复、个人 API 和外发 webhook"
+   ],
+   "use_cases": [
+    "在 NAS、VPS 或家用服务器上为家人搭建私有照片与动态分享平台",
+    "多家庭共用一个信息流，按家庭或 circle 控制帖子可见范围",
+    "通过 Immich 集成管理家庭照片并按成员筛选浏览"
+   ]
+  },
+  "sha": "7ee1409e2f38",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a75b0f6c51b": {
+  "identity": {
+   "one_liner": "多租户 SaaS 后端样板，基于 NestJS+Fastify+PostgreSQL 行级安全实现租户隔离。",
+   "review": "该仓库提供面向多租户 SaaS 的 NestJS 后端，包含组织、自定义角色、API 密钥、审计日志等开箱功能，租户隔离依赖 PostgreSQL 行级安全策略。仓库以 Nx monorepo 组织四个应用（api、worker、scheduler、migration），支持 REST/OpenAPI、GraphQL 与 Socket.IO，并可通过 pnpm gen:module 生成带权限与集成测试的新模块。MIT 许可，不含前端与计费功能。",
+   "highlights": [
+    "提供组织、团队、邀请、自定义角色、API 密钥与按组织隔离的审计日志",
+    "使用 PostgreSQL 行级安全实现文件、通知、功能开关和审计日志的租户隔离",
+    "同一 API 中支持 REST（OpenAPI）、GraphQL 与 Socket.IO，并生成 TypeScript 客户端"
+   ],
+   "use_cases": [
+    "为多个公司客户共享使用的产品构建后端起点",
+    "以 NestJS 12 + Fastify + Prisma 8 + Nx monorepo 结构搭建新项目",
+    "参考多租户行级安全、模块隔离规则与领域事件同事务提交的实现方式"
+   ]
+  },
+  "sha": "5a75b0f6c51b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "451b9aa60d25": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 本地记忆插件，基于 node:sqlite + FTS5 的证据绑定记忆引擎",
+   "review": "ZeroMem 是面向 DeepSeek Harness (DSH) 的单文件本地记忆系统插件，通过事实抽取、FTS5 双轨索引与证据段绑定实现记忆的存储与召回，全部数据保存在本地 SQLite。它依赖 Node >= 22.19 内置 node:sqlite，无第三方运行时依赖，抽取模型可走本地 Ollama 或 OpenAI 兼容 API，并支持与 Python 版 ZeroMem 共享同一数据库。",
+   "highlights": [
+    "基于 node:sqlite 与中英文双轨 FTS5 索引，每条事实硬绑定原始证据段（evidence_ids）",
+    "提供事实取代门控、时间区间过滤、到期降级、软驱逐与 SHA-256 校验恢复等记忆治理机制",
+    "支持 Ollama 本地模型与 OpenAI 兼容 API 双后端热切换，发送前对常见密钥令牌脱敏"
+   ],
+   "use_cases": [
+    "需要在 DeepSeek Harness 中为会话提供本地长期记忆存储与召回",
+    "要求记忆数据不离开本机、可离线运行（Ollama + 本地 SQLite）",
+    "需要将记忆导出为 Markdown 供 Obsidian/Git 管理，或对运行中的数据库做在线备份"
+   ]
+  },
+  "sha": "451b9aa60d25",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b677d728191b": {
+  "identity": {
+   "one_liner": "基于 Pingora 的自托管反向代理与 TLS 管理器，单容器运行",
+   "review": "Pingora Proxy Manager 是一个自托管反向代理和 TLS 管理工具，使用 Rust 编写，构建于 Cloudflare 的 Pingora 框架之上。它将域名路由到后端服务，提供负载均衡、GeoIP 国家路由、Let's Encrypt 自动证书、HTTP 缓存、DDoS 防护以及 Cloudflare DNS/缓存控制。路由和证书存于内存快照中原子切换，变更即时生效且无需重启。控制面状态写入 SQLite，数据面在数秒内读取新快照。面向需要通过 Web 面板、CLI 或 MCP 服务器管理多个服务域名路由的自托管用户。全部状态存放于单一 /data 卷，支持备份恢复。",
+   "highlights": [
+    "提供负载均衡（轮询、加权、最少连接、IP 哈希、ketama 一致性哈希等）配合主动健康探测与被动故障剔除",
+    "通过内置 ACME 客户端签发 Let's Encrypt 证书（支持 HTTP-01 和 DNS-01 方式及通配符证书），并自动续期",
+    "提供基于 GeoIP 数据库的国家路由规则及地域允许/阻止列表，数据库自动下载更新"
+   ],
+   "use_cases": [
+    "将多个域名反向代理到自托管的后端服务并自动管理 HTTPS 证书",
+    "按访问者所在国家将流量路由到不同的上游服务器",
+    "通过 Web 面板管理 Cloudflare DNS 记录、区域设置与缓存清除"
+   ]
+  },
+  "sha": "b677d728191b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "320b293dd770": {
+  "identity": {
+   "one_liner": "面向后端服务的静态类型语言，函数声明副作用并经检查器与运行时双重校验。",
+   "review": "vo 是一门静态类型语言，面向 API、集成等后端服务场景。核心机制是每个函数显式声明可触及的资源（文件、主机、环境变量等），检查器据此校验，运行时再次检查路径与符号链接，并将结果记录到 vo.effects 文件，使 AI 代理产生的代码变更在 diff 中可见。工具链为无 libc 的独立 C 实现，支持 Linux x86-64、ARM64 和 RISC-V 64，编译为字节码在带确定性垃圾回收的 VM 上运行。当前版本 0.45.0，MIT 许可。",
+   "highlights": [
+    "每个函数声明其副作用范围，检查器与运行时双重校验，并记录到 vo.effects 文件",
+    "工具链以无 libc 的独立 C 编写（约 67,000 行），可交叉构建 x86-64、ARM64、RISC-V 64 三个平台的静态二进制",
+    "支持 record/replay：录制一次运行读取的输入，供修复后的程序重放；程序在三种架构上输出逐字节一致"
+   ],
+   "use_cases": [
+    "由 AI 编码代理编写、人工审查的后端服务代码（API、集成、前端背后的服务）",
+    "需要可审计副作用边界的服务：审查者可通过 vo.effects 的 diff 看到程序能力的变化",
+    "需要确定性复现的场景：录制请求并在程序修改后重放同一输入，或在多架构上获得逐字节一致的行为"
+   ]
+  },
+  "sha": "320b293dd770",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

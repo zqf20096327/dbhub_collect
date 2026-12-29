@@ -4440,5 +4440,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49660c5d50c2": {
+  "identity": {
+   "one_liner": "PostgreSQL 的 RFC 3986 合规 uri 数据类型扩展，以 Rust 实现",
+   "review": "pg_uri_rs 是 PostgreSQL 扩展，提供符合 RFC 3986 的 uri 数据类型，输入时拒绝非法 URI 语法，并附带 scheme、host、port、query 等组件提取函数与规范化、转义/反转义函数。它是 pguri 扩展的 Rust 移植，目标是保持 API 兼容且不依赖 uriparser 库。官方支持 PostgreSQL 18 和 19，通过 .deb 包或 CloudNativePG ImageVolume 安装。",
+   "highlights": [
+    "提供 uri 数据类型，输入时进行 RFC 3986 语法检查，非法 URI 报错",
+    "提供组件提取函数（uri_scheme、uri_host、uri_port、uri_query_json 等）及 uri_normalize、uri_escape、uri_unescape",
+    "所有函数并行安全；无额外操作系统依赖，使用 Rust 实现"
+   ],
+   "use_cases": [
+    "在数据库表中以 uri 类型存储 URI，获得语法校验与友好排序",
+    "在 SQL 查询中提取或规范化 URI 的 scheme、host、port、path、query 等组成部分",
+    "在 Kubernetes 中通过 CloudNativePG ImageVolume 部署含该扩展的 PostgreSQL 集群"
+   ]
+  },
+  "sha": "49660c5d50c2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58157b0da558": {
+  "identity": {
+   "one_liner": "用 .NET 11/C# 构建的 PocketBase 开源替代品，单程序提供数据库、REST API、实时事件、认证、文件存储和管理界面",
+   "review": "SmrutiBase 是用 .NET 11 和 C# 编写的单程序后端（BaaS），内含 SQLite 数据库、REST API、实时事件、用户认证、文件存储、日志、备份和管理界面。README 称其实现了 PocketBase 0.43 的 API 路由，可直接使用官方 PocketBase JS SDK。项目当前版本 0.2.3，README 明确标注尚未达到生产可用状态，建议用于开发与原型。可通过 NuGet 包以 C# 扩展，或通过 sb_hooks 目录使用 JavaScript hooks。",
+   "highlights": [
+    "单程序集成 SQLite 数据库、REST API、实时事件、认证、文件存储与管理界面，发布为原生可执行文件",
+    "支持 pb_hooks JavaScript hooks、sb_migrations 迁移目录，可通过 --hooksDir/--migrationsDir 复用 PocketBase 项目文件夹",
+    "内置 HTTPS（Let's Encrypt 自动签发与续期），提供 Linux/macOS/Windows x64 与 ARM64 预编译版本，并作为 SmrutiBase NuGet 库供 C# 定制"
+   ],
+   "use_cases": [
+    ".NET 开发者希望以 C# 编写 hooks、路由、迁移和定时任务并发布为单一可执行文件的应用后端",
+    "已有 PocketBase 项目通过上传备份或数据目录迁移（自 PocketBase 0.23+）继续使用 JS SDK",
+    "开发、原型验证及可承受数据丢失的试运行项目（README 标注当前版本不宜用于生产）"
+   ]
+  },
+  "sha": "58157b0da558",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

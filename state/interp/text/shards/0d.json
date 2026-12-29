@@ -3998,5 +3998,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e3a71bf06e66": {
+  "identity": {
+   "one_liner": "乐队自托管歌曲本与演出准备应用，基于 ChordPro 格式管理歌曲。",
+   "review": "Gigboy 是一个面向乐队成员的自托管 Web 应用，用于编写、组织和排练歌曲，数据存储在使用者自己的 Postgres 数据库中。它以 Docker Compose 方式部署，通过邀请链接添加成员，无开放注册。核心机制包括 ChordPro 渲染、移调、共享歌单、演出日历及浏览器内录音。需注意 iOS 上录音等功能要求 HTTPS。",
+   "highlights": [
+    "支持 ChordPro 歌曲渲染、移调与个人变调夹设置，可从 ChordPro、OnSong 等多种格式导入",
+    "提供共享歌曲库、演出/排练日历、日历订阅链接以及 Concert Mode 屏幕同步播放",
+    "包含浏览器内音频录制、节拍器、调音器，并可将全部乐队数据导出为 ZIP 文件"
+   ],
+   "use_cases": [
+    "乐队自建歌曲本与演出歌单，在排练和演出时协作使用",
+    "自托管环境中管理演出、排练日程并生成公开的新闻资料包链接",
+    "离线或低功耗设备（NAS/VPS）上运行，供成员通过浏览器或 PWA 访问"
+   ]
+  },
+  "sha": "e3a71bf06e66",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f708e03a102": {
+  "identity": {
+   "one_liner": "基于 Django REST 与 React 的本地化电商及 CRM 平台，含位置感知推荐与 AI 助手。",
+   "review": "KinaHub 是一个连接本地卖家与顾客的全栈电商与 CRM 平台，源于 OJT 培训项目并已部署上线。后端采用 Django 6 与 DRF，前端为 React 19 + TypeScript SPA，数据库生产环境使用 Neon PostgreSQL、本地开发使用 SQLite。AI 层通过 OpenRouter 提供购物助手，未配置 API Key 时回退为本地确定性响应。部署依赖 Vercel、Render、Cloudinary 与 Sentry。",
+   "highlights": [
+    "支持位置感知购物、商品筛选、购物车配送费计算、双语（英语/尼泊尔语）界面与订单追踪",
+    "提供 JWT/OTP/Google OAuth 认证、卖家店铺与库存管理、CRM 分析面板及 AI 库存提醒",
+    "AI 层含基于规则的购物车与卖家分组优化引擎，无 OpenRouter Key 时使用本地回退响应"
+   ],
+   "use_cases": [
+    "本地卖家搭建在线店铺并管理库存、配送区域与销售数据",
+    "顾客按位置浏览附近商品、比价下单并合并同店购物以降低配送费",
+    "开发者以 start.sh 一键脚本或手动流程在本地启动前后端进行开发"
+   ]
+  },
+  "sha": "2f708e03a102",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b7c42f7d58a": {
+  "identity": {
+   "one_liner": "基于飞书的长期记忆 AI Agent 平台，以 Claude Code 为执行核心。",
+   "review": "Memknow 是一个连接飞书与 Claude Code 的调度和桥接框架：用户消息按飞书应用路由到隔离的 workspace，Claude 处理后以卡片回复；跨 session 的对话摘要存入 SQLite 并自动注入 prompt。需要已登录 Claude Code 的主机，用 Go 1.24+ 构建，通过飞书 WebSocket 接入，适合有飞书企业账号的团队部署使用。",
+   "highlights": [
+    "每个飞书应用对应独立 Claude Code workspace，session 按单聊/群聊/心跳/定时任务目录隔离，共享记忆使用 flock 文件锁",
+    "对话历史与摘要自动存储到 SQLite，每次输入前检索并注入 prompt，实现跨 session 记忆",
+    "内置 gocron 调度器，定时任务与心跳可用自然语言创建，支持零公网 IP 部署"
+   ],
+   "use_cases": [
+    "企业内网部署飞书 AI 助手，无需公网 IP",
+    "多个业务场景各需独立记忆与隔离环境的 Agent 应用",
+    "通过对话创建定时任务和周期性自省（心跳）任务的场景"
+   ]
+  },
+  "sha": "5b7c42f7d58a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1aae5ba2d8a": {
+  "identity": {
+   "one_liner": "本地文档索引工具，爬取文档站点存入 SQLite+Tantivy，经只读 MCP 服务器供 AI 客户端检索。",
+   "review": "RefDesk 是一个本地优先的文档检索工具，用单个 Rust 二进制将文档站点及 Cargo.lock、package-lock.json、uv.lock 依赖的文档爬取后存入本地 SQLite 与 Tantivy 全文索引，通过只读 MCP 服务器（stdio）向 Claude Code、Codex、VS Code、Cursor 等客户端提供五个搜索工具。服务器端强制限制返回条数与片段长度；支持预构建包（28 个）免爬取导入、离线 pack 导出/导入、变更页增量刷新。npm/Python 包仅覆盖内置目录中记录的站点，且多数只记录最新版本文档。",
+   "highlights": [
+    "通过 MCP 提供恰好五个只读工具，SQLite 以只读方式打开，返回条数与片段长度由服务器端限制强制执行",
+    "支持从 Cargo.lock、package-lock.json、uv.lock 索引依赖文档，可下载现成 pack 免爬取，并可导出/导入单一 pack 文件离线共享",
+    "爬取遵循 robots.txt，屏蔽回环、私有、链路本地及云元数据地址，并在每次重定向时校验解析后的 IP"
+   ],
+   "use_cases": [
+    "为 AI 编码助手提供与 Cargo.lock 等锁定文件中具体版本对应的本地文档检索",
+    "在离线或无网络环境中通过 pack 导入/导出在多台机器间共享同一文档索引",
+    "将任意公开文档站点爬取、分块索引后供 CLI 或 MCP 客户端全文搜索"
+   ]
+  },
+  "sha": "a1aae5ba2d8a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6437e3b79981": {
+  "identity": {
+   "one_liner": "Material Design 风格博客系统，内置本地 AI 评论审核与营销组件。",
+   "review": "墨水记忆（Play-Way）是一个前后台一体化的个人博客系统，服务端为 Java 17 + Spring Boot 3.2.6，前端为两套独立 Vue 3 工程，数据层使用 PostgreSQL、Redis 与 MinIO。评论通过本地 Laya 服务加载 play-way-v9 模型做三态判定，离线运行、数据不出内网；营销组件中任务、签到、邀请等模块仍标注为规划中。部署前需自行构建前后端静态产物与后端 jar，再经 Docker Compose 拉起全部服务。",
+   "highlights": [
+    "内置 Laya 推理服务加载 play-way-v9 模型，对评论按违规、广告、诈骗三维度打分并输出通过/拒绝/人工复核三态，纯 CPU 运行、不调用外部 API",
+    "Docker Compose 编排 nginx、Spring Boot、PostgreSQL、MinIO、Redis、Laya 六个服务，对象存储通过 S3 协议兼容 MinIO/OSS/COS/OBS/AWS，配置切换迁移",
+    "包含口令文件柜（6 位取件口令、有效期与取件次数控制、后端代理下载）、敏感词引擎、登录安全（验证码/RSA/BCrypt/会话隔离）及道具、奖池、等级等已完成的营销模块"
+   ],
+   "use_cases": [
+    "需要搭建前台博客与管理后台一体化个人站点、希望评论审核在本机离线完成的场景",
+    "需要道具、奖池、等级发奖、每日登录奖励等运营组件并后台可视化配置的博客运营场景",
+    "需通过 Docker Compose 一键部署，且可按需将 MinIO 切换为其他 S3 兼容对象存储的部署场景"
+   ]
+  },
+  "sha": "6437e3b79981",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "724f372863dc": {
+  "identity": {
+   "one_liner": "Java + Spring Boot 目标追踪应用，用 OCI 生成式 AI 拆解目标并生成周提醒",
+   "review": "这是一个源自 Techmas 2026 构建活动的目标追踪示例应用：用户设定 2027 年目标后，AI 生成 12 个月度里程碑，用户每周打卡，AI 教练根据连续记录和笔记生成提醒。默认以本地 H2 运行且 AI 关闭（相关接口返回 503），接入 Oracle 自治数据库与 OCI 生成式 AI 需自备钱包、API key 等凭证；支持 Docker 运行，采用 UPL 许可证。",
+   "highlights": [
+    "AI 依据目标与原因生成 12 个月度里程碑，并按打卡记录、笔记和当月里程碑生成每周提醒，AI 不可用时回退为普通提醒",
+    "在 Oracle 中使用向量搜索实现按语义（而非关键词）检索打卡笔记，另含统计连续打卡与按轨百分比的进度接口",
+    "默认配置无需密钥即可运行（H2 + AI 关闭），Oracle 与 AI 通过 oracle/ai profile 分别启用，凭证经 .gitignore 的 local.properties 管理并提供 44 个无需外部依赖的测试"
+   ],
+   "use_cases": [
+    "个人年度目标管理：设定目标、按月查看里程碑并每周打卡记录进展",
+    "学习 Java 27 / Spring Boot 4.2 / Spring AI 2.0 与 OCI 生成式 AI、Oracle 自治数据库集成的参考示例",
+    "作为包含 Docker 构建、GitHub Actions CI/CD 与 OCI 免费层服务器部署全流程的可研读项目骨架"
+   ]
+  },
+  "sha": "724f372863dc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cfc1180045b1": {
+  "identity": {
+   "one_liner": "Hindsight 智能体记忆服务器的非官方 Go 移植，兼容同一 API、MCP 与 Postgres 模式",
+   "review": "该项目将 Hindsight AI 的智能体记忆服务器（hindsight-api-slim 1.4.1）移植为 Go 实现，提供 retain/recall/reflect 三类记忆操作、按 bank 隔离的记忆与知识库，以及与原版相同的 Postgres 模式和全部 HTTP 路由。部分功能未移植（llamacpp、Web UI、部分 embedder），README 附带与原版在同一环境的基准数据，如单静态二进制 68 MB、启动约 0.1 秒。",
+   "highlights": [
+    "提供 retain、recall、reflect 记忆操作，支持按 bank 隔离多用户，知识库可存文本、Office、PDF、音视频并检索段落",
+    "通过 MCP over streamable HTTP 暴露 41–54 个工具，兼容 Hindsight 1.4.1 的 HTTP API、Postgres 模式与配置（含 .env）",
+    "分发为单个静态二进制（68 MB），支持 Linux/macOS 的 amd64 与 arm64，含 admin 命令、/metrics 与 OTLP 追踪"
+   ],
+   "use_cases": [
+    "为已有 Hindsight/Postgres 部署替换 API 服务器而不迁移数据或改动调用方",
+    "让支持 MCP 的智能体客户端（Claude Code、Cursor 等）通过 MCP 端点读写长期记忆与知识库",
+    "以 Docker 单容器或二进制方式在 Linux/macOS 服务器上运行多用户共享的智能体记忆服务"
+   ]
+  },
+  "sha": "cfc1180045b1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

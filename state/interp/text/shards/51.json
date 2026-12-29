@@ -4574,5 +4574,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "063f064e6653": {
+  "identity": {
+   "one_liner": "社区维护的国家、州/省、县、城市与邮编数据集，支持 12 种格式导出。",
+   "review": "该仓库提供全球 250 个国家、5,327 个州/省、15,203 个县、178,546 个城市及 728,556 个邮编（覆盖 117 国）的离线数据集，采用 ODbL-1.0 许可，要求署名且衍生品同许可共享。数据可通过 GitHub Release 下载、NPM/PyPI 包或托管 REST API 获取。README 提示社区数据可能滞后于地缘政治变化，关键场景需自行核验。",
+   "highlights": [
+    "提供 JSON、MySQL、PostgreSQL、SQLite、SQL Server、MongoDB、XML、YAML、CSV、GeoJSON、TOON、Parquet 共 12 种格式，每种格式以 .gz 压缩包发布于 GitHub Release",
+    "包含 19 种语言的国家和州/省名称及本地文字，城市级 IANA 时区覆盖 427 个时区",
+    "分发渠道包括 NPM/PyPI 离线快照包、REST API（含 Python 同步/异步客户端）、浏览器端 Export Tool 与 CLI（npx @countrystatecity/cli）"
+   ],
+   "use_cases": [
+    "为应用填充国家/省州/城市/邮编级联下拉框或地址表单",
+    "导入 SQL/NoSQL 数据库，构建本地地理数据查询服务",
+    "通过 REST API 在任意语言中按国家、州、城市查询数据"
+   ]
+  },
+  "sha": "063f064e6653",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7ed05c8c685": {
+  "identity": {
+   "one_liner": "EventSourcery 的 PostgreSQL 事件存储与投影适配器",
+   "review": "这是 EventSourcery 框架的 PostgreSQL 后端 gem，通过 Ruby Gemfile 安装，用于在 Postgres 中存储事件（events 表、aggregates 表、writeEvents 函数）并运行投影器和反应器。事件库与投影库可分开配置；投影器按 ID 顺序读取事件并在 tracker 表记录进度；writeEvents 函数默认使用事务级 advisory lock 保证同一时刻只有一个事务写入。要求 Ruby >= 2.6.0 与 PostgreSQL，依赖 uuid-ossp 扩展和 Sequel pg_json 扩展。",
+   "highlights": [
+    "提供 create_event_store 创建事件表、聚合表和 writeEvents 数据库函数，支持自定义表名",
+    "支持 Projector 与 Reactor：投影器按 projector_transaction_size 事务化处理事件并更新 tracker；反应器仅可发出 emits_events 中声明的事件类型",
+    "提供 get_next_from（默认最多返回 1000 条）和 sink 写入接口，sink 支持以 expected_version 做并发检查并在版本不符时抛出 ConcurrencyError"
+   ],
+   "use_cases": [
+    "在 Ruby 应用中以 PostgreSQL 作为事件存储实现 Event Sourcing / CQRS 架构",
+    "以投影器维护投影表，以反应器在事件到达时发出衍生事件",
+    "多个事件流处理器（ESP）并行运行，各自通过 tracker 表跟踪处理进度"
+   ]
+  },
+  "sha": "a7ed05c8c685",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40df83eb8aec": {
+  "identity": {
+   "one_liner": "基于纯 SQL 声明式 schema 生成 SQLite/PostgreSQL 迁移与 TypeScript 类型的 CLI 工具",
+   "review": "UncutSQL 让开发者用 CREATE TABLE 等原生 SQL 语句描述目标数据库状态，通过 generate 命令对比 lock 文件生成 up/down 迁移 SQL，并内置数据丢失防护与 SHA-256 摘要链校验历史完整性。支持 SQLite 与 PostgreSQL 18，另提供 Kysely、Effect SQL 和 Zod 代码生成。需要 Node.js 22.19+，通过 npm 安装 CLI、方言和驱动三个包。",
+   "highlights": [
+    "generate 离线对比 lock 文件生成含回滚的 up/down 迁移，并输出语句成本预览",
+    "以 SHA-256 摘要链记录迁移历史，verify 可检测被编辑、缺失或重排的文件",
+    "同一 schema 可生成 Kysely 类型、Effect SQL 模型和带品牌键的 Zod schema，写入前检查列限制"
+   ],
+   "use_cases": [
+    "以纯 SQL 维护 SQLite 或 PostgreSQL 数据库 schema 并纳入代码评审流程",
+    "在 CI 中离线生成迁移、校验迁移链完整性后再对数据库执行 apply",
+    "为基于 Kysely 或 Effect 的 TypeScript 项目生成与 schema 同步的数据访问类型"
+   ]
+  },
+  "sha": "40df83eb8aec",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fb35b14b53f": {
+  "identity": {
+   "one_liner": "自托管的私人助手，集成记忆、文件、任务、邮件、语音与模型接入",
+   "review": "Bragnan 是一个可自行托管的 AI 助手，在用户自己的 Linux 服务器上以 Docker 运行，数据存于本地 PostgreSQL 与卷中，支持连接自选的模型服务商（自带密钥）或本地 Ollama。它提供记忆管理、文件、任务、日历、邮件、语音等功能，对外产生效果的操作需人工批准。支持通过一条 Docker 命令、安装脚本或 Coolify 等平台模板部署，并能从 24 种其他助手导入数据。",
+   "highlights": [
+    "数据保留在本地 PostgreSQL 与卷中，支持自选模型服务商或 Ollama 本地模型",
+    "从 24 种其他助手导入对话、记忆、任务等数据，导入前自动备份且可撤销",
+    "每次请求以运行记录呈现各步骤的模型、token 与成本，设有基于数据库的花费限额检查"
+   ],
+   "use_cases": [
+    "在自有服务器上运行私人 AI 助手并保留数据控制权",
+    "从其他 AI 助手迁移现有对话、记忆与自动化配置",
+    "接入多个语言模型并对使用预算进行限额管理"
+   ]
+  },
+  "sha": "5fb35b14b53f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

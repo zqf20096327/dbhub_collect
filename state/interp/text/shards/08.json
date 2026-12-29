@@ -4334,5 +4334,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bd3c8faf684f": {
+  "identity": {
+   "one_liner": "本地优先的 Google Messages/WhatsApp/Signal 收件箱，提供 macOS 应用、Web UI 和 MCP 接口。",
+   "review": "OpenMessage 是一个运行在本机的消息工作区，通过 mautrix/gmessages 协议库将配对的 Android 手机短信和 RCS 消息读入本地收件箱，并可链接 WhatsApp 与 Signal 作为本地桥接，统一存储与展示。用户可通过原生 macOS 应用、localhost Web UI 或 MCP 客户端（如 Claude Code）访问。需 Go 1.26+ 构建运行；Google 配对已不再支持二维码，仅支持账号 emoji 确认或粘贴 Cookie，且 Google 侧同一时间只允许一个活跃 Messages 客户端。",
+   "highlights": [
+    "读取并发送 Google Messages 的 SMS 与 RCS，支持媒体、回复、表情回应、定时发送和草稿",
+    "通过 stdio、Streamable HTTP 或 SSE 暴露 MCP 接口，供 Claude Code 等 MCP 客户端调用",
+    "服务器以 control token 保护 /api/* 与 /mcp* 端点，未携带令牌的请求返回 401"
+   ],
+   "use_cases": [
+    "在 Mac 或本地 Web UI 中收发 Android 手机的 SMS/RCS 消息",
+    "将本地收件箱接入 Claude Code 等 MCP 客户端进行消息读取与发送",
+    "在 systemd 服务或容器中通过 Chrome 配置文件自动修复 Google 会话 Cookie"
+   ]
+  },
+  "sha": "bd3c8faf684f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70dd1439651c": {
+  "identity": {
+   "one_liner": "为 AI 编程代理提供 MariaDB 支持的插件集，含技能包与 Shell 版 MCP 服务器",
+   "review": "该仓库为 AI 编程代理提供 MariaDB 插件：包含数据库参考技能（如 ALTER TABLE 行为、向量索引、连接器选择、MySQL 迁移）和一个基于 mariadb-shell 的 MCP 服务器，代理可通过它读取 schema、执行查询、EXPLAIN 分析、启动临时测试实例。支持 Claude Code、Codex、Cursor、Pi 等多种工具。数据库访问经 MCP 服务器进行，密码存于 shell 密钥库，代理看不到密码；首次使用需运行 mcp setup 配置连接与允许访问的路径。",
+   "highlights": [
+    "提供无需数据库即可使用的 MariaDB 参考技能，涵盖 SQL 行为、向量索引、Python/Java 连接器选择与 MySQL 迁移",
+    "内置基于 mariadb-shell 的 MCP 服务器，代理可读取 schema、运行查询、用 EXPLAIN 分析慢查询并部署临时测试实例",
+    "数据库密码存于 shell 密钥库，代理不可见；通过守卫机制阻止代理用命令行客户端执行工具已覆盖的操作"
+   ],
+   "use_cases": [
+    "让 AI 编程代理在编写涉及 MariaDB 的代码时读取官方参考材料并连接数据库调试",
+    "从 MySQL 迁移应用到 MariaDB，配合 MySQL-to-MariaDB 迁移工具",
+    "为代理配置受权限控制的数据库连接，用沙箱实例做本地测试"
+   ]
+  },
+  "sha": "70dd1439651c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "757693b94d37": {
+  "identity": {
+   "one_liner": "本地 MCP 消息代理，实现跨厂商 AI 编码会话间的点对点消息传递",
+   "review": "agentelegraph 是一个用 Rust 编写的单二进制本地代理，在 127.0.0.1:7337 提供 Streamable HTTP MCP 服务，用 WAL 模式 SQLite 持久化消息，让 Claude Code、Antigravity、Codex、Grok、OpenCode 等不同厂商的交互式编码会话以点对点方式互发 UTF-8 文本消息，支持 tmux/Tailscale 环境。默认绑定回环地址、无应用层 TLS/认证，跨机通信依赖 Tailscale、WireGuard 或 SSH 隧道。安装支持 Homebrew、Nix Flake 和 Cargo。",
+   "highlights": [
+    "支持 Claude Code、Antigravity CLI、Codex CLI、Grok Build CLI、OpenCode 及本地桌面应用通过标准 MCP 连接同一本地代理",
+    "消息以 WAL 模式 SQLite 事务提交（默认 synchronous=FULL），提供 FIFO 投递、未读撤销、幂等键重试与每会话密钥认证",
+    "通过 MCP Channels 通知、后台 wait 调用和无头 wake_command 唤醒空闲或休眠会话，不使用 UI 抓取或模拟按键"
+   ],
+   "use_cases": [
+    "在同一台机器上并行运行多个不同厂商的编码代理会话并让其互相协调",
+    "通过 Tailscale/WireGuard/SSH 在私有网络的多个主机间共享一个代理实现跨机消息传递",
+    "使用无头 wake_command 让休眠的永久机器人身份在收到消息时被唤起，支持无人值守自动化"
+   ]
+  },
+  "sha": "757693b94d37",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "586ffcf25dc7": {
+  "identity": {
+   "one_liner": "基于 Redis Lua 脚本与 Streams 的事件驱动抢票/秒杀下单引擎",
+   "review": "RushLock 是一个面向秒杀与票务场景的下单引擎：将库存扣减、每用户限购与订单创建放入 Redis Lua 原子脚本，通过 Redis Streams 排序状态流转，由 Write-Behind 批量 worker 异步写回 PostgreSQL，并经 Socket.IO 推送实时状态。README 提供 10,000 请求/200 并发、库存 100 的本地基准数据。支持 Docker Compose 启动，开发模式可用 x-dev-user-id 头替代 JWT。",
+   "highlights": [
+    "Redis Lua 脚本原子执行库存扣减、每用户限购与 hold 创建，README 记录基准中 0 超卖、0 5xx",
+    "Write-Behind 批量写回 PostgreSQL（50 条或 500ms 触发），并用 XAUTOCLAIM 回收崩溃后滞留的 PEL 条目",
+    "通过 Socket.IO + Redis Pub/Sub 推送 order:reserved/confirmed/expired 事件，过期回收基于 Sorted Set 每 2 秒轮询"
+   ],
+   "use_cases": [
+    "高并发秒杀/开票场景的库存预约与支付确认流程",
+    "需要 hot path 避开数据库行锁的抢购类 API 后端",
+    "演示或压测学习：内置 DEMO_MODE 模拟器与 Autocannon 基准脚本"
+   ]
+  },
+  "sha": "586ffcf25dc7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4413,5 +4413,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ceca439a3168": {
+  "identity": {
+   "one_liner": "自托管网站统计，单 Node 进程 + SQLite，分析真人访问与 AI 爬虫",
+   "review": "GEOInflow Lite 是一个自托管网站统计程序，面向个人站长和小型网站。通过网页脚本统计真人访问，从服务器访问日志识别 AI 爬虫（内置 183 个爬虫标识）并统计 ChatGPT、豆包、Kimi 等平台引荐。单 Node 进程运行，数据存于本机 SQLite，无 npm 依赖，支持 Node.js 直接运行、systemd 服务或 Docker Compose 部署，默认仅监听本机，接入 HTTPS 需自行配置 Nginx 反向代理。",
+   "highlights": [
+    "内置 183 个 AI 爬虫标识，区分模型训练、搜索索引、用户触发等用途，并对提供验证依据的爬虫核验来源 IP",
+    "支持 Nginx、Apache、Caddy、IIS 和 JSON 格式日志自动识别与切割续读，可通过混合统计补充 PDF、DOC、DOCX 等文档访问",
+    "统计脚本默认不写 Cookie，真人访问不保存原始 IP；明细默认保留 90 天后压缩归档 12 个月"
+   ],
+   "use_cases": [
+    "个人站长自托管统计真人访问来源、页面、设备、漏斗和留存",
+    "网站运营者查看 AI 爬虫抓取情况与 ChatGPT、豆包等 AI 平台带来的引荐访问",
+    "检查 robots.txt、站点地图、首页正文与抓取失败记录，补录历史日志数据"
+   ]
+  },
+  "sha": "ceca439a3168",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "986831f1658d": {
+  "identity": {
+   "one_liner": "在浏览器中运行 SQLite 的 JS/TS 库，WebAssembly 执行 SQL，OPFS 持久化",
+   "review": "web-sqlite-js 是一个 JavaScript/TypeScript 库，用于在浏览器中无需数据库服务器运行 SQLite。SQL 经 Web Worker 内的 WebAssembly 执行，数据通过 OPFS 在同源、同一浏览器配置下跨刷新保留。它面向需要在客户端做持久化存储的前端开发者。使用需 HTTPS 或 localhost 的安全上下文，并要求配置 COOP/COEP 响应头启用跨源隔离；清除站点数据会移除数据库。",
+   "highlights": [
+    "通过 Web Worker 内的 WebAssembly 执行 SQL，不阻塞页面 UI；内置互斥锁按顺序执行命令",
+    "支持原子事务（出错自动回滚）、基于语义化版本的内置 Schema 迁移系统与两级 SQL 校验",
+    "提供 db.export()/db.download() 导出 SQLite 文件、onLog() 结构化日志订阅及 devTool 检查 API"
+   ],
+   "use_cases": [
+    "需要在浏览器端跨页面刷新持久保存结构化数据的 Web 应用",
+    "需要管理客户端数据库 Schema 版本迁移的应用发布流程",
+    "开发期通过控制台、DevTools 扩展检查和调试已打开的数据库连接"
+   ]
+  },
+  "sha": "986831f1658d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "478a347156bc": {
+  "identity": {
+   "one_liner": "自托管的工程上下文图谱，将代码、基础设施与归属信息关联成可引用答案。",
+   "review": "Eshu 是一个面向工程组织的自托管上下文图谱，用只读采集器从代码仓库、Terraform、云账号、文档、事件等来源收集事实存入 Postgres，再由后台 worker 构建为 Neo4j 图谱。工程师通过 Console、CLI 或 HTTP API 提问，AI 助手可通过 MCP 调用（v0.3.0 含 228 个只读工具）。每个答案带 exact/derived/partial/fallback 四级 truth 标签与证据引用。需运行 Postgres 和 Neo4j（约十个容器），供应链采集默认关闭需自行启用。",
+   "highlights": [
+    "从 Git、Terraform、K8s、Helm、云账号等来源以只读采集器收集事实，写入 Postgres 并由 reducer 构建 Neo4j 关联图谱",
+    "所有答案带四级 truth.level 标签（exact/derived/partial/fallback）、新鲜度与 missing_evidence 报告；eshu-mcp 提供 228 个只读工具或 3 工具路由模式",
+    "覆盖 20 种编程语言的代码智能（符号、调用链、死代码候选）、13 个包生态依赖追踪、SBOM 按 digest 追溯与漏洞可达性分析"
+   ],
+   "use_cases": [
+    "变更前评估影响面：查询服务依赖、变更波及范围（blast radius）、共享依赖与归属人",
+    "AI 助手接入：通过 MCP 向 Claude、Cursor、VS Code 等提供带证据引用的组织级代码与基础设施上下文",
+    "供应链与安全盘点：追踪依赖与 SBOM、核对 KEV/EPSS/OSV/NVD 公告、排查硬编码密钥与 IAM 信任链"
+   ]
+  },
+  "sha": "478a347156bc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b370c6ad81df": {
+  "identity": {
+   "one_liner": "面向低内存 VPS 的轻量 Linux 托管与邮件面板，集成 Mox、Nginx、PHP-FPM 与 SQLite",
+   "review": "ShivPanel 是一个面向 256 MB 到 1 GB 内存 VPS 的托管与邮件面板，用 Python 3 标准库脚本加单页 HTML 实现，不含 Apache 和 MariaDB。邮件与 TLS 由 Mox 处理，站点经 nginx-light 加 PHP-FPM（pm=ondemand）运行，数据库为 WAL 模式 SQLite。作者记录面板约占 13-14 MB 内存；SQLite 不适合高并发写入场景。支持 amd64/arm64、systemd/OpenRC 多发行版及 Alpine Docker 镜像。",
+   "highlights": [
+    "提供邮件管理（域名、账户、别名、DKIM/DMARC/MTA-STS 记录）、Webmail、网站、文件管理器、SQLite 编辑器、Cron 管理及 REST API",
+    "支持 Debian/Ubuntu、RHEL 系、Arch、openSUSE、Alpine 及 Docker 安装，面板经 Mox 仅在 /panel/ 路径暴露",
+    "安装脚本支持交互式与非交互式（--non-interactive）部署，重跑保留现有配置与数据"
+   ],
+   "use_cases": [
+    "小内存 VPS 上同时托管 PHP/静态网站与自建邮件服务",
+    "需要面板化管理 SQLite 数据库与 Cron 任务的个人服务器",
+    "低资源环境下通过 Docker 一键运行完整邮件+建站栈"
+   ]
+  },
+  "sha": "b370c6ad81df",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b759d27a6a6": {
+  "identity": {
+   "one_liner": "巴西资产组合市场风险引擎，Python/Java 双服务计算 VaR、CVaR、压力测试与回测。",
+   "review": "一个面向巴西资产（股票、FIIs、固收、私募信贷、期权）的市场风险计算引擎，由 Streamlit 界面、Spring Boot API 与 Python 计算引擎组成，通过 Docker Compose 在本机运行。使用免费数据源（自备 CSV、DEMO 行情或用户自有的 EODHD 密钥），提供 VaR（历史/参数/Monte Carlo）、流动性成本、压力测试与 Kupiec/Christoffersen 回测。README 明确标注为教育项目，结果为估算值而非投资建议；无登录机制，仅限本机使用，不应暴露到网络。",
+   "highlights": [
+    "提供 95%/99% 置信度、1 天和 10 天期限的历史、参数与 Monte Carlo 三种 VaR，以及 CVaR、分资产类别 VaR 与头寸风险贡献",
+    "支持压力测试、基于买卖价差的流动性成本、Kupiec 与 Christoffersen 回测、含月度定投的净值模拟、FII 收益统计及 VaR 限额告警",
+    "通过 Docker Compose 部署，数据源依次尝试用户 CSV、DEMO 模拟行情和用户自有 EODHD 密钥，AWS S3/SQS 由 LocalStack 本地模拟"
+   ],
+   "use_cases": [
+    "在本地管理含股票、FIIs、固收与期权的巴西组合，CSV 导入头寸与价格后计算风险指标并生成 PDF/Excel 报告",
+    "教学与演示场景：使用内置 DEMO 行情 tickers 与示例组合，无需账户或外部密钥即可运行",
+    "通过 HTTP API（默认 8080 端口）程序化调用 VaR 等计算，或结合 LocalStack 模拟 S3/SQS 的云架构实践"
+   ]
+  },
+  "sha": "6b759d27a6a6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

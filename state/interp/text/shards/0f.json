@@ -4346,5 +4346,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "13b5129e3b56": {
+  "identity": {
+   "one_liner": "自托管 PostgreSQL 上的 AI 代理个人记忆与知识库，经 MCP 供检索",
+   "review": "capsa 是面向个人或小型团队的 AI 代理记忆与知识库，将 OKF Markdown 概念存储于用户自运行的 PostgreSQL 实例，通过 MCP（Streamable HTTP 或 stdio）供代理读写。检索包含一次 embeddings 调用与排序、不内置模型；写入带 64 条规则的 linter 与审计记录。支持 Obsidian 等 Markdown 目录的导入导出，文件文本解析依赖外部 reader，不含 OCR。",
+   "highlights": [
+    "以 OKF Markdown 为存储格式，导入后导出可逐字节还原（index.md 与 log.md 除外），支持 caps a import --dir 与 HTTP API 批量导入",
+    "检索按词（BM25 类词匹配，主题标签含 bm25）与按语义（一次 embeddings 调用加排序）进行，流程中无 LLM",
+    "写入经类型化概念与 64 条规则 linter，审计记录记于 memory_changes，结果大小受 CAPSA_MCP_MAX_RESULT_BYTES 限制"
+   ],
+   "use_cases": [
+    "代理会话间的项目决策与进度留存：capsa-checkpoint 写入，capsa-resume 恢复上下文，不同代理经同一 token 访问",
+    "将既有 Obsidian vault 或 Markdown 目录整体导入自托管知识库",
+    "存储 HTML、TXT、DOCX、XLSX、PDF 等文件，文本由可配置的外部 reader 提取，扫描件交由操作者自己的 OCR 工具处理"
+   ]
+  },
+  "sha": "13b5129e3b56",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7821f36c3cf1": {
+  "identity": {
+   "one_liner": "自托管的德式合规文档归档，含 GoBD 模式与哈希链",
+   "review": "Belegt 是一个自托管的文档归档系统，用于保存邮件、电子发票（ZUGFeRD、XRechnung）、OCR 扫描件及任意文件，面向德国个体经营者与小型企业。文档在法定保存期内不可更改：印章与哈希链存于 PostgreSQL，可选用 S3 Object Lock 与 RFC 3161 时间戳；支持按 §147 AO 计算保存期限、双人确认删除、审计员访问（Z1）与审计数据载体（Z3）。界面支持德/英双语，软件为 AGPL-3.0，当前处于 Beta 阶段，迁移不可回滚，需备份数据。",
+   "highlights": [
+    "接收渠道包含上传、手机拍照、FTP 扫描、IMAP/JMAP/Microsoft 365/Google 邮箱、SMTP 日志及 EML/MBOX/PST 导入；支持 XRechnung 与 ZUGFeRD 电子发票识别与 KoSIT 校验",
+    "防篡改机制包含 PostgreSQL 中的印章与哈希链、可选 S3 Object Lock 与每日 RFC 3161 时间戳；删除需第二人确认",
+    "提供 REST API（OpenAPI）、Webhook、MCP 接口，支持 OpenID Connect 登录、双人删除确认、审计员访问（Z1）及审计数据载体（Z3）导出"
+   ],
+   "use_cases": [
+    "按 §147 AO 长期保存发票、银行对账单、商业信函等文档直至保存期限结束",
+    "通过审计员访问（Z1）与数据载体（Z3）配合税务审计",
+    "归档 Microsoft 365、Google Workspace、IMAP/JMAP 邮箱邮件或导入 PST 文件"
+   ]
+  },
+  "sha": "7821f36c3cf1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54a10f0b5b29": {
+  "identity": {
+   "one_liner": "PostgreSQL 哈萨克语全文检索扩展，核心为 Rust 词干提取引擎，另提供 Elasticsearch 插件。",
+   "review": "pg_kazsearch 为 PostgreSQL 与 Elasticsearch 提供哈萨克语词干分析，通过后缀剥离、元音和谐校验、层序搜索与词库还原实现形态归一化。仓库含 Rust 核心库、pgrx 扩展、ES 插件、CLI 和 Snowball 算法。支持 PostgreSQL 16-19、ES 8.17-8.19，镜像仅 amd64。README 附带基准数据与评测脚本。",
+   "highlights": [
+    "提供文本搜索模板、pg_kazsearch_dict 词典、停用词表和 kazakh_cfg 配置，可通过 CREATE EXTENSION 安装",
+    "词干引擎采用有序后缀层的广度优先搜索，包含元音和谐与词法层约束校验、词干音变修复及幂等性处理",
+    "支持拉丁转写识别（script_mode=auto）与俄语键盘布局还原（keyboard=restore），含 21,791 条词元的词库，附基准评测数据集与复现脚本"
+   ],
+   "use_cases": [
+    "对哈萨克语新闻、文章等文本建立 PostgreSQL tsvector 全文索引，实现词形归一化检索",
+    "在 Elasticsearch 8.17-8.19 中为哈萨克语文档配置分析器",
+    "构建 BM25 与向量混合检索、BM25 后接交叉编码器重排等检索流程"
+   ]
+  },
+  "sha": "54a10f0b5b29",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "423f70aa8636": {
+  "identity": {
+   "one_liner": "本地优先的 MCP 记忆服务器，将编码智能体的会话历史存为可检索记忆",
+   "review": "Sephira 是一个用 Go 编写、基于 SQLite 的本地优先 MCP 记忆服务器，读取 Claude Code、Cursor、Codex 等编码智能体已写入磁盘的会话文件，存入本地数据库并通过 stdio 或 HTTP 向任意 MCP 客户端提供 search_memory、get_context、remember 等工具。提供五级读取作用域、OAuth 2.1/OIDC 授权、SHA-256 哈希链审计和 secrets 脱敏；部分来源适配器（如 Codex、Cursor）仅有合成 fixture 测试，尚待真实文件验证。",
+   "highlights": [
+    "支持十个智能体工具的会话历史捕获，其中 Antigravity、Hermes、Claude Code、Gemini CLI 已在真实文件上验证",
+    "内置 FTS5 BM25 与嵌入向量融合（RRF）的混合检索，捆绑本地嵌入模型，可通过环境变量切换或关闭",
+    "每次工具调用写入哈希链审计行，支持作用域过滤与 scope_denied 拒绝记录， secrets 在存储与索引前统一脱敏"
+   ],
+   "use_cases": [
+    "为编码智能体提供跨工具的会话记忆检索",
+    "需要对智能体记忆访问做作用域控制与审计记录的部署",
+    "多智能体/多账户场景下按账户隔离存储记忆数据"
+   ]
+  },
+  "sha": "423f70aa8636",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28247dc287b8": {
+  "identity": {
+   "one_liner": "本地优先的 macOS 写作应用，以每日 750 词目标驱动日记与小说写作",
+   "review": "Wordhoard 是一款免费开源的 macOS 写作应用，目标用户是需要每日写作的日记作者与小说、短篇、剧本创作者。它将日记与书稿共用同一每日词数目标（默认 750 词，可调至 200），提供每日打卡、徽章与统计；支持导出 PDF、ePub、Word 等格式。数据以 SQLite 文件存于本机，通过用户自己的 iCloud 同步，需 macOS 14 或更高版本。",
+   "highlights": [
+    "书稿为单页长文结构，支持 Markdown 快捷键分场景/章节，可按日历查看并永久保留每日历史副本",
+    "Stats 页面统计词数、句长、对话占比、角色出场频次等，全部计算在本机完成",
+    "支持从 Word 等格式导入，可导出 PDF、ePub、Word、Markdown，并提供 JSON 全量备份与最多 14 份每日自动备份"
+   ],
+   "use_cases": [
+    "写日记并记录每日打卡，多年后按日期回看当天内容",
+    "长篇创作：用章节大纲、字符统计与完成日期估算管理进度",
+    "无联网环境下的本地写作，或通过自己的 iCloud 在多台 Mac 间同步手稿"
+   ]
+  },
+  "sha": "28247dc287b8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4570,5 +4570,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "376f61fe6879": {
+  "identity": {
+   "one_liner": "面向 Kotlin 2.0+/Java 21+ 的类型安全 ORM，以 SQL 模板引擎与编译期元模型为核心",
+   "review": "Storm 是一个基于 SQL 模板引擎的 ORM，要求 Kotlin 2.0+ 或 Java 21+。实体使用不可变 data class 或 record 映射表结构，元模型类（如 User_）在编译期生成，查询 DSL 在编译期做类型检查；不使用代理、懒加载和持久化上下文。通过 Gradle 插件或 BOM+各模块安装，提供 Spring Boot、Ktor 集成及多种数据库方言，并包含面向编码代理的 CLI 初始化与只读 MCP 服务器。",
+   "highlights": [
+    "实体为不可变 data class/record，编译期生成元模型，查询拼写错误在编译期报错",
+    "提供 Kotlin 块 DSL/coroutines/Flow 与 Java 流式构建器/Stream 两套查询接口，支持 SQL 字符串模板",
+    "提供 npx @storm-orm/cli init 为多种编码代理安装规则与技能，可选本地只读 MCP 服务器暴露 schema"
+   ],
+   "use_cases": [
+    "Kotlin 或 Java 21+ 项目中需要编译期类型检查的数据库访问层",
+    "使用 Spring Boot 或 Ktor 且需要 ORM 集成的应用",
+    "希望在 Claude Code、Cursor、Copilot 等编码代理辅助下开发数据访问代码的项目"
+   ]
+  },
+  "sha": "376f61fe6879",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43407321885e": {
+  "identity": {
+   "one_liner": "基于数据仓库的开源产品分析工具，直接在库内分析漏斗、留存与路径",
+   "review": "stratif.io 是一个开源、可自托管的产品分析工具，直接读取已有 SQL 数据库（DuckDB、SQLite、PostgreSQL、MySQL、ClickHouse、Snowflake、BigQuery、Databricks 等）中的事件数据，无需接入管道。以自然语言页面呈现趋势、漏斗、留存、路径、用户行为和 SQL 查询。无内置登录账号体系，适合能运行一条命令或一个容器的团队，需经 VPN 或代理共享访问。",
+   "highlights": [
+    "直接读取仓库内已有事件表，无需数据摄取管道，不向数据库写入数据",
+    "内置 Umami、GA4、Segment、Discourse 等常见来源的表结构预设，也支持自定义事件表",
+    "每个图表附带对应 SQL 查询，凭据加密且仅存本机"
+   ],
+   "use_cases": [
+    "产品事件已存于 SQL 数据库，需做漏斗、留存、路径分析且数据不出库",
+    "需查看图表背后 SQL 查询以核对数字的场景",
+    "团队自托管部署，在自有机器上运行单容器进行分析"
+   ]
+  },
+  "sha": "43407321885e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0926c35d3c3": {
+  "identity": {
+   "one_liner": "零依赖的本地商户与网站联系人/社媒信息抓取 CLI，基于 Node 内置 SQLite。",
+   "review": "krwl 是一个 Node.js CLI 工具，用于发现商户（OpenStreetMap Nominatim/Overpass 或自备 URL/CSV 列表）并爬取其主页、/contact、/about、/impressum 等页面，提取 Instagram 句柄、社媒链接、邮箱、电话及 Schema.org 元数据，去重后存入 SQLite 并导出 CSV/JSONL。运行需 Node >= 22.5，不要求 API 密钥；默认遵循 robots.txt 与限速，遇 CAPTCHA 即停止而非绕过。README 提及源自一个内网生产爬虫，曾解析 286,000+ 商户生成 170 GB SQLite 语料库。",
+   "highlights": [
+    "零必选依赖：使用 Node 原生 fetch 与内置 node:sqlite，可选安装 playwright 以 --browser 渲染仅客户端 SPA",
+    "从 <a href>、JSON-LD sameAs 与 meta 标签提取 Instagram/Facebook/TikTok/LinkedIn/X/YouTube/Threads/WhatsApp 句柄与规范链接",
+    "默认遵循 robots.txt 与 Crawl-delay，按主机限速，磁盘缓存页面以支持断点续爬，内置压制名单与按域名/电话/坐标去重"
+   ],
+   "use_cases": [
+    "按 OSM 标签（如 animal_shelter、dentist、solar）在指定城市/国家/bbox 批量发现商户网站并采集联系方式",
+    "用 krwl inspect 即时查看单个网站的 Instagram、社媒、邮箱、电话与地址信息",
+    "抓取英国 MCS/RECC/HIES 官方太阳能注册名录，批量地理编码并导出为 CSV"
+   ]
+  },
+  "sha": "a0926c35d3c3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eaec3f859952": {
+  "identity": {
+   "one_liner": "本地运行的 KAG 知识库，为 AI 代理的回答锚定文件:行号与提交哈希。",
+   "review": "AnchorWiki 是一个在本地电脑上运行的 KAG（知识增强生成）知识库，用静态分析连接多个仓库的代码、文档、工单和设计稿，并为每条回答附上文件:行号与提交哈希的出处，无法确认的内容标记为「未确认」。面向与 Claude Code、Codex、Antigravity 等 AI 代理协作的开发团队。存储采用 Git 中的 SQL 文本加本地 SQLite，无服务器、无向量数据库、无必需 API 密钥，语言服务器支持 TypeScript/Java/PHP/Python 等，Kotlin/Go/C# 与动态 SQL 尚不支持，许可证为 Elastic License 2.0。",
+   "highlights": [
+    "通过静态分析建立从屏幕到 API 到函数到数据库表的多跳影响追踪（含 CRUD 与 NULL 传播路径），每次引用采用确定性引用（文件:行号、提交哈希）",
+    "安装脚本可自动检测 Claude Code、Codex、Antigravity 并配置 14 个技能、5 个钩子与子代理；提供 anc CLI 用于安装、更新和卸载管理",
+    "数据存储为 Git 内的 dumps/*.sql 文本与本地重建的 SQLite 索引（kb.db），支持基于 SHA-256 对比的零 AI 调用变更漂移检测，以及跨知识库的 anc link 连接与 Figma、Confluence、Jira 集成"
+   ],
+   "use_cases": [
+    "团队需要为多个仓库的代码、政策文档和工单建立可验证的 AI 代理知识库",
+    "在删除或修改某个函数/表之前查询跨仓库的影响范围",
+    "在开发会话中通过 anc log 记录经验教训，并在后续任务中按文件注入相关教训"
+   ]
+  },
+  "sha": "eaec3f859952",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

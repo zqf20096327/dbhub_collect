@@ -4247,5 +4247,157 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9638458a29f4": {
+  "identity": {
+   "one_liner": "自托管的家庭网络监控仪表盘，Go 单二进制后端加 React PWA，实时呈现路由器状态。",
+   "review": "NetPulse 是一个面向 OpenWrt/GL.iNet 等家用路由器的自托管监控面板，提供路由器健康指标、设备列表、拓扑图、WireGuard 对等端与 AdGuard Home 统计，数据经 SSE 实时推送。后端为单个 Go 静态二进制，数据存于 SQLite；支持多用户（bcrypt、admin/viewer 角色）与 ES/EN/ZH/RU 界面语言。通过 SSH 或 SNMP 采集数据，支持通过外部 pusher 集成 MikroTik、Asuswrt、OPNsense、UniFi 等平台。",
+   "highlights": [
+    "提供车队概览、按路由器的健康指标（CPU、内存、温度、在线时长）与实时流量图表，数据经 SSE 每 5 秒更新",
+    "基于桥接 FDB 与 LLDP 推断网络拓扑图，并支持 SNMP 管理的交换机端口状态与邻居信息",
+    "内建只读 MCP 服务器（默认关闭，令牌认证、限速并记录审计日志），可按计划或按需运行 WAN 测速"
+   ],
+   "use_cases": [
+    "在局域网内监控多台 OpenWrt/GL.iNet 路由器及接入设备的运行状态",
+    "跟踪 WireGuard 隧道对等端流量与 AdGuard Home 拦截统计",
+    "通过 MQTT 将网络状态发布给 Home Assistant 做家居自动化集成"
+   ]
+  },
+  "sha": "9638458a29f4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad2f75ad7a06": {
+  "identity": {
+   "one_liner": ".NET 11 单文件加密 SQL 数据库，内嵌与 gRPC 服务双模式",
+   "review": "SharpCoreDB 是面向 .NET 11 / C# 15 的嵌入式 SQL 数据库，以托管代码实现页级 AES-256-GCM 加密的单文件（.scdb）存储，无需原生 SQLCipher 二进制。支持 ACID、WAL、向量子引擎（FLAT/HNSW/DISKANN）、BM25 混合检索与 GraphRAG，并可经 gRPC、PostgreSQL-wire 端点扩展为服务端。注意服务端模式下每个数据库写入串行化，MIT 许可。",
+   "highlights": [
+    "单文件 .scdb 存储，页级 AES-256-GCM 加密，纯托管代码实现，无原生 SQLCipher 依赖",
+    "支持 B-tree/hash/unique 索引及 FLAT、HNSW、DISKANN（Vamana 图）向量索引，BM25 与向量按秩融合的混合检索和 GraphRAG",
+    "SQL 面覆盖连接、CTE、窗口函数、RETURNING、ON CONFLICT，方言档位可切换（Native/SQLite/PostgreSQL/T-SQL）"
+   ],
+   "use_cases": [
+    "需要加密单文件数据库且不希望分发平台相关 SQLCipher 二进制的 .NET 应用",
+    "同一份加密数据文件需同时支撑向量/关键词检索与 GraphRAG 的 AI 检索场景",
+    "从单进程嵌入式起步、后续经 gRPC/服务端组件扩展为网络化部署的中小型写入负载"
+   ]
+  },
+  "sha": "ad2f75ad7a06",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd91c0cbeb32": {
+  "identity": {
+   "one_liner": "PostgreSQL 相关库、工具、框架与资源的精选清单",
+   "review": "这是一个围绕 PostgreSQL 的精选资源列表，收录各语言客户端驱动、GUI 管理工具、备份迁移工具、扩展、监控、复制集群、建模工具及学习资料与书籍，按八个类别组织。适合 PostgreSQL 用户按用途查找工具入口；列表只收录条目名称与简介，项目本身通过 CC0 许可发布，接受符合贡献规范的 Pull Request。",
+   "highlights": [
+    "按库与客户端、GUI 工具、备份迁移、扩展、监控优化、复制集群、建模、学习资源等类别组织条目",
+    "收录 psycopg2、pgAdmin、PostGIS、TimescaleDB、Patroni 等多语言驱动与工具条目",
+    "采用 CC0 许可，并提供了 CONTRIBUTING.md 规范条目提交要求"
+   ],
+   "use_cases": [
+    "为应用开发查找 PostgreSQL 的语言驱动与 ORM",
+    "为运维查找备份、监控、高可用与复制方案",
+    "为学习者查找官方文档、教程与书籍资源"
+   ]
+  },
+  "sha": "cd91c0cbeb32",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b5b49c5025f": {
+  "identity": {
+   "one_liner": "自托管的自主 AI 角色系统，含持续时钟、世界模拟与记忆架构",
+   "review": "PROJECT CELINE 是一个自托管应用，让持久化 AI 角色在无对话时独立活动。除描述外，README 还给出：角色活动遵循带优先级与相互中断的模拟日程；可定时处理承诺并受日历约束拦截重叠预约；通过 RSS/Atom 订阅源阅读并留存带来源的学习内容；收件箱可决定回应、确认、延后或沉默。依赖 PostgreSQL（据主题标签）。",
+   "highlights": [
+    "持续时钟与活动模拟：睡眠、阅读、锻炼等活动有起止和优先级，可互相中断，不依赖用户消息推进",
+    "分级记忆检索：召回事实、情节、信念与印象时带参与者/频道边界，承诺与更正有独立留存规则",
+    "支持 Excalidraw 形式的草图生成与修订，可输出 PNG 或可编辑文件；预约机制含日历约束与到访记录"
+   ],
+   "use_cases": [
+    "在 Discord 中运行一个具备日程、承诺与主动行为的持久角色",
+    "让角色定期消费 RSS/Atom 订阅源并将所学纳入后续对话",
+    "需要角色生成、修改并保存草图等工件的自托管部署"
+   ]
+  },
+  "sha": "5b5b49c5025f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf0cc8b42eca": {
+  "identity": {
+   "one_liner": "Rust+Zig 编写的 Windows/macOS 原生文件浏览器，支持离线索引搜索。",
+   "review": "JFFI 是一款基于 Rust、GPUI 与 Zig 引擎的原生文件浏览器，运行于 Windows x64 与 macOS Apple Silicon。它将文件名、路径、类型、大小与日期存入本地 SQLite 索引，不收录文件内容，支持拔出后的离线驱动器搜索、预览、批量重命名、双栏复制与存储分析。构建需 Python 3.11.4+ 与 rustup，代码采用 GPL-3.0-only 许可。",
+   "highlights": [
+    "本地 SQLite 索引仅存名称、路径、类型、大小与日期，可在驱动器未连接时检索文件并显示最后已知路径",
+    "支持短语、扩展名、大小、修改时间过滤与模糊匹配，搜索可保存为书签复用",
+    "提供分页加载与 GPU 绘制的列表滚动，内置 PDF、视频、CSV 表格与 ZIP 内容预览及批量重命名"
+   ],
+   "use_cases": [
+    "在断开连接的外置硬盘索引中查找文件并定位最后已知路径",
+    "通过扩展名、大小、时间等过滤条件组合检索文件名",
+    "分析索引文件夹的存储占用并查看最大文件列表"
+   ]
+  },
+  "sha": "cf0cc8b42eca",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e776804095f2": {
+  "identity": {
+   "one_liner": "《塞尔达传说 织梦岛》的 AstroBox 资源仓库，用于 AstroBox 平台",
+   "review": "该仓库包含《塞尔达传说 织梦岛》的 AstroBox 资源文件。README 仅说明其为 AstroBox 资源仓库，未提供安装步骤、使用方法或依赖说明。主题标签显示与 astrobox-resource 和 quickapp 相关，使用者需在支持该格式的 AstroBox 平台上加载。",
+   "highlights": [
+    "提供《塞尔达传说 织梦岛》主题的 AstroBox 资源文件",
+    "标签包含 astrobox-resource 与 quickapp"
+   ],
+   "use_cases": [
+    "在 AstroBox 平台上加载《塞尔达传说 织梦岛》资源",
+    "作为 AstroBox 资源仓库进行引用"
+   ]
+  },
+  "sha": "e776804095f2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ceb700b9882d": {
+  "identity": {
+   "one_liner": "基于 Java Servlet/JSP 的在线求职门户，使用云上 MySQL 兼容数据库",
+   "review": "该仓库是一个 Java Web 应用，使用 Servlets、JSP 和 JDBC 构建，连接 TiDB Cloud 提供的 MySQL 兼容数据库，无需 Eclipse IDE。功能包含求职者与公司注册登录、发布职位、搜索和申请职位以及面试消息查看。运行需 JDK 17+、Maven、Git，通过环境变量配置数据库连接，首次使用时自动建表。",
+   "highlights": [
+    "支持求职者和公司两类账号的注册与登录",
+    "提供职位发布、搜索、申请功能，面试消息显示在求职者账户中",
+    "数据库连接通过环境变量配置，首次使用时自动创建数据表"
+   ],
+   "use_cases": [
+    "学习和演示 Servlet/JSP/JDBC 技术栈的 Web 开发",
+    "需要 MySQL 兼容云数据库配合 Java 应用的部署示例",
+    "求职者与公司间发布和申请职位的基础平台场景"
+   ]
+  },
+  "sha": "ceb700b9882d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4317,5 +4317,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "14f948586908": {
+  "identity": {
+   "one_liner": "Rust 编写的多线程内存键值数据库，兼容 Redis 协议，内置全文与向量搜索",
+   "review": "KiviDB 是用 Rust 编写的多线程内存键值数据库，实现 RESP2/RESP3 协议，现有 Redis 客户端和 redis-cli 可直接连接。采用分片内存设计，支持快照与可选 AOF 持久化、复制、集群、ACL、TLS 与 Lua 脚本（后两者取决于构建变体）。默认监听 6380 端口，AGPL-3.0 许可，版权归属 KIVIDB PRIVATE LIMITED。",
+   "highlights": [
+    "实现 Redis 8.10 兼容的数据类型与命令（字符串、列表、哈希、集合、有序集合、流、位图、HyperLogLog、geo、pub/sub、事务），支持 RESP2 与 RESP3",
+    "内置 Redis Stack 风格的 FT.* 全文/向量搜索（FLAT 与 HNSW）、JSON.*、TS.* 及概率数据类型命令",
+    "支持快照与可选 AOF 持久化、--replicaof 复制、含槽位迁移的集群模式、Redis Sentinel，并提供 Kubernetes operator 与 GitHub Actions"
+   ],
+   "use_cases": [
+    "以 Redis 客户端接入、希望与 Redis 并行运行（默认端口 6380）的键值缓存场景",
+    "需要全文检索、向量搜索（FLAT/HNSW）与 JSON、时间序列、概率数据类型的应用",
+    "使用 GitHub Actions 中 kividbio/kividb action 在 CI 中启动实例进行测试"
+   ]
+  },
+  "sha": "14f948586908",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db41ed85d382": {
+  "identity": {
+   "one_liner": "实时解析 NGINX 访问日志并批量写入 ClickHouse 的传输工具",
+   "review": "该项目是一个用 Go 编写的 NGINX 访问日志解析与传输工具，持续 tail 日志文件后按配置的日志格式（文本或 escape=json 的 JSON 格式）解析，经内存或磁盘缓冲后通过 ClickHouse 原生 TCP 协议批量写入，支持 LZ4 压缩。面向需要将 NGINX 日志集中存入 ClickHouse 进行分析的场景，提供 Docker 镜像和源码编译（Go 1.26+）两种部署方式，配置通过 YAML 或环境变量完成。",
+   "highlights": [
+    "支持文本与 JSON 两种 NGINX 日志格式解析，格式可通过 gonx 配置，并提供 -parse 离线预览解析结果",
+    "内置重试退避、断路器、磁盘缓冲段文件（at-least-once 投递）与自动连接恢复机制",
+    "提供日志富化（主机名、环境、服务标签、UA 与 bot 检测）、基于 expr 的过滤采样、-once 全量导入与 -stdin 管道输入模式"
+   ],
+   "use_cases": [
+    "持续采集 NGINX 访问日志并写入 ClickHouse，供 Grafana 等工具查询分析",
+    "使用 -once 模式导入历史日志文件，或经 -stdin 管道处理压缩日志与 journald 流",
+    "在 Kubernetes 中部署，通过 liveness/readiness 探针和 Prometheus 指标接入监控体系"
+   ]
+  },
+  "sha": "db41ed85d382",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c69b1fd3f462": {
+  "identity": {
+   "one_liner": "支持多数据库与文件的终端及桌面客户端，含密码代理与MCP接口",
+   "review": "DBCrust 是一个运行于终端和桌面的数据库客户端，支持 PostgreSQL、MySQL、SQLite、ClickHouse、MongoDB 等多种数据库，并可用 SQL 查询 Parquet、CSV、JSON 文件。面向开发者与运维人员，核心机制是通过独立 broker 代理持有密码，让 AI 代理通过 MCP 执行查询而不接触凭据，默认限制返回 500 行、8 MiB、30 秒超时。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQLite、ClickHouse、MongoDB、Elasticsearch、Redis、SQL Server 等多种数据源，以及 Parquet、CSV、JSON 文件的 SQL 查询",
+    "提供 broker 机制：代理以连接名发起查询，密码由 broker 持有，连接默认只读，查询按行数、字节数和超时受限并以哈希记录日志",
+    "提供终端交互（schema 感知补全、psql 风格命令）、原生桌面应用、Python API、Django N+1 分析器、SSH 隧道与 Vault 支持"
+   ],
+   "use_cases": [
+    "在终端或桌面 GUI 中浏览 schema、编辑并执行 SQL 查询",
+    "让 Claude Code 等 AI 代理通过 MCP 安全查询数据库而不接触密码",
+    "直接对 Parquet、CSV、JSON 文件运行 SQL 而无需导入"
+   ]
+  },
+  "sha": "c69b1fd3f462",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7fcde9882e6": {
+  "identity": {
+   "one_liner": "运行于 FXServer 旁的 Rust 五模块，为 FiveM 角色扮演服务器管理核心状态。",
+   "review": "FSX Core 是面向 FiveM 角色扮演服务器的框架，用 Rust 服务在 FXServer 旁管理角色、金钱、物品、组与车辆状态，资源通过 Lua SDK 访问。变更以事务加收据方式写入单个 SQLite 文件，调用带操作 ID 可重试，资源权限按能力与预算授予。要求 Rust 1.89+、FXServer cerulean、Lua 5.4，支持 Linux 与 Windows。",
+   "highlights": [
+    "金钱、物品与所有权变更以单一数据库事务执行，包含流水、审计记录与收据，携带操作 ID 的重复调用返回已存收据",
+    "玩家数据从 FXServer 内存中读取，仅新读写到达核心；每世界一个 SQLite 文件，支持在线备份、校验和迁移",
+    "资源仅能使用所有者批准的能力、储物柜、报价与每小时预算"
+   ],
+   "use_cases": [
+    "搭建 FiveM 角色扮演服务器，需要集中管理角色、金钱、物品、组与车辆状态",
+    "在 Pterodactyl 或 Pelican 面板上通过 FSX Starter 一键部署核心与 FSX 包",
+    "开发游戏资源脚本，使用 Lua SDK 调用核心能力并按最小权限限制资源行为"
+   ]
+  },
+  "sha": "b7fcde9882e6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

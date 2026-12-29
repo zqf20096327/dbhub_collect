@@ -4044,5 +4044,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "09e7d5fcdbfc": {
+  "identity": {
+   "one_liner": "面向 JSON/XML 的开源双时态版本化数据库",
+   "review": "SirixDB 是一个为 JSON 和 XML 文档设计的开源双时态数据库，每次提交生成不可变修订版本，可查询任意历史状态并逐字段比较两个版本。以嵌入 Java 库或 REST 服务器形式提供，支持 Docker、CLI、MCP 服务器等运行方式。存储采用追加写入与结构共享（写时复制加页片段版本化），页版本化策略可配置，默认滑动快照。目前处于 1.0.0-beta 阶段，磁盘格式与 API 尚在向 1.0 稳定。",
+   "highlights": [
+    "每次提交生成不可变修订，可读取任意历史版本并按字段生成两版本间的差异",
+    "追踪事务时间与有效时间两类时间轴",
+    "支持四种可配置的页版本化策略，默认 SLIDING_SNAPSHOT，页面读取最多组合 N 个片段"
+   ],
+   "use_cases": [
+    "需要保留 JSON/XML 文档完整修订历史并查询过去状态的场景",
+    "需要对比任意两个版本间字段级变更的审计场景",
+    "在 Java 应用中作为嵌入库使用，或通过 REST 接口访问文档数据"
+   ]
+  },
+  "sha": "09e7d5fcdbfc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07f7dc97d0ac": {
+  "identity": {
+   "one_liner": "开源后台管理系统，AI 生成 mockup 后构建为仓库内 TypeScript 页面",
+   "review": "AntelopeJS DMS 是面向自身产品的自托管开源后台系统，支持连接 Postgres、MySQL/MariaDB 或 MongoDB。工作流分两步：助手先在 /mockup 页面绘制真实组件的 mockup，用户通过评论标注需求并批准后，再以 TypeScript 代码形式写入仓库。内置账户、角色权限、42 个构建块及每表 14 条 API 路由，默认只读。AI 助手使用用户自己的 Claude Code 或 Codex 账号，不在生产环境运行。",
+   "highlights": [
+    "支持连接 Postgres、MySQL/MariaDB 或 MongoDB，为每张表生成列表页与 14 条 API 路由",
+    "内置登录、成员邀请、多租户、双因素认证及精确到动作的角色权限控制",
+    "提供 42 个构建块（表格、表单、KPI 卡片、13 种图表），页面生成为可读可改的 TypeScript 类"
+   ],
+   "use_cases": [
+    "为已有产品的数据库快速生成带权限的内部后台页面",
+    "作为服务公司客户项目后台的起步模板并替换其中部分组件",
+    "由开发团队通过 Claude Code/Codex 等智能体以 mockup 流程协作构建管理界面"
+   ]
+  },
+  "sha": "07f7dc97d0ac",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "608e3afad062": {
+  "identity": {
+   "one_liner": "本地运行的安全事件研判工作台：读取 Wazuh 告警生成分组案件、风险评分与需人工批准的模拟响应计划。",
+   "review": "SOCSentry 是一个本地运行的防御性安全事件研判工作台，供安全运营人员处理事件分类与响应规划。它读取 Wazuh 的 alerts.json 文件，按主机、源 IP 和 30 分钟窗口将告警分组成案件，用可手工核验的规则加权计算风险分，并生成按 MITRE ATT&CK 战术分类的响应计划；所有动作仅模拟执行且需人工批准。项目还附一个在 NSL-KDD 与 UNSW-NB15 上的留一攻击族检测实验。",
+   "highlights": [
+    "读取 Wazuh alerts.json 文件生成案件：按主机与源 IP 在时间窗口内分组合并，支持 --window 和 --min-level 参数，重复读取不产生重复项",
+    "风险评分由可逐项核验的启发式权重构成（规则等级、告警量、战术、CVE、登录成功等，上限 100），并按 MITRE ATT&CK 战术与规则组生成分类",
+    "提供 FastAPI 服务、浏览器仪表盘、CLI、SQLite 持久化、审计追踪、JSON 导出，以及 Investigator/Risk Analyst/Response Planner/Independent Verifier 四阶段代理流程；不扫描网络、不访问端点、不连接生产系统"
+   ],
+   "use_cases": [
+    "在本地离线环境中将 Wazuh 告警导出文件整理为案件、计算风险分并产出 owner 报告（英语或罗马乌尔都语）",
+    "演示或教学人工批准门控的事件响应流程，使用内置的四个合成场景（凭证填充、可疑脚本、勒索软件类活动、疑似数据外传）",
+    "复现项目附带在 NSL-KDD 与 UNSW-NB15 公开数据集上的留一攻击族入侵检测实验（随机森林与孤立森林）"
+   ]
+  },
+  "sha": "608e3afad062",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1feaa590c78": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri v2 的 Windows 悬浮 AI 桌面助手",
+   "review": "MIKO 是一个面向 Windows 桌面的开源 AI 伴侣程序，使用 Rust 与 Tauri v2 构建，安装包约 7.78 MB。它以可拖动的悬浮窗形式常驻屏幕，支持语音唤醒（本地 Silero VAD 与 openWakeWord）、Gemini Live 实时语音对话、SQLite FTS5 记忆存储、三级权限门与审计日志、MCP 连接器及自定义 Markdown 技能。需要用户自备各模型服务的 API Key，语音与模型能力依赖 Gemini 等云服务，本地唤醒词检测部分可离线运行。",
+   "highlights": [
+    "使用本地 Silero VAD 与 openWakeWord ONNX 模型实现离线唤醒词检测，支持 18 种语言的神经语音合成",
+    "内置 111 个 MCP 连接器，支持 stdio 与 Streamable HTTP/SSE 两种 JSON-RPC 2.0 传输方式，并通过 Windows DPAPI 对令牌进行本地加密",
+    "采用 SQLite FTS5 实现全文检索记忆，包含消息与事实表、固定键值事实及会话摘要自动压缩机制"
+   ],
+   "use_cases": [
+    "需要语音唤醒与实时语音交互的 Windows 桌面 AI 助手使用场景",
+    "需要通过 MCP 协议连接外部服务（如 Gmail 等集成）并执行自动化任务的场景",
+    "需要本地保存对话历史、事实记忆并支持全文检索的个人知识记录场景"
+   ]
+  },
+  "sha": "c1feaa590c78",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d28f5c48c25": {
+  "identity": {
+   "one_liner": "本地 AI 记忆后端：Markdown 真源 + SQLite FTS5 可重建索引，经 HTTP/MCP 提供预算化注入。",
+   "review": "AgentBrain 是一个本机运行的长期记忆服务，把 Markdown vault 作为唯一真源，用可重建的 SQLite FTS5 做中文检索索引，通过 HTTP 与 MCP 两种接口向 Hermes、Codex 等多种 AI 客户端提供按预算裁剪的记忆注入。支持日记、状态页、多模态收藏等模块；运行需 Python ≥ 3.11 和一份 Markdown 目录，broker 默认只绑 127.0.0.1。",
+   "highlights": [
+    "提供 HTTP API 与 MCP stdio 两种接入方式，客户端通过 /v1/boot、/v1/search、/v1/write 等接口读写记忆",
+    "中文检索采用重叠二元组分词，命中带证据分与弱证据标记，检索支持 1 跳图谱扩散",
+    "写入采用原子替换加增量重索引，索引、审计、锁等运行时数据与 vault 分离存放，可随时删除重建"
+   ],
+   "use_cases": [
+    "多个 CLI agent 或 MCP 客户端共享同一份跨端长期记忆",
+    "自研 agent 或脚本需要一个带中文检索的本地记忆后端，把 /v1/search 包成 retriever 接入 LangChain/LlamaIndex",
+    "用 Obsidian 管理个人笔记，并希望 AI 客户端读取与回写这份知识库"
+   ]
+  },
+  "sha": "9d28f5c48c25",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4ea0dac8bfc": {
+  "identity": {
+   "one_liner": "Windows x64 原生运维工作台，集成终端、数据库、消息与容器管理",
+   "review": "fdshell 是面向 Windows x64 的桌面运维工具，通过 MSI 安装包分发，内含达梦驱动与专用运行时。它把 SSH/SFTP 终端、MySQL/PostgreSQL/达梦数据库、Redis、MQ 与 Kafka 等消息中间件、Docker 容器管理放在同一窗口，按连接管理凭据，并支持 MCP 授权与按连接的只读/全部权限控制，操作记录写入本地 sqlite 审计库。适合需要在本机统一管理多种服务连接的运维人员。",
+   "highlights": [
+    "支持 SSH/SFTP、MySQL、PostgreSQL、达梦 DM8、Redis、MQTT、Kafka、RocketMQ、RabbitMQ、Docker 等工作区",
+    "按连接设置 MCP 权限上限（只读/所有权限），操作记录存入本地审计库并可查看复制",
+    "提供表数据分页（含大表主键定位）、Ctrl+F 定位、按方言复制 SQL、结构化数据导出（原生 SQL/JSONL/应用回导）"
+   ],
+   "use_cases": [
+    "在同一桌面窗口内管理多个 SSH 连接、数据库连接与容器",
+    "为 MCP 客户端授予数据库/终端访问权限并审计 Agent 操作",
+    "在 MySQL、PostgreSQL、达梦之间做表结构设计与跨库迁移导出导入"
+   ]
+  },
+  "sha": "f4ea0dac8bfc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

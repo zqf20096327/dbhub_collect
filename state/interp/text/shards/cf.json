@@ -4468,5 +4468,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3eae0a2f070d": {
+  "identity": {
+   "one_liner": "Rust 的 Redis 客户端库，封装常用操作并自动恢复连接与订阅。",
+   "review": "simple_redis 是一个 Rust 库，为常见 Redis 操作提供简化 API，并内置连接与 pubsub 订阅的自动恢复机制：每次操作前校验内部连接，出错时自动重建 pubsub 并重新订阅。用户通过单一 client 接口即可访问全部功能，无需并行管理 connection 与 pubsub 实体。作者 Sagie Gur-Ari，Apache 2 许可证发布。",
+   "highlights": [
+    "每次操作前对内部连接执行校验，连接异常时自动分配新连接",
+    "订阅消息获取出错时自动重建 pubsub 并重新发起订阅请求",
+    "全部 API 通过单一 client 接口提供，覆盖常用 Redis 操作"
+   ],
+   "use_cases": [
+    "在 Rust 项目中读写 Redis，希望由库内部管理连接生命周期",
+    "使用 Redis pubsub 订阅频道，需要消息获取失败后自动重订阅",
+    "通过 Cargo 依赖（simple_redis = \"^0.6.6\"）集成到应用中"
+   ]
+  },
+  "sha": "3eae0a2f070d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83aa0c3dbdff": {
+  "identity": {
+   "one_liner": "为 Claude Code 与 Codex 提供事件溯源、类型化项目记忆的本地 SQLite 记忆系统",
+   "review": "CogniKernel 从代理会话转录中提取结构化声明（决策、约束、废弃方案），连同证据存入项目本地 SQLite 数据库，供 Claude Code 与 Codex 通过启动上下文块、钩子或 MCP 工具在后续会话读取。提取与检索在本地运行，可选约 270 MB 微调编码器，无则回退词法检索。安装：pip install \"cognikernel[embedding]\" 后运行 init 与 doctor。",
+   "highlights": [
+    "提供四种 Claude Code 钩子（SessionStart/UserPromptSubmit/PreToolUse/Stop），Stop 钩子仅入队捕获，后台 MCP 工作进程处理提取",
+    "检索以 FTS5 BM25 为主、可选稠密嵌入经倒数排名融合；包含类型受限的 prohibition_search 与基于 PageRank 的 AST 符号骨架",
+    "通过 why 命令展示声明的验证方式与证据来源，支持群体审计中的重复报告、独立检查与争议追踪"
+   ],
+   "use_cases": [
+    "跨会话接续同一 PR：新会话或切换工具后读取此前记录的决策、约束与已否决方案",
+    "多代理协作审计：追踪各代理报告的共享证据源与实际执行的测试",
+    "在编辑前查阅历史禁令与废弃方案，避免重新尝试已记录的失败路径"
+   ]
+  },
+  "sha": "83aa0c3dbdff",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc5e34e55933": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 代理记忆与知识系统，基于 MCP 提供 Markdown 记忆文件与双时态事实存储",
+   "review": "Keep 是面向 AI 代理（如 Claude Code、Codex）的开源记忆与知识系统，用 Rust 编写并通过 MCP（stdio）和 HTTP 暴露能力。它包含两个原语：可修订、可回滚的 Markdown 记忆文件，以及带有效时间/已知时间的双时态事实知识库。目前为 research preview 阶段，项目附带预注册的基准测试工具 keep-bench。安装支持脚本一键安装或 Docker 容器。",
+   "highlights": [
+    "Memory 文件以不可变修订存储，支持 compare-and-swamp 编辑、diff、回滚与撤销",
+    "Knowledge 原语记录双时态事实，含 active/superseded/disputed 状态与字符级溯源引用",
+    "存储后端包含 in-memory、SQLite、pgvector、Qdrant，共享一致性测试套件"
+   ],
+   "use_cases": [
+    "为编码代理提供会话间持久的偏好、指令与项目约定记忆",
+    "需要事实可溯源、可审计、支持遗忘删除的长期知识记录",
+    "本地或远程（Postgres/Qdrant）部署的 MCP 记忆服务器"
+   ]
+  },
+  "sha": "bc5e34e55933",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

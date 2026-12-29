@@ -3824,5 +3824,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "724ac2d17bef": {
+  "identity": {
+   "one_liner": "单 Rust 二进制的 Linux 自托管 Web 桌面，集成文件、Docker、终端与 AI 助手",
+   "review": "RAST 将 Linux 服务器变成浏览器中的桌面环境，面向自托管服务器和多用户管理场景。它以单个 Rust 二进制发布，内嵌前端与 SQLite，提供文件管理、邮件、终端、Docker Compose、备份和 App Center 等模块。项目当前为 pre-1.0 阶段，API 与数据格式可能变动，升级生产服务器前需查阅 Changelog。安装需 systemd，支持 x86_64 与 aarch64。",
+   "highlights": [
+    "以单个 Rust 二进制发布，前端嵌入且内置 SQLite，Web 服务与 Docker worker 为两个独立进程",
+    "内置 File Station、Mail、Terminal、Resource Monitor、Backup Center 等应用，App Center 可安装多语言运行时、RAST AI、DB Studio 及 WordCraft 等应用",
+    "提供基于组的共享文件夹与应用权限控制，含 Effective Access 检查器、活动日志，以及 Argon2id、双因素认证等登录安全机制"
+   ],
+   "use_cases": [
+    "多用户共用一台 Linux 服务器时提供浏览器内桌面与 NAS 式权限管理",
+    "通过 Docker Compose 与 App Center 部署和管理自托管应用、运行时与 Web 应用",
+    "为个人或团队提供文件共享、域名邮件和浏览器终端等日常服务器操作界面"
+   ]
+  },
+  "sha": "724ac2d17bef",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0063fba0ab16": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Supabase PostgreSQL 的个人效率管理系统，以服务器端权威承诺与时间块规划为核心机制。",
+   "review": "PACT OS 是一个开源个人效率管理系统，包含任务、时间块规划、目标里程碑、专注计时、习惯、财务流水等 14 个模块。承诺绑定截止时间、后果与每周豁免配额，并通过 GitHub、LeetCode、Codeforces 连接器验证成果。需 Node.js 20 与 npm 运行，提供 Dockerfile 与 docker-compose 自托管方案，也面向首次开源贡献者提供单文件微型任务。",
+   "highlights": [
+    "提供时间块规划（日/周/月）并支持 Google Calendar 双向同步与日历冲突标记",
+    "承诺合同机制包含保密后果、每周最多 2 次豁免配额与解决工作流，并通过外部连接器验证 proof-of-work",
+    "本地开发无需云数据库，附 170 个自动化测试套件，并提供多阶段 Dockerfile 与健康检查探针"
+   ],
+   "use_cases": [
+    "需要将任务绑定截止时间与后果并跟踪执行记录的个人规划",
+    "以番茄钟/Flow 区间进行深度工作计时并记录工作日志",
+    "以整数分记账财务流水并设置预算上限与净现金流计算"
+   ]
+  },
+  "sha": "0063fba0ab16",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba48ed67a5ce": {
+  "identity": {
+   "one_liner": "Rust+egui编写的原生桌面IDE，集成编辑器、Git、终端、语言服务器与数据库工具",
+   "review": "Neruvik 是用 Rust 和 egui 构建的原生桌面 IDE，面向需要编辑器、Git、终端、语言服务器和数据库工具的开发者，支持 macOS、Windows 和 Linux。它通过 PATH 中已有的语言服务器、git、gh/glab 提供代码补全和版本控制功能，用内置驱动连接 PostgreSQL、MySQL/MariaDB 和 SQLite。项目处于早期开发阶段，功能因平台而异；补全等能力需自行安装对应语言服务器，大文件只读打开。",
+   "highlights": [
+    "单一 Rust 二进制、GPU 渲染的 egui 界面，支持 UTF-8、UTF-16、Windows-1250、ISO-8859-2 编码及多光标、项目搜索",
+    "集成 Git 历史图、GitHub PR/GitLab MR 审查（依赖 gh/glab CLI）、内置 PostgreSQL/MySQL/SQLite/SQLite/SQLite/SQLite 驱动及 HTTP、Elasticsearch 客户端",
+    "可选驱动已安装的 Claude Code 或 Codex CLI，变更以 diff 形式呈现、可回退，执行需 Git 仓库且智能体修复由运行测试校验"
+   ],
+   "use_cases": [
+    "需要编辑器、终端、Git 与数据库客户端在同一应用中完成的日常开发",
+    "使用 PATH 中语言服务器进行 Rust、Go、TypeScript、PHP、Vue、Svelte 等语言的补全与符号导航",
+    "已使用 Claude Code 或 Codex CLI，希望在 IDE 内以可审阅、可回退方式执行 AI 辅助修改"
+   ]
+  },
+  "sha": "ba48ed67a5ce",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8eb78ed65f83": {
+  "identity": {
+   "one_liner": "TypeScript 授权库，进程内校验 RBAC/ABAC/字段级权限并给出决策理由",
+   "review": "Rolebook 是面向 TypeScript 应用的开源授权库，核心包 @rolebook/core 在进程内运行、无运行时依赖和网络调用，通过 check() 返回决策码、explain() 追踪规则评估，失败时默认拒绝。可选包在自有的 PostgreSQL 或 SQLite 数据库中存储成员、邀请与审计历史，并提供 Go、Python、Rust 的 HTTP SDK。注意每个资源类型最多一个父类型，不支持任意关系图。",
+   "highlights": [
+    "核心库零运行时依赖、无网络调用和遥测，校验在应用进程内完成",
+    "支持 RBAC、ABAC、字段级权限、有界关系继承与委托授权，每次决策可输出理由",
+    "可选包在自部署的 PostgreSQL 或 SQLite 中实现资源分享、邀请和审计历史，并提供 Go/Python/Rust HTTP SDK"
+   ],
+   "use_cases": [
+    "在 Hono、Express、Fastify 或 Next.js 服务端做接口访问校验",
+    "在展示客户记录时对账单等字段做字段级隐藏",
+    "限制 AI 代理代表用户执行的操作并校验其工具调用"
+   ]
+  },
+  "sha": "8eb78ed65f83",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6034f068e736": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 的深度记忆插件，用本地 SQLite 存事实、片段与日记",
+   "review": "这是 DeepSeek Harness（DSH）的记忆插件，把跨会话事实、对话片段和每日日记存在一个本地 SQLite 文件里，无服务、无账号、无网络。记忆内容不每轮注入上下文，模型通过 memory_save/memory_search 等工具按需读写，注入成本为常数。数据目录位于 ${DSH_HOME:-~/.dsh}/deepmemory/，依赖 DSH 环境。",
+   "highlights": [
+    "提供事实、片段、日记三种记忆类型，分别按长期陈述、按会话存原话、每日自动生成一篇",
+    "包含六页签侧边栏面板：概览、搜索、记忆日历、事实编辑、会话开关、设置",
+    "检索分三档：前两档纯字面（含字形相近标色），第三档语义可选本地 ONNX 模型，调不通自动降级"
+   ],
+   "use_cases": [
+    "让助手在新会话中保留用户偏好、项目约定等长期信息",
+    "回溯查找历史会话中的对话原话与决策过程",
+    "通过日记和贡献墙查看过去一段时间的工作记录"
+   ]
+  },
+  "sha": "6034f068e736",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

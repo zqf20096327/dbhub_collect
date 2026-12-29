@@ -4317,5 +4317,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cc6b7cdd89d6": {
+  "identity": {
+   "one_liner": "本地优先的 Markdown 笔记应用，数据存储于本地 SQLite 数据库",
+   "review": "Devot 是面向 Mac 与 iPhone/iPad 的本地优先 Markdown 笔记应用，笔记保存在本地 SQLite 数据库中，无需账号即可离线写作与检索。支持通过自有 iCloud 或自建 Cloudflare Workers/Node 中继进行端到端加密同步，内置 MCP 桥接供 Claude Code 等 AI 工具按笔记本授权访问。macOS 版要求 macOS 15+，iOS 版处于 TestFlight 公测；许可证为 FSL-1.1-MIT，两年后每个版本转为 MIT。",
+   "highlights": [
+    "支持嵌套笔记本、标签、状态、模板及 GitHub 风格 Markdown 实时预览（含数学公式、Mermaid/PlantUML 图表、Markmap）",
+    "通过 iCloud 或自建 Cloudflare Workers/Node 中继实现端到端加密同步，可在本地镜像 Markdown 文件夹供 Git/grep 使用",
+    "内置 MCP 桥接与 devot CLI，可按笔记本范围向 Claude Code、Codex 等 stdio MCP 客户端授权访问"
+   ],
+   "use_cases": [
+    "在 Mac/iPhone 上离线写作、组织和检索本地 Markdown 笔记库",
+    "通过 MCP 向 AI 编码工具授予特定笔记本的受控访问权限",
+    "需端到端加密多设备同步且希望自托管中继的个人笔记管理"
+   ]
+  },
+  "sha": "cc6b7cdd89d6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d0cbcfa6a65": {
+  "identity": {
+   "one_liner": "面向小商店的双语（阿/英）网页版收银与库存管理系统",
+   "review": "CornerTill 是一个面向小型零售店铺的网页 POS 应用，包含库存、条码结账、账单、赊销与销售仪表盘，界面支持英语和阿拉伯语（RTL）。基于 Laravel 12 + Inertia + React 18/TypeScript + MySQL 构建，提供单个 Docker 镜像，可通过 Docker Compose 本地试用，README 中还给出 Coolify 部署流程与健康检查接口 /api/health。Beta 期设有账号、商品数、月账单数等业务上限。",
+   "highlights": [
+    "支持商品库存管理（名称、价格、条码、图片、缺货列表）与条码扫描结账、找零计算、小票打印",
+    "账单含二维码可在线打开，支持赊销记账、按客户合并收款，仪表盘展示销售统计与月度图表",
+    "界面支持英语/阿拉伯语切换与完整 RTL 布局，配置项可开关支付订阅、Google/GitHub/X 社交登录等功能"
+   ],
+   "use_cases": [
+    "小商店日常零售收银与库存盘点",
+    "需要阿拉伯语界面或 RTL 布局的零售场景",
+    "本地 Docker 试用或自建服务器（如 Coolify）部署使用的 POS 系统"
+   ]
+  },
+  "sha": "9d0cbcfa6a65",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c396cdc7718": {
+  "identity": {
+   "one_liner": "基于 .NET BFF 后端与 React 前端的社交媒体软件",
+   "review": "Frost 是一个社交媒体软件，采用 .NET 10 后端（BFF 架构）、React 前端和 PostgreSQL 数据库。README 主要面向开发者，提供开发环境搭建、docker compose 启动、EF Core 数据库迁移、测试及 Mailpit 邮件查看等流程。设计文档未公开，使用 MIT 许可证。",
+   "highlights": [
+    "提供 PowerShell 脚本自动生成 .env 并随机生成开发数据库密码",
+    "使用 Docker Compose 运行 PostgreSQL 与 Mailpit，邮件可在本地 8025 端口查看",
+    "提供独立测试数据库（frost_test_core、frost_test_bff），测试不影响开发数据"
+   ],
+   "use_cases": [
+    "搭建本地社交媒体应用的开发环境",
+    "在本地运行包含数据库与邮件服务的完整 Web 应用栈",
+    "基于 .NET 与 React 技术栈进行二次开发"
+   ]
+  },
+  "sha": "2c396cdc7718",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9a192abe5ab": {
+  "identity": {
+   "one_liner": "GitHub 流量与关注者追踪工具，每日留存数据并支持提醒",
+   "review": "Orrery 是一个自托管的 GitHub 数据追踪应用，用于保存仓库的 views 和 clones 数据（突破 GitHub 仅保留 14 天的限制），并每小时检查关注者和 star 变动，支持应用内和邮件通知。技术栈为 FastAPI、PostgreSQL、React、Celery 和 Redis。它通过 GitHub App 以只读权限访问数据，不修改仓库或账户。部署需要 Docker、Python 3.11、Node 24，并自建 GitHub App。",
+   "highlights": [
+    "每天保存每个仓库的 views 和 clones 数据，数据不会在 14 天后消失",
+    "每小时检查关注者和 star 变动，支持应用内提醒和按即时/每日/每周频率的邮件通知",
+    "仅以只读权限读取 GitHub 数据；需要用户自建 GitHub App 并安装到仓库"
+   ],
+   "use_cases": [
+    "长期留存和分析自己仓库的每日流量数据（views、clones）",
+    "跟踪关注者和 star 的增减变动并接收通知",
+    "本地自托管运行以查看仓库 traffic 与 fork 数量"
+   ]
+  },
+  "sha": "e9a192abe5ab",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2bd8d4ff63b7": {
+  "identity": {
+   "one_liner": "单二进制本地代码库上下文引擎，用 SQLite+FTS5 索引符号与调用图供 AI 代理查询",
+   "review": "bctx 是用 Blood 语言编写的本地代码库索引引擎，为 AI 编码代理提供符号定义、调用图与下游影响查询。它先运行 `bctx index` 生成嵌入 SQLite+FTS5 的索引库，再通过 JSON-RPC 2.0 stdio MCP 服务器或 CLI 提供 4 个带 token 预算上限的工具。支持 TypeScript/JS、Python 和 Blood 文件，可通过 Homebrew、npm 或源码安装，从源码构建需 Blood v0.0.26，产出约 6.2 MB 的原生二进制。",
+   "highlights": [
+    "提供 repo_map、context_slice、impact_radius、fast_search 四个工具，均按 max_tokens 预算截断输出，通过 CLI 与 JSON-RPC 2.0 stdio MCP 协议暴露",
+    "支持增量索引：基于 mtime_ns + size 快速路径并以 FNV-1a 校验兜底，遵循 .gitignore，含二进制检测与陈旧文件清理",
+    "内置深色模式 Web UI（bctx ui），提供统计、搜索/切片、SVG 影响图与 2 秒轮询遥测，附 stats/telemetry/search/slice/impact/reindex 六个 HTTP 接口"
+   ],
+   "use_cases": [
+    "为 Claude Code、OpenCode、Cursor、Codex 等支持 shell 的 AI 编码代理提供本地符号检索与调用图查询（可通过 `bctx init --skill` 生成技能文件）",
+    "在修改函数前用 impact_radius 评估下游影响范围，或用 context_slice 按行号范围查看函数定义与调用者/被调用者",
+    "对大型 TypeScript/JS 或 Python 代码库执行增量索引，维持可重复查询的本地索引数据库（.bctx/index.db）"
+   ]
+  },
+  "sha": "2bd8d4ff63b7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

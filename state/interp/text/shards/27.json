@@ -4102,5 +4102,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "34d3271ac764": {
+  "identity": {
+   "one_liner": "单二进制 Go 开源呼叫中心，语音模型接听来电并可转人工",
+   "review": "AICC 是一个以单个 Go 二进制运行的呼叫中心系统，与 PostgreSQL 和 FreeSWITCH 配合工作，用于 AI 接听入呼、转接人工坐席及外呼营销，适合自建联络中心的团队。语音模型可选 OpenAI/Grok/Gemini/Qwen/Doubao 云服务，或经网关接入级联 ASR+LLM+TTS 管线；FreeSWITCH 的目录与队列从数据库读取，加号码或队列即数据库变更；外呼活动不可转人工，管线本身不在本项目范围内。",
+   "highlights": [
+    "以单个 Go 二进制运行，包含 REST API、事件流（SSE）和内嵌 Web 界面，全部功能经同一 HTTP API 提供",
+    "入呼由语音模型直接接听（无前置 IVR 菜单），支持分阶段 Flow（含指令、工具与逐字话术），转接后机器人阶段的转写随同一 call ID 可见",
+    "支持人工坐席（浏览器端 + web-sip-phone 扩展）、主管墙板、点击外呼、按联系人时区/重试/并发的 bot 外呼活动、免打扰名单校验，每次呼叫生成一条含转写与录音的 CDR"
+   ],
+   "use_cases": [
+    "用语音模型自动接听入呼并在需要时转人工坐席的客服或联络中心",
+    "面向联系人列表的结构化线索外呼（含呼叫时间窗、重试策略与并发限制）",
+    "面向开发者的集成与扩展场景：新增 OpenAI Realtime 协议提供方、编写 JSON Flow、通过独立服务对接其他产品"
+   ]
+  },
+  "sha": "34d3271ac764",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9847f2b7546": {
+  "identity": {
+   "one_liner": "基于 deepagents 封装的生产级 agent 运行时",
+   "review": "octop-harness 是一个 Python 3.12+ 库，对 deepagents 的 create_deep_agent 做工程化封装，提供多提供商模型路由、分层记忆、浏览器/搜索工具、多 agent 注册表、可插拔存储后端（本地/S3/COS/PostgreSQL）与终端 CLI。采用 L0-L3 分层组装，通过 MIT 许可在 PyPI 发布。适合需要在生产环境中部署和维护多个 agent 的开发者。",
+   "highlights": [
+    "模型路由支持 OpenAI、Anthropic、AWS Bedrock 及 17 个可编辑预设",
+    "分层记忆中间件（L0→L3 蒸馏）与 LangGraph SQLite checkpoint 断点续传",
+    "工作区后端可插拔：本地磁盘、S3、COS、PostgreSQL，另有 CubeSandbox/E2B 兼容沙箱"
+   ],
+   "use_cases": [
+    "在单进程中创建、管理与流式调用多个隔离 agent",
+    "为 IDE 或终端 AI 客户端通过 stdio ACP 服务器接入 agent",
+    "需要持久化记忆、工具安全护栏与 PII 脱敏的对话应用"
+   ]
+  },
+  "sha": "b9847f2b7546",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03bc6ad4f394": {
+  "identity": {
+   "one_liner": "SQLite 相关工具、扩展、客户端、库与资源的策展清单。",
+   "review": "该仓库是一份按主题分类的 SQLite 资源清单，收录核心工具、扩展、GUI 与命令行客户端、多语言库、ORM、备份复制方案及学习资料等类别。条目以名称加一句简介的形式呈现，面向需要查找 SQLite 生态组件的开发者。内容以链接目录为主，不含教程正文；仓库以 CC0 许可发布，接受遵循贡献指南的 PR 补充条目。",
+   "highlights": [
+    "按核心工具、扩展、客户端、库、ORM、备份复制、学习资源等类别组织条目",
+    "覆盖 Python、JavaScript、Go、Rust、Java/Kotlin 等语言的库与 ORM",
+    "收录 FTS 全文检索、向量搜索、加密及 WebAssembly 等扩展条目"
+   ],
+   "use_cases": [
+    "查找某一语言访问 SQLite 的驱动或 ORM",
+    "检索 SQLite 加密、全文检索、向量搜索、复制等扩展方案",
+    "作为 SQLite 学习资料的入口目录"
+   ]
+  },
+  "sha": "03bc6ad4f394",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50c781c0b483": {
+  "identity": {
+   "one_liner": "基于 Java 21 虚拟线程的多租户端点监控 SaaS，按计划轮询检测健康与延迟",
+   "review": "Mycellis 是一个面向 SaaS 用户的端点监控服务，检测所依赖端点的健康、延迟与在线状态。后端为 Spring Boot 4 REST API 部署于 Fly.io，前端为 React 19 SPA 部署于 Cloudflare Pages，数据存 Neon Postgres。采用专有许可证；检测循环每 5 秒一轮，告警循环独立按 60 秒节奏运行，两者解耦。",
+   "highlights": [
+    "PulseEngine 基于 JDK 21 虚拟线程实现每个检查一个线程的高并发阻塞调用，无响应式栈",
+    "检测 tick 与告警 tick 为两个独立调度循环，claim（行锁）与 dispatch（网络 I/O）拆分为独立事务边界",
+    "无外部消息队列，异步依赖 Spring 进程内事件总线加两个有界线程池；前端状态仅由 TanStack Query 两个 query key 构成"
+   ],
+   "use_cases": [
+    "需要实时查看产品依赖端点的健康、延迟与在线状态的团队",
+    "部署到 Fly.io 与 Cloudflare Pages 的 Spring Boot + React 单体仓库项目参考",
+    "多租户 SaaS 形态的端点监控服务运营"
+   ]
+  },
+  "sha": "50c781c0b483",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f05fb63a753": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源 Trace 存储库，Rust 引擎基于 Tantivy 实现全文检索",
+   "review": "Magpie 是一个面向 AI Agent 追踪数据的存储引擎，用 Rust 编写并基于 Tantivy。它以库形式（Python/Node.js/Rust）嵌入应用运行，也可作为遵循 OpenTelemetry GenAI 规范的独立服务器。数据存储为单个文件夹的文件，无需额外数据库；限制为每个存储仅一个写入者、无自动故障转移。采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持按词、短语、前缀及词片段的全文检索，可对整条运行链路做条件查询",
+    "支持按模型、用户或时间汇总 token、成本和分数，提供私有数据脱敏（默认关闭）",
+    "接收 OpenTelemetry HTTP/gRPC 数据（含 GenAI 规范），可作库嵌入应用或独立运行"
+   ],
+   "use_cases": [
+    "检索 AI Agent 的提示词与回复内容，如按关键词搜索整段运行记录",
+    "统计各模型或用户的 token 用量与成本",
+    "通过 OpenTelemetry 采集本地应用的 LLM 调用链路数据"
+   ]
+  },
+  "sha": "5f05fb63a753",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

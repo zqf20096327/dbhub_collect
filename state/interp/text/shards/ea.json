@@ -4640,5 +4640,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "df271f1c6282": {
+  "identity": {
+   "one_liner": "基于 Zend Observer 的本地 PHP 运行时分析器，含 C++20 守护进程与 Web DevTools UI",
+   "review": "inspectord 是面向 PHP 8.2-8.5 的本地运行时分析工具，由 PHP 扩展（Zend Observer 钩子）、epoll/SQLite 守护进程和零依赖 Web UI 组成。它采集 PHP 调用栈、PDO/MySQLi SQL、Redis 命令、出入站 HTTP、内存增量与错误信息，提供 26 条规则的瓶颈诊断、请求前后对比和 W3C traceparent 分布式追踪。仅支持 Linux（x86_64/arm64），预编译二进制要求 glibc ≥2.35，其他环境需从源码构建。",
+   "highlights": [
+    "通过 Zend Observer 钩子采集 PHP 调用、PDO/MySQLi SQL、Redis 命令及同步/异步 cURL HTTP，支持 Fiber 与生成器",
+    "包含基于 W3C traceparent 的分布式追踪、OTLP/HTTP 导出（Jaeger/Grafana Tempo），以及 26 条规则的自动瓶颈诊断与请求前后 diff 对比",
+    "提供触发式采样（header/URI/慢请求/错误/N+1）、SQLite 历史趋势（p50/p95/p99）及基于 .inspector.yml 的 CI 性能断言"
+   ],
+   "use_cases": [
+    "本地开发中排查 SQL N+1、慢查询、Redis 命令与出站 HTTP 等性能问题",
+    "跨服务（gateway/billing/catalog 类架构）的分布式链路追踪与瀑布分析",
+    "在 CI 中以性能预算断言（p50/p95/p99）做回归门禁"
+   ]
+  },
+  "sha": "df271f1c6282",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60ad3476276a": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的本地长期记忆插件，混合检索知识图谱",
+   "review": "LivingMemory 是 DeepSeek Harness（DSH）的本地长期记忆插件，从对话中自动提炼事实、偏好、关系等记忆并存入本机 SQLite，在新对话前自动注入相关内容。检索融合 FTS5+jieba、向量、图谱 PageRank 与时间衰减，模型服务不可用时退化为本地召回。要求 DSH ≥0.2.3-alpha.3、Node ≥22.5（宿主要求优先），记忆写入范围默认 global，预构建包目前仅提供 Windows x64。",
+   "highlights": [
+    "从对话中按轮数、会话结束和启动补跑自动抽取记忆，写入本机 SQLite，并提供 memory/memory_write 两个 Agent 工具",
+    "混合检索融合 FTS5+jieba、向量余弦、知识图谱 Personalized PageRank、重要性与时间衰减，可追加 rerank 精排，外部服务不可用时退化为本地召回",
+    "支持会话三态控制（启用/仅注入/禁用）、记忆生命周期管理与 2D/3D 知识图谱 Web 看板"
+   ],
+   "use_cases": [
+    "为运行于 DeepSeek Harness 的 Agent 提供跨会话长期记忆的自动采集与注入",
+    "在本地管理、检索和可视化知识图谱形式的记忆内容",
+    "对记忆召回范围、预算和写入权限需要按会话精细化控制的场景"
+   ]
+  },
+  "sha": "60ad3476276a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12c4ed979ea3": {
+  "identity": {
+   "one_liner": "自托管文件管理与团队协作平台，Next.js 全栈 + PostgreSQL + 内容寻址存储",
+   "review": "VaultCabin 是一款面向内网私有部署的文件管理与团队协作平台，整合文件管理、分享与审计功能。技术栈为 Next.js 16 + React 19 + PostgreSQL + Prisma 6，支持本地、Docker Compose 和 Release 包部署。默认不开放注册，账号由管理员创建，文件以内容寻址 Blob 存储在自建基础设施中。注意它不做自动备份和多人实时协同编辑。",
+   "highlights": [
+    "支持 5 MB 分片上传、断点续传、SHA-256 秒传与内容去重，上传队列刷新后可恢复",
+    "提供文件版本历史与回滚，文本类文件支持在线编辑保存为新版本，部署 OnlyOffice 后可在线编辑 Office 文件",
+    "团队空间支持拥有者/管理员/可编辑/只读四级角色，分享链接支持提取码、有效期与下载次数限制，操作审计记录用户、IP、资源与时间"
+   ],
+   "use_cases": [
+    "内网环境自托管文件存储，需要统一管理权限、分享链接与操作记录",
+    "团队按空间隔离文件，需要四级角色权限与大文件分片传输",
+    "替代共享盘/聊天工具传文件场景，需要版本历史与内容去重以控制磁盘占用"
+   ]
+  },
+  "sha": "12c4ed979ea3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

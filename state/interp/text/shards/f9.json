@@ -3766,5 +3766,91 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2a99d6faa2ce": {
+  "identity": {
+   "one_liner": "本地优先的数据分析工作区，集成 SQL、笔记本、看板与 AI 代理。",
+   "review": "Miracle 是一个本地运行的数据分析工作区，提供 SQL 编辑器（连接 ClickHouse、Trino 或内置 DuckDB）、Jupyter 集成、可放置图表/表格/笔记并用箭头连接的看板，以及可导出为 HTML 或 PDF 的演示文稿。它支持将 Codex CLI 或 Claude Code 作为代理接入，并提供备份、存储管理等命令。数据存储在本地，适合需要在单一界面中组织查询、报告与演示的分析人员。",
+   "highlights": [
+    "SQL 编辑器支持连接 ClickHouse、Trino，或在内置 DuckDB 中打开 exports/ 目录下的 Parquet 文件，提供表与字段名提示、格式化及结果快照迁移",
+    "看板支持图表、汇总表、笔记与框架的组合编辑，表格含公式、过滤、合计和条件格式；Markdown 文档可嵌入 SQL 结果并在预览中查看",
+    "可接入本机 Codex CLI 或 Claude Code 代理，支持并行会话占用提示，并通过 Git → PR 代理将对话改动汇集到独立分支"
+   ],
+   "use_cases": [
+    "需要将查询结果整理成带注释和连接关系的分析看板或报告",
+    "在本地无外部数据库的条件下，用内置 DuckDB 快速运行 SQL 并可视化结果",
+    "利用代理对数据执行操作，并审查其改动后整理为独立分支"
+   ]
+  },
+  "sha": "2a99d6faa2ce",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5018b9c09124": {
+  "identity": {
+   "one_liner": "Rust 编写的开源 AI agent 运行时与 SDK，含策略护栏与 SQLite 持久化。",
+   "review": "Allen 1.7 是 National Compute 开源的 Rust agent 运行时与 SDK，采用 MIT OR Apache-2.0 许可，按 Layer 0–4 分层组织 11 个 crate。它提供编译态策略护栏、整数微美元（MicroUsd）预算记账、SQLite StepCommit 崩溃恢复，以及覆盖 Anthropic/OpenAI/Google 五种方言的 SSE 流式传输。面向需要在生产环境中控制支出上限与副作用执行的开发者，通过 Cargo 引入 allen-agent（需 Rust 1.94+）即可使用，README 附带可本地复现的基准工具 allen-bench。",
+   "highlights": [
+    "提供五方言 SSE 流式传输：AnthropicMessages、OpenAiResponses、OpenAiCompletions、OpenAiCodexResponses、GoogleGenerativeAi",
+    "以原子 StepCommit 与 OwnerFence 租约实现崩溃恢复，中断的 Claimed 效果标记为 Unknown 并暂停恢复直至宿主调和",
+    "MicroUsd 整数记账（$1=1,000,000）与 BudgetLimits 预算控制；7 角色 ExecutionRole 矩阵实现职责分离"
+   ],
+   "use_cases": [
+    "需要对非幂等工具副作用做崩溃后去重与调和的 agent 服务",
+    "需要按整数微美元记账并设支出上限的多会话 LLM 应用",
+    "需要 SSRF 防护（重定向间固定 SocketAddr）与凭据分层解析的自托管 Rust 服务"
+   ]
+  },
+  "sha": "5018b9c09124",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fff6c55a6238": {
+  "identity": {
+   "one_liner": "自托管的邮箱自动回复与转发工具，基于 IMAP/SMTP 按规则定时处理未读来信。",
+   "review": "MailRelay 定时检查邮箱未读邮件，按规则自动回复、转发或两者同时执行，支持富文本回复、内嵌图片、发件人黑白名单、冷却期、防循环检查和发信限额，提供模拟测试与两级演练模式，管理台和日志数据保存在本机。提供 Windows 免安装版、Python 源码和 Docker Compose 三种运行方式，使用 SQLite 存储并以 Fernet 加密邮箱凭据。适合需要在自有设备上处理旧邮箱来信通知、非工作时间自动告知、定向转发邮件的个人或小团队，仅支持用户名密码式认证，不支持 OAuth 账号。",
+   "highlights": [
+    "按发件人、主题（含正则）、正文关键词和生效时间（日期/星期/时段）组合匹配，每条规则可同时开启自动回复与转发，仅执行第一条命中的启用规则",
+    "提供预览、演练、实发三级流程：模拟测试可在不连接邮箱的情况下预览规则命中结果，全局和规则两级演练均关闭前不会真实发信",
+    "内置防循环机制，过滤自动回复邮件头、退信和转发环路，按账号设默认每分钟 5 次、每小时 50 次的滚动发信上限，以及默认 24 小时的按发件人冷却期"
+   ],
+   "use_cases": [
+    "为旧邮箱来信自动发送地址变更通知或收件确认"
+   ]
+  },
+  "sha": "fff6c55a6238",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fad8fa2ff347": {
+  "identity": {
+   "one_liner": "基于 Node.js 与 Express 的学生记录管理 REST API，数据库使用 TiDB Cloud",
+   "review": "该项目是一个用于管理学生记录的后端 REST API，技术栈为 Node.js、Express.js、mysql2、dotenv、cors 和 nodemon，数据库连接 TiDB Cloud（MySQL）中的 student_management_db 库和 students 表。README 描述其包含 /health 监控端点及完整 CRUD 接口，适合需要学生数据增删改查接口的学习或开发场景使用。",
+   "highlights": [
+    "提供学生记录的完整 CRUD REST 接口及 /health 健康检查端点",
+    "数据库使用 TiDB Cloud（MySQL），通过 mysql2 驱动连接 students 表",
+    "支持 dotenv 环境变量配置、cors 跨域与 nodemon 开发热重载"
+   ],
+   "use_cases": [
+    "需要对学生信息进行增删改查操作的后端服务场景",
+    "作为 Node.js + Express + 云 MySQL 数据库的项目结构参考",
+    "需要健康检查端点用于服务状态监控的 API 部署场景"
+   ]
+  },
+  "sha": "fad8fa2ff347",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

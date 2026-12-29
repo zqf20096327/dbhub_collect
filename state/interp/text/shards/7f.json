@@ -4111,5 +4111,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1a9afb8bfe3c": {
+  "identity": {
+   "one_liner": "本地优先的开源 Markdown 仓库编辑器，直接打开 Obsidian 仓库且写入纯文本文件",
+   "review": "Plainva 是基于 Tauri/TypeScript 的桌面与移动端 Markdown 仓库编辑器，可不经迁移直接打开现有 Obsidian 仓库，并在纯 Markdown 文件上提供 .base 数据库、WebDAV/S3/网盘同步与 SQLite/FTS5 全文搜索。其写入文件保持任意文本编辑器可读，但使用 .base 等扩展后，这些文件在 Obsidian 中仅能打开、编辑可能破坏该功能。适合希望以自有云存储管理笔记的用户；项目处于 Beta，官方建议保留备份。",
+   "highlights": [
+    "直接打开现有 Obsidian 仓库，无需迁移；Plainva 特有数据存于单个 plainva: 命名空间键，写入文件仍为标准 Markdown + YAML frontmatter",
+    "同步支持 WebDAV/Nextcloud、S3 兼容对象存储、Google Drive、OneDrive 和 Dropbox，包含离线队列、三方合并与冲突解决界面，凭据存于操作系统钥匙串",
+    "内置逐次写入的本地版本快照、每日 ZIP 备份，以及基于 SQLite/FTS5 的增量索引全文搜索"
+   ],
+   "use_cases": [
+    "管理已有 Obsidian 仓库并通过自有 WebDAV/Nextcloud 或 S3 存储在桌面与移动端间同步",
+    "在普通 Markdown 文件的 frontmatter 上以表格、看板、日历等 .base 视图组织笔记",
+    "通过文件格式文档、AGENTS.md 模板或内置只读 MCP 服务器让脚本与 AI 应用读写仓库"
+   ]
+  },
+  "sha": "1a9afb8bfe3c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1de6d363d2d4": {
+  "identity": {
+   "one_liner": "Rust 编写的离线优先营养记录应用，支持多端与自托管同步",
+   "review": "Nutriterm 是一个开源营养追踪工具，用 Rust 编写，以 SQLite 存储数据，提供终端（ratatui）、桌面、Web、Android/iOS 多种形态。内置 13,324 种食物可离线检索，记录份量并查看每日营养汇总与趋势图表；另可下载 52 万余条包装食品数据按条码查找，或在线查询 Open Food Facts。数据可单机独立使用，也可通过自托管服务器在多设备间同步，同步前可审查变更并处理冲突。适合想在自己设备与服务器上管理饮食数据、支持命令行脚本调用的个人用户。",
+   "highlights": [
+    "内置 13,324 种食物与补充剂，可离线搜索并记录份量；可选下载 520,432 条包装食品数据，按条码或名称查找，或在线查询 Open Food Facts",
+    "提供终端、桌面（Windows/macOS/Linux）、Web、Android、iOS 客户端，以及可自托管的同步服务器和 Docker 部署方式",
+    "包含 CLI 模式，支持 --json 输出供脚本、仪表盘或 AI 代理调用；桌面/服务器保留每日备份副本"
+   ],
+   "use_cases": [
+    "在无网络环境下记录饮食并查看每日营养摄入与趋势",
+    "自托管同步服务器，在手机、桌面、浏览器之间共用一份日记",
+    "通过脚本或 AI 代理以 --json 读取营养汇总并写入记录"
+   ]
+  },
+  "sha": "1de6d363d2d4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b4db6fca8fdb": {
+  "identity": {
+   "one_liner": "纯 Rust 单二进制 RustDesk 服务器，集成 STUN、RBAC/OIDC 与浏览器远程桌面",
+   "review": "CinderDesk 用 Rust 实现 RustDesk 协议兼容的 hbbs/hbbr 信令与中继服务器，并内置 STUN、HTTP/WS API、RBAC/OIDC 控制面板和基于 WebCodecs/WebRTC 的免插件浏览器远程桌面，编译为约 15 MB 静态二进制。适用于自托管 RustDesk 并需 Web 访问、访问控制与审计的团队。支持 SQLite 或 PostgreSQL 16+ 存储，许可证为 AGPL-3.0，Web 登录需 HTTPS 反向代理。",
+   "highlights": [
+    "单二进制内置信令端口 21115/21116、STUN（21116/udp）、TCP 中继 21117 与 HTTP/SSE/WS API 21114，提供 amd64/arm64 Docker 镜像及 musl 静态二进制",
+    "浏览器端通过 WebCodecs 与 WebRTC DataChannel 实现免插件远程桌面，支持 P2P 打洞并自动回退 /ws/relay，支持 CJK 输入法与 AES-256-GCM 加密的已保存密码",
+    "提供三种准入模式、用户/设备分组与 ro/rw/full ACL、TOTP 2FA、OIDC SSO（PKCE）、SSE 在线状态流与 CSV/JSON 审计导出；存储可选 SQLite（WAL）或带主备切换的 PostgreSQL"
+   ],
+   "use_cases": [
+    "自托管 RustDesk 信令与中继服务器，替代官方 hbbs/hbbr 二进制组合部署",
+    "管理员需通过浏览器免插件发起远程桌面连接的场景",
+    "需要 RBAC、OIDC 单点登录、2FA 与会话审计日志的团队远程支持环境"
+   ]
+  },
+  "sha": "b4db6fca8fdb",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b56449d701a": {
+  "identity": {
+   "one_liner": "本地优先的个人 agent 参考实现，含记忆、计划、审批门与防篡改账本",
+   "review": "Daythread 是一个运行于本机的个人 agent 参考实现，基于 Python 3.9+ 标准库编写，无第三方依赖。它提供结构化记忆、DAG 计划运行时、审批门、哈希链账本、MCP 客户端与服务端、日历/邮件连接器、E2EE 同步及本地 HTTP API。当前为 v0.26.0，接口仍可能变动。适合希望审查或移植核心机制（如迁移到 Rust/Tauri）的开发者。",
+   "highlights": [
+    "提供带来源、置信度、冲突检测与 FTS5 检索的结构化记忆，及仅追加、哈希链可验证的事件账本",
+    "包含 MCP 客户端与服务端、OAuth2+PKCE 连接器（Google/Microsoft 365/飞书/GitHub/RSS）、声明式技能与调度器",
+    "支持 AES-256-GCM 密钥库、口令加密的多设备同步中继、沙箱后端、DLP/提示注入扫描与合规证据导出"
+   ],
+   "use_cases": [
+    "在本地机器上运行可审计的个人 agent，管理记忆、计划、日程与任务",
+    "自托管多设备间端到端加密数据同步",
+    "作为核心机制可审查、可移植的 agent 设计参考基线"
+   ]
+  },
+  "sha": "8b56449d701a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fdabd01de3cf": {
+  "identity": {
+   "one_liner": "SQLite 运行时可加载扩展，用追加日志加 Merkle 山结构记录表变更并可验证。",
+   "review": "这是 SQLite Ledger，一个运行时加载的 SQLite 扩展（Apache-2.0），对选定表的 INSERT/UPDATE/DELETE 写入追加日志，并在其上维护 Merkle Mountain Range，使包含性和追加一致性证明可在 O(log N) 内完成。依赖 SHA-256 与确定性 CBOR，需 SQLite ≥ 3.38 并开启 trusted_schema。项目处于 pre-release 阶段，接口与格式可能变更。",
+   "highlights": [
+    "以追加日志记录被跟踪表的全部 INSERT、UPDATE、DELETE 操作",
+    "维护 Merkle Mountain Range，可在 O(log N) 时间内生成包含性与追加一致性证明",
+    "纯 C11 实现，依赖仅 SHA-256 与 QCBOR（确定性 CBOR 编码），支持 wasm32 构建"
+   ],
+   "use_cases": [
+    "需要对 SQLite 中选定表的写操作生成可密码学验证审计日志的场景",
+    "需要在 wasm32 环境中使用可验证账本的嵌入式或浏览器应用（如基于 sql.js 的 demo）",
+    "需核验数据未被篡改的本地数据库场景（验证包含性与追加一致性证明）"
+   ]
+  },
+  "sha": "fdabd01de3cf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7dfdda48165b": {
+  "identity": {
+   "one_liner": "基于 Streamlit 与 Gemini API 的求职准备与申请追踪 Web 应用",
+   "review": "这是一个面向求职者的岗位申请与备考管理 Web 应用，使用 Streamlit 构建界面，数据存储于 MySQL/TiDB，并通过 Gemini API 提供技能差距分析、面试练习题生成与学习计划生成等功能。README 中可见的安装说明仅到克隆仓库步骤，运行前需自行配置数据库连接与 Gemini API 密钥。",
+   "highlights": [
+    "提供仪表盘、职位申请管理与面试日期追踪功能",
+    "通过 Gemini API 实现技能差距分析、面试题生成与 1 天或 7 天学习计划生成",
+    "使用 Plotly 生成申请、备考与学习计划的交互式图表"
+   ],
+   "use_cases": [
+    "记录和管理多个职位申请及其面试日程",
+    "对比自身技能与目标岗位要求，生成练习题",
+    "记录学习科目、时长并生成每日或每周学习计划"
+   ]
+  },
+  "sha": "7dfdda48165b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

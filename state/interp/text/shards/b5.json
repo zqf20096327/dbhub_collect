@@ -3981,5 +3981,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1decd319e083": {
+  "identity": {
+   "one_liner": "聚合 CVE 漏洞与 PoC 的零 API 索引库，每日归一化多源数据",
+   "review": "Exploit-Index 是一个 MIT 许可的 CVE 漏洞与 PoC 聚合索引仓库，通过 GitHub Actions 每 24 小时从 CVEProject、Nuclei、ExploitDB、Metasploit、CISA KEV、EPSS 等来源抓取并归一化数据，以压缩 JSON 文件发布，无需 API 密钥，可直接用 curl 与 jq 等标准工具本地查询。数据覆盖 1999 年起约 19.8 万条 CVE，并含 0-100 风险评分。面向安全研究人员、渗透测试与情报分析场景。",
+   "highlights": [
+    "通过 GitHub Actions 每 24 小时聚合 CVEProject、Nuclei、ExploitDB、Metasploit、Vulhub、CISA KEV、EPSS 等来源数据并去重归一化",
+    "以 minified JSON 格式发布数据，README 给出的查询命令为 curl 下载 data/CVE_list.json 后本地检索，不依赖 API 密钥",
+    "为每条 CVE 计算基于 KEV、EPSS、CVSS、PoC 证据与时效的 0-100 风险评分（详见 docs/SCORING.md）"
+   ],
+   "use_cases": [
+    "在本地终端用 curl/jq 快速检索某 CVE 是否存在 PoC、Nuclei 模板或 Exploit-DB 条目",
+    "构建漏洞情报流水线或 RAG 系统时，将聚合后的 JSON 数据作为结构化输入源",
+    "跟踪 CISA KEV 在野利用状态与 EPSS 评分变化的安全运营场景"
+   ]
+  },
+  "sha": "1decd319e083",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29eba5df5643": {
+  "identity": {
+   "one_liner": "MIOSA 背后的受治理数据与知识层，为应用与 AI 代理提供多租户共享数据源",
+   "review": "Optimal Engine 是 MIOSA 的数据与知识层，用 Elixir 编写，为人员、应用和 AI 代理提供跨组织的共享记录存储。它按租户/组织/工作区分层隔离数据，对每个请求做权限校验，记录写入者身份并拒绝过期编辑；内置全文、向量与图检索，支持 HTTP、MCP 及 TypeScript/Python SDK 访问。可托管于 MIOSA、本地桌面或自托管，存储默认用 SQLite，可换 PostgreSQL。",
+   "highlights": [
+    "按租户、组织、工作区、节点/项目四层结构隔离数据，对每个认证请求校验允许的操作",
+    "知识模型包含来源、声明与事实、分类、本体与知识图谱，引用可定位到历史修订",
+    "提供 HTTP API、MCP、TypeScript/Python SDK 与 CLI，支持变更订阅（change feed）、事务、schema 迁移与文件附件"
+   ],
+   "use_cases": [
+    "Web、移动与桌面应用共用同一数据源，按调用方施加不同读写权限",
+    "为多组织构建知识库，保留决策原始出处并追踪事实变更",
+    "为 AI 代理提供受权限约束的检索上下文（文本/向量/图）并记录其工作结果"
+   ]
+  },
+  "sha": "29eba5df5643",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b16fda7c0e1": {
+  "identity": {
+   "one_liner": "基于 MCP 的多智能体编排服务，单二进制加 SQLite 实现持久记忆与智能体通信",
+   "review": "wrai.th 是一个通过 MCP 协议为 AI 智能体提供协作基础设施的 Go 编写的单二进制服务，数据存储于本地 SQLite（启用 FTS5），包含 58 个 MCP 工具。它为 Claude Code、Cursor 等支持 MCP 的客户端提供跨会话持久记忆、智能体间消息传递、嵌套任务和上下文预算裁剪功能，适用于个人开发者与团队（可通过 API key 部署为共享服务器）。",
+   "highlights": [
+    "通过 MCP 协议提供 58 个工具，支持持久记忆（agent/project/global 三级作用域，FTS5 搜索）与智能体间消息传递（5 种寻址模式、P0-P3 优先级、TTL、送达跟踪）",
+    "支持嵌套任务（parent_task_id，最多 3 层，带 roll-up）、上下文预算裁剪（按优先级×相关性×新鲜度评分选取消息子集）",
+    "单二进制运行，数据存储于本地 SQLite 文件，通过 install.sh 或 Go 1.25+ 源码编译安装，支持 agent-relay update 自更新"
+   ],
+   "use_cases": [
+    "使用 Claude Code 等支持 MCP 的客户端运行多个 AI 智能体协作开发，需要跨会话保留智能体记忆与任务状态",
+    "需要智能体间通信与共享项目知识（团队频道、广播、嵌套任务层级）的多智能体工作流",
+    "本地优先部署（无云、无遥测），或通过 API key 与反向代理部署为团队共享服务器"
+   ]
+  },
+  "sha": "5b16fda7c0e1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7b57ef541eb": {
+  "identity": {
+   "one_liner": "面向语音代理与 AI 硬件的单文件记忆系统，检索无需 LLM 调用",
+   "review": "Mem-Mini 是一个用 Python 编写的语音代理记忆系统，数据存储在单个 SQLite 文件中，不依赖向量数据库或服务器。它每 5 轮对话和挂断时在后台提取事实，检索阶段使用本机 embedding 搜索（README 中给出的延迟：200 条记忆约 3 ms，2000 条约 14 ms），每晚运行一次合并与画像重写的 consolidation 流程。适合给语音代理或 AI 硬件项目添加记忆的开发者；嵌入模型默认仅支持英文，其他语言需自行配置多语言模型。",
+   "highlights": [
+    "写入与检索分离：后台提取用户事实，回复前检索仅用本机 embedding 相似度搜索，不插入 LLM 调用",
+    "支持语义、情景、核心、程序四种记忆类型，每晚一次 dream 流程合并重复、失效过时事实并重写用户画像",
+    "单文件部署：每用户一个 SQLite 文件，全部约 700 行 Python 代码（含注释），并提供 Pipecat 示例"
+   ],
+   "use_cases": [
+    "为语音代理在数百毫秒内回复的场景注入用户记忆",
+    "在无服务器、无向量数据库的本地或嵌入式 AI 硬件环境中管理用户记忆",
+    "通过 Pipecat 示例集成到语音流水线中"
+   ]
+  },
+  "sha": "c7b57ef541eb",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80dcb51f4880": {
+  "identity": {
+   "one_liner": "将支付宝 AI 付转换为彩虹易支付协议的网关与订单管理系统",
+   "review": "该项目基于 Node.js 22 与内置 node:sqlite，实现易支付（EPay）协议兼容层，把支付宝 AI 付（alipay.trade.page.pay）转换为 /submit.php、/mapi.php、/api.php 标准接口，供任意支持易支付的系统对接，并提供订单管理、商户管理、退款、对账单下载、异步回调重试与多通道轮询池。要求 Node.js >= 22.5.0，无需原生编译依赖；README 未提及前端框架与部署方式细节。",
+   "highlights": [
+    "实现易支付协议兼容接口（/submit.php、/mapi.php、/api.php），支持 MD5 签名校验与下游指数退避异步回调重试",
+    "集成官方 alipay-sdk v4，包含支付、查单、退款、关单、对账单下载地址查询与 /alipay/notify 验签处理",
+    "提供管理后台：订单检索与趋势图、CSV 导出、商户管理、多通道自动轮询池（顺序/加权/最小当日成交/随机 + 日限额跳过）"
+   ],
+   "use_cases": [
+    "已有支持易支付协议的网站，需要接入支付宝 AI 付作为收款通道",
+    "需要管理多个支付宝通道并按顺序、权重、成交额或随机策略自动轮询分配",
+    "需要对订单、退款、回调日志与离线对账单进行后台化管理与导出"
+   ]
+  },
+  "sha": "80dcb51f4880",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18302bc30646": {
+  "identity": {
+   "one_liner": "开源后端，用 data-lk 标记将静态落地页变为手机可更新的动态站点",
+   "review": "landing-kit 是基于 Express + SQLite 的自托管后端，为静态 HTML 落地页提供内容 API 与管理面板。网页中通过 data-lk-* 属性和一段无依赖脚本读取菜单、价格、营业时间等数据；商户经手机端面板（React + shadcn/ui，含各自品牌样式）更新内容。单一服务器可托管多个客户站点，备份为单个 SQLite 文件加 uploads 目录；联系表单落库并支持 SMTP/Telegram 通知，服务端强制 KVKK 同意。面向维护多个小型商户站点的开发者。",
+   "highlights": [
+    "静态页只需添加 data-lk-* 属性和约 5.5 KB 的无依赖脚本即可从 API 读取数据，API 不可用时保留页面原有静态内容",
+    "每个站点有独立的管理面板，使用该站点的 logo、配色与字体，支持集合（菜单/服务/产品/活动/图库/FAQ 等）的增删、隐藏和拖拽排序",
+    "基于 Docker + docker-compose 部署，提供 /healthz、Caddy 与 systemd 配置示例，以及 node --test 测试集"
+   ],
+   "use_cases": [
+    "为多个小型本地商户（餐馆、理发店等）托管落地页内容，商户通过手机自行更新菜单、活动和联系方式",
+    "为静态页面接入可用的联系表单，消息进入面板并触发邮件或 Telegram 通知",
+    "自由职业者在单台 VPS 上用一套安装维护多个客户站点，用 npm run backup 做数据备份"
+   ]
+  },
+  "sha": "18302bc30646",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

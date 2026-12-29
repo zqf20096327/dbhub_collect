@@ -3517,5 +3517,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bbe3980f7e5e": {
+  "identity": {
+   "one_liner": "自托管 Excalidraw 白板应用，支持实时协作、账户与搜索，数据存于自有 Postgres",
+   "review": "Excaliself 是一个将 Excalidraw 画布封装为自托管应用的工具，提供实时协作、团队与私有空间、文件夹、搜索和回收站，所有绘图存储在用户自己的 Postgres 数据库中。部署采用预构建镜像配合捆绑的 Postgres，启动时自动执行数据库迁移，支持 Docker Compose、Coolify、Railway 等方式，也可从 Excalidraw+ 导入场景。",
+   "highlights": [
+    "提供完整 Excalidraw 编辑器、自动保存、链接分享实时协作（含实时光标与跟随模式），访客与成员均可参与",
+    "内置 MCP 服务器（/api/mcp），Claude、ChatGPT 等客户端可通过 OAuth 或访问令牌查找、创建、修改绘图，更改需点击 Apply 后生效，实例无需 LLM API 密钥",
+    "支持团队共享空间与权限控制、团队图形库、标题及图内文本搜索、回收站 30 天自动清除，以及 Google Workspace、Microsoft Entra ID 或任意 OIDC 单点登录"
+   ],
+   "use_cases": [
+    "需要在自有服务器上保存团队绘图数据并控制访问的场景",
+    "多人通过链接或团队空间实时共同编辑白板图纸",
+    "希望将 AI 客户端接入白板以生成或修改绘图内容的工作流"
+   ]
+  },
+  "sha": "bbe3980f7e5e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "96895ba40965": {
+  "identity": {
+   "one_liner": "源码可用的牙科诊所管理系统，内置可执行多步任务的 AI 助手",
+   "review": "DentalPin 是面向牙科诊所的管理软件，包含患者档案、牙齿图（odontogram）、预约排班、预算/发票/付款及内置 AI Copilot。采用 BSL 1.1 许可，发布四年后转为 Apache 2.0；技术栈为 FastAPI + Nuxt 4 + PostgreSQL，支持 Docker 部署和 OpenAPI 接口。AI 助手通过模块工具注册表执行多步操作，每次调用按用户 RBAC 权限复核，默认对 PHI 做脱敏，写操作需用户确认。",
+   "highlights": [
+    "内置 AI Copilot，可跨患者、排班、预算、付款等模块规划并执行多步任务，写操作需对话中显式确认",
+    "每次工具调用在执行点按调用用户的 RBAC 权限复核，PHI 发送至 LLM 前默认脱敏替换为确定性令牌",
+    "提供 13 种语言界面（含 CI 键位一致性测试），REST API 附 OpenAPI 文档，插件式模块架构与模块间事件总线"
+   ],
+   "use_cases": [
+    "牙科诊所的患者档案、牙齿图、预约排班与治疗目录管理",
+    "治疗预算、发票与部分付款的财务流程跟踪",
+    "通过对话式 AI 助手执行查患者、改预约、记付款、生成日报等多步操作"
+   ]
+  },
+  "sha": "96895ba40965",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "39e0372a69fa": {
+  "identity": {
+   "one_liner": "欧洲2027届科技实习与应届岗位自动聚合目录，Python采集+SQLite+Next.js。",
+   "review": "该项目自动采集欧洲2027招聘周期的实习与新毕业生技术岗位，经分类规则校验后存入 SQLite，通过 Next.js 网站、公开 API、RSS 订阅与 CSV/JSON 下载提供数据。面向在欧洲求职的早期技术人才及需要结构化岗位数据的开发者。采集每三天调度一次，仅收录有明确证据的公开listing，用户本地列表存于浏览器，无账号体系。",
+   "highlights": [
+    "每三天定时采集公开listing，按雇佣类型、资历、招聘周期、发布日期和欧洲地点五项规则做确定性收录判定",
+    "提供免密钥只读公开 API、CSV/JSON 全量导出及可按类型、国家、类别过滤的 RSS/Atom 订阅",
+    "技术栈为 Python 3.12+ 异步采集、SQLite + SQLAlchemy + Alembic 持久化、Next.js/React/TypeScript 前端，配 Pytest、Playwright 与 axe 测试"
+   ],
+   "use_cases": [
+    "在欧洲寻找 2027 招聘周期实习或应届技术岗位的求职者浏览与筛选职位",
+    "将 CSV/JSON 数据集或公开 API 用于电子表格、脚本分析和二次开发",
+    "通过 RSS/Atom 过滤订阅跟踪特定类型、国家或类别的最新岗位"
+   ]
+  },
+  "sha": "39e0372a69fa",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "caf8bc42e5a1": {
+  "identity": {
+   "one_liner": "基于 Nuxt 4 前后端一体的基金持仓追踪与策略分析工具",
+   "review": "这是一个用 Nuxt 4、TypeScript、Drizzle ORM 与 PostgreSQL 构建的基金投资助手，提供持仓管理、盘中估值自算、SSE 实时推送、ECharts 可视化、RSI/MACD 等策略信号及基于 OpenRouter 的 AI 交易功能。运行依赖 PostgreSQL 15+、Redis 7+ 与一个外部 FastAPI 策略服务，估值数据来自腾讯、新浪行情接口。适合需要自部署、管理个人基金持仓并接受 AI 决策参考的用户。MIT 许可证。",
+   "highlights": [
+    "支持持仓增删改、定投计划、基金转换及 QDII-LOF 场内基金，自动计算市值与收益指标",
+    "通过 Nitro 定时任务自算盘中估值（重仓股加权/金价/场内价），并以 SSE 实时推送到前端",
+    "集成 RSI、MACD、布林带、双均线策略信号，提供 PASETO 认证、admin/user 角色与 JSON 数据导入导出"
+   ],
+   "use_cases": [
+    "个人用户自部署系统，追踪基金持仓、查看净值走势与策略信号",
+    "配置每周/每月定投计划，由定时任务自动执行扣款与结算流程",
+    "接入外部行情与策略 API，用于基金估值同步与每日策略分析自动化"
+   ]
+  },
+  "sha": "caf8bc42e5a1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca8452635179": {
+  "identity": {
+   "one_liner": "基于 Rust 构建的免费原生数据库客户端，支持 14 种数据库连接与管理",
+   "review": "DbCat 是一款用 Rust 编写的跨平台数据库图形客户端，运行于 macOS、Windows 和 Linux，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、ClickHouse、DuckDB 等 14 种数据库，并可打开 CSV、JSON、Parquet 文件查询。核心机制包括分页加载、系统钥匙串存储密码、只读连接与写操作确认，还提供 MCP 服务器供 AI 工具集成。该仓库仅托管发布版本与问题跟踪，不含源代码。",
+   "highlights": [
+    "使用 Rust 构建原生界面，不依赖 Electron 或 WebView，数据调用运行于后台线程，每页加载 300 行",
+    "支持 SSH 隧道、SSL/TLS 证书验证，密码仅存储于 macOS Keychain、Windows Credential Manager 或 Linux 系统钥匙环，无遥测",
+    "提供内置 MCP 服务器，可接入 Claude Code、Cursor 等 AI 工具，AI 变更需经用户确认后执行，默认关闭"
+   ],
+   "use_cases": [
+    "在同一客户端中管理多种数据库（关系型、文档型、键值型、宽列型）的日常开发与查询",
+    "连接生产数据库时使用只读连接与写前确认机制降低误操作风险",
+    "从 TablePlus、DBeaver 或 Navicat 导入已有连接配置，包括 SSH 与 TLS 设置"
+   ]
+  },
+  "sha": "ca8452635179",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72f392d0686d": {
+  "identity": {
+   "one_liner": "Rust 实现的多模型图数据库与推理引擎，支持属性图、SQL、RDF/OWL、向量与时序数据。",
+   "review": "Medulla 是一个 Rust 原生的数据库与计算引擎，用于存储和查询属性图、关系表、RDF/OWL 知识、向量、时序、事件、文档与媒体。记录可附带证据、来源、置信度与双时态有效期，支持 OWL 推理、SHACL/ShACL 校验、审计与变更数据捕获。面向构建知识系统、证据型应用与 agent 记忆的团队；可经 pip 嵌入式运行，或以容器部署持久化服务器（当前版本不支持副本部署）。",
+   "highlights": [
+    "单一引擎支持属性图、关系表、RDF、向量、时序、事件、blob 与媒体等多种数据模型",
+    "提供 UQL、SQL、SPARQL、Cypher/Bolt、GraphQL 及类型化原生客户端等查询接口",
+    "支持 OWL 推理、SHACL 与 ShEx 校验，以及声明式证据、来源、置信度与双时态有效期管理"
+   ],
+   "use_cases": [
+    "为 agent 应用提供持久化记忆与上下文知识层",
+    "需要保留证据来源与置信度的知识系统与证据型应用",
+    "通过 pip install medulla 在进程内嵌入式使用，或经 Docker 部署持久化服务器"
+   ]
+  },
+  "sha": "72f392d0686d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1530b770e807": {
+  "identity": {
+   "one_liner": "单二进制 Rust 后端框架，内置数据库、任务队列与确定性故障模拟器",
+   "review": "charpente 将 HTTP 服务、嵌入式数据库、任务队列、定时任务、realtime 与认证编译进一个 Rust 二进制，路由以单事务写入统一日志。其核心特性是 `charpente test --sim` 模拟器：以固定种子注入崩溃、丢包、撕裂写等故障并重复运行检查，失败可按种子复现并自动缩减输入。项目处于技术预览阶段，面向用 Rust 编写应用的开发者与编码代理，需 Rust 1.99+，经 `cargo install charpente-cli` 安装。限制包括单主节点、无分片、无 SQL 接口。",
+   "highlights": [
+    "表、路由、任务与事件均为 Rust 类型，变更破坏路由时表现为编译错误；路由的写入、入队任务与事件作为一条日志记录原子提交",
+    "确定性模拟器以种子驱动崩溃、丢失回复、时钟跳变等故障，每次运行从独立种子出发，失败可重放并缩减至最小输入",
+    "应用代码禁用时钟、随机数与原始 IO，核心通过 trait 依赖磁盘、网络与随机性，区分生产实现与模拟实现"
+   ],
+   "use_cases": [
+    "开发需要事务性写入与后台任务的中小型 Rust 后端服务",
+    "对写入路径进行故障注入测试，检查崩溃恢复、重试与幂等性问题",
+    "为前端生成 TypeScript 客户端，配合单一二进制部署"
+   ]
+  },
+  "sha": "1530b770e807",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c05bbf6e7ec1": {
+  "identity": {
+   "one_liner": "Rust 实现的图+向量+全文混合检索引擎，单事务单查询语言",
+   "review": "CoordiNode 用 Rust 实现单二进制的图数据库、向量数据库与全文检索引擎，通过 OpenCypher 兼容查询在单一事务中混合图遍历、向量相似与 BM25 排序，基于 MVCC 快照隔离，社区版含 Raft 复制。适用于 GraphRAG、反欺诈、推荐等场景。限制包括不支持 Bolt 协议、向量索引须驻内存、社区版不做水平分片；许可证为 AGPL-3.0。",
+   "highlights": [
+    "单条 OpenCypher 查询混合图遍历、HNSW 向量相似（最高 65536 维，支持 SQ8/RaBitQ 压缩）与 BM25 全文检索，作为一个 pipeline 规划执行",
+    "MVCC 快照隔离与 OCC 写冲突检测覆盖边、向量与文本索引；提供 AS OF 时间旅行查询与双时态边",
+    "纯 Rust 无 FFI/JVM/C 依赖，gRPC、REST 与运维端口分列，社区版内置 Raft 复制、follower reads 与 mTLS，另有 crates.io 嵌入式版本 coordinode-embed"
+   ],
+   "use_cases": [
+    "GraphRAG 与知识检索：一条语句内完成知识图谱遍历、向量相似过滤与文本相关性排序",
+    "反欺诈与威胁情报：共享设备图遍历结合行为向量相似，指标关联 MITRE ATT&CK",
+    "替代图+向量+搜索的多库组合栈，用单二进制与单事务模型运行"
+   ]
+  },
+  "sha": "c05bbf6e7ec1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57f6cf92b418": {
+  "identity": {
+   "one_liner": "数据流 top-k 高频项检测算法的等内存对比实验框架",
+   "review": "该项目在 Lichess 国际象棋数据集构成的时间有序流上，以相同内存预算对比 Misra–Gries、Space-Saving、Count Sketch、蓄水池抽样等计数类与 sketch 类算法，并以精确字典计数为基线，另接入 DataSketches、pyprobables 和 Spark 内置近似算法。统一接口 update/topk，固定字节模型换算参数，输出召回率、计数误差、吞吐与内存等指标及图表。需 Python 3.11 与 JDK，全量跑一列约 30–40 分钟。适合流式算法教学实验与复现研究。",
+   "highlights": [
+    "统一 update/topk 接口实现 Misra–Gries、Space-Saving、Count Sketch、蓄水池抽样等算法，并以精确字典计数为基线",
+    "用固定字节模型将内存预算转换为算法参数，预算不足时抛出 BudgetError 跳过运行",
+    "提供 recall@k、相对计数误差、吞吐、tracemalloc/RSS 内存测量，以及 Markdown 报告和 PNG 图表输出"
+   ],
+   "use_cases": [
+    "在真实时间有序数据流上以等内存预算对比 top-k 检测算法",
+    "需要可复现的流式算法实验（配置化运行、随机种子、环境信息与结果日志）",
+    "分析数据列的 Zipf 特征以判断哪些列适合 top-k 任务"
+   ]
+  },
+  "sha": "57f6cf92b418",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

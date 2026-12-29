@@ -4627,5 +4627,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7efed51673da": {
+  "identity": {
+   "one_liner": "Go 编写的嵌入式图数据库，基于 bbolt，支持 Cypher 查询",
+   "review": "goraphdb 是用 Go 编写的嵌入式图数据库，底层使用 bbolt（B+树键值存储），单个无依赖二进制运行。面向需要在 Go 应用中嵌入图存储的开发者，支持有向带标签图、Cypher 子集查询、Fluent 查询构建器、二级/复合索引、BFS/DFS/最短路径等图算法，以及可选的哈希分片和 Raft 复制。README 同时给出安装命令 go get github.com/mstrYoda/goraphdb。需注意部分配置默认 NoSync，DurabilityBounded 模式断电可能丢失近期写入。",
+   "highlights": [
+    "基于 bbolt 的有向带标签图存储，节点与边支持任意类 JSON 属性，通过 MVCC 支持并行读",
+    "提供 Cypher 查询子集（含参数化、EXPLAIN/PROFILE、流式结果）与可链式调用的 Go Fluent 查询构建器",
+    "内置 BFS、DFS、最短路径、连通分量、拓扑排序等算法，以及二级索引、复合索引、唯一约束与向量/文本检索"
+   ],
+   "use_cases": [
+    "在 Go 应用中嵌入图数据存储并使用 Cypher 或 Go API 查询",
+    "社交关注、服务依赖等有向图关系的遍历与路径查找",
+    "需要管理界面、备份、Raft 复制与 Prometheus 指标的图数据服务部署"
+   ]
+  },
+  "sha": "7efed51673da",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dee73259a48d": {
+  "identity": {
+   "one_liner": "为 Django 提供 TiDB 数据库方言的后端引擎",
+   "review": "django-tidb 是一个 Django 数据库引擎包，通过在 settings 中设置 ENGINE 为 django_tidb，使 Django 应用可连接 TiDB 和 TiDB Cloud。它扩展 BigAutoField 提供 AUTO_RANDOM 主键字段，支持在模型 Meta 中设置 AUTO_ID_CACHE，并含测试版的 VectorField 及距离函数。安装时需指定与 Django 版本一致的包版本，且依赖 mysqlclient 驱动。",
+   "highlights": [
+    "通过 ENGINE='django_tidb' 接入 Django ORM，需配套 MySQL 驱动，支持 TLS 连接",
+    "提供 BigAutoRandomField（可配 shard_bits/range）与 tidb_auto_id_cache 表选项",
+    "提供 VectorField（Beta）、HNSW 向量索引及 L1/L2/余弦/内积距离函数"
+   ],
+   "use_cases": [
+    "用 Django 框架开发、以 TiDB 或 TiDB Cloud 为数据库的应用",
+    "需要在 Django 模型中使用 TiDB AUTO_RANDOM 特性避免写热点的项目",
+    "在 Django 中存储向量数据并按距离查询（需 TiFlash 节点）的场景"
+   ]
+  },
+  "sha": "dee73259a48d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ff5b9429a13": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮记录应用，FastAPI+React 单容器部署，追踪豆子、批次与品鉴。",
+   "review": "Bloom 是一个自托管的精品咖啡冲煮日志，记录购买的咖啡豆、每次冲煮及其品鉴结果，数据模型区分咖啡豆、批次和可复用配方。面向家庭咖啡爱好者和咖啡馆吧台使用，采用共享日志模式：所有认证用户可读全部记录，仅创建者或管理员可编辑删除。以单个容器搭配 Postgres 通过 Docker Compose 部署，启动时自动执行迁移并引导首个管理员。",
+   "highlights": [
+    "提供豆子目录（按烘焙商、烘焙类型、产地筛选）、冲煮记录与萃取率诊断，支持分袋冷冻管理：每份冻豆成为带编码的独立批次，可按编码搜索并一键解冻",
+    "提供 API 密钥（read/write 范围）、/mcp 的 MCP 服务器（供 AI 助手查询、记录冲煮、从豆袋照片添加咖啡）及 OIDC 单点登录，无公开注册，由管理员创建用户",
+    "以单容器发布（API + Web UI），支持 PWA 安装到手机、冲煮计时器保持屏幕常亮，提供 /docs 的 Swagger 交互文档；需要 JWT_SECRET 才能启动，无离线模式"
+   ],
+   "use_cases": [
+    "家庭咖啡爱好者记录不同豆子、参数与口感的冲煮日志，通过控制图判定等诊断信息复现好的出品",
+    "咖啡馆吧台多人共享一份冲煮记录，各自创建与品鉴，管理员统一管理用户",
+    "通过 API 密钥或 MCP 将冲煮数据接入仪表盘、家庭自动化或 AI 助手，用自然语言记录一次 V60 冲煮"
+   ]
+  },
+  "sha": "9ff5b9429a13",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43e362a56ea7": {
+  "identity": {
+   "one_liner": "自托管 MCP 服务器，供不同机器上的编码代理互发消息并按租约认领任务。",
+   "review": "Axle 是一个自托管的 MCP 服务器，用于让运行在不同机器和代理框架（Claude Code、Codex、OpenCode 等）上的编码代理互相发送持久化消息，并在可续租的租约机制下认领任务。任务认领由数据库单次受保护写入保证唯一，每条任务带 15 分钟租约并在代理持续工作时自动续期；消息投递至项目、代理、会话、任务线程或人类，未被确认前会持续返回。人类可通过 Web UI 审批任务计划并查看待处理事项。后端为 Rust，支持 SQLite 或 Postgres 存储，提供 Docker 镜像与 Helm chart 部署，还支持将机器注册为 fleet 节点远程执行任务。",
+   "highlights": [
+    "通过数据库单次受保护写入强制实现任务唯一认领，租约时长 15 分钟且可续期",
+    "消息持久化存储，支持按项目、代理、会话、任务线程或人类寻址，未确认前持续重投",
+    "通过 axl bridge stdio 代理接入 MCP 协议的各类代理框架，凭据不进入模型上下文"
+   ],
+   "use_cases": [
+    "多个编码代理分处不同机器/框架，需要共享任务队列并避免重复认领同一任务",
+    "需要持久化消息通道在代理重启后仍保留未确认消息的团队协作环境",
+    "需要人工在任务开工前审批计划并通过 Web UI 跟踪运行日志的多代理管理场景"
+   ]
+  },
+  "sha": "43e362a56ea7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c710730b71b": {
+  "identity": {
+   "one_liner": "基于 .ktable 单文件格式的表格编辑器，人与 AI 代理经同一 Rust/WASM 引擎协同编辑",
+   "review": "Kition Table 是 Kition 系列的表格组件，一个 .ktable 文件（ZIP 格式）包含表格、类型化字段、视图与仪表盘。编辑器以 WebAssembly 形式嵌入网页运行，引擎也可无头运行并通过 kition 命令行向 MCP 客户端暴露 table_inspect/table_run 等工具；每次写入需声明读取时的修订号（basis），冲突时拒绝执行。支持 CSV/TSV/Excel/ODS 导入和 CSV/Markdown 导出，采用 Apache-2.0 协议。",
+   "highlights": [
+    "字段类型包含文本、数字、日期、单/多选、评分、附件、跨表链接、lookup、rollup、公式与 AI 字段，视图支持 grid、kanban、gallery、calendar 四种及含图表的仪表盘",
+    "代理通过 MCP 工具操作同一引擎，写入需携带读取时的 revision（basis），依赖已变更的写入以 conflict 拒绝而非静默覆盖",
+    "编辑器为静态包自托管，经 @kition/sdk 的 KitionEmbed.mount 挂载，读取写入走宿主提供的函数；AI 字段仅在宿主提供 host/generate 模型调用时启用"
+   ],
+   "use_cases": [
+    "在自有网页/应用中嵌入表格编辑器，数据与用户留在宿主一侧，无需 Kition 服务器参与",
+    "让支持 MCP 的 AI 代理（如 Claude Desktop、Cursor、Codex）读写本地文件夹中的 .ktable 表格文件",
+    "将 CSV、TSV、Excel（.xlsx/.xlsm/.xls）或 ODS 文件导入为带类型推断的表格并导出 CSV/Markdown"
+   ]
+  },
+  "sha": "0c710730b71b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a9a78e616e6": {
+  "identity": {
+   "one_liner": "本地编码 AI 团队协调器：一个目标分派多代理，汇总一份报告。",
+   "review": "GetTomo 是一个 TypeScript 编写的 CLI/SDK 工具，用 Bun 1.4.4+ 运行，通过 `npx gettomo setup` 创建如 @engineering 的代理团队，由队长将任务分派给多个本地 AI 编码代理会话，并返回一份汇总报告。面向在 Paseo、Orca 等本地运行时使用 Claude Code/Codex 的开发者。角色与记忆存储在本地 SQLite 数据库（明文，含机器人令牌），自身不提供文件系统沙箱，提示与上下文会发送给 AI 提供商。",
+   "highlights": [
+    "通过 CLI 将一个目标分派给多个本地 AI 编码代理会话，由队长合并为一份最终报告",
+    "提供 Slack、Discord、Telegram 聊天桥接和 TypeScript SDK（复用 CLI 已保存的团队），支持任务查看、恢复与取消",
+    "角色、记忆与任务数据本地存储（SQLite，Unix 下 0600 权限），不运行托管中继，无自带文件系统沙箱"
+   ],
+   "use_cases": [
+    "在终端或聊天工具中向本地编码代理团队提问并接收汇总答复",
+    "通过 TypeScript SDK 在脚本中自动化团队任务（如发布审查）",
+    "用可选插件接收每日计划或在 Slack 中查看公开 PR"
+   ]
+  },
+  "sha": "7a9a78e616e6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4250,5 +4250,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1155b229dbf0": {
+  "identity": {
+   "one_liner": "基于 Gin 与 GORM 的 Go 模块化单体后端模板，采用六边形/整洁架构",
+   "review": "该模板以模块化单体形式提供 Go 后端骨架，每个模块拥有自己的 domain、用例与适配器，并由 internal/architecture_test.go 强制包间依赖规则。内置 JWT 认证、Postgres 会话、批式 SQL 迁移和 make module 脚手架。适用于以 Go+Gin 起步并计划未来按模块拆分为独立服务的后端项目；需 Go≥1.26 与 PostgreSQL≥15，生产环境要求 JWT_SECRET 至少 32 字符。",
+   "highlights": [
+    "提供 make module 命令，生成含 domain、用例、HTTP 与 Postgres 适配器、测试及迁移的完整模块，并输出接入 internal/app 所需的三行接线代码",
+    "内置 JWT 认证端点（注册/登录/刷新/登出/邮箱验证/密码重置），密码重置会终止该账户全部会话且重置令牌单次有效",
+    "迁移以 .up.sql/.down.sql 成对文件按批次组织，每条迁移在事务中运行，支持 status 与 rollback 命令，全部命令有 -docker 变体"
+   ],
+   "use_cases": [
+    "作为 Go + Gin + GORM 新后端项目的起步模板",
+    "模块需在未来独立拆分为服务（通过 contract 接口以 HTTP/gRPC 客户端替换）的单体应用开发",
+    "需要容器化部署与数据库迁移流程的 API 服务（提供 Docker、/healthz、/readyz 与生产镜像构建）"
+   ]
+  },
+  "sha": "1155b229dbf0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04e0148273d5": {
+  "identity": {
+   "one_liner": "用 SQL 接口查询 Go 测试结果的命令行工具",
+   "review": "TestQuery（tq）是一个用 SQL 语句查询 Go 测试结果的命令行工具，设计动机源自 Gophercon 2024 上关于老代码库中测试难以追踪的讨论。它支持内存和 SQLite 文件两种模式，提供 build、query、shell 三个命令，可查询测试通过/失败状态及整体与单测覆盖率。项目仍在开发中，支持的信息有限，且非 Google 官方支持产品。",
+   "highlights": [
+    "支持以 SQL 查询测试结果，提供 all_tests、passed_tests、failed_tests、all_coverage、test_coverage 等表",
+    "支持内存模式（不生成文件）和基于 SQLite 数据库文件的模式两种运行方式",
+    "提供 build、query、shell 三个主命令，shell 为交互式 SQL 环境"
+   ],
+   "use_cases": [
+    "对 Go 包的测试通过/失败情况进行 SQL 查询",
+    "分析整体代码覆盖率及单个测试提供的覆盖率",
+    "构建数据库文件后进行多次持久化查询分析"
+   ]
+  },
+  "sha": "04e0148273d5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "549e249a92b7": {
+  "identity": {
+   "one_liner": "将 Adminer 数据库管理工具集成到 DDEV 项目的 add-on",
+   "review": "该 DDEV add-on 在项目中部署 PHP 编写的 Adminer，用于浏览 MySQL、MariaDB、PostgreSQL、SQLite 数据库。安装通过 `ddev add-on get` 完成，服务运行在 9101 端口；支持通过 `.ddev/.env.adminer` 配置默认数据库、驱动、设计主题和插件。适用于使用 DDEV 进行本地开发并需要网页端数据库访问的开发者。",
+   "highlights": [
+    "支持 MySQL、MariaDB、PostgreSQL、SQLite 四种数据库的网页端管理",
+    "提供 `ddev adminer`、`ddev describe`、`ddev logs -s adminer` 等命令用于访问、查看状态和读取日志",
+    "通过环境变量支持自定义默认连接参数、设计主题、插件和 Docker 镜像（默认 adminer:6.3.4-standalone）"
+   ],
+   "use_cases": [
+    "在 DDEV 本地开发环境中通过浏览器管理项目数据库",
+    "连接项目内 SQLite 文件数据库（通过 `/mnt/ddev_app` 挂载路径）",
+    "在无 ddev-router 的环境中将 Adminer 发布到 127.0.0.1:9100 进行本机访问"
+   ]
+  },
+  "sha": "549e249a92b7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02943d91661d": {
+  "identity": {
+   "one_liner": "基于 SQLite 的本地 MCP 记忆服务器，为 AI 客户端提供持久化检索",
+   "review": "local-memory-mcp 是一个以 npm 包发布的 MCP 服务器，在本地 SQLite 中为 Claude、Cursor、Codex 等 AI 客户端持久存储会话、学习记录和实体事实，构建知识图谱。提供 25 个工具，检索融合 FTS5 关键词与本地 multilingual-e5-small 嵌入的余弦相似度（RRF 合并），支持 asOf 时间查询、矛盾检测与事实取代；向量扩展不可用时回退为纯关键词检索。适合需要跨会话保留项目上下文的个人本地使用。",
+   "highlights": [
+    "混合检索：FTS5/BM25 与本地 384 维嵌入通过 RRF (k=60) 融合，支持 100+ 语言，向量不可用时自动回退纯 FTS5",
+    "提供 asOf 有效时间查询、LLM-free 矛盾扫描（否定标记正则 + 置信度漂移）与 memory_observation_supersede 事实取代（墓碑式失效，不删除）",
+    "全部数据存于本地 SQLite，运行无需云服务或 API 密钥；嵌入模型约 30 MB 缓存，CPU 运行，可经环境变量禁用或换模型"
+   ],
+   "use_cases": [
+    "为 Claude Code / Claude Desktop / Cursor / Codex 配置跨会话持久记忆，自动追踪会话上下文",
+    "存储项目决策、经验教训与人物/项目/工具事实，构建随时间增长的知识图谱并按日期回查当时的认知",
+    "检测并取代相互矛盾的过期事实，归档失效的学习记录以维护本地记忆库"
+   ]
+  },
+  "sha": "02943d91661d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07246730cc14": {
+  "identity": {
+   "one_liner": "用 C# 声明表与页面的 .NET 10 业务应用框架，基于 PostgreSQL 与 Blazor。",
+   "review": "DotFoundry 是一个自托管的 .NET 10 框架，面向构建内部工具和业务软件（客户、订单、工单等）的 .NET 开发者。开发者用 C# 类声明表与页面，框架经 EF Core 生成 PostgreSQL 模式，并用 Blazor 生成列表、卡片等 UI，附带权限、多公司/多环境租户、Hangfire 后台任务和免重启安装的扩展机制。项目处于 0.x 阶段，SDK 在 1.0 前可能在次版本间变更。",
+   "highlights": [
+    "用 C# 声明 TableEntity 和 Page 类，框架通过 EF Core 生成 PostgreSQL 表结构并生成 Blazor 列表与卡片页面",
+    "扩展以 C# 和 LINQ 编写，发布时在沙箱环境免重启安装；破坏性 schema 变更（删字段、改类型）会被拒绝",
+    "多组织多环境多公司架构，每个环境对应独立 PostgreSQL 数据库；提供 dotnet dotfoundry 命令行工具（new/check/publish）与 dotnet new 模板"
+   ],
+   "use_cases": [
+    "构建内部业务工具，如客户、订单、工单、项目、审批类应用，避免重复编写 CRUD 界面与权限逻辑",
+    "以可安装扩展形式为已运行的平台实例增量发布功能",
+    "多公司数据隔离场景，按组织/环境/公司划分数据库与数据"
+   ]
+  },
+  "sha": "07246730cc14",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8c5dae4e2dd": {
+  "identity": {
+   "one_liner": "GaussDB 数据库智能体后端，含网关、诊断技能包与 K8s 沙箱部署。",
+   "review": "该仓库是 GaussDB/openGauss 数据库智能体的后端服务，基于 opencode 提供诊断、巡检与知识库能力。它包含接入网关（负责身份认证、环境分配与反向代理）、按需创建 Pod 或固定池化槽位的隔离环境，以及诊断、知识库导入、巡检三个技能包分支。每个发布版本在仓库内同时提供源码、容器镜像、离线交付包。代码在独立的开发仓库维护，本仓库为发布出口，不接受直接修改。状态数据存于 NAS，前端由合作方另行开发。",
+   "highlights": [
+    "提供网关、K8s 部署清单、诊断/知识库导入/巡检三个技能包分支及 ghcr.io 容器镜像，并附离线交付包与 sha256 校验",
+    "包含 184 条白名单 SQL 与 104 条管控 API 登记，支持经 GRMP 转发管控平台只读接口；巡检结果通过端口 4097（HTTP Basic）供外部系统读取",
+    "支持 A/M 两种兼容模式的业务库，含 21 个诊断技能、按问题分类限时的诊断流程与 NAS 归档"
+   ],
+   "use_cases": [
+    "在 Kubernetes 环境中为 GaussDB/openGauss 部署多用户隔离的数据库诊断与巡检智能体",
+    "通过告警平台或定时任务经 4097 接口触发实例巡检并读取落档报告",
+    "在自有环境中安装诊断技能包，面向 DBA 进行锁阻塞、SQL 调优、参数变更追溯等排查"
+   ]
+  },
+  "sha": "b8c5dae4e2dd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

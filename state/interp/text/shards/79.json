@@ -4358,5 +4358,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bbc8c7c987b9": {
+  "identity": {
+   "one_liner": "为 DeepSeek Harness 提供跨会话记忆的七层 SQLite 存储插件",
+   "review": "meow-memory 是 DSH 宿主的记忆插件，用 SQLite 按七层（soul/user/project/fact/lesson/topic/rules）存记忆，每条带关键词，经 BM25 检索后按轮次注入上下文；支持窗口空闲满 3 小时的自动 dream 整理与 /dream 手动触发。面向使用 dsh web 的用户，通过一条命令安装，仅依赖 node:sqlite 与 esbuild 产物，当前支持 dsh 0.1.5 并向下兼容旧版。许可为非 OSI 标准的 MITNC-1.0，限制 Anthropic 及关联方使用。",
+   "highlights": [
+    "七层记忆各一张 SQLite 表，写入自动去重合并，检索基于条目关键词结合 BM25 与近期权重，支持 level/project/status/days 过滤",
+    "首轮以独立 plugin snapshot 消息注入长期记忆块，不改写用户 prompt；压缩后自动重注入记忆快照与本会话查阅/写入内容",
+    "窗口空闲 ≥3 小时可按三轮 dream 整理，峰时（默认北京时间 09:00–12:00、14:00–18:00）抑制触发，另有 /dream 命令手动触发"
+   ],
+   "use_cases": [
+    "需要 AI 跨会话保留用户偏好、项目信息、教训与规则的 DSH 长期对话场景",
+    "多项目管理中按当前 project 锚定检索记忆、避免全局信息干扰闲聊",
+    "API 峰时之外的空闲时段自动整理记忆，或在单任务长链路（≥7 工具 step）后反思写入记忆"
+   ]
+  },
+  "sha": "bbc8c7c987b9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c2b0b04d8c5": {
+  "identity": {
+   "one_liner": "基于 PHP/Laravel 的开源自托管无代码 Web 数据库，用于搭建业务应用",
+   "review": "Exment 是一个开源的 Web 数据库系统，用户在界面上配置自定义表格、列、表单和多种视图（列表、汇总、日历、看板、甘特图），无需编程即可搭建业务应用，并提供可视化审批流、REST API、MCP 服务、插件机制及文件共享等功能。面向业务团队，数据保存在自托管服务器上。运行环境要求 PHP 8.2+、MySQL/MariaDB、Laravel 12，通过 composer 安装；README 另指出有 AI-OCR 与 AI 聊天机器人等相关服务。",
+   "highlights": [
+    "在界面上创建自定义表格、列、表单及列表/汇总/日历/看板/甘特图视图，并提供可视化设计器绘制审批流",
+    "提供 REST API、API 密钥与 MCP 服务，支持通过插件扩展，官方附带项目管理、群件、支持台等可按需启用的插件",
+    "支持 SSO（SAML/LDAP/OAuth）、双因素认证、通知（邮件/Slack/Teams/LINE）、PDF/Excel 输出及备份恢复"
+   ],
+   "use_cases": [
+    "将分散在 Excel 表格中的客户、商机、需求等信息集中管理",
+    "在自建服务器或共享主机上搭建带审批流的业务应用",
+    "通过 REST API/MCP 将业务数据接入其他系统或 AI 工具"
+   ]
+  },
+  "sha": "5c2b0b04d8c5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5cd7ee8ee3f2": {
+  "identity": {
+   "one_liner": "为 AI 提供持久化记忆的开源基座，以 MCP 服务器、HTTP API 和 CLI 三种形式运行。",
+   "review": "ai-memory 是一个 Apache-2.0 许可的 AI 持久化记忆基座，面向支持 MCP 的 AI 助手与自主代理集群，可通过 MCP 服务器、HTTP API 和 CLI 访问。它由单一 Rust 代码库提供两种部署拓扑：单机 SQLite（含 FTS5、HNSW、可选 SQLCipher 加密）以及 PostgreSQL + Apache AGE + pgvector 的多节点联邦方案。安装途径包括 crates.io、Homebrew、Docker、PyPI 和 npm。",
+   "highlights": [
+    "提供 MCP 服务器、HTTP API 与 CLI 三种接入方式，兼容任意支持 MCP 的客户端",
+    "单一 Rust 二进制，支持 SQLite + FTS5 + HNSW 本地部署与 PostgreSQL + Apache AGE + pgvector 企业部署两种拓扑",
+    "本地模式含可选 SQLCipher/静态加密与按记录加密擦除；企业模式含 3 腿 TLS、mTLS 指纹允许列表与 25 项 doctor 姿态检查"
+   ],
+   "use_cases": [
+    "为单开发者的本地 AI 助手提供笔记本上的零配置持久化记忆",
+    "为自主 AI 代理/多节点集群提供多区域数据层与安全姿态配置",
+    "作为边缘设备、隔离（air-gapped）环境中的本地记忆存储"
+   ]
+  },
+  "sha": "5cd7ee8ee3f2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be510f2470fd": {
+  "identity": {
+   "one_liner": "自托管的 LLM 对话知识管理 Web 应用，基于 Markdown 记忆、版本化与全文搜索。",
+   "review": "recuerd0 是一个可自托管的 Rails Web 应用，用于存储和管理从 AI 对话中提取的知识，以 Markdown 记忆为单位组织到工作区，支持版本化、FTS5 全文搜索和带 Bearer 认证的 REST API，供个人或团队构建跨会话的持久知识库。技术栈为 Ruby 4.1 + Rails 8.1 + SQLite，遵循 One Person Framework 思路，不依赖 Node.js、Redis 或外部服务，提供 Docker 部署及单租户/多租户两种运行模式。",
+   "highlights": [
+    "记忆支持版本管理，可从任意版本分支、比较历史并合并",
+    "基于 SQLite FTS5 的全文搜索，支持 AND/OR/NOT、短语匹配与列过滤",
+    "提供完整 CRUD 的 REST API，使用 Bearer Token 认证，含只读和完全访问两级权限"
+   ],
+   "use_cases": [
+    "将 LLM 对话中的上下文与结论沉淀为可检索、可版本化的个人知识库",
+    "团队通过多租户模式和多用户角色共同维护 AI 交互产生的知识内容",
+    "通过 REST API 将记忆库以编程方式接入其他工具或工作流"
+   ]
+  },
+  "sha": "be510f2470fd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fcfbe8485cd2": {
+  "identity": {
+   "one_liner": "基于 LangGraph 的电商退款客服 Agent，LLM 提议、确定性策略引擎裁决",
+   "review": "该项目实现一个处理电商退款的客服 Agent：LLM 通过 LangGraph ReAct 循环调用工具提议决策，但 issue_refund 工具会独立重跑确定性策略引擎后才写入退款记录。面向需要可控退款流程的电商团队，提供 FastAPI 后端、React 聊天与管理台界面，配套 Opik 评测、promptfoo 红队与 Locust 压测脚本，支持 Docker Compose 一键启动及多种 LLM 提供商切换。",
+   "highlights": [
+    "退款批准由确定性策略引擎在工具内独立复核，策略规则（最终 sale 商品不退、超 500 美元需人工、30 天窗口等）以 Markdown 定义并由 Python 引擎执行",
+    "客户身份取自 JWT 而非对话内容，订单查询与退款操作均限定于本人订单",
+    "每个推理事件持久化并经 Redis pub/sub 通过 SSE 实时推送至管理台；支持 Gemini/OpenAI/Anthropic/OpenAI 兼容代理与故障转移"
+   ],
+   "use_cases": [
+    "需要将 LLM 客服接入退款/交易类决策且要求确定性规则把关的场景",
+    "研究 Agent 安全防护（提示注入防御、工具门控、红队评测）的学习与参考",
+    "基于 LangGraph + FastAPI + Kubernetes 搭建可水平扩展的客服 Agent 原型"
+   ]
+  },
+  "sha": "fcfbe8485cd2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8cfd3e22407": {
+  "identity": {
+   "one_liner": "本地无限画布，用于与 AI 编码代理迭代 UI 设计评审",
+   "review": "Pinboard 是一个本地运行的 UI 评审画布，面向与 AI 编码代理（如 Claude Code、Codex、Antigravity）协作的开发者。工作流为：代理上传截图到本地服务器（localhost:4789），用户在画布上放置编号图钉或区域高亮框并提交评论，代理读取精确坐标和自动裁剪的特写 PNG 修改代码，并将新版本堆叠到同一卡片上形成 v1→v2 修订历史，附 git commit SHA。数据存储于 Node 24+ 内置的 node:sqlite，无需原生编译或外部数据库；预览缓存位于 ~/.pinboard/previews/。",
+   "highlights": [
+    "提供图钉、区域高亮框和自动裁剪特写 PNG（含精确坐标），视频图钉自动记录 [M:SS] 时间戳",
+    "支持多屏幕画布与修订历史，可在同一卡片堆叠 v1→v2→v3 并记录 git commit SHA，支持 Before/Latest 并排对比（Shift+C）",
+    "零运行时依赖：使用 Node 24+ 内置 node:sqlite（WAL 模式）和纯 JS PNG 裁剪，通过 pinboard CLI 上传、批量导入、读取和回复评论"
+   ],
+   "use_cases": [
+    "单人开发者在本地画布上比较多个屏幕、桌面/移动视口和明暗主题的 UI 设计方向",
+    "通过与 Claude Code、Antigravity 或任意 CLI 代理的循环工作流提交视觉评论并让代理修复代码",
+    "对代理可捕获的任意内容（Web 应用、移动模拟器、桌面应用、MP4/WebM 录屏、GIF、设计稿）进行标注评审"
+   ]
+  },
+  "sha": "b8cfd3e22407",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0afd3494ddcb": {
+  "identity": {
+   "one_liner": "基于 Node.js、Three.js 与 Excalidraw 的大学数学自学与小组协作平台",
+   "review": "数理千知是一个面向高校学生的开源数学学习平台，以课程和章节组织资料库、三维课程星图、可编辑函数绘图画板、悬赏问答社区、选句批注和题库复盘。浏览器端用 Vite/MathJax/Excalidraw，服务端用 Node.js 和 SQLite。适合小组共用讲义与共同推演；共建按画板整版同步，不支持多人逐笔合并。开源版不含正式站课程原文与真实题库，代码按 AGPL-3.0-only 发布。",
+   "highlights": [
+    "提供资料库、课程星图、函数与曲面绘图、画板共建、悬赏问答、选句批注与题库错题复盘等功能",
+    "保存图形时保留表达式、坐标范围和构造参数，重新打开可从参数重建并继续编辑；批注按资料版本、段落指纹与选区偏移定位原文",
+    "画板保存采用版本检查机制，过期写入返回冲突，客户端保留本地草稿"
+   ],
+   "use_cases": [
+    "按课程检索讲义与习题，在原文旁记录私人批注或发起共享讨论",
+    "小组在共享画板上绘制、编辑函数、曲面与几何图形并验证推导",
+    "通过悬赏协作征集不同解法，配合随机练习与错题收藏复习章节内容"
+   ]
+  },
+  "sha": "0afd3494ddcb",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95d95d87c7e5": {
+  "identity": {
+   "one_liner": "离线优先的私人日记 PWA，基于 Vue 3 与 Firebase 构建",
+   "review": "Tidbits 是一款可安装的 PWA，用于记录日常小事：笔记、对话、照片、地点与标签，支持离线读写，联网后通过用户自己的 Firebase 项目同步。数据按用户 ID 隔离并依赖 Firestore 安全规则保护，但未端到端加密，项目管理者可在控制台读取内容。部署需 Node.js 与免费 Firebase 项目。",
+   "highlights": [
+    "支持离线读写，恢复联网后通过 Firebase Firestore 同步",
+    "图片上传前在本地压缩并去除位置信息，支持长截图",
+    "提供 JSON 导出、Gmail 草稿导入、可选 4 位 PIN 应用锁与月度热力图"
+   ],
+   "use_cases": [
+    "用手机随时记录对话片段、地点、时段与标签等生活小事",
+    "希望数据同步到自有 Firebase 项目、由自己托管的个人用户",
+    "无网络环境下仍需读写并离线保留日记内容"
+   ]
+  },
+  "sha": "95d95d87c7e5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

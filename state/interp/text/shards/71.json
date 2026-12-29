@@ -4408,5 +4408,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "da82853c5da8": {
+  "identity": {
+   "one_liner": "轻量级跨平台数据库客户端，支持 100+ 数据库，含桌面端、Docker、CLI 与内置 AI 助手",
+   "review": "DBX 是一个约 25 MB 的数据库管理工具，无需 Java 或内置 Chromium，通过桌面端（macOS/Windows/Linux）、Docker 和 CLI 运行。它支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，并提供 SQL 编辑器、数据网格、模式工具、AI SQL 助手和 MCP 协议接入。除数据库外还提供 Kafka、RabbitMQ 等消息队列和中间件控制台，插件可通过内置商店安装并使用 Go/TypeScript SDK 开发。适合需要在一个工具中管理多类数据库的开发者和 DBA。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、ClickHouse、达梦等 100+ 数据库，通过 agent 配置可扩展至 H2、Snowflake、Hive 等更多数据源",
+    "提供查询编辑器（语法高亮、自动补全、格式化、历史记录）、虚拟滚动数据网格、模式浏览器、ER 图、模式对比和执行计划等工具",
+    "内置 AI SQL 助手可生成、解释和优化 SQL，并支持通过 MCP 协议供 Claude Code、Cursor 等 AI 代理访问数据库连接"
+   ],
+   "use_cases": [
+    "需要在同一客户端中连接多种关系型、NoSQL 及国产数据库的开发者或运维人员",
+    "通过 Docker 自托管为团队提供 Web 访问的数据库管理入口",
+    "希望让 AI 编程代理通过 MCP 查询已有数据库连接的使用场景"
+   ]
+  },
+  "sha": "da82853c5da8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "001ab0aa9f58": {
+  "identity": {
+   "one_liner": "面向多租户 SaaS 的 React 全栈模板，含认证、组织与订阅计费。",
+   "review": "这是一个从模板生成项目的全栈 React 起步套件，面向构建多租户 SaaS 的开发者，内置邮箱码/通行密钥/Google 登录、组织成员与角色管理、Stripe 订阅计费。技术栈为 TypeScript、tRPC、Drizzle ORM、Hono、Neon PostgreSQL，部署在 Cloudflare Workers 上。运行需要 Bun v1.4+ 与 PostgreSQL，通过 `bun run setup` 完成初始化。每个 Git worktree 拥有独立数据库、端口和登录会话，可并行运行 AI 编码代理。",
+   "highlights": [
+    "通过 Better Auth 提供邮箱验证码、通行密钥和 Google OAuth 登录，支持组织切换、成员邀请及 owner/admin/member 角色管理",
+    "端到端类型化：Drizzle 为数据库查询提供类型，React 应用从 tRPC 路由推断 API 类型，无需生成客户端",
+    "每个 Git worktree 获得独立数据库与端口，并通过 AGENTS.md 为编码代理提供项目命令与约定；测试使用进程内 PostgreSQL，GitHub Actions 在真实浏览器中运行注册、组织和邀请流程"
+   ],
+   "use_cases": [
+    "从模板快速生成包含登录、组织和 Stripe 订阅的多租户 SaaS 项目",
+    "使用 Git worktree 隔离数据库和端口，并行运行多个 AI 编码代理开发",
+    "以 monorepo 结构将营销站点（Astro）、React SPA 与 API 分别部署为 Cloudflare Workers"
+   ]
+  },
+  "sha": "001ab0aa9f58",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1da9d1803614": {
+  "identity": {
+   "one_liner": "Rust 编写的个人 Agent Runtime，通过 ACP/模型引擎运行并持久化 Task 状态。",
+   "review": "octog 是用 Rust 实现的 Agent Runtime，负责 agent 运行的生命周期、权限、资源锁、人工审批、状态持久化与崩溃恢复；agent 能力来自可插拔的 ACP Engine（如 Claude Code、Codex CLI 进程）或 ModelProviderEngine。状态存于 SQLite，通过 HTTP API 调用，配置仅靠 OCTOG_* 环境变量。目前无预编译二进制，需 Rust 1.95.0 从源码构建，项目状态为 unreleased，且服务默认无认证与 TLS，仅限本地回环使用。",
+   "highlights": [
+    "提供 ACP 与 ModelProvider 两类可插拔 Engine，通过环境变量为交互/后台双轨道选择首选与回退 Engine",
+    "Task 状态、事件与 outbox 在 SQLite 单事务中提交，崩溃后 Executing 记录转为 Unknown 并交由人工处理，不自动重试",
+    "提供 HTTP Task 生命周期 API、JSON Schema、Watchdog SSE 事件流与本地 Inbox，附 octog-supervisor 执行一次有界升级与回滚"
+   ],
+   "use_cases": [
+    "需要持久化 Task 状态、审批与崩溃恢复的 agent 运行环境",
+    "通过 ACP 接入 Claude Code、Codex CLI 等外部 agent 进程，或经 openai/openai-compatible 端点直接调用模型",
+    "本地部署并对 agent 升级做有界验证与条件回滚"
+   ]
+  },
+  "sha": "1da9d1803614",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "683a24245749": {
+  "identity": {
+   "one_liner": "自托管开源考勤与排班应用，内置德国劳动法合规校验",
+   "review": "Soll 是一个自托管的考勤记录与排班 Web 应用，面向 2–50 名员工的小型企业。它围绕德国劳动法院裁决（BAG 1 ABR 22/21）及 ArbZG、MiLoG 等法规实现工时校验，每次打卡写入审计哈希链以实现 GoBD 月度结账，并支持 DATEV 工资导出。以单容器运行于 SQLite，提供多语言界面、PWA 离线打卡和 REST API。",
+   "highlights": [
+    "通过 Web、PWA（支持离线）或共享平板终端打卡，终端支持 PIN、二维码、NFC 卡和 USB 读写器",
+    "按 ArbZG 等法规条款校验最高工时、休息时间、夜间/周日工作、最低工资、未成年人及孕产保护",
+    "每次写操作接入审计哈希链，月度结账后锁定，工时单 PDF 含校验值；支持导出 DATEV（LODAS 与 Lohn und Gehalt）"
+   ],
+   "use_cases": [
+    "需按德国法律记录员工上下班时间的德国小型企业自托管部署",
+    "项目制企业记录客户项目的工时并导出至 DATEV 工资系统",
+    "用共享平板终端在入口处替代打卡钟的场景"
+   ]
+  },
+  "sha": "683a24245749",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e7689f0fff9e": {
+  "identity": {
+   "one_liner": "基于 SQLite FTS5 的 Antigravity 纯本地跨对话长期记忆插件",
+   "review": "Cat Memory 是一个面向 Google Antigravity 的跨对话长期记忆插件，用 Python 标准库实现，不依赖第三方包或云端服务。它以 SQLite + FTS5 存储检索记忆，内置中文 Bigram 分词与英文词项索引，并通过 Stdio MCP Server（remember/recall 等 5 个工具）供 Codex、Claude Code 等客户端共享同一记忆库。依赖 Python 3.9+，通过 install.py 安装。",
+   "highlights": [
+    "SQLite + FTS5 实现中英文检索，含中文双字分词、英文词项索引与标签反查，无需 jieba 或向量服务",
+    "提供 Stdio MCP Server，包含 remember、recall、list_memories、forget、pin_memory 5 个工具",
+    "配置 SessionStart 与 PreInvocation Hooks，在新会话注入常驻记忆并按话题检索相关历史记忆"
+   ],
+   "use_cases": [
+    "在 Antigravity 中跨对话保留并自动注入用户偏好等长期记忆",
+    "让 Codex、Claude Code 等支持 Stdio MCP 的本地客户端与 Antigravity 共享同一份记忆库",
+    "在无网络或不愿数据出本机的环境中管理 Agent 记忆数据"
+   ]
+  },
+  "sha": "e7689f0fff9e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

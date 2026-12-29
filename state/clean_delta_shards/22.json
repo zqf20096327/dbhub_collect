@@ -49939,5 +49939,282 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "538d6bc640b8+2": {
+  "fn": "obywans/verbatix-corporate-intelligence",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Public registry data is ingested live from the GLEIF API (LEI records, direct and ultimate parent relationships, reporting exceptions) and from official company registers (see \"Sources\"). Nothing is seeded with invented data."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     " Verbatix Corporate Intelligence: an investigation with claims, evidence and risks "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    24,
+    9,
+    24
+   ],
+   [
+    "replace",
+    24,
+    33,
+    24,
+    25,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    48,
+    25,
+    40
+   ],
+   [
+    "replace",
+    48,
+    49,
+    40,
+    41,
+    [
+     "|Source|What it gives|Access|Terms|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    41,
+    42
+   ],
+   [
+    "replace",
+    50,
+    53,
+    42,
+    45,
+    [
+     "|GLEIF API|LEI records, parent relationships|No key|See the GLEIF terms of use|",
+     "|CZ ARES (Ministerstvo financi), `ares.gov.cz`|Company by ICO, search by name|No key, no registration|Licence not verified. Rate limit: a third-party developer page that says it is not the official ARES (`ares.cz`) reports that the operator's terms allow limiting a user above 500 queries per minute, with no daily cap, and name repeated identical queries, many parallel automated queries and multi-IP circumvention as grounds. The official terms page could not be read (JavaScript page), so this is not verified|",
+     "|PL KRS Open API (Ministerstwo Sprawiedliwosci), `api-krs.ms.gov.pl`|Current extract by KRS number only (no search by name)|No key|The dataset record on dane.gov.pl (published by the Ministerstwo Sprawiedliwosci, read through `api.dane.gov.pl` on 2026-12-14) says: \"API nie wymaga tokenu i nie posiada limitów pobrań. Dane udostępniane są w domenie publicznej.\" (the API needs no token and has no download limits; the data is in the public domain). Its licence field reads CC0 1.0. The page `prs.ms.gov.pl/krs/openApi` could not be read (JavaScript page), so terms there are not verified|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    136,
+    45,
+    128
+   ],
+   [
+    "replace",
+    136,
+    137,
+    128,
+    129,
+    [
+     "|Platform|What was checked|Result|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    129,
+    130
+   ],
+   [
+    "replace",
+    138,
+    146,
+    130,
+    138,
+    [
+     "|Ubuntu 24.04 on x86_64 and on arm64 (GitHub Actions)|Install, ruff, OpenAPI smoke test, full test suite on PostgreSQL|Pass|",
+     "|Ubuntu 22.04 and 26.04 (GitHub Actions)|Install, ruff, OpenAPI smoke test, no database|Pass|",
+     "|Windows Server 2022 and 2025 (GitHub Actions)|Install, ruff, OpenAPI smoke test, no database|Pass|",
+     "|macOS 15 and 26 on arm64, macOS 15 on Intel (GitHub Actions; macOS 15 on arm64 runs weekly, macOS 26 was checked on 2026-12-14 only)|Install, ruff, OpenAPI smoke test, no database|Pass|",
+     "|macOS arm64 (local)|Full test suite, Docker Compose stack, MCP server over stdio|Pass|",
+     "|Docker image, linux/amd64 and linux/arm64|Built and published to ghcr.io by CI. The manifest was read without a login.|Pass|",
+     "|Docker image, linux/amd64, run on an x86_64 Ubuntu 26.04 host|Pulled from ghcr.io and started with docker-compose.image.yml: health, OpenAPI version, login, wrong password, protected route with and without token, MCP SDK import|Pass|",
+     "|Windows 11 Pro (native, Intel N100 mini PC, no Docker)|Python 3.12.10 and PostgreSQL 16.11: install, ruff, full test suite (46 passed), migration, `uvicorn`, health, OpenAPI, login, wrong password, protected route with and without token|Pass|"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    165,
+    138,
+    157
+   ],
+   [
+    "replace",
+    165,
+    174,
+    157,
+    158,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    180,
+    158,
+    164
+   ],
+   [
+    "replace",
+    180,
+    181,
+    164,
+    165,
+    [
+     "|Variable|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    165,
+    166
+   ],
+   [
+    "replace",
+    182,
+    190,
+    166,
+    174,
+    [
+     "|`DATABASE_URL`|SQLAlchemy URL, `postgresql+psycopg://...` (set by compose)|",
+     "|`SECRET_KEY`|JWT signing key, at least 32 characters; the placeholder value is rejected|",
+     "|`ACCESS_TOKEN_MINUTES`|Token lifetime, default 60|",
+     "|`BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD`|Optional first admin|",
+     "|`GLEIF_BASE_URL`|Default `https://api.gleif.org/api/v1`|",
+     "|`ARES_BASE_URL`, `KRS_BASE_URL`|Czech ARES and Polish KRS endpoints; defaults in `.env.example`|",
+     "|`ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`|Optional AI summary. Enabled only when both are set|",
+     "|`LOG_LEVEL`|Default INFO. Logs are JSON, one object per line|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    195,
+    174,
+    179
+   ],
+   [
+    "replace",
+    195,
+    196,
+    179,
+    180,
+    [
+     "|Method and path|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    180,
+    181
+   ],
+   [
+    "replace",
+    197,
+    213,
+    181,
+    197,
+    [
+     "|`POST /api/auth/login`, `GET /api/auth/me`|Sign in, current user|",
+     "|`POST/GET /api/users`|Admin: create and list users|",
+     "|`POST/GET /api/entities`, `GET /api/entities/{id}`|Entities. Create returns 409 on a probable duplicate unless `force=true`|",
+     "|`GET /api/entities/search?q=`, `POST /api/entities/resolve`|Fuzzy search and entity resolution with score and match/candidate decision|",
+     "|`POST /api/ownerships`, `GET /api/entities/{id}/ownerships`|Ownership links|",
+     "|`POST/GET /api/investigations`, `GET /api/investigations/{id}/audit`|Investigations and their audit trail|",
+     "|`POST/GET /api/investigations/{id}/documents`|Upload PDF or text (10 MB max), text is extracted and stored|",
+     "|`POST/GET /api/investigations/{id}/evidence`|Evidence items|",
+     "|`POST/GET /api/investigations/{id}/claims`, `PATCH /api/claims/{id}`|Claims and status changes|",
+     "|`POST/GET /api/investigations/{id}/risks`|Risk signals (evidence required)|",
+     "|`GET /api/gleif/search?name=`|Live GLEIF search, nothing stored|",
+     "|`GET /api/registry/{country}/search?name=`|Live registry search (CZ only), nothing stored. Other supported countries answer 422|",
+     "|`POST /api/investigations/{id}/ingest/registry`|Body `{\"country\": \"CZ\", \"registration_id\": \"00177041\"}`; stores entity, evidence, claims, risk. Unsupported country: 422|",
+     "|`POST /api/investigations/{id}/ingest/gleif`|Body `{\"lei\": \"...\"}` or `{\"name\": \"...\"}`; stores entities, evidence, claims, ownership, risks|",
+     "|`POST/GET /api/investigations/{id}/reports`, `GET /api/reports/{id}`, `GET /api/reports/{id}/html`|Generate and read reports|",
+     "|`POST /api/reports/{id}/approve`|Human approval (analyst or admin)|"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    258,
+    197,
+    242
+   ],
+   [
+    "replace",
+    258,
+    265,
+    242,
+    243,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    243,
+    244
+   ],
+   [
+    "replace",
+    266,
+    270,
+    244,
+    245,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

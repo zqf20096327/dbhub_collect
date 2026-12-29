@@ -4754,5 +4754,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5a32ee46c6f6": {
+  "identity": {
+   "one_liner": "Rust 编写的命令行数据加载工具，用 YAML 描述源并以单可执行文件运行 ETL/ELT。",
+   "review": "Clyote 是一个 Rust 命令行工具，将 API、数据库和文件中的数据加载到用户自有的存储或仓库，支持增量读取和变更捕获（CDC，实验性）。数据源在 YAML 中描述，运行即退出，适合放入 cron、Kubernetes 等调度器。提供 SQL 转换、LLM 富化阶段及 MCP 服务器（默认只读）。交付语义为 at-least-once，非流式平台，多数预置源清单为实验性。",
+   "highlights": [
+    "提供单一可执行文件，无自有服务器或数据库，状态与运行历史存储在用户自有的存储中",
+    "读取 HTTP API、PostgreSQL、MySQL、DuckDB 等八类源，输出 Parquet 文件或写入 BigQuery、PostgreSQL、S3 等目的地",
+    "包含 MCP 服务器，供 AI 代理编写清单并用 SQL 查询数据，默认只读，需 --allow-effects 开启写操作"
+   ],
+   "use_cases": [
+    "以 YAML 文件纳入 Git 管理，定时增量加载 API 或数据库数据到自有存储",
+    "在一条管道中完成抽取、SQL 转换和 LLM 富化，并按阶段拆分给 Airflow 等编排器调度",
+    "通过 MCP 服务器让 AI 代理根据 API 文档生成清单并对已加载数据回答问题"
+   ]
+  },
+  "sha": "5a32ee46c6f6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df7cb57c776b": {
+  "identity": {
+   "one_liner": "基于Spring Boot 2.7的OA审批后端示例，用于模拟代码安全审计场景",
+   "review": "这是一个基于 Spring Boot 2.7.14 + MyBatis + MySQL 8 + JWT 认证的企业级 OA 审批与公文流转后端示例项目。其定位并非直接投入使用的系统，而是作为模拟企业真实 Java 业务系统的测试靶场，用于 Git 远程代码安全审计场景，配合 SAST、Joern CPG、Multi-Agent 污点分析与增量扫描等工具进行验证。README 声明项目仅用于静态代码安全审计与自动化安全工具测试，配置中的凭据均为演示占位数据，不可部署于生产环境。",
+   "highlights": [
+    "提供 OA 审批与公文流转的业务后端，采用 Spring Boot 2.7.14（Java 11）、MyBatis 2.3.1、MySQL 8 技术栈",
+    "使用 JWT（jjwt 库）配合 HandlerInterceptor 实现认证，包含统一 API 响应封装等模块结构",
+    "通过 Maven 构建（mvn -B clean compile），用于 SAST、Joern CPG、污点分析与增量扫描等审计工具的测试场景"
+   ],
+   "use_cases": [
+    "作为静态代码安全审计（SAST）工具的 Java 业务系统测试样例",
+    "供 Joern CPG、Multi-Agent 污点分析、增量扫描等自动化安全工具进行验证",
+    "需要模拟企业 OA 审批业务代码库的安全研究或工具测试环境"
+   ]
+  },
+  "sha": "df7cb57c776b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

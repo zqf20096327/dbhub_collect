@@ -4071,5 +4071,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fa2ed1026a5e": {
+  "identity": {
+   "one_liner": "Effect v4 monorepo，构建带引文溯源的知识产权实务工作台 Prose-to-Proof",
+   "review": "beep-effect 是一个公开的 Effect v4 monorepo，用于构建面向个人执业知识产权律师的 Prose-to-Proof 工作台：文档输入后由模型提出候选论断，引用片段须复现原文，经律师批准后才写入实务记忆。项目由人运营、编码代理在 CI 门禁与可审计执行记录下编写代码；实际可见的界面包括 practice-kg-mcp 只读 MCP 服务器和 OIP 公开站点。运行需 Bun 与 Docker，开发服务器使用无端口主机名而非 localhost。",
+   "highlights": [
+    "引用溯源机制：模型输出仅在引用片段复现源文本后才能成为记录，且需律师明确批准",
+    "全库采用 Effect v4：领域代码无 async/await 与 try/catch，错误作为类型化值，Schema 为形状、编解码与持久化的唯一来源",
+    "CI 门禁包含变更剖析、覆盖率回归、属性法则、SAST 与密钥扫描，评审发现未解决则阻止合并；第三方 SDK 仅存在于驱动层"
+   ],
+   "use_cases": [
+    "个人知识产权律师对 office actions、matters、claims 等材料做带出处核验的论断管理",
+    "通过 Claude Desktop 等经只读 MCP 服务器查询本地实务图谱",
+    "研究代理编写代码在 CI 门禁下协作的 monorepo 工程实践"
+   ]
+  },
+  "sha": "fa2ed1026a5e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e967cc912453": {
+  "identity": {
+   "one_liner": "Go 编写的 MySQL/MariaDB 只读 MCP 服务器，通过 stdio 或 HTTP 暴露数据库内省工具。",
+   "review": "该项目实现 MCP 协议，向 Claude Desktop 等客户端提供 MySQL/MariaDB 的模式内省与受控查询工具：run_query 仅放行 SELECT/SHOW/DESCRIBE/EXPLAIN，且默认限行 200 行、超时 30 秒。支持多 DSN 切换、MySQL 9.0+ 向量搜索、审计日志与令牌用量统计，可通过 Homebrew、Docker、二进制或源码构建安装。非 SELECT 语句均被阻止，写操作不可用。",
+   "highlights": [
+    "提供 list_databases、list_tables、describe_table、run_query 等只读 MCP 工具，阻止所有非 SELECT/SHOW/DESCRIBE/EXPLAIN 语句",
+    "支持多 DSN 连接切换、MariaDB 10.x–12.x、MySQL 8.0–26.x，以及 MySQL 9.0+ 的向量相似度搜索",
+    "支持 stdio 与 HTTP 两种传输方式，含查询超时、行数上限、审计日志、/status 令牌面板与速率限制等可配置项"
+   ],
+   "use_cases": [
+    "在 Claude Desktop/Claude Code/Cursor 中探索数据库结构并执行受控的只读查询",
+    "面向开发调试与数据分析场景的安全查询入口",
+    "生成 schema 文档或通过 information_schema/sys 查看索引诊断信息"
+   ]
+  },
+  "sha": "e967cc912453",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b9f2121b8e6": {
+  "identity": {
+   "one_liner": "WellTune：指导式健康练习与私密周记应用，含45分钟可重置演示",
+   "review": "WellTune 是一个全栈健康应用，提供短时指导练习序列与私人周记，基于 React 18、TypeScript、Express 5 与 MySQL/TiDB Cloud 构建。用户可选择焦点与时长、组合练习并记录；演示账号隔离存放，45分钟后可重置或结束。本地通过 npm 脚本或 Docker Compose 运行，使用 HttpOnly cookie 与 scrypt 认证，不收集邮箱。",
+   "highlights": [
+    "支持选择焦点与时间预算，组合练习序列，播放控制与练习快照记录",
+    "提供45分钟隔离演示账号，可重置、可结束，演示数据不转移至正式账号",
+    "包含 Node 测试、Playwright 浏览器流程验证与基于10万条合成记录的周查询基准"
+   ],
+   "use_cases": [
+    "想试用指导式健康练习且无需注册的访客演示",
+    "本地复现全栈应用开发与数据库迁移流程",
+    "在 TiDB Cloud 或 MySQL 环境中部署个人练习与周记记录"
+   ]
+  },
+  "sha": "0b9f2121b8e6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

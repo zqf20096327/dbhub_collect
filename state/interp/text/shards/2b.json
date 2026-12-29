@@ -4223,5 +4223,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f1441d294507": {
+  "identity": {
+   "one_liner": "可调优的开源 text-to-SQL 引擎，自带评估工具",
+   "review": "mnemiq 是 Apache-2.0 的开源 text-to-SQL 引擎，用于在自有数据库上用自然语言查询并度量效果，面向需要在自有数据上评估与调优 LLM SQL 生成的数据团队。其机制是将自然语言到 SQL 之间的主要环节（模型选择、schema 检索、语义增强、拒绝阈值、行列策略）暴露为可配置项，并以确定性层在执行前校验只读、权限和方言编译；评估结果按正确/拒绝/错误三类分别报告。访问采用 fail-closed 设计，必须提供角色或 OIDC 身份才授予数据。",
+   "highlights": [
+    "管道主要环节（模型、schema 上下文、语义增强分 Tier 0-2、验证阈值、行列策略）均作为设置项可配置，支持以命名 profile 切换及 mnemiq sweep 测量选型",
+    "执行前由确定性层校验：仅限只读查询、按调用者权限过滤可见对象、按源方言编译并通过 EXPLAIN，不通过则给出带原因的拒绝",
+    "内置评估工具，按返回数据而非 SQL 字符串匹配评分，分别报告正确、拒绝、错误三项，并可运行 BIRD mini-dev、Spider 1.0、Spider 2.0-lite 基准"
+   ],
+   "use_cases": [
+    "在自有数据库（SQLite/DuckDB/Postgres/Oracle/Databricks 等）上评估 text-to-SQL 在真实 schema 与业务定义下的表现",
+    "需要对可查询对象做行列级权限控制和审计追踪的受控数据访问场景",
+    "作为 MCP 服务器或 HTTP API 集成到已有数据问答流程中"
+   ]
+  },
+  "sha": "f1441d294507",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97cbef221dd0": {
+  "identity": {
+   "one_liner": "开源免费扑克手牌追踪与HUD工具，本地数据库，无上传",
+   "review": "FPDB-3 是运行在本地的开源扑克手牌追踪与实时 HUD 应用，用 Python 3.11+ 和 PySide6 实现，支持 Linux、macOS、Windows。它从 28 个房间导入手牌历史，写入 SQLite（默认）、PostgreSQL 或 MySQL/MariaDB 数据库，数据保存在用户机器上，无账号与遥测。提供报告、牌局回放、锦标赛 ICM、Study Explorer 与 Research Browser 分析，并支持从 PokerTracker 4 导入。",
+   "highlights": [
+    "从 28 个扑克房间导入手牌历史，并对无手牌文件的房间提供实时抓取（SwC Poker、iPoker）",
+    "支持 SQLite、PostgreSQL、MySQL/MariaDB 三种后端及跨后端迁移",
+    "提供实时 HUD、FastHUD、Auto Notes、漏洞检测器、牌局回放器和锦标赛 ICM 工具"
+   ],
+   "use_cases": [
+    "需要将多房间手牌历史集中到自有本地数据库进行统计分析的玩家",
+    "多桌游戏中需要在牌桌上方显示对手实时统计的玩家",
+    "想用预设查询或自定义查询研究自己与对手牌池差距的复盘学习"
+   ]
+  },
+  "sha": "97cbef221dd0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e8c0eba7dfa": {
+  "identity": {
+   "one_liner": "监控 AI 订阅配额余量，在配额将过期时调度排队任务给编码代理",
+   "review": "Redline 是一个运行在本地（macOS 菜单栏应用或跨平台 CLI 服务）的任务调度器，读取 Codex/Claude 订阅的 5 小时与每周配额窗口，当余量超过均速消耗的预测（pace gap）且达到策略触发条件时，按优先级在 Git worktree 或 DevX 隔离环境中启动用户配置的编码代理 CLI（Codex CLI、Claude Code、Pi、Hermes 或任意命令）执行排队任务。默认关闭自动派发，保留可配置的配额储备；每轮决策记录 RUN/WAIT/UNKNOWN 及原因，SQLite 存储数据，不依赖云服务。",
+   "highlights": [
+    "监控 Codex 与 Claude 的 5 小时及每周配额窗口，每次调度决策（RUN/WAIT/UNKNOWN）附带解释记录",
+    "支持 Codex CLI、Claude Code、Pi、Hermes 或任意命令作为执行代理，任务在 Git worktree 或 DevX 会话中隔离运行，完成后保留结果、产物和日志",
+    "本地运行：回环服务 + SQLite 存储，复用本地 OpenUsage API 或原生采集配额数据；提供 MCP 服务器供代理查询配额、管理队列"
+   ],
+   "use_cases": [
+    "订阅配额周期性重置前的闲置容量利用：将测试补全、重构、依赖升级、文档整理等积压工作排队，在配额将过期时自动执行",
+    "无人值守/夜间场景：在 Linux 服务器上以 headless 服务运行，隔夜派发任务并在面板中查看结果与日志",
+    "在编码代理会话中通过 MCP 查询配额余量、检查调度等待原因或添加任务"
+   ]
+  },
+  "sha": "3e8c0eba7dfa",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "156a3966e07d": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 词法通道与 Qdrant 向量通道的混合搜索后端服务。",
+   "review": "OriaHS 是一个混合搜索后端，用 PostgreSQL 16（tsvector + pg_trgm）做词法检索、Qdrant 1.x（bge-m3 向量）做语义检索，通过 RRF/加权融合、bge-reranker-v2-m3 重排与 MMR 多样化合并结果；两存储间以事务性 outbox 加后台 reconciler 同步，Postgres 为事实来源。技术栈为 Python 3.11+、FastAPI、Redis 7，支持 pip/PyPI、Docker Compose 脚本与 GHCR 镜像安装，适合需要自建双通道检索服务的团队。",
+   "highlights": [
+    "提供 RRF（k=60）与加权融合两种合并方式，并对 top-50 执行 cross-encoder 重排，含 MMR 多样化（λ=0.7）",
+    "通过事务性 outbox 与 30 秒 reconciler 同步 Postgres 与 Qdrant，含熔断器、词法降级模式与自适应限流",
+    "内置夜间离线评估（Recall@10/nDCG@10/MRR）、按 user_id 粘性的 A/B 框架与影子流量；Prometheus/Grafana/OpenTelemetry 可观测"
+   ],
+   "use_cases": [
+    "需要同时覆盖精确匹配/容错与语义相似检索的应用后端",
+    "多租户场景下需按租户过滤与个性化（profile_vector、上下文画像）的搜索服务",
+    "需要对检索质量做离线回归门禁与 A/B 实验的工程团队"
+   ]
+  },
+  "sha": "156a3966e07d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93f884d013a4": {
+  "identity": {
+   "one_liner": "以 GitHub 仓库托管 Markdown 文件的个人博客备份与知识记录库",
+   "review": "该仓库建于 2026 年 1 月 1 日，以 Markdown 文档形式存放作者的博客内容，包含技术探索评测、技术教程、算法刷题、随笔写作、问题排查、项目分享等分类。作者因部分内容在其他平台未通过审核，改用仓库作为备份渠道，并提供知乎博客链接及通过提交历史浏览更新的方式。",
+   "highlights": [
+    "包含技术教程、AI 工具安装配置、项目部署、读书笔记、个人日记等分类的 Markdown 博客文章",
+    "提供通过仓库提交历史（Commits）快速浏览近期更新内容的方式",
+    "附有知乎博客外链作为同步发布渠道"
+   ],
+   "use_cases": [
+    "阅读 AI 工具（Claude Code、Codex、ChatGPT 等）的安装配置与问题排查记录",
+    "参考阿里云服务器开通及 Linux 部署 SpringBoot 项目的操作记录",
+    "浏览作者的个人日记与随笔类内容"
+   ]
+  },
+  "sha": "93f884d013a4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

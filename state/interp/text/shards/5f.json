@@ -4136,5 +4136,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ba61b0fc9c17": {
+  "identity": {
+   "one_liner": "开源 F1 赛车数据库，提供 1950 年至今的全量历史赛事数据",
+   "review": "F1DB 是一个收录 Formula 1 历史数据的开源数据库项目，内容涵盖车手、车队、引擎/轮胎制造商、赛道及 1950 年至今各赛季与分站数据（排位、正赛、冲刺赛、进站、积分榜等）。数据以 CSV、JSON、SQL dump（MySQL/PostgreSQL/SQLite）及 SQLite 数据库发布，采用 CalVer 式版本号按分站更新，附 JSON Schema 作为文档。适合需要直接查询 F1 数据的开发者与数据使用者。",
+   "highlights": [
+    "提供 CSV、JSON、SQL（MySQL/PostgreSQL/SQLite dump）及 SQLite 数据库多种发布格式",
+    "数据覆盖全部车手、车队、引擎与轮胎制造商、赛道及 1950 年至今所有赛季与分站的练习、排位、正赛、冲刺赛、进站、积分榜等数据",
+    "每次分站赛后尽快发布新版本，版本号采用 YYYY.RR.MICRO 格式标识赛季与轮次"
+   ],
+   "use_cases": [
+    "搭建 F1 相关网站或移动应用并需要历史赛事数据",
+    "在 MySQL/PostgreSQL/SQLite 中直接导入并 SQL 查询 F1 数据",
+    "进行围绕 F1 数据的统计分析或游戏类应用开发"
+   ]
+  },
+  "sha": "ba61b0fc9c17",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d2709ded49f": {
+  "identity": {
+   "one_liner": "基于 Electron 35 的 Muse 多账号管理与 AI 账号矩阵桌面工具",
+   "review": "AIHUB 是一款面向 Windows 的 Electron 桌面应用，将 Muse、ChatGPT、Claude 等多账号管理界面与社交/视频浮窗整合到同一工作台。每个账号使用独立 Chromium Partition、代理与浏览器指纹配置，数据经 SQLite 本地存储并支持 AES-256-GCM 加密备份。项目提供 Releases 安装包及源码运行两种方式，README 中的免责声明要求用户遵守各平台服务条款。",
+   "highlights": [
+    "每账号独立 persist 分区、代理（Clash/HTTP/SOCKS5）与浏览器指纹配置（UA/Canvas/WebGL/时区等）",
+    "支持 Muse Noise 协议直连流式对话、历史消息拉取，以及技能批量下发到多个账号",
+    "数据存于本地 SQLite（aihub.db），提供 AES-256-GCM 备份与仅监听 127.0.0.1 并带 Bearer Token 鉴权的本地 MCP Server"
+   ],
+   "use_cases": [
+    "在 Windows 桌面上同时运行并管理多个 AI 平台账号窗口",
+    "使用画布 DAG 模板组织多账号协作的内容创作流程",
+    "通过浮窗排列功能将多个 AI 与社交/视频页面平铺到单屏或副屏查看"
+   ]
+  },
+  "sha": "6d2709ded49f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e517c02285fb": {
+  "identity": {
+   "one_liner": "基于静态 .txg 文件、经 HTTP Range 查询的 Rust/WASM 全球地理编码库",
+   "review": "texspace 用 Rust 与 WASM 实现地理编码，提供正向检索、逆地理编码、自动补全、地址校验、IANA 时区与点面包含查询，数据以静态 .txg v4 分片（128 个）形式存放于 S3/R2 或本地磁盘，通过 HTTP 206 Range 请求或内存映射读取，无需 Postgres、Elasticsearch 或服务端。README 还披露其局限：商业长尾地点与严重损坏的网页地址上落后于部分商业 API。",
+   "highlights": [
+    "提供正向搜索、逆地理编码、自动补全、地址校验、离线 IANA 时区与自定义点在多边形内连接",
+    "以静态 .txg v4 分片通过 HTTP 206 Range 请求或本地 mmap 读取，支持 npm 与 cargo 安装",
+    "README 附带可复现评测脚本（eval/ 下）及公开的弱项说明，代码为 MIT 许可"
+   ],
+   "use_cases": [
+    "无服务器或边缘环境中的地址搜索与校验（如 Cloudflare Workers 场景）",
+    "浏览器端离线地理编码与时区查询",
+    "为 AI Agent 提供 MCP 地理编码端点或私有 CSV 批量地址处理"
+   ]
+  },
+  "sha": "e517c02285fb",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9371dc406df": {
+  "identity": {
+   "one_liner": "面向 AI 代理的 SEO/可读性/AEO 审计原生 CLI，内置 SQLite 历史记录",
+   "review": "vrakhir 是一个原生命令行审计工具，用于检查 HTML 页面的 SEO、可读性与 AI 搜索就绪度（AEO）。输入支持本地 HTML 文件、URL、stdin 或整站抓取，输出包含分数、问题清单和 fix: 修复建议。每次运行自动写入 SQLite（vrakhir.db）以追踪分数变化与回归。面向使用 AI 代理做内容优化的开发者，也可通过 --fail-on 参数接入 CI。需运行时提供 curl 和 sqlite3。",
+   "highlights": [
+    "检查 title/meta、canonical、Open Graph、JSON-LD 结构化数据、关键词分布，以及英/西/德三语可读性和 AI 爬虫 robots 规则、llms.txt、XML sitemap 等 AEO 项目",
+    "支持单页 check 与并行整站 site 审计，输出提供 --errors-only、--top N、--format json/markdown 等选项",
+    "每次运行保存至 SQLite 数据库，可通过 --note 标注后对比分数增量、已修复项与回归，支持 --fail-on-regression 门控"
+   ],
+   "use_cases": [
+    "将工具加入 AGENTS.md 或系统提示，让 AI 代理在每次编辑前后运行单页审计并依据 fix: 行修复问题",
+    "对整站执行并行审计，发现重复标题、断链、孤立页面、关键词蚕食与重定向链",
+    "在 CI 中以 --fail-on error/warning 或 --fail-on-regression 阻止分数回退的变更合入"
+   ]
+  },
+  "sha": "e9371dc406df",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a64bb94839cf": {
+  "identity": {
+   "one_liner": "零外部运行时依赖的 C++23 单文件嵌入式 ACID 关系数据库引擎",
+   "review": "TDB 是用 C++23 从零实现的单文件嵌入式关系数据库引擎，无外部运行时依赖，面向需要在应用内嵌入数据库或通过 TCP/JDBC/PostgreSQL wire 协议远程访问的开发者。其机制包括 4KB slotted 页存储、MVCC + SSI + 2PC 事务、ARIES 式崩溃恢复、磁盘 B+ Tree 索引、基于代价的优化器、PBKDF2 RBAC 与 AES-256-GCM 加密。可选 Java 25 服务端与 Next.js 工作台需额外 JDK/Node 环境。",
+   "highlights": [
+    "提供 MVCC、Serializable Snapshot Isolation、两阶段提交、嵌套 SAVEPOINT 与 ARIES 式崩溃恢复",
+    "支持 11 种数据类型、窗口函数、触发器、CTE、外键及 BM25 全文索引，并提供成本优化器与 1024 行向量化执行",
+    "提供嵌入式 C++ API、交互式 REPL、二进制 TCP 服务器、Java 25 JDBC 驱动（含 PG wire v3 与 TLS 1.3）及 Next.js 网页控制台"
+   ],
+   "use_cases": [
+    "在 C++ 应用中通过嵌入式 API 或单文件数据库持久化结构化数据",
+    "需要事务、恢复机制与 SQL 能力的数据库内核学习与实验项目",
+    "通过 Java JDBC 或 PostgreSQL wire 协议接入的多数据库服务端部署场景"
+   ]
+  },
+  "sha": "a64bb94839cf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

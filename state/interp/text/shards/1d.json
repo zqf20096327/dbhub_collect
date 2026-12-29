@@ -4199,5 +4199,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "46b38d54fe2e": {
+  "identity": {
+   "one_liner": "面向Oracle DBA的SQL与Shell脚本库，覆盖调优、备份恢复等运维任务",
+   "review": "该仓库以SQL*Plus脚本和少量Perl脚本组成Oracle数据库管理脚本库，按调优、APEX、备份恢复、并行处理、辅助脚本等目录组织。脚本通过AWR/ASH视图查询SQL执行耗时、LIO及并行从属进程信息，并支持RMAN备份状态与恢复SCN计算，供Oracle DBA在sqlplus环境中直接调用。",
+   "highlights": [
+    "提供基于AWR/ASH的SQL执行时间统计、直方图与事件分析脚本，可按SQL_ID查询",
+    "包含SQL调优任务调用、从AWR计划创建SQL Profile、按高LIO查找开销SQL的脚本",
+    "提供RMAN备份状态查询及恢复所需最小SCN的确定脚本"
+   ],
+   "use_cases": [
+    "排查指定SQL_ID的执行耗时分布与等待事件",
+    "通过AWR识别高逻辑读SQL并生成SQL Profile",
+    "查询RMAN备份情况并计算恢复起点SCN"
+   ]
+  },
+  "sha": "46b38d54fe2e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "76006293f287": {
+  "identity": {
+   "one_liner": "向 HTTP 调用注入故障、按服务端副作用评分，用于评测和后训练 LLM 工具代理的环境工具。",
+   "review": "ResolveLab 是一个面向 LLM 代理评测与后训练的 Python 工具，通过 HTTP 代理注入 502、412、429 等故障，并基于服务端状态、提交日志和读取版本来评分，而非采信代理自述。内置退款沙盒、CaseDesk 基准与录制回放，无需模型密钥或 GPU；支持 pytest 夹具、CI 集成及以 Qwen3 + LoRA 生成 DAgger 训练数据。",
+   "highlights": [
+    "向真实 HTTP 服务注入多种故障：If-Match 冲突(412)、Retry-After(429)、提交后 502、任务中途 403、并发操作者等",
+    "从服务端状态、提交日志与读取版本进行副作用评分，检测重复提交、错误记录写入、虚假成功与无依据升级",
+    "提供回放验证的教师标签用于生成训练数据，并附 hash 锁定的研究审计脚本"
+   ],
+   "use_cases": [
+    "评测工具调用代理在故障（如提交后收到 502）场景下是否会重复提交或误报成功",
+    "以行为克隆和 DAgger 等方法对小型模型（如 Qwen3-0.6B/1.7B）进行后训练并生成训练数据",
+    "通过 pytest 夹具或 CI 管道对自研 Python 代理运行可复现的测试套件"
+   ]
+  },
+  "sha": "76006293f287",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2db399d69c1b": {
+  "identity": {
+   "one_liner": "为 Django 项目缓存 CI 数据库迁移状态的测试加速工具",
+   "review": "该包通过 migrateci 命令执行迁移并生成 migrateci-* 转储文件，下次运行时直接从缓存恢复数据库，跳过已测试过的迁移。以 pip 安装并加入 INSTALLED_APPS 后即可使用，支持 Django test、pytest-django 及并行测试，支持自定义存储后端和缓存匹配深度，适用于在 CI 或本地反复运行迁移测试的 Django 项目。",
+   "highlights": [
+    "提供 migrateci 命令，将迁移后的数据库状态转储为缓存文件，存在缓存时不再重复执行全部迁移",
+    "支持 Django test 与 pytest-django 两种测试流程，含 --keepdb、--reuse-db、pytest-xdist 并行等模式",
+    "支持 mysql、oracle、postgresql、sqlite3 四种数据库；PostgreSQL/MySQL 分别依赖 pg_dump/mysqldump 等客户端工具，sqlite3 直接复制数据库文件，Oracle 通过 DBMS_METADATA 导出"
+   ],
+   "use_cases": [
+    "CI 流水线中只为新变更运行迁移，复用已测试过的数据库状态",
+    "本地开发中缓存测试数据库，避免每次重建",
+    "使用外部存储（如 S3 后端）共享缓存文件，配合新迁移实现部分增量恢复"
+   ]
+  },
+  "sha": "2db399d69c1b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "daa9a53ccd30": {
+  "identity": {
+   "one_liner": "个人求职操作系统，以 YAML/Markdown 为单一事实源生成 LaTeX 单页简历",
+   "review": "CareerOS 是一套面向求职者的简历生成与求职管理工具，用户以 YAML/Markdown 维护职业数据，经校验脚本（363+ 断言）与 LaTeX 适配器编译为单页 PDF。基于 Python 3.10+ 与 TeX Live，提供 CLI 脚本、Streamlit 三标签页界面及 PyInstaller 打包的桌面版，可从职位链接生成定制简历，并生成 STAR 行为题、技术演练等面试问题。注意：独立发行包未经代码签名，首次运行会触发系统安全警告。",
+   "highlights": [
+    "以 YAML Frontmatter 存储经历数据，LaTeXSafeAdapter 处理特殊字符，支持按职位 payload 定制编译 PDF",
+    "包含 SSOT 校验（validate_ssot.py）、规则检查、页面约束等脚本，以及 ReAct 更新引擎（可离线运行或接 Gemini API）",
+    "提供 Streamlit 三工作区界面（SSOT 管理/CV 编译/面试准备）与 Windows、Linux、macOS 桌面包及 SHA256 校验文件"
+   ],
+   "use_cases": [
+    "以结构化方式维护职业经历，为不同职位生成单页定制简历",
+    "从招聘网页 URL 或 HTML 提取职位描述并自动生成匹配的简历 payload",
+    "针对目标岗位生成 STAR 行为面试问题、技术练习题与 60 天行动计划笔记"
+   ]
+  },
+  "sha": "daa9a53ccd30",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7cf6597c3f5": {
+  "identity": {
+   "one_liner": "用 Blood 语言复刻 ClickHouse 的实验性分析数据库，由 AI 代理团队构建",
+   "review": "BloodHouse 是一个以 Blood 语言实现的实验性项目，目标是通过 AI 代理团队将 ClickHouse 移植为纯 Blood 实现，README 明确声明其不是生产数据库。它实现了 MergeTree 部件读取、43 条 ClickBench 查询、JOIN/窗口函数/外部溢出等执行能力，并直接挂载 ClickHouse 27.1 的磁盘数据目录运行。适合对 Blood 语言和代理协作开发流程感兴趣的读者，作为实验与学习项目查看。",
+   "highlights": [
+    "通过 btrfs reflink 直接挂载 ClickHouse 27.1 的 MergeTree 磁盘部件目录，通过 CHECK TABLE 与行数校验，在相同文件上运行 43 条 ClickBench 查询",
+    "在 100M 行 ClickBench 数据集上完成三种配置（内存、3 GiB 溢出、LZ4 单部件）的全部 43 条查询，并给出与 Stock ClickHouse 27.1.1.1793 同机对比的耗时与内存数据",
+    "实现 morsel 并行流水线、Grace Hash JOIN 溢出、运行时 Join Filter、外部排序/去重、分区滑动窗口函数，以及流式 Parquet 导入与后台合并"
+   ],
+   "use_cases": [
+    "在受控环境中复现 100M 行 ClickBench 基准对比实验",
+    "学习基于 Blood 语言实现的列式存储、PREWHERE、聚合与溢出执行等引擎机制",
+    "研究多 AI 代理（Neon 编排 DeepSeek 子代理）协作完成大型代码移植的工作流程"
+   ]
+  },
+  "sha": "c7cf6597c3f5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97dffa353aaa": {
+  "identity": {
+   "one_liner": "用可执行实验复现后端失败场景并验证不变式的回归测试学习库",
+   "review": "Backend Failure Atlas 提供 20 个可运行的失败案例（如重复支付、死锁、缓存击穿），每个案例包含 broken 与 fixed 两个变体，通过同一个不变式谓词比较行为差异，输出 CLI 判定与 JSON 证据。依赖 Git、uv 和 Python 3.11+，默认实验基于 SQLite 与虚拟调度，无需 Docker 或外部服务。适用于后端可靠性工程的实践学习与回归测试编写参考；目前处于公开开发预览阶段，非稳定版本。",
+   "highlights": [
+    "包含 20 个带确定性调度的案例，每个案例提供 broken/fixed 配对证据，共享同一不变式谓词进行判定",
+    "案例与证据使用带版本的模式（schema），支持导出 JSON 观察结果用于复核或回归检查",
+    "CLI、JSON 与静态案例目录（无需 JavaScript）为公开接口；另含可选的 PostgreSQL 与 Redis 伴随实验"
+   ],
+   "use_cases": [
+    "学习幂等性、分布式事务、缓存失效等后端失败模式的复现与修复方法",
+    "将案例的断言方式借鉴为自己代码库中的回归测试",
+    "离线浏览案例目录与预生成证据，用于评审或培训材料"
+   ]
+  },
+  "sha": "97dffa353aaa",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

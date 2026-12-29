@@ -55409,5 +55409,2145 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "fc8d41ee952b+2": {
+  "fn": "JDIZM/supabase-express-api",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "supabase-express-api "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "A template for a multi-tenant API: one app that serves many separate workspaces. It uses Node.js, Express and TypeScript. Supabase signs people in, and the data is in Postgres through Drizzle ORM."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    10,
+    5,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "For a short tour, see the slide deck: PDF, or HTML to open on your machine."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    24,
+    11,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     "You can run Supabase locally without paying for hosting."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "For a small hosted demo, budget **US$5 a month** at December 2026 list prices. This assumes one DigitalOcean App Platform shared 512 MiB container and Supabase Free for both Postgres and sign-in. The free static site plan cannot run Express."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    27,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "See Deployment for the Docker image, production settings and migration order."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    38,
+    31,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "- A Supabase project, for sign-in"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    57,
+    39,
+    57
+   ],
+   [
+    "replace",
+    57,
+    58,
+    57,
+    58,
+    [
+     " - Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` to the values of your Supabase project."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    71,
+    58,
+    71
+   ],
+   [
+    "replace",
+    71,
+    72,
+    71,
+    72,
+    [
+     " If `pnpm migrate` fails with exit code 1, run it again."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    87,
+    72,
+    87
+   ],
+   [
+    "replace",
+    87,
+    88,
+    87,
+    88,
+    [
+     "The sample accounts are only in your database, so they cannot sign in. To sign in, create an account with `POST /signup`, or seed Supabase too. The second way needs an empty database. If email confirmation is on in Supabase, confirm the email before you log in."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    101,
+    88,
+    101
+   ],
+   [
+    "replace",
+    101,
+    110,
+    101,
+    110,
+    [
+     "|Variable|What to set|",
+     "|---|---|",
+     "|`NODE_ENV`|`development`, `production` or `test`. Always required.|",
+     "|`SUPABASE_URL`|The URL of your Supabase project. Required in production.|",
+     "|`SUPABASE_PUBLISHABLE_KEY`|The publishable key of the project. Always required.|",
+     "|`SUPABASE_SECRET_KEY`|The secret key of the project. `POST /admin/accounts` needs it. Sign-up needs it to remove the Supabase user when the account cannot be saved. Keep it on the server.|",
+     "|`DATABASE_URL` or `POSTGRES_*`|The database connection. `DATABASE_URL` wins when it is set. Production needs `DATABASE_URL` or `POSTGRES_PASSWORD`.|",
+     "|`CORS_ORIGINS`|The browser origins that can call the API, separated by commas. Each one is exact, for example `https://app.example.com`, with no wildcard. In production the default is none, so browsers cannot call the API until you set it.|",
+     "|`TRUST_PROXY`|The number of proxies in front of the app, for example `1` behind one load balancer. Without it, the rate limits count all clients behind the proxy as one.|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    110,
+    111
+   ],
+   [
+    "replace",
+    111,
+    112,
+    111,
+    112,
+    [
+     "`.env.example` shows the other variables, and `src/config.ts` has every rule and default. For production values, see Deployment."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    115,
+    112,
+    115
+   ],
+   [
+    "replace",
+    115,
+    116,
+    115,
+    116,
+    [
+     "The path of a request: rate limit, token check, account status check, permission check and input check run before the handler, which uses Drizzle ORM and Postgres. Supabase Auth handles sign-in, errors answer as JSON, and startup fails for a route that skips the permission or account status check."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    126,
+    116,
+    126
+   ],
+   [
+    "replace",
+    126,
+    127,
+    126,
+    127,
+    [
+     "If a step throws an error, `errorHandler` sends the error reply. AGENTS.md has the full rules."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    134,
+    127,
+    134
+   ],
+   [
+    "replace",
+    134,
+    140,
+    134,
+    140,
+    [
+     "|Route|What it does|",
+     "|---|---|",
+     "|`POST /signup`|Create an account|",
+     "|`POST /login`|Get an access token and a refresh token|",
+     "|`POST /refresh`|Swap a refresh token for new tokens|",
+     "|`GET /health`|Show that the app is running|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    145,
+    140,
+    145
+   ],
+   [
+    "replace",
+    145,
+    154,
+    145,
+    154,
+    [
+     "|Route|What it does|Who can use it|",
+     "|---|---|---|",
+     "|`GET /me`|Your account, your workspaces, and your profile and role in each|Signed in|",
+     "|`GET /workspaces`|The workspaces you are a member of|Signed in|",
+     "|`POST /workspaces`|Create a workspace. Answers 201|Signed in|",
+     "|`GET /workspaces/:id`|One workspace and its members|Member|",
+     "|`DELETE /workspaces/:id`|Delete the workspace|Owner|",
+     "|`PUT /workspaces/:id/owner`|Make another active admin the owner, at once|Owner|",
+     "|`PATCH /workspaces/:id/profile`|Change your profile in the workspace|Member|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    157,
+    154,
+    157
+   ],
+   [
+    "replace",
+    157,
+    166,
+    157,
+    166,
+    [
+     "|Route|What it does|Who can use it|",
+     "|---|---|---|",
+     "|`GET /workspaces/:id/members`|List the members|Member|",
+     "|`POST /workspaces/:id/members`|Invite a person by email. Answers 201|Admin|",
+     "|`PUT /workspaces/:id/members/:memberId/role`|Change a role, but not the owner's|Admin|",
+     "|`DELETE /workspaces/:id/members/:memberId`|Remove a member, but not the owner|Admin|",
+     "|`GET /workspaces/:id/invitations`|List the pending invitations|Admin|",
+     "|`DELETE /workspaces/:id/invitations/:invitationId`|Cancel a pending invitation|Admin|",
+     "|`POST /invitations/accept`|Accept an invitation|Signed in with the invited email|"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    166,
+    167
+   ],
+   [
+    "replace",
+    167,
+    168,
+    167,
+    168,
+    [
+     "The API does not email workspace invitations. Your project sends the token to the person. See Invitations."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    171,
+    168,
+    171
+   ],
+   [
+    "replace",
+    171,
+    181,
+    171,
+    181,
+    [
+     "|Route|What it does|",
+     "|---|---|",
+     "|`GET /admin/accounts`|List all accounts|",
+     "|`POST /admin/accounts`|Create an account and invite the person by email. Answers 201|",
+     "|`PUT /admin/accounts/:id/role`|Give or remove the SuperAdmin level|",
+     "|`PUT /admin/accounts/:id/status`|Set an account to `active`, `inactive` or `suspended`|",
+     "|`GET /admin/workspaces`|List all workspaces|",
+     "|`GET /admin/memberships`|List all memberships|",
+     "|`GET /admin/audit-logs`|List the audit log|",
+     "|`GET /admin/audit-logs/stats`|Count the audit log entries|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    194,
+    181,
+    194
+   ],
+   [
+    "replace",
+    194,
+    197,
+    194,
+    197,
+    [
+     "1. Define the input schemas in `src/request-schemas.ts`.",
+     "2. Add the path and its methods to the map in `src/helpers/permissions.ts`.",
+     "3. Register the route directly on `app`, in `src/routes/`. A signed-in route takes `isAuthenticated, checkAccountStatus, isAuthorized`, in that order."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    226,
+    197,
+    226
+   ],
+   [
+    "replace",
+    226,
+    232,
+    226,
+    232,
+    [
+     "- Database: tables, migrations and sample data",
+     "- Security: sign-in, roles, invitations, rate limits and the audit log",
+     "- Deployment: Docker, CI, migrations and releases",
+     "- Debugging: debugger, logs and tokens",
+     "- Upgrading: breaking changes in each major version",
+     "- AGENTS.md: code rules for contributors and coding agents"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    234,
+    232,
+    234
+   ],
+   [
+    "replace",
+    234,
+    236,
+    234,
+    235,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "0a6abdbed5e7+2": {
+  "fn": "SourceAstra/mica",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "脉格（Mica）—— 装在你电脑上的个人 AI 智库 "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " 让知识主动到来，让知识创造价值。 阅读即反馈 · 睡梦有增益 · 越用越好用 "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    7,
+    4,
+    5,
+    [
+     " MIT&nbsp;Python 3.12+&nbsp;React 19&nbsp;SQLite WAL&nbsp;MCP Native"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    16,
+    6,
+    12,
+    [
+     " English · 简体中文 ",
+     " &nbsp;&nbsp;|&nbsp;&nbsp;",
+     " 对比现有方案 ·",
+     " 五大亮点 ·",
+     " 3 步跑起来 ·",
+     " MCP 接入"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    12,
+    13
+   ],
+   [
+    "replace",
+    17,
+    22,
+    13,
+    16,
+    [
+     " 脉格（Mica）全链路实机速览：主动降噪 → 双栏伴读 → 智库沉淀 → 睡梦增益 → 手机相连",
+     "",
+     " ▲ 全链路实机速览 · 阅读即反馈 · 睡梦有增益 · 越用越好用 · 手机电脑无缝相连 "
+    ]
+   ],
+   [
+    "equal",
+    22,
+    29,
+    16,
+    23
+   ],
+   [
+    "delete",
+    29,
+    31,
+    23,
+    23
+   ],
+   [
+    "equal",
+    31,
+    35,
+    23,
+    27
+   ],
+   [
+    "replace",
+    35,
+    41,
+    27,
+    33,
+    [
+     "|你可能正在用的方案|它们最擅长什么|始终没打通的断层|脉格（Mica）的解法|",
+     "|:---|:---|:---|:---|",
+     "|**本地笔记 / 文献库** （Obsidian / 思源 / Zotero）|手动整理、双链归档、长文编辑|**纯被动仓库**：不帮你降噪追踪，英文长论文仍要硬啃，存完容易吃灰且不知过时|**双栏 AI 伴读 + 主动降噪追踪 + 智库冲突预警**，新论文推翻旧假设主动敲门|",
+     "|**云端 AI 知识库** （NotebookLM / ima / Readwise）|临时多文档总结、播客与剪藏|**私有文档必须上云**；总结脱离原文难验证；无法原生喂给本地 IDE|**100% 本地 SQLite 物理隔离**，左原文右拆解锚定行号，原生 MCP 直连 Cursor / Claude|",
+     "|**自托管 RAG 平台** （AnythingLLM / Dify / RAGFlow）|面向团队的静态文档问答编排|**重部署 + 纯静态**：多依赖 Docker 与向量库，昨天和今天一模一样，不会越用越懂你|**0 Docker 单机开箱即用**；阅读即反馈、夜间「睡梦」白盒进化深度（L1 → L4）|",
+     "|**极客手工拼装流** （RSS + 脚本 + Claude Code / OpenClaw）|高度自由定制，贴合个人自动化|**维护成本高、缺产品闭环**：要自己写去噪、行号溯源、手机投喂与冲突检测|**开箱即用的完整工作台**：自带双栏伴读、四大 IM 手机直连、创作工坊与活文档守卫|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    43,
+    33,
+    35
+   ],
+   [
+    "delete",
+    43,
+    45,
+    35,
+    35
+   ],
+   [
+    "equal",
+    45,
+    58,
+    35,
+    48
+   ],
+   [
+    "delete",
+    58,
+    60,
+    48,
+    48
+   ],
+   [
+    "equal",
+    60,
+    67,
+    48,
+    55
+   ],
+   [
+    "replace",
+    67,
+    70,
+    55,
+    56,
+    [
+     " Mica 双栏 AI 技术伴读工作台：左原文右拆解、Chrome Gemini 0-Token 贴回与五档评价"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    76,
+    56,
+    62
+   ],
+   [
+    "replace",
+    76,
+    79,
+    62,
+    63,
+    [
+     " Mica 白盒认知画像与昨夜睡梦巩固明细"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    84,
+    63,
+    68
+   ],
+   [
+    "replace",
+    84,
+    89,
+    68,
+    71,
+    [
+     " Mica 今日简报：跨源态势综述、五因子评分拆解、智库冲突预警与问题探针",
+     "",
+     " 昨晚 148 条订阅更新 → 今早只留 3 条硬核变化：自动标红推翻旧假设的新论文，并同步预警受影响的工坊文稿。 "
+    ]
+   ],
+   [
+    "equal",
+    89,
+    95,
+    71,
+    77
+   ],
+   [
+    "replace",
+    95,
+    98,
+    77,
+    78,
+    [
+     " Mica 手机电脑无缝相连：飞书、钉钉、企业微信与个人微信直连本机智库"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    103,
+    78,
+    83
+   ],
+   [
+    "replace",
+    103,
+    108,
+    83,
+    84,
+    [
+     " Mica Studio 证据化创作台与活文档冲突守卫"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    111,
+    84,
+    87
+   ],
+   [
+    "replace",
+    111,
+    116,
+    87,
+    90,
+    [
+     "|0 Docker 单机极简|私有资料物理不出本机|日均成本 < ¥0.05|",
+     "|:---|:---|:---|",
+     "|纯本地 **SQLite WAL + SHA-256 对象库**，**零 Docker、零 Redis、零外部向量库**；不配 LLM API 也能靠本地规则引擎降级运行。|`local_only` 私有资料默认留在本机，外发至外部服务须逐次确认，开启全局禁发后彻底锁死、零外发。|经 0-Token 前置降噪后，20 源/日全流程模型成本控制在 **¥0.05 以内**；筛选、伴读与写作可分别绑定云端或本机 Ollama，带每日预算上限。|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    125,
+    90,
+    99
+   ],
+   [
+    "replace",
+    125,
+    131,
+    99,
+    100,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    142,
+    100,
+    111
+   ],
+   [
+    "delete",
+    142,
+    144,
+    111,
+    111
+   ],
+   [
+    "equal",
+    144,
+    152,
+    111,
+    119
+   ],
+   [
+    "replace",
+    152,
+    158,
+    119,
+    120,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    120,
+    121
+   ],
+   [
+    "delete",
+    159,
+    161,
+    121,
+    121
+   ],
+   [
+    "equal",
+    161,
+    168,
+    121,
+    128
+   ],
+   [
+    "replace",
+    168,
+    171,
+    128,
+    129,
+    [
+     "Mica 100% 开源：后端源码（`backend/`）、前端源码（`frontend/`）、构建与打包脚本、文档全部基于 MIT 许可证 开放——可自由使用、修改、再分发与商用。"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    173,
+    129,
+    131
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "a5575de89aa2+2": {
+  "fn": "salahgroup/gigalite",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "GigaLite icon"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    14,
+    6,
+    12,
+    [
+     "Build",
+     "License: MIT",
+     "Version 1.0.1",
+     "Rust 1.95+",
+     "SQLite 3.54.1",
+     "Windows, Linux, macOS"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    12,
+    13
+   ],
+   [
+    "replace",
+    15,
+    16,
+    13,
+    14,
+    [
+     "English · Français"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    14,
+    15
+   ],
+   [
+    "replace",
+    17,
+    20,
+    15,
+    16,
+    [
+     "Browsing a filtered table, with the JSON cell editor open"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    28,
+    16,
+    24
+   ],
+   [
+    "replace",
+    28,
+    48,
+    24,
+    25,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    76,
+    25,
+    53
+   ],
+   [
+    "replace",
+    76,
+    77,
+    53,
+    54,
+    [
+     "||CSV|JSON|JSON Lines|SQL|Excel|Markdown|HTML|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    54,
+    55
+   ],
+   [
+    "replace",
+    78,
+    80,
+    55,
+    57,
+    [
+     "|Import|✓|✓|✓|✓||||",
+     "|Export|✓|✓|✓|✓|✓|✓|✓|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    101,
+    57,
+    78
+   ],
+   [
+    "replace",
+    101,
+    102,
+    78,
+    79,
+    [
+     "|SQL editor|Entity-relationship diagram|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    79,
+    80
+   ],
+   [
+    "replace",
+    103,
+    106,
+    80,
+    83,
+    [
+     "|SQL editor with results|Diagram of five linked tables|",
+     "|**Column profile**|**Light theme**|",
+     "|Statistics and distribution of a column|Table of 600,000 rows in the light theme|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    111,
+    83,
+    88
+   ],
+   [
+    "replace",
+    111,
+    112,
+    88,
+    89,
+    [
+     "Packages are listed on the Releases page. You can also build from source."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    89,
+    90
+   ],
+   [
+    "replace",
+    113,
+    114,
+    90,
+    91,
+    [
+     "|System|File|State|"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    91,
+    92
+   ],
+   [
+    "replace",
+    115,
+    119,
+    92,
+    96,
+    [
+     "|Windows 64-bit|`GigaLite.exe`|Main platform, tested on Windows 11|",
+     "|Windows 64-bit, installer|`GigaLite-installation.exe`|Same program, installs itself|",
+     "|Linux x86-64|`gigalite-linux-x86_64.tar.gz`|Tested on Ubuntu 24.04 in a virtual machine, under X11 and Wayland|",
+     "|macOS 11 or later, Intel and Apple Silicon|`gigalite-macos.dmg`|Basic use checked on macOS 15 (Intel) and macOS 26 (Apple Silicon)|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    163,
+    96,
+    140
+   ],
+   [
+    "replace",
+    163,
+    164,
+    140,
+    141,
+    [
+     "On every build, GitHub opens the package on both types of Mac, runs a query and saves the database. File dialogs, printing and long everyday use have not been tried yet. Please tell us what happens."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    188,
+    141,
+    165
+   ],
+   [
+    "replace",
+    188,
+    189,
+    165,
+    166,
+    [
+     "|Type|To keep rows where the value|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    166,
+    167
+   ],
+   [
+    "replace",
+    190,
+    197,
+    167,
+    174,
+    [
+     "|`abc`|contains \"abc\"|",
+     "|`=abc` `<>abc`|is equal to, is different from \"abc\"|",
+     "|`>10` `<=5`|compares to a number or text|",
+     "|`10~20`|is between 10 and 20, inclusive|",
+     "|`a%b_`|matches a `LIKE` pattern|",
+     "|`/pattern/`|matches a regular expression|",
+     "|`NULL` `NOT NULL`|is empty, is filled in|"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    200,
+    174,
+    177
+   ],
+   [
+    "replace",
+    200,
+    201,
+    177,
+    178,
+    [
+     "|Everywhere||"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    178,
+    179
+   ],
+   [
+    "replace",
+    202,
+    206,
+    179,
+    183,
+    [
+     "|Ctrl+O|Open a database|",
+     "|Ctrl+S|Save changes|",
+     "|Ctrl+P|Command palette|",
+     "|Ctrl+1 … Ctrl+6|Switch tab|"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    207,
+    183,
+    184
+   ],
+   [
+    "replace",
+    207,
+    208,
+    184,
+    185,
+    [
+     "|Data||"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    209,
+    185,
+    186
+   ],
+   [
+    "replace",
+    209,
+    219,
+    186,
+    196,
+    [
+     "|Enter, F2|Edit the cell|",
+     "|Delete|Set the selection to `NULL`|",
+     "|Ctrl+C, Ctrl+Shift+C|Copy, copy with headers|",
+     "|Ctrl+V|Paste cells|",
+     "|Ctrl+A|Select all|",
+     "|Ctrl+Z|Undo the last cell edit|",
+     "|Ctrl+Home, Ctrl+End|First row, last row|",
+     "|Ctrl+click on a value|Follow the foreign key|",
+     "|Shift+click on a header|Sort by one more column|",
+     "|F5|Reload the table|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    196,
+    197
+   ],
+   [
+    "replace",
+    220,
+    221,
+    197,
+    198,
+    [
+     "|SQL||"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    198,
+    199
+   ],
+   [
+    "replace",
+    222,
+    229,
+    199,
+    206,
+    [
+     "|F5, Ctrl+Enter|Run everything, or the selection|",
+     "|Shift+F5|Run the statement under the cursor|",
+     "|Ctrl+Space|Complete|",
+     "|Ctrl+/|Comment lines|",
+     "|Ctrl+F, Ctrl+H|Find, replace|",
+     "|F3, Shift+F3|Next match, previous match|",
+     "|Ctrl+T|New tab|"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    236,
+    206,
+    213
+   ],
+   [
+    "replace",
+    236,
+    243,
+    213,
+    214,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    270,
+    214,
+    241
+   ],
+   [
+    "replace",
+    270,
+    271,
+    241,
+    242,
+    [
+     "|Test|GigaLite|DB Browser 3.13.1|Letos 4.0.4|HeidiSQL 12.23|DBeaver 26.3.1|DbGate 7.4.0|Beekeeper 6.3.7|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    242,
+    243
+   ],
+   [
+    "replace",
+    272,
+    281,
+    243,
+    252,
+    [
+     "|Launch|**187 ms**|560 ms|418 ms|781 ms|5.4 s|3.0 s|2.4 s|",
+     "|Launch and show a 32 M-row table (2.8 GB)|**451 ms**|5.4 s|2.2 s|4.6 s|7.8 s|5.4 s|3.1 s|",
+     "|Memory with that table open|**17.3 MB**|382 MB|50.3 MB|21.9 MB|366 MB|361 MB|941 MB|",
+     "|Next page|**12 ms**|19 ms|17 ms|22 ms|42 ms|22 ms|170 ms|",
+     "|Find a text in 32 M rows, no index|**619 ms**|5.9 s|4.6 s|5.5 s|5.7 s|5.3 s|5.1 s|",
+     "|Join and group, 5 M rows|**2.1 s**|9.2 s|7.8 s|14.5 s|7.9 s|4.4 s|4.1 s|",
+     "|Update 4 M rows|**2.1 s**|5.2 s|2.8 s|3.3 s|3.3 s|2.8 s|2.6 s|",
+     "|Export 5 M rows to CSV|**0.56 s**|13.2 s|12.2 s|33.4 s|10.3 s|23.9 s|156 s|",
+     "|Import 2 M rows from CSV|**1.2 s**|2.4 s|31.8 s|66 s|7.1 s|88 s|paid version|"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    291,
+    252,
+    262
+   ],
+   [
+    "replace",
+    291,
+    292,
+    262,
+    263,
+    [
+     "The raw values are in `benchmark/mesures-comparatif.json`. The scripts are in `benchmark/outils`. Set `GIGALITE_BENCH` to the folder that holds the test databases and the other programs."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    323,
+    263,
+    294
+   ],
+   [
+    "replace",
+    323,
+    324,
+    294,
+    295,
+    [
+     "|System|Settings file|"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    325,
+    295,
+    296
+   ],
+   [
+    "replace",
+    325,
+    327,
+    296,
+    298,
+    [
+     "|Windows|`%APPDATA%\\GigaLite\\reglages.json`|",
+     "|Linux, macOS|`~/.config/gigalite/reglages.json`|"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    298,
+    299
+   ],
+   [
+    "replace",
+    328,
+    329,
+    299,
+    300,
+    [
+     "|Environment variable|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    330,
+    300,
+    301
+   ],
+   [
+    "replace",
+    330,
+    333,
+    301,
+    304,
+    [
+     "|`GIGALITE_CONFIG`|Folder that holds the settings file|",
+     "|`GIGALITE_LANG`|`en` or `fr`, overrides the preference|",
+     "|`GIGALITE_UPDATE_URL`|Default update address, read **when compiling**|"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    354,
+    304,
+    325
+   ],
+   [
+    "replace",
+    354,
+    355,
+    325,
+    326,
+    [
+     "You need Rust 1.95 or later and a C compiler (MSVC Build Tools on Windows, GCC or Clang on Linux, Xcode Command Line Tools on macOS). SQLite and SQLCipher are compiled with the project."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    365,
+    326,
+    336
+   ],
+   [
+    "replace",
+    365,
+    367,
+    336,
+    338,
+    [
+     "- **macOS app and disk image**, on a Mac: `bash packaging/macos.sh target/release/gigalite out`. This covers the Mac's own processor; the workflow shows how to build for both.",
+     "- **Continuous integration**: `compiler.yml` tests the engine and builds the three systems on each push."
+    ]
+   ],
+   [
+    "equal",
+    367,
+    376,
+    338,
+    347
+   ],
+   [
+    "replace",
+    376,
+    377,
+    347,
+    348,
+    [
+     "|Suite|Tests|Covers|"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    378,
+    348,
+    349
+   ],
+   [
+    "replace",
+    378,
+    383,
+    349,
+    354,
+    [
+     "|`--lib`|33 (32 on Linux)|Parsing, filters, DDL, sorting, settings, updates|",
+     "|`--test moteur`|30|Engine: reading, writing, import, export, encryption|",
+     "|`--test interface`|23|The real interface, driven by clicks and keys|",
+     "|`--test securite`|12|Hostile databases, projects and scripts|",
+     "|`--test anglais`|1|No French text left in the English interface|"
+    ]
+   ],
+   [
+    "equal",
+    383,
+    394,
+    354,
+    365
+   ],
+   [
+    "replace",
+    394,
+    413,
+    365,
+    366,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    413,
+    420,
+    366,
+    373
+   ],
+   [
+    "replace",
+    420,
+    421,
+    373,
+    374,
+    [
+     "- **Drawn by the processor.** egui builds the interface and a small renderer draws only the areas that change. This avoids the memory and start-up time of a graphics driver."
+    ]
+   ],
+   [
+    "equal",
+    421,
+    423,
+    374,
+    376
+   ],
+   [
+    "replace",
+    423,
+    444,
+    376,
+    377,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    444,
+    448,
+    377,
+    381
+   ],
+   [
+    "replace",
+    448,
+    449,
+    381,
+    382,
+    [
+     "|Software|Use|License|"
+    ]
+   ],
+   [
+    "equal",
+    449,
+    450,
+    382,
+    383
+   ],
+   [
+    "replace",
+    450,
+    457,
+    383,
+    390,
+    [
+     "|SQLite|Database engine|Public domain|",
+     "|SQLCipher|Encryption|BSD-3-Clause|",
+     "|rusqlite|SQLite bindings|MIT|",
+     "|egui|Interface|MIT or Apache-2.0|",
+     "|winit|Windows and input|Apache-2.0|",
+     "|resvg|SVG rendering|MIT or Apache-2.0|",
+     "|RustCrypto|AES, HMAC, PBKDF2, SHA|MIT or Apache-2.0|"
+    ]
+   ],
+   [
+    "equal",
+    457,
+    458,
+    390,
+    391
+   ],
+   [
+    "replace",
+    458,
+    459,
+    391,
+    392,
+    [
+     "`THIRD-PARTY-LICENSES.txt` contains the license texts of everything in the released program. Everything in the released program can be used under permissive terms. One test-only dependency, `colored`, is under MPL-2.0. The `vendor` folder holds four adapted copies, which avoid packages with security notices."
+    ]
+   ],
+   [
+    "equal",
+    459,
+    461,
+    392,
+    394
+   ],
+   [
+    "replace",
+    461,
+    465,
+    394,
+    395,
+    [
+     "GigaLite is released under the MIT license. Unless you state otherwise, any contribution you submit is under the same license."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "2489ec384031+2": {
+  "fn": "BrapAi/brapai",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "BrapAI emblem with the sequence check, execute, recover"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    12,
+    1,
+    12
+   ],
+   [
+    "replace",
+    12,
+    15,
+    12,
+    13,
+    [
+     "Website · Documentation · GitHub · MCP guide · Python SDK · CLI"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    33,
+    13,
+    31
+   ],
+   [
+    "replace",
+    33,
+    37,
+    31,
+    35,
+    [
+     "23 / 40 Workflow interrupted",
+     " Restart and verify recorded progress",
+     "40 / 40 Completed with no duplicated steps in this simulation",
+     " One simulated email blocked"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    43,
+    35,
+    41
+   ],
+   [
+    "replace",
+    43,
+    44,
+    41,
+    42,
+    [
+     "For a separate simulated write committed before its receipt, run the independent receiver recovery walkthrough. It uses the released core package, demonstrates review without repeating the write, and compares four controlled worker failure windows."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    42,
+    43
+   ],
+   [
+    "replace",
+    45,
+    46,
+    43,
+    44,
+    [
+     "A passing caller trace cannot prove what a receiver committed. The receiver evidence lab compares two blind writes with one guarded write, and distinguishes missing or conflicting evidence from complete independent readback. It is a local synthetic example, not an automatic provider verifier."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    44,
+    45
+   ],
+   [
+    "replace",
+    47,
+    48,
+    45,
+    46,
+    [
+     "If you try the released demo, optionally share your BrapAI version, Python version, OS, and pass or blocker in the demo feedback discussion. A short result is enough; do not post credentials, logs, private paths, or project data."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    46,
+    47
+   ],
+   [
+    "replace",
+    49,
+    51,
+    47,
+    48,
+    [
+     " Working from a source checkout? "
+    ]
+   ],
+   [
+    "equal",
+    51,
+    60,
+    48,
+    57
+   ],
+   [
+    "delete",
+    60,
+    62,
+    57,
+    57
+   ],
+   [
+    "equal",
+    62,
+    66,
+    57,
+    61
+   ],
+   [
+    "replace",
+    66,
+    67,
+    61,
+    62,
+    [
+     "Run `brapai demo --no-color` after installing the core or MCP extra. The CLI reference covers approvals, verification and JSONL exports."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    62,
+    63
+   ],
+   [
+    "replace",
+    68,
+    70,
+    63,
+    64,
+    [
+     " View the audit report and captured terminal output "
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    64,
+    65
+   ],
+   [
+    "replace",
+    71,
+    72,
+    65,
+    66,
+    [
+     "BrapAI audit report showing 40 completed steps, one crash, one resume, one blocked action and a verified event chain"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    66,
+    67
+   ],
+   [
+    "delete",
+    73,
+    74,
+    67,
+    67
+   ],
+   [
+    "equal",
+    74,
+    78,
+    67,
+    71
+   ],
+   [
+    "replace",
+    78,
+    85,
+    71,
+    72,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    72,
+    73
+   ],
+   [
+    "delete",
+    86,
+    89,
+    73,
+    73
+   ],
+   [
+    "equal",
+    89,
+    118,
+    73,
+    102
+   ],
+   [
+    "replace",
+    118,
+    122,
+    102,
+    106,
+    [
+     "|Tool|Expected result for this checkout|",
+     "|---|---|",
+     "|`project_summary`|`brapai` requires Python `>=3.10`, so 3.9 falls outside the declared range.|",
+     "|`dependency_groups`|`dev`, `mcp`, `models`|"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    123,
+    106,
+    107
+   ],
+   [
+    "replace",
+    123,
+    124,
+    107,
+    108,
+    [
+     "The inspector stays connected to the project you selected at setup. Use a different `--name` for another project. If the tools are missing, restart the host and check troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    124,
+    127,
+    108,
+    111
+   ],
+   [
+    "replace",
+    127,
+    133,
+    111,
+    117,
+    [
+     "|You want to…|Start here|",
+     "|---|---|",
+     "|Connect a different client|Replace `codex` with `claude`, `cursor`, `antigravity`, `copilot`, `gemini` or `kiro`. See host profiles.|",
+     "|Inspect a Python project from a plugin|Use the local Codex and Claude Code plugin.|",
+     "|Route your own MCP tools|Start with a reviewed gateway configuration and pass `--gateway PATH` in place of `--project .`.|",
+     "|Integrate an agent framework|Generate a stdio configuration for your client library.|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    117,
+    118
+   ],
+   [
+    "replace",
+    134,
+    136,
+    118,
+    119,
+    [
+     " Install from a verified wheel "
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    119,
+    120
+   ],
+   [
+    "replace",
+    137,
+    140,
+    120,
+    121,
+    [
+     "For an offline environment, follow the fresh runtime guide. Verify the wheel checksum against a trusted release source before running the installer."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    149,
+    121,
+    130
+   ],
+   [
+    "replace",
+    149,
+    163,
+    130,
+    131,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    165,
+    131,
+    133
+   ],
+   [
+    "replace",
+    165,
+    166,
+    133,
+    134,
+    [
+     "Run the invoice example to see the block reason. The local core sends no telemetry. Your own tools can access external services."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    169,
+    134,
+    137
+   ],
+   [
+    "replace",
+    169,
+    175,
+    137,
+    143,
+    [
+     "|Stage|What happens|",
+     "|---|---|",
+     "|**Check**|The gateway validates the tool name, input schema, configured parameters and destinations. Policy rules examine the request and its source.|",
+     "|**Decide**|A permitted call proceeds. `BLOCK` stops it. `HOLD` waits for a decision on the specific action.|",
+     "|**Record**|SQLite stores the run, steps, approvals and hash-chained events. A completed operation with a matching scoped key and arguments returns `DUPLICATE` on replay.|",
+     "|**Recover**|After interruption, the resume planner checks the chain and separates safe retries from actions whose outcome needs review.|"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    143,
+    144
+   ],
+   [
+    "replace",
+    176,
+    177,
+    144,
+    145,
+    [
+     "Try the offline invoice walkthrough to inspect a held draft, approve the simulation and retry it. The sample never saves a real draft."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    180,
+    145,
+    148
+   ],
+   [
+    "replace",
+    180,
+    181,
+    148,
+    149,
+    [
+     "In a local concurrency test, four MCP clients shared a database and tried to save the same draft. After approval, eight write attempts produced these results."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    149,
+    150
+   ],
+   [
+    "replace",
+    182,
+    187,
+    150,
+    155,
+    [
+     "|Result|Attempts|What happened|",
+     "|---|---:|---|",
+     "|`WRITE`|1|The downstream simulator accepted the draft.|",
+     "|`IN_PROGRESS`|3|Another client was already handling the operation.|",
+     "|`DUPLICATE`|4|The operation had finished. BrapAI returned the existing step reference.|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    194,
+    155,
+    162
+   ],
+   [
+    "replace",
+    194,
+    201,
+    162,
+    169,
+    [
+     "|Integration|Evidence|",
+     "|---|---|",
+     "|Codex|Codex CLI 0.179.0 called the project summary tool through the app-server without a model prompt. A separate invoice test exercised blocking, approval and duplicate prevention.|",
+     "|Claude Code|The CLI connected to the gateway. The tester installed the plugin in an isolated profile.|",
+     "|Cursor, Antigravity and GitHub Copilot|CLI probes reached MCP discovery. End-to-end model workflows remain unverified.|",
+     "|Gemini CLI and Kiro|Temporary profile registration and gateway verification passed. Live client calls remain unverified.|",
+     "|Python frameworks|Ten client integrations returned project metadata through direct calls without a model prompt.|"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    169,
+    170
+   ],
+   [
+    "replace",
+    202,
+    204,
+    170,
+    171,
+    [
+     " Frameworks and verification methods "
+    ]
+   ],
+   [
+    "equal",
+    204,
+    207,
+    171,
+    174
+   ],
+   [
+    "replace",
+    207,
+    210,
+    174,
+    175,
+    [
+     "See tested versions and commands and host verification. Clean installation checks passed on Linux, macOS and Windows for the v0.2.1 release candidate. Host-specific coverage varies."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    213,
+    175,
+    178
+   ],
+   [
+    "replace",
+    213,
+    214,
+    178,
+    179,
+    [
+     "Two v0.2.1 gateway measurements added **14.35–16.95 ms median** and **20.33–33.43 ms p95** across two runs of 100 paired invoice reads each. Both used Windows, Python 3.12.7 and strict SQLite durability. These figures exclude startup and operator review."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    179,
+    180
+   ],
+   [
+    "replace",
+    215,
+    216,
+    180,
+    181,
+    [
+     "In a separate held-out evaluation, the guard detected **25 of 28** risky cases and flagged **3 of 12** safe cases. These small project-generated test sets cannot predict performance on your workloads."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    181,
+    182
+   ],
+   [
+    "replace",
+    217,
+    219,
+    182,
+    183,
+    [
+     " Development benchmarks and reproduction steps "
+    ]
+   ],
+   [
+    "equal",
+    219,
+    222,
+    183,
+    186
+   ],
+   [
+    "replace",
+    222,
+    224,
+    186,
+    187,
+    [
+     "|Headline result|Measurement|Source|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    187,
+    188
+   ],
+   [
+    "replace",
+    225,
+    230,
+    188,
+    192,
+    [
+     "|Guard evaluation (project-generated development split)|94.5% recall; 7 misses; 0 false positives among 120 benign cases|baseline_rules_v1.json|",
+     "|Seeded crash-recovery trials|30 trials per durability mode; 0 violations on a passing run|test_chaos.py|",
+     "|Resume time (10,000-event logs)|strict 19.952 ms; balanced 22.168 ms|windows-python-3.12.7-strict.json; windows-python-3.12.7-balanced.json|",
+     "|Guard decision latency (p50/p95/p99)|strict 0.0091/0.0140/0.0190 ms; balanced 0.0095/0.0136/0.0185 ms|windows-python-3.12.7-strict.json; windows-python-3.12.7-balanced.json|"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    233,
+    192,
+    195
+   ],
+   [
+    "replace",
+    233,
+    236,
+    195,
+    196,
+    [
+     "See the full benchmark results and reproduction commands and reliability notes."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    246,
+    196,
+    206
+   ],
+   [
+    "replace",
+    246,
+    247,
+    206,
+    207,
+    [
+     "Documentation · Threat model · Security policy · Contributing · License"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    260,
+    207,
+    220
+   ],
+   [
+    "replace",
+    260,
+    261,
+    220,
+    221,
+    [
+     "Improved recipient checks, protected-path handling, text normalization, per-run budget accounting and CLI diagnostics. See the v0.1.1 release and full changelog."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

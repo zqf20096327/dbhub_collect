@@ -4421,5 +4421,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "512fc85f6db8": {
+  "identity": {
+   "one_liner": "为 AI 编码代理提供持久本地会话记忆的 MCP 服务器",
+   "review": "Prism Coder 是一个 MCP 服务器，为 Claude Code、Cursor、Codex 等代理提供跨会话的持久记忆，包含交接笔记、会话台账和知识图谱。它通过 npm 全局安装，`prism connect` 一条命令接入检测到的代理宿主；本地推理基于已安装的 Ollama/oMLX 模型，按空闲内存与上下文选择模型，托管推理需一次 Synalux 免费登录以获取安全策略。`prism savings` 以 token 计量本地服务的调用量。",
+   "highlights": [
+    "跨多个代理宿主共享项目记忆：交接笔记、会话台账、知识图谱与搜索，prism connect 一条命令完成配置",
+    "本地优先推理：从已安装的 Ollama 或 oMLX 模型中按空闲内存与请求上下文选择，托管推理需一次免费 Synalux 登录后离线可用",
+    "prism savings 以 token 数计量本地模型服务的调用量；记忆、仪表盘和本地模型直接使用无需账户与 API 密钥"
+   ],
+   "use_cases": [
+    "在 Claude Code、Cursor、Codex 等工具间延续同一项目的会话上下文",
+    "本地模型处理请求并统计未发送到云端的 token 量",
+    "通过 MCP 仪表盘测试本地 Ollama 模型（含代码、聊天与图像用途）"
+   ]
+  },
+  "sha": "512fc85f6db8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "badd8e4633c9": {
+  "identity": {
+   "one_liner": "自托管的宠物健康与照护追踪器，基于 SvelteKit 与 SQLite。",
+   "review": "EinVault 是一个面向家庭实验室（homelab）用户的自托管宠物健康照护追踪应用，数据存储在本地 SQLite 数据库，无云端和遥测。它提供宠物档案、健康记录、用药提醒、日常活动日志、支出记录与基于角色的访问控制，支持 Docker 单容器部署，需自备反向代理提供 TLS。",
+   "highlights": [
+    "提供宠物档案、健康记录、用药提醒、日常活动日志、备品库存与支出分类记录等功能模块",
+    "支持 Bearer-token API、可撤销的 ICS 日历订阅源，以及管理员/成员/照护者三级角色访问控制",
+    "以单个 Docker 容器运行，使用 SQLite 存储数据，无外部依赖，支持八种界面语言和明暗模式"
+   ],
+   "use_cases": [
+    "在家庭服务器上集中记录多只宠物的健康事件、体重、疫苗和用药计划",
+    "为临时照护者（如宠物保姆）生成 printable 照护单或开放轮班期间的记录权限",
+    "通过 API 令牌或日历订阅，将用药与提醒数据接入脚本、智能按钮或 Home Assistant"
+   ]
+  },
+  "sha": "badd8e4633c9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58157504f5a6": {
+  "identity": {
+   "one_liner": "自托管的 OPNsense 防火墙机队管理平台，按客户与站点分组监控、备份与推送更新",
+   "review": "OPNManager 是一个自托管于自有服务器的 OPNsense 防火墙机队管理平台，面向 MSP 和 IT 团队。它通过代理（agent）check-in 收集网关延迟、VPN 隧道、CARP 状态与证书到期等数据；配置按计划备份并与审批基线做差异比较；更新通过 canary/pilot/production 环形分组以手动推进方式下发。客户与站点仅为安装内的组织分组，不是租户登录。项目自述测试验证 85%、生产就绪 71%，pfSense 与 CARP 对未在真实硬件上验证。",
+   "highlights": [
+    "监控网关延迟丢包、VPN 隧道状态、CARP 状态、服务状态与证书到期，并按条件生成与关闭事件（incident）",
+    "配置按计划备份，可与审批基线对比，按规则描述展示变更；推送前先备份、推送后需确认，超时自动恢复先前配置",
+    "更新通过 canary/pilot/production 环形分组手动推进，CARP 对成员不同时更新，支持维护窗口与按防火墙/站点/客户的自动安装（默认关闭）"
+   ],
+   "use_cases": [
+    "MSP 或 IT 团队集中管理分布于多个客户与站点的 OPNsense 防火墙机队",
+    "需要对防火墙配置变更做基线审查与差异审计",
+    "需要以分批、可控制的方式向多台防火墙滚动推送更新"
+   ]
+  },
+  "sha": "58157504f5a6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b4025dd6210": {
+  "identity": {
+   "one_liner": "EVE Online 自托管虫洞星图工具，提供链路地图、签名、滚洞计算与实时协作。",
+   "review": "Nexum 是一个免费开源、可自托管的 EVE Online 虫洞链路地图工具，通过 Docker Compose 部署，依赖 EVE 开发者应用进行 SSO 登录，首次启动会导入 EVE 静态数据到 Postgres。功能涵盖系统/签名/建筑/击杀追踪、滚洞质量计算、虫洞书签名生成与实时协作，支持九种语言。登录范围可按军团或联盟白名单限制，并提供带作用域的 API 密钥供外部程序读取或写入地图内容；地图拓扑修改仅限人工操作。",
+   "highlights": [
+    "通过 Docker Compose 部署，使用 EVE Online SSO 登录，首次启动自动导入 EVE 静态数据到 Postgres",
+    "提供签名/异常/建筑等每系统内容的读写 API，支持 Bearer 密钥认证、SSE 实时事件流，可用环境变量整体关闭",
+    "登录白名单基于游戏内声望（仅正声望可准入），实时会话会被持续复核并可自动踢出不再符合条件的角色"
+   ],
+   "use_cases": [
+    "虫洞军团或联盟自建链路地图，追踪签名、建筑与击杀并实时协调成员",
+    "为舰队机器人或情报工具提供程序化接口，自动导入扫描结果或检查洞口连通性",
+    "通过书签名称模板为全链成员生成统一的虫洞书签命名"
+   ]
+  },
+  "sha": "7b4025dd6210",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

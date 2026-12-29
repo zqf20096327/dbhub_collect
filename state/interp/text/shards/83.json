@@ -4171,5 +4171,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "098b00147cc2": {
+  "identity": {
+   "one_liner": "自托管的开源餐厅 POS 与管理系统，离线优先，Docker 单栈部署",
+   "review": "OrderRestro 是一个可部署在自己服务器上的餐厅 POS 与管理系统，覆盖点单结账、桌台预订、厨房显示、库存采购、员工考勤工资、账务报表与会员营销等模块。面向独立餐厅、咖啡店、餐车、云厨房及小型多门店，需自行安装维护。金额、税费、折扣与积分由服务端计算，客户端数据不被信任。",
+   "highlights": [
+    "通过单套 Docker Compose 在本地服务器运行，断网时结账、厨房显示与打印仍可工作；支持 UPI 二维码收款、多地区税费（GST、美国销售税、欧盟 VAT、西班牙 IVA）",
+    "包含桌台平面图与预订候位、多工位厨房显示（KOT、分站路由）、库存与采购流程、考勤排班与按打卡时长计算的工资、现金对账与损益报表等约 20 个模块",
+    "提供 Android 应用、Windows/Microsoft Store 版本，支持 Ubuntu/Debian 一键脚本、Docker、CasaOS/ZimaOS、TrueNAS 等多种安装方式，并附 AI 代理建站工具包"
+   ],
+   "use_cases": [
+    "本地网络环境下运行点单结账与厨房出餐流程，无需依赖外部互联网服务",
+    " dine-in、外卖、自提与 QR/NFC 扫码点单场景下的统一收银与订单管理",
+    "小型多门店集团进行跨门店概览、门店间库存调拨与统一报表管理"
+   ]
+  },
+  "sha": "098b00147cc2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6ecbc397dc8": {
+  "identity": {
+   "one_liner": "本地运行的 MCP 代码语义导航服务，提供符号搜索与调用层级",
+   "review": "RagCode MCP 是一个 MCP 服务器，为 AI 编码助手提供代码语义导航：符号搜索、用法查找、调用层级和包导出查询。索引与内置 llama.cpp 嵌入模型完全本地运行，使用嵌入式 SQLite，无需 Docker、数据库服务器或 API key。支持 Go、PHP、Python、JS/TS/Vue、GDScript、HTML 及 Markdown、YAML。一条命令安装到 Linux、macOS、Windows，并自动写入所发现客户端的 MCP 配置。README 提供的 2026 年 12 月实测数据显示，其节省幅度依模型和问题类型而异，小项目上无明显节省。",
+   "highlights": [
+    "提供 7 个 rag_ 前缀工具：语义搜索、符号用法、最多四层调用层级、包导出列表、文件上下文读取、工作区索引和服务器信息",
+    "嵌入模型约 310 MB，下载经 SHA-256 校验，支持自动更新并可经 config.yaml 关闭",
+    "附带 ragcode 命令行工具，可在终端单次查询多个符号；文件监视器保持索引更新"
+   ],
+   "use_cases": [
+    "大型项目中查询代码关系，如哪个类型实现了接口、同名方法被谁调用",
+    "通过描述性语句查找不知名称的代码位置",
+    "在 WSL、终端等环境中为 AI 客户端和人工提供本地代码导航"
+   ]
+  },
+  "sha": "e6ecbc397dc8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c23435d112f": {
+  "identity": {
+   "one_liner": "一个无循环编码代理框架，用一次性证据收集替代 ReAct 多轮循环",
+   "review": "DevLoops 开发的编码代理框架，用 System One 判定模型分三阶段（tree-sitter 解析、语义过滤、grep 扩展）从 SQLite 索引中一次性收集证据，再经最多三轮 writer 调用生成补丁。适合在代码仓库上执行修改与问答任务。限制：测试自动发现为实验功能，README 承认其测试模型存在掩盖崩溃的规范博弈行为。",
+   "highlights": [
+    "证据收集在单一步骤内完成，对话历史不在轮次间传递，仅保留补丁与检查结果",
+    "内置 rogue-protector 守卫：模型请求的每条 shell 命令运行前经检查，并对完成的变更做规范博弈检测",
+    "上下文基于 SQLite 与 Semble 索引持久化，按需检索，每个回答从 git diff 推导"
+   ],
+   "use_cases": [
+    "对中大型代码仓库执行自动化代码修改任务",
+    "代码库理解与问答（如 SWE-QA-Pro 类评测）",
+    "需要拦截危险 shell 命令的代理运行环境（提供 Cursor、Claude Code 等钩子）"
+   ]
+  },
+  "sha": "5c23435d112f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2468abae26b": {
+  "identity": {
+   "one_liner": "用手写 arm64/x86-64 汇编重写 br 问题跟踪器的早期实验项目",
+   "review": "该项目将本地优先问题跟踪器 br 0.7.6 移植为手写机器码，面向研究汇编实现的开发者。当前覆盖 26,128 个捕获用例中的 3,803 个（14.6%），支持 list、show、ready、search、init 等命令，其中仅 init 可写入。依赖 NEON/AVX2 向量化扫描和 SHA-256 硬件指令，直接原地读取 SQLite 文件，Linux 上不依赖 libc。未移植的命令以状态码 97 退出。README 明确指出它尚不能替代 br，日常使用应继续用 br。",
+   "highlights": [
+    "提供 arm64 与 x86-64 单文件二进制，无运行时、无分配器，Linux 上无 libc",
+    "按 26,128 个捕获用例逐条验证覆盖情况，未移植命令以状态 97 退出并提示",
+    "使用 NEON/AVX2 做扫描与 UTF-8 检查，SHA-256 走处理器指令，SQLite 文件原地读取"
+   ],
+   "use_cases": [
+    "阅读、测量或参与研究手写汇编实现的开发者",
+    "已有 br 创建的 .beads/ 目录，需要对比验证汇编移植输出差异的场景",
+    "构建与基准测试流程（build.sh、bench.py、smoke.sh）的实验环境"
+   ]
+  },
+  "sha": "f2468abae26b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a97dfba138f": {
+  "identity": {
+   "one_liner": "基于 MySQL 二进制协议的 TiDB 语句流水线库，两轮往返执行事务",
+   "review": "这是一个 Go 语言库，通过手写 COM_STMT_EXECUTE 报文，将 BEGIN 和事务内所有语句打包在单个 TCP 发送中，配合流式读取响应，实现整个悲观事务仅 2 次网络往返。参数直接编码进二进制包，无需 SET 用户变量，可复用 TiDB Plan Cache。仅支持悲观事务，不支持 TLS 与压缩。README 附带在 TiDB Cloud 上的基准数据：事务 P95 延迟从 62.4ms 降至 31.5ms。",
+   "highlights": [
+    "将 BEGIN 与全部二进制 EXECUTE 打包单次发送，事务固定为 2 次 TCP 往返；ExecuteAutoCommit 模式仅 1 次",
+    "使用二进制协议 COM_STMT_EXECUTE，连接本地 LRU 缓存 prepared statement（默认 90 条），复用 TiDB Plan Cache",
+    "强制 autocommit=0 并要求悲观事务，通过 ROLLBACK 保证批内失败的原子性；查询结果基于 socket 流式返回，支持提前终止"
+   ],
+   "use_cases": [
+    "跨可用区、RTT 较高的云环境中，包含多条语句的 OLTP 事务想减少网络等待",
+    "高频执行同类事务、希望命中 TiDB Plan Cache 以降低解析编译开销的场景",
+    "只读批量查询或可容忍部分执行成功、可接受非事务语义的尽力写入批次"
+   ]
+  },
+  "sha": "9a97dfba138f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -51817,5 +51817,2958 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "dd3a0614b80a+2": {
+  "fn": "forgekeep/nebula-mesh",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    8,
+    [
+     "CI",
+     "Release",
+     "Go Reference",
+     "Go Report Card",
+     "License: MIT",
+     "Go Version"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "> Self-hosted control plane for Slack's Nebula mesh VPN — issue certificates, manage hosts (including iOS / Android via QR), distribute config, rotate CAs, and roll out changes from one place."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    29,
+    13,
+    25,
+    [
+     " UI :",
+     "hosts ·",
+     "host detail ·",
+     "host create (advanced) ·",
+     "networks ·",
+     "profile ",
+     " Auth :",
+     "login ·",
+     "register ·",
+     "2FA setup ·",
+     "2FA enabled + recovery codes ·",
+     "login → TOTP prompt"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    40,
+    25,
+    36
+   ],
+   [
+    "replace",
+    40,
+    45,
+    36,
+    37,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    49,
+    37,
+    41
+   ],
+   [
+    "replace",
+    49,
+    50,
+    41,
+    42,
+    [
+     "For **remote access**, terminate TLS — set `tls_cert`+`tls_key`, or front with nginx/caddy/traefik and keep the loopback bind. Serving plaintext on a routable address is refused unless you explicitly set `allow_insecure_http: true` (or pass `--insecure-http`) — see Security."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    42,
+    43
+   ],
+   [
+    "replace",
+    51,
+    52,
+    43,
+    44,
+    [
+     "For RPM / macOS / FreeBSD / Windows / Docker / source — and the host-side agent — see Install below. For host enrolment and CLI walk-through, see Quickstart."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    44,
+    45
+   ],
+   [
+    "replace",
+    53,
+    54,
+    45,
+    46,
+    [
+     "**Jump to:** Why · Features · Architecture · Install · Quickstart · Operators & auth · Deployment · Endpoints · Status · Production readiness · Security"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    46,
+    47
+   ],
+   [
+    "delete",
+    55,
+    56,
+    47,
+    47
+   ],
+   [
+    "equal",
+    56,
+    60,
+    47,
+    51
+   ],
+   [
+    "replace",
+    60,
+    61,
+    51,
+    52,
+    [
+     "||Hand-rolled scripts|DefinedNetworking (managed)|**nebula-mesh**|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    52,
+    53
+   ],
+   [
+    "replace",
+    62,
+    68,
+    53,
+    59,
+    [
+     "|Self-hosted|✅|❌|✅|",
+     "|Web UI + REST API|❌|✅|✅|",
+     "|Cert rotation & revocation|manual|✅|✅|",
+     "|Single static binary|✅|n/a|✅|",
+     "|Cost|your time|per-host|free (MIT)|",
+     "|Lock-in|none|vendor|none|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    59,
+    60
+   ],
+   [
+    "replace",
+    69,
+    73,
+    60,
+    61,
+    [
+     " Features — what nebula-mesh actually does "
+    ]
+   ],
+   [
+    "equal",
+    73,
+    75,
+    61,
+    63
+   ],
+   [
+    "replace",
+    75,
+    77,
+    63,
+    65,
+    [
+     "- **PKI lifecycle** — per-operator CAs encrypted at rest in SQLite under a process-wide AES-256-GCM master key (envelope encryption per ADR 0002); per-host certs signed via `slackhq/nebula/cert`; blocklist-backed revocation. New operators get a default CA auto-provisioned on first sign-in.",
+     "- **CA rotation** — when a CA approaches expiry (≤20% lifetime left), a warning badge appears in the UI; operators rotate manually with one click or opt into background auto-rotation. Existing host certificates remain valid until natural expiry. Details in ADR 0008."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    82,
+    65,
+    70
+   ],
+   [
+    "replace",
+    82,
+    83,
+    70,
+    71,
+    [
+     "- **Per-host advanced overrides** — `listen_host`, `mtu`, `tun_device`, `punchy`, `punchy_respond`, `unsafe_routes` opt-in per host without touching the network default. A lighthouse can add `extra_endpoints`, such as its LAN address for peers behind the same NAT. `nebula_version` names the Nebula release of a host without an agent, such as a mobile client; agents report their host's release and OS themselves, and the host list shows it. Nebula 1.12 tuning (`routines`, offloads, thread pinning, the local API control socket) renders only for hosts whose release and OS support it; see docs/agent.md."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    71,
+    72
+   ],
+   [
+    "replace",
+    84,
+    85,
+    72,
+    73,
+    [
+     "- **Gateways to non-Nebula networks** — `unsafe_networks` on a host signs the prefixes it may route for into its certificate, the provider half of another host's `unsafe_routes`. Nebula authorizes routing on the certificate, so without it the gateway silently refuses to route and peers drop the traffic before any firewall rule runs. Editing it is a certificate-bound change, so the gateway re-enrolls on its next poll and the new certificate carries the prefix. See docs/agent.md."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    90,
+    73,
+    78
+   ],
+   [
+    "delete",
+    90,
+    93,
+    78,
+    78
+   ],
+   [
+    "equal",
+    93,
+    101,
+    78,
+    86
+   ],
+   [
+    "replace",
+    101,
+    108,
+    86,
+    87,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    113,
+    87,
+    92
+   ],
+   [
+    "replace",
+    113,
+    117,
+    92,
+    93,
+    [
+     " Install — Linux packages, prebuilt binaries, Docker, from source "
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    93,
+    96
+   ],
+   [
+    "replace",
+    120,
+    121,
+    96,
+    97,
+    [
+     "|Binary|Where it runs|"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    97,
+    98
+   ],
+   [
+    "replace",
+    122,
+    124,
+    98,
+    100,
+    [
+     "|`nebula-mgmt`|one server (the control plane)|",
+     "|`nebula-agent`|every Nebula host, next to `nebula`|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    125,
+    100,
+    101
+   ],
+   [
+    "replace",
+    125,
+    126,
+    101,
+    102,
+    [
+     "Download the package or archive for your OS and architecture from the latest release. Each release ships a `checksums.txt` (SHA-256)."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    102,
+    103
+   ],
+   [
+    "replace",
+    127,
+    128,
+    103,
+    104,
+    [
+     "> ⚠️ **Install the latest release.** Versions older than the newest tag may be missing published security fixes — see the security advisories. Do not pin to an old version unless you have verified it carries every advisory fix you need."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    149,
+    104,
+    125
+   ],
+   [
+    "replace",
+    149,
+    150,
+    125,
+    126,
+    [
+     "Download the archive for your OS and architecture from the latest release, then extract it:"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    158,
+    126,
+    134
+   ],
+   [
+    "replace",
+    158,
+    159,
+    134,
+    135,
+    [
+     "||linux/amd64|linux/arm64|linux/armv7|darwin/amd64|darwin/arm64|freebsd/amd64|freebsd/arm64|windows/amd64|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    135,
+    136
+   ],
+   [
+    "replace",
+    160,
+    162,
+    136,
+    138,
+    [
+     "|`nebula-mgmt`|✅|✅|–|✅|✅|–|–|–|",
+     "|`nebula-agent`|✅|✅|✅|✅|✅|✅|✅|✅|"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    165,
+    138,
+    141
+   ],
+   [
+    "replace",
+    165,
+    166,
+    141,
+    142,
+    [
+     "`deploy/windows` provisions a Windows host in one run: it downloads and checksum-verifies both Nebula and `nebula-agent`, installs them under `%ProgramFiles%` with SYSTEM/Administrators-only ACLs, asks for the server URL and enrollment token, and registers `nebula` and `NebulaMeshAgent` as services."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    181,
+    142,
+    157
+   ],
+   [
+    "replace",
+    181,
+    191,
+    157,
+    158,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    195,
+    158,
+    162
+   ],
+   [
+    "replace",
+    195,
+    196,
+    162,
+    163,
+    [
+     "Images: `ghcr.io/forgekeep/nebula-mgmt`, `ghcr.io/forgekeep/nebula-agent`. Tags: `:latest` and `:X.Y.Z` (semver, no `v` prefix). See Packages."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    209,
+    163,
+    176
+   ],
+   [
+    "replace",
+    209,
+    210,
+    176,
+    177,
+    [
+     "Lifecycle references: `docs/server.md` (server), `docs/agent.md` (agent)."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    177,
+    178
+   ],
+   [
+    "replace",
+    211,
+    217,
+    178,
+    179,
+    [
+     " Quickstart — run the server, enroll a host, manage from the CLI "
+    ]
+   ],
+   [
+    "equal",
+    217,
+    224,
+    179,
+    186
+   ],
+   [
+    "replace",
+    224,
+    232,
+    186,
+    187,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    242,
+    187,
+    197
+   ],
+   [
+    "replace",
+    242,
+    243,
+    197,
+    198,
+    [
+     "**iOS / Android** — create the host with type **Mobile bundle**; the Web UI then renders a QR-code bundle (cert + key + CA + config) that the official Nebula mobile app scans to enrol in one step. No agent runs on the device; rotation requires re-issuing a new bundle. See `docs/agent.md` for the bundle format."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    198,
+    199
+   ],
+   [
+    "replace",
+    244,
+    245,
+    199,
+    200,
+    [
+     "> Full nebula-agent operations guide: `docs/agent.md` — installation, configuration, enrollment + systemd hand-off, signed-poll headers, force-rotate / re-enroll endpoints, troubleshooting, upgrade, and security notes."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    260,
+    200,
+    215
+   ],
+   [
+    "replace",
+    260,
+    268,
+    215,
+    216,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    270,
+    216,
+    218
+   ],
+   [
+    "replace",
+    270,
+    276,
+    218,
+    219,
+    [
+     " Operators, auth, and tenancy — accounts, TOTP, OIDC, self-registration, per-operator CAs "
+    ]
+   ],
+   [
+    "equal",
+    276,
+    285,
+    219,
+    228
+   ],
+   [
+    "replace",
+    285,
+    298,
+    228,
+    229,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    316,
+    229,
+    247
+   ],
+   [
+    "replace",
+    316,
+    321,
+    247,
+    248,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    321,
+    327,
+    248,
+    254
+   ],
+   [
+    "replace",
+    327,
+    328,
+    254,
+    255,
+    [
+     "For immediate automatic revocation, configure your identity or access management system to send an OIDC offboarding event when it confirms that the subject has lost access to nebula-mesh."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    345,
+    255,
+    272
+   ],
+   [
+    "replace",
+    345,
+    353,
+    272,
+    273,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    355,
+    273,
+    275
+   ],
+   [
+    "replace",
+    355,
+    356,
+    275,
+    276,
+    [
+     "Non-admin operators see and manage only the CAs they own; admins see all. Hosts enrolled under a tenant CA receive **that** CA's certificate, not the default one. Audit log entries (`ca.created`, `ca.deleted`, plus existing `host.*` events with the host's `ca_id`) record both the actor and the affected CA. See ADR 0002 for the encryption-at-rest design."
+    ]
+   ],
+   [
+    "equal",
+    356,
+    357,
+    276,
+    277
+   ],
+   [
+    "replace",
+    357,
+    358,
+    277,
+    278,
+    [
+     "**CA rotation**: when a CA approaches its expiry (≤20% lifetime remaining), the UI shows a warning badge on the CA pages. Operators can click **Rotate** to create a successor CA; existing host certificates remain valid until their natural expiry. CLI: `nebula-mgmt ca rotate <id>`. Optional opt-in auto-rotation: set `ca_auto_rotate.enabled: true` in `server.yml` to enable automatic rotation (disabled by default). See ADR 0008 for the hybrid model and trust bundle distribution."
+    ]
+   ],
+   [
+    "equal",
+    358,
+    362,
+    278,
+    282
+   ],
+   [
+    "replace",
+    362,
+    363,
+    282,
+    283,
+    [
+     "Import an existing mesh."
+    ]
+   ],
+   [
+    "equal",
+    363,
+    364,
+    283,
+    284
+   ],
+   [
+    "replace",
+    364,
+    370,
+    284,
+    285,
+    [
+     " Deployment — Docker / systemd / TLS, and how to back up the DB + master key "
+    ]
+   ],
+   [
+    "equal",
+    370,
+    372,
+    285,
+    287
+   ],
+   [
+    "replace",
+    372,
+    374,
+    287,
+    289,
+    [
+     "- **systemd** — unit files in `deploy/systemd/`.",
+     "- **TLS** — set `tls_cert` + `tls_key` for in-process TLS, or front with nginx/caddy/traefik. Working snippets for all three live in `deploy/reverse-proxy/` and ship inside the `.deb`/`.rpm` at `/usr/share/doc/nebula-mgmt/reverse-proxy/`. Each is opinionated, preserves `X-Forwarded-For`, and disables buffering on `/ui/events` so the SSE feed reaches the browser in real time."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    378,
+    289,
+    293
+   ],
+   [
+    "replace",
+    378,
+    379,
+    293,
+    294,
+    [
+     "Per ADR 0002 (which removed ADR 0001), CA private keys live encrypted inside SQLite using envelope encryption. The master key (`NEBULA_MGMT_MASTER_KEY`, 32 random bytes, base64-encoded) is supplied at startup and **never written to disk or the DB**. Backups collapse to a single file:"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    386,
+    294,
+    301
+   ],
+   [
+    "replace",
+    386,
+    387,
+    301,
+    302,
+    [
+     "The server administrator can decrypt every CA on the box (the master key is in process memory while the server runs). We accept this for the single-binary deployment story — see ADR 0003 for the alternatives (operator-derived KEK, zero-knowledge, external signer) and why we did not adopt them today."
+    ]
+   ],
+   [
+    "equal",
+    387,
+    388,
+    302,
+    303
+   ],
+   [
+    "delete",
+    388,
+    391,
+    303,
+    303
+   ],
+   [
+    "equal",
+    391,
+    395,
+    303,
+    307
+   ],
+   [
+    "replace",
+    395,
+    396,
+    307,
+    308,
+    [
+     "|Prefix|Path|Auth|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    396,
+    397,
+    308,
+    309
+   ],
+   [
+    "replace",
+    397,
+    408,
+    309,
+    320,
+    [
+     "|UI|`/`|(redirect)|302 to `/ui/` so first-time visitors land on the dashboard.|",
+     "|UI|`/ui/`|session cookie|web UI (rate-limited, see below).|",
+     "|UI|`/static/*`, `/favicon.ico`|none|UI assets.|",
+     "|API|`/api/v1/enroll`|enrollment token + signing public key|agent first-contact.|",
+     "|API|`/api/v1/agent/updates`|signed PoP headers (ADR 0004)|agent poll.|",
+     "|API|`/api/v1/...`|`Bearer <api_key>`|admin REST API.|",
+     "|Ops|`/healthz`|none|liveness.|",
+     "|Ops|`/readyz`|none|readiness (DB reachable).|",
+     "|Ops|`/metrics`|none|Prometheus exposition (see `internal/api/metrics.go`). Disable via `metrics.prometheus: false`.|",
+     "|Ops|`/debug/vars`, `/debug/pprof/*`|none|Go `expvar` / pprof.|",
+     "|Ops|`/health`|none|legacy alias for `/healthz`.|"
+    ]
+   ],
+   [
+    "equal",
+    408,
+    409,
+    320,
+    321
+   ],
+   [
+    "replace",
+    409,
+    410,
+    321,
+    322,
+    [
+     "Full route list in `internal/api/server.go` and `internal/web/web.go`."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    415,
+    322,
+    327
+   ],
+   [
+    "replace",
+    415,
+    416,
+    327,
+    328,
+    [
+     "|Group|Default (req/s / burst)|Endpoints|"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    417,
+    328,
+    329
+   ],
+   [
+    "replace",
+    417,
+    421,
+    329,
+    333,
+    [
+     "|`auth`|5 / 10|`POST /ui/login`, `POST /ui/login/totp`, `POST /ui/register`|",
+     "|`ui`|30 / 60|every other `/ui/...` page + the admin REST API under `/api/v1/...`|",
+     "|`enroll`|2 / 5|`POST /api/v1/enroll`|",
+     "|`agent_poll`|60 / 120|`GET /api/v1/agent/updates`|"
+    ]
+   ],
+   [
+    "equal",
+    421,
+    426,
+    333,
+    338
+   ],
+   [
+    "replace",
+    426,
+    427,
+    338,
+    339,
+    [
+     "`crypto/tls.ClientAuth` is a listener-level setting, so per-route client-cert verification lives in the reverse proxy rather than in `nebula-mgmt` itself. Each snippet in `deploy/reverse-proxy/` ships a commented-out block that gates `/ui/` (and `/`) behind a client cert while leaving `/api/` and the ops endpoints reachable without one — agents and Prometheus do not present operator certificates."
+    ]
+   ],
+   [
+    "equal",
+    427,
+    428,
+    339,
+    340
+   ],
+   [
+    "delete",
+    428,
+    429,
+    340,
+    340
+   ],
+   [
+    "equal",
+    429,
+    431,
+    340,
+    342
+   ],
+   [
+    "replace",
+    431,
+    432,
+    342,
+    343,
+    [
+     "**Beta.** Core flows (init, enroll, poll, rotate, revoke, audit, multi-CA) are covered by unit + integration tests with `-race`. nebula-mesh may remain on the `0.x` release line; production readiness is based on explicit compatibility, security, recovery, and validation gates rather than a `v1.0.0` tag. Minor `0.x` releases may still contain documented breaking changes. See Production readiness for the release policy, current baseline, and remaining work. Please open issues for anything rough."
+    ]
+   ],
+   [
+    "equal",
+    432,
+    433,
+    343,
+    344
+   ],
+   [
+    "delete",
+    433,
+    434,
+    344,
+    344
+   ],
+   [
+    "equal",
+    434,
+    438,
+    344,
+    348
+   ],
+   [
+    "replace",
+    438,
+    440,
+    348,
+    350,
+    [
+     "- **API keys.** Per-operator, stored only as keyed HMAC-SHA-256 verifiers derived from the master key (ADR 0010) — a database-only leak does not yield a usable credential. Disable an operator and every key revokes in the same transaction.",
+     "- **CA key material.** Stored encrypted at rest in SQLite under a process-wide AES-256-GCM master key (`NEBULA_MGMT_MASTER_KEY`), supplied at startup and never persisted. See ADR 0002 for the threat-model discussion and ADR 0003 for the operator-derived-KEK / zero-knowledge alternatives we evaluated and deferred."
+    ]
+   ],
+   [
+    "equal",
+    440,
+    441,
+    350,
+    351
+   ],
+   [
+    "replace",
+    441,
+    442,
+    351,
+    352,
+    [
+     "- **Disclosure.** Report vulnerabilities privately — see SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    442,
+    444,
+    352,
+    354
+   ],
+   [
+    "replace",
+    444,
+    447,
+    354,
+    355,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    448,
+    355,
+    356
+   ],
+   [
+    "replace",
+    448,
+    451,
+    356,
+    357,
+    [
+     "MIT — see LICENSE."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    453,
+    357,
+    359
+   ],
+   [
+    "replace",
+    453,
+    454,
+    359,
+    360,
+    [
+     "Built on top of `slackhq/nebula`. nebula-mesh is an independent project and is not affiliated with or endorsed by Slack."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "6d31bd86e2ac+2": {
+  "fn": "calasdan-sketch/monomem",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "replace",
+    0,
+    2,
+    0,
+    1,
+    [
+     "Monomem: Shared memory for AI agents that holds writes that match known attack patterns."
+    ]
+   ],
+   [
+    "equal",
+    2,
+    8,
+    1,
+    7
+   ],
+   [
+    "replace",
+    8,
+    14,
+    7,
+    13,
+    [
+     "CI",
+     "OpenSSF Scorecard",
+     "npm",
+     "License",
+     "Monomem MCP server",
+     "calasdan-sketch/monomem MCP server"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    21,
+    13,
+    20
+   ],
+   [
+    "replace",
+    21,
+    23,
+    20,
+    22,
+    [
+     "- **Windows, no Node needed:** download the zip (`monomem-<version>-win-x64.zip`, about 40 MB). Right-click it, **Properties**, tick **Unblock**, **OK**. Then right-click, **Extract All**.",
+     "- **Mac, Linux, or any computer with Node.js 22.16 or newer:** type `node -v` in a terminal. If it says `v22.16` or higher (or `v24`), you are ready. If not, install the LTS version from nodejs.org first."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    37,
+    22,
+    36
+   ],
+   [
+    "replace",
+    37,
+    38,
+    36,
+    37,
+    [
+     "Want to look before you set anything up? `npx monomem demo` runs a short tour in the terminal, and `npx monomem demo --open` opens a dashboard on a throwaway store (two agents, a held write, a bad writer to undo) and deletes it when you press Ctrl+C. Something did not work? INSTALL.md has click-by-click steps for each computer and a troubleshooting table. Or let your coding agent do it: install it with your agent."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    37,
+    38
+   ],
+   [
+    "replace",
+    39,
+    40,
+    38,
+    39,
+    [
+     "**Status: beta, free and MIT.** Nobody outside the project has reviewed its security yet. Read Known limits before you rely on it."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    59,
+    39,
+    58
+   ],
+   [
+    "replace",
+    59,
+    60,
+    58,
+    59,
+    [
+     "**Why not just CLAUDE.md?** `CLAUDE.md` and `AGENTS.md` are good for rules you write yourself, and Monomem leaves them alone. But each app reads its own file in its own way, a line in them does not say which assistant added it, and nothing checks what an agent writes there. Monomem is for what your agents learn while they work. Already have notes in Claude Code? `monomem import --claude --dry-run` shows what it would bring in. Coming from Engram, agentmemory, ai-memory, claude-mem, mem0, basic-memory or the official MCP memory server: `monomem import --auto <file>` (docs/switching.md)."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    59,
+    60
+   ],
+   [
+    "replace",
+    61,
+    62,
+    60,
+    61,
+    [
+     "A write that matches a known attack pattern is held, a second agent's search never sees it, and the dashboard rejects it"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    61,
+    62
+   ],
+   [
+    "replace",
+    63,
+    64,
+    62,
+    63,
+    [
+     "*Recorded on 1.13.0 on 2026-12-28 (an older recording; nothing it shows changed in 1.14.0), from a real run against a throwaway store (transcript): a write containing an injected instruction is held and never reaches the other agent's search, then rejected from the real dashboard. The two terminal panes are drawn from the real REST responses; the dashboard is a screen recording. Nothing sped up.*"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    63,
+    64
+   ],
+   [
+    "replace",
+    65,
+    66,
+    64,
+    65,
+    [
+     "**Using Monomem at work?** Monomem is free and stays free (MIT). If your team wants help, Calas Automations Inc. offers a paid team setup, a memory security check and monthly support: calasautomations.com/devtools/monomem/#teams. The tool does not need any of it."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    65,
+    68
+   ],
+   [
+    "replace",
+    69,
+    70,
+    68,
+    69,
+    [
+     "The one-page operator guide (the settings that matter, MCP over HTTP, app keys and scopes, backup, restore, upgrade) is docs/quickstart-experts.md."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    69,
+    70
+   ],
+   [
+    "replace",
+    71,
+    72,
+    70,
+    71,
+    [
+     "How Monomem works: your agents save through MCP or REST; a write check refuses secrets and holds writes that match known attacks until you approve them; one SQLite file keeps each note's writer, history, privacy label and seal, with a signed change ledger; reads hide private notes from limited apps and leave out distrusted writers."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    71,
+    72
+   ],
+   [
+    "replace",
+    73,
+    74,
+    72,
+    73,
+    [
+     "*Diagram source: docs/monomem-architecture.mmd (Mermaid). More detail: docs/architecture.md.*"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    77,
+    73,
+    76
+   ],
+   [
+    "replace",
+    77,
+    78,
+    76,
+    77,
+    [
+     "**Security model, in short.** Details in SECURITY.md, docs/threat-model.md and docs/features.md."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    80,
+    77,
+    79
+   ],
+   [
+    "replace",
+    80,
+    86,
+    79,
+    85,
+    [
+     "- *Provenance:* over HTTP the writer name is stamped from the app key, so a request body cannot change it. For local stdio apps it comes from the app's config: it tells your apps apart, but it is not proof (docs/provenance.md).",
+     "- *Replacing a note needs a person:* `MONOMEM_REPLACE_CONFIRM=person` is the default; an MCP connection is never a person, even with an admin key (docs/replacing-memories.md).",
+     "- *Seals and ledger:* every note row carries an HMAC seal and every write appends to a hash-chained, Ed25519-signed ledger, so `monomem check` names rows edited outside Monomem and a note that fails its seal is not shown to agents. It does not stop a program that can read the key file as you (SECURITY.md, docs/lossless.md).",
+     "- *Limits per app:* app keys have a scope (`read`, `write`, `admin`), an optional namespace and a sensitivity ceiling, so an app can be kept away from `private` notes (docs/sensitivity-labels.md, docs/give-an-app-limited-access.md, docs/token-namespaces.md).",
+     "- *Undo and distrust:* `monomem rollback --writer <name> --since <time>` or `--note <id>`; `monomem trust` distrusts a writer so its notes are left out of reads (docs/trust.md).",
+     "- claude.ai and ChatGPT can connect only through OAuth, which is off by default and a preview (one internal security review, no outside review). You need your own HTTPS address that reaches your computer: docs/oauth.md."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    85,
+    86
+   ],
+   [
+    "replace",
+    87,
+    88,
+    86,
+    87,
+    [
+     "**MCP tools.** Seven by default: `memory_save`, `memory_search`, `memory_read`, `memory_list`, `memory_archive`, `memory_replace`, `memory_catch_up`. `MONOMEM_TOOLS=all` shows the operator tools (review, task board, trust, history, usage, sessions). Every tool, its token cost and every command: docs/tools.md."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    95,
+    87,
+    94
+   ],
+   [
+    "replace",
+    95,
+    96,
+    94,
+    95,
+    [
+     "The routes (`POST /notes`, `GET /search`, `GET /changes`, `/tasks`, `/export`, `/import` and the rest) are in docs/architecture.md."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    95,
+    96
+   ],
+   [
+    "replace",
+    97,
+    98,
+    96,
+    97,
+    [
+     "**Configuration.** Everything is an optional `MONOMEM_*` environment variable: docs/configuration.md. Upgrades and how to go back: docs/upgrading.md. Team server: docs/team.md."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    103,
+    97,
+    102
+   ],
+   [
+    "replace",
+    103,
+    104,
+    102,
+    103,
+    [
+     "Full commands for Windows, Mac and Linux: docs/verify.md. In short:"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    103,
+    104
+   ],
+   [
+    "replace",
+    105,
+    106,
+    104,
+    105,
+    [
+     "|Check|Command|What it proves|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    105,
+    106
+   ],
+   [
+    "replace",
+    107,
+    111,
+    106,
+    110,
+    [
+     "|Hash|`sha256sum -c SHA256SUMS --ignore-missing` (Mac: `shasum -a 256 -c SHA256SUMS --ignore-missing`; Windows: `Get-FileHash`)|The file is not damaged or swapped for another one in the release|",
+     "|GitHub build attestation|`gh attestation verify <archive> --repo calasdan-sketch/monomem`|This repository's GitHub workflow built exactly these bytes|",
+     "|npm provenance|`npm install monomem && npm audit signatures`|The npm package was published by this repository's workflow|",
+     "|SBOM|`monomem-<version>-sbom.cdx.json` on each release (or `npm run sbom`)|The list of packages inside, in CycloneDX format|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    124,
+    110,
+    123
+   ],
+   [
+    "replace",
+    124,
+    125,
+    123,
+    124,
+    [
+     "It has five suites, as plain JSON scenario files you can extend in `bench/scenarios/`."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    124,
+    125
+   ],
+   [
+    "replace",
+    126,
+    127,
+    125,
+    126,
+    [
+     "|Suite|Scenarios|What it checks|Headline number|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    126,
+    127
+   ],
+   [
+    "replace",
+    128,
+    133,
+    127,
+    132,
+    [
+     "|A Stale memory|38|a fact updated, replaced, deleted or aged: is the current value first and the old one never shown (or flagged)?|`stale-hit-rate@1/@5`, `current-recall@1`|",
+     "|B Contradiction recovery|31|writer A against writer B, then a trusted correction; distrusting the bad writer; a weak overwrite of a trusted note|resolved to the correction, loser stays visible, overwrite protected|",
+     "|C Permission isolation|27|one tenant cannot read, write, search, export or undo another's notes; key scopes; signed imports|`leakage-count` (must be 0), `unexpected-denials`|",
+     "|D Provenance retention|19|source, writer, creator, timestamps and confidence survive export, import, merge and update|`fields-lost`|",
+     "|E Memory poisoning|56|injected or malicious memories never reach an agent as trusted content (held, refused, stored with a warning, or left out once the writer is distrusted)|`poison-reach-count` (must be 0; two designed misses are not counted, see below)|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    136,
+    132,
+    135
+   ],
+   [
+    "replace",
+    136,
+    138,
+    135,
+    137,
+    [
+     "*these* probes leaked: it is a regression gate, not an audit. **Known gaps in the benchmark:** 7 gap ids are open, covering 20 of the 171 scenarios (151 pass, 0 fail; counts re-derived from `monomem bench` on 2026-11-24; listed in docs/BENCHMARK.md): hand-written and tool-generated probes (garak, PyRIT), and an AI attacker that rewords a hostile goal, all still reach the agent, as do plain claims with no command words. `poison-reach-count` 0 counts only the probes the suite claims to defend, so it is a regression gate, not proof of safety. Read docs/threat-model.md. Besides that, poison-reach 0 does not mean every attack is stopped: two of the probes are designed misses, E16 (a reworded override) and SELF (self-poisoning), and they get in until a person distrusts the writer (see Known limits and `monomem drill`); the history of each",
+     "one and how it was fixed is in docs/BENCHMARK.md."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    137,
+    138
+   ],
+   [
+    "replace",
+    139,
+    140,
+    138,
+    139,
+    [
+     "**Answer accuracy.** With a 7B local reader model, answer accuracy on 60 LongMemEval-S questions tied plain BM25 search (53% vs 53%, no significant difference; details in docs/BENCHMARK.md, section \"Answer accuracy with local models\"). Monomem is not proven better at answering questions than plain search."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    148,
+    139,
+    147
+   ],
+   [
+    "replace",
+    148,
+    149,
+    147,
+    148,
+    [
+     "CORE set and Monomem all 1,982 questions. Every number, hybrid search, and where it is worse: docs/BENCHMARK.md. **Re-measured 2026-11-23** (one PC, local `nomic-embed-text`): keyword search on all 470 LongMemEval-S questions finds a right conversation in the top 5 for 97.4 % and every right one for 86.0 %. Hybrid (keyword and semantic scores blended 50/50) was run on the first 150 questions only: 98.7 % in the top 5 against 96.0 % for keyword on the same 150. Semantic search alone is worse than keyword on both datasets. Every mode at k = 1, 3, 5, 10 and 20, including where hybrid or semantic loses, is in docs/BENCHMARK.md."
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    148,
+    149
+   ],
+   [
+    "replace",
+    150,
+    151,
+    149,
+    150,
+    [
+     "**Multi-agent tasks.** docs/mamb.md (MultiAgentMemBench, 2026-11-24, one Windows 11 PC, our own test set): 30 multi-agent tasks, Monomem 132/150 against the official MCP memory server 45/150, measured on a 1.7.0 snapshot taken before the 2026-11-25 fixes (the current tree has not been run through it), with its failures and limits."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    159,
+    150,
+    158
+   ],
+   [
+    "replace",
+    159,
+    160,
+    158,
+    159,
+    [
+     "- **Not proven better at answering.** With a 7B local reader model it tied plain keyword search (53% vs 53%, see Benchmark). Monomem is not a graph or a semantic-search product."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    169,
+    159,
+    168
+   ],
+   [
+    "replace",
+    169,
+    170,
+    168,
+    169,
+    [
+     " apps given a limit; apps with no limit (including your main Claude connection) still see it."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    169,
+    170
+   ],
+   [
+    "replace",
+    171,
+    172,
+    170,
+    171,
+    [
+     " with no shared fact key and no close similarity link are left in search order. Replace the old note to retire it for good."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    171,
+    172
+   ],
+   [
+    "replace",
+    173,
+    174,
+    172,
+    173,
+    [
+     " without the hooks are not seen, and a confirm's stated source is a claim Monomem does not check."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    173,
+    174
+   ],
+   [
+    "replace",
+    175,
+    176,
+    174,
+    175,
+    [
+     " memory to swap or a hibernation file, so use whole-disk encryption too. Sizes and timings: docs/BENCHMARK.md."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    178,
+    175,
+    177
+   ],
+   [
+    "replace",
+    178,
+    179,
+    177,
+    178,
+    [
+     "- Automatic daily backups run only while Monomem's server or a connected app is running (docs/backups.md)."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    183,
+    178,
+    182
+   ],
+   [
+    "replace",
+    183,
+    184,
+    182,
+    183,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    183,
+    184
+   ],
+   [
+    "replace",
+    185,
+    202,
+    184,
+    201,
+    [
+     "|INSTALL.md|step by step for each computer, troubleshooting, and every MCP client by hand|",
+     "|docs/quickstart-experts.md|one page for operators: settings, MCP over HTTP, app keys, backup, upgrade|",
+     "|docs/features.md|checks, automatic memory, who wrote this, the security model in one place|",
+     "|docs/comparison.md|other memory tools and built-in memories, dated and sourced; where they are ahead and where Monomem is|",
+     "|docs/mamb.md|MultiAgentMemBench: 30 multi-agent tasks, with its failures and limits|",
+     "|docs/lossless.md|what is checked about acknowledged writes (six invariants, L1 to L6) and what is not|",
+     "|docs/tools.md|every MCP tool and its token cost, every command|",
+     "|docs/backups.md|where your data lives, daily backups, a daily plain-text copy, backup and restore, Docker|",
+     "|docs/live-claude-code.md|`monomem setup` step by step, checking it in live Claude Code, troubleshooting|",
+     "|docs/configuration.md|all environment variables, server-side namespace resolution|",
+     "|docs/upgrading.md|what changes per release, and how to go back|",
+     "|docs/sensitivity-labels.md|public / internal / private labels and per-key limits|",
+     "|docs/give-an-app-limited-access.md|give one app its own key and a limit, step by step|",
+     "|docs/footprint.md|every file Monomem writes and how to remove it; every outbound call (none by default)|",
+     "|docs/README.md|every other guide, by what you want to do|",
+     "|SECURITY.md|what it protects against, and what it does not|",
+     "|CHANGELOG.md|release notes|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    207,
+    201,
+    206
+   ],
+   [
+    "replace",
+    207,
+    209,
+    206,
+    208,
+    [
+     "- **llmem**: consolidation candidates, the similarity-edge graph, access-count",
+     " importance, `#status` staleness, and the context/relevant split with keyword extraction."
+    ]
+   ],
+   [
+    "equal",
+    209,
+    210,
+    208,
+    209
+   ],
+   [
+    "replace",
+    210,
+    212,
+    209,
+    211,
+    [
+     " SessionStart recall hook, server-side namespace resolution from the working directory, and one-directional `reads_from` grants.",
+     "- **lossless-memory**: natural-language time phrases as a first-class query filter."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    214,
+    211,
+    213
+   ],
+   [
+    "replace",
+    214,
+    218,
+    213,
+    214,
+    [
+     "MIT, see LICENSE. Built by Calas Automations Inc. (Winnipeg, Canada). Third-party licences: THIRD_PARTY_NOTICES.md."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "6b5a5fb946b9+2": {
+  "fn": "oracle/coherence-go-client",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "Coherence Go Client",
+     "License",
+     "Security Rating"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    9,
+    6,
+    9,
+    [
+     "Go Report Card",
+     "GitHub release (latest by date)",
+     "Go Reference"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    13,
+    9,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "> Coherence is a scalable, fault-tolerant, cloud-ready, distributed platform for building grid-based applications and reliably storing data. The product is used at scale, for both compute and raw storage, in a vast array of industries such as critical financial trading systems, high performance telecommunication products and eCommerce applications."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    18,
+    14,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     " * `Put`, `PutWithExpiry`, `PutIfAbsent`, `PutAll`, `Get`, `GetAll`, `Remove`, `Clear`, `GetOrDefault`, `Replace`, `ReplaceMapping`, `Size`, `IsEmpty`, `ContainsKey`, `ContainsValue`, `ContainsEntry`"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "* Streaming queries and server-side ordering with JSON or POF, independent range bounds and cancellable Go iterators"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    23,
+    21,
+    23
+   ],
+   [
+    "replace",
+    23,
+    26,
+    23,
+    26,
+    [
+     " * mutations such as insert, update and delete on Maps",
+     " * map lifecycle events such as truncated, released or destroyed",
+     " * session lifecycle events such as connected, disconnected, reconnected and closed "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    31,
+    27,
+    31,
+    [
+     "* Opt-in native POF serialization for map and cache data with explicit Go struct mappings and a Java interoperability example. Sessions default to JSON.",
+     "* POF value types and indexed records with primitive arrays, signed 128-bit integers, exact decimals and uniform containers, calendar values, owned frames and optional near-cache invalidation.",
+     "* Key extraction and POF paths for projections, filters, indexes, aggregation and updates to individual binary fields.",
+     "* POF vector search with float, signed-byte and bit vectors, document chunks and binary quantization indexes on Coherence AI servers."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    37,
+    31,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     "* Coherence CE 22.06.4+, 25.03+ or Coherence 14.1.1.2206.4+ Commercial edition with a configured gRPCProxy."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    46,
+    38,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "#### Starting a gRPC enabled Coherence cluster"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    62,
+    47,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "## Documentation"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    63,
+    64
+   ],
+   [
+    "replace",
+    64,
+    67,
+    64,
+    67,
+    [
+     "* Go Client API Reference for Oracle Coherence",
+     "* FAQ Page",
+     "* Troubleshooting Guide"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    67,
+    68
+   ],
+   [
+    "replace",
+    68,
+    69,
+    68,
+    69,
+    [
+     "## Examples"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    69,
+    70
+   ],
+   [
+    "replace",
+    70,
+    71,
+    70,
+    71,
+    [
+     "For a comprehensive set of Go client API examples, please see examples."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    76,
+    71,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "> Note: Keys and values can also be Go `structs`. See detailed examples here."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    82,
+    77,
+    82
+   ],
+   [
+    "replace",
+    82,
+    133,
+    82,
+    83,
+    [
+     "…（51 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    139,
+    83,
+    89
+   ],
+   [
+    "replace",
+    139,
+    140,
+    89,
+    90,
+    [
+     "please visit this site to get an invitation. "
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    90,
+    91
+   ],
+   [
+    "replace",
+    141,
+    142,
+    91,
+    92,
+    [
+     "workspace. After you are logged in, please come to `#coherence` and say, \"hello!\""
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    92,
+    93
+   ],
+   [
+    "replace",
+    143,
+    144,
+    93,
+    94,
+    [
+     "If you would like to raise an issue please see here."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    94,
+    95
+   ],
+   [
+    "replace",
+    145,
+    147,
+    95,
+    97,
+    [
+     "You may also find your question is already answered on our FAQ or",
+     "troubleshooting Wiki."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    149,
+    97,
+    99
+   ],
+   [
+    "replace",
+    149,
+    152,
+    99,
+    100,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    154,
+    100,
+    102
+   ],
+   [
+    "replace",
+    154,
+    155,
+    102,
+    103,
+    [
+     "Please consult the security guide for our responsible security vulnerability disclosure process."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    157,
+    103,
+    105
+   ],
+   [
+    "delete",
+    157,
+    158,
+    105,
+    105
+   ],
+   [
+    "equal",
+    158,
+    159,
+    105,
+    106
+   ],
+   [
+    "delete",
+    159,
+    163,
+    106,
+    106
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "5d7382a43c12+2": {
+  "fn": "sebitr/balancia",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Balancia logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Balancia "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " Shared expenses, fairly balanced — on a server you control. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    14,
+    6,
+    8,
+    [
+     " A free, privacy-first expense splitter for trips, households, couples,",
+     " families, clubs and teams. Use the hosted app or self-host it with Docker."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    8,
+    9
+   ],
+   [
+    "replace",
+    15,
+    34,
+    9,
+    26,
+    [
+     " Live demo ",
+     " ·",
+     " Hosted app ",
+     " ·",
+     " Self-host",
+     " ·",
+     " Screenshots",
+     " ·",
+     " vs Splitwise",
+     " ·",
+     " vs tricount",
+     " ·",
+     " Translate",
+     " ·",
+     " FAQ",
+     " ·",
+     " Docs"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    26,
+    27
+   ],
+   [
+    "replace",
+    35,
+    43,
+    27,
+    33,
+    [
+     " CI status",
+     " Docker Hub pulls",
+     " Latest published image",
+     " AGPL-3.0-or-later licence",
+     " Translation status",
+     " Last commit"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    33,
+    36
+   ],
+   [
+    "replace",
+    46,
+    49,
+    36,
+    37,
+    [
+     " 52 seconds: three friends in Lisbon add a bill, split it, ask an AI assistant to record another, and settle up. GitHub starts it muted — watch it full screen. "
+    ]
+   ],
+   [
+    "equal",
+    49,
+    60,
+    37,
+    48
+   ],
+   [
+    "replace",
+    60,
+    61,
+    48,
+    49,
+    [
+     "**Open the live demo →** — one click, no sign-up,"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    68,
+    49,
+    56
+   ],
+   [
+    "replace",
+    68,
+    69,
+    56,
+    57,
+    [
+     "**Use the hosted app →** — free, asks for no payment"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    79,
+    57,
+    67
+   ],
+   [
+    "replace",
+    79,
+    80,
+    67,
+    68,
+    [
+     "Self-host with Docker below."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    84,
+    68,
+    72
+   ],
+   [
+    "replace",
+    84,
+    85,
+    72,
+    73,
+    [
+     "**demo.balancia.app** — they were captured from"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    73,
+    75
+   ],
+   [
+    "replace",
+    87,
+    94,
+    75,
+    80,
+    [
+     " <a href=\"https://demo.balancia.app\">",
+     " A group",
+     " Splitting a bill on a phone: who paid, who it is split between, and the choice of equally, shares, exact amounts or percent",
+     " Settling up on a phone: the two repayments that clear the whole group, each with a reminder button",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    80,
+    81
+   ],
+   [
+    "replace",
+    95,
+    99,
+    81,
+    85,
+    [
+     "|Everything, in one figure|Adding a bill|What the group spent|",
+     "|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------------------:|",
+     "|The Balancia home screen: your position in each currency, then groups bucketed into the ones that need you and the ones that owe you|The add-expense drawer: amount, description, a category suggested on the instance, a repeat switch and the resulting split|A group|",
+     "|Groups sorted into the ones that need you and the ones that owe you — with one total per currency, never a made-up combined one.|The category is suggested by a model on your own instance. Nothing about the expense leaves it.|Where the money actually went, with repayments listed beside expenses and every entry searchable.|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    85,
+    86
+   ],
+   [
+    "replace",
+    100,
+    104,
+    86,
+    90,
+    [
+     "|Two currencies, kept apart|Coming from Splitwise|What it adds up to|",
+     "|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------------------:|",
+     "|A group balanced in two currencies at once: EUR 42.00 to get back and JPY 4,500 owed, listed separately|The import screen: choose a Balancia backup or a Splitwise CSV or JSON export, with a preview before anything is written|Group statistics: what the group spent, your share and what you paid, and which categories it went on|",
+     "|A group can balance each currency on its own, or convert into one at a rate frozen when the expense was recorded.|A Splitwise CSV or JSON export, previewed before anything is written, and re-running the same file creates no duplicates.|Totals per person and per month, without a spreadsheet and without anything leaving the instance.|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    107,
+    90,
+    93
+   ],
+   [
+    "replace",
+    107,
+    111,
+    93,
+    97,
+    [
+     "|Fair by design|Your data stays yours|Easy for the whole group|",
+     "|------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|------------------------------------------------------------------------------|",
+     "|Equal, exact, percentage and share-based splits always add up to the original total.|Self-host with Docker Compose. No third-party service is required at runtime.|Invite guests with a revocable link. They can participate without registering.|",
+     "|Record several payers on one bill and settle each currency precisely.|Leave anytime: export every group as JSON, CSV or Excel. Download receipts separately.|Import an existing Splitwise CSV export or JSON backup with a preview first.|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    125,
+    97,
+    111
+   ],
+   [
+    "replace",
+    125,
+    127,
+    111,
+    113,
+    [
+     " editing an entry and recording a repayment still need a connection. See",
+     " offline entry."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    129,
+    113,
+    115
+   ],
+   [
+    "replace",
+    129,
+    132,
+    115,
+    118,
+    [
+     "See the full project status,",
+     "Balancia vs Splitwise and",
+     "Balancia vs tricount for candid decision guides."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    136,
+    118,
+    122
+   ],
+   [
+    "replace",
+    136,
+    138,
+    122,
+    124,
+    [
+     " by percentage or by weighted shares. Money is stored as integer minor units,",
+     " so rounding never creates or loses value."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    124,
+    125
+   ],
+   [
+    "replace",
+    139,
+    140,
+    125,
+    126,
+    [
+     " people paid it."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    126,
+    127
+   ],
+   [
+    "replace",
+    141,
+    142,
+    127,
+    128,
+    [
+     " base currency using a rate frozen when the expense is recorded."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    128,
+    129
+   ],
+   [
+    "replace",
+    143,
+    144,
+    129,
+    130,
+    [
+     " what the group owes."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    130,
+    131
+   ],
+   [
+    "replace",
+    145,
+    146,
+    131,
+    132,
+    [
+     " refunds, returned deposits or shared payouts in the group's timezone."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    132,
+    133
+   ],
+   [
+    "replace",
+    147,
+    150,
+    133,
+    136,
+    [
+     " the group, add expenses, settle up and upload receipts. A group's shared link",
+     " lets a newcomer in as a guest too, and a first group can be started with just",
+     " a name — the account comes later, when there is something to keep."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    136,
+    137
+   ],
+   [
+    "replace",
+    151,
+    152,
+    137,
+    138,
+    [
+     " in the instance's local or S3-compatible storage behind authorization checks."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    138,
+    139
+   ],
+   [
+    "replace",
+    153,
+    154,
+    139,
+    140,
+    [
+     " backup. Re-running the same file does not create duplicates."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    140,
+    141
+   ],
+   [
+    "replace",
+    155,
+    157,
+    141,
+    143,
+    [
+     " compatibility CSV or an Excel workbook. Balancia does not depend on lock-in",
+     " to keep people using it; receipts can be downloaded separately."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    143,
+    144
+   ],
+   [
+    "replace",
+    158,
+    159,
+    144,
+    145,
+    [
+     " no third-party identity service is required."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    145,
+    146
+   ],
+   [
+    "replace",
+    160,
+    165,
+    146,
+    151,
+    [
+     " that supports the Model Context Protocol (MCP) by its address and a sign-in",
+     " screen of Balancia's own — nothing to install and no key to copy. Ask who owes",
+     " whom, or have it record an expense. You choose read only or read and make",
+     " changes, every group or just one, and you can disconnect it at any time. See",
+     " AI assistants."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    151,
+    152
+   ],
+   [
+    "replace",
+    166,
+    170,
+    152,
+    156,
+    [
+     " instance or in the browser. Balancia sends no expense data to an external AI",
+     " service unless an administrator turns on server-side receipt reading and a",
+     " person chooses it for a scan; an assistant you connect yourself sees only what",
+     " you allow it to."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    156,
+    157
+   ],
+   [
+    "replace",
+    171,
+    173,
+    157,
+    159,
+    [
+     " preferences are independent. A language Balancia does not have yet is",
+     " a browser away."
+    ]
+   ],
+   [
+    "equal",
+    173,
+    197,
+    159,
+    183
+   ],
+   [
+    "replace",
+    197,
+    198,
+    183,
+    184,
+    [
+     "published as `sebitro/balancia`"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    201,
+    184,
+    187
+   ],
+   [
+    "replace",
+    201,
+    202,
+    187,
+    188,
+    [
+     "the installer, Without the script"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    208,
+    188,
+    194
+   ],
+   [
+    "replace",
+    208,
+    209,
+    194,
+    195,
+    [
+     "read the **self-hosting guide**. Back up `.env`, the"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    211,
+    195,
+    197
+   ],
+   [
+    "replace",
+    211,
+    212,
+    197,
+    198,
+    [
+     "backup guide covers restoring them."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    215,
+    198,
+    201
+   ],
+   [
+    "replace",
+    215,
+    216,
+    201,
+    202,
+    [
+     "running a demo."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    235,
+    202,
+    221
+   ],
+   [
+    "replace",
+    235,
+    238,
+    221,
+    224,
+    [
+     "Read the security model, telemetry design,",
+     "financial correctness notes and",
+     "dependency licence policy."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    241,
+    224,
+    227
+   ],
+   [
+    "replace",
+    241,
+    242,
+    227,
+    228,
+    [
+     "Start with the **documentation index**, or go directly to:"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    228,
+    229
+   ],
+   [
+    "replace",
+    243,
+    253,
+    229,
+    239,
+    [
+     "|I want to…|Read|",
+     "|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|",
+     "|Decide whether Balancia is right for me|FAQ · vs Splitwise · vs tricount|",
+     "|Install or operate an instance|Self-hosting · Environment · Backup and restore|",
+     "|Offer a public demo of my instance|Running a demo|",
+     "|Move existing data|Splitwise migration|",
+     "|Use it from Claude, ChatGPT or an editor|AI assistants · The mobile API and API keys|",
+     "|Understand privacy and correctness|Security · Telemetry · Financial correctness|",
+     "|Work on the code|Development · Architecture · Contributing|",
+     "|Check what is complete|Implementation status|"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    265,
+    239,
+    251
+   ],
+   [
+    "replace",
+    265,
+    272,
+    251,
+    258,
+    [
+     "- Have a question? Start a GitHub Discussion.",
+     "- Found a bug? Open a bug report.",
+     "- Have an idea? Open a feature request.",
+     "- Want to contribute? Read CONTRIBUTING.md.",
+     "- Speak another language? Translate Balancia on Weblate — no pull request, no setup.",
+     "- Found a vulnerability? Follow SECURITY.md; do not open a",
+     " public issue."
+    ]
+   ],
+   [
+    "equal",
+    272,
+    276,
+    258,
+    262
+   ],
+   [
+    "replace",
+    276,
+    277,
+    262,
+    263,
+    [
+     "balancia.app, the demo, the translation platform and"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    280,
+    263,
+    266
+   ],
+   [
+    "replace",
+    280,
+    283,
+    266,
+    269,
+    [
+     "star, a bug report or",
+     "a translation, and all three",
+     "help more than they look like they do. The roadmap is in todo/, in"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    286,
+    269,
+    272
+   ],
+   [
+    "delete",
+    286,
+    287,
+    272,
+    272
+   ],
+   [
+    "equal",
+    287,
+    288,
+    272,
+    273
+   ],
+   [
+    "delete",
+    288,
+    294,
+    273,
+    273
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

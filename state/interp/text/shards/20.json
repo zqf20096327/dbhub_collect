@@ -3973,5 +3973,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "42aa0ef13f3e": {
+  "identity": {
+   "one_liner": "连接 MCP 客户端与多种数据库的 MCP 服务器，通过单端点提供 schema 探索与 SQL 执行工具",
+   "review": "DBHub 是一个 MCP 服务器，将 Claude Code、Codex、Cursor 等客户端连接到 PostgreSQL、MySQL、MongoDB、Redis、ClickHouse、DuckDB 等多种数据库。默认提供 execute_sql 与 search_objects 两个工具，可通过 dbhub.toml 配置多数据源、SSH 隧道、TLS、只读模式、行数限制和自定义参数化 SQL 工具，并以 HTTP 方式供团队共享。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、TiDB、SQL Server、Oracle、MariaDB、SQLite、ClickHouse、DuckDB、MongoDB、Redis 等数据库，通过单端点接入 MCP 客户端",
+    "提供 execute_sql、execute_command、search_objects 等工具，支持事务、执行计划查看、健康检查及在 dbhub.toml 中定义参数化自定义工具",
+    "配置文件可启用只读模式、行数限制、超时、SSH 隧道、TLS，并支持为每个客户端分发独立 token 控制可用工具"
+   ],
+   "use_cases": [
+    "在编辑器中探索数据库 schema 与调试查询",
+    "以只读查询、行数限制和超时的方式排查生产问题",
+    "将参数化报表暴露为自定义工具，而不开放任意 SQL 权限"
+   ]
+  },
+  "sha": "42aa0ef13f3e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d31bd86e2ac": {
+  "identity": {
+   "one_liner": "自托管的 AI 编码代理共享记忆 MCP 服务器，含写入审查与回滚。",
+   "review": "Monomem 为同时使用多个 AI 助手（Claude Code、Cursor、Codex、Gemini CLI 等）的用户提供单一本地记忆库：代理经 MCP 或 REST 保存与检索笔记，数据存于单个 SQLite 文件。写入路径用确定性模式 linter 拒绝密钥、扣留疑似注入文本待人审批；替换笔记默认需人工确认；每条笔记带 HMAC 封印并记入 Ed25519 签名账本，支持按写入者回滚。项目处于 beta，MIT 许可，未经外部安全评审。",
+   "highlights": [
+    "提供 7 个默认 MCP 工具（save/search/read/list/archive/replace/catch_up），支持 MCP over stdio、MCP over HTTP（127.0.0.1:8791）及带仪表盘的 REST API（127.0.0.1:8790）三种接入方式",
+    "每次写入经确定性模式 linter 检查：密钥文本被拒绝，疑似注入内容被扣留待人工批准；替换笔记需人工确认，MCP 连接不视为 person",
+    "笔记带 HMAC 封印并附加哈希链、Ed25519 签名的变更账本，monomem check 可指出账本外被修改的行；支持 monomem rollback 按写入者或笔记 ID 回滚"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理共享同一份工作事实（如端口号、环境配置），避免逐个重复告知",
+    "需要审计代理写入来源、撤销某个应用近期写入或排除不受信任写入者的团队/个人工作流",
+    "本地优先、无云账号的记忆存储场景：数据留在本机 SQLite，默认无出站连接"
+   ]
+  },
+  "sha": "6d31bd86e2ac",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "958076020d8a": {
+  "identity": {
+   "one_liner": "面向主播粉丝社区的全栈开源项目，含虎牙实时数据看板、8 座可 Fork 共建的主播分站与 B站切片聚合。",
+   "review": "该项目面向直播公会与粉丝社区，提供虎牙直播间实时数据采集与可视化、8 座视觉独立的主播内容站、B站切片聚合及水友协作后台。技术栈为 Node.js + PostgreSQL 16（pg_trgm 中文全文检索）+ Caddy，支持 Docker Compose 部署；前端为零构建的原生 ES/HTML/CSS。粉丝可通过 dev-preview.mjs 免数据库预览分站，完整运行需 Node.js 22 与本地 PostgreSQL 16。",
+   "highlights": [
+    "采集器订阅虎牙 WebSocket 实时推送，500ms 批量事务写入 PostgreSQL 16，支持 5 分钟无缝重连与明细滚动清理",
+    "8 座主播分站存放于 stars/ 目录，共用主站会员登录、权限、投稿审核与 PostgreSQL，各站视觉与导航独立维护",
+    "后台基于统一业务表实现 RBAC 分层管理，支持服务端分页检索、批量下架与隐私隐藏名单（hidden_uids）"
+   ],
+   "use_cases": [
+    "粉丝 Fork 指定 stars/ 分站目录，用 node dev-preview.mjs 免数据库实时预览并提交 PR 共建",
+    "运行 collector.mjs 订阅虎牙直播间，在 /data 页面查看弹幕检索、高光回放与出勤热力图等数据分析",
+    "管理员通过 /admin 后台进行内容审核、B站 UP 主定点采集与投稿隐私拦截管理"
+   ]
+  },
+  "sha": "958076020d8a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b79b426abe2": {
+  "identity": {
+   "one_liner": "自托管单用户 Serverless AI Agent 网页应用，可部署至 Netlify/Cloudflare/Vercel",
+   "review": "EdgeMind 是一个单用户自托管的 Serverless AI Agent 工作区，提供聊天、项目、知识库、记忆、MCP、代码执行与定时任务等功能。面向希望用自己的数据库和对象存储自托管 AI 助手的个人用户。它支持部署到 Netlify、Cloudflare Pages、Vercel 或以 Node 服务器运行，数据存储于 Neon Postgres（含 pgvector）和 S3 兼容存储，API 密钥加密存于用户自己的数据库。",
+   "highlights": [
+    "Agent 循环支持并行工具调用、步骤持久化到数据库、五级权限模式及审计日志",
+    "知识库采用浏览器端解析分块，pgvector 向量与全文检索经 RRF 融合",
+    "支持 Skills（兼容 Agent Skills 格式）、项目记忆与上下文自动压缩"
+   ],
+   "use_cases": [
+    "在 Netlify/Cloudflare/Vercel 等平台自托管个人 AI 助手",
+    "需要按项目组织对话、文件、知识库与权限的 Agent 工作流",
+    "在单用户环境中运行带 RAG、长期记忆与工具调用的对话任务"
+   ]
+  },
+  "sha": "5b79b426abe2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c888e425b2b1": {
+  "identity": {
+   "one_liner": "面向社团与小团队的本地优先项目管理与知识协作工作台",
+   "review": "Winner Commons 是一个本地优先的项目治理与知识沉淀工作台，面向社团、实验室、竞赛团队和小型组织。它基于 Python HTTP 服务与 SQLite 运行，提供项目管理、贡献审批、知识检索与交接协作模块，附带 Android/iOS 源码与演示数据。Web 入口仅监听回环地址，不提供公网托管与生产安全保证，需 Python 3.12。",
+   "highlights": [
+    "提供项目、交付物、贡献审批与积分记录等治理功能，知识检索前先过滤访问权限",
+    "支持本地运行与演示数据生成（--demo），包含论坛、公告、快照交换等离线协作源码",
+    "仓库包含 Python/SQLite 服务端、Android（Java/WebView）、iOS（SwiftUI）源码及独立静态演示站点"
+   ],
+   "use_cases": [
+    "社团例会后的项目、任务与交接记录管理",
+    "换届或备份时建立空白组织并沉淀知识文档",
+    "先在一台电脑上本地试用管理端，再评估是否扩展到移动端或局域网部署"
+   ]
+  },
+  "sha": "c888e425b2b1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05d5cc4aec49": {
+  "identity": {
+   "one_liner": "openGauss 的托管 ADO.NET 数据提供程序，实现连接、命令、事务、批处理等完整提供程序模型",
+   "review": "该项目为 openGauss 数据库提供托管 ADO.NET 驱动，实现连接、命令、数据读取器、事务、批处理与数据源等提供程序模型，面向 .NET 开发者。由上游 ADO.NET 驱动移植而来，保留全部公共类型名并落在 OpenGaussConnector 命名空间。提供 DI、PostGIS、JSON、NodaTime、OpenTelemetry 等六个扩展包；验证基线为 openGauss 7.0.0 单机 PG 模式，部分项目如主备切换、分布式事务暂未完成。",
+   "highlights": [
+    "实现 ADO.NET 提供程序模型：连接、命令、读取器、事务、批处理、数据源与连接字符串构建器，提供 DI、GeoJSON、Json.NET、NetTopologySuite、NodaTime、OpenTelemetry 六个扩展包",
+    "支持 TLS（SslMode 默认 Prefer，支持 VerifyCA/VerifyFull 与 mTLS 客户端证书）、兼容模式设置（Auto/PG/A/B/C/D）及 B 模式下 ? 占位符按序绑定",
+    "目标 netstandard2.0/2.1 及 .NET 8/9/10，数据源与批处理仅在 .NET 8+ 资产可用；OpenTelemetry 追踪默认脱敏、敏感信息需显式开启"
+   ],
+   "use_cases": [
+    ".NET（含 .NET Framework 4.8）应用通过 ADO.NET 访问 openGauss 数据库",
+    "使用 IServiceCollection 集成、OpenGaussDataSource 独立连接池的 ASP.NET Core / 现代化主机项目",
+    "需要 PostGIS 空间类型、json/jsonb、NodaTime 映射或 OpenTelemetry 命令追踪的数据访问场景"
+   ]
+  },
+  "sha": "05d5cc4aec49",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

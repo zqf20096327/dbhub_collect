@@ -4541,5 +4541,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "25e7dabb7760": {
+  "identity": {
+   "one_liner": "关系型电子表格，结合数据库列模型与电子表格公式机制",
+   "review": "Grist 是一款关系型电子表格，列按数据库方式命名并存放单一类型数据，同时支持电子表格式的公式填充。grist-core 是其开源社区版（Apache 2.0），提供托管表格所需的服务端。文件基于 SQLite 格式，公式用 Python 编写。注意托管版包含部分 grist-core 中没有的功能。",
+   "highlights": [
+    "公式支持完整 Python 语法及标准库，并附带公式计时器用于诊断慢公式",
+    "文档采用基于 SQLite 的自包含格式，可被任何能读取 SQLite 的工具读取",
+    "支持行/列/表级访问控制、单元格评论协作、增量导入 CSV 及原生表单"
+   ],
+   "use_cases": [
+    "需要结构化列与 Python 公式计算的数据管理",
+    "需要行、列级访问控制的自托管文档共享",
+    "通过原生表单收集数据并增量导入 CSV 记录"
+   ]
+  },
+  "sha": "25e7dabb7760",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fbbd9dea4ae5": {
+  "identity": {
+   "one_liner": "一个使用 Docker 与 Docker Compose 运行的 Rails 示例应用模板",
+   "review": "该项目是一个 Rails 8.1.4.1 + Ruby 4.1.0 的示例应用，可作为新项目基础或现有 Rails 应用 Docker 化的参考。后端使用 PostgreSQL、Redis、Sidekiq 与独立 Action Cable 进程，前端使用 esbuild、Hotwire、TailwindCSS。配置通过 .env 文件注入环境变量，日志输出到 STDOUT，并附带重命名项目的自动化脚本。运行依赖 Docker Compose v2（2.20.2+），Windows 下需使用 WSL。",
+   "highlights": [
+    "通过 docker compose up --build 即可构建并运行，包含 Web、数据库、缓存、后台任务与 Action Cable 等服务",
+    "提供 ./run 脚本封装常用命令，支持 db:setup、format、quality、test 等操作",
+    "内置 bin/rename-project 零依赖脚本，可批量替换应用名称并初始化新 git 仓库"
+   ],
+   "use_cases": [
+    "以该示例为起点启动一个新的 Docker 化 Rails 项目",
+    "参照其 Dockerfile 与 Compose 配置改造现有 Rails 应用",
+    "学习 Rails 与 Docker Compose v2 的组合配置方式"
+   ]
+  },
+  "sha": "fbbd9dea4ae5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cce04a4fc35d": {
+  "identity": {
+   "one_liner": "单文件版本化嵌入式数据库，提供分支、三方合并与向量/图检索。",
+   "review": "BloodDB 是一个以 Blood 语言编写的嵌入式单文件（.bdb）版本化数据库，当前为 v0.8.0 实验版。它将 JSON 文档、文本、字节、f32 向量与有向边存于同一原子提交，自动记录每次修改，支持写时复制快照、可写分支、字段级 diff 与带规则校验的三方合并，并可在任意分支或历史版本上执行 BM25 与精确余弦检索。面向需要管理本地状态和 AI 代理记忆的开发者，通过 CLI、MCP、C/Python 绑定、Node SDK 及 WASM 提供；不含复杂 SQL 与多写者 OLTP。",
+   "highlights": [
+    "单文件内提供 O(1) 快照、可写分支、字段级 diff、乐观并发控制（--if-head/--if-source）与带规则门禁的三方合并",
+    "在一个原子批量写入中同时存储 JSON、UTF-8 文本、原始字节、f32 向量嵌入和有向边，并支持任意分支或历史快照上的 BM25 与精确 SIMD 余弦检索",
+    "以原生 CLI、C/Python 绑定、Node ES 模块、MCP 工具和浏览器 WASM（BloodDB Studio）多形态分发，运行时仅依赖 libSystem"
+   ],
+   "use_cases": [
+    "为 AI 代理提供可分支、可合并、可回滚的本地记忆存储，通过 MCP 或 skill 接入 OpenCode、Claude Code、Cursor 等客户端",
+    "在合并前用 search-diff、bisect、eval 与 Merge Gates 检索质量回归检测和规则校验",
+    "需要时间旅行、字段溯源（blame）和版本化混合检索（文档+向量+知识图谱）的本地应用数据管理"
+   ]
+  },
+  "sha": "cce04a4fc35d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "260bc8b6651b": {
+  "identity": {
+   "one_liner": "封装 Hibernate ORM 的类型安全仓库库，面向 Minecraft 插件与 Spring 应用",
+   "review": "JEHibernate 是一个 Java 17+ 的 Hibernate/JPA 工具库，为 CRUD、查询构建、缓存、连接池（HikariCP）和 Flyway 迁移提供流式 API。每个仓库方法提供同步与返回 CompletableFuture 的异步变体，Java 21+ 时异步运行在虚拟线程上。发布于 Maven Central，MIT 许可，依赖 Hibernate 7.x 与 Jakarta Persistence 3.2。",
+   "highlights": [
+    "提供同步与 Async 变体的 CRUD 仓库 API，Java 21+ 上异步操作运行于虚拟线程",
+    "包含流式查询构建、投影（record/DTO）、Keyset 分页、fetch 关联加载及会话内批量懒加载",
+    "内置 HikariCP 连接池，支持 Flyway/Liquibase 迁移、JCache 二级缓存与可选多租户（DISCRIMINATOR/SCHEMA/DATABASE）"
+   ],
+   "use_cases": [
+    "Spigot/Paper/Folia Minecraft 插件的玩家数据异步存取与缓存查询",
+    "Spring Boot 服务通过 starter 复用已有 DataSource 与 JEHibernate bean",
+    "独立 Java 应用中使用实体基类（LongIdEntity/UuidEntity/StringIdEntity）与乐观锁、时间戳等通用能力"
+   ]
+  },
+  "sha": "260bc8b6651b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f20936cbbbc2": {
+  "identity": {
+   "one_liner": "开源自托管备份软件，以单一 Web 控制台集中管理多平台备份。",
+   "review": "BackupZit 是运行于自有服务器上的备份系统，通过 Web 控制台和 agent 管理备份作业，覆盖文件、磁盘镜像、三种虚拟化平台虚拟机、数据库、NAS 共享及 Microsoft 365。支持去重、压缩、AES-256 加密、不可变备份与裸机恢复；安装需一台小型 Linux VM（2 vCPU、2–4 GB 内存），提供 OVA/qcow2/vhdx 镜像、脚本、Docker 等方式，采用 AGPLv3 许可。",
+   "highlights": [
+    "支持 Proxmox VE、VMware ESXi、Hyper-V 虚拟机的无代理备份，并可跨虚拟化平台转换恢复（含裸机恢复 ISO 与即时恢复）",
+    "存储后端涵盖 SFTP、S3 兼容存储、Azure Blob、SMB、USB 与自带 hardened repository，支持 S3 Object Lock 不可变备份与备份副本作业",
+    "包含增量备份、更改块跟踪、SQL Server/PostgreSQL/MySQL 原生工具备份与日志备份、自动恢复验证测试、四眼审批与防篡改审计日志"
+   ],
+   "use_cases": [
+    "组织在自有网络内自托管备份服务器与虚拟机、数据库的定期备份与灾难恢复",
+    "需要不可变存储、勒索软件检测与自动恢复验证等防护机制的环境",
+    "对 Microsoft 365（Exchange Online、OneDrive、SharePoint）进行只读备份与恢复的场景"
+   ]
+  },
+  "sha": "f20936cbbbc2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef5b2d964e27": {
+  "identity": {
+   "one_liner": "跨平台离线剪贴板管理器，基于 Tauri 与 SQLite FTS5 检索历史剪贴",
+   "review": "ClipLeaf 是一款运行于 macOS、Windows 和 Linux 的开源剪贴板管理工具，采用 Rust、Tauri 2.13、SQLite（FTS5）和 Svelte 5 构建。它将剪贴板历史保存在本地，支持文本、图片、文件和链接条目的关键词搜索与分类过滤，可粘贴纯文本或保留原格式，并能把 PDF 复制内容中被断开的行重新拼接。安装包体积在 4–83 MB 之间，不要求账号，历史数据不跨设备同步。",
+   "highlights": [
+    "支持文本、图片、文件、链接四类条目的即时搜索，带关键词高亮与分类过滤，基于 SQLite FTS5",
+    "提供三种粘贴模式：保留原格式、粘贴时去除格式、全局转纯文本，可用 ⌥Enter/Alt+Enter 单次切换",
+    "离线运行，剪贴板历史仅存本地，可跳过敏感剪贴并过滤常见私钥与 API token"
+   ],
+   "use_cases": [
+    "从网页或 PDF 复制内容到 Word、幻灯片时需要合并断行或粘贴纯文本",
+    "需要在本机检索和复用此前复制过的命令、提示词、链接或图片",
+    "需要在无网络或不希望剪贴内容上传的环境中使用剪贴板历史工具"
+   ]
+  },
+  "sha": "ef5b2d964e27",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a08bf991d7fd": {
+  "identity": {
+   "one_liner": "基于 Laravel 的志愿服务排班管理 Web 应用，面向德国救生协会（DLRG）",
+   "review": "DienstplanDLRG 是一个基于 Laravel、PHP 与 MySQL/MariaDB 的 Web 应用，用于管理斯图加特德国救生协会（DLRG）志愿者的值班排班。它提供用户与管理员角色、按 Gliederung（分支组织）划分的客户端、培训/统计/调查等可选模块，可通过 Docker Compose 部署或在 Debian 系 Linux 上原生安装。README 提供演示环境（demo.dlrgdienstplan.de）与生产站点，且明确指出 master 分支仅供开发，生产应使用发布版本。",
+   "highlights": [
+    "提供 Docker Compose 开发环境，包含 app（nginx + php-fpm + 队列 + 调度器）、MariaDB、Redis 与 Mailpit 四个服务",
+    "基于 Laravel 框架，使用 MariaDB/MySQL 存储数据、Redis 处理缓存与会话队列，需要 cron 定时任务和 Supervisor 队列进程",
+    "支持多客户端（Gliederung）管理，可通过 tinker 创建带培训、统计、调查等模块开关的实例和超级管理员账号"
+   ],
+   "use_cases": [
+    "DLRG 等志愿者组织需要统一管理值班排班与志愿者账号",
+    "需要通过 Docker 快速搭建本地开发/测试环境并使用演示数据",
+    "需要在企业代理（TLS 拦截）网络环境下部署并导入自定义 CA 证书"
+   ]
+  },
+  "sha": "a08bf991d7fd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4bfe8042ff5d": {
+  "identity": {
+   "one_liner": "社区开发的 Growtopia 私服项目，含 C++ 游戏服务器、Next.js 网站与 Discord 机器人。",
+   "review": "OldGrowtopia 是一个由玩家社区构建的 Growtopia 私服项目，由三部分组成：基于 ENet 和 MariaDB 的 C++ 游戏服务器（玩家使用官方客户端连接）、Next.js 15 网站与玩家面板，以及基于 discord.js 的 Discord 机器人。三部分通过网站签发的登录令牌共用一个 GrowID，游戏数据存储在 MariaDB 中，生产环境以 Docker 部署。README 声明其为非官方粉丝项目，与 Ubisoft 无关联。项目包含 TypeScript 开发服务器（基于 GrowServer，使用 SQLite）供本地测试。",
+   "highlights": [
+    "C++ 游戏服务器实现 Growtopia 协议，支持世界建造、交易、拍卖、活动、季节事件与房间主 moderation 命令",
+    "Next.js 网站包含社区投票定价的物品价格追踪（覆盖 items.dat 中 16,000+ 物品）、市场、商店、任务与多语言界面（11 种语言）",
+    "Discord 机器人支持 GrowID 与 Discord 账号关联、角色同步、新闻发布，并每 60 秒更新服务器状态频道"
+   ],
+   "use_cases": [
+    "为 Growtopia 玩家社区运行自己的私服与配套网站",
+    "本地开发测试：使用 TypeScript 开发服务器（SQLite）无需部署 MariaDB",
+    "搭建带玩家面板、价格追踪和 Discord 社区联动的游戏社区平台"
+   ]
+  },
+  "sha": "4bfe8042ff5d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

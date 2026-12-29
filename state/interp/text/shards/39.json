@@ -4131,5 +4131,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c09c53793b67": {
+  "identity": {
+   "one_liner": "Spring Boot 网页应用，用于在线生成数据库图表与文档",
+   "review": "SchemaCrawler 的 Web 应用版本，基于 Spring Boot 与 Bootstrap 构建，可在浏览器中对 SQLite 数据库生成乌鸦脚 ERD 图。构建依赖 Maven、Graphviz 与 Docker；本地或容器运行需配置 AWS S3 相关环境变量，默认监听 8080 端口。适合需要在网页端生成数据库图表与文档的开发者使用。",
+   "highlights": [
+    "提供网页界面，用于在线生成 SQLite 数据库的乌鸦脚 ERD 图与数据库文档",
+    "支持 Maven 构建并可打包为 jar 或 Docker 镜像运行",
+    "基于 Spring Boot 和 Bootstrap 实现，由 GitHub Actions 自动构建并部署"
+   ],
+   "use_cases": [
+    "在浏览器中在线生成数据库图表与文档",
+    "本地部署 SchemaCrawler 图表生成服务",
+    "基于 Docker 容器化运行该 Web 应用"
+   ]
+  },
+  "sha": "c09c53793b67",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1bfc49d4e6d": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理长期记忆系统，数据存于单个 SQLite 文件。",
+   "review": "ATLAS 为 AI 代理提供本地长期记忆：每条记忆是带来源、置信度和真实性标签的原子句，事实变更通过 supersede 链保留历史而非覆盖，检索采用 BM25 与本地 embedding 的混合方案，查询时无需联网。数据存储在单个 SQLite 文件中，可通过 MCP 接入 Claude Desktop、Cursor、VS Code 等工具。维护任务在后台自动运行，无需 cron 或常驻服务。注意 PyPI 上的 atlas-memory 包名属于无关项目，需从仓库安装。",
+   "highlights": [
+    "每条记忆为带来源引用、置信度与真实性标签（stated/tool/inferred/imported）的原子句，inferred 条目进入审核队列",
+    "事实变更以 supersede 链方式保留历史，支持 atlas_get --as-of 按日期查询当时的值",
+    "混合检索融合 FTS5 关键词与本地 bge-small embedding（384 维），RRF 排序，explain=True 可查看打分明细；另含主动召回（thoughts）、wiki 渲染、recall 日志与 JSONL 导出导入"
+   ],
+   "use_cases": [
+    "为通过 MCP 协议接入的 AI 编码或对话工具（Claude Desktop、Cursor、VS Code、Zed 等）提供跨会话长期记忆",
+    "需要记忆来源可追溯、历史可审计的场景，如价格/决策等事实随时间变更的记录",
+    "不希望记忆数据上传托管服务、要求查询离线进行的本地环境"
+   ]
+  },
+  "sha": "b1bfc49d4e6d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d99a9fcc7a5": {
+  "identity": {
+   "one_liner": "基于 GitHub Actions 的 iOS 固件偏移量批量提取流水线，结果存入 SQLite 数据库。",
+   "review": "该项目通过 GitHub Actions 工作流批量提取多个 iOS 固件的内核、kext 与 ANE 偏移量，以 fail-closed 方式校验后写入 gzip 压缩的 SQLite 数据库，并生成 per-build JSON、CSV 及 Terminus/lara 配置文件。面向需要按设备/版本查询内核偏移数据的用户。固件二进制不入库，仅从 Apple 公开 CDN 运行时下载；profile 发布需 Ed25519 签名。当前库覆盖 87 台设备、1557 个构建，仅限 iOS/iPadOS 27.x 公开 IPSW。",
+   "highlights": [
+    "提供 remote/full 两种提取模式，remote 模式通过 HTTP range 读取 kernelcache（约 10–30 秒、约 74 MB），无需下载约 9 GB 的完整 IPSW",
+    "生成 Ed25519 签名的 lara profile 索引与配置文件，包含 68 个映射字段的偏移值及 VA 布局、slide 泄漏等元数据",
+    "数据库已包含 87 台设备 / 1557 个构建 / 29 个构建 ID，同一内核的未公开预装构建通过 aliases.json 生成别名记录"
+   ],
+   "use_cases": [
+    "需要按设备型号与固件版本批量获取内核偏移数据并做 SQL 查询的场景",
+    "消费 lara/Terminus 格式 profile 的工具链，需经签名校验与完整性检查的偏移来源",
+    "以 GitHub Actions 定时或手动触发方式，增量维护固件偏移数据库的自动化流程"
+   ]
+  },
+  "sha": "7d99a9fcc7a5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a26bc0ec6c56": {
+  "identity": {
+   "one_liner": "基于手机照片批改选择题答卷的 OMR 后端服务，REST API + 计算机视觉流水线。",
+   "review": "这是一个答题卡自动批阅系统的后端，为配套的 React Web 应用与 Flutter 移动端提供 REST API。核心流程为：用 ReportLab 生成带二维码和对齐标记的答题卡 PDF，教师拍照或上传 zip 后，系统经页面检测透视校正、YOLOv8 检测气泡、CNN 分类涂卡、MobileNetV3 识别手写姓名，再模糊匹配花名册并按答案键计分。数据存于 PostgreSQL 与 MinIO，支持 Docker Compose 一键启动。",
+   "highlights": [
+    "七步评分流水线：页面分割、二维码定向、手写姓名识别（含 O/0、I/1、S/5 纠错）、加权 Levenshtein 学生匹配、气泡检测分类、按答案键计分",
+    "低置信度或双选题目标记为待教师复核，失败答卷保持 pending 并可通过 regrade 端点重新批阅",
+    "提供考试管理、xlsx/xls/csv 花名册导入、成绩 Excel 导出、JWT 刷新令牌轮换认证，含 52 个 pytest 测试"
+   ],
+   "use_cases": [
+    "教师用手机拍摄选择题答题卡完成班级阅卷并导出成绩",
+    "批量上传整班答卷压缩包进行自动识别与计分",
+    "需要人工复核低置信度识别结果的阅卷工作流"
+   ]
+  },
+  "sha": "a26bc0ec6c56",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

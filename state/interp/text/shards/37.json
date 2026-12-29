@@ -4265,5 +4265,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "196cfd3eac01": {
+  "identity": {
+   "one_liner": "基于 Rust 引擎的本地 Agent 工作台，含编码工作区、跟进提醒与模拟接管三模式。",
+   "review": "Jeeves 是构建在 Rust 内核上的本地 Agent 工作台，面向想在本地管理模型执行的开发者与个人用户。内核接收模型与环境，模型可在一轮回复中请求多个调用，宿主决定可执行的操作及保留的证据。可通过 cargo 构建后在浏览器、终端 TUI 或 Electron 桌面端运行；默认原生 shell 以当前账户权限运行，不受信任项目建议用 VM/容器。0.2.0 为源码发布。",
+   "highlights": [
+    "提供 Workbench（编码工作区）、Commitments（本地跟进提醒）、Handoff（接管模拟，物理操作保持禁用）三种结果核验方式",
+    "支持浏览器 Web 界面、终端 TUI、CLI 脚本模式（--json）与 Electron 桌面应用，共享本地会话历史",
+    "集成模型连接配置、MCP、技能与已发布评估报告；macOS 会话可选 Isolated 受限 shell"
+   ],
+   "use_cases": [
+    "在本地项目工作区中让模型执行命令、运行测试并审查捕获的文件 diff",
+    "设置延后文件检查等跟进任务，本地服务在运行时执行、重启后补执行",
+    "通过 ⌘⇧Space 在 macOS 上让模型指认并操作界面元素，保持人工可接管（Esc）"
+   ]
+  },
+  "sha": "196cfd3eac01",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1581f9a27613": {
+  "identity": {
+   "one_liner": "Rust 编写的单二进制终端数据库浏览与 SQL 编辑工具",
+   "review": "tablecli 是一个基于 Rust 与 ratatui 的终端数据库 UI，以单个约 15 MB 的二进制分发，无需运行时依赖。它为 SQLite、PostgreSQL、MySQL/MariaDB、DuckDB、ClickHouse 等提供目录浏览、编辑器、结果网格、ER 图、Schema diff、仪表盘和导出功能，DuckDB 与 MongoDB 通过独立的伴随程序运行。支持 macOS 与 Linux，Windows 为预览版。",
+   "highlights": [
+    "单一 Rust 二进制，支持 SQLite、PostgreSQL、MySQL/MariaDB、DuckDB、ClickHouse 等数据源，另有实验性的 SQL Server、DynamoDB、MongoDB（只读）、ODBC、S3 适配器",
+    "提供带 schema 自动补全的编辑器、结果网格（可排序、过滤、编辑单元格、JSON 树视图）、ER 图、两模式 diff 脚本生成、结果图表与连接仪表盘",
+    "密码存放在 OS keychain，支持只读模式、生产连接写确认、SSH 隧道、Docker 发现，可通过 `-e` 或管道以 CSV/JSON/表格输出执行 SQL"
+   ],
+   "use_cases": [
+    "在终端中浏览、查询和编辑多种数据库（含通过 SSH 在服务器或容器内使用）",
+    "用 SQL 直接查询本地或 S3 上的 CSV、Parquet、JSON 数据文件",
+    "在 CI 中用 `--diff` 或 `-e` 以非交互方式比较 schema 或执行查询并导出结果"
+   ]
+  },
+  "sha": "1581f9a27613",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02b252d9682e": {
+  "identity": {
+   "one_liner": "以数据库为载体管理 AI Agent 任务、协作、记忆与审计的开源平台",
+   "review": "Chuanxu 社区版是一个数据库支撑的 AI Agent 管理协作平台，将任务、协作门、知识、记忆、属性图、权限与审计记录持久化为数据库实体，支持 Oracle、PostgreSQL、YashanDB 三种后端，通过 MCP、A2A 与 DB4A2A 集成外部 Agent。以 Linux x86-64 离线包分发，需 DBA 预建空库并由 SYS 准备身份前置视图；换库需重启且不迁移数据。",
+   "highlights": [
+    "将任务、协作、记忆、知识、属性图、权限和审计记录作为数据库实体持久化，支持 oracle、pg、yashandb 三种数据库键，每个运行进程选择一种数据库",
+    "外部 Agent 通过受管注册和网关 API 接入，Portal 会话分配本地受管 Agent，并集成 MCP、A2A 与 DB4A2A",
+    "提供离线安装脚本、初始化脚本与健康检查端点 /api/health 和 /api/ready"
+   ],
+   "use_cases": [
+    "需要把 Agent 任务、权限与审计记录集中存放在 Oracle、PostgreSQL 或 YashanDB 中的团队",
+    "需要通过 MCP、A2A、DB4A2A 协议接入并管理外部 Agent 的平台运维场景",
+    "需要在 Linux x86-64 离线环境部署且不依赖系统 Python 的私有化部署场景"
+   ]
+  },
+  "sha": "02b252d9682e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4791,5 +4791,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a239a3ea1450": {
+  "identity": {
+   "one_liner": "本地影片库管理器，扫描-刮削-整理三步分离，Electron桌面+CLI共享SQLite库",
+   "review": "Kura 是一款本地影片元数据与文件整理工具，支持番号制与影视（电影/剧集）两种库域，建库时选定制式且不可更改。提供 Windows 桌面应用、单文件 CLI（冷启动约 40ms）、可选 Docker 自托管服务端与 Android 客户端，共享同一份 TypeScript core 和 SQLite 库。不下载不托管内容，仅整理本地合法持有文件。",
+   "highlights": [
+    "scan/scrape/organize 三个动作互不触发，organize 默认 dry-run，--apply 才写磁盘",
+    "多数据源刮削（DMM/JavBus/JavDB/TMDB）逐字段择优，字段可逐个锁定防覆盖；NFO 支持双向同步",
+    "CLI 面向 agent 设计：--json/--stream 机器通道、schema 命令清单、主信号为退出码（0/2/3/4/5/10）"
+   ],
+   "use_cases": [
+    "批量整理散乱视频文件，按番号或剧名/季集模板归目录并同步 NFO 给 Emby/Jellyfin 类播放器",
+    "换盘/搬家后用 relocate、repair-paths、nfo recover 修复索引与文件路径",
+    "NAS 场景用 Docker 服务端常驻执行扫描刮削，手机/桌面/CLI 跨设备共享同一库"
+   ]
+  },
+  "sha": "a239a3ea1450",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "492b1e36cec0": {
+  "identity": {
+   "one_liner": "基于 Tauri v2/Rust/SQLite/React 的离线优先桌面学习工作台",
+   "review": "StudyNexus 是一个离线优先的桌面学习工作台，面向需要专注计时、课程表与学习记录管理的用户。它将番茄/专注计时器、路线图（roadmap）进度跟踪、.ics 日历同步、学习统计和带离线 KaTeX 的 Markdown 笔记整合在单个本地应用中，数据存储于 SQLite，不要求账户；可选 Google Drive 备份用于桌面与移动端间手动同步。安装包未签名，Windows/macOS 首次启动需手动放行。",
+   "highlights": [
+    "提供 Focus、Pomodoro、Continuous 三种计时模式，含全屏模式与会话中断恢复，支持置顶悬浮小组件",
+    "支持从 Markdown 表格创建路线图并导出，每个主题可附带 Markdown/代码/离线 KaTeX 笔记；.ics 日历可经链接或文件导入",
+    "内置学习热图、连续天数、会话日志等分析功能；数据支持本地导出、自动备份与可选 Google Drive 同步"
+   ],
+   "use_cases": [
+    "需要离线管理课程表、学习任务与番茄钟的个人学习场景",
+    "以里程碑/主题为单位跟踪课程或自学进度并记录用时",
+    "多设备间经 Google Drive 手动同步或纯本地备份学习数据"
+   ]
+  },
+  "sha": "492b1e36cec0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac74d130f228": {
+  "identity": {
+   "one_liner": "基于 LangGraph 的可搜索、可读文档、回答带来源的 AI 对话与长文创作 Agent",
+   "review": "一个以 LangChain/LangGraph 为基础的 AI 对话与创作 Agent：主 Agent 和并行子 Agent 都由 create_agent 搭建并挂 16 个自写中间件，支持联网搜索、读网页、查资料库（pgvector 向量检索）、语音输入输出、定时任务和文件生成。检查点、长期记忆、运行记录存 Postgres，默认 DeepSeek 并直连多家模型。适合需要带来源引用的问答与文档产出的个人用户。",
+   "highlights": [
+    "主 agent 与子 agent 均基于 LangChain create_agent，挂 16 个自写中间件；子 agent 搜、读各 8 次硬上限",
+    "支持搜索、读网页、天气、地图、航班火车、画图等 MCP 工具，回答可标注到资料库文件的具体段落",
+    "上下文压缩按前缀缓存设计：压缩位置只后移，两次之间发出前缀逐字不变，只改发给模型的一份"
+   ],
+   "use_cases": [
+    "需要引用可溯源到资料库原文的资料问答",
+    "多城市对比、路线整理等并行检索类调研任务",
+    "报告、网页、PPT 等文档成品的生成与迭代修改"
+   ]
+  },
+  "sha": "ac74d130f228",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ffcb1e96c43": {
+  "identity": {
+   "one_liner": "基于 Tauri v2 + Rust + SolidJS 的本地图像参考素材管理器",
+   "review": "Mundam 是一款本地运行的参考图管理桌面应用，面向概念设计师、插画师等创作者，用于整理、标记和浏览大量参考图片。它基于 Tauri v2（Rust 后端 + SolidJS 前端），数据存于本地 SQLite，不上传云端；通过 Rayon 多线程后台生成 WebP 缩略图，采用虚拟化瀑布流网格展示，并提供实时文件夹监听与层级标签系统。构建需 Node.js v18+、Rust v1.70+，经 npm run tauri build 产出各平台二进制。重复检测、EXIF 读取等功能在路线图中尚未实现。",
+   "highlights": [
+    "虚拟化瀑布流网格展示数千张图片，Rayon 多线程后台生成 WebP 缩略图并持久化缓存",
+    "实时监听本地文件夹的新增、重命名与删除，支持层级标签树、按分辨率/类型/日期/标签逻辑（AND/OR）筛选及可自动更新的智能集合",
+    "注册 138 种扩展名，含图像、RAW、矢量、PSD 等 100 种完整支持格式，以及 3D 模型、字体、视频/音频的浏览或转码播放"
+   ],
+   "use_cases": [
+    "艺术家管理本地参考图库，按标签和分辨率等条件检索图片",
+    "浏览 RAW、PSD、KRA 等设计源文件的缩略图与全屏查看（含缩放/平移）",
+    "整理包含 3D 模型、字体、视频音频的混合素材文件夹"
+   ]
+  },
+  "sha": "7ffcb1e96c43",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac6c983c6a1a": {
+  "identity": {
+   "one_liner": "自托管无头 CMS，内置可视化编辑与 SQLite 单进程运行",
+   "review": "Elysium CMS 是一个开源（MIT）自托管无头 CMS，编辑者在管理界面中直接点击网站真实页面进行文字与图片修改，开发者通过 GET /page/<path> 获取 JSON 数据。它以单个 Node.js 进程运行，默认使用 SQLite，无需独立数据库服务器。项目目前处于 Beta 状态，1.0 前 API 与扩展接口可能变更。",
+   "highlights": [
+    "可视化编辑：编辑者在 CMS 内看到真实网站页面，点击标题等元素直接修改；公共网站本身无登录",
+    "单进程部署：Node.js 22+ 与 SQLite，无需数据库服务器，也可选用 MySQL/MariaDB 或 Docker 运行",
+    "交付 API 返回页面元素、导航、结构化富文本 JSON，并按内容类型生成 TypeScript 类型；提供 Nuxt、Next.js、React、Vue、Angular 起始站点"
+   ],
+   "use_cases": [
+    "需要自托管、无数据库服务器的单进程内容管理部署",
+    "编辑团队希望基于真实页面进行可视化内容修改的网站项目",
+    "使用 Nuxt、Next.js、React、Vue 或 Angular 等框架消费 JSON 内容 API 的前端开发"
+   ]
+  },
+  "sha": "ac6c983c6a1a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce3a3c7f5333": {
+  "identity": {
+   "one_liner": "在 Cloudflare Workers 上用 PHP WebAssembly 运行原版 WordPress 的开源运行时。",
+   "review": "MonPress 在 Cloudflare Durable Object 中以 PHP 编译为 WebAssembly 的方式运行官方未修改的 WordPress 核心，每个站点对应一个对象，持久化 SQLite 数据库与文件。支持 wp-admin、主题插件安装、WP-Cron 定时任务、子目录部署，并可导出 MySQL dump 与 wp-content 迁回传统主机。托管目标目前限于 Cloudflare Workers；本地开发需 Node.js 24.18+ 与 npm 11.16+。采用 GPL v2+ 许可。",
+   "highlights": [
+    "以 PHP WebAssembly 运行官方未修改的 WordPress 核心，每个站点由一个 Durable Object 持久化 SQLite 数据库与文件",
+    "支持在 wp-admin 安装 WordPress.org 或 ZIP 包的主题与插件，支持子目录部署与 WP-Cron 定时任务（经 Durable Object alarms）",
+    "可导出 MySQL dump 和 wp-content，恢复到常规 WordPress 主机；提供 Migrate to MonPress 插件迁移现有站点"
+   ],
+   "use_cases": [
+    "在开发者自己的 Cloudflare 账户中自托管私有 WordPress 站点",
+    "将现有 WordPress 站点（数据库、主题、插件、上传文件）迁移到 Cloudflare Workers",
+    "本地开发试验：workerd 无需云账号即可运行并验证数据持久化"
+   ]
+  },
+  "sha": "ce3a3c7f5333",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f4f5a1c363d": {
+  "identity": {
+   "one_liner": "面向小型公司的自托管开源业务软件，整合项目、工时、发票与人事",
+   "review": "Simplave 是一款 AGPL v3 协议的开源业务软件，为约 3-50 人、以项目制工作且有外勤人员的小公司提供报价、项目、工时、发票、人事、邮件和文件管理。它运行在用户自己的服务器上，基于 Next.js 16 与 PostgreSQL，通过 docker compose 一条命令即可启动应用和数据库。发票与税务规则目前遵循德国和哈萨克斯坦的做法，项目处于 beta 阶段。",
+   "highlights": [
+    "提供项目、工时打卡、报价到发票的财务流程、人事、IMAP/SMTP 与 Microsoft 365 邮件、内部聊天及可选的 LiveKit 语音通话等模块",
+    "支持欧盟电子发票（XRechnung / ZUGFeRD）、DATEV 导出、连续编号的发票与带客户/员工签名的 PDF 月度工时单",
+    "支持多租户、基于角色的访问控制、passkey 与两步验证登录，提供德、英、俄、西、法、意、荷、波八种语言界面"
+   ],
+   "use_cases": [
+    "工程事务所、安装、贸易和服务类小公司在自有服务器上统一管理报价、项目、工时、发票和员工数据",
+    "外勤人员通过手机在客户现场打卡记录工时并发送签署后的工时单",
+    "需要与德国 DATEV 会计流程对接或开具欧盟电子发票的公司"
+   ]
+  },
+  "sha": "4f4f5a1c363d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30134bdc8048": {
+  "identity": {
+   "one_liner": "纯 Python 实现的达梦（DM）数据库驱动，提供 DB-API 2.0 接口",
+   "review": "ns-pydm 是连接达梦 DM8 数据库的 Python 驱动，新版采用纯 Python 原生协议实现（旧版基于 JPype/JVM 与 dmPython 透传，API 保持兼容），在 macOS、Linux、Windows 上无需 C 扩展或外部二进制。适用于需要在多平台以标准 DB-API 2.0 方式访问达梦数据库的 Python 开发者。内置同步/异步连接池，异步操作通过 asyncio.to_thread 委托线程池；协议层参照社区 Go 驱动 travelliu/dm 与官方 dmPython 行为交叉验证实现。",
+   "highlights": [
+    "实现 DB-API 2.0 风格接口，支持 ?（qmark）占位符并兼容 %s 格式，提供事务管理、自动提交与上下文管理器",
+    "内置线程安全连接池 ConnectionPool 与异步连接池 AsyncPool，异步操作通过 asyncio.to_thread 委托线程池执行",
+    "自动进行 BLOB/CLOB/日期/Decimal 等类型转换，支持 int/float/Decimal/datetime/bytes/str 等写入参数转换"
+   ],
+   "use_cases": [
+    "在 macOS（Intel/M 系列）、Linux、Windows 上编写访问达梦数据库的 Python 应用",
+    "Web 服务数据库层、数据迁移脚本、定时报表生成等高频连接场景（通过连接池复用连接）",
+    "基于 asyncio 的异步应用中执行达梦数据库查询与事务操作"
+   ]
+  },
+  "sha": "30134bdc8048",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

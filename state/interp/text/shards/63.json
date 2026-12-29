@@ -4557,5 +4557,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "50b776aae4a8": {
+  "identity": {
+   "one_liner": "基于 Claude Code 官方 hooks/skills/agents 的会话记忆与多代理工程工具包",
+   "review": "Claude Capsule Kit 是一个通过 npm 全局安装、以 cck setup 激活的 Claude Code 扩展工具集，面向使用 Claude Code 的开发者。它通过 12 个 hooks 将文件操作与会话摘要写入本地 SQLite 库 capsule.db，实现会话上下文恢复、大文件 AST 分块读取、18 个只读专项子代理，以及基于 git worktree 的多分支并行代理团队。依赖 Node.js 18+ 与 Git，progressive-reader 需 Go 1.20+；卸载用 cck teardown 并保留数据。",
+   "highlights": [
+    "通过 hooks 自动将文件读取、编辑与代理调用记录到本地 SQLite 数据库 capsule.db，会话结束时保存摘要并在下次会话恢复上下文",
+    "progressive-reader 对超 50KB 的 TypeScript/JavaScript/Python/Go 文件做 AST 解析并分块读取",
+    "包含 18 个只读专项代理与基于 git worktree 的 crew 团队模式，支持合并预演、健康监控与任务分解"
+   ],
+   "use_cases": [
+    "在大型代码库上持续开发，需要跨会话保留文件操作记录与决策上下文",
+    "阅读框架内部或生成代码等超大文件，需按函数/类分块导航",
+    "多个特性任务需在不同 git 分支上由代理团队并行推进并在合并前做冲突预检"
+   ]
+  },
+  "sha": "50b776aae4a8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d5bcff8723a": {
+  "identity": {
+   "one_liner": "自托管在线评测系统后端，REST API 配异步沙箱评测流水线。",
+   "review": "SOJ 是面向练习与编程竞赛的自托管在线评测系统，本仓库为其 Go 后端，前端 Next.js 在独立仓库。由 soj-api、soj-worker、soj-judge-agent、soj-migrate 四进程组成，经 Redis 流传递评测任务，评测在沙箱容器中编译运行用户代码；数据存于 PostgreSQL（19 张表）、MinIO 与 Redis。支持 7 种语言，沙箱可选 fake/process/docker(gVisor)，用 Docker Compose 的 make up 启动本地栈。",
+   "highlights": [
+    "提供账号、题目、提交与竞赛的 Gin REST API，提交接口返回 202 并异步评测",
+    "评测代理限制各语言并发，沙箱可切换 fake/process/docker(gVisor runsc)，仅评测代理持有 Docker socket",
+    "通过添加含 language.yaml 的目录扩展语言，内置 C、C++17、Go、Java、Node.js、Python 3、Rust 七种"
+   ],
+   "use_cases": [
+    "自托管编程练习与竞赛评测平台",
+    "需要异步评测流水线与重试对账机制的 OJ 后端",
+    "基于 Docker Compose 的本地开发与端到端验证环境"
+   ]
+  },
+  "sha": "1d5bcff8723a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bf71fcb05c6b": {
+  "identity": {
+   "one_liner": "基于自定义列式格式的 Rust 嵌入式单节点数据库，内置多种二级索引与 AI 检索能力。",
+   "review": "MongrelDB 是用 Rust 编写的嵌入式单节点数据库引擎，采用自定义 .sr 列式格式，写路径为 WAL 加 Bε 树 memtable。它提供 DataFusion SQL、六类二级索引（Bitmap、PGM、FM-index、ANN、Sparse、MinHash）与向量、全文检索，面向在本地使用事务数据加 AI 检索的开发者，也可通过 NAPI、C FFI、Kit HTTP 等客户端接入。主键索引目前为 BTreeMap 替代实现，全部 ANN 检索为近似结果。",
+   "highlights": [
+    "支持六类可创建的二级索引，包括 HNSW/DiskANN/IVF 的 ANN 索引、FM-index 子串索引、MinHash/LSH 集合相似索引，通过共享 RowId 空间做交集组合",
+    "在同一事务行中存储运行数据与模型派生的向量，提供带分数的 SQL 表函数与多路检索融合（RRF）及精确向量重排",
+    "使用 DataFusion 56 实现 SQL，支持递归 CTE、窗口函数、CTAS、物化视图与 MVCC 快照，客户端覆盖 Rust、Kit HTTP、NAPI、C FFI"
+   ],
+   "use_cases": [
+    "需要密集向量、稀疏向量与词法条件组合过滤的 RAG 检索流程",
+    "嵌入式的智能体记忆存储与按语义、实体、时间、租户检索的场景",
+    "数据摄取阶段的近重复检测与提示缓存、训练数据去重（MinHash/LSH 加精确 Jaccard 验证）"
+   ]
+  },
+  "sha": "bf71fcb05c6b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2dccf5b81c65": {
+  "identity": {
+   "one_liner": "基于 Rust/Leptos + Supabase 的校园社区平台，聚合活动、通知与社交功能",
+   "review": "Campus Connect 是一个面向高校学生的校园社区平台，将活动、官方通知、失物招领、技能查找和项目协作整合到一个 Web 应用中。技术栈为 Rust + Leptos（CSR 模式）编译为 WebAssembly，前端经 Trunk 构建部署到 Cloudflare Pages 或 GitHub Pages，数据层使用单个 Supabase PostgreSQL 数据库（14 张表均启用 RLS），按学生、教师、管理员三种角色提供不同界面。部署需先在 Supabase 执行 schema.sql 与 rls.sql 并配置环境变量。",
+   "highlights": [
+    "包含活动报名、通知板、失物招领、技能查找、项目协作、1对1 私信等模块，数据存于单个 Supabase PostgreSQL 数据库（14 张表，全部启用 RLS）",
+    "支持学生/教师/管理员三种角色界面，含教师验证流程、通知审批队列、用户管理与 admin_audit_logs 审计日志",
+    "通过数据库触发器 trg_profiles_guard 与 RLS 阻止用户自行修改 role、is_verified、is_suspended 字段；文件上传限定于 auth.uid() 目录并限制大小与 MIME 类型"
+   ],
+   "use_cases": [
+    "高校学生社团或校园组织需要集中发布活动与官方通知的场景",
+    "需要部署失物招领、技能匹配、项目组队等社区功能的学生平台",
+    "希望以 Supabase 免费层与 Cloudflare Pages 免费方案自托管校园应用的团队"
+   ]
+  },
+  "sha": "2dccf5b81c65",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4494,5 +4494,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "388c7f8b8ea3": {
+  "identity": {
+   "one_liner": "面向 Hermes Agent 的静默优先个人助理插件，定时轮询收件源并在变化时分流处理。",
+   "review": "Hermes Waltz 是 Hermes Agent 的插件，按计划轮询 Gmail、Google Calendar、Google Tasks、Linear、Notion 及自定义 MCP 或插件工具等收件源，无变化时零 LLM 调用、零消息发送；新条目按规则保持静默、执行预授权动作、延迟提醒或在已绑定渠道提问。状态持久化于 SQLite，需 Hermes Agent >= 0.22.6 与至少一个已连接渠道，配置写入 SQLite 并在下个调度周期生效。许可为 MIT。",
+   "highlights": [
+    "定时轮询 Gmail、Google Calendar、Google Tasks、Linear、Notion 及自定义 MCP/插件工具，无变化时不触发 LLM 调用与消息发送",
+    "提供 7 个工具（如 waltz_bind、waltz_configure、waltz_followup）用于路由绑定、实时配置与持久化一次性跟进定时器（可跨重启存活）",
+    "运行前与保存时校验只读工具名，外部文本以 <untrusted_external_excerpt> 标签包裹，并支持 quiet hours、triage_rules、auto_actions 与运行追踪查看"
+   ],
+   "use_cases": [
+    "在 Discord、Telegram、Webapp 或 CLI 渠道接收日程摘要、未读邮件与待办跟进的每日简报",
+    "按预授权规则自动归档收据、将知会性邮件移入回收站或登记已确认的预订",
+    "为单条事项设置提醒提前量或一次性跟进定时器，重启后仍可触发"
+   ]
+  },
+  "sha": "388c7f8b8ea3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fba9f9a2b3d": {
+  "identity": {
+   "one_liner": "Rust 嵌入式键值数据库与 AI 代理记忆库，进程内运行",
+   "review": "kiban-omega 是一个用 Rust 编写的嵌入式数据库，提供键值存储与 AI 代理长期记忆两类用途，以库形式在用户进程内运行，无需服务器和云服务。记忆检索融合向量、BM25 词语、实体图与时间衰减四种信号，并记录双时态信息以查询历史事实。可通过 MCP 一条命令接入 Claude Code 等代理，也提供 Python 绑定。性能数据集中于 x86-64 Linux；索引常驻内存并在打开时重建。",
+   "highlights": [
+    "键值存储写入每 5 ms 落盘，提供 durability token 标记持久化时机；README 报告 95% 读 5% 写场景下每秒 2.59 亿次操作（笔记本，16 线程）",
+    "记忆搜索合并向量、BM25、实体图（PageRank）与时间四种信号，权重可配置，并支持双时态记录与真删除（purge_deleted 重写检查点）",
+    "通过 `uvx kiban-omega` 以 MCP 服务器形式接入客户端，或 `pip install` 使用 Python 绑定；嵌入模型依赖 Ollama"
+   ],
+   "use_cases": [
+    "为 Claude Code 或其他 MCP 客户端提供本地长期记忆，多会话共享同一存储",
+    "在 Rust 或 Python 程序中嵌入键值存储，进程内读写并周期性落盘",
+    "需要在单一存储中按项目作用区隔记忆、并按时间查询事实变化的应用"
+   ]
+  },
+  "sha": "5fba9f9a2b3d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1781eff0016a": {
+  "identity": {
+   "one_liner": "单二进制 Rust 数据搬运工具，供 Agent 与人运行数据管道。",
+   "review": "Haul 是一个 Rust 编写的命令行工具，将 Postgres、REST API（YAML 清单）、CSV 等来源的数据同步到 DuckDB 或 MotherDuck，并基于同步结果构建和测试 SQL 模型。它面向 AI Agent 与人类操作者：输出 JSON、错误信息附带修复方式。数据与同步位置以普通表存储在用户仓库中，当前提供 macOS arm64 与 Linux x64 版本。",
+   "highlights": [
+    "支持 Postgres 并行初始加载与增量同步，可检测全量加载之间被删除的行",
+    "提供 lineage、diff、status 等命令，血缘图可输出为 HTML、Markdown 流程图或 JSON；search/describe/check 可作为 MCP 工具供 Agent 调用",
+    "SQL 模型使用 source()/ref() 与 dbt 语法的增量模型，测试采用 dbt 格式，数据与历史以普通表存于用户自有仓库"
+   ],
+   "use_cases": [
+    "将 Postgres、REST API、CSV 数据定期同步到 DuckDB/MotherDuck 数仓",
+    "让 AI Agent 通过 MCP 工具或 JSON 输出执行和检查数据管道",
+    "从 Fivetran 迁移后在同名表上继续增量同步，并对列做哈希或排除以处理个人数据"
+   ]
+  },
+  "sha": "1781eff0016a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd2524d46a90": {
+  "identity": {
+   "one_liner": "Rust 编写的桌面与命令行数据库客户端，运行前向服务器预检 SQL",
+   "review": "querydo 是用 Rust 编写、基于 GPU 绘制的数据库客户端，包含桌面应用和命令行工具 qd，支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、MongoDB 和 Qdrant，面向 macOS 与 Linux。无账号、无云服务，密码保存在本机钥匙串。核心机制包括：输入停顿后向服务器预检语句错误、只读连接限制、危险语句确认、每标签页独立连接与事务，以及内置 MCP 服务器供 AI 代理读取 schema 并校验查询。项目状态为 beta，Apache-2.0 协议。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、MongoDB、Qdrant，可通过 TLS 或 SSH 隧道（含跳板机和 ~/.ssh/config）直连",
+    "输入停顿后向服务器预检语句错误而不执行；只读连接只发送读取语句，无 WHERE 的 UPDATE/DELETE、DROP、TRUNCATE 先询问；支持手动提交事务",
+    "桌面应用、qd 命令行工具与 MCP 服务器共用一个引擎；MCP 工具可查表和校验查询但不执行查询、不返回数据行"
+   ],
+   "use_cases": [
+    "需要桌面 SQL 编辑器并管理生产数据库只读连接的场景",
+    "需要命令行执行 SQL、导入导出 CSV/JSON/INSERT 格式数据的场景",
+    "需要通过 MCP 服务器让 Claude Code、Codex、Cursor 等 AI 代理基于真实 schema 编写 SQL 的场景"
+   ]
+  },
+  "sha": "dd2524d46a90",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "089ba159bd01": {
+  "identity": {
+   "one_liner": "自托管的 Kubernetes PaaS，通过 SSH 管理 apt Linux 服务器上的集群与应用部署。",
+   "review": "Velrod 是部署在自有服务器上的 Kubernetes PaaS，用 kubeadm 从零创建集群，也支持接入已有的 kubeadm 集群，并以容器镜像方式部署应用到任意集群。由 API、worker 与 Postgres 组成，经 Docker Compose 运行，通过 Web 控制台操作。要求 apt 系 Linux 服务器（amd64/arm64），账户可在节点上以 root 执行命令，官方提示需置于防火墙或 VPN 之后。项目处于早期开发阶段。",
+   "highlights": [
+    "支持 Kubernetes 1.35–1.37，可选 containerd 或 CRI-O、Flannel 或 Cilium，并提供集群升级、证书续期与回滚",
+    "提供可视化画布管理项目，支持公私镜像部署、分阶段配置、服务间共享变量、卷与自动 HTTPS 自定义域名",
+    "附带 REST API（OpenAPI 契约）、用户邀请与角色机制，容器镜像带 SBOM 与签名证明，可用 gh attestation 验证"
+   ],
+   "use_cases": [
+    "在自有 apt 系 Linux 服务器上通过引导流程创建并维护 Kubernetes 集群",
+    "接入已有 kubeadm 集群，进行节点检查修复、增删 worker 与集群升级",
+    "以 Web 控制台从容器镜像部署应用并查看日志与集群/节点/服务指标"
+   ]
+  },
+  "sha": "089ba159bd01",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

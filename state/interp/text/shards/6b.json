@@ -3833,5 +3833,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8b14cb3adf00": {
+  "identity": {
+   "one_liner": "基于响应式 SQLite 与内置同步引擎的客户端状态管理框架",
+   "review": "LiveStore 是一个以客户端为中心的数据层框架，内置嵌入式 SQLite 数据库与基于事件溯源的实时同步引擎，用于替代传统状态管理库。数据变更提交到本地存储后即时生效，并通过事件在各客户端与标签页之间同步，支持自定义冲突合并策略。提供 React、Vue、Expo、Node 等接入方式，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "提供响应式查询层，支持内置查询构建器或原生 SQL 访问本地 SQLite 数据库",
+    "基于事件溯源的同步机制，事件通过 materializers 应用到本地数据库并跨客户端传播",
+    "提供覆盖 web、移动端、server/edge、桌面端的适配器"
+   ],
+   "use_cases": [
+    "需要离线优先工作流的应用",
+    "多客户端、多标签页之间需要数据实时同步的场景",
+    "需要自定义合并冲突解决策略的本地数据管理"
+   ]
+  },
+  "sha": "8b14cb3adf00",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c25776c4679": {
+  "identity": {
+   "one_liner": "开源自托管建筑 ERP，围绕可插拔模块实现算量、清单与 4D/5D 成本管理",
+   "review": "面向估算员、计划员、项目经理、BIM 协调员等角色的自托管建筑 ERP，提供 BOQ 编辑、IFC/Revit/DWG/PDF 算量、4D 进度与 5D 成本建模。采用模块化插件架构，每个模块带独立 manifest，可增删替换。AGPL-3.0 授权，支持桌面应用、pip 或 Docker 安装，内置 70 项目演示数据，注意模块数量在 README 中有 277 与 278 两种表述。",
+   "highlights": [
+    "支持从 IFC、Revit、DWG、PDF 模型与图纸提取工程量，并将数量关联到来源构件",
+    "包含 12 万余条成本项的 9 个成本数据库，覆盖 40+ 市场，并支持 DIN 276、NRM、MasterFormat 等 30+ 区域标准的校验规则",
+    "提供 GAEB XML、Excel、PDF 导出与 REST API，UI 支持 45 种语言含 RTL 支持"
+   ],
+   "use_cases": [
+    "基于 BIM 模型或 CAD/PDF 图纸生成带价格的工程量清单（BOQ）",
+    "将成本估算与 4D 甘特进度、招投标、项目看板在同一数据源上运行",
+    "企业通过内置模块构建器自建或替换模块，定制内部业务流程"
+   ]
+  },
+  "sha": "8c25776c4679",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e632b0b3b41f": {
+  "identity": {
+   "one_liner": "Flask+Docker Compose 示例应用，提供生产级项目模板与完整开发配置",
+   "review": "这是一个 Flask 示例应用仓库，可作为新项目的基础或为既有 Flask 应用提供 Docker 化参考。它集成 PostgreSQL、SQLAlchemy、Redis、Celery、gunicorn，前端使用 esbuild 与 TailwindCSS，并配置 ruff、pytest、GitHub Actions 及 .env 环境变量管理和 ./run 任务脚本。要求 Docker 与 Compose v2（2.20.2+），Windows 用户需在 WSL 中运行；仓库内置 rename-project 脚本可批量替换默认应用名。",
+   "highlights": [
+    "通过 docker compose up --build 一键构建并运行，包含开发与测试数据库的初始化命令",
+    "内置 ./run 脚本统一管理 lint、format、test 等任务，日志输出至 STDOUT 并将配置抽取为环境变量",
+    "提供零依赖的 rename-project 脚本，用于自动完成项目重命名的查找替换与 Docker 资源清理"
+   ],
+   "use_cases": [
+    "作为新 Flask 项目的起始模板",
+    "为现有 Flask 应用添加 Docker 与 Docker Compose 支持提供参照",
+    "学习 Docker Compose v2 在 Flask + Celery + PostgreSQL 项目中的组织方式"
+   ]
+  },
+  "sha": "e632b0b3b41f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f342268f2c4": {
+  "identity": {
+   "one_liner": "Neon Serverless Postgres 的命令行工具，可在终端直接管理 Neon 项目。",
+   "review": "neonctl 是 Neon 提供的命令行界面，用于从终端管理 Neon Serverless Postgres，支持 npm、Homebrew 和二进制文件安装，要求 Node.js 18 以上。通过浏览器授权或 API key 认证后，可管理项目与分支、生成连接串并直接启动 psql 会话；内置的 TypeScript 版 psql 回退机制可在无 psql 二进制的机器上运行，但有 TLS 加密套件和 GSSAPI 等运行时相关限制。",
+   "highlights": [
+    "支持浏览器授权（neonctl auth）和 --api-key 两种认证方式",
+    "neonctl psql 可对指定分支或时间点（branch@timestamp/lsn）启动 psql 会话；系统无 psql 时回退到内置 TypeScript 实现",
+    "neonctl link 将目录绑定到 Neon 项目并写入 .neon 文件，后续命令自动读取组织、项目与分支上下文"
+   ],
+   "use_cases": [
+    "在终端或 CI 中管理 Neon 项目、分支和连接串",
+    "在未安装 PostgreSQL 客户端工具的机器或 CI 环境中执行 psql 操作",
+    "为本地开发目录绑定 Neon 项目并拉取环境变量到 .env"
+   ]
+  },
+  "sha": "7f342268f2c4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61d0b521e5ca": {
+  "identity": {
+   "one_liner": "自托管的个人财富研究工作台，报告结论可回查原始证据",
+   "review": "Fundlix 是一个面向财富管理与投资研究的自托管工作台，包含 CLI、数据读取、评测（Eval）、Suite 与 DevOps 等模块。其核心机制是把生成的报告链接回 PDF 等原始证据页，并通过 checkpointing 支持重开同一运行记录。提供离线合成示例（无需模型密钥或数据库），可用 npx 快速试用或通过 Docker Compose 自托管；不执行交易，可信插件在本地运行 JavaScript 且无沙箱。适合个人理财记录与投资研究溯源场景。",
+   "highlights": [
+    "提供 CLI 命令读取金融数据，输出包含日期、来源与单位，示例数据为离线合成数据",
+    "生成的报告可回查链接的原始 PDF 页面，并可通过 RUN_ID 重开同一报告",
+    "支持 Docker Compose 自托管工作台，包含 PostgreSQL；提供 Eval 模块支持模型或人工复核评分"
+   ],
+   "use_cases": [
+    "家庭现金流与基金配置等 household 决策的比较与记录",
+    "投资研究报告的撰写与结论溯源，核对引用的原始文件页码",
+    "对已保存的回答进行评分复核（模型或人工）"
+   ]
+  },
+  "sha": "61d0b521e5ca",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3b060e9a109": {
+  "identity": {
+   "one_liner": "基于公开数据的浏览器 3D 首尔地图，支持自由浏览与坦克战斗两种模式",
+   "review": "LocationQuest 是一个在浏览器中渲染首尔及京畿道广州市 3D 地图的项目，无需安装和登录即可打开，提供地图浏览与 ARGOS 坦克战斗两种模式，另含任务路线与照片审核的后台管理界面。地图基于 156 种公开数据源（公共数据门户、首尔开放数据广场、OSM、Copernicus 等）生成。技术栈为 Next.js 16、React 19、Three.js 0.187、TypeScript，部署在 Cloudflare Workers，数据存于 PostgreSQL Neon 与 R2。路线、登录与后台功能需要 PostgreSQL，地图本身可无数据库运行。作者自述处于调试与优化阶段。",
+   "highlights": [
+    "基于 156 种公开数据源（含 OpenStreetMap、Copernicus 卫星高程、Overture Maps）生成首尔全域 3D 地形、建筑、道路与汉江模型",
+    "支持浏览模式与坦克战斗模式：可手动驾驶、选择作战路线，含建筑破坏、护送坦克等战术打击机制",
+    "提供 /admin 后台，实现地点注册、路线发布与照片审核流程，并支持多角色权限管理"
+   ],
+   "use_cases": [
+    "在浏览器中浏览韩国首尔地区的 3D 城市地图",
+    "体验无需安装的移动端浏览器 3D 坦克战斗游戏",
+    "参考公开数据驱动的城市级 3D 地图构建方案"
+   ]
+  },
+  "sha": "b3b060e9a109",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

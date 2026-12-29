@@ -4169,5 +4169,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "42c6dfa9b50e": {
+  "identity": {
+   "one_liner": "自托管的 GitHub Actions 临时 runner 集群控制器，单 Go 二进制加 SQLite，无 Kubernetes。",
+   "review": "Zoomies 面向需要自管 runner 的 GitHub 组织或个人仓库。它监听 workflow_job webhook，为每个排队任务启动一个一次性 runner，任务结束即销毁。默认临时模式避免跨任务残留；GitHub App 鉴权并签发单次注册令牌；支持多主机多系统 agent 与实时 Web UI。许可证为 AGPL-3.0。",
+   "highlights": [
+    "通过 workflow_job webhook 事件驱动扩缩，轮询作为回退；默认每个 runner 只运行一个任务",
+    "以 GitHub App 身份鉴权并自行生成单次使用的 JIT 注册令牌，无需粘贴 token",
+    "单个 Go 二进制、SQLite 存储、Prometheus 指标、结构化日志与实时 Web UI，支持 Ubuntu/Debian/Fedora/Rocky 等多系统 amd64/arm64 镜像"
+   ],
+   "use_cases": [
+    "组织或仓库需要为每个 CI 任务提供一次性 runner，避免静态 runner 状态残留",
+    "在自有硬件（含 NAT 后主机）上运行 GitHub Actions runner，通过 agent 出站连接接入控制器",
+    "无需 Kubernetes 或独立数据库服务器、以单二进制方式部署 runner 管理系统的场景"
+   ]
+  },
+  "sha": "42c6dfa9b50e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bcb920cf6208": {
+  "identity": {
+   "one_liner": "本地优先的求职桌面应用，数据存于本地 SQLite 文件与文档文件夹。",
+   "review": "two-weeks 是一款 Electron 桌面应用，用于管理求职过程：跟踪投递记录与时间线、记录公司与联系人、维护工作经历日志，并用 Markdown 撰写简历与求职信后经 pandoc/typst 渲染为 PDF。无账号无服务器，数据存本地 SQLite；AI 功能默认关闭，需用户自行安装并登录 Claude Code、Codex 等 CLI 或接入本机 Ollama。目前为 Beta，支持 Windows、macOS 和 Linux。",
+   "highlights": [
+    "本地优先：无账号无服务器，全部数据存于本地 SQLite 文件与文档文件夹，支持导入已有表格、导出面试到日历",
+    "简历与求职信用 Markdown 编写，经 pandoc 和 typst 渲染为 PDF，并保留历史版本与对应投递的关联",
+    "AI 为可选项：应用本身不带模型，只调用用户已安装登录的 CLI（如 Claude Code）或本机 OpenAI 兼容 API 服务（如 Ollama），不接触用户凭据"
+   ],
+   "use_cases": [
+    "跟踪多个职位的投递进度，从保存到签约的时间线记录薪资、联系人、文档与面试问题",
+    "积累结构化的工作经历日志，作为生成简历和求职信的素材来源",
+    "希望数据完全留在本机、并可选接入本机 AI 工具辅助撰写简历与求职信的求职者"
+   ]
+  },
+  "sha": "bcb920cf6208",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "36d294862035": {
+  "identity": {
+   "one_liner": "受 DCB 启发的 TypeScript 事件存储库，键由配置派生，无流划分",
+   "review": "这是一个面向 TypeScript 的事件存储库，读取、冲突检测与追加条件遵循 DCB 规范，但没有流的概念：查询按类型和键决定事件的归属，键从事件数据由配置派生，可在运行中修改配置并对旧事件重建索引。作为库运行在宿主进程中，持久化依赖 SQLite 或 PostgreSQL，未计划提供服务器或自带查询语言。",
+   "highlights": [
+    "支持按类型与键的查询，可用 AND/OR 组合，类型化",
+    "支持订阅与投影：先追平再实时，重启后读模型恢复且每个事件恰好处理一次",
+    "提供 CLI 运维命令：info、reindex、check、export、import，以及度量与基准测试"
+   ],
+   "use_cases": [
+    "在 Node、serverless（Vercel、Supabase）或纯浏览器环境中构建基于事件的决策应用",
+    "一致性边界需要动态调整且须覆盖历史事件的应用",
+    "配合 Giraflow 的 Event Modeling JSON 文件，从模型映射到代码与测试"
+   ]
+  },
+  "sha": "36d294862035",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef396a3c8ccf": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理共享记忆系统，用 SQLite 存储带署名的事件与断言",
+   "review": "Max Chronicle 是面向 AI 代理的本地优先持久记忆系统，用 SQLite 存储事件、事实与检查点，代理通过 MCP 或 CLI 检索与记录。核心机制是把每条记录保存为带作者、证据和类型（observed/decision/assumption）的断言，明确不视作已验证事实；写入前会遮蔽疑似密钥。支持 macOS 与 Linux，MIT 许可，核心功能无需 Ollama 或付费 API。",
+   "highlights": [
+    "提供六个 MCP 工具：startup_bundle、query_memory、get_memory、record_event、recent_events、state_at，支持按词与语义检索",
+    "提供 Web 视图与 Atlas 三维可视化，展示任务检查点历史、事实取值变化及记录间关联，仅限本机只读访问",
+    "chronicle connect 可配置 Claude Code、codex 等代理，改动以带哈希的文本块记录，disconnect 可恢复原文件字节"
+   ],
+   "use_cases": [
+    "多代理跨会话交接任务：通过检查点与任务简报让新会话在不依赖原对话的情况下继续工作",
+    "人工查看与纠正代理记忆：经 Web 视图核对证据、标记失效事实、回溯记忆增长过程",
+    "代理开发与测试：用 CLI 与 stdio 模式接入，配合合成工作区运行跨代理交接测试"
+   ]
+  },
+  "sha": "ef396a3c8ccf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44b616fe7090": {
+  "identity": {
+   "one_liner": "基于 FastAPI、PostgreSQL 和 Next.js 的多租户云安全配置评估平台",
+   "review": "该项目用 FastAPI、PostgreSQL 16 和 Next.js 实现多租户云安全工作流：注册 Azure/AWS/GCP 账户记录、模拟资源发现、运行四条 Azure 配置检查和 IAM 风险规则并生成加权评分的发现条目，支持修复审批、验证与审计事件记录。资源发现与元数据为合成或用户提交数据，不含真实云发现或基础设施修改能力，适合本地演示 CSPM 与 IAM 风险评估流程的开发者使用。",
+   "highlights": [
+    "提供四条 Azure 配置检查规则（存储公共访问、NSG 暴露、磁盘加密、Key Vault 清除保护）及上限 100 的加权风险评分",
+    "支持多组织隔离：HttpOnly 会话 Cookie、组织 ID 头与租户级角色检查",
+    "实现发现的生命周期管理：确认、解决、审计事件记录，以及修复的审批、拒绝与验证状态跟踪"
+   ],
+   "use_cases": [
+    "本地演示 CSPM 扫描、发现管理与修复审批工作流",
+    "演示和测试多租户角色隔离与组织级权限设计",
+    "评估提交的 Azure 资源与 IAM 元数据的配置风险评分"
+   ]
+  },
+  "sha": "44b616fe7090",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "125b47918848": {
+  "identity": {
+   "one_liner": "零依赖确定性 RLVR 环境库，用 SQLite 状态与审计日志代码化验证奖励。",
+   "review": "CADELYT 是一组面向工具调用代理的确定性 RLVR 环境，包含 fintechledger（银行电汇争议处理）和 opsinventory（仓储库存分配）两个环境。每个环境由内存 SQLite 数据库加六个原生工具组成，工具调用执行参数化 SQL 并写入审计日志；验证器读取最终数据库行和审计日志做布尔检查，奖励仅为 1.0 或 0.0，无文本评分。两个环境为纯标准库 Python（运行时依赖为 0），共享 reset/step/trajectory/evaluate_episode 契约，需 Python 3.11+，MIT 许可。注意：CLI、run_eval.py 及部分测试引用了本发布中未包含的环境包，无法独立运行。",
+   "highlights": [
+    "零运行时依赖，纯 Python 标准库实现，共享 reset/step/trajectory/evaluate_episode 接口契约",
+    "奖励由验证器读取最终 SQLite 状态与审计日志的布尔检查确定性生成，无部分得分",
+    "内置快照模板缓存、审计日志因果检查、重试循环守卫、步骤预算与验证记忆化等机制"
+   ],
+   "use_cases": [
+    "为工具调用代理生成确定性训练/评估任务（train/eval_fresh/eval_counterfactual 各 50 个任务）",
+    "测试代理对策略违规、提示注入备忘录、重复调用、步骤超限等边界行为的处理",
+    "通过 JSONL 导入导出与 compare_runs 辅助按场景比较多次运行轨迹"
+   ]
+  },
+  "sha": "125b47918848",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4097,5 +4097,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ee2965d63a41": {
+  "identity": {
+   "one_liner": "纯 Go 编写的 SQL 数据库，兼容 MySQL 8.4 协议，可独立运行或嵌入 Go 程序。",
+   "review": "CobaltDB 是用纯 Go 实现的 SQL 数据库，以独立服务器（MySQL 8.4 协议与方言）或嵌入 Go 程序的库两种方式运行。数据存储于磁盘分页 B+树，带写前日志与页缓存；支持 ACID 事务、行锁、复制与 TLS。当前版本为 v0.21.0，定位单节点生产候选，无自动故障转移。",
+   "highlights": [
+    "以 MySQL 8.4 协议和方言提供服务，MySQL 客户端、ORM 及应用无需改动即可连接；也可作为嵌入库运行",
+    "实现 ACID 事务（行锁、死锁检测、FOR UPDATE 等）与 WAL、组提交、页校验和等持久化机制",
+    "无 CGO，单一静态二进制，可交叉编译到 Linux、macOS 和 Windows"
+   ],
+   "use_cases": [
+    "将现有 MySQL 客户端、ORM 或应用迁移到以 Go 编写的数据库引擎上运行",
+    "在 Go 程序中以嵌入式库方式使用 SQL 数据库",
+    "需要单节点、磁盘分页存储并支持备份、监控（Prometheus）与 TLS 加密的部署场景"
+   ]
+  },
+  "sha": "ee2965d63a41",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1deec8df4ea2": {
+  "identity": {
+   "one_liner": "基于 SQLite 的事件存储与文档数据库，提供与 Marten 相同 API 的嵌入式存储。",
+   "review": "Fisher 是 Critter Stack 中面向 SQLite 的事件溯源与文档存储库，提供与 Marten 相同的 API。数据库为进程内的单个文件，无需安装服务器。1.0 版 API 已稳定，但相比 Marten 存在功能缺口（如编译查询缺失）；SQLite 单写入者限制使工作单元为顺序执行，行为差异记录在迁移指南中。",
+   "highlights": [
+    "提供事件存储、文档存储、LINQ 查询（含连接、分组、分页）、补丁、批量插入、投影、订阅与事件重写等能力",
+    "支持两种多租户模式（共库与库级隔离，租户可运行时出现），并提供 AddFisher 依赖注入注册及 AspNetCore、EntityFrameworkCore 伴随包",
+    "通过 JasperFx.Events.ComplianceTests 的 132 套件、3077 项测试，并说明该套件保证 API 可移植性而非行为等价"
+   ],
+   "use_cases": [
+    "在 .NET 应用中以单文件 SQLite 实现事件溯源与文档存储，无需部署数据库服务器",
+    "编写针对 Marten/Polecat 与 Fisher 可移植 API 的代码，或为已有事件溯源应用提供文件级多租户存储",
+    "本地开发与测试场景，利用无需外部数据库依赖的特性快速启动"
+   ]
+  },
+  "sha": "1deec8df4ea2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69db8566742a": {
+  "identity": {
+   "one_liner": "用 Rust 编写的 CLI 工具，将五种 AI 编程助手会话迁移导入 T3 Code。",
+   "review": "t3-importer 是一个非官方社区工具，读取 Claude Code、Codex、OpenCode、Antigravity、Grok Build 的本地会话数据，写入 T3 Code 的 statev2.sqlite 数据库。导入覆盖项目、线程、完整时间线、子代理、图片附件、记忆文件与项目设置，采用幂等写入与五态线程管理。仅测试到 schema 迁移 163–188，对更新的 schema 默认拒绝写入，需 --allow-untested-schema 显式放行。",
+   "highlights": [
+    "支持从五种 AI 编程工具导入会话，涵盖项目、线程、时间线、子代理、图片、记忆与项目设置七类数据",
+    "幂等导入机制：所有自有行带 t3-importer:v1: 前缀，线程分五种状态管理，已删除的墓碑记录不会复活",
+    "严格的文件信任边界：外部文件水合限于非符号链接的指定目录并设 256 KB 读取上限"
+   ],
+   "use_cases": [
+    "从 Claude Code/Codex/OpenCode 等工具迁移历史会话到 T3 Code",
+    "批量导入多个工具的会话记录并保持与原生数据的一致性",
+    "需要在导入前备份数据库、控制 schema 版本兼容性的场景"
+   ]
+  },
+  "sha": "69db8566742a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4571,5 +4571,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "66be879d15a1": {
+  "identity": {
+   "one_liner": "本地优先的图像提示词库，将图片、提示词与来源一并保存检索",
+   "review": "这是一个本地运行的图像提示词管理工具，用于保存图片、对应提示词和来源，并支持按提示词内容搜索后复制使用。面向需要积累和复用图像生成提示词的用户。基于 Python 3.10+ 与 FastAPI 运行于 127.0.0.1:8000，数据存于本地 SQLite；云端生成会将提示词和所选图片发送到所选服务商，需自行承担 API 费用。",
+   "highlights": [
+    "支持按提示词文本搜索图片，并提供复制功能",
+    "数据（图片与 SQLite 数据库）保留在本机，默认监听 127.0.0.1，无内置登录界面",
+    "提供 Windows（PowerShell 脚本）与 macOS/Linux/WSL 2（Bash 脚本）安装方式，常规安装无需 Node.js；可选安装中英文示例数据包并支持增量更新"
+   ],
+   "use_cases": [
+    "保存图片及其生成提示词与来源，日后按记忆中的细节搜索并复制提示词",
+    "在本机私有管理个人提示词库，含标签与集合",
+    "通过 OpenAI API 进行云端图像生成与编辑，或将参考图随提示词一起发送"
+   ]
+  },
+  "sha": "66be879d15a1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a6a8451e3b6": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 PostgreSQL 的 Java 任务持久化执行库",
+   "review": "JES 是一个以 Java 库形式发布的持久化执行（durable execution）系统，基于 Spring Boot，使用 PostgreSQL 存储执行状态。作业即 Spring Bean 的公共方法，通过 @EnableJobExecutionSystem 注解启用，作业可形成父子层级并支持状态保存、重试、信号与取消。要求 Java 17+、PostgreSQL 15+，经 Maven/Gradle 引入。适合需要在多实例应用中运行可恢复后台任务与工作流的 Java 团队。",
+   "highlights": [
+    "作业可在故障或资源约束时迁移到其他实例，并从最近检查点恢复状态",
+    "支持不限层级的作业父子结构、并行/顺序执行、信号传递与外部取消",
+    "提供 HTTP API 管理作业、按属性检索作业历史，并自动收集指标"
+   ],
+   "use_cases": [
+    "幂等任务与 At Least Once 执行",
+    "定时/延迟执行与 MapReduce 式处理",
+    "Saga 模式与 Transactional Outbox 场景"
+   ]
+  },
+  "sha": "9a6a8451e3b6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ab21eac9df8": {
+  "identity": {
+   "one_liner": "AI 编码代理的决策记录与飞行记录仪，本地优先，SQLite 存储",
+   "review": "Trace 为 AI 编码代理提供决策治理与事件记录：将目标、任务、决策、假设、发现等以版本化 SQLite 存储（.trace/）并保留追加式事件历史。决策按层级组织、经 applies_to 路径通配符限定作用域，变更需走带权限的记录化协议（用户权限决策代理只能提交提案）。身份可用 ed25519 签名强制，支持 MCP 接入。仅记录被主动上报的动作，不捕获转写或工具调用。",
+   "highlights": [
+    "以版本化 SQLite 与追加式事件历史记录决策与动作，通过 CLI（trace record/timeline）或 MCP 工具读写",
+    "决策分层级与 applies_to 路径作用域，用户权限决策只能由持密钥用户变更，代理仅可提提案，变更触发 needs_review 审查与编辑门禁",
+    "支持规则包按字符/令牌预算裁剪、会话谱系记录（session/parent/spawned_by）与基于 claim 的并发在席提示"
+   ],
+   "use_cases": [
+    "多人或跨会话的 AI 代理协作项目中，保持决策及其理由在不同代理与会话间一致",
+    "需要用户级决策具有签名保护与提案门禁的团队治理流程",
+    "通过 MCP 将规则读取与动作记录集成进代理工作流"
+   ]
+  },
+  "sha": "2ab21eac9df8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c74c132b7041": {
+  "identity": {
+   "one_liner": "基于 Claude 智能体与 74 张卡牌的波兰语沉思对话 Web 应用",
+   "review": "Teardrop 是一个波兰语沉思类对话应用：用户与名为“见证者”的 Claude 智能体交谈，智能体只提问不定论，谈话伴随 74 张卡牌，用户自行领悟的句子被保存为“泪滴”并关联对应卡牌。技术栈为 Next.js + Neon Postgres + Claude Managed Agents，支持无账号匿名对话（7 天后删除），内容由 AES-256-GCM 加密。面向有内省需求的波兰语用户，部署于 teardrop.in。",
+   "highlights": [
+    "智能体工具由应用服务器端执行，平台内置工具被拒绝，智能体仅可访问卡牌数据；“泪滴”保存须经服务器端 tear-guard 校验，与用户实际输入比对",
+    "隐私设计：无账号对话不入库且 7 天后从 Anthropic 删除，内容 AES-256-GCM 加密，日志不含对话内容，IP 仅以 HMAC 存储",
+    "无账号即可开始对话，注册（Neon Auth 邮箱验证码）仅在需长期保存对话时使用；每会话预算写入 API 层并配共享限额"
+   ],
+   "use_cases": [
+    "需要 GDPR art.9 特殊类别数据处理的敏感主题对话产品参考架构",
+    "单个小团队通过 Claude Managed Agents 构建无状态智能体会话服务",
+    "以 PWA + 无账号低门槛入口方式投放广告获客的对话类产品"
+   ]
+  },
+  "sha": "c74c132b7041",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4343,5 +4343,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "811242eaba21": {
+  "identity": {
+   "one_liner": "本地MCP服务器，为个人健康数据提供带证据分级的AI分析访问",
+   "review": "这是一个面向个人健康数据的本地优先 MCP 服务器，支持导入 Apple Health、Garmin、Fitbit、Oura、WHOOP、Health Connect 等导出，数据存于本地 SQLite。分析结果附带来源溯源、覆盖度检查和 ClaimEvidence 分级，防止 AI 把弱证据表述为强结论；可用 uv 安装，连接 Claude Desktop、Cursor 或 LM Studio/Ollama 等客户端。注意本地存储不等于本地推理，云端客户端会将工具结果发送给对应服务商。",
+   "highlights": [
+    "支持 Apple Health、Garmin、Fitbit、Oura、WHOOP、Health Connect、Google Fit、CSV 等多种数据源导入，存储于本地 SQLite",
+    "每个分析结果附带来源溯源、覆盖度/缺口检查和 ClaimEvidence 证据分级；混合 SDNN 与 RMSSD 的 HRV 分析会被拒绝并标记 incompatible_statistics",
+    "通过 HEALTH_PRIVATE_FIELDS 支持字段级隐私过滤，可选 SQLCipher 加密，并提供 launchd/systemd 定时的 Oura 自动同步"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor、Windsurf 或本地模型（LM Studio/Ollama）中查询和分析个人健康趋势",
+    "从 Apple Health、Fitbit、Oura 等多个设备/应用汇总健康数据并检查数据覆盖质量",
+    "对睡眠、心率、HRV 等指标进行带证据分级的相关性与趋势分析（非医疗用途）"
+   ]
+  },
+  "sha": "811242eaba21",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "997b8b33d75a": {
+  "identity": {
+   "one_liner": "本地运行的 Garmin 健康数据归档与分析 Windows 应用",
+   "review": "Garmin Local Archive 是一个开源 Windows 应用，将 Garmin Connect API 与 GDPR 数据导出合并为本地 JSON/Excel 归档，支持实时同步、批量导入、仪表板、日记、备份镜像，并接入 Open-Meteo 与 Bright Sky 的天气、花粉、空气质量数据。可导出 JSON/CSV/InfluxDB Line Protocol，内置 MCP 服务器供本地 AI 客户端查询。仅限 Windows 与个人使用，依赖非官方 garminconnect 库的同步路径可能受 Garmin 接口变动影响。",
+   "highlights": [
+    "提供三种数据导入路径：Garmin Connect 实时同步、官方 Personal API、GDPR 导出 ZIP，各路径覆盖字段在数据质量矩阵中列明",
+    "提供 HTML/Excel/JSON 仪表板，并可导出 JSON、CSV、InfluxDB Line Protocol",
+    "内置 MCP 服务器，允许本地 AI 客户端（如 Claude Desktop、Open WebUI）查询归档；Chat 可连接本地 Ollama 模型或云端模型"
+   ],
+   "use_cases": [
+    "需要在自己电脑上保留 Garmin 健康数据长期副本的用户",
+    "想在健康数据旁结合天气、花粉、空气质量进行离线分析的用户",
+    "通过本地 MCP 服务器或 Ollama 模型用 AI 客户端分析个人健康数据的用户"
+   ]
+  },
+  "sha": "997b8b33d75a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "406ca12df511": {
+  "identity": {
+   "one_liner": "自托管的 Web RSS 阅读器，支持抓取、过滤、相关性评分与可选 AI 摘要",
+   "review": "Readfine 是一个自托管的 RSS/Atom 阅读器（受 Tiny Tiny RSS 启发），使用 Python/FastAPI、PostgreSQL 构建，通过 Docker Compose 部署，前端采用 HTMX + Tailwind。除常规订阅外，它支持无源站点抓取、过滤器、相关性评分和可选 AI 功能；README 提示代码主要由 AI 编写，建议部署前自行审查认证与密钥存储等安全敏感部分。",
+   "highlights": [
+    "支持 RSS/Atom 订阅，以及通过 CSS 选择器抓取无源网站、文件夹分组和定时抓取",
+    "提供条件→动作的过滤器（含正则与 AND/OR）、基于词表的相关性评分、Stories 事件聚合，AI 摘要/简报为自带 API Key（Anthropic/OpenAI/Gemini 或 OpenAI 兼容端点如 Ollama）",
+    "部署用 setup.sh 向导完成，支持 OPML 导入导出（含 Tiny Tiny RSS 兼容）、多用户账户、注册默认关闭、PWA 与移动端专用布局"
+   ],
+   "use_cases": [
+    "自托管个人或小团队的 RSS 订阅阅读环境",
+    "对无 RSS 源的网站用 CSS 选择器建立抓取订阅",
+    "接入本地模型（如 Ollama）生成文章摘要与定期简报"
+   ]
+  },
+  "sha": "406ca12df511",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b1cdb60e46f": {
+  "identity": {
+   "one_liner": "以 PostgreSQL 模式为核心、API 与客户端均可替换的无头 ERP 系统",
+   "review": "SORlean 是一个模式优先（schema-first）的开源 ERP，将业务规则、权限与状态机集中放在 PostgreSQL 中：数据校验用约束、派生计算用触发器、业务操作用标注 @action 的 SQL 函数实现，API 契约由模式自动生成。面向需要多公司、多币种、多国家记账能力并希望以 API 或 AI 代理接入业务系统的团队。运行依赖 PostgreSQL 15+ 与 Python 3.10+，通过 demo.sh 可本地启动，亦支持 Railway 一键部署。",
+   "highlights": [
+    "包含 295 张表、262 个 @action SQL 函数和 1152 条行级安全策略，规则全部由数据库层执行",
+    "API 契约由数据库模式自动生成，网关启动时读取目录，无按资源编写的代码",
+    "提供由 API 键驱动的无规则 storefront 网站头，以及只读执行、受行级安全约束的 AI 助手查询"
+   ],
+   "use_cases": [
+    "需要通过 API、脚本或 AI 代理直接操作业务数据且规则不可绕过的场景",
+    "搭建多公司、多币种、多国家的后台管理系统（支持 BE/FR/GB/LU/NL 本地化科目与税制）",
+    "将公开商城网站作为独立前端接入同一套订单与 CRM 流程"
+   ]
+  },
+  "sha": "9b1cdb60e46f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e4e831faa21": {
+  "identity": {
+   "one_liner": "SQL 数据库及工具、客户端、驱动、学习资源的精选清单",
+   "review": "该项目是一个 SQL 生态精选清单（awesome list），收录关系型数据库、GUI 客户端、CLI 工具、扩展、多语言驱动、ORM、查询构建器、SQL 格式化工具与学习资源，每条附官方链接。面向寻找 SQL 相关工具和学习材料的开发者。清单采用分类目录结构，接受社区贡献但要求遵循 CONTRIBUTING.md 的格式与分类规则，许可证为 CC0。",
+   "highlights": [
+    "按数据库、客户端、扩展、驱动、ORM、学习资源等类别组织条目，覆盖 JavaScript/TypeScript、Python、Go、Rust 等语言的驱动与 ORM",
+    "包含 PostgreSQL、MySQL、SQLite、CockroachDB、DuckDB 等数据库条目，每条附官网或仓库链接",
+    "收录 SQLFluff、pgFormatter 等格式化工具及 SQLBolt、LeetCode 数据库题等学习资源"
+   ],
+   "use_cases": [
+    "按类别查找某语言或某数据库的驱动、ORM、客户端工具",
+    "为 SQL 初学者挑选交互式教程和练习资源",
+    "作为维护同类 awesome 清单时交叉引用的目录来源"
+   ]
+  },
+  "sha": "2e4e831faa21",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1704d712b94e": {
+  "identity": {
+   "one_liner": "自托管的新生儿护理记录应用，基于 Node.js 与 SQLite 运行",
+   "review": "NurseryLog 是一个供家庭自托管的新生儿护理日志，用 Node.js 与 SQLite 部署在自己的服务器上，无云端账户。多位照护者可通过手机实时共享喂奶、换尿布、睡眠等记录与计时器，支持 QR 配对、照片存储、夜间快照备份及 Home Assistant 集成。数据库本身不加密，需自行保护服务器与备份。",
+   "highlights": [
+    "提供喂奶、尿布、睡眠、辅食、吸奶、体重身高头围等记录功能，并生成 7/14/30 天趋势图表和可打印的日期区间报告",
+    "支持多设备实时同步、QR 配对邀请、跨设备计时器接管，以及可选的 Siri、Apple Watch 快捷方式与 Home Assistant 面板",
+    "服务器每晚生成含照片的验证快照，支持 BACKUP_DIR 写入挂载的第二块磁盘或 NAS，并可下载 .sqlite 副本"
+   ],
+   "use_cases": [
+    "家庭自托管部署，供父母等照护者在多部手机上共享查看与记录新生儿护理数据",
+    "需要生成日期区间汇总报告并打印或保存 PDF 以提供给临床医生参考的家庭",
+    "运行 Home Assistant 的用户希望在私有仪表盘中显示护理时间戳和快速记录按钮"
+   ]
+  },
+  "sha": "1704d712b94e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5d1572ae7cae": {
+  "identity": {
+   "one_liner": "面向 Omarchy 的 Qt6/C++ 桌面应用合集，含 SQLite 客户端、任务管理器等",
+   "review": "Oma apps 是一组面向 Omarchy（或 Wayland Arch Linux）的桌面应用，包含 SQLite 客户端 Omasql、进程任务管理器 OmaTask、AI 编码 token 统计 OmaTokens 和基准测试 Omamark，以 Arch 包形式安装并出现在应用启动器中。安装脚本从最新提交构建应用；各应用通过 oma-update 更新，该命令随首个应用安装，仅重建有变更的应用；卸载用 pacman -R。MIT 许可。",
+   "highlights": [
+    "包含 Omasql（SQLite 客户端，带补全、schema 浏览、CSV/JSON 导出）、OmaTask（进程/GPU/网络/sensor 监控）、OmaTokens（统计 Claude Code、Codex 等 agent 的 token 用量）等应用",
+    "安装脚本从各应用最新提交构建并安装为 Arch 包，卸载移除最后一个应用时 oma-update 一并移除",
+    "oma-update 检查 GitHub 新提交、仅重建有变更的应用；对 ~/Work 下的本地 checkout 会拉取并构建本地版本"
+   ],
+   "use_cases": [
+    "在 Omarchy/Wayland Arch 桌面上通过启动器访问主题跟随的桌面工具",
+    "在桌面查看和管理进程、systemd 服务、启动应用及硬件传感器",
+    "按日/周/月统计 AI 编码工具的 token 用量并查看 Claude 计划限额"
+   ]
+  },
+  "sha": "5d1572ae7cae",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c5c7a03f65a0": {
+  "identity": {
+   "one_liner": "带显式工具权限、MCP 与 pgvector RAG 的企业 Agent 编排平台",
+   "review": "Verbatix 是一个面向企业的 Agent 编排后端，附带轻量网页控制台。每个 Agent 只能调用允许清单内的工具、读取被授权的文档集合，拒绝操作写入审计日志；标记需审批的工具会暂停运行，等待审批角色决定。运行状态存于 PostgreSQL，支持跨工作节点恢复。README 明确说明它是面向专业人员的服务器程序，不面向普通用户。",
+   "highlights": [
+    "工具权限双重校验（提供列表时与调用到达时各一次），拒绝调用以 tool_denied 事件记录并写入审计日志",
+    "内置 http_get（域名白名单、大小上限、无重定向）、doc_search（pgvector RAG 带引用）、calculator（AST 实现，不使用 eval），并支持从 MCP 服务器经 stdio 发现工具",
+    "工作流支持依赖排序、每步重试与退避参数，失败工作流可从失败步骤恢复且保留已成功步骤；每 Agent 评测套件输出成功率、延迟与 token 用量"
+   ],
+   "use_cases": [
+    "部署需显式工具权限与人工审批控制的企业 AI 助手运行环境",
+    "构建带依赖顺序的步骤工作流，在失败后从断点恢复执行",
+    "为各 Agent 建立评测用例集，量化成功率、延迟与 token 消耗"
+   ]
+  },
+  "sha": "c5c7a03f65a0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

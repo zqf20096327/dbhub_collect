@@ -4483,5 +4483,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fa241b6f495f": {
+  "identity": {
+   "one_liner": "基于访客行为的短链接服务，Flask+SQLite 实现，支持自适应路由、分析与防护",
+   "review": "这是一个 Flask+SQLite 构建的短链接服务，将短链作为按访客行为自适应路由的端点：依据访问窗口与点击阈值将访客分类并导向不同目标 URL。它面向链接创建者与运维者，提供设备/浏览器/来源分析、CSV/Excel 导出、密码保护链接、插页广告展示及 /admin 管理后台。需 Python 3.9+；限流计数器存于进程内存，多 WSGI worker 下各自独立；过期分析数据需手动或 cron 运行 prune-visits 清理。",
+   "highlights": [
+    "按访问窗口和点击阈值将访客分类（Curious/Interested/Highly engaged），分别路由至 Primary、Returning 或 CTA URL",
+    "跟踪设备、浏览器、OS、ISP、referrer（含 WhatsApp/Instagram/LinkedIn）及小时/天趋势，支持 CSV 和 Excel 导出",
+    "提供每 IP 与每链接限流、突发检测、可配置安全档位，以及 /admin 后台管理用户、广告、通知与维护模式"
+   ],
+   "use_cases": [
+    "需要按访客参与程度将同一短链导向不同落地页的分发场景",
+    "需查看访客设备、来源与地域趋势并导出报表的链接运营",
+    "需要密码保护链接、自定义别名及插页广告展示的内容分发"
+   ]
+  },
+  "sha": "fa241b6f495f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "789b407cb1d6": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 AI 代理持久化记忆 MCP 服务器，含知识图谱与混合检索。",
+   "review": "BrainLayer 为 MCP 兼容的 AI 代理提供跨会话持久记忆：记忆、实体关系存于单个本地 SQLite 文件，通过 16 个 MCP 工具（默认暴露 5 个核心工具）进行语义+FTS5 混合检索，向量嵌入使用 bge-large-en-v1.5，由 BrainBar 守护进程作为单一写入方管理访问。面向 Claude Code、Cursor、Zed、VS Code 等客户端用户，通过 pip 安装，Agent 面向的 MCP 服务器须在 macOS 上运行。",
+   "highlights": [
+    "提供 16 个 MCP 工具，全部带 ToolAnnotations，默认仅返回 5 个核心工具以减小启动负载，可经 expand_palette 或环境变量扩展至全部",
+    "检索实现向量相似度（sqlite-vec）与 FTS5 关键词的混合搜索，经 Reciprocal Rank Fusion 合并并做 MMR 去重；含实体/人物查询的知识图谱",
+    "brain_store 返回 STORED/DUPLICATE/MERGED/DEFERRED/REJECTED/ERROR 明确写入结果；提供 supersede/archive 记忆生命周期操作与 VACUUM INTO 备份工具"
+   ],
+   "use_cases": [
+    "让编码代理跨会话保留架构决策、bug 修复记录和用户偏好",
+    "通过 brain_digest 将会议记录、文档等大段原始文本摄入为可检索记忆块并关联实体",
+    "多个代理共享同一本地记忆库，并可通过 brain_subscribe 按 tag 订阅实时通知"
+   ]
+  },
+  "sha": "789b407cb1d6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

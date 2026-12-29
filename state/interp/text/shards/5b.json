@@ -3857,5 +3857,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5f7da14f3357": {
+  "identity": {
+   "one_liner": "PostgreSQL 独立分析查询引擎扩展，含自有优化器与多进程向量化执行",
+   "review": "pg_yaap 是一个 PostgreSQL 扩展，为原生堆表上的分析型 SELECT 查询提供独立优化器和多进程向量化执行，无需 ETL 或更改存储格式。适用于在现有 PostgreSQL 18 实例上运行 TPC-H/TPC-DS 类分析负载的用户。需注意其处于实验阶段，DML、RLS、FDW 等语句仍留在原生 PostgreSQL 执行。",
+   "highlights": [
+    "独立优化器实现基于代价的连接排序（精确 DPhyp）、谓词下推、子查询去关联与 CTE 复用",
+    "多进程向量化执行运行时，使用 DSM/DSA 共享内存与事件 DAG 调度管道，支持内存不足时的磁盘溢写",
+    "EXPLAIN ANALYZE 提供逐算子统计，并可将执行时间线导出为 Chrome Trace / Perfetto 格式"
+   ],
+   "use_cases": [
+    "对现有 PostgreSQL 堆表运行扫描、连接和聚合类分析查询",
+    "通过会话级 LOAD 与 SET 开关按需启用分析引擎，其余查询保留原生执行",
+    "使用 Docker 镜像运行 TPC-H/TPC-DS 基准并对比执行计划与追踪时间线"
+   ]
+  },
+  "sha": "5f7da14f3357",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c7d689014b0": {
+  "identity": {
+   "one_liner": "C++离线城市搜索库，将GeoNames数据加载为内存模糊查询表",
+   "review": "GeoNames 是面向 C++ 应用的轻量离线城市搜索库，读取 geonames.org 数据集生成约 4 MB 的内存表，支持前缀与容错拼写查询（如 \"vancuo\" 匹配 Vancouver），查询以异步方式运行，作者给出的平均耗时约 4 ms。通过 CMake 以 add_subdirectory 方式集成，数据表可用 generate.py 重建，采用 CC BY 4.0 许可。",
+   "highlights": [
+    "将 geonames.org 数据集加载为约 4 MB 内存表，离线运行",
+    "支持名称前缀与容错匹配（如 \"ottw\" 找到 Ottawa）",
+    "查询异步执行，集成方式为 CMake add_subdirectory"
+   ],
+   "use_cases": [
+    "需要在 C++ 应用内嵌城市搜索功能、不依赖在线 API 的场景",
+    "需处理用户拼写不准确输入（模糊/前缀匹配）的城市名称查找",
+    "需要城市名称及经纬度坐标（如查询结果含地理坐标）的本地地理数据检索"
+   ]
+  },
+  "sha": "1c7d689014b0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "14d608495313": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的招聘/ATS 系统，提供基于角色的安全与可解释候选人匹配。",
+   "review": "HireStack 是一个运行在 Java 21/Spring Boot 上的招聘与 ATS 应用，使用 Spring Security 做基于角色的访问控制，通过 PDFBox 解析简历并实现可解释的候选人匹配。当前仅支持本地邮箱密码登录（Entra OIDC 为规划阶段，未接入）；架构由 Flyway 管理 V1–V5 数据库迁移，会话持久化于 MySQL，部署依赖 Docker 容器并配置 Vercel 环境变量。适合需要自托管招聘流程管理的团队。",
+   "highlights": [
+    "提供基于角色的安全认证（当前为本地邮箱密码），会话存储于 MySQL",
+    "使用 PDFBox 3.0.3 处理简历文件，Flyway 在启动时应用 V1–V5 迁移",
+    "通过根目录 Dockerfile 构建 Java 21 镜像并支持 Vercel 部署，浏览器使用同源 /api 请求而无需 CORS 配置"
+   ],
+   "use_cases": [
+    "需要自托管、带角色权限管理的招聘流程跟踪",
+    "基于简历解析与可解释 ATS 匹配的候选人筛选",
+    "使用 Docker Compose（MySQL、Mailpit）搭建本地开发环境"
+   ]
+  },
+  "sha": "14d608495313",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3890,5 +3890,140 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "961c172483df": {
+  "identity": {
+   "one_liner": "以 ADO.NET DbProvider 形式实现的 ClickHouse .NET Core 驱动。",
+   "review": "该项目为 .NET Core 环境提供 ClickHouse 的 ADO.NET 驱动，入口为 ClickHouseConnection 类，通过 NuGet 包安装，支持二进制协议、LZ4/ZSTD 压缩、异步 API 与参数化插入、批量写入。大部分列类型已支持，聚合类列型仍在开发中，且不提供事务支持。适合在 .NET 应用中访问 ClickHouse 数据库的开发者。",
+   "highlights": [
+    "以 ADO.NET DbProvider API 实现，支持异步 API 与二进制协议",
+    "支持 LZ4/ZSTD 压缩及自动检测服务器压缩算法",
+    "提供 ClickHouseColumnWriter 扩展 API 用于列式数据写入，支持批量插入"
+   ],
+   "use_cases": [
+    "在 .NET Core 应用中通过 ADO.NET 方式查询 ClickHouse 数据",
+    "向 ClickHouse 表执行参数化插入或批量写入数据",
+    "结合 Dapper 或 Linq To DB 访问 ClickHouse"
+   ]
+  },
+  "sha": "961c172483df",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad826d84b77c": {
+  "identity": {
+   "one_liner": "基于 Laravel、Livewire 与 Filament 构建的开源内容管理系统（CMS）",
+   "review": "Liberu CMS 是一个基于 Laravel、PHP、Filament 和 Livewire 构建的开源内容管理系统（CMS），MIT 协议发布。它提供文章、多媒体与动态页面的管理界面，包含 Filament 管理面板、基于 Filament Shield 的角色权限控制、菜单构建器和模板定制能力。适用于搭建博客、落地页及企业网站的个人创作者和团队。支持 MySQL、PostgreSQL、SQLite 数据库，安装方式包括自动化脚本、手动安装、Docker/Laravel Sail 及图形化安装器。注意：运行需 PHP 8.5+ 与 Node.js 22+，邮件投递和备份等基础设施配置仍属部署任务。",
+   "highlights": [
+    "提供基于 Filament 的管理面板，用于管理用户、角色、设置与内容",
+    "通过 Filament Shield 实现基于角色的细粒度权限管理，并内置菜单构建器",
+    "支持多种安装方式：自动化脚本、手动安装、Docker、Laravel Sail 和图形化安装器"
+   ],
+   "use_cases": [
+    "搭建博客、落地页或企业网站",
+    "需要多团队协作且按团队隔离网站设置与内容权限的内容管理场景",
+    "使用 Docker 或 Laravel Sail 快速搭建本地开发环境"
+   ]
+  },
+  "sha": "ad826d84b77c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "39c21c9594a9": {
+  "identity": {
+   "one_liner": "自托管安全图：在 ClickHouse 上统一云、代码与身份上下文",
+   "review": "Vulngraph 是一个自托管的安全上下文图，将云资源、权限、代码仓库与软件资产连通为一张图，用于排查攻击路径和排定漏洞修复优先级。数据存储在 ClickHouse，配合内存图遍历，人通过 Web UI 和只读 Cypher 查询，代理经 MCP 获取相同证据；代理可提出修复方案，但每次变更需人工批准，且以限定会话执行。运行方式为 Docker Compose 或 Helm/ECS 部署。",
+   "highlights": [
+    "连接 AWS、GCP、Azure、Kubernetes、GitHub 等数据源，提供约 950 项姿态检查与 68 种提权技术检测",
+    "支持通过 MCP 接入外部代理，可按工具与云账号限定作用范围，修复需人工批准并全程审计",
+    "库存、图查询与确定性评分无需 LLM 即可运行，模型为可选组件"
+   ],
+   "use_cases": [
+    "排查从暴露工作负载到管理员角色的攻击路径",
+    "将软件包 CVE 关联到运行该包的工作负载及发布它的仓库",
+    "将代理接入安全调查流程，由人工审批修复方案"
+   ]
+  },
+  "sha": "39c21c9594a9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b4d534268d60": {
+  "identity": {
+   "one_liner": "为 AI 代理提供共享长期记忆的 MCP 服务器，混合检索加网页控制台。",
+   "review": "Hipocampo 让 Claude Code、Codex、Antigravity 等代理通过 MCP 读写同一份长期记忆，实现跨会话与跨代理衔接。数据存于 PostgreSQL/pgvector，向量由本地 BGE-M3 模型计算；不设 Anthropic API key 时数据不出本机，夜间策展器归档过期记忆但从不删除。适合需要在本地或自建服务器上为多个代理维护共享记忆的开发者，安装需 Docker Compose、Node.js 22+ 与约 10 GB 磁盘。",
+   "highlights": [
+    "通过 MCP 服务器与 API 实现多代理共享记忆存储，基于 PostgreSQL 与 pgvector 同时按语义和文本检索",
+    "提供网页控制台，含记忆、全局规则、健康、备份与安装界面，支持英/葡/西三种语言",
+    "内置自动策展器，每晚归档过期或冗长记忆且不删除任何内容；可选接入 Claude Haiku 用于重排序与摘要"
+   ],
+   "use_cases": [
+    "在多台设备或多个 AI 代理（Claude Code、Codex、Antigravity）间共享项目上下文与长期记忆",
+    "需要数据留在本地或自托管服务器、避免记忆数据外发的个人或团队环境",
+    "为代理项目维护可备份、可恢复的结构化记忆库与全局规则"
+   ]
+  },
+  "sha": "b4d534268d60",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "485882e07b2d": {
+  "identity": {
+   "one_liner": "从捕获一次的 SQL 为 Django-Bolt 只读路由提供服务的缓存层",
+   "review": "quickset 是一个 Python 包，用于 Django-Bolt 框架。它在服务器启动时运行处理函数两次、比较 Django ORM 生成的 SQL，为符合条件的只读路由记录 SQL 语句与参数绑定位置；之后每个请求直接绑定值并执行记录的语句，不再重新构建 QuerySet。路由仅在被证明响应字节一致时启用，否则回退为普通 Django-Bolt 路由。需要 Python 3.12+、Django 5.2+，仅测试过 PostgreSQL；提供 Python（plan）与可选 Rust 执行器（native）两种层级，并附 quickset check 管理命令列出各路由层级。",
+   "highlights": [
+    "提供 @quickset.get 装饰器，替代 @api.get 将只读路由改为运行启动时记录的 SQL 语句",
+    "支持 plan（Python、Django 连接）与 native（Rust 执行器、opt-in、仅限 PostgreSQL 公开路由）两个层级，无法证明安全时回退到普通 orm 路由",
+    "提供 python manage.py quickset check 命令列出每个路由的层级与原因，可用 --fail-under 在 CI 中判定失败"
+   ],
+   "use_cases": [
+    "为 Django-Bolt 中逻辑简单、只构建 QuerySet 的只读 GET 路由减少每请求的 ORM 构建与 SQL 编译",
+    "通过 quickset check 审查各路由层级与不可启用原因，纳入 CI 检查",
+    "在 PostgreSQL 项目中按需选用 native 层级（含 Linux/macOS x86-64 与 arm64 预编译 wheel）"
+   ]
+  },
+  "sha": "485882e07b2d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09a61a9546e8": {
+  "identity": {
+   "one_liner": "本机单用户多 Agent 编码工作台，用 SQLite 编排、Git worktree 隔离任务",
+   "review": "",
+   "highlights": [
+    "repo 模式下每张代码卡获得独立分支与 Git worktree，审查结论绑定提交 SHA",
+    "代码卡执行项目配置的测试命令并记录退出码、耗时与输出摘要，未配置时门禁记为 Skipped",
+    "通过 17 份引擎清单接入 ACP、stream-json 和 Pi RPC 三族命令行引擎，状态保存在本机 SQLite 库中"
+   ],
+   "use_cases": [
+    "个人开发者在本机并行派发多张需求卡并按差异页与门禁结果验收",
+    "维护者需要独立分支隔离、确定性测试门禁与跨引擎独立审查的流水线",
+    "需要定时调度、额度监控与外部通知（飞书、Server酱）的单人任务编排"
+   ],
+   "softened": [
+    "review:『best』置空"
+   ]
+  },
+  "sha": "09a61a9546e8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

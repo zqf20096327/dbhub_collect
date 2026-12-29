@@ -4144,5 +4144,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "60b76dca254e": {
+  "identity": {
+   "one_liner": "本地优先的营销运营控制台，基于 Next.js 与 SQLite 整合 CRM、外联与自动化",
+   "review": "Marketing Dashboard 是一个 MIT 许可的 alpha 阶段自托管项目，将 CRM、外联序列、内容日历、分析指标、审批队列、定时任务和 OpenClaw 代理活动聚合到一个本地运行的 Next.js 16 + SQLite 界面，供运营人工与代理工作流的团队使用。外部服务均为可选连接器，项目当前处于 alpha，API、数据结构与配置在版本间可能变更。",
+   "highlights": [
+    "支持 CRM（线索、来源、管线阶段）、外联序列、内容日历、KPI 分析与可选 Plausible、GA4、X、LinkedIn 连接器",
+    "默认本地只读部署：通过 HERMES_ALLOW_*_WRITE 环境变量按需启用写回、cron 与工作区写入",
+    "认证支持会话 Cookie、API Key 与可选 Google OAuth，可发现 OpenClaw 实例、squads 与会话"
+   ],
+   "use_cases": [
+    "团队需要在一个自托管界面查看线索管线、外联序列与内容审批队列",
+    "运行 OpenClaw 代理工作流并要求人工审批、暂停与写回控制保持可见",
+    "在本地或私有主机上部署且不依赖托管基础设施的营销运营场景"
+   ]
+  },
+  "sha": "60b76dca254e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "329ab39e1014": {
+  "identity": {
+   "one_liner": "Rust 编写的内存多模型数据库，兼容 Redis 协议并含 PostgreSQL 缓存代理",
+   "review": "FyroDB 是用 Rust 编写的内存键值数据库，实现 Redis RESP2/RESP3 协议，支持字符串、列表、哈希、集合、流、JSON、向量检索（HNSW）、概率草图等命令集，并可作为 PostgreSQL 前置缓存代理（默认关闭，经 --db-upstream 开启）。采用 thread-per-core 架构，提供 RDB/AOF 持久化与主从复制集群。部署支持 Docker 或源码构建（需 Rust 1.85+、clang、llvm 等）。",
+   "highlights": [
+    "实现 Redis RESP2 与 RESP3（HELLO 3 后）协议，可配合 redis-py、ioredis、go-redis、redis-rs 等客户端使用",
+    "内置 HNSW 向量检索（余弦/L2/内积距离、SQ8 量化）、RFC-8259 JSON 文档操作、Bloom/Cuckoo/CMS/Top-K 草图及 AI.* 命令",
+    "提供 PostgreSQL 协议代理模式，缓存命中于内存返回，并在事务写入相关表时进行表级失效；支持 RDB 与 AOF 两种持久化"
+   ],
+   "use_cases": [
+    "需要用现有 Redis 客户端接入，且使用其文档所列支持命令集的键值缓存场景",
+    "需要向量相似度检索、JSON 文档查询或概率数据结构的多模型内存存储场景",
+    "在不改动应用代码的前提下，为 PostgreSQL 读查询增加内存缓存层的场景"
+   ]
+  },
+  "sha": "329ab39e1014",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e76c1850c64a": {
+  "identity": {
+   "one_liner": "自托管事务邮件 API：Bun + Elysia 构建，REST 接口、DKIM 签名与队列重试，单 Docker 容器运行",
+   "review": "BunMail 是面向开发者的自托管事务邮件 API，用 TypeScript 基于 Bun、Elysia 和 Drizzle ORM 构建，数据存于 PostgreSQL。它提供 REST 发信、SMTP 提交、入站接收、模板、Webhook、Web 控制台等功能，以单 Docker 容器交付。README 说明送达率取决于发送域名与 IP 信誉，并要求部署前发布 SPF/DKIM/DMARC 记录；外部访问需自建 TLS 反向代理。",
+   "highlights": [
+    "提供 REST 发送 API、SMTP 提交、入站 SMTP 接收，含 DKIM 签名（每域名 2048-bit RSA 密钥与零停机轮换）与 SPF/DMARC 校验",
+    "内置 PostgreSQL 队列，支持最长 48 小时重试退避、幂等键、定时发送（最长 30 天）、批量发送（单请求最多 100 封）",
+    "支持 HMAC 签名 Webhook、Mustache 风格模板变量、RFC 8058 一键退订、抑制名单与可配置保留期的回收站"
+   ],
+   "use_cases": [
+    "在自己的服务器上以 API 方式发送验证码、通知、回执等事务邮件",
+    "通过 SMTP 提交替换应用中现有的邮件服务凭据",
+    "接收入站邮件并配合 Webhook、模板与退订管理搭建发信流程"
+   ]
+  },
+  "sha": "e76c1850c64a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

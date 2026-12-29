@@ -4493,5 +4493,158 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ac06a7dec5a1": {
+  "identity": {
+   "one_liner": "纯 V 编写的嵌入式事务型 SQL 数据库，单文件存储并可作 PostgreSQL 兼容服务器运行。",
+   "review": "vsql 是用纯 V 实现的嵌入式 SQL 数据库，整个数据库存在于单个文件或内存中，遵循 SQL:2023 标准，默认 SERIALIZABLE 隔离级别并基于 MVCC 与写前日志实现事务。它以库形式嵌入 V、C、Go、Python、Java 等语言的程序，也可通过 vsql server 以 PostgreSQL 协议对外提供服务，用 psql 等客户端连接。支持严格类型、约束、索引、INFORMATION_SCHEMA 等，项目采用 MIT 许可证。",
+   "highlights": [
+    "遵循 SQL:2023 标准，提供标准 SQLSTATE 错误码和 INFORMATION_SCHEMA 视图",
+    "支持全部四种标准隔离级别（默认 SERIALIZABLE），基于 MVCC，多个进程可共享同一数据库文件",
+    "提供十种语言的客户端库、CLI、PostgreSQL 兼容服务器和浏览器查询界面"
+   ],
+   "use_cases": [
+    "在测试中以嵌入式数据库模拟生产环境 SQL 数据库的行为",
+    "多个连接或多个进程（如 Web 服务器连接池、后台 worker）共享同一数据库文件的应用",
+    "需要 NUMERIC/DECIMAL 精确数值、严格类型和事务保障的数据处理场景"
+   ]
+  },
+  "sha": "ac06a7dec5a1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eddc4ea4b41f": {
+  "identity": {
+   "one_liner": ".NET 10 + SvelteKit 的 SaaS 启动模板，含认证、多租户与 Docker 全栈",
+   "review": "NETrock 是一个以 API 优先的 .NET 10 单体加 SvelteKit 前端组成的 SaaS 模板，预置认证（Cookie 会话、TOTP 两步验证、OAuth）、工作区/多租户（PostgreSQL 行级安全）、Hangfire 后台任务、邮件和 S3 存储。通过 init.sh 脚本初始化项目名、端口与凭据并生成初始迁移，本地用 Aspire 编排 PostgreSQL、RustFS、MailPit 容器。仅支持 PostgreSQL，非微服务架构。",
+   "highlights": [
+    "认证与安全模块包含 Cookie 会话、TOTP 两步验证、10 种 OAuth 提供商、速率限制与 PII 掩码",
+    "后端平台提供 Result 模式、ProblemDetails、Hangfire 任务、邮件模板、S3 存储和 OpenAPI",
+    "初始化脚本支持非交互参数、--dry-run 预览和失败回滚，并内置 19 个 Claude Code skills"
+   ],
+   "use_cases": [
+    "从模板起步构建运行在 PostgreSQL 上的 API 优先 .NET SaaS 产品",
+    "需要工作区隔离、邀请与角色管理等多租户基础能力的团队项目",
+    "结合 Claude Code skills 与 CI 流程进行前后端功能开发与 PR 流程"
+   ]
+  },
+  "sha": "eddc4ea4b41f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad94f8678e9d": {
+  "identity": {
+   "one_liner": "一套用于在 GitHub Codespaces 或本地运行 Rails + PostgreSQL + Valkey 的 devcontainer 配置模板",
+   "review": "该项目是一组可直接复制进 Rails 项目的 devcontainer 配置文件，包含 docker-compose 服务、环境变量模板及 Rails 连接 PostgreSQL 与 Valkey（Redis 兼容）的示例配置。适合在 Codespaces 或本地用 Devcontainer CLI/VS Code 插件开发 Rails 应用的开发者。使用时需将 .devcontainer 目录复制到项目，配置 .env 与 database.yml 中的服务名与密码。",
+   "highlights": [
+    "提供包含 Ruby、PostgreSQL（端口 5433）、Valkey（端口 6379）、Node LTS 的容器编排配置",
+    "数据库与 Redis 密码通过环境变量配置，容器以非 root 用户运行，镜像版本固定",
+    "支持健康检查、服务依赖等待及内存资源限制（PostgreSQL 512M、Valkey 128M）"
+   ],
+   "use_cases": [
+    "在 GitHub Codespaces 中启动带 PostgreSQL 和 Redis 的 Rails 开发环境",
+    "本地通过 Devcontainer CLI 或 VS Code 插件运行一致的 Rails 开发容器",
+    "作为模板复制到其他 Rails 项目并按需修改版本、端口与服务名"
+   ]
+  },
+  "sha": "ad94f8678e9d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "39574be0cdce": {
+  "identity": {
+   "one_liner": "自带精细权限控制的独立 AI 问数与 MCP 数据库安全网关",
+   "review": "AgentSQL（智盾）是 Go 编写的自托管 AI 问数产品，含自有问数工作台（提问、图表、个人 BI 大屏）和可独立部署的 MCP Server 安全网关，二者共用表/行/列权限、脱敏与持久审计。支持 PostgreSQL 和 MySQL 数据源，实测基于 Qwen3-4B、DeepSeek 等本地模型。提供 Linux amd64/arm64 安装包与 Docker 多架构镜像，要求 glibc ≥ 2.28 和 systemd，采用 Apache-2.0 许可。",
+   "highlights": [
+    "按当前权限执行每次查询：越权阻断、字段脱敏、临时密钥审批与撤销，并生成可验签的持久审计记录",
+    "支持独立问数、独立 MCP 安全网关、两者联合三种部署方式，员工与外部 AI 客户端分别授权",
+    "托管 CSV/XLSX 文件问数、原生图表、个人 BI 大屏，历史重开与导出时重新核验授权"
+   ],
+   "use_cases": [
+    "企业内部数据问答，需按人员身份限制可查表、行、列并留存审计",
+    "让外部 AI Agent 通过 MCP 在授权范围内受控查询数据库",
+    "按权限生成个人 BI 大屏，刷新时按当前权限重新查询并显示审计编号"
+   ]
+  },
+  "sha": "39574be0cdce",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f93599eb490c": {
+  "identity": {
+   "one_liner": "面向 Haskell 应用的 PostgreSQL 作业队列，生产者与工作者分离架构",
+   "review": "Arbiter 是一个基于 PostgreSQL 的 Haskell 作业队列库，供需要在应用中实现后台任务处理与任务调度的 Haskell 开发者使用。其核心机制包括：提供生产者/工作者分离的进程模型，支持三种后端（arbiter-simple、arbiter-orville、arbiter-hasql），提供迁移机制初始化表结构，支持任务与业务写入共享同一事务，以及通过 payload 类型声明速率限制、并发限制和 cron 调度配置。",
+   "highlights": [
+    "提供生产者（仅入队）与工作者（独立进程）分离的架构，通过 arbiter-simple、arbiter-orville 或 arbiter-hasql 后端连接 PostgreSQL",
+    "支持任务与用户业务写入共享同一数据库事务（入队和完成时均可）",
+    "payload 类型可声明速率限制、并发限制和 cron 调度，由 registry 迁移自动播种并保持更新"
+   ],
+   "use_cases": [
+    "需要在 Haskell 应用中使用 PostgreSQL 托管后台任务队列的场景",
+    "需要任务入队与业务数据写入在同一事务中原子提交的场景",
+    "需要按任务类型配置速率限制、并发上限或 cron 周期调度的场景"
+   ]
+  },
+  "sha": "f93599eb490c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94521b3de389": {
+  "identity": {
+   "one_liner": "免费的 SQL Server 执行计划 GUI 分析工具，含 SSMS 22 扩展。",
+   "review": "用于查看和分析 SQL Server 执行计划的 Windows 桌面工具，读取来自文件、剪贴板或服务器的估计与实际计划，并通过 SSMS 22 扩展替换内置计划查看器。核心库解析与渲染分离，可嵌入 Windows 应用或网页。构建依赖 DevExpress WinForms，需 .NET Framework 4.7.2 及以上。",
+   "highlights": [
+    "支持 SQL Server 2008 R2 至 2025 及 Azure SQL 的估计与实际计划，来源包括文件、剪贴板和服务器直连",
+    "内置 40+ 条自动分析规则，覆盖溢出、基数估算偏差、内存授予、索引冗余、死锁图回放等问题类别",
+    "解析与渲染位于独立库 ExecutionPlan.Core 与 ExecutionPlan.Render，提供 C# 嵌入示例并可将计划导出为交互式网页"
+   ],
+   "use_cases": [
+    "在 SSMS 22 内或独立桌面应用中查看并分析 .sqlplan 执行计划文件",
+    "对比两个执行计划、定位计划缓存中开销最高的过程与查询",
+    "将执行计划渲染能力嵌入自有 Windows 应用或 Linux Web 服务"
+   ]
+  },
+  "sha": "94521b3de389",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58e1239fe878": {
+  "identity": {
+   "one_liner": "结合问卷创建、匿名投票与实时统计的交互式平台",
+   "review": "KM Pulse 是一个交互式平台，包含全息风格界面、带动画的 PULS 机器人，并提供问卷创建、匿名投票与实时统计功能。项目署名为 KomilovaM，部署采用 Vercel 与 TiDB Cloud。README 仅两行，未说明安装步骤、目标用户及更多技术细节。",
+   "highlights": [
+    "提供问卷创建、匿名投票与实时统计功能",
+    "部署基于 Vercel 与 TiDB Cloud",
+    "界面包含全息风格设计与动画化的 PULS 机器人"
+   ],
+   "use_cases": [
+    "需要匿名投票的在线场景",
+    "问卷创建与实时结果统计"
+   ]
+  },
+  "sha": "58e1239fe878",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4056,5 +4056,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "32a999b736d4": {
+  "identity": {
+   "one_liner": "为 Claude Code 提供 Spring Boot 开发技能与子代理的插件模板",
+   "review": "该项目是面向 Claude Code 的插件，内置多个 skills 和 agents，用于生成 Spring Boot 4.x / Java 21+ 应用，涵盖 REST API、JPA、Flyway、安全、测试与 Kubernetes 部署。新项目创建时会询问架构风格（分层 CRUD、六边形、CQRS 或事件溯源）并记录到 CLAUDE.md。技能采用 SKILL.md 开放格式，也可被 OpenAI Codex 和 OpenCode 加载；agents 部分仅适用于 Claude Code。",
+   "highlights": [
+    "提供 7 个 agents（spring-boot-engineer、architect、code-reviewer、kubernetes-specialist 等）和 9 个 skills（conventions、spring-boot、event-driven、testing-patterns 等）",
+    "skills 使用开放 SKILL.md 格式，支持在 Claude Code、OpenAI Codex 与 OpenCode 中加载",
+    "内置约定规则：无 Lombok、构造器注入、Problem Details（RFC 9457）、Flyway 管理模式、Testcontainers 与 @ServiceConnection"
+   ],
+   "use_cases": [
+    "在 Claude Code 中生成遵循既定约定与架构风格的 Spring Boot REST API 项目",
+    "为 CQRS 或事件溯源项目生成基于 PostgreSQL 事件存储的代码与测试",
+    "对已有代码 diff 或分支执行只读审查，按严重程度输出引用发现"
+   ]
+  },
+  "sha": "32a999b736d4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f32f48cc527a": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的复式记账 CLI，基于 SQLCipher 加密 SQLite 与内置 MCP 服务器",
+   "review": "Beankeeper 提供 bk 命令行工具与 MCP 服务器，为 AI 助手管理账簿的后端：复式记账写入前强制借贷平衡与开放期间校验，数据库触发器拒绝篡改已过账记录，审计链可用 bk verify 校验。后端为 SQLCipher 加密 SQLite，仓库部分为 MIT/Apache-2.0，Desktop 组件采用独立 source-available 许可。README 提及银行对账、发票、工资与税务（英国 VAT、美国 Form 1065）等工作流。适合让 AI Agent 执行记账的个人与小企业用户。",
+   "highlights": [
+    "强制复式平衡：JournalEntry::post() 要求至少两条分录且借贷总额相等，期间关闭或校验失败返回 VALIDATION（退出码 3）",
+    "--reference 以每公司唯一键做幂等写入，重复过账返回既有交易 ID，支持 --on-conflict skip",
+    "命令输出统一 JSON 信封与命名错误码，货币字段保留整数最小单位并附 decimal-string；数据库触发器拒绝修改已过账字段，提供 SHA-256 审计链与 bk verify 校验"
+   ],
+   "use_cases": [
+    "让 AI Agent 或 MCP 客户端以受限权限与可验证身份过账交易、查询余额、生成报表",
+    "通过 Plaid/Stripe/Wise 审核并核对银行流水、收款与供应商付款",
+    "维护项目成本、可计费时间、员工报销、固定资产折旧与 FIFO 存货等经营记录"
+   ]
+  },
+  "sha": "f32f48cc527a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dbbe630570ad": {
+  "identity": {
+   "one_liner": "个人财务管理系统的前后端 Monorepo（Kotlin/Spring Boot + Vue 3）",
+   "review": "webBudget 是一款开源的个人财务控制系统，用于管理钱包、信用卡、成本中心、分类和财务周期，并支持用户与按区域的权限控制，界面提供巴西葡萄牙语和英语。本仓库为 monorepo：server/ 目录是 Kotlin 与 Spring Boot 实现的 API，client/ 目录是 Vue 3 界面。文档集中于 wiki，安装支持 Docker、Railway 或源码方式；版本 3 仍维护于 arthurgregorio/web-budget 仓库。许可证为 Apache 2.0。",
+   "highlights": [
+    "包含 server/（Kotlin + Spring Boot API）与 client/（Vue 3）两部分应用",
+    "支持钱包、卡片、成本中心、分类与财务周期的财务管理，以及用户和按区域授权",
+    "提供 Docker、Railway、源码三种安装途径，并有在线演示环境"
+   ],
+   "use_cases": [
+    "需要自托管个人财务记账系统的用户",
+    "以 Kotlin/Spring Boot 后端与 Vue 3 前端为基础进行二次开发或贡献的开发者",
+    "使用葡萄牙语或英语界面管理个人收支与权限的场景"
+   ]
+  },
+  "sha": "dbbe630570ad",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b37fd2ca487a": {
+  "identity": {
+   "one_liner": "本地 CLI 聊天检索与摘要工具，混合索引 WhatsApp/Telegram/Discord/Signal 导出",
+   "review": "Память 是一个本地运行的 Python 命令行工具，导入 WhatsApp、Telegram、Discord、Signal 的聊天导出文件，在单个 SQLite 文件内构建关键词（FTS5/BM25）加向量（sqlite-vec 或 hash 回退）的混合索引，并以 RRF 融合结果，通过本地 Ollama 生成阿拉伯语摘要。支持 MCP 服务器供本地智能体调用。面向需要离线检索个人聊天记录的用户，要求 Python 3.11+，除 localhost 的 Ollama 外无网络请求。",
+   "highlights": [
+    "导入 WhatsApp .txt、Telegram .json、DiscordChatExporter JSON、Signal Desktop .txt 四类导出文件，重复导入不产生重复消息",
+    "混合检索：FTS5（BM25）加向量（fastembed 多语言 e5-small 或 hash 回退），经 RRF 融合，支持 --since/--until/--sender/--json 过滤",
+    "阿拉伯语处理：正字法与附加符号归一化、方言词扩展（如 ابغى→أريد），并经本地 Ollama（granite3.2:8b）生成结构化阿拉伯语摘要与承诺提取"
+   ],
+   "use_cases": [
+    "在终端中用自然语言检索多年聊天记录，并可按日期、发送人、聊天名过滤",
+    "为需要全部离线处理的场景（含阿拉伯语方言关键词检索）建立本地聊天索引",
+    "将聊天索引用 MCP 暴露给 Claude Desktop、Cursor 等本地智能体客户端"
+   ]
+  },
+  "sha": "b37fd2ca487a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "087971083fd1": {
+  "identity": {
+   "one_liner": "基于 TiDB v8.5.8 的分支，用于 Iceberg/Parquet 湖数据查询",
+   "review": "该项目是 TiDB v8.5.8 的一个 fork，面向 Iceberg/Parquet 数据湖的只读查询，并支持湖数据与 TiDB 原生表混合查询。构建使用 Go 工具链，make server 生成 bin/tidb-server；完整验收需操作者提供 Iceberg REST Catalog 和 S3 兼容存储环境，非全新检出即可完成。文档仅保留湖开发相关内容，上游不相关手册不再维护。",
+   "highlights": [
+    "支持对 Iceberg/Parquet 数据湖数据的只读查询",
+    "支持湖数据与原生 TiDB 表的混合查询（Hybrid Queries）",
+    "提供 make server 构建与 pkg/external 聚焦测试流程"
+   ],
+   "use_cases": [
+    "通过 TiDB SQL 接口查询存储在 S3 兼容存储上的 Iceberg/Parquet 数据",
+    "将湖数据与 TiDB 原生表进行联合查询的场景",
+    "基于 TiDB 代码库进行湖查询能力开发与验证的环境"
+   ]
+  },
+  "sha": "087971083fd1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4281,5 +4281,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7a50107dda7d": {
+  "identity": {
+   "one_liner": "自托管协作工作区，集成邮件、看板、文档、聊天等可安装工具",
+   "review": "Dobase 是一个基于 Ruby on Rails 8.1、Hotwire 和 Tailwind CSS 构建的开源自托管工作区，以单个 Docker 容器运行，包含邮件、看板、文档、聊天、待办、文件、日历和视频房间八类工具。文档共同编辑由 Yjs 经 Action Cable 实现，无需额外服务；默认邀请注册，视频房间需外接 LiveKit 服务器。适合想在自有服务器上部署团队协作工具集的用户。",
+   "highlights": [
+    "以单 Docker 容器运行，内置 Web 服务、后台任务与数据库（SQLite）",
+    "文档支持多人实时共同编辑，通过 Yjs 与 Action Cable 实现，各人光标以不同颜色显示",
+    "提供 JSON API 与 dobase CLI，支持命令行操作看板、待办与搜索"
+   ],
+   "use_cases": [
+    "在自有 VPS、树莓派或本地机器上自托管团队协作工具集",
+    "需要多人实时共同编辑文档并集成聊天、看板的团队",
+    "通过 API 与 CLI 脚本化管理看板任务或接入 AI 助手"
+   ]
+  },
+  "sha": "7a50107dda7d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c88af7d2a76": {
+  "identity": {
+   "one_liner": "Go+React 构建的多租户 Web 托管控制面板，面向 WordPress 与 PHP 站点",
+   "review": "Jabali Panel 是面向 WordPress 与 PHP 托管的控制面板，目标用户为主机管理员与租户用户。单个面板二进制同时提供 API 与内嵌 SPA，特权操作交由 root 属主的 Unix-socket 代理执行；面板以数据库为事实源，60 秒周期的 reconciler 收敛 nginx vhost、PHP 池、邮箱、DNS 与 SSL 等配置。支持 Debian 13 一键安装（TUI 安装器），组件含 MariaDB、PowerDNS、Stalwart 邮件、restic 备份与 CrowdSec WAF。",
+   "highlights": [
+    "每用户 PHP-FPM master + cgroup v2 + POSIX 配额实现租户隔离，SSH 默认进入 bubblewrap 沙箱",
+    "root 代理通过 NDJSON RPC 契约处理 SSL、邮件、DNS、备份与迁移；60 秒 reconciler 依据面板数据库收敛各服务配置",
+    "支持 restic 加密备份（SFTP/S3/B2 等目的地）、cPanel/WHM 迁移与 IMAP 邮件迁移"
+   ],
+   "use_cases": [
+    "在 Debian 13 服务器上托管多租户 WordPress/PHP 站点",
+    "需要 DNS、邮件（Stalwart）与 SSL 一体化管理的自建托管环境",
+    "从 cPanel/WHM 或外部 IMAP 服务器迁移账户与邮件"
+   ]
+  },
+  "sha": "9c88af7d2a76",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "157a023cdfc3": {
+  "identity": {
+   "one_liner": "本地 AI 会话归档系统，统一采集、解析并支持检索审计。",
+   "review": "Polylogue 是一个运行在本地的 AI 工作归档系统与 Web UI。它从 Claude Code、Codex、Gemini CLI 等工具自身的文件与 hooks 读取会话，通过导出文件和浏览器扩展纳入 ChatGPT、claude.ai 等网页聊天，保留原始字节并解析为统一的会话与谱系模型。用户与 agent 均可通过命令行、MCP 或 Web UI 检索、阅读、标注历史。独立模式使用 SQLite 与自有字节存储；README 提到主模式尚在计划中，且已发布的两个 GitHub release 属于早期 Python 版本。",
+   "highlights": [
+    "从各工具写入位置直接读取数据，daemon 无需配置即可开始采集；导出文件可用 `polylogue import` 纳入",
+    "agent 通过三个 MCP 工具使用与人类相同的命令语法，会话可以从归档生成的摘要开始",
+    "提供 Rust 源码安装、Nix profile、Home Manager 模块与 NOS 模块等多种安装路径，并内置 Morrow 示例归档用于演示"
+   ],
+   "use_cases": [
+    "需要将多个 AI 工具（编码 agent 与网页聊天）的会话历史集中到一个本地可搜索归档",
+    "对 AI 会话记录进行审计与标注，例如以 decision 等类型添加笔记",
+    "让 agent 通过 MCP 检索和读取历史会话作为工作上下文"
+   ]
+  },
+  "sha": "157a023cdfc3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

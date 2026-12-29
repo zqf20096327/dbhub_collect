@@ -61719,5 +61719,543 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "20c44db85af5+2": {
+  "fn": "CuSO41108/mission-agent",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    2,
+    [
+     "Mission Console ",
+     " 可恢复的本地 Agent 运行时：工具调用可审批、执行过程可追踪、异常中断可对账、历史步骤可分叉重跑。 "
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    2,
+    3
+   ],
+   [
+    "replace",
+    5,
+    13,
+    3,
+    9,
+    [
+     " CI",
+     " = 22.13\">",
+     " SQLite FTS5",
+     " Electron 42",
+     " Platform",
+     " MIT License"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    9,
+    10
+   ],
+   [
+    "replace",
+    14,
+    17,
+    10,
+    11,
+    [
+     " Agent 步骤瀑布图与分叉重跑"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    19,
+    11,
+    13
+   ],
+   [
+    "delete",
+    19,
+    21,
+    13,
+    13
+   ],
+   [
+    "equal",
+    21,
+    32,
+    13,
+    24
+   ],
+   [
+    "replace",
+    32,
+    39,
+    24,
+    25,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    41,
+    25,
+    27
+   ],
+   [
+    "replace",
+    41,
+    45,
+    27,
+    28,
+    [
+     " 人工审批与崩溃对账抽屉"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    28,
+    29
+   ],
+   [
+    "replace",
+    46,
+    47,
+    29,
+    30,
+    [
+     " 高风险外部操作与崩溃不确定态汇总到审批抽屉，支持修改 JSON 参数后放行、驳回，或标记外部已完成以跳过重发。 "
+    ]
+   ],
+   [
+    "equal",
+    47,
+    52,
+    30,
+    35
+   ],
+   [
+    "replace",
+    52,
+    60,
+    35,
+    43,
+    [
+     "|工程问题|实现机制|代码与验证|",
+     "|---|---|---|",
+     "|**副作用控制与崩溃对账**|工具按 T0–T3 风险分级；执行前持久化步骤意图与幂等键，高危或陌生 MCP 挂起并释放资源锁；崩溃中断的高风险步骤（Agent 与 Workflow）重启后自动释放僵尸租约并升级为 T3 人工对账|`AgentLoop.ts` · `agentRunRepository.ts` · `WorkflowEngine.ts` · `crash-injection-e2e.cjs`|",
+     "|**Time-Travel Fork & Replay**|支持对历史 Agent Run 或 Workflow Run 从任意步骤分叉重跑；未变更的前置步骤零成本克隆复用（`latency = 0`、`tokens = 0`），支持注入覆盖指令、切换模型与 `dryRunSideEffects` 演练|`agentFork.ts` · `WorkflowEngine.ts` · `dagAndFork.test.ts`|",
+     "|**DAG 编排与并发租约**|支持条件分流（`router`）、并行汇聚（`join`）、审批门控（`approval_gate`）与 MCP 节点；通过图版本快照、上游哈希校验与租约心跳防止重复执行与并发抢占|`WorkflowEngine.ts` · `dagAndFork.test.ts`|",
+     "|**多模型熔断与首 Token 边界**|多 OpenAI 兼容模型档位配置、429/5xx 熔断与降级链；**首 Token 输出前允许自动降级切换，流式输出开始后禁止静默重试**；按调用记账并在超预算时降级、拦截或转审批|`modelRouter.ts` · `modelRouter.test.ts`|",
+     "|**本地混合检索（零原生编译）**|基于 `node:sqlite` 的 `trigram` + `unicode61` 双 FTS5 索引与本地向量 RRF + MMR 融合，内置纯 JS PDF 解析与 `[cite:...]` 行号定位；未配置 Embedding 时自动退回纯全文检索|`hybridRetriever.ts` · `hybridContext.test.ts`|",
+     "|**MCP 接入与进程隔离**|本地 `stdio` MCP 子进程仅透传白名单环境变量，未受信任 Server 默认强制审批；Electron 开启 `sandbox`、`contextIsolation` 与 CSP，凭据经 `safeStorage` 加密，长输出分片读取做 `realpath` 边界校验|`McpClientManager.ts` · `runtimeBridge.ts` · `runtimeBridge.test.ts`|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    43,
+    44
+   ],
+   [
+    "replace",
+    61,
+    65,
+    44,
+    45,
+    [
+     " DAG 工作流画布与单节点分叉重跑检查器"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    45,
+    46
+   ],
+   [
+    "replace",
+    66,
+    67,
+    46,
+    47,
+    [
+     " DAG 运行检查器展示节点状态、耗时/费用叠加以及单节点分叉重跑与缓存复用。 "
+    ]
+   ],
+   [
+    "equal",
+    67,
+    74,
+    47,
+    54
+   ],
+   [
+    "replace",
+    74,
+    98,
+    54,
+    55,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    55,
+    56
+   ],
+   [
+    "delete",
+    99,
+    101,
+    56,
+    56
+   ],
+   [
+    "equal",
+    101,
+    128,
+    56,
+    83
+   ],
+   [
+    "delete",
+    128,
+    130,
+    83,
+    83
+   ],
+   [
+    "equal",
+    130,
+    136,
+    83,
+    89
+   ],
+   [
+    "replace",
+    136,
+    141,
+    89,
+    90,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    90,
+    91
+   ],
+   [
+    "delete",
+    142,
+    144,
+    91,
+    91
+   ],
+   [
+    "equal",
+    144,
+    151,
+    91,
+    98
+   ],
+   [
+    "delete",
+    151,
+    153,
+    98,
+    98
+   ],
+   [
+    "equal",
+    153,
+    154,
+    98,
+    99
+   ],
+   [
+    "delete",
+    154,
+    155,
+    99,
+    99
+   ],
+   [
+    "equal",
+    155,
+    156,
+    99,
+    100
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "0adabbfa3841+2": {
+  "fn": "AqarCode-Company/Aqar-CRM-Eg-Lead-Gen-Full",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "delete",
+    0,
+    4,
+    0,
+    0
+   ],
+   [
+    "equal",
+    4,
+    10,
+    0,
+    6
+   ],
+   [
+    "replace",
+    10,
+    16,
+    6,
+    12,
+    [
+     "CI",
+     "CodeQL",
+     "Next.js 16",
+     "React 19",
+     "TypeScript 7",
+     "PostgreSQL 16"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    12,
+    13
+   ],
+   [
+    "replace",
+    17,
+    18,
+    13,
+    14,
+    [
+     "Quick start · Applications · Live addresses · Architecture · Documentation · Changelog · Contributing"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    14,
+    15
+   ],
+   [
+    "replace",
+    19,
+    25,
+    15,
+    16,
+    [
+     " The sales dashboard in Arabic, with sample data"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    30,
+    16,
+    21
+   ],
+   [
+    "replace",
+    30,
+    39,
+    21,
+    30,
+    [
+     "|Application|What people do there|",
+     "|---|---|",
+     "|`market-research`|Track competitors, import and compare them, keep the evidence, run research projects|",
+     "|`venture-studio`|Discover opportunities, evaluate ideas and convert them|",
+     "|`solution-studio`|Turn a need into a solution: brief, requirements, risks, features and blueprint|",
+     "|`commercial-hub`|Price websites, issue proposals, and let the client accept from a private link|",
+     "|`crm-sales`|Companies, contacts, prospects, opportunities, activities and follow-ups|",
+     "|`delivery-success`|Projects, onboarding, milestones and deliverables after the sale|",
+     "|`growth-operations`|Campaigns, social, channels, imports, workflows, jobs, the AI assistant and settings|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    44,
+    30,
+    35
+   ],
+   [
+    "replace",
+    44,
+    54,
+    35,
+    45,
+    [
+     "|Application|Name|Open it (one address)|Its own Vercel host|",
+     "|---|---|---|---|",
+     "|`crm-sales`|CRM & Sales|https://aqar-crm-eg.vercel.app/|https://aqar-crm-eg.vercel.app|",
+     "|`market-research`|Market Research|https://aqar-crm-eg.vercel.app/competitors|https://aqar-market-research.vercel.app|",
+     "|`venture-studio`|Venture Studio|https://aqar-crm-eg.vercel.app/venture-studio|https://aqar-venture-studio.vercel.app|",
+     "|`solution-studio`|Solution Studio|https://aqar-crm-eg.vercel.app/solution-studio|https://aqar-solution-studio.vercel.app|",
+     "|`commercial-hub`|Commercial Hub|https://aqar-crm-eg.vercel.app/commercial-hub|https://aqar-commercial-hub.vercel.app|",
+     "|`delivery-success`|Delivery & Success|https://aqar-crm-eg.vercel.app/delivery-success|https://aqar-delivery-success.vercel.app|",
+     "|`growth-operations`|Growth & Operations|https://aqar-crm-eg.vercel.app/growth-operations|https://aqar-growth-operations.vercel.app|",
+     "|`api`|API (no screens)|https://aqar-crm-eg.vercel.app/api|https://api-aqar-crm.vercel.app|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    63,
+    45,
+    54
+   ],
+   [
+    "replace",
+    63,
+    69,
+    54,
+    55,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    75,
+    55,
+    61
+   ],
+   [
+    "replace",
+    75,
+    76,
+    61,
+    62,
+    [
+     "More in the architecture overview."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    62,
+    65
+   ],
+   [
+    "replace",
+    79,
+    80,
+    65,
+    66,
+    [
+     "You need Node.js 24.15 or 26, pnpm 12, a PostgreSQL 16 database and a Firebase project with Authentication."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    94,
+    66,
+    80
+   ],
+   [
+    "replace",
+    94,
+    95,
+    80,
+    81,
+    [
+     "No database or Firebase project at hand? `scripts/rig-up.sh` starts a disposable stack with sample data. The local rig explains it, and CONTRIBUTING.md has every command."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    102,
+    81,
+    88
+   ],
+   [
+    "replace",
+    102,
+    108,
+    88,
+    89,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    120,
+    89,
+    101
+   ],
+   [
+    "replace",
+    120,
+    126,
+    101,
+    107,
+    [
+     "|||",
+     "|---|---|",
+     "|**Build**|Contributing · API contract · Database|",
+     "|**Run**|Deployment and rollback · Observability · Backup and restore|",
+     "|**Trust**|Security policy · Security overview · Accessibility|",
+     "|**Plan**|General plan · Execution backlog · Decisions|"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    107,
+    108
+   ],
+   [
+    "replace",
+    127,
+    128,
+    108,
+    109,
+    [
+     "Licensed under the terms in LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

@@ -3807,5 +3807,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "847a002256f0": {
+  "identity": {
+   "one_liner": "确定性排盘支撑的八字/紫微/梅花研究与会诊平台，Nuxt 4 + SQLite 实现",
+   "review": "Augur 是一个传统文化研究与问事平台：子平八字、紫微斗数、梅花易数排盘由本地确定性内核计算，不经过模型；问事由两门派先生独立作答并排呈现，另含 12 部公版古籍检索、术语词条与应验簿。面向术数阅读、排盘查证与文化研究者，需 Node.js ≥ 22.5，AI 会诊为可选模块。",
+   "highlights": [
+    "提供八字/紫微/梅花三套确定性本地排盘内核，真太阳时、节气月令、十二宫四化等计算不经模型",
+    "包含约 187 万字 12 部公版古籍，支持繁简归一全文检索与逐条引文回原文定位",
+    "敏感数据以 AES-256-GCM 加密存储，支持 JSON 数据包导出；仓库含 353 条单测与内容门禁"
+   ],
+   "use_cases": [
+    "查看八字、紫微、梅花及合盘对比的确定性排盘结果",
+    "检索与阅读公版古籍原文并做划线笔记、导出 Markdown",
+    "提交问事获取两师独立会诊报告并回填应验记录"
+   ]
+  },
+  "sha": "847a002256f0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e97e4276864": {
+  "identity": {
+   "one_liner": "基于单文件追加日志的嵌入式无模式文档数据库，提供 MongoDB 风格 API",
+   "review": "pocket-db 是一个纯 TypeScript 实现的嵌入式文档存储，数据写入单个 .pdb 文件，无需服务器或原生编译。核心机制是追加式写入与仅内存保留索引，文档按字节偏移读取，数据量可超出内存。API 为同步风格，支持 JSON/BSON/AMF3 序列化和 AES-256-GCM 加密。适合 CLI 工具、桌面与 Electron 应用等本地场景；不支持多进程同时写入同一文件。",
+   "highlights": [
+    "提供 MongoDB 风格的 find/insert/update 查询与更新操作符",
+    "追加式写入，崩溃安全批量操作，db.compact() 可回收空间",
+    "仅索引驻留内存，文档按需从磁盘读取；支持 AES-256-GCM 静态加密"
+   ],
+   "use_cases": [
+    "CLI 工具、脚本或本地服务器的持久化数据存储",
+    "桌面与 Electron 应用的嵌入式文档数据库",
+    "离线优先原型、结构化缓存与插件数据存储"
+   ]
+  },
+  "sha": "2e97e4276864",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7941fcda01d4": {
+  "identity": {
+   "one_liner": "基于 Laravel 12 的求职招聘平台，含 AI 简历解析与混合匹配引擎",
+   "review": "这是 Job Vacancies Platform 的求职者端应用，提供职位浏览、PDF 简历 AI 解析、申请流程管理和状态跟踪。其 /hunter 模块聚合 Greenhouse、WeWorkRemotely 等外部职位，用 OpenAI 向量嵌入（text-embedding-3-small）与关键词匹配计算契合度，并生成定制求职信。运行需 PHP ≥8.2、MySQL 8.0+、poppler-utils 与 OpenAI API Key，依赖外部付费服务。",
+   "highlights": [
+    "使用 SkillMatcher 混合匹配引擎：70% 余弦相似度 + 30% 关键词重叠，并含资历校准与技术栈不兼容惩罚",
+    "支持通过 Artisan 命令（如 job:match）在命令行执行职位-简历匹配",
+    "生成的求职申请以 is_personal=true 草稿幂等存储，避免重复调用 OpenAI API"
+   ],
+   "use_cases": [
+    "求职者浏览按类别、地点、办公模式（远程/混合/ onsite）筛选的职位并跟踪申请状态",
+    "上传 PDF 简历后由 AI 提取结构化技能、经历与教育信息",
+    "针对聚合的外部职位一键生成定制化求职信、卖点与邮件主题"
+   ]
+  },
+  "sha": "7941fcda01d4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f19ca05c2d71": {
+  "identity": {
+   "one_liner": "面向 LLM 应用的开源可观测性平台，含追踪、成本与隐私脱敏。",
+   "review": "Pulse 是一个面向 LLM 应用的开源可观测性项目，记录每次模型调用与 agent 步骤的输入输出、成本、延迟和失败位置。应用通过 Python 或 TypeScript SDK 发送 span，数据在离开进程前完成个人数据脱敏。后端基于 ASP.NET Core、PostgreSQL 和 Redis，仪表盘为 Next.js 应用，另支持 OTLP 接入；提供在线演示，无需注册。",
+   "highlights": [
+    "SDK 在数据离开进程前替换邮箱、电话、卡号、IBAN、API 密钥和 JWT 为占位符，仪表盘只接收掩码计数",
+    "支持 Heartbeat 实时请求视图（SignalR 推送）、预算守卫（warn/switch/block 策略）、告警 webhook（HMAC-SHA256 签名）、基于哈希链的审计日志",
+    "提供 Replay 对比不同模型的回答、Model Swap Simulator 按天/功能/用户重新计价，以及基于规则的 Evals 和用户反馈对比"
+   ],
+   "use_cases": [
+    "追踪产品中模型调用与 agent 步骤的输入、输出、token、成本、延迟与失败原因",
+    "在数据出站前对个人敏感信息脱敏，并监控脱敏覆盖情况",
+    "管理 LLM 花费：日/月预算、超支降级或阻断、按模型切换的成本模拟与回放对比"
+   ]
+  },
+  "sha": "f19ca05c2d71",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "32f067396c91": {
+  "identity": {
+   "one_liner": "本地优先跨端学习工作台，集成笔记、PDF 阅读、FSRS 闪卡与 MCP AI 协作",
+   "review": "NoteForge（知枢）是一个基于 Tauri v2 + React 19 的本地优先学习工作台，面向深度学习者，使用 SQLite + FTS5 单库存储，提供多课程笔记双链、PDF 阅读手写批注、FSRS 间隔重复闪卡与 AI 助教。它还附带独立的 noteforge-mcp 可执行程序，通过 stdio JSON-RPC 或 Streamable HTTP（Bearer 鉴权）接入 Claude Code、Cursor 等外部 AI 代理，实现题目队列与笔记写回闭环。已知限制包括手写层跨端分开存储、离线 OCR 仅限 Windows、桌面端 CSP 当前为 null。",
+   "highlights": [
+    "单库 SQLite + FTS5 全文检索覆盖笔记、闪卡、摘录、文档与批注，支持中文/英文，内置版本历史快照、回收站、加密密钥存储与带校验备份",
+    "支持局域网点对点同步（6 位配对码）与 WebDAV 同步（仅文字模式 + PDF/图片按需下载）；桌面端含划词高亮、截图摘录、分屏笔记与 Windows 离线 OCR，Android 端为原生 Kotlin 画布支持压感、防误触与框选截图",
+    "提供 11 个 MCP 工具（含 15 分钟原子租约的 claim_study_task），支持 stdio 与 Streamable HTTP 两种接入方式；AI 助教为纯 Rust attohttpc + rustls 传输，支持 SSE 流式、FTS5 本地零 Token RAG 召回与 5 种讲解模式"
+   ],
+   "use_cases": [
+    "需要本地存储笔记、PDF 阅读与间隔重复复习的学习者，可在桌面端（Windows/macOS/Linux）与 Android 平板间通过局域网或 WebDAV 同步数据",
+    "将题目截图或闪卡放入待整理队列，由 Claude Code、Gemini CLI、Cursor 等支持 MCP 的外部 AI 代理读取课程上下文并写回笔记与闪卡",
+    "接入 DeepSeek、OpenRouter、Ollama 等 OpenAI 兼容网关，在本地零 Token 召回笔记的基础上进行分步解题、苏格拉底追问等模式的学习问答"
+   ]
+  },
+  "sha": "32f067396c91",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3dcc68e9b211": {
+  "identity": {
+   "one_liner": "基于 TiDB 与 MongoDB 的大学生成长行为异构数据存储与分析课程设计平台",
+   "review": "该项目是《大数据存储实践》课程设计，以大学生成长行为管理为业务场景，将结构化数据存于 TiDB 集群、半结构化大文档存于 MongoDB 副本集，并通过应用层 event_id 关联跨库。导入 OULAD 真实数据与合成数据共约 1795 万条，包含性能压测与 Raft/副本集故障演练模块，适合数据库课程学习与复现实验。",
+   "highlights": [
+    "实测导入约 17,955,283 条数据，其中 TiDB 存储 1065 万行 OULAD 真实学习日志，MongoDB 存储 60~180KB 大文档",
+    "包含数据倾斜验证（热点 Key、单调键、AUTO_RANDOM 分片桶对照）与批量写、并发、大文档读写性能压测模块",
+    "提供 TiKV Raft leader 故障切换与 MongoDB 三节点副本集选举的受控演练，实验日志归档于 experiments/ 目录"
+   ],
+   "use_cases": [
+    "大数据存储课程的分布式数据库教学实验与课程设计复现",
+    "TiDB 写热点与 AUTO_RANDOM 主键方案的对照验证",
+    "跨库关联分析（关系型聚合 + 文档回查）的实践参考"
+   ]
+  },
+  "sha": "3dcc68e9b211",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

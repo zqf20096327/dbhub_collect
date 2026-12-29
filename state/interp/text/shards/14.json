@@ -4291,5 +4291,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a235e0b05e3f": {
+  "identity": {
+   "one_liner": "SQL 存储的 TypeScript/Node.js 虚拟 actor 库，提供持久状态与顺序化操作",
+   "review": "Solid Objects 是面向 TypeScript 与 Node.js 的 SQL 支撑虚拟 actor 库：每个 actor 拥有稳定身份，状态存于应用已有的 SQLite、PostgreSQL 或 MySQL，无需独立 actor 服务或消息代理。同一 actor 的命令按顺序执行，重启后可继续提醒与排队消息。需 Node.js 24.4+、ESM，外部副作用需自行保证幂等。",
+   "highlights": [
+    "同一身份的命令持久化排序执行，不同身份可并发",
+    "状态、邮箱、重试与提醒存储于 SQLite/PostgreSQL/MySQL，重启后恢复",
+    "支持浏览器运行时（SQLite WASM + OPFS），并与 Ruby gem 共享 transmit 契约"
+   ],
+   "use_cases": [
+    "跨 Node.js 进程的并发竞态场景，如票务/购物车的席位预留",
+    "需要崩溃恢复与 fencing 的后台任务处理",
+    "本地优先（local-first）浏览器应用的离线写入同步"
+   ]
+  },
+  "sha": "a235e0b05e3f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c019848c676f": {
+  "identity": {
+   "one_liner": "基于两阶段检索重排的网络安全岗位自动巡查器，每15分钟推送Discord提醒",
+   "review": "Muninn 是一个面向求职者的自动化工具，异步抓取 30+ 个招聘源，经两阶段过滤与 LLM 匹配后，通过 Discord Webhook 推送职位卡片。它使用 SQLite 做去重记忆与优先级队列，按 15 分钟节奏滴灌式通知；地理过滤规则默认允许巴基斯坦境内任何办公模式，境外仅允许完全远程。支持 Python 3.11+ 本地守护进程、Docker 或 GitHub Actions 部署，需配置 Gemini API Key 与 Discord Webhook。",
+   "highlights": [
+    "异步抓取 30+ 招聘源（Greenhouse 21 家、Ashby 8 家、Lever、聚合站及可选 API 适配器），含直接投递链接",
+    "两阶段过滤：Stage-1 预筛（领域/资历/地理锁），Stage-2 用 LLM 读取最多 14,000 字符的完整职位描述复核，经 Pydantic 严格校验，可换用 Groq/OpenRouter/Ollama",
+    "SQLite 去重与优先级队列，按 15 分钟 24/7 节奏滴灌推送 Discord 通知，附 AI 生成的 3-4 句求职附言"
+   ],
+   "use_cases": [
+    "个人求职者持续监控网络安全岗位并在 Discord 接收推送",
+    "需要自动去重、避免重复收到同一职位通知的场景",
+    "希望定时自动抓取并LLM筛选岗位，无需付费订阅服务的使用者"
+   ]
+  },
+  "sha": "c019848c676f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

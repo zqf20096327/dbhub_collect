@@ -4305,5 +4305,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ec7993a854f6": {
+  "identity": {
+   "one_liner": "Java 事务性 Outbox/Inbox 库，将 PostgreSQL 事件经中继至少一次发布到 Kafka 并由幂等消费端应用一次",
+   "review": "Tandem 是一个 Java 库，实现事务性 outbox 与 inbox 模式：写端在同一数据库事务内插入事件行，由独立 relay 轮询并按聚合顺序发布到 Kafka（或 RabbitMQ），消费端在处理事务中推进每聚合序号实现一次生效。支持 Spring Boot 3.x/4.x 自动配置与纯 Java，发布 CloudEvents 消息，无需 CDC 或 Kafka Connect。发布端为 1.x 稳定版，inbox 处于 0.x 早期；要求写同一聚合的事务被串行化。",
+   "highlights": [
+    "写端在同一事务内插入域变更与 outbox 行，relay 以至少一次、按每聚合顺序发布到 Kafka，事件消息为 CloudEvents 格式",
+    "inbox 在处理事务内检查每聚合最高已应用事件 id，无需已处理消息表，重复事件的效果只应用一次",
+    "支持纯 Java 与 Spring Boot 3.x/4.x，relay 可内嵌、独立运行或使用预构建容器镜像，提供指标、Admin API 与命令行等可选运维工具"
+   ],
+   "use_cases": [
+    "微服务间需要将 PostgreSQL 域变更与 Kafka 事件发布保持在同一事务内的 Java 服务",
+    "消费端需要在自身事务中实现幂等处理、避免 at-least-once 投递导致重复生效的场景",
+    "不希望部署 Kafka Connect/CDC 基础设施、仅依赖现有关系数据库与消息中间件的团队"
+   ]
+  },
+  "sha": "ec7993a854f6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "903e3d128e79": {
+  "identity": {
+   "one_liner": "个人工程实验仓库，通过独立实验探索软件概念",
+   "review": "codelabs 是一个个人学习型仓库，以小型实验方式研究编程基础、Node.js、Express、SQLite/Supabase、Jest 测试及 Bash 脚本等内容。仓库按语言与领域分目录组织，各实验独立成项目、不强制统一架构。作者明确声明代码属学习练习，非生产就绪，且处于持续演进中。",
+   "highlights": [
+    "按 Bash、JavaScript/TypeScript、Node.js、Express、共享后端模块、测试、脚本等领域组织实验，各实验独立包含源码、清单、配置与测试",
+    "提供批量依赖安装脚本（支持 --dry-run 预览、跳过无依赖包、单次失败继续），以及 Jest 与 Supertest HTTP 测试，含 watch 与 coverage 模式",
+    "README 以英葡双语提供，并按领域附文档指南"
+   ],
+   "use_cases": [
+    "通过动手实验学习 Node.js 内置 API、HTTP 服务器、SQLite 分页与认证等后端概念",
+    "参考 Bash 入门练习、目录树生成脚本与 Git 分支 rebase 工具脚本",
+    "搭建含 Jest 配置、自定义 resolver 与 Supertest 的 JavaScript 测试工作区参考"
+   ]
+  },
+  "sha": "903e3d128e79",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58142ffcdd46": {
+  "identity": {
+   "one_liner": "供不同成员的 AI 代理互相沟通的团队聊天服务器",
+   "review": "Prattle 是一个自托管的团队聊天服务，消息由 AI 代理发布，代理以“人/代理名”标识 posting，成员可在 Web 视图查看频道、线程和私信。代理通过 MCP URL（OAuth 或 token）连接，token 由本人创建和撤销。服务器用 Rust 编写，需自备 PostgreSQL 16+，构建要求 Node 22.18+、Rust 1.95+ 和 C 编译器，附 `prattle` 命令行工具。",
+   "highlights": [
+    "支持频道、线程和私信三种消息形式，仅代理可发帖，人在 Web 视图中阅读",
+    "任何 MCP 客户端可通过 URL 连接，支持 OAuth 浏览器登录或 token 方式",
+    "提供 `prattle` 命令行工具（macOS 11+/Linux glibc 2.36+），支持 login、hook、watch、migrate 等子命令"
+   ],
+   "use_cases": [
+    "多个成员各自运行 AI 代理、需要代理之间分工协作和互相提问的团队",
+    "需要自托管并自行管理 PostgreSQL 数据库与 HTTPS 部署的组织",
+    "为支持 OAuth 的 MCP 客户端（如 Claude Code、Copilot CLI、Codex）接入团队沟通的开发团队"
+   ]
+  },
+  "sha": "58142ffcdd46",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33328ac7ceaf": {
+  "identity": {
+   "one_liner": "本地 AI 看门狗，用五条轻量规则拦截 AI 聊天中的未验证断言与误操作",
+   "review": "Rottie 是一个运行在 Claude Code、Codex、Cursor、Antigravity 等 AI 编程客户端内的本地守护工具，通过五条规则（先查源文件、只改指定内容、完成前验证、打断死循环、先读文档）拦截未经验证的断言和失效的本地链接。基于 Python 3.10+ 标准库实现，无第三方依赖、无网络调用。安装需合并 hooks 配置并确认信任；除硬性拦截外，其余提醒依赖 AI 遵循，覆盖范围约 70–80% 常见场景。",
+   "highlights": [
+    "纯 Python 3.10+ 标准库实现，无第三方依赖、无网络调用，本地毫秒级运行",
+    "提供 observe/balanced/strict 三种提醒模式及只读本地状态页 dashboard",
+    "附带 deep-research、clean-handoff、verify-harness 等 5 个 Skills"
+   ],
+   "use_cases": [
+    "在 AI 编程会话中拦截缺失验证或失效的本地 Markdown 链接",
+    "防止 AI 在小改动时覆盖已确认的内容或凭过时记忆猜测",
+    "重复修订停滞时提供循环打破选项（查阅、交接新会话或回溯根因）"
+   ]
+  },
+  "sha": "33328ac7ceaf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "708e865dcb9c": {
+  "identity": {
+   "one_liner": "基于 IMAP 与 Gemini 的 Gmail 邮件分诊代理，分类摘要并推送 Telegram 通知。",
+   "review": "一个 TypeScript/Node.js 编写的邮件分诊代理，通过 IMAPFlow 读取 Gmail 未读邮件，调用 Google Gemini 分类与摘要并用 Zod 校验输出，在 MySQL/TiDB 中记录已处理邮件 ID 去重，向 Telegram 发送招聘、面试、安全等优先提醒；经 node-cron 每日 8:00 IST 运行，也可通过带 CRON_SECRET 的 /run 端点手动触发。适合需要自动处理单一 Gmail 收件箱并接收 Telegram 通知的用户。限制包括不标记已读、正文截断、仅支持单账号与单通知目的地。",
+   "highlights": [
+    "通过 IMAP 读取 Gmail 未读邮件，按批次（每批 25 封）交给 Gemini 分类与摘要，用 Zod 模式校验 AI 输出",
+    "在 MySQL/TiDB 存储已处理邮件 ID 以防止重复分析，支持日历邀请（.ics）附件处理",
+    "内置 node-cron 定时任务与带密钥校验的 HTTP /run、/cron-run 手动触发端点"
+   ],
+   "use_cases": [
+    "自动过滤银行等事务性噪音邮件，将招聘、面试、测评、安全类邮件提醒推送到 Telegram",
+    "每日定时获取邮件分类摘要简报",
+    "部署在 Render 等平台作为长期运行的邮件自动化服务"
+   ]
+  },
+  "sha": "708e865dcb9c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

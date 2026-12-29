@@ -4383,5 +4383,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8e1cf88e1901": {
+  "identity": {
+   "one_liner": "单二进制文件的自托管 Cloudflare Workers 兼容平台，基于 workerd 运行时",
+   "review": "open-compute 是一个以单个 Rust 二进制文件分发的自托管平台，运行 Cloudflare Workers 兼容的编程模型，包含运行时、控制平面、调度器和 KV、R2、D1、Durable Objects、Queues、Cron 等产品绑定。面向希望在自有机器上运行 Workers 代码、不需要 Kubernetes 等分布式组件的单机使用者。README 明确列出部分能力为部分支持或尚未支持（如 Hyperdrive、Rate Limiting、Tail Workers），并给出兼容性清单与升级前置检查说明。安装通过官方脚本或 Windows PowerShell 脚本完成，也可用 ocd portable 以仅回环地址的独立模式运行。",
+   "highlights": [
+    "单个二进制文件内置 workerd 运行时（固定版本、构建和启动时校验）、控制平面、调度器及全部产品绑定，默认使用 SQLite 存储元数据、本地文件系统存储对象数据，可选 S3 兼容存储",
+    "兼容性清单跟踪 @cloudflare/workers-types 的 3,077 个稳定 API 成员（1,674 个 supported、596 个 supported_with_deviation、807 个 blocked），支持 Workers、KV、R2、D1、Durable Objects、Queues、Cron、Workflows、Service Bindings、Vectorize 等",
+    "提供 ocd CLI（setup/status/instances/dashboard/cf deploy/portable 等子命令）、兼容 cf 1.4.0 的 /client/v4 API 与 Vite 插件部署流程，portable 模式输出 JSON ready 行并轮换部署令牌"
+   ],
+   "use_cases": [
+    "在自有单机（macOS ARM64、Linux x64/ARM64、Windows x64）上运行已按 Cloudflare Workers 模块语法编写的代码，使用 KV、R2、D1 等同类绑定",
+    "以 ocd portable 模式在仅回环地址上运行独立前台实例，用于本地开发或无需服务注册的运行环境",
+    "通过 cf + Vite 插件工作流（npm run dev/build 后 ocd cf deploy）将项目部署到自托管实例，并使用 ocd dashboard 进行管理"
+   ]
+  },
+  "sha": "8e1cf88e1901",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fdf08634ceba": {
+  "identity": {
+   "one_liner": "Rust 原生时间序列表格式，含覆盖追踪与 DataFusion SQL 查询",
+   "review": "这是一个 Rust 实现的本地时间序列表格式，将 Arrow 数据写入不可变 Parquet 文件并追踪每个实体的索引区间覆盖情况，通过 DataFusion 提供 SQL 查询。追加写入默认拒绝区间重叠，重试时可选择保留旧数据或新数据。面向市场数据、传感器管道、回测系统等增量时序场景，支持本地文件系统与 S3。项目处于早期 MVP 阶段，API 与磁盘格式在 v1.0 前可能变动，尚不支持删列、改名、自动 schema 合并与时间旅行查询。",
+   "highlights": [
+    "以 Timestamp/Int64/UInt64 列为有序索引，追踪实体覆盖区间，支持缺口查询与追加时的重叠校验",
+    "通过 DataFusion SQL 查询多个 Parquet 段并做段裁剪，附带保留感知的 vacuum（dry-run 与 apply 模式）",
+    "提供 Python 包、Rust crate 与 CLI 三种接口，无需 Spark 或数据库服务器即可运行"
+   ],
+   "use_cases": [
+    "市场数据、传感器管道、回测系统等本地文件系统或 S3 上的增量时序负载",
+    "重复/重试型下载场景，需要跳过已存键或接受新修订数据",
+    "需要判断时间范围是否覆盖、发现数据缺口的本地时序数据管理"
+   ]
+  },
+  "sha": "fdf08634ceba",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b73dc314fe54": {
+  "identity": {
+   "one_liner": "本地运行的桌面应用，将多个AI编码代理汇入同一窗口统一管理。",
+   "review": "KochuKunj 是一个用 Rust 和 TypeScript 编写的开源桌面应用，用于在同一界面运行 Claude Code、Codex、OpenCode、Copilot CLI 等编码代理。每个代理拥有独立的会话、历史和工作区文件夹，数据存储在本地 SQLite 文件。所有工具调用经策略引擎审批并写入哈希链审计日志；支持代理间任务委派、群聊、MCP 连接器和定时任务。当前为 alpha 阶段，采用 AGPL-3.0 许可证，可能存在破坏性变更。",
+   "highlights": [
+    "支持任何实现 Agent Client Protocol (ACP) 的代理 CLI，以及经 Node sidecar 运行的 Claude Agent SDK 后端，模型列表由后端读取并可按代理切换",
+    "工具调用经策略引擎处理（允许/拒绝/需审批/需接管），决策写入 SQLite 中的哈希链审计日志，并提供一键紧急停止",
+    "提供 MCP 连接器目录（约 250 个服务器）、代理间委派与群聊、定时任务、每日预算和用量统计面板"
+   ],
+   "use_cases": [
+    "在同一窗口并行使用多个已安装的编码代理，各自保留独立历史与工作区",
+    "需要按代理控制工具调用审批级别并保留可验证审计记录的本地工作流",
+    "为多个代理配置 MCP 连接器、技能文件与定时任务进行集中管理"
+   ]
+  },
+  "sha": "b73dc314fe54",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

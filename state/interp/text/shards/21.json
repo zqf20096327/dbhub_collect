@@ -4530,5 +4530,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0e36dda342cd": {
+  "identity": {
+   "one_liner": "ClickHouse 管理与诊断工具集，含管理、监控及 Keeper/ZooKeeper 监控组件",
+   "review": "clickhouse-tools 是一组用于 ClickHouse DBMS 管理与诊断的工具，包含 chadmin、ch-monitoring、keeper-monitoring 三个组件。工具需在与 ClickHouse 服务器相同的主机上运行，要求 ClickHouse 24.8 及以上版本。凭据通过匿名文件（0600）配置属性传递给 clickhouse-client，客户端退出后清理描述符与目录。安装通过 make build 生成 wheel 包，再用 pip 或 uv tool install 安装。",
+   "highlights": [
+    "提供 chadmin 管理工具、ch-monitoring 监控工具和 keeper-monitoring（ClickHouse Keeper / ZooKeeper 监控）三个组件",
+    "TCP/TLS 凭据通过匿名文件（0600）的配置属性传递，参数与环境仅含属性引用，退出时清理描述符和目录",
+    "通过 make build 构建 Python wheel 包，支持 pip install 或 uv tool install 安装"
+   ],
+   "use_cases": [
+    "在 ClickHouse 服务器所在主机上执行管理与诊断操作",
+    "监控 ClickHouse 集群及 ClickHouse Keeper / ZooKeeper 状态",
+    "需要避免凭据出现在命令行参数或环境变量中的部署环境"
+   ]
+  },
+  "sha": "0e36dda342cd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef34deb73b91": {
+  "identity": {
+   "one_liner": "本地离线优先的 Discord 与 GitHub 组织自动化引擎，读写前生成审计报告",
+   "review": "Gitcord 是面向 GitHub 组织与 Discord 服务器的本地自动化工具，读取 GitHub 活动与 Discord 状态后以确定性逻辑规划角色变更与 Issue 指派。默认 dry-run 模式只生成 JSON 与 Markdown 审计报告，需在配置中将 runtime.mode 设为 active 并开启写权限才执行实际变更。部署支持 Docker Compose（含六小时定时同步）或本地 Python 安装，状态存于 SQLite。",
+   "highlights": [
+    "采用 Read→Plan→Report→Apply 架构，写入操作由 MutationPolicy 门控，dry-run 与 observer 模式仅生成审计报告不修改数据",
+    "提供 Discord 斜杠命令：身份链接验证（/link、/verify-link）、贡献者档案（/profile、/who-is）、贡献指标与 PR 列表查询（/summary、/open-prs、/pr、/reviews）",
+    "支持按需本地运行与定时同步（默认六小时，可通过 GITCORD_SYNC_INTERVAL_SECONDS 调整），SQLite 数据与报告通过 Docker 卷持久化"
+   ],
+   "use_cases": [
+    "GitHub 组织管理员希望在写入前审阅审计报告，再对 Discord 成员执行角色变更与 Issue 指派",
+    "开源社区需将 Discord 账号与 GitHub 账号绑定，并查询成员的贡献指标、开放 PR 与待评审队列",
+    "部署到 Linux VPS 以保持 bot 常驻在线并按计划自动同步（需 outbound HTTPS 与 Docker 环境）"
+   ]
+  },
+  "sha": "ef34deb73b91",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e7f88e779061": {
+  "identity": {
+   "one_liner": "基于 Proxmox VE 与 K3s 的 GitOps 混合云家庭自托管平台仓库",
+   "review": "这是一个运行在单台 Intel i5 迷你主机上的自托管混合云家庭实验室配置仓库：Proxmox VE 9 上跑 3 台虚拟机组成的 K3s 集群，通过 Terraform、Ansible、Flux CD v2 和 SOPS 管理全部声明式配置，监控与备份落在 Oracle Cloud 孟买区域，边缘接入依赖 Cloudflare Zero Trust。适合自托管与平台工程实践者参考其目录结构、文档体系与运维流程。使用上受限于单物理主机与对外部云服务的依赖。",
+   "highlights": [
+    "通过 Flux CD v2 实现 GitOps 交付，变更经 Gitleaks、kubeconform、terraform fmt/validate 等检查的 PR 流程进入 main 分支",
+    "入口流量经 Cloudflare WAF 与 Access SSO 走出站 QUIC 隧道到 cloudflared 与 Traefik，家养路由器不开端口",
+    "备份采用 vzdump + CloudNativePG WAL/基础备份到 OCI Object Storage + restic 加密到异地，附 PITR 恢复演练脚本"
+   ],
+   "use_cases": [
+    "自托管个人服务（媒体、RSS、书签、文档 OCR、自动化工作流等）并以 GitOps 方式管理配置",
+    "参考混合云可观测性与 3-2-1 备份/灾难恢复方案的落地实现",
+    "低成本（依赖免费层与少量付费服务）搭建带零信任边缘接入的 Kubernetes 实验环境"
+   ]
+  },
+  "sha": "e7f88e779061",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4251,5 +4251,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "af79728f5900": {
+  "identity": {
+   "one_liner": "PostgreSQL 图形化工作台，提供 SQL 编辑、调试、模式比较与查询分析功能。",
+   "review": "DbForge Studio for PostgreSQL 是 Devart 推出的 Windows 商业 GUI 工具，用于编写、调试和管理 PostgreSQL 查询与模式。README 标注版本 2026.1、许可证 MIT，但文末注明 DbForge Studio for PostgreSQL 是 Devart 的商业产品，两者表述不一致。内置 SQL 编辑器、调试器、Schema Compare、Data Compare 与查询分析器。适用对象为在 Windows 10/11 上处理存储过程、模式对比与慢查询的后端开发者。",
+   "highlights": [
+    "提供 SQL 编辑器与调试器，支持断点、单步执行、监视局部变量和调用栈",
+    "提供 Schema Compare 与 Data Compare，可生成差异脚本并导出为迁移文件",
+    "提供查询分析器（profiler），可读取执行计划；Database Explorer 支持连接与对象树管理"
+   ],
+   "use_cases": [
+    "编写和调试带参数的存储过程与函数",
+    "对比 staging 与生产环境的模式差异并导出迁移脚本",
+    "通过执行计划分析慢查询"
+   ]
+  },
+  "sha": "af79728f5900",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "abc7509ece40": {
+  "identity": {
+   "one_liner": "本地加密文档数据库，单文件存储 JSON 记录，无需服务器与账号",
+   "review": "Rizzbase 是一个本地加密文档数据库，以 Go 引擎为核心，通过 TypeScript/Node.js、Python、Go SDK 操作。V1 将数据存为单个 AES-256-GCM 加密的 .rizz 文件，本地使用不需要账号、服务器或网络。文档按 Lobby/Collection 和 Yap/Document 组织，支持过滤查询。云同步等功能处于受限早期访问阶段。README 明确指出其无通用事务、无 SQL 连接，如需 SQL 应选 SQLite。",
+   "highlights": [
+    "数据以 AES-256-GCM 加密存储，密钥派生使用 PBKDF2-HMAC-SHA256（600,000 轮），无恢复后门",
+    "提供 Node.js/TypeScript、Python、Go 三种官方 SDK，支持 V1 单文件与 V2 分页存储预览格式",
+    "支持加密时间序列数据（范围、最新、聚合、降采样、保留策略）及解密 JSON 快照导出"
+   ],
+   "use_cases": [
+    "存储个人加密 JSON 数据，如笔记、待办、日志、支出记录等离线应用",
+    "需要单文件加密备份、可导出解密 JSON 快照的本地数据管理",
+    "本地优先应用中按 Collection/Document 组织记录并进行过滤查询"
+   ]
+  },
+  "sha": "abc7509ece40",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a4e8d9079b7": {
+  "identity": {
+   "one_liner": "自托管的信用卡账单邮件解析与到期提醒 Web 应用",
+   "review": "该项目是一个面向个人的自托管 Web 应用，通过 IMAP 绑定邮箱自动拉取银行账单邮件，按各银行解析器提取账期、应还金额、还款日与交易明细，并在统一账单中心提供还款登记、年费提醒和多渠道推送。运行方式为 Docker 或 Node.js 源码部署，数据存于 MySQL。需要注意：解析器按已获得的银行邮件模板校准，部分币种待实样验证，官方建议仅部署在可信设备并避免端口暴露公网。",
+   "highlights": [
+    "支持绑定多个 IMAP 邮箱账户，每 2 小时自动增量同步，通过发件人、标题和模板特征识别账单邮件并按银行解析器提取账单摘要与交易明细",
+    "内置 Bark、ntfy、Telegram、企业微信、钉钉、飞书等推送渠道及自定义 HTTP 推送，支持每日定时汇总提醒",
+    "完整卡号、有效期和 CVV 使用「环境主密钥 + 用户 PIN」双密钥 AES-256-GCM 加密保存"
+   ],
+   "use_cases": [
+    "个人在自有服务器上集中管理多张信用卡的账单、还款日期与交易明细",
+    "对房租、水电燃气等固定/动态账单及证件到期等事项设置周期提醒并接收推送",
+    "通过年费交易识别与年费日预告，跟踪信用卡年费计入账单的情况"
+   ]
+  },
+  "sha": "3a4e8d9079b7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0f677784f86": {
+  "identity": {
+   "one_liner": "求职管理应用：聚合职位、比对简历并生成针对岗位的 PDF 简历",
+   "review": "JobPulse 是一个求职辅助应用，聚合 Gupy、Jobicy、Himalayas 及 Greenhouse、Lever、Ashby 等招聘站点的职位，逐条对比用户简历与岗位要求，生成只基于用户已有内容的岗位定制简历，并准备投递材料后停在发送前，由用户完成最后一步。支持浏览器安装、应用内与邮件通知；核心匹配逻辑由内置的 career-ops 模块承担，也可接入外部 AI。本地运行需 Docker、Java 21、Maven、Node 22.19+。",
+   "highlights": [
+    "聚合多个职位来源，并逐条要求对比简历，标注已具备、可强调与缺失的内容",
+    "生成岗位定制 PDF 简历，仅使用用户基础简历中已存在的事实，缺失内容不做虚构",
+    "支持可安装的 Web 应用、应用内通知、邮件摘要，以及可选的 WhatsApp 通知渠道"
+   ],
+   "use_cases": [
+    "集中跟踪多个招聘网站的职位并与个人简历匹配",
+    "为特定岗位快速生成定制简历 PDF 并准备投递材料",
+    "将本地职业代理通过 MCP 连接到应用读取或同步职位数据"
+   ]
+  },
+  "sha": "b0f677784f86",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5e77402bd3a": {
+  "identity": {
+   "one_liner": "面向汽车维修厂的管理平台，基于.NET 8 API与Vue 3 SPA",
+   "review": "Motora 是面向汽车维修业务的管理平台，集中管理客户与车辆档案、预约、维修工单、技师工时、库存与采购、员工薪资及报表。仓库为 monorepo，含后端（ASP.NET Core 8，Docker 部署至 Azure App Service）与前端（Vue 3 + Vite，部署至 Vercel）。数据库采用 SQL Server Database-First，由 SQL 脚本维护 59 张表，后端不自动执行迁移；注册流程依赖 Brevo 邮件服务，需先配置方可创建首个账户。适合愿意自行部署 SQL Server 环境的维修店或开发人员本地运行。",
+   "highlights": [
+    "集中管理预约、维修工单、技师工时、发票与收款、库存、采购、员工与薪资、报表等模块",
+    "采用 Database-First 模式：SQL Server 脚本为模式唯一来源，含 59 张基线表与事务性、可重跑的种子脚本",
+    "后端为容器化 ASP.NET Core 8 Web API，前端为 Vue 3 SPA，两者独立部署，均配 CI/CD 流程"
+   ],
+   "use_cases": [
+    "汽车维修厂对客户、车辆、工单、库存与财务进行集中记录与管理",
+    "需要自行搭建部署后端与 SQL Server 数据库的本地或云端环境",
+    "基于 .NET 8 与 Vue 3 技术栈进行二次开发或学习 Database-First 架构"
+   ]
+  },
+  "sha": "b5e77402bd3a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bff04bf1b36": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理与 MCP 服务器可观测性分析平台，单二进制 Rust 实现",
+   "review": "Crucible 是一个以单个 Rust 二进制运行的 AI 代理和 MCP 服务器观测分析系统，接收 OpenTelemetry 遥测并写入 ClickHouse，控制面数据存于 Postgres。它提供 REST API、MCP 服务器与代理及 Web UI；代理与 MCP 服务器上报同一实例时工具调用可合并进同一 trace。MIT 许可，通过 Docker Compose 快速部署。",
+   "highlights": [
+    "通过 OTLP（HTTP 与 gRPC）接收任意 OpenTelemetry SDK 或 Collector 上报的 trace，并映射 GenAI 等约定字段",
+    "提供 TypeScript、Python、Go、Rust 四种 SDK，以及无需改代码即可记录 stdio 与 Streamable HTTP MCP 服务器的代理模式",
+    "内置指标 API、仪表盘、阈值告警（webhook/Slack/邮件）、每项目只读 SQL 工作区与 span 导出（crucible-jsonl 或 OTLP JSON）"
+   ],
+   "use_cases": [
+    "在自有基础设施上收集并分析 AI 代理与 MCP 服务器的 trace、成本、token 与延迟数据",
+    "通过 MCP proxy 或 SDK 记录 MCP 工具调用的方法、结果、错误类别与延迟分位数",
+    "通过其自带 MCP 服务器让编码代理读取与检索项目内的 trace 和分析数据"
+   ]
+  },
+  "sha": "7bff04bf1b36",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -50591,5 +50591,1143 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "a8e52d8cc673+2": {
+  "fn": "PerryLink/dsh-library",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "npm",
+     "CI",
+     "License",
+     "npm downloads",
+     "dshfind"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    11,
+    7,
+    11
+   ],
+   [
+    "replace",
+    11,
+    14,
+    11,
+    12,
+    [
+     "DSH `>=0.4.0-rc.1 <0.5.0-0`（已验证 `v0.4.0-rc.1`） · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | English"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    12,
+    13
+   ],
+   [
+    "replace",
+    15,
+    18,
+    13,
+    14,
+    [
+     "> npm 累计下载量：**24,391**（2026-08-16 至 2026-12-21，官方 API 核验；npm 官方口径，含 CI/镜像/爬虫）"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    24,
+    14,
+    20
+   ],
+   [
+    "delete",
+    24,
+    25,
+    20,
+    20
+   ],
+   [
+    "equal",
+    25,
+    42,
+    20,
+    37
+   ],
+   [
+    "replace",
+    42,
+    48,
+    37,
+    38,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    60,
+    38,
+    50
+   ],
+   [
+    "replace",
+    60,
+    61,
+    50,
+    51,
+    [
+     "|项目|说明|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    51,
+    52
+   ],
+   [
+    "replace",
+    62,
+    66,
+    52,
+    56,
+    [
+     "|**本地权限**|`fs:read`、`subprocess:spawn`、`session:append`、`storage:write`、`network:none`、`native-code:none`；受工作区路径门禁约束，不写工作区源文件|",
+     "|**模型与上下文**|切片、检索、MMR 重排与引用核验均为纯本地计算（0 模型调用）；内容与参数未变时自动复用索引|",
+     "|**外部调用与费用**|`Free`（默认零网络请求；可选配本地 Ollama 或 OpenAI 兼容 `/embeddings` 端点）|",
+     "|**卸载命令**|`dsh plugin --profile web remove dsh-library`|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    76,
+    56,
+    66
+   ],
+   [
+    "replace",
+    76,
+    77,
+    66,
+    67,
+    [
+     "dsh-library 结构图：中间为 dsh_library 存储域（documents / chunks / purges），上方为路径门禁、滑窗切片与嵌入写入通路，下方为混合打分、MMR 重排、相关性过滤与首尾锚定检索通路，外侧为引用与清除验证探针"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    67,
+    68
+   ],
+   [
+    "replace",
+    78,
+    79,
+    68,
+    69,
+    [
+     "所有文档经宿主 `ctx.fs` 路径门禁读取后完成文本抽取与滑窗切片，按内容哈希去重写入宿主 `dsh_library` 存储域（支持 JSON 与 SQLite 后端，批处理设计见 docs/storage-batching.md）。检索结果页与清除判定均可通过 `library/inject`、`library/purge`（或宿主工具调用日志）完整审计重建。"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    84,
+    69,
+    74
+   ],
+   [
+    "replace",
+    84,
+    85,
+    74,
+    75,
+    [
+     "|表面|参数 / 入口|说明|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    75,
+    76
+   ],
+   [
+    "replace",
+    86,
+    93,
+    76,
+    83,
+    [
+     "|`library_add`|`{ path, library, name?, background? }`|导入 `.md`/`.txt`/`.pdf`/`.docx`，返回 `documentId` 或后台 `jobId`|",
+     "|`library_remove`|`{ library, documentId }`|删除文档并执行清除验证探针|",
+     "|`library_list`|`{ library? }`|列出各库文档元数据（绝不含正文）|",
+     "|`library_search`|`{ query, library, topK?, inject?, citeHint? }`|混合检索返回 `[n]` 编号命中；`inject: true` 注入当前 agent|",
+     "|`library_cite_check`|`{ library, query, answer }`|逐条核验回答中的 `[n]` 引用|",
+     "|`library_diagnose`|`{ library }`|切片分布、近似重复、自检索与中段惩罚诊断|",
+     "|`/library [name]`|命令|每个知识库一行文档/切片摘要|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    112,
+    83,
+    102
+   ],
+   [
+    "replace",
+    112,
+    113,
+    102,
+    103,
+    [
+     "所有可调项均为 Schemastery `Config` 字段。以下为最常用的 10 项，全部 **21 组配置键**与 `cordis.patch.yml` 示例见 完整配置参考。"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    103,
+    104
+   ],
+   [
+    "replace",
+    114,
+    115,
+    104,
+    105,
+    [
+     "|键|默认值|含义|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    105,
+    106
+   ],
+   [
+    "replace",
+    116,
+    126,
+    106,
+    116,
+    [
+     "|`chunkSize`|`900`|滑窗切片大小（字符，≤ 4000）|",
+     "|`chunkOverlap`|`120`|相邻窗口重叠（须小于 `chunkSize`）|",
+     "|`maxFileBytes`|`5242880`|单文件大小上限，超限拒绝导入|",
+     "|`maxSyncChunks`|`360`|超过该切片数的导入自动转后台任务（需 `ctx.jobs` 与 agent owner）|",
+     "|`embedding.preset`|`custom`|`hash` / `ollama` / `openai` / `custom` 快捷预设|",
+     "|`embedding.provider`|`hash`|嵌入后端：`hash`（内置）、`command`、`ollama`、`openai`|",
+     "|`search.topK`|`8`|完整管线后返回的最终结果数|",
+     "|`search.fusion`|`rrf`|`rrf`（BM25 + 语义倒数排名融合）或 `weighted`（旧权重）|",
+     "|`search.minRelevance`|`0.15`|低于该相关性阈值的切片被过滤|",
+     "|`injection.enabled`|`true`|控制 `library_search` 注入开关（预算由 `injection.maxChars` 控制）|"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    131,
+    116,
+    121
+   ],
+   [
+    "replace",
+    131,
+    132,
+    121,
+    122,
+    [
+     "- **数据与审计**：文档路径与嵌入向量绝不进入会话日志；`library/inject` 与 `library/purge` 仅记录轻量审计元数据，受宿主事件门控保护（无信封旧宿主自动回退为 `tool/call` + `tool/result` 审计链）。详见 PRIVACY.md 与 SECURITY.md。"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    136,
+    122,
+    126
+   ],
+   [
+    "replace",
+    136,
+    137,
+    126,
+    127,
+    [
+     "|维度|说明|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    127,
+    128
+   ],
+   [
+    "replace",
+    138,
+    142,
+    128,
+    132,
+    [
+     "|**宿主版本**|DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 \\|\\|>=0.4.0-rc.1 <0.5.0-0`（历史 peer 范围见 docs/compatibility.md）|",
+     "|**Node.js**|`>=24.9.0 <25||>=26.13.1`（历史兼容 `^22.19.0 \\|\\|>=24.9.0`）|",
+     "|**存储后端**|任意宿主 `storage-domain` 后端（JSON 或 SQLite）|",
+     "|**模型依赖**|零模型依赖（默认确定性哈希嵌入，零下载）|"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    151,
+    132,
+    141
+   ],
+   [
+    "replace",
+    151,
+    152,
+    141,
+    142,
+    [
+     " 切片与嵌入存于宿主的 `dsh_library` 存储域（JSON/SQLite），文档路径与嵌入向量绝不进入会话日志。"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    142,
+    143
+   ],
+   [
+    "replace",
+    153,
+    154,
+    143,
+    144,
+    [
+     " 可以。默认确定性哈希嵌入零下载、零网络请求，需要更强语义时再切本地 Ollama 或外部子进程嵌入。"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    144,
+    145
+   ],
+   [
+    "replace",
+    155,
+    156,
+    145,
+    146,
+    [
+     " `library_remove` 会用被删内容的确定性签名探测剩余索引，有残留即如实报告，绝不假定成功。"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    146,
+    147
+   ],
+   [
+    "replace",
+    157,
+    158,
+    147,
+    148,
+    [
+     " 不会。所有工具均带 `library_` 前缀，命令为 `/library`，不注册任何 waterfall 监听器。"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    161,
+    148,
+    151
+   ],
+   [
+    "replace",
+    161,
+    163,
+    151,
+    153,
+    [
+     "- 社区分发与文档：Gitee 镜像 · dshfind 插件页 · OpenSSF Scorecard · DSH Market · 生态实测知识库",
+     "- PerryLink 完整插件家族目录见 插件家族列表（总数以 `dsh-kit/data/repos.json` 与 `dsh-family-catalog` 实时数据为准）。"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    172,
+    153,
+    162
+   ],
+   [
+    "replace",
+    172,
+    175,
+    162,
+    163,
+    [
+     "参见 CONTRIBUTING、SECURITY、PRIVACY 与 CHANGELOG。基于 Apache-2.0 协议开源。"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "ffc2c78ac710+2": {
+  "fn": "patrickschiller/openclockwork",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# OpenClockwork"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Website and demo guide · Install · Upgrade · Releases"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    5,
+    [
+     " OpenClockwork clock with a W-shaped hand"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    13,
+    5,
+    8
+   ],
+   [
+    "replace",
+    13,
+    16,
+    8,
+    11,
+    [
+     "See the website for the product tour,",
+     "FEATURES.md for the feature inventory and",
+     "ROADMAP.md for planned work."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    19,
+    11,
+    14
+   ],
+   [
+    "replace",
+    19,
+    20,
+    14,
+    15,
+    [
+     "Team HR can void an incorrect approval."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    22,
+    15,
+    17
+   ],
+   [
+    "replace",
+    22,
+    23,
+    17,
+    18,
+    [
+     "2.10.1 upgrade steps."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    26,
+    18,
+    21
+   ],
+   [
+    "replace",
+    26,
+    28,
+    21,
+    23,
+    [
+     "**Before starting the new containers**, verify the API and web image pair,",
+     "rehearse a complete encrypted restore and run the read-only preflight."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    31,
+    23,
+    26
+   ],
+   [
+    "replace",
+    31,
+    32,
+    26,
+    27,
+    [
+     "Release notes · Security controls and recovery · Encrypted files and backups"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    35,
+    27,
+    30
+   ],
+   [
+    "replace",
+    35,
+    36,
+    30,
+    31,
+    [
+     "For a **new** installation, use the Docker Compose guide."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    38,
+    31,
+    33
+   ],
+   [
+    "replace",
+    38,
+    40,
+    33,
+    35,
+    [
+     "if both are needed. See container operations",
+     "and switching modes."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    43,
+    35,
+    38
+   ],
+   [
+    "replace",
+    43,
+    45,
+    38,
+    40,
+    [
+     "Build the matching API and web images locally",
+     "or run the development stack."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    53,
+    40,
+    48
+   ],
+   [
+    "replace",
+    53,
+    56,
+    48,
+    51,
+    [
+     "- **Post-quantum cryptography: a reference for open-source projects** · Deutsch",
+     "- Verify a hybrid TLS connection · Terminal and audit operations (DE)",
+     "- iPad kiosk setup and troubleshooting (DE) · Report a security issue privately"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    51,
+    54
+   ],
+   [
+    "replace",
+    59,
+    60,
+    54,
+    55,
+    [
+     "Local setup and repository layout · API contract · Release process"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    65,
+    55,
+    60
+   ],
+   [
+    "replace",
+    65,
+    66,
+    60,
+    61,
+    [
+     "Email hello@openclockwork.com"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    79,
+    61,
+    74
+   ],
+   [
+    "replace",
+    79,
+    85,
+    74,
+    75,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    75,
+    76
+   ],
+   [
+    "replace",
+    86,
+    94,
+    76,
+    77,
+    [
+     "OpenClockwork is licensed under the Apache License 2.0. See"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "69339cf991cd+2": {
+  "fn": "aditya8242/omniscreen-agent",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    4,
+    [
+     " Local-first cross-device screen time intelligence for Windows, macOS, Linux, and Android. ",
+     " Exact timestamp interval union mathematics. Zero cloud telemetry. 100% open source."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    4,
+    5
+   ],
+   [
+    "replace",
+    7,
+    14,
+    5,
+    10,
+    [
+     " Latest Release",
+     " License: GPL-3.0",
+     " Build Status",
+     " Live Website",
+     " SHA-256 Checksums"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    10,
+    11
+   ],
+   [
+    "replace",
+    15,
+    24,
+    11,
+    18,
+    [
+     " Try the Interactive Overlap Calculator ",
+     " &nbsp;&middot;&nbsp;",
+     " Download Beta ",
+     " &nbsp;&middot;&nbsp;",
+     " Become a Beta Tester ",
+     " &nbsp;&middot;&nbsp;",
+     " Open Issues "
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    18,
+    19
+   ],
+   [
+    "replace",
+    25,
+    30,
+    19,
+    22,
+    [
+     " <a href=\"https://getomniscreen.vercel.app\">",
+     " OmniScreen combined screen time and overlap mathematics overview",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    22,
+    23
+   ],
+   [
+    "replace",
+    31,
+    38,
+    23,
+    26,
+    [
+     " <a href=\"https://alternativeto.net/software/omniscreen/about/?utm_source=badge&utm_medium=referral\" target=\"_blank\">",
+     " OmniScreen on AlternativeTo",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    26,
+    29
+   ],
+   [
+    "replace",
+    41,
+    50,
+    29,
+    36,
+    [
+     "|Capability|OmniScreen|ActivityWatch|RescueTime / Rize|Digital Wellbeing / OS|",
+     "|:---|:---|:---|:---|:---|",
+     "|**True Cross-Device Union** ($A \\cup B$)|Native LAN sync|Separate buckets|Cloud merge only|Siloed per device|",
+     "|**Attention Fragmentation** ($A \\cap B$)|Exact overlap math|No|No|No|",
+     "|**Desktop + Android Experience**|Built together|Android lags behind|Desktop-first SaaS|Single-OS only|",
+     "|**Data Ownership & Privacy**|100% Local SQLite|100% Local|Cloud subscription|Vendor-locked|",
+     "|**Weekly Usage Delta Reports**|Local Sunday digest|Manual inspection|Paywalled / naggy|Siloed mobile-only|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    66,
+    36,
+    52
+   ],
+   [
+    "delete",
+    66,
+    68,
+    52,
+    52
+   ],
+   [
+    "equal",
+    68,
+    70,
+    52,
+    54
+   ],
+   [
+    "replace",
+    70,
+    71,
+    54,
+    55,
+    [
+     "Pre-compiled standalone binaries are available directly on the **Latest GitHub Release** or on our **Official Website**:"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    55,
+    56
+   ],
+   [
+    "replace",
+    72,
+    77,
+    56,
+    61,
+    [
+     "|Platform|Download Link|Type|Notes|",
+     "|:---|:---|:---|:---|",
+     "|**Windows 10 / 11**|**OmniScreen-Windows-Beta.zip**|Portable ZIP (`--onedir`)|Weekly Report + Sunday Tray alert, Focus Score in Tray, CSV BOM/filter safety, keyboard shortcuts, 3m idle + sleep clamp|",
+     "|**Android 8.0 – 15**|**OmniScreenAgent-release.apk**|Signed APK|Background Wi-Fi auto-sync (`JobScheduler`), 1-tap `Share Reality Card`, Sunday Weekly Report, 4x2 Widget|",
+     "|**Checksums**|**checksums.txt**|SHA-256|Cryptographic integrity digests (`1ce147d1...` EXE, `d2c27b04...` APK)|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    61,
+    62
+   ],
+   [
+    "replace",
+    78,
+    79,
+    62,
+    63,
+    [
+     "> **Binary Verification (`v0.9.6-beta`):** Signed APK (`d2c27b04...`) is **`0 / 67` clean on VirusTotal**; Windows EXE (`1ce147d1...`) is **`67 / 70` on VirusTotal** with Microsoft WDSI submission `2ffb0cbe-3c70-4d10-b5e2-d5dadf1c0fa0` pending clearance (`v0.9.5` WDSI `3ad13939` cleared). Verify downloads against `checksums.txt`."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    63,
+    64
+   ],
+   [
+    "replace",
+    80,
+    81,
+    64,
+    65,
+    [
+     "**Install on Windows via Scoop (`aditya8242/scoop-omniscreen`):**"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    85,
+    65,
+    69
+   ],
+   [
+    "delete",
+    85,
+    87,
+    69,
+    69
+   ],
+   [
+    "equal",
+    87,
+    94,
+    69,
+    76
+   ],
+   [
+    "replace",
+    94,
+    118,
+    76,
+    77,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    124,
+    77,
+    83
+   ],
+   [
+    "delete",
+    124,
+    126,
+    83,
+    83
+   ],
+   [
+    "equal",
+    126,
+    137,
+    83,
+    94
+   ],
+   [
+    "replace",
+    137,
+    138,
+    94,
+    95,
+    [
+     "- **Portable / Source:** Run `OmniScreen.exe --uninstall` (or `python main.py --uninstall`, add `--purge-data` to wipe `%LOCALAPPDATA%\\OmniScreen`), or run `uninstall.bat`, then delete the extracted folder."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    142,
+    95,
+    99
+   ],
+   [
+    "replace",
+    142,
+    143,
+    99,
+    100,
+    [
+     " - On Android 13/14, if the system shows *Restricted setting*: Open phone **Settings &rarr; Apps &rarr; OmniScreen Agent &rarr; tap the 3 dots (top right) &rarr; Allow restricted settings**, enter your PIN, and grant Usage Access."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    146,
+    100,
+    103
+   ],
+   [
+    "delete",
+    146,
+    148,
+    103,
+    103
+   ],
+   [
+    "equal",
+    148,
+    167,
+    103,
+    122
+   ],
+   [
+    "replace",
+    167,
+    171,
+    122,
+    123,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    189,
+    123,
+    141
+   ],
+   [
+    "delete",
+    189,
+    191,
+    141,
+    141
+   ],
+   [
+    "equal",
+    191,
+    201,
+    141,
+    151
+   ],
+   [
+    "delete",
+    201,
+    203,
+    151,
+    151
+   ],
+   [
+    "equal",
+    203,
+    211,
+    151,
+    159
+   ],
+   [
+    "delete",
+    211,
+    213,
+    159,
+    159
+   ],
+   [
+    "equal",
+    213,
+    214,
+    159,
+    160
+   ],
+   [
+    "replace",
+    214,
+    238,
+    160,
+    161,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    241,
+    161,
+    164
+   ],
+   [
+    "replace",
+    241,
+    244,
+    164,
+    167,
+    [
+     "- **Multi-Device Testers:** Share setup logs or Windows/macOS/Linux/Android feedback in Issue #2 (Looking for Testers).",
+     "- **Starter Issues:** Pick up an open `good first issue` or Android Quick Settings tile work (#47).",
+     "- **Developers:** See `CONTRIBUTING.md` for local Python + Kotlin setup, `pytest tests/`, and pull request guidelines."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    247,
+    167,
+    170
+   ],
+   [
+    "delete",
+    247,
+    249,
+    170,
+    170
+   ],
+   [
+    "equal",
+    249,
+    250,
+    170,
+    171
+   ],
+   [
+    "replace",
+    250,
+    253,
+    171,
+    172,
+    [
+     "This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

@@ -4324,5 +4324,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c86de1713bbc": {
+  "identity": {
+   "one_liner": "自托管的 LangSmith Deployments 替代实现，基于 FastAPI 与 PostgreSQL 运行 LangGraph 代理后端。",
+   "review": "Aegra 是一个以 Apache 2.0 许可发布的代理后端服务，用于在自有基础设施上运行 LangGraph 代理，兼容 LangGraph SDK 与 Agent Chat UI、LangGraph Studio、CopilotKit 等客户端。它通过 PostgreSQL 存储检查点，用 Redis 实现任务队列与 SSE 发布订阅，支持 JWT/OAuth/Firebase 认证、定时任务、Webhook、pgvector 语义存储与 OpenTelemetry 追踪。安装需 Python 3.12+ 与 Docker/Podman，推荐通过 pip 安装 aegra-cli 初始化项目。",
+   "highlights": [
+    "兼容 LangGraph SDK，现有 LangGraph 代码无需修改即可连接运行",
+    "提供 SSE 流式输出（含 Agent Protocol v2 线程级流与断线重连事件重放）、human-in-the-loop 审批、定时任务与 Webhook 通知",
+    "基于 Redis 队列的 Worker 架构，单实例 30 个并发运行，支持多实例水平扩展与租约式崩溃恢复"
+   ],
+   "use_cases": [
+    "需要将 LangGraph 代理部署到自有服务器或私有基础设施的场景",
+    "需要自定义认证（JWT/OAuth/Firebase）与自有 PostgreSQL 数据存储的代理服务",
+    "通过 MCP 客户端（如 Claude Desktop、Cursor）将已部署代理作为工具调用，或向 Langfuse/Phoenix 等 OTLP 后端输出追踪数据"
+   ]
+  },
+  "sha": "c86de1713bbc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ec6395c7986": {
+  "identity": {
+   "one_liner": "DMR 用户数据库 BETA 版，每 30 分钟自动生成，覆盖多型号电台",
+   "review": "该项目提供 DMR 用户 ID 数据库的 BETA 版本，包含 322534 条记录，每 30 分钟自动重新生成，新注册的 DMR 用户会被自动加入。提供适用于 Ailunce HD1、Anytone、Tytera MD-380/390、MD-2017 及 Pi-Star 等不同设备格式的数据库文件，README 说明各格式在文件头和条目数上的差异，并给出在 Pi-Star 中通过修改 HostFilesUpdate.sh 替换下载源的配置步骤。与 verified 版本相比，BETA 版数据更新但可能不完整。适用于需要在电台显示屏和 Pi-Star 网页界面显示呼号数据的用户。",
+   "highlights": [
+    "数据库包含 322534 条记录，每 30 分钟自动生成一次",
+    "提供 Ailunce HD1、Anytone、Tytera MD-380/390、MD-2017 和 Pi-Star 多种设备格式",
+    "README 提供在 Pi-Star 中通过 SSH 修改脚本替换数据库下载源的操作步骤"
+   ],
+   "use_cases": [
+    "为 Anytone D868UV/D878UV 等电台导入最新 DMR 用户数据库",
+    "在 Pi-Star 热点中替换默认 DMRIds.dat 数据源以显示更多呼号",
+    "为 Ailunce HD1 或 Tytera MD-380/390 手动更新用户数据库文件"
+   ]
+  },
+  "sha": "9ec6395c7986",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d1830a0f6a5": {
+  "identity": {
+   "one_liner": "基于 Go 引擎的设备间文件夹直连同步工具，无云无账号",
+   "review": "Syncy 是一款在 Windows、macOS 和 Linux 之间点对点同步文件夹的开源工具，使用 Go 引擎和 Tauri 2 桌面应用，通过邀请码配对设备并建立加密直连。同步只传输文件变化部分，替换前保留旧版本。项目处于早期阶段，README 警告已知缺陷可能用旧版本覆盖新文件、已删除文件会恢复，需自行保留另一份文件副本。",
+   "highlights": [
+    "通过邀请码配对设备，建立端到端加密直连，无中间服务器，仅传输文件变化部分",
+    "文件替换前保留旧版本，应用内可查看并恢复最近十个历史版本；双端同时修改时保留两个副本",
+    "引擎（syncyd）可无窗口独立运行，通过 127.0.0.1:22068 的 HTTP 接口控制，使用 QUIC/TLS 1.3 与 Ed25519 设备密钥"
+   ],
+   "use_cases": [
+    "在本地网络内的多台电脑之间保持文件夹内容一致，不经云服务中转",
+    "在可开放路由器端口的设备之间通过互联网进行同步",
+    "以无窗口的 syncyd 引擎形式在无人值守环境中运行同步"
+   ]
+  },
+  "sha": "7d1830a0f6a5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d320866a65da": {
+  "identity": {
+   "one_liner": "自托管 Linux 与家庭网络安全监控，Rust 实现，默认只读",
+   "review": "SpudGuard 是用 Rust 编写的自托管入侵检测与安全监控系统，面向 Linux 主机和家庭网络。轻量传感器采集日志、audit、进程与文件信息，经双向 TLS 1.3 发送至本地管理端，事件存入 SQLite 并归组为可追溯的日常案例，在仅绑定 127.0.0.1 的 Web 面板中查看。无需云账户、订阅或 GPU；主动隔离功能默认关闭，需在管理员模式下显式开启。",
+   "highlights": [
+    "提供轻量 Linux 传感器（设计占用 32 MB 内存 / 0.5 CPU 核心），采集日志、journald、audit 规则、进程与文件变化，支持本地缓冲并报告缺口",
+    "管理端通过固定证书的双向 TLS 1.3 接收事件，存入 SQLite，生成关联原始记录的案例；支持 IPFIX/NetFlow v9、DNS/DoH/DoT 异常检测及本地 .mmdb 离线 IP 标注",
+    "可选接入云 API（38 个内置提供方）或本地模型（Ollama、llama.cpp、vLLM）作咨询性审查；AI 模型仅作建议，不能执行命令或批准隔离"
+   ],
+   "use_cases": [
+    "在自托管 Linux 服务器上部署端点监控，检测 SSH/sudo/登录异常、文件完整性变更与可疑命令活动",
+    "利用路由器流导出（UniFi、OPNsense、pfSense、MikroTik、OpenWrt 等）为家庭网络中 Windows、macOS 和 IoT 设备提供网络可见性",
+    "无外网依赖环境下的本地安全事件归档与事后审计（可选防篡改本地事件日志）"
+   ]
+  },
+  "sha": "d320866a65da",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5de36fc14731": {
+  "identity": {
+   "one_liner": "基于 E8/D4 格点编码的本地优先向量数据库与 KV 引擎",
+   "review": "Mycelium 将向量量化为紧凑的 E8/D4 编码存储，提供向量搜索、KV 存储和 SQL 方言（PostgreSQL/MySQL/SQLite 语法子集）。核心路径为 Python 与 Node 双端实现，通过带校验和的 MYCS3 快照在两端交换数据，无需中间服务。需 Python 3.11+ 或 Node 20+；压缩通道为有损量化，解码返回量化向量而非原始 float32。",
+   "highlights": [
+    "将向量量化为 E8/D4 紧凑编码，每个编码附带确定性解码器与误差预算，快照为带校验和的 MYCS3 格式，Python 与 Node 读写同一字节",
+    "单一 Collection API 覆盖本地、键分片、向量分片与便携句柄，支持载荷索引预过滤、批量搜索、扫描与计数",
+    "包含单写入者本地数据库（WAL、事务、分支、备份、单向本地复制）及可选 mycelium_ext 扩展包，提供 PostgreSQL/MySQL 线协议子集与 JSON HTTP 服务"
+   ],
+   "use_cases": [
+    "需要在 Python 与 Node/浏览器之间以文件形式交换向量数据的本地应用",
+    "希望控制存储字节数并接受量化误差的嵌入向量存储与相似性检索",
+    "单机自动化/Agent 场景：通过确定性 CLI 命令、稳定标识符与显式退出码驱动数据库操作"
+   ]
+  },
+  "sha": "5de36fc14731",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b1a7e670a78": {
+  "identity": {
+   "one_liner": "桌面应用，为多个 AI 编码代理提供共享长期记忆与 API 密钥管理",
+   "review": "memrc 是一个开源、本地优先的桌面应用，为 Claude Code、Codex、Gemini CLI 等本机 AI 编码代理提供同一份持久化长期记忆和统一的密钥管理。数据存储在本机 SQLite 数据库，通过 hooks 和 skill 连接各工具，会话启动只注入记忆标题以控制上下文占用。连接通过每工具一个开关完成，关闭即恢复原设置。支持 macOS 13+ 和 Windows，可运行 memrc-server 与团队共享选定仓库的记忆与密钥。密钥以 AES-256-GCM 加密存储并记录每次使用；AI 读取的记忆会进入对话发送给其提供商。",
+   "highlights": [
+    "支持 Claude Code、Codex、Gemini CLI 和 Antigravity（实验性），通过 hooks 与 skill 连接，无需设置 MCP 服务器",
+    "记忆与密钥存储在本机 SQLite 数据库（~/.memrc/memrc.db），密钥使用 AES-256-GCM 加密，主密钥单独存放",
+    "会话启动仅注入记忆标题（上限约 8,000 token），记忆正文按需读取；密钥每次使用记录工具、日期、项目与用途，可一键替换并查找旧密钥残留文件"
+   ],
+   "use_cases": [
+    "同时使用多个 AI 编码工具，希望规则、决策和教训在所有代理间共享而无需重复说明",
+    "需要在本机集中管理 AI 工具使用的 API 密钥，追踪使用记录并安全替换",
+    "团队希望在自己运行的服务器上共享指定仓库的记忆与密钥，其余数据留在各自电脑"
+   ]
+  },
+  "sha": "9b1a7e670a78",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

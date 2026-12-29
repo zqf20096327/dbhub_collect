@@ -4171,5 +4171,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "46867712c330": {
+  "identity": {
+   "one_liner": "基于 Java Swing 的 SQL Server 到 MySQL 单向数据库同步工具",
+   "review": "WeSync 是用 Java Swing 编写的桌面数据库同步工具，实现从 SQL Server 向 MySQL 的单向数据传输，通过 CSV 快照差异比较和自定义 SQL 映射规则对数据进行转换加工。项目状态为历史项目，采用 Java 8 与 Maven 构建，无正式 Releases 版本，依赖兼容性未重新验证，适合用于学习源码结构而非生产环境。",
+   "highlights": [
+    "支持 SQL Server 到 MySQL 单向同步，通过 CSV 快照差异比较并执行目标库 SQL",
+    "支持不同表名、字段和表结构间的映射，可通过 SQL 和映射规则对数据加工转换",
+    "包含同步时间调度界面、SQL 流水日志及备份、事务回滚与快照恢复逻辑"
+   ],
+   "use_cases": [
+    "学习 Java Swing 桌面应用的数据库同步实现源码",
+    "在隔离测试环境中试验 SQL Server 到 MySQL 的单向数据传输流程",
+    "参考其快照差异、字段映射与备份恢复机制进行二次扩展"
+   ]
+  },
+  "sha": "46867712c330",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "424e58c13ddf": {
+  "identity": {
+   "one_liner": "本地优先的以色列家庭理财应用，同步18家银行与信用卡数据",
+   "review": "Penny 是面向以色列家庭的本地优先记账应用，每日从18家银行和信用卡公司拉取交易，自动识别以色列商户并分类，提供预算、未来扣款预测、养老金/投资余额与36个计算器。界面希伯来语优先（RTL），支持英语。数据存本地 PostgreSQL，银行密码以 AES-256-GCM 加密。注意：银行同步处于 beta，桌面版 v3 目前仅支持 CSV 导入；许可证为 MIT 加一个 PolyForm-NC 的抓取组件。",
+   "highlights": [
+    "每日同步18家以色列银行和信用卡交易，不支持的机构可导入 Excel/CSV 文件",
+    "包含分类预算、未来扣款预测、8家养老金/投资机构余额与管理费对比、36个计算器（房贷、积分等）",
+    "Docker 部署提供全部功能，支持家庭网络手机访问、Telegram 提醒、MCP 服务器连接 AI 代理（默认只读）"
+   ],
+   "use_cases": [
+    "以色列家庭整合多银行、多信用卡账单与养老金账户的统一视图",
+    "对云服务敏感、希望财务数据保留在本地或自建服务器的用户",
+    "需要按类别做预算并预测月底余额的家庭财务管理"
+   ]
+  },
+  "sha": "424e58c13ddf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c2f4a2f790cd": {
+  "identity": {
+   "one_liner": "基于 Java Swing 与 MySQL 的大学数据桌面管理系统",
+   "review": "这是一个用于管理大学数据的桌面应用，使用 Java Swing 构建界面、MySQL 存储数据，涵盖学生、教师、宿舍和课表信息。使用者需自备 JDK 11+、MySQL 服务器，并按 README 中的数据库结构图自行建表——仓库不含 SQL 脚本；数据库连接信息需写入 DBConnection.java，且仅支持 localhost:3306。项目采用 BSD 3-Clause 许可证，可用 Apache Ant 或 NetBeans 构建运行。",
+   "highlights": [
+    "使用 Java Swing 实现桌面图形界面，以 MySQL 作为数据库",
+    "管理范围包含学生、教师、宿舍和课表数据",
+    "通过 Apache Ant 构建 jar 包运行，需自行按结构图创建数据表"
+   ],
+   "use_cases": [
+    "需要本地桌面端录入和维护大学基本数据的场景",
+    "Java Swing 桌面应用开发的学习与参考",
+    "作为数据库课程相关实践的基础代码"
+   ]
+  },
+  "sha": "c2f4a2f790cd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f03c710ed8c": {
+  "identity": {
+   "one_liner": "基于 SQLite 与 redb 的嵌入式双时态声明图存储，支持层叠事实、向量召回与推理",
+   "review": "Tiramemsu 是一个以 Rust 编写的嵌入式图数据库库，将每条事实作为带 id 的行存储，使事实可承载来源、置信度与信念等层叠元数据，并记录事务时间与有效时间。通过 PyPI、npm 和 crates.io 发布，面向需要可追溯记忆的 AI 智能体开发者。无网络服务器，运行于 rusqlite、浏览器 WASM SQLite，并有实验性 redb 后端；事实不可删除，遗忘通过撤回实现。",
+   "highlights": [
+    "每条事实带独立 id，可嵌套承载来源、置信度与信念层，撤回或更正事实时层会随之撤回或重放",
+    "双时态模型记录事务时间与有效时间，提供 now、as_of、history、valid_at 等视图；SQLite 触发器在文件内部拒绝 DELETE 与二次修改",
+    "支持 SPARQL 1.1 与 openCypher 查询同一存储，附向量检索、FTS5 文本召回、N3/Datalog/ELPI 推理等可选功能，以及检查点与写时复制分支"
+   ],
+   "use_cases": [
+    "需要记录事实来源、置信度并支持事后更正的智能体记忆系统",
+    "需要按任意时间点查询或保留完整变更历史的知识图谱应用",
+    "需要在同一文件内结合图、向量与文本检索，并在浏览器 WASM 中运行的应用"
+   ]
+  },
+  "sha": "1f03c710ed8c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc9b2af0597a": {
+  "identity": {
+   "one_liner": "三层混合 AI Agent 执行框架，通过 MCP 结合云模型、本地 LLM 与 SQLite 降低云端 token 消耗",
+   "review": "VieForge 是一个基于 MCP 协议的 Python 工具（3.10+，核心仅用标准库），把 AI 编码代理的工作分为三层：云端模型负责架构与代码审查，本地 Python/SQLite/Ollama 承担检查点、去重、日志裁剪与短上下文批量任务，重推理交给隔离的 GPU 子进程或设上限的付费 API。它面向使用 Claude Code、Cursor、Cline 等编码代理、且批量任务量较大的开发者；README 自述其能力边界：超过 8K 上下文的编码任务建议仍由云端模型完成，低频轻量使用不产生节省。",
+   "highlights": [
+    "三层架构：云端代理（Tier 1）、本地 stdlib+SQLite WAL+Ollama（Tier 2）、隔离 GPU 子进程或带 --dry-run 与美元上限的付费 API（Tier 3）",
+    "提供 SQLite WAL 检查点恢复、SHA-256 去重、纯 Python 日志压缩（README 实测 389 行日志压缩至 -91%）及 <4K 上下文批量任务的本地 7B–8B 模型卸载",
+    "通过 vieforge install-skill 生成 Antigravity、Claude Code、Cursor、Windsurf、Cline、Copilot、Codex CLI 等工具的 SKILL/AGENTS.md 与 MCP 配置，并用 OS 文件锁实现多项目并发安全"
+   ],
+   "use_cases": [
+    "每日处理较多 CI/测试日志与调试输出的交互式编码工作流，需要日志裁剪与中断任务恢复",
+    "小上下文（<4K）的批量文档分类、JSON 结构化提取等可卸载到本地模型的流水线任务",
+    "单机同时运行多个 AI 代理项目工作区，需要跨工作区的并发锁与 GPU 独占管理"
+   ]
+  },
+  "sha": "bc9b2af0597a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a37b42ab4c8": {
+  "identity": {
+   "one_liner": "OliviaDB 的 Homebrew tap 仓库，用于通过 brew 安装发布二进制。",
+   "review": "该仓库是 OliviaDB 的 Homebrew tap。OliviaDB 定位为面向 agentic enterprise 的数据库，业务应用与 AI agent 运行于同一事务数据。README 提供三条安装命令：tap 后执行 brew trust --formula（Homebrew 7 及以上）再安装。安装内容包含 oliviadb、oliviadb-server、oliviadb-sql-server、oliviadb-mcp、oliviadb-lsp 等二进制，以及 DL/I 库及其头文件，支持 macOS 与 Linux（arm64/x86_64）。",
+   "highlights": [
+    "提供 oliviadb、oliviadb-server、oliviadb-sql-server、oliviadb-mcp、oliviadb-lsp 五个二进制的 Homebrew 安装",
+    "同时安装 DL/I 库及其头文件",
+    "支持 macOS 和 Linux 的 arm64 与 x86_64 架构"
+   ],
+   "use_cases": [
+    "在 macOS/Linux 上用 Homebrew 安装或更新 OliviaDB",
+    "需要 oliviadb-mcp 或 oliviadb-lsp 等配套工具的本地开发环境",
+    "使用 DL/I 库及头文件的构建场景"
+   ]
+  },
+  "sha": "2a37b42ab4c8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "110b25cf2b14": {
+  "identity": {
+   "one_liner": "自托管的家庭/小团体共享购物清单，输入文本自动匹配图标",
+   "review": "nexbasket 是一个自托管的共享购物清单应用，面向家庭或小团体用户，可作为 Bring 的替代方案。它识别输入行中的数量、单位和商店（如“2l Hafermilch @Lidl”），内置约 90 个德英双语条目图标，未知词汇赋图标后对全服务器生效。支持多列表、实时同步、统计、REST API 与 MCP 接口（默认关闭）。通过 Docker 部署，端口 8740，首个账号需日志中的 setup code，许 AGPL-3.0。",
+   "highlights": [
+    "内置约 90 个条目、13 个部门，支持德语和英语，可识别复数、复合词、乱序词与拼写错误，并从同一行解析数量、单位和商店",
+    "提供 /api/v1 REST API 与 /api/mcp MCP 接口，密钥可设只读或读写并可限定列表，默认关闭需管理员开启",
+    "支持多列表共享、变更实时同步到所有打开的设备、账户系统（邀请、passkey、OpenID Connect）、备份与统计功能"
+   ],
+   "use_cases": [
+    "家庭或小团体成员共享购物清单并在购物时实时勾选条目",
+    "通过 Home Assistant、脚本或 AI 工具经 API/MCP 读写购物清单",
+    "自托管部署替代商业购物清单应用，数据保存在自己服务器上"
+   ]
+  },
+  "sha": "110b25cf2b14",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

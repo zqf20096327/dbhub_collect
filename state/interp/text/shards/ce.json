@@ -4395,5 +4395,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6a20eb4a801b": {
+  "identity": {
+   "one_liner": "本地优先的视频知识库，将视频转录为带时间轴原文并支持混合检索问答。",
+   "review": "ViNote 是一个 MIT 许可的开源自托管应用，用于把 B 站、YouTube、抖音视频或本地音视频文件转成带时间轴的原文，并生成 AI 总结、知识卡片与思维导图。它面向把视频当学习资料的个人用户与自托管团队；转录使用 faster-whisper/FunASR 等本地引擎，检索采用 BM25 与向量（pgvector）两路 RRF 融合，回答标注来源视频和时间点。1.x 数据结构与 2.0 不兼容，升级需重新导入；抖音直播间链接暂不支持。",
+   "highlights": [
+    "支持 B 站（含分 P 整套课程）、YouTube、抖音链接及本地文件导入，有平台字幕时直接使用字幕，无字幕时运行本地语音识别",
+    "提供 BM25 + 向量混合检索的跨视频知识问答，索引涵盖原文、卡片、导图节点、摘录和历史问答，回答标注来源时间点",
+    "转录过程中生成带时间点笔记，转录结束后自动生成知识卡片（含间隔复习）和三层思维导图，节点可绑定时间点回放"
+   ],
+   "use_cases": [
+    "将整套视频课程导入后按集生成总结、卡片和导图，用于复习和检索",
+    "跨视频提问并依据检索到的原文回答，逐条定位到来源视频的具体时间点",
+    "自托管部署（Docker 或本地脚本），数据存储在本机 temp/ 目录，可选 PostgreSQL + pgvector"
+   ]
+  },
+  "sha": "6a20eb4a801b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8d3e1ad0e4e": {
+  "identity": {
+   "one_liner": "面向 Convex 应用的编码代理技能集，通过 npx 安装 14 个 SKILL.md",
+   "review": "builder-skills 提供 14 个用于驱动编码代理的技能，覆盖工作流（任务规划、changelog 同步、git 安全）、编码、安全检查与写作四类，作者为 Wayne Sutton。它不教授 Convex API 本身，而是聚焦周边流程，适合用 Claude Code、Codex、Cursor、OpenCode 等工具开发 Convex 应用的开发者，通过 npx builder-skills 按项目交互式安装。",
+   "highlights": [
+    "通过 `npx builder-skills` 交互式安装，可自动识别项目中的代理文件夹，支持 `--target` 指定 claude/codex/cursor/opencode 等目标，`--link` 以符号链接方式安装",
+    "包含 sec-check（内置密钥扫描脚本，覆盖泄露密钥、无鉴权公开函数、未签名 webhook 等）和 lapis-sec-check（设备应用审查，输出 Hold/Needs verification/Ready 结论）两类安全技能",
+    "wrap 技能仅读取本地日志（无网络调用）生成 PNG/Markdown/HTML 卡片；pr-evidence 生成 PR 前后对比图，默认不自动发布"
+   ],
+   "use_cases": [
+    "使用 Claude Code、Codex、Cursor 等代理工具开发 Convex 应用，需要任务清单、PRD、changelog 等流程化工作流",
+    "部署前、仓库开源前或 AI 生成代码后进行安全检查，扫描泄露密钥与鉴权缺失",
+    "为 issue 或 PR 生成运行页面的截图证据板，或按日期范围汇总 AI 编码会话卡片"
+   ]
+  },
+  "sha": "b8d3e1ad0e4e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c75b82115bc7": {
+  "identity": {
+   "one_liner": "面向 Windows 的轻量 SQL Server 本地查询工具，单窗口内连接实例并运行查询",
+   "review": "SQL Server Management Express 是一款 MIT 许可的 Windows 10/11 桌面工具，用于连接本地 SQL Server 实例并运行查询。功能包含多查询标签、对象资源管理器、结果网格直接编辑、执行计划面板、查询历史与 CSV 导出。README 以一位物流公司数据库管理员的使用访谈呈现工作流程，并注明该工具与微软无关。",
+   "highlights": [
+    "在单个窗口内提供查询标签、对象资源管理器、结果网格、执行计划面板与查询历史",
+    "每个标签页可设置默认连接实例，并支持将结果网格导出为 CSV",
+    "采用 MIT 许可，面向 Windows 10/11"
+   ],
+   "use_cases": [
+    "对本地 SQL Server 实例执行 SELECT 查询、检查表结构与列信息",
+    "通过结果网格直接编辑单元格修改记录，并导出 CSV 报表",
+    "借助执行计划面板查看表扫描情况、通过查询历史找回未保存的语句"
+   ]
+  },
+  "sha": "c75b82115bc7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3592140cac8": {
+  "identity": {
+   "one_liner": "自托管控制面板，基于 Docker Swarm 与 Traefik 部署应用和数据库",
+   "review": "Opsifier 是一个开源自托管控制面板，通过 Web 界面在用户自己的服务器上部署应用和数据库，底层由 Docker Swarm 运行工作负载、Traefik 路由流量，期望状态存于 SQLite。支持多服务器管理、五种数据库、定时备份与整机恢复。要求 Ubuntu/Debian、至少 2 GB 内存。目前处于 1.0 之前阶段，版本更新可能改变行为。",
+   "highlights": [
+    "支持从 Docker 镜像、Git 仓库、GitHub、内联 Dockerfile 或上传归档部署应用，含 Compose 堆栈与三十多个模板",
+    "管理 Postgres、MySQL、MariaDB、MongoDB、Redis，支持定时备份到本地磁盘、SFTP、S3、Dropbox、Google Drive",
+    "提供 Traefik 驱动的 HTTPS 域名、双因素认证、API 密钥、命令行与 MCP server"
+   ],
+   "use_cases": [
+    "在自有服务器上通过 Web 界面部署和管理应用与数据库",
+    "管理多台服务器，并在其间迁移项目或服务",
+    "为数据库和整机配置定时备份与恢复流程"
+   ]
+  },
+  "sha": "b3592140cac8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "126b5216d400": {
+  "identity": {
+   "one_liner": "自托管 PaaS 平台，单个 Go 二进制配合 Docker 实现应用与数据库部署管理。",
+   "review": "Aven 是一个可在自有服务器运行的自托管部署平台，通过单一仪表盘部署应用并连接 Postgres、Redis 数据库，运行于 Docker 之上，不依赖 Kubernetes。部署来源支持 Git 仓库、Docker 镜像、Compose 文件或本地目录，并提供部署历史回滚、HTTP API、GraphQL 与权限管理。项目处于早期阶段，升级前需备份数据和加密密钥。",
+   "highlights": [
+    "支持从 Git 仓库、Docker 镜像、Compose 文件或本地目录部署应用，运行于 Docker，无需 Kubernetes",
+    "在同一仪表盘中连接 Postgres 或 Redis，并为域名配置 HTTPS",
+    "提供部署历史回滚、构建与运行时日志、HTTP API、GraphQL 及权限机制"
+   ],
+   "use_cases": [
+    "在自有 Linux（amd64/arm64、systemd + Docker）服务器上自托管部署平台",
+    "通过仪表盘统一管理应用部署、数据库连接与 HTTPS 域名",
+    "Homelab 或私有服务器场景下从 Git 仓库、Docker 镜像或 Compose 文件部署服务"
+   ]
+  },
+  "sha": "126b5216d400",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4291,5 +4291,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8251ed8eb305": {
+  "identity": {
+   "one_liner": "基于 GraphJin 引擎的组织级 AI 代理，通过 MCP 连接数据库、API、文件和代码",
+   "review": "DeepORG（前身为 GraphJin）是一个 AI 代理，用于以自然语言查询和修改企业内部的数据库、数据仓库、API、文件与源代码。底层引擎将查询编译为单条数据库查询，并根据访问规则控制权限，默认变更需人工批准。支持通过 MCP 供 Claude Code 等客户端调用，底层引擎亦提供 Go 库。",
+   "highlights": [
+    "将自然语言查询编译为单条数据库查询，编译器可作为 Go 库嵌入",
+    "依据访问规则限制代理可见和可修改的数据范围，变更默认等待用户批准",
+    "提供 MCP 接口，可接入 Claude Code 等客户端；支持 PostgreSQL、MySQL、SQLite、MongoDB、Oracle、SQL Server、Snowflake、BigQuery、Cassandra、S3、GCS 及本地文件"
+   ],
+   "use_cases": [
+    "以自然语言查询公司数据库和数据仓库中的数据",
+    "通过 MCP 将组织数据接入 Claude Code 等客户端的代理流程",
+    "基于自身系统生成任务，用于评测或训练代理"
+   ]
+  },
+  "sha": "8251ed8eb305",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1037d4e2cc0b": {
+  "identity": {
+   "one_liner": "检查 Rails 模型与数据库 Schema 不一致问题的 Ruby gem 审计工具",
+   "review": "DatabaseConsistency 是一个 Ruby gem，用于检测 ActiveRecord 模型与数据库 Schema 之间的不一致问题，如缺失的空值约束、外键、索引、验证器等，覆盖二十余种检查器并提供自动修正。仅支持 ActiveRecord，数据库限 SQLite3、PostgreSQL 和 MySQL，需加入 Gemfile 的 development 组后通过 bundle exec 运行。",
+   "highlights": [
+    "提供二十余项检查器，覆盖空值约束、外键、索引、枚举类型、主键类型等模型与 Schema 的不一致场景",
+    "支持自动修正、TODO 文件慢启动、自定义检查器及 JSON 审计输出",
+    "支持 SQLite3、PostgreSQL、MySQL 三种数据库，目前仅支持 ActiveRecord"
+   ],
+   "use_cases": [
+    "Rails 项目中审计 ActiveRecord 模型定义与数据库 Schema 的匹配情况",
+    "持续集成流程中以 JSON 输出形式纳入一致性检查",
+    "遗留代码库逐步引入检查时使用 TODO 文件做慢启动"
+   ]
+  },
+  "sha": "1037d4e2cc0b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "36940d1a4061": {
+  "identity": {
+   "one_liner": "通过 Kubernetes CRD 声明式部署与运维 MariaDB 的 Operator。",
+   "review": "该项目是一个 Kubernetes Operator，通过自定义资源（CRD）以声明式方式部署和管理 MariaDB 服务器，面向需要在 Kubernetes 上运行 MariaDB 的运维与开发团队。它支持异步复制、Galera 同步多主、跨集群复制等多种高可用拓扑，集成 MaxScale 代理、备份恢复、TLS 证书管理与 Prometheus 监控。安装可通过 Helm、OLM 或静态清单。注意限制：仅兼容官方 MariaDB 镜像，要求 MariaDB ≥ 10.6、Kubernetes ≥ 1.31，升级时不可跳过中间版本。",
+   "highlights": [
+    "支持多种高可用拓扑：异步复制、Galera 同步多主及跨集群复制",
+    "提供物理备份（mariadb-backup/VolumeSnapshots）与逻辑备份（mariadb-dump），支持 S3、Azure Blob、PVC 等多种存储类型，并支持基于二进制日志归档的时间点恢复",
+    "集成 cert-manager 证书管理、prometheus-operator 监控，并可声明式管理 users、grants 等 SQL 资源"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上以声明式方式部署、扩缩和升级 MariaDB 服务器",
+    "需要备份调度、加密、保留策略及时间点恢复的数据库运维场景",
+    "多区域部署、灾备与零停机蓝绿升级的多集群管理"
+   ]
+  },
+  "sha": "36940d1a4061",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "806624d5d220": {
+  "identity": {
+   "one_liner": "基于PostgreSQL/PostGIS的CityGML 3.0三维城市模型地理数据库",
+   "review": "3DCityDB V5是在PostgreSQL/PostGIS上存储和管理三维城市模型的数据库模式，将OGC CityGML 3.0概念模型映射为关系表，几何对象直接使用PostGIS数据类型存储。配套citydb-tool支持CityGML/CityJSON导入导出与版本升降级，citydb-3dtiler可生成3D Tiles。要求PostgreSQL>=15且PostGIS>=3.3，提供SQL脚本安装和Docker镜像，采用Apache 2.0许可证。",
+   "highlights": [
+    "支持CityGML 3.0、2.0和1.0版本，包含ADE扩展、多级LOD、外观纹理材质与DTM地形建模",
+    "几何对象直接映射到PostGIS数据类型（Solid、MultiSurface、TIN等），支持SQL空间查询及QGIS/ArcGIS直连",
+    "提供citydb-tool导入导出工具与citydb-3dtiler生成3D Tiles（v1.0/v1.1）"
+   ],
+   "use_cases": [
+    "存储和管理语义三维城市模型，如城市数字孪生底座数据层",
+    "需要SQL空间查询语义3D建筑数据并通过GIS软件直接访问的场景",
+    "批量导入导出CityGML/CityJSON数据集并在导入时升级或导出时降级CityGML版本"
+   ]
+  },
+  "sha": "806624d5d220",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f89d8aa19d3": {
+  "identity": {
+   "one_liner": "自托管代理管理面板，单镜像集成 NestJS API、React 界面与 TCP 代理引擎",
+   "review": "UHQ Panel OS 是由 Bloume SAS 维护的开源（MIT）自托管代理运营平台，以单个 Docker 镜像提供 NestJS REST API（PostgreSQL/Prisma）、React/Vite/Tailwind 管理面板和 TCP 代理引擎（HTTP+CONNECT，端口 990）。面向代理服务运营者，通过插件系统扩展商店、工单、节点等功能，支持法语和英语。",
+   "highlights": [
+    "单 Docker 镜像包含 NestJS API、React 管理面板、TCP 代理引擎及插件系统，发布 amd64/arm64 镜像",
+    "代理账户支持配额、带宽限制、线程限制、到期时间、国家过滤和 IP 白名单；池可接入 OpenVPN、WireGuard、V2Ray 等链路",
+    "提供 11 个官方免费插件（钱包、订单、分析、工单、节点等），从面板一键启用；支持本地/S3 备份与 Discord/Slack/邮件告警"
+   ],
+   "use_cases": [
+    "自托管管理和监控代理池（含 VPN 链路与自有 VPS 节点），配置轮换与粘性会话",
+    "通过订单与钱包插件搭建代理服务的销售与交付流程（Stripe/PayPal/加密货币支付）",
+    "部署代理面板并配套公共状态页、审计日志与 2FA 等安全机制"
+   ]
+  },
+  "sha": "8f89d8aa19d3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34d360676fdf": {
+  "identity": {
+   "one_liner": "本地优先的 SQLite 数据库管理工具，提供 GUI 查询编辑、API 与 CLI 访问",
+   "review": "SQLite Hub 是一个本地优先的 SQLite 数据库管理应用，用于浏览、编辑、查询、备份和导出数据库文件，数据在本机处理不上传云端。面向需要检查本地 SQLite 文件的开发者，提供结构图、行编辑、SQL 编辑器、类型生成等功能，并可通过 CLI 与本地 API 自动化操作。可通过 Homebrew 或 npm 安装。",
+   "highlights": [
+    "提供表格浏览、电子表格式 Sheets 视图、SQL 编辑器与关系结构图",
+    "可从表结构生成 TypeScript、Rust、Kotlin、Swift、Go 类型，并支持 CLI 与本地 API 调用",
+    "支持导出 CSV、TSV、Markdown、JSON、Parquet 格式，以及本地备份与只读模式"
+   ],
+   "use_cases": [
+    "检查、编辑本地 SQLite 数据文件中的行与表结构",
+    "从数据库 schema 生成多语言应用类型代码",
+    "通过 CLI 或 API 自动化查询、类型生成与备份流程"
+   ]
+  },
+  "sha": "34d360676fdf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4bd7d1817117": {
+  "identity": {
+   "one_liner": "基于NATS在Postgres与边缘本地数据库间双向同步的本地优先引擎",
+   "review": "ZeBridge由服务端桥接组件和客户端库组成，在每个设备上维护PostgreSQL的本地副本，离线时将写入排队于outbox，重连后经NATS提交，由PostgreSQL裁决写入结果并处理冲突。客户端按租户隔离数据，支持SQLite、PGlite、DuckDB等本地存储。后端仅需实现登录并通过SQL函数签发一次性邀请码，无需自建写入或同步接口。",
+   "highlights": [
+    "客户端库提供query、mutate、request、ingest接口，分别用于读取本地副本、提交写入、查询远程响应服务和保留查询结果",
+    "写入按设备排序：默认等待同设备前序未决写入的裁决，支持after指定依赖写入、independent声明无依赖写入",
+    "桥接以最多8条并行通道向PostgreSQL应用写入，邀请码为一次性，设备凭据由库自动续期"
+   ],
+   "use_cases": [
+    "多租户B2B运营类应用，如外勤、车队、库站等团队在弱网或断网环境下持续作业",
+    "浏览器端本地优先应用，页面直接查询设备本地副本并展示租户隔离数据",
+    "需通过同一NATS连接调用路由、分析等远程响应服务并将结果保留在本地的应用"
+   ]
+  },
+  "sha": "4bd7d1817117",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0790cdbd2435": {
+  "identity": {
+   "one_liner": "本地优先的桌面观影与语言沉浸学习中心，基于 Tauri v2 与 Python/FastAPI sidecar",
+   "review": "Aiyori Hub 是一款本地优先的桌面应用，用于观看动画、电影与剧集，配备双语字幕和沉浸学习工具，并通过局域网移动端 PWA 遥控播放。它采用 Tauri v2 外壳加本地 Python/FastAPI sidecar，数据存于 SQLite（WAL 模式），无需账号和付费 API。安装方式包括 Windows/Linux/macOS 安装包、Docker 无头部署或从源码运行（需 Python 3.12、Node.js 20+）。浏览器播放与 SRS 同步需配套的浏览器扩展。",
+   "highlights": [
+    "支持双语字幕沉浸学习模式，包括语境查词、跟读控制、暂停时才显示翻译的防剧透模式，以及 Anki TSV/Markdown 导出的 SRS 词句同步",
+    "提供局域网移动端遥控 PWA，经二维码或 6 位配对码连接，通过 WebRTC 最高 1080p 串流视频并实时同步字幕",
+    "支持可选的 AniList OAuth 双向进度同步、统一插件管理（Anime 索引器与 Stremio addon）、FFmpeg/HLS 按需媒体流与外挂播放器（mpv/VLC/MPC-HC）"
+   ],
+   "use_cases": [
+    "用双语字幕观看动画并做沉浸式语言学习，生词和例句可同步到浏览器扩展并导出 Anki",
+    "本地整理和播放电影/剧集库，支持扫描、元数据匹配、放送日历和跳过 OP/ED",
+    "在局域网内用手机作为遥控器浏览 Crunchyroll 目录、切换音轨/字幕并控制桌面端播放"
+   ]
+  },
+  "sha": "0790cdbd2435",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

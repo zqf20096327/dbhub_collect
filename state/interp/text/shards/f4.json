@@ -4317,5 +4317,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2d059e73cbaa": {
+  "identity": {
+   "one_liner": "面向印尼中小企业的开源会计应用，内置税务合规与薪资模块",
+   "review": "Balaka 是面向印尼中小企业的开源会计应用，技术栈为 Spring Boot 4.2 + Thymeleaf（HTMX/Alpine.js）+ PostgreSQL，需 Java 25 与支持 Testcontainers 的容器运行时。功能覆盖会计核算、PPN/PPh 税务合规（e-Faktur、e-Bupot）、含 BPJS 的薪资、固定资产折旧、库存与简单生产。以 Apache 2.0 许可发布，提供印尼语用户手册等文档。",
+   "highlights": [
+    "支持印尼税务合规：PPN、PPh 21/23/4(2)、e-Faktur、e-Bupot 及 SPT Tahunan 导出",
+    "包含会计核算、薪资（BPJS 与自动 PPh 21 计算）、固定资产折旧、库存与 BOM 生产模块",
+    "采用 AES-256-GCM 加密、审计日志、RBAC，并集成 CodeQL、OWASP ZAP 等安全测试工具链"
+   ],
+   "use_cases": [
+    "印尼中小企业日常会计核算、开票与银行对账",
+    "需要计算 PPh 21、BPJS 及定期薪资发放的薪资管理",
+    "含 BOM 与生产订单的餐饮、制造类企业库存与生产管理"
+   ]
+  },
+  "sha": "2d059e73cbaa",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b98385d5819b": {
+  "identity": {
+   "one_liner": "市政垃圾治理平台：YOLO11s 检测加双角色核证闭环的操作系统",
+   "review": "SafaiOS 是一个面向市政场景的开源垃圾事件治理框架，供市民、清运司机与市政管理员三类角色使用。它用 YOLO11s 模型对垃圾照片做检测与五类材质分类，事件经分派、清理、前后照片证据、市民或管理员核证后闭环，并发放 Safai Coins 积分。状态变更由服务端执行，客户端仅作展示层；全部 16 张表启用 RLS，含追加式审计日志。技术栈为 Python 3.11、PyTorch、FastAPI、PostgreSQL 17/Supabase。",
+   "highlights": [
+    "内置 YOLO11s 检测引擎，在 768px 分辨率下识别塑料瓶、塑料袋、纸类、玻璃、金属五类材质，训练数据集含 10000+ 张标注图片",
+    "实现双角色工作量证明核证流程：司机提交前后照片证据，由报告市民核验，7 天未响应则升级至市政管理员复核，并禁止清理者自我核验",
+    "数据库基于 PostgreSQL 17/Supabase，16 张公共表全部启用行级安全（RLS），含幂等键约束的积分账本与追加式审计日志"
+   ],
+   "use_cases": [
+    "市政部门需要将市民上报的垃圾堆放事件分派给清运车队并追踪处置闭环",
+    "需要以照片证据和多方核验方式记录清理完成情况、防止未清理即关闭工单的流程管理",
+    "面向市民、司机、管理员的多角色举报与激励系统（含积分发放）的搭建参考"
+   ]
+  },
+  "sha": "b98385d5819b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c60786a0b19": {
+  "identity": {
+   "one_liner": "Go 编写的网络设备发现与登记系统，单二进制内嵌 SvelteKit 前端，SNMP/ICMP/TCP/HTTP 探测，输出 Prometheus 指标。",
+   "review": "MiBee Steward 用于局域网设备的发现、识别与登记，通过 ICMP、TCP、SNMP v1/v2c/v3、HTTP 等主动探测推断设备品牌与型号，并将资产状态以 Prometheus 指标和 HTTP SD 暴露，告警与可视化交给 Alertmanager/Grafana。后端 Go + Chi + SQLite（CGO-free），前端 SvelteKit 5 经 go:embed 嵌入，构成单二进制部署。可在 config 中设置初始管理员密码；数据备份与恢复由内置子命令完成，无需宿主机安装 sqlite3。",
+   "highlights": [
+    "支持多协议探测（SNMP v1/v2c/v3、ICMP、TCP、HTTP、RTSP、ONVIF、mDNS），v2 网络扫描器采用插件式五层架构，可识别 SSH/HTTP/SNMP/Prometheus/node_exporter 等服务并推断设备类型与品牌",
+    "提供设备配置备份（定时 SSH 拉取 running-config、版本化存储、两版本 diff）、TLS 证书链采集、MAC 厂商（OUI）推断、L2 拓扑发现，以及 device_added/changed/lost 等变更事件与 SSE 实时流",
+    "包含基于角色的 RBAC（admin/operator/viewer）加按网络的授权范围、JWT 与 TOTP 2FA、webhook/邮件事件通知，以及可选的分布式 agent 跨网段发现；指标暴露于 /metrics，服务发现位于 /sd"
+   ],
+   "use_cases": [
+    "对网络和 IoT 资产进行 CMDB 式登记：自动发现设备、按协议指纹识别品牌型号并跟踪变更历史",
+    "无 Alertmanager/Grafana 栈的轻量场景：用内置事件通知实现设备失联邮件、webhook 告警",
+    "多网段/MSP 环境：部署 Rust agent 在远程局域网发现设备，经 HTTPS 上报中心并按网络授权隔离租户"
+   ]
+  },
+  "sha": "9c60786a0b19",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "79d7b3e68fb8": {
+  "identity": {
+   "one_liner": "本地优先个人知识库 CLI，混合 FTS+pgvector 搜索与实体图谱，经 MCP 供 AI 代理查询",
+   "review": "Second Brain 是一个本地运行的命令行知识库，用 Postgres+pgvector 存储笔记、PDF、转录、Slack、Gmail 等文档，提供混合检索、GraphRAG 实体图谱和本地 LLM 富化，并内置 MCP 服务器供任意 AI 代理查询。支持 pipx 安装、三种 setup profile，需 Docker 与 Python 3.11+；Ollama 嵌入为可选依赖。",
+   "highlights": [
+    "提供混合搜索（FTS+pgvector 向量）、`brain recall` 按令牌预算返回带 [N] 引用的原文段落，以及 `brain ask` 多跳问答",
+    "内置 `brain-mcp` MCP 服务器，任何支持 shell 或 MCP 的 AI 代理可查询语料；CLI 支持 `--json` 机器可读输出",
+    "数据完全本地运行，可用 Ollama 嵌入与富化，无需云端 API 密钥；`brain ui` 提供仅绑定回环地址的本地 Web 界面"
+   ],
+   "use_cases": [
+    "将 Markdown 笔记、会议/通话转录、Slack、Gmail 等集中入库，供个人或 AI 代理混合检索",
+    "在 Claude Code/Claude Desktop 等代理环境中注册 MCP 服务器，从对话中直接查询个人语料",
+    "用 `brain brief`/`resurface`/`review weekly` 做每日摘要与旧笔记回顾（需相应 profile）"
+   ]
+  },
+  "sha": "79d7b3e68fb8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "003c9fc8e806": {
+  "identity": {
+   "one_liner": "通过内省 TiDB 活跃 schema 自动生成 GraphQL API 的 SQL-first 服务器。",
+   "review": "TiDB GraphQL 面向需要为 TiDB 数据库快速提供 API 的团队，通过内省线上 schema 生成 GraphQL 接口。项目标注为实验性，提供 Docker Compose 多场景部署（本地演示、Kubernetes、远程数据库、OIDC 角色认证、OpenTelemetry），支持 @asOf 时间旅行查询的集成测试，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "从活跃数据库 schema 内省生成 GraphQL API，服务端口 8080，TiDB 端口 4000",
+    "提供多种 Compose 部署场景：quickstart、k8s-quickstart、remote-db、oidc-roles、otel 等",
+    "开发工作流基于 just，包含单元测试与启动一次性 TiDB 容器的集成测试（含 @asOf 查询覆盖）"
+   ],
+   "use_cases": [
+    "为已有 TiDB 数据库实例快速搭建 GraphQL 查询接口（remote-db 场景）",
+    "在 Kubernetes 上通过 TiDB Operator 运行带 GraphQL 服务的演示环境",
+    "本地测试 OIDC/JWKS 角色认证或 OpenTelemetry 集成"
+   ]
+  },
+  "sha": "003c9fc8e806",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

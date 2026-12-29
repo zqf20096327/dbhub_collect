@@ -4828,5 +4828,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "da8fbb81f134": {
+  "identity": {
+   "one_liner": "本地 MCP 编排工具，为 AI 编码客户端提供限定检索、9 个专家代理与 SQLite FTS5 技能索引",
+   "review": "Konoha 是运行在本地的 MCP 工具平台，通过 60 个 MCP 工具让 Cursor、Claude Code、Codex 等 8 个 AI 编码客户端检索代码索引、按需加载专家指南，而非替换模型本身。基于 LangGraph 状态机与 SQLite FTS5 索引，每次查找只读取所需行并返回文件行号。要求 Node.js ≥ 24.0.0，通过 npm 全局安装，`konoha init` 生成 `~/.konoha/` 并写入客户端配置备份。60–90% 的上下文节省仅指限定检索，不含整会话计费。",
+   "highlights": [
+    "提供 60 个 MCP 工具和 9 个专家代理，只读检索返回精确文件路径与行号",
+    "使用 SQLite FTS5 建立本地技能索引，按任务加载对应的专家指南",
+    "内置跨 8 个客户端的密钥防护规则，阻止读取 .env、SSH 私钥等敏感文件，并拦截破坏性 shell/git 命令"
+   ],
+   "use_cases": [
+    "在大型项目中让 AI 助手定位登录、配置等代码位置而不整读文件",
+    "前端或安全规则按需加载，避免在每个新会话重复粘贴项目规范",
+    "运行本地 Playwright 测试并获取 trace 与截图路径；安全审查场景可使用只读的 @akatsuki Blue Mode 做事后量子加密就绪度检查"
+   ]
+  },
+  "sha": "da8fbb81f134",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f27233c18ffd": {
+  "identity": {
+   "one_liner": "可自托管的 AI 原生学习平台，从问题澄清到复习闭环",
+   "review": "WenFlow 是一个可自托管的开源 AI 学习平台，不设预置课程，从用户想解决的具体问题出发，经目标澄清、路径规划、带白板的回合式课堂教学，并以 FSRS-6 遗忘曲线安排复习、按日追踪学习负荷。技术栈为 Vue3 + Node.js + SQLite 双库，内置多模型网关、资料库检索与可观测管理后台，适合希望围绕自身问题构建学习环境或研究多 Agent 教学编排的开发者。",
+   "highlights": [
+    "包含目标澄清、阶段路径、回合式课堂与白板、FSRS-6 复习调度及负荷/疲劳追踪的完整学习流程",
+    "统一 OpenAI 兼容模型网关，支持对话/向量/重排三类模型槽位、学习者自有 Key（BYOK）与基于资料库的向量检索引用",
+    "提供 /admin 管理后台与虚拟学习者实验室，涵盖 Token 成本、Agent 执行链路、Prompt A/B 实验与跨日仿真"
+   ],
+   "use_cases": [
+    "自托管一个围绕个人具体问题推进的 AI 学习环境",
+    "为团队或平台搭建可配置专题包与资料池的教学系统",
+    "参考其多 Agent 教学编排、学习者状态建模与仿真评测实现进行二次开发"
+   ]
+  },
+  "sha": "f27233c18ffd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6160cba0fc2": {
+  "identity": {
+   "one_liner": "基于 Node.js、Express 和 SQLite 的 IPTV 管理面板，聚合多个源生成自定义播放列表。",
+   "review": "IPTV-Manager 是一个用 Node.js、Express 和 SQLite 构建的 Web 管理面板，用于导入 M3U 和 Xtream 源、映射分类并生成个人播放列表，同时同步 EPG 电视指南。官方声明其为教育项目，本身不包含任何频道或订阅，仅限接入有权使用的服务。支持 Docker Compose 和 Debian/Ubuntu systemd 两种部署方式，界面提供英德法希四种语言。",
+   "highlights": [
+    "支持导入 M3U 和 Xtream 源，可按小时、每日或每周计划目录同步，并支持账号池分配流媒体",
+    "提供 EPG 电子节目指南刷新与频道名匹配，可在时间线和播放器中显示当前节目",
+    "包含 IP 规则、速率限制、地区限制等访问控制，使用 JWT 会话和 Helmet 安全头"
+   ],
+   "use_cases": [
+    "自托管场景下集中管理多个 IPTV 源的目录与分类",
+    "为家庭或局域网用户分配带连接数限制的个性化播放列表",
+    "通过 Docker Compose 或 systemd 在 Debian/Ubuntu 服务器上部署带 EPG 的播放面板"
+   ]
+  },
+  "sha": "f6160cba0fc2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a13fed42335": {
+  "identity": {
+   "one_liner": "基于eBPF追踪PostgreSQL查询优化过程中所有候选计划的工具",
+   "review": "pg_plan_alternatives 通过 eBPF 挂载 PostgreSQL 规划过程，输出 EXPLAIN 不显示的候选计划及其启动/总成本估计，并以 [CHOSEN] 标注最终选中计划。包含命令行追踪器和 visualize_plan_graph 可视化脚本。需要 root 权限、PostgreSQL DWARF 调试信息，支持 PostgreSQL 17/18/19；README 标明为早期原型，不建议生产使用。",
+   "highlights": [
+    "捕获规划期间所有候选执行路径，含启动成本、总成本、行数估计及选中标记",
+    "从 PostgreSQL 的 DWARF 调试信息自动解析规划器结构体偏移与枚举（如 JoinType、NodeTag）",
+    "支持 JSON 输出及 visualize_plan_graph 生成交互式/SVG 图形，可通过 --db-url 解析 OID 为表名"
+   ],
+   "use_cases": [
+    "查看优化器在 SELECT、WHERE 过滤、ORDER BY、聚合及 JOIN 场景下考虑过的计划路径与成本",
+    "生成候选计划图可视化以核对 EXPLAIN 输出与追踪结果",
+    "对生产构建（附调试符号包）的 PostgreSQL 17–19 进行查询规划追踪实验"
+   ]
+  },
+  "sha": "6a13fed42335",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

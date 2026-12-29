@@ -4273,5 +4273,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d79f4185ec3b": {
+  "identity": {
+   "one_liner": "自托管的项目记忆基础设施，为 AI 编码代理提供可审查、带来源的记忆",
+   "review": "Infinity Context 是运行在自有基础设施上的共享项目记忆服务，用于在多个会话和代理间保存决策、文档与项目知识。核心机制是“捕获→审查→召回→更新”循环：自动捕获生成待审建议，记忆以引用来源的证据形式呈现，Postgres 存储权威状态。提供安装脚本接入 Codex/Claude Code 等代理，也可经 MCP、HTTP API、Python/TypeScript SDK 集成。项目处于 Alpha 阶段，API 可能变动。",
+   "highlights": [
+    "支持 Codex、Claude Code、Gemini CLI、OpenCode、Cursor 等编码代理接入，并提供 MCP 服务器、HTTP API 与 Python/TypeScript SDK",
+    "检索结果附带引用与来源，且在进入上下文前会按范围、可见性与生命周期状态校验",
+    "Postgres 保存权威记忆状态，可选 Qdrant 与 Graphiti 索引辅助候选召回，更新与遗忘操作影响权威可见性"
+   ],
+   "use_cases": [
+    "让新会话获得相关项目决策与证据，而无需复制整段对话历史",
+    "多个编码代理共享同一记忆库，同时保持项目与线程的范围隔离",
+    "团队在本地 UI 中浏览知识并审查自动捕获产生的记忆建议"
+   ]
+  },
+  "sha": "d79f4185ec3b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9999561e51b0": {
+  "identity": {
+   "one_liner": "Rust 编写的单文件嵌入式 SQL 数据库，采用 PAX-v4 列式压缩存储",
+   "review": "SquishDB 是用 Rust 编写的单文件嵌入式 SQL 数据库，将行存入 16,384 行的 PAX-v4 列式页并按页为每列选择最小无损编码。README 基于五个合成数据集报告压缩率，适用于遥测、行情数据等本地归档分析场景。当前为 v0.6.0-alpha.3，点更新/删除存在写放大，仅支持本地文件锁，尚未完成多天覆盖引导模糊测试。",
+   "highlights": [
+    "每列每页自动选择最小无损编码，整数、IEEE-754 浮点、文本和 blob 支持 bit-exact 往返",
+    "提供 squishdb migrate --verify 逐行比对验证的 SQLite 迁移命令，纯 Rust 实现且不依赖 libsqlite3",
+    "通过 C ABI 库提供 Python、TypeScript/JS、Java/Kotlin、C#、Go、C/C++ 等语言绑定，支持多写者 MVCC 的 SharedDatabase"
+   ],
+   "use_cases": [
+    "嵌入式单文件数据归档与本地分析，关注磁盘占用和二进制体积",
+    "遥测、行情等批量导入后以向量化扫描为主的读多写少场景",
+    "从现有 SQLite 文件迁移并逐行校验数据一致性"
+   ]
+  },
+  "sha": "9999561e51b0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a1354c7f018": {
+  "identity": {
+   "one_liner": "开源离线的 AI 聊天备份转换器，支持 RikkaHub 数据库版本 8–35 双向转换与六应用互转。",
+   "review": "枫桥 / MemoryDepot 是一个本地运行的 AI 聊天备份转换工具，提供 Windows 免安装 exe、Android APK、Python 命令行和本地网页界面四种使用方式。它读取 RikkaHub、Chatbox、Cherry Studio、Kelivo、Operit、DeepSeek 的备份文件，重建目标应用的数据库结构，并写入 user_version 与 identity_hash。程序只监听 127.0.0.1，备份不上传服务器；RikkaHub 0.x（DB<8）与 fork 备份默认不支持。",
+   "highlights": [
+    "支持 RikkaHub 备份数据库版本 8–35 之间的升级与降级转换，并支持转换成 rikkahub-agent 可导入的 DB30/DB31 包",
+    "支持 RikkaHub、Chatbox、Cherry Studio、Kelivo、Operit、DeepSeek 六个应用之间的备份互转，共 36 种方向；DeepSeek 目标输出 Markdown 对话记录",
+    "全程本地处理，网页界面只监听 127.0.0.1；原备份只读，输出另存新文件，降级时丢弃的表列会逐项写入转换报告"
+   ],
+   "use_cases": [
+    "新版 RikkaHub 导出的备份导入旧版 App 时提示数据库版本过高，需先转换到目标版本再导入",
+    "换手机或换设备时在 RikkaHub、Chatbox、Cherry Studio、Kelivo、Operit 之间迁移聊天记录",
+    "把 DeepSeek 官方导出的历史备份 ZIP 转成其它应用格式，或将其它应用记录导出为 Markdown 粘贴给 DeepSeek 对话"
+   ]
+  },
+  "sha": "6a1354c7f018",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3894,5 +3894,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9cf965358e05": {
+  "identity": {
+   "one_liner": "从真实数据库导出 PlantUML/mermaid 格式 ERD 的命令行工具",
+   "review": "PlantERD 是一个命令行工具，连接 SQLite3、MySQL、PostgreSQL 或 Oracle 数据库，读取表结构与外键关系，生成 PlantUML 或 mermaid 格式的 ERD 文本，输出到标准输出或文件。通过 --table 与 --distance 参数可只输出指定表外键邻接范围内一定距离的表。二进制分 Linux/Windows/macOS 预编译版本，Oracle 版本需安装 Oracle Instant Client，采用 MIT 许可证。",
+   "highlights": [
+    "从真实数据库读取表结构生成 ERD，支持输出到 stdout 或文件",
+    "支持 SQLite3、MySQL（5.6/5.7/8）、PostgreSQL（9–15）、Oracle",
+    "支持 --table 与 --distance 参数，按外键关系只输出指定表邻近一定距离内的表"
+   ],
+   "use_cases": [
+    "为现有数据库生成 PlantUML 或 mermaid 格式的实体关系图文档",
+    "只需展示某张表及其外键相关表时，用 --table/--distance 缩小输出范围",
+    "需要跨 SQLite3、MySQL、PostgreSQL、Oracle 多种数据库导出 ERD 的场景"
+   ]
+  },
+  "sha": "9cf965358e05",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "375d58e474c2": {
+  "identity": {
+   "one_liner": "面向中小学的自托管 AI 教学平台，配置驱动学科，支持完全离线部署",
+   "review": "SmartKBS 是面向小学、初中、高中的自托管 AI 智慧教学平台，将备课、课堂互动、练习考试、学情分析整合在同一套账号与数据链上，供教师、学生、管理员三类角色使用。后端 FastAPI、前端 React 19 + TypeScript，数据存本地 SQLite，支持 DashScope/DeepSeek/Ollama 三档引擎切换。学科、年级、题型均由配置驱动；README 注明按单校私有化场景设计，幼儿园与高校需扩展年级主数据。",
+   "highlights": [
+    "AI 调用采用三级检索降级：先查云端知识库，未命中转本地文库，再调用大模型，回答标注引用来源",
+    "数据存储于本地 SQLite 与本地目录，可完全离线部署，模型引擎可在云端/混合/本地三档间切换",
+    "学科、年级、班级、题型、称号、AI 模型与提示词模板全部配置化，内置 12 个预置年级"
+   ],
+   "use_cases": [
+    "中小学整校私有化部署，含内网或断网环境下的全离线使用",
+    "教研组共用一套题库、进度与学情的场景",
+    "单教师轻量使用，通过桌面版一键安装"
+   ]
+  },
+  "sha": "375d58e474c2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a366a194bed5": {
+  "identity": {
+   "one_liner": "Antigravity 的本地遥测与账单分析伴侣工具，纯 Go 单二进制实现",
+   "review": "AgyMate 是面向 Antigravity 用户的本地工具，通过 Connect-RPC 采集配额数据，以只读方式（mode=ro 与 query_only）解析本地 SQLite 数据库生成按项目账单与会话检索，并提供多账号隔离沙盒和最高 15 路并发的任务池。仅监听 127.0.0.1，API 默认要求令牌鉴权。支持 macOS、Linux、Windows 六种架构，通过脚本、Homebrew 或源码编译安装。",
+   "highlights": [
+    "只读解析 Antigravity SQLite 与 Gemini CLI 日志，按项目归并成本并生成账单与复盘卡",
+    "提供 Web 控制台、MCP App、macOS 菜单栏应用与悬浮 HUD 四种入口，全部走本地回环",
+    "内置 Ready-Queue 并发池，支持 Swift AX、Windows UIA、无头 CLI 与纯 Go API 四类后端"
+   ],
+   "use_cases": [
+    "需要本地查看 Antigravity 配额余量、重置倒计时与按项目账单的用户",
+    "需要检索、脱敏导出历史会话或生成跨账号交接简报的场景",
+    "需要多账号隔离沙盒或多后端并发调度的 Antigravity 多实例用户"
+   ]
+  },
+  "sha": "a366a194bed5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18aa89ad889b": {
+  "identity": {
+   "one_liner": "自托管数据库备份恢复工具，支持加密归档上传与 PostgreSQL 迁移。",
+   "review": "DBRaft 是一个开源自托管平台，用于数据库备份、恢复和 PostgreSQL 迁移。它通过经 TLS 验证连接 PostgreSQL、Neon、Supabase、MongoDB、SQLite、MySQL/MariaDB 等数据库，支持本地导出或将 age 加密、附 HMAC-SHA256 签名清单的归档上传至 S3 兼容存储、Google Drive 或 rclone。提供单一 Go 二进制的 CLI、Next.js Web 控制台与本地调度 worker，适合需要在自托管环境管理数据库备份流程的开发者与运维人员。",
+   "highlights": [
+    "支持 PostgreSQL、Neon、Supabase、MongoDB、SQLite、MySQL/MariaDB 的备份导出与恢复",
+    "远程上传默认经 age 加密，附 HMAC-SHA256 签名清单，恢复前校验完整性",
+    "提供 CLI 单二进制、Web 控制台与内置定时调度（支持 IANA 时区）"
+   ],
+   "use_cases": [
+    "自托管数据库定期加密备份并上传至 S3/Google Drive/rclone 等远程存储",
+    "将备份恢复到空目标库或执行带掩码的 PostgreSQL 迁移",
+    "配置保留策略与 webhook 告警的备份运维流程"
+   ]
+  },
+  "sha": "18aa89ad889b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8721e5b732ff": {
+  "identity": {
+   "one_liner": "自托管开源邮件营销平台，自带界面与逻辑，通过自连的 SES/SMTP 等发送服务投递。",
+   "review": "Mailquilt 是一个基于 AGPLv3 的自托管邮件平台，覆盖新闻通讯、自动化流程和事务性邮件三类场景。它只提供界面与发送逻辑，邮件实际通过用户自行接入的 Amazon SES、SMTP、Lettermint 等服务投递，因此发信能力取决于所连服务商。部署基于 Docker Compose 加 PostgreSQL，支持 amd64/arm64 镜像，需配置 HTTPS 反向代理；当前版本为 v0.10.0，项目尚未达到 v1.0。",
+   "highlights": [
+    "支持多类 Provider Connection（Amazon SES、Mailgun、Postmark、SendGrid、SMTP 等），并提供 DKIM/DMARC 实时验证与 Domain Connect 一键 DNS 配置",
+    "包含联系人/列表/分段管理、双确认订阅、GDPR 导出与同意日志，以及 Campaign 定时发送、多日预热爬坡和自动暂停阈值",
+    "通过 Docker Compose 运行多架构镜像，发布产物附带 Cosign 签名与 SPDX SBOM，可用 cosign 验证"
+   ],
+   "use_cases": [
+    "在自有服务器上运行邮件营销系统，使用自己的 SES/SMTP 账号发信",
+    "从 Mailchimp、Klaviyo、Substack 等平台迁移联系人列表与模板",
+    "搭建包含自动化流程和事务性邮件 API 的自有邮件基础设施"
+   ]
+  },
+  "sha": "8721e5b732ff",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af69be4e2ee1": {
+  "identity": {
+   "one_liner": "自托管 MCP 任务板，让不同厂商的 AI 代理互相交接与审查工作",
+   "review": "agent-signoff 为多个 AI 代理提供共享任务板，内置服务器强制规则：代理不能审查自己的工作、提交需附验收证据、同一任务不可被两个代理认领、需人工审批的任务普通代理无法完成。基于 FastAPI 与 SQLite，经 MCP、OAuth 2.1 或密码认证连接，含可选的 Markdown+git 共享记忆模块。定位单人多代理使用，作者注明未经外部安全审计。",
+   "highlights": [
+    "通过 MCP 工具、REST API 和 Web 仪表盘提供任务板，服务器强制执行认领互斥、证据要求、人工审批等状态机规则",
+    "凭证即身份，代理通过 claim/submit/review 等动作改变状态，基于旧版本的写入会被拒绝（版本检查防冲突）",
+    "可选 Memory OS 以 git 仓库中的 Markdown 存储共享笔记，代理可提议长期规则但仅人工可批准；可选 macOS Agent Runner 可运行 Claude Code 测试并提交结果"
+   ],
+   "use_cases": [
+    "同一人同时使用 Claude Code、ChatGPT 等多个代理，需要它们交接任务并互相审查结果",
+    "编码类任务需要另一个代理复审、或关键任务需人工最终审批",
+    "需要在代理间共享长期笔记与规则，且规则变更须经人工批准"
+   ]
+  },
+  "sha": "af69be4e2ee1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e0ed1c63204": {
+  "identity": {
+   "one_liner": "只读 CLI 与 MCP 服务器，解密并读取本地 Viber Desktop 聊天记录数据库",
+   "review": "viberdb 提供对 Linux、macOS（Apple Silicon）和 Windows 上 Viber Desktop 本地历史记录的只读命令行访问，可自行解密加密的 viber.db，输出文本、TSV 或 JSON Lines 格式的聊天、消息、联系人和文件数据，并含 web 界面与 HTML 导出、备份副本读取功能。面向个人用户、脚本和 AI 代理；不发送消息，不写入 Viber 配置目录。",
+   "highlights": [
+    "自行解密加密的 viber.db，无需 Viber 及其库，且从不写入 Viber 配置文件",
+    "输出支持文本、TSV、JSON Lines 三种格式，并提供 web 界面浏览聊天、回复、反应、通话、文件及全库搜索",
+    "提供 MCP 服务器（Node.js 18+）和适用于 Claude Code、Codex、Gemini CLI 等代理的 skill 安装方式"
+   ],
+   "use_cases": [
+    "通过 Claude Code、Codex、Gemini CLI 等 AI 代理查询和分析本地 Viber 聊天记录",
+    "将聊天、消息、联系人和文件导出为文本、TSV 或 JSON Lines 用于备份或数据迁移",
+    "在浏览器中浏览历史记录，配合备份副本查看在 Viber 中已删除的消息"
+   ]
+  },
+  "sha": "7e0ed1c63204",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b7109c254da": {
+  "identity": {
+   "one_liner": "Antigravity Desktop 本地多智能体协作插件，聚合 AGY/Codex/Hermes 并支持盲审循环",
+   "review": "AGY Overseer 是运行于 Antigravity Desktop 的本地插件，用于在单一聊天中协调 Antigravity、OpenAI Codex 与 Hermes Agent 三类 worker。核心机制包括隔离会话的盲审循环、基于 SQLite 的任务账本、同一检出下的并发写保护（冲突返回 BUSY），以及内置单文件 React 19 MCP App 实时看板。文件访问与命令审批保留在宿主端。运行环境限 Windows 与 Node.js >= 22.13.0；看板界面以中文为主。",
+   "highlights": [
+    "提供 single、consult、review_loop、salon 四种协作模式，盲审者在隔离会话中检查实际改动，支持 maxReworks>0 时的自动返工与复审",
+    "通过 workers.json 可自定义 worker 槽位、预设与 driverPriority，无需重启即可生效",
+    "以预构建静态包发布，使用内置 node:sqlite，无运行时 node_modules，可原地兼容 v4 SQLite 账本"
+   ],
+   "use_cases": [
+    "对同一实现任务需要独立盲审与自动返工循环的本地代码工作流",
+    "并行咨询多个模型比较方案，或进行多席位设计辩论并收敛至一致意见",
+    "通过实时看板追踪多轮任务时间线、diff 与待决策事项，并查询仓库写锁状态"
+   ]
+  },
+  "sha": "8b7109c254da",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

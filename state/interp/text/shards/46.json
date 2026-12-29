@@ -3771,5 +3771,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c6199c32574b": {
+  "identity": {
+   "one_liner": "开源本体平台，将领域 schema 编译为带治理的数字孪生系统",
+   "review": "Open Foundry 用 GraphQL SDL 加语义指令的 ODL 模式定义对象、动作与权限，据此生成 GraphQL/REST API，并强制所有写入走「验证→授权→同意→前置条件→事务执行→审计」的动作流水线，不提供通用增删改路径。面向需要运营数字孪生与数据治理的团队，通过领域包组合建模。项目处于 pre-1.0，未经独立安全审计。",
+   "highlights": [
+    "从单一 schema 生成 GraphQL（含订阅、过滤、聚合）与 REST API，并随发布 OpenAPI、GraphQL SDL、AsyncAPI 契约",
+    "基于 OpenFGA 的关系型授权与按角色的字段级脱敏，所有变更经动作流水线处理并记录版本历史与审计",
+    "存储通过 SPI 抽象，生产用 PostgreSQL + Apache AGE，测试用内存实现，两者通过同一一致性测试；附 Helm chart、OpenTelemetry 与 Prometheus 集成"
+   ],
+   "use_cases": [
+    "以 schema 驱动方式构建运营数字孪生原型或受控试点",
+    "通过领域包（AML、供应链、NHS Acute 等自带模型）快速搭建特定行业部署",
+    "需要关系型授权、审计记录与 API 治理强制机制的场景评估（生产模式启用真实 enforcement）"
+   ]
+  },
+  "sha": "c6199c32574b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e4672946473": {
+  "identity": {
+   "one_liner": "Go 单二进制自托管网页分析与应用监控服务，数据存自有 PostgreSQL。",
+   "review": "Supermetry 是一个 Apache-2.0 的开源自托管服务器，提供无 Cookie 的网页分析（访客、页面浏览、转化、漏斗、热图等）与应用监控（兼容 Sentry SDK 报错、OpenTelemetry 日志与追踪）。部署仅需一个 Go 二进制加 PostgreSQL，支持 Docker 安装脚本、备份恢复命令与 REST API。访客计数用约 48 小时后删除的每日随机盐，不存 IP。",
+   "highlights": [
+    "单一 Go 二进制加 PostgreSQL 运行，无需 Redis，内置备份与恢复命令",
+    "无 Cookie、不做指纹识别、不存储访客 IP，尊重 Do Not Track 与 Global Privacy Control",
+    "支持未经修改的 Sentry SDK 接入，以及 OpenTelemetry 的日志、指标与追踪"
+   ],
+   "use_cases": [
+    "需要自托管且不使用 Cookie 的网站流量统计",
+    "用 Sentry SDK 采集错误并希望数据存放在自有数据库的应用团队",
+    "从 Google Analytics、Plausible、Matomo 等工具迁移历史数据的场景"
+   ]
+  },
+  "sha": "5e4672946473",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e1b2560a9df": {
+  "identity": {
+   "one_liner": "面向封闭网络的 CLI 优先 UEBA 平台，用确定性引擎评分并以 LangGraph 路由运行模式",
+   "review": "Watchtower 是一个 Python 编写的 UEBA 平台，通过只读连接器（文件日志、Elasticsearch、Wazuh 等）采集内部用户与实体行为，规范化后学习基线，并由策略、基线、反馈、关联、严重度等确定性引擎评分，产出告警或静默发现。面向私有内网部署，通过 Typer 构建的 wt CLI 操作，SQLite 持久化，LLM 仅限解释类任务且为可选组件。",
+   "highlights": [
+    "提供 learn、run、hybrid 三种运行模式，经 LangGraph 路由并用 SQLite 做检查点持久化",
+    "评分由确定性引擎完成，LLM 仅用于解释、映射、摘要和草稿生成，全部提供者不可用时以 fail-open 方式继续运行",
+    "连接器严格只读，不执行自动处置、阻断、主机隔离或用户锁定"
+   ],
+   "use_cases": [
+    "在无法访问外部云服务的私有内网中监控用户与实体行为并生成可解释告警",
+    "先以 learn 模式静默构建用户、部门、角色、资产、时间窗基线（默认 45 天窗口），再切换到生产告警",
+    "接入 Elasticsearch、Wazuh、应用审计日志等只读数据源进行异常行为检测与案例管理"
+   ]
+  },
+  "sha": "8e1b2560a9df",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aecb4d3e9982": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮应用：单 Docker 容器加 SQLite，无需注册账号。",
+   "review": "Brewlab 面向家庭冲煮者，提供配方与计时器、粉磨刻度换算、库存、冲煮日志和图表统计，以及每周咖啡发现板。数据存于本地 SQLite，通过 docker compose 部署；默认关闭登录，需在设置中开启，且适合部署在家庭网络或 VPN 之后。配方与器具库以 JSON 数据文件形式外置。",
+   "highlights": [
+    "基于器具各自研磨范围的位置映射实现不同磨豆机间的刻度换算，范围数据附引用来源；配方模板以范围内位置存储，可渲染到用户的磨豆机",
+    "支持导入、导出与分享 CoffeeJSON 格式的咖啡豆与配方，可读取链接、二维码或 .json/.coffeejson 文件",
+    "器具维护提醒支持浏览器推送与自建邮件服务器通知；服务器不可达时设备本地暂存冲煮记录并在恢复后同步"
+   ],
+   "use_cases": [
+    "用 Docker 在家中服务器上记录冲煮参数、评分与器具库存的个人或家庭成员",
+    "在多台磨豆机之间按冲煮方法换算研磨刻度，或将外来配方模板适配到自己的磨豆机",
+    "扫描或导入含 CoffeeJSON 的链接/二维码，把咖啡豆与配方加入库存并按过滤器耗材余量管理"
+   ]
+  },
+  "sha": "aecb4d3e9982",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4a6ae9ee3a0": {
+  "identity": {
+   "one_liner": "本地优先的开源任务/习惯管理应用，SQLite 存储并内置受限 AI 代理与可选 VPS 同步",
+   "review": "TickLite 是 MIT 协议的本地优先任务、笔记、番茄钟、习惯与分析管理器，提供 Windows（Tauri v2 + Rust + Svelte 5）与 Android（Kotlin + Tauri v2）客户端，README 将其定位为 TickTick 替代品。数据本地存于 SQLite WAL + FTS5，可完全离线运行；AI 代理采用 Proposal-First Diff 并硬编码禁止 11 类删除操作，支持一键回滚。同步需自建 VPS，最多支持 10 个隔离账户。安装方式为 GitHub Releases 预编译包（含 SHA-256 校验文件）。",
+   "highlights": [
+    "本地存储采用 SQLite WAL + FTS5，支持离线运行，README 标注后台托盘内存约 40 MB",
+    "AI 代理支持 7 类提供方（含 OpenAI 兼容 API、Anthropic、Gemini、Ollama 等），25 个白名单操作，禁止 11 类删除操作，变更可一键回滚",
+    "内置 MCP 服务器（stdio + 本地 HTTP），提供 17 个工具与 7 个资源，可选 Bearer 认证；VPS 同步服务器最多支持 10 个隔离账户（systemd 内存上限 MemoryMax=96M）"
+   ],
+   "use_cases": [
+    "在 Windows 与 Android 上离线管理任务、子任务、清单、标签、习惯与番茄钟",
+    "通过自托管 VPS 同步服务器在多设备间同步数据，或在手机上向桌面端 CLI 订阅下发 AI 任务",
+    "将 Claude Desktop、Cursor 等外部 AI 工具经 MCP 接入本地 SQLite 数据库，或从 TickTick.db / CSV / Focus JSON 迁移数据"
+   ]
+  },
+  "sha": "f4a6ae9ee3a0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69339cf991cd": {
+  "identity": {
+   "one_liner": "本地优先的跨设备屏幕时间统计工具，用时间区间并集数学计算真实使用时长",
+   "review": "OmniScreen 收集 Windows、Linux 与 Android 设备产生的 UNIX 时间戳使用区间，在本地 Wi-Fi 内通过 LAN HTTP 同步到运行 FastAPI 架构的 Reality Hub 仪表盘，计算多设备区间的并集（真实曝光时长）与交集（注意力碎片化指数），数据存于本地 SQLite。适合想跨设备追踪屏幕时间且要求数据不出本地的个人用户。当前为 v0.9.6 公测版，Android 端需授予使用情况访问权限，Windows 未签名二进制会触发 SmartScreen 提示。",
+   "highlights": [
+    "通过区间并集 (A∪B) 计算跨设备真实屏幕时间，通过交集 (A∩) 计算注意力碎片化指数，结果分 <10%、10%-25%、>25% 三档",
+    "设备间在本地 Wi-Fi 上以 LAN HTTP 直连同步，数据存本地 SQLite，不依赖云端账户，破坏性 API 路由限制为 127.0.0.1 访问",
+    "支持 /api/export 导出 RFC 4180 CSV 或 JSON；提供 Scoop 安装、Portable ZIP 与签名 APK，附 SHA-256 校验文件"
+   ],
+   "use_cases": [
+    "同时使用手机与电脑、希望消除双设备重复计时并查看注意力碎片化程度的个人用户",
+    "不希望屏幕使用数据上传云端、要求本地存储与数据可导出的隐私敏感场景",
+    "开发者从源码运行（Python 3.11+ / FastAPI）或构建 Android Agent（JDK 17 / Kotlin）并参与测试"
+   ]
+  },
+  "sha": "69339cf991cd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

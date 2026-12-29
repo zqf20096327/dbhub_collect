@@ -4776,5 +4776,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "17bdb13f1aa9": {
+  "identity": {
+   "one_liner": "TypeORM 扩展库，提供数据库创建、迁移锁、schema 漂移检测与数据填充",
+   "review": "typeorm-extension 是一个 Node.js 库，为 TypeORM 提供数据库生命周期与运行时辅助功能：跨驱动创建/删除数据库、迁移加锁、schema 与实体元数据一致性断言、数据库错误分类、Seeder 类与工厂填充数据，并提供 CLI 命令（db create/drop/drift、seed run/create）。需 TypeORM ^1.1.3，ESM-only，Node.js >=22，支持 postgres、mysql、mssql、mongodb、better-sqlite3 等驱动。",
+   "highlights": [
+    "提供 createDatabase() 与 db create 命令，按驱动差异创建数据库并在创建后运行迁移或 synchronize()",
+    "提供 withDatabaseLock()、withLockedEntity()、runInTransaction() 等函数，在事务与写锁下执行迁移和行级读写操作",
+    "提供 assertSchemaMatchesMetadata() 与 db drift 命令，检测数据库 schema 与实体元数据的偏差并输出修复语句"
+   ],
+   "use_cases": [
+    "多副本部署时在启动阶段协调数据库创建与迁移执行",
+    "为开发和测试环境通过 Seeder 类与工厂批量生成数据",
+    "在 CI/发布流程中断言数据库 schema 与实体定义一致"
+   ]
+  },
+  "sha": "17bdb13f1aa9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7580c1b12c2": {
+  "identity": {
+   "one_liner": "本地自托管的 AI 记忆数据库，基于 Postgres + pgvector 混合检索并内置知识图谱。",
+   "review": "Memory Vault 是一个自托管的持久记忆层，用单个 Postgres 数据库存储决策、对话和笔记，提供语义+关键词混合检索、实体关系知识图谱和记忆空间分区。它通过 MCP（7 个工具）供 Claude 读写记忆，并提供 REST API、CLI 与本地 LLM 聊天界面，嵌入与实体抽取默认仅用 CPU。需 Python 3.11+ 与 PostgreSQL 16+pgvector，Docker 一条命令即可启动。",
+   "highlights": [
+    "在单一 Postgres 中实现向量、全文与关系数据的混合检索（向量+全文+RRF 融合）",
+    "通过 MCP 暴露 recall、remember、forget 等 7 个工具及 2 个资源，供 Claude Desktop/Claude Code 在会话中读写记忆",
+    "使用 sentence-transformers（all-MiniLM-L6-v2，CPU 运行）做嵌入、spaCy 做实体抽取，并提供 FastAPI REST API 与 React 仪表盘"
+   ],
+   "use_cases": [
+    "为 Claude 会话添加跨会话的持久记忆，通过 MCP 工具存储与检索决策和项目上下文",
+    "通过本地 LLM（LM Studio）以带来源引用的方式检索自己的笔记与文档，无需云端",
+    "基于其 REST API 构建需要长期记忆功能的 AI 应用"
+   ]
+  },
+  "sha": "b7580c1b12c2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "524f9a009905": {
+  "identity": {
+   "one_liner": "本地索引并搜索多种 agent CLI 会话记录，可恢复原对话或转交其他 agent。",
+   "review": "Nekyia 是一个终端 TUI 工具，用 SQLite 在本地索引机器上多个编码 agent CLI（Claude Code、Codex、opencode 等）的历史会话，支持按记忆中的短语搜索、阅读转录，并通过 resume 或带简报启动的方式重开会话。面向在多个 agent CLI 之间切换的开发者。安装需 Bun 1.4+，提供 nek 命令行与 agent 技能集成；本地运行无需网络、API key，不发送遥测。",
+   "highlights": [
+    "用 SQLite 建立本地索引，搜索与读取跨多个 agent CLI 的会话转录，无需网络、API key 且不发送遥测",
+    "按客户端支持 Resume（如 claude --resume、codex resume）或 Search（以简报启动新会话）两种重开方式",
+    "提供 nek list/search/stats 命令（含 --json 输出）以及 bash/zsh/fish 补全，并可通过插件或 nek skill 向编码 agent 提供搜索技能"
+   ],
+   "use_cases": [
+    "凭记忆中的短语找回并恢复此前的某个 agent CLI 对话",
+    "让 Claude Code、Codex 等编码 agent 通过技能检索用户的历史会话",
+    "用脚本批量统计或列出本机 agent 会话（--json 输出）"
+   ]
+  },
+  "sha": "524f9a009905",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e89ae664072": {
+  "identity": {
+   "one_liner": "自托管电影与剧集媒体服务器，Go 单二进制 + FFmpeg 转码",
+   "review": "Kinora 是一个面向影视库的自托管媒体服务器，以单个 Go 二进制运行，内嵌 Web 客户端、SQLite 数据库，并用 FFmpeg 做转码。面向在家庭服务器/NAS 上自建影音服务的用户，推荐以 Docker 部署。首次启动经向导完成管理员账号、媒体目录、TMDB 密钥和硬件加速测试等配置，且初始设置默认仅允许来自本地网络。媒体目录以只读方式挂载，服务器不向其中写入。",
+   "highlights": [
+    "提供 Intel VA-API/Quick Sync、AMD VA-API 与 NVIDIA NVENC 硬件转码支持，内置逐编码器自检测试，并可按自动选择顺序回退到软件 libx264",
+    "支持通过环境变量配置监听地址、TMDB、日志、编码器等设置，对应配置项在管理界面中锁定",
+    "支持仪表板内自更新（原生安装校验 SHA-256 并自动回滚；Docker 需挂载 docker.sock），提供 Stable/Beta 更新通道"
+   ],
+   "use_cases": [
+    "在 Docker、Unraid、TrueNAS SCALE 或 Synology Container Manager 等环境部署家庭影音服务器",
+    "利用 Intel iGPU、AMD APU 或 NVIDIA GPU 进行硬件加速转码的流媒体播放",
+    "需要多语言界面（匈牙利语/英语/德语）及 iOS、Android、Apple TV 客户端的家庭媒体库管理"
+   ]
+  },
+  "sha": "8e89ae664072",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3218425caec": {
+  "identity": {
+   "one_liner": "基于 Rust 引擎的 Python 类型化 ORM，同一套查询运行于 SQLite、Postgres、Scylla、JSON 文件或内存。",
+   "review": "Nyx 是一个面向 Python 3.13 的数据持久化库，将 msgspec 模型存入 SQLite、Postgres、Scylla、JSON 文件或内存。开发者用 Python 表达式编写查询，排序、None、时区等语义在各后端保持一致。需要 Rust 工具链，安装时编译引擎；Scylla 后端不支持事务与 AutoId，非索引过滤会读取整表。",
+   "highlights": [
+    "用 ==、<、&、| 等 Python 运算符组合查询条件，返回值带类型标注，查询 Member 返回 list[Member]",
+    "支持 belongs_to、has_one、has_many 关系，事务块结束提交、异常时回滚，push() 只增不删地更新表结构",
+    "提供 DatabaseError 体系，含 UniqueViolation、TransactionConflict、RecordNotFound 等错误类型"
+   ],
+   "use_cases": [
+    "需要在 SQLite、Postgres、Scylla、JSON 文件或内存之间切换存储后端的 Python 应用",
+    "使用 msgspec 模型并希望查询结果保持类型标注的 Python 3.13 项目",
+    "以 Discord 机器人类多键主键、按 guild_id 索引过滤为典型结构的场景"
+   ]
+  },
+  "sha": "b3218425caec",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4cfb388bcb7d": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展，在库内提供 Cypher、Bolt 协议与 100+ 图算法",
+   "review": "PlexariDB 是一个 PostgreSQL 扩展（支持 PG 15–18），在 Postgres 进程内实现图存储，将现有表注册为节点与关系，并提供 pdb_cypher() 在 SQL 中调用 Cypher、独立 Rust 进程的 Bolt 服务器兼容 Neo4j 驱动，以及以 SQL 函数形式提供的 100+ 图算法；Cypher 与 SQL 读取同一 MVCC 快照，拓扑模式下 Cypher 写入受限于 SET/CREATE/DELETE。项目处于 preview 阶段，需自管 Linux Postgres（amd64 AVX2 或 arm64），托管云服务不可用。",
+   "highlights": [
+    "提供 pdb_cypher() 函数与独立 Bolt 服务器（Rust 编写），支持官方 Neo4j Python 驱动；引擎报告通过 3897/3897 openCypher TCK 场景（2026-11-21 测量）",
+    "拓扑模式将现有表映射为图，Cypher 与 SQL 在同一事务快照下读取；包含 PageRank、最短路径、Leiden、介数、相似度、最大流等 100+ 图算法（SQL 函数形式）",
+    "提供 pdb_hybrid_search 融合图、向量（依赖 pgvector）与文本查询；支持行级安全策略作用于图节点与多租户过滤，物理备份、时间点恢复与流复制覆盖图数据"
+   ],
+   "use_cases": [
+    "数据已在 Postgres 中且查询关注表间连接关系，如推荐、欺诈环、访问路径分析、GraphRAG",
+    "现有 SQL 表上运行 Cypher 查询并将图算法结果（如 PageRank）与普通表做 SQL 连接",
+    "同时使用 Neo4j 与 Postgres、希望由单一数据库统一运维的团队"
+   ]
+  },
+  "sha": "4cfb388bcb7d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

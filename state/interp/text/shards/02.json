@@ -4053,5 +4053,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f0885cf8e143": {
+  "identity": {
+   "one_liner": "基于 FastAPI 的异步笔记 REST API 示例，配套 Vue 3 前端与 Docker 部署",
+   "review": "该项目是一个异步 REST API 应用，实现用户认证与笔记管理功能。技术栈为 FastAPI、SQLAlchemy 2.0 Async、asyncpg、PostgreSQL、Alembic 迁移及 JWT OAuth2 密码授权流程，附带 Vue 3 + Vite + Pinia 前端。支持 Docker Compose 一键启动，API 运行在 8002 端口，前端在 5173 端口。采用 MIT 许可证，测试通过 pytest 与 mock 数据库依赖运行。需要 Python 3.13+、PostgreSQL 14+、Node.js 18+。",
+   "highlights": [
+    "提供 JWT OAuth2 密码授权认证及笔记的增删改查接口，删除为软删除，支持文本搜索、完成状态过滤与标签",
+    "使用 SQLAlchemy 2.0 Async + asyncpg 连接 PostgreSQL，数据库迁移由 Alembic 管理",
+    "提供 Docker Compose 部署、GitHub Actions CI/CD 工作流、pytest 测试套件与 Swagger 文档页面"
+   ],
+   "use_cases": [
+    "作为 FastAPI 异步开发的项目模板或学习参考",
+    "快速搭建带认证的笔记类 REST API 服务",
+    "通过 Docker Compose 在本地同时运行前后端环境"
+   ]
+  },
+  "sha": "f0885cf8e143",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "195457c22957": {
+  "identity": {
+   "one_liner": "开源 IaC 引擎，以数据库按资源加锁运行 Terraform/OpenTofu 配置",
+   "review": "oxid 是 ops0 维护的 Apache-2.0 开源 IaC 引擎，自行解析 .tf 文件并通过 provider 协议调用相同 provider，将状态以每资源一行一并存储于 SQLite 或 PostgreSQL，并按资源加锁。面向开发者、CI 与 AI agent 共用同一状态的场景。支持导入本地、S3、GCS、Azure Blob、HTTP、pg 或 HCP Terraform 既有状态（只读迁移，接管需人工执行）。目前为 pre-1.0，部分功能如 WinRM 连接和模块源中的变量尚不支持。",
+   "highlights": [
+    "状态存储于 SQLite 或 PostgreSQL，每资源一行并持有一把锁，不同资源的 apply 可并行",
+    "运行既有 Terraform/OpenTofu 配置与相同 provider，单二进制运行，内部不含 terraform 或 tofu",
+    "提供 oxid query 以 SQL 查询资源、输出与运行历史，每次运行记录发起者与所应用的 git commit"
+   ],
+   "use_cases": [
+    "多个 AI agent 或团队成员需同时对同一状态做 plan/apply",
+    "从 Terraform/OpenTofu 迁移既有项目（oxid init 导入原状态）",
+    "需要通过 SQL 审计谁在何时更改了哪些资源"
+   ]
+  },
+  "sha": "195457c22957",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2833bd64ce96": {
+  "identity": {
+   "one_liner": "Incus 的第三方镜像模板仓库，每日自动拉取、修补并发布多发行版镜像",
+   "review": "该仓库为 Incus 提供多发行版容器与虚拟机镜像，通过每日自动拉取和修补更新发布在 Releases。镜像预装 wget、curl、openssh-server 等工具，并预设 root 用户的 SSH 密码登录（监听 IPv4/IPv6 的 22 端口）。覆盖 x86_64 与 arm64 架构，容器镜像服务于 oneclickvirt/incus 与 oneclickvirt/lxd 项目。注意仅保证 LXD 5.18 及以下版本可用。",
+   "highlights": [
+    "每日自动拉取并修补更新镜像，发布于 Releases，覆盖 x86_64 与 arm64 架构",
+    "镜像预装 wget、curl、openssh-server、sshpass、sudo、cron 等工具，并开启 root 的 SSH 密码登录",
+    "提供全部镜像与测试通过镜像的名称列表文件，支持容器（kind=container）与虚拟机（kind=vm）两类镜像"
+   ],
+   "use_cases": [
+    "为 Incus 环境批量导入多发行版容器或虚拟机镜像（可通过 incus image import 本地导入测试）",
+    "作为 oneclickvirt/incus 与 oneclickvirt/lxd 项目的容器镜像来源",
+    "需要预配置 SSH root 密码登录的 LXC/LXD（≤5.18）容器镜像场景"
+   ]
+  },
+  "sha": "2833bd64ce96",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9e76b0cbb8b": {
+  "identity": {
+   "one_liner": "Rust 编写的矢量瓦片工具链：从 PostGIS 生成 MBTiles 并支持增量更新与 HTTP 服务",
+   "review": "tilefeed 是一个从 PostgreSQL/PostGIS 生成矢量瓦片（MBTiles）的 Rust 工具，面向需要在数据库之上发布地图瓦片服务的开发者。核心机制包括四种生成后端（Tippecanoe、GDAL、原生 Rust、内存）、基于 PostgreSQL LISTEN/NOTIFY 的增量瓦片更新，以及内置的带 ETag 缓存的 HTTP 服务。文件数据源需经 OGR_FDW 接入；musl 发行版不支持，需自行编译或用 Docker。",
+   "highlights": [
+    "支持四种生成后端（Tippecanoe、GDAL、原生 Rust、内存）及按需渲染模式，并可经 PostgreSQL LISTEN/NOTIFY 实现增量瓦片重生成",
+    "内置 HTTP 服务提供 ETag 缓存、CORS、TileJSON 3.0.0、SSE 事件与 Prometheus 指标，并可导出 PMTiles 用于静态托管",
+    "提供 Admin API 在运行时增删数据源，支持多数据源、独立数据库角色与 NOTIFY 通道；跨平台提供 Homebrew/Scoop/deb/rpm/Docker 等安装方式"
+   ],
+   "use_cases": [
+    "需要将 PostGIS 图层预生成为 MBTiles 并增量同步变更的瓦片发布流水线",
+    "大数据集无法预先切图、需首次请求时按需渲染瓦片的场景",
+    "通过 PMTiles 导出将瓦片部署到 S3/R2/CDN 等静态托管环境"
+   ]
+  },
+  "sha": "b9e76b0cbb8b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a06dce1ffdd": {
+  "identity": {
+   "one_liner": "开源 Windows 数字孪生工作台，用角色记忆与多角色群聊讨论问题。",
+   "review": "这是一款运行在 Windows 上的开源数字孪生工作台，用户可将经历和判断习惯写入角色，进行单聊或群聊。群聊支持“先独立表态”机制，让多个角色各自先回答再讨论。角色文件保存在本机，数据默认存于用户目录；也可作为 DeepSeek Harness 插件安装。需 Node.js 22.13+、WebView2，采用 MIT 许可，目前无代码签名。",
+   "highlights": [
+    "支持创建角色、追溯记忆（含记忆卡核对原话）及多角色先独立表态再讨论的群聊模式",
+    "数据与角色文件保存在本机，单聊/群聊可分别授权本地工作区目录，提供目录隔离",
+    "既可从源码构建 Windows 便携版/安装包，也可作为 dsh-persona-twin 插件装入 DSH 环境"
+   ],
+   "use_cases": [
+    "模拟不同角色对同一问题各自表态并展开讨论，如产品决策场景",
+    "创建并打磨带长期记忆的数字孪生角色，核对回答中引用的记忆原话",
+    "在已有 DSH 环境中以插件形式运行数字孪生与孪生群聊"
+   ]
+  },
+  "sha": "9a06dce1ffdd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

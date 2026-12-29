@@ -3986,5 +3986,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "88d721e11286": {
+  "identity": {
+   "one_liner": "本地插件，将编码代理的工具输出存入沙箱与 SQLite，仅返回所需片段",
+   "review": "Context Mode 是运行在本地的插件，通过 hook 把编码代理的工具输出重定向到沙箱执行，完整结果存入本机 SQLite 索引（~/.context-mode，每项目一个 context.db），代理仅获取其请求的部分，并支持用短脚本（Code Mode）只让打印内容进入上下文。支持 Claude Code、Codex、Gemini CLI 等 11 个代理，提供 9 个 MCP 工具，安装后可离线运行。需 Node 24.15.0+，Windows 需 Git Bash，采用 source-available 许可（ELv2），无遥测。",
+   "highlights": [
+    "在 11 个编码代理中通过 hooks、MCP 服务器和 skills 运行，提供 ctx_execute、ctx_index、ctx_search 等 9 个 MCP 工具",
+    "所有索引与使用数据保存在本机 ~/.context-mode 目录，零遥测，安装后可离线工作",
+    "内置 SQLite FTS5 搜索与 Code Mode 机制，代理可执行脚本并仅将脚本输出写入上下文"
+   ],
+   "use_cases": [
+    "需要限制工具输出（网页抓取、命令执行、文件读取）占用上下文窗口的代理编程会话",
+    "长会话压缩（compaction）后需要恢复可搜索记录的场景",
+    "在本地/离线环境中运行且不希望使用数据外发的代理工作流"
+   ]
+  },
+  "sha": "88d721e11286",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eafbd6cf8b7c": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 文件的 AI 智能体长期记忆插件族，含 SDK、CLI、MCP 服务器等五包",
+   "review": "Sibyl-Memory 是面向 AI 智能体的本地优先长期记忆系统，提供五个 PyPI 包：SDK、CLI、MCP 服务器、Hermes 适配器与 LangGraph BaseStore。存储基于单个 SQLite 文件，采用五层分级模式与 FTS5 搜索，不依赖向量数据库或嵌入模型。使用需通过 sibyl init 激活账户，本地内容不上传，权利凭证约每日在线续期、最长离线 14 天。仅支持 Linux、macOS 及 WSL2。",
+   "highlights": [
+    "基于本地 SQLite 文件与 FTS5 全文搜索，实现五层分级记忆模式（HOT/WARM/COLD/REFERENCE/ARCHIVE），多租户设计",
+    "提供五个 PyPI 包：SDK、CLI、MCP 服务器、Hermes 适配器、LangGraph BaseStore，支持 Claude Code、Codex、Cursor 等 MCP 客户端",
+    "实体唯一性由 schema 层 UNIQUE (tenant_id, category, name) 约束保证；包含 debloat 功能，可测量并迁移会话启动加载文件中的累积历史"
+   ],
+   "use_cases": [
+    "为 MCP 兼容智能体（Claude Code、Codex、Cursor、Continue 等）提供跨会话长期记忆读写",
+    "作为 LangGraph BaseStore 实现跨线程持久化存储",
+    "对 CLAUDE.md、AGENTS.md 等智能体上下文文件进行去膨胀，将历史迁移为可检索记忆"
+   ]
+  },
+  "sha": "eafbd6cf8b7c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f35d1c4ced17": {
+  "identity": {
+   "one_liner": "基于 Ruby on Rails 的哈利·波特主题开放 RESTful API，以 JSON:API 格式提供角色、生物、学校与学院数据。",
+   "review": "该项目用 Rails 8.1 实现的开放 REST API，提供哈利·波特人物、生物、学校与学院数据，面向开发者与影迷。数据源为 public/data/data.xlsx，导入按自然键幂等 upsert；v2 支持 include/filter/sort/分页并返回 JSON:API，v1 保持原契约继续可用。带每 IP 限流、ETag 缓存与匿名用量统计，MIT 许可。",
+   "highlights": [
+    "v2 端点返回 JSON:API，集合支持 include、filter[...]、sort 与 page[number]/page[size] 分页，`{id}` 接受数字 id 或 slug",
+    "在 `/docs` 提供 Scalar 交互式文档，OpenAPI 源文件（v1/v2）由应用直接提供",
+    "每 IP（IPv6 按 /64）限流默认 300 次/5 分钟，超限返回 429 与 Retry-After；成功响应带 ETag 支持条件请求返回 304"
+   ],
+   "use_cases": [
+    "为应用或网页获取哈利·波特人物、生物、学校、学院的结构化 JSON 数据",
+    "作为学习 Rails API 开发、JSON:API 规范与 OpenAPI 文档实践的项目",
+    "Fork 后本地运行或 Docker 部署，贡献数据修改与功能扩展"
+   ]
+  },
+  "sha": "f35d1c4ced17",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd5f3b944e7e": {
+  "identity": {
+   "one_liner": "基于 SQLite 与 CLI/MCP 接口的多智能体本地协调中枢，含 Web 控制台。",
+   "review": "Agent Board 是一个零依赖的多智能体本地协调工具，用 Python 标准库和 SQLite 实现资源锁、共享任务、消息广播与事件镜像，通过 CLI、stdio/HTTP MCP 与 Web 控制台访问，数据按项目隔离。Docker 部署默认仅绑定 127.0.0.1:8787，无令牌时任何能访问该端口者拥有完全权限；适合本机运行多个编码智能体的开发者。",
+   "highlights": [
+    "使用 SQLite（WAL 模式 + BEGIN IMMEDIATE 原子锁）实现资源锁、任务认领、TTL 过期与按项目隔离，并以 events.jsonl 做事件镜像",
+    "提供 CLI、stdio 与 HTTP MCP 双接入方式及 Web 控制台，hooks 支持 Claude Code、Antigravity、OpenCode、Codex 和 GitHub Copilot CLI 的任务交接",
+    "内置请求校验（Host/Origin/Content-Type 检查）与访问令牌机制，支持 Docker Compose 与发布镜像部署"
+   ],
+   "use_cases": [
+    "多个编码智能体在同一台机器上协作时，用资源锁与共享任务避免冲突并交接工作",
+    "通过 MCP 将 Claude Code、Codex 等工具接入同一任务与消息看板",
+    "跨仓库共享硬件资源（如模拟器、设备锁）时使用 global 作用域的锁"
+   ]
+  },
+  "sha": "dd5f3b944e7e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ff29bd6f35f": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 Lago 的 MCP 服务器订阅与用量计费后端",
+   "review": "这是一个面向 MCP 服务器的 FastAPI 计费后端，管理用户、套餐、订阅、令牌余额与用量事件，并通过 Lago API 同步客户、订阅与用量数据。提供 JWT 认证与 JWKS 端点供 ChatGPT 等 MCP 客户端验证签名令牌，还包含 SendGrid 邮件、PostgreSQL 迁移脚本和 Docker Compose 部署配置。运行依赖外部 Lago 实例、SendGrid API key，以及 requirements.txt 中一个私有 utils 包（或手动移除该依赖）。",
+   "highlights": [
+    "提供 JWT 认证（bcrypt 哈希、access/refresh 令牌、全局中间件）及 /.well-known/jwks.json 端点供外部 MCP 客户端验证 RS256 签名令牌",
+    "通过 Lago API 同步客户、订阅与用量事件，并提供 MCP 服务器专用端点（API key 鉴权）验证用户和上报用量",
+    "包含邮件验证与发票发送（SendGrid）、用量汇总/时间序列/限额查询、管理员发票统计端点，以及容器启动时运行的有序迁移与套餐种子脚本"
+   ],
+   "use_cases": [
+    "为提供订阅制服务的 MCP 服务器搭建用户注册、订阅生命周期（开通/升级/取消）与用量计费后端",
+    "对接 ChatGPT 等 MCP 客户端，通过 JWKS 端点支持其验证签发的 JWT 令牌",
+    "需要向用户发送邮箱验证邮件和发票邮件、并向管理员提供发票列表与统计接口的计费场景"
+   ]
+  },
+  "sha": "9ff29bd6f35f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c1bd3c54810": {
+  "identity": {
+   "one_liner": "面向 TiDB/TiKV 的 Rust 实现独立 CDC（变更数据捕获）服务",
+   "review": "ticdc-rs 是用 Rust 编写的独立变更数据捕获服务，面向 TiDB 与 TiKV，通过管理命名 changefeed 将上游数据变更复制到 SQL 目标端。构建依赖 Linux、Rust 1.90+、CMake、protoc 及原生库；默认按表分发 SQL 写入，启用 sorter-txn 特性后可按上游 TSO 顺序提交跨表事务。支持通过 TiUP 或私有镜像安装运行。",
+   "highlights": [
+    "以独立服务运行，管理命名 changefeed，将 TiDB/TiKV 的变更复制到 SQL 下游",
+    "默认按表分发 SQL 写入，可通过 sorter-txn 特性构建跨表事务按上游 commit TSO 顺序提交",
+    "初始快照异步执行，API 提供 snapshot_done 与 checkpoint_tso 状态；支持 sink 插件、failpoints、CPU profiling"
+   ],
+   "use_cases": [
+    "需要将 TiDB 集群数据变更持续复制到另一个 SQL 目标端的场景",
+    "需要通过 TiUP 在现有 TiDB 集群上部署和管理 CDC 组件的环境",
+    "需要跨表事务按上游 TSO 顺序写入下游的复制任务（使用 sorter-txn 构建版本）"
+   ]
+  },
+  "sha": "0c1bd3c54810",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

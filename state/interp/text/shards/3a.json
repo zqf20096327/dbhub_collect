@@ -4203,5 +4203,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "32b40b635056": {
+  "identity": {
+   "one_liner": "AI 会议助手，将转录或录音生成摘要、决定与待办事项",
+   "review": "MeetMind.AI 是一个基于 FastAPI 与 React 18 的会议分析应用，用户可粘贴转录文本、在浏览器录音或上传音频，由 AI 生成摘要、议题、决定、行动项及发言时长统计。模型调用按 Gemini、Groq、OpenRouter 顺序降级，输出经 Pydantic 校验；无 AI 密钥时以固定样本的 demo 模式运行。会议内容会发送至所有已配置密钥的服务商，Vercel 部署时上传限制 4 MB。",
+   "highlights": [
+    "支持粘贴转录、浏览器录音和上传音频三种输入方式，输出摘要、决定与带负责人、期限、优先级的行动项，可导出至 Slack、CSV、.ics 或 Google Calendar",
+    "AI 提供商按 Gemini→Groq→OpenRouter 顺序回退，模型输出经 Pydantic 模式校验并重试一次，长转录分段分析后合并",
+    "内置用户账户体系，含按用户的历史记录、管理员角色、审计日志、速率限制，支持 SQLite 与 PostgreSQL，可用 Docker 或 Vercel 部署"
+   ],
+   "use_cases": [
+    "需要将会议转录或录音整理为摘要、决定与行动项的团队",
+    "希望本地运行（./run_dev.sh 或 Docker）并自带转录、统计与历史检索功能的开发者",
+    "需要双语（英语与印尼语）界面与 AI 输出的会议记录场景"
+   ]
+  },
+  "sha": "32b40b635056",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb24005b6e08": {
+  "identity": {
+   "one_liner": "自托管银行账户与交易查看器，聚合 SimpleFIN 数据为单一信息流",
+   "review": "这是一个自托管的银行账户与交易查看工具，用 Python/FastAPI/HTMX/SQLite 构建，目前支持 SimpleFIN 数据源。页面始终从本地数据库读取，后台按 SYNC_INTERVAL_MINUTES 定时同步，带冷却机制保护数据源限流。首次同步拉取 90 天历史，之后增量重取以捕捉延迟入账和修改过的交易。通过 Docker Compose 部署，需配置 SECRET_KEY 并先从 SimpleFIN Bridge 获取 setup token。",
+   "highlights": [
+    "支持 SimpleFIN 数据源，并内置不接触真实银行的 Demo Bank 示例数据生成器",
+    "后台定时同步机制，首次同步 90 天历史，失败重试时可回补最长 90 天的交易",
+    "包含 Web 应用与 finance 命令行客户端，采用 uv workspace 多包结构"
+   ],
+   "use_cases": [
+    "需要在一个自托管界面集中查看通过 SimpleFIN 连接的银行账户与交易",
+    "想用 CLI 或脚本快速查询交易数据",
+    "体验 Demo Bank 示例数据以了解其工作方式"
+   ]
+  },
+  "sha": "fb24005b6e08",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a5c447c55d2a": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core MVC 与 EF Core 的学校管理网站，含角色权限控制",
+   "review": "一个学校管理 Web 应用，对 Students、Enrollments、Courses、Departments 及用户角色实现完整增删改查，管理员可管理数据，普通用户查看个人学生信息。技术栈为 .NET 8、Entity Framework Core、SQL Server 与 ASP.NET Core Identity。作者注明这是培训期间的学习项目，不发真实邮件，注册确认链接直接显示在页面上；运行需 .NET 8 SDK 和 SQL Server，首次启动自动建库并写入示例数据。",
+   "highlights": [
+    "对 Students、Enrollments、Courses、Departments、用户角色提供完整 CRUD 操作",
+    "基于 ASP.NET Core Identity 实现角色分配与基于角色的访问控制",
+    "测试使用内存数据库运行，无需 SQL Server，并经 GitHub Actions 在每次 push 时执行"
+   ],
+   "use_cases": [
+    "学习 ASP.NET Core MVC、EF Core 与 Identity 的完整项目示例",
+    "学校场景下的学生、课程、选课与院系信息管理演示",
+    "需要角色区分的后台管理（管理员维护数据，学生查看个人信息）"
+   ]
+  },
+  "sha": "a5c447c55d2a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60b8310e80f7": {
+  "identity": {
+   "one_liner": "Rust 库与 CLI，解密并解析 Apple Music Library.musicdb 导出为 SQLite/JSON",
+   "review": "musicdb 是一个 Rust 库与命令行工具，用于读取、解析 Apple Music 的 .musiclibrary 包，将未公开文档的 Library.musicdb 二进制格式解密解压并解析为类型化模型，导出到 SQLite 与 JSON（共享 schema_version=5），也可导出 iTunes XML。适用于需要在 macOS、Windows、Linux 上离线分析曲库数据的开发者。格式为逆向工程所得且随 Apple Music 版本变化，项目保持 0.x 版本。",
+   "highlights": [
+    "解密解压 Library.musicdb，解析 hfma/hsma/boma 二进制节，构建含 Track、Album、Artist、Playlist 等的领域模型",
+    "CLI 支持 export-sqlite/export-json/export-xml 导出及 info/unknowns 等检查命令，SQLite/JSON 共享同一关系模式",
+    "Cargo 特性可拆分：无默认特性仅含核心解析，json/sqlite/cli 逐步叠加，支持从内存解析加密 .musicdb"
+   ],
+   "use_cases": [
+    "将自己的 Apple Music 曲库导出为 SQLite/JSON 做查询或备份分析",
+    "研究未公开文档的 .musicdb 二进制格式（含未解码字段的 raw AST 访问）",
+    "在 Rust 项目中作为库以编程方式读取与查询曲库数据"
+   ]
+  },
+  "sha": "60b8310e80f7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a449ced234d": {
+  "identity": {
+   "one_liner": "自托管的 Web 数据库客户端，单容器运行，支持 MySQL/MariaDB/PostgreSQL 及兼容数据库",
+   "review": "Flase 是一个开源（AGPL v3+）的 Web 数据库客户端，通过单个 Docker 容器部署，用于连接和管理 MySQL、MariaDB、PostgreSQL 及 TiDB、CockroachDB、YugabyteDB 等兼容数据库。它提供电子表格式数据网格、SQL 控制台、ER 图、导入导出和服务器监控等功能。其数据网格采用虚拟化渲染，只渲染可见行列；连接可由管理员预定义，并支持只读连接、SSH 隧道和 TLS。适合需要通过浏览器日常管理多种数据库的运维和开发人员。",
+   "highlights": [
+    "虚拟化数据网格支持内联编辑、多选、TSV/CSV/JSON/XML/Markdown/HTML/LaTeX/SQL INSERT 复制导出，并可通过 OpenStreetMap 背景地图展示空间数据",
+    "SQL 控制台基于 Monaco 编辑器提供补全、查询历史、参数化查询、树状执行计划，且对无 WHERE 的 UPDATE/DELETE 下划线提示并要求确认",
+    "提供 SSH 隧道（密码/私钥/密钥文件）、TLS 连接、服务端强制的只读连接，以及密码的 AES-GCM 浏览器端加密存储"
+   ],
+   "use_cases": [
+    "在浏览器中集中管理多个 MySQL/MariaDB/PostgreSQL 兼容数据库，替代 phpMyAdmin 和 Adminer 的日常数据浏览与编辑工作",
+    "部署单个容器在数据库旁，由管理员预定义连接，使数据库仅可从 Flase 服务器访问，用于生产环境只读查询与受控变更",
+    "通过 SSH 隧道经堡垒机连接数据库，或需在无外键的表间建立虚拟关系并进行 ER 图绘制、查询构建和 Schema 迁移脚本生成的场景"
+   ]
+  },
+  "sha": "4a449ced234d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "687ed2540462": {
+  "identity": {
+   "one_liner": "面向 ISP 的移动优先二维码资产追踪系统，本地运行，React+SQLite 全栈",
+   "review": "TagLedger 是一个自托管的 IT 资产追踪系统，目标用户为 ISP 和小型硬件团队。它以二维码标签和扫码（手机摄像头或 USB 扫码枪）为核心交互，将收货、发放、转移、维修、审计等事件写入只追加的移动账本；同时包含 FTTH GIS 地图、CPE/RMA 工作流、柜台 POS 与管理门户。技术栈为 React 19 + Vite PWA 前端与 Express + 内置 node:sqlite 后端，数据存于本地文件 data/tagledger.db，无需云账号；离线队列可现场暂存操作并在联网后回放。",
+   "highlights": [
+    "支持摄像头扫码（jsQR）、USB 条码枪输入和快速点选模拟器，二维码载荷格式为 TLG:<ASSET_TAG>，未知码可现场触发新资产登记表单",
+    "所有库存变动记录于 append-only 移动账本，含操作人、参考号与时间戳，支持打印交接/GRN 单据；通过 SSE 向所有会话实时广播变更",
+    "热敏标签打印支持 50×30mm 卷纸、4×2 英寸与 A4 批量规格，标签与日期处理提供英文/尼泊尔语双语及 AD/BS 历法"
+   ],
+   "use_cases": [
+    "ISP 或硬件小团队对笔记本、路由器、ONT 等资产的扫码收货、批量盘点与借还/维修流转记录",
+    "FTTH 光纤网络的 GIS 绘图与 NOC 工具（光功率预算、ODF 跳纤图、SLA 停机记录）管理",
+    "柜台销售场景下的分笔支付 POS、保修查询（AD/BS 日期）、Udharo/EMI 信用账与现金日记账"
+   ]
+  },
+  "sha": "687ed2540462",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5bb593650358": {
+  "identity": {
+   "one_liner": "将 Oracle DDL 转换为 OceanBase DDL 并自动验证执行有效性的 Agent 工具集",
+   "review": "该项目提供 CLI（ob-migrator）、两个 MCP 服务器及 Antigravity 定制包，用于把 Oracle DDL 转换为 OceanBase（MySQL 兼容模式或 Oracle 兼容模式）DDL。转换后先在临时隔离数据库中干跑验证，应用时执行确定性自动修复，并进行结构比对与跨库数据一致性校验。依赖通过 uv 安装，提供 docker compose 启动的本地 OceanBase CE 测试环境。需连接 Oracle 与 OceanBase 实例方可完成全流程校验。",
+   "highlights": [
+    "支持 auto/mysql/oracle 三种方言模式，自动探测 ob_compatibility_mode，包含 VARCHAR2、NUMBER、CLOB 等类型映射及 NVL、SYSDATE 等函数改写",
+    "转换后的 DDL 在带时间戳的临时数据库中干跑，支持对 Error 1503/1118/1071 等约束错误进行确定性自动修复",
+    "提供结构校验（表、列、主键、索引、视图、执行计划）与数据校验（行数、数值聚合、CHECKSUM TABLE、SHA-256 样本摘要）"
+   ],
+   "use_cases": [
+    "将 Oracle 数据库模式（DDL）迁移到 OceanBase MySQL 或 Oracle 兼容模式租户",
+    "迁移后比对 Oracle 与 OceanBase 之间的结构与数据一致性",
+    "通过 MCP 服务器在支持 MCP 的 AI 编码环境中调用 Oracle/OceanBase 元数据提取、转换与校验工具"
+   ]
+  },
+  "sha": "5bb593650358",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

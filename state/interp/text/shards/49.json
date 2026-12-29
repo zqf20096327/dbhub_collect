@@ -4193,5 +4193,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "39cbf57bede5": {
+  "identity": {
+   "one_liner": "基于区块链的拜占庭容错 SQL 关系数据库，底层为 SQLite",
+   "review": "CovenantSQL（CQL）是一个构建在 SQLite 之上的关系型数据库，采用三层架构：主链负责矿工与用户合约匹配及结算，每个数据库有独立的分片链记录 SQL 交易历史，底层为支持 SQL-92 的存储引擎。提供最终一致（DPoS）与强一致（BFT-Raft，Kayak 实现）两种模式，创建时可指定节点数。面向 Serverless 应用、IoT 存储与开放数据服务等场景。注意：事务中拒绝 BEGIN/COMMIT/ROLLBACK，写请求由 leader 执行。",
+   "highlights": [
+    "支持 SQL-92 与列级 ACL、SQL 模式白名单，查询历史不可变且可追踪",
+    "提供两种共识模式：DPoS（最终一致）与 BFT-Raft/Kayak（强一致），创建数据库时可选择一致性与节点数",
+    "提供 Golang、Java、NodeJS、Python SDK，客户端支持 macOS 与 Linux（x86/ARM），可经 Homebrew 安装"
+   ],
+   "use_cases": [
+    "密码管理类应用等隐私数据的去中心化同步存储",
+    "IoT 节点直接向全球部署的矿工写入数据",
+    "开放数据服务：通过受限 SQL 接口对外提供查询并记录查询历史用于对账"
+   ]
+  },
+  "sha": "39cbf57bede5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dbab22f7da34": {
+  "identity": {
+   "one_liner": "将 Adminer 单文件数据库管理工具打包为多种 Docker 镜像的项目",
+   "review": "该项目为 Adminer（单 PHP 文件的数据库管理工具）提供 Docker 镜像，覆盖 MySQL、PostgreSQL、SQLite、MongoDB、Oracle、MSSQL，按数据库家族拆分为独立镜像，基础系统为 Alpine 或 Debian，PHP 8 运行。支持环境变量配置内存、上传限制、端口，并通过插件实现自动登录和服务器列表。版本号固定在 Adminer 6.3.4。",
+   "highlights": [
+    "提供 full、mysql、postgres、mongo、mssql、oracle-11/12/19、dg 等多种镜像变体，每种对应特定数据库家族",
+    "支持通过环境变量配置 MEMORY、UPLOAD、PORT、WORKERS、ADMINER_THEME 及插件开关",
+    "提供 Autologin 与 Server List 插件，Server List 的凭据由服务端处理、不暴露给浏览器"
+   ],
+   "use_cases": [
+    "需要通过 Docker 快速运行 Adminer 管理多种数据库（MySQL、PostgreSQL、MongoDB 等）",
+    "需要为 SQL Server 使用自签名证书的场景（默认 TrustServerCertificate=yes）",
+    "需要在容器中预配置多个数据库服务器并控制登录方式"
+   ]
+  },
+  "sha": "dbab22f7da34",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e70b883b8175": {
+  "identity": {
+   "one_liner": "空投追踪看板：读 Telegram 群消息生成分级机会流与每日任务清单",
+   "review": "AirdropTracker 是一个基于 Next.js/TypeScript/SQLite 的空投追踪应用，通过 MTProto 读取 3 个已配置的 Telegram 源群消息，经去重、过滤与 S/A/B/C 分级后生成机会流，并提供每日任务清单、连击日历、TGE 提醒与链上自动检查。用户通过自己创建的 Telegram Bot Token 登录，数据按 workspace_id 隔离。可在 0-token 模式（LLM_ENABLED=0）运行，也可配置 OpenAI 兼容端点。",
+   "highlights": [
+    "读取已配置的 Telegram 源群消息，跨群去重合并后按 S/A/B/C 复合分级",
+    "支持任务清单（一次性与每日重置）、连击日历、TGE H-7 提醒，每 30 分钟自动检查 EVM（Etherscan V2）与 Solana 链上状态",
+    "用户 Bot Token 以 AES-256-GCM 加密存储，数据按 workspace_id 隔离；可配置 0-token 模式运行"
+   ],
+   "use_cases": [
+    "参与多个加密空投项目、需要汇总分散在多个 Telegram 群的任务信息并跟踪每日进度",
+    "自托管部署（VPS/PM2），按自己的源群配置与 RSS 订阅运行私有追踪实例",
+    "需要跨设备同步空投任务进度、通过 Telegram Bot 接收更新通知的用户"
+   ]
+  },
+  "sha": "e70b883b8175",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90ddd55b7903": {
+  "identity": {
+   "one_liner": "印尼语客服 RAG：reranker 门控拒答 + 数字落地校验，检索分数全程可见。",
+   "review": "面向虚构办公用品商店的印尼语客服 RAG 系统，技术栈为 FastAPI、PostgreSQL+pgvector 和 Next.js。流程是向量检索、reranker 阈值门控、语言模型生成、数字校验（答案中的数字必须出现在检索文本中）。支持 Vercel 部署与 GPU 自托管两种模型方案，另有无需环境变量的演示模式。README 明确列出局限：数字校验不验证语义、阈值仅基于九个问题校准、缓存为精确匹配等。",
+   "highlights": [
+    "提供两级拒答机制：reranker 分数低于阈值时直接拒答且不调用语言模型，另支持模型自身回答\"上下文中没有答案\"",
+    "实现数字落地校验，答案中的每个数字须出现在检索文本中（可回显用户输入的数量）",
+    "Web 控制台展示每个检索 chunk 的分数与阈值对比，并提供 /api/search 调试端点"
+   ],
+   "use_cases": [
+    "需要印尼语客服问答并对拒答行为有明确要求的检索增强场景",
+    "研究 reranker 与 cosine 相似度在相关性区分上的行为差异（README 附有自托管版本的实测数据）",
+    "作为展示 RAG 检索分数、缓存与反馈清理机制的教学或调试参考实现"
+   ]
+  },
+  "sha": "90ddd55b7903",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fbc7fe47e6b6": {
+  "identity": {
+   "one_liner": "自托管 IP 地址管理服务，按前缀长度分配下一个空闲网段，由 PostgreSQL 保证范围不重叠",
+   "review": "cloudipam 是一个自托管的 IP 地址管理（IPAM）工具，用于跟踪并分配 AWS、Azure、Google Cloud 及本地网络中使用的地址段：请求指定前缀长度，服务器返回最低的空闲范围并记录分配者。它以单个 Go 二进制运行，依赖 PostgreSQL 数据库，提供 REST API 和 Web UI。当前版本 0.1.0-alpha.6 处于 alpha 阶段，发布前行为可能变化，且项目不接受外部 PR。",
+   "highlights": [
+    "支持 IPv4 和 IPv6 分配，可请求前缀长度获取最低空闲范围，或通过 dry run 检查任意 CIDR",
+    "重叠约束由 PostgreSQL 在数据库层强制执行，层级结构（Org/Block/Stage/Subnetwork/Secondary range）中的兄弟范围互不重叠",
+    "提供 REST API、ipamctl 命令行、Web UI、OpenTofu 与 Crossplane provider，审计日志可导出到 Elastic 和 Splunk"
+   ],
+   "use_cases": [
+    "多云和本地网络环境中自动化分配子网地址段，避免流水线并发请求产生重叠",
+    "通过 OpenTofu provider 在创建云网络的同一 plan 中分配范围，或通过 Crossplane provider 将范围作为 Kubernetes 资源管理",
+    "团队部署在 Kubernetes（Helm chart）上集中管理地址段，配合 OIDC 登录、角色控制和审计追踪"
+   ]
+  },
+  "sha": "fbc7fe47e6b6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0022937bf7ee": {
+  "identity": {
+   "one_liner": "本地优先待办清单，SQLite 存储并以 ASCII 水波动画为交互背景",
+   "review": "SVARKA 是一个完全运行在本地计算机上的开源待办清单：服务器与 SQLite 数据库位于同一目录，界面在浏览器打开，仅监听 127.0.0.1。任务按网格（2-4 列）分组，网格归属带彩色标签的分类；背景为 canvas 波浪模拟的 ASCII 涟漪，随鼠标移动波动。零依赖，仅需 Node.js 22.5+ 内置的 node:sqlite，无需安装和构建。",
+   "highlights": [
+    "待办数据按分类—网格—任务三级组织，支持 22 个 emoji 贴纸、双击重命名、右键删除及 N/C/T/S 等快捷键",
+    "数据存于单个 data/svarka.db 文件，提供 JSON 备份导出/导入接口与演示数据重置",
+    "使用 Node.js 内置 node:sqlite 模块，零 npm 依赖、无构建步骤，服务器仅监听 127.0.0.1"
+   ],
+   "use_cases": [
+    "希望待办数据完全保留在本机、不依赖云端账号或订阅的个人用户",
+    "需要单文件 SQLite 存储并可直接复制或 JSON 导出做备份的场景",
+    "作为小型 Node.js 项目参考其 REST API 结构与 README 中的 AI 辅助修改指南进行二次开发"
+   ]
+  },
+  "sha": "0022937bf7ee",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

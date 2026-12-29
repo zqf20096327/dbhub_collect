@@ -4522,5 +4522,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5d69c89d40bc": {
+  "identity": {
+   "one_liner": "基于 RustVMM 与 KVM 的 AI Agent 硬件隔离沙箱服务",
+   "review": "CubeSandbox 是腾讯云开源的 AI Agent 安全沙箱服务，基于 RustVMM 和 KVM 构建，每个沙箱运行独立内核的 MicroVM。README 称冷启动低于 60ms、单沙箱内存开销小于 5MB，兼容 E2B SDK 接口，切换时只需修改一个环境变量。运行要求 x86_64 Linux 且支持 KVM，支持单节点部署及扩展到多节点集群，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "每个沙箱在独立 MicroVM 中运行专用 OS 内核，README 称冷启动平均低于 60ms、单沙箱内存开销小于 5MB",
+    "兼容 E2B SDK 接口，README 称修改一个环境变量即可切换，客户端代码无需改动",
+    "支持百毫秒级快照（全内存或仅文件系统）、克隆回滚、跨节点暂停/恢复，并提供基于 eBPF 的沙箱间隔离与出站过滤"
+   ],
+   "use_cases": [
+    "为 AI Agent 提供代码执行环境",
+    "需要快照、克隆与回滚的 Agent 探索或强化学习（RL）训练场景",
+    "已有基于 E2B SDK 构建的应用迁移到自托管沙箱服务"
+   ]
+  },
+  "sha": "5d69c89d40bc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24117c7212ac": {
+  "identity": {
+   "one_liner": "Go 编写的单二进制 VLESS 与 SSH-over-WebSocket 隧道服务器，内置用户配额与管理面板。",
+   "review": "VexTunnel 是一个以静态 Go 单文件运行的隧道服务器，提供 VLESS TCP/WS+TLS 与 SSH-WS/WSS 协议，面向在 Linux VPS 上自建代理隧道的运维者。它使用 SQLite 存储用户并执行统一的 TCP+UDP 字节配额计费，以非 root 守护进程运行，不创建系统用户、不调用 os/exec。支持最多 32 个命名多端口入站、内嵌 Web 管理面板、Telegram Bot 管理及订阅门户，提供交互式 CLI 与自更新回滚机制。",
+   "highlights": [
+    "支持 VLESS TCP+TLS / WS+TLS（含 ?ed=2048 0-RTT）、SSH-WS/WSS 及 Direct SSL→SSH，附带 Full-Cone NAT UDPGW 与 XUDP",
+    "基于 SQLite WAL 的用户存储，提供 TCP+UDP 原子字节计费、共享配额、到期、max_devices 设备数与 allowed_inbounds 入站绑定限制",
+    "内嵌 Web 管理面板（127.0.0.1:8089）与 /sub/<token> 订阅门户，输出适配 v2rayNG、Hiddify、Shadowrocket、Clash/sing-box 的订阅格式"
+   ],
+   "use_cases": [
+    "在 linux/amd64 或 linux/arm64 VPS 上以单二进制部署 VLESS 与 SSH 隧道服务并管理多用户配额",
+    "需要多端口入站共存（443、Cloudflare CDN 端口、自定义 SSH 端口）并按用户限制可用入站的场景",
+    "为 v2rayNG、Clash/sing-box 等客户端提供含二维码与配额信息的自动导入订阅链接"
+   ]
+  },
+  "sha": "24117c7212ac",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b8ab4cec136": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编程代理长期记忆 MCP 服务器，基于 SQLite 实现",
+   "review": "remem-mcp 是一个为 AI 编程代理提供长期记忆的 MCP 服务器，使用单个 SQLite 文件存储，无需 API 密钥或云服务。它在会话开始注入历史错误与决策，失败命令自动记录为错误记忆，上下文压缩后重新注入记忆，并提供基于 tree-sitter 的 CodeGraph 符号索引（支持 9 种语言）。安装通过 `npx remem-mcp setup` 自动检测并注册 ZCode、Claude Code、Cursor、Devin、Codex。README 称核心基于腾讯 Agent Memory（MIT），记忆可通过 git 提交实现团队共享。",
+   "highlights": [
+    "混合检索：BM25 + FTS5 向量 + 实体搜索，支持记忆衰减与 Hebbian 共检索链接",
+    "CodeGraph 基于 tree-sitter 结构化索引代码符号，提供调用者分析与影响面查询",
+    "通过 `sync-export` 导出 JSONL 并提交 git，实现团队成员间记忆同步；无云依赖、无 API 密钥"
+   ],
+   "use_cases": [
+    "让编程代理在上下文压缩后仍保留先前的错误教训与决策记录",
+    "团队通过 git 仓库共享代理积累的项目记忆",
+    "在代理中用符号搜索替代 grep 进行代码结构查询（调用者、影响面）"
+   ]
+  },
+  "sha": "6b8ab4cec136",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "595bc026b653": {
+  "identity": {
+   "one_liner": "本地优先的工作台，用于编写、验证与评分 AlphaEvolve 式优化任务",
+   "review": "AlphaEvolve Studio 是一个本地优先的 Python 工作台，围绕优化任务提供编写、验证、求解与溯源记账功能，面向在本地创作和评估 AlphaEvolve 风格优化任务的开发者。它不直接执行候选程序，执行须通过 fail-closed 的执行门（依赖 Docker 隔离与独立的 AlphaEvolve checkout）。QAOA 求解器为经典模拟，上限 20 个变量；原生 Windows 与 macOS 不受支持。",
+   "highlights": [
+    "提供遗传算法与 QUBO 求解器（genetic/qaoa/hybrid），在本地经典模拟器上优化 task.yaml 中声明的系数",
+    "包含带信任分级的溯源账本，不同质量的分数不混合排名，写入幂等（重放返回 200，冲突返回 409）",
+    "提供 fail-closed 执行门与 Spring sidecar（需 JDK 17+ 与 Maven 3.9+），暴露 OpenAPI/REST 接口"
+   ],
+   "use_cases": [
+    "在本地编写、验证并运行 AlphaEvolve 风格优化任务",
+    "按信任分级记录与查询求解分数（如 exact_classical 与诊断级结果分账）",
+    "通过咨询委员会（advisory council）按共享评分标准对任务进行交叉评审"
+   ]
+  },
+  "sha": "595bc026b653",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3735,5 +3735,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a215a7254274": {
+  "identity": {
+   "one_liner": "基于共享提交历史的可写文件系统工作区，为 AI Agent 提供分支、检查点与合并能力",
+   "review": "LayerFS 是一个面向 AI Agent 的文件系统工具，基于 FUSE 在 Linux/macOS/WSL2 上运行。每个 Agent 挂载一个可写 Workspace，底层共享已提交历史，以内容寻址去重方式存储检查点，支持分支、回退和合并；冲突提交会被拒绝。存储后端支持单机 SQLite 或共享 PostgreSQL。安装通过 shell 脚本，提供 CLI、Node 库和 MCP server。README 声明尚不保证断电持久性，且无原生 Windows 版本。",
+   "highlights": [
+    "每个 Agent 挂载完整的可写 Workspace，基于共享提交历史，无需复制基础数据",
+    "提交以去重检查点方式存储，支持分支、递归 fork、回退与合并，冲突提交被拒绝",
+    "提供 CLI 命令族（home/store/branch/commit/workspace 等）、Node 库 @layerfs/node 和 MCP server"
+   ],
+   "use_cases": [
+    "多个 Agent 并行工作于同一项目，各自在独立分支上构建、测试并提交变更",
+    "对同一项目进行大量快照存储，利用内容寻址去重降低空间占用（README 报告 10 个项目 node_modules 共 166 MB）",
+    "为每次 Bash/任务调用提供带依赖的即时挂载环境，避免重复安装依赖"
+   ]
+  },
+  "sha": "a215a7254274",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e894a11f83a": {
+  "identity": {
+   "one_liner": "面向中文用户的自部署 AI 生图 WebUI，含提示词库与积分账户",
+   "review": "这是一个基于 Next.js 15 与 Prisma/PostgreSQL 的开源 AI 生图 Web 系统，MIT 协议。面向想自建中文生图站点的自部署用户和想二次开发的团队。通过 Provider 抽象层接入 OpenAI 官方图像 API 及兼容中转（支持多通道故障转移），配合 DeepSeek API 做提示词润色；内置积分账户、四渠道支付模型和管理后台（Vben Admin 5）。对象存储（OSS/COS/S3）仅预留配置未接入，chatgpt_web Provider 为实验性预留。支持一键安装脚本或 Docker Compose 部署，可选自带或外部 PostgreSQL。",
+   "highlights": [
+    "Provider 抽象层默认接入 OpenAI 图像 API，支持多个 OpenAI 兼容中转通道故障转移；DeepSeek API 用于提示词润色",
+    "内置积分账户、积分流水、订单模型及易支付/支付宝当面付/微信支付/PayPal 四支付渠道，管理后台基于 Vben Admin 5 构建",
+    "提供一键安装脚本与两种 Docker Compose 部署方式（自带 PostgreSQL 或外部数据库），图片统一经 StorageService 保存，正式实现 local 本地存储"
+   ],
+   "use_cases": [
+    "在 Linux/macOS 服务器上自部署一个中文 AI 生图站点",
+    "作为学习 Next.js、Prisma、Provider 抽象和 AI 产品后台的开发基础",
+    "基于提示词库、积分账户、支付配置等模块做二次开发或产品形态验证"
+   ]
+  },
+  "sha": "7e894a11f83a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

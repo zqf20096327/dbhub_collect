@@ -4080,5 +4080,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d60aeaa2d71b": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 AI 代理本地记忆层，单包安装、无外部服务。",
+   "review": "Mnemosyne 是面向 AI 代理框架（Hermes、Claude Code、Cursor 等）的记忆层，通过 pip 安装 mnemosyne-memory 并使用单个 SQLite 数据库存储数据，无需外部向量数据库。它提供 MCP 服务器（stdio/SSE）、Python SDK 和 OpenWebUI/OpenClaw 等集成方式。README 中明确指出：部分基准数据基于 v3.0.0 版本且未在新代码上重跑，一条 LongMemEval 结果因无方法记录已被撤回。",
+   "highlights": [
+    "采用三层 BEAM 架构：工作记忆（调用前自动注入）、情景记忆（sqlite-vec + FTS5 混合检索）和 TripleStore 时序知识图谱",
+    "支持 MCP（stdio/SSE）、Python SDK、OpenWebUI 桥接、OpenClaw provider 及任意 MCP 客户端接入",
+    "将 384 维 float32 嵌入二值化为 48 字节向量，混合评分为 50% 向量相似度 + 30% FTS5 rank + 20% 重要性"
+   ],
+   "use_cases": [
+    "为 Cursor、Claude Code、Codex CLI 等 MCP 客户端添加跨会话记忆",
+    "通过 import mnemosyne 在自定义 Python 代理中读写记忆",
+    "在无外部服务的单机环境中以 SQLite 文件运行代理记忆，并可通过 Docker 或 Fly.io 自托管"
+   ]
+  },
+  "sha": "d60aeaa2d71b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "674cd1fd6753": {
+  "identity": {
+   "one_liner": "自托管的基础设施清单与运维工作台，单容器 Docker 部署",
+   "review": "Rackpad 是一个面向家庭实验室、小型机柜和实验室环境的自托管基础设施清单与运维应用，用于记录机架、设备、端口、线缆、网络/IPAM、存储、Wi-Fi 和计算资源，并提供发现扫描、健康监测、拓扑可视化与报表导出。技术栈为 React/Vite 前端、Fastify API 与 SQLite 持久化，支持单容器 Docker 部署（Proxmox LXC 原生支持仍处实验阶段），认证采用会话机制并区分管理员/编辑者/查看者角色。",
+   "highlights": [
+    "提供机架、设备、端口、线缆、VLAN/子网/IPAM、存储槽位与跨设备存储池等基础设施清单管理",
+    "支持基于 ICMP、TCP、HTTP/HTTPS 和 SNMP（v1/v2c/v3）的按设备健康检查，并可通过邮件/Discord/Telegram 告警",
+    "包含 React Flow 拓扑图、子网发现扫描与导入核对、审计日志、Markdown 文档与 CSV/Excel 兼容报表导出"
+   ],
+   "use_cases": [
+    "为家庭实验室或小型机房建立机架、设备与线缆的集中清单记录",
+    "通过子网扫描和 Hyper-V/Proxmox 导入核对与录入现有基础设施",
+    "监控设备可达性并导出可打印或电子表格格式的库存报表"
+   ]
+  },
+  "sha": "674cd1fd6753",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1cfa1d26e040": {
+  "identity": {
+   "one_liner": "Kubernetes 运维 SQL Server on Linux 的 Operator，管理单实例与 Always On AG 全生命周期",
+   "review": "该 Operator 通过两个 CRD（SQLServerInstance 与 SQLServerAvailabilityGroup）管理 SQL Server on Linux 在 Kubernetes 上的部署与运行：单实例模式下生成 StatefulSet、PVC、Service 与 mssql.conf；AG 模式支持多副本、证书端点认证、T-SQL 自动引导，并以外置集群管理器方式执行自动与计划内故障转移。安装需先部署 cert-manager，镜像发布于 Docker Hub（linux/amd64）。",
+   "highlights": [
+    "提供 SQLServerInstance 与 SQLServerAvailabilityGroup 两个自定义资源，分别管理单实例与多副本 Always On AG",
+    "在 clusterType: EXTERNAL 下支持自动非计划故障转移（两层健康检测）与通过 preStop 钩子实现的计划内故障转移",
+    "包含校验性准入 Webhook，在准入阶段拒绝重命名、clusterType 切换等不支持的变更"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群上以声明式方式部署和管理 SQL Server 单实例",
+    "运行多副本 Always On 可用性组并依赖 Operator 执行故障转移",
+    "在滚动更新或节点排水等维护场景中通过 preStop 钩子完成计划内主副本切换"
+   ]
+  },
+  "sha": "1cfa1d26e040",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe78c1f7d1fe": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 可观测插件，将 GenAI trace 直接上报腾讯云 CLS",
+   "review": "该插件观察 DSH 的 session、agent loop、LLM stream 与 tool 生命周期，转换为腾讯云 AI Agent 可观测规范的 5 层 span 层级（entry→agent→step→chat→tool），经 tencentcloud-cls-sdk-js 直接上报 CLS，无需 OTLP 收集器或 sidecar。适用于已使用 DSH 并接入 CLS 的团队；默认捕获 prompts/responses 等内容，隐私敏感场景可关闭。",
+   "highlights": [
+    "观察 DSH 原生 session、agent loop、LLM stream 和 tool 生命周期，转换为 5 层 span 层级模型（entry→agent→step→chat→tool）",
+    "通过 tencentcloud-cls-sdk-js 直接上报 CLS，无需额外部署 OTLP 收集器或 sidecar",
+    "支持环境变量与插件配置文件配置，含批量上报、队列上限、重试次数及内容捕获开关等参数"
+   ],
+   "use_cases": [
+    "对 DSH 运行产生的 GenAI trace 进行采集并上报腾讯云 CLS 分析",
+    "在 web、headless、harness 多 profile 的 DSH 环境中统一接入可观测数据",
+    "不希望部署 OTLP 收集器或 sidecar 的直报上报场景"
+   ]
+  },
+  "sha": "fe78c1f7d1fe",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

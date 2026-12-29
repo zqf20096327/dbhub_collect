@@ -5006,5 +5006,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0a1feeb2bd3f": {
+  "identity": {
+   "one_liner": "本地优先数据同步引擎与工作区，基于 CRDT 实现存储、身份与权限一体化。",
+   "review": "该项目包含 Atomic Sync 本地优先数据层（JavaScript、Rust、Flutter 库）和 atomic.place 工作区。每台设备保存完整数据副本，资源以 Loro CRDT 文档表示以合并离线编辑，用户为设备端密钥对。项目处于 alpha 阶段，1.0 前可能有破坏性变更；自托管服务器可读取其托管的数据。",
+   "highlights": [
+    "设备离线可读写本地副本，通过 Iroh（原生应用）或 WebRTC（浏览器）直接同步，编辑由 Loro CRDT 合并",
+    "提供 @tomic/lib、@tomic/react、@tomic/svelte、atomic_lib 及 Flutter 库，数据以开放格式 Atomic Data 写入",
+    "AtomicServer 以单个二进制分发（约 70MB），包含服务器、Web 应用、搜索、数据库和自动 HTTPS，提供 RESTful API 及 RDF、Turtle、JSON-LD 输出"
+   ],
+   "use_cases": [
+    "在 JS、Rust 或 Flutter 应用中嵌入本地优先数据层，支持离线操作与多设备同步",
+    "自托管 Docker 服务器（docker run 一条命令）运行包含文档、表格、群聊、看板的团队工作区",
+    "构建需要设备端身份、双向权限校验和签名编辑记录的协作应用"
+   ]
+  },
+  "sha": "0a1feeb2bd3f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66629e91928a": {
+  "identity": {
+   "one_liner": "数据库性能诊断工具，将查询统计、执行计划与等待分析整合为带证据的工作流",
+   "review": "Culprit SQL Studio 是一款跨平台桌面应用与 CLI，用于分析 SQL Server、PostgreSQL、MySQL、ClickHouse、SQLite 等多种数据库的性能问题，也可作为 MCP server 接入编码代理。它将发现项按影响排序，并附带证据、建议修复与验证步骤；提供执行计划可视化、时间段对比、阻塞链与死锁检查等功能。功能因引擎、数据源与登录权限而异，MIT 协议开源。",
+   "highlights": [
+    "支持 SQL Server、PostgreSQL、TimescaleDB、YugabyteDB、MySQL、MariaDB、ClickHouse、SQLite 等数据库，读取 Query Store、pg_stat_statements、performance_schema 等各自数据源",
+    "提供执行计划图、树形与操作符表格视图，可粘贴或打开 .sqlplan、.xel 等外部计划文件并同步对比两个版本",
+    "culprit collect 可作为只读后台采集器，将事件、发现项与原始证据发布到 Azure Data Explorer 或 ClickHouse，并提供多架构镜像与 Helm chart 部署方式"
+   ],
+   "use_cases": [
+    "DBA 排查慢查询、缺失索引、统计信息过期等性能问题并获取验证步骤",
+    "部署后对比两个时间段的查询变化，定位变慢或新增的语句及计划切换",
+    "通过采集器持续监控数据库集群，将诊断结果存入数据仓库供离线调查"
+   ]
+  },
+  "sha": "66629e91928a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f218cb072dd1": {
+  "identity": {
+   "one_liner": "在 GitHub Actions 工作流中安装指定版本 Liquibase 的 setup action",
+   "review": "这是一个 GitHub Actions action，用于在工作流中下载并安装指定版本的 Liquibase，将其加入 PATH，支持 Community 与 Secure 两个版本，支持 Linux/Windows/macOS runner，基于 @actions/tool-cache 按版本与 edition 缓存安装。通过 version、edition、download-url-base 三个输入配置，输出 liquibase-version 与 liquibase-path。注意：Liquibase 5.0+ Community 版不含数据库驱动，需通过 LPM 安装；使用自定义下载源时缓存被禁用；version 必须为 4.32.0 及以上。",
+   "highlights": [
+    "下载并安装指定版本（4.32.0+）的 Liquibase，支持 Community 与 Secure 两个 edition，并加入 PATH",
+    "基于 @actions/tool-cache 按 edition 与版本缓存安装，缓存命中时跳过下载与解压步骤",
+    "支持通过 download-url-base 从 Nexus/Artifactory 等内部源下载，URL 模板支持 {version}/{platform}/{extension}/{edition} 占位符"
+   ],
+   "use_cases": [
+    "在 CI/CD 工作流中安装 Liquibase 以执行数据库变更（changelog）流程",
+    "自托管 runner 位于防火墙内时，从内部制品仓库下载 Liquibase 安装包",
+    "在多平台 runner（Linux/Windows/macOS）上以固定版本复现 Liquibase 环境，或测试 RC/预发布版本"
+   ]
+  },
+  "sha": "f218cb072dd1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fc3a34a27cb": {
+  "identity": {
+   "one_liner": "自托管家庭相册，聚合多源照片为私人时间线并支持电视浏览",
+   "review": "Our Days 是一个运行在家用电脑或 Docker 中的自托管相册服务，将 Apple Photos、Google Takeout 和本地文件夹的照片视频合并为一个按事件与旅行分类的时间线，并提供适配电视遥控器的 /tv.html 界面。数据不出本机，人脸识别与分类由本地模型完成。目前为预览版，README 提示使用前需阅读已知限制并先备份原库，Python 需 3.12–3.14（3.15 仅支持演示）。",
+   "highlights": [
+    "支持从 Apple Photos、Google Takeout 与本地文件夹导入，浏览器可通过 /upload.html 上传",
+    "本地运行人脸识别与文档/截图检测，仅一次性下载约 660 MB 模型，之后离线运行",
+    "提供电视视图（/tv.html）、三星电视启动器，及 Light/Dark/Christmas 三种主题"
+   ],
+   "use_cases": [
+    "将分散在 Apple Photos、Google Takeout 与旧文件夹中的家庭照片合并为单一私有时间线",
+    "在客厅电视上用遥控器浏览家庭照片与事件",
+    "在无云服务、无遥测的家用服务器（Linux/macOS/Windows/Docker）上长期保存照片视频"
+   ]
+  },
+  "sha": "5fc3a34a27cb",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

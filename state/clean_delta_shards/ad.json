@@ -47688,5 +47688,1767 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "f87721f834ea+2": {
+  "fn": "vahid-sohrabloo/chconn",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    5,
+    [
+     "Go Reference",
+     "codecov",
+     "Go Report Card",
+     "Actions Status",
+     "FOSSA Status"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "chconn is a pure Go driver for ClickHouse using the native TCP protocol. It is designed for high-performance, column-oriented data access with full generics support."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    26,
+    9,
+    26
+   ],
+   [
+    "replace",
+    26,
+    28,
+    26,
+    28,
+    [
+     " are now generic methods. Calls such as `column.NewString().LowCardinality().Array()`",
+     " do not change."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     " Call the method, or use the constructor: `column.NewBaseNullable(col)`."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     " `Nullable()` or `Array()` no longer matches the column types."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    32,
+    34
+   ],
+   [
+    "replace",
+    34,
+    38,
+    34,
+    38,
+    [
+     " `Rows.Scan`) is now a `*column.FixedString`, and its values are `string`, not",
+     " `[N]byte`. Code that type-asserts it to `*column.Base[[N]byte]`, or expects",
+     " `[N]byte` from `RowAny`, must change. `Scan` into `*[N]byte`, `*string` or `*[]byte`",
+     " still works. Typed columns from `column.New[[N]byte]()` do not change."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    41,
+    39,
+    41,
+    [
+     " `ValidateInsert`, and so the insert, return an error. Shorter strings are padded",
+     " with zero bytes, as ClickHouse does."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    48,
+    41,
+    48
+   ],
+   [
+    "replace",
+    48,
+    102,
+    48,
+    49,
+    [
+     "…（54 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    114,
+    49,
+    61
+   ],
+   [
+    "replace",
+    114,
+    131,
+    61,
+    62,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    141,
+    62,
+    72
+   ],
+   [
+    "replace",
+    141,
+    156,
+    72,
+    73,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    166,
+    73,
+    83
+   ],
+   [
+    "replace",
+    166,
+    180,
+    83,
+    84,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    190,
+    84,
+    94
+   ],
+   [
+    "replace",
+    190,
+    209,
+    94,
+    95,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    225,
+    95,
+    111
+   ],
+   [
+    "replace",
+    225,
+    244,
+    111,
+    112,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    268,
+    112,
+    136
+   ],
+   [
+    "replace",
+    268,
+    275,
+    136,
+    137,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    292,
+    137,
+    154
+   ],
+   [
+    "replace",
+    292,
+    293,
+    154,
+    155,
+    [
+     " native protocol with any other port."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    155,
+    156
+   ],
+   [
+    "replace",
+    294,
+    295,
+    156,
+    157,
+    [
+     " port 8123 or 8443, and `Config.TLSConfig` to `nil` if that is without TLS."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    297,
+    157,
+    159
+   ],
+   [
+    "replace",
+    297,
+    298,
+    159,
+    160,
+    [
+     " `https://host/mydb?http_path=/clickhouse`."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    301,
+    160,
+    163
+   ],
+   [
+    "replace",
+    301,
+    302,
+    163,
+    164,
+    [
+     "||Native|HTTP|"
+    ]
+   ],
+   [
+    "equal",
+    302,
+    303,
+    164,
+    165
+   ],
+   [
+    "replace",
+    303,
+    311,
+    165,
+    173,
+    [
+     "|Insert|one request|two: the first asks for the columns of the table|",
+     "|Temporary tables, `SET`|for the next queries|gone after the query: use `Config.RuntimeParams` or the options of a query|",
+     "|`OnProgress`|during the query|once|",
+     "|`OnProfile`, `OnProfileEvent`|yes|an error|",
+     "|`ReaderFunc`, `WriterFunc`|yes|an error|",
+     "|`RawConn`|the connection|`nil`|",
+     "|A result closed before its end|closes the `Conn`, or is read to its end for `Rows`|the `Conn` can be used again|",
+     "|A result without rows|has its columns|has no columns|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    320,
+    173,
+    182
+   ],
+   [
+    "replace",
+    320,
+    321,
+    182,
+    183,
+    [
+     "|ClickHouse Type|Go Column|"
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    183,
+    184
+   ],
+   [
+    "replace",
+    322,
+    350,
+    184,
+    212,
+    [
+     "|Bool|`column.Newbool`|",
+     "|UInt8/16/32/64/128/256|`column.Newuint8`, `column.Newtypes.Uint128`, etc.|",
+     "|Int8/16/32/64/128/256|`column.Newint8`, `column.Newtypes.Int128`, etc.|",
+     "|Float32/64|`column.Newfloat32`, `column.Newfloat64`|",
+     "|BFloat16|`column.Newtypes.BFloat16`|",
+     "|Decimal32/64/128/256|`column.Newtypes.Decimal32`, etc.|",
+     "|String|`column.NewString()`|",
+     "|FixedString(N)|`column.New[[N]byte]()`|",
+     "|Date, Date32|`column.NewDatetypes.Date`, `column.NewDatetypes.Date32`|",
+     "|DateTime, DateTime64|`column.NewDatetypes.DateTime`, `column.NewDatetypes.DateTime64.SetPrecision(3)` (for `DateTime64(3)`)|",
+     "|Time, Time64|`column.Newtypes.ChTime`, `column.Newtypes.ChTime64`|",
+     "|UUID|`column.Newtypes.UUID`|",
+     "|IPv4, IPv6|`column.Newtypes.IPv4`, `column.Newtypes.IPv6`|",
+     "|Enum8, Enum16|`column.Newint8`, `column.Newint16`|",
+     "|Array(T)|`col.Array()`|",
+     "|Nullable(T)|`col.Nullable()`|",
+     "|LowCardinality(T)|`col.LowCardinality()`|",
+     "|Map(K, V)|`column.NewMapK, V`|",
+     "|Tuple(T1, ..., Tn)|`column.NewTupleOfT` with a struct `T`, or untyped `column.NewTuple(cols...)`|",
+     "|Nested|`column.NewNestedOfT`, or untyped `column.NewNested(cols...)`|",
+     "|JSON|`column.NewJSON()`|",
+     "|Variant(T1, ..., Tn)|`column.NewVariant(cols...)`|",
+     "|Dynamic|`column.NewDynamic(cols...)`|",
+     "|Point|`column.NewPoint()`|",
+     "|Ring, LineString|`column.NewPoint().Array()`|",
+     "|Polygon, MultiLineString|`column.NewPoint().Array().Array()`|",
+     "|MultiPolygon|`column.NewPoint().Array().Array().Array()`|",
+     "|Nothing|`column.NewNothing()`|"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    351,
+    212,
+    213
+   ],
+   [
+    "replace",
+    351,
+    352,
+    213,
+    214,
+    [
+     "`Array()`, `Nullable()`, `LC()` and `LowCardinality()` are generic methods. Call them without type arguments, for example `column.NewString().LowCardinality().Array()`. Go builds a wrapper type only in the packages that call these methods, so a package that uses `column.Newuint64` does not also compile the nullable, array and low-cardinality types of `uint64`."
+    ]
+   ],
+   [
+    "equal",
+    352,
+    361,
+    214,
+    223
+   ],
+   [
+    "replace",
+    361,
+    370,
+    223,
+    224,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    391,
+    224,
+    245
+   ],
+   [
+    "replace",
+    391,
+    397,
+    245,
+    246,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    433,
+    246,
+    282
+   ],
+   [
+    "replace",
+    433,
+    441,
+    282,
+    283,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    441,
+    454,
+    283,
+    296
+   ],
+   [
+    "replace",
+    454,
+    459,
+    296,
+    301,
+    [
+     " This includes `bool` on `UInt8` (written as 0/1) and chconn's own `types.DateTime`,",
+     " `types.Date` and `types.Date32` on their chtype. On a `Nullable` or",
+     " `LowCardinality(Nullable(...))` column, `*T` writes `nil` as NULL; a plain `T` is",
+     " never NULL and reads NULL back as the zero value. Array and Map elements still",
+     " need `*T`, or"
+    ]
+   ],
+   [
+    "equal",
+    459,
+    460,
+    301,
+    302
+   ],
+   [
+    "replace",
+    460,
+    463,
+    302,
+    305,
+    [
+     " directions: `type Flag int8` with `chtype:\"Int8\"` writes `int8(m.Flag)` and reads",
+     " `Flag(...)`. Pointers and slices of named types (`*Flag`, `[]Flag`) are not cast;",
+     " use `chconv` for them, or"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    464,
+    305,
+    306
+   ],
+   [
+    "replace",
+    464,
+    470,
+    306,
+    312,
+    [
+     " func that takes one argument; `chconv:\".Method\"` writes `m.X.Method()`. The",
+     " result type must match the `chtype`. `Read` cannot invert a func or method, so",
+     " it leaves these fields zero. `chconv:\"Type\"` names a type instead: a `float32`",
+     " field with `chtype:\"Int32\" chconv:\"int32\"` writes `int32(m.X)` and reads",
+     " `float32(...)`. These are Go conversions, so they can lose data: `1.9` is",
+     " written as `1`, and an out-of-range value wraps."
+    ]
+   ],
+   [
+    "equal",
+    470,
+    483,
+    312,
+    325
+   ],
+   [
+    "replace",
+    483,
+    491,
+    325,
+    326,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    491,
+    503,
+    326,
+    338
+   ],
+   [
+    "replace",
+    503,
+    507,
+    338,
+    339,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    507,
+    525,
+    339,
+    357
+   ],
+   [
+    "replace",
+    525,
+    526,
+    357,
+    358,
+    [
+     " `write`, `read`, `setWriteBufferSize`, `reset`, `columnNames`, `insertQuery`, `iter`."
+    ]
+   ],
+   [
+    "equal",
+    526,
+    538,
+    358,
+    370
+   ],
+   [
+    "replace",
+    538,
+    539,
+    370,
+    371,
+    [
+     " `Generates \"Write\"` (false when the package declares that method by hand)"
+    ]
+   ],
+   [
+    "equal",
+    539,
+    540,
+    371,
+    372
+   ],
+   [
+    "replace",
+    540,
+    543,
+    372,
+    375,
+    [
+     " `AppendMethod`, `WriteExpr`, `ReadExpr` (empty when it cannot be read back),",
+     " `NeedsStrictFalse` (`Constructor` already calls `SetStrict(false)`), `ArrLen`, `IsTuple`,",
+     " `IsNested`, `TupleType`, `SubColumns`"
+    ]
+   ],
+   [
+    "equal",
+    543,
+    544,
+    375,
+    376
+   ],
+   [
+    "replace",
+    544,
+    545,
+    376,
+    377,
+    [
+     " `Constructor`, `AppendMethod`, `WriteExpr`, `ReadExpr`"
+    ]
+   ],
+   [
+    "equal",
+    545,
+    554,
+    377,
+    386
+   ],
+   [
+    "replace",
+    554,
+    559,
+    386,
+    387,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    559,
+    571,
+    387,
+    399
+   ],
+   [
+    "replace",
+    571,
+    575,
+    399,
+    400,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    575,
+    585,
+    400,
+    410
+   ],
+   [
+    "replace",
+    585,
+    592,
+    410,
+    411,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    600,
+    411,
+    419
+   ],
+   [
+    "replace",
+    600,
+    606,
+    419,
+    420,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    606,
+    628,
+    420,
+    442
+   ],
+   [
+    "replace",
+    628,
+    629,
+    442,
+    443,
+    [
+     "For more information, please see the documentation and Go package reference."
+    ]
+   ],
+   [
+    "equal",
+    629,
+    632,
+    443,
+    446
+   ],
+   [
+    "replace",
+    632,
+    633,
+    446,
+    447,
+    [
+     "For comparison with other Go ClickHouse drivers, see the benchmark repository and ch-bench results."
+    ]
+   ],
+   [
+    "equal",
+    633,
+    638,
+    447,
+    452
+   ],
+   [
+    "replace",
+    638,
+    649,
+    452,
+    453,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    649,
+    652,
+    453,
+    456
+   ],
+   [
+    "replace",
+    652,
+    654,
+    456,
+    457,
+    [
+     "FOSSA Status"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "e9bd4c42bd4f+2": {
+  "fn": "mhernesniemi/kide-cms",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Built with Astro"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Kide admin UI"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    12,
+    10,
+    12,
+    [
+     "- Live demo",
+     "- Docs"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    49,
+    12,
+    49
+   ],
+   [
+    "replace",
+    49,
+    58,
+    49,
+    50,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    87,
+    50,
+    79
+   ],
+   [
+    "replace",
+    87,
+    88,
+    79,
+    80,
+    [
+     "Kide is in **beta**: the config and collection API, the local API and the project-owned files are stable, and breaking changes to them land only in minor releases with a changelog note. See Stability."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    80,
+    81
+   ],
+   [
+    "replace",
+    89,
+    92,
+    81,
+    84,
+    [
+     "npm",
+     "CI",
+     "License: MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "09deaa0504f2+2": {
+  "fn": "becoolme/openuptime",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "OpenUptime"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    6,
+    1,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Hosted version · Docs · Reference · MIT license"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    13,
+    7,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "- [x] TCP, DNS and WebSocket"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    18,
+    14,
+    18
+   ],
+   [
+    "replace",
+    18,
+    20,
+    18,
+    20,
+    [
+     "- [x] MCP server checks",
+     "- [x] Multi-region checks, with your own probes"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    28,
+    20,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "- [x] Status badges and embeds for your site or README"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    34,
+    29,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "- [x] Push notifications to the iOS app"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    41,
+    35,
+    41
+   ],
+   [
+    "replace",
+    41,
+    43,
+    41,
+    43,
+    [
+     "- [x] REST API with API keys",
+     "- [x] MCP server so your AI agent can manage monitors, incidents and status pages"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    45,
+    43,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     "|Part|Stack|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    46,
+    47
+   ],
+   [
+    "replace",
+    47,
+    52,
+    47,
+    52,
+    [
+     "|`apps/api`|Hono, better-auth, Cloudflare Worker (cron + queue consumer)|",
+     "|`apps/web`|Astro (static pages, SSR for status pages) + React islands|",
+     "|`packages/repo`|Storage interface (`Repo`) and entity types|",
+     "|`packages/db-d1`|Cloudflare D1 implementation of `Repo`, optimized reads and independent SQLite migrations|",
+     "|`packages/db-pg`|Postgres implementation of `Repo`: Drizzle schema, migrations|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    52,
+    55
+   ],
+   [
+    "replace",
+    55,
+    56,
+    55,
+    56,
+    [
+     "Cloudflare Workers can also use D1 instead of PostgreSQL. See the D1 deployment guide and `apps/api/wrangler.d1.jsonc`. PostgreSQL remains the default; selecting a provider does not migrate existing data."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    56,
+    59
+   ],
+   [
+    "replace",
+    59,
+    60,
+    59,
+    60,
+    [
+     "|Worker|Serves|Also does|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    60,
+    61
+   ],
+   [
+    "replace",
+    61,
+    63,
+    61,
+    63,
+    [
+     "|`openuptime-api`|`your-domain/api/*` (a Worker **route** on your zone)|minute cron, queue consumer that runs the checks|",
+     "|`openuptime-web`|everything else on `your-domain` (a Worker **custom domain**)|status pages (SSR); reaches the API through a service binding|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    71,
+    63,
+    71
+   ],
+   [
+    "replace",
+    71,
+    72,
+    71,
+    72,
+    [
+     "- Workers **Paid** plan for the Queue (default). On the Free plan, run in inline mode instead: see Reference."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    127,
+    72,
+    127
+   ],
+   [
+    "replace",
+    127,
+    128,
+    127,
+    128,
+    [
+     "under **Email Sending** in the Cloudflare dashboard first (see Reference)."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    211,
+    128,
+    211
+   ],
+   [
+    "replace",
+    211,
+    212,
+    211,
+    212,
+    [
+     "from `http://localhost:8080`. Email is optional; see Reference."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    236,
+    212,
+    236
+   ],
+   [
+    "replace",
+    236,
+    238,
+    236,
+    238,
+    [
+     "Client setup, scopes and the tool list are in the MCP docs.",
+     "An agent skill that teaches the common workflows ships in skills/openuptime:"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    240,
+    238,
+    240
+   ],
+   [
+    "replace",
+    240,
+    241,
+    240,
+    241,
+    [
+     "in the MCP Registry as `app.openuptime/mcp`; server.json is its entry."
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    241,
+    242
+   ],
+   [
+    "replace",
+    242,
+    243,
+    242,
+    243,
+    [
+     "Tests, how checks run, the MCP server, alert channels and the other details are in docs/reference.md."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    246,
+    243,
+    246
+   ],
+   [
+    "replace",
+    246,
+    247,
+    246,
+    247,
+    [
+     "The monitoring itself is the same code in both. The hosted service at openuptime.app adds"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    247,
+    248
+   ],
+   [
+    "replace",
+    248,
+    249,
+    248,
+    249,
+    [
+     "(`Edition`, see docs/editions.md), so nothing in the core is locked or throttled."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    249,
+    250
+   ],
+   [
+    "replace",
+    250,
+    251,
+    250,
+    251,
+    [
+     "||Self-hosted (this repo, MIT)|Hosted (openuptime.app)|"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    251,
+    252
+   ],
+   [
+    "replace",
+    252,
+    258,
+    252,
+    258,
+    [
+     "|Monitors, incidents, status pages, alert channels, API, MCP|All of it|All of it|",
+     "|Limits|None: no plans, quotas or metering|Free plan, paid plans from $5/month (pricing); monitors, checks, emails and history length depend on the plan|",
+     "|Running it|You: Postgres, the Worker or container, a mail provider, backups, upgrades|We do; nothing to install|",
+     "|SSL certificate monitoring (expiry alerts, `ssl` monitor type)|Not included|Lite and above|",
+     "|Custom domain for a status page|Not included|Every paid plan (Lite and above), plus early-access workspaces|",
+     "|Where your data lives|Your database|Ours (Postgres on managed hosting)|"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    264,
+    258,
+    264
+   ],
+   [
+    "replace",
+    264,
+    265,
+    264,
+    265,
+    [
+     "See CONTRIBUTING.md. Report vulnerabilities privately as described in SECURITY.md, not in public issues."
+    ]
+   ],
+   [
+    "equal",
+    265,
+    267,
+    265,
+    267
+   ],
+   [
+    "replace",
+    267,
+    269,
+    267,
+    268,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "5b79b426abe2+2": {
+  "fn": "scupro/edgemind",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "English ｜ 正體中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    10,
+    8,
+    10,
+    [
+     "- **Also deploys to Vercel** (Build Output API + Fluid compute; no Vercel AI SDK, no AI Gateway), see docs/deploy-vercel.md",
+     "- **Or runs as a long-lived Node server** (orkestr.eu, pxxl.app, Docker, any VPS), see docs/deploy-node.md"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    14,
+    10,
+    14
+   ],
+   [
+    "replace",
+    14,
+    25,
+    14,
+    15,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    47,
+    15,
+    37
+   ],
+   [
+    "replace",
+    47,
+    50,
+    37,
+    40,
+    [
+     "- **Project file sync reminder** (on by default, Settings → Agent & permissions): in project conversations, when the model changed files outside the project (MCP tools, `http_request` …) and is about to finish without writing them back, it is reminded once to sync them into the project files (or say why it can't). See docs/configuration.md.",
+     "- **Planning and guards** (Settings → Agent & permissions → Planning and guards; projects can override task planning): with task planning on `auto` (default), state-changing calls (project file writes, `http_request` writes, MCP tools not marked read-only, browser-side tools, `code_run`, `agent_delegate`, image generation) are refused until the run wrote a plan with `todo`; `always` gates every tool that isn't read-only. Optional plan approval pauses a chat after its first plan for you to approve or describe changes (scheduled, console and API runs never pause). Four guards, each on by default: read before overwrite / edit, a truncation guard (big shrinks or `// ... rest unchanged` placeholders need `allowShrink` + `reason`), repeated-failure blocking, and verify-after-change. One end-of-run check merges open plan items, unverified changes and the file sync reminder into a single notice (at most 2 per run). A To-do panel above the composer follows the plan live. Guards never conflict: one precedence order, and any guard a run can't satisfy switches itself off for that run. See docs/configuration.md.",
+     "- **Per-project model parameters** (Project → Settings → Model parameters): one set per project, applied to every run in its conversations: temperature, top_p, max output tokens per model reply, reasoning effort and thinking budget (Anthropic / Gemini). Each field can stay blank (\"provider default\") and a blank field is never sent, so reasoning models that reject temperature / top_p keep working. A per-message choice (the composer's reasoning selector, which defaults to \"project setting\" in a project conversation, or `POST /api/chat` `options`) overrides it field by field. The max output tokens per reply is the per-call `max_tokens`, not the full-permissions token limit (input + output), which budgets a whole run. Anthropic requires `max_tokens`; when it is blank the server picks a model-aware default (64000 for Claude 4.x, 32000 for Opus 4 / 4.1 and unknown model ids, 8192 for Claude 3.5, 4096 for Claude 3) and retries once with the model's stated maximum if the provider rejects that default. See docs/configuration.md."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    53,
+    40,
+    43
+   ],
+   [
+    "replace",
+    53,
+    54,
+    43,
+    44,
+    [
+     "|Tool|What it does|Default risk|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    44,
+    45
+   ],
+   [
+    "replace",
+    55,
+    67,
+    45,
+    57,
+    [
+     "|`web_search`|Tavily / Serper / SearXNG / Jina / Google PSE with automatic fallback by priority; results are always length-capped|Read|",
+     "|`web_fetch`|Readability to Markdown, chunked reading, SSRF protection, Jina Reader fallback|Read|",
+     "|`file_list` / `file_read` / `file_search`|Read project files|Read|",
+     "|`file_write` / `file_edit` / `file_delete`|Write project files (versions kept)|Write|",
+     "|`kb_search`|Hybrid knowledge-base search with numbered citations|Read|",
+     "|`memory_search` / `memory_save` / `memory_update` / `memory_delete`|Long-term memory|Read / Write|",
+     "|`skill_load` / `skill_write`|Read or create a Skill|Read / Write|",
+     "|`code_run`|JavaScript (server-side QuickJS-WASM) or Python (in-browser Pyodide)|Dangerous|",
+     "|`http_request`|Any HTTP API; `{{secret:NAME}}` is filled in server-side|Dangerous|",
+     "|`image_generate`|Image generation (OpenAI-compatible, Gemini, Workers AI), saved to the project|Write|",
+     "|`subagent`|Dispatch a read-only sub-agent with an isolated context|Read|",
+     "|`todo` / `ask_user`|The model's own to-do list (items with optional id and verification; at most one in progress; done needs a verification; compact `update` by id or index); ask you a question mid-run|Read|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    84,
+    57,
+    74
+   ],
+   [
+    "replace",
+    84,
+    85,
+    74,
+    75,
+    [
+     "- **Always load**: a per-Skill switch in Settings → Skills that makes the Skill active in every conversation from the first message. Recommended for Skills that set ground rules, e.g. `using-superpowers` from obra/superpowers."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    100,
+    75,
+    90
+   ],
+   [
+    "replace",
+    100,
+    102,
+    90,
+    92,
+    [
+     "- **Remote agents (A2A)**: connect any agent that speaks the open A2A protocol (1.0 / 0.3), other EdgeMind deployments included; the older EdgeMind Agent API is still supported (A2A is recommended). See docs/console.md.",
+     "- **A2A server**: turn it on under Settings → A2A and this deployment becomes a standard A2A agent any A2A client can send tasks to. The older EdgeMind Agent API (`/api/agent-api/v1`) stays on by default and can be turned off on the same page. See docs/a2a.md."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    108,
+    92,
+    98
+   ],
+   [
+    "replace",
+    108,
+    109,
+    98,
+    99,
+    [
+     "- **Backup and restore**: one-click full backup (settings, conversations and branches, files and versions, knowledge bases, memory, Skills, MCP, schedules, secrets; optional Markdown of every conversation). Keys are encrypted with a backup passphrase, so a backup restores onto a deployment with a different `ENCRYPTION_KEY`. Paged, so serverless size and time limits don't apply. See docs/backup.md."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    99,
+    100
+   ],
+   [
+    "replace",
+    110,
+    112,
+    100,
+    102,
+    [
+     "- **Version and update check**: the sidebar footer shows the version, short commit (linked to GitHub) and build date; Settings → About has the details and compares the deployment with the newest commit of the update source (default `scupro/edgemind` @ `main`, configurable or blank to turn off) through the public GitHub API from your browser, cached for 6 hours: \"Up to date\" or \"N commits behind\". A tab still running an old frontend after a deploy gets a \"reload\" notice. The commit comes from the platform's build env (Netlify, Vercel, Cloudflare Pages) or git; Docker builds take `--build-arg EDGEMIND_COMMIT=…` (see docs/deploy-node.md).",
+     "- **Interface language**: English by default; switch to 正體中文 under Settings → Appearance → Language (stored per browser and as a deployment setting for server-generated text). Adding a language is one dictionary per side; see docs/i18n.md."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    119,
+    102,
+    109
+   ],
+   [
+    "replace",
+    119,
+    134,
+    109,
+    110,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    138,
+    110,
+    114
+   ],
+   [
+    "replace",
+    138,
+    139,
+    114,
+    115,
+    [
+     "**Configuration split**: only the database, object storage and two keys come from environment variables (see `.env.example`); everything else (providers, models, MCP, Skills, permissions, memory, schedules…) is set in the web UI and stored encrypted in the database."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    142,
+    115,
+    118
+   ],
+   [
+    "replace",
+    142,
+    143,
+    118,
+    119,
+    [
+     "|Layer|Choice|Why|"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    119,
+    120
+   ],
+   [
+    "replace",
+    144,
+    157,
+    120,
+    133,
+    [
+     "|Frontend|React + Vite + TypeScript + Tailwind + shadcn/ui|Static output every platform can host; Markdown, Mermaid, PDF parsing and other large modules load lazily|",
+     "|Backend|Hono|The same routes run on Netlify Functions, Cloudflare Pages Functions, Vercel Functions and Node|",
+     "|LLM layer|**Own adapters on native `fetch`; no Vercel AI SDK**|Three protocols cover every provider: OpenAI Chat Completions / Responses compatible, Anthropic Messages, Gemini generateContent; full control of reasoning-signature round trips (thinking signatures, thoughtSignature), stream events, retries and key masking; small, few dependencies, edge-compatible|",
+     "|MCP|Own native-fetch client (no official SDK)|Small, edge-compatible, sessions reusable across requests; serverless can't run stdio, so only remote MCP|",
+     "|Database|Neon + `@neondatabase/serverless` (HTTP) + Drizzle ORM|Edge-compatible; migrations are embedded and run on startup|",
+     "|Vectors / full text|pgvector (partial HNSW index per dimension) + Postgres tsvector|No separate vector database; CJK text is split into bigrams in the app, so Neon needs no extra extension|",
+     "|Object storage|`aws4fetch` (SigV4)|Light, edge-compatible, presigned direct uploads and multipart|",
+     "|Code execution|QuickJS (`quickjs-emscripten`) + Pyodide|Safe server-side JavaScript (no network, time and memory limits); Python runs in the browser and costs the server nothing|",
+     "|Scheduler|Own cron / time-zone parser|No dependencies, DST-aware; paired with each platform's native trigger|",
+     "|Auth|One owner password (PBKDF2) + JWT HttpOnly cookie|Single user: no sign-up, no multi-user|",
+     "|Encryption|AES-256-GCM (WebCrypto) with `ENCRYPTION_KEY` as the master key|API keys, secrets and MCP credentials are never stored in plain text|",
+     "|i18n|Own tiny `t()` (web) and message catalog (server)|No runtime dependency; choosing zh-TW gives byte-identical output to before|",
+     "|Tests|Vitest + real Postgres 17 + pgvector|Every provider's HTTP is tested against mock servers|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    163,
+    133,
+    139
+   ],
+   [
+    "replace",
+    163,
+    164,
+    139,
+    140,
+    [
+     "- **Settings**: providers, agent and permissions, knowledge bases, Skills, MCP, memory, secrets, storage, backup and restore, A2A, account security, appearance (theme and language). Every item is explained in docs/configuration.md."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    175,
+    140,
+    151
+   ],
+   [
+    "replace",
+    175,
+    189,
+    151,
+    152,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    208,
+    152,
+    171
+   ],
+   [
+    "replace",
+    208,
+    209,
+    171,
+    172,
+    [
+     "|Platform|Guide|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    210,
+    172,
+    173
+   ],
+   [
+    "replace",
+    210,
+    214,
+    173,
+    177,
+    [
+     "|**Netlify** (primary)|docs/deploy-netlify.md|Built-in background and scheduled functions; nothing extra to set up|",
+     "|**Vercel**|docs/deploy-vercel.md|Up to 300 s per request on Hobby; scheduled tasks need an external trigger on Hobby|",
+     "|**Cloudflare Pages**|docs/deploy-cloudflare.md|Mind the free plan's 10 ms CPU / 50 subrequests per request|",
+     "|**Long-running Node server**|docs/deploy-node.md|orkestr.eu, pxxl.app, Docker, VPS; no 60 s cap, built-in scheduler|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    177,
+    178
+   ],
+   [
+    "replace",
+    215,
+    216,
+    178,
+    179,
+    [
+     "After deploying, go through docs/verification-checklist.md. To tell whether a deployment is current, look at the version line at the bottom of the sidebar (or Settings → About): it shows the deployed commit and how far it is behind the update source."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    225,
+    179,
+    188
+   ],
+   [
+    "replace",
+    225,
+    246,
+    188,
+    189,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    259,
+    189,
+    202
+   ],
+   [
+    "replace",
+    259,
+    260,
+    202,
+    203,
+    [
+     "Most guides are written in 正體中文; docs/deploy-vercel.md is in English with a 正體中文 version, and docs/i18n.md has an English summary."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    203,
+    204
+   ],
+   [
+    "replace",
+    261,
+    262,
+    204,
+    205,
+    [
+     "|Document|Contents|"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    205,
+    206
+   ],
+   [
+    "replace",
+    263,
+    273,
+    206,
+    216,
+    [
+     "|docs/deploy-netlify.md|Netlify: Neon, object storage and CORS, environment variables, build settings, background and scheduled functions, first setup|",
+     "|docs/deploy-vercel.md|Vercel: project import, environment and build-time variables, function region, background runs, scheduled tasks, Deployment Protection, troubleshooting (正體中文)|",
+     "|docs/deploy-cloudflare.md|Cloudflare Pages: build settings, wasm module, free-plan limits, schedule triggers|",
+     "|docs/deploy-node.md|Long-running Node: orkestr.eu, pxxl.app, Docker, built-in scheduler, environment variables|",
+     "|docs/configuration.md|Every setting in the web UI|",
+     "|docs/backup.md|Backup and restore: contents, key encryption, merge / replace, file format, serverless limits|",
+     "|docs/console.md|Console: agents, task dispatch and delegation, group chats, approvals inbox, internals and API|",
+     "|docs/a2a.md|A2A server and remote agents|",
+     "|docs/verification-checklist.md|Post-deploy checklist|",
+     "|docs/i18n.md|Interface language: switching, dictionaries and `t()`, server catalogs, model prompts, adding a language|"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    216,
+    217
+   ],
+   [
+    "replace",
+    274,
+    275,
+    217,
+    218,
+    [
+     "Released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

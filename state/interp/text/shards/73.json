@@ -4435,5 +4435,162 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "26e2fc7b3845": {
+  "identity": {
+   "one_liner": "本地优先的 CI 日志分诊工具，基于签名规则定位故障证据",
+   "review": "DevRescue 从构建、运行时和 CI 日志中识别已知模式的失败，展示证据、文件位置和待审查的修复建议，本身不执行命令。提供 CLI、GitHub Action 和 Web 工作台三种形态，支持日志对比、仓库环境检查和 opt-in 的内存历史。根 CLI 含 20 条规则，单次分析限制 2 MiB/60,000 行。适合需要本地化分诊构建日志的开发者与 CI 维护者。",
+   "highlights": [
+    "CLI、GitHub Action 与浏览器工作台共享签名式分析引擎，浏览器端与 CLI 规则数量不同，结果可能有差异",
+    "支持 compare 对比两份日志、doctor 检查仓库配置、fix 生成 ignore 修复预览，仅 fix . --apply ignore-env 会写文件",
+    "本地 CLI 无网络客户端、遥测和子进程，报告经模式化脱敏并支持 Markdown/JSON 导出"
+   ],
+   "use_cases": [
+    "本地或 CI 中分诊构建/运行时日志，提取失败签名与证据位置",
+    "用 GitHub Action 在工作流摘要中写入脱敏的分析报告",
+    "对比修复前后的日志变化并导出 Markdown/JSON 报告"
+   ]
+  },
+  "sha": "26e2fc7b3845",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0a8bcd0e234": {
+  "identity": {
+   "one_liner": "基于 Rust/Tauri 的桌面 SQL 客户端，支持 68 种连接配置与内置 AI 助手、MCP 服务器。",
+   "review": "",
+   "highlights": [
+    "提供 68 种连接配置，覆盖 PostgreSQL、MySQL、Oracle、SQL Server、SQLite、ClickHouse、Cassandra 等，通过 Rust 原生驱动、协议兼容、JDBC/HTTP 桥接接入",
+    "内置 AI 助手（支持 OpenAI、Anthropic、DeepSeek、Ollama，自带密钥）与 MCP 服务器，可配置连接权限分级，桥接仅监听本地 127.0.0.1",
+    "支持 SSH 隧道、SSL/TLS、系统密钥链加密存储凭据；编辑器支持多标签、自动补全、查询历史与 CSV/JSON/Markdown 导出"
+   ],
+   "use_cases": [
+    "在单一桌面应用中管理多种数据库连接，浏览模式、查看 DDL、执行查询并导出结果",
+    "通过 MCP 将数据库连接暴露给 Claude Code、Cursor 等 AI 代理，进行受权限控制的查询与修改",
+    "在支持的数据库引擎之间批量迁移数据，导入/导出 CSV、JSON、JSONL 格式"
+   ],
+   "softened": [
+    "review:『Ultimate』置空"
+   ]
+  },
+  "sha": "b0a8bcd0e234",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "545420e7c188": {
+  "identity": {
+   "one_liner": "为编码代理提供本地记忆层，逐条存储原文引用并给出可追溯的置信评级。",
+   "review": "jevmory 是一个面向编码代理的本地记忆层：通过 Claude Code / Codex 等 hook 在本地摄取会话，以原文引用形式存入按项目隔离的 SQLite，并提供 audit 命令对照证据逐行核查 MEMORY.md。仅依赖 Python 3.10+ 标准库，评级功能需显式按项目开启；演示脚本中的评级为预置而非实测。",
+   "highlights": [
+    "支持 Claude Code 插件、MCP 服务器及 Codex Stop hook 等多种接入方式，共用同一存储与凭据记录",
+    "全程不使用 LLM 生成，事实为带上下文的原文引用；judgments 与 runs 表保存原始评级，报告中的数字可回溯到产生它的 API 调用",
+    "仅用 Python 标准库实现，密钥在存储前脱敏，未开启评级则数据不出本机"
+   ],
+   "use_cases": [
+    "审计并清理人工维护的 MEMORY.md，标记过期、无依据或被证据反驳的记忆行",
+    "为 Claude Code、Codex CLI、Cursor 等 MCP 客户端提供本地会话记忆的摄取与召回",
+    "在离线/封闭网络环境中通过 --backend kev 本地评级后端运行"
+   ]
+  },
+  "sha": "545420e7c188",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4886428ef5a": {
+  "identity": {
+   "one_liner": "Oracle Coherence 的 Node.js 客户端，基于 gRPC 访问集群缓存",
+   "review": "该库让 Node 应用通过 gRPC 作为缓存客户端接入 Coherence 集群，提供类 Map 接口、near cache、连续查询缓存及服务端查询聚合。需配置 gRPC Proxy 的 Coherence CE 22.06/14.1.2/25.03 及以上版本，支持 JSON 与原生 POF 两种序列化格式，通过 @oracle/coherence 包安装。",
+   "highlights": [
+    "提供类 Map 接口操作缓存条目，支持 near cache、连续查询缓存、EntryProcessor 和 map 变更监听器",
+    "支持 JSON 与 POF 序列化，包含 BigInteger/BigDecimal 到 BigInt/Decimal 的类型映射及类型化 POF 绑定",
+    "提供流式查询（streamKeys/streamEntries/streamValues）、范围过滤器、排序比较器和有序索引"
+   ],
+   "use_cases": [
+    "Node 微服务作为客户端读写 Coherence 分布式缓存",
+    "需要在集群侧执行过滤查询、聚合与 EntryProcessor 数据处理的场景",
+    "使用 POF 格式与 Java 类型体系交互的应用集成"
+   ]
+  },
+  "sha": "f4886428ef5a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4a174b323b4": {
+  "identity": {
+   "one_liner": "连接学生、校友、教师与管理员的全栈校友导师平台，含 AI 推荐",
+   "review": "这是一个面向高校的校友管理平台，基于 Spring Boot + MySQL、React 与 FastAPI 三个服务构建，提供注册登录、校友名录检索、导师配对与指导问答、活动与职位发布等功能。README 明确尚未进行云部署，仅在 Windows 本地验证。部署方式为 docker compose（4 个容器）或本地脚本启动。",
+   "highlights": [
+    "提供 4 种角色（学生/校友/教师/管理员），校友需管理员审核通过后才在公共名录展示",
+    "导师推荐采用规则与本地 MiniLM 语义向量混合评分（60% 语义 + 40% 规则），FastAPI 不可用时自动降级为纯规则",
+    "职业指南默认使用本地离线 RAG（35 个文档分块），可选配置 Gemini key 启用 LLM 回答；嵌入向量经 SHA-256 键存于 ai_embedding_cache 表"
+   ],
+   "use_cases": [
+    "学校管理校友信息：学生查找并申请导师，校友分享职位与活动，管理员审核内容",
+    "在校园环境中离线运行 AI 功能（本地嵌入与 RAG，无需外部 LLM 密钥）",
+    "教师查看本系学生的职业目标与导师申请情况"
+   ]
+  },
+  "sha": "f4a174b323b4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6cfff0b1cb5": {
+  "identity": {
+   "one_liner": "本地运行的 SQL 复核工具，用数据检查与独立重写查询来发现 AI 生成查询的错误",
+   "review": "Second Look 用于复核大模型生成的 SQL：先对真实数据运行 24 条规则检查，再用本地模型在不看原查询的情况下重写同一问题的查询，比较两者结果差异。支持 SQLite、PostgreSQL、CSV 和 Excel，通过 Ollama 运行本地模型，提供浏览器页面、终端和 MCP 服务器三种使用方式。作者基于 BIRD 等基准发布了自测数据，并注明部分检查规则参考了测试集中的错误，属局限之一。",
+   "highlights": [
+    "提供两级检查：24 条解析规则的数据检查，加上独立模型重写查询并比较结果（作者称不比较 SQL 文本）",
+    "通过 Ollama 运行本地模型，支持最多三个模型投票，可用 --quick 在首次检查后停止",
+    "支持 dbt yml 或 markdown 术语表描述列含义，并记住用户确认过的答案用于相似问题"
+   ],
+   "use_cases": [
+    "复核 text-to-SQL 系统生成的查询结果，在数字进入报表前发现问题",
+    "在 Cursor 等 MCP 客户端中接入，对模型生成的 SQL 做二次检查",
+    "检查本地 CSV/Excel/SQLite 文件上的查询，含数据清洗（数字与日期格式）与编码处理"
+   ]
+  },
+  "sha": "c6cfff0b1cb5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3333aaa04ec5": {
+  "identity": {
+   "one_liner": "基于 Flask 与 SQLite 的医疗体征监控告警平台，用于复现与修复 CVE-2019-8341。",
+   "review": "这是一个 Web 安全课程作业项目，面向病区医护人员提供患者管理、体征模拟上报、实时监控看板与告警处置功能。技术栈为 Flask 3.0.3 + SQLite，前端库本地化不依赖 CDN。项目分 A–E 五角色协作，仓库处于初始化阶段，代码按 G1–G8 门禁逐步合入。漏洞实验代码仅存于实验分支与 v1.0-vuln 标签。",
+   "highlights": [
+    "实现患者管理、体征数据模拟上报、实时监控看板、告警规则与通知模板、告警处置、用户管理与操作日志等功能",
+    "在通知模板预览功能上复现 CVE-2019-8341（Jinja2 模板注入），并提供 PoC、修复说明与回归验证",
+    "前端使用原生 HTML/CSS/JS、Vue 3.4.38 与 Chart.js 4.4.1，全部为本地文件，不引用 CDN"
+   ],
+   "use_cases": [
+    "Web 安全课程实验：学习模板注入漏洞的复现、修复与回归验证流程",
+    "病区体征监控场景的教学演示：患者管理与告警流程的模拟运行",
+    "团队协作开发流程实践：按任务分工手册与门禁机制分角色合入代码"
+   ]
+  },
+  "sha": "3333aaa04ec5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

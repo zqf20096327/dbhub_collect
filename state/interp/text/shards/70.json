@@ -4060,5 +4060,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3f0603012c40": {
+  "identity": {
+   "one_liner": "带硬性美元/Token预算与SQLite断点续跑的Python LLM Agent运行时",
+   "review": "Arcana 是一个 Python 编写的 LLM Agent 运行时，通过发送前的预算预检、SQLite 检查点暂停/跨进程恢复、上下文压缩与大输出分页召回、子进程隔离的工具网关等机制约束 Agent 行为。面向需要在长时间运行、多供应商场景下控制成本与工具边界的 Python 开发者，经 pip 安装即可使用，附 21 个示例脚本。",
+   "highlights": [
+    "支持硬性 USD/Token 预算，发送请求前进行预检钳制，超限可通过 SQLiteStorageBackend 暂停并跨进程 resume 恢复",
+    "内置 Claude、OpenAI、Gemini、DeepSeek、Kimi、MiniMax、GLM、Ollama 八类供应商适配及提示缓存计费费率",
+    "提供 L0–L3 上下文压缩、超窗口输出的分页 recall 召回，以及 PermissionPolicy、guardrail 与 SubprocessBackend 工具隔离"
+   ],
+   "use_cases": [
+    "需要为长时间多轮 Agent 运行设置美元/Token 硬上限并在超限后断点续跑的场景",
+    "需在多家模型供应商之间切换且保持统一预算、计费与结构化输出的应用",
+    "需要读取大体积工具输出（如 200KB 日志）并控制上下文窗口占用的任务"
+   ]
+  },
+  "sha": "3f0603012c40",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b069261dbd6a": {
+  "identity": {
+   "one_liner": "Go 编写的轻量级 Agent 框架，以 KV 缓存优先的上下文管理支撑长时间自主任务。",
+   "review": "FinalHalo 是一个单二进制、零 CGO（纯 Go SQLite）的 Agent 运行框架，面向通用软件工程、数据处理和授权自动化场景。核心机制包括 MicroCompact/AutoCompact 双层上下文压缩、基于总 token 与墙钟时间的确定性预算控制、子代理隔离租约，以及 Bubble Tea TUI 和 run --json 两种入口。README 明确提示其无内置沙箱与命令审批，模型生成的代码直接以当前进程权限执行，需在隔离容器/VM 中运行。",
+   "highlights": [
+    "以 KV 缓存命中率为目标的上下文管理：容量驱动的 MicroCompact 与仅追加的 AutoCompact 归档，延迟折叠以保持提示前缀稳定",
+    "按总 token 数和墙钟时间界定根任务预算，异步子代理运行在隔离的 token/时间租约上，耗尽时进入 budget_wait 并可在续约后恢复",
+    "提供 Bubble Tea v2 TUI（预算/上下文计量、推理强度切换、上下文审计模态）与可脚本化的 run --json CLI，持久化至 SQLite 并输出 JSONL 审计日志"
+   ],
+   "use_cases": [
+    "在隔离 Docker 容器或 VM 中运行的长时间自主编程/自动化任务",
+    "需要通过 run --json CLI 与结构化 JSONL 审计日志集成到脚本或流水线的批量执行",
+    "使用 OpenAI 兼容 API 端点并需精细配置 token/时间预算与上下文窗口参数的场景"
+   ]
+  },
+  "sha": "b069261dbd6a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "229e7994413f": {
+  "identity": {
+   "one_liner": "Rust+Rune 编写的 GPU 加速原生打字测试桌面应用，无 WebView，本地 SQLite 存档。",
+   "review": "Pace 是一款面向 Linux x86_64（Wayland/Vulkan）的离线打字测试桌面应用，由 Vala/GTK4 版本用 Rust+Rune 重写，编译为单个自包含二进制。提供单词/限时模式、Ghost cursor 对标、本地 SQLite 统计、52 周热力图、CSV 导出，以及通过 inotify 热加载的 colors.ini 主题。当前仅支持并测试 Linux 平台，macOS 与 Windows 为计划目标；GPL-3.0 许可。",
+   "highlights": [
+    "GPU（Vulkan）渲染三行打字画布，支持平滑光标、焦点模式和 Line/Block/Underline 三种样式，使用 Knuth-Plass 断行和字形宽度缓存实现等宽对齐",
+    "包含 Word（10–100 词）与 Timed（15–120 秒）模式、标点/数字/难度修饰符、4 档英文词表、Ghost cursor 对比（PB/均值/自定义 WPM），以及 19 个内置主题加 colors.ini 热加载覆盖",
+    "统计（净/原始 WPM、准确率、一致性、52 周热力图、PB）存储于本地 SQLite，支持 CSV 导出和错词练习；内置三套机械轴体按键音效包，纯 Rust 音频播放"
+   ],
+   "use_cases": [
+    "Wayland 桌面用户进行离线触控打字练习与 WPM 追踪",
+    "需将统计与配置完全保留在本地的用户（数据路径为 ~/.config/pace 与 ~/.local/share/pace/pace.db）",
+    "搭配 matugen/pywal 等壁纸主题工具，通过 colors.ini 实时匹配桌面配色的场景"
+   ]
+  },
+  "sha": "229e7994413f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22acb8c93490": {
+  "identity": {
+   "one_liner": "用 Blood 语言编写的 AI 代理混合浏览器，含三级回退引擎与安全防火墙。",
+   "review": "vein 是一个面向 AI 代理的浏览器工具，由 Blood 语言编译为单个原生二进制文件，提供 CLI 和 MCP stdio 两种使用方式。其核心机制包括三级引擎自动回退（fast→lightpanda/blood-browser→chrome）、批量多步骤操作、隐藏文本剥离与提示注入防火墙，以及 SQLite 飞行记录器。会话可编译为可重放 playbook。项目还处于开发者需注意其相对新颖语言的阶段。",
+   "highlights": [
+    "提供 fast/lightpanda/chrome 三级自动回退引擎，简单页面走原生 HTTP 读取",
+    "内置安全防火墙：剥离隐藏 DOM 文本、标记提示注入短语、默认阻止不安全 URL scheme 与私有 IP，高风险操作需显式批准",
+    "支持将录制的会话编译为 JSON playbook，以 0 LLM 调用确定性重放，选择器失效时以 needs_ai_fallback 交还控制权"
+   ],
+   "use_cases": [
+    "为通过 MCP stdio 接入的 AI 代理提供带安全检查的网页读取与操作能力",
+    "将重复性网页工作流编译为可参数化重放的 playbook，用于无需 LLM 调用的批量执行",
+    "需要登录态、2FA 或人工验证的自动化流程，可通过 handoff 打开可见 Chrome 窗口交接给人工"
+   ]
+  },
+  "sha": "22acb8c93490",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3744,5 +3744,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "aa8465ebf786": {
+  "identity": {
+   "one_liner": "自托管 Allure 结果服务器，存储测试结果并生成 Allure 2 报告",
+   "review": "该服务基于 Spring Boot（Java 25），用于存储、聚合与管理 Allure 2 测试结果并生成 Allure 报告，通过 REST API 和服务端渲染的 Web UI 提供，可用 Docker 镜像、Helm Chart 或 Jar 部署，数据可写入 H2 或 PostgreSQL。仅接受 Allure 2 格式结果（zip 上传），认证始终启用，内置 admin/admin 临时密码需强制轮换后才能访问 API，报告按逻辑 path 键分组并保留最新为活跃。适合需要集中管理测试报告的测试团队与 CI 流水线。",
+   "highlights": [
+    "支持上传 Allure 2 结果 zip 包并生成、管理 Allure 报告，提供 REST API（含 Swagger/OpenAPI 描述）与服务端渲染 Web UI",
+    "认证始终开启，提供 GUEST/USER/ADMIN 三种角色、API 令牌（X-API-Token 头）及可选 OAuth2 登录；require-api-auth 为运行时可切换项",
+    "提供 Docker 镜像（Docker Hub 与 GHCR）与 Helm Chart，支持 H2 与 PostgreSQL 存储，容器以 uid/gid 1000 非 root 运行"
+   ],
+   "use_cases": [
+    "集中存储 CI 流水线（含 GitHub Actions）上传的测试结果并生成报告",
+    "团队内部通过 Web UI 或 REST API 按 path（项目/分支/任务）分组管理与访问历史报告",
+    "Kubernetes 环境下经 Helm Chart 部署自托管测试报告服务"
+   ]
+  },
+  "sha": "aa8465ebf786",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc94721d6fe6": {
+  "identity": {
+   "one_liner": "macOS 本地音乐播放器，支持无缝播放与本地曲库管理",
+   "review": "hihat 是一款运行于 macOS 的开源离线音乐播放器，基于 Electron、React 与 SQLite 构建，用于管理和播放本地音乐文件。用户通过 .dmg 安装后指定音乐文件夹即可导入曲库（约每万首一分钟）。它支持 MP3、FLAC、ALAC 等多种格式混排，元数据可写回文件标签；不播放网络流媒体和受保护内容（M4P、AAX）。采用 MIT 许可证发布。",
+   "highlights": [
+    "支持 MP3、FLAC、ALAC、WAV、Opus 等多种音频格式在同一曲库中混合播放，提供无缝（gapless）播放",
+    "递归导入任意文件夹结构并去重（优先保留更高质量文件），元数据编辑可写回音频文件标签，支持增量备份到外部硬盘",
+    "基于 Electron/React/TypeScript/SQLite 构建，集成 macOS 媒体键、Now Playing 组件，可选 DAC 等音频输出设备"
+   ],
+   "use_cases": [
+    "在没有网络连接的环境下管理和播放本地音乐文件",
+    "整理包含 FLAC、ALAC 等无损格式的大型本地曲库并批量编辑元数据",
+    "通过选择 DAC 等输出设备回放本地音频文件"
+   ]
+  },
+  "sha": "bc94721d6fe6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84d4a63b0ecf": {
+  "identity": {
+   "one_liner": "基于 Docker 微服务的 AI 宏观经济数据分析交互仪表盘",
+   "review": "该项目以 Docker Compose 编排一套微服务：Streamlit 多页面板直连 PostgreSQL 与 Qdrant，FastAPI 微服务提供 AI 分析代理、时间序列预测、聚类、按需数据摄取、文档转换和沙箱 Python 执行，模型推理由 NVIDIA Triton 托管。数据覆盖世界银行、Yahoo Finance、Binance、FRED 州级与 Eurostat NUTS-2 指标及三万余篇新闻 RAG 语料。部署要求 NVIDIA GPU 与 Container Toolkit，首次启动需 1-2 小时下载数据。",
+   "highlights": [
+    "内置 70+ 世界银行指标、90+ Yahoo Finance 标的与 150+ 预置图表，支持 FRED 美国州级和 Eurostat EU NUTS-2 区域数据",
+    "AI 聊天支持多模态输入，经 Whisper 转写音频、docling 转换 PDF/DOCX/PPTX/XLSX 后流式转发至 LangGraph 多代理分析器",
+    "预测（ARIMA 族、Prophet、Chronos、移动平均、XGBoost）与聚类（KMeans、DBSCAN 等）请求经 gRPC 交由 Triton 推理服务器执行"
+   ],
+   "use_cases": [
+    "通过交互式面板浏览与查询世界银行、Yahoo Finance、Binance、FRED、Eurostat 等来源的宏观经济数据",
+    "对经济时间序列执行预测和无监督聚类分析，并在沙箱中运行 LLM 生成的 Plotly/Polars 代码",
+    "基于新闻语料进行 RAG 检索问答，并通过 Langfuse 追踪代理调用与嵌入下载"
+   ]
+  },
+  "sha": "84d4a63b0ecf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

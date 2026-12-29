@@ -4447,5 +4447,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b18e0f424b20": {
+  "identity": {
+   "one_liner": ".NET 10 模块化单体 Web API 模板，模块经 RabbitMQ 事件通信，可用环境变量拆分部署",
+   "review": "这是一个面向 .NET 10 的 Web API 模块化单体模板，内置 DDD 写入路径、垂直切片读取路径和事务性 Outbox/Inbox 消息机制，并集成 Keycloak、PostgreSQL、RabbitMQ 与 MassTransit。模块间互不引用，仅通过集成事件和跨模块请求通信，通过 modules.json 配置决定单进程或拆分多进程运行。要求 .NET 10 SDK、Docker、GNU Make 和 EF Core CLI；各模块共享一个连接字符串，独立数据库仍需修改代码。",
+   "highlights": [
+    "模块间无项目引用，边界由架构测试和提交守卫在编译期检查",
+    "事务性 Outbox 与 Inbox：事件与状态变更同事务提交，消费端用缓存预过滤加数据库去重",
+    "模块加载由 modules.json 配置驱动，同一镜像可通过环境变量启用部分模块"
+   ],
+   "use_cases": [
+    "需要以单体开发、后续按模块拆分为独立进程部署的 Web API 项目",
+    "使用 .NET、EF Core 和 PostgreSQL 并采用 DDD 组织写入逻辑的团队",
+    "需要基于 Keycloak 管理用户、角色与登录流程的 API 后端"
+   ]
+  },
+  "sha": "b18e0f424b20",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20a6dc9e3e63": {
+  "identity": {
+   "one_liner": "Rust 编写的桌面与 CLI 数据库备份工具，调用官方 dump 工具进行备份、加密与恢复",
+   "review": "ChronoBase 是一个开源（MIT）的数据库备份管理器，提供桌面界面与命令行两种运行方式，支持 PostgreSQL、MongoDB、MySQL/MariaDB、SQLite 和 Redis 的备份与恢复。它调用 pg_dump、mongodump 等官方工具，备份保持标准格式，数据默认存储在本地，可选择上传到 S3 兼容存储。备份可用 XChaCha20-Poly1305 加密（默认关闭），适合需要在本地管理多数据库备份、不想自己写 cron 脚本的用户。注意加密备份目前只能在生成它的电脑上恢复，Redis 恢复需手动放置 .rdb 文件。",
+   "highlights": [
+    "支持 PostgreSQL、MongoDB、MySQL/MariaDB、SQLite、Redis 的备份与恢复，调用各数据库官方命令行工具生成标准格式备份",
+    "提供定时计划（支持 cron 表达式）、SHA-256 校验、XChaCha20-Poly1305 加密、S3/R2/B2/MinIO 云上传、Slack/Discord/Telegram 失败告警",
+    "同一程序可作为 CLI 使用（backup/list/doctor/--headless 等命令），并提供 REST API 和 Prometheus 指标页面"
+   ],
+   "use_cases": [
+    "无需编写 cron 脚本，按计划自动备份生产数据库",
+    "部署或迁移前快速生成安全副本，或将数据库复制到测试/预发环境",
+    "通过服务器上的 agent 拉取 VPS 数据库备份，无需向公网开放数据库端口"
+   ]
+  },
+  "sha": "20a6dc9e3e63",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b415035f35f": {
+  "identity": {
+   "one_liner": "在自托管服务器上为多项目运行原版 Supabase 服务的开源层",
+   "review": "Sbarbase 是一个自托管层，在单台服务器上运行原版 Supabase 服务（PostgreSQL、Auth、PostgREST、Storage），供需要多项目隔离的部署者使用。每个环境拥有独立数据库、登录凭据和密钥；支持 Docker Compose 安装与 Fedora 原生路径；项目状态标注为开发中，完整生产资质验证尚未完成。",
+   "highlights": [
+    "在单台服务器上为多个项目/环境运行 PostgreSQL、Auth、PostgREST、Storage 等原版 Supabase 服务",
+    "每个环境拥有独立数据库、登录与密钥，并提供带保障份额与借用机制的网关资源分配，异常时可经邮件、webhook 或 Telegram 通知",
+    "支持 Docker Compose 与原生 supervisor 两种安装路径，项目创建自动开通生产环境并打开原版 Supabase Studio"
+   ],
+   "use_cases": [
+    "在一台自有服务器上托管多个 Supabase 项目并保持环境间数据隔离",
+    "需通过 supabase-js 与 SQL 使用原版 Supabase API 工作流的团队",
+    "需要在 DNF/Docker 环境中按文档完成安装、升级与备份恢复的自托管运维场景"
+   ]
+  },
+  "sha": "6b415035f35f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b65b203283fc": {
+  "identity": {
+   "one_liner": "在虚拟机内对 1C 系统进行瓶颈诊断的测试项目，含 90 项可复验探针。",
+   "review": "该项目面向 1C 与数据库管理员及性能分析人员，在虚拟机内运行 90 项诊断探针，覆盖从用户点击、BSL 代码、SQL 查询、事务提交到磁盘的完整链路，并生成包含观测与结论的诊断报告。项目处于 alpha 阶段，界面、报告结构与探针构成可能在不保持兼容的情况下变动；部分探针的卡片日志尚为空，从表单启动系列运行与极限计算尚未接入。",
+   "highlights": [
+    "提供 90 项诊断方法，分为 10 组，覆盖用户界面、代码、SQL、事务、磁盘到虚拟化层面",
+    "仅需一个测试数据库即可启动，无需虚拟机宿主管理员权限或在宿主上安装代理",
+    "支持文件型信息库（开发者许可证）与 Docker 服务器信息库（Rust LicenseService）两种测试台模式"
+   ],
+   "use_cases": [
+    "定位负载下系统变慢的环节，如单 rphost 承载能力与集群工作分配测量",
+    "排查文档保存耗时，比较数据库 commit 时长与带 flush 的卷写入耗时",
+    "分析表单响应缓慢，测量小型调用响应延迟与流量增长时的延迟变化"
+   ]
+  },
+  "sha": "b65b203283fc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d30db8610988": {
+  "identity": {
+   "one_liner": "TiDB 割接运维脚本集，实现权限回收与全集群连接清理",
+   "review": "该仓库为 TiDB 运维与割接场景提供 Python 脚本，包含权限回收/回滚（tidb_revoke_privs.py）和全集群连接清理（tidb_kill_connections.py）两个工具。面向需要在 TiDB 割接时阻断非白名单账号写入的运维人员。脚本默认 Dry-Run，正式执行需 --execute 加 yes 确认；仅操作 REVOKE/GRANT/SET DEFAULT ROLE 与 KILL，不做 DROP USER；需 Python 3.6+ 并通过 config.yaml 与环境变量密码配置。",
+   "highlights": [
+    "权限回收支持 RBAC 角色、WITH GRANT OPTION 与 DEFAULT ROLE，并生成回滚 SQL 快照",
+    "连接清理自动通过 CLUSTER_INFO 发现所有 TiDB 节点，逐节点 KILL 非白名单会话并复查残留",
+    "两个脚本默认 Dry-Run 模式，正式执行需 --execute 参数与 yes 二次确认"
+   ],
+   "use_cases": [
+    "数据库割接期间回收业务账号权限并清理存量连接，防止权限回收前连接池重连写入",
+    "割接失败时使用备份快照 SQL 恢复权限与默认角色进行回退",
+    "日常巡检各 TiDB 节点上非白名单活跃连接"
+   ]
+  },
+  "sha": "d30db8610988",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

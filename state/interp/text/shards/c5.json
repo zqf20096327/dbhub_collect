@@ -4721,5 +4721,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8d160f4e4007": {
+  "identity": {
+   "one_liner": "本地优先的 AI 长篇写作与互动小说桌面应用，基于分层记忆与单文件 SQLite。",
+   "review": "说书人 Storyloom 是一个 MIT 协议的开源桌面应用，用于 AI 辅助长篇小说写作与第一人称互动小说。它提供小说、探讨、游戏本与同人小说四种模式，核心机制为分层记忆引擎（近章全文、远章摘要、事件衰减）与跨章一致性互审。数据存储在本地 SQLite 文件，AI 生成功能需用户自备 API Key。",
+   "highlights": [
+    "提供分层记忆引擎：近 4 章全文、近 3 章摘要与远章压缩装配，并含 S/A/B/C 四级事件衰减机制",
+    "数据存储于本地单一 SQLite 文件，无账号、无遥测，AI 生成功能使用用户自备的 API Key",
+    "支持 TXT、Markdown、HTML、EPUB、DOCX 五种格式导出，并内置世界书 15 类自动分类与创意工坊预设市场"
+   ],
+   "use_cases": [
+    "用自备 API Key 的 AI 服务逐章起草并人工审校长篇小说",
+    "在游戏本模式中以第一人称进入已写成的世界进行互动",
+    "导入原作文本生成人物与世界卡，进行同人创作"
+   ]
+  },
+  "sha": "8d160f4e4007",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c360b1e4bd71": {
+  "identity": {
+   "one_liner": "自托管的净资产与现金流记录应用，按月手工录入，无银行连接。",
+   "review": "Monido 是一个自托管的个人/家庭财务追踪应用，基于 Node 与 SQLite 打包为单个 Docker 容器，通过每月录入各账户期末余额与收支来计算净资产、储蓄率、应急基金等指标，并附公式说明。数据存本机，不连接银行；可选接入用户自己的 Claude 账户作为顾问。适合家庭服务器、NAS 或 VPS 用户，不提供逐笔记账或实时行情。",
+   "highlights": [
+    "提供净资产与现金流的历史追踪、按成员/币种/资产类型的分配视图，以及带阈值和公式的财务健康指标",
+    "支持贷款计划与提前还款对比、房产估值、目标进度预测，以及家庭密码或 Telegram 的分人登录与成员权限",
+    "单容器部署（Node+SQLite），提供 amd64/arm64 镜像，数据导出 CSV、备份恢复、变更撤销与七种语言界面"
+   ],
+   "use_cases": [
+    "家庭资产分散在多个银行、多种货币及房产中，需要每月汇总查看净资产及其变化趋势",
+    "想评估应急基金月数、储蓄率与偿债进度等指标，并核对每个指标的计算公式",
+    "在家庭服务器、NAS（含 Raspberry Pi）或 VPS 上运行容器，希望数据保留在本地的用户"
+   ]
+  },
+  "sha": "c360b1e4bd71",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e837e47e44d0": {
+  "identity": {
+   "one_liner": "供应商中立的智能体协调核心，以只读 Git/补丁验证与可插拔原生 CLI 管理 AI 编码任务",
+   "review": "GateForge 是一个纯 Python（≥3.10 标准库、零运行时依赖）的协调核心，用于管理多智能体任务的生命周期：plan/register/receive/assess/rework/revoke，并提供只读 Git diff 审计、顺序独立评审与 DispatchGuard 写权限租约。适配 codex、opencode、agy 等原生 CLI，也可经 AgentRegistry 注册自定义智能体。配置与状态存于仓库外目录，不改动目标仓库；协调流程不安装模型 CLI、不联网。",
+   "highlights": [
+    "被动协调生命周期命令（plan/register/receive/assess/rework/revoke）不发起模型调用或隐式网络访问",
+    "内置 codex、opencode、agy 适配器，并支持经 AgentRegistry.register 或 gateforge.agents 入口点注册自定义智能体",
+    "shadow-eval 提供只读 Git diff 审计（高风险路径、测试篡改警告、密钥扫描）；状态与配置存放于 ~/.config/gateforge/ 与 ~/.local/state/gateforge/ 或显式指定的目录"
+   ],
+   "use_cases": [
+    "在不安装任何模型 CLI 的前提下对智能体交付的提交或补丁进行只读验证与登记",
+    "在多智能体工作流中把任务协调、评审记录与返工义务同各厂商 CLI 执行解耦",
+    "通过 doctor 与 shadow-eval 在派发前做静态环境检查与只读风险审计"
+   ]
+  },
+  "sha": "e837e47e44d0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a684f468cbf2": {
+  "identity": {
+   "one_liner": "本地优先的 AI 自治公司平台，浏览器管理 CEO 执行",
+   "review": "Agents Upstairs Community 是一个在本地运行的多智能体“AI 公司”平台：用户以创始人身份通过 127.0.0.1 回环界面设定目标，由虚拟 CEO 结构化部门、分配任务并执行，数据存于本地 SQLite，支持 Codex/Antigravity CLI 推理与离线样例公司。面向想在自有机器上运行自动化团队的个人，需 Node.js 22.23+；外部 Gmail 发送须显式 OAuth 授权并受每日上限约束。",
+   "highlights": [
+    "提供可视化 Living Office、看板 Team Board 与组织架构图，任务经 Queued→In progress→In review→Closed 流转并含独立 QA 检查",
+    "支持通过本地 Codex CLI 与 Antigravity（agy）CLI 进行多供应商推理，并包含离线样例模式",
+    "内置 Local CRM、Company Memory 与工作图，数据持久化于本地 SQLite，支持与 Obsidian Markdown 导出比对"
+   ],
+   "use_cases": [
+    "在单台机器上以部门化组织运行周期性研究/运营自动化任务",
+    "管理本地商机线索并在受控每日上限内进行 Gmail 外联",
+    "为 AI 编码智能体贡献者提供 AGENTS.md、llms.txt 与 SKILL.md 的开源协作项目"
+   ]
+  },
+  "sha": "a684f468cbf2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

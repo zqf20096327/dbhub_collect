@@ -4239,5 +4239,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8ac3ef62a303": {
+  "identity": {
+   "one_liner": "数据库技术博客仓库，以 Markdown 文章形式沉淀 PostgreSQL 等主题的学习资料",
+   "review": "该仓库是作者的个人技术博客集合，内容以 Markdown 文件按年月目录组织，涵盖 PostgreSQL、Greenplum、PolarDB、向量数据库源码等主题，提供视频课程链接、学习资料和已归类的 36 类文档索引。面向 DBA、架构师、业务开发者与内核学习者，README 注明可通过 git clone 获取全部内容。",
+   "highlights": [
+    "包含 30 余个系列课程与学习资料条目，覆盖 PostgreSQL 管理、优化、Oracle 迁移及 DuckDB、pgvector 等项目源码学习",
+    "文档按 36 个主题分类索引，包括应用开发、性能优化、内核原理、GIS、HTAP 等",
+    "文章以 Markdown 按年月目录存放，支持 git clone 获取"
+   ],
+   "use_cases": [
+    "查找 PostgreSQL 及相关数据库主题的系列教程与源码学习文章",
+    "Oracle DBA 转型 PostgreSQL 的学习路径参考",
+    "数据库选型、开发规范等文档的检索与阅读"
+   ]
+  },
+  "sha": "8ac3ef62a303",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22132e7324d9": {
+  "identity": {
+   "one_liner": "为 laravel-rust 提供数据库级租户隔离的多租户扩展，默认 fail-closed。",
+   "review": "laravel-tenanted 是构建在 laravel-rust 原语上的 database-per-tenant 多租户扩展，支持 SQLite、PostgreSQL、MySQL 及 S3/R2 后端的 LiteBucket。租户通过会话、路径前缀、子域或请求头解析，业务代码无需 tenant_id 列或查询包装器。要求 laravel-rust 0.7 与 Rust 1.99+；未配置租户授权器时生产环境拒绝启动。",
+   "highlights": [
+    "通过 .with_tenancy() 实现默认 fail-closed 的数据库与 HTTP 租户隔离，模型、查询、事务自动路由到当前租户数据库",
+    "支持会话、路径前缀、子域、请求头四种租户解析方式，并可经 .with_tenancy_using 自定义",
+    "缓存、文件存储、队列任务、广播/WebSocket 通道均按租户前缀隔离，并提供 5 个 Artisan 租户管理命令"
+   ],
+   "use_cases": [
+    "需要每个客户独立数据库、可按租户备份或数据删除的 SaaS 应用",
+    "使用 laravel-rust 且希望业务代码不引入租户列与查询包装器的团队",
+    "单服务器部署（VPS、Fly.io 卷）或配合 LiteBucket 的 S3/R2 后端 SQLite 场景"
+   ]
+  },
+  "sha": "22132e7324d9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b9c0797f61e": {
+  "identity": {
+   "one_liner": "Rust 编写的 Telegram MCP 服务器，含 MTProto 客户端与本地 SQLite 索引",
+   "review": "tdotme 是面向 AI 代理的 Telegram MCP 服务器，单个 Rust 可执行文件内置 MTProto 客户端与本地 SQLite FTS5 索引。支持本地全文搜索、batch 单次调用组合多步读取、语音转写与附件检查；默认 read-only+draft 配置，发送功能默认关闭。提供 search/sql/wait 等共 15 个工具，可用环境变量控制暴露范围。支持 stdio 与 HTTP 两种模式及多账号、多客户端，MIT 许可，与 Telegram 无隶属关系。",
+   "highlights": [
+    "batch 工具在单次 MCP 调用内完成搜索并读取周边消息，步骤间传递消息 ID，仅返回选定字段",
+    "提供 sql 工具对本地缓存消息与语音转写做连接、计数与全文检索，镜像默认保留 90 天",
+    "默认 read-only+draft 配置：可读取云聊天并保存草稿，发送被禁用；支持聊天白名单与工具暴露控制"
+   ],
+   "use_cases": [
+    "让 AI 代理搜索个人 Telegram 聊天记录并围绕某条消息读取上下文回复",
+    "为待回复消息准备草稿，由用户人工审核后发送",
+    "本地查询缓存消息、语音转写与附件元数据，或增量读取新消息"
+   ]
+  },
+  "sha": "2b9c0797f61e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3665,5 +3665,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "09adb35bb2da": {
+  "identity": {
+   "one_liner": "实现 Jakarta NoSQL/Data 规范的 Java NoSQL 持久化框架",
+   "review": "Eclipse JNoSQL 是一个开源 Java 框架，用于 NoSQL 持久化，实现 Jakarta NoSQL 与 Jakarta Data 规范，面向使用 Jakarta EE/MicroProfile 的 Java 开发者。它提供对象映射注解、Template API、声明式仓储及流畅查询接口，覆盖键值、文档、宽列、图、时序、向量六类 NoSQL 模型，通过 CDI 注入并支持 MicroProfile Config 外部化配置。限制：公共 API 不消除各数据库差异，Jakarta Query 集成尚未完整发布，Vector 模型仅在开发分支可用。",
+   "highlights": [
+    "提供对象映射注解、Template API、声明式仓储与流式查询接口，覆盖键值、文档、宽列、图、时序、向量六类 NoSQL 模型",
+    "集成 Jakarta CDI 与 MicroProfile Config，可在 Java SE 和兼容 Jakarta EE 环境运行；持久化声明仅通过编译期注解处理器校验",
+    "支持多数据库多模型共存（经 CDI 限定符选择），仓储异步方法可配置平台线程或虚拟线程执行"
+   ],
+   "use_cases": [
+    "在 Jakarta EE/MicroProfile 应用中对接多种 NoSQL 数据库并统一编程模型",
+    "同一应用中以不同模板/仓储访问多个数据库模型实现多语言持久化",
+    "按模型选用键值缓存会话、文档目录、图关系、时序指标等场景（视提供者集成而定）"
+   ]
+  },
+  "sha": "09adb35bb2da",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff11a92df174": {
+  "identity": {
+   "one_liner": "Rust + GPUI 原生 HTTP 客户端，配套 Git 化的 HTTP+SQL E2E 测试工具链",
+   "review": "该项目包含两部分：基于 Rust + GPUI 构建的跨平台桌面 API 客户端，以及面向 HTTP 与 SQL 端到端测试的 Flow 工具链。请求以 .http 与 .flow.yaml 纯文本格式存储，可在 Git 仓库中评审；无头 CLI postman-g 支持在 CI 中运行回归套件，并内置 MCP 服务器供 Codex、Claude Code、Cursor 等 AI 客户端调用 schema、check、run 能力。支持 SQLite、MySQL、PostgreSQL 数据源，可通过 --policy 限制目标，MIT 协议发布。",
+   "highlights": [
+    "桌面客户端使用 Rust + GPUI 构建，覆盖 macOS、Windows、Linux，并支持可视化编辑 Flow 及查看各步骤耗时与响应",
+    "postman-g CLI 为单二进制程序，支持 Homebrew、Cargo、安装脚本与 GitHub Actions 安装，可在 CI 中运行 HTTP 调用与 SQL 断言组成的 E2E 流程",
+    "内置 MCP 服务器（postman-g mcp），提供 schema、check、run 三个能力，支持 --datasources、--policy、--disable-run 等参数"
+   ],
+   "use_cases": [
+    "在 CI 中运行覆盖 HTTP 响应断言（JSONPath）与数据库行校验（SQLite/MySQL/PostgreSQL）的端到端回归测试",
+    "将 .http 请求与 .flow.yaml 工作流纳入 Git 仓库，在 pull request 中以纯文本形式评审接口测试",
+    "通过 MCP 将流程校验与执行接入 Codex、Claude Code、Cursor 等 AI 编码客户端"
+   ]
+  },
+  "sha": "ff11a92df174",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7197bbf8282f": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 微服务与 Kafka Saga 编排的电商平台示例项目",
+   "review": "该项目用 Java 21 与 Spring Boot 4 实现电商平台，通过 Kafka 编排 Saga 分布式事务，配套 Angular 前端。包含网关、订单、库存、支付、审计等 11 个服务，每服务独立 PostgreSQL 库，采用事务性 Outbox、六边形架构、JWT 网关认证与 SSE 推送。部署依赖 Docker Compose，CI/CD 使用 Gitea Actions。",
+   "highlights": [
+    "订单流程跨 order/inventory/payment 三服务经 Kafka 编排 Saga，失败时释放库存并退款",
+    "事务性 Outbox 保证 PostgreSQL 与 Kafka 间不出现双写，至少一次投递",
+    "各领域服务采用六边形架构，用 ArchUnit 测试强制分层规则"
+   ],
+   "use_cases": [
+    "学习/演示 Saga 编排、Outbox 等微服务分布式事务模式",
+    "作为含 Docker Compose 部署与 CI/CD 流水线的本地微服务开发参考",
+    "需要审计日志、SSE 实时更新、Stripe 测试模式支付等集成示例时参考"
+   ]
+  },
+  "sha": "7197bbf8282f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4fe3419e549d": {
+  "identity": {
+   "one_liner": "面向生产环境的 FastAPI 后端工程手册，覆盖架构到部署全链路",
+   "review": "该仓库是一本以 Python/FastAPI 构建 HTTP 服务为主题的工程手册，内容涵盖框架机制、数据库、安全、异步、测试、部署、分布式系统、AI 后端与系统设计，并附带由浅入深的四个示例项目（从 CRUD 到含 Redis/Celery 的分布式 API）。文档基于 FastAPI、Pydantic v2、SQLAlchemy 2.x，可经 MkDocs 预览，采用 MIT 许可证。适合后端初学者、构建或改进 FastAPI 服务的工程师及面试准备者。",
+   "highlights": [
+    "提供按目标划分的学习路径表（入门、构建服务、改进服务、架构选型、面试、AI API）",
+    "包含四个递进式示例项目，各自带独立依赖文件与 README，覆盖 SQLite CRUD、认证、PostgreSQL/Redis/Celery、SSE 等内容",
+    "提供文档检查脚本与 MkDocs 站点预览命令，文档站点由 MkDocs 构建与托管"
+   ],
+   "use_cases": [
+    "后端新手按路线图学习 Python、HTTP、SQL、FastAPI、测试与部署基础",
+    "为现有 FastAPI 服务运行生产清单，检查安全、可靠性、数据访问与运维缺口",
+    "准备后端技术面试，从基础到资深生产场景进行练习"
+   ]
+  },
+  "sha": "4fe3419e549d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

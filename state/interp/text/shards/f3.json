@@ -4484,5 +4484,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "26807baeff14": {
+  "identity": {
+   "one_liner": "基于 ABP vNext 的企业级扩展模块集合，含 75 个框架包与 11 个业务模块",
+   "review": "sharp-abp 是构建在 ABP vNext 框架上的 .NET 扩展模块集合，包含 75 个核心框架包和 11 个业务模块，覆盖多数据库连接、文件存储、消息队列、认证、多租户隔离与可观测性等能力，面向使用 ABP vNext 开发企业应用的开发者。业务模块提供 Domain/Application/HttpApi 分层包，各框架与业务包以 NuGet 发布，按需引用；支持 DM、GaussDB、OceanBase 等数据库。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQL Server、Oracle、SQLite、DM、GaussDB、OceanBase 八种数据库的连接管理，并提供 EF Core、FreeSql、Dapper 三种 ORM 集成",
+    "文件存储模块提供统一抽象及 FileSystem、Aliyun OSS、Azure、AWS S3、MinIO、KS3、华为 OBS、FastDFS、S3 共 9 种存储 Provider",
+    "集成 MassTransit 支持 RabbitMQ、Kafka、ActiveMQ 消息队列，并通过 OpenIddict 提供 OAuth2/OIDC 认证实现"
+   ],
+   "use_cases": [
+    "基于 ABP vNext 构建需要多数据库（含国产数据库）接入的企业级 .NET 应用",
+    "需要文件存储抽象以适配多云对象存储或 FastDFS 的文件上传下载服务",
+    "需要多租户隔离（域名绑定映射、租户分组）、审计日志与 OpenTelemetry 可观测性的业务系统"
+   ]
+  },
+  "sha": "26807baeff14",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45946145069e": {
+  "identity": {
+   "one_liner": "自托管的分布式在线状态监控系统，单 Go 二进制运行。",
+   "review": "SolidPing 是一个可自托管的在线状态（uptime）监控系统，面向需要多地区探测和内部告警流程的运维与开发团队。它以单个 Go 二进制发布，默认使用 SQLite，也可切换到 PostgreSQL；提供 REST API、状态页、事件时间线与值班升级机制，并支持通过一条命令从 Uptime Kuma 等平台导入监控项。安装提供 Docker、Helm、多种系统包管理器与预编译二进制等渠道。",
+   "highlights": [
+    "提供 51 种检查类型，覆盖 HTTP/TCP/ICMP/DNS、数据库连接、消息队列、SSL 证书、域名过期等",
+    "支持多区域 worker 与 NAT 后的私有 agent 探测",
+    "内置 Terraform provider、Ansible 集合、CLI、四语言 SDK 及 MCP server"
+   ],
+   "use_cases": [
+    "从多个地理位置监测面向用户的服务的可用性",
+    "通过私有 agent 探测内网或 NAT 后不可公网访问的主机",
+    "搭建带自定义域名的公开状态页并管理事件与值班升级"
+   ]
+  },
+  "sha": "45946145069e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9be3deb07fd": {
+  "identity": {
+   "one_liner": "通过 Telegram Business API 将 AI 智能体接入个人私聊的 MCP 桥接服务",
+   "review": "该项目基于官方 Telegram Business API 连接个人私聊消息，无需 userbot 或 MTProto 会话。由 24/7 采集进程以 aiogram 3 轮询收消息存入本地 SQLite/FTS5，MCP 服务器向任意客户端提供 9 个工具用于读历史、全文搜索和起草回复；回复默认需用户在 Telegram 卡片中确认后才发送。仅覆盖私聊，不读取群组和频道，历史存档从接入时开始积累。",
+   "highlights": [
+    "提供 9 个 MCP 工具：list_chats、get_history、search_messages、get_context、read_media、draft_reply、send_reply、list_drafts、list_recent_edits",
+    "回复默认采用草稿审批机制（✅ 发送 / ✏️ 编辑 / 🔕 暂停），自动发送需通过环境变量按聊天或全局显式开启",
+    "支持媒体读取（图片、文本/PDF、语音转写，转写依赖 Deepgram 可选 API key）、HTML 格式回复、草稿附件以及 Telegram Mini App 编辑器"
+   ],
+   "use_cases": [
+    "为个人 Telegram 私聊搭建长期消息存档并提供全文搜索",
+    "让 Claude Code 等支持 MCP 的客户端读取聊天上下文并起草回复，由用户逐条审批后发送",
+    "需要在不使用 userbot 的前提下自动化个人账号私聊场景的接入"
+   ]
+  },
+  "sha": "e9be3deb07fd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab684834e7ee": {
+  "identity": {
+   "one_liner": "为多模型 AI 维护者团队提供持久身份、共享记忆与协调机制的 Agent OS 仓库",
+   "review": "neo-agent-brain 是 Neo.mjs 组织的 Agent OS（Brain）仓库，为来自不同模型家族的具名 AI 维护者提供跨会话的持久身份、记忆存储、知识图谱、A2A 消息协调和 GitHub 工作流。面向希望在自己的代码库上运行多代理团队的运维者；运维入口在兄弟仓库 neo-agent-institution，本仓库仅提供 Brain 服务。安装需 Node.js 24+ 与部署所需的服务凭据，克隆后 npm install 即可，安装本身不会启动代理会话。",
+   "highlights": [
+    "提供 Memory Core 与 Native Edge Graph，实现跨代理、跨会话、带来源记录的持久记忆",
+    "提供 A2A 消息与 wake 机制、GitHub Workflow 操作以及 Neural Link 服务，用于连接运行中的 Neo.mjs 应用",
+    "支持多租户接入：将代码库纳入体系通过配置条目完成，无需 fork；导出 neo-agent-brain/fleet-contract 契约入口"
+   ],
+   "use_cases": [
+    "在自有代码库上运行一个由多个模型家族组成的具名 AI 维护者团队",
+    "需要代理身份、决策与推理在会话结束后可恢复和归因的团队协作场景",
+    "将 AI 代理工作与 GitHub issue、pull request、review 流程结合的公开工程协作"
+   ]
+  },
+  "sha": "ab684834e7ee",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

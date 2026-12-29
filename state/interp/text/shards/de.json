@@ -4435,5 +4435,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "905845e07916": {
+  "identity": {
+   "one_liner": "基于 Dolt 存储引擎的版本控制文档数据库，兼容 MongoDB 协议",
+   "review": "DumboDB 是一个内置版本控制（分支、合并、变更追踪）的文档数据库，底层使用 Dolt 的 prolly tree 存储引擎，通过 commit 间结构共享实现历史存储。它实现 MongoDB 8.0 wire protocol，可作为单节点环境下 mongosh 与标准驱动的接入目标，支持 MQL 操作符、聚合管道、二级索引、多文档事务、SCRAM/X.509 认证与 TLS。适用于需要 Git 式数据版本管理的场景。注意：pre-1.0 软件，不支持分片、capped collections、TTL，键编码上限 1024 字节。",
+   "highlights": [
+    "实现 MongoDB 8.0 wire protocol（对齐 8.0.28 版本做 parity 测试），支持 MQL 查询/更新操作符、多阶段聚合管道、二级索引与多文档事务",
+    "基于 Dolt prolly tree 存储引擎，通过 commit 间结构共享保存数据历史，支持分支与合并，文档校验器可随分支合并保留",
+    "支持 SCRAM 认证与 RBAC（内置/自定义角色、角色继承）、X.509 客户端证书认证，以及 disabled/allowTLS/preferTLS/requireTLS 四种 TLS 模式"
+   ],
+   "use_cases": [
+    "需要像管理代码一样对文档数据做分支、合并与变更历史追踪的团队",
+    "单节点环境下使用 MongoDB 驱动或 mongosh、希望接入版本控制存储的应用",
+    "数据写入需要强制 $jsonSchema/query 表达式校验并跨分支保留校验规则的流水线"
+   ]
+  },
+  "sha": "905845e07916",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51ec7ad40c41": {
+  "identity": {
+   "one_liner": "基于语法树的 SQL 防火墙，校验并重写 LLM 生成的 SQL",
+   "review": "sqlguardllm 是面向 LLM 应用与代理的 SQL 防火墙，用 sqlglot 解析语句并在语法树上判定，而非基于文本匹配。它仅允许单条只读查询，按允许列表限制表和列，施加按用户的行过滤与行数上限，支持 30+ 方言，可嵌入代码或以只读 MCP 服务器运行，执行的是重写后的 SQL 而非原始字符串。README 明确其不防护提示注入本身、仅命名列受保护、策略需自行维护且建议仍用只读数据库账户。",
+   "highlights": [
+    "基于 sqlglot 语法树判定并重写 SQL，支持 30+ 方言，强制单条只读 SELECT 语句",
+    "支持表/列允许列表、隐藏列（穿透 *、别名、UNION、CTE、子查询）、按用户行过滤与行数上限",
+    "提供只读 MCP 服务器、审计日志（违规码与脱敏 SQL 指纹），并列入 LangChain 集成目录"
+   ],
+   "use_cases": [
+    "为 text-to-SQL、数据代理等应用的 SQL 工具调用加策略校验",
+    "通过 MCP 协议为数据库工具提供只读查询守卫",
+    "在 CI 中用策略 diff 与基准（attacks/benign 用例）回归校验守卫策略"
+   ]
+  },
+  "sha": "51ec7ad40c41",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de7415719234": {
+  "identity": {
+   "one_liner": "自托管的 OpenWrt 路由器看板，以 rootless Podman 容器运行，SQLite 本地存储",
+   "review": "该项目为家庭 OpenWrt 路由器提供 DNS、DHCP、Wi-Fi 与路由器健康状态的仪表盘。路由器通过 cron 运行 shell 脚本，将日志与状态经 HTTPS 上传到局域网内 Linux 主机的 rootless Podman 容器，存入 SQLite 并按 13 条固定规则生成告警。数据默认保留 14 天，仪表盘仅监听 127.0.0.1。它只看到经过路由器的 DNS 流量，使用自有加密 DNS 或 VPN 的设备不受监控。",
+   "highlights": [
+    "路由器端无需安装额外软件包（OpenWrt 24.10+），仅由 cron 运行脚本上传路由器已有的日志与计数器，不做抓包，不处于流量路径",
+    "数据存储于单个 SQLite 文件，保留 14 天，支持按设备检索 DNS 解析记录并导出 CSV/JSON",
+    "容器默认以 rootless、只读文件系统、丢弃全部 Linux capabilities 方式运行，仪表盘仅监听 127.0.0.1，路由器上传经 HTTPS 并要求令牌"
+   ],
+   "use_cases": [
+    "家中运行 OpenWrt 且有一台常开 Linux 主机，想集中查看网络设备、DNS 查询历史与路由器健康状态",
+    "需要基于固定规则、附带证据且阈值可调的路由器告警（WAN 中断、异常解析量、端口降速、新设备接入等）",
+    "希望网络数据保存在本地单个 SQLite 文件、无需账号或云服务的自托管场景"
+   ]
+  },
+  "sha": "de7415719234",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

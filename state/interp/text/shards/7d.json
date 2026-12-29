@@ -4188,5 +4188,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49dafd3c4e17": {
+  "identity": {
+   "one_liner": "自托管多用户多智能体 AI 助手平台，单进程运行。",
+   "review": "Octop 是腾讯开源的 MIT 协议自托管 AI 助手平台，面向家庭与小团队。单进程同时提供 Web 控制台、CLI、IM 渠道和定时任务，共享 ~/.octop/ 下的控制平面数据库（默认 SQLite）。每个专家拥有独立工作区，需 Python 3.12+ 运行。",
+   "highlights": [
+    "单进程通过 HarnessProcessor 统一路由 Web、IM、cron 请求，重启后从控制平面数据库重建状态",
+    "支持飞书、钉钉、QQ、微信、Telegram、Discord 等多 IM 渠道及 HTTP/SSE/WebSocket 编程接口",
+    "专家库与 AgentTeams（Beta）支持多专家切换与协调调度，工作区后端可选本地磁盘、Docker、PostgreSQL 或 COS/S3"
+   ],
+   "use_cases": [
+    "家庭共享部署：一个管理员账户，各成员使用不同专家与知识库",
+    "小团队协作：通过 IM 渠道接入群聊，用 cron 定时触发任务",
+    "开发者工作流：经 ACP 双向对接 OpenCode、Claude Code 等编程智能体"
+   ]
+  },
+  "sha": "49dafd3c4e17",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e75aa2c8055": {
+  "identity": {
+   "one_liner": "Python 编写的确定性、有状态 RPA 框架，基于 SQLite 持久化事务",
+   "review": "RPA Core 是 pip 可安装的 Python 库（要求 Python 3.11+），用于构建代码优先的企业流程自动化。用户定义步骤并组装为事务，框架负责执行顺序、重试、检查点持久化、结构化日志、SQLite 队列、报告与通知。运行时无 AI 依赖，面向人类及 AI 编码代理开发自动化。提供 CLI 初始化项目脚手架及事务查询、JSON/NDJSON 导出命令。",
+   "highlights": [
+    "有状态事务：每步状态被跟踪并持久化到本地 SQLite，支持从失败处恢复、仅重跑失败步骤",
+    "TOML 配置、文本/JSON 结构化日志、文本/HTML 报告、SMTP 邮件与 webhook 通知",
+    "CLI 提供 rpacore init/run 及 transaction list/show/export 命令，导出支持带版本号的 JSON 与 NDJSON 格式"
+   ],
+   "use_cases": [
+    "文件收件箱处理、JSON 事件日志处理、数据库对账、Excel 重组等本地自动化任务",
+    "需要检查点/断点续跑与幂等重试的批处理流程",
+    "需要本地事务历史审计记录与机器可读导出的自动化运维场景"
+   ]
+  },
+  "sha": "3e75aa2c8055",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80aa5d427a41": {
+  "identity": {
+   "one_liner": "将 Postgres 数据库结构绘制为交互式地图的本地只读可视化工具",
+   "review": "groundplan 是一个运行在本地计算机上的单程序工具，用于将未曾接触过的 Postgres 数据库绘制成可视化地图：按表群分区展示表、列和关联，包括无外键声明的推测性链接（虚线标注）。它以只读方式连接，不读取表中的行数据，不向外部发送任何内容。支持通过 Homebrew 安装，要求 Postgres 13 及以上版本；任何可连接的用户均可使用，不需要表权限。",
+   "highlights": [
+    "提供分区式交互地图：按区域分组展示表，支持缩放查看表级细节、表间 join 路径及对应 SQL，并在 join 可能导致行重复计数时给出警告",
+    "支持无外键链接推测：基于列名/类型匹配、视图 join 及 pg_stat_statements 查询历史推断关联，团队成员可通过 groundplan.json 确认或否定推测",
+    "支持 build 命令生成静态站点（含 schema.json/changes.json/stats.json），按构建日期记录结构变更历史，并可通过 GitHub Actions 在迁移后自动重建"
+   ],
+   "use_cases": [
+    "接手陌生 Postgres 数据库时了解表结构、区域划分及表间关联路径",
+    "通过历史构建对比查看迁移引入的表、列、索引变更",
+    "多个服务各自拥有同服务器上的独立数据库时，在一张地图上查看跨库的列指向关系"
+   ]
+  },
+  "sha": "80aa5d427a41",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

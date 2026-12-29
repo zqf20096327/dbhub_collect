@@ -3751,5 +3751,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2f6b21b43f77": {
+  "identity": {
+   "one_liner": "自托管开源算法交易平台，统一 API 衔接 39 个券商插件",
+   "review": "OpenAlgo 是一个基于 Python Flask 与 React 19 的自托管算法交易平台，提供 /api/v1 统一 REST 接口、Python 策略托管、Flow 可视化策略构建、AI Agent 对话及期权与组合分析工具，通过 39 个券商插件连接不同经纪商。要求 Python 3.12 及以上版本；交易所覆盖、认证与行情权限因各券商适配器而异。",
+   "highlights": [
+    "提供 /api/v1 下 76 个 REST 方法/路径的统一接口，覆盖订单管理、持仓、行情数据与期权 Greeks 计算等",
+    "支持 39 个券商插件，并通过 ZMQ 消息总线实现跨券商的 WebSocket 行情流标准化",
+    "内置 Analyzer Mode 测试环境、/python 策略托管、/flow 可视化策略构建器及 20 个期权与组合分析工具"
+   ],
+   "use_cases": [
+    "通过 TradingView、Amibroker、Excel 或 Python 等外部平台以统一 API 下单与查询行情",
+    "在浏览器内编写、调度并并行运行多个 Python 策略，或以拖拽节点方式构建无代码策略",
+    "在实盘前使用 Analyzer Mode 与沙盒资金测试策略，或使用期权链、GEX、波动率曲面等工具做期权分析"
+   ]
+  },
+  "sha": "2f6b21b43f77",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b5a5fb946b9": {
+  "identity": {
+   "one_liner": "Oracle官方Go客户端，通过gRPC将Go应用接入Coherence集群作为缓存客户端",
+   "review": "该客户端允许Go应用以缓存客户端身份连接Coherence集群，网络传输使用gRPC。提供类Map接口操作缓存条目，支持服务端查询、聚合、过滤、事件监听及JSON/POF序列化。要求Coherence CE 22.06.4+或商业版14.1.1+并配置gRPCProxy，Go 1.26+。适用于已运行Coherence集群并需从Go服务访问其中数据的场景。",
+   "highlights": [
+    "提供Put/Get/GetAll/Remove等类Map缓存操作接口，含过期写入、条件替换等方法",
+    "支持服务端查询、聚合、过滤、EntryProcessor，以及map变更和会话生命周期事件监听",
+    "支持JSON及可选POF序列化、near cache本地缓存和Go泛型API"
+   ],
+   "use_cases": [
+    "Go微服务通过gRPC读写Coherence集群中的缓存数据",
+    "需要跨语言共享数据：Go写入的JSON/POF对象可被Java等其他Coherence API访问",
+    "使用near cache减少网络请求，或监听map变更事件构建响应式逻辑"
+   ]
+  },
+  "sha": "6b5a5fb946b9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f2d40ffd7c4": {
+  "identity": {
+   "one_liner": "单目录自包含的 PHP 8.3+ 后端框架，无 Composer 依赖",
+   "review": "Aether-PHP 是一个自包含的 PHP 8.3+ 后端框架，体积小于 1MB，无运行时依赖，用于构建 REST API、Web 应用和 SaaS 后端。框架内置自动加载器、MySQL/SQLite 查询构建器、会话层、中间件管道和 PHP 编写的七层负载均衡器。路由基于 PHP 原生属性声明，认证支持 Argon2ID 哈希与 JWT。负载均衡器无健康检查与 WebSocket 支持，README 建议高流量场景使用 nginx 或 HAProxy。",
+   "highlights": [
+    "自包含单目录运行，无需 Composer 安装，框架体积小于 1MB，全部严格类型化",
+    "内置查询构建器、会话层、中间件管道、缓存适配器（APCu/文件/Redis）与 PHP 编写的七层负载均衡器",
+    "路由使用 PHP 原生属性标注在控制器方法上，会话值以 HMAC-SHA256 签名，密码采用 Argon2ID 哈希"
+   ],
+   "use_cases": [
+    "构建 REST API、Web 应用或 SaaS 后端",
+    "需要不依赖 Composer 部署的 PHP 项目",
+    "小规模项目在不增加额外基础设施的情况下分发请求（负载均衡角色）"
+   ]
+  },
+  "sha": "9f2d40ffd7c4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9e0f7826b131": {
+  "identity": {
+   "one_liner": "用 Rust 实现的服务器，读取 CBZ 文件夹并以 Komga API 提供漫画服务",
+   "review": "tanaki 是一个用 Rust 编写的 CBZ 漫画服务器，实现 Komga API 的端点子集，供 Mangaki 等 Komga 客户端直接连接。按「一个系列一个文件夹、每章一个 CBZ」组织库，生成 4 MB 静态二进制，仅支持一个 Basic-auth 账户，无 Web UI、OPDS 和 TLS，只读 CBZ 格式。可通过 Docker Compose、cargo 构建或 systemd 部署，索引存于 SQLite 数据库 tanaki.db。",
+   "highlights": [
+    "实现 Komga 的 SeriesDto、BookDto、PageDto 等 JSON 端点，页面以单次 pread 直接从存储型 CBZ 条目读取，图片带 ETag 和 304 响应",
+    "支持增量扫描与文件监视，仅在文件变化时重建系列；系列与书籍 ID 基于哈希，重命名文件夹或章节文件可保持 ID 稳定",
+    "包含 Basic-auth 错误密码锁定、慢客户端超时、连接数上限，以及磁盘未挂载时保留索引的保护机制"
+   ],
+   "use_cases": [
+    "为 iOS 漫画阅读器 Mangaki 或其他 Komga 客户端提供本地 CBZ 库的服务端",
+    "以只读方式挂载漫画文件夹、通过反向代理或 VPN（如 Tailscale）自托管单人漫画服务",
+    "搭配 manga-translate 等脚本生成 CBZ 的自动化流程，作为库的展示层"
+   ]
+  },
+  "sha": "9e0f7826b131",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

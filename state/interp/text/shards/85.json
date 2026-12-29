@@ -4288,5 +4288,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3b69c9cac673": {
+  "identity": {
+   "one_liner": "开源 AI 跨境电商运营平台，覆盖采集、草稿、AI 内容、刊登与订单库存工作流。",
+   "review": "TradeMind 是面向跨境卖家、品牌团队与开发者的开源运营平台，将商品采集（1688、拼多多、淘宝/天猫及自定义规则）、AI 标题与描述生成、图片处理、草稿协同、平台刊登及订单/库存/采购/售后流程整合为统一工作流。技术栈为 Go+Gin 后端、React+Ant Design 管理端、Node.js+Playwright 采集器，依赖 PostgreSQL 与 Redis，支持本地开发与 Docker Compose 自部署。关键写路径要求幂等，AI 结果须人工应用，财务模块不发起资金交易，基于 Apache License 2.0 开源。",
+   "highlights": [
+    "Provider 架构抽象 AI、存储、图片、平台与采集能力，支持 remove.bg、OpenAI Image、ComfyUI 等图片 Provider 及异步任务队列",
+    "支持多企业租户（按租户 RBAC 与店铺授权）、六种语言界面、MCP 服务接入（/api/mcp Streamable HTTP 与 stdio 构建）",
+    "提供采购审批、分批收货、售后退款、现金流/应收/应付核对、经营利润分析等模块，资金相关操作均为人工登记，不调用支付或真实平台写接口"
+   ],
+   "use_cases": [
+    "跨境卖家私有化部署统一的商品采集、AI 内容优化与多平台刊登工作流",
+    "多企业团队按租户隔离管理店铺授权、订单同步、SKU 匹配与库存镜像",
+    "开发者基于 Provider 扩展点与 MCP 接口进行二次开发或接入本地客户端"
+   ]
+  },
+  "sha": "3b69c9cac673",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9c0f5833d55": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的桌面 WhatsApp 非官方客户端，用 SQLite FTS5 建本地索引",
+   "review": "Velo 是一款在 Windows、Linux 和 Apple Silicon macOS 上运行的 WhatsApp 非官方桌面客户端，由 GPUI 界面程序与 velod 守护进程组成，后者通过 whatsapp-rust 处理会话流量并以 SQLite FTS5 索引聊天记录，不内嵌浏览器。安装需手机扫码关联设备；README 明确提示第三方客户端可能带来账号风险，且 Windows 安装包未签名。",
+   "highlights": [
+    "采用 GPUI 绘制原生界面，无内嵌浏览器；velod 守护进程在窗口关闭后可继续运行以提供通知与通话",
+    "支持语音输入（首次使用需下载约 560 MB 本地模型）、定时消息、多选投票、语音消息、贴纸收藏",
+    "提供 velo-cli 命令行工具与插件 ABI、MCP 接入；界面支持英语、印地语和葡萄牙语"
+   ],
+   "use_cases": [
+    "希望在 Windows、Linux 或 Apple Silicon Mac 桌面上以原生窗口使用 WhatsApp 关联设备的用户",
+    "需要在本地对聊天历史进行全文检索（SQLite FTS5 索引）的场景",
+    "希望关闭窗口后由后台守护进程维持通知与通话、并通过 CLI 或 MCP 访问同一本地协议的用途"
+   ]
+  },
+  "sha": "b9c0f5833d55",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ded37dc6c589": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的上下文插件，折叠无关上下文并保留目标与约束",
+   "review": "Resido 是 DeepSeek Harness（DSH）的上下文管理插件，在长会话中清除低信号上下文，同时保留目标、硬约束与未完成计划；也提供 MCP 服务器（@resido/mcp）供 Claude Code 等使用。插件与数据在本地运行，需 Node.js ≥ 24，无账号和 API key。自动折叠仅限 DSH 插件；蒸馏使用宿主 LLM，存在 token 与延迟开销，回滚只恢复会话前缀与记忆状态。",
+   "highlights": [
+    "将实时会话视为在线加权工作集：折叠低信号文本与视觉噪声，以不变量形式守护硬约束，支持折叠回滚",
+    "提供 @resido/dsh、@resido/mcp、@resido/claude 多种接入方式，本地 SQLite 存储，零外部运行时依赖",
+    "附带无需 API key 的确定性离线基准（npm run bench:public / bench:longmem）及 ΔSNR、re-read-miss 等测量信号"
+   ],
+   "use_cases": [
+    "长会话工程协作中维持先前设定的规则、未完成工作线索与已更改决策",
+    "Claude Code 场景下跨 /compact 保护硬约束，并提供 FTS5 推送召回与 PreCompact 快照",
+    "需要在离线环境复现上下文管理效果评估的研究或验证场景"
+   ]
+  },
+  "sha": "ded37dc6c589",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

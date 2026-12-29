@@ -4514,5 +4514,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9f1680765e1c": {
+  "identity": {
+   "one_liner": "单二进制 Go 自托管应用监控工具，轮询指标端点并以 SQLite 存储历史。",
+   "review": "StatLite 用一个 Go 二进制轮询 Spring Boot Actuator、Node.js、Python、PHP、Rust 等框架及 Caddy/Traefik 代理的指标端点，将数据写入本地 SQLite 并提供内置历史图表和仪表盘。面向运行在 VPS 和小型服务器上的应用。告警由外部 cron/systemd 脚本查询其 API 实现，工具本身不做调度和通知发送；数据保留在本机，不向第三方服务发送遥测。",
+   "highlights": [
+    "支持 Spring Boot Actuator、Express/Fastify/Hono、FastAPI/Django/Flask、Laravel/Symfony、Axum/Actix Web、Caddy/Traefik 等指标源，并提供自定义 JSON 端点的 Metrics v1 规范",
+    "采集流量、延迟、CPU、内存、可选应用健康与主机指标，历史数据存于本地 SQLite",
+    "README 记载实测空闲内存约 15 MiB，五个应用按默认 30 秒轮询、90 天保留约占磁盘 1.2 GiB"
+   ],
+   "use_cases": [
+    "在无 Prometheus/Grafana 的 VPS 或小型服务器上监控应用流量、延迟与资源",
+    "需要指标数据保留在本机、不接入第三方监控 SaaS 的部署",
+    "通过 ntfy/Telegram 等外部脚本在采集失败、应用不健康或 5xx 率超阈值时接收通知"
+   ]
+  },
+  "sha": "9f1680765e1c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6815a9b9720": {
+  "identity": {
+   "one_liner": "基于 PDO 的 PHP 轻量数据库抽象层封装库",
+   "review": "PowerLite PDO 是一个 PHP 库，通过容器管理数据库连接，提供 Db 类和链式 QueryBuilder 两种方式执行 SQL 查询，并附分页组件。要求 PHP 8.1 以上，经 Composer 安装，配置文件 src/connection.php 中填写连接常量。依赖 PHP-DI 与 PDO 扩展，GPLv3 许可。",
+   "highlights": [
+    "提供 Db 类与链式 QueryBuilder 两种方式执行查询并获取结果，支持单行、多行及指定列的读取方法",
+    "支持预处理语句与事务控制（开启、提交、回滚），并提供 Pagination 分页类和 Debug 调试模式",
+    "通过 PHP-DI 容器管理连接与依赖，支持 MySQL、PostgreSQL、Oracle、Firebird 等多种 PDO 驱动"
+   ],
+   "use_cases": [
+    "PHP 项目中需要统一接口访问多种类型数据库的场景",
+    "需要对查询结果进行分页展示的 Web 应用开发",
+    "需要使用预处理语句执行查询并通过事务控制写操作的 PHP 应用"
+   ]
+  },
+  "sha": "d6815a9b9720",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

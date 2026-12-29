@@ -4466,5 +4466,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ae862774ed11": {
+  "identity": {
+   "one_liner": "基于 curl_cffi 的快手作品视频/图片命令行下载工具",
+   "review": "KS-Downloader 是一个 Python 编写的快手作品下载工具，可下载视频、图片、封面及音乐文件，支持可执行文件、源码和 Docker 三种运行方式，并提供 FastAPI 服务器模式。程序通过 config.yaml 自定义参数，Cookie 无需登录；Docker 模式不支持读取浏览器 Cookie 与剪贴板监听功能。",
+   "highlights": [
+    "支持下载快手作品视频、图片、封面和音乐文件，可断点续传并自动跳过已下载文件",
+    "提供 TUI、API 服务器模式，支持 Docker 部署及通过 GitHub Actions 自动构建可执行文件",
+    "通过 config.yaml 自定义文件名格式、并发数、代理等参数，支持按作者归档与作者别名设置"
+   ],
+   "use_cases": [
+    "批量保存快手作品的视频与图片文件至本地",
+    "以 API 方式部署在服务器上提供下载接口",
+    "按作者归档管理已下载作品并自动同步作者昵称变化"
+   ]
+  },
+  "sha": "ae862774ed11",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d97da2eb095d": {
+  "identity": {
+   "one_liner": "单二进制 Go 编写的自托管 LLM 网关，监听 localhost:20130/v1 并在多提供商间路由",
+   "review": "9router-go 是一个自托管 LLM 网关，用 Go 单二进制实现代理 API 与内嵌 Svelte 仪表盘，无需 Node.js 运行时。它将 OpenAI 与 Claude 格式互译，按订阅、低价、免费提供商的组合策略做故障转移，面向使用 Claude Code、Cursor 等编码工具并接多 AI 提供商的用户。数据持久化到 SQLite，可与上游 9Router 共享同一数据库文件；提供 doctor 诊断、service 自启动等子命令。",
+   "highlights": [
+    "提供 OpenAI Chat、Claude Messages、Gemini、Ollama 兼容、Responses、embeddings 等接口格式的接入",
+    "支持组合路由策略：failover、round-robin、sticky、least-busy 及按容量限制的连接策略",
+    "包含 RTK 工具结果压缩、按 key 预算与速率上限（RPM/TPM/RPH/RPD/并发，FIFO 队列）、每模型熔断器"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor、Cline 等 CLI 编码工具提供本地 /v1 统一端点",
+    "在同一套餐内按订阅、低价、免费提供商顺序自动切换并做故障转移",
+    "需要用量统计、按 key 预算硬截断与多账户轮询的自托管代理场景"
+   ]
+  },
+  "sha": "d97da2eb095d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb51bcf436a4": {
+  "identity": {
+   "one_liner": "基于 CloudWeGo Hertz 的 Go 后端脚手架，集成 RBAC、国密与国产数据库适配",
+   "review": "hertz-admin 是一个基于 CloudWeGo Hertz 与 GORM 的 Go 后端工程骨架，提供 router→controller→service→store→model 分层结构、统一错误码、RBAC 权限中间件与结构化日志。内置国密 SM3/SM4 算法，支持 MySQL/PostgreSQL/openGauss/人大金仓/达梦等七种数据库适配（默认仅启用 MySQL，其余需修改代码开启）。全部依赖 vendor 至仓库，可在离线内网环境构建，提供 Docker Compose 与 K8s 部署配置。适用于需快速搭建后台服务、尤其是信创场景下的 Go 开发者。",
+   "highlights": [
+    "采用 router→controller→service→store→model 单向依赖分层，遵循 golang-standards/project-layout 布局，错误统一收敛至 pkg/errcode 并与 HTTP 状态码分离",
+    "内置国密算法实现：SM3 摘要与 HMAC、SM4（CBC/ECB/CFB/OFB）、SM4-GCM，密码以 base64(HMAC-SM3) 存储，配合密码错误锁定与有效期策略",
+    "仓库提交完整 vendor/ 目录（约 64 MB），Dockerfile 按 -mod=vendor 编写，内网无代理环境可直接构建；提供多架构 Dockerfile、docker-compose、K8s Deployment 与 Jenkinsfile"
+   ],
+   "use_cases": [
+    "需要快速获得含权限、错误码、日志、配置等基础设施的 Go 后端工程起点的团队",
+    "有离线构建或内网部署需求的环境，可直接使用 vendor 目录编译",
+    "信创场景下需适配达梦、人大金仓、openGauss 等国产数据库的后台服务开发"
+   ]
+  },
+  "sha": "fb51bcf436a4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2cc741f0335": {
+  "identity": {
+   "one_liner": "基于 Rust Core+WebView+SQLite 三层架构的 Android AI 中转站管理与本地聚合网关客户端",
+   "review": "镜站是一款面向 AI API 中转站/镜像站用户的 Android 客户端，提供多站余额巡检、自动签到与本地/局域网聚合网关。采用零 Gradle、零 AndroidX 的 Rust Core + Android Native + 离线 WebView + SQLite WAL 架构，无需桌面环境或外部云服务即可运行。安装需从 Releases 下载 APK，本地构建需 JDK 17、Android NDK、Rust 等环境。",
+   "highlights": [
+    "原生适配 New API/Veloera 等多类站点及 Ollama/vLLM/LM Studio 本地引擎，支持分币种资产核算与双轨自动签到",
+    "端侧网关暴露 OpenAI、Anthropic、Gemini 等多协议接口，支持 OpenAI 与 Anthropic 含 SSE 的双向互译",
+    "全部网络流量经 Rust reqwest + rustls 处理，凭据由 Android Keystore 硬件加密并支持指纹/面容应用锁"
+   ],
+   "use_cases": [
+    "在单一 Android 设备上集中管理多个 AI 中转站的余额、签到与密钥",
+    "在本地或局域网内为多个客户端提供多协议聚合网关与子密钥预算控制",
+    "通过后台静默巡检与桌面小组件定时刷新余额并执行签到"
+   ]
+  },
+  "sha": "f2cc741f0335",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d24c258cc915": {
+  "identity": {
+   "one_liner": "自托管、面向 MSP 的 RMM 与远程支持平台，围绕自建 RustDesk 服务器实现审批签名与审计。",
+   "review": "Rem0te 是供 MSP 和 IT 部门自托管使用的远程监控与管理平台，由 RustDesk 传输层、Next.js/NestJS 门户与 Windows 代理（另有只读 Linux/macOS 代理）、独立的审批签名进程三部分组成。多租户按服务器端隔离，端点变更须经签名审批计划才执行并留审计记录。README 注明生产就绪度为 11%，实际生产部署仅四台 Windows 机器。",
+   "highlights": [
+    "提供按客户隔离的多租户门户， technician 分配支持预设等级、设备范围、时间表与过期时间，每次请求重新校验权限",
+    "端点变更以计划形式经五步流程处理，须由签名进程以 passkey 批准签名，代理端自行复验",
+    "基于 RustDesk 开源服务端（hbbs/hbbr），MIT 许可自托管，无许可密钥或分级；提供审批记录与审计日志"
+   ],
+   "use_cases": [
+    "MSP 对多个客户环境进行隔离的远程支持与端点管理",
+    "需要审批签名机制控制端点变更（重启服务、装补丁、执行脚本等）的 IT 部门",
+    "需要保留远程会话与端点操作审计记录的合规场景"
+   ]
+  },
+  "sha": "d24c258cc915",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "861823828442": {
+  "identity": {
+   "one_liner": "基于 SQL Server 触发器与 FastAPI 的技术商店数据库管理系统",
+   "review": "这是一个管理技术商店产品、客户、活动和销售事务的 Web 应用。业务逻辑主要在数据库层实现：库存扣减、删除记录归档、销售金额计算由 5 个触发器完成；应用层采用 FastAPI 三层结构（router/service/repository），前端为无框架的 HTML/CSS/JavaScript。数据库包含 13 张表、3 个存储过程和 2 个视图。安装要求 Windows、SQL Server、ODBC Driver 18 和 Python 3.10+，通过脚本初始化数据库和管理员账户。适合学习数据库设计或需要本地运行销售管理系统的开发者。",
+   "highlights": [
+    "核心业务规则在 SQL Server 数据库中以触发器实现，包括库存扣减、销售总额计算、删除前归档；数据完整性由主外键、CHECK 与 UNIQUE 约束及 12 个索引保障",
+    "后端采用 FastAPI 的 routers/services/repositories 分层结构，通过 pyodbc 参数化查询连接数据库；支持 JWT 登录、基于角色的权限控制（权限每次请求时从数据库读取，修改后即时生效）",
+    "提供 CSV 导入（逐行校验，任一行出错则全部不写入）、5 类报表的 PDF/Excel 导出，以及从界面执行的数据库备份与恢复（恢复前自动创建安全备份）"
+   ],
+   "use_cases": [
+    "技术商店的日常销售与目录管理：多商品购物车销售、活动折扣自动应用、按日期和客户检索销售记录",
+    "需要数据库层面强制执行业务规则（库存、归档、销售金额）的场景，可用于学习 T-SQL 触发器、存储过程与视图的完整设计",
+    "需要按角色划分权限（Admin/Calisan/Goruntuleyici）并支持用户管理、密码重置的小型团队本地部署"
+   ]
+  },
+  "sha": "861823828442",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

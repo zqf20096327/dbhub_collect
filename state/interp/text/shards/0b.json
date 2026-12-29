@@ -4090,5 +4090,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4fce340325b9": {
+  "identity": {
+   "one_liner": "用 Rust 实现的 Postgres 协议兼容数据库，为每个 AI agent 提供即时、可丢弃的数据分支。",
+   "review": "Kvist 是一个兼容 Postgres 协议的分支数据库，用 Rust 从零实现存储引擎和 SQL 层，采用写时复制机制使分支创建无需复制数据。面向让 AI 编码代理使用真实数据的开发者，每个代理获得独立连接串和密码的分支，用后可重置或删除。内置 vector、pg_trgm、rum 等部分扩展，README 提醒其不适用于不可信代理直跑宿主账户、生产主数据或依赖大量 Postgres 扩展的场景。",
+   "highlights": [
+    "分支基于写时复制实现，创建分支不复制数据，仅存储被修改的部分；README 记录 1000 个分支（10 万行库）创建耗时约 59ms、约占 1MB 磁盘",
+    "兼容 Postgres 协议，可在 psql、Prisma、Drizzle、sqlx 等工具中使用；每个分支有独立连接串和密码，代理无法通过 SQL 切换到其他分支",
+    "提供 branch create/reset/delete/exec/sync 命令、支持 --ttl 自动删除、MCP 服务器（kvistdb mcp）、REST API 与 Web 仪表盘，并支持从 pg_dump 导入数据"
+   ],
+   "use_cases": [
+    "为每个 AI 编码代理分配独立数据库分支，代理可运行迁移、改数据而互不影响，任务结束删除分支",
+    "测试运行、CI、预览环境和本地开发中为每条命令或 git worktree 提供一次性数据库",
+    "通过 REST API 在自建平台上按需创建带 TTL 的分支并下发独立凭据给代理"
+   ]
+  },
+  "sha": "4fce340325b9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9bcd8595ae6": {
+  "identity": {
+   "one_liner": "面向金融的开源知识图谱平台，将账簿、文档与公开数据构建为可供 AI 读取的图",
+   "review": "RoboSystems 提供三类图：企业实体图、共享公开数据仓库（含 8,000+ SEC 申报人）与自定义 Parquet 加载的通用图，所有图运行在 LadybugDB 上并通过 MCP 暴露。README 说明了快速启动命令、Demo 脚本、服务端口表、AWS 部署流程及底层架构（PostgreSQL/pgvector、DuckDB、Valkey），适合自托管部署者与金融数据团队参考。",
+   "highlights": [
+    "每个租户获得独立的 LadybugDB 图数据库实例，隔离以 graph_id 为键；每个图的 URL 即 MCP 服务器，支持 OAuth 或 API Key",
+    "基于 RoboLedger 扩展提供总账功能：Event/Information/Taxonomy 三类块结构，随附 rs-gaap（约 1,000 个精选 US GAAP 概念）报表分类体系，报告可导出为 XBRL 2.1、RDF holon 等格式",
+    "核心 API 位于 /v1，读取为 REST GET，所有写入为带 Idempotency-Key、审计记录与 SSE 进度的命名操作"
+   ],
+   "use_cases": [
+    "将自有账簿或投资组合与 8,000+ SEC 申报人的公开数据置于同一本体下进行逐行对比分析",
+    "为基金管理提供头寸、条款记录及跨图研究，将投资组合公司报告映射到自定义报表框架",
+    "以 Docker 本地启动或部署到自有 AWS 账户，通过 MCP 与子图为 AI 客户端提供可扩展的工作区"
+   ]
+  },
+  "sha": "c9bcd8595ae6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "687b37cdc753": {
+  "identity": {
+   "one_liner": "本地二进制的 MCP 记忆库，供多个编码代理共享读写",
+   "review": "Anchored 是一个以单个 Go 二进制运行、MIT 协议的本地记忆存储，通过 MCP 服务器与 CLI 供 Claude Code、Cursor、Codex 等工具共享同一存储。检索组合 BM25、本地多语言嵌入（首次运行下载约 470 MB 模型）与知识图谱；`anchored init` 可接入十五种以上主机，数据默认不出本机，除非配置自托管远程实例进行团队同步。",
+   "highlights": [
+    "单个二进制同时实现 MCP 服务器与 CLI，支持 `anchored init` 接入超过十五种工具主机",
+    "检索结合 BM25、本地多语言嵌入、实体与知识图谱，并按当前项目排序",
+    "内置后台清理（demote）、`dream` 合并建议与矛盾标记，以及 `anchored stats --tokens` 的 token 用量统计"
+   ],
+   "use_cases": [
+    "在同一台机器上跨多个编码代理会话保留项目决策与上下文",
+    "需要按项目组织的知识图谱与长期记忆检索的代理工作流",
+    "团队通过自托管远程实例按仓库共享项目记忆"
+   ]
+  },
+  "sha": "687b37cdc753",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18983a83939f": {
+  "identity": {
+   "one_liner": "PHP/JavaScript 双语言 Web 框架，采用中间件与 MVC 架构",
+   "review": "Smart.Framework 是一个 PHP/JavaScript Web 框架，采用多层级加中间件的混合架构，内置依赖注入的 MVC 模式、模块化设计与命名空间分离。核心库无第三方依赖，内置 WebDAV/CalDAV/CardDAV 服务模块，兼容 PHP 8.1 至 8.6。支持 MySQL、MariaDB、MongoDB 等数据存储，采用 BSD 或 GPLv3 双许可。",
+   "highlights": [
+    "提供中间件加多层级的混合架构与内置依赖注入的 MVC 代码模式",
+    "核心库为完全解耦的独立库，代码库中无第三方依赖",
+    "内置 WebDAV、CalDAV、CardDAV 服务器模块及支持全部 HTTP 方法的 HTTP/HTTPS 客户端库"
+   ],
+   "use_cases": [
+    "构建面向 Web 客户端、桌面和移动端的网站或 Web 应用",
+    "需要以模块形式创建可复用组件的 Web 项目开发",
+    "需要集成 WebDAV/CalDAV/CardDAV 云服务功能的 Web 服务部署"
+   ]
+  },
+  "sha": "18983a83939f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a34159666e80": {
+  "identity": {
+   "one_liner": "本地零依赖的 AI 代理长期记忆：单 SQLite 文件，通过 MCP 等接口多客户端共享",
+   "review": "Teresis 是面向 Hermes Agent 的本地记忆提供器，也可作为 MCP 服务器供 Claude Code、Codex、Cursor 等客户端使用。默认将事实存于本机单个 SQLite 文件，带 key 的事实以槽位更新并保留历史版本，写入时不调用 LLM。提供 CLI、Python API、HTTP 接口和 Studio 图形界面，多代理可经 WAL 模式并发读写同一文件。",
+   "highlights": [
+    "零外部依赖，pip install teresis 即可运行；无需 API 密钥、云账号或模型下载，写入不调用 LLM",
+    "带 key 的事实以槽位方式更新，旧值保留于 history，支持 --as-of 时间线查询；默认对 API 密钥、令牌等敏感内容脱敏后存储",
+    "提供 MCP 服务器、HTTP API、Python API 与 CLI 多种接入方式；支持 BM25+三元组容错检索，可选接入 Ollama 等 OpenAI 兼容服务做语义检索"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor 等多个 AI 编码助手共享同一份本地长期记忆文件",
+    "跨代理检索历史会话内容（teresis sessions sync/recall），支持任务中途切换代理",
+    "需要离线运行、数据不出本机的记忆管理，配合 Studio 图形界面检查、对比与回滚记忆版本"
+   ]
+  },
+  "sha": "a34159666e80",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "104e7f62f827": {
+  "identity": {
+   "one_liner": "CarbonTracker 移动应用的 Wear OS 手表伴侣应用，用于记录健身活动并同步。",
+   "review": "该项目是 CarbonTracker 移动应用的 Wear OS 伴侣应用，用 Kotlin 编写，让用户在手表上直接记录健身活动。活动数据通过 Health Services API 采集，用 Room 存储在手表本地，并经 Wear OS Data Layer API 同步到手机端应用，数据不发送到项目方服务器。安装需 Android Studio、Android SDK 及 Wear OS 设备或模拟器，通过 Gradle 构建调试 APK。项目暂无自动化测试，采用 GPL v3.0 许可证。",
+   "highlights": [
+    "从手表记录健身活动，内置秒表计时，由 Health Services API 支持活动追踪",
+    "活动数据经 Room 存储在手表本地，通过 Wear OS Data Layer API 与移动应用自动同步",
+    "README 声明数据不存储在外部服务器"
+   ],
+   "use_cases": [
+    "使用 Wear OS 手表的用户在运动时记录健身活动并同步至 CarbonTracker 手机应用",
+    "开发者参与该项目贡献，需遵循 Kotlin 编码规范并通过 gradlew lint 检查",
+    "在 Wear OS 模拟器或实体设备上手动验证活动记录、本地保存与同步流程"
+   ]
+  },
+  "sha": "104e7f62f827",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2489ec384031": {
+  "identity": {
+   "one_liner": "Python AI 代理的本地执行与恢复层，基于 SQLite 记录与策略检查工具调用",
+   "review": "BrapAI 是面向 Python AI 代理的本地执行与恢复层，通过 SQLite 记录步骤状态、SHA-256 哈希链事件日志实现崩溃后恢复，并对工具调用执行策略检查、污点追踪与重复操作判定。提供 Python SDK、CLI 及 MCP 网关，支持 Codex、Claude Code、Cursor 等客户端接入。当前为 v0.2.1 开发者预览版，需 Python 3.10+，外部写入结果未知时仍需人工审查。",
+   "highlights": [
+    "按 Check/Decide/Record/Recover 四阶段处理请求：校验工具名、输入模式与目标地址，支持 BLOCK、HOLD、DUPLICATE 等判定结果",
+    "SQLite 存储运行、步骤、审批与哈希链事件，重启后恢复规划器区分安全重试与需人工审查的操作",
+    "提供 MCP 网关与 setup 命令注册主机配置，支持 Codex、Claude、Cursor、Copilot、Gemini、Kiro 等客户端配置文件"
+   ],
+   "use_cases": [
+    "代理执行多步骤工作流（如发票处理）时，中断后恢复进度并避免重复写入",
+    "工具调用来源包含不可信内容（如 PDF 注入指令）时，在执行前拦截并审查邮件发送等敏感操作",
+    "多个 MCP 客户端共享本地数据库并发提交相同操作时，区分进行中与已完成请求"
+   ]
+  },
+  "sha": "2489ec384031",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

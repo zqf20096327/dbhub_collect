@@ -56107,5 +56107,2005 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "59afde418da1+2": {
+  "fn": "hugr-lab/mssql-extension",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "replace",
+    0,
+    10,
+    0,
+    6,
+    [
+     "CI",
+     "DuckDB",
+     "Latest release",
+     "Community downloads per week",
+     "License: MIT",
+     "GitHub stars"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    15,
+    6,
+    11
+   ],
+   [
+    "delete",
+    15,
+    17,
+    11,
+    11
+   ],
+   [
+    "equal",
+    17,
+    19,
+    11,
+    13
+   ],
+   [
+    "replace",
+    19,
+    20,
+    13,
+    14,
+    [
+     "Weekly downloads of the mssql DuckDB community extension"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    14,
+    15
+   ],
+   [
+    "replace",
+    21,
+    22,
+    15,
+    16,
+    [
+     "📊 **Interactive chart** — queried live in your browser with DuckDB-Wasm."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    16,
+    17
+   ],
+   [
+    "replace",
+    23,
+    26,
+    17,
+    18,
+    [
+     "> Regenerated weekly and served from GitHub Pages, so it stays current without a commit. Counts are a Cloudflare estimate of `INSTALL mssql FROM community` events, aggregated across DuckDB versions and platforms. Source: DuckDB Community Extensions download metrics."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    18,
+    21
+   ],
+   [
+    "delete",
+    29,
+    30,
+    21,
+    21
+   ],
+   [
+    "equal",
+    30,
+    32,
+    21,
+    23
+   ],
+   [
+    "replace",
+    32,
+    33,
+    23,
+    24,
+    [
+     "**Full documentation lives at hugr-lab.com/docs/mssql-extension** —"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    39,
+    24,
+    30
+   ],
+   [
+    "replace",
+    39,
+    40,
+    30,
+    31,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    31,
+    32
+   ],
+   [
+    "replace",
+    41,
+    50,
+    32,
+    41,
+    [
+     "|Getting Started|install, ATTACH, first queries|",
+     "|Connections & Auth|connection strings, secrets, Azure AD, Kerberos|",
+     "|Writing Data|COPY (bulk load), CTAS, INSERT/UPDATE/DELETE|",
+     "|Backup Files|query `.bak` and `.trn` files without SQL Server|",
+     "|Continuous access to backups|a folder of full, differential and log backups as a live catalog|",
+     "|Backups into DuckLake|keep a DuckLake in step with a database from its backups|",
+     "|Settings Reference|every `mssql_*` setting with defaults|",
+     "|Troubleshooting|common errors and limitations|",
+     "|Articles|Medium deep dives on design and performance|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    41,
+    42
+   ],
+   [
+    "replace",
+    51,
+    54,
+    42,
+    45,
+    [
+     "Contributor docs stay in the repository: DATAMODEL.md (layered",
+     "architecture), docs/ (internals), docs/TESTING.md,",
+     "CLAUDE.md (development guidelines)."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    61,
+    45,
+    52
+   ],
+   [
+    "replace",
+    61,
+    62,
+    52,
+    53,
+    [
+     "- **Code-page text arrives as UTF-8, converted on the client**: a single-byte code page travels as one byte a character and costs the server no conversion, a raw `mssql_scan` is correct on every code page (types)"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    53,
+    54
+   ],
+   [
+    "replace",
+    63,
+    64,
+    54,
+    55,
+    [
+     "- **SQL Server 2025 `vector(n)` as `FLOAT[n]`**, read from its bytes (VECTORSUPPORT) and written on every path, COPY and CTAS included (types)"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    68,
+    55,
+    59
+   ],
+   [
+    "replace",
+    68,
+    69,
+    59,
+    60,
+    [
+     "- TDS 8.0 strict encryption (`Encrypt=Strict`, SQL Server 2022+), pinning the server's certificate (`ServerCertificate`), and a post-quantum key exchange policy (`TlsKeyExchange=pq`, which needs a server whose TLS library has ML-KEM; no SQL Server image ships one yet); `mssql_pool_stats()` shows what each connection negotiated (TLS)"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    75,
+    60,
+    66
+   ],
+   [
+    "replace",
+    75,
+    77,
+    66,
+    68,
+    [
+     "- Azure AD authentication (service principal, CLI, interactive device code flow)",
+     "- Kerberos / Windows SSPI integrated authentication — POSIX (`kinit` / keytab / raw credentials) and Windows (current logon session via `secur32.dll`)"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    79,
+    68,
+    70
+   ],
+   [
+    "replace",
+    79,
+    80,
+    70,
+    71,
+    [
+     "- **SQL Server backup files without SQL Server**: `mssql_backup_info('/backups/db.bak')` reports what `RESTORE HEADERONLY` / `LABELONLY` / `FILELISTONLY` do, read from the file alone through DuckDB's file system (local, `s3://`, `https://`) — full, differential and log backups, compressed (`MS_XPRESS`, `ZSTD`) and striped, encrypted (`WITH ENCRYPTION`) and of TDE databases (the certificate's key given as an `mssql_backup_key` secret); compared with `RESTORE`'s own answers on SQL Server 2025 samples in CI, and on each version's backups from 2017 to 2025 when the oracle lane runs (encrypted and TDE backups: measured on 2019, 2022 and 2025, not yet in the lane). `mssql_backup_tables` / `mssql_backup_views` list a full backup's tables (columns, types) and views, `mssql_backup_catalog` its system base tables as stored, and `mssql_backup_scan` reads a table's rows — values stored off row (`text` / `ntext` / `image`, long MAX values, row-overflow) included — in parallel, compared with `RESTORE` table by table; a backup taken under writes says which tables differ from a `RESTORE` (`fuzzy_status`), and `mssql_backup_transactions` / `mssql_backup_transaction_records` read the log it carries (backup files)"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    94,
+    71,
+    85
+   ],
+   [
+    "replace",
+    94,
+    98,
+    85,
+    88,
+    [
+     "> on a case-insensitive column (#272).",
+     "> See Remote Pushdown",
+     "> and String comparisons and collation."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    105,
+    88,
+    95
+   ],
+   [
+    "replace",
+    105,
+    107,
+    95,
+    97,
+    [
+     " 2012 speak the same protocol (TDS 7.4) and may work, but they are not tested or supported; SQL Server 2012 to 2016",
+     " are past the end of Microsoft's support as well."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    123,
+    97,
+    113
+   ],
+   [
+    "replace",
+    123,
+    131,
+    113,
+    114,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    146,
+    114,
+    129
+   ],
+   [
+    "replace",
+    146,
+    151,
+    129,
+    130,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    160,
+    130,
+    139
+   ],
+   [
+    "delete",
+    160,
+    161,
+    139,
+    139
+   ],
+   [
+    "equal",
+    161,
+    169,
+    139,
+    147
+   ],
+   [
+    "delete",
+    169,
+    170,
+    147,
+    147
+   ],
+   [
+    "equal",
+    170,
+    171,
+    147,
+    148
+   ],
+   [
+    "replace",
+    171,
+    176,
+    148,
+    149,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    182,
+    149,
+    155
+   ],
+   [
+    "replace",
+    182,
+    185,
+    155,
+    158,
+    [
+     " License, Version 2.0. © The OpenSSL Project Authors and",
+     " contributors. Version pinned via `vcpkg.json`.",
+     " License text: LICENSES/openssl-LICENSE.txt"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    158,
+    159
+   ],
+   [
+    "replace",
+    186,
+    189,
+    159,
+    162,
+    [
+     " under the MIT License option of its dual Apache-2.0/MIT",
+     " licensing. © Daniel Lemire and simdutf contributors.",
+     " License text: LICENSES/simdutf-LICENSE-MIT.txt"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    162,
+    163
+   ],
+   [
+    "replace",
+    190,
+    194,
+    163,
+    167,
+    [
+     " backups), used under the BSD License option of its dual BSD/GPLv2",
+     " licensing. © Meta Platforms, Inc. and affiliates. Version pinned via",
+     " `vcpkg.json`.",
+     " License text: LICENSES/zstd-LICENSE-BSD.txt"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    167,
+    168
+   ],
+   [
+    "replace",
+    195,
+    198,
+    168,
+    171,
+    [
+     " SQL Server backups), used under the MIT License. © Eric Biggers and",
+     " contributors. Version pinned via `vcpkg.json`.",
+     " License text: LICENSES/libdeflate-LICENSE-MIT.txt"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    200,
+    171,
+    173
+   ],
+   [
+    "replace",
+    200,
+    202,
+    173,
+    174,
+    [
+     "This project is licensed under the MIT License. See the LICENSE file for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "8eb78ed65f83+2": {
+  "fn": "rolebook-authz/rolebook",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "Rolebook logo"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    8,
+    2,
+    3,
+    [
+     " Rolebook "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    3,
+    4
+   ],
+   [
+    "replace",
+    9,
+    10,
+    4,
+    5,
+    [
+     " Open-source authorization for TypeScript applications. "
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    5,
+    6
+   ],
+   [
+    "replace",
+    11,
+    21,
+    6,
+    13,
+    [
+     " Website",
+     " ·",
+     " Docs",
+     " ·",
+     " Issues",
+     " ·",
+     " Sponsor"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    47,
+    13,
+    39
+   ],
+   [
+    "replace",
+    47,
+    77,
+    39,
+    40,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    87,
+    40,
+    50
+   ],
+   [
+    "replace",
+    87,
+    88,
+    50,
+    51,
+    [
+     "Follow the quick start to add workspaces and organizations above the project."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    92,
+    51,
+    55
+   ],
+   [
+    "replace",
+    92,
+    102,
+    55,
+    65,
+    [
+     "|If you need to…|Start here|",
+     "|---|---|",
+     "|Give someone different roles in different workspaces|Scoped roles and conditions (RBAC and ABAC)|",
+     "|Show a customer record while hiding billing fields|Field-level permissions|",
+     "|Carry folder access down to documents|Bounded relationships and inheritance|",
+     "|Invite a collaborator to one project and expire their access|Resource sharing|",
+     "|Limit what an AI agent can do on a user's behalf|Delegated authority|",
+     "|Check an AI agent's tool calls and hide fields from the model|Guard AI tools|",
+     "|Require approval for sensitive actions|Guardrails|",
+     "|Review the impact of a policy change before release|Policy tests and comparisons|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    108,
+    65,
+    71
+   ],
+   [
+    "replace",
+    108,
+    113,
+    71,
+    76,
+    [
+     "- **HTTP routes** — Use Core middleware with Hono, Express or Fastify.",
+     "- **Web apps** — Check access on the server in Next.js or TanStack Start and build sharing controls with React.",
+     "- **Identity** — Connect Better Auth, Clerk or WorkOS to Sharing. Your identity provider handles sign-in.",
+     "- **Other languages** — The Go, Python and Rust SDKs call your Sharing API or Decision Service. Your server evaluates the policy.",
+     "- **Coding assistants** — Use the Rolebook skills for setup and integration guidance."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    76,
+    77
+   ],
+   [
+    "replace",
+    114,
+    117,
+    77,
+    80,
+    [
+     "Choose your packages ·",
+     "Installation and compatibility ·",
+     "All documentation"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    121,
+    80,
+    84
+   ],
+   [
+    "replace",
+    121,
+    122,
+    84,
+    85,
+    [
+     "try the Decision Service demo on Railway."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    126,
+    85,
+    89
+   ],
+   [
+    "replace",
+    126,
+    128,
+    89,
+    91,
+    [
+     "Read the security model for the trust assumptions behind each check.",
+     "Report vulnerabilities privately using SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    91,
+    92
+   ],
+   [
+    "replace",
+    129,
+    131,
+    92,
+    94,
+    [
+     "To run the examples or contribute, see the contributing guide",
+     "and development commands."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    133,
+    94,
+    96
+   ],
+   [
+    "replace",
+    133,
+    136,
+    96,
+    97,
+    [
+     "Rolebook is licensed under the Apache License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "5fb35b14b53f+2": {
+  "fn": "ndnci/bragnan",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "Bragnan — Your own intelligence"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    12,
+    2,
+    5,
+    [
+     " Not another chatbot. Your own intelligence. ",
+     " A private assistant with memory, files, tasks, mail, voice and apps, that runs on your server",
+     " with the language models you choose."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    5,
+    6
+   ],
+   [
+    "replace",
+    13,
+    39,
+    6,
+    28,
+    [
+     " English ·",
+     " Français ·",
+     " Español ·",
+     " Italiano ·",
+     " Deutsch ·",
+     " Nederlands ·",
+     " Português ·",
+     " Svenska ·",
+     " Dansk ·",
+     " Norsk bokmål ·",
+     " Suomi ·",
+     " 中文 ·",
+     " 日本語 ·",
+     " 한국어 ·",
+     " العربية ·",
+     " हिन्दी ·",
+     " Azərbaycan ·",
+     " Հայերեն ·",
+     " ქართული ·",
+     " Türkçe ·",
+     " Русский ·",
+     " Українська"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    28,
+    29
+   ],
+   [
+    "replace",
+    40,
+    48,
+    29,
+    35,
+    [
+     " CI",
+     " Release",
+     " Container images",
+     " Documentation",
+     " Try the demo",
+     " Apache-2.0 license"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    35,
+    36
+   ],
+   [
+    "replace",
+    49,
+    54,
+    36,
+    37,
+    [
+     " The Bragnan home screen "
+    ]
+   ],
+   [
+    "equal",
+    54,
+    65,
+    37,
+    48
+   ],
+   [
+    "replace",
+    65,
+    68,
+    48,
+    49,
+    [
+     " Watch the video of Bragnan: the sphere and its hologram at work, 30 seconds, with sound"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    71,
+    49,
+    52
+   ],
+   [
+    "replace",
+    71,
+    72,
+    52,
+    53,
+    [
+     "**Try the demo** first, in your browser: the real interface with"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    74,
+    53,
+    55
+   ],
+   [
+    "replace",
+    74,
+    75,
+    55,
+    56,
+    [
+     "**Rather not run a server?** Bragnan Cloud is the managed hosting of this"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    86,
+    56,
+    67
+   ],
+   [
+    "replace",
+    86,
+    87,
+    67,
+    68,
+    [
+     "Then open `http://localhost:3000`. See All in one container."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    68,
+    69
+   ],
+   [
+    "replace",
+    88,
+    90,
+    69,
+    71,
+    [
+     "**On your own PC**, with no server to rent: Windows,",
+     "Mac or Linux."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    97,
+    71,
+    78
+   ],
+   [
+    "replace",
+    97,
+    98,
+    78,
+    79,
+    [
+     " get.bragnan.com does not answer? "
+    ]
+   ],
+   [
+    "equal",
+    98,
+    107,
+    79,
+    88
+   ],
+   [
+    "delete",
+    107,
+    108,
+    88,
+    88
+   ],
+   [
+    "equal",
+    108,
+    112,
+    88,
+    92
+   ],
+   [
+    "replace",
+    112,
+    113,
+    92,
+    93,
+    [
+     "installing guide shows how to verify the script"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    116,
+    93,
+    96
+   ],
+   [
+    "replace",
+    116,
+    117,
+    96,
+    97,
+    [
+     "||One container|Installer|"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    97,
+    98
+   ],
+   [
+    "replace",
+    118,
+    122,
+    98,
+    102,
+    [
+     "|Needs|any container engine|Linux, Docker with Compose (offered)|",
+     "|HTTPS|your proxy or platform|Caddy, or your proxy|",
+     "|Code sandbox, browser, voice|no|yes|",
+     "|Services hardened one by one|no|yes|"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    124,
+    102,
+    104
+   ],
+   [
+    "replace",
+    124,
+    125,
+    104,
+    105,
+    [
+     "`deploy/platforms`: see the platforms guide."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    127,
+    105,
+    107
+   ],
+   [
+    "replace",
+    127,
+    128,
+    107,
+    108,
+    [
+     "Resource use for measurements at rest and under load."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    134,
+    108,
+    114
+   ],
+   [
+    "replace",
+    134,
+    135,
+    114,
+    115,
+    [
+     " It can also do all of it there by itself: find the old assistant, bring what it has, check, and offer to pause it."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    141,
+    115,
+    121
+   ],
+   [
+    "replace",
+    141,
+    142,
+    121,
+    122,
+    [
+     "is kept, encrypted, until you delete it. The guide says how to get the file"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    147,
+    122,
+    127
+   ],
+   [
+    "replace",
+    147,
+    148,
+    127,
+    128,
+    [
+     " from. You correct it, export it or make it forget; private mode stops it from learning."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    128,
+    129
+   ],
+   [
+    "replace",
+    149,
+    150,
+    129,
+    130,
+    [
+     " contacts the people you name, and proposes once a week which memories to merge or to forget."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    130,
+    131
+   ],
+   [
+    "replace",
+    151,
+    153,
+    131,
+    133,
+    [
+     " events or on signed webhooks, mail accounts, files with versions, share links and an editor for text and code. Anything",
+     " with an effect outside (sending, deleting, spending) waits for your decision."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    133,
+    134
+   ],
+   [
+    "replace",
+    154,
+    155,
+    134,
+    135,
+    [
+     " is done or when it needs you, within your budget."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    135,
+    136
+   ],
+   [
+    "replace",
+    156,
+    158,
+    136,
+    138,
+    [
+     " calendar or a chart. The assistant and your automations fill them, count in them and never add the same thing twice.",
+     " CSV and Excel files, and exports of Notion and Airtable, come in."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    138,
+    139
+   ],
+   [
+    "replace",
+    159,
+    160,
+    139,
+    140,
+    [
+     " summed up, with what was decided and the tasks to do."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    140,
+    141
+   ],
+   [
+    "replace",
+    161,
+    162,
+    141,
+    142,
+    [
+     " is an AI comes in, listens and makes the notes. No sound is kept. Experimental, and off at first."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    164,
+    142,
+    144
+   ],
+   [
+    "replace",
+    164,
+    165,
+    144,
+    145,
+    [
+     " space at the same time."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    145,
+    146
+   ],
+   [
+    "replace",
+    166,
+    167,
+    146,
+    147,
+    [
+     " and your habits. Before a file is deleted for good, you see where it is used."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    147,
+    148
+   ],
+   [
+    "replace",
+    168,
+    169,
+    148,
+    149,
+    [
+     " data goes to no online model unless you allow it. Experimental, and off at first."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    149,
+    150
+   ],
+   [
+    "replace",
+    170,
+    171,
+    150,
+    151,
+    [
+     " Give the same question to several models and read their answers side by side, with what each one cost."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    151,
+    152
+   ],
+   [
+    "replace",
+    172,
+    173,
+    152,
+    153,
+    [
+     " and remembers nothing of it."
+    ]
+   ],
+   [
+    "equal",
+    173,
+    174,
+    153,
+    154
+   ],
+   [
+    "replace",
+    174,
+    175,
+    154,
+    155,
+    [
+     " show it your camera or your screen. It can also call a number for you, once you have approved the call. Both are experimental, and off at first."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    155,
+    156
+   ],
+   [
+    "replace",
+    176,
+    179,
+    156,
+    159,
+    [
+     " OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or",
+     " Ollama. Fallbacks between models, prices you set, and spending",
+     " limits checked in the database before each call."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    159,
+    160
+   ],
+   [
+    "replace",
+    180,
+    182,
+    160,
+    162,
+    [
+     " better than a guess; a language model taught one task from examples you corrected; a robot that",
+     " learns to walk in a simulation. All three from a screen, or by asking."
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    162,
+    163
+   ],
+   [
+    "replace",
+    183,
+    185,
+    163,
+    165,
+    [
+     " server: text, images, video, music, speech. Each says whether your machine can run it. Optional, and",
+     " absent until you ask."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    165,
+    166
+   ],
+   [
+    "replace",
+    186,
+    187,
+    166,
+    167,
+    [
+     " a map or a timeline, with the model, tokens and cost of each."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    167,
+    168
+   ],
+   [
+    "replace",
+    188,
+    189,
+    168,
+    169,
+    [
+     " used by the assistant through a broker that never shows it the secret."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    169,
+    170
+   ],
+   [
+    "replace",
+    190,
+    191,
+    170,
+    171,
+    [
+     " and you can take over from a live view to sign in."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    171,
+    172
+   ],
+   [
+    "replace",
+    192,
+    193,
+    172,
+    173,
+    [
+     " apps the assistant writes and tests for you, and MCP servers over HTTP or stdio."
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    173,
+    174
+   ],
+   [
+    "replace",
+    194,
+    195,
+    174,
+    175,
+    [
+     " job. Take only what you want, or make your own pack and give it to others."
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    175,
+    176
+   ],
+   [
+    "replace",
+    196,
+    197,
+    176,
+    177,
+    [
+     " Codex, and asks the agents of others that speak A2A. In your code editor, Bragnan is one of the agents. Off at first."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    177,
+    178
+   ],
+   [
+    "replace",
+    198,
+    201,
+    178,
+    181,
+    [
+     " sliders, forms and choices that answer with a press. A part, a robot or a simulated movement shows in",
+     " 3D, to turn around and play back. Ask several things at once: each topic has its card beside the",
+     " sphere."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    181,
+    182
+   ],
+   [
+    "replace",
+    202,
+    203,
+    182,
+    183,
+    [
+     " its answers link to the screens of the app. Administrators change settings by asking."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    183,
+    184
+   ],
+   [
+    "replace",
+    204,
+    206,
+    184,
+    186,
+    [
+     " the skill that led it wrong. Changes apply by themselves or wait for you, as you choose, and any",
+     " earlier text can be put back."
+    ]
+   ],
+   [
+    "equal",
+    206,
+    208,
+    186,
+    188
+   ],
+   [
+    "replace",
+    208,
+    211,
+    188,
+    191,
+    [
+     " office documents, sends helpers side by side and reports on the way; each request can have its",
+     " own budget and time, changed while it runs. Science kits (data, R, CAD, chemistry, biology…)",
+     " give its workshop the tools of a field."
+    ]
+   ],
+   [
+    "equal",
+    211,
+    212,
+    191,
+    192
+   ],
+   [
+    "replace",
+    212,
+    213,
+    192,
+    193,
+    [
+     " to free, set how much the assistant may do without asking, and everything stays adjustable."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    193,
+    194
+   ],
+   [
+    "replace",
+    214,
+    216,
+    194,
+    196,
+    [
+     " beforehand. Orders hidden in pages and emails are taken out, keys and card numbers never leave without you, and your personal data can be",
+     " hidden from the service of your model."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    196,
+    197
+   ],
+   [
+    "replace",
+    217,
+    218,
+    197,
+    198,
+    [
+     " a part of what it read; they never allow more."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    219,
+    198,
+    199
+   ],
+   [
+    "replace",
+    219,
+    223,
+    199,
+    203,
+    [
+     " terminal, paired straight to your instance; what you share with it from any app of your phone; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,",
+     " XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed",
+     " webhook of yours; voice in the browser or on the server, and dictation in any program of your computer. In 22 languages, from English to Arabic,",
+     " Chinese and Ukrainian."
+    ]
+   ],
+   [
+    "equal",
+    223,
+    224,
+    203,
+    204
+   ],
+   [
+    "replace",
+    224,
+    225,
+    204,
+    205,
+    [
+     " its files and its tasks. Widgets of the phone ask Bragnan something and show what waits."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    226,
+    205,
+    206
+   ],
+   [
+    "replace",
+    226,
+    227,
+    206,
+    207,
+    [
+     " encrypted backups and safe restores."
+    ]
+   ],
+   [
+    "equal",
+    227,
+    228,
+    207,
+    208
+   ],
+   [
+    "replace",
+    228,
+    230,
+    208,
+    210,
+    [
+     " or LDAP, and its directory makes and closes the accounts. Programs and browsers can run on other machines of yours, and the",
+     " time and cost of each request can go to Langfuse or any OpenTelemetry tool."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    236,
+    210,
+    216
+   ],
+   [
+    "replace",
+    236,
+    270,
+    216,
+    239,
+    [
+     " The sphere at work, projecting what it is doing Its work, as a hologram · light · dark ",
+     " Quantities to change, and the order that follows, to save as a PDF Documents that follow your choices · light · dark ",
+     "",
+     " Tasks on a board Tasks · light · dark ",
+     " What the agent knows Memory · light · dark ",
+     "",
+     " Activity: past runs and their steps Activity · light · dark ",
+     " Statistics: tokens, runs and costs Statistics · light · dark ",
+     "",
+     " An answer with sliders, a chart and a table Answers to use · light · dark ",
+     " An answer in 3D: the Earth and the Moon around the Sun Answers in 3D · light · dark ",
+     "",
+     " The details of a request: its plan and its actions Every step of a request · light · dark ",
+     " The memory map The memory map · light · dark ",
+     "",
+     " Skills the assistant learned What it learned · light · dark ",
+     " A robot that learned to walk in a simulation Models you train · light · dark ",
+     "",
+     " A file being edited Files to edit · light · dark ",
+     " Three modes of autonomy As free as you decide · light · dark ",
+     "",
+     " A table of job applications Tables · light · dark ",
+     " The chat apps one writes to it from From your chat apps · light · dark "
+    ]
+   ],
+   [
+    "equal",
+    270,
+    277,
+    239,
+    246
+   ],
+   [
+    "replace",
+    277,
+    290,
+    246,
+    247,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    295,
+    247,
+    252
+   ],
+   [
+    "replace",
+    295,
+    297,
+    252,
+    254,
+    [
+     "guard. Read the architecture overview and the",
+     "decisions."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    302,
+    254,
+    259
+   ],
+   [
+    "replace",
+    302,
+    303,
+    259,
+    260,
+    [
+     "described in `.env.example`; secrets can also be given as files (`*_FILE`). Model"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    314,
+    260,
+    271
+   ],
+   [
+    "replace",
+    314,
+    315,
+    271,
+    272,
+    [
+     "On your computer, an app for Linux, Windows and macOS opens your Bragnan in a window of its own, with"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    326,
+    272,
+    283
+   ],
+   [
+    "replace",
+    326,
+    327,
+    283,
+    284,
+    [
+     "See Bragnan in a terminal."
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    284,
+    285
+   ],
+   [
+    "replace",
+    328,
+    329,
+    285,
+    286,
+    [
+     "The typed TypeScript client is in `packages/sdk`. The `bragnan` command inside"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    330,
+    286,
+    287
+   ],
+   [
+    "replace",
+    330,
+    332,
+    287,
+    289,
+    [
+     "background jobs, key rotation. See The API and",
+     "The bragnan command."
+    ]
+   ],
+   [
+    "equal",
+    332,
+    338,
+    289,
+    295
+   ],
+   [
+    "replace",
+    338,
+    339,
+    295,
+    296,
+    [
+     " never appear in logs."
+    ]
+   ],
+   [
+    "equal",
+    339,
+    340,
+    296,
+    297
+   ],
+   [
+    "replace",
+    340,
+    342,
+    297,
+    299,
+    [
+     " does, `docker compose restart caddy` in the install directory gets the certificate at once",
+     " (DNS records)."
+    ]
+   ],
+   [
+    "equal",
+    342,
+    343,
+    299,
+    300
+   ],
+   [
+    "replace",
+    343,
+    344,
+    300,
+    301,
+    [
+     " exists yet."
+    ]
+   ],
+   [
+    "equal",
+    344,
+    345,
+    301,
+    302
+   ],
+   [
+    "replace",
+    345,
+    346,
+    302,
+    303,
+    [
+     "More in Health and Installing."
+    ]
+   ],
+   [
+    "equal",
+    346,
+    351,
+    303,
+    308
+   ],
+   [
+    "replace",
+    351,
+    352,
+    308,
+    309,
+    [
+     "leaves the assistant free), row-level security, an"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    353,
+    309,
+    310
+   ],
+   [
+    "replace",
+    353,
+    355,
+    310,
+    312,
+    [
+     "worker, and a published threat model. Please report",
+     "vulnerabilities privately, as described in SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    360,
+    312,
+    317
+   ],
+   [
+    "replace",
+    360,
+    361,
+    317,
+    318,
+    [
+     "and architecture. The sources are in `docs/`; `make docs-dev` serves them locally."
+    ]
+   ],
+   [
+    "equal",
+    361,
+    363,
+    318,
+    320
+   ],
+   [
+    "replace",
+    363,
+    375,
+    320,
+    321,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    375,
+    376,
+    321,
+    322
+   ],
+   [
+    "replace",
+    376,
+    391,
+    322,
+    323,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    391,
+    395,
+    323,
+    327
+   ],
+   [
+    "replace",
+    395,
+    396,
+    327,
+    328,
+    [
+     "the logo stay with this project. See llms.txt."
+    ]
+   ],
+   [
+    "equal",
+    396,
+    398,
+    328,
+    330
+   ],
+   [
+    "replace",
+    398,
+    401,
+    330,
+    331,
+    [
+     "Apache-2.0: see LICENSE and NOTICE. The name and the logo are covered by the"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

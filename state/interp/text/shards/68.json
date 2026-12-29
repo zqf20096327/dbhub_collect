@@ -4503,5 +4503,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6b5805ae9be7": {
+  "identity": {
+   "one_liner": "Rust 编写的离线 SQL 静态分析器，含 282+ 条规则与三级置信度模式",
+   "review": "SlowQL 是用 Rust 实现的 SQL 静态分析工具，扫描 SQL 文件与应用源码中的 SQL 语句，覆盖安全、性能、可靠性、成本、合规、质量六个维度共 282+ 条规则，无需连接数据库即可离线运行。支持 14 种 SQL 方言、7 类语言 SQL 提取及多种迁移框架，默认 proven 模式按设计只输出结构可验证的发现，适合在 CI/CD 中作为门禁。采用 AGPL-3.0-or-later 许可证。",
+   "highlights": [
+    "包含 282+ 条规则，覆盖安全、性能、可靠性、质量、成本、合规六个维度，其中 107 条为方言特定、175 条通用",
+    "支持 14 种 SQL 方言，可从 Python、TypeScript/JavaScript、Java/Kotlin、Go、Ruby、C#、MyBatis XML 等源码中提取 SQL 语句",
+    "离线运行，不连接数据库；输出支持 Console、JSON、SARIF、GitHub Actions、HTML、CSV 格式，并提供安全文本替换式 autofix 与基线模式"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线或 pre-commit 钩子中对 SQL 与应用代码做静态检查并按严重级别决定是否失败",
+    "对包含迁移（Alembic、Flyway、Prisma 等）、dbt 模型、多种 ORM 查询的多语言仓库进行统一 SQL 扫描",
+    "按 GDPR、HIPAA、PCI-DSS、SOX、CCPA 等合规规则模式检查 SQL 代码"
+   ]
+  },
+  "sha": "6b5805ae9be7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "663be09af290": {
+  "identity": {
+   "one_liner": "基于本地 markdown 笔记 [[wikilinks]] 图索引的 MCP 记忆服务器",
+   "review": "该项目是一个 MCP 服务器，读取用户已有的 markdown 笔记文件夹（兼容 Obsidian vault），以笔记中的 [[wikilinks]] 作为图结构，结合向量检索实现联想式召回，索引为本地 SQLite 文件，无需账号或 API key。通过 sgm-index 建索引、sgm-ask 查询，可接入 Claude Code、Cursor、Codex 等客户端。README 注明其为试点项目，公开 vault 基准上纯向量检索总体效果更好；首次运行需下载约 1.1 GB 模型，且依赖 Python 3.12（onnxruntime 无 3.14 轮子）。",
+   "highlights": [
+    "以用户已写的 [[wikilinks]] 作为图结构，向量检索找入口点、沿链接跳转补充召回，sgm-ask --ab 可并排对比两种检索结果",
+    "纯本地运行：索引为本地 SQLite 文件，只读笔记，无需账号、API key 或服务器，采用 MIT 许可",
+    "提供 [lite] 安装（约 155 MB，ONNX Runtime，无 PyTorch），并支持通过 mcpServers 配置接入 Claude Code、Cursor、Codex、VS Code 等客户端"
+   ],
+   "use_cases": [
+    "已有 Obsidian vault 或 markdown 笔记文件夹，希望编码代理在会话间召回自己写过的笔记内容",
+    "需要本地化记忆后端、不希望笔记被外部记忆服务改写或依赖模型提取图的场景",
+    "在 Claude Code、Cursor、Codex、Zed、Windsurf 等 MCP 客户端中为代理添加笔记检索工具"
+   ]
+  },
+  "sha": "663be09af290",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c995b18f3a1": {
+  "identity": {
+   "one_liner": "Rust 编写的单二进制遥测路由器，用于在数据源与 SIEM/可观测平台间转发与过滤。",
+   "review": "Hallow 是一个用 Rust 实现的遥测路由器（单二进制约 26 MiB），支持接收日志、指标和追踪数据，提供解析、转换、PII 脱敏、尾采样等处理功能，并转发至 ClickHouse、Splunk、Kafka 等目的地，或归档为 Parquet 存到 S3/GCS/Azure。面向需要管理遥测数据流向的运维与安全团队。README 中的性能数据（如 3.51M logs/s）与账单削减比例为其自述测试结果。许可证限制年收入 1 亿美元以下免费。",
+   "highlights": [
+    "支持 31+ 种数据源（OTLP、Syslog、Kafka、K8s 容器日志、云厂商事件流等）与 30+ 种目的地（ClickHouse、Splunk、Datadog、Loki、S3/GCS/Azure Parquet 归档等）",
+    "内置 Hallow-QL v2 转换语言（README 称含 105 个内置函数）、PII 脱敏（Mask/SHA-256/FPE）、尾采样、指标基数过滤、日志风暴折叠",
+    "提供嵌入式 Web 控制台、Kubernetes CRD Operator、OpAMP 服务端、Helm 部署、热重载、RBAC/OIDC/SAML 及 hallow doctor/test/migrate 等运维命令"
+   ],
+   "use_cases": [
+    "在应用与可观测平台/SIEM 之间部署路由层，按规则过滤、采样和转发日志、指标、追踪数据",
+    "将全量原始遥测归档为 S3/GCS/Azure 上的 Zstd Parquet，并通过 hallow search 或 SQL 引擎查询冷数据",
+    "在 Kubernetes 中通过 Helm 与 CRD Operator 管理管道配置，执行 HA 部署与滚动升级"
+   ]
+  },
+  "sha": "6c995b18f3a1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "25389da451e5": {
+  "identity": {
+   "one_liner": "Rust/egui 编写的原生桌面 SQL 数据库管理器，支持 MySQL、MariaDB、PostgreSQL、SQL Server。",
+   "review": "这是一个用 Rust 与 egui 编写的桌面数据库管理工具，不依赖 Electron 或内嵌浏览器，支持 MySQL、MariaDB、PostgreSQL 和 SQL Server 四种数据库。它提供连接树浏览、SQL 编辑器（含自动补全）、双面板对象列表、数据传输、SSH 隧道与 HTTP/SOCKS5 代理访问，以及可分对象恢复的备份功能。界面提供西班牙语和英语，可通过 Tools → Options 强制指定。README 说明该项目由单个提示词通过 Claude 模型完成全部开发，发布形式为 AppImage、便携 zip 与 dmg 文件。",
+   "highlights": [
+    "自动识别服务器类型：登录前通过协议探测 MySQL、MariaDB、PostgreSQL 或 SQL Server，空端口时依次尝试 3306、5432、1433",
+    "SSH 隧道双客户端：默认使用系统 OpenSSH（读取 ~/.ssh/config、密钥与 known_hosts），无 ssh 时回退到内置客户端；支持 HTTP (CONNECT) 与 SOCKS5 代理",
+    "只读模式（Shift+双击打开）：界面与服务器会话双层阻止写入语句，可随时切换回读写模式并保留已打开的标签页"
+   ],
+   "use_cases": [
+    "通过 SSH 隧道或代理访问远程/内网数据库服务器",
+    "以只读模式浏览生产环境数据库并执行查询、导出",
+    "在两个数据库或服务器之间复制表与传输数据"
+   ]
+  },
+  "sha": "25389da451e5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70404e907f6f": {
+  "identity": {
+   "one_liner": "基于 OR-Tools CP-SAT 的医院护士排班（NSP）平台",
+   "review": "Workforce Roster 是一个前后端分离的医院病房护士排班平台，通过异步运行的 Google OR-Tools CP-SAT 求解器生成月度班表，内置每班 8 RN + 2 NA 的精确配比、RN 四级经验梯队、跨月连班约束、请假与同角色换班流程。后端为 .NET 10 + PostgreSQL 17，前端为 Next.js 16，通过 Docker Compose 一键启动并提供演示账号。",
+   "highlights": [
+    "CP-SAT 求解器经 BackgroundService 异步运行，强制每班 8 RN + 2 NA、≥1 名 10 年以上 Shift Lead，并在不可行时输出结构化缺口报告",
+    "内置请假（5 种类型，批准后作为硬约束）、同角色换班、带审计记录的管理员强制覆盖，以及跨月边界连续性规则",
+    "支持双班/三班人数容量计算、xmin 乐观并发控制、2 工作表 .xlsx 导出，安全上含 API Key（恒时校验）+ HS256 JWT + OSV.dev CVE 扫描"
+   ],
+   "use_cases": [
+    "医院病房月度护士排班：按固定 RN/NA 配比与经验梯队自动生成三班班表",
+    "病区人力容量规划：排班前结合请假缓冲比例核算所需人数",
+    "护士长日常排班管理：处理请假审批、换班、单元格锁定与强制覆盖并留审计"
+   ]
+  },
+  "sha": "70404e907f6f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c739c8982c4": {
+  "identity": {
+   "one_liner": "本地 Tidbyt 显示排程服务器，以 Home Assistant 插件形式运行",
+   "review": "Tidbytr 是一个运行在 Home Assistant 插件中的 TypeScript 服务器，通过 Tidbyt API 向运行官方固件的 Tidbyt Gen 2 设备推送时钟、美国国家气象局天气、体育比分等屏幕。排程以时钟为轮转锚点，支持安静时段、手动控制和优先级模式。安装需 Home Assistant 附带插件商店，Node.js 与 Pixlet 已内置。",
+   "highlights": [
+    "提供以 30 秒时钟为锚点的轮转排程，可插入 15 秒的天气、婴儿年龄、星航和体育比分屏幕",
+    "支持通过 Home Assistant Ingress 打开 Web 控制面板，管理屏幕开关、轮转时长、安静时段和收藏球队",
+    "关键天气警报可立即中断当前显示，比分变化触发即时推送请求"
+   ],
+   "use_cases": [
+    "在 Tidbyt Gen 2 上同时使用商店应用和自定义屏幕的家庭用户",
+    "需要跟踪 NFL、NBA、MLB、NHL 或 NCAA 球队比分并自动轮换显示的场景",
+    "需要婴儿年龄、正在播放信息等日常屏幕与天气提醒组合显示的 Home Assistant 用户"
+   ]
+  },
+  "sha": "9c739c8982c4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

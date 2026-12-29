@@ -4562,5 +4562,114 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "097a450645ac": {
+  "identity": {
+   "one_liner": "Zapatos 是面向 TypeScript 的零抽象 Postgres 数据库库",
+   "review": "Zapatos 是一个非 ORM 的 Postgres 库，定位为让 Postgres 与 TypeScript 配合使用而不引入抽象层，在直接操作数据库的同时提供类型安全。作者为 George MacKerron，采用 MIT 许可证开源。完整用法需参阅其官方文档站点，README 本身未包含安装与示例代码。",
+   "highlights": [
+    "面向 TypeScript 提供 Postgres 数据库访问能力，强调零抽象",
+    "以非 ORM 方式操作数据库，同时提供类型安全",
+    "采用 MIT 许可证开源发布"
+   ],
+   "use_cases": [
+    "在 TypeScript 项目中直接使用 Postgres 并希望获得类型安全",
+    "不希望引入 ORM 抽象层的数据库访问场景"
+   ]
+  },
+  "sha": "097a450645ac",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33ca68ee090a": {
+  "identity": {
+   "one_liner": "为多个 AI 代理提供本地加密共享记忆，带访问控制与读取回执",
+   "review": "AtMem 是一个共享 AI 记忆存储工具，供 Claude Code、Codex、Gemini CLI、Copilot 等编码代理及自建代理使用。它在本地建立加密记忆库，为每个代理分配独立密钥与访问规则，并为每次读取生成签名回执；提供 incident 命令按回执追踪并冻结可疑记忆条目，可随时 release 恢复。通过 MCP、CLI 和 Python 接口使用，需 Python 3.10+，支持 macOS、Linux、Windows，Apache-2.0 许可。",
+   "highlights": [
+    "支持 Claude Code、Codex、Gemini CLI、Antigravity、Copilot 等代理共享同一记忆，通过 MCP、CLI 和 Python 接口访问",
+    "内置本地语义搜索模型（nomic-embed-text v1.5），无需 API 密钥，数据加密存于本地",
+    "提供 incident 命令追踪记忆的读取记录并持有/冻结相关条目，release 可恢复；每次读取生成签名 Context Receipt"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理需要共享项目记忆，避免重复向每个代理说明项目背景",
+    "需要控制各代理的记忆访问权限并审计读取行为",
+    "需要从可疑记忆条目出发追溯哪些代理读过并将其从检索中排除"
+   ]
+  },
+  "sha": "33ca68ee090a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c197f2d12c63": {
+  "identity": {
+   "one_liner": "基于 Express + TypeScript ESM 的后端模板，集成 Prisma 8、Redis 与 Oxlint。",
+   "review": "这是一个 Express 服务器模板，使用 TypeScript 和 ESM 编写，集成 Prisma 8、Redis 会话存储、Oxlint 与 Oxfmt，要求 Node.js 24.11+（24.x 线）或 26+。通过 npm scripts 提供 dev/build、Prisma 迁移、OpenAPI 导出、Vitest 测试及 Knip 检查等流程，运行需外部 PostgreSQL 15+ 与 Redis 实例。适合需要快速搭建带数据库与会话的后端服务的开发者。",
+   "highlights": [
+    "提供 Prisma 8 数据库迁移与种子脚本，含从 Prisma 7 旧库的基线登记流程",
+    "提供 OpenAPI 规范的验证与导出命令，生成 openapi.json",
+    "测试套件整合格式化、类型检查、Oxlint、Knip 与 Vitest，使用独立测试数据库并在测试间刷新 Redis"
+   ],
+   "use_cases": [
+    "启动带 PostgreSQL、Redis 会话存储的 Express API 服务",
+    "需要 OpenAPI 规范导出与类型生成流程的接口开发",
+    "包含 lint、格式化、类型检查与测试的 CI 流水线搭建"
+   ]
+  },
+  "sha": "c197f2d12c63",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91ee23765082": {
+  "identity": {
+   "one_liner": "本地运行的 TypeScript/JavaScript 静态分析器，检查性能、可靠性、安全等问题",
+   "review": "Loadwise 是一个面向 TypeScript/JavaScript 项目的本地静态分析工具，用于发现 N+1 查询、数据库连接池泄漏、不安全迁移、未处理异步错误及污点追踪的安全缺陷。它无需配置文件或 API key，默认在本地扫描、代码不出机器，并以 CLI、编辑器语言服务器、MCP 服务器和 GitHub Action 形式运行。项目处于 1.0 之前阶段，规则 ID、CLI 参数等可能在次版本变更。",
+   "highlights": [
+    "提供 `check`、`explain`、`fix` 等 CLI 命令，支持 `--all-findings`、`--only`、`--uncommitted` 等参数，`fix` 可预览自动修复 diff 后再应用",
+    "无需配置文件或 API key，扫描默认在本地进行；支持 Windows 10+/macOS 13+/Linux（x64 与 ARM64），需 Node.js 22.24.0 或更高版本",
+    "可作为 CLI、编辑器语言服务器、MCP 服务器和 GitHub Action 运行，并支持 `--only` 按检查类别（如 perf、rel）筛选"
+   ],
+   "use_cases": [
+    "在本地对 TypeScript/JavaScript 项目进行性能、可靠性、安全与可访问性问题的只读扫描",
+    "通过 `fix` 预览并应用自动修复，例如将数组 includes 检查替换为 Set 查找",
+    "通过 GitHub Action 或 MCP 服务器将检查集成到 CI 或 AI 代理工作流中"
+   ]
+  },
+  "sha": "91ee23765082",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff66a85b9252": {
+  "identity": {
+   "one_liner": "共享支出分摊应用，用 WebSocket 实时更新成员余额并生成精确金额的收款二维码。",
+   "review": "Hati 是 ITE183 课程期末项目，面向合租室友、项目小组等共同消费人群。成员记录各自垫付，系统精确计算债务并给出最少还款方案，仅记录不动钱。React 与 Express 单仓 TypeScript 构建，部署为 Vercel 单函数对接 TiDB Cloud，本地用 MySQL 8；实时更新靠轮询 group_events 表广播。运行需 Node.js 26、MySQL 8 与 OAuth 凭据。",
+   "highlights": [
+    "支持等分、精确金额、百分比三种分摊方式，金额以货币最小单位整数存储，余额精确相加",
+    "每秒轮询 group_events 并通过 WebSocket 通知，余额变动无需刷新",
+    "比索群组内可保存最多 5 个 InstaPay 收款 QR，付款方扫码即填入精确应付金额"
+   ],
+   "use_cases": [
+    "室友、朋友或项目小组共同记录和分摊日常开销",
+    "通过 GCash/Maya 等生成精确金额 QR 完成还款并登记参考号",
+    "按分类与月份查看支出汇总并导出 CSV 报告"
+   ]
+  },
+  "sha": "ff66a85b9252",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

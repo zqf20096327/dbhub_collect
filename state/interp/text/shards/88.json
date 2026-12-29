@@ -4209,5 +4209,95 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3f0aafad7483": {
+  "identity": {
+   "one_liner": "终端内红队安全评估 Agent，带 SQLite 持久化攻击记忆与确定性验证预言器。",
+   "review": "PwnTerm 是面向授权安全测试的 CLI Agent，支持接入 DeepSeek、Claude、OpenAI、Olloma 等模型提供方。它将主机、路由、身份、HTTP 流量索引到本地 SQLite（platform.db），默认仅加载 15 个核心工具，其余 83 个原语经 ToolSearch 按需加载，外部工具安装需 [y/N] 确认。要求 Go 1.26+，仅用于授权测试场景。",
+   "highlights": [
+    "以 SQLite 索引主机、路由、多角色身份、假设与 FTS5 HTTP 流量，并通过 pwnterm resume 在压缩后恢复会话",
+    "内置 7 个确定性验证预言器（bola-diff、bfla-write、unauth-exposure 等），未经验证的模型结论标记为 candidate",
+    "在 socket 层强制版本化 RoE、Target Gate 与命名代理配置，隧道断开时立即切断流量；支持 --readonly 非变更审计模式"
+   ],
+   "use_cases": [
+    "授权渗透测试与红队评估中管理目标范围、代理与工具链",
+    "漏洞验证场景中用确定性预言器复核模型提出的假设",
+    "bug bounty 授权测试中生成标准/高管/技术报告及离线可验证证据包"
+   ]
+  },
+  "sha": "3f0aafad7483",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2aee171e187d": {
+  "identity": {
+   "one_liner": "基于 Flask 与 SQLite 的餐厅预订系统，含交互选桌与 QR 验证",
+   "review": "DineFlow 是一个面向单餐厅的全栈预订应用：顾客可注册或以游客身份浏览菜单、查看桌位并在线订座，管理员通过后台管理预订状态并用 QR 码核销到店。系统内置 12 张桌、3 个用餐区，采用贪心算法自动分配最小可容纳桌位，通过 BEGIN IMMEDIATE 事务与重叠校验防止重复预订。针对单餐厅场景，每单最多 8 人、预订时长 90 分钟。",
+   "highlights": [
+    "使用 SQLite BEGIN IMMEDIATE 事务与重叠校验防止并发重复预订，每单占用桌位 90 分钟",
+    "生成一次性 QR 入场凭证，仅确认状态可用，由员工扫码后经后端核验并记录到店时间"
+   ],
+   "use_cases": [
+    "单餐厅在线管理桌位预订与到店核销",
+    "顾客自助查询桌位可用性并选桌或自动分配订座",
+    "员工通过后台仪表盘筛选、确认或取消预订并查看按时段的需求统计"
+   ],
+   "softened": [
+    "highlights:『Best』删条x1"
+   ]
+  },
+  "sha": "2aee171e187d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2be3c9e2a020": {
+  "identity": {
+   "one_liner": "用 C#/.NET 10 编写的教育性 MMO 服务器模拟器，用于研究客户端/服务器协议。",
+   "review": "AvalonEmu 是一个以协议学习为目的的 C# (.NET 10) 服务器模拟项目，实现登录、游戏、聊天三个服务器（5055/5056/5057 端口），采用 Photon UDP 传输与 Protocol18 序列化。它不含游戏客户端及其补丁，启动时需读取用户自有客户端安装的 GameData 文件，且只支持特定客户端版本（1.32.030.345319）。面向想在本地或局域网研究 MMO 网络协议与游戏服务器架构的学习者，默认仅监听 127.0.0.1。",
+   "highlights": [
+    "实现 Photon UDP 传输、Protocol18 序列化和 DH/AES 加密握手，以及 SQLite 持久化与 schema 迁移",
+    "实现世界模拟、战斗、PvE 内容、社交、机器人等系统，通过 `official`/`pve` 预设切换规则",
+    "提供模块系统（运行时构建与重载的 C# 模块）、Web 管理面板和离线自测试工具"
+   ],
+   "use_cases": [
+    "在本地或局域网研究 MMO 客户端/服务器协议、加密握手与消息序列化",
+    "学习游戏服务器架构（登录/游戏/聊天服务、世界模拟、持久化）",
+    "使用自带 in-process 客户端的自测试与抓包解码工具进行协议分析"
+   ]
+  },
+  "sha": "2be3c9e2a020",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf73487484d7": {
+  "identity": {
+   "one_liner": "开源 Go 业务应用框架，声明数据模型后统一生成 API、MCP 服务与策略引擎。",
+   "review": "z0 是基于 PostgreSQL 的开源 Go 框架，用于构建业务应用。开发者声明数据与动作后，框架提供 REST API（OpenAPI 3.1）、MCP 服务器、策略引擎、工作流、内置界面和 OIDC 登录，并在所有入口执行同一套规则。规则以 JSON 数据形式存储，可运行中变更；AI 代理修改规则需经人工批准。项目未达 1.0，尚无外部安全审计，UI 未完成。",
+   "highlights": [
+    "声明 Go 类型后自动生成带 OpenAPI 3.1 的 API，并通过 MCP 服务器的 open 和 run 两个工具向 AI 代理暴露能力",
+    "策略规则以 JSON 数据存储，默认全部关闭直至规则开放，规则检查在写入事务内执行，拒绝时返回规则名称",
+    "支持可等待数天、重启后延续的工作流，以及区分人和 AI 的操作历史记录；核心规则以 Lean 4 建模并附机器校验证明"
+   ],
+   "use_cases": [
+    "构建订单、发票等需要权限控制（如本人不可自批）的内部业务系统",
+    "需要让 Claude Code 等 AI 代理在受规则约束下操作业务数据的团队",
+    "需要审批流、定时任务等可恢复工作流的中小型 ERP 类应用"
+   ]
+  },
+  "sha": "cf73487484d7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

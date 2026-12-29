@@ -4716,5 +4716,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f840c38c97e0": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 .NET 事务性文档数据库与事件存储库",
+   "review": "Marten 是一个 .NET 库，将 PostgreSQL 及其 JSON 能力用作文档数据库，并提供 ACID 事件存储与针对事件流的用户自定义投影。面向 .NET 开发者，通过 NuGet 分发。支持 PostgreSQL 15 及以上版本；原 PLV8 补丁 API 已由原生部分更新取代，旧应用需改用独立的 Marten.PLv8 包。",
+   "highlights": [
+    "在 PostgreSQL 之上提供文档数据库存储与 ACID 事件存储，支持用户自定义投影",
+    "支持多租户、LINQ 查询翻译、部分文档更新，并提供 PostGIS、PgVector、TimescaleDB、EF Core、NodaTime 等扩展包",
+    "支持 Newtonsoft.Json 与 System.Text.Json 两种序列化器，包含 Native AOT 冒烟测试"
+   ],
+   "use_cases": [
+    "在 .NET 应用中以 PostgreSQL 为后端存储文档数据",
+    "基于事件流与投影构建事件溯源架构",
+    "需要多租户支持或 PostGIS/PgVector 等 PostgreSQL 扩展组合的 .NET 项目"
+   ]
+  },
+  "sha": "f840c38c97e0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f7c2c560e33": {
+  "identity": {
+   "one_liner": "基于 GTK4/Libadwaita 的 Rust 键盘优先 Linux 文件管理器",
+   "review": "Flux 是用 Rust 编写的 GTK4/Libadwaita 文件管理器，面向 Linux/GNOME 用户，支持键盘操作。实现上使用 Tokio 异步 I/O、Rayon 多线程目录加载和 FTS5 文件名索引。依赖 GTK4 与 libadwaita 1.5+，Debian 12 和 Ubuntu 22.04 因版本过旧无法运行。以 GPLv3 发布，提供 AppImage、Flatpak、AUR 和源码安装方式。",
+   "highlights": [
+    "支持将 zip、7z、rar、tar、iso、deb 压缩包像目录一样直接打开，无需解压",
+    "内置 F4 终端、标签系统（user.xdg.tags 属性）、文件/文件夹网格-列表-多栏三种视图及批量重命名",
+    "支持 SMB、SFTP、FTP、WebDAV、NFS、MTP、Google Drive 及 LUKS 加密卷访问"
+   ],
+   "use_cases": [
+    "在 GNOME/Wayland 环境下以键盘为主要操作方式的文件管理",
+    "需要快速预览图片、PDF、Markdown、Office 文档等多种格式内容的场景",
+    "借助 Ollama 或 OpenAI 兼容 API 对照片、视频、文档进行 AI 命名与批量重命名"
+   ]
+  },
+  "sha": "2f7c2c560e33",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07e447c9cefc": {
+  "identity": {
+   "one_liner": "基于 EachStar 改造的开发者互助社区，用户互相点亮 GitHub Star。",
+   "review": "StarBridge（星桥）是开源项目互助社区，基于 FTLIKON/EachStar 重构并遵循 GPL-3.0，技术栈为 Vue 3 + Vite 前端、Koa + PostgreSQL 后端。用户用 GitHub（Gitee 可选）登录后免费发布公开仓库卡片，后端用登录者的 OAuth 授权替他人点 Star，并按 1:1 对等记录回 Star 提醒；不含星币与悬赏机制。注意：该项目以互相点 Star 为核心玩法，README 自身也包含反刷量公约与频率限制护栏，使用前需了解平台社区规范。",
+   "highlights": [
+    "免费发布仓库卡片，发布或浏览时由后端调用 GitHub/Gitee 公开 API 自动补全简介、语言、Star/Fork 与最近推送时间，结果缓存 12 小时",
+    "帮点 Star 使用登录用户的 OAuth 授权（scope 收窄为 public_repo），写入 user_star 表并带 UNIQUE 约束防止重复，回 Star 提醒按 1:1 计数，只提醒不自动操作",
+    "针对原版 EachStar 做了安全与数据一致性重构：签名 HttpOnly 会话 Cookie、OAuth state 防 CSRF、卡片操作校验归属、连接池单例、帮点事务化，并升级 Vue/Koa/Vite 等依赖"
+   ],
+   "use_cases": [
+    "开发者发布自己的公开仓库，通过广场与分享链接获得其他用户的 Star 或 Fork",
+    "用户在发现页浏览、搜索、按活跃度或帮点数排序项目，并按提醒互相回 Star",
+    "自托管部署（Caddy 自动 HTTPS，CORS_ORIGIN 等可配置）搭建类似的社区"
+   ]
+  },
+  "sha": "07e447c9cefc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34182e42f137": {
+  "identity": {
+   "one_liner": "面向 Google Antigravity Desktop 的主题包，经本地回环 CDP 注入 CSS，不修改 app.asar。",
+   "review": "为 Google Antigravity Desktop（2.34.0–2.43.1+）提供暖纸编辑风主题、紧凑上下文菜单、实时上下文胶囊与本地 SQLite Token Analytics 面板。适用于 macOS/Windows/Linux 用户。通过 127.0.0.1 回环 CDP 注入前端 CSS，不解包 app.asar，保留客户端签名；Token Analytics 离线只读解析本地 SQLite。README 注明该方式在客户端服务条款下仍属灰色地带。需 Node.js ≥22.0.0。",
+   "highlights": [
+    "提供 7 套配色预设及跟随系统的亮/暗自动配对切换",
+    "通过本地回环 CDP 注入 CSS，不修改 app.asar、无 npm 依赖，字体占用 <1MB 或 0MB（native 模式）",
+    "内置 Token Analytics 离线只读解析本地 SQLite，覆盖 26 周热力图、模型/配额池、项目与子代理树"
+   ],
+   "use_cases": [
+    "为 Antigravity Desktop 更换编辑风格主题与紧凑上下文菜单",
+    "本地查看上下文窗口用量、token 速度与 26 周活跃统计",
+    "通过 user/themes 目录自定义或接入第三方子主题，支持热重载与一键卸载"
+   ]
+  },
+  "sha": "34182e42f137",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57363ae91f2d": {
+  "identity": {
+   "one_liner": "自托管的在线客服与工单系统，内置基于知识库回答的 AI 客服代理。",
+   "review": "Helpkey 是一个可自托管的开源在线聊天与工单系统（MIT 协议），面向需要客服功能的产品团队。AI 代理从用户撰写的文章和抓取的文档中生成回答，无法处理时转人工；无人在线时访客可留言，后续通过邮件继续。技术栈为 Bun、Vue 3 与 SQLite，并附带一个 Qdrant 实例用于文档检索，支持多工作区。",
+   "highlights": [
+    "支持通过一个 script 标签嵌入聊天组件，AI 代理基于文章和抓取的文档回答，必要时转接人工坐席",
+    "支持多工作区（多租户）、基于自有 SMTP/IMAP 的双向邮件、自动化规则（打标签、分配、关闭或回复工单）以及 REST API",
+    "自带 LLM API key，支持 OpenAI、DeepSeek 和 Gemini，不同 AI 功能可分别配置且提供商能力矩阵不同"
+   ],
+   "use_cases": [
+    "在网站上嵌入在线客服聊天，由 AI 优先应答、人工接管处理复杂问题",
+    "通过邮件渠道管理客户工单，AI 起草回复供人工审核后发送",
+    "需要多品牌或多产品线的团队在同一部署中运行多个工作区并共用一个收件箱"
+   ]
+  },
+  "sha": "57363ae91f2d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0eed832036a5": {
+  "identity": {
+   "one_liner": "Rust + GPUI + SQLite 的单机版人事管理系统，Windows 免安装",
+   "review": "面向 10～300 人中小企业的单机 HR 系统，覆盖人员档案、劳动合同、工资、社保公积金与报表图表。程序为单个 exe，免安装、不联网，数据存本地 SQLite 文件；金额用十进制计算，操作留日志，导入、封账等操作前自动备份。工资历史对账与完整人工验收仍在进行中。",
+   "highlights": [
+    "单文件 exe 免安装运行于 Windows 10/11 x64，数据存储在本地单个 SQLite 文件，不联网",
+    "包含员工档案、合同与到期提醒、月度工资表（个税累计预扣）、社保公积金自动代扣、四类名册与工资社保报表及 17 张分析图",
+    "手填入职表通过 PP-OCRv5 + ONNX Runtime 离线识别预填，模型与运行库编译进程序；仓库含 1,300 余个自动化测试"
+   ],
+   "use_cases": [
+    "中小企业在单台 Windows 电脑上离线管理员工档案、合同与退休提醒",
+    "编制月度工资表并核算个税、代扣社保公积金、导出工资条与各类报表",
+    "需要本地保存人事数据、通过备份恢复与花名册导入向导维护数据的场景"
+   ]
+  },
+  "sha": "0eed832036a5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7e0c4baae60": {
+  "identity": {
+   "one_liner": "基于 TPC-H 数据的 openGauss 数据库系统原理实验合集",
+   "review": "该仓库包含某课程数据库系统原理实验一至七的合订报告（Word/PDF）、实验源码和交互式演示程序。七个实验共用一套 TPC-H 数据，内容覆盖建表导入、SQL、完整性约束、JDBC、分区、查询优化与事务管理。运行环境为 macOS、Python 3、Docker、openGauss 7.0.0-RC3 和 JDK 21；课程原始数据未提交，重建环境需自行导入八个竖线分隔文本文件。",
+   "highlights": [
+    "提供交互式演示程序，支持实时执行与离线回放两种模式，离线模式用 Python 3 查看随仓库保存的十组结果",
+    "按实验编号归档 SQL 脚本（脚本/01 至 脚本/07），包含分区表创建、索引执行计划对比、隔离级别与保存点、逻辑备份恢复等脚本",
+    "附 openGauss JDBC 7.0.0-og 驱动，JDBC 演示在运行时生成临时账号并在结束时清理"
+   ],
+   "use_cases": [
+    "复现或查看 openGauss 数据库系统原理课程实验一至七的各环节内容",
+    "在无数据库容器环境下离线查看实验演示结果",
+    "参照脚本学习 TPC-H 数据导入、分区表、索引与事务隔离等操作的 gsql 执行流程"
+   ]
+  },
+  "sha": "a7e0c4baae60",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

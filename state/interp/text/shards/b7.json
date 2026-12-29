@@ -4076,5 +4076,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2055db5b635d": {
+  "identity": {
+   "one_liner": "Rust 编写的原生跨平台 SQL/NoSQL 桌面客户端，内置面向 AI Agent 的 MCP 服务器",
+   "review": "Tabular 是基于 eframe/egui 构建的单二进制原生数据库客户端，支持 PostgreSQL、MySQL、SQLite、SQL Server、Redis、MongoDB。面向开发者、数据工程师和 DBA，提供 SQL 编辑、可视化执行计划、备份恢复、Schema 对比、进程监控等功能。其特色是内置 MCP 服务器，让 Claude Code、Cursor 等 Agent 通过 29 个工具读取 schema 和执行查询，凭证存于 OS keychain，写操作需在应用内审批，每个连接可设 Read only/Ask/Edit/Agent 四级访问级别并记录审计日志。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQLite、SQL Server (TDS)、Redis、MongoDB 六种数据库，基于 Tokio 异步运行时执行查询",
+    "内置 MCP 服务器（tabular mcp），提供 29 个工具覆盖 schema 读取、EXPLAIN 计划、ER 图、查询历史等，凭证不离开应用且所有调用被审计",
+    "提供可视化执行计划图（Sugiyama 布局）、Schema 对比含前向/回滚脚本、备份恢复向导、SSH 多跳隧道与 mTLS 支持"
+   ],
+   "use_cases": [
+    "需要让 Claude Code、Cursor 等编码 Agent 安全访问数据库的开发团队：Agent 通过 MCP 只读查询，写操作由人工在应用内审批",
+    "DBA 与数据工程师的日常数据库管理：会话监控、死锁树、用户权限管理、备份恢复与 Schema 变更脚本生成",
+    "开发者编写与调优 SQL：别名感知补全、外键自动 JOIN 建议、语句级执行、EXPLAIN 可视化瓶颈提示"
+   ]
+  },
+  "sha": "2055db5b635d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a84dc94618c3": {
+  "identity": {
+   "one_liner": "基于 Next.js 的开源 SaaS 脚手架，集成 Better Auth 认证与 Stripe 支付",
+   "review": "这是一个 MIT 许可的 Next.js SaaS 启动模板，内置 Better Auth 认证（OAuth、魔法链接、双因素）、Stripe 订阅支付、Prisma+PostgreSQL 数据层、Resend 邮件、管理面板和 MDX 博客等功能模块。面向希望基于现成模板开发 SaaS 产品的开发者，采用 TypeScript 严格模式与 Tailwind v4。安装需 Node 24+、PostgreSQL 数据库及 DATABASE_URL 与 AUTH_SECRET 两个环境变量，迁移与种子通过 Prisma 命令完成；未配置的功能模块保持关闭状态。",
+   "highlights": [
+    "提供 Better Auth 认证（Google/GitHub OAuth、魔法链接、邮箱密码、自托管 TOTP 双因素）与 Stripe Checkout、Customer Portal、签名验证 Webhooks 的支付流程",
+    "内置管理面板（用户管理、MRR 指标）、用户仪表盘、Resend 事务邮件、next-intl 国际化、MDX 博客与文档及演示模式（DEMO_MODE 环境变量）",
+    "包含 GitHub Actions CI（lint、测试、构建、密钥扫描）、Vitest 与 Playwright 测试、axe-core 可访问性审计及 Zod 校验"
+   ],
+   "use_cases": [
+    "需要认证、订阅支付与管理后台的 SaaS Web 应用起步开发",
+    "需要多语言支持、博客/文档与落地页的产品官网加应用一体项目",
+    "需要可公开演示（只读探索账号、禁用写入）的产品 Demo 部署"
+   ]
+  },
+  "sha": "a84dc94618c3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d589ffba25b": {
+  "identity": {
+   "one_liner": "CUBRID 数据库的 Python 示例集，覆盖快速上手、迁移、模板与性能模式",
+   "review": "该项目提供面向 CUBRID 11.2/11.4（Python 3.11+）的可运行示例，包含 quickstart（FastAPI、SQLAlchemy）、Java 到 Python 及 CUBRIDdb 到 pycubrid 的迁移指南、Flask/Django/Celery/Pandas/RAG 等生产模板、带基准数据的性能模式和 7 个反模式条目。多数配方依赖 Docker 启动的共享 lab 容器，测试需指向独立的一次性数据库；RAG 全栈运行未纳入 CI，且不在 11.2 上验证。",
+   "highlights": [
+    "提供 Quickstart、迁移指南、生产模板（FastAPI、Flask、Django、Celery、Pandas、Streamlit、RAG）、性能模式与陷阱章节的目录结构",
+    "包含带基准数据的性能配方：批量提交（约 28→1,279 行/s）、连接池（约 5.9 ms→0.8 ms，pycubrid 1.10.0）",
+    "迁移指南给出 Java JDBC 与 Python 的并排代码对比，并声明两种驱动使用相同 CAS 协议"
+   ],
+   "use_cases": [
+    "初次接触 CUBRID 的 Python 开发者按 15 分钟或 5 分钟快速上手路径搭建首个可运行的数据库应用",
+    "从 Java JDBC 或 CUBRIDdb 驱动迁移到 Python/pycubrid 时参考并排代码与迁移说明",
+    "搭建 REST API、后台任务、批量 ETL、仪表盘或本地 RAG 时复制定制对应模板作为起点"
+   ]
+  },
+  "sha": "4d589ffba25b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b52dd286ff4": {
+  "identity": {
+   "one_liner": "单容器运行的 PostgreSQL Web SQL 编辑器，Rust + Svelte 构建",
+   "review": "Rustgres 是一个通过 Docker 镜像运行的 PostgreSQL Web 工作台，压缩镜像约 4.3 MB。用户在浏览器中连接数据库后可执行查询、在表格中编辑行、导入 CSV/JSON 文件、查看外键关系图和查询历史。支持 Postgres 15–19；每个标签页持有独立连接，不支持事务模式连接池（如 PgBouncer transaction 模式），且自身不提供 HTTPS，需由代理实现。",
+   "highlights": [
+    "大结果集保留在 Postgres 端，支持滚动浏览和跳转到最后一行，表格编辑需先审阅生成的 SQL 再在单个事务中应用",
+    "支持结果导出为 CSV、TSV、JSON、JSONL、Markdown 及含 INSERT/COPY 的脚本；导入支持 CSV/JSON/JSONL 并可由文件建表",
+    "提供查询历史（含时长、行数、筛选与固定）、基于模式外键的表关系图（最多 60 张表）、Ctrl+K 命令面板"
+   ],
+   "use_cases": [
+    "本地或内网开发环境中浏览、查询和编辑 PostgreSQL 数据",
+    "通过表格编辑和 SQL 审阅执行行级数据修改",
+    "导入 CSV/JSON 文件数据到现有表或新建表"
+   ]
+  },
+  "sha": "3b52dd286ff4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d0c6b23813f9": {
+  "identity": {
+   "one_liner": "消费者维权咨询 Agent，用人工核验法条加本地确定性规则产出结论",
+   "review": "面向租房押金、退货、加班费等消费纠纷的中文维权助手，把用户描述整理为证据清单、时效提示和行动方案。核心机制是法条与 verdict 均由本地核验数据和确定性规则生成，模型仅负责理解输入和润色表述。覆盖 9 个场景，支持 OCR 材料核对、文书导出与 DeepSeek/千问双平台模型。",
+   "highlights": [
+    "包含 121 条人工核验核心法条与 5,563 条机器核验扩充法库，均附条号、生效日期和官方来源链接",
+    "verdict、辖区与时效由本地确定性规则产出，模型不能生成或覆盖法律依据，无 eval/exec 或自由工具循环",
+    "按固定 14 阶段流水线执行，数据不全时返回追问或 escalate，不补写推测；支持最多 3 个 PDF/图片的 OCR 逐页核对"
+   ],
+   "use_cases": [
+    "租房押金扣减、预付卡、退货被拒、加班工资等 9 类消费纠纷的证据固定与时效核查",
+    "生成包含法律依据引用和协商话术的结构化维权方案，导出 Word/TXT 文书",
+    "使用 FakeProvider 离线模式本地部署，或接入 DeepSeek/千问平台模型进行真实咨询"
+   ]
+  },
+  "sha": "d0c6b23813f9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "146012a4ff10": {
+  "identity": {
+   "one_liner": "基于 Tauri + SQLite 的离线优先桌面创意资产管理器，库为单个可携文件",
+   "review": "Stash 是面向视频剪辑师、设计师和小型创意团队的桌面应用，用于在本地编目分散于磁盘、Drive 链接和下载目录的素材：索引元数据与缩略预览、记录使用状态与历史、支持标签与搜索，并维护品牌色板、字体、logo 与使用规则。文件不被移动或修改，库为单个 .footagedb SQLite 文件，可迁移共享；构建未签名，首次启动会有系统警告。MIT 协议。",
+   "highlights": [
+    "引用原始文件不复制、不上传，核心功能断网可用，默认无遥测",
+    "品牌指南含 Quick Brand Kit，颜色提供 hex/RGB/CMYK 一键复制",
+    "全库与限定范围搜索覆盖素材、源文件夹、品牌、颜色、字体、logo 等；提供 MCP server 批量整理源文件夹"
+   ],
+   "use_cases": [
+    "将硬盘、Drive 链接、URL 中的素材编目为带预览、标签和使用状态的库",
+    "剪辑时离线快速查询品牌色值、字体与 logo 使用规则",
+    "将单个库文件交给协作者共享目录索引"
+   ]
+  },
+  "sha": "146012a4ff10",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfc0a4b1f033": {
+  "identity": {
+   "one_liner": "基于 .NET 8 的 Windows 播出控制台，含 NDI/FFmpeg 切换与 SkiaSharp 字幕图形",
+   "review": "Insta Stream 是运行于 Windows 的广播播出软件，基于 .NET 8 与 WPF 实现，定位为 InstaPlayout 的替代实现。它提供预监/播出双监视器控制台、实时输入切换、SkiaSharp 图文叠加引擎、DeckLink SDI/HDMI 输出，以及内置于局域网的 ASP.NET Core Web 遥控端。数据经 EF Core 8 存入 SQLite，流密钥用 DPAPI 加密。需要 Windows 10/11 x64 与 .NET 8 SDK，DeckLink、NDI、ffmpeg 为可选依赖。",
+   "highlights": [
+    "支持本地媒体、摄像头/采集卡、网络流（rtmp/srt/rtsp 等经 FFmpeg）及 NDI 输入，并可经 NDI 或 DeckLink 输出",
+    "SkiaSharp 实时 CG 引擎支持分层图形、新闻跑马灯、.srt 字幕与 RGBA .mov 叠加",
+    "包含定时播出、循环规则、watch-folder 自动导入、CSV/PDF 播出日志与崩溃恢复，以及带 X-Api-Key 鉴权的 Web 遥控"
+   ],
+   "use_cases": [
+    "中小型广播或演播室的素材播出与实时输入切换",
+    "需要 DeckLink SDI/HDMI 或局域网 NDI 输出的录制/直播场景",
+    "通过 Web 遥控端在局域网内远控播出流程，配合定时排期实现自动化播出"
+   ]
+  },
+  "sha": "bfc0a4b1f033",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

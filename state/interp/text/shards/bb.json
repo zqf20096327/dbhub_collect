@@ -4234,5 +4234,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "96a7afcf7bf7": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的原生桌面客户端，统一管理多种数据库、队列与集群。",
+   "review": "Kestrel 是一个用 Rust 编写、通过 GPUI 实现GPU加速渲染的桌面应用，用于连接 PostgreSQL、SQL Server、MySQL、MongoDB、Redis、RabbitMQ、Kubernetes、MinIO 和 Jenkins。它编译为单个原生二进制文件，不依赖 Electron、Chromium 或 JVM 运行时。面向需要在一个客户端内查看和操作多种数据服务的开发者与运维人员。安全机制包括系统钥匙串存储密钥、只读模式与生产环境写确认；应用尚未经 Apple 公证，macOS 首次启动需在系统设置中手动放行。",
+   "highlights": [
+    "支持 PostgreSQL、SQL Server、MySQL/MariaDB、MongoDB、Redis、RabbitMQ、Kubernetes、MinIO/S3、Jenkins 等服务的连接与浏览，各服务提供对应能力（SQL 控制台、ER 图、文档 CRUD、pod 日志、内嵌终端等）",
+    "默认安全机制包含 OS keyring 密钥存储、硬只读模式与生产环境写操作确认；TLS 栈基于纯 rustls + ring，无 OpenSSL 依赖",
+    "提供内置应用更新（SHA-256 校验）、从 DataGrip/DBeaver 本地导入连接配置，以及可选的只读、仅元数据 Copilot 助手"
+   ],
+   "use_cases": [
+    "需要在单一桌面应用中同时查看多种数据库、消息队列、对象存储与 Kubernetes 集群的开发者或运维人员",
+    "需要只读模式和生产写确认等防护措施的环境（如访问生产数据库）",
+    "通过 `cargo run -p kestrel -- --demo` 使用内置演示数据，在不连接真实服务的情况下试用各视图功能"
+   ]
+  },
+  "sha": "96a7afcf7bf7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f59a45effd10": {
+  "identity": {
+   "one_liner": "面向既有 AI 代理运行时的确定性策略门控，含终止开关与哈希链审计日志。",
+   "review": "aaf-gate 是部署在工具调用之前的策略门控组件，按 read/draft/internal_write 三类工具类做确定性放行或拒绝，并提供 principal 级终止开关、时间窗调用计数限额和 SQLite 追加式哈希链审计日志。核心仅用 Python 标准库实现，通过 Unix socket 和 Hermes 适配器对接 Hermes Agent（锁定 v0.23.1）。项目自述处于 1.0.1 版本，含 720+ 单元测试，但未在生产环境或目标设备上验证，不做合规声明。",
+   "highlights": [
+    "对 read、draft、internal_write 三类工具调用执行确定性策略，无人值守的 internal_write 保持阻止",
+    "提供 gate-stop/gate-resume/gate-status 终止开关、按时间窗与工具类的调用限额、SQLite 哈希链审计日志及 gate-backup/gate-restore 备份恢复",
+    "core/ 仅依赖 Python 标准库，无第三方 Python 依赖，附 CLI 演示脚本与版本化行业模板"
+   ],
+   "use_cases": [
+    "为 Hermes Agent 运行时（试点场景为 Gmail 读取、分类并生成回复草稿，不含发送）在工具调用层加入策略控制",
+    "需要对代理的每类工具调用记录防篡改审计链并通过 CLI 查询核验的环境",
+    "需要按 principal 停止/恢复代理工作并限制时间窗内调用次数的运维流程"
+   ]
+  },
+  "sha": "f59a45effd10",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "962bffa7004c": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 的本地长期记忆插件，用 SQLite 跨会话存取约定与原话",
+   "review": "MindMem 是为 DeepSeek Harness 设计的 TypeScript 长期记忆插件，用本地 SQLite 存储项目约定和对话原文，支持工作区隔离、约定更新、署名追溯和跨记录线索关联。借鉴 Livo 团队 MindMem 论文思路，使用宿主模型而非论文专用选择器。v1.0.0 索引版不含加密；源码采用 MITNC-1.0 许可证。",
+   "highlights": [
+    "本地 SQLite 存储，按用户、工作区与角色隔离，回查时保留原话与来源署名",
+    "支持三种加密模式：明文、AES-256 数据页加密、X25519 + ML-KEM-768 混合密钥保护（预览构建）",
+    "在 PerLTQA 8,593 道中文题上首条命中率 64.77%，并附与 Mem0 OSS 的对照数据"
+   ],
+   "use_cases": [
+    "在 DSH 会话中跨会话保存和回查项目约定（如测试命令、流程提醒）",
+    "需要从多段对话中连接分散线索、追溯是谁说了什么的中文对话场景",
+    "个人设备上需要加密备份与换机恢复的本地记忆库部署"
+   ]
+  },
+  "sha": "962bffa7004c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3915,5 +3915,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8500448ff999": {
+  "identity": {
+   "one_liner": "面向分析型数据库的开源基准测试套件",
+   "review": "ClickBench 是 ClickHouse 维护的分析型数据库基准测试项目，使用来自真实网页分析平台的匿名化数据集（约 1 亿行的单张扁平表）和 43 条 SQL 查询，测量各系统的加载时间、数据大小和查询耗时。测试流程以 shell 脚本形式提供，支持 Docker、包管理器等方式安装被测系统，结果通过 JSON 文件提交并由脚本生成网页展示。README 明确列出了局限：单表模型、无并发查询测试、结果存在波动。",
+   "highlights": [
+    "提供约 1 亿行、源自真实流量数据的匿名化数据集，支持 CSV、TSV、JSONlines、Parquet 多种格式下载",
+    "包含 43 条查询的测试负载，覆盖全表扫描、过滤扫描、索引查找及主要关系运算",
+    "测试流程以 shell 脚本实现半自动化，官方文档记录了在 AWS 多种 EC2 机型上的运行方式"
+   ],
+   "use_cases": [
+    "对比不同 OLAP 数据库、云数据库服务或无服务器查询引擎在分析型负载下的加载时间、数据大小与查询耗时",
+    "复现基准测试结果或为新数据库系统提交测试条目",
+    "评估压缩、索引、编解码等数据结构在真实数据分布上的表现"
+   ]
+  },
+  "sha": "8500448ff999",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "083286602894": {
+  "identity": {
+   "one_liner": "Git 远程助手，将 Git 仓库以行形式存入 SQLite 单文件数据库",
+   "review": "git-remote-sqlite 是一个 Git 协议远程助手，把提交、树、blob 等 Git 对象作为行写入 SQLite 表，支持通过 sqlite:// 地址进行 push、pull 和 clone。它依赖 Git >= 1.6.6 与 SQLite >= 3.35.0，通过二进制发布安装。项目自身未提供认证与访问控制，数据库格式尚未稳定，作者声明其尚非 1.0，建议仅用于试验场景。",
+   "highlights": [
+    "将 Git 对象（SHA、类型、大小、压缩数据）存入 git_objects 表，git_refs 与 git_symbolic_refs 跟踪分支、标签及 HEAD 等符号引用",
+    "可用 SQL 直接查询仓库内容，并使用 Litestream 等标准 SQLite 工具进行备份与持续复制到 S3",
+    "作为标准 Git 远程助手运行，可与 GitHub、GitLab 等其他远程共存，支持分支、合并、rebase 等常规工作流"
+   ],
+   "use_cases": [
+    "小规模自托管：用单个 .db 文件存放 Git 仓库，配合 Litestream 复制到 S3 备份",
+    "将应用代码与数据打包在同一 SQLite 文件中分发",
+    "通过 SQL 分析提交模式、查找大对象或构建自定义工作流"
+   ]
+  },
+  "sha": "083286602894",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3010be5f7185": {
+  "identity": {
+   "one_liner": "本地自托管的 Costco 30 天价格调整追踪器，用 OCR 识别收据与优惠券",
+   "review": "这是一个在本地运行的 Costco 30 天价格调整追踪工具，通过 Tesseract OCR 读取收据截图/PDF 和官方优惠券册扫描页，自动匹配 30 天内降价商品并生成退款清单。数据存于本地 SQLite，不需要登录 Costco 账号。面向个人/家庭用户，经 Docker Compose 部署，手机可通过 PWA 访问。需注意仅针对美国优惠册，且运行机器需保持开机。",
+   "highlights": [
+    "支持收据截图/PDF OCR、文本粘贴、手动录入及 Costco.com GraphQL JSON 等多种录入方式，用 SHA-256 等去重校验",
+    "下载美国优惠券册扫描页后本地运行 Tesseract OCR，提取商品号、优惠金额与 LIMIT N 并缓存至 SQLite",
+    "提供可安装的移动端 PWA 清单界面、CSV 导出，以及 ntfy / Home Assistant webhook 通知"
+   ],
+   "use_cases": [
+    "追踪 30 天内降价的 Costco 已购商品并在退货柜台核对退款",
+    "在家庭服务器/NAS/树莓派上自托管运行，收据数据保留在本地",
+    "通过 Home Assistant 或 ntfy 接收降价提醒推送"
+   ]
+  },
+  "sha": "3010be5f7185",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4f26edcea4e": {
+  "identity": {
+   "one_liner": "用 C++ 从零构建的开源 MMORPG，以分布式系统模拟持久化世界。",
+   "review": "nanoMMO 是一个用 C++ 从零开发的开源 MMORPG 项目，配套视频系列记录设计与编程决策。项目包含登录服务器、游戏服务器、MySQL/Redis/Consul 后端、浏览器客户端，并以 Prometheus、Loki、Tempo、Grafana 等按生产服务方式观测服务器。游戏图形资产由代码和数学生成，无外部模型与贴图，物品、怪物、NPC 以数据定义。适合学习游戏服务器与分布式系统开发的开发者。",
+   "highlights": [
+    "客户端与服务器通过 protobuf over TLS（TCP/UDP）通信，协议契约在 common/protocol/nanommo.proto 中，登录经 Redis 交接、玩家数据经 Redis 存入 MySQL，各游戏服务器向 Consul 注册",
+    "以 Prometheus、Loki、Tempo、Pyroscope、ClickHouse 和 Grafana 仪表盘观测服务器，README 展示了两个世界 300 个机器人、每秒 20 tick 的运行数据",
+    "角色、武器、建筑等图形资产由 C++ 与数学代码在客户端加载时生成网格，不依赖外部模型或贴图文件；支持 Docker 构建、测试，并配有 clang-tidy、sanitizers 与 fuzzing 检查"
+   ],
+   "use_cases": [
+    "学习 MMORPG 客户端/服务器架构、消息协议与多人网络编程",
+    "学习生产级可观测性（指标、日志、链路追踪、性能剖析）在游戏服务器上的实践",
+    "作为教学场景中分布式系统、设计模式与算法的教学项目，或 AI agent 训练与研究环境"
+   ]
+  },
+  "sha": "e4f26edcea4e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "287af262c0d1": {
+  "identity": {
+   "one_liner": "自托管家务与家居维护循环任务追踪器，单容器运行，内置 MCP 服务",
+   "review": "Gunkly 是一个自托管的家庭循环任务（chore）与家居维护追踪器，用 Go 和 Svelte 5 编写，支持 SQLite 或 PostgreSQL，以单个 distroless 容器部署，无遥测。它记录周期任务的下一次到期时间、轮值人与提醒渠道（Web Push、邮件、Shoutrrr 支持的消息应用），并提供 REST API、iCal 订阅、Home Assistant 集成与内置 MCP 服务器供 AI 助手读写任务。项目当前为 beta，README 注明需备份并建议固定版本标签升级；主体代码由 AI 编码代理在公开规则下生成，经人工审核与自动化检查。适合想在自己服务器上管理家庭成员共同家务轮值的人。",
+   "highlights": [
+    "支持按天/周/月/年或日历规则（如每月第一个周一）的循环任务，含轮值、暂停、 snooze/跳过、撤销与历史回退",
+    "提醒渠道包括 Web Push、邮件及经 Shoutrrr 的 Discord/Slack/Telegram/ntfy 等，支持家庭与个人免打扰时段",
+    "内置 MCP 服务器、REST API、作用域 API 令牌与 Home Assistant 集成，均为可选并可随时撤销"
+   ],
+   "use_cases": [
+    "家庭成员共同维护家务轮值与到期提醒的小型自托管实例（SQLite 默认）",
+    "需更大规模或独立数据库的公开/社区实例（Postgres）",
+    "与 Home Assistant、日历订阅或 AI 助手（经 MCP）联动的自动化家务管理"
+   ]
+  },
+  "sha": "287af262c0d1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52add09957e9": {
+  "identity": {
+   "one_liner": "连接多个 MC 基岩专用服务器的玩家身份、云数据与传送门同步 API。",
+   "review": "FutureBridge 是一套面向 Minecraft 基岩版多服务器（如大厅+生存/创造服）的 Node.js 22 + MariaDB API，配套行为/资源包与可选 PHP 面板，实现玩家身份、Player Cloud Data、传送门与跨服消息同步。标识采用不透明 Player ID 与 HMAC-SHA-256 用户名摘要，不存 XUID 与原始用户名。项目处于 Pre-Release，官方声明需进一步安全加固，仅建议隔离环境测试。",
+   "highlights": [
+    "提供 Communal 与 Individual 双数据库架构选择（PEN 19 表 + STEN 13 表），/setup 后锁定",
+    "支持云背包 store/restore 与自动 IF-Sync，保留物品栏、装备、附魔、XP、药效与游戏模式",
+    "玩家身份使用不透明 UUID，用户名查找使用 HMAC-SHA-256 摘要，凭据以 scrypt/SHA-256 哈希存储"
+   ],
+   "use_cases": [
+    "运营多个基岩版专用服务器并需要玩家在服务器间迁移时保留状态",
+    "玩家间共享云背包（共享 Pool PCD）与跨服聊天中继",
+    "通过传送门实现离线服务器自动唤醒（Exaroton/Pterodactyl/Docker 等 webhook 集成）"
+   ]
+  },
+  "sha": "52add09957e9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

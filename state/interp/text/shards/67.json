@@ -4065,5 +4065,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5e7f897ffc08": {
+  "identity": {
+   "one_liner": "面向编码代理的 Flask 框架：Vue 3 免构建、内置生产级认证与代理上下文机制",
+   "review": "Enferno 是一个面向编码代理的 Flask 框架，使用 Python 与免构建的 Vue 3/Vuetify 前端。它通过 AGENTS.md、按需加载的 enferno-dev skill、只读 MCP 服务器（提供路由、schema、迁移版本与审计日志）向代理提供项目上下文，并配套 pytest 套件校验路由保护、模型迁移一致性与 CSRF 等。内置登录、TOTP 2FA、passkeys、OAuth、管理后台与审计日志。需要 Python 3.11+ 和 uv，支持 Docker Compose 部署，MIT 许可。",
+   "highlights": [
+    "为代理提供三层上下文：每次会话自动读取的 AGENTS.md、按需加载的 enferno-dev skill，以及只读 MCP 服务器（暴露实时路由、含行数的 schema、迁移版本与审计日志）",
+    "内置认证与管理能力：登录注册、密码找回、TOTP 2FA、passkeys（WebAuthn）、恢复码、Google/GitHub OAuth、角色管理、审计日志（含前后差异）与多设备会话管理",
+    "pytest 套件自动校验受保护路由、模型与迁移一致性、CSRF、审计写入、AGENTS.md 可扫描约定与 auth 流程；应用测试在内存 SQLite 上约两秒运行，CI 覆盖 PostgreSQL 与 Python 3.11–3.14"
+   ],
+   "use_cases": [
+    "用 Claude Code、Codex、Cursor 等编码代理基于描述生成并迭代 Flask + Vue 3 应用",
+    "需要开箱即用的 2FA/passkeys/OAuth 认证、管理后台与审计日志的 Flask/Web 项目起点",
+    "本地 SQLite 开发、PostgreSQL 生产部署，通过 Docker Compose 或 Ignite（Caddy 自动 SSL）上线"
+   ]
+  },
+  "sha": "5e7f897ffc08",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d47e2b7d865": {
+  "identity": {
+   "one_liner": "浏览器端隐私优先的 SQL 血缘分析引擎，将 SQL 文件转为交互式血缘图",
+   "review": "FlowScope 将 SQL 文件解析为交互式数据血缘图，支持从报表列回溯到源列，用于影响分析。提供 Web 应用（在浏览器内分析，不连接数据库）、CLI、TypeScript API 和本地服务模式，核心引擎含 C 与 WebAssembly 接口。支持 38 种 SQL 方言、SQLFluff 规则的 lint 和自动修复、dbt Jinja 宏解析。核心与包采用 Apache-2.0 许可，Web 应用采用 O'Saasy 许可。",
+   "highlights": [
+    "支持表级与列级血缘切换，提供 SELECT * 列展开，可导出 Mermaid、HTML、Excel、JSON、CSV 等格式",
+    "支持 38 种 SQL 方言的编写补全，以及 SQLFluff 4.6.1 的 81 条规则 lint 与安全修复，内置 dbt 常用宏（ref/source/var）解析",
+    "提供 Web 应用、CLI（含 --serve 本地 Web UI 与 --watch 目录监听）、TypeScript API（npm 包 @pondpilot/flowscope-core）三种使用方式"
+   ],
+   "use_cases": [
+    "在浏览器中离线分析 SQL 项目，追踪报表列经视图、JOIN 和 CTE 到源列的血缘",
+    "在脚本或 CI/CD 流程中用 CLI 对 SQL 文件做 lint、自动修复并生成血缘报告",
+    "通过 TypeScript API 或补全 API 为编辑器/工具集成 SQL 分析与编写提示"
+   ]
+  },
+  "sha": "0d47e2b7d865",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1550cc8dcf4": {
+  "identity": {
+   "one_liner": "AI 辅助开发编排框架，通过专家角色分工、验证与人工关卡协调编码任务",
+   "review": "Kontrolled Kaos（前身 Orchestra）是一个 AI 辅助开发编排框架，为架构、实现、UI/UX、数据、安全、测试、文档等提供专家角色协调。它运行于 Codex、Antigravity、Claude Code 等兼容编码宿主之上，本身不是 AI 模型。核心机制包括任务路由、证据留存、结果验证与人工授权边界；README 明确多项能力（如 Cipher 运行时、实时容量探测）尚未通过资格认证。",
+   "highlights": [
+    "在 Codex、Antigravity、Claude Code 等宿主中以 $kaos、/kaos、/kaos:conductor 等入口启动，Conductor 选择最小的可用专家路由",
+    "提供基于证据的验证与人工控制的治理边界，规定工具访问、测试通过、模型输出均不等于授权或合并批准",
+    "包含 12 矩阵 81 行的合规目录（/compliance-registry）、Cipher 安全审查、Dagger 授权对抗性验证规划等专项能力"
+   ],
+   "use_cases": [
+    "在兼容编码宿主中按架构、安全、测试等专家角色分工推进 AI 辅助开发任务",
+    "需要对 AI 生成结果进行证据验证并保留人工决策关卡的软件开发流程",
+    "需要 3D 资产交付流程、UI/UX 参考或文档重建等辅助工作流的团队"
+   ]
+  },
+  "sha": "a1550cc8dcf4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20f96770964a": {
+  "identity": {
+   "one_liner": "Rust 编写的多租户 BaaS，单二进制内置多租户隔离与 REST API",
+   "review": "RustBase 是一个 Rust 实现的多租户 Backend-as-a-Service，采用 System → Workspace → App 三级结构，每个 App 独立一个 SQLite 文件，提供认证、集合、hooks、文件存储、实时订阅和内嵌 SvelteKit 控制台。面向在单一组织下运营多个小应用的开发者，可通过 Docker 或编译二进制部署。README 明确指出其不适用于高写入（持续 >100 RPS）、多区域部署及合规敏感场景，当前版本为 v0.1。",
+   "highlights": [
+    "多租户模型内建于存储层：每个 App 拥有独立 SQLite 文件、用户池、OAuth、文件与审计日志",
+    "认证支持邮箱密码、邮箱 OTP、TOTP 双因素及 OAuth2/OIDC（内置 Google、GitHub、Microsoft 预设），并内嵌 QuickJS 运行时执行 JS/TS hooks，无需 Node.js",
+    "文件存储支持本地磁盘或 S3 兼容桶（AWS、R2、MinIO），各集合支持 SSE 实时订阅，可选 Litestream 复制"
+   ],
+   "use_cases": [
+    "在一个组织租户下管理多个客户端项目、独立产品或内部工具的中小应用部署",
+    "希望以单二进制和文件系统方式管理应用数据、备份与删除的开发者",
+    "需要邮箱/OAuth 认证、文件存储与实时集合订阅的自托管后端场景"
+   ]
+  },
+  "sha": "20f96770964a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

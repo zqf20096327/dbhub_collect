@@ -4642,5 +4642,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8dde543d1092": {
+  "identity": {
+   "one_liner": "Rust 编写的分析型 SQL 引擎，支持 Parquet、Iceberg 等开放格式与静态集群执行。",
+   "review": "GooseDB 是 GeeseLabs 开源的 Rust 分析 SQL 引擎（Apache-2.0），可从单二进制查询本地或对象存储上的 Parquet、Iceberg、JSONL、CSV 等格式，也可通过 coordinator+worker 静态池分布式执行。可通过 CLI、pygoose Python 包、C11 ABI 或 HTTP API 使用。v1.0 处于候选阶段，核心接口在稳定化中，原生 .goose 列式格式仍为实验性。",
+   "highlights": [
+    "读取/写入 Parquet、Apache Iceberg（v1–v3 读，v2–v3 写）、JSONL、Avro、CSV/TSV，支持 s3://、gs://、az:// 等对象存储",
+    "Iceberg 支持 row-level INSERT/UPDATE/DELETE/MERGE、OPTIMIZE、CLONE 与 AT(...) 时间旅行",
+    "支持嵌入式（Python/C11/Rust）与 coordinator+worker 无状态静态池（Flock）两种运行方式"
+   ],
+   "use_cases": [
+    "对本地文件或数据湖（Parquet/Iceberg）执行分析 SQL 查询",
+    "在静态 worker 池上分布式执行大规模分析作业",
+    "在 Python/C/Rust 应用中嵌入式运行分析查询"
+   ]
+  },
+  "sha": "8dde543d1092",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ddaa048e749f": {
+  "identity": {
+   "one_liner": "多源数据增量同步工具，将笔记与文件接入 Hindsight 记忆库。",
+   "review": "Hindsight Ingestion 是一个自托管的采集服务，通过 Docker 部署并提供 WebUI，把 Notion、思源笔记、S3、WebDAV、Google Drive、OneDrive、Git、SQL 等 17 类来源同步到 Hindsight 的记忆库或知识库。支持增量同步、流式写入、Dry-run 预览、检查点恢复与删除上限保护；凭证以 AES-256-GCM 加密，元数据可存 SQLite/PostgreSQL/MySQL。运行前提是已有 Hindsight 实例。",
+   "highlights": [
+    "支持 17 类数据源，含文本与多模态文件，可按任务路由到指定记忆库或知识库",
+    "支持增量同步、流式采集、Dry-run 预览、持久化检查点、重试与任务重叠保护",
+    "凭证用 AES-256-GCM 加密，存储支持 SQLite、PostgreSQL、MySQL，WebUI 含 14 种语言界面"
+   ],
+   "use_cases": [
+    "将个人笔记（思源/Obsidian 经 WebDAV）定期同步进 Hindsight 记忆库",
+    "从 S3、Google Drive、OneDrive 归档文档到知识库供检索",
+    "通过 Web 抓取、Git、IMAP 等来源定时采集文档与事件数据"
+   ]
+  },
+  "sha": "ddaa048e749f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33d792e07993": {
+  "identity": {
+   "one_liner": "用内存安全 Rust 编写的新操作系统内核，在 QEMU 上运行并面向 AI agent",
+   "review": "frankenos 是一个用内存安全 Rust 编写的操作系统项目，包含自研内核、基于能力的权限模型（capability-native 服务层）和受控区域内的 Linux 程序兼容运行能力。README 记录了其在 QEMU 上 x86_64 与 aarch64 双架构的启动流程，包括 UEFI 引导、定时器中断驱动的 worker 调度和用户态程序进入；磁盘测试可在无 Linux 内核的情况下从 ext4 加载静态 Linux 可执行文件并完成文件读取、管道通信和本地 TCP 传输。项目当前状态为虚拟硬件上的开发阶段观察，README 明确说明尚未建立通用 Linux 环境、生产签名或裸机支持。",
+   "highlights": [
+    "内核在 QEMU 上支持 x86_64 和 aarch64 两种架构，由 UEFI 引导",
+    "可从 ext4 磁盘加载未修改的静态 Linux 可执行文件，支持文件读取、子进程、管道和本地 TCP 通信",
+    "unsafe 代码仅限带 ledger 的边界 crate，依赖为 closed universe；提供 guest console，可在单次启动中运行程序、替换服务并追踪 journal 效果"
+   ],
+   "use_cases": [
+    "操作系统内核与内存安全机制的研究与实验环境",
+    "AI agent 作为一等主体的运行时探索",
+    "Linux 程序兼容性与服务生命周期管理的实验室验证"
+   ]
+  },
+  "sha": "33d792e07993",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

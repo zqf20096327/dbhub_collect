@@ -4131,5 +4131,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1a43c96962d1": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的追踪、评测与 CI 门禁平台，将生产失败转为回归测试。",
+   "review": "Tracely 是一个开源的 AI Agent 追踪、评测与 CI 集成平台，使用 Docker Compose 自托管。它捕获 Agent 执行轨迹（含工具调用与重试），可将失败转为回归用例，并通过 replay、simulate 或 gate 三种 CLI 命令在 CI 中阻塞 PR。技术栈包含 FastAPI、ClickHouse（默认 span 存储）、Postgres、Redis/Celery 与 Next.js。内置的缺失工具和执行错误检查无需模型密钥即可运行；基于 judge、对抗场景等模型功能需配置 OpenRouter 且可能产生费用。提供 Python SDK 及 OTLP/HTTP 接入方式，支持 MCP 服务器与本地桌面沙箱。",
+   "highlights": [
+    "支持通过 CLI 命令（tracely replay / simulate / gate）在 CI 中运行回归门禁，仅 PASS 状态为通过",
+    "Python SDK 提供 init/tracing API，支持 instrument=\"auto\" 自动插桩，其他语言可通过 OTLP/HTTP 接入",
+    "内置缺失工具与执行错误检查无需模型密钥；judge、对抗场景和审计需配置 OpenRouter 模型密钥"
+   ],
+   "use_cases": [
+    "将 Agent 生产失败转为回归测试并在 PR 中阻塞合并",
+    "排查多 Agent 对话中的失败步骤（如工具调用错误、HTTP 异常）",
+    "通过 GitHub Actions 或 Slack/Webhook 告警监控发布前的 Agent 行为"
+   ]
+  },
+  "sha": "1a43c96962d1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64ae40860d9d": {
+  "identity": {
+   "one_liner": "对比 Spring Data JPA 与 R2DBC 从 MySQL 流式读取百万记录到 Kafka 的示例项目",
+   "review": "项目实现两个 Spring Boot Web 应用：streamer-data-jpa 与 streamer-data-r2dbc，分别通过 Spring Data JPA 和 Spring Data R2DBC 从 MySQL 读取 100 万条 customer 记录并流式发送到 Kafka。README 提供 docker compose 启动 MySQL、Kafka、Zookeeper、Kafdrop、cAdvisor 的完整环境，含数据初始化脚本、资源监控方法及三种实现的示例响应时间。需 Java 25+ 与容器工具，MIT 许可。",
+   "highlights": [
+    "提供 JPA 朴素实现、Java 8 Streams 改进实现与 R2DBC 三种流式读取端点",
+    "README 包含三种实现的示例响应时间数据（48.8s/64.3s/84.7s）与 JConsole/cAdvisor 监控方案",
+    "支持 Maven 或 Docker 两种运行方式，提供 0 到 1M 五档数据初始化脚本"
+   ],
+   "use_cases": [
+    "学习用 Spring Data JPA/R2DBC 流式读取大量 MySQL 记录",
+    "对两种数据访问方式在同一负载下的响应时间做实测",
+    "搭建包含 Kafka 与 Kafdrop 的本地流处理实验环境"
+   ]
+  },
+  "sha": "64ae40860d9d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f4b53ffc7ba": {
+  "identity": {
+   "one_liner": "Rust 后端的自托管问题与项目管理平台，含看板/冲刺/TQL查询与MCP服务",
+   "review": "TaskCraft 是一个自托管的 issue 与项目管理工具，面向需要 Scrum/Kanban 流程、工时跟踪、测试管理和审批流的团队。后端以 Rust（axum、sqlx）实现为单个二进制，依赖 PostgreSQL，可选 S3；前端为 React。README 提到迁移来自其他 tracker 的 XML 备份导入，许可证为 MIT OR Apache-2.0。",
+   "highlights": [
+    "提供 Scrum 与 Kanban 看板、backlog、sprint、时间线、日历视图，以及基于 issue 历史回放计算的 burndown、velocity、cumulative flow 等报告",
+    "内置 TQL 查询语言，支持字段/操作符/函数（me()、openSprints() 等）、全文检索 PDF/Office/ODF 文件内容，以及 saved filters 与订阅邮件",
+    "包含工作流规则、多步审批（法定人数、代理、超时）、服务水平时钟、测试管理、资产清单、客户与费率管理、CSV 导入导出和单二进制部署（PostgreSQL + 可选 S3），并提供 SSO/LDAP/SAML、Git 集成与 MCP server"
+   ],
+   "use_cases": [
+    "需要自托管部署 Scrum/Kanban 敏捷流程（sprint 规划、backlog 排序、velocity/burndown 报告）的团队",
+    "需要工时跟踪、按客户/人员/类别的计费时间报表与审批流、服务级别管理的组织",
+    "希望从其他 tracker 通过浏览器上传 XML 备份完成迁移，或需要用 TQL 做复杂 issue 检索与过滤器订阅的团队"
+   ]
+  },
+  "sha": "6f4b53ffc7ba",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "16bd9bfa6bee": {
+  "identity": {
+   "one_liner": "Apache Cloudberry 的外部数据访问扩展框架，通过连接器查询 Hadoop 等外部数据源",
+   "review": "PXF 是面向 Apache Cloudberry（孵化中）与 Greenplum 类分布式数据库的可扩展框架，用于查询元数据不受数据库管理的外部数据文件。内置 HDFS、Hive、HBase 及 JDBC 数据源连接器，用户也可自行编写连接器。项目由 greenplum/pxf 派生，包含外部表协议处理器与 FDW 两个扩展，服务端需 JDK 17/21 与 Maven 构建，本地开发需运行中的 Cloudberry 集群。",
+   "highlights": [
+    "内置连接器支持访问 HDFS 文件、Hive 表、HBase 表及 JDBC 可访问的数据库",
+    "提供外部表协议处理器和 Foreign Data Wrapper（FDW）两种 Cloudberry 扩展实现",
+    "允许用户创建自定义连接器以接入其他数据存储或处理引擎"
+   ],
+   "use_cases": [
+    "在 Cloudberry 中直接查询存储于 HDFS、Hive、HBase 的外部数据",
+    "通过 JDBC 连接器查询外部关系型数据库中的数据",
+    "基于项目提供的 Docker 环境（含 Cloudberry、Hadoop、PXF 单集群）搭建开发测试环境"
+   ]
+  },
+  "sha": "16bd9bfa6bee",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2104ec269393": {
+  "identity": {
+   "one_liner": "面向 Claude Code 与 Codex 的本地原生 A2UI 与 MCP UI 外壳，以 SwiftUI 渲染 44 个原语。",
+   "review": "Holm 是一款 macOS/iOS 原生应用，通过本地 stdio MCP 服务器为 AI 编码代理提供原生 SwiftUI 面板，支持 request_human_decision 决策面板、A2UI 声明式界面渲染及离线 HTML 资源，数据存于本地 SQLite 并可选 E2EE 同步。支持 Homebrew Cask 安装或 DMG 下载；DMG 为 ad-hoc 签名，首次启动可能需清除 Gatekeeper 隔离属性。macOS 版需 Apple silicon 与 macOS 15+，应用内 AI Shaper 需 BYOK 或本地 Ollama，其余功能无需 API key。",
+   "highlights": [
+    "提供 44 个 SwiftUI 原生原语（artifact_canvas、node_graph、interval_track、code_diff、log_stream、json_tree、choice_cards 等）与 15 工具本地 MCP 服务器",
+    "支持 A2UI v0.8/0.9/1.0 经纯 Rust 确定性适配器转换为 IslandSpec IR v1.2，向后兼容 IR v1.0/v1.1",
+    "内置 4 个编码代理工作区，基于 SQLite v9 WAL 本地存储，可选零知识 E2EE 同步；开箱无需 API key"
+   ],
+   "use_cases": [
+    "编码代理通过浮动面板请求人工结构化审批，返回 selections+annotations JSON",
+    "渲染可视化 QA 画布、拓扑 DAG、执行瀑布图、代码 diff 与结构化日志",
+    "离线查看单个文件的 ui:// 岛屿 HTML（默认合成数据模式，需显式开启归档导出）"
+   ]
+  },
+  "sha": "2104ec269393",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

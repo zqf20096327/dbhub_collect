@@ -4391,5 +4391,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a35c7769349c": {
+  "identity": {
+   "one_liner": "基于 axum 的 Rust Web 框架，由单个 struct 生成数据表、管理后台与 REST API。",
+   "review": "Rustango 是一个面向 SaaS 场景的 Rust Web 框架，运行在 axum 和 tokio 上，支持 PostgreSQL、MySQL 和 SQLite。开发者定义一个带 Model derive 的 struct，即可生成数据表、管理后台页面和 JSON API；通过 cargo-rustango 脚手架创建项目。内置认证（含 TOTP、passkey、OIDC）、后台任务队列、迁移和多租户支持。README 注明当前版本为 0.99，次版本仍可能引入破坏性变更；MariaDB 使用较旧的迁移引擎。",
+   "highlights": [
+    "单个 Rust struct 经 derive 宏同时生成数据库表、管理后台页面（含搜索、筛选、批量操作、审计日志）和 REST API（支持 OpenAPI 生成）",
+    "内置多租户支持，可为每个租户创建独立数据库，PostgreSQL 下支持独立 schema 模式",
+    "所有功能以 cargo feature 划分，除 ORM、查询构建器、SQL 层和迁移外均可选配关闭"
+   ],
+   "use_cases": [
+    "需要管理后台和 API 的 SaaS 产品，尤其是需要按租户隔离数据的多租户应用",
+    "需要与后台一体化集成 ORM、迁移和登录认证的 Rust Web 项目",
+    "内部工具或带管理界面的 API 服务；README 说明单一小接口或浏览器端全 Rust 应用（如 Leptos/Dioxus 前端）更适合其他方案，但 rustango 可作为其背后的 API"
+   ]
+  },
+  "sha": "a35c7769349c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b186c577f5c": {
+  "identity": {
+   "one_liner": "基于 Cosmic 分支的开源 v83 游戏服务端，读取 Voyage 资产文件夹并集成 MySQL 与管理页",
+   "review": "Voyage Server 是 Voyage 项目组的一员，为 Version 83 客户端提供游戏服务端：从 Voyage-Wz-Extractor 生成的共享 assets 文件夹读取 JSON 格式 .img 数据，并优先加载 customs 中的自定义文件。服务器与 MySQL 8 打包在单个 Docker 容器中运行，自带浏览器管理页。仓库不含游戏数据，需用户用自己的 .wz 文件生成；项目当前处于 alpha 阶段。",
+   "highlights": [
+    "以 Docker Compose 将 Java 21 游戏服务器与 MySQL 8 部署在同一容器，config.yaml 与 scripts 挂载后修改仅需重启",
+    "从 assets 文件夹读取 JSON 形式的 .img 数据，customs 文件夹中的文件可替换或新增资产内容",
+    "服务器自带管理页（默认端口 8585），提供服务器状态、玩家管理（踢出/封禁/GM 等级）、设置编辑、公告与控制台功能"
+   ],
+   "use_cases": [
+    "部署与 Voyage-Client 配套的 v83 游戏服务端，供浏览器端玩家连接",
+    "配合 Voyage-Editor：其发布到 customs 文件夹的自定义地图、物品、NPC、怪物与任务会直接被服务器读取",
+    "需要管理页运营多个世界、频道与倍率，或接入 Voyage-Bots 机器人账号的服务端场景"
+   ]
+  },
+  "sha": "4b186c577f5c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fbeaa6b69fd": {
+  "identity": {
+   "one_liner": "TypeScript 数据接入库，从 API、文件和数据库拉取数据写入自有数据库",
+   "review": "datatap 是一个 npm 包，用于在 TypeScript 中从 REST API、GraphQL、各类数据库读取数据并加载到 SQLite、Postgres、MySQL、DuckDB、ClickHouse 或 Redis。它提供增量同步（cursor 字段）、列的自动推断与新增、按主键的 merge 写入，且行、schema 与游标值在同一事务提交，运行失败不改动目标表。支持 Standard Schema 校验记录。",
+   "highlights": [
+    "支持增量同步：仅拉取 cursor 字段晚于上次加载值的记录，并按主键 upsert",
+    "首次运行根据数据推断列，后续运行为新增字段添加列；REST 资源可传 Zod/Valibot/ArkType 等 Standard Schema 做校验与字段变换",
+    "内置 REST 客户端处理分页、重试与多种认证（bearer、basic、apiKey、OAuth2 client credentials），令牌只发送到 baseUrl 同源请求"
+   ],
+   "use_cases": [
+    "将第三方 REST 或 GraphQL API 的数据定期同步到自有的分析型数据库（如 DuckDB、ClickHouse）中用 SQL 查询",
+    "在 TypeScript 项目中把多个数据源合并进同一数据库表，并按 updated_at 类字段做增量更新",
+    "需要 OAuth2 client credentials 认证且令牌自动刷新的 API 数据拉取流程"
+   ]
+  },
+  "sha": "6fbeaa6b69fd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

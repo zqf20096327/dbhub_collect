@@ -61154,5 +61154,1374 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "c117b308aec3+2": {
+  "fn": "usxs/mote",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Mote"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Mote "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    20,
+    4,
+    13,
+    [
+     " Latest release",
+     " Go version",
+     " Docker image",
+     " License: MITNC-1.0",
+     " Anthropic Claude: Prohibited",
+     "",
+     " Platforms",
+     " Website",
+     " Docs"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    27,
+    13,
+    20
+   ],
+   [
+    "replace",
+    27,
+    28,
+    20,
+    21,
+    [
+     " English README · 文档 · API 契约 · Releases "
+    ]
+   ],
+   [
+    "equal",
+    28,
+    30,
+    21,
+    23
+   ],
+   [
+    "replace",
+    30,
+    53,
+    23,
+    24,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    75,
+    24,
+    46
+   ],
+   [
+    "replace",
+    75,
+    76,
+    46,
+    47,
+    [
+     "- **可换主题**：前台主题放在外部主题目录，官方主题 **Mote Folio** 在独立仓库 usxs/mote-theme-folio 维护，前端发版无需升级后端。Docker 镜像、一键安装脚本、离线包与各平台完整包会预置官方主题，仅裸二进制部署需另行下载安装主题。放在 `themes/<theme-id>/` 的主题会被自动识别。首次初始化向导的最后一步可在缺少主题时一键安装官方主题或上传 `.zip`；后台 **系统 → 主题管理** 也提供空状态一键安装、热切换、上传 `.zip` 安装或更新、一键更新带 GitHub 仓库声明的官方主题、删除未启用主题以及配置当前主题的设置，切换无需重启。站点始终保留一个启用主题；没有任何可用主题时公开页面返回 503 并提示到后台安装或启用主题，后台仍可管理并上传主题；分页、默认封面、页脚等站点级设置仍在后台站点设置中维护。"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    92,
+    47,
+    63
+   ],
+   [
+    "replace",
+    92,
+    93,
+    63,
+    64,
+    [
+     "- **演示模式**：设置 `MOTE_DEMO=1` 后，站点可正常登录、编辑内容和上传图片，但站点设置、菜单/主题、账号安全与出口类操作会被只读限制，上传上限降为 10MB。适合公开试玩；数据回滚由部署层负责，见 演示站。"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    96,
+    64,
+    67
+   ],
+   [
+    "replace",
+    96,
+    97,
+    67,
+    68,
+    [
+     "- **架构与安全**：后端按领域拆分为多个子包，并由 `internal/arch` 依赖测试约束分层；v1.1.0 优化了首页与列表查询性能，并修复了全量安全审计发现的问题，详见 CHANGELOG。"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    68,
+    71
+   ],
+   [
+    "replace",
+    100,
+    103,
+    71,
+    74,
+    [
+     "|首页|文章详情|",
+     "|---|---|",
+     "|首页文章列表|文章详情|"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    74,
+    75
+   ],
+   [
+    "replace",
+    104,
+    107,
+    75,
+    78,
+    [
+     "|后台仪表盘|文章编辑|",
+     "|---|---|",
+     "|后台仪表盘|文章编辑|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    78,
+    79
+   ],
+   [
+    "replace",
+    108,
+    111,
+    79,
+    82,
+    [
+     "|系统设置与版本面板|安全设置与管理员入口|",
+     "|---|---|",
+     "|系统设置|安全设置|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    82,
+    83
+   ],
+   [
+    "replace",
+    112,
+    115,
+    83,
+    86,
+    [
+     "|移动端首页|移动端文章|",
+     "|---|---|",
+     "|移动端首页|移动端文章|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    118,
+    86,
+    89
+   ],
+   [
+    "replace",
+    118,
+    129,
+    89,
+    100,
+    [
+     "|层|实现|",
+     "|---|---|",
+     "|后端|Go 1.27+，标准库 `net/http`，单个后端二进制 + 外部主题目录|",
+     "|数据库|SQLite（`modernc.org/sqlite`，默认，CGO-free）或 MySQL|",
+     "|前端|原生 HTML / CSS / JavaScript，主题目录运行时加载，无框架、无构建步骤、无 CDN|",
+     "|管理后台|嵌入式静态 SPA，`go:embed` 打包进二进制|",
+     "|Markdown|`goldmark`|",
+     "|媒体|`golang.org/x/image` + `gen2brain/vpx` 生成 WebP 变体|",
+     "|认证|bcrypt、TOTP、WebAuthn、HttpOnly 会话、CSRF、API Key|",
+     "|搜索|SQLite FTS5 + trigram（短词/MySQL 回退 `LIKE`）|",
+     "|发布|GitHub Actions 多平台构建 + GitHub Release + GHCR 镜像|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    163,
+    100,
+    134
+   ],
+   [
+    "replace",
+    163,
+    164,
+    134,
+    135,
+    [
+     "镜像默认以非 root 用户 `mote`（uid/gid `10001`）运行。如果绑定挂载宿主机目录，可在 Compose 中设置 `user: \"<uid>:<gid>\"` 并将目录归属改为同一用户，详见 绑定挂载与目录权限。"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    173,
+    135,
+    144
+   ],
+   [
+    "replace",
+    173,
+    174,
+    144,
+    145,
+    [
+     "安装完成后，直接在终端输入 `mote` 即可再次打开安装与维护菜单：安装/升级、卸载、修改管理员账户密码、关闭 2FA、查看状态、日志、重启和备份数据。默认安装到 `/opt/mote`，数据在 `/var/lib/mote`，服务名 `mote`；可通过 `MOTE_INSTALL_DIR`、`MOTE_DATA_DIR`、`MOTE_PORT`、`MOTE_VERSION`、`MOTE_PROXIES`、`MOTE_COMMAND` 覆盖。非交互用法见 部署文档。"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    181,
+    145,
+    152
+   ],
+   [
+    "replace",
+    181,
+    182,
+    152,
+    153,
+    [
+     "从 GitHub Releases 下载对应平台的完整包。一个压缩包同时包含后端二进制与官方主题 `themes/folio/`，解压后完成初始化向导即可使用："
+    ]
+   ],
+   [
+    "equal",
+    182,
+    228,
+    153,
+    199
+   ],
+   [
+    "replace",
+    228,
+    229,
+    199,
+    200,
+    [
+     "原生 SwiftUI 管理端独立维护：usxs/mote-app。最低 iOS 17，使用 Swift 6、Swift Charts、VisionKit、PhotosUI 和 WebKit，不引入任何第三方依赖；单站点、竖屏 iPhone，Bundle ID 为 `com.usxs.mote.ios`。"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    240,
+    200,
+    211
+   ],
+   [
+    "replace",
+    240,
+    241,
+    211,
+    212,
+    [
+     "构建方式、版本与使用说明见 mote-app README。"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    248,
+    212,
+    219
+   ],
+   [
+    "replace",
+    248,
+    261,
+    219,
+    232,
+    [
+     "|变量|默认值|说明|",
+     "|---|---|---|",
+     "|`MOTE_DATA_DIR`|`./data`|数据目录，包含配置、SQLite 和上传文件|",
+     "|`MOTE_LISTEN`|`:8787`|HTTP 监听地址|",
+     "|`MOTE_ADMIN_PATH`|`/admin`|管理后台入口；设置后后台 UI 不允许再修改|",
+     "|`MOTE_DB_DRIVER`|`sqlite`|`sqlite` 或 `mysql`|",
+     "|`MOTE_DB_DSN`|空|MySQL DSN|",
+     "|`MOTE_UPDATE_TOKEN`|空|可选的 GitHub Token，提高 API 限额|",
+     "|`MOTE_SETUP_TOKEN`|空|可选的初始化向导访问令牌|",
+     "|`MOTE_DEMO`|`0`|设为 `1` 开启演示模式：限制站点结构、菜单/主题、账号安全等高风险写操作，上传上限 10MB；内容编辑和评论仍可用，详见 演示站|",
+     "|`MOTE_THEMES_DIR`|见下文|主题目录；未设置时优先使用程序同级的 `themes/`，不可写则回退到数据目录下的 `themes/`|",
+     "|`MOTE_TRUSTED_PROXIES`|空|可信反代 IP / CIDR（逗号或空格分隔）；仅这些来源的 `X-Forwarded-For` / `X-Real-IP` 会被采信，默认不信任转发头|",
+     "|`TZ`|系统时区|站点时区，影响发布时间和瞬间日期分组|"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    266,
+    232,
+    237
+   ],
+   [
+    "replace",
+    266,
+    272,
+    237,
+    243,
+    [
+     "|步骤|内容|",
+     "|---|---|",
+     "|1. 站点|网站名称、Logo、界面语言；站点域名默认使用当前访问地址，语言由浏览器与服务端环境自动判定|",
+     "|2. 数据库|SQLite（默认）或 MySQL，可先测试连接|",
+     "|3. 管理员|管理员用户名和密码（bcrypt）；向导调用会先创建管理员并登录，再进入主题步骤|",
+     "|4. 主题|已有可用主题（如 Docker/安装脚本/完整包预置）时自动完成并跳过；否则一键安装官方主题 Mote Folio，或上传本地 `.zip` 主题包（30MB 上限，支持离线）。也可以显式选择暂时跳过|"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    304,
+    243,
+    275
+   ],
+   [
+    "replace",
+    304,
+    310,
+    275,
+    281,
+    [
+     "|模块 ID|功能|关闭后的行为|",
+     "|---|---|---|",
+     "|`links`|友链展示与申请|隐藏前台和后台入口，页面及 API 返回 404|",
+     "|`probe`|探针数据与前台检测页的服务器状态区|隐藏探针数据与对应页面区域；探针 API 返回 404|",
+     "|`monitor`|HTTP 站点监测|隐藏站点监测区，停止后台调度器并取消在途检测，API 返回 404；探针仍开启时前台检测页继续可用|",
+     "|`stats`|数据统计看板|隐藏统计入口，统计与 Umami 代理 API 返回 404|"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    315,
+    281,
+    286
+   ],
+   [
+    "replace",
+    315,
+    316,
+    286,
+    287,
+    [
+     "Mote 后端不再内置前台页面，所有主题都是主题目录中的独立文件夹。官方默认主题 **Mote Folio** 在单独仓库 usxs/mote-theme-folio 维护与发版；每次发布或构建镜像时解析一次最新稳定主题，本次 Release / 镜像的全部产物（裸二进制注入的 `ThemeVersion`、完整包、`folio.zip`、安装脚本与 Docker 种子包）固定使用同一主题版本并预置到主题目录，后端与主题仍可分别升级。主题按以下顺序查找："
+    ]
+   ],
+   [
+    "equal",
+    316,
+    329,
+    287,
+    300
+   ],
+   [
+    "replace",
+    329,
+    336,
+    300,
+    301,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    344,
+    301,
+    309
+   ],
+   [
+    "replace",
+    344,
+    351,
+    309,
+    310,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    358,
+    310,
+    317
+   ],
+   [
+    "replace",
+    358,
+    359,
+    317,
+    318,
+    [
+     "- `index.html` 必须包含 `<main id=\"main\">` 和 ` ... `；标题、description、canonical、OG 和正文都由服务端生成。"
+    ]
+   ],
+   [
+    "equal",
+    359,
+    366,
+    318,
+    325
+   ],
+   [
+    "replace",
+    366,
+    367,
+    325,
+    326,
+    [
+     "完整的主题开发指南（目录规范、`theme.json`、设置 schema、Hero、SSR/SEO 注入、错误页契约和公开 API）：docs/theme-development.md。"
+    ]
+   ],
+   [
+    "equal",
+    367,
+    378,
+    326,
+    337
+   ],
+   [
+    "replace",
+    378,
+    413,
+    337,
+    338,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    413,
+    417,
+    338,
+    342
+   ],
+   [
+    "replace",
+    417,
+    425,
+    342,
+    350,
+    [
+     "|类型|说明|",
+     "|---|---|",
+     "|`text` / `textarea`|单行 / 多行文本，支持 `max_length`、`placeholder`、`help`；多行默认上限 5000 字符|",
+     "|`number`|数字，支持 `min`、`max`、`integer` 和 `unit`|",
+     "|`boolean`|开关|",
+     "|`select`|下拉选择，使用 `options: [{\"value\":\"...\",\"label\":\"...\"}]`|",
+     "|`url`|`http(s)` 地址或站内 `/` 路径|",
+     "|`color`|`#RGB` 或 `#RRGGBB` 十六进制颜色|"
+    ]
+   ],
+   [
+    "equal",
+    425,
+    439,
+    350,
+    364
+   ],
+   [
+    "replace",
+    439,
+    446,
+    364,
+    371,
+    [
+     "|场景|收件人|触发条件|",
+     "|---|---|---|",
+     "|`link_approved`|友链站长|后台将友链审核状态改为「已通过」且该友链填写了邮箱|",
+     "|`link_rejected`|友链站长|后台将友链审核状态改为「已拒绝」，可附带拒绝原因|",
+     "|`comment_new`|站长邮箱|收到新评论|",
+     "|`comment_approved`|评论作者|评论通过审核|",
+     "|`comment_reply`|被回复者|收到回复|"
+    ]
+   ],
+   [
+    "equal",
+    446,
+    460,
+    371,
+    385
+   ],
+   [
+    "replace",
+    460,
+    462,
+    385,
+    387,
+    [
+     "- **最新正式版**：Releases",
+     "- **更新日志**：CHANGELOG"
+    ]
+   ],
+   [
+    "equal",
+    462,
+    518,
+    387,
+    443
+   ],
+   [
+    "replace",
+    518,
+    519,
+    443,
+    444,
+    [
+     "将站点根路径 `/` 交给 Mote，保留 `Host`、`X-Forwarded-For` 和 `X-Forwarded-Proto` 头，并把 Nginx 地址加入 `MOTE_TRUSTED_PROXIES`（如 `127.0.0.1/32`）。具体示例见 部署文档。"
+    ]
+   ],
+   [
+    "equal",
+    519,
+    534,
+    444,
+    459
+   ],
+   [
+    "replace",
+    534,
+    541,
+    459,
+    466,
+    [
+     " - 拒绝非 `vMAJOR.MINOR.PATCH` 的 tag；",
+     " - 要求中英文 CHANGELOG 中都存在对应小节；",
+     " - 运行 `go vet` 和完整测试；",
+     " - 构建 Linux/macOS/Windows 二进制，并生成 5 个平台的完整包 `mote-<version>-<os>-<arch>-bundle.tar.gz`（Windows 为 `.zip`，内含二进制、`themes/folio/` 与 `README.txt`）；",
+     " - 先解析并校验一次最新稳定官方主题（记录版本与 sha256），本次 Release 全程固定使用；把该 `folio.zip`、5 个裸二进制（注入 `ThemeVersion`）与 5 个完整包一并上传为 Release 资产，Release Notes 标注官方主题版本；",
+     " - 构建并推送 `linux/amd64`、`linux/arm64` 的 `ghcr.io/usxs/mote` 镜像（镜像内预置同一固定版本官方主题）；",
+     " - 用中英文 CHANGELOG 生成对照版 Release Notes 并创建 GitHub Release；Release Notes 自动附带对应版本的 `docker pull` 命令。`main` 分支和手动触发的镜像构建仍由 `docker-publish` 工作流负责。"
+    ]
+   ],
+   [
+    "equal",
+    541,
+    562,
+    466,
+    487
+   ],
+   [
+    "replace",
+    562,
+    580,
+    487,
+    488,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    580,
+    588,
+    488,
+    496
+   ],
+   [
+    "replace",
+    588,
+    589,
+    496,
+    497,
+    [
+     "- 主题不再内嵌在二进制中。官方主题源码在 usxs/mote-theme-folio 单独维护；也可在 `themes/` 中放置或上传自定义主题，热切换与更新均无需重新编译后端。"
+    ]
+   ],
+   [
+    "equal",
+    589,
+    594,
+    497,
+    502
+   ],
+   [
+    "replace",
+    594,
+    595,
+    502,
+    503,
+    [
+     "- 安全问题请不要公开提交可利用细节，请按 SECURITY.md 通过 GitHub 私密漏洞报告提交。"
+    ]
+   ],
+   [
+    "equal",
+    595,
+    597,
+    503,
+    505
+   ],
+   [
+    "replace",
+    597,
+    599,
+    505,
+    506,
+    [
+     "MITNC-1.0 © 2026 usxs"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "b9e76b0cbb8b+2": {
+  "fn": "muimsd/tilefeed",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "CI",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    13,
+    4,
+    13
+   ],
+   [
+    "replace",
+    13,
+    22,
+    13,
+    14,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    28,
+    14,
+    20
+   ],
+   [
+    "replace",
+    28,
+    29,
+    20,
+    21,
+    [
+     "|Tool|Approach|How tilefeed differs|"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    21,
+    22
+   ],
+   [
+    "replace",
+    30,
+    34,
+    22,
+    26,
+    [
+     "|**pg_tileserv**|Serves tiles on-the-fly from PostGIS, no caching or pre-generation.|tilefeed pre-generates tiles into MBTiles for predictable latency and CDN-friendly serving.|",
+     "|**Martin**|Full-featured tile server with many backends, but more complex to deploy.|tilefeed is a focused pipeline that generates, serves, and incrementally updates MBTiles.|",
+     "|**t-rex**|Similar pre-generation approach but tightly coupled to its own built-in HTTP server.|tilefeed decouples generation from serving — use the built-in server or bring your own.|",
+     "|**Tippecanoe cron**|Periodic full re-runs via cron or CI. Misses real-time updates and wastes work.|tilefeed adds incremental updates via PostgreSQL LISTEN/NOTIFY, regenerating only affected tiles.|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    38,
+    26,
+    30
+   ],
+   [
+    "replace",
+    38,
+    41,
+    30,
+    33,
+    [
+     "- Four generation backends: Tippecanoe, GDAL (ogr2ogr), the native Rust MVT encoder, and in memory",
+     "- Memory backend: `generation_backend = \"memory\"` reads each layer from PostGIS once and cuts every tile from RAM in parallel, within a memory budget (with a fallback to native or Tippecanoe when the data doesn't fit), holding low-zoom tiles to a size and feature limit; `generation_backend = \"auto\"` (recommended) builds in memory when the data fits and by chunks or tile by tile when it doesn't, with as many tiles at once as memory allows; it can also pre-build an on-demand source's low zooms in the background",
+     "- Tiles on demand: `generation_backend = \"on_demand\"` skips generation and renders each tile from PostGIS the first time it is requested, for datasets too large to tile up front"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    33,
+    34
+   ],
+   [
+    "replace",
+    42,
+    44,
+    34,
+    36,
+    [
+     "- Sources at runtime: an opt-in admin API adds, replaces and removes sources while `serve` runs, each with its own database role and NOTIFY channel, for one process serving many tenants",
+     "- Per-layer zoom ranges (`min_zoom`/`max_zoom`) within a source, honoured by every backend and by incremental updates"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    36,
+    37
+   ],
+   [
+    "replace",
+    45,
+    52,
+    37,
+    44,
+    [
+     "- Watching source files: a source read from a GeoPackage, shapefile or other file through OGR_FDW regenerates when the file changes (`watch_files`)",
+     "- TLS to PostgreSQL (`sslmode`, `sslrootcert`) for managed databases such as Supabase, Neon, RDS and Cloud SQL",
+     "- Built-in HTTP tile server with ETag caching, CORS, configurable `Cache-Control`, and TileJSON 3.0.0",
+     "- Map preview at `/`: every source on a MapLibre map, framed on the data, with feature popups and live updates as rows change",
+     "- Update status per source (`GET /status`, and `status` in the admin API): how many updates are waiting, when the data last changed, and when its tiles were last updated or generated",
+     "- In-memory tile cache for `serve`, cleared tile by tile as updates land, and per source when another process writes the MBTiles",
+     "- Derived geometry layers: auto-generated label points (point on surface, centroid, or your own point column) and boundary lines from polygons"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    44,
+    47
+   ],
+   [
+    "replace",
+    55,
+    60,
+    47,
+    52,
+    [
+     "- Storage backends: local copy, S3, Mapbox Studio, custom command",
+     "- Webhook notifications with HMAC-SHA256 signing and configurable cooldown",
+     "- Server-Sent Events (`GET /events`) for live tile refresh in frontends, optionally filtered to the map's viewport so a client only hears about changes it can see",
+     "- Prometheus metrics (`GET /metrics`) for tile serving, generation, updates, webhooks, and publishing",
+     "- PMTiles export for static hosting on S3/R2/any CDN — no tile server needed"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    70,
+    52,
+    62
+   ],
+   [
+    "replace",
+    70,
+    73,
+    62,
+    65,
+    [
+     "- PostgreSQL with PostGIS extension",
+     "- Tippecanoe — only if using `generation_backend = \"tippecanoe\"` (default)",
+     "- GDAL — only if using `generation_backend = \"gdal\"`"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    122,
+    65,
+    114
+   ],
+   [
+    "replace",
+    122,
+    123,
+    114,
+    115,
+    [
+     "Requires Rust 1.70+ and `protoc` (protobuf compiler)."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    128,
+    115,
+    120
+   ],
+   [
+    "replace",
+    128,
+    134,
+    120,
+    121,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    138,
+    121,
+    125
+   ],
+   [
+    "replace",
+    138,
+    139,
+    125,
+    126,
+    [
+     "Download from GitHub Releases:"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    126,
+    127
+   ],
+   [
+    "replace",
+    140,
+    141,
+    127,
+    128,
+    [
+     "|Platform|Binary|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    128,
+    129
+   ],
+   [
+    "replace",
+    142,
+    147,
+    129,
+    134,
+    [
+     "|Linux x86_64|`tilefeed-x86_64-unknown-linux-gnu`|",
+     "|Linux ARM64|`tilefeed-aarch64-unknown-linux-gnu`|",
+     "|macOS Apple Silicon|`tilefeed-aarch64-apple-darwin`|",
+     "|macOS Intel|`tilefeed-x86_64-apple-darwin`|",
+     "|Windows x86_64|`tilefeed-x86_64-pc-windows-msvc`|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    158,
+    134,
+    145
+   ],
+   [
+    "replace",
+    158,
+    166,
+    145,
+    146,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    191,
+    146,
+    171
+   ],
+   [
+    "replace",
+    191,
+    192,
+    171,
+    172,
+    [
+     "Feature ids."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    199,
+    172,
+    179
+   ],
+   [
+    "replace",
+    199,
+    242,
+    179,
+    180,
+    [
+     "…（43 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    244,
+    180,
+    182
+   ],
+   [
+    "replace",
+    244,
+    245,
+    182,
+    183,
+    [
+     "See full configuration reference for all options."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    252,
+    183,
+    190
+   ],
+   [
+    "replace",
+    252,
+    259,
+    190,
+    191,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    277,
+    191,
+    209
+   ],
+   [
+    "replace",
+    277,
+    285,
+    209,
+    210,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    298,
+    210,
+    223
+   ],
+   [
+    "replace",
+    298,
+    299,
+    223,
+    224,
+    [
+     "admin API reference for the endpoints, JSON shapes, status"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    303,
+    224,
+    228
+   ],
+   [
+    "replace",
+    303,
+    304,
+    228,
+    229,
+    [
+     "|Doc|Description|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    229,
+    230
+   ],
+   [
+    "replace",
+    305,
+    314,
+    230,
+    239,
+    [
+     "|Configuration Reference|All config fields, sections, and generation backends|",
+     "|Tippecanoe Settings|Fine-tuning Tippecanoe tile generation|",
+     "|Memory Backend|Generating in memory: `auto`, budgets, jobs, tile limits, pre-building on-demand sources|",
+     "|Tile Serving|Built-in HTTP server, SSE, webhooks, and external alternatives|",
+     "|Admin API|Adding, replacing and removing sources at runtime|",
+     "|Metrics|Prometheus metrics, scrape setup, and example queries|",
+     "|PMTiles Export|Single-file archives for static hosting|",
+     "|Derived Layers|Auto-generated label points and boundary lines|",
+     "|OGR_FDW Integration|Using external data sources via PostgreSQL FDW|"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    325,
+    239,
+    250
+   ],
+   [
+    "replace",
+    325,
+    326,
+    250,
+    251,
+    [
+     "Notifications sent while the LISTEN connection is down are lost, so after reconnecting tilefeed brings every source up to date: on-demand sources drop what they rendered, generated sources are regenerated and swapped in while their current tiles are served (updates made meanwhile held and applied on top), and admin sources serving a file have their stored tiles redrawn. No restart needed; see After a lost connection."
+    ]
+   ],
+   [
+    "equal",
+    326,
+    328,
+    251,
+    253
+   ],
+   [
+    "replace",
+    328,
+    331,
+    253,
+    254,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    332,
+    254,
+    255
+   ],
+   [
+    "delete",
+    332,
+    333,
+    255,
+    255
+   ],
+   [
+    "equal",
+    333,
+    334,
+    255,
+    256
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "f59a45effd10+2": {
+  "fn": "buberlo/aaf-gate",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "aaf-gate is actively developed by Konrad Kern as an open-source core for deterministic agent governance, published under the Apache License 2.0. You may use, fork, modify, and sell derivatives under the license terms. Contributors who show sustained, high-quality work can request write or maintainer access as described in GOVERNANCE.md."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Deterministic policy gate, kill switch, call limits and tamper-evident audit for existing AI agent runtimes. **Not an agent of its own.** Models, providers and the agent loop are not reimplemented. The primary runtime is Hermes Agent (pinned at v0.23.1 for the Mac mini appliance track). Adapters can target other runtimes later."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Core version **1.0.1**. See CHANGELOG.md, docs/v1/STATUS.md and docs/v1/INSTALLATION-AND-OPERATIONS.md."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    46,
+    9,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    47,
+    48
+   ],
+   [
+    "replace",
+    48,
+    53,
+    48,
+    53,
+    [
+     "|Implemented and unit-tested locally|yes (`Ran 720 tests`, `OK`, Python stdlib)|",
+     "|Tested on the target Mac mini|no|",
+     "|Google Gmail Developer Preview access|not granted yet|",
+     "|Production|no|",
+     "|Send mail, computer use, own agent loop|not included|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    75,
+    53,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "|Command|Arguments|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    76,
+    77
+   ],
+   [
+    "replace",
+    77,
+    99,
+    77,
+    99,
+    [
+     "|`verify-install`|`package` `target` [`--package-hash`]|",
+     "|`verify-plugin`|`installed` (`--digest` \\|`--package`)|",
+     "|`plugin-digest`|`dir`|",
+     "|`gate-serve`|`--db` `--socket` `--principal` [`--server` gmail] [`--mode` 0600] [`--group`] [`--unattended`]|",
+     "|`gate-plist`|`--label` `--python` `--workdir` `--db` `--socket` `--principal` `--user` [`--group`] [`--server` gmail] [`--mode` 0600] [`--unattended`] [`--log`]|",
+     "|`verify-launchd`|`installed` `--package`|",
+     "|`verify-hooks`|`home`|",
+     "|`verify-relay`|[`--home`] [`--system-root` /]|",
+     "|`pin-audit`|`source` `config`|",
+     "|`verify-hermes-dump`|`dump_file` `--package`|",
+     "|`verify-hermes-probe`|`probe_file` `--package`|",
+     "|`verify-device`|`--package` `--installed` `--package-hash` [`--managed-dir` /etc/hermes] `--hermes-home` `--plugin` `--launchd` `--dump` [`--home`] [`--system-root` /] [`--profile`] [`--allowed-profile`] [`--audit-anchor`]|",
+     "|`gate-init`|`--db` `--principal` `--tenant` [`--package`] [`--kind` agent]|",
+     "|`gate-audit`|`--db` `--tenant` [`--limit` 50] [`--summary`] [`--since`] [`--until`] [`--anchor`]|",
+     "|`gate-principal-add`|`--db` `--principal` `--tenant` `--role`|",
+     "|`gate-stop`|`--db` `--principal`|",
+     "|`gate-resume`|`--db` `--principal`|",
+     "|`gate-status`|`--db` `--tenant`|",
+     "|`gate-backup`|`--db` `--out`|",
+     "|`gate-restore`|`--backup` `--db` [`--expect-anchor`]|",
+     "|`pilot-baseline`|`--summary` `--timesheet` [`--min-samples` 5] [`--require-clean`]|",
+     "|`version`|—|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    99,
+    100
+   ],
+   [
+    "replace",
+    100,
+    101,
+    100,
+    101,
+    [
+     "Device installation, operation, backup and the acceptance probes are described in docs/v1/INSTALLATION-AND-OPERATIONS.md. That guide has not been executed on a device yet."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    108,
+    101,
+    108
+   ],
+   [
+    "replace",
+    108,
+    116,
+    108,
+    109,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    131,
+    109,
+    124
+   ],
+   [
+    "replace",
+    131,
+    135,
+    124,
+    125,
+    [
+     "Copyright 2026 Konrad Kern. Licensed under the Apache License, Version 2.0. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

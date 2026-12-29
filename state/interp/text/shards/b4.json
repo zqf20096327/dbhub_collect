@@ -4933,5 +4933,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f9592e9f3805": {
+  "identity": {
+   "one_liner": "AI 智能体记忆控制平面：仅追加账本 + 带 manifest 的上下文编译器 + MCP 服务器",
+   "review": "Lumind 是面向 AI 智能体的本地优先记忆层，用 TypeScript 编写。它以仅追加的 SQLite 账本为唯一事实来源，写入经策略（scope、TTL、PII 掩码）与去重/矛盾审查门控；读取由配额优先的 packer 在 token 预算内打包，并返回记录每项取舍原因的 manifest。通过 `pnpm add lumind` 安装，提供 SDK、CLI、本地 inspector（端口 3001）及 16 个工具的 MCP 服务器。运行需 Node 24+，嵌入默认用本地 ONNX MiniLM 模型（仅 model:fetch 联网），矛盾与重复项只进入审查队列而不自动合并或删除。",
+   "highlights": [
+    "所有变更为账本事件，代码路径不更新或删除记录，支持版本、审查与检索历史的检查",
+    "上下文编译器按配额填充并抑制被更新来源矛盾的条目，用 o200k 精确 tokenizer 强制预算，每次读取返回含纳入/排除原因的 manifest",
+    "提供 TypeScript SDK（remember/recall/pack/inspect/forget/review 等）、CLI、本地 web inspector，以及基于 stdio 的 JSON-RPC MCP 服务器（16 个工具、prompts 与 resources）"
+   ],
+   "use_cases": [
+    "为需要跨会话持久记忆的智能体（客服、编码、研究示例均随仓库提供）接入可审计的记忆存储",
+    "需要在 token 预算内构建上下文并解释每条记忆取舍原因的场景",
+    "通过 MCP 集成到 Claude Desktop / Cursor 等客户端，或经 SDK/CLI 检查、导出、审计记忆账本"
+   ]
+  },
+  "sha": "f9592e9f3805",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6f6289ee8e7": {
+  "identity": {
+   "one_liner": "无 LLM 的代理记忆层，SQLite 存储、规则索引、按 token 预算构建上下文",
+   "review": "NoMem 是一个面向代理和 RAG 应用的本地优先记忆层，整条流水线不调用 LLM：消息逐字存入 SQLite（可选 Postgres），用确定性规则建立索引和冲突标记，并按 token 预算生成上下文。适合不想引入 LLM 抽取成本、需要本地化部署或审计日志的开发者；提供 pip、Docker、HTTP API、MCP 及多框架适配器。基准数字来自 README 自述的单次测试。",
+   "highlights": [
+    "全流程无 LLM 调用，消息逐字存储于 SQLite/Postgres，写入约 3ms 且无 API 费用",
+    "按 token 预算构建上下文，含冲突标记与每条决策日志；支持 pgvector 可选向量检索",
+    "提供 HTTP 服务、MCP 服务器、只读检查 UI，以及 LangChain/LangGraph/LlamaIndex/CrewAI/OpenAI Agents/Claude 等适配器和 JS SDK"
+   ],
+   "use_cases": [
+    "为无状态 LLM 代理或 RAG 应用注入跨会话用户记忆",
+    "需要本地/私有化存储记忆数据且不依赖 LLM API 密钥的场景",
+    "通过 MCP 或 HTTP API 为 Claude Code 等工具附加记忆服务"
+   ]
+  },
+  "sha": "d6f6289ee8e7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df43259c01e5": {
+  "identity": {
+   "one_liner": "轻量桌面数据库客户端，AI起草查询由用户批准后执行",
+   "review": "DBique 是一款桌面数据库客户端，支持 MySQL、PostgreSQL、SQLite、MongoDB 和 Redis，运行于 Windows、macOS 与 Linux。其 AI 助手通过本地编码代理或 OpenAI 兼容 API 将自然语言转为查询，每条执行需用户插入编辑器或批准。当前为 Beta 0.5.9，安装包未签名；macOS 与 Linux 构建标记为实验性。密钥存于操作系统密钥环。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQLite、MongoDB、Redis 五种数据库的连接与查询，含 SSH 隧道、TLS 自定义 CA 和写操作确认的生产防护",
+    "AI 助手支持本地编码代理（Codex、Claude、Grok、OMP 或任意 ACP 命令，无需 API key）或 OpenAI 兼容 API，查询需用户批准后才运行",
+    "密钥存储在操作系统密钥环（Windows Credential Manager、macOS Keychain、Secret Service），提供查询历史、明暗主题及英韩双语界面"
+   ],
+   "use_cases": [
+    "需要在同一桌面应用中管理多种数据库（关系型与 MongoDB、Redis）的开发者",
+    "希望用自然语言生成查询但保留人工执行审批的工作流",
+    "需通过 SSH 隧道访问远程数据库并对写操作进行确认的环境"
+   ]
+  },
+  "sha": "df43259c01e5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ddedb6ccd5e": {
+  "identity": {
+   "one_liner": "面向会展行业的账户研究与节奏化外联引擎，运行于本地 Edge 浏览器",
+   "review": "这是一个运行在本机 Windows + Node 22.5+ 环境上的 Node.js 系统，面向会展行业的外联团队。它通过用户自己已登录的 Edge 浏览器读取 LinkedIn、公司官网、网页搜索、公司注册处等公开信号，用 SQLite 存储，为每个目标账户生成带来源标注的简报、ICP 评分与分级，并按人工节奏排程邀请。所有消息由人发送，系统不做自动联系；ICP 仅到国家级别，自动化 LinkedIn 可能违反其条款。",
+   "highlights": [
+    "通过单一 conductor 进程驱动已登录的 Edge 浏览器，在专用标签页中逐个执行浏览任务，含静默窗口、日/周上限和月度配额等节流策略",
+    "提供六条情报通道：LinkedIn 页面、公司网站、网页搜索（Brave/Exa）、技术栈与邮件配置等边缘信息、UK Companies House 注册记录、以及约 16 个带来源问题的深度档案",
+    "基于账户自身文本与价格推导 ICP，按地理、行业、容量、活动习惯为候选人评分并给出理由，分级（Focus/Watch/Explore）需人工批准"
+   ],
+   "use_cases": [
+    "会展主办方销售团队在首次联系前研究赞助商/参展商目标账户",
+    "需要多 LinkedIn 登录分工、避免两位同事重复接触同一联系人的小团队",
+    "对每个账户事实需可溯源、区分已验证与未验证的合规型外联流程"
+   ]
+  },
+  "sha": "7ddedb6ccd5e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e642251acc78": {
+  "identity": {
+   "one_liner": "基于 Astro 构建并部署到 GitHub Pages 的个人技术博客站点",
+   "review": "该项目是 Aric 的个人博客，内容围绕 TiDB 与分布式数据库，源码以 Astro 框架编写并部署在 GitHub Pages。写作流程通过 npm run new 命令生成 Markdown 文件，支持 VS Code 粘贴截图、Mermaid 图表、公式渲染与站内搜索索引构建。运行需要 Node 22.23.4 或更新版本，适合想以同样方式维护个人写作站点的人参考。",
+   "highlights": [
+    "提供 npm run new 命令按目录分类创建文章 Markdown 文件并自动生成访问路径",
+    "支持代码块显示文件名与超 32 行折叠、Mermaid 图表、$$ 公式及截图粘贴保存压缩",
+    "构建时生成搜索索引，附带类型检查、链接检查、旧 URL 重定向与 sitemap 测试脚本"
+   ],
+   "use_cases": [
+    "撰写和发布 TiDB 及分布式数据库相关的技术文章",
+    "使用 Astro 与 GitHub Pages 搭建个人博客站点",
+    "维护包含中英文旧链接重定向的多语言站点迁移"
+   ]
+  },
+  "sha": "e642251acc78",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

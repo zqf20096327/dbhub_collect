@@ -4347,5 +4347,134 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "592a67371399": {
+  "identity": {
+   "one_liner": "内置多种 FDW 扩展的 Postgres 镜像集合，构成 Datero 数据平台引擎。",
+   "review": "该项目将 mysql_fdw、oracle_fdw、mongo_fdw、duckdb_fdw 等多种外数据封装扩展编译打包进官方 Postgres 镜像，提供单一 FDW 镜像与包含全部 FDW 的 datero_engine 混合镜像，可在一条 SELECT 语句中访问不同数据源，实现 SQL/MED 标准的联邦查询。扩展需通过 CREATE EXTENSION 启用，部分旧镜像（如 sqlite_fdw、postgres_mssql_fdw）已标记弃用。适合需要用 SQL 跨异构数据源查询的团队。",
+   "highlights": [
+    "提供 10 余个单一 FDW 镜像与包含全部 FDW 的 datero_engine 镜像，覆盖 MySQL、Oracle、MSSQL、MongoDB、Redis、DuckDB 等数据源",
+    "jdbc_fdw 镜像可连接任何有 JDBC 驱动的数据源；duckdb_fdw 支持用 SQL 查询 JSON、Excel、Parquet 等文件类型",
+    "镜像按 <postgres版本>_fdw<fdw版本> 命名标签，附带 Dockerfile、Compose 演示文件与 tests 目录测试"
+   ],
+   "use_cases": [
+    "在 Postgres 中用单条 SQL 跨多个异构数据库（关系型/NoSQL）联合查询",
+    "无编码搭建数据枢纽，配合 Datero GUI 配置数据源连接与 SQL 编辑",
+    "通过 DuckDB FDW 或 OGR FDW 以 SQL 查询 Parquet、Excel、Shapefile 等文件数据源"
+   ]
+  },
+  "sha": "592a67371399",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2b3b84875bb": {
+  "identity": {
+   "one_liner": "Zig 编写的终端数据库 TUI 客户端，支持 PostgreSQL、MySQL、SQLite、ClickHouse。",
+   "review": "zpeek 是用 Zig 编写的 TUI 和命令行 SQL 客户端，面向在终端中操作数据库的开发者。它将各数据库驱动编译进单个原生二进制文件，无运行时依赖，可在本地或 SSH 会话运行。支持浏览表、外键跳转预览、方言感知的 SQL 补全、查询计划，以及通过 -e 参数执行查询并导出 CSV/JSON。需注意其客户端访问模式与 SQL 检查不构成安全边界，硬性权限须依赖数据库本身的权限控制。",
+   "highlights": [
+    "将 PostgreSQL、MySQL/MariaDB、SQLite、ClickHouse 驱动编译为单一原生二进制，无运行时依赖",
+    "支持外键单元格按 f 预览关联行、WHERE 过滤、排序、隐藏列，以及方言与模式感知的 SQL 补全",
+    "提供命令行模式：-e 执行查询并以 CSV/JSON 导出，--stream 以恒定内存流式处理大结果集"
+   ],
+   "use_cases": [
+    "在本地或 SSH 服务器终端中浏览表数据、检查外键关系和表结构",
+    "在 Shell 脚本中执行一次性查询并导出 CSV/JSON 结果",
+    "通过命名连接配置文件和只读/受限访问模式区分多套环境（需配合数据库权限）"
+   ]
+  },
+  "sha": "a2b3b84875bb",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4800b8f1c0f": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的开源桌面数据库，可读写 FileMaker .fmp12 文件。",
+   "review": "BaseCraft 是一个用纯 Rust 从零实现的桌面数据库，提供表、关系、布局、计算、脚本、查找与排序等功能，可直接打开和保存 FileMaker 的 .fmp12 文件。它面向需要在本机或浏览器中操作 FileMaker 文件的用户，支持 Windows、macOS、Linux 与 WebAssembly 运行，通过逆向工程实现文件格式互操作，并注明与 Claris 无关联。项目处于早期开发阶段，还提供 MCP 和 CLI 接口供代理驱动。",
+   "highlights": [
+    "提供 Browse、Find、Layout 和 Preview 四种模式，包含表、关系、布局、计算引擎与脚本引擎",
+    "支持打开和保存 .fmp12 文件，FileMaker Pro 可打开其写出的文件",
+    "可通过 MCP 和 CLI 由代理驱动，并经 WebAssembly 在浏览器中运行"
+   ],
+   "use_cases": [
+    "在没有 FileMaker Pro 的 Windows、macOS 或 Linux 机器上打开和浏览 .fmp12 文件",
+    "通过 CLI 或 MCP 接口让 AI 代理批量读取或写入 .fmp12 数据",
+    "在浏览器中通过 WebAssembly 版本试用和查看 FileMaker 文件内容"
+   ]
+  },
+  "sha": "c4800b8f1c0f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6dbd8fa50bb6": {
+  "identity": {
+   "one_liner": "Rust+PostgreSQL+React 19 重写的 Xboard 代理面板，兼容 UniProxy V1/V2 协议",
+   "review": "该项目是一个代理运营与节点管理面板，为 Rust 编写的单二进制后端（Axum + SQLx）加 React 19 用户端与管理端前端，面向代理服务运营者。默认仅依赖 PostgreSQL 即可运行面板、WebSocket 节点同步、定时任务与异步队列，可选开启 Redis 读缓存热切换。兼容 UniProxy HTTP V1/V2 及 V2bX/XrayR/Xboard-Node 节点端。计费与流量全程使用整数类型。",
+   "highlights": [
+    "单二进制内含 HTTP API、WebSocket 节点中心、定时任务调度、持久化异步队列与双端 SPA 静态托管，默认仅需 PostgreSQL 即可运行",
+    "兼容 UniProxy V1/V2 HTTP 与 WebSocket 协议，支持 11 种节点协议与 11 种客户端订阅格式渲染",
+    "余额、订单、佣金以 i64（分）计，流量以 i64（字节）计，倍率采用 i128 整数基点，禁用浮点计费"
+   ],
+   "use_cases": [
+    "需要自托管代理面板并对接 V2bX/XrayR/Xboard-Node 节点端的运营场景",
+    "希望以单二进制加 PostgreSQL 的最小依赖方式部署面板的场景",
+    "需要多客户端订阅格式输出与支付网关、Telegram 通知集成的代理服务管理"
+   ]
+  },
+  "sha": "6dbd8fa50bb6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34577bf2ad7c": {
+  "identity": {
+   "one_liner": "单文件零依赖 Node.js 只读服务器巡检工具，网页展示日志、端口、进程与 SQLite。",
+   "review": "mothlight 是一个单文件 Node.js 工具（要求 Node ≥22.5，零 npm 依赖），用于在浏览器查看服务器当前状态：实时日志、监听端口与连接、CPU/内存/磁盘/网络、进程列表及 SQLite 数据库信息。它默认只读、监听 127.0.0.1，非回环绑定必须携带 token。适合自托管与家用服务器使用者临时或长期查看主机状态；可通过 systemd、Docker、npm 全局安装等方式部署。",
+   "highlights": [
+    "单文件零依赖运行，支持 npm、GitHub Packages、GHCR/Docker 镜像（linux/amd64 与 arm64）及 systemd 打包安装",
+    "日志视图支持跟踪轮转与截断，解析 JSON 行、logfmt、Docker json-log、nginx 与 syslog 等格式，并可按级别、来源过滤和全文搜索",
+    "Pulse 视图基于固定阈值生成观察列表，提供 CPU、内存、磁盘与网络流量的内存历史 sparkline，并支持 --json 与 /api/snapshot 输出完整快照"
+   ],
+   "use_cases": [
+    "通过 SSH 隧道在远程主机上临时查看日志、监听端口与资源占用，不安装守护进程或指标数据库",
+    "以只读方式检查 SQLite 数据库文件的表结构、行数与 WAL 大小（行数最多每 30 秒刷新一次）",
+    "在 BusyBox 等缺少完整 ps 列集的主机上以降级列表方式查看内存占用最高的进程"
+   ]
+  },
+  "sha": "34577bf2ad7c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e33c68062f99": {
+  "identity": {
+   "one_liner": "TikVolt，一个仅保留名称的开源仓库",
+   "review": "该仓库 README 目前仅包含项目名称 TikVolt，未提供功能说明、目标用户、安装或运行方式。除名称与仓库结构外暂无可验证信息，具体用途需待项目补充文档后确认。",
+   "highlights": [
+    "README 仅包含项目名称一行",
+    "暂无可验证的功能或使用说明"
+   ],
+   "use_cases": [
+    "暂无法从现有文档确定适用场景"
+   ]
+  },
+  "sha": "e33c68062f99",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

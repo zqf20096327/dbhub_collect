@@ -4101,5 +4101,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f2e27f81d037": {
+  "identity": {
+   "one_liner": "面向 AI agent 开发的订阅商务引擎，以 TypeScript 包运行于 Node.js 与 PostgreSQL。",
+   "review": "OpenLup 是一套运行在 Node.js 与 PostgreSQL 上的 TypeScript 商务引擎包，提供结账、订阅、续费、催收、履约、目录定价与税务等模块，面向使用编码 agent 的开发者、代理商、SaaS 与订阅制实物商品品牌。应用通过端口注入选择服务，采用显式领域边界、类型化端口与可执行契约检查；starter 仅支持测试支付，未声明法律或税务合规，无服务级协议。",
+   "highlights": [
+    "提供订阅激活、按冻结条款自动续费、支付重试阶梯、催收与挽回链接及暂停/跳过/恢复等自助操作",
+    "结账由服务端生成总额报价，支持游客结账，所有拒绝返回稳定的机器可读错误码",
+    "包含 openlup-context 代理工具（搜索、升级影响分析、doctor、MCP 服务器）与 openlup settings/recipe 命令"
+   ],
+   "use_cases": [
+    "由编码 agent 在自有仓库中搭建订阅制 D2C 商店（消耗品、续订、订阅盒）",
+    "SaaS 产品在应用内集成结账、订单与发票能力",
+    "使用测试支付本地运行演示商店以评估引擎行为"
+   ]
+  },
+  "sha": "f2e27f81d037",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e046d1d11468": {
+  "identity": {
+   "one_liner": "自托管跑步训练服务器，内置 MCP 端点，配合 Loopback iOS 应用同步 Apple Health 数据并下发结构化训练到 Apple Watch。",
+   "review": "该仓库是 Loopback 跑步应用的服务端，基于 FastAPI、PostgreSQL 和 React 构建，通过 Docker Compose 启动。它提供训练数据 API、Web 仪表盘和内置的 MCP 端点，供 Claude、ChatGPT 等助手读取训练/睡眠/恢复数据并生成结构化训练计划。需注意它只是系统一半：没有配套 iOS 应用（App Store 或源码构建）时，无每日健康数据、也无法将训练推送到 Apple Watch，仅能通过文件导入数据。技术内部名为 training-api。",
+   "highlights": [
+    "内置 /mcp 端点，AI 助手经 OAuth 或 token 连接，可查询训练数据、创建训练与计划、关联健康指标",
+    "支持从 FIT/GPX 文件批量导入训练（含去重），并提供最佳成绩、训练负荷、计划回顾等分析端点",
+    "通过待办队列管理 Apple Watch 上的结构化训练（区间、热身、配速提醒），可编辑或删除已同步的训练"
+   ],
+   "use_cases": [
+    "自托管个人跑步训练数据，并让 Claude/ChatGPT 作为教练读取数据、生成计划并下发到 Apple Watch",
+    "从 Garmin、Strava 等平台导出 FIT/GPX 文件，集中存储并分析训练数据",
+    "家庭实验室或 Railway/Render 上部署多用户训练服务，管理员管理用户、令牌与备份监控"
+   ]
+  },
+  "sha": "e046d1d11468",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fbbf37c3bfbc": {
+  "identity": {
+   "one_liner": "本地优先的授权安全测试 AI 工作区，会话内管理多任务与人工审批",
+   "review": "Screwllum 是一个用于授权安全测试的本地 AI 工作区：在一个会话中管理多个测试任务，由 Pi Engine、Planner 和 Worker 分层协作，操作需经执行审批，证据按 SHA-256 存储并支持报告多版本管理。支持 OpenAI 兼容协议、Anthropic Messages 和 Ollama 模型接入，数据保存在本机 SQLite。Web 服务无登录鉴权与 TLS，仅限单人本机可信环境使用。",
+   "highlights": [
+    "单会话多任务管理，每个任务含独立预算、证据与报告版本，操作可经人工审批",
+    "支持 OpenAI 兼容协议、OpenAI Responses、Anthropic Messages 与 Ollama，可按角色分配不同模型",
+    "数据本地存储于 SQLite（含会话、审批、证据、报告），支持 Docker Compose 一键部署"
+   ],
+   "use_cases": [
+    "在授权、可信、隔离的实验环境中运行安全测试任务并跟踪审批进度",
+    "本机管理多个测试任务、复核 AI 发现证据并下载 Markdown/JSON 版本报告",
+    "通过 Docker Compose 或 Node.js 从源码部署单人使用的本地工作区"
+   ]
+  },
+  "sha": "fbbf37c3bfbc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef6c4118c88b": {
+  "identity": {
+   "one_liner": "基于 SQLite 单文件的 Rust 实现 AI 智能体本地记忆引擎",
+   "review": "hindsight-rs 是一个用 Rust 编写的 AI 智能体记忆引擎，受 Hindsight 启发，将事实、经验、观察与心智模型存入单个 SQLite 文件。它提供 CLI、Rust 库、REST API 和 MCP stdio 四种接口，可通过离线哈希嵌入或 OpenAI 兼容 API 完成语义检索。适合需要在本地运行、无外部数据库依赖的智能体记忆场景。",
+   "highlights": [
+    "TEMPR 四路混合检索：稠密语义、SQLite FTS5 BM25、实体图多跳激活、时间窗口/近因，经 Reciprocal Rank Fusion（k=60）融合并按 token 预算重排",
+    "支持离线运行：内置 LocalHashEmbedder 与 HeuristicLlm，无需 Python、Postgres 或 API 密钥；可选接入 OpenAI 兼容端点",
+    "提供 CLI、可嵌入 Rust 库、内嵌 REST 服务器和 MCP stdio JSON-RPC 服务器，共享同一引擎与数据库；内存库间相互隔离，含巩固机制与可刷新的心智模型"
+   ],
+   "use_cases": [
+    "为 Claude Desktop、Cursor 等 MCP 客户端配置本地长期记忆",
+    "离线或无外部服务环境下为智能体持久化事实与经验",
+    "通过 REST API 或 Rust 库将记忆能力嵌入自有应用"
+   ]
+  },
+  "sha": "ef6c4118c88b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3954,5 +3954,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5e2f00a770a7": {
+  "identity": {
+   "one_liner": "针对 AI 逆向工程代理的开源蓝队防御 MCP 服务器与 CLI",
+   "review": "BLA（bla-agents）是一个面向自有软件发布产物的防御性工具，以 MCP 服务器和 CLI 形式提供，用于对抗 AI 逆向代理对 JS/TS、Electron ASAR、WASM、Python、原生二进制、SQLite、GGUF/Safetensors 与 Android DEX 等格式的分析。它通过 audit→protect→verify 流程植入诱饵与预算耗尽机制，支持 Vite/Rollup 等打包器插件。要求 Node.js ^22.23.4 或 >=24，仅限处理自己拥有或获授权的软件。",
+   "highlights": [
+    "提供 CLI 一键 harden 流程（audit→protect→verify）与 --dry-run 预览，支持 JS/TS、ASAR、WASM、SQLite、GGUF/Safetensors、DEX 等格式",
+    "提供 MCP 工具接口（bla_weave_plan、bla_harden、bla_verify 等）供编码代理编排闭环防御流程",
+    "提供 Vite/Rollup/Webpack/esbuild 打包插件，可在构建期处理 JS chunk 并生成 VLQ v3 蜜罐 SourceMap"
+   ],
+   "use_cases": [
+    "需要将业务逻辑发布到用户可控设备的 JS/TS、Electron、WASM 等产物的发布前加固",
+    "通过 Claude Code、Cursor 等支持 MCP 的编码代理自动化执行加固与验证流程",
+    "CI 流水线中在代码签名之前对构建输出做防御处理与完整性校验"
+   ]
+  },
+  "sha": "5e2f00a770a7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94e3b2789c79": {
+  "identity": {
+   "one_liner": "基于 Vue 3 + OpenLayers 的北京绿道 2D WebGIS 可视化平台",
+   "review": "Greenway Companion 的 OpenLayers Lite 版，是一个无需商业 GIS 许可的轻量 2D WebGIS 平台，用于展示北京 17 条主要绿道的路线、详情、全景与实时天气。面向户外活动爱好者、城市规划者和平台管理员，提供绘图量测、评论社区、DeepSeek AI 助手、管理后台及 Capacitor Android 原型。仓库不附带数据，需自行准备 GeoJSON 并导入 PostgreSQL/PostGIS；认证与日志表依赖 Full Edition 的数据库结构。",
+   "highlights": [
+    "提供 OpenLayers 2D 地图、高德瓦片代理、17 条绿道详情页、百度全景与实时天气组件",
+    "内置 GIS 工具集：绘制点线面、长度面积量测、GeoJSON 导入、PNG 导出",
+    "支持 JWT 注册登录、评论审核与敏感词过滤、AI 助手多轮对话日志分析，以及 Capacitor 6 Android 端共享同一后端 API"
+   ],
+   "use_cases": [
+    "浏览与探索北京绿道网络的 2D 地图及逐条绿道详情",
+    "需要绘图、量测、GeoJSON 导入导出等基础 GIS 工具的教学或原型场景",
+    "搭建含评论社区、内容审核和管理后台的绿道类信息平台"
+   ]
+  },
+  "sha": "94e3b2789c79",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8719e76c5bf9": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 PostgreSQL 18 兼容数据库服务器，查询编译为机器码执行。",
+   "review": "pgrust 是用 Rust 重写的 PostgreSQL 18 兼容数据库服务器，面向希望在不更改 SQL、驱动或 ORM 的情况下运行 PostgreSQL 工作负载的用户。它直接读取官方 PostgreSQL 18 镜像写入的数据目录，通过 Docker 镜像分发（linux/amd64），采用 AGPL-3.0 许可证，当前为 beta 版本。关键机制包括编译式查询引擎（计划编译为机器码并缓存）、线程代替进程处理连接、统一内存预算，并内置 pgvector 等扩展及列式压缩表。README 提醒版本为 beta，建议在数据副本上试用并保留备份。",
+   "highlights": [
+    "编译式查询引擎将查询计划编译为机器码并跨会话复用；连接使用线程而非进程，内存由统一预算管理",
+    "兼容 PostgreSQL 18.7，包含该版本全部修复及后续稳定分支的安全修复；每三小时定时检查已发布漏洞并记录 issue",
+    "直接打开官方 PostgreSQL 18 镜像写入的数据目录，无需转储或转换，可来回切换；内置 pgvector、pg_cron、pg_stat_statements 等扩展，支持行存与压缩列式表"
+   ],
+   "use_cases": [
+    "希望以相同 SQL、psql、驱动和 ORM 运行现有 PostgreSQL 18 数据目录，尝试 Rust 重写实现的场景",
+    "需要行存与压缩列式表共存、并使用 pgvector、pg_cron 等 contrib 扩展的分析型工作负载",
+    "愿意在 beta 阶段于数据副本上评估、并自行测量工作负载指令数与内存消耗的团队"
+   ]
+  },
+  "sha": "8719e76c5bf9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

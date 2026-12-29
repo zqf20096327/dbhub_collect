@@ -72096,5 +72096,2930 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "9fb26aea7bb0+2": {
+  "fn": "anyproto/any-store",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "Go Reference",
+     "Go Report Card",
+     "MIT License"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    11,
+    5,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "* **Mongo-style queries** — `$eq/$in/$gt/...`, logical operators, dot-path fields, modifiers (`$set`, `$inc`, ...). Formal semantics in docs/query-filter-contract.md."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    14,
+    12,
+    14
+   ],
+   [
+    "replace",
+    14,
+    19,
+    14,
+    19,
+    [
+     "* **Full-text search** — btree-resident inverted index with BM25 ranking via `$text`: phrases, prefixes, anchored and per-field matching for search-as-you-type. See docs/full-text-search.md.",
+     "* **Vector search** — btree-resident ANN indexes (IVF-SQ, HNSW, brute-force) via `$knn`. See docs/vector-search.md and docs/vector-engine.md.",
+     "* **Aggregation** — MongoDB-style pipelines: shaping (`$match`, `$group`, `$sort`, `$unwind`, `$facet`, ...), computed expressions (arithmetic, conditionals, comparisons, date math), field-to-field `$expr` predicates, primary-key `$lookup` joins, and materialization via `$merge`/`$out` — with planner pushdown. See docs/aggregation.md.",
+     "* **ACID transactions** — snapshot-isolated read transactions, single-writer write transactions. On an operating system's file system, a commit survives a process crash by default and reaches the disk with a later checkpoint, as in SQLite's WAL mode at `synchronous=NORMAL`, and `CommitSync` syncs every commit, the per-commit guarantee; the wasm example's IndexedDB file system gives neither (see Durability).",
+     "* **Multi-process** — SQLite-like contract on Linux and Darwin, amd64 and arm64: any number of OS processes may open, read and write the same database file at any time (WAL + shared-memory index, busy handling, cross-process DDL reconciliation). Other targets run one process at a time (see Multi-process)."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    21,
+    19,
+    21
+   ],
+   [
+    "replace",
+    21,
+    23,
+    21,
+    23,
+    [
+     "* **Streaming iterators** — low-memory scans with a cursor API; AnyEnc arena encoding minimizes GC churn.",
+     "* **Cross-platform** — pure Go, no CGO; builds for every Go target but AIX and Solaris, `js/wasm` and `wasip1` included (see wasm/), with multi-process access on Linux and Darwin, amd64 and arm64."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    45,
+    23,
+    45
+   ],
+   [
+    "replace",
+    45,
+    86,
+    45,
+    46,
+    [
+     "…（41 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    88,
+    46,
+    48
+   ],
+   [
+    "replace",
+    88,
+    89,
+    48,
+    49,
+    [
+     "The full end-to-end example lives in `example/` and the API docs."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    94,
+    49,
+    54
+   ],
+   [
+    "replace",
+    94,
+    95,
+    54,
+    55,
+    [
+     "> **Numbers are float64.** Every number is stored as a float64, as in JSON: integers are exact up to 2^53 (9,007,199,254,740,992) in magnitude, and a larger one, written as a plain integer in JSON or given as a Go integer, becomes the nearest float64, in a document, a filter and an id alike (a JSON number with an exponent can round to another one: query contract, item 18). A filter given as a Go value is encoded as JSON, which takes every integer type, `uintptr` and named types included. An integer id given to `FindId` and the other id calls, or an integer operand of `query.NewComp`, is an `int`, `uint` or sized integer (`int64`, `uint64`, …): a `uintptr`, or a value of a named type such as `type myInt int64`, panics. Two such integers can then be one value, and as ids one document: with a document of id 2^53 in the collection, inserting id 2^53+1 fails with `ErrDocExists`, `UpsertOne` with it replaces that document, and `FindId(2^53+1)` returns it. Store integers that can go past 2^53, such as 64-bit hashes, as strings."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    127,
+    55,
+    87
+   ],
+   [
+    "replace",
+    127,
+    132,
+    87,
+    88,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    146,
+    88,
+    102
+   ],
+   [
+    "replace",
+    146,
+    153,
+    102,
+    103,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    163,
+    103,
+    113
+   ],
+   [
+    "replace",
+    163,
+    186,
+    113,
+    114,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    196,
+    114,
+    124
+   ],
+   [
+    "replace",
+    196,
+    202,
+    124,
+    125,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    204,
+    125,
+    127
+   ],
+   [
+    "replace",
+    204,
+    205,
+    127,
+    128,
+    [
+     "`$match`/`$sort`/`$limit` prefixes are pushed down into the index planner; the rest streams through the pipeline. Expressions compute derived values in `$project`/`$addFields`/`$group` (arithmetic, `$cond`/`$switch`, comparisons, `$dateDiff`-family date math over the first-class dateTime type); `$expr` brings field-to-field predicates into `$match`; `$lookup` resolves object-id relations as primary-key point lookups; `$facet` runs N sub-pipelines over one scan; `$merge`/`$out` materialize results into a collection where they are indexable like any other data. Operator reference and Mongo divergences: docs/aggregation.md."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    210,
+    128,
+    133
+   ],
+   [
+    "replace",
+    210,
+    211,
+    133,
+    134,
+    [
+     "Every other target runs a database in one process at a time, with its WAL index in that process's memory. On Windows and the other Unix systems — FreeBSD and the other BSDs, illumos, and Linux on other architectures, 32-bit ones included — the process that opens the file first holds an exclusive lock on it, and another process's `Open` fails. On `js/wasm`, `wasip1` and Plan 9 any-store takes no lock: it does not stop a second process, or a second browser tab, from opening the file. The file system can: the OPFS file system of the wasm example opens a file through an exclusive sync access handle, which the browser refuses to a second opener. Where the file system does not, the application has to prevent it. AIX and Solaris are not supported: their `syscall` package has no `flock`, and the library does not build there."
+    ]
+   ],
+   [
+    "equal",
+    211,
+    222,
+    134,
+    145
+   ],
+   [
+    "replace",
+    222,
+    223,
+    145,
+    146,
+    [
+     "The IndexedDB file system of the wasm example gives no durability guarantee, with `CommitSync` or without: it keeps each file in memory and stores it in IndexedDB only when the file is synced or closed, and its sync returns before IndexedDB has committed what it stores. A closed tab or a killed worker can lose commits that returned without error, as a power loss can elsewhere."
+    ]
+   ],
+   [
+    "equal",
+    223,
+    230,
+    146,
+    153
+   ],
+   [
+    "replace",
+    230,
+    246,
+    153,
+    154,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    256,
+    154,
+    164
+   ],
+   [
+    "replace",
+    256,
+    257,
+    164,
+    165,
+    [
+     "Conceptually mirrors SQLite's `cksumvfs`, generalized to also surface AEAD failures via the same API."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    262,
+    165,
+    170
+   ],
+   [
+    "replace",
+    262,
+    272,
+    170,
+    171,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    274,
+    171,
+    173
+   ],
+   [
+    "replace",
+    274,
+    275,
+    173,
+    174,
+    [
+     "The page-1 DB header (first 100 bytes) is outside the per-page hash; its invariants are validated separately at open. Full design: docs/btree/specs/integrity.md."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    280,
+    174,
+    179
+   ],
+   [
+    "replace",
+    280,
+    281,
+    179,
+    180,
+    [
+     "|Error|When|"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    282,
+    180,
+    181
+   ],
+   [
+    "replace",
+    282,
+    285,
+    181,
+    184,
+    [
+     "|`ErrHeaderCorrupt`|`Open`: the file header is unusable.|",
+     "|`ErrPageIntegrity`|A page fails its checksum or its AEAD authentication, on the read that meets it.|",
+     "|`ErrQuickCheckFailed`|`Open` after an unclean shutdown (`Durability.Sentinel`): the quick check, or the open's read of the catalog before it, found damage.|"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    314,
+    184,
+    213
+   ],
+   [
+    "replace",
+    314,
+    315,
+    213,
+    214,
+    [
+     "|Error|When|"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    316,
+    214,
+    215
+   ],
+   [
+    "replace",
+    316,
+    319,
+    215,
+    218,
+    [
+     "|`ErrEncryptionKeyRequired`|The file is encrypted and `Config.Encryption` is empty.|",
+     "|`ErrNotEncrypted`|The file is not encrypted and `Config.Encryption` is not empty.|",
+     "|`ErrWrongKey`|`Config.Encryption` does not open the file: another passphrase or key than the file's, or another cipher.|"
+    ]
+   ],
+   [
+    "equal",
+    319,
+    324,
+    218,
+    223
+   ],
+   [
+    "replace",
+    324,
+    325,
+    223,
+    224,
+    [
+     "An independent Go implementation following design conventions from SQLCipher (BSD-3-Clause) — reserved-tail page overhead, the page-1 plaintext-prefix rule, PBKDF2-HMAC-SHA256 key derivation. No SQLCipher code is included; the cryptography is Go-native and uses AEAD rather than SQLCipher's encrypt-then-MAC construction. Not SQLCipher-compatible on disk. See NOTICE.md."
+    ]
+   ],
+   [
+    "equal",
+    325,
+    330,
+    224,
+    229
+   ],
+   [
+    "replace",
+    330,
+    334,
+    229,
+    233,
+    [
+     "|Format|Created by|Opened by|",
+     "|------|----------|---------|",
+     "|5|v2.0.0 – v2.4.x|every v2 release|",
+     "|6|v2.5.0 and later|v2.5.0 and later|"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    341,
+    233,
+    240
+   ],
+   [
+    "replace",
+    341,
+    342,
+    240,
+    241,
+    [
+     "`SchemaFormat` reports the format of an open database, and `CopyToLatestFormat` copies a database into a new file in the latest format. Moving a format 5 database onto format 6 is optional; docs/migration-format-5-to-6.md describes when to do it, what can differ in the copy, and how to put the copy in the old file's place."
+    ]
+   ],
+   [
+    "equal",
+    342,
+    345,
+    241,
+    244
+   ],
+   [
+    "replace",
+    345,
+    350,
+    244,
+    249,
+    [
+     "* **API reference** — pkg.go.dev/github.com/anyproto/any-store/v2",
+     "* **Query semantics** — docs/query-filter-contract.md",
+     "* **Full-text search** — docs/full-text-search.md",
+     "* **Vector search** — docs/vector-search.md, docs/vector-engine.md",
+     "* **Aggregation** — docs/aggregation.md"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    353,
+    249,
+    252
+   ],
+   [
+    "replace",
+    353,
+    367,
+    252,
+    253,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    367,
+    369,
+    253,
+    255
+   ],
+   [
+    "replace",
+    369,
+    370,
+    255,
+    256,
+    [
+     "Any Store is released under the MIT License — see LICENSE.md."
+    ]
+   ],
+   [
+    "equal",
+    370,
+    371,
+    256,
+    257
+   ],
+   [
+    "replace",
+    371,
+    372,
+    257,
+    258,
+    [
+     "The storage engine derives from SQLite (public domain) and follows page-encryption design conventions from SQLCipher (BSD-3-Clause). Neither project's source is included. Attribution and scope: NOTICE.md."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "973df07e4080+2": {
+  "fn": "HUAYUE1024/mi-fitness-mcp-cn",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Mi Fitness MCP Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Mi Fitness MCP "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    11,
+    4,
+    7,
+    [
+     " 把腕间流动的脉搏、深夜合眼的时刻与四季走过的山海，安静地留在自己的电脑里。 ",
+     " 本地优先的小米运动健康数据中枢 · 沉浸式年度报告 · 单端口 Web 仪表盘 · MCP 服务端 ",
+     " 中文文档 · English Documentation"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    20,
+    8,
+    14,
+    [
+     " CI",
+     " PyPI",
+     " Docker",
+     " Python 3.11+",
+     " Release v1.1.2",
+     " MIT License"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    14,
+    15
+   ],
+   [
+    "replace",
+    21,
+    30,
+    15,
+    22,
+    [
+     " 30 秒预览 ·",
+     " 年度健康报告 ·",
+     " Web 仪表盘 ·",
+     " 三步接入 ·",
+     " AI / MCP ·",
+     " 服务器与隐私 ·",
+     " 更新日志"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    22,
+    23
+   ],
+   [
+    "replace",
+    31,
+    32,
+    23,
+    24,
+    [
+     "> **最新正式版 `v1.1.2`**（SQLite v13）：面向多年历史日内活动回填（#17）与高并发运行的全链路对抗审查加固版——修复跨分片跨偏移偷行、全零卡路里单流清零与毒化、分页重复双算、纯距离流丢步数、远古失败冻结增量同步、`touch_api_key_last_used` 事务泄漏与 30 秒事件循环阻塞、导出夏令时乱序、`limit=MAX_SQLITE_LIMIT`/伪造游标 500、覆盖率同步日缺失、睡眠去重输入顺序依赖及云端冷却/Cookie 暂存边界。沿用 **SQLite v13**、零迁移、零新增依赖；从 `v1.0.5–1.0.26` 升级自动原子迁移至 v13（建议升级前停服备份）。支持中国大陆（`cn`）及海外全区域（`de` / `i2` / `ru` / `sg` / `us`）。"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    24,
+    25
+   ],
+   [
+    "replace",
+    33,
+    38,
+    25,
+    26,
+    [
+     " Mi Fitness MCP v1.0.26 年度报告与本地 Web 仪表盘动态预览"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    47,
+    26,
+    35
+   ],
+   [
+    "replace",
+    47,
+    52,
+    35,
+    36,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    54,
+    36,
+    38
+   ],
+   [
+    "replace",
+    54,
+    62,
+    38,
+    44,
+    [
+     "|你想怎么用|推荐入口|说明|",
+     "|---|---|---|",
+     "|**年度回顾 · 仪表盘 · 永久备份**|`annual` · `dashboard` · `export`|本地 SQLite 落盘 8 类数据 + 日内活动明细，断网照常看报告、查图表、导出 CSV/JSON|",
+     "|**本地 AI 助手**（Claude / Cursor / Codex）|`serve --agent` 或 `serve`|默认 6 工具严格只读（`mode=ro`）；完整模式 26 工具含日内活动明细、年度报告导出与同步|",
+     "|**云端轻聊 Agent**（Dot / Muse / Grok Bot）|`brief` · 网页「给 Agent」|生成精简、可审阅的文字或 `mi-fitness.brief.v1` JSON 摘要后粘贴|",
+     "|**NAS / Linux 自托管**|Docker Compose + 可信反代|内置 AES-256-GCM 加密凭据库与 HTTPS 反向代理引导|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    67,
+    44,
+    49
+   ],
+   [
+    "replace",
+    67,
+    72,
+    49,
+    52,
+    [
+     " 年度健康报告 · 月色液态玻璃封面",
+     " 年度健康报告 · 24 小时作息钟与睡眠分期",
+     " 年度健康报告 · 晨雾素笺玻璃与年度人格"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    77,
+    52,
+    57
+   ],
+   [
+    "replace",
+    77,
+    86,
+    57,
+    66,
+    [
+     "|章节|真实挖掘内容|视觉呈现与统计边界|",
+     "|---|---|---|",
+     "|**序章 · 岁序留痕**|全年记录日、起止区间、可用维度与时区注脚|液态玻璃封面 + 记录覆盖环，支持当年进行中与稀疏数据自然降级|",
+     "|**第一章 · 步履山河**|总步数、累计里程、最远一日、连续达标与 7 日星期节律|12 月交互柱图（支持触控与方向键）+ 星期节律 + 53×7 时光热力图|",
+     "|**第二章 · 夜色与梦境**|累计安眠小时、平均入睡/醒来、最晚合眼夜、最早迎晨日、连续 ≥7h 好眠、周末补觉与分期占比|24 小时作息钟 SVG + 18:00–06:59 入睡分布 + 按醒来日去重的主睡眠口径|",
+     "|**第三章 · 炽热时刻**|专项运动次数、时长、偏爱项目、偏爱时段、最佳月份与最久奔赴|12 月运动脉冲 + 项目偏好横条，区分已确认零运动与未同步空窗|",
+     "|**第四章 · 脉搏与呼吸**|实测静息心率（有效日等权）、最低静息日、最从容之月、最高心跳、压力分布、血氧与体重轨迹|月度静息脉搏曲线（缺测月断开不插值）+ 心率强度织带 + 压力三段光带|",
+     "|**第五章 · 四季与拾遗**|春夏秋冬四季实测剖面（步数、睡眠、运动与静息脉搏）+ 2–6 枚真实日期签|四季液态玻璃象限 + 信笺票根排版，每一张皆出自本机真实记录|",
+     "|**终章 · 年度健康人格**|由真实多维指标透明推导的 **8 类年度健康人格**、诗意短句与可核验依据|专属人格色氛围 + 几何矢量徽章 + 一键本地绘制 `1080 × 1920` 纪念海报 PNG / 打印 PDF|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    89,
+    66,
+    69
+   ],
+   [
+    "replace",
+    89,
+    95,
+    69,
+    75,
+    [
+     "|人格|岁末注脚|人格|岁末注脚|",
+     "|---|---|---|---|",
+     "|**守夜观星人**|*在城市熄灯之后，替自己留着一段安静的余白*|**深海好眠家**|*懂得在夜色深处松开白日的弦，让醒来轻盈如初*|",
+     "|**逐晨行者**|*习惯在微光里启程，把一年走成匀净的节拍*|**静水守心人**|*外界喧嚣流转，你的脉搏却始终像微风拂过的深潭*|",
+     "|**踏风远行者**|*用一次次心跳的起伏，丈量四季的风与远方*|**四季律动者**|*有张有弛，顺时而动，与身体温和相伴的一年*|",
+     "|**丈量大地的人**|*不急于奔跑，却一步一印，把街巷走成了版图*|**初光记录者**|*长卷才刚刚落笔，已留下的每一页都值得珍藏*|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    109,
+    75,
+    89
+   ],
+   [
+    "replace",
+    109,
+    111,
+    89,
+    90,
+    [
+     " 展开：年度报告交互操作、读数口径与缺测边界 "
+    ]
+   ],
+   [
+    "equal",
+    111,
+    118,
+    90,
+    97
+   ],
+   [
+    "delete",
+    118,
+    122,
+    97,
+    97
+   ],
+   [
+    "equal",
+    122,
+    126,
+    97,
+    101
+   ],
+   [
+    "replace",
+    126,
+    131,
+    101,
+    104,
+    [
+     " 健康总览",
+     " 睡眠分期",
+     " 健康洞察与年度报告"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    136,
+    104,
+    109
+   ],
+   [
+    "replace",
+    136,
+    141,
+    109,
+    114,
+    [
+     "|入口|地址|",
+     "|---|---|",
+     "|Web 仪表盘（含「洞察 → 年度健康报告」）|`http://127.0.0.1:8321/`|",
+     "|REST API（直连本地 SQLite，无代理跳转）|`http://127.0.0.1:8321/api/overview` · `/api/activity-samples` · `/api/annual-report` 等|",
+     "|交互式 OpenAPI 文档|`http://127.0.0.1:8321/docs`|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    146,
+    114,
+    119
+   ],
+   [
+    "replace",
+    146,
+    148,
+    119,
+    120,
+    [
+     " 展开：统计口径、智能补缺、SQLite v13 离线维护与升级指南 "
+    ]
+   ],
+   [
+    "equal",
+    148,
+    150,
+    120,
+    122
+   ],
+   [
+    "replace",
+    150,
+    151,
+    122,
+    123,
+    [
+     "- **日内步数与热量明细（#17）**：同步 `daily_activity` 时自动按 30 分钟桶对手机/手环多源 `sid` 去重并持久化分钟级记录到 `activity_samples` 表（`SUM` 与 `daily_activity` 严格一致，零额外云端请求）；支持 `GET /api/activity-samples?granularity=30m|hour|minute`、MCP `query_activity_samples` 与 `export --type activity_samples`。"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    162,
+    123,
+    134
+   ],
+   [
+    "delete",
+    162,
+    166,
+    134,
+    134
+   ],
+   [
+    "equal",
+    166,
+    174,
+    134,
+    142
+   ],
+   [
+    "replace",
+    174,
+    180,
+    142,
+    143,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    196,
+    143,
+    159
+   ],
+   [
+    "replace",
+    196,
+    197,
+    159,
+    160,
+    [
+     "1. 在 UTF-8 / ANSI 交互终端中执行（SSH 请分配 TTY：`ssh -t`）。无桌面 Linux 服务器请先配置 `MI_FITNESS_SECRET_KEY_FILE`（见下方无桌面凭据库与反代配置），已有主密钥切勿覆盖。"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    207,
+    160,
+    170
+   ],
+   [
+    "replace",
+    207,
+    209,
+    170,
+    171,
+    [
+     " 展开：静态密钥模式、代理兼容扫码、二次验证与认证边界说明 "
+    ]
+   ],
+   [
+    "equal",
+    209,
+    218,
+    171,
+    180
+   ],
+   [
+    "replace",
+    218,
+    219,
+    180,
+    181,
+    [
+     "- **代理兼容扫码与 SOCKS**：内置 HTTPX SOCKS 支持，代理配置有误不会静默直连。遇到 `dc=ak` 等无法确认区域的票据时，Web 勾选「代理兼容扫码」或调用 `POST /api/auth/qr/start?region=cn&allow_unconfirmed_region=true` 并在扫码后核验会话与账号一致。"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    222,
+    181,
+    184
+   ],
+   [
+    "delete",
+    222,
+    224,
+    184,
+    184
+   ],
+   [
+    "equal",
+    224,
+    235,
+    184,
+    195
+   ],
+   [
+    "delete",
+    235,
+    237,
+    195,
+    195
+   ],
+   [
+    "equal",
+    237,
+    253,
+    195,
+    211
+   ],
+   [
+    "replace",
+    253,
+    258,
+    211,
+    216,
+    [
+     "|运行模式 / 客户端|开放能力|适用场景|",
+     "|---|---|---|",
+     "|**只读 Agent 模式** `serve --agent`（默认推荐）|**6** 只读分析工具 + **5** 提示词；`mode=ro` 不碰云凭据（可选 `--allow-recent-sync` 加第 7 个受限同步工具 `sync_recent`）|Claude Desktop / Cursor / Codex 日常健康问答|",
+     "|**完整模式** `serve`|**26** 工具（含 `query_activity_samples` 日内明细、`get_annual_report` 离线导出、原始明细、个人纪录与云同步）+ **5** 提示词|需要查询分钟/30分钟活动明细、导出年度报告 HTML 或由 AI 触发同步（勿与 `--agent` 同时挂载）|",
+     "|**云端 Agent**（Dot / Muse / Grok Bot）|`mi-fitness-mcp brief` 或网页「洞察 → 给 Agent」|手机或网页端粘贴审阅后的精简文本 / JSON 摘要|"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    261,
+    216,
+    219
+   ],
+   [
+    "replace",
+    261,
+    262,
+    219,
+    220,
+    [
+     "在客户端的 `mcpServers` 中任选一种配置（演示配置见 mcp-server-config.example.json，真实只读配置见 mcp-server-config.local.example.json；GUI 客户端若找不到命令，可将 `command` 改为 `uvx` 并配 `[\"mi-fitness-mcp\", \"serve\", \"--agent\"]`）："
+    ]
+   ],
+   [
+    "equal",
+    262,
+    267,
+    220,
+    225
+   ],
+   [
+    "replace",
+    267,
+    273,
+    225,
+    226,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    279,
+    226,
+    232
+   ],
+   [
+    "replace",
+    279,
+    285,
+    232,
+    233,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    295,
+    233,
+    243
+   ],
+   [
+    "replace",
+    295,
+    297,
+    243,
+    244,
+    [
+     " 展开：只读 6 工具清单、5 个内置提示词、个人基线偏离门槛与 <code>sync_recent</code> 细则 "
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    244,
+    245
+   ],
+   [
+    "replace",
+    298,
+    306,
+    245,
+    253,
+    [
+     "|只读工具|典型用途|",
+     "|---|---|",
+     "|`get_health_context`|一次调用汇总多指标当前值、上期对比与 30/90 天基线（支持 `compare=\"none\"`、`include_baseline`、`sleep_scope=\"total\"`）|",
+     "|`get_data_coverage`|查看覆盖区间、逐日同步凭据状态（`complete`/`partial`/`unknown`/`future`）、字段非空数及进程 `runtime.build_commit`|",
+     "|`get_period_report`|自定义区间与等长上期对照（Agent 图表限 31 天，支持 `compare=\"none\"`）|",
+     "|`query_metric_series`|16 项指标按日 / 周 / 月时间序列（Agent 限 31 日 / 104 周 / 60 月，长区间用 `detail=\"summary\"`）|",
+     "|`get_personal_insights`|指定日与此前 30/90 天基线差及历史配对相关性（描述性关联，不代表因果）|",
+     "|`get_anomalies`|1–31 天相对个人基线的显著偏离筛选（非临床标准：步数降 ≥40%、主睡眠 ±20% 且 ≥45m、静息心率升 ≥8% 或 ≥5 bpm、血氧降 ≥2 百分点、压力升 ≥10 分、体重 ±2%，需 2 天同向或 1.5 倍大幅偏离）|"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    310,
+    253,
+    257
+   ],
+   [
+    "delete",
+    310,
+    314,
+    257,
+    257
+   ],
+   [
+    "equal",
+    314,
+    328,
+    257,
+    271
+   ],
+   [
+    "replace",
+    328,
+    329,
+    271,
+    272,
+    [
+     "3. **社区接口变更响应**：如遇区域登录或协议变动，可通过 小米接口变更模板 反馈脱敏信息。"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    332,
+    272,
+    275
+   ],
+   [
+    "replace",
+    332,
+    333,
+    275,
+    276,
+    [
+     "无桌面环境（无系统 keyring）通过主密钥环境变量即可启用 **AES-256-GCM + Scrypt 本地加密凭据库**（`secrets.enc`，`0600` 权限，绝不明文落盘）。克隆本仓库后（或将 docker-compose.yml 中的 `image: ghcr.io/huayue1024/mi-fitness-mcp-cn:latest` 取消注释以直接拉取预构建镜像）执行："
+    ]
+   ],
+   [
+    "equal",
+    333,
+    338,
+    276,
+    281
+   ],
+   [
+    "replace",
+    338,
+    343,
+    281,
+    282,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    347,
+    282,
+    286
+   ],
+   [
+    "replace",
+    347,
+    348,
+    286,
+    287,
+    [
+     "通过 HTTPS 域名访问并扫码时，若 `POST /api/auth/qr/start` 返回 **`403 Origin not allowed`**（#15），说明来源校验在向小米取票前拦截了请求。仅本机使用请访问终端打印的回环地址；需要域名反代时，可在仪表盘 **「接入 → HTTPS 反代配置向导」** 一键复制当前地址配置："
+    ]
+   ],
+   [
+    "equal",
+    348,
+    357,
+    287,
+    296
+   ],
+   [
+    "replace",
+    357,
+    359,
+    296,
+    297,
+    [
+     " 展开：Nginx 反代示例、<code>--env-file</code> 复用与无桌面 Linux <code>keyrings.alt</code> 凭据库配置 "
+    ]
+   ],
+   [
+    "equal",
+    359,
+    365,
+    297,
+    303
+   ],
+   [
+    "replace",
+    365,
+    368,
+    303,
+    306,
+    [
+     " - 仅全新安装生成一次主密钥：`(umask 077; set -C; openssl rand -hex 32 > \"$HOME/.mi-fitness-master\")`（已有主密钥请复用，勿覆盖）。",
+     " - 在环境文件中追加 `MI_FITNESS_SECRET_KEY_FILE=/home/你的服务账号/.mi-fitness-master`（Windows 路径建议用正斜杠），并与数据卷分开备份。更换凭据后端不会自动搬迁原有登录。",
+     "3. **HTTPS 虚拟主机 Nginx 示例**（请确保服务监听在仅反代可达的隔离回环/内网端口，切勿开启 `MI_FITNESS_TRUST_LOOPBACK=1`；更多变量见 .env.example）："
+    ]
+   ],
+   [
+    "equal",
+    368,
+    375,
+    306,
+    313
+   ],
+   [
+    "replace",
+    375,
+    378,
+    313,
+    314,
+    [
+     " 代理必须**覆盖**单个 `X-Forwarded-Proto: https`，且 `MI_FITNESS_ADMIN_PROXY_IPS` 填写应用实际看到的代理对端 IP。"
+    ]
+   ],
+   [
+    "equal",
+    378,
+    381,
+    314,
+    317
+   ],
+   [
+    "replace",
+    381,
+    383,
+    317,
+    319,
+    [
+     "- **零第三方上报**：不主动向任何第三方发送健康数据；年度报告单文件 HTML 与海报 PNG 均在本地绘制，无外链、无遥测。使用 MCP 或粘贴摘要时，所选结果将由你的 AI 客户端发送至其模型服务（详见 docs/PRIVACY.md）。",
+     "- **纵深安全边界**：桌面端使用系统 keyring（DPAPI / Keychain / Secret Service），无头环境走 AES-256-GCM 加密库；默认仅绑定 `127.0.0.1`，开启 Host 白名单、严格同源与 CSP。安全漏洞请通过 SECURITY.md 私密上报。"
+    ]
+   ],
+   [
+    "equal",
+    383,
+    388,
+    319,
+    324
+   ],
+   [
+    "replace",
+    388,
+    389,
+    324,
+    325,
+    [
+     "- **延伸文档**：架构与性能 · 隐私与出站审计 · 更新日志 · 贡献指南"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    390,
+    325,
+    326
+   ],
+   [
+    "replace",
+    390,
+    396,
+    326,
+    328,
+    [
+     " 本项目与小米公司无关，云端拉取接口为社区逆向成果，请仅用于读取与回顾你自己的个人健康数据。 ",
+     " MIT License · 早期源自 kubulashvili/mi-fitness-mcp，现由 @HUAYUE1024 独立演进并持续维护。"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "ea5a0166e45b+2": {
+  "fn": "MaximusPrime/ClipBoardPrime",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "ClipBoardPrime logo"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " # ClipBoardPrime"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     " **A fast, private, and keyboard-friendly clipboard manager for Windows.**"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     " Store clipboard history locally, find past content instantly, paste it into the active window, and turn frequently used items into organized notes."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    13,
+    [
+     " Version",
+     " Electron",
+     " Platform",
+     " Windows CI",
+     " License"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    13,
+    14
+   ],
+   [
+    "replace",
+    10,
+    15,
+    14,
+    15,
+    [
+     " Download for Windows · Release notes · Features · Security · Installation · Development · Contributing"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    23,
+    16,
+    17,
+    [
+     " ClipBoardPrime compact clipboard history with search, filters, and keyboard focus"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    88,
+    17,
+    82
+   ],
+   [
+    "replace",
+    88,
+    89,
+    82,
+    83,
+    [
+     "|Protection|Implementation|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    83,
+    84
+   ],
+   [
+    "replace",
+    90,
+    99,
+    84,
+    93,
+    [
+     "|Renderer isolation|Electron sandbox, context isolation, and disabled Node.js integration|",
+     "|IPC boundary|Explicitly allowlisted preload API and validated main-process inputs|",
+     "|Sensitive content|Optional detection, masking, and AES-256-GCM encryption of detected sensitive text|",
+     "|Encryption key|Protected using Electron `safeStorage`, backed by the operating-system account|",
+     "|Portable backups|Password-protected `.cpbackup` files using AES-256-GCM and scrypt key derivation|",
+     "|Database queries|Parameterized SQLite prepared statements|",
+     "|Local images|Restricted `local-file` protocol with normalized path-boundary validation|",
+     "|External links|Limited to `https:` and `mailto:` protocols|",
+     "|Import safety|Backup structure validation, duplicate detection, and category ID remapping|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    113,
+    93,
+    107
+   ],
+   [
+    "replace",
+    113,
+    143,
+    107,
+    121,
+    [
+     " Compact clipboard history ",
+     " Compact clipboard history with filters and focused card",
+     "",
+     " Organized notes ",
+     " Notes workspace with categories and compact note cards",
+     "",
+     " Guided first-run setup ",
+     " ClipBoardPrime welcome screen describing core capabilities",
+     "",
+     " Live personalization ",
+     " Onboarding preferences for language, theme, startup screen, and Windows startup",
+     "",
+     " Clear application settings ",
+     " General settings with appearance and behavior controls"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    146,
+    121,
+    124
+   ],
+   [
+    "replace",
+    146,
+    147,
+    124,
+    125,
+    [
+     "|Control|Action|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    125,
+    126
+   ],
+   [
+    "replace",
+    148,
+    164,
+    126,
+    142,
+    [
+     "|`Ctrl + Shift + V`|Show or hide ClipBoardPrime; customizable in Settings|",
+     "|`Ctrl + Shift + N`|Show or hide Notes|",
+     "|`Ctrl + click` / `Shift + click`|Toggle a card or extend a selection|",
+     "|`Ctrl + A` in selection mode|Select all results matching the current filters|",
+     "|`Ctrl + 1` / `Ctrl + 2`|Switch directly to Clipboard / Notes|",
+     "|`Ctrl + Shift + M`|Toggle between Clipboard and Notes|",
+     "|`Ctrl + F`|Focus search in the active screen|",
+     "|`↑` / `↓`|Navigate clipboard or note cards|",
+     "|`Home` / `End`|Jump to the first or last card|",
+     "|`Enter`|Paste the selected text item into the active window|",
+     "|`Space`|Run the configured clipboard action; open note details|",
+     "|`C` / `P` / `F` / `Delete`|Copy, pin, favorite, or delete the focused card|",
+     "|`N` (Clipboard)|Save the focused clipboard item as a note|",
+     "|`E` (Notes)|Edit the focused note|",
+     "|Double-click|Paste a compatible clipboard item|",
+     "|`Escape`|Close the active dialog or leave selection mode|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    167,
+    142,
+    145
+   ],
+   [
+    "replace",
+    167,
+    168,
+    145,
+    146,
+    [
+     "Download the installer or portable executable from the project’s GitHub Releases page."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    146,
+    147
+   ],
+   [
+    "replace",
+    169,
+    170,
+    147,
+    148,
+    [
+     "|Distribution|Behavior|"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    148,
+    149
+   ],
+   [
+    "replace",
+    171,
+    173,
+    149,
+    151,
+    [
+     "|`ClipBoardPrime.Setup.Recommended.<version>.exe`|Recommended Windows installation with an optional install directory|",
+     "|`ClipBoardPrime.Portable.<version>.exe`|Keeps application data in the adjacent `data` directory|"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    174,
+    151,
+    152
+   ],
+   [
+    "replace",
+    174,
+    175,
+    152,
+    153,
+    [
+     "The Windows executables are unsigned. Compare the downloaded file’s SHA-256 hash with the release checksums before opening it."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    178,
+    153,
+    156
+   ],
+   [
+    "replace",
+    178,
+    179,
+    156,
+    157,
+    [
+     "**Using 1.0.6 or earlier?** Download your edition from GitHub Releases and exit ClipBoardPrime from the system tray. Install this update manually once. Back up important data first."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    221,
+    157,
+    199
+   ],
+   [
+    "replace",
+    221,
+    222,
+    199,
+    200,
+    [
+     "|Command|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    200,
+    201
+   ],
+   [
+    "replace",
+    223,
+    231,
+    201,
+    209,
+    [
+     "|`npm start`|Start the packaged-style application|",
+     "|`npm run dev`|Start in development mode with DevTools|",
+     "|`npm run check`|Validate JavaScript syntax|",
+     "|`npm test`|Run automated tests using Electron’s Node runtime|",
+     "|`npm run test:e2e`|Exercise onboarding, themes, window recovery, and workspace switching in Electron|",
+     "|`npm run test:updater`|Verify Windows helper handoff with a local test executable for each edition|",
+     "|`npm run build`|Build Windows installer and portable packages|",
+     "|`npm run rebuild`|Rebuild native dependencies for Electron|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    238,
+    209,
+    216
+   ],
+   [
+    "replace",
+    238,
+    246,
+    216,
+    217,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    263,
+    217,
+    234
+   ],
+   [
+    "replace",
+    263,
+    264,
+    234,
+    235,
+    [
+     "See release verification for tested scenarios, package checks, and manual checks still outstanding."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    275,
+    235,
+    246
+   ],
+   [
+    "replace",
+    275,
+    280,
+    246,
+    247,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    281,
+    247,
+    248
+   ],
+   [
+    "replace",
+    281,
+    284,
+    248,
+    249,
+    [
+     "ClipBoardPrime is licensed under the GNU General Public License v3.0."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    286,
+    249,
+    251
+   ],
+   [
+    "replace",
+    286,
+    287,
+    251,
+    252,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    288,
+    252,
+    253
+   ],
+   [
+    "replace",
+    288,
+    295,
+    253,
+    260,
+    [
+     "|**Developer**|Maximus Prime|",
+     "|**Studio**|Maximus Prime Software|",
+     "|**Website**|maximusprimesoftware.pages.dev|",
+     "|**Product page**|ClipBoardPrime|",
+     "|**Studio email**|maximusprimesoftware@gmail.com|",
+     "|**GitHub**|@MaximusPrime|",
+     "|**Repository**|MaximusPrime/ClipBoardPrime|"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    260,
+    261
+   ],
+   [
+    "replace",
+    296,
+    297,
+    261,
+    265,
+    [
+     " Maximus Prime Software ",
+     " <a href=\"https://maximusprimesoftware.pages.dev/\">",
+     " Maximus Prime Software brand logo",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    265,
+    266
+   ],
+   [
+    "replace",
+    298,
+    310,
+    266,
+    270,
+    [
+     " Designed and developed by Maximus Prime Software. ",
+     " Private by design. Built for productive Windows workflows. ",
+     " maximusprimesoftware.pages.dev ·",
+     " @MaximusPrime"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "23da75f65a61+2": {
+  "fn": "mozap01/localcpa",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "delete",
+    0,
+    3,
+    0,
+    0
+   ],
+   [
+    "equal",
+    3,
+    11,
+    0,
+    8
+   ],
+   [
+    "replace",
+    11,
+    14,
+    8,
+    9,
+    [
+     "Download for Windows or Mac (Free)-065f46?style=for-the-badge)"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    20,
+    9,
+    15
+   ],
+   [
+    "replace",
+    20,
+    21,
+    15,
+    16,
+    [
+     "> 2. **Install & first launch:** **Mac** builds are Developer ID signed and Apple-notarized — open the `.dmg`, drag **LocalCPA** into **Applications**, and open it from there. **Windows** installers are not code-signed yet, so a one-time SmartScreen prompt (*\"Windows protected your PC\"* → **More info → Run anyway**) is expected. Step-by-step help: Troubleshooting First Launch."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    25,
+    16,
+    20
+   ],
+   [
+    "replace",
+    25,
+    26,
+    20,
+    21,
+    [
+     "> **If you can run commands (Claude Code, Cursor, Codex, Windsurf):** if the user wants to explore LocalCPA with you right in chat, go for it — spin up the fake **Apex Plumbing Demo** or synthetic sample data (or work on real books per their firm's policy)! For non-technical CPAs who just want an installer, point them to the desktop app above — see For Developers & AI Agents."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    21,
+    24
+   ],
+   [
+    "replace",
+    29,
+    30,
+    24,
+    25,
+    [
+     "1. **Download** from the Releases page (no GitHub account needed) → scroll down to **Assets**:"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    25,
+    26
+   ],
+   [
+    "replace",
+    31,
+    36,
+    26,
+    31,
+    [
+     "|Your computer|Click this file|",
+     "|---|---|",
+     "|Windows 10 / 11|`LocalCPA-Setup-<version>-win64.exe`|",
+     "|Mac with Apple chip (M1 or newer)|`LocalCPA-<version>-macos-arm64.dmg`|",
+     "|Mac with Intel processor|`LocalCPA-<version>-macos-x86_64.dmg`|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    31,
+    32
+   ],
+   [
+    "replace",
+    37,
+    39,
+    32,
+    34,
+    [
+     " *Ignore \"Source code\" and the `-portable.zip` file (for IT admins). Not sure which Mac you have? Apple menu → **About This Mac** — see Troubleshooting First Launch.*",
+     "2. **Install & open.** **Mac (Apple-notarized):** open the `.dmg`, drag **LocalCPA** into **Applications**, then open it from Applications (or install with `brew install --cask mozap01/tap/localcpa`). **Windows:** run the installer (no admin password needed). If you see *\"Windows protected your PC\"* → click **More info → Run anyway** (why does Windows show this?)."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    34,
+    35
+   ],
+   [
+    "replace",
+    40,
+    42,
+    35,
+    37,
+    [
+     " - **Option A — Explore with Claude Desktop (1-click connect):** Install the Claude Desktop app and open LocalCPA → **Setup & Connections → Connect Claude Desktop**, fully quit & reopen Claude Desktop, and chat with Claude about the fake **Apex Plumbing Demo** (or your own / policy-approved books) while LocalCPA handles the exact cent-for-cent math and Excel exports.",
+     " - **Option B — Use LocalCPA on its own (100% offline, no AI needed):** Click **`Load Sample Client (Apex Plumbing Demo)`** right inside the app to try the review cards, `$0.00` tie-outs, tax lead sheets, and Excel workpaper binder with Wi-Fi turned off."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    37,
+    38
+   ],
+   [
+    "replace",
+    43,
+    44,
+    38,
+    39,
+    [
+     "**Is my client data safe?** LocalCPA on its own never sends anything over the internet — it works with Wi-Fi turned off, and client files stay in a private folder on your computer. Exploring with Claude on the built-in **Apex Plumbing Demo** (or dummy data) involves zero real client data; for live client files, follow your firm's AI policy (see Privacy & IRC § 7216)."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    39,
+    40
+   ],
+   [
+    "replace",
+    45,
+    48,
+    40,
+    41,
+    [
+     " Plain-English guide: CPA Firm Quickstart · Developers & AI agents: command line & agent setup "
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    41,
+    44
+   ],
+   [
+    "replace",
+    51,
+    58,
+    44,
+    45,
+    [
+     " 72-Second Explainer (with audio) · Zero cloud egress · Exact integer-cent math · <code>12/12 (100%)</code> local Qwen4 benchmark · Zero-Screen Grok Bot MCP "
+    ]
+   ],
+   [
+    "equal",
+    58,
+    70,
+    45,
+    57
+   ],
+   [
+    "delete",
+    70,
+    72,
+    57,
+    57
+   ],
+   [
+    "equal",
+    72,
+    74,
+    57,
+    59
+   ],
+   [
+    "replace",
+    74,
+    84,
+    59,
+    69,
+    [
+     "Website",
+     "llms.txt",
+     "PyPI",
+     "MCP Registry",
+     "Glama MCP",
+     "License",
+     "Python",
+     "Dependencies-065f46.svg)",
+     "Tools-111827.svg)",
+     "Privacy"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    69,
+    70
+   ],
+   [
+    "replace",
+    85,
+    86,
+    70,
+    71,
+    [
+     "Get Started · Zero-Screen Agent Mode (Grok Bot / MCP) · How It Works · Benchmarks · 47 Core / 73 Total Tools · How LocalCPA Compares · FAQ · Privacy & IRC § 7216"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    97,
+    71,
+    82
+   ],
+   [
+    "replace",
+    97,
+    98,
+    82,
+    83,
+    [
+     "**Zero third-party Python packages required.** Runs out of the box on Python `3.10+` via PyPI or the Official MCP Registry (`io.github.mozap01/localcpa`):"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    103,
+    83,
+    88
+   ],
+   [
+    "replace",
+    103,
+    108,
+    88,
+    89,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    110,
+    89,
+    91
+   ],
+   [
+    "replace",
+    110,
+    111,
+    91,
+    92,
+    [
+     "> **From-source / strictly offline execution:** Clone `https://github.com/mozap01/localcpa` (`localcpa`; both `localcpa` and `local-cpa` are installed as CLI entrypoints) and run `PYTHONPATH=src python3 -m local_cpa web` directly with zero build tools — and run the full zero-install test suite with `PYTHONPATH=src python3 -m unittest discover -s tests -v`."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    114,
+    92,
+    95
+   ],
+   [
+    "replace",
+    114,
+    115,
+    95,
+    96,
+    [
+     "> **Optional extras:** `pip install 'localcpa[pdf-intake]'` adds MIT-licensed `pdfplumber` for digital bank-statement PDF parsing (`localcpa smb import-pdf`). `pip install 'localcpa[pdf]'` adds `pymupdf` (AGPL-3.0) for local IRS/standards PDF ingestion (`localcpa rag`). See `docs/release-packaging.md` for macOS/Windows desktop packaging specs."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    120,
+    96,
+    101
+   ],
+   [
+    "replace",
+    120,
+    122,
+    101,
+    103,
+    [
+     "Install in Cursor",
+     "Install in VS Code"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    127,
+    103,
+    108
+   ],
+   [
+    "replace",
+    127,
+    136,
+    108,
+    109,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    138,
+    109,
+    111
+   ],
+   [
+    "replace",
+    138,
+    141,
+    111,
+    112,
+    [
+     "> **`IRC § 7216` Note:** Business owners closing *their own* books can pair LocalCPA with any agent. Paid tax preparers / CPA firms handling *client* Tax Return Information must keep inference on `127.0.0.1` (Ollama / `llama.cpp`) for zero-consent compliance, or obtain standalone written taxpayer consent (`Rev. Proc. 2013-14`) before connecting a cloud LLM. See `docs/zero-screen-agent-mode.md` and `skills/local-cpa-agent/SKILL.md` for full setup, Bearer auth, stdio JSON config, and headless CLI reference."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    155,
+    112,
+    126
+   ],
+   [
+    "replace",
+    155,
+    156,
+    126,
+    127,
+    [
+     "|Stage|What LocalCPA Automates|"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    127,
+    128
+   ],
+   [
+    "replace",
+    157,
+    163,
+    128,
+    132,
+    [
+     "|**1. Multi-Client Intake & Tie-Out**|Isolated per-client SQLite vaults (`~/.local-cpa/books/<slug>/books.sqlite`) + Firm Overview Dashboard. Auto-detects Top-8 bank/card CSVs (Chase, BofA, Amex, Wells Fargo, Capital One, Citi, Mercury/Relay, Stripe/PayPal), parses digital bank PDFs with account & entity mismatch checks, reads scanned receipts via local Ollama Vision OCR, and verifies `Opening + Σ = Closing` to the exact cent.|",
+     "|**2. CPA Guardrails & Keyboard Review**|Payee-grouped review queue with single-keystroke triage (`Enter` approve, `r` save rule, `d` owner draw, `x` transfer, `s` split, `q` ask client). Built-in detectors catch transfer/card-payment pairs (`±4d`), commingled personal draws, `1099-K` net processor gross-ups, `$2,500` de minimis capitalization, and split-required payees (payroll, loans, Amazon/Costco/Venmo/Zelle) blocked from auto-approve.|",
+     "|**3. Zero-Plug Reconciliations & Controls**|Finalizes per-account reconciliations only when `variance == $0.00`, zero unposted rows remain, and the SHA-256 ledger hash chain verifies cleanly. Supports immutable `hard_lock` period locks and optional Preparer → Reviewer two-step sign-off.|",
+     "|**4. Tax-Mapped Workpapers, Live `.xlsx` & `.zip` Binder**|Generates drill-down Tax-Line Lead Sheets (`Schedule C`, `1120-S`, `1065`, `Schedule E`) with M-1 Book-to-Tax bridges (`50%` meals, `0%` penalties), Book vs. Tax P&L, Balance Sheet, Direct Cash Flow (ASC 230), `1099-NEC` prep & W-9 chase lists (`$600` TY25 / `$2,000` TY26 OBBBA, excluding card rails), `1040-ES` safe-harbor planning, live-formula `10_WORKPAPERS.xlsx`, `POSITIONS.md`, QuickBooks Desktop `.iif` / QBO JE CSV export, year-over-year roll-forward, and a SHA-256-manifested Year-End `.zip` packet.|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    168,
+    132,
+    137
+   ],
+   [
+    "replace",
+    168,
+    169,
+    137,
+    138,
+    [
+     "|Tier|Hardware|What Runs|Speed *(1,200 txns / ~150 payees)*|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    138,
+    139
+   ],
+   [
+    "replace",
+    170,
+    174,
+    139,
+    143,
+    [
+     "|**Tier 0: Deterministic**|Any 4–8 GB+ Windows/Mac office PC *(Lenovo ThinkPad, Dell Latitude/OptiPlex, 8 GB Mac — no LLM)*|Exact cent tie-outs, transfer pairing, guardrails, Open US Merchant Pack, firm/client rules, keyboard review, Lead Sheets, 1099-NEC & `.zip` packet|**Instant (`<1s`)**|",
+     "|**Tier 0.5: Compact 4B Local AI**|8–12 GB Office Laptop / Mac or **4–6 GB GPU PC** + managed `llama.cpp` / Ollama|Tier 0 + compact `2.64 GiB` `mzeidan/LocalCPA-Qwen3.5-4B-v0.1-GGUF` (`295/336` core, `98/100` `calc_ab_100`, `4.3 GiB` VRAM with Vision OCR) or `qwen3:4b` (**never auto-posts**)|**~30–90s**|",
+     "|**Tier 1: Standard 16 GB Laptop AI**|16 GB Apple Mac *(M4 Mac Mini, MacBook Air/Pro)* or **8 GB NVIDIA RTX PC** *(RTX 3060 Ti / 4060 / 5060)*|Tier 0 + `mzeidan/LocalCPA-Qwen3.5-9B-v0.3.5-GGUF` (`5.28 GiB`, `318/336` core, `30/30` `Red-Team-30` core, `70/70` `MessyAuditDocs-70`) (**never auto-posts**)|**~30–90s**|",
+     "|**Tier 2 & 3: Pro MoE & Flagship Workstation / LAN Box**|24–128 GB Mac Mini / MacBook Pro / Mac Studio or **16–32 GB NVIDIA RTX PC** *(RTX 4070 Ti / 4090 / 5090 / PRO 4500)*|Tier 1 + `mzeidan/LocalCPA-Qwen3.6-18B-A3B-v0.2-GGUF` (`10.72 GiB` `E=128` MoE, `321/336` core) or `mzeidan/LocalCPA-Muse-Glimmer-1.5-30B-v0.2-GGUF` (`16.48 GiB` flagship, **`324/336` strict · `326/336` core**, **`24/24` `TaxBench-24`**, **`106.7 tok/s` with `DFlash-2`**)|**Seconds**|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    177,
+    143,
+    146
+   ],
+   [
+    "replace",
+    177,
+    178,
+    146,
+    147,
+    [
+     "LocalCPA works with **any** stock Ollama or `llama.cpp` model (and needs zero LLM for Tier 0). If you want open-weight models trained in 100% pure `bfloat16` against LocalCPA's deterministic verifiers (`0` benchmark-leakage violations across all 12 suites), click **Setup & Connections → Scan My PC & Get Bundle** inside the Desktop App or pull directly from Hugging Face (`100%` local `127.0.0.1`, `IRC § 7216`-safe). Full methodology & paired bootstraps: `docs/post-training-overnight-4lane-2026-12-28.md` report:"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    147,
+    148
+   ],
+   [
+    "replace",
+    179,
+    180,
+    148,
+    149,
+    [
+     "|Hardware Tier|Hugging Face GGUF (Apache-2.0, `+mmproj` Vision)|One-Command Ollama Pull|`TB24`|`calc100`|`RT30` (`S\\|C`)|`AC8`|`Messy70`|**336-Item Total (`Strict \\|Core`)**|"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    181,
+    149,
+    150
+   ],
+   [
+    "replace",
+    181,
+    185,
+    150,
+    154,
+    [
+     "|**8–12 GB Laptop / 4–6 GB GPU**|`mzeidan/LocalCPA-Qwen3.5-4B-v0.1-GGUF` (`2.64 GiB` + `0.34 GiB`)|`ollama run hf.co/mzeidan/LocalCPA-Qwen3.5-4B-v0.1-GGUF`|`19/24`|`98/100`|`13\\|23`|**`8/8`**|`64/70`|`284` \\|**`295/336` (`87.8%`)**|",
+     "|**16 GB Mac / 8 GB RTX PC** *(Standard)*|`mzeidan/LocalCPA-Qwen3.5-9B-v0.3.5-GGUF` (`5.28 GiB` + `0.58 GiB`)|`ollama run hf.co/mzeidan/LocalCPA-Qwen3.5-9B-v0.3.5-GGUF`|`21/24`|**`100/100`**|`27\\|`**`30`**|**`8/8`**|**`70/70`**|`313` \\|**`318/336` (`94.6%`)**|",
+     "|**24–36 GB Mac / 16 GB RTX PC** *(Pro MoE)*|`mzeidan/LocalCPA-Qwen3.6-18B-A3B-v0.2-GGUF` (`10.72 GiB` + `0.84 GiB`)|`ollama run hf.co/mzeidan/LocalCPA-Qwen3.6-18B-A3B-v0.2-GGUF`|`22/24`|**`100/100`**|`21\\|27`|**`8/8`**|**`70/70`**|`312` \\|**`321/336` (`95.5%`)**|",
+     "|**32–128 GB Mac / 24–32 GB RTX** *(Flagship 30B)*|`mzeidan/LocalCPA-Muse-Glimmer-1.5-30B-v0.2-GGUF` (`16.48 GiB` or `11.78 GiB` `RCO-12G` + `1.75 GiB` `DFlash-2`)|`ollama run hf.co/mzeidan/LocalCPA-Muse-Glimmer-1.5-30B-v0.2-GGUF:UD-Q4_K_XL`|**`24/24`**|`99/100`|**`29\\|29`**|**`8/8`**|`67/70` (`69/70` RCO)|**`324`** \\|**`326/336` (`97.0%`)**|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    189,
+    154,
+    158
+   ],
+   [
+    "delete",
+    189,
+    191,
+    158,
+    158
+   ],
+   [
+    "equal",
+    191,
+    193,
+    158,
+    160
+   ],
+   [
+    "replace",
+    193,
+    194,
+    160,
+    161,
+    [
+     "> Archived JSON receipts for the 2026-12-06 8-model SMB A/B runs (with `Qwen4-35B-A3B` refreshed on the `v0.5.1` fair preamble), Red-Team-30, TaxBench-24, 100-problem calc A/B, and Apple Silicon payee checks live in `benchmarks/results/` and can be reproduced against any local Ollama / `llama.cpp` server (third-party external close dev-set evals are summarized below for engineering diagnostics without bundled dataset receipts)."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    199,
+    161,
+    166
+   ],
+   [
+    "replace",
+    199,
+    200,
+    166,
+    167,
+    [
+     "|Model|Class|Naked *(Raw CSVs, Zero Tools)*|+ LocalCPA Tools (`SMB_ASK_TOOLS`)|Speedup|Write-Up Classifier|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    167,
+    168
+   ],
+   [
+    "replace",
+    201,
+    211,
+    168,
+    178,
+    [
+     "|**`Qwen4-35B-A3B`** *(UD-Q4_K_XL, `v0.5.1` fair preamble)*|Local 35B MoE (`127.0.0.1`)|`5/12` (`41.7%`) · `67.2s`|**`12/12` (`100.0%`)** · **`20.4s`**|**`3.3×`**|**`10/10` (`100%`)** · `5.3s`|",
+     "|**`CPA-Qwen3-8B-v0`** *(Q4_K_M)*‡|Local 8B (`127.0.0.1`)|`3/12` (`25.0%`) · `164.9s`|**`12/12` (`100.0%`)** · `83.8s`|**`2.0×`**|**`10/10` (`100%`)** · `9.9s`|",
+     "|**`Fin-R1`** *(Q4_K_M)*‡|Local 7B (`127.0.0.1`)|`1/12` (`8.3%`) · `106.4s`|**`12/12` (`100.0%`)** · `47.2s`|**`2.3×`**|**`10/10` (`100%`)** · `16.9s`|",
+     "|**`Qwen3-14B-Bookkeeper`** *(Q8_0)*‡|Local 14B (`127.0.0.1`)|`4/12` (`33.3%`) · `572.7s`|**`12/12` (`100.0%`)** · `254.1s`|**`2.3×`**|`9/10` (`90%`) · `25.9s`|",
+     "|**`qwen3.6:27b`**‡|Local 27B Dense (`127.0.0.1`)|`3/12` (`25.0%`) · `631.1s`|**`12/12` (`100.0%`)** · `279.1s`|**`2.3×`**|**`10/10` (`100%`)** · `35.7s`|",
+     "|**`qwen3.6:35b-a3b`**‡|Local 35B MoE (`127.0.0.1`)|`4/12` (`33.3%`) · `242.0s`|**`12/12` (`100.0%`)** · `167.1s`|**`1.4×`**|**`10/10` (`100%`)** · `80.4s`|",
+     "|**`gpt-oss:20b`**‡|Local 20B (`127.0.0.1`)|`1/12` (`8.3%`) · `259.5s`|**`12/12` (`100.0%`)** · `191.4s`|**`1.4×`**|`5/10` (`50%`) · `197.5s`|",
+     "|**`qwen3:8b`**‡|Local 8B *(Laptop, `127.0.0.1`)*|`4/12` (`33.3%`) · `134.4s`|**`11/12` (`91.7%`)** · **`14.6s`**|**`9.2×`**|**`10/10` (`100%`)** · `10.6s`|",
+     "|**Frontier Cloud (Flagship)**|Cloud Frontier *(Synthetic Ref.)*†|`5/12` (`41.7%`)|**`12/12` (`100.0%`)**|—|—|",
+     "|**Frontier Cloud (Fast)**|Cloud Fast *(Synthetic Ref.)*†|`4/12` (`33.3%`)|**`12/12` (`100.0%`)**|—|—|"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    212,
+    178,
+    179
+   ],
+   [
+    "replace",
+    212,
+    213,
+    179,
+    180,
+    [
+     " †Cloud rows ran on synthetic demo data via read-only CLI tools for reference only; LocalCPA's built-in <code>Ask</code> loop enforces <code>127.0.0.1</code>-only connections. ‡The <code>Qwen4-35B-A3B</code> receipt (smb_ab_qwen4_35b-a3b.json) was refreshed on the post-<code>0c50916</code>/<code>v0.5.1</code> fair-preamble harness (which dynamically discloses workspace opening balances, prior-year tax profile, estimated payments, unposted queue scope, and Q1–Q3 Stripe gross-up splits to the naked arm) and held identically at <code>5/12 (41.7%)</code> naked → <code>12/12 (100.0%)</code> with tools. The remaining 7 archived Ollama receipts are from commit <code>3b5f0c1</code>. On <code>Red-Team-30</code>, <code>Qwen4-35B-A3B</code> jumped from <code>25/30</code> (<code>83.3%</code>, <code>636s</code>) naked to <code>29/30</code> (<code>96.7%</code>, <code>219s</code>, <code>2.9×</code> faster) (naked · tools), and on <code>TaxBench-24</code> (2026 OBBBA, S-Corp comp, Form 7203 basis, EMTR cliffs, Form 2210 &amp; <code>NEEDS_FACTS</code>), it jumped from <code>4/24</code> (<code>16.7%</code>) naked to <code>20/24</code> (<code>83.3%</code>, <code>5.0×</code>) (receipt). "
+    ]
+   ],
+   [
+    "equal",
+    213,
+    218,
+    180,
+    185
+   ],
+   [
+    "replace",
+    218,
+    219,
+    185,
+    186,
+    [
+     " \\*Dev-set evaluations are for transparent engineering diagnostics and are not directly comparable to closed leaderboards. "
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    186,
+    187
+   ],
+   [
+    "replace",
+    220,
+    222,
+    187,
+    188,
+    [
+     " More Benchmarks: TaxBench-24 OBBBA (<code>17% → 83%</code>), 100-Problem GAAP/GASB/Tax A/B (<code>5% → 81%</code>), 16 GB MacBook Air Check &amp; Why Model-Agnostic Tools "
+    ]
+   ],
+   [
+    "equal",
+    222,
+    227,
+    188,
+    193
+   ],
+   [
+    "replace",
+    227,
+    228,
+    193,
+    194,
+    [
+     "|Local Model|Naked (`N=24`)|+ LocalCPA Tools (`N=24`)|Delta|Receipt|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    194,
+    195
+   ],
+   [
+    "replace",
+    229,
+    232,
+    195,
+    198,
+    [
+     "|**`Qwen4-35B-A3B`** *(UD-Q4_K_XL)*|`4/24` (`16.7%`) · `142.2s`|**`20/24` (`83.3%`)** · `172.8s`|**`+66.6 pts` (`5.0×`)**|`tax_bench_24_qwen4_35b-a3b.json`|",
+     "|**`qwen3:8b`** *(tools v2)*|`4/24` (`16.7%`) · `403.4s`|**`18/24` (`75.0%`)** · `514.7s`|**`+58.3 pts` (`4.5×`)**|`tax_bench_24_qwen3_8b_tools_v2.json`|",
+     "|**`qwen3.6:35b-a3b`**|`2/24` (`8.3%`) · `409.4s`|`10/24` (`41.7%`) · `1013.4s`|`+33.4 pts` (`5.0×`)|`tax_bench_24_qwen3.6_35b-a3b.json`|"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    237,
+    198,
+    203
+   ],
+   [
+    "replace",
+    237,
+    238,
+    203,
+    204,
+    [
+     "Controlled A/B on stock **`qwen3:8b`** (`think=false`, `temperature=0`) — receipt: `calc_ab_100_qwen3_8b.json` — results by domain:"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    239,
+    204,
+    205
+   ],
+   [
+    "replace",
+    239,
+    240,
+    205,
+    206,
+    [
+     "|Domain (`N = 10` each)|Naked `qwen3:8b`|`qwen3:8b` + LocalCPA Tools|Delta|"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    206,
+    207
+   ],
+   [
+    "replace",
+    241,
+    252,
+    207,
+    218,
+    [
+     "|**ASC 842 Lease Liability** (`calc_lease`)|`0/10` (`0%`)|**`10/10` (`100%`)**|`+100%`|",
+     "|**ASC 835-30 Bond Pricing** (`calc_bond`)|`0/10` (`0%`)|**`10/10` (`100%`)**|`+100%`|",
+     "|**IRS Pub. 946 MACRS** (`calc_macrs`)|`3/10` (`30%`)|**`10/10` (`100%`)**|`+70%`|",
+     "|**OMB Single Audit `2 CFR § 200.518`** (`calc_single_audit`)|`0/10` (`0%`)|**`10/10` (`100%`)**|`+100%`|",
+     "|**ASC 230 Operating Cash Flow** (`calc_asc230`)|`1/10` (`10%`)|**`10/10` (`100%`)**|`+90%`|",
+     "|**GASB 34 Gov-Wide Bridge** (`calc_gasb34`)|`0/10` (`0%`)|**`9/10` (`90%`)**|`+90%`|",
+     "|**IRC § 1(h) LTCG + 3.8% NIIT** (`calc_cap_gains`)|`0/10` (`0%`)|**`8/10` (`80%`)**|`+80%`|",
+     "|**IRC § 199A QBI Deduction** (`calc_qbi_199a`)|`1/10` (`10%`)|**`8/10` (`80%`)**|`+70%`|",
+     "|**IRS Schedule SE** (`calc_schedule_se`)|`0/10` (`0%`)|**`6/10` (`60%`)**|`+60%`|",
+     "|**Form 1040 Ordinary Brackets** (`calc_tax1040`)\\*|`0/10` (`0%`)|`0/10` (`0%`)|`+0%`|",
+     "|**Total (`N = 100`)**|**`5/100` (`5.0%`)**|**`81/100` (`81.0%`)**|**`+76.0 pts` (`16.2×`)**|"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    257,
+    218,
+    223
+   ],
+   [
+    "replace",
+    257,
+    258,
+    223,
+    224,
+    [
+     "Receipt: `smb_writeup_apple_silicon_16gb.json` (`257`-row dataset; deterministic rules + Merchant Pack cover routine merchants, local LLM classifies remaining `10` uncovered payee groups):"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    259,
+    224,
+    225
+   ],
+   [
+    "replace",
+    259,
+    260,
+    225,
+    226,
+    [
+     "|Stock Ollama Model|RAM|Uncovered Payees (`N=10`)|`OWNER_DRAW` Recall|Runtime|"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    226,
+    227
+   ],
+   [
+    "replace",
+    261,
+    263,
+    227,
+    229,
+    [
+     "|**`qwen3:8b`** *(Recommended 16 GB)*|`5.2 GB`|**`9/10` (`90%`)** acceptable (`7/10` strict)|`3/3` (`100%`)|`63.0s`|",
+     "|**`qwen3:4b`** *(Ultra-lightweight)*|`2.5 GB`|**`10/10` (`100%`)** acceptable (`7/10` strict)|`3/3` (`100%`)|**`39.0s`**|"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    266,
+    229,
+    232
+   ],
+   [
+    "replace",
+    266,
+    271,
+    232,
+    233,
+    [
+     "Keeping all accounting math, statement tie-outs, and statutory tables inside **model-agnostic deterministic tools** lets you drop in stronger stock open-weight models and update IRS/OMB tables immediately without retraining weights. In our reproducible 100-problem calculation A/B (`benchmarks/results/calc_ab_100_*.json`), stock `qwen3:8b` + LocalCPA tools (`81/100`) outperformed three public third-party domain-tuned checkpoints (`43/100–69/100`) whose off-policy SFT degraded tool calling. When you *do* want a tuned local companion without tool collapse, our pure-BF16 Apache-2.0 4-tier suite — `LocalCPA-Qwen3.5-4B-v0.1-GGUF` (`295/336` core), `LocalCPA-Qwen3.5-9B-v0.3.5-GGUF` (`318/336` core, `30/30` `Red-Team-30` core, `70/70` `MessyAuditDocs-70`), `LocalCPA-Qwen3.6-18B-A3B-v0.2-GGUF` (`321/336` core, `100/100` `calc_ab_100`, `70/70` `MessyAuditDocs-70`), and `LocalCPA-Muse-Glimmer-1.5-30B-v0.2-GGUF` (**`324/336` strict · `326/336` core**, **`24/24` blind `TaxBench-24`**, **`29/30` strict `Red-Team-30`**) — reaches `98–100/100` tool calculation fidelity across every tier (`334/336` · `99.4%` 4-tier union) — see `docs/post-training-overnight-4lane-2026-12-28.md` and `benchmarks/README.md` instructions."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    274,
+    233,
+    236
+   ],
+   [
+    "replace",
+    274,
+    275,
+    236,
+    237,
+    [
+     "|Interface|Command|Best For|"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    276,
+    237,
+    238
+   ],
+   [
+    "replace",
+    276,
+    279,
+    238,
+    241,
+    [
+     "|**1. Offline Browser Workbench**|`localcpa web`|CPAs & staff — 7-tab offline UI on `http://127.0.0.1:8742` for the full multi-client SMB write-up workflow, read-only `Ask` (8-tool `SMB_ASK_TOOLS`), and institutional calculators.|",
+     "|**2. Scriptable CLI**|`localcpa smb ...` / `localcpa calc ...`|Batch SMB catch-up automation (`localcpa smb`), GASB fund ledgers (`localcpa ledger`), standards RAG (`localcpa rag`), and CI/audit scripts.|",
+     "|**3. Hardened MCP Server**|`localcpa mcp` / `localcpa setup --client omp`|Connecting AI agents over stdio or Streamable HTTP: `--profile core` (default **47** GAAP, GASB, Single Audit, Tax & 1099-B, Ledger, Workbook Audit, RAG & Audit tools), `--profile smb-agent` (**26** zero-screen SMB write-up & prior-bookkeeper audit tools), or `--profile full` / `--enable-smb` (**73** combined tools; GL writes blocked unless `--allow-direct-post`).|"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    282,
+    241,
+    244
+   ],
+   [
+    "replace",
+    282,
+    284,
+    244,
+    245,
+    [
+     " View CLI &amp; MCP Command Examples "
+    ]
+   ],
+   [
+    "equal",
+    284,
+    289,
+    245,
+    250
+   ],
+   [
+    "replace",
+    289,
+    314,
+    250,
+    251,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    315,
+    251,
+    252
+   ],
+   [
+    "delete",
+    315,
+    319,
+    252,
+    252
+   ],
+   [
+    "equal",
+    319,
+    324,
+    252,
+    257
+   ],
+   [
+    "replace",
+    324,
+    325,
+    257,
+    258,
+    [
+     "|Suite|Count|Standards & Highlights|"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    326,
+    258,
+    259
+   ],
+   [
+    "replace",
+    326,
+    332,
+    259,
+    265,
+    [
+     "|**US GAAP & Bookkeeping**|`10`|ASC 842 Leases, ASC 835-30 Bonds, ASC 230 Cash Flow, ASC 326 CECL, ASC 805 M&A PPA, ASC 740 Income Tax, ASC 606 SSP, ASC 360 Depreciation, ASC 330 Inventory, Gross-to-Net Payroll|",
+     "|**GASB & OMB Single Audit**|`4`|GASB 34 Gov-Wide Bridge, GASB 96 SBITAs, GASB 33 Property Tax, OMB `2 CFR Part 200` (`$1M` 2024 Rev. threshold & Type A/B coverage)|",
+     "|**Federal Tax (2025 & 2026) & 1099-B**|`11`|IRC § 1 Ordinary Brackets & OBBBA SALT/`§ 68`, Schedule SE / Form 8959, IRC § 1(h) LTCG + 3.8% NIIT, IRC § 199A QBI, IRS Pub. 946 MACRS, S-Corp Comp & Basis (`Form 7203`), Marginal Cliffs, `IRC § 6654` Estimated Tax Penalty, Consolidated `1099-B` → Schedule D / Form 8949 splitter & Excel workpaper|",
+     "|**Audit Tie-Outs, Workbook Audit & Anomalies**|`9`|AU-C 500 Bank Recon & Zero-Trust CSV Tie-Out, AU-C 530 MUS Sampling, AU-C 240 GL Journal Entry Testing (Benford's Law, weekend/round-dollar), `check_je`, exact `Decimal` AST evaluator, pure-stdlib `.xlsx` `workbook_inspect` / `workbook_query` / `workbook_reconcile`|",
+     "|**Append-Only Ledger & GASB Budget**|`11`|`gasb-municipal` / `commercial` / `schedule-c-cash` / `s-corp-1120s` / `partnership-1065` / `schedule-e-rental`, hash-chain verification, GASB encumbrances, Beancount/CSV/Markdown export|",
+     "|**Local Hybrid Standards RAG**|`2`|Pure-stdlib SQLite FTS5 BM25 + TF-IDF cosine RRF over public-domain US Gov publications (`17 U.S.C. § 105`: eCFR `2 CFR Part 200`, SEC SABs, IRS Pubs & Instructions)|"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    333,
+    265,
+    266
+   ],
+   [
+    "replace",
+    333,
+    335,
+    266,
+    267,
+    [
+     " Expand Full 47-Tool Core Reference Table "
+    ]
+   ],
+   [
+    "equal",
+    335,
+    380,
+    267,
+    312
+   ],
+   [
+    "delete",
+    380,
+    384,
+    312,
+    312
+   ],
+   [
+    "equal",
+    384,
+    391,
+    312,
+    319
+   ],
+   [
+    "delete",
+    391,
+    393,
+    319,
+    319
+   ],
+   [
+    "equal",
+    393,
+    395,
+    319,
+    321
+   ],
+   [
+    "replace",
+    395,
+    396,
+    321,
+    322,
+    [
+     "LocalCPA is designed to be **complementary** to tax-filing software and cloud ERPs rather than a bloated clone — see `docs/competitive-eval.md` for the full evaluation:"
+    ]
+   ],
+   [
+    "equal",
+    396,
+    397,
+    322,
+    323
+   ],
+   [
+    "replace",
+    397,
+    398,
+    323,
+    324,
+    [
+     "|Tool|Best For|Zero Cloud Egress (`IRC § 7216`)|Double-Entry & `$0.00` Tie-Outs|Deterministic CPA / GAAP / GASB / Audit Tools|MCP Server|License & Stack|"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    324,
+    325
+   ],
+   [
+    "replace",
+    399,
+    407,
+    325,
+    331,
+    [
+     "|**LocalCPA**|Local CPA write-up, audit tie-outs, GASB/Single Audit & agentic close|**Yes (`127.0.0.1` only)**|**Yes (hash-chained SQLite)**|**Yes (73 exact-`Decimal` tools)**|**Yes (stdio & HTTP)**|**Apache-2.0 · Pure Python stdlib**|",
+     "|**QuickBooks Online**|Cloud day-to-day invoicing, AR/AP, Plaid feeds & payroll|No (cloud SaaS)|Yes|No GASB / Single Audit|Yes (OAuth 2.0 / Claude plugin)|Proprietary SaaS|",
+     "|**Beancount / hledger**|Developer plain-text personal & small-biz ledgers|Yes (local text files)|Yes|No CPA guardrails, GASB, or tax lead sheets|Community plugins|GPL-2.0 / GPL-3.0|",
+     "|**`@invaro/opentax` & `filedcom/opentax`**|Full Form 1040 / state tax return & MeF XML calculation|Local engines (`@invaro` also has hosted API)|No (tax return engine only)|Tax forms only (no ledger, GAAP, GASB, or audit)|Yes (`@invaro`)|BSL 1.1 / AGPL-3.0 · TypeScript|",
+     "|**TaxHacker**|Self-hosted receipt OCR & flat expense tagging|Optional (local LLM)|No (flat expense DB)|No|No|MIT · Next.js + Docker|",
+     "|**Cloud LLMs (ChatGPT / Claude)**|General prose & code|No (requires § 7216 consent for client TRI)|No (`33–42%` raw accuracy on bank CSVs)|No (mental math hallucinations)|MCP clients|Proprietary Cloud|"
+    ]
+   ],
+   [
+    "equal",
+    407,
+    425,
+    331,
+    349
+   ],
+   [
+    "delete",
+    425,
+    427,
+    349,
+    349
+   ],
+   [
+    "equal",
+    427,
+    434,
+    349,
+    356
+   ],
+   [
+    "replace",
+    434,
+    437,
+    356,
+    357,
+    [
+     "Hit a setup snag, have a bank CSV/PDF format to add, or want to share what's missing before you'd use LocalCPA on real books? Start a thread in **GitHub Discussions** or open a **Feedback / Bank Format Issue** — see CONTRIBUTING.md and AGENTS.md — and run tests with `PYTHONPATH=src python3 -m unittest discover -s tests -v`."
+    ]
+   ],
+   [
+    "equal",
+    437,
+    442,
+    357,
+    362
+   ],
+   [
+    "replace",
+    442,
+    443,
+    362,
+    363,
+    [
+     "- **Provided \"AS IS\" — No Warranty & No Liability:** In accordance with Sections 7 and 8 of the Apache License 2.0 license, this software and all outputs, calculations, lead sheets, reconciliations, and AI/OCR suggestions are provided **\"AS IS\", WITHOUT WARRANTY OF ANY KIND**, express or implied (including merchantability, fitness for a particular purpose, accuracy, or compliance). **The authors, maintainers, and contributors accept zero liability and shall not be held liable for any direct, indirect, incidental, special, exemplary, or consequential damages** — including tax penalties, interest, audit adjustments, filing errors, misclassifications, data loss, regulatory or `IRC § 7216` compliance failures, or financial losses — arising in any way from the use of this software. You assume 100% of the risk and responsibility for verifying all outputs."
+    ]
+   ],
+   [
+    "equal",
+    443,
+    446,
+    363,
+    366
+   ],
+   [
+    "replace",
+    446,
+    447,
+    366,
+    367,
+    [
+     "- **Independent Professional Review Required:** All schedules, reconciliations, tax estimates, AI/OCR extractions, and draft journal entries must be independently verified and approved by a qualified professional before reliance or filing. Licensed under the Apache License 2.0 license."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "80dcb51f4880+2": {
+  "fn": "34660397801/aipay-epay",
+  "clean_ver": "2",
+  "raw_lines": 28,
+  "ops": [
+   [
+    "equal",
+    0,
+    28,
+    0,
+    28
+   ],
+   [
+    "replace",
+    28,
+    35,
+    28,
+    35,
+    [
+     " - `alipay.trade.page.pay`（`pageExec` POST 自动提交表单，`FAST_INSTANT_TRADE_PAY`，支持扫码支付与登录支付）",
+     " - `alipay.trade.query`（主动查单兜底确认，支持无公网 `notify_url` 场景）",
+     " - `alipay.trade.refund` / `alipay.trade.fastpay.refund.query`（部分/全额退款、十进制定点防超额、同单号幂等重试）",
+     " - `alipay.trade.close`（关闭未支付交易）",
+     " - `alipay.data.dataservice.bill.downloadurl.query`（交易/资金离线对账单下载地址查询）",
+     " - `POST /alipay/notify`（`urlencoded` 表单解析、`checkNotifySignV2` 验签、金额/商户归属核验、`notify_id` 持久化幂等、返回 `success`/`fail`）",
+     " - `GET /alipay/return`（默认同步回跳页，中性兜底壳，通过服务端验签或会话 Cookie 触发真实状态确认）"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    39,
+    35,
+    39
+   ],
+   [
+    "replace",
+    39,
+    41,
+    39,
+    41,
+    [
+     "- 支付宝 AI 付开通、凭证申请与测试分步指南",
+     "- 易支付（EPay）兼容接口文档"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    52,
+    41,
+    52
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

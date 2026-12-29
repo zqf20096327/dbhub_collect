@@ -4338,5 +4338,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fbf77850c7e9": {
+  "identity": {
+   "one_liner": "开源免费的 Galgame 补丁资源下载站，Go+Nuxt 4 monorepo 实现。",
+   "review": "这是一个面向 Galgame 玩家的补丁资源下载网站，遵循 AGPL-3.0 协议开源。仓库为 pnpm monorepo：Go (Huma/sqlc/PostgreSQL/Redis) 后端 API 与 Nuxt 4 SSR 前端，外加共享 UI 层。资源由玩家上传，不含盗版本体与 NSFW 内容。运行依赖 nextmoe-infra 提供的 OAuth、Wiki 元数据、图床等上游服务，本地开发可用 docker compose 拉起整套平台。",
+   "highlights": [
+    "提供免登录、无门槛的补丁资源下载，资源存于 S3 对象存储（minio-go）",
+    "后端用 Huma 生成 OpenAPI 文档，sqlc 生成类型安全的数据库代码，goose 管理 SQL 迁移",
+    "前端基于 Nuxt 4 SSR，富文本编辑使用 Milkdown + CodeMirror，Markdown 渲染走 unified/remark/rehype"
+   ],
+   "use_cases": [
+    "玩家下载存档、错误修正等 Galgame 补丁资源",
+    "开发者研究 Go/Nuxt 4/OAuth 2.0 (PKCE)/Docker 等技术栈的真实项目结构",
+    "搭建并自托管一个补丁资源下载站（需配套 PostgreSQL、Redis 及 infra 上游服务）"
+   ]
+  },
+  "sha": "fbf77850c7e9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4475e1e0ce1": {
+  "identity": {
+   "one_liner": "自托管低代码平台：PostgreSQL 表+React 页面+工作流，人与 AI Agent 经 GUI/API/MCP 共用数据",
+   "review": "1flowbase 是一个 Apache-2.0 协议的开源自托管平台，用 PostgreSQL 表、React 页面和工作流构建内部工具，并让团队成员（GUI）、现有软件（API）与 AI Agent（MCP）访问同一份数据。核心组件包括 Rust 实现的 AI Gateway（支持 OpenAI/Anthropic 协议与按任务路由）、MCP Gateway（按权限暴露所选工具）、Agent Logs 本地采集器（归档 Claude Code/Codex 会话）以及可逆流式 PII 掩码插件。运行需要 Rust 服务、管理控制台与内置 PostgreSQL 18，支持原生包解压运行或 Docker Compose 部署，首次启动须设置 BOOTSTRAP_ROOT_PASSWORD。",
+   "highlights": [
+    "提供 AI Gateway 与 MCP Gateway，可按角色授权向 Agent 暴露选定的查询与操作工具",
+    "支持可逆流式 PII 掩码插件，能在 SSE 分块中重组占位符并按映射恢复",
+    "包含 Agent Logs 本地采集器，用于归档 Claude Code/Codex 的会话与工具调用记录；工作流可由计划、事件或 API 请求触发"
+   ],
+   "use_cases": [
+    "团队内部工具：成员用 UI 审阅数据，软件经 API 写入快照，Agent 经 MCP 查询历史记录",
+    "记录 Agent 活动并与业务指标（如搜索表现、站点访问）对比，将结论存入知识库供后续 Agent 检索",
+    "对外部模型请求中的敏感字段进行规则化掩码与恢复，如工单中的内部项目编号"
+   ]
+  },
+  "sha": "a4475e1e0ce1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df9e54e0190f": {
+  "identity": {
+   "one_liner": "基于 Ubuntu 的 WordPress LEMP 服务器自动化构建脚本",
+   "review": "EngineScript 是一套在全新 Ubuntu VPS 上自动化部署 WordPress 环境的脚本，约 30 分钟内完成 Nginx、PHP-FPM、MariaDB、Redis 及 FastCGI 缓存的安装配置，并通过 Cloudflare API 自动添加 DNS、签发 SSL 证书。需以 root 在全新服务器上运行，会移除已有 Web 服务；支持混合后量子密钥交换 X25519MLKEM768 与每站点独立的 ML-DSA-44 Origin 证书。",
+   "highlights": [
+    "一键安装 LEMP 栈（Nginx、PHP-FPM、MariaDB、Redis）并启用 Nginx FastCGI 缓存",
+    "HTTPS 默认使用 X25519MLKEM768 混合后量子密钥交换，可选每站点 ML-DSA-44 客户端证书",
+    "通过 Cloudflare API 自动更新 DNS、签发证书，es.menu 提供域名创建/导入与管理菜单"
+   ],
+   "use_cases": [
+    "在 DigitalOcean 等 VPS 上从零部署 WordPress 站点",
+    "使用 Cloudflare 并希望自动化 DNS、SSL 与 Origin Pulls 配置的用户",
+    "需要迁移既有 WordPress 站点到新服务器的场景"
+   ]
+  },
+  "sha": "df9e54e0190f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "503f6bcc89ee": {
+  "identity": {
+   "one_liner": "以 SQLite 为核心的嵌入式数据库，在 .zova 文件中存储记录、对象、向量与图关系",
+   "review": "Zova 是一个嵌入式数据库，保留 SQLite 作为关系核心，在 .zova 文件中增加内容寻址对象（FastCDC 或固定 1 MiB 分块、SHA-256 寻址）、向量集合、图关系存储。提供 Rust、Python、Go、JavaScript、C ABI 绑定及 CLI，支持浏览器 WASM 运行。当前 2.0.0-alpha.3 为预发布版本，API/ABI 与存储格式可能变更；最新稳定版为 1.6.1，格式 9-15 需显式迁移且迁移不改动源文件。",
+   "highlights": [
+    "四种存储形态：SQLite 记录、SHA-256 内容寻址对象（FastCDC-v1 或 1 MiB 定长分块）、精确检索向量集合、含显式有向边的命名图",
+    "捆绑 SQLite 3.53.4，启用 FTS5、R-Tree、Geopoly、carray 等扩展，无需系统 SQLite",
+    "支持 SQLite 数据库无损转换为 .zova 文件，格式迁移仅写入新文件且通过 CWAL 协议提交"
+   ],
+   "use_cases": [
+    "需在单一本地文件中同时管理 SQL 表、大文件对象与向量检索的嵌入式应用",
+    "已有 SQLite 数据库、需添加对象/向量/备份/抢修能力的应用",
+    "通过 zova-wasm 在浏览器中运行带 OPFS 持久化的本地数据库"
+   ]
+  },
+  "sha": "503f6bcc89ee",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c08868721b7b": {
+  "identity": {
+   "one_liner": "基于单站 SDR/readsb 的自托管 ADS-B 实时地图与 SQLite 历史分析平台",
+   "review": "SamNet Radar 是部署在达拉斯-沃斯堡地区的自托管 ADS-B 平台，由树莓派 Zero 上的 1090 MHz SDR 接收器经 readsb 采集数据，写入 SQLite WAL 归档（自 2025-12-15 起记录 40,951+ 架次、485,000+ 分钟快照）。它提供 Leaflet 实时地图、Chart.js 统计页、带速率限制的 FastAPI REST API，以及经 GitHub Actions 每日更新的开放数据集。README 明确声明无 SLA，不可用于安全关键或空中导航用途。适合想自建同类站的爱好者复用其采集、分析与部署流程。",
+   "highlights": [
+    "提供实时地图、统计仪表盘、13 个只读 REST 端点及每两周自动刷新的 CSV/JSON 开放数据集",
+    "采集链路为 readsb aircraft.json + 每分钟 cron/flock + 3 小时桶去重，写入 SQLite WAL 归档",
+    "API 免密钥只读使用，限速 5 请求/秒（突发 15）、每 IP 最多 10 并发；前端为无构建步骤的纯 HTML/CSS/JS"
+   ],
+   "use_cases": [
+    "自建 readsb/dump1090-fa/tar1090 地面站的爱好者复用其采集、存储、API 与 nginx/systemd 部署方案",
+    "通过 data/ 目录 CSV/JSON 或 REST API 获取 DFW 空域历史数据进行数据分析与研究（需按 CC BY 4.0 署名）",
+    "用 examples/ 中的 Python、浏览器 JS 片段或 Home Assistant REST 传感器监控头顶航班"
+   ]
+  },
+  "sha": "c08868721b7b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

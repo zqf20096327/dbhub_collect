@@ -4029,5 +4029,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c4a75f9dd5c5": {
+  "identity": {
+   "one_liner": "Rust 常驻引擎，跨机器运行 AI agent 并以 SQLite 持久保存对话",
+   "review": "ox-runtime 是 OX 的持久化 Rust 服务，可在单机维持多个会话，并允许父会话将任务委托给登录同一账号的其他机器；每台机器运行自己的工具并用 SQLite 记录工作，WebRTC 数据通道承载任务与结果。安装 ox 即自带引擎，服务器可单独装 ox-runtime；默认允许远端 agent 完整读写和执行命令，可通过设置降为单文件夹或关闭。",
+   "highlights": [
+    "以 Rust 实现的常驻服务，用 SQLite 记录各会话工作，窗口关闭后会话仍可重连",
+    "通过账号信令建立机器间 WebRTC 直连通道，断线后自动重连并找回子任务结果",
+    "README 记录了内存测量数据：8 个会话时服务与客户端的中位 macOS 物理占用为 31.3 MiB"
+   ],
+   "use_cases": [
+    "让 A 机器上的会话读取 B 机器上的文件并取回结果",
+    "无屏幕服务器作为执行节点，为其他机器运行任务",
+    "同时维持多个会话，随时切换窗口继续之前的工作"
+   ]
+  },
+  "sha": "c4a75f9dd5c5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "538d6bc640b8": {
+  "identity": {
+   "one_liner": "基于GLEIF等官方登记数据的企业尽调后端，强制主张附带证据与人工审批。",
+   "review": "这是一个企业尽职调查后端服务，含轻量Web UI，建模公司、人员与股权关系，要求每条主张和风险信号引用证据（来源、检索日期、数据日期），报告分列已验证、未验证、推断和缺失信息并需人工审批。面向银行、投资者、律师和顾问等专业用户。数据实时来自GLEIF API及捷克ARES、波兰KRS官方登记，不预置虚构数据。需Python 3.12+与PostgreSQL 16，支持Docker部署和MCP服务器接入。",
+   "highlights": [
+    "数据模型包含Entity、Ownership、Claim（verified/unverified/inference/missing四状态）、Evidence、RiskSignal、Report（draft/approved）与AuditLog，代码与测试强制verified主张至少一条证据、风险信号无证据不可创建",
+    "从GLEIF API实时摄取LEI记录、直接与最终母公司关系及报告例外，另支持捷克ARES和波兰KRS登记源；GLEIF关系无持股比例时存储为null并显示为未报告",
+    "提供OpenAPI（Bearer认证）与MCP stdio两种AI平台接入方式，MCP服务器含12个工具；可选AI摘要输出标记为inference，报告审批限analyst/admin角色并写入审计日志"
+   ],
+   "use_cases": [
+    "对目标企业进行营业前背景调查：查询股权归属、关联企业与风险信号，生成带证据引用的报告",
+    "基于GLEIF与欧洲官方公司登记（捷克ARES、波兰KRS）摄取LEI记录与母公司关系数据",
+    "将API以OpenAPI工具或MCP服务器形式接入AI平台，执行检索、创建调查和生成报告草稿"
+   ]
+  },
+  "sha": "538d6bc640b8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

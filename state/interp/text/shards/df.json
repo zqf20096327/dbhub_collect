@@ -4516,5 +4516,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "be59e7eddcee": {
+  "identity": {
+   "one_liner": "本地运行的多 Agent 协作工作区，以任务工作流调度编码 Agent 团队",
+   "review": "Loop Now 是 Apache 2.0 协议的开源本地工作区，将 Claude Code、Codex、Pi 等编码 CLI 组成团队：Manager 把请求转成冻结的工作流任务，每步在独立 git worktree 中运行并支持并行与审查循环。数据留在本地，可通过 Cloudflare Tunnel 用手机远程查看和审批。桌面应用仅支持 macOS Apple silicon，服务器支持 macOS 和 Linux。",
+   "highlights": [
+    "支持 Claude Code、Codex、Pi、Antigravity、Grok 及任意 ACP 命令，可在任意消息处切换运行时并携带对话",
+    "Manager 将请求转为任务工作流，每步使用独立 git worktree 和分支，支持并行分支、join 合并及最后开启 PR",
+    "提供插件机制：订阅事件、拦截修改行为、保存状态与密钥，通过 Node 插件宿主运行"
+   ],
+   "use_cases": [
+    "在本地机器上以多分支并行方式执行编码任务并生成 PR",
+    "通过手机远程跟踪后台任务、审批 Agent 的权限请求",
+    "在后台运行测试套件等长命令，结束后由 Agent 汇报结果"
+   ]
+  },
+  "sha": "be59e7eddcee",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54b0e7d037e9": {
+  "identity": {
+   "one_liner": "本地优先、可切换多提供商的桌面代理运行时，含智能体循环、记忆与会话。",
+   "review": "UH 是一个本地优先的 Python 智能体运行时，提供 `run_turn` 工具循环、MCP 客户端、SQLite 全文检索会话和 `uh web` 驾驶舱界面。运行依赖仅 httpx，首选 Ollama 本地模型，并按序回退到多个提供商且打印每次切换。可选后端 UHB 通过回环 HTTP 提供模型路由与审批机制。适用于希望在本地桌面运行 LLM 智能体、管理密钥与会话的用户。",
+   "highlights": [
+    "提供带 `max_iterations` 硬预算的智能体循环，工具集以 JSON schema 声明参数并拒绝未知参数",
+    "支持 MCP 外部服务器（stdio）、按服务器白名单，以及 Ollama/Cloudflare/DeepSeek 等多提供商回退链",
+    "会话与全文检索基于 SQLite，驾驶舱由 `127.0.0.1` 以每进程令牌提供；审批使用覆盖文件状态 SHA-256 的一次性 nonce"
+   ],
+   "use_cases": [
+    "在本地桌面通过 Ollama 或兼容 OpenAI 的提供商运行带工具调用的对话智能体",
+    "通过 MCP 客户端接入文件系统等外部工具服务器并保留失败可读的工具结果",
+    "使用 `uh dream` 夜间任务从 SiYuan/RAG/技能生成工作流建议（仅提议、不调用工具）"
+   ]
+  },
+  "sha": "54b0e7d037e9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "01c9a5f25050": {
+  "identity": {
+   "one_liner": "本地运行的求职申请追踪器，数据存于本机 SQLite，无账号无遥测",
+   "review": "JobTrail 是一个记录求职申请的应用，用于追踪投递的公司、附件文档和面试情况。面向希望数据留在本机的求职者。基于 Next.js（App Router、TypeScript）与 better-sqlite3 构建，数据存放于 ./data/ 目录（可用 JOBTRAIL_DATA_DIR 改路径）。项目处于早期阶段，尚无发布版本，公司搜索、会议记录和技能差距等功能未完成；需 Node.js 22.18+，通过 npm run dev 在 localhost:3000 运行。",
+   "highlights": [
+    "仅本地运行：数据保留在本机，无账号、无网络连接、无遥测；应用只接受来自本机的连接",
+    "文档按附件原样存储，可下载；记录申请状态及状态历史",
+    "使用 Next.js（App Router、TypeScript）、better-sqlite3 与 Vitest 实现，MIT 许可"
+   ],
+   "use_cases": [
+    "记录每个求职申请的公司、投递内容、文档与面试笔记",
+    "投递前搜索公司查看已发送材料，避免重复申请",
+    "通过停止应用并复制数据目录进行本地备份与恢复"
+   ]
+  },
+  "sha": "01c9a5f25050",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06f34095d618": {
+  "identity": {
+   "one_liner": "Skype风格的免费云托管工具，将应用部署到用户自己的Google、Cloudflare等免费云账户",
+   "review": "Skyrig是一个把网站、商店和应用部署到用户自有云账户（Google Cloud Run、Cloudflare等六家云）的免费程序。它先读代码目录识别框架（Laravel、Rails、Next.js、Django等），生成部署计划并经用户确认后执行；提供CLI、图形窗口、REST和MCP接口，AI代理可规划部署但无法批准、也无法访问云密钥。部分方案（如Google Cloud Run）超出免费额度可产生账单，自定义域名需手动配置。",
+   "highlights": [
+    "支持PHP/Laravel、Rails、Next.js、Django、Spring Boot、ASP.NET Core、Go等框架，以及自定义Dockerfile部署",
+    "提供MCP接口供AI代理使用，代理不能批准部署且不接触云密钥",
+    "提供一键版本回滚、定时加密备份（Backblaze B2）、跨区域负载均衡副本"
+   ],
+   "use_cases": [
+    "将个人作品集、博客等静态站点部署到Cloudflare的免费额度",
+    "用AI代理（如Claude Code、Cursor）辅助完成Laravel、Rails等应用的云端部署",
+    "部署带数据库的应用（TiDB Cloud、Neon、Turso等托管MySQL/PostgreSQL/SQLite）"
+   ]
+  },
+  "sha": "06f34095d618",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -5060,5 +5060,161 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a69169ae5e82": {
+  "identity": {
+   "one_liner": "菲律宾比兰省创意产业名录：按 RA 11904 九大领域检索本地创意人才的 React PWA 平台。",
+   "review": "Bilikha 是面向比兰省的名录与咨询平台，连接创意人才与客户、地方政府和机构，按 RA 11904 定义的九大创意领域组织档案。前后端分离（Express 5 + React 19，均为严格 TypeScript），支持按手艺、姓名、城镇搜索，含 Waray、宿务语等常用词检索。需 Node 20+ 与 Docker 运行本地 Postgres 17。组织消息功能在生产环境暂未开放（ADR 0060）。",
+   "highlights": [
+    "支持账号注册（含管理员审核）、创意档案、服务发布、名录按手艺/姓名/城镇搜索，含 Waray、Cebuano、Tagalog、英语常用词",
+    "会话内可发送图片、音频、视频、PDF 并达成工作协议，评分由完成协议产生，支持组织邀请制团队页",
+    "可安装 PWA，含浅色/深色主题、共享链接预览卡片、/styleguide 样式指南与按用途组织的文档体系"
+   ],
+   "use_cases": [
+    "本地客户、地方政府单位（LGU）与机构按手艺或城镇查找并联系比兰省创意人才",
+    "创意人士发布服务报价、组建组织、接受工作协议并积累评分",
+    "管理员通过后台处理注册与组织审核队列、媒体、账号与评分"
+   ]
+  },
+  "sha": "a69169ae5e82",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc4daa5159d0": {
+  "identity": {
+   "one_liner": "本地运行的实验室数据可视化工具，从粘贴表格生成可出版图表",
+   "review": "LabViz 是一个运行于本地的科研数据可视化工具，面向实验室研究人员。用户粘贴 Excel 表格或读入 CSV/TSV/TXT/XLSX 及 Prism .pzfx 文件后，可选择统计检验并绘制图表；支持重复测量按实验单位求均值、关联工作簿变更追踪、多面板组版，并导出 PNG、SVG、PDF、TIFF。基于 Next.js、FastAPI 与 SQLite，Windows 安装版自带 Python 和 Node.js，无需联网服务。",
+   "highlights": [
+    "支持读取粘贴数据及 CSV、TSV、TXT、XLSX、Prism .pzfx 文件，Quick plot 另支持 JSON",
+    "提供折线、散点、柱状、直方、箱线、热图、3D 曲面等图表类型，以及原始点分布、小提琴、Kaplan-Meier、谱峰拟合等科研图表",
+    "支持多至六个面板的组版、日志坐标轴、手动刻度标注，可导出 PNG/SVG/PDF/TIFF 及 Source Data 工作簿"
+   ],
+   "use_cases": [
+    "将 Excel 中的实验组数据粘贴成图，选择 Welch t 检验、Dunnett 等检验并导出出版用图",
+    "在录入数据后先以 XY 散点查看分布与相关性，再决定检验方式",
+    "用模板把上周的图表在新数据上重新生成，对比 n、估计值和 p 值的变化"
+   ],
+   "softened": [
+    "highlights:『显著』删条x1"
+   ]
+  },
+  "sha": "bc4daa5159d0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b81056e6553d": {
+  "identity": {
+   "one_liner": "Rust 可恢复智能体运行时，内置引擎、SQLite 宿主与基准测试",
+   "review": "agent-rs 是一个 Rust 智能体运行库（0.3 版，MIT 协议），提供单一代码引擎，可在内存模式或基于存储的持久化模式下运行智能体。每一步提交到存储（默认打包 SQLite），进程重启后等待或中断的运行可继续。面向需要在 Rust 中构建带类型工具、审批、等待和硬性限额的智能体应用的开发者。要求 Rust 1.89 与启用计时器的 Tokio 运行时；不包含分布式 worker、其他语言绑定及 stdio 之外的 MCP 传输。",
+   "highlights": [
+    "支持持久化运行：每步提交到 DurableStore（内置打包 SQLite，另有 Postgres 和 MemoryStore，可自定义实现），中断或等待的运行在进程重启后继续",
+    "工具为带类型参数的异步函数，可返回失败/等待结果、要求逐次审批，单轮内工具调用可并行并受 max_parallel_tools 限制",
+    "提供 Limits 硬限额（模型调用、工具调用、token、字节、并行度、时间）、ContextWindow 上下文压缩、子代理委托、MCP stdio 工具、SKILL.md 技能加载及 QuickJS code mode 等可选 feature"
+   ],
+   "use_cases": [
+    "需要跨进程重启恢复的长时间运行智能体任务（含审批、定时器、等待输入的工作流）",
+    "基于 OpenAI Chat Completions/Responses 接口或本地 llama.cpp llama-server 的 Rust 智能体应用",
+    "需要工具审批、调用限额与进度事件流的智能体服务，或通过 MCP stdio / 自定义工具扩展能力的场景"
+   ]
+  },
+  "sha": "b81056e6553d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cedd65b1fde7": {
+  "identity": {
+   "one_liner": "为 PocketRisu/RisuAI 角色扮演提供本地长期记忆的 sidecar 服务",
+   "review": "NMOS 是一个面向 PocketRisu（RisuAI 分支）的本地记忆插件，包含 sidecar 服务与浏览器端插件两部分。它在本地保存不可变聊天历史，在每次回复生成前按预算注入摘录、状态值与带出处的事实。事实提取需自备 OpenAI 兼容 LLM 端点，纯词法召回无需模型；支持 Docker 或各平台免 Docker 便携包部署，当前为 beta 状态。",
+   "highlights": [
+    "在本地保存不可变聊天历史，注入内容带历史与出处，面板 Inspector 可查看存储与注入内容",
+    "提供三层记忆：词法（可选语义）摘录、基于规则解析的状态值、后台 LLM 提取的事实，摘录与状态无需配置模型",
+    "支持 Docker Compose 与 Windows x64、macOS Apple Silicon、Linux x64/ARM64 便携包（内含 PostgreSQL 16）部署，嵌入用 pgvector/PostgreSQL"
+   ],
+   "use_cases": [
+    "长对话角色扮演中，超出上下文窗口的早期剧情需要在回复前重新注入",
+    "希望记忆数据保留在本地、可审计且需迁移/回滚备份（pg_dump）的用户",
+    "配合 Ollama、OpenRouter、vLLM、LM Studio 等 OpenAI 兼容端点做事实提取与语义召回"
+   ]
+  },
+  "sha": "cedd65b1fde7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81e8fbf67244": {
+  "identity": {
+   "one_liner": "本地运行的AI智能体项目记忆库，基于Rust CLI、SQLite与MCP协议。",
+   "review": "ZeroAgentMemory是一个在本地存储AI智能体项目记忆的开源工具，用于跨会话保存决策记录与交接说明。它通过SQLite存储、FTS5全文检索和MCP stdio服务器接入Claude Code、Codex等客户端。当前为0.1.0-rc.2候选版本，数据库与导出内容为明文，需自行控制访问权限。",
+   "highlights": [
+    "基于SQLite与FTS5实现记录存储与全文搜索，记录含类型、标题、作者、修订号及标签、过期时间等字段",
+    "通过MCP协议以stdio方式连接AI客户端，提供memory_search、memory_get、memory_handover等工具",
+    "包含修订检查机制，读取过期修订的更新会被拒绝；支持备份、JSON/JSONL导出与Markdown读取"
+   ],
+   "use_cases": [
+    "在同一项目的多个AI助手之间交接任务上下文与后续步骤",
+    "记录技术决策及其原因，供后续会话检索与核对",
+    "为不同项目分别维护独立的本地记忆存储，无需账号或后台服务"
+   ]
+  },
+  "sha": "81e8fbf67244",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1fc986109074": {
+  "identity": {
+   "one_liner": "在 Google Colab 中部署初始化 TiDB 集群的 Jupyter Notebook 集合",
+   "review": "该项目是一组 Jupyter Notebook，用于在 Google Colab 中部署 TiDB：一份基于 tiup playground 的单节点轻量方案，一份基于 tiup cluster 的多实例拓扑方案。Notebook 通过 @param 表单配置版本、节点数与端口，自动安装依赖并启动本地 sshd 以满足 tiup cluster 的 SSH 要求。适用于想在 Colab 临时环境中运行 TiDB 的用户；数据在实例释放后清空。",
+   "highlights": [
+    "提供 tiup playground 与 tiup cluster 两种部署方式的 Notebook",
+    "支持通过 @param 表单配置 TiDB 版本、节点数量、端口及是否启用 TiFlash/Monitor",
+    "包含健康检查、mysql 与 pymysql 连接示例及启停清理单元格"
+   ],
+   "use_cases": [
+    "在 Colab 中进行单节点 TiDB 功能验证与 SQL 测试",
+    "在 Colab 中模拟 PD/TiKV/TiDB 多实例集群拓扑并体验 tiup cluster 运维流程"
+   ]
+  },
+  "sha": "1fc986109074",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a60f82ea89c": {
+  "identity": {
+   "one_liner": "全栈 DDoS 检测与 SOC 缓解平台，含 React 控制台与 Isolation Forest 推理服务",
+   "review": "SentinelFlow 是一个全栈 DDoS 检测与缓解平台，包含 React 19 + TypeScript 的 SOC 控制台、Express/tRPC v11 后端、Drizzle ORM（MySQL/TiDB）持久层，以及 FastAPI 的 Isolation Forest 推理微服务（单遍 NumPy 推理）。面向安全运营场景，提供遥测接入、告警规则、Webhook、playbook 执行与外部集成。README 说明模型基于合成基线数据训练，限流与指标收集限于单 Node 实例。",
+   "highlights": [
+    "提供 /api/ingest/telemetry 接入端点：执行入口缓解规则（ip_block/CIDR、rate_limit、geo_block），经 ML 打分入库并触发事件分发管线（告警规则、HMAC-SHA256 Webhook 重试、playbook、WebSocket 广播）",
+    "FastAPI 微服务运行固定 150 棵树的 Isolation Forest，暴露 /predict、/train（ML_API_KEY 保护）与 /model-info（披露 synthetic_baseline 数据来源）",
+    "内置自托管认证（scrypt + HttpOnly HS256 JWT Cookie）、可选 Google/GitHub OAuth，以及 Jira、Slack、AbuseIPDB、AlienVault OTX 集成，未配置的连接器如实报告 NOT CONFIGURED"
+   ],
+   "use_cases": [
+    "搭建 SOC 控制台用于 DDoS 遥测接入、告警与缓解规则管理",
+    "通过 Webhook 与 Jira/Slack/ServiceNow 连接器将告警分发到现有运维/工单流程",
+    "用 Windows 遥测探针（tcp_syn_ratio、Shannon ip_entropy）结合 /predict 端点对流量特征做 Isolation Forest 推理"
+   ]
+  },
+  "sha": "5a60f82ea89c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

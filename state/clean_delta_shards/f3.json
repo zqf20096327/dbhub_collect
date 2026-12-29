@@ -56122,5 +56122,2273 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "17bdb13f1aa9+2": {
+  "fn": "tada5hi/typeorm-extension",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "typeorm-extension logo: a sky-blue extension piece clicking into a slate database piece"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " typeorm-extension "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " Create, migrate, check, lock and seed TypeORM databases on every driver, from code or the CLI. ",
+     " Stop writing per-dialect <code>CREATE DATABASE</code> scripts, hand-rolled advisory locks and driver error-code switches."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    18,
+    7,
+    12,
+    [
+     " npm version",
+     " codecov",
+     " CI",
+     " Known Vulnerabilities",
+     " Conventional Commits"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    12,
+    13
+   ],
+   [
+    "replace",
+    19,
+    32,
+    13,
+    22,
+    [
+     " Why ·",
+     " Installation ·",
+     " CLI ·",
+     " Database ·",
+     " Locks ·",
+     " Errors ·",
+     " Seeding ·",
+     " API ·",
+     " Docs"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    40,
+    22,
+    30
+   ],
+   [
+    "replace",
+    40,
+    41,
+    30,
+    31,
+    [
+     "|Concern|Without it|With it|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    31,
+    32
+   ],
+   [
+    "replace",
+    42,
+    51,
+    32,
+    41,
+    [
+     "|**The database exists**|Connect to a server-level database and run each dialect's own `CREATE DATABASE` (postgres needs an initial database, better-sqlite3 is a file).|`createDatabase()` or `db create`. Skips an existing database, then runs the migrations or `synchronize()`.|",
+     "|**Several replicas migrate**|Each replica runs the migrations at boot, or you hand-roll `pg_advisory_lock` / `GET_LOCK` and their different return values.|`withDatabaseLock(dataSource, 'migrations', fn)`: one session at a time, released also when `fn` throws.|",
+     "|**Migrations drift from the entities**|Noticed when the next generated migration suddenly contains unrelated changes.|`assertSchemaMatchesMetadata()` or `db drift` fails the deploy and lists the reconciling statements.|",
+     "|**Repair migrations**|Rename statements differ per dialect, and a half-applied migration fails on the rerun.|`renameIndex`, `renameForeignKey`, `changeColumnType` check the current state first and return `false` when already applied.|",
+     "|**Read-modify-write races**|Two requests read the same row, both pass the check, both write.|`withLockedEntity()` reads the row with a write lock (`FOR UPDATE`, `UPDLOCK` on mssql) inside a transaction.|",
+     "|**A caught error in a transaction**|On postgres it aborted the transaction, and nothing is stored. After a deadlock on mysql only the later writes are. typeorm's `transaction()` resolves either way.|`runInTransaction()` rejects, and `withLockedEntity()` does too.|",
+     "|**A failed write**|Read `code`, `number` or `errorNum`, on the error or on its `driverError`, depending on the driver.|`isDatabaseUniqueViolationError(e)` and its siblings know where each driver puts the vendor code.|",
+     "|**Development and test data**|Ad-hoc scripts that insert rows and break on the second run.|Seeder classes and factories, run by `seed run`, optionally tracked so each seeder runs once.|",
+     "|**Finding the DataSource**|Every script imports and initializes its own instance.|`data-source.ts` is discovered, and `useDataSource()` initializes it lazily, per alias.|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    58,
+    41,
+    48
+   ],
+   [
+    "replace",
+    58,
+    78,
+    48,
+    49,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    81,
+    49,
+    52
+   ],
+   [
+    "replace",
+    81,
+    114,
+    52,
+    53,
+    [
+     "（目录 33 行略）"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    130,
+    53,
+    69
+   ],
+   [
+    "replace",
+    130,
+    131,
+    69,
+    70,
+    [
+     "use faker (`npm install @faker-js/faker`)."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    134,
+    70,
+    73
+   ],
+   [
+    "replace",
+    134,
+    135,
+    73,
+    74,
+    [
+     "To read the docs, visit https://typeorm-extension.tada5hi.net"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    140,
+    74,
+    79
+   ],
+   [
+    "replace",
+    140,
+    141,
+    79,
+    80,
+    [
+     "|Project|What it adds|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    80,
+    81
+   ],
+   [
+    "replace",
+    142,
+    144,
+    81,
+    83,
+    [
+     "|rapiq|Filters, sorting, paging, sparse fields and relations for your REST list endpoints, validated against a schema and applied to a TypeORM `SelectQueryBuilder`.|",
+     "|Authup|A self-hosted identity and access management server: OAuth 2.0, OpenID Connect, roles and permissions. It uses this package itself, for example `withDatabaseLock()` around its migrations.|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    164,
+    83,
+    103
+   ],
+   [
+    "replace",
+    164,
+    168,
+    103,
+    104,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    170,
+    104,
+    106
+   ],
+   [
+    "replace",
+    170,
+    171,
+    106,
+    107,
+    [
+     "Read the Seeding Configuration section to find out how to specify the path,"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    175,
+    107,
+    111
+   ],
+   [
+    "replace",
+    175,
+    176,
+    111,
+    112,
+    [
+     "|Option|Commands|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    112,
+    113
+   ],
+   [
+    "replace",
+    177,
+    188,
+    113,
+    124,
+    [
+     "|`--root` or `-r`|`db create`, `db drift`, `db drop`, `seed create`, `seed run`|`process.cwd()`|Root directory of the project.|",
+     "|`--tsconfig` or `-tc`|`db create`, `db drift`, `db drop`, `seed run`|`tsconfig.json`|Name (or relative path incl. name) of the tsconfig file.|",
+     "|`--dataSource` or `-d`|`db create`, `db drift`, `db drop`, `seed run`|`data-source`|Name (or relative path incl. name) of the data-source file.|",
+     "|`--synchronize` or `-s`|`db create`|`yes`|Synchronize the database schema after database creation. Options: `yes` or `no`.|",
+     "|`--initialDatabase`|`db create`, `db drop`|`undefined`|Specify the initial database to connect to. This option is only relevant for the `postgres` driver, which must always connect to a database. If no database is provided, the database name will be equal to the connection user name.|",
+     "|`--skipWithoutMigrations`|`db drift`|`false`|Report no drift if the data-source has no migrations registered.|",
+     "|`--name` or `-n`|`seed create` (required), `seed run` (optional)|`undefined`|Name (or relative path incl. name) of the seeder. Required on `seed create`; on `seed run` restricts execution to the matching seeder.|",
+     "|`--timestamp` or `-t`|`seed create`|`Date.now()`|Custom timestamp used in the generated seeder filename.|",
+     "|`--javascript` or `-j`|`seed create`|`false`|Generate a seeder file for JavaScript instead of TypeScript.|",
+     "|`--preserveFilePaths`|`db create`, `db drift`, `db drop`, `seed run`|`false`|This option indicates if file paths should be preserved and treated as if the just-in-time compilation environment is detected.|",
+     "|`--log-level`|`db create`, `db drift`, `db drop`, `seed create`, `seed run`|`info`|Logger verbosity. One of `silent`, `info`, `debug`.|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    229,
+    124,
+    165
+   ],
+   [
+    "replace",
+    229,
+    244,
+    165,
+    166,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    251,
+    166,
+    173
+   ],
+   [
+    "replace",
+    251,
+    268,
+    173,
+    174,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    289,
+    174,
+    195
+   ],
+   [
+    "delete",
+    289,
+    290,
+    195,
+    195
+   ],
+   [
+    "equal",
+    290,
+    291,
+    195,
+    196
+   ],
+   [
+    "replace",
+    291,
+    292,
+    196,
+    197,
+    [
+     "createDatabase"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    301,
+    197,
+    206
+   ],
+   [
+    "replace",
+    301,
+    315,
+    206,
+    207,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    322,
+    207,
+    214
+   ],
+   [
+    "replace",
+    322,
+    334,
+    214,
+    215,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    356,
+    215,
+    237
+   ],
+   [
+    "replace",
+    356,
+    357,
+    237,
+    238,
+    [
+     "dropDatabase"
+    ]
+   ],
+   [
+    "equal",
+    357,
+    374,
+    238,
+    255
+   ],
+   [
+    "replace",
+    374,
+    375,
+    255,
+    256,
+    [
+     "state the migration runner refuses:"
+    ]
+   ],
+   [
+    "equal",
+    375,
+    380,
+    256,
+    261
+   ],
+   [
+    "replace",
+    380,
+    384,
+    261,
+    262,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    384,
+    396,
+    262,
+    274
+   ],
+   [
+    "replace",
+    396,
+    397,
+    274,
+    275,
+    [
+     "checkDatabase"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    411,
+    275,
+    289
+   ],
+   [
+    "replace",
+    411,
+    419,
+    289,
+    290,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    432,
+    290,
+    303
+   ],
+   [
+    "replace",
+    432,
+    438,
+    303,
+    304,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    438,
+    456,
+    304,
+    322
+   ],
+   [
+    "replace",
+    456,
+    489,
+    322,
+    323,
+    [
+     "…（33 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    489,
+    528,
+    323,
+    362
+   ],
+   [
+    "replace",
+    528,
+    529,
+    362,
+    363,
+    [
+     "|Option|Type|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    529,
+    530,
+    363,
+    364
+   ],
+   [
+    "replace",
+    530,
+    532,
+    364,
+    366,
+    [
+     "|`timeout`|`number`|unset|How long to wait for the lock, in milliseconds. `0` tries once, unset waits until the lock is free.|",
+     "|`strict`|`boolean`|`true`|Throw a `DriverError` on a driver without advisory locks. `false` runs `fn` without a lock there (e.g. sqlite in tests).|"
+    ]
+   ],
+   [
+    "equal",
+    532,
+    547,
+    366,
+    381
+   ],
+   [
+    "replace",
+    547,
+    556,
+    381,
+    382,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    556,
+    563,
+    382,
+    389
+   ],
+   [
+    "replace",
+    563,
+    564,
+    389,
+    390,
+    [
+     "|Option|Type|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    564,
+    565,
+    390,
+    391
+   ],
+   [
+    "replace",
+    565,
+    567,
+    391,
+    393,
+    [
+     "|`onLocked`|`'nowait'`|wait for the row|Fail at once with the driver's error (recognized by `isDatabaseLockConflictError`). Not supported on mssql.|",
+     "|`strict`|`boolean`|`true`|Throw a `DriverError` on a driver without row locks. `false` runs `fn` without a lock there (e.g. sqlite in tests).|"
+    ]
+   ],
+   [
+    "equal",
+    567,
+    585,
+    393,
+    411
+   ],
+   [
+    "replace",
+    585,
+    586,
+    411,
+    412,
+    [
+     "|Option|Type|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    586,
+    587,
+    412,
+    413
+   ],
+   [
+    "replace",
+    587,
+    591,
+    413,
+    417,
+    [
+     "|`join`|`boolean`|`true`|Join a transaction open on the entity manager. `false` nests a savepoint, which confines a failure.|",
+     "|`strict`|`boolean`|`true`|Throw a `DriverError` on sqlite drivers and mongodb. `false` runs `fn` without opening one there (e.g. in tests).|",
+     "|`abortOnFailure`|`boolean`|`false`|Any failed statement ends the transaction, on every driver: further statements are refused, and the call rejects with the first failure as `cause`. Applies to the call which opens the transaction or a savepoint (`join: false`), not to a joined call.|",
+     "|`serialized`|`boolean`|`false`|Nothing else runs on the data source meanwhile, so open a transaction on the sqlite drivers too.|"
+    ]
+   ],
+   [
+    "equal",
+    591,
+    605,
+    417,
+    431
+   ],
+   [
+    "replace",
+    605,
+    613,
+    431,
+    432,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    613,
+    615,
+    432,
+    434
+   ],
+   [
+    "replace",
+    615,
+    616,
+    434,
+    435,
+    [
+     "|Function|True for|"
+    ]
+   ],
+   [
+    "equal",
+    616,
+    617,
+    435,
+    436
+   ],
+   [
+    "replace",
+    617,
+    620,
+    436,
+    439,
+    [
+     "|`isDatabaseUniqueViolationError`|a duplicate unique key or primary key (`23505`, `ER_DUP_ENTRY`, mssql `2627` / `2601`, `ORA-00001`, mongodb `11000`)|",
+     "|`isDatabaseForeignKeyViolationError`|a missing referenced row, or the delete of a row which is still referenced|",
+     "|`isDatabaseLockConflictError`|a deadlock victim, a serialization failure or a lock wait that gave up (also `onLocked: 'nowait'`)|"
+    ]
+   ],
+   [
+    "equal",
+    620,
+    625,
+    439,
+    444
+   ],
+   [
+    "replace",
+    625,
+    626,
+    444,
+    445,
+    [
+     "documentation."
+    ]
+   ],
+   [
+    "equal",
+    626,
+    645,
+    445,
+    464
+   ],
+   [
+    "replace",
+    645,
+    647,
+    464,
+    466,
+    [
+     "- setDataSource",
+     "- useDataSource"
+    ]
+   ],
+   [
+    "equal",
+    647,
+    658,
+    466,
+    477
+   ],
+   [
+    "replace",
+    658,
+    668,
+    477,
+    478,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    668,
+    671,
+    478,
+    481
+   ],
+   [
+    "replace",
+    671,
+    673,
+    481,
+    483,
+    [
+     "- setDataSource",
+     "- setDataSourceOptions"
+    ]
+   ],
+   [
+    "equal",
+    673,
+    691,
+    483,
+    501
+   ],
+   [
+    "replace",
+    691,
+    692,
+    501,
+    502,
+    [
+     "Check out the glob documentation for other supported pattern features."
+    ]
+   ],
+   [
+    "equal",
+    692,
+    721,
+    502,
+    531
+   ],
+   [
+    "replace",
+    721,
+    731,
+    531,
+    532,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    731,
+    739,
+    532,
+    540
+   ],
+   [
+    "replace",
+    739,
+    753,
+    540,
+    541,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    753,
+    763,
+    541,
+    551
+   ],
+   [
+    "replace",
+    763,
+    780,
+    551,
+    552,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    780,
+    787,
+    552,
+    559
+   ],
+   [
+    "replace",
+    787,
+    788,
+    559,
+    560,
+    [
+     "factory file. The examples use faker (`npm install @faker-js/faker`)."
+    ]
+   ],
+   [
+    "equal",
+    788,
+    794,
+    560,
+    566
+   ],
+   [
+    "replace",
+    794,
+    803,
+    566,
+    567,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    803,
+    816,
+    567,
+    580
+   ],
+   [
+    "replace",
+    816,
+    817,
+    580,
+    581,
+    [
+     "A seeder class must implement the Seeder interface, and could look like this:"
+    ]
+   ],
+   [
+    "equal",
+    817,
+    822,
+    581,
+    586
+   ],
+   [
+    "replace",
+    822,
+    854,
+    586,
+    587,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    854,
+    868,
+    587,
+    601
+   ],
+   [
+    "replace",
+    868,
+    884,
+    601,
+    602,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    884,
+    892,
+    602,
+    610
+   ],
+   [
+    "replace",
+    892,
+    910,
+    610,
+    611,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    910,
+    915,
+    611,
+    616
+   ],
+   [
+    "replace",
+    915,
+    917,
+    616,
+    618,
+    [
+     "Its successor is @rapiq/adapter-typeorm, the dedicated",
+     "TypeORM adapter of the rapiq v2 monorepo. The query pipeline is now fully"
+    ]
+   ],
+   [
+    "equal",
+    917,
+    922,
+    618,
+    623
+   ],
+   [
+    "replace",
+    922,
+    923,
+    623,
+    624,
+    [
+     "The monorepo hosts more than the TypeORM adapter: adapters for"
+    ]
+   ],
+   [
+    "equal",
+    923,
+    936,
+    624,
+    637
+   ],
+   [
+    "replace",
+    936,
+    973,
+    637,
+    638,
+    [
+     "…（37 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    973,
+    982,
+    638,
+    647
+   ],
+   [
+    "replace",
+    982,
+    1005,
+    647,
+    648,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1005,
+    1014,
+    648,
+    657
+   ],
+   [
+    "replace",
+    1014,
+    1025,
+    657,
+    658,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1025,
+    1028,
+    658,
+    661
+   ],
+   [
+    "replace",
+    1028,
+    1029,
+    661,
+    662,
+    [
+     "the result onto the query builder. It is shown here with express,"
+    ]
+   ],
+   [
+    "equal",
+    1029,
+    1035,
+    662,
+    668
+   ],
+   [
+    "replace",
+    1035,
+    1077,
+    668,
+    669,
+    [
+     "…（42 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1077,
+    1080,
+    669,
+    672
+   ],
+   [
+    "replace",
+    1080,
+    1082,
+    672,
+    674,
+    [
+     "Express + TypeORM recipe; the client side is covered by the",
+     "frontend recipe."
+    ]
+   ],
+   [
+    "equal",
+    1082,
+    1084,
+    674,
+    676
+   ],
+   [
+    "replace",
+    1084,
+    1085,
+    676,
+    677,
+    [
+     "https://rapiq.dev/guide/migration-typeorm-extension"
+    ]
+   ],
+   [
+    "equal",
+    1085,
+    1088,
+    677,
+    680
+   ],
+   [
+    "replace",
+    1088,
+    1089,
+    680,
+    681,
+    [
+     "> rapiq documentation is the canonical reference."
+    ]
+   ],
+   [
+    "equal",
+    1089,
+    1092,
+    681,
+    684
+   ],
+   [
+    "replace",
+    1092,
+    1093,
+    684,
+    685,
+    [
+     "Everything below is exported from `typeorm-extension`. The API reference on the"
+    ]
+   ],
+   [
+    "equal",
+    1093,
+    1095,
+    685,
+    687
+   ],
+   [
+    "replace",
+    1095,
+    1096,
+    687,
+    688,
+    [
+     "|Area|Exports|Reference|"
+    ]
+   ],
+   [
+    "equal",
+    1096,
+    1097,
+    688,
+    689
+   ],
+   [
+    "replace",
+    1097,
+    1107,
+    689,
+    699,
+    [
+     "|Database|`createDatabase`, `dropDatabase`, `hasDatabase`, `checkDatabase`, `synchronizeDatabaseSchema`, `generateMigration`|Database|",
+     "|Schema|`getSchemaDrift`, `assertSchemaMatchesMetadata`, `renameIndex`, `renameForeignKey`, `changeColumnType`, `withForeignKeyChecksDisabled`|Database|",
+     "|Locks|`withDatabaseLock`, `withLockedEntity`, `isRowLockSupported`|Database|",
+     "|Transactions|`runInTransaction`|Database|",
+     "|Error classification|`isDatabaseUniqueViolationError`, `isDatabaseForeignKeyViolationError`, `isDatabaseLockConflictError`, `readDatabaseErrorCode`|Database|",
+     "|Data source|`setDataSource`, `useDataSource`, `hasDataSource`, `unsetDataSource`, `setDataSourceOptions`, `useDataSourceOptions`, `buildDataSourceOptions`, `findDataSource`, `findDataSourceOptions`, `hasEnvDataSourceOptions`, `assertEnvDataSourceOptions`|DataSource|",
+     "|Seeding|`runSeeder`, `runSeeders`, `Seeder`, `setSeederFactory`, `useSeederFactory`, `useSeederFactoryManager`, `resetSeederFactoryManager`, `resolveSeederConfig`|Seeding|",
+     "|Environment|`useEnv`, `resetEnv` (reads the `TYPEORM_*` / `DB_*` variables)||",
+     "|Entity helpers (experimental)|`getEntityName`, `getEntityMetadata`, `getEntityPropertyNames`, `validateEntityJoinColumns`, `isEntityUnique`, `removeEntityDependents`|Entity|",
+     "|Errors|`TypeormExtensionError`, `DriverError`, `OptionsError`, `SchemaDriftError`, `SchemaAlterationError`, `DatabaseLockError`, `EntityMetadataError`, `EntityRelationLookupError`|Database|"
+    ]
+   ],
+   [
+    "equal",
+    1107,
+    1111,
+    699,
+    703
+   ],
+   [
+    "replace",
+    1111,
+    1113,
+    703,
+    705,
+    [
+     " `CREATE DATABASE`, so two replicas starting at the same moment can both try to create it. Create the database from one",
+     " place (a deploy step, `db create`) or tolerate the second attempt."
+    ]
+   ],
+   [
+    "equal",
+    1113,
+    1114,
+    705,
+    706
+   ],
+   [
+    "replace",
+    1114,
+    1116,
+    706,
+    708,
+    [
+     " seeders run, and the seeders write through a third. Tracking records a seeder after it finished, so a seeder that",
+     " writes and then throws runs again on the next start: keep seeders safe to repeat."
+    ]
+   ],
+   [
+    "equal",
+    1116,
+    1117,
+    708,
+    709
+   ],
+   [
+    "replace",
+    1117,
+    1119,
+    709,
+    711,
+    [
+     " but they lock nothing, so `withDatabaseLock` refuses it with a `DriverError`, like every other driver. Pass",
+     " `strict: false` to run the callback without a lock instead."
+    ]
+   ],
+   [
+    "equal",
+    1119,
+    1120,
+    711,
+    712
+   ],
+   [
+    "replace",
+    1120,
+    1121,
+    712,
+    713,
+    [
+     " typeorm ignores there."
+    ]
+   ],
+   [
+    "equal",
+    1121,
+    1122,
+    713,
+    714
+   ],
+   [
+    "replace",
+    1122,
+    1123,
+    714,
+    715,
+    [
+     " nested `withDatabaseLock` and carries on runs without the lock."
+    ]
+   ],
+   [
+    "equal",
+    1123,
+    1124,
+    715,
+    716
+   ],
+   [
+    "replace",
+    1124,
+    1125,
+    716,
+    717,
+    [
+     " postgres, cockroachdb, mysql and mariadb. `changeColumnType` falls back to typeorm's `changeColumn()` there."
+    ]
+   ],
+   [
+    "equal",
+    1125,
+    1126,
+    717,
+    718
+   ],
+   [
+    "replace",
+    1126,
+    1127,
+    718,
+    719,
+    [
+     " existing once the connection succeeds."
+    ]
+   ],
+   [
+    "equal",
+    1127,
+    1128,
+    719,
+    720
+   ],
+   [
+    "replace",
+    1128,
+    1131,
+    720,
+    723,
+    [
+     " `seed run`. Seeders found by a glob pattern run in alphabetical order of their file names.",
+     "- **The `Query` section is temporary.** It will be removed in v5; the rapiq documentation is",
+     " the reference."
+    ]
+   ],
+   [
+    "equal",
+    1131,
+    1133,
+    723,
+    725
+   ],
+   [
+    "replace",
+    1133,
+    1138,
+    725,
+    726,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1138,
+    1139,
+    726,
+    727
+   ],
+   [
+    "delete",
+    1139,
+    1140,
+    727,
+    727
+   ],
+   [
+    "equal",
+    1140,
+    1141,
+    727,
+    728
+   ],
+   [
+    "delete",
+    1141,
+    1143,
+    728,
+    728
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "98b1e1ff134f+2": {
+  "fn": "y0f/asura",
+  "clean_ver": "2",
+  "raw_lines": 20,
+  "ops": [
+   [
+    "replace",
+    0,
+    20,
+    0,
+    1,
+    [
+     "Asura"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    1,
+    2
+   ],
+   [
+    "replace",
+    21,
+    22,
+    2,
+    14,
+    [
+     " Self-hosted uptime monitoring and status pages, in one Go binary.",
+     "",
+     " Documentation &middot;",
+     " Install &middot;",
+     " API reference &middot;",
+     " Releases",
+     "",
+     " CI status",
+     " Latest release",
+     " MIT license",
+     "",
+     "The dashboard: monitor health, response times and open incidents"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    14,
+    17
+   ],
+   [
+    "replace",
+    25,
+    31,
+    17,
+    18,
+    [
+     " Checks and remote agents produce results, which are saved in SQLite or PostgreSQL. When checks keep failing, an incident opens and sends alerts. Status pages, the dashboard and the API read the saved results."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    18,
+    19
+   ],
+   [
+    "replace",
+    32,
+    33,
+    19,
+    20,
+    [
+     "Asura checks each monitor on its own schedule. Agents can check it"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    37,
+    20,
+    24
+   ],
+   [
+    "replace",
+    37,
+    38,
+    24,
+    25,
+    [
+     "separate build."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    25,
+    28
+   ],
+   [
+    "replace",
+    41,
+    47,
+    28,
+    29,
+    [
+     " The check types. Web: HTTP, multi-step HTTP, WebSocket and gRPC. Network: ICMP, TCP, UDP and DNS. Services: PostgreSQL, Redis, MQTT, SMTP and SSH. Expiry: TLS certificates and domains. On the server: Docker containers and commands. Reported: heartbeats and manual status."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    29,
+    30
+   ],
+   [
+    "replace",
+    48,
+    60,
+    30,
+    42,
+    [
+     "- **Checks:** 19 types, with",
+     " assertions on the response.",
+     "- **Alerts:** 13 channels with per-monitor routing, reminders and",
+     " escalation policies.",
+     "- **Status pages:** your logo and CSS, incident history, RSS, email and",
+     " webhook subscriptions, and an optional password.",
+     "- **Access:** roles limited by action, monitor and group, and",
+     " two-factor sign-in.",
+     "- **Reports:** monthly SLA and error budgets, and response-time percentiles for",
+     " each monitor.",
+     "- **API:** the web interface is optional. Turn it off and manage",
+     " monitors, alerts and status pages through the API."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    42,
+    45
+   ],
+   [
+    "replace",
+    63,
+    64,
+    45,
+    46,
+    [
+     "|Aspect|Asura|Uptime Kuma 2.5.9|"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    46,
+    47
+   ],
+   [
+    "replace",
+    65,
+    71,
+    47,
+    53,
+    [
+     "|**Install**|A single binary, Docker container or Linux service.|Docker or Node.js/npm setup.|",
+     "|**Database**|SQLite built in; PostgreSQL available as an optional build.|SQLite or MariaDB.|",
+     "|**Runtime**|Embedded web interface and assets; no Node runtime or separate frontend server.|Node.js server with a built Vue interface.|",
+     "|**Team access**|Roles scoped by action, monitor and group.|Single-admin setup; no scoped team roles.|",
+     "|**API**|REST API and web interface share the same scoped access controls.|Socket.IO for management; HTTP endpoints for push, badges, status pages and metrics.|",
+     "|**Scale**|Configurable check concurrency and distributed probes.|Server-run checks, Globalping probes and push monitors.|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    95,
+    53,
+    77
+   ],
+   [
+    "replace",
+    95,
+    97,
+    77,
+    79,
+    [
+     "Open <http://localhost:8090> and sign in with the API key. Getting started",
+     "also covers Linux services and release binaries. Set up HTTPS before you"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    101,
+    79,
+    83
+   ],
+   [
+    "replace",
+    101,
+    102,
+    83,
+    84,
+    [
+     "A monitor: uptime, response times with incidents and the limit, and SLA"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    84,
+    85
+   ],
+   [
+    "replace",
+    103,
+    104,
+    85,
+    86,
+    [
+     "A public status page: grouped services with their uptime, recent incidents and uptime history"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    107,
+    86,
+    89
+   ],
+   [
+    "replace",
+    107,
+    108,
+    89,
+    90,
+    [
+     "|To|Read|"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    90,
+    91
+   ],
+   [
+    "replace",
+    109,
+    116,
+    91,
+    98,
+    [
+     "|Watch a website, server, database or cron job|Monitors|",
+     "|Send alerts by email, chat, pager or webhook|Notifications|",
+     "|Give your team limited access|Access control|",
+     "|Look up a setting|Configuration|",
+     "|Script Asura|API guide|",
+     "|Protect your data|Backup and restore|",
+     "|Install a new version|Upgrade|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    118,
+    98,
+    100
+   ],
+   [
+    "replace",
+    118,
+    123,
+    100,
+    101,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    101,
+    102
+   ],
+   [
+    "replace",
+    124,
+    126,
+    102,
+    103,
+    [
+     "MIT &copy; 2025-2026 Jonathan (y0f)"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "485882e07b2d+2": {
+  "fn": "YasserShkeir/quickset",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "quickset"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    17,
+    1,
+    15
+   ],
+   [
+    "replace",
+    17,
+    24,
+    15,
+    16,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    26,
+    16,
+    18
+   ],
+   [
+    "replace",
+    26,
+    27,
+    18,
+    19,
+    [
+     "This is an ordinary Django-Bolt"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    45,
+    19,
+    37
+   ],
+   [
+    "replace",
+    45,
+    50,
+    37,
+    42,
+    [
+     "|With|You get|",
+     "|---|---|",
+     "|django-bolt 0.13.0 or later|The `plan` tier, on threads. On a 10-row route with django-bolt 0.13.0 it answered 5,499 requests a second where Django-Bolt answered 2,745.|",
+     "|django-bolt 0.14.0 or later, and `BOLT_ASYNC_ORM_ON_LOOP = True`|The `plan` tier on the event loop|",
+     "|django-bolt 0.14.0 or later, and `pip install \"django-quickset[native]\"`|The `native` tier|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    42,
+    43
+   ],
+   [
+    "replace",
+    51,
+    52,
+    43,
+    44,
+    [
+     "The `[native]` extra adds quickset-native,"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    56,
+    44,
+    48
+   ],
+   [
+    "replace",
+    56,
+    57,
+    48,
+    49,
+    [
+     "examples/blog is a small project that starts with one command."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    49,
+    52
+   ],
+   [
+    "replace",
+    60,
+    61,
+    52,
+    53,
+    [
+     " Three lanes, one for each way to serve a request. Django-Bolt alone reads the request, builds the QuerySet, compiles it to SQL, runs the query, then checks the rows and writes the JSON. On the plan tier of quickset, building and compiling are replaced by one step: pick the recorded statement and bind the values. On the native tier, everything except the query runs in Rust. Each lane shows its measured CPU time. "
+    ]
+   ],
+   [
+    "equal",
+    61,
+    66,
+    53,
+    58
+   ],
+   [
+    "replace",
+    66,
+    67,
+    58,
+    59,
+    [
+     "(docs/FINDINGS.md)."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    80,
+    59,
+    72
+   ],
+   [
+    "replace",
+    80,
+    81,
+    72,
+    73,
+    [
+     " Two phases. When the server starts, once for each route: check the code, run it twice with sample values, compare the SQL that Django wrote, and keep a plan. For each request: pick the case, bind the value, run the recorded SQL, and write the JSON. If a step cannot be proven safe, the route stays an ordinary Django-Bolt route. "
+    ]
+   ],
+   [
+    "equal",
+    81,
+    104,
+    73,
+    96
+   ],
+   [
+    "replace",
+    104,
+    108,
+    96,
+    97,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    123,
+    97,
+    112
+   ],
+   [
+    "replace",
+    123,
+    128,
+    112,
+    117,
+    [
+     "|`min_score`|What Django writes|What the plan keeps|",
+     "|---|---|---|",
+     "|below −2,147,483,648|`WHERE published`. The condition is dropped, because every `integer` passes.|a statement with nothing to bind|",
+     "|−2,147,483,648 to 2,147,483,647|`WHERE (published AND score >= %s)`|a statement that binds `min_score`|",
+     "|above 2,147,483,647|no query. No `integer` can pass.|\"empty\": answered with no query|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    139,
+    117,
+    128
+   ],
+   [
+    "replace",
+    139,
+    140,
+    128,
+    129,
+    [
+     "More detail, and the reason for each check: docs/DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    143,
+    129,
+    132
+   ],
+   [
+    "replace",
+    143,
+    144,
+    132,
+    133,
+    [
+     " Four checks, in order. Does the function only build a QuerySet from its parameters? Does Django write the same SQL for every value in a range? A no to either keeps the route on the orm tier. Did you ask for the native tier? Is the route public, on PostgreSQL, with column types the executor writes? A no to either keeps the route on the plan tier. Four yeses give the native tier. "
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    133,
+    134
+   ],
+   [
+    "replace",
+    145,
+    150,
+    134,
+    139,
+    [
+     "|Tier|What it does|Needs|",
+     "|---|---|---|",
+     "|`orm`|Django builds the query for each request. This is plain Django-Bolt.|nothing|",
+     "|`plan`|Runs the recorded statement on a connection of Django: on a thread, or on Django-Bolt's event loop when the project sets `BOLT_ASYNC_ORM_ON_LOOP`. Validation, JSON, authentication, logs and OpenAPI are unchanged.|django-bolt 0.13.0 or later; the event loop needs 0.14.0|",
+     "|`native`|Runs the recorded statement from Rust and writes the JSON there. No Python runs for the request.|django-bolt 0.14.0 or later, PostgreSQL, a public route|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    169,
+    139,
+    158
+   ],
+   [
+    "replace",
+    169,
+    170,
+    158,
+    159,
+    [
+     " A terminal recording. One Django-Bolt server on its master branch serves one route three ways. wrk measures plain Django-Bolt with event-loop reads at about 4,300 requests a second, the plan tier of quickset at about 17,000 and the native tier at about 63,000. Then curl and sha256sum show that all three return the same bytes. "
+    ]
+   ],
+   [
+    "equal",
+    170,
+    175,
+    159,
+    164
+   ],
+   [
+    "delete",
+    175,
+    176,
+    164,
+    164
+   ],
+   [
+    "equal",
+    176,
+    179,
+    164,
+    167
+   ],
+   [
+    "replace",
+    179,
+    187,
+    167,
+    175,
+    [
+     "|Served by|10 rows|100 rows|1 row by its key|",
+     "|---|---:|---:|---:|",
+     "|Django alone, one gunicorn worker|772 (1,099 µs)|593 (1,441 µs)|900 (951 µs)|",
+     "|Django-Bolt|1,223 (954 µs)|866 (1,312 µs)|1,423 (837 µs)|",
+     "|Django-Bolt, reads on its event loop|1,508 (663 µs)|950 (1,052 µs)|2,202 (455 µs)|",
+     "|quickset, `plan` tier|2,834 (456 µs)|1,431 (861 µs)|3,436 (388 µs)|",
+     "|quickset, `plan` tier, reads on the event loop|5,541 (181 µs)|1,862 (537 µs)|7,304 (137 µs)|",
+     "|quickset, `native` tier|8,784 (115 µs)|3,142 (205 µs)|9,171 (94 µs)|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    175,
+    176
+   ],
+   [
+    "replace",
+    188,
+    190,
+    176,
+    177,
+    [
+     " Requests per second on a 10-row route, for each variant "
+    ]
+   ],
+   [
+    "equal",
+    190,
+    192,
+    177,
+    179
+   ],
+   [
+    "replace",
+    192,
+    193,
+    179,
+    180,
+    [
+     "the run is public."
+    ]
+   ],
+   [
+    "equal",
+    193,
+    204,
+    180,
+    191
+   ],
+   [
+    "replace",
+    204,
+    205,
+    191,
+    192,
+    [
+     "are in docs/BENCHMARKS.md."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    207,
+    192,
+    194
+   ],
+   [
+    "replace",
+    207,
+    208,
+    194,
+    195,
+    [
+     "docs/BENCHMARKS.md has the answers, measured on"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    227,
+    195,
+    214
+   ],
+   [
+    "replace",
+    227,
+    229,
+    214,
+    216,
+    [
+     " no request state, no custom manager, no arithmetic on a parameter (see",
+     " \"Purity\" in docs/DESIGN.md);"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    216,
+    217
+   ],
+   [
+    "replace",
+    230,
+    231,
+    217,
+    218,
+    [
+     " (`icontains`, a slice with a parameter, a `__date` lookup)."
+    ]
+   ],
+   [
+    "equal",
+    231,
+    235,
+    218,
+    222
+   ],
+   [
+    "replace",
+    235,
+    236,
+    222,
+    223,
+    [
+     "docs/DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    239,
+    223,
+    226
+   ],
+   [
+    "replace",
+    239,
+    254,
+    226,
+    241,
+    [
+     "|The route has|It is served by|Why|",
+     "|---|---|---|",
+     "|`filter(day=date.today())`|`orm`|The day would be frozen at startup. Use `Now()`, which the database evaluates for each query.|",
+     "|`filter(tenant=current_tenant())`|`orm`|Request state. Every request would get the tenant of the capture.|",
+     "|a custom manager, `Article.published.all()`|`orm`|A manager can hide a clock or request state.|",
+     "|`filter(title__icontains=q)`|`orm`, for now|Django derives the bound value from `q`.|",
+     "|`filter(title__iexact=q)` on SQLite or MySQL|`orm`|There the lookup is a LIKE, and Django escapes the value. On PostgreSQL the value is bound as it is, and the route qualifies.|",
+     "|`filter(score__gte=min_score * 2)`|`orm`|Django must be given the parameter itself. `F(\"score\") + step` is fine.|",
+     "|a list from the request, `filter(id__in=ids)`|`orm`|A parameter is one `int`, `str` or `bool`. A list changes the number of placeholders.|",
+     "|`in_bulk()`, `prefetch_related()`, `count()`, `get()`|`orm`|They send queries of their own. A route returns one lazy QuerySet.|",
+     "|a `Lexeme` in a full-text search|`orm`|Django builds the bound string from the term itself. A plain `SearchQuery(term)` qualifies.|",
+     "|a request value beside a smaller column, `Coalesce(\"rank\", Value(fallback))`|`plan`|PostgreSQL reads the value as the column's type, a `smallint`, and a request can hold more.|",
+     "|a slice with a parameter, `[:limit]`|`orm`, for now|Django writes the number into the SQL text.|",
+     "|`auth=` or guards|`plan`|Django-Bolt runs no authentication for a native route.|",
+     "|a `DecimalField` or `JSONField` column|`plan`, for now|The native executor does not write them yet.|"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    261,
+    241,
+    248
+   ],
+   [
+    "replace",
+    261,
+    263,
+    248,
+    250,
+    [
+     " A PgBouncer that keeps prepared statements (`max_prepared_statements` above",
+     " 0, PgBouncer 1.21 or later) handles that."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    264,
+    250,
+    251
+   ],
+   [
+    "replace",
+    264,
+    267,
+    251,
+    254,
+    [
+     " the database, as Django's documentation asks for transaction pooling anyway.",
+     " The executor then sends each query as an unnamed statement, in one message.",
+     " `QUICKSET = {\"NATIVE_PREPARED_STATEMENTS\": False}` does the same on its own."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    287,
+    254,
+    274
+   ],
+   [
+    "replace",
+    287,
+    288,
+    274,
+    275,
+    [
+     "See docs/TESTING.md."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    291,
+    275,
+    278
+   ],
+   [
+    "replace",
+    291,
+    297,
+    278,
+    284,
+    [
+     "- docs/DESIGN.md: how it works and why",
+     "- docs/PLAN.md: what is done, what is next, what is decided",
+     "- docs/TESTING.md: the test environment and what is tested",
+     "- docs/FINDINGS.md: the facts it rests on, with sources",
+     "- docs/BENCHMARKS.md: the measurements",
+     "- CHANGELOG.md, CONTRIBUTING.md, SECURITY.md"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    305,
+    284,
+    292
+   ],
+   [
+    "replace",
+    305,
+    306,
+    292,
+    293,
+    [
+     "type and the bytes must be equal (docs/TESTING.md)."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    308,
+    293,
+    295
+   ],
+   [
+    "delete",
+    308,
+    309,
+    295,
+    295
+   ],
+   [
+    "equal",
+    309,
+    310,
+    295,
+    296
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "36a9cfda8468+2": {
+  "fn": "arun777888/price_monitoring_tidb",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "equal",
+    0,
+    1,
+    0,
+    1
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

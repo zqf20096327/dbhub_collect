@@ -4302,5 +4302,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "38d4c8581cdc": {
+  "identity": {
+   "one_liner": "AI 生成内部工具的开源部署平台，含登录、访问组、数据库与日志",
+   "review": "Widefleet 是一个 MIT 许可的开源平台，用于部署团队借助 ChatGPT、Claude、Copilot 等通过 MCP 或编码代理构建的内部工具。每个应用获得公司 SSO 登录、访问组、独立数据库与文件存储、日志和回滚。支持 Docker Compose 单机自托管或 Kubernetes 部署，需 Linux x86-64 与 Docker 环境，应用默认基于 SvelteKit 或 TanStack Start。",
+   "highlights": [
+    "通过 MCP 连接 ChatGPT、Claude、Microsoft 365 Copilot，或用 SvelteKit/TanStack Start 模板经 CLI 构建部署",
+    "每个应用与预览运行在独立 Worker 中，声明式配置数据库、文件存储、键值绑定和网络权限",
+    "提供持久化 Workflows（定时、重试、事件等待）、部署历史、回滚、预览发布与应用日志查询"
+   ],
+   "use_cases": [
+    "团队让 AI 编码代理生成内部工具并统一托管、控制访问",
+    "企业自托管内部应用平台，复用公司 SSO 与 IT 管理的服务",
+    "在单台 Linux 服务器或 Kubernetes 上运行带独立数据的应用目录"
+   ]
+  },
+  "sha": "38d4c8581cdc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "581c20ed59d4": {
+  "identity": {
+   "one_liner": "面向台湾中小学的自架式Web排课与调代课系统，含OR-Tools自动排课引擎",
+   "review": "这是一个供台湾国小、国中、高中职单校自架的开源排课与调代课系统，以教学组长工作流程为中心设计，涵盖基础资料、手动/自动排课、请假代课调课与钟点统计。通过Docker Compose部署6个容器，资料不出校园；采用AGPL-3.0授权，界面为繁体中文。目前仍在实际校园环境试用中。",
+   "highlights": [
+    "提供手动拖拉排课与基于OR-Tools CP-SAT引擎的自动排课，含H1–H10硬约束、S1–S8软约束加权及无解冲突说明",
+    "支持请假登记、代课推荐、调课验证、站内与Email通知、A4公告打印及月结钟点统计Excel导出",
+    "提供Docker Compose一键安装脚本，支持x86-64与ARM64架构，含每日自动备份与RBAC权限管理"
+   ],
+   "use_cases": [
+    "中小学教务处进行学期排课、配课与课表发布",
+    "学期中处理教师请假、代课、调课与钟点统计",
+    "学校在内部主机自架部署，数据不出校（含NAS/树莓派等ARM设备）"
+   ]
+  },
+  "sha": "581c20ed59d4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23c6399e5f35": {
+  "identity": {
+   "one_liner": "面向 AI 代理的本地离线记忆层，以 RAM 优先的双线程仿生架构管理长期上下文",
+   "review": "Mnemostroma 是一个运行在本地的 AI 代理记忆守护进程，通过 Observer 异步旁路自动捕获决策与约束等关键信息，存入 5 层记忆结构，按时间衰减存储（细节逐步转存 SQLite WAL，最终仅保留 embedding），读取延迟约 20ms，常驻内存约 100MB。代理只读不写记忆。安装需 Python 3.12–3.14，支持 Linux（脚本/pipx）、macOS、Windows 安装器，提供 MCP Server、SSE/HTTP 适配器与系统托盘界面。",
+   "highlights": [
+    "双流异步管线（Observer 写入、代理仅读取），基于 5 层记忆模型与六边形架构（Ports/Repository 适配器）经 SQLite WAL 持久化",
+    "支持 MCP Server（stdio + SSE）、HTTP Read 适配器（端口 8762）、HTTPS 直通代理（:8767）及浏览器扩展（Chrome/Firefox，6 个站点）",
+    "提供按时间衰减的记忆管理、Remote MCP Tunnel（Serveo/Cloudflare + OAuth），核心运行于 RAM，守护进程支持 systemd/Windows 任务计划等自动启动"
+   ],
+   "use_cases": [
+    "为长期使用的 AI 代理会话跨次保留决策、约束与关键事实，避免重复输入上下文",
+    "需要完全本地离线运行、数据不出本机的记忆管理场景",
+    "通过直通代理捕获 Claude Code 等命令行会话内容，或经浏览器扩展在支持的网页聊天中注入记忆"
+   ]
+  },
+  "sha": "23c6399e5f35",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a024051e08d9": {
+  "identity": {
+   "one_liner": "可自部署的研发治理看板，以六表看板与六节点发布闸门管理 AI Agent 协作",
+   "review": "TableFlow 是一张可自行部署的研发看板，后端用 FastAPI 与 SQLite，前端用 React。它把需求到发布的流程拆成六个版本节点，由领队、开发、测试三个 AI Agent 按顺序交接，写入走可审计的受管接口。发布决定保留在人手中；默认业务读接口无需登录，跨机器使用需自行配置网络与访问控制。",
+   "highlights": [
+    "提供六节点发布闸门，六个版本节点对应不同 Agent 角色与交接核对项",
+    "提供可审计的 Agent 写接口，领队只读，开发与测试分别持有各自的凭据",
+    "支持 Docker 与源码两种运行方式，数据保存在数据卷中，容器首启载入示例数据"
+   ],
+   "use_cases": [
+    "由多个 AI Agent 会话分工处理需求，需在独立会话间留交接与验收记录",
+    "希望测试在独立会话中留存刷新前后证据、用例执行记录可回溯查询",
+    "个人或小团队需要自托管的研发流程看板，沿用现有 Git、Issues 与 CI"
+   ]
+  },
+  "sha": "a024051e08d9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

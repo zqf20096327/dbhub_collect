@@ -4106,5 +4106,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d9d60d58cbc0": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri 2 的桌面 RSS 阅读器，支持本地排名与 MCP 集成",
+   "review": "Turbo Reader 是一款用 Rust 内核加 React/Tauri 2 构建的桌面 RSS 阅读器，支持 RSS/Atom/JSON Feed 订阅、SQLite FTS5 全文检索、OPML 导入导出，并通过 turbo-reader --mcp 为支持 MCP 的 AI 代理提供只读或可写的订阅库接口。README 称安装包为 5-6 MB；GitHub 发布版本未做代码签名，安装时可能触发系统安全提示。",
+   "highlights": [
+    "支持 RSS 0.9x/1.0/2.0、Atom 与 JSON Feed，自动检测格式，含 Conditional GET 与按订阅源的保留期设置",
+    "提供无需账户和 API 密钥的本地文章排名，并支持五种类别布局与 13 种界面语言",
+    "内置 MCP 服务器与 --mcp 命令行入口，提供 14 个工具供 AI 代理读取订阅库全文搜索与摘要"
+   ],
+   "use_cases": [
+    "在 Windows/macOS/Linux 桌面聚合与阅读 RSS、Atom 或 JSON Feed 订阅源",
+    "通过 OPML 在多个阅读器之间迁移订阅并保留文件夹结构",
+    "让 Claude Code、Cursor 等支持 MCP 的 AI 代理读取本地订阅库并生成摘要或检索文章"
+   ]
+  },
+  "sha": "d9d60d58cbc0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f7acbb92811": {
+  "identity": {
+   "one_liner": "零依赖 Rust 学习型索引实现与对比基准套件，核心为 PGM 分段几何模型",
+   "review": "该仓库提供 PGM-Index、多层级 PGM、Eytzinger 布局等学习型索引结构的 Rust 实现及基准测试，支持 SIMD 检索、mmap 零拷贝 SOSD 加载、SSTable 块索引编解码与 MVCC 并发快照。核心库无外部依赖，unsafe 仅限于可选 SIMD 与只读内存映射。适合索引结构研究者与 Rust 存储引擎开发者。",
+   "highlights": [
+    "提供 PgmIndex、MultilevelPgmIndex、AdaptivePgmIndex、ConcurrentPgmIndex 等多种索引结构，支持 SIMD 局部搜索与批量合并重建",
+    "包含 mmap 零拷贝 SOSD 二进制加载器、CRC32 版本化 SSTable 块索引编解码器与列式区块映射",
+    "附带 70 次运行的对比基准（含 BTreeMap、二分查找、Eytzinger），并提供 mdBook 文档与基准细节文档"
+   ],
+   "use_cases": [
+    "对学习型索引与 B 树等传统结构进行可复现的对比基准实验",
+    "在 LSM 存储引擎或列式系统中集成 SSTable 块索引、mmap 只读索引或 MVCC 并发索引",
+    "学习 PGM 分段线性近似、Eytzinger 布局等索引结构的原理与 Rust 实现"
+   ]
+  },
+  "sha": "7f7acbb92811",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad3e00870ac1": {
+  "identity": {
+   "one_liner": "在 Android ARM64 设备上离线运行的独立 Jellyfin 12.4.0 媒体服务器应用",
+   "review": "Fishbowl 将 Jellyfin 服务器、.NET 10、FFmpeg 8.1.3 等运行时完整打包进单个 APK，使 ARM64 Android 手机或平板无需 root、Docker 或 Termux 即可运行本地媒体服务器。内置 MediaCodec 硬件转码、硬件/软件自动回退、备份恢复和诊断工具；远程访问默认关闭，APK 约 116.57 MiB，需 3GB 以上内存。",
+   "highlights": [
+    "APK 内置 Jellyfin 12.4.0、.NET 10.0.16-2、FFmpeg 8.1.3-2、SQLite 3.55.0、OpenSSL 3.5.10，全部安装运行无需联网下载",
+    "通过定制 FFmpeg 支持 Android MediaCodec 异步硬件编解码，硬件出错时可回退软件转码并冷却后恢复",
+    "提供备份/恢复、MKV 修复工具、二维码配对扫描器、桌面小部件和快捷设置磁贴等设备端管理功能"
+   ],
+   "use_cases": [
+    "在闲置 Android 手机或平板上存储个人影视与音乐，通过局域网向智能电视、浏览器和移动客户端串流",
+    "无 PC 的家庭局域网环境，需要在设备离线（息屏）状态下持续托管媒体服务",
+    "需要本地优先、不含遥测且远程访问默认关闭的自托管场景"
+   ]
+  },
+  "sha": "ad3e00870ac1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80592d36e6c7": {
+  "identity": {
+   "one_liner": "Rust 编写的本地离线 AI 记忆系统，将代码库与对话挖掘为可检索的记忆宫殿",
+   "review": "mempalace-rs 是一个用 Rust 实现的本地、离线优先的 AI 记忆系统，读取本地代码库与对话记录，生成结构化、可语义检索的\"记忆宫殿\"。面向需要长期记忆的 AI agent 用户，通过 MCP 协议提供 20 个工具供客户端调用，也提供独立 CLI。数据存储于 SQLite 与 usearch 向量存储，包含 AAAK 压缩方言（README 声称约 30 倍 token 压缩）和带有效期的时序知识图谱。为 Python 版 mempalace 的移植，支持 Android Termux 环境。",
+   "highlights": [
+    "提供 L0-L3 四层记忆栈、AAAK 压缩格式（README 声称约 30 倍 token 缩减）和带 valid_from/valid_to 的时序知识图谱",
+    "通过 MCP 协议暴露 20 个工具，覆盖搜索、图谱导航、知识三元组管理与 agent 日志；另含 init/mine/search/prune 等 CLI 命令",
+    "本地运行，数据保存于 ~/.mempalace/ 下的 SQLite 与 usearch 向量存储，无网络依赖"
+   ],
+   "use_cases": [
+    "通过 Claude Code、Cursor、Windsurf 等 MCP 客户端为 agent 接入本地长期记忆",
+    "对本地项目代码库和会话记录执行挖掘、语义搜索与去重整理",
+    "构建带时间线的实体关系知识图谱并维护 agent 日志"
+   ]
+  },
+  "sha": "80592d36e6c7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00dc0dd99c73": {
+  "identity": {
+   "one_liner": "从数据库 Schema 自动生成 GraphQL 与 REST API 的 Java 引擎",
+   "review": "Excalibase GraphQL 是一个 Java/Micronaut 实现的 API 引擎，读取现有 Postgres 或 MySQL 的表结构，自动生成 GraphQL 类型与 REST 端点，并将每个 GraphQL 请求编译为单条 SQL 语句执行。权限按角色、表、操作配置，在同一 SQL 中生效（MySQL 无行级安全时同样适用）。它属于 Excalibase 平台的其中一个服务，可独立运行，提供 Docker Compose 快速启动、原生镜像与 TypeScript SDK。",
+   "highlights": [
+    "启动时内省数据库 Schema，零配置生成 GraphQL 类型、REST 端点及正反向外键关联字段",
+    "每个 GraphQL 请求编译为单条 SQL，权限（行过滤、列列表、写检查）在同一语句中执行；支持 pgvector 的 k-NN 检索、FTS、JSON 路径、数组等按方言声明操作符",
+    "通过 WebSocket 提供实时订阅，数据源自 Postgres WAL / MySQL binlog 经 NATS CDC（MySQL 为 Beta）；提供 GraalVM 原生镜像（约 134 MB）与 @excalibase/sdk TypeScript SDK"
+   ],
+   "use_cases": [
+    "为现有 Postgres/MySQL 数据库快速生成带角色权限控制的 GraphQL/REST 接口",
+    "需要基于数据库变更推送实时更新（WebSocket 订阅）的应用",
+    "在多 Schema、复合主键、视图、pgvector 向量检索等数据库特性之上构建 API 层"
+   ]
+  },
+  "sha": "00dc0dd99c73",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f3cce64c850": {
+  "identity": {
+   "one_liner": "面向销售的CRM平台，React前端+FastAPI后端，AI自动化尚在规划中",
+   "review": "Northstar CRM是一个客户关系管理平台，前端用React/TypeScript/Vite构建，后端为FastAPI，提供仪表盘、线索、联系人、公司、销售管道、任务与客户会话等管理模块。README明确说明n8n工作流、AI Agent、LLM与PostgreSQL集成属于规划目标，尚未全部实现。适合需要自托管CRM界面并计划接入自动化流程的团队作为基础使用。",
+   "highlights": [
+    "提供线索、联系人、公司、销售管道、任务与会话的CRM管理界面，含图表化仪表盘与分析",
+    "前端基于React/TypeScript/Vite，后端为FastAPI，访问/docs可查看API文档",
+    "README声明n8n工作流、AI Agent、LLM、RAG及PostgreSQL集成均为规划中的功能"
+   ],
+   "use_cases": [
+    "需要自托管CRM系统管理线索、交易与客户会话的销售或支持团队",
+    "希望基于FastAPI后端扩展AI客服或线索自动化功能的开发者",
+    "已有n8n等自动化工具、计划将其接入CRM数据流的工作流场景"
+   ]
+  },
+  "sha": "7f3cce64c850",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2af5169ab52d": {
+  "identity": {
+   "one_liner": "本地运行的加密货币模拟交易台，用真实行情与虚拟资金进行策略回测。",
+   "review": "Cylatis 是一个用 Rust 和 SQLite 构建的本地加密货币模拟交易程序，读取约 390 种币的实时价格，用虚拟资金由多个代理策略在短期（7 天）与长期（180 天）两类模拟钱包中运行，并将结果与持有比特币及不操作对比。回测数据在 README 中公开，整体为亏损。项目仍在开发中，代码私有，无公开下载，且不包含发送真实订单的代码。",
+   "highlights": [
+    "支持约 390 种加密货币的实时价格展示，并为每次决策显示理由",
+    "提供短期（最长 7 天）与长期（最长 180 天）两个虚拟钱包及四套在测策略",
+    "只读接入真实钱包：仅需公钥地址，支持 Solana、Ethereum 与 Bitcoin 钱包"
+   ],
+   "use_cases": [
+    "在本机用虚拟资金观察真实行情下的策略运行过程",
+    "将策略回测结果与持有 Bitcoin、不操作的基准并列查看",
+    "通过只读地址在本地跟踪自己的 Solana/Ethereum/Bitcoin 钱包持仓"
+   ]
+  },
+  "sha": "2af5169ab52d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

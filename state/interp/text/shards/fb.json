@@ -4128,5 +4128,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "edb9938a8b9e": {
+  "identity": {
+   "one_liner": "面向开发者与AI代理的开源自托管后端框架，含可复用业务知识资产Silk",
+   "review": "Open Backend（原OpenSilk）是一个开源、可自托管的后端框架，目标用户为开发者与AI编码代理，可用于构建记账相关的业务软件。其核心机制是Business Silk：将业务规则与工程经验整理为可复用知识资产，通过Open Neuralese草案标准（0.1.0-draft）向代理提供结构化索引，代理按token预算按需加载。目前Silk Thread共13条，独立验证数为0；框架、工作流等资产类型仍在规划中，多个子项目（如checkout）标注为planned。",
+   "highlights": [
+    "提供Open Neuralese语义标准草案，将Business Silk、函数与契约投影为含身份、来源、版本、信任状态与token预算的结构化记录",
+    "框架层包含登录、多租户、主数据、单据、视图、工作流、同步与迁移等能力",
+    "提供Dual Trust检查机制，覆盖技术标准（安全、数据完整性、事务、升级、恢复）与业务标准（记账规则、库存、对账）两个维度"
+   ],
+   "use_cases": [
+    "用AI编码代理（Claude Code、Cursor、Codex、Gemini CLI等）构建自托管、代码与数据自有记账相关业务应用",
+    "作为TypeScript主数据框架或多租户ERP起点复用已有后端能力",
+    "代理在编写新代码前通过Open BA库检索既有函数、契约与业务规则以减少重复实现"
+   ]
+  },
+  "sha": "edb9938a8b9e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19f6162b234f": {
+  "identity": {
+   "one_liner": "Go 单二进制 + React SPA 的自托管个人 AI 工作台，集成对话、智能体工作区与自动化。",
+   "review": "Badseed 是一个用 Go 与 React 编写、以 SQLite 存储的自托管 AI 工作台，把对话、智能体工作区、知识库、自动化流程与教学内容放在同一站点中。用户需自备 OpenAI 兼容模型服务并配置 API Key，Key 加密保存。可本地编译、Docker Compose 或 Windows 客户端运行，默认监听 127.0.0.1:4400，HTTPS 由外部反向代理承担。",
+   "highlights": [
+    "提供受控沙箱工作区，智能体可读写文件、运行命令、调用技能/MCP/LSP，支持 SSH 远程工作区与快照回滚",
+    "资料/笔记/记忆统一检索，基于 SQLite FTS5 关键词与可选 embedding 向量混合召回",
+    "支持定时任务、网页监控、RSS 与工作流 DAG 编排，并提供 CLI、TUI、ACP 编辑器接入与 OpenAPI 3.1 契约"
+   ],
+   "use_cases": [
+    "在自己的服务器或 NAS 上自托管个人 AI 助手，接入自选的 OpenAI 兼容模型服务",
+    "让智能体在沙箱或 SSH 远程目录中执行文件编辑、命令运行与代码索引检索等任务",
+    "搭建定时简报、网页/RSS 监控与多步骤工作流，或使用改试卷助手进行批量批改与成绩统计"
+   ]
+  },
+  "sha": "19f6162b234f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7df44f7a4d3": {
+  "identity": {
+   "one_liner": "巴西雷达测速与道路限速数据集，每日发布，提供 CSV/GeoJSON/KML/GPX/SQLite 多格式离线下载。",
+   "review": "Pardal 汇集巴西 DNIT、ANTT、Inmetro、各州 DER 及市政机构与 OpenStreetMap 的测速雷达（固定、区间、闯红灯）和道路限速数据，统一格式后按州和全国发布，支持离线使用。数据每日生成，有变更时发布 release，仓库文件每周提交一次；coordinates 在不同格式中的顺序不同，README 特别提示混用会错位且不报错。项目声明非官方来源，数据可能过期或有误。",
+   "highlights": [
+    "提供 CSV、GeoJSON、KML、GPX 格式及按州打包的 SQLite 数据库，包含全国和分州两套数据，coordinates 采用 WGS84（EPSG:4326）",
+    "雷达记录包含类型（FIXED/SECTION/RED_LIGHT）、限速值、来源（多来源以 + 连接）、active 标记及 direction_deg 方向字段；release 附 catalogo.json 索引和 SHA256SUMS.txt 校验文件",
+    "附带 to_geojson.py 转换脚本（需 Python 3.8+，无额外依赖），支持流式转换大文件，并在数据中区分官方限速值与按《交通法规》估算的限速值（estimated 字段）"
+   ],
+   "use_cases": [
+    "开发限速提醒类应用：按 catalogo.json 读取索引，仅下载所需州的数据包，用 sha256 校验后替换本地数据",
+    "为 GPS 设备和导航应用导入活跃雷达点位（GPX/KML 格式，仅含 active 雷达）",
+    "GIS 分析：用 to_geojson.py 将 CSV 转为 GeoJSON，处理包含限速路段的 WKT LINESTRING 数据"
+   ]
+  },
+  "sha": "a7df44f7a4d3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8dea74773553": {
+  "identity": {
+   "one_liner": "本地运行的求职聚合工具，读取大量招聘源并用 AI 按简历对职位打分",
+   "review": "pitjob 是一个运行在本地的求职辅助工具：抓取约 140 个招聘网站和公司页面，用 AI 将职位与用户简历比对并给出 0-100 分及理由，数据存于 PostgreSQL，Web 界面运行在 localhost:5858。通过 npx 或可执行文件安装，支持 Claude/OpenAI/Gemini/DeepSeek 等多种 AI，也可无 AI 使用。它不抓取 LinkedIn，仅读取公开源。",
+   "highlights": [
+    "读取约 140 个招聘网站及可自定义的公司招聘页（支持 Greenhouse、Lever、Ashby 等平台），仅使用公开源和 API，不登录第三方站点",
+    "提供快速更新（步骤 1+3，几分钟）与深度搜索（含网络搜索，最长约一小时）两种抓取模式，AI 对职位打 0-100 分并逐项说明匹配与风险",
+    "支持 MCP 协议接入 Claude、Cursor、Codex 等 AI 应用，可查询、移动职位、生成求职信和启动搜索，但不执行删除或发送操作"
+   ],
+   "use_cases": [
+    "远程求职者集中追踪多个招聘源，并按自身简历获得每个职位的匹配评分与理由",
+    "需要区分可申请的远程职位（如限制国家的「远程」岗位）和辨别长期重复出现的失效职位",
+    "从简历自动生成求职信和表单文本、解析招聘方回复邮件并跟踪申请状态至面试/offer"
+   ]
+  },
+  "sha": "8dea74773553",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

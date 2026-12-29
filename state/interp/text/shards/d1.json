@@ -3865,5 +3865,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cf576b368fb9": {
+  "identity": {
+   "one_liner": "面向 Rails 的 SQL 虚拟 actor 库，提供持久状态与按序调用",
+   "review": "Solid Objects 是一个 Ruby on Rails 的 SQL-backed 虚拟 actor 库，通过将单个标识对象的状态、按序方法调用、提醒和恢复逻辑集中在一个 actor 类中，用应用已有的 SQLite、PostgreSQL 或 MySQL 数据库存储状态，不需要 Redis 或独立 actor 服务。适用于需要在同一记录上处理并发请求、持久化状态和延迟唤醒的 Rails 应用。注意其交付保证为 at least once，外部副作用需自行保证幂等；异步功能需运行 solid_objects 运行时进程。",
+   "highlights": [
+    "每个 actor 具有稳定标识，同一 actor 的方法调用按顺序执行，不同标识可并发运行",
+    "状态与暂存的提醒、消息、副作用存储在应用已有的 SQL 数据库中，支持 SQLite、PostgreSQL 和 MySQL",
+    "一次成功调用将 actor 状态与暂存的提醒、消息、commit action、广播一起提交；重启后到期的提醒会在运行时恢复后执行"
+   ],
+   "use_cases": [
+    "多个进程同时处理同一记录的并发请求，如票据预留、库存扣减、购物车结账恢复",
+    "需要过期释放的持有/租约逻辑，如会话过期、任务租约、配额限制",
+    "需在重启后恢复的状态机或工作流，如回合制房间状态、协作文档、按客户排序的作业队列"
+   ]
+  },
+  "sha": "cf576b368fb9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef700296d34e": {
+  "identity": {
+   "one_liner": "基于 Rust/Axum 的自托管 AI 网关，兼容 OpenAI 与 Anthropic 接口并支持多渠道路由与计费",
+   "review": "bit-api 将多个上游模型服务统一接入同一地址，应用通过 OpenAI 或 Anthropic 兼容接口调用，管理员在后台更换上游、分配额度、按请求计费。基于 Rust/Axum 与 Vue 构建，默认使用 SQLite，可配置 PostgreSQL 16+。部署方式包括 Docker Compose 和 cargo 源码运行，首次创建管理员无需 SMTP。",
+   "highlights": [
+    "提供 OpenAI 兼容（/v1/chat/completions、/v1/embeddings 等）与 Anthropic 消息接口，支持流式输出",
+    "支持多渠道路由、按用户分组开放模型、密钥级额度与有效期设置",
+    "记录请求 ID 对应的调用日志，包含实际渠道、首字延迟、用量来源和结算结果"
+   ],
+   "use_cases": [
+    "团队需要统一入口调用多个上游模型服务并为成员分配额度的场景",
+    "需要自托管部署并按请求核对模型调用费用的场景",
+    "已有基于 OpenAI 或 Anthropic SDK 的客户端希望接入多个上游渠道的场景"
+   ]
+  },
+  "sha": "ef700296d34e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ae1b099aef9": {
+  "identity": {
+   "one_liner": "GPU 渲染的 Linux Wayland 剪贴板管理器，Rust 编写，支持三种布局",
+   "review": "ClipRune 是用 Rust 编写的原生 GPU 渲染 Linux Wayland 剪贴板管理器，提供 Bottom Strip、Spotlight、Floating Dock 三种界面布局。历史记录以 SQLite（WAL）存于 ~/.local/share/cliprune（目录 0700），支持 Pinboard 固定、FIFO 粘贴栈、敏感数据自动遮罩及按内容类型过滤。运行需 Vulkan/EGL 驱动与 wl-clipboard；GNOME 需安装配套 Shell 扩展（已在 GNOME Shell 50 测试），wlroots 系合成器则通过 wl-paste --watch 自动接入。",
+   "highlights": [
+    "提供 Bottom Strip、Spotlight、Floating Dock 三种布局，可在设置中切换，Dock 可锚定四边并支持 Space 快速预览",
+    "历史记录本地存储于 SQLite（WAL 模式），目录权限 0700，自动识别 API key、JWT、私钥等敏感内容并在界面遮罩",
+    "以 daemon 常驻运行，通过 Unix socket 通信，提供 CLI（daemon/toggle/show/hide/status 等）与可选自启动"
+   ],
+   "use_cases": [
+    "GNOME Wayland 或 Sway/Hyprland/Niri 等 wlroots 桌面下需要查看、检索与复用剪贴板历史",
+    "需要固定常用内容（Pinboard）或按 FIFO 顺序依次粘贴多项内容的流程",
+    "需要遮罩显示密码、token 等敏感剪贴条目的环境"
+   ]
+  },
+  "sha": "5ae1b099aef9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27b0df77e16e": {
+  "identity": {
+   "one_liner": "AI驱动的授权安全测试与内网评估平台，Go单二进制+PostgreSQL",
+   "review": "ARTEX-NEXT 是一个用于授权安全测试与内网安全评估的平台，后端为 Go 单二进制（前端静态导出后嵌入），数据存 PostgreSQL。用户在任务页填写目标后，系统自动下发攻击面分析、参谋建议、续跳任务三大 AI 流水线并做内网拓扑分析，全程有执行审计与证据锚定记录。适用于持有授权目标的渗透测试人员与内网安全评估者，支持 Docker、Windows、Linux、macOS、Termux 部署。",
+   "highlights": [
+    "三大 AI 子系统自动下发：攻击面分析（结论强制证据锚定）、参谋（仅建议不执行）、续跳（配额、指纹去重、深度上限默认3的防循环机制）",
+    "LLM 多模型接入：模型接入与 LLM 管理中心双向同步，Key 只存于模型接入页，支持 Provider/Gateway/Model/Agent 分配",
+    "跨平台运行：Docker Compose 部署、Windows 一键脚本、Linux/Kali/macOS 本地编译、Android Termux 完整运行（browser MCP 因 Playwright 不支持 Android 而降级）"
+   ],
+   "use_cases": [
+    "对已获授权的目标（URL/IP/CIDR/域名）执行自动化攻击面分析与漏洞发现记录",
+    "内网资产发现、拓扑建模、域识别与攻击路径分析",
+    "在 Termux 手机或 Docker 环境中运行安全评估任务并导出 findings 报告"
+   ]
+  },
+  "sha": "27b0df77e16e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

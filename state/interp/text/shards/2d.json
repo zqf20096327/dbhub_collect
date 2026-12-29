@@ -4175,5 +4175,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a7b5ba81d7c3": {
+  "identity": {
+   "one_liner": "自托管的力量训练与饮食记录应用，Docker 部署，支持网页和 Android。",
+   "review": "Lyftr 是一个运行在自己服务器上的训练与饮食记录工具，可记录力量训练、食物和体重。技术栈为 Go 后端加 React/React Native 前端，通过 docker compose 部署。首个注册账号会认领服务器并默认关闭注册；数据库升级在启动时进行且只向前迁移。数据以 JSON/CSV 导入导出。",
+   "highlights": [
+    "提供训练组记录、休息计时、超级组、热身和有氧项目，可查看历史数据",
+    "内置超过 800 个带图片和说明的动作，支持自定义动作",
+    "食物记录支持按目标统计、搜索和条形码扫描，可整体关闭该功能"
+   ],
+   "use_cases": [
+    "想在自己服务器（含树莓派 4）上保存训练、饮食和体重数据的个人用户",
+    "需要在网页与 Android 端（APK）间同步记录的健身追踪场景",
+    "需要导出 JSON/CSV 数据备份或迁移的场景"
+   ]
+  },
+  "sha": "a7b5ba81d7c3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a31f81eeeb45": {
+  "identity": {
+   "one_liner": "自托管的 Webhook 死信队列、入口代理与重放网关，基于 SQLite 持久化存储。",
+   "review": "HookArmor 是一个 Node.js 编写的自托管 Webhook 可靠性组件，提供入口代理、SQLite 死信队列存储和重放功能。它接收 Stripe、Shopify、Clerk 等来源的 webhook，入库后立即返回 200，失败事件进入死信队列，可通过 Web 面板或 CLI（hookarmor replay --failed）重放。重放时会以当前时间戳重新签名，避免 Stripe 的 5 分钟签名有效期限制，并注入来源追溯头。部署支持 npx、Docker Compose 或 Render 一键云部署，生产实例须设置 HOOKARMOR_API_KEY。",
+   "highlights": [
+    "在事件提交到 SQLite（synchronous=FULL fsync）后立即向提供商返回 200 OK，失败或超时事件保存到死信队列并附错误诊断",
+    "在转发和重放时以当前时间戳重新签名，并注入 x-hookarmor-attempt、x-hookarmor-original-timestamp、x-hookarmor-is-replay 等来源头",
+    "支持透明代理与隔离信任边界（HOOKARMOR_SIGNING_SECRET）两种转发模式，以及基于 SQLite Online Backup API 的热备份 CLI"
+   ],
+   "use_cases": [
+    "为 Stripe、Shopify、Clerk 等 webhook 端点保存处理失败（500/502/504/429/超时）的事件，代码修复后批量重放",
+    "本地开发时通过 hookarmor listen 将 webhook 代理到 localhost 开发服务器并自动重签名",
+    "需要自托管持久化 webhook 缓冲层的部署（Docker/Render），数据卷需挂载并做主机级备份"
+   ]
+  },
+  "sha": "a31f81eeeb45",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

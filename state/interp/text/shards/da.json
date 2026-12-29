@@ -4493,5 +4493,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "312fa8ce4ba6": {
+  "identity": {
+   "one_liner": "终端工具，为12款AI编码工具的会话记录建立本地SQLite全文索引",
+   "review": "mnemo用Go编写的单一静态二进制，读取Claude Code、Codex、Cursor等12款AI编码工具的原生存储格式（JSONL/JSON/SQLite），将消息规范化到~/.mnemo/mnemo.db单个SQLite文件中，基于FTS5提供按会话分组的搜索。搜索排序综合BM25相关性、时间衰减、匹配密度和用户消息加权。可通过MCP server（stdio）向支持该协议的客户端提供搜索、上下文摘要等四个工具；提供launchd/systemd定时索引。索引与搜索均在本地运行，无需账号。",
+   "highlights": [
+    "直接解析12款工具的原生存储格式，无需导出或API密钥，支持macOS/Linux/Windows",
+    "单个SQLite文件存储，含FTS5全文索引与WAL模式，可备份、迁移或用任意SQLite客户端查询",
+    "复合排序：BM25相关性结合指数时间衰减、匹配密度（上限20条）与用户消息加分（每条0.1，至多1.0）"
+   ],
+   "use_cases": [
+    "忘记某次技术讨论发生在哪个AI工具中时，按关键词跨工具检索会话",
+    "通过mnemo context生成项目摘要，粘贴到新会话作为上下文",
+    "通过MCP server或inject钩子让支持MCP的客户端自动检索本地历史会话片段"
+   ]
+  },
+  "sha": "312fa8ce4ba6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df63f00d70cf": {
+  "identity": {
+   "one_liner": "面向 GitHub PR 的 AI 代码审查系统，基于异步 worker 管线与结构化 LLM 分析。",
+   "review": "CodePulse 是一个针对 GitHub 拉取请求的 AI 代码审查系统，以 GitHub App 形式接入。Webhook 事件经 HMAC 校验后入 BullMQ/Redis 队列，独立 worker 解析 diff、执行注入扫描门控、调用 Groq 模型生成结构化发现，并在 PR 对应行发布评论。数据按 GitHub App installation 隔离，提供 /jobs、/security 等面板。审查质量依赖 LLM 输出，README 自带的评估显示精度仍有局限。",
+   "highlights": [
+    "在 opened、synchronize、reopened 事件上自动审查 PR，发布含类别、严重度、说明与建议的精确行级评论",
+    "管线包含基于 embeddings 加 logistic 分类器的注入扫描步骤，输出 allow/flag/block 三种结果",
+    "使用 repo+PR+head SHA 的数据库唯一约束实现幂等，失败任务按指数退避重试 3 次后进入 dead 队列"
+   ],
+   "use_cases": [
+    "团队希望在每个 PR 上自动获得结构化的行级审查评论",
+    "需要按 GitHub App installation 隔离数据的多租户部署场景",
+    "对 LLM 审查质量与提示注入防护需要可量化评估指标的安全团队"
+   ]
+  },
+  "sha": "df63f00d70cf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d26995f12136": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的嵌入式文档数据库，进程内运行，支持 ACID 事务与向量检索",
+   "review": "AxioDB 是一个嵌入式的 JSON 文档数据库，通过 npm 安装后在应用进程内运行，无需数据库服务器或原生编译依赖。它提供 ACID 事务、WAL 日志、查询操作符、聚合管道以及 k-NN 向量搜索，并可开启内置的 HTTP、TCP 和 MCP 服务端口。README 建议适用于 1,000 至 500,000 条文档的场景，百万级记录或分布式集群场景未在其适用范围内。",
+   "highlights": [
+    "以纯 JavaScript/TypeScript 实现，零原生依赖，支持 Node.js ≥22、Bun 和 Deno（经 esm.sh 导入）",
+    "提供 ACID 事务与 Write-Ahead Logging，支持 $gt/$in/$regex 等查询操作符及 $lookup 聚合连接",
+    "内置精确 k-NN 向量搜索（Cosine、Dot、Euclidean），可通过参数启动 MCP（27020 端口）、HTTP（27018）或 TCP（27019）服务器"
+   ],
+   "use_cases": [
+    "为 AI Agent 保存对话历史、工具调用与状态数据，并支持语义记忆检索",
+    "桌面与 Electron 应用的本地嵌入式数据存储",
+    "CLI 工具与本地应用中免部署数据库服务器的数据读写与查询"
+   ]
+  },
+  "sha": "d26995f12136",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ea1ebcfcb3a": {
+  "identity": {
+   "one_liner": "华为云 AgentArts Python SDK，用于开发、部署和管理 AI Agent。",
+   "review": "这是华为云 AgentArts 的 Python SDK 与 CLI 工具集，提供 AgentArtsRuntimeApp 将 Agent 逻辑封装为 HTTP 服务（含 /invocations、/ping、WebSocket 流式端点），并可通过 agentarts 命令初始化项目、本地调试和部署到华为云。面向需要在华为云上构建和托管 AI Agent 的开发者。要求 Python 3.10+；部署需 Docker；使用 LangGraph 需 1.0.0 以上版本；CLI 支持 Python 与 Java Agent（后者需本地 JDK 17 和 Maven）。",
+   "highlights": [
+    "提供 AgentArtsRuntimeApp，通过 @app.entrypoint 装饰器将任意框架的 Agent 逻辑封装为标准 HTTP 服务",
+    "兼容 LangChain、LangGraph、AutoGen、CrewAI、Google ADK 及自定义框架，框架依赖为可选安装",
+    "CLI 覆盖 init/dev/config/deploy/invoke/destroy/gateway/memory 子命令，并可下载自带 Python 解释器的独立二进制"
+   ],
+   "use_cases": [
+    "将 LangGraph/LangChain 等框架编写的 Agent 封装为 HTTP 服务并在本地调试",
+    "通过 agentarts deploy 将 Agent 容器化部署到华为云并调用、销毁",
+    "通过 CLI 管理华为云上的网关与 Memory Space（创建、查询、更新、删除及插件安装）"
+   ]
+  },
+  "sha": "8ea1ebcfcb3a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97c41a87c117": {
+  "identity": {
+   "one_liner": "本地会议录音转写应用，内置 ASR 引擎并通过 ACP/本地模型生成 AI 笔记",
+   "review": "Oatara 是基于 Wails 3、Go 和 React 构建的桌面会议记录应用，支持麦克风与系统音频采集，使用 whisper.cpp 等引擎在本地完成语音转写，并可通过 ACP 代理或本地模型生成会议笔记。支持 macOS、Windows 和 Linux。AI 笔记部分依赖外部代理或模型配置，README 未说明离线可用程度。",
+   "highlights": [
+    "提供 ASR Market 界面，可下载、暂停、卸载本地语音模型，内置 sherpa-onnx/GGML 引擎无需 Python，Transformers/MLX/NeMo 等引擎通过 Python sidecar 运行",
+    "说话人分离使用 pyannote segmentation 3.0 与 NVIDIA NeMo TitaNet 嵌入模型，首次转写约下载 45 MB",
+    "应用二进制可作 MCP 服务器（--mcp）以 stdio 提供 list_meetings、search_meetings、get_meeting 三个只读工具，读取同一 SQLite 数据库"
+   ],
+   "use_cases": [
+    "需要在本机录制会议音频并离线转写文字记录的用户",
+    "希望通过 MCP 客户端检索和查询已有会议记录的工作流",
+    "导入 M4A/AAC/OGG/Opus/WebM 等音频文件进行转写（需 PATH 中有 FFmpeg）"
+   ]
+  },
+  "sha": "97c41a87c117",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f96e3f7790e6": {
+  "identity": {
+   "one_liner": "Windows 11 系统控制中心，Ctrl+K 搜索直达系统工具",
+   "review": "WinDeck 是面向 Windows 11 x64 的系统控制中心，将 CPU、内存、网络、磁盘实时状态集成在同一工作台。用户按 Ctrl+K 输入自然语言（如「网慢」）即可打开对应工具，模块涵盖磁盘清理、DNS 测速、多屏布局、外设电量、隐私设置等。标签显示其采用 Tauri、Rust 与 Svelte 构建，并用 SQLite 存储数据。",
+   "highlights": [
+    "Ctrl+K 搜索直达磁盘分析、网络诊断、显示与声音等工具",
+    "提供进程内存追踪、历史快照回看与内存不足预警",
+    "支持多屏布局保存、蓝牙设备电量查看与桌面像素天气、农历日历组件"
+   ],
+   "use_cases": [
+    "排查 C 盘空间不足与定位大文件",
+    "用连续 Ping 和路由跟踪诊断丢包与 DNS 响应",
+    "管理开机启动项、服务、计划任务与 WSL2 内存上限"
+   ]
+  },
+  "sha": "f96e3f7790e6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

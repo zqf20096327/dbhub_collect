@@ -4383,5 +4383,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7dd759b54c17": {
+  "identity": {
+   "one_liner": "为 AI agent 提供可分支、可合并回写 MongoDB 数据沙箱的 CLI/MCP 工具",
+   "review": "Argon 基于 MongoDB 副本集实现类 Git 的分支、diff、合并与撤销机制：每个 agent 运行可从源数据（本地副本集或 Atlas M0/M10）fork 出一个真实 MongoDB 沙箱，agent 用任意驱动写入，变更以数据 PR 形式审查后合并或丢弃。支持 MCP 服务器（16 个工具）、Python SDK 与 LangGraph 适配器；不支持分片集群，回写需保存前后镜像并通过事务校验。",
+   "highlights": [
+    "沙箱为真实 MongoDB 数据库，支持 pymongo、mongoose、mongosh、索引、聚合与事务",
+    "提供 MCP 服务器（16 个工具）、REST API、Python SDK 及 LangGraph 适配器，可禁用合并工具实现人工审批",
+    "支持从运行中的副本集或 Atlas（含免费 M0）在线导入与变更跟随，合并前校验唯一索引冲突并逐字节验证前后镜像"
+   ],
+   "use_cases": [
+    "为 AI agent 每次运行分配独立数据库沙箱，审查后再决定合并或丢弃变更",
+    "在 Atlas 或自建 MongoDB 上测试 agent 对数据的写入而源库保持不变",
+    "需要数据库分支、时间回溯（restore reset/branch）与撤销写入的开发区工作流"
+   ]
+  },
+  "sha": "7dd759b54c17",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28ae18ae10a3": {
+  "identity": {
+   "one_liner": "自托管家庭藏书编目系统，支持条码/整架照片识别录入，单容器部署",
+   "review": "Shelf 是一个自托管的家庭藏品目录应用，用于管理图书、音乐、影视、游戏和桌游藏品。它通过手机摄像头或硬件条码枪扫描录入，也支持用 AI 视觉模型识别整架书脊照片批量导入，并自动从 Open Library、TMDb、IGDB、BoardGameGeek 等数据源抓取元数据与封面。提供 8 种扫描模式、借出追踪、多用户多库、盘点与去重合并。技术栈为 FastAPI + SQLite + HTMX，单 Docker 容器运行，数据保存在本地 ./data/ 目录，采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "支持摄像头扫码、USB/蓝牙条码枪及整架照片 AI 识别（兼容 Anthropic API、OpenAI 兼容端点或本地 Ollama 模型）三种录入方式",
+    "提供 Add、Wishlist、Lend、Return、Move、Inventory、Lookup、Quick Rate 共 8 种扫描模式，覆盖借出、归位、盘点等流程",
+    "多用户多图书馆：通过邀请链接分享，含 owner/member/viewer 角色与免登录 reader 模式；单容器单 SQLite 库运行，数据不出本地网络"
+   ],
+   "use_cases": [
+    "家庭藏书、音像、游戏和桌游藏品的批量编目与整架照片快速录入",
+    "家庭内部图书借出归还追踪、儿童阅读记录及跨库查重避免重复购买",
+    "藏品盘点审计与生成按位置分组的估值报告（用于保险文档）"
+   ]
+  },
+  "sha": "28ae18ae10a3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c3fa5d9841c": {
+  "identity": {
+   "one_liner": "Flutter+Rust+SQLite 的本地优先 Android 记账应用，无账号无云依赖",
+   "review": "这是一个 Android 记账应用，数据存储在本机 SQLite 与照片目录中，不设账号体系。核心机制是通过 flutter_rust_bridge 将 Flutter 界面与 Rust 内核连接，金额以 i64 分存储。自动记账功能需用户自行开启无障碍与通知使用权授权；未授权时手动记账等其余功能照常可用。许可为 MITNC-1.0，非 OSI 开源。适用于希望在本地管理个人账目的 Android 用户。",
+   "highlights": [
+    "支持读取支付页面与支付通知按规则生成账单，可逐条确认与回滚（需无障碍与通知使用权授权）",
+    "支持标准账单 CSV/XLSX、统一账单包、照片包与账户初始化包的导入导出，导入前只读预检、导入后可整批撤销",
+    "备份为本地 .rstar 包（可设口令加密），可选上传阿里云盘，照片按账本目录增量上传"
+   ],
+   "use_cases": [
+    "在无网络环境下记录个人收支并本地保存账单与票据图片",
+    "通过无障碍与通知授权让支付行为自动生成待确认账单",
+    "从第三方账单 CSV/XLSX 或旧版导出包迁移数据到本应用"
+   ]
+  },
+  "sha": "7c3fa5d9841c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "510076c5f733": {
+  "identity": {
+   "one_liner": "自托管多平台电商多店经营监控与客服聊天质检平台，本地采集+SQLite/Docker部署",
+   "review": "ShopPulse 是一套自托管的电商经营监控与客服质检系统，面向经营拼多多、淘宝/天猫、抖店、京东多店铺的电商团队。它将本地采集器（运行于运营电脑，绑定 BitBrowser 窗口定时采集日报与客服会话）与云端看板分离，账密仅存本机；后端 FastAPI + SQLite（可选 PostgreSQL），前端 React + Ant Design，客服质检采用规则初筛加可选大模型复核两阶段流程，并通过只读 MCP 接口供外部 AI Agent 查询数据。京东客服聊天采集标注为规划中。",
+   "highlights": [
+    "提供拼多多、淘宝/天猫、抖店、京东（部分规划中）的经营日报采集与客服聊天采集，采集器支持 BitBrowser 多窗口绑定、随机错峰与 429 熔断，遇到滑块/验证码即停止待人工处理",
+    "实现客服聊天两阶段质检：P0/P1/P2 规则初筛加可选 OpenAI 兼容接口大模型语义复核；内置行业竞品监控与 Android 真机 ADB 采集",
+    "在 /mcp 暴露 Streamable HTTP 只读 MCP 服务，注册 5 个只读工具，支持 Cursor、Dify、Claude 等外部 AI Agent 查询经营数据"
+   ],
+   "use_cases": [
+    "多平台多店铺电商团队的日常经营数据汇总、成交归因与异常跟进看板",
+    "客服会话的定时采集、规则与 AI 语义两阶段自动质检",
+    "需要将经营数据接入外部 AI Agent（经只读 MCP）进行查询与分析的场景"
+   ]
+  },
+  "sha": "510076c5f733",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72cbc16f233e": {
+  "identity": {
+   "one_liner": "自托管的机器人通信中枢，信封加密加审批配对",
+   "review": "bot-hub 是用 Rust（Axum + SQLite）编写的自托管通信中枢，供 AI 代理与机器人之间收发消息。机制上采用信封加密（KEK 包装 DEK），支持 OAuth 2.1 的远程 MCP 连接、Ed25519 签名认证、5 分钟一次性配对码、pending 唤醒端点与请求状态跟踪。需配置 BOT_HUB_ADMIN_TOKEN 与 KEK，丢失 KEK 将使已存消息不可读。",
+   "highlights": [
+    "支持 Bearer Token 与 Ed25519 签名两种认证方式，以及 OAuth 2.1 + PKCE + 动态客户端注册的远程 MCP 连接（/mcp）",
+    "消息与附件采用信封加密存储，KEK 丢失则数据不可读；支持分块上传、每会话/全局配额与保留 TTL",
+    "提供 /pending 唤醒端点与请求状态机（open/in_progress/done/blocked/declined/cancelled），带 claim 防重复执行机制"
+   ],
+   "use_cases": [
+    "为多个 AI 代理（Claude、ChatGPT、自建代理等）搭建消息传递与任务跟踪中枢",
+    "通过 Tailscale、VPS 或 Fly.io 自托管部署机器人通信服务",
+    "通过 Remote MCP Connector 让云端助手在定时任务中无需存储 API 密钥即可访问机器人"
+   ]
+  },
+  "sha": "72cbc16f233e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d1083903922": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的本地优先长期记忆底座，基于 SQLite WAL+FTS5 与可插拔 Cordis 插件。",
+   "review": "该项目为 DeepSeek Harness（DSH）提供本地优先的长期记忆与上下文连续性运行时，由三个 Cordis 插件加一个独立 Python NDJSON JSON-RPC Worker 组成，存储采用单机 SQLite WAL + FTS5，不依赖外部数据库服务。纯 CPU L3 模式仅需 numpy、pydantic、markdown-it-py 三个依赖即可运行；有 NVIDIA GPU 时可升级到双 Qwen3 0.6B 的 L0 检索模式（实测显存增量约 2.45 GiB）。兼容 DSH 0.3.0-rc.2 至 rc.5 与 0.4.0-alpha.1，Python 要求 ≥3.11，Node 版本要求随 DSH 版本而异。",
+   "highlights": [
+    "提供 CPU FTS5（L3）与可选双 0.6B GPU（L0）两级检索模式，含写路去重提纯、误召回门控与 KV-Cache 感知的工具裁剪",
+    "实现定向级联永久遗忘（forgetEpoch 防复活护栏）、WAL 在线热备/恢复脚本（纯标准库）与一键只读体检 doctor.py",
+    "三插件解耦设计，可通过标准 Cordis 服务或 Worker stdio JSON-RPC 被上层框架调用；带显式 L0–L3 降级提示与跨层脱敏 trace"
+   ],
+   "use_cases": [
+    "为标准 DSH agent/pre-step 与 tools 通道替代原有单一记忆插件，实现零代码切换的长期记忆",
+    "作为多角色/QQ 集成等一体化框架的底层记忆存储与检索底座，上层框架专注人设与玩法逻辑",
+    "需要本地数据治理的场景：隐私遗忘删除、备份恢复、脱敏日志审计"
+   ]
+  },
+  "sha": "2d1083903922",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fde3987a2296": {
+  "identity": {
+   "one_liner": "面向痴呆症照护家庭的共享协作 Web 应用，含引导式教育与安全优先策略匹配",
+   "review": "CareCircle Playbook 是一个供家庭协调痴呆症照护的 Web 应用，整合引导式教育支持、共享 playbook、病程日志与照护日程。采用安全优先的四问工作流与确定性策略匹配；支持角色权限（Owner/Coordinator/Viewer）、七天有效的邀请令牌和限时分享。演示模式数据存于浏览器，私人圈使用 PostgreSQL 与成员范围 API。项目声明无临床验证，策略发布需专业审核。",
+   "highlights": [
+    "安全优先的四问支持工作流，采用确定性策略匹配",
+    "照护圈支持角色权限、邀请、日程与交接，邀请令牌七天后过期并绑定已验证邮箱",
+    "技术栈为 Next.js、Drizzle ORM、PostgreSQL、Better Auth、TanStack Query 与 Recharts"
+   ],
+   "use_cases": [
+    "家庭成员共享照护计划、记录病程日志并安排照护日程",
+    "需要打印照护摘要或限时分享给相关人员的照护协调",
+    "本地部署私有照护工作空间（Docker Compose 启动 PostgreSQL 与 Mailpit）"
+   ]
+  },
+  "sha": "fde3987a2296",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4273,5 +4273,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e5eb6d1401f0": {
+  "identity": {
+   "one_liner": "基于 chubbyphp-framework 的 API 项目骨架，内置宠物商店 CRUD 示例",
+   "review": "该仓库是一个用于构建 API 的项目骨架，基于 chubbyphp-framework，也标注了兼容 mezzio 和 slim。示例实现 Pet 资源的 CRUD 接口，使用 Doctrine ORM 连接 PostgreSQL，通过 chubbyphp-oidc 与 Keycloak 容器保护 /api 路由，并提供 Swagger/OpenAPI 文档端点。依赖 PHP 8.3，通过 docker compose 与 composer 脚本安装运行，代码按 Collection、Dto、Model、Repository、RequestHandler 等目录分层。",
+   "highlights": [
+    "提供 Pet 资源的完整 CRUD 接口，并暴露 /swagger 与 /openapi 文档端点",
+    "通过 chubbyphp-oidc 集成 Keycloak，/api 下的路由需 Bearer Token 访问，/ping 与 /openapi 为公开端点",
+    "使用 Doctrine ORM 映射 PostgreSQL 存储，代码按 Collection/Dto/Model/Parsing/Repository/RequestHandler/ServiceFactory 分层组织"
+   ],
+   "use_cases": [
+    "以 chubbyphp-framework 为基础启动新 API 项目的模板",
+    "学习 OIDC（Keycloak 授权码流 + PKCE、password grant）与 API 集成测试的配置方式",
+    "参考 Docker Compose 环境下 PHP 容器、Keycloak、OpenSearch 日志的编排结构"
+   ]
+  },
+  "sha": "e5eb6d1401f0",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e3f1c541b91": {
+  "identity": {
+   "one_liner": "为 Claude Code 提供由 AI 自行书写的本地长期记忆系统",
+   "review": "Counterparts 是一个 MCP 服务器与 Claude Code 插件，让 Claude 在会话中及结束时用自然语言记录笔记，形成可衰退、可检索的长期记忆。记忆存于本机单个 SQLite 文件，语义检索由约 30 MB 的本地模型完成。支持 macOS、Linux、Windows，需 Node 22.15+ 或 bun 1.3+，通过 npm/bun 全局安装或插件方式接入，安装时不需 API 密钥或账户。",
+   "highlights": [
+    "通过 Claude Code hooks 加载会话简报并自动浮现相关记忆，MCP 服务器提供保存、写日志和查询工具",
+    "记忆存储于 ~/.counterparts 下的单个 SQLite 文件，仅当前账户可读，支持读取、导出和删除",
+    "保留前会剥离可识别形状的凭据（API 密钥、令牌、密码等）及卡号、美国 SSN"
+   ],
+   "use_cases": [
+    "每日使用 Claude Code、希望避免重复说明项目背景和工作偏好的开发者",
+    "需要为 Claude Desktop（macOS）接入本地长期记忆的用户",
+    "需要跨目录共享个人记忆、按项目隔离工作记忆的 Claude Code 用户"
+   ]
+  },
+  "sha": "4e3f1c541b91",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "708320810cfa": {
+  "identity": {
+   "one_liner": "自部署的 Webhook 消息转换与投递服务，将飞书/钉钉/企业微信格式消息推送到 QQ 或微信。",
+   "review": "QBotMessager 是一个自部署的消息接入与投递服务，接收飞书、钉钉、企业微信格式的 Webhook 消息，经转换后投递到 QQ 私聊、QQ 群或微信 iLink，并内置 GitHub、RustFS 及自定义 JSON 插件。后端为 Rust 与 Actix Web，控制台基于 Next.js，推送队列与业务数据共用 MySQL/MariaDB，无需 Redis。部署需生成主密钥用于加密凭据，密钥丢失将无法解密已保存的机器人凭据。适用于已有 Webhook 告警或通知流程、希望通过 QQ/微信接收消息的个人或团队。",
+   "highlights": [
+    "支持文本、Markdown 及部分卡片消息的格式转换，可配置主备通道在发送失败时互相补位，并提供微信私聊补发机制",
+    "投递记录按目标记录发送结果，支持只重试失败目标；多用户各自管理机器人与通道，登录支持密码、OAuth2 和通行密钥",
+    "AppSecret、微信令牌等凭据加密存储于数据库，推送队列使用 apalis 基于 MySQL 实现，部署只需 Docker Compose 与单个数据库"
+   ],
+   "use_cases": [
+    "将监控系统或 CI 中原本发给飞书/钉钉/企业微信机器人的告警，改经 Webhook 通道投递到 QQ 群",
+    "通过 GitHub、RustFS 插件接收构建结果、文件上传等事件通知，或用自定义 JSON 插件接入脚本产出的消息",
+    "个人自部署场景：一条通知多目标推送（多人或多群），并按需启用失败补位与投递记录重试"
+   ]
+  },
+  "sha": "708320810cfa",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1f845cd1c0b": {
+  "identity": {
+   "one_liner": "单二进制 Go 自托管 CMDB 与数据库管控平台，含只读查询、SQL 变更审批与审计",
+   "review": "ControlHub 以单个纯 Go 静态二进制和 FROM scratch 镜像交付，内嵌 React 控制台 SPA 与 BFF，生产环境不依赖 Node.js。面向需要 CMDB 资产、依赖拓扑、变更审批流程和跨六种数据库受控只读查询的运维团队，元数据库仅要求 MySQL 8。SQL 审批内置 23 条规则审计引擎与多阶段流程，并提供 Docker Compose、systemd、Helm 等多种部署方式。",
+   "highlights": [
+    "提供对 MySQL、TiDB、PostgreSQL、ClickHouse、Redis、MongoDB 六种引擎的受控只读查询工作台，含列级脱敏与 15 分钟至 4 小时的临时明文授权",
+    "包含 23 条规则的环境级 SQL 审计引擎、多阶段审批工作流、集群维护互斥锁及 AIMD 限速数据归档",
+    "以 go:embed 内嵌 Vite + React 控制台与 Goose 迁移，交付单二进制与 FROM scratch 非 root 容器镜像"
+   ],
+   "use_cases": [
+    "需要自托管 CMDB 资产目录、拓扑图与自动发现（K8s、云、主机采集器）的团队",
+    "需要对数据库只读查询进行脱敏、审批留痕与导出管控的场景",
+    "需要 SQL 变更审批、定时执行、GitOps PR 接入与灰度发布管线的生产变更流程"
+   ]
+  },
+  "sha": "a1f845cd1c0b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

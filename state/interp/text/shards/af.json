@@ -4439,5 +4439,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8bec7bd3e943": {
+  "identity": {
+   "one_liner": "Rust 嵌入式 SQL 数据库，将 SQL 作为函数调用，底层支持可插拔 KV 存储。",
+   "review": "KiteSQL 是用 Rust 编写的嵌入式关系数据库，进程内运行、无需外部服务，可执行 SQL 或使用带类型 ORM 与迁移。数据与元数据存于 RocksDB、LMDB、内存或 SlateDB（S3）等 KV 存储。支持大部分 SQL 2016 语法、事务、WASM 与 Python 绑定，采用 Apache 2.0 许可证，适合在 Rust 应用中直接集成使用。",
+   "highlights": [
+    "支持大部分 SQL 2016 语法及 Session 级事务（BEGIN/COMMIT/ROLLBACK），提供 RocksDB、LMDB、内存和 SlateDB on S3 四种存储后端",
+    "LMDB 后端支持零拷贝读取，字符串以 Cow::Borrowed 形式从 mmap 文件直接进入结构体；S3 后端提供异步 API",
+    "提供带模式迁移的类型化 ORM（orm feature）、命令行 Shell、WebAssembly 和 Python 绑定"
+   ],
+   "use_cases": [
+    "在 Rust 应用内嵌 SQL 能力，通过 builder 构造 RocksDB/LMDB/内存存储直接执行 SQL 或 ORM 查询",
+    "基于 Amazon S3、MinIO 或 R2 等对象存储构建异步数据库访问场景",
+    "在 WebAssembly 或 Python 环境中运行嵌入式 SQL 查询"
+   ]
+  },
+  "sha": "8bec7bd3e943",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e52325c3b69": {
+  "identity": {
+   "one_liner": "收录100+款OLAP数据库、列式引擎与数据湖工具的分类清单",
+   "review": "这是一个面向数据工程师的awesome清单，按实时分析、搜索引擎、HTAP、时序数据库、托管云服务、存储引擎、数据湖表格式、Metastore与对象存储等20多个类别整理100余款工具，每条附简要说明与相关链接。内容为链接汇总，不含安装或部署步骤，使用时需查阅各项目自身文档。",
+   "highlights": [
+    "收录100余款工具，覆盖20余个类别，包括OLAP数据库、存储引擎、数据湖文件与表格式、Metastore和对象存储",
+    "每个类别附有概念说明，如OLAP定义、文件格式分层结构与开放表格式特性",
+    "提供HTAP、实时分析、时序等子类下的具体项目条目及对比文章链接"
+   ],
+   "use_cases": [
+    "数据工程师按类别浏览和检索OLAP、数据湖相关工具",
+    "为选型调研收集候选项目清单及第三方对比文章",
+    "了解数据湖分层结构（文件格式、表格式、Metastore、对象存储）的组成工具"
+   ]
+  },
+  "sha": "7e52325c3b69",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b32040eee3d": {
+  "identity": {
+   "one_liner": "面向小作坊的本地自托管生产管理系统，用 SQLite 记录库存与成本",
+   "review": "BUS Core 是运行在本地电脑上的小型生产追踪系统，用于管理物料库存、按配方制造产品、跟踪工单和开具发票。面向小型制造作坊、创客空间、定制加工者与个人经营者。成本按 FIFO 从真实采购批次计算，库存移动记录在本地账本中；默认仅监听 loopback，不含完整会计与云端同步功能。Windows 免安装运行，其他平台可通过 Docker 部署。",
+   "highlights": [
+    "按计量单位跟踪物料库存，含批次号、成本与采购日期，采用 FIFO 批次估值",
+    "基于配方的制造流程，以原子提交方式生成产品并计算真实成本",
+    "本地工单与发票管理，标记已付发票会记录本地销售；支持密码加密备份导出"
+   ],
+   "use_cases": [
+    "小批量制造作坊跟踪物料、批次成本与采购历史",
+    "定制加工或维修工作室按配方生产产品并对比成本与售价",
+    "需要离线可用、数据留在本地的个人经营者管理工单与发票"
+   ]
+  },
+  "sha": "5b32040eee3d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e97b506258c7": {
+  "identity": {
+   "one_liner": "自托管个人财务记账应用，支持 Docker 与 Home Assistant 部署。",
+   "review": "HomeLedger 是一款开源（MIT）个人财务管理应用，用于记录账户、收支、预算、储蓄目标、订阅与净资产，可导入 CSV 及 Actual Budget、Firefly III 的银行数据。技术栈为 SvelteKit、Fastify、TypeScript 与 SQLite，数据存于自建服务器，适合 homelab 用户与重视数据自主管理的个人使用。",
+   "highlights": [
+    "支持 Docker、Windows x64 安装包与 Home Assistant add-on/HACS 三种部署方式，并提供 REST API 与默认关闭的 MCP 集成",
+    "支持多币种账户（手动维护汇率）、规则化交易分类、附件发票与数据导出备份",
+    "内置 14 种语言包（含简体中文）与多套界面主题，语言包在 Web、后端与桌面端共用"
+   ],
+   "use_cases": [
+    "在 NAS、homelab 或自有服务器上集中管理个人账户余额、预算与储蓄目标",
+    "从 Actual Budget 或 Firefly III 通过 CSV 导入历史交易数据",
+    "通过 Home Assistant 集成或 MCP 接口将财务数据接入已有自动化与 AI 助手工具链"
+   ]
+  },
+  "sha": "e97b506258c7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69c5b3e0a437": {
+  "identity": {
+   "one_liner": "Python 状态内核，按序处理输入并以 SQLite 日志回放验证历史结果",
+   "review": "Blind Fate 是一个 Python 状态内核，按顺序处理输入并可逐步记录历史。应用方提供规则，内核将保存的记录写入 SQLite 日志；重新打开时按新规则回放已存历史，结果不一致则拒绝打开日志。面向借助 AI 构建软件、不直接读写代码的维护者。运行需 CPython 3.11–3.15 与 SQLite 3.37.0+，核心仅用标准库。",
+   "highlights": [
+    "提供 Session、Latest、Runtime 三种输入路径，分别对应纯规则确定性转移、可替换帧认领和提交后返回结果",
+    "内置 SQLite 日志支持回放检查，另有 CheckpointJournal、VerifiedJournal、FastVerifiedJournal 用于长历史恢复与加速启动",
+    "提供 RecordingRuntime 的 debug/errors/off 三种诊断记录模式，诊断日志不参与运行时状态"
+   ],
+   "use_cases": [
+    "在不同 AI 编码代理之间交接项目时，向新代理提供可回放验证的历史示例",
+    "需要保存每步处理结果、供后续生成报表插件读取的 Python 状态型应用",
+    "需要多进程或多主机共享存储时，配合 PostgreSQL 扩展扩展写入能力"
+   ]
+  },
+  "sha": "69c5b3e0a437",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b139d1ad9953": {
+  "identity": {
+   "one_liner": "自托管多租户客服 AI 引擎，Rust+SQLite 单进程运行",
+   "review": "POP Harness 是一个开源客服 AI 引擎，接收客户消息后在知识库与商品目录中检索，用大模型生成回复并经原渠道送达，全程记录各步骤供事后解释。服务器为 Rust 单二进制，数据存于 SQLite，无需 Redis/Postgres，适合有工程团队、需在同一服务器托管多公司隔离代理的场景。当前处于 0.x 阶段，API 与文件格式在 1.0 前可能变更。",
+   "highlights": [
+    "单进程多租户：每个 org 拥有独立代理、知识库、商品、文件、集成与令牌，数据互不共享",
+    "人机交接：会话可转人工，团队在 Console 收件箱回复，Matrix/Element 镜像为可选项（默认关闭）",
+    "全链路记录每次检索、工具调用与决策耗时，代理的 Test 标签页提供 Why 面板查看"
+   ],
+   "use_cases": [
+    "代理公司/软件公司/SaaS 在同一自托管服务器上为多家企业提供隔离的 AI 客服",
+    "工程团队用自有数据与模型密钥托管客服，需控制每个代理可用的工具与转人工规则",
+    "通过 WhatsApp（EvolutionAPI，非官方集成）接入客户会话并由团队在 Console 收件箱处理"
+   ]
+  },
+  "sha": "b139d1ad9953",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb97b463e371": {
+  "identity": {
+   "one_liner": "OceanBase 的纯 Go database/sql 驱动，支持 MySQL 与 Oracle 兼容模式",
+   "review": "go-oceanbase 是 OceanBase 数据库的 Go database/sql 驱动，面向需要在 MySQL 或 Oracle 兼容模式下接入 OceanBase 的 Go 应用。核心驱动无需 cgo 构建，支持预编译语句、事务、批量执行、LOB、游标、XA 与 TLS。README 标注其处于 release candidate 状态，多个部署组合（mTLS、多节点、压缩等）仍属未验证边界，驱动会显式报告而非模拟成功。",
+   "highlights": [
+    "支持 database/sql 标准接口的查询、预编译语句、事务与多结果集，批量执行、LOB、游标和 XA 通过 oceanbase 包提供",
+    "核心驱动无需 cgo 构建，支持 TLS、调用方提供的凭据与日志、路由/发现",
+    "DSN 拒绝未知选项和借自其他驱动的选项名，兼容模式支持 auto/mysql/oracle（大小写不敏感）"
+   ],
+   "use_cases": [
+    "在 MySQL 兼容模式的 OceanBase 租户上运行的 Go 应用，使用标准 database/sql 访问",
+    "在 Oracle 兼容模式租户上访问 LOB、对象、集合等 OceanBase 协议扩展类型",
+    "需要 XA 分支操作配合自建持久化协调器的分布式事务场景"
+   ]
+  },
+  "sha": "fb97b463e371",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

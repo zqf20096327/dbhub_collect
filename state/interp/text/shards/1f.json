@@ -4866,5 +4866,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "632bcbbede30": {
+  "identity": {
+   "one_liner": "基于 Rust+Go 的分布式代码执行评测引擎，采用 Linux cgroups/seccomp 沙箱",
+   "review": "这是一个接收不受信任代码提交并在 Linux 内核沙箱（cgroups v2、seccomp-bpf、网络命名空间）中安全运行的分布式评测引擎，支持 Rust 与 Go 双实现，当前生产流量由 Go 引擎承担，Rust 为切换候选。面向在线评测、编程竞赛等场景，使用 PostgreSQL 持久化状态、Redis 7 Streams 做三级加权公平队列，并通过 SSE 实时回传执行事件。支持 Docker Compose、Kubernetes 与 systemd 部署。",
+   "highlights": [
+    "沙箱执行基于 go-judge，由 cgroups v2、seccomp-bpf、PID 限制、只读根文件系统与墙钟看门狗共同约束每次执行",
+    "通过 SSE 流式推送 QUEUED、COMPILING、RUNNING、TEST_RESULT、VERDICT 等生命周期事件，含自动重连与回放缓冲",
+    "支持交互题双向管道通信、多文件项目归档、自定义 checker（带 SHA-256 二进制缓存）及 HMAC 签名 Webhook"
+   ],
+   "use_cases": [
+    "在线编程评测与竞赛判题系统",
+    "教育机构批量批改学生代码提交（支持批量任务与 Webhook 回调）",
+    "需要租户隔离与实时执行事件流的自托管代码运行服务"
+   ]
+  },
+  "sha": "632bcbbede30",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e853bd4bd52": {
+  "identity": {
+   "one_liner": "自托管的后端平台，单个 Rust 二进制提供 REST/实时 API 与管理面板",
+   "review": "slonbase 是一个基于 PostgreSQL 的自托管后端平台，将 REST 与实时 API、登录认证、文件存储、Hooks 和多项目管理面板打包在一个 Rust 二进制中。每个集合对应数据库中一张真实表，开发者可直接用 SQL、pg_dump 等工具操作数据；兼容 PocketBase SDK，并提供导入工具迁移集合、记录、文件与密码哈希。需 PostgreSQL 15 及以上版本。",
+   "highlights": [
+    "提供 REST 与实时 API、多种登录方式（密码、OAuth2/OpenID Connect、一次性码、多因素）、磁盘或 S3 文件存储以及 JavaScript/Python SDK",
+    "每个集合对应一张 PostgreSQL 真实表，支持 pgvector 向量检索、全文搜索、事务批量操作与记录历史",
+    "单实例可承载多个相互隔离的项目，多个实例可共接一个数据库且无需粘性会话"
+   ],
+   "use_cases": [
+    "为 Web 或移动应用快速搭建包含认证、文件与实时更新的自托管后端",
+    "在单台服务器上运行多个隔离项目并通过统一面板管理",
+    "将现有 PocketBase 项目迁移到 PostgreSQL 存储的场景"
+   ]
+  },
+  "sha": "2e853bd4bd52",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da964520b962": {
+  "identity": {
+   "one_liner": "Vikunja 的本地优先终端客户端，本地 SQLite 存储并与服务器后台同步。",
+   "review": "tui-do 是一个面向自托管 Vikunja 用户的 Rust 终端任务管理客户端，基于 ratatui 构建。所有读取由本地 SQLite 响应，写入采用乐观更新并经离线安全队列与服务器同步，可在服务器不可达时使用。提供单行快速添加语法，`tui-do add` 可供 agent 从 shell 建任务。首次使用需运行 `tui-do login` 配置服务器地址与 API token。需注意它会真实写入并删除服务器数据，README 建议先备份。",
+   "highlights": [
+    "本地 SQLite 存储驱动所有读取，离线可用，写入经乐观队列在后台同步",
+    "支持单行快速添加语法，含项目、标签、优先级、截止日期，并提供 `--dry-run` 检查",
+    "支持 Markdown/纯文本/HTML 任务描述渲染、评论读写、撤销重做、模糊选择器与深浅色主题"
+   ],
+   "use_cases": [
+    "在 tmux 或终端会话内管理自托管 Vikunja 任务，避免切换到网页",
+    "无网络环境下离线记录待办，恢复连接后自动同步",
+    "让 agent 或脚本通过 `tui-do add` 向 Vikunja 提交任务"
+   ]
+  },
+  "sha": "da964520b962",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "057bda6b1218": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri 的跨平台数据库管理桌面工具，支持多类数据库连接",
+   "review": "DATLUMA（数览）是跨平台数据库管理工具，后端用 Rust 编写，前端为 Web UI，以 Tauri 桌面应用加可选浏览器模式运行。README 主要面向开发者，说明通过 cargo 构建与测试，集成测试需用环境变量配置 MySQL、PostgreSQL、Oracle 等真实数据库连接 URL，未设置则跳过对应测试。源代码以 Apache License 2.0 发布，可商用。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、Oracle、达梦、SQL Server 等数据库的驱动一致性测试连接配置",
+    "达梦数据库通过 JDBC 桥接连接，可用 URL 参数 jdbc_dir 指定驱动 jar 目录或使用内置驱动",
+    "Oracle 在运行时加载本机 Instant Client，支持通过 oracle_client_lib_dir 指定或按 ORACLE_HOME 与 PATH 自动查找"
+   ],
+   "use_cases": [
+    "需要在一个桌面工具中连接多种数据库（含国产达梦数据库）进行管理",
+    "开发者参与该项目开发，需搭建真实数据库环境运行集成测试",
+    "使用 Docker Compose 一键启动 MySQL、PostgreSQL 等测试数据库环境"
+   ]
+  },
+  "sha": "057bda6b1218",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

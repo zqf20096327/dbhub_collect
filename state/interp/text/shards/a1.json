@@ -4071,5 +4071,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e2b0bee2580d": {
+  "identity": {
+   "one_liner": "华为云官方 Java SDK，封装各云服务 API 调用与认证签名。",
+   "review": "该仓库是华为云 Java SDK，供 Java 开发者以编程方式访问和管理华为云资源（如 ECS、VPC），无需自行处理 API 细节。通过 Maven 引入依赖使用，支持按服务单独引入或整体引入；自 3.2.228 版本起要求 JDK 17 及以上，不再支持 Java 8。使用需具备华为云账号及 AK/SK，并已在控制台开通相应服务。",
+   "highlights": [
+    "支持按服务单独引入依赖、整体引入（huaweicloud-sdk-all）或 bundle 库（第三方依赖重定位，用于处理如 Jackson、okhttp3 版本冲突）",
+    "支持多种认证方式：临时 AK&SK+SecurityToken、永久 AK&SK、IdpId&IdTokenFile、OIDC 代理认证",
+    "提供客户端配置能力，包括 HTTP 代理（仅支持 HTTP 代理）、超时、SSL 证书校验/跳过/自定义，以及签名算法选择（默认 HMAC_SHA256，可选 HMAC_SM3）"
+   ],
+   "use_cases": [
+    "在 Java 项目中以编程方式查询、管理华为云服务资源（如 VPC、ECS）",
+    "需要与华为云开放 API 集成并处理认证签名的应用开发",
+    "第三方库冲突场景下使用 bundle 库引入全部服务依赖"
+   ]
+  },
+  "sha": "e2b0bee2580d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9cd156b9643": {
+  "identity": {
+   "one_liner": "本地运行的 CPAP 数据查看器，读取呼吸机 SD 卡数据并生成网页仪表盘",
+   "review": "HMS-CPAP 是一个 C++ 编写的本地 CPAP 数据查看服务，内置 Angular 网页界面。它读取 ResMed、Philips DreamStation 2、Löwenstein、Sefam、BMC Luna、Resvent 等呼吸机 SD 卡中的数据文件（通过 Sleep Bridge Lite、蓝牙、WiFi SD 卡或文件夹方式获取），自行解析后存入数据库并展示。支持 Windows、macOS、Linux、树莓派、Docker 及 Home Assistant 加载项运行。README 注明其为爱好者工具而非医疗设备，解析的是未公开的逆向格式，数据可能出错。",
+   "highlights": [
+    "支持多种数据获取方式：SD 卡读取、Sleep Bridge Lite 实时传输、部分机型蓝牙直连、ez Share/Toshiba FlashAir WiFi 卡或文件夹导入",
+    "提供 13 张可缩放信号图表、事件标记、30 天趋势、PDF 报告，以及 Wellue O2Ring 血氧/心率叠加显示",
+    "默认使用 SQLite，可选 PostgreSQL 或 MySQL/MariaDB；可通过 MQTT 自动发现向 Home Assistant 提供 47+ 个传感器"
+   ],
+   "use_cases": [
+    "在家中本地查看和追踪呼吸机每晚的使用数据与呼吸事件",
+    "通过 Home Assistant 加载项或 MQTT 将 CPAP 数据接入家庭自动化系统",
+    "生成指定日期范围的 PDF 报告供复诊时交给医生查看"
+   ]
+  },
+  "sha": "d9cd156b9643",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64a99c8cb984": {
+  "identity": {
+   "one_liner": "自托管分析引擎，夜间确定性批处理生成带溯源的晨报",
+   "review": "Othor AI 是一个自托管的商业分析引擎，面向企业管理者。它以只读方式连接运营数据库，将业务模型编译为 SQL，物化指标，运行统计检测器（含 Benjamini-Hochberg 假发现率校正）与预测，每天 06:00 输出排序的晨报。语言模型仅用于起草文字，不参与数字生成；运行可 replay 复现。安装仅需一条 curl 命令（需 Docker）。",
+   "highlights": [
+    "每晚对每个序列及拆解运行 11 个统计检测器，p 值经 Benjamini–Hochberg 校正（默认 q=0.01），发现按风险金额、紧急度与置信度排序",
+    "夜跑不调用模型，数字全部由代码计算；含数字的模型输出被数值守卫拦截或替换",
+    "支持 9 种数据源（PostgreSQL、MySQL、Snowflake、BigQuery、Google Sheets 等），只读、增量读取，凭据以 AES-256-GCM 加密存储"
+   ],
+   "use_cases": [
+    "为企业管理层自动生成每日决策晨报，覆盖跨工厂、地区、公司的指标变化",
+    "对业务指标进行变点检测、预测偏差、集中度与跨系统矛盾等信号分析",
+    "在数据本地自托管运行分析，数据不出内网，不复制源表"
+   ]
+  },
+  "sha": "64a99c8cb984",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81061bb15a5e": {
+  "identity": {
+   "one_liner": "AstrBot 拟人化聊天插件：分句节奏、分级长期记忆、睡眠做梦、QQ 扩展与配置面板",
+   "review": "这是 AstrBot 平台的插件（ID: astrbot_plugin_congling，作者洛水 & 望山，平台 aiocqhttp/OneBot v11），面向 OneBot v11 QQ 机器人使用场景。插件包含八个模块：拟人化（回复打分、分句、发送节奏）、基于 sqlite3 的分级长期记忆（BM25+可选向量召回、每日衰减、0 级永久档）、特殊消息解析、睡眠模拟（四阶段、REM 做梦）、实用查询、QQ 空间扩展、日记、主动找人，并提供桌面与手机两套可视化面板。零强制依赖，可选 jieba。",
+   "highlights": [
+    "长期记忆采用采集→LLM 抽取→去重合并→打分→入库→召回→衰减→归档流程，六级衰减外加 0 级永久档",
+    "睡眠模块实现精力消耗、入睡/唤醒掷骰、90 分钟周期睡眠阶段，仅在 REM 段做梦，阶段按时间现算不落库",
+    "含纯静态可视化面板 pages/fromling 与独立手机端 mobile.html，支持 15 组配置项在手机端修改"
+   ],
+   "use_cases": [
+    "基于 OneBot v11 的 QQ 群聊/私聊机器人需要拟人化回复节奏与分句输出",
+    "需要机器人长期记住用户信息、按等级衰减并支持永久记忆的场景",
+    "需要合并转发、引用、图片、语音等特殊消息解析后传入模型的场景"
+   ]
+  },
+  "sha": "81061bb15a5e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91fd3852cee7": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 的 SQL 数据库插件，支持多引擎查询、脱敏与审批写入。",
+   "review": "dsh-sql 是 DeepSeek Harness（DSH）的数据库插件，用于连接 SQLite、MySQL、PostgreSQL 和 Oracle。它让 agent 先探查表结构再执行只读查询，结果可导出 CSV、Markdown 或 JSON；写操作走 sql_exec 并以审批卡形式逐条核对 SQL 与参数。宿主要求 DSH >=0.2.2-rc.3；Oracle 需额外安装 oracledb 驱动，且仅支持单主机与服务名连接方式。",
+   "highlights": [
+    "统一管理 SQLite/MySQL/PostgreSQL/Oracle 连接，支持 url 连接串、TLS/SSL 配置及环境变量密码",
+    "sql_query 强制只读事务（含 SQLite PRAGMA query_only），支持行数上限、params 参数化与 Markdown/CSV/JSON 输出",
+    "支持 readOnly 锁死写入、redactColumns 敏感列打码（[REDACTED]），sql_exec 写操作需审批卡确认"
+   ],
+   "use_cases": [
+    "在 DSH 中通过对话探查陌生库的表结构、字段与外键关系",
+    "只读模式下做数据分析并导出 CSV/Markdown 报表",
+    "修改类 SQL 需逐条审批确认后执行的生产库写入场景"
+   ]
+  },
+  "sha": "91fd3852cee7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4cfad6966a99": {
+  "identity": {
+   "one_liner": "面向 muOS 掌机的游玩时长与电池遥测追踪工具，数据存本地 SQLite",
+   "review": "muos-observer 是一个用 Go 编写的静态二进制工具，用于从运行 muOS 的掌机（如 Anbernic 设备）采集游玩时长与电池遥测数据，生成可分享的 Wrapped 风格总结卡片。数据保存在用户本机 SQLite 数据库中，无云端账户。支持 LAN 拉取与 HTTPS 推送两种传输模式，采集过程不在掌机 microSD 上写入。面向拥有 muOS 掌机并自建服务器/homelab 的用户。",
+   "highlights": [
+    "通过轮询 muOS Web Dashboard 或 BusyBox 推送脚本采集遥测，采集过程零 microSD 写入",
+    "内置 Web UI 展示实时遥测，生成 1080x1350 的 SVG/PNG 总结卡片，支持按年/月/30 天等周期筛选",
+    "导出 Prometheus 指标，附带 Grafana 面板；支持 MQTT（Home Assistant 发现）、Zabbix、Loki 等输出端"
+   ],
+   "use_cases": [
+    "追踪 muOS 掌机的游玩时长并生成可分享的年度/月度总结卡片",
+    "测量掌机整夜睡眠期间的电池消耗速率（%/h）",
+    "在 homelab 中用 Prometheus/Grafana 或接入 Home Assistant、Zabbix、Loki 查看掌机遥测"
+   ]
+  },
+  "sha": "4cfad6966a99",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4339,5 +4339,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "de9fdf463f30": {
+  "identity": {
+   "one_liner": "一个集文档、数据库、白板、聊天于一体的自托管协作工作区",
+   "review": "Flowplan 是一个开源协作工作区（AGPL-3.0），在单页树中提供文档、数据库、白板、日志、项目工单、聊天与音视频通话等功能。可通过单个 Docker 容器配 SQLite 运行，也支持 PostgreSQL、Redis、S3 组成集群模式，并提供 Helm chart 部署到 Kubernetes。面向需要自托管知识库与协作平台的团队，支持从 Notion、Confluence、Obsidian 等导入数据。注意使用 SQLite 时每个数据目录只能运行一个容器。",
+   "highlights": [
+    "文档支持块编辑器、Markdown 快捷方式、公式、Mermaid 和版本历史；数据库提供 27 种属性类型及表格、看板、日历、时间线等多种视图",
+    "支持 OIDC、LDAP、SCIM 单点登录、两步验证、passkeys；可选 AI 功能默认关闭，可用 Ollama 本地运行或接入 OpenAI 等服务",
+    "支持从 Notion、Confluence、AFFiNE、Obsidian、Jira 等导入，导出为 Markdown、CSV、Word、PDF，并可定时备份到 S3 或 Git"
+   ],
+   "use_cases": [
+    "团队自托管知识库与文档协作平台",
+    "通过 Docker 单容器快速部署个人或小型团队工作区",
+    "需要从 Notion、Confluence 等工具迁移数据的场景"
+   ]
+  },
+  "sha": "de9fdf463f30",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c2b6e36673ac": {
+  "identity": {
+   "one_liner": "Rust 编写的非官方 WhatsApp 桌面客户端，Baileys 桥接 + 本地 SQLite 历史",
+   "review": "whats-rs 是一个面向 Windows x64 的开源非官方 WhatsApp 桌面客户端，使用 Rust 与 iced 绘制界面，通过子进程中的 Node.js Baileys 桥以 stdio JSON 通信，并将会话消息存入本地未加密 SQLite 以便离线搜索。用户需在手机上以已链接设备方式扫码配对。README 明确提示 WhatsApp 条款限制非官方客户端，账号可能被限制或封禁，且本地历史仅覆盖已同步内容。",
+   "highlights": [
+    "单可执行文件，内置 Node.js 运行时与 FFmpeg，无需额外安装",
+    "支持文本格式、引用回复、编辑、 reactions、群组、媒体与语音消息、已读回执及在线状态显示",
+    "提供可选的 --mcp stdio 接口，仅允许已授权客户端调用 read_recent 与 search_messages，并记录审计日志"
+   ],
+   "use_cases": [
+    "在 Windows 桌面上用自己的账号收发 WhatsApp 消息并离线搜索本地历史",
+    "开发者在本地从源码构建（Rust 1.96 MSVC + Node.js 26 + PowerShell 7）并运行 UI 回归与冒烟测试",
+    "通过 MCP 客户端在用户授权下读取单个聊天内容用于文本处理"
+   ]
+  },
+  "sha": "c2b6e36673ac",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ee3f66a6eb2e": {
+  "identity": {
+   "one_liner": "自托管开源开票软件，单 Docker 容器加单文件 SQLite 存储数据。",
+   "review": "Inkvoice 是 MIT 许可的自托管开票软件，面向自由职业者和小团队，提供发票、报价、在线收款（Stripe/PayPal）、费用追踪和报表。技术栈为 TypeScript（Bun、Hono、React），全部数据存于一个 SQLite 文件，闲置内存约 50-100 MB。电子发票模块默认关闭，需手动启用。",
+   "highlights": [
+    "支持发票、报价、形式发票、循环发票与贷记单，含多币种实时汇率与多税率",
+    "可生成 XRechnung 3.0（UBL）与 ZUGFeRD/Factur-X（EN 16931）电子发票，CI 中使用 KoSIT 校验器与 Mustang 验证",
+    "提供 REST API、签名 Webhook、OIDC 单点登录、双因素认证及 iOS/Android 应用"
+   ],
+   "use_cases": [
+    "自由职业者或小团队自行托管，管理发票、在线收款与费用报表",
+    "需要向德国或欧盟客户开具 XRechnung、ZUGFeRD 等格式电子发票的场景",
+    "从 Invoice Ninja、Crater、InvoiceShelf 或 Harvest/FreshBooks CSV 迁移历史数据"
+   ]
+  },
+  "sha": "ee3f66a6eb2e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c265f4b6fa7": {
+  "identity": {
+   "one_liner": "基于 Cython 的 Python SQLite 驱动，兼容 sqlite3 与 DB-API 2.0",
+   "review": "cysqlite 是一个用 Cython 实现的 SQLite 驱动，行为大致兼容标准库 sqlite3 模块，面向需要执行 SQLite 查询的 Python 开发者。它支持事务上下文管理器与装饰器、用户自定义函数、asyncio，并提供内嵌 SQLite/SQLCipher/sqlite3mc 的自包含 wheel，也可从源码编译链接系统 SQLite。",
+   "highlights": [
+    "提供 DB-API 2.0 兼容接口、asyncio 支持，可通过上下文管理器和装饰器管理事务",
+    "支持注册标量函数、聚合、窗口函数、表值函数、排序规则及 commit/update/authorizer 等连接钩子",
+    "发布内嵌 SQLite、SQLCipher 或 SQLite3 Multiple Ciphers 的自包含 wheel，亦可源码安装链接系统 SQLite"
+   ],
+   "use_cases": [
+    "在 Python 应用中执行 SQLite 查询并需要行对象的字典式访问等扩展特性",
+    "需要通过 Python 回调扩展 SQLite（自定义函数、聚合、窗口函数、虚拟表）的项目",
+    "需要内嵌加密构建（SQLCipher/sqlite3mc）或自包含 SQLite 发行版的部署场景"
+   ]
+  },
+  "sha": "4c265f4b6fa7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e0633e91121": {
+  "identity": {
+   "one_liner": "开源工具链，将 Apple Health 数据同步到本机并通过 MCP 供 AI 客户端只读查询。",
+   "review": "该项目由 iPhone 应用（iOS 18+）和运行于 macOS/Linux（Node.js 22+）的接收端组成，自动将 Apple Health 数据同步到用户自己的电脑，存入本地 SQLite，并以本地 stdio MCP 只读服务器的形式供 ChatGPT Desktop、Claude Desktop、Claude Code 等客户端查询健康历史。支持直连、家庭 Wi-Fi、iCloud Drive 云同步（Beta）三种连接方式；支持的数据类型包括睡眠、锻炼、步数、心率、体重和身体成分。安装可通过 Homebrew 或 PyPI（uv）完成，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "自动同步 Apple Health 数据到本地电脑，支持直连（Tailscale/HTTPS）、家庭 Wi-Fi 和 iCloud 云同步（Beta）三种连接方式",
+    "以本地 MCP 只读服务器提供健康数据查询，兼容多种聊天应用、编码代理与云代理客户端",
+    "CLI 提供设备管理、日志查看、启动/停止后台接收器等运维命令，健康访问与 MCP 查询均为只读"
+   ],
+   "use_cases": [
+    "在本地 AI 客户端中查询个人健康历史，如睡眠和锻炼记录的回顾",
+    "为自定义 agent 工作流接入只读健康数据 MCP 服务器",
+    "将 Apple Health 数据自托管到个人电脑，避免手动导出，切换 AI 助手时无需迁移数据或重新配对手机"
+   ]
+  },
+  "sha": "2e0633e91121",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f0f46f1e89bc": {
+  "identity": {
+   "one_liner": "嵌入式向量数据库，用 mmap 文件存储并以 HNSW 检索，用于智能体记忆与 RAG。",
+   "review": "LogosDB 是一个嵌入式向量数据库，C++ 核心将向量存入 mmap 支持的文件，用 HNSW（hnswlib）检索，提供 Python、Node 绑定及 MCP server 包，面向为 Claude Code、Codex 等 MCP 客户端构建智能体记忆和 RAG 的开发者。向量由调用方提供（嵌入步骤不含在内，示例用 MiniLM），同一数据库目录为单写者模式，采用 MIT 许可。",
+   "highlights": [
+    "C++ 核心、mmap 文件存储、HNSW（hnswlib）检索，Python 与 Node 绑定共享同一磁盘格式；支持 cosine、内积、L2 三种距离，含时间戳/id 过滤、批量搜索和混合词法融合",
+    "支持 2048/4096/8192 维向量及 4096 维 fp16，float16/int8 存储.dtype，运行时可调的 ef_search（默认 1600，最大 4096），提供 sync/compact 与 stats() 运维接口",
+    "提供 LangChain、LlamaIndex 框架适配器和 logosdb-mcp-server（通过 .claude/mcp.json 配置），本地嵌入默认使用 MiniLM 模型"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex 等 MCP 客户端建立本地文件/文本索引与语义检索（智能体记忆）",
+    "在 Python（LangChain/LlamaIndex）或 Node.js 应用中实现本地嵌入式向量检索的 RAG 流程",
+    "需要单文件磁盘格式、单写者多读场景下嵌入向量的存储与 ANN 检索"
+   ]
+  },
+  "sha": "f0f46f1e89bc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07d472616b67": {
+  "identity": {
+   "one_liner": "自托管的身份与访问管理平台，提供 JWT、2FA、RBAC、审计与 OpenID Connect 提供方。",
+   "review": "IdentityHub 是一个基于 .NET 10 与 Angular 的自托管 IAM 平台，提供 JWT 认证、TOTP 双因素、`资源.操作` 粒度的 RBAC 权限、会话管理、API 密钥、带 HMAC 链的审计日志以及 OpenID Connect 提供方，界面支持葡语和英语。采用 Clean Architecture 与自实现的 CQRS，使用 SQLite 数据库。README 说明其仅支持单实例部署，审计链和会话撤销依赖进程内状态；2FA 恢复码未做哈希，且无账户删除或导出功能。",
+   "highlights": [
+    "支持 OpenID Connect 提供方（Authorization Code + PKCE）、TOTP 双因素、API 密钥及带 HMAC 链式完整性校验的审计日志",
+    "实现临时访问审批流与权限模拟器，可查询某权限的来源与变更影响",
+    "提供 Docker 运行方式；非 Docker 部署需 .NET SDK 10 与 Node.js 22+，数据库为 SQLite，首次运行时自动创建"
+   ],
+   "use_cases": [
+    "为多个应用集中提供登录与单点认证（通过 OpenID Connect）",
+    "需要临时权限审批与可验证审计轨迹的内部系统访问管理",
+    "以 MIT 许可自托管运行的身份管理平台部署"
+   ]
+  },
+  "sha": "07d472616b67",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3835,5 +3835,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb89abc490d3": {
+  "identity": {
+   "one_liner": "本地 Web 开发环境管理应用，无需 Docker 管理 PHP、Node.js、数据库与可信 HTTPS",
+   "review": "EnvKit 是一款开源（GPL-3.0）桌面应用，用于在 Windows、macOS（仅 Apple Silicon）和 Linux 上运行本地 Web 开发栈，涵盖 PHP、Node.js、nginx/Apache/Caddy、MariaDB、PostgreSQL、Redis 等服务。它为每个项目提供独立的 PHP 版本和浏览器信任的 https://<name>.test 地址，通过后台引擎 envkitd 管理服务，支持从 Laragon、XAMPP 等工具导入站点，并提供 CLI 命令行操作方式。",
+   "highlights": [
+    "支持每站点独立的 PHP/Node.js 版本并行运行，并通过本地 CA 证书提供浏览器信任的 .test HTTPS 地址",
+    "提供站点管理、服务启停、数据库操作（含 phpMyAdmin/pgAdmin）、日志查看、SSH/SFTP 远程管理和按环境加密的密钥存储功能",
+    "内置 MCP 服务器（默认关闭）供 AI 客户端操作，支持从 Laragon、XAMPP、WampServer、Laravel Herd 导入站点"
+   ],
+   "use_cases": [
+    "同时开发多个需要不同 PHP 版本的项目（如 Laravel 与 WordPress 并行）",
+    "为本地站点提供可信 HTTPS 访问地址，用于浏览器端调试",
+    "通过 SSH/SFTP 和密钥管理功能维护远程服务器的部署工作"
+   ]
+  },
+  "sha": "eb89abc490d3",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f877f2a9723": {
+  "identity": {
+   "one_liner": "DSH 红队模式插件，按阶段编排多个智能体并将战果写入本地 SQLite 事实库",
+   "review": "该仓库是运行在 DeepSeek Harness（DSH）中的红队模式插件，以一个已授权靶标名称为输入，按信息收集、资产梳理、漏洞发现、漏洞利用、内网信息收集、内网渗透的顺序派发七个角色协作执行。资产、漏洞、凭据、证据等数据写入本地 SQLite，供控制台面板和报告使用。仓库不含攻击工具二进制，工具需使用者自行准备，仅供已授权测试场景。",
+   "highlights": [
+    "提供主会话加六个执行角色的分工结构，共包含 63 个工具、41 个技能和 7 个角色，执行角色为叶子节点不再向下委派",
+    "将资产、端口、漏洞、凭据、WebShell、隧道、得分与证据截图写入本机 SQLite，面板与报告共用同一份数据，默认存储于 $DSH_HOME/redteam/，不含遥测或云端同步",
+    "对外隧道强制配置认证（frp 用 token，chisel/suo5 用用户名密码），随包技能缺工具或环境变量时直接说明、不提供自动安装"
+   ],
+   "use_cases": [
+    "已授权的攻防演练中，用靶标单位名称拉起信息收集到内网渗透的全流程智能体协作",
+    "渗透测试过程中对单资产按 surface/web/auth/cve/app 五项逐项深挖，并跟踪内网文件、凭据、提权和横向移动的覆盖度",
+    "测试交付时按内置得分规则生成包含资产证明、得分汇总、凭据汇总和可复现步骤的报告，并核对清理台账"
+   ]
+  },
+  "sha": "8f877f2a9723",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7eaf4ab7d622": {
+  "identity": {
+   "one_liner": "25+个DevOps命令行Perl工具合集，含脱敏、SQL大小写转换、Hadoop/Solr运维脚本",
+   "review": "该仓库是一组Perl编写的命令行工具，涵盖配置脱敏（anonymize.pl）、多种SQL方言大小写规范化、Hadoop/HDFS/Hive运维、Solr管理及Web URL监控等。部分Hadoop工具已迁移至作者的DevOps Python Tools仓库。可通过DockerHub镜像直接运行，或经make从源码构建，make会使用sudo安装系统包与CPAN模块。所有程序带--help并支持环境变量传参以隐藏凭据。",
+   "highlights": [
+    "anonymize.pl 可脱敏用户名、密码、IP、AWS凭据、Kerberos主体、LDAP属性等，支持自定义正则与忽略规则",
+    "*case.pl 系列支持 MySQL、PostgreSQL、Oracle、Snowflake、Redshift、Hive、Cassandra CQL、Neo4j Cypher、Dockerfile 等语言的大小写转换",
+    "提供 make fatpacks 生成内含依赖的自包含脚本，便于分发；支持环境变量（如 $PASSWORD）隐藏凭据"
+   ],
+   "use_cases": [
+    "分享配置文件或日志到邮件、GitHub issue、Jira 或 AI 调试前进行敏感信息脱敏",
+    "统一格式化多种数据库方言的 SQL 脚本与文档",
+    "运维 Hadoop/Hive/Solr 集群：HDFS 文件与快照按期清理、Hive 表导 Elasticsearch、Kerberos 主体自动配置、HBase 表 flush"
+   ]
+  },
+  "sha": "7eaf4ab7d622",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a571fc7052a8": {
+  "identity": {
+   "one_liner": "供 AI 代理调用 OpenAI Skydive 的跨平台 CLI 与 Agent Skill",
+   "review": "这是一个命令行工具和配套 Agent Skill，用于让具备本地 shell 的 AI 代理（如 Codex、Claude Code、Antigravity）向 ChatGPT 桌面应用中的 OpenAI Skydive 提交桌面任务，并以 JSON 形式从 SQLite 数据库读取匹配回复。支持 macOS 14+ 与 Windows x64，提供 npm、PyPI、Cargo、Homebrew 安装渠道。结果匹配依赖未公开的客户端任务标题格式，可能随客户端更新失效；匹配成功不代表答案内容正确。",
+   "highlights": [
+    "提供 run/send/prepare/wait/result 等子命令，以只读方式打开 Skydive schema 4 任务数据库并返回 JSON 匹配回复",
+    "通过 macOS Accessibility 或 Windows UI Automation 提交任务，Windows 仅支持文本回复，macOS 可选截取窗口或主屏 PNG",
+    "通过 npm、PyPI（uv）、Cargo、Homebrew 四种渠道安装，支持一条提示词让代理自动完成安装"
+   ],
+   "use_cases": [
+    "让支持本地 shell 的 AI 代理自动向 Skydive 提交桌面任务并读取文本结果",
+    "在 CI 或脚本流程中用 skydive run/prepare/wait/result 组合提交并轮询任务结果",
+    "在 macOS 上对指定应用的桌面任务结果做可视截图核验（如计算器示例）"
+   ]
+  },
+  "sha": "a571fc7052a8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff48e34ce547": {
+  "identity": {
+   "one_liner": "以阿拉伯语语言“برهان”编写的携带证明知识库，含因果溯源与可验证 WAL8 回放。",
+   "review": "Burhan-DB 是用阿拉伯语编程语言 برهان（Burhan）实现的开源知识数据库，存储断言、来源与更正历史，返回判断附带的证明而非抽象值，并区分未知、挂起、正确、矛盾、无效五种认知状态。当前为开发预览版，仅限 Linux x86-64 本地运行，官方声明不可作生产依赖，也不是 PostgreSQL 或 Redis 的兼容替代。",
+   "highlights": [
+    "提供五种认知状态（未知、挂起、正确、矛盾、无效）与证明树、来源引用，支持 Ed25519 来源签名",
+    "支持本地 WAL8 日志、快照隔离、恢复与损坏测试，以及历史分支修正与指定版本重读",
+    "提供 SQL/PostgreSQL/HTTP/RESP2 有限读取接口及七种可选读取连接器（PostgreSQL、Valkey、SQLite、DuckDB、MariaDB、etcd、Qdrant）"
+   ],
+   "use_cases": [
+    "需要断言附带证据链与来源签名的知识图谱/溯源存证场景",
+    "在 Linux x86-64 上进行验证性回放、审计与语义校验的实验研究",
+    "基于 AGM 信念修正与独立规则推理的局部知识推理实验"
+   ]
+  },
+  "sha": "ff48e34ce547",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

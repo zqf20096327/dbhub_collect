@@ -3809,5 +3809,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3cf28ef4356c": {
+  "identity": {
+   "one_liner": "基于 BeautifulSoup 抓取 Google Finance 行情的 CLI 与 Python 库",
+   "review": "该项目提供命令行工具和 Python 接口，通过 BeautifulSoup 抓取 Google Finance 页面获取股票、指数、外汇与加密货币报价。使用 uv 或 pipx 从 GitHub 安装，查询需采用 Google Finance URL 中的符号格式。README 说明可另存 SQLite 数据用于构建组合跟踪器，并提示因无官方 API，页面结构变更会导致失效。",
+   "highlights": [
+    "支持 CLI 查询与 --json 输出格式",
+    "提供 Python API（get_quote、Quote 等接口）供程序调用",
+    "支持 TICKER:EXCHANGE 与 BASE-QUOTE 两种符号格式，覆盖股票、外汇与加密货币"
+   ],
+   "use_cases": [
+    "在终端快速查询股票或加密货币报价",
+    "在 Python 程序中获取报价数据并写入数据库",
+    "抓取报价数据用于构建个人组合跟踪器"
+   ]
+  },
+  "sha": "3cf28ef4356c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bf4dbcbdc35c": {
+  "identity": {
+   "one_liner": "基于 ALTCHA 工作量证明协议的自托管 CAPTCHA 管理服务器",
+   "review": "GateCHA 是用 Go 编写的开源 CAPTCHA 服务端，封装 ALTCHA 工作量证明协议，提供 API 密钥管理、多站点配置、重放防护、统计仪表盘及可选的人机交互信号（HIS）评分，兼容官方 ALTCHA 前端组件。默认使用 SQLite，另有 MySQL 构建变体，镜像约 23.8MB。适用于希望自行托管验证码服务、管理多个站点密钥并查看验证统计的运维和开发人员。README 未说明水平扩展支持，多实例部署需自行评估。",
+   "highlights": [
+    "兼容官方 ALTCHA 组件，按站点创建 API 密钥并可配置难度、TTL 和域名限制（含通配符），已消费的挑战会被记录并在重放时拒绝",
+    "提供统计仪表盘，按密钥和日期统计挑战签发与验证成功/失败次数；支持通过经认证的 MCP 端点从 AI 客户端管理密钥（默认关闭）",
+    "以单二进制发布（Vue.js 仪表盘经 go:embed 内嵌），SQLite 模式无外部依赖，提供 Docker 镜像（linux/amd64 与 linux/arm64）及 linux/darwin/windows 平台的预编译二进制"
+   ],
+   "use_cases": [
+    "为多个网站自托管 CAPTCHA 服务，按站点管理 API 密钥、域名限制与验证统计",
+    "配合后端 /verify 接口校验 ALTCHA 载荷，可携带 verify secret 与 client_ip 实现按访客的速率限制和国家统计",
+    "在监控模式下采集并记录访客交互信号（指针轨迹、滚动、击键节奏等聚合数据），按密钥查看评分分布并导出 CSV 样本"
+   ]
+  },
+  "sha": "bf4dbcbdc35c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77ebd89b8e6b": {
+  "identity": {
+   "one_liner": "封装 MariaDB 关系数据库的容器镜像，支持环境变量配置与初始化自动化",
+   "review": "该镜像将 MariaDB（MySQL 分支的关系数据库）容器化，由 Nfrastack 维护。用户通过 MARIADB/MYSQL 环境变量设置用户、密码，启动时自动创建多个数据库，并可从 SQL 转储文件恢复数据（支持 gzip、bzip2、xz、zstd 压缩格式）。镜像默认监听 3306 端口，内置 Mysql Tuner 工具，支持 rootless 运行。注意：部分高级环境变量需提供解锁码方可修改。",
+   "highlights": [
+    "支持通过环境变量在启动时自动创建数据库，非高级模式下最多 3 个，高级模式可至 99 个",
+    "可按 INIT/ONCE/ALWAYS 等模式导入 SQL 转储文件恢复数据库，支持常见压缩格式",
+    "提供错误日志、常规查询日志、慢查询日志及日志轮转，并内置 Zabbix 监控指标支持"
+   ],
+   "use_cases": [
+    "以容器方式运行 MariaDB 数据库实例，通过 docker-compose 快速部署",
+    "容器启动时自动建库并导入备份的 SQL 转储文件进行数据恢复",
+    "需要 rootless 运行或 amd64/arm64 多架构部署的数据库场景"
+   ]
+  },
+  "sha": "77ebd89b8e6b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b8f0e89f2c6": {
+  "identity": {
+   "one_liner": "API Maker 的开源文档站，用 MkDocs Material 构建，覆盖从 Supabase 迁移的自托管后端。",
+   "review": "该仓库是 API Maker 文档站 docs.apimaker.dev 的源码，API Maker 是一个用 Rust 编写的开源后端，为 PostgreSQL 等数据库表生成 REST API，并响应 Supabase 的各 API 端点路径。文档面向需要将 Supabase 应用迁移到自建服务器的开发者，涵盖迁移命令、Auth/Storage/Realtime/Edge Functions 等主题；站点基于 MkDocs Material，每页为 Markdown 文件，构建后额外生成 llms.txt 与每页 Markdown 副本。本地构建需 Python 3.11+、Node.js 18+ 和 git 克隆，需按顺序执行 mkdocs build 与 npm run build。",
+   "highlights": [
+    "文档覆盖 Supabase 迁移流程：导入命令、导入报告、恢复点、兼容性清单（含未支持项列表）",
+    "构建后生成面向 AI 助手的文件：llms.txt、llms-full.txt、每页 Markdown 副本及用于 Claude Code、Cursor 等代理的技能包",
+    "包含迁移实测案例文档（Zola、Grida、Atomic CRM、Midday 等），记录各自修改的 import 行数"
+   ],
+   "use_cases": [
+    "需要查阅将 Supabase 应用迁移到自托管 API Maker 的步骤与命令",
+    "需要为 supabase-js 各 API（REST、Auth、Storage、Realtime、Edge Functions、GraphQL、Queues）查找对应文档页",
+    "需要参与文档贡献，在本地用 mkdocs serve 预览并构建站点"
+   ]
+  },
+  "sha": "8b8f0e89f2c6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd43ad59e961": {
+  "identity": {
+   "one_liner": "本地优先的桌面 AI 伴侣，支持语音/文本对话、个人记忆与笔记本控制",
+   "review": "ZENO 是一个本地优先的桌面 AI 助手，支持语音与文本对话、个人记忆、本地文件索引（PDF/DOCX）以及批准门控的应用与智能家居操作。面向个人用户（创始人、交易员、学校管理者、学生等角色模式）。运行依赖 OpenCode CLI，唤醒词用 Vosk 模型、转录用 Whisper 模型；语音匹配为近似识别且不授予权限，模型下载需联网。",
+   "highlights": [
+    "支持语音与文本对话，本地运行 Vosk 唤醒词检测与 Whisper 转录，可选 CAMPPlus 说话人匹配",
+    "通过 data/domain_brain.sqlite3 维护领域知识库（Second Brain），包含 FTS5 搜索、文件摄入与备份/恢复",
+    "工具调用需经批准门控，含提示注入扫描、SSRF 阻断与凭据脱敏等安全机制"
+   ],
+   "use_cases": [
+    "免手操作的个人桌面助手：说 'Hey Zeno' 后语音执行提醒、应用启动、网页检索等操作",
+    "本地文档记忆：索引 PDF/DOCX 并在对话中引用来源",
+    "运营工具套件：CRM 管道、交易日志与仓位计算、学校通知/考勤、学生闪卡等 SQLite 工作区工具"
+   ]
+  },
+  "sha": "fd43ad59e961",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2aa6b01b4dbd": {
+  "identity": {
+   "one_liner": "运行于树莓派等单板机的触控面板程序，软件渲染直写 Linux framebuffer。",
+   "review": "zugpanel 是一个面向家庭/homelab 场景的触控面板程序，运行在树莓派等低功耗单板机的最小化 Linux 系统上。它基于 tiny-skia 和 cosmic-text 用软件方式直接绘制到 Linux framebuffer，无需桌面环境和浏览器。数据源支持 Home Assistant、Prometheus、PostgreSQL 和 ntfy，通过单个 YAML 配置文件定义网格布局、瓷砖内容和颜色，配置变更后自动重载。令牌密码存放在独立 .env 文件中，不写入配置。提供多面板的 git/rsync 分发脚本。",
+   "highlights": [
+    "自带 2D 渲染器（tiny-skia/cosmic-text），直接绘制到 Linux framebuffer，不依赖桌面、窗口系统或浏览器",
+    "支持 Home Assistant、Prometheus、PostgreSQL 数据源及 ntfy 通知，同一屏幕可混合多个来源的瓷砖",
+    "配置文件每秒检查一次，变更合法时自动重启生效；支持 --check 预检，错误配置会连同原因以红色显示在屏幕上"
+   ],
+   "use_cases": [
+    "家庭 Home Assistant 面板：点击灯光、开关、门锁及调温器按钮进行控制",
+    "PC 硬件监控：通过 Prometheus 展示游戏 PC 的温度、风扇、负载、功耗和网络数据",
+    "Homelab 状态屏：无人值守轮播展示服务器、存储和网络指标；无触摸屏也可配合自动翻页查看数据"
+   ]
+  },
+  "sha": "2aa6b01b4dbd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3857,5 +3857,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "99fee041cbb4": {
+  "identity": {
+   "one_liner": "开源对话式表单工具，逐题提问并自动追问以获取结构化答案",
+   "review": "ConvoForm 将静态表单转为逐题对话，回答不清晰时最多追问两次，保存前完成澄清，同时保留完整对话记录。表单可由 AI 生成草稿，或从 Google Form、Sheet、Excel 导入。支持九种答案类型、英印双语、主题定制，答案可同步 Google Sheets、导出 CSV 或通过 webhooks 推送，也可通过 Docker 自托管运行。",
+   "highlights": [
+    "支持 AI 生成表单草稿，可从 Google Form、Google Sheet 或 Excel 文件导入",
+    "提供九种答案类型，包括文本、数字、单选、日期、评分、文件、照片、录像和重复组",
+    "答案可同步 Google Sheets、导出 Excel/CSV、通过签名 webhooks 推送，并支持 Telegram 运行"
+   ],
+   "use_cases": [
+    "需要澄清模糊回答的信息收集场景，如预算调研",
+    "需要从 CSV/Excel 批量生成带个性化参数链接的问卷分发",
+    "需要自托管并对接自有数据管道的表单部署"
+   ]
+  },
+  "sha": "99fee041cbb4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb68275f43a4": {
+  "identity": {
+   "one_liner": "面向 Windows 10/11 的桌面虚拟化平台，可运行多个客户操作系统。",
+   "review": "这是 Oracle VirtualBox 7 Pro 的参考页面仓库，用于在 Windows 10/11 上运行多个客户操作系统，提供虚拟机加密与远程 VM 访问。README 以一位 IT 支持负责人的使用流程介绍快照回滚、虚拟盘克隆、磁盘加密、OVA 导出和 VRDP 远程连接等操作；仓库许可证标注为 MIT，页面声明与 Oracle 无隶属关系，功能随版本和主机环境可能不同。",
+   "highlights": [
+    "支持在 Windows 10/11 上运行 Windows 与 Linux 等多个客户操作系统",
+    "提供快照创建与回滚、客户机克隆、OVA 导出导入功能",
+    "支持磁盘加密与 VRDP 远程访问虚拟机"
+   ],
+   "use_cases": [
+    "构建临时 Windows/Linux 客户机以复现客户问题",
+    "对变更前的系统做快照以便回滚测试",
+    "通过导出 OVA 设备与同事共享相同配置的虚拟机"
+   ]
+  },
+  "sha": "cb68275f43a4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63b893f5045b": {
+  "identity": {
+   "one_liner": "面向 pgx v5 的 OpenTelemetry 追踪与指标插桩库",
+   "review": "pgxotel 是一个 Go 库，为 pgx v5 驱动提供 OpenTelemetry 追踪与指标。将 QueryTracer 附加到 pgx.ConnConfig 或 pgxpool.Config 即可生成查询 span 与耗时直方图，调用 RegisterPool 可导出连接池指标。它实现 pgx 全部五个 tracer 接口，遵循 semconv/v1.40.0 语义约定；SQL 文本、查询参数、后端 PID 等敏感属性默认关闭，需 opt-in 开启。安装方式为 go get。",
+   "highlights": [
+    "实现 pgx v5 全部五个 tracer 接口：QueryTracer、BatchTracer、ConnectTracer、PrepareTracer、CopyFromTracer",
+    "记录 db.client.operation.duration 直方图，并通过 RegisterPool 导出标准 OTel 与扩展 pgx.pool.* 连接池指标",
+    "span 与操作名采用低基数策略：提取 -- name: 注释或回退到首个 SQL 关键字；敏感属性默认禁用"
+   ],
+   "use_cases": [
+    "使用 pgx v5 / pgxpool 的 Go 应用需要接入 OpenTelemetry 追踪与查询耗时指标",
+    "需要以过滤选项（IgnoreEvent、IgnoreSQLContains 等）抑制特定事件或 SQL 的 span 与指标",
+    "需要导出连接池状态指标（空闲/占用连接数、获取耗时等）到 OTel 后端"
+   ]
+  },
+  "sha": "63b893f5045b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45e175899fb4": {
+  "identity": {
+   "one_liner": "单文件 SQLite 全栈企业本体平台，以对象/链接/动作统一语义层。",
+   "review": "OntoOS 是一个基于 React、Hono 与 SQLite（Drizzle ORM）的开源企业本体平台，将业务实体建模为对象、链接、动作，并提供知识检索、交互分析、AI 助手、审批治理等 43 个应用页面。适合需要私有化部署和二次开发的企业场景使用，一条命令即可启动，AI 网关未配置时由本地规则引擎降级运行。",
+   "highlights": [
+    "提供对象、链接、动作三类本体的统一建模，43 个应用页面均读写真实 SQLite 数据库",
+    "智能助手基于 function-calling 实现 22 种工具调用，写操作需人工确认，支持 LLM 调用录制/回放",
+    "知识检索采用 BM25 与向量双路召回并以 RRF 融合，结果可溯源到具体文档分块"
+   ],
+   "use_cases": [
+    "企业数据、知识与流程的统一语义层建模与治理",
+    "对话式查询与图表生成（ChatBI）等 AI 辅助数据分析场景",
+    "本地或私有化环境部署，用于演示、验收与二次开发"
+   ]
+  },
+  "sha": "45e175899fb4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

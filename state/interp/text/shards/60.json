@@ -4200,5 +4200,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb6d3654646e": {
+  "identity": {
+   "one_liner": "自托管个人日历：单 Docker 容器运行，支持重复事件、推送/邮件提醒与 iCalendar 导入导出。",
+   "review": "K-Calendar 是一个以单容器部署的自托管个人日历，提供月/周/日/议程视图、重复事件和 Web Push 与邮件提醒。面向想在自己服务器上运行日历的个人用户。日历间不共享，备份即复制数据目录；项目声明大部分代码由 AI 编写、仅经部分人工审阅，不推荐用于关键系统。需 HTTPS 反向代理支持安装与推送。",
+   "highlights": [
+    "支持重复事件的多种编辑方式（单次、此后、全部）、时区事件、多天全天事件与跨日历彩色标签",
+    "提供 Web Push 和邮件提醒、.ics 导入导出、每日历私密订阅地址及只读订阅外部日历",
+    "账户功能包含邀请链接、TOTP 两步验证、可选 OIDC 单点登录、验证码及个人 API 令牌"
+   ],
+   "use_cases": [
+    "在家庭实验室或自有服务器上部署个人日历并通过域名访问",
+    "从 Google 日历等导出的 .ics 文件导入事件，或将日历以订阅地址提供给其他应用",
+    "通过 OIDC 将登录接入已有的 Authentik、Keycloak 等身份提供方"
+   ]
+  },
+  "sha": "eb6d3654646e",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45d6be305923": {
+  "identity": {
+   "one_liner": "通过共享数据库同步多个 Minecraft 服务器白名单、OP、封禁列表的模组",
+   "review": "Whitelist Sync 2 是一个用于多 Minecraft 服务器间的白名单、OP 列表、封禁玩家和封禁 IP 同步的模组/插件。它监听服务器上的常规命令变更，通过共享的 MySQL、PostgreSQL、SQLite 数据库或官方付费的 Web 服务（含免费层）同步到其他服务器。支持 Fabric、NeoForge、Forge 1.7.10 及 Bukkit 系（Spigot/Paper/Purpur），仅支持正版验证（非 offline）服务器；自托管数据库以默认 60 秒间隔轮询同步，Web 服务实时同步。",
+   "highlights": [
+    "监听服务器上的白名单、OP、封禁玩家、封禁 IP 命令变更并同步到共享数据库",
+    "支持 MySQL、PostgreSQL、SQLite 自托管数据库或 Whitelist Sync Web 服务两种同步方式",
+    "兼容 Fabric、NeoForge、Forge 1.7.10 及 Bukkit 系服务器（Spigot、Paper、Purpur 及分支）"
+   ],
+   "use_cases": [
+    "运营多个 Minecraft 服务器、需要在所有服务器上保持白名单一致的服主",
+    "需要在多个服务器间同步 OP 列表或封禁记录的管理场景",
+    "使用正版验证（online-mode）服务器集群的运维环境"
+   ]
+  },
+  "sha": "45d6be305923",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cacb7727c727": {
+  "identity": {
+   "one_liner": "纯 Rust、no_std 的 SQLite 3 文件格式读写与 SQL 执行库",
+   "review": "graphitesql 是用安全 Rust 编写的 SQLite 独立重实现，以单 crate 提供存储、B-tree、SQL 解析与虚拟机，读写 SQLite 3 文件格式并针对 sqlite3 做差分验证。支持 WAL、回滚日志、触发器、CTE、窗口函数及 FTS5/RTree 虚表。面向需要 wasm 运行、嵌入式 no_std 或沙箱环境的开发者；README 说明其目标非追求速度，也未提供 C ABI 兼容层。",
+   "highlights": [
+    "以 #![forbid(unsafe_code)] 实现，支持 no_std + alloc，无第三方依赖，提供 std/fts5/unicode/soundex 特性开关",
+    "支持 rowid/WITHOUT ROWID 表、多类索引、WAL 读写、回滚日志、VACUUM，以及连接、CTE、窗口函数、触发器、外键、ATTACH 等 SQL 能力",
+    "内置 series、rtree、fts5、dbstat 虚拟表，并提供 register_module/register_function 扩展接口；附带仿 sqlite3 CLI 的命令行工具"
+   ],
+   "use_cases": [
+    "在浏览器或 wasm 沙箱中运行读取/写入 SQLite 3 文件的数据库",
+    "嵌入式或裸机 no_std 环境，自带存储层接入（Vfs trait）",
+    "禁止 unsafe、FFI 或 syscalls 的沙箱/能力受限宿主环境"
+   ]
+  },
+  "sha": "cacb7727c727",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7422cc7055fa": {
+  "identity": {
+   "one_liner": "基于 Blood 语言编写的 Steam/Proton 启动参数配置器，温启动约 1ms",
+   "review": "SAP 是用 Blood 语言实现的 Steam 启动选项管理器，面向 CachyOS/Arch Linux（仅 Wayland）的游戏用户。它通过 Steam 启动命令（sap run/sap vr）生成环境变量与配置，核心二进制仅链接 libc/libm，含 19 张表的 SQLite 游戏情报库与 A/B 帧时间基准（Welch t 检验）。需 Blood 0.0.25+、Clang 16+，用户空间安装无需 sudo；仓库不含 Python 文件。",
+   "highlights": [
+    "提供 sap run、sap vr、sap doctor、sap bench 等命令，GUI（sap-gui，基于 wgpu-native）与 TUI（sap tui）双界面，支持 EN/RU",
+    "内置 machine.db v2（19 张 SQLite 表），支持通过 ETag 缓存在线同步 AWACY、UMU、ProtonDB、Ludusavi 目录",
+    "包含 3 个 pkg/verify 形式化模型与 11 个 verify.breaks 变异门，README 记录温启动解析中位数 1.02ms"
+   ],
+   "use_cases": [
+    "在 Wayland 环境下为 Steam 游戏集中管理 Proton/DXVK/VKD3D 低延迟、HDR 等启动变量",
+    "需要按游戏记录遥测、前缀、存档备份并做 A/B 帧时间对比测试的 Linux 游戏环境",
+    "希望以 %command% 方式替换既有 steam-auto-run/vr-run 条目并通过 sap sync --migrate-to-sap 迁移的用户"
+   ]
+  },
+  "sha": "7422cc7055fa",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c98ebd2b213f": {
+  "identity": {
+   "one_liner": "基于 Java 21 与 Spring Boot 的应用内 P2P 数字钱包全栈项目，支持 QR 转账与 JWT 认证",
+   "review": "PaySphere 是一个学术性质的全栈项目，供注册用户在应用内管理钱包余额并在用户间转账，包含注册登录、QR 收款方识别、交易记录查询与管理员后台。后端采用 Controller/Service/Repository 分层架构，转账使用 @Transactional 处理。README 明确声明：充值与提现为模拟操作，不涉及真实银行或支付网关的资金流转，QR 码为应用内格式而非 UPI 码。本地运行需 Java 21、Node.js 与 MySQL。",
+   "highlights": [
+    "提供 JWT 认证、BCrypt 密码哈希与 USER/ADMIN 角色授权，普通用户仅能查看自己作为发送方或接收方的交易",
+    "支持生成与扫描格式为 PAYSPHERE:USER:{userId} 的应用内 QR 码，用于转账前识别收款方",
+    "在服务端校验单笔上限 ₹1 crore 及每日充值/提现/转账各 5 次的业务规则，本地开发使用 MySQL，部署数据库为 TiDB Cloud"
+   ],
+   "use_cases": [
+    "学习 Spring Boot 分层架构、Spring Security 与 JWT 认证的全栈实现方式",
+    "作为包含用户端与管理端 REST API 的钱包类应用开发参考",
+    "体验部署在 Render 与 TiDB Cloud 上的在线演示（免费层，闲置后首次请求需等待服务启动）"
+   ]
+  },
+  "sha": "c98ebd2b213f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

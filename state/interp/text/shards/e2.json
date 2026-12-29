@@ -3982,5 +3982,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f3c27f592cc8": {
+  "identity": {
+   "one_liner": "基于 NestJS 的 Monorepo 全栈学习项目，含 React 客户端与文档站点",
+   "review": "该项目是一个采用 Yarn Workspace 管理的 Monorepo，包含 NestJS+TypeORM 后端、React+Vite 前端和 VitePress 文档站三部分，面向希望学习和实践 NestJS 基础知识的开发者。已实现 JWT 双 token 认证、RBAC0 权限、Socket.IO 实时通信、BullMQ 任务队列、文件上传等功能，RBAC1-3 分级仍在计划中。运行需 Node.js 24、Yarn 4 和 PostgreSQL 12 以上。",
+   "highlights": [
+    "后端集成 TypeORM、PostgreSQL、Swagger、JWT 双 token 认证、Socket.IO、BullMQ、Redis 与 SSE，并提供迁移、种子初始化脚本",
+    "包含 React 19 + Vite + Tailwind CSS + Ant Design 的 Web 客户端，封装 useSocket Hook，Socket 事件使用 TypeScript 类型约束",
+    "提供 Docker Compose 编排（数据库、Redis、Seq 日志、应用）与 GitHub Actions CI，附单元测试和 E2E 测试"
+   ],
+   "use_cases": [
+    "开发者对照模块结构（controller/service/module/dto/entities）学习 NestJS 依赖注入、数据验证与模块化设计",
+    "作为包含 WebSocket、任务队列、文件上传等常见后端功能的参考实现来阅读源码",
+    "通过 Docker Compose 在本地启动 PostgreSQL、Redis、Seq 与前后端应用进行部署演练"
+   ]
+  },
+  "sha": "f3c27f592cc8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fbaf4fe198ff": {
+  "identity": {
+   "one_liner": "本地代码代理任务与记忆层：任务队列+事实日志+混合检索，SQLite 存储",
+   "review": "myc 是面向编码代理的本地任务与记忆工具，提供任务队列、决策记录（oplog）、词法+向量混合搜索和代码索引，数据存于项目内 .myc/ 下的 SQLite，通过 MCP 接入 Claude Code、Codex、opencode 等。安装用 bun/npm 全局安装，myc init 加 myc wire 两步完成接线；嵌入模型需显式 myc models fetch 下载，否则仅词法搜索。要求 SQLite ≥ 3.50.4。",
+   "highlights": [
+    "提供任务队列、事实与决策 oplog、词法（BM25）+向量混合搜索及内置代码索引",
+    "通过 myc wire 为 Claude Code、Codex、opencode 等安装 hooks 与 MCP 服务，支持逐节点合并配置、幂等执行与 --scope user 用户层接线",
+    "引擎基于 Bun 的 bun:sqlite，自 0.6.0 起可安装平台原生二进制（Windows/macOS/Linux），未下载嵌入模型时自动降级为词法搜索并提示"
+   ],
+   "use_cases": [
+    "为使用 Claude Code、Codex、opencode 等代理的项目建立跨会话任务队列与决策记忆",
+    "在 git worktree 多分支开发中共享同一 myc 数据库并管理代理接线文件",
+    "对项目代码建立本地索引并按 BM25 或向量模式检索记忆与代码"
+   ]
+  },
+  "sha": "fbaf4fe198ff",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69eb37d43ce2": {
+  "identity": {
+   "one_liner": "基于 n8n 的 Telegram 多模态客服机器人，用 RAG 与向量库回答自有文档问题",
+   "review": "该项目提供一套由两个 n8n 工作流组成的 Telegram 客服机器人方案：一个工作流监听 Google Drive 中新增的 PDF，提取文本、分块并用 OpenAI embeddings 向量化后存入 PostgreSQL（pgvector）；另一个工作流接收 Telegram 消息，支持文本、语音转写和图片分析，结合会话记忆与语义搜索生成回复。使用前需自备 Telegram bot token、OpenAI API key、Google 账号及本地 n8n；README 明确说明云上 n8n 无法访问本机数据库，且提醒不要将数据库端口直接暴露到公网。主聊天模型之外还配置了备用模型，主模型不可用时继续作答。",
+   "highlights": [
+    "接收 Telegram 文本、语音（转写）和图片（分析）三类输入，自动回复消息",
+    "通过 Google Drive 触发自动文档摄取：PDF 下载、分块、embedding 后写入 PostgreSQL/pgvector",
+    "提供 Docker Compose 一键启动数据库，setup.sql 自动创建 vector 扩展和 documents 表"
+   ],
+   "use_cases": [
+    "将自有 PDF 文档作为知识库，供 Telegram 客服机器人检索回答",
+    "搭建本地自托管的 RAG 客服流程（n8n + Docker + PostgreSQL）",
+    "需要语音和图片输入的多渠道客户咨询自动化"
+   ]
+  },
+  "sha": "69eb37d43ce2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

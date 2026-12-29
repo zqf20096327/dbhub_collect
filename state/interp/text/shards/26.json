@@ -4459,5 +4459,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1e44cb5d8b91": {
+  "identity": {
+   "one_liner": "自托管邮件客户端，单 Go 二进制加 SQLite，聚合多账户的邮件、联系人与日历。",
+   "review": "Gofer 是一个自托管的 webmail 应用，通过 Gmail API、Microsoft Graph、IMAP/SMTP、JMAP、CardDAV/CalDAV 等协议接入 Gmail、Outlook、iCloud 等多账户，将邮件、联系人和日历聚合在同一界面。技术栈为 Go、templ、HTMX 和 SQLite，提供二进制、Docker、Helm Chart 等部署方式。项目处于 pre-1.0 阶段，升级前需备份 data/ 目录，旧版本无法打开新版更新过的数据库。",
+   "highlights": [
+    "支持 Gmail API、Microsoft Graph、IMAP/SMTP、JMAP、CardDAV/CalDAV 多协议接入，多账户邮件合并到同一收件箱",
+    "单 Go 二进制 + SQLite 存储，支持 IDLE 推送、Outlook webhooks（需 HTTPS 和环境变量开启）、JMAP EventSource 推送",
+    "提供 passkeys、TOTP 双因素登录，密码和令牌加密存储，支持 mbox 导入导出、配置导出及三种认证模式（open/personal/managed）"
+   ],
+   "use_cases": [
+    "在自有服务器或本地运行，将多个邮件服务商账户集中到一个收件箱管理",
+    "需要包含联系人（CardDAV/People API）与日历（CalDAV/Calendar API）功能的一体化 webmail",
+    "单机个人使用，或多用户模式（managed）下为多名用户分别提供独立数据库"
+   ]
+  },
+  "sha": "1e44cb5d8b91",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed8e9b176db4": {
+  "identity": {
+   "one_liner": "跨平台 SQL Server 执行计划分析器，含 GUI、CLI 与内置 MCP 服务器",
+   "review": "Performance Studio 是一款 MIT 许可的开源 SQL Server 执行计划分析工具，解析 .sqlplan XML 并输出性能警告与缺失索引建议。面向希望自动化分析执行计划的开发者与 DBA，提供 Avalonia 桌面 GUI 和 planview 命令行工具（NuGet 上的 .NET 工具），并内置 MCP 服务器供 AI 辅助分析。预构建二进制为自包含版本，无需 .NET SDK；文件分析无需连接 SQL Server 实例。",
+   "highlights": [
+    "包含约 30 项分析规则，检测内存授予过大、行数估计偏差、缺失索引、TempDB 溢出、并行倾斜、隐式转换、参数嗅探等问题，每条警告带严重级别与算子节点 ID",
+    "支持三种使用方式：桌面 GUI（含计划树、计划对比、Query Store 集成、多语句导航）、planview CLI（JSON/紧凑输出，可固定版本用于 CI）、以及内置 MCP 服务器",
+    "提供 Windows x64、macOS（Intel/Apple Silicon）、Linux x64 自包含二进制，解压即可运行，无需 .NET SDK"
+   ],
+   "use_cases": [
+    "离线分析从 SSMS 等工具保存的 .sqlplan 文件，输出结构化 JSON 或紧凑文本结果",
+    "在 CI 流水线中固定版本安装 CLI，对查询计划做自动化检查",
+    "通过 MCP 服务器在 Claude Code 等客户端中加载计划、获取警告与索引建议、对比计划"
+   ]
+  },
+  "sha": "ed8e9b176db4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e37cf5ee9366": {
+  "identity": {
+   "one_liner": "基于 pycubrid 的 CUBRID 数据库 MCP 服务器，供 LLM 检查模式并执行只读查询",
+   "review": "cubrid-mcp-server 是 CUBRID 数据库的 Model Context Protocol 服务器，通过 pycubrid 让 LLM 客户端检查数据库模式并执行 SQL。面向使用 MCP 客户端（如 Claude Desktop、Claude Code）访问 CUBRID 数据库的开发者。默认强制只读 SQL 白名单，输出按行数和字符数截断；写入需通过环境变量显式开启 execute_write 工具。要求 Python 3.11+ 和可访问的 CUBRID 10.2–11.4 broker，可通过 uvx/pipx 直接运行。",
+   "highlights": [
+    "提供 11 个只读工具（列表/过滤表名、模式定义、索引、执行计划、行数统计等）及可选的 execute_write 工具",
+    "模式元数据同时以只读 MCP Resources 暴露，另含 4 个主题指南和 9 个 Prompt 模板",
+    "支持在同一进程中配置多个命名连接，各连接可独立设置只读强制与审计日志"
+   ],
+   "use_cases": [
+    "让 LLM 客户端浏览 CUBRID 数据库模式并执行只读数据分析查询",
+    "通过 explain_query 工具与 CUBRID SHOW TRACE 查看查询执行计划",
+    "需要单条 INSERT/UPDATE/DELETE 原子写入时启用 opt-in 写模式"
+   ]
+  },
+  "sha": "e37cf5ee9366",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "deba5fbd5592": {
+  "identity": {
+   "one_liner": "纯 T-SQL 编写的 SQL Server 维护自动化工具，以单脚本安装",
+   "review": "YourSqlDba 是面向 Microsoft SQL Server 的开源维护与自动化工具，全部用 T-SQL 编写，以单个脚本分发，安装后创建同名专用数据库。功能涵盖备份、完整性检查、索引与统计信息维护、清理、诊断和报表，并支持将部分操作委托给非 sysadmin 用户。安装依赖 SQL Server Agent 和 Database Mail，需执行 Install.InitialSetupOfYourSqlDba 完成初始化。",
+   "highlights": [
+    "以单个 T-SQL 脚本安装，创建包含函数、存储过程和视图的 YourSqlDba 数据库",
+    "通过两个 SQL Server Agent 计划作业调用主存储过程 Maint.YourSqlDba_DoMaint 执行维护",
+    "支持将备份、还原、复制、清理等操作委托给非 sysadmin 用户，并生成含所选数据库列表的报表与日志"
+   ],
+   "use_cases": [
+    "为 SQL Server 实例配置定时备份、完整性检查与索引/统计信息维护",
+    "向非 sysadmin 用户开放受控的备份、还原等数据库管理操作",
+    "运行诊断与报表，验证每次维护作业实际针对的数据库集合"
+   ]
+  },
+  "sha": "deba5fbd5592",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d203ad99ef62": {
+  "identity": {
+   "one_liner": "受 Django 启发的 Go 显式式 Web 框架，含 ORM、迁移、admin 与 JSON API",
+   "review": "tanGO 是一个 Go Web 框架，模型用普通 struct 定义，可生成类型化迁移、服务端渲染 admin 和 JSON API。路由基于 chi 实现，持久层支持 SQLite、PostgreSQL 和 MySQL。项目处于 pre-1.0（v0.x）阶段，次版本仍可能在弃用窗口后破坏 Covered API；脚手架生成普通 Go 代码，运行时不做文件系统扫描。适合想在 Go 中使用类似 Django 工作流的开发者。",
+   "highlights": [
+    "用 struct 标签定义模型，提供 makemigrations/migrate/migrate down 类型化迁移，支持 SQLite、PostgreSQL 与 MySQL",
+    "内置服务端渲染 admin（分页、搜索、过滤、会话登录、CSRF），并可从路由生成 OpenAPI 3.1 文档与 Swagger UI",
+    "提供可选组件：accounts、SMTP mail、storage（本地/S3）、cache（进程内/Redis/Memcached）、WebSocket、限流、数据库持久化 tasks 及 MCP 工具接入"
+   ],
+   "use_cases": [
+    "以 Go 构建 JSON API 或服务端渲染应用，并用 admin 后台管理数据",
+    "需要从 struct 生成数据库迁移并管理 schema 演进的项目",
+    "想让 AI 代理通过 MCP 调用已有 JSON 路由的服务"
+   ]
+  },
+  "sha": "d203ad99ef62",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03474fddd458": {
+  "identity": {
+   "one_liner": "纯 Go 单二进制 Markdown 知识库引擎，混合搜索、MCP 服务与内嵌 Web UI",
+   "review": "kernmd 将已有 Markdown + Git 目录作为唯一数据源，索引至外部 SQLite FTS5 及可选向量库，提供内嵌 React Web UI、REST API 和 MCP 服务（stdio 与 HTTP）。面向自托管笔记用户与 AI 客户端（claude、codex 等）。支持 read/readwrite 分级 Bearer 令牌、私有笔记隔离、土耳其语折叠的混合检索，并提供 Docker、systemd 与预编译多平台二进制安装方式。",
+   "highlights": [
+    "混合搜索：FTS5 词法检索（含土耳其语 İ/I 折叠与精确 token 支持）可与 OpenAI 兼容或 Ollama 向量嵌入融合",
+    "提供 REST API、内嵌 Web UI（Cmd/Ctrl+K 搜索、知识图谱、任务看板）及 stdio/HTTP 两种 MCP 接入方式",
+    "read/readwrite 分级令牌控制；visibility: private 笔记不发送至远程嵌入 API 并对 read 客户端隐藏"
+   ],
+   "use_cases": [
+    "在既有 Obsidian 或纯 Markdown 目录上自托管知识库，无需迁移文件",
+    "为支持 MCP 的 AI 客户端提供知识检索与写入接口",
+    "通过 raw/ 收件箱与移动快捷指令进行只写捕获和来源追踪"
+   ]
+  },
+  "sha": "03474fddd458",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

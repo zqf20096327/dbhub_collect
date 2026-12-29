@@ -5137,5 +5137,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9e0bf71de9c2": {
+  "identity": {
+   "one_liner": "跨平台 SQL 编辑器与数据库管理客户端，基于 Electron 与 Vue.js 构建",
+   "review": "Beekeeper Studio 是运行于 Linux、MacOS 和 Windows 的 SQL 编辑器与数据库管理工具，提供 SQL 自动补全、语法高亮、标签页界面、查询历史、数据导入导出与备份恢复等功能。社区版代码采用 GPLv3 许可，Oracle、MongoDB、ClickHouse 等数据库连接功能需付费版；项目起源于 Sqlectron-core 的分支，通过 mise 管理工具版本进行本地编译。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、SQL Server、Redis 等多种数据库，部分数据库支持仅限付费版",
+    "提供带语法高亮与自动补全的 SQL 编辑器、标签页界面、查询保存与运行历史",
+    "支持数据排序筛选、JSON 视图、导入导出及备份恢复"
+   ],
+   "use_cases": [
+    "需要跨平台图形界面连接和管理多种数据库的开发者或 DBA",
+    "需要编写、保存和回顾 SQL 查询并查看查询历史的日常数据工作",
+    "希望本地编译和参与开源贡献的开发者（应用代码位于 apps/studio，Electron 入口为 background.js）"
+   ]
+  },
+  "sha": "9e0bf71de9c2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8133ef3fb3b7": {
+  "identity": {
+   "one_liner": "面向 NIT Hamirpur 学生的开源校园平台 Monorepo",
+   "review": "该仓库是一个 Bun + Turborepo 管理的 Monorepo，为 NIT Hamirpur 学生提供成绩查询（含排名）、课表、教学大纲、宿舍管理与社区讨论等功能，部署于 app.nith.eu.org。包含平台 Web 应用（TanStack Start）、成绩抓取服务（Hono on Cloudflare Workers）及实验性 Go 服务。社区与面板功能需 @nith.ac.in Google 账号登录，数据统一存于 Neon 的 PostgreSQL。适合学生参与开发或自部署研究。",
+   "highlights": [
+    "成绩查询支持搜索、筛选及学院、批次、专业和班级排名",
+    "宿舍工作区覆盖住户、房间、分配及从申请到门禁扫码的出校流程",
+    "通过 GitHub Actions 按应用变更分别部署到 Cloudflare Workers"
+   ],
+   "use_cases": [
+    "在校学生的成绩、课表、空教室与出校申请日常使用",
+    "社区公告、投票与讨论帖的发布与浏览",
+    "学生角色的宿舍管理与考勤跟踪操作"
+   ]
+  },
+  "sha": "8133ef3fb3b7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44fbad2962f4": {
+  "identity": {
+   "one_liner": "用 SQLAlchemy 直接读写 Magento 2 数据库的 Python 模块",
+   "review": "PyGento 提供 Python 模型（SQLAlchemy）、FastAPI JSON API、店面与产品导入器，绕过 Magento 2 PHP 核心直接访问其数据库。支持 MySQL/MariaDB（默认）与 Postgres，兼容 Community/Enterprise 版本差异。安装需配置 .env 数据库连接；Postgres 下不支持从模型建表，Enterprise 未测试。",
+   "highlights": [
+    "提供基于 SQLAlchemy 的 Python 模型，覆盖产品、分类、库存、价格、订单、客户等 36 个模型，统一支持 Community 与 Enterprise 版本",
+    "包含 FastAPI HTTP API（含 Swagger UI）、Jinja2 店面（三个路由）及 Magmi 风格的 CSV 批量导入脚本",
+    "支持 MySQL/MariaDB 与 Postgres 双后端，Postgres 下使用 RETURNING 与 ON CONFLICT DO UPDATE，并附带双库对比测试"
+   ],
+   "use_cases": [
+    "用 Python 读取或写入 Magento 2 商店的产品、分类、订单等数据，不经过 PHP 核心",
+    "通过 CSV 批量导入/更新产品属性（按 EAV backend_type 分表批量 upsert）",
+    "为已有 Magento 数据库搭建独立的 JSON API 或只读店面"
+   ]
+  },
+  "sha": "44fbad2962f4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c16aef330de": {
+  "identity": {
+   "one_liner": "面向编码代理的本地优先记忆服务，以 MCP 服务器形式提供，数据存于单个 SQLite 文件。",
+   "review": "palace-rs 用 Rust 编写，为 Claude Code、Codex、Cursor 等 MCP 客户端提供跨会话记忆：逐字存储文本并生成向量，通过 hooks 在会话启动或收到提示时自动注入相关内容，每条结果附带来源引用。检索采用 BM25 与本地 embedding 余弦相似度融合，全部在本地 CPU 运行。限制包括 Linux 需 glibc 2.39+、不支持 macOS Intel。",
+   "highlights": [
+    "以单个二进制和单个 SQLite 文件运行，无需 API key、云端服务、Docker 或向量数据库",
+    "内置 ONNX Runtime 本地 embedding（默认 all-MiniLM-L6-v2，可切换多种模型，切换时向量由原文重建）",
+    "提供 wings/rooms/drawers 分层结构、时间戳知识图谱、按代理分立的 diary，以及可选的本地 cross-encoder 重排序"
+   ],
+   "use_cases": [
+    "让编码代理在多次会话之间保留项目决策、修复记录、命令与偏好",
+    "在终端通过 `palace search` 直接检索已存储的项目知识",
+    "通过 creative/personal 配置用于世界观构建、小说、教练记录或家庭笔记等非代码场景"
+   ]
+  },
+  "sha": "2c16aef330de",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9ddb764bfbd": {
+  "identity": {
+   "one_liner": "OceanBase分布式数据库的动手实验与Python工具集仓库",
+   "review": "该仓库围绕OceanBase分布式数据库（采用Multi-Paxos协议、与MySQL/Oracle兼容）整理学习资料，并提供Python 3.12以上环境的示例代码：基于PyMySQL的Dashboard、JupyterLab分析Notebook、Voilà发布、dbt-mysql构建staging view与mart table，以及mysql-connector-python的兼容性实验，附带MySQL 5.7/8.0对照组。适配想上手OceanBase并用Python接入的开发者；仓库记录了C Extension路径在OceanBase CE 4.4.2.1下连接失败这一实测结果。",
+   "highlights": [
+    "提供Dashboard、JupyterLab Notebook、Voilà发布和dbt（dbt-mysql）四条使用路径，连接信息均通过环境变量读取",
+    "包含mysql-connector-python的C Extension与Pure Python四案例独立兼容性实验，并以JSON保存可复现结果",
+    "支持通过Docker Compose启动MySQL 5.7.44与8.0.46对照组，并用compare_results.py生成三目标比较表"
+   ],
+   "use_cases": [
+    "初次接触OceanBase时搭建本地Python示例与数据分析环境",
+    "通过dbt从OceanBase操作数据构建staging view与mart table",
+    "排查mysql-connector-python各实现路径对OceanBase的连接兼容性"
+   ]
+  },
+  "sha": "f9ddb764bfbd",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75e24e56d265": {
+  "identity": {
+   "one_liner": "用 GitHub Actions 定时运行、为 Tidbyt 推送 64×32 画面的应用集合",
+   "review": "该仓库包含一组在 GitHub Actions 上按 cron 调度运行的 Tidbyt 应用，每个应用读取公开数据源（如 open-meteo、USGS、CoinGecko 等），渲染 64×32 PIL 图像并经 Tidbyt HTTP API 推送到设备，无需常驻主机。设备令牌存于 Secrets，未配置令牌的设备会被跳过。部分应用需通过 Tailscale 访问仅内网可用的 Home Assistant REST API。",
+   "highlights": [
+    "每个应用获取公开数据、渲染 64×32 PIL 图像，通过 tidbyt.push() 按计划推送到 Tidbyt HTTP API",
+    "应用按 tick-fast（每 15 分钟）、tick-slow（每 2 小时）分组批量运行，另有两个应用独立调度；单个应用失败不影响其余应用",
+    "设备推送令牌存于 GitHub Secrets，未设置令牌的设备被跳过；本地可用 SAVE_PREVIEW=1 生成 preview.png 而不推送"
+   ],
+   "use_cases": [
+    "在没有 NAS 或常驻服务器的情况下按计划向 Tidbyt 显示设备推送天气、新闻、地震、股价等 64×32 信息画面",
+    "需要访问仅限内网（Tailscale-only）的 Home Assistant 数据并显示到 Tidbyt 的场景",
+    "作为向新应用添加数据源并复制 workflow 模板配置 cron 调度的模式参考"
+   ]
+  },
+  "sha": "75e24e56d265",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

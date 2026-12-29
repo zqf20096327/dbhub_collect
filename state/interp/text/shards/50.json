@@ -4268,5 +4268,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "89c18e940be6": {
+  "identity": {
+   "one_liner": "Prisma ORM 的 TypeScript 重写版，用可读查询替代手写 SQL 并支持扩展",
+   "review": "Prisma 8 是 Prisma ORM 的 TypeScript 重写版本，用于在 TypeScript 应用中以可读查询代替 SQL。支持 PostgreSQL（GA）、MongoDB、MySQL 等数据库（后两者为 Early Access）。核心采用最小内核加公共 SPI，Postgres 支持与 pgvector、PostGIS 等能力均以扩展实现；安装工具会向 Claude Code、Cursor 等 agent 运行时写入技能文件。要求 Node.js 22.18 及以上，Apache-2.0 许可。",
+   "highlights": [
+    "提供交互式脚手架与 orm init 命令，支持 Next.js、Nuxt、Astro 等多框架模板",
+    "基于公共 SPI 的扩展机制，已有 pgvector、PostGIS、Supabase 等扩展",
+    "安装时向 Claude Code、Cursor、Copilot Agent 等运行时目录写入 agent 技能文件"
+   ],
+   "use_cases": [
+    "在 TypeScript/Node.js 项目中通过 ORM 访问 PostgreSQL 或 MongoDB",
+    "为 AI 编程 agent 配置数据库操作技能的团队项目",
+    "需要通过扩展接入向量列、地理信息或可搜索加密能力的应用"
+   ]
+  },
+  "sha": "89c18e940be6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13d903d5f4da": {
+  "identity": {
+   "one_liner": "自托管音乐库应用，Docker 部署，管理本地音乐并提供播放与补全下载。",
+   "review": "Musimo 是运行在自己硬件上的音乐库应用，通过 Docker 单命令部署，浏览器访问端口 8765。它扫描本地音乐文件夹，提供无缝播放、歌词、波形进度条和 MilkDrop 可视化；搜索结果会对照库内标注持有状态。对有权保留的缺失曲目，经匹配、下载、转码、打标签、归档五步流水线补全。无内置登录，需置于带认证的反向代理后。",
+   "highlights": [
+    "支持无缝播放、交叉淡入、跟随歌词、睡眠定时器、播放列表，进度条绘制歌曲波形",
+    "内置 MilkDrop 可视化器；集成本地 Ollama 模型根据库内歌曲生成播放队列",
+    "对有权保留的音乐执行 Match-Download-Convert-Tag-Move 五步下载流水线，支持 YouTube、Bandcamp、SoundCloud、Internet Archive 链接保存与 Navidrome 数据迁移"
+   ],
+   "use_cases": [
+    "在家庭服务器或 NAS 上自托管个人音乐收藏，手机和桌面浏览器播放",
+    "对照搜索结果核查库内已有版本并补全有权保留的缺失曲目",
+    "通过本地 Ollama 模型按自然语言请求生成播放队列"
+   ]
+  },
+  "sha": "13d903d5f4da",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68f4b6edc4b9": {
+  "identity": {
+   "one_liner": "将 Muse Web Agent 接入多种客户端的本地网关与集成工具，状态存 SQLite。",
+   "review": "muse-app 是一个非官方项目，通过调用用户登录后的 cookie 访问 Muse 内部 web 协议，让用户能在 Pi、OpenCode、Antigravity、MCP 客户端、CLI 或任何兼容 OpenAI 的应用中使用个人的 Muse web agent。所有集成共享同一核心与账号数据库，会话状态存于 SQLite；提供带管理后台的本地网关，并支持图像与视频生成端点。因依赖内部协议，协议变更可能导致失效，README 建议使用专用账号。",
+   "highlights": [
+    "提供 Pi、OpenCode 原生 provider、Antigravity/MCP 集成、CLI 及 OpenAI 兼容网关等多种接入方式，均共享同一账号数据库",
+    "暴露单一模型 muse-spark-1.3，支持文本、图像、音频、视频、PDF 输入及工具调用与 JSON 结构化输出，本地校验并最多重试 2 次修复",
+    "管理后台包含设置向导、账号管理、活动日志（CSV 导出）、备份与诊断等页面，状态由零依赖的 SQLite 存储"
+   ],
+   "use_cases": [
+    "在 Pi、OpenCode、Antigravity 等编码 agent 中将 Muse 作为模型或任务委派目标使用",
+    "让 OpenBot、Hermes 等兼容 OpenAI 的应用通过本地网关调用 Muse，包括图像/视频生成端点",
+    "在终端或脚本中通过 CLI（muse-app ask）向 Muse 提问，并用管理后台查看用量与请求记录"
+   ]
+  },
+  "sha": "68f4b6edc4b9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af32b61c8bf7": {
+  "identity": {
+   "one_liner": "Windows 桌面外贸管理软件，用 SQLite 本地存储发货、海关、结算与账款数据",
+   "review": "Oudex 是面向出口与贸易公司的 Windows 桌面应用（GPL-3.0，Python/Qt），按“参考→发货→海关→清算→发票→付款→欠款”流程管理业务，含代销结算、多币种欠款与客户对账单。数据以单个 SQLite 文件保存在本地 %APPDATA%\\Oudex，无需账户或云服务。界面提供法、英、西、阿四种语言，阿拉伯语支持从右到左排版；需 Windows 10 (1809) 及以上 64 位系统。",
+   "highlights": [
+    "支持发货、海关成本、合伙人清算、发票、拆分付款与客户/承运商欠款全流程，数据保存在本地 SQLite 文件",
+    "发票可导出为 Excel 和 PDF，使用自定义模板（Excel 工作簿加 .json 定位文件，无需改代码即可添加）",
+    "界面提供法语、英语、西班牙语、阿拉伯语四种语言，含从右到左布局与多套明暗配色；可生成客户账龄表、对账单等报告"
+   ],
+   "use_cases": [
+    "出口/贸易公司跟踪每批货物从装车到最终收款的全过程，识别缺少单据的档案",
+    "采用代销模式的业务：按合伙人结算毛销售、折扣、佣金、可抵扣增值税与海关费用",
+    "需要多语言界面（含阿拉伯语）且要求数据留在本机、离线使用的记账与账款管理"
+   ]
+  },
+  "sha": "af32b61c8bf7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

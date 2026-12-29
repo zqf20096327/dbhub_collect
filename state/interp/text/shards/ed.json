@@ -3948,5 +3948,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "742f614c1b5f": {
+  "identity": {
+   "one_liner": "开源自托管任务管理应用，本地优先存储，Go 单二进制加 SQLite 部署",
+   "review": "OpenTodo 是一个可自托管的任务管理应用，服务端为单个 Go 二进制或容器，数据存于一个 SQLite 文件。客户端覆盖网页、iOS、Android 应用，各端保留完整数据副本，离线可用，联网后同步。功能包含快速录入、看板、番茄钟、项目共享、笔记、习惯追踪，支持 CalDAV、REST API、MCP 和端到端加密。许可证为 AGPL-3.0，无付费分层。项目另含 Family 与 Read 两个配套应用。",
+   "highlights": [
+    "本地优先架构：每个客户端保存完整任务副本，离线读写，恢复连接后同步",
+    "支持端到端加密、定时备份（磁盘/S3/WebDAV），以及从 Todoist、TickTick、Apple Reminders 等导入任务",
+    "提供 REST API、CalDAV、ot 命令行、Obsidian 插件与 MCP 接入，另有社区基于 API 开发的多平台第三方应用"
+   ],
+   "use_cases": [
+    "个人与家庭的日常任务管理（待办清单、购物清单、习惯打卡、家务分配）",
+    "小团队共享项目看板，成员以查看者/编辑者/管理员角色协作，各自离线编辑",
+    "不想将任务数据交给第三方服务、需要数据导出与自控备份的用户或服务器管理员"
+   ]
+  },
+  "sha": "742f614c1b5f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f4275b49197": {
+  "identity": {
+   "one_liner": "Provider 无关的持久化 Agent 编排控制面，用 SQLite 存任务状态",
+   "review": "Puppetmaster 将工程工作作为持久化作业运行：接收任务后启动独立子进程 worker，按路由策略分配模型，把类型化结果写入 SQLite，可随时检查、恢复作业而无需模型调用。通过 pipx 安装，setup 命令为 MCP 工具安装工具、规则与钩子，面向使用各类 agent CLI 或仅有 provider API key 的开发者。",
+   "highlights": [
+    "支持任意 harness、CLI 或纯 provider API，内置仅需 API key 的 agentic 适配器",
+    "作业状态、任务与产物持久化存储于 SQLite，可检查与恢复",
+    "提供 Flows 图执行、模型路由、预算限制与实时 Dashboard"
+   ],
+   "use_cases": [
+    "通过 MCP 让 Claude Code、Codex 等工具以子进程 worker 并行执行审查、实现类任务",
+    "需要在本地持久化作业状态并支持断点恢复的多会话工作流",
+    "以成本路由与重试机制控制模型花费的批量作业运行"
+   ]
+  },
+  "sha": "2f4275b49197",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a594f4dca4fa": {
+  "identity": {
+   "one_liner": "本地运行的AI生图资产库与提示词工作室，从文件元数据重建工作流",
+   "review": "Omera 是面向 AI 生成图像的本地资产管理与提示词工具，供使用 WebUI、ComfyUI、NovelAI 等输出大量图片的用户整理素材。它用 SQLite 索引本地磁盘上的图片，直接从文件读取提示词、采样器、seed、workflow JSON 等元数据，支持将图片拖回 ComfyUI 重建节点图。基于 Tauri 2 + Rust + Vue 3，默认离线，Apache-2.0 协议，提供 Windows/macOS/Linux 签名安装包，并通过 omera-cli 与 MCP 服务器开放同一数据库。",
+   "highlights": [
+    "从 PNG tEXt/iTXt、EXIF、workflow JSON 及 sidecar 文件中读取提示词、模型、采样器、steps、CFG、seed 等生成参数，支持 AUTOMATIC1111、ComfyUI、NovelAI、Fooocus 等来源",
+    "本地语义搜索：通过 ONNX 运行 CLIP/SigLIP 2 嵌入实现语义与相似度检索，WD14 自动打标在设备端完成",
+    "提供 omera-cli 二进制与 stdio MCP 服务器，以 --json 和最小权限方式向脚本与 agent 开启同一 omera.db；支持 S3/WebDAV 快照备份与上传式镜像"
+   ],
+   "use_cases": [
+    "整理、检索并按评分/标签/相册管理数万张本地 AI 生成图像",
+    "从已生成图片中恢复提示词与工作流，拖回 ComfyUI 或 WebUI 复现生成流程",
+    "通过 CLI/MCP 让脚本或 agent 查询与操作本地图像库"
+   ]
+  },
+  "sha": "a594f4dca4fa",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6b021d08f7b": {
+  "identity": {
+   "one_liner": "探索 Vault 与 Spring Boot 集成的示例集，含数据库凭证动态生成与租约轮换实现",
+   "review": "该项目包含多个 Spring Boot 示例应用，通过 Spring Cloud Vault 或 Spring Vault 以 AppRole 认证方式连接 Vault，获取 MySQL/Cassandra 动态凭证及 KV 密钥。README 说明 Spring Cloud Vault 无法自动处理超过 max_lease_ttl 的租约轮换，项目为此提供带轮换方案的示例模块。初始化脚本会启动 Consul、Vault、MySQL、Cassandra 容器并配置角色与策略。",
+   "highlights": [
+    "提供四个示例模块，覆盖 spring-cloud-vault 与 spring-vault 两种库、MySQL/Cassandra 后端及多数据源场景",
+    "其中三个示例实现了数据库凭证租约到达 max_lease_ttl 后的轮换方案",
+    "init-environment.sh 脚本一键启动 Docker 容器、解封 Vault、启用 AppRole 并配置角色、策略与 KV 密钥"
+   ],
+   "use_cases": [
+    "学习如何在 Spring Boot 应用中通过 AppRole 认证读取 Vault 中的 KV 密钥",
+    "研究 Vault 动态数据库凭证的生成、自动续期与过期轮换处理",
+    "本地搭建 Vault + Consul + MySQL/Cassandra 环境进行秘密管理实验"
+   ]
+  },
+  "sha": "e6b021d08f7b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "46df40f3e4f6": {
+  "identity": {
+   "one_liner": "本地运行的 LLM 撰写 Wiki 应用与 RAG 护栏验证试验台",
+   "review": "该项目将 LLM 生成的关联 Markdown Wiki 部署为本地应用，分摄取与查询两阶段工作：摄取阶段由 LLM 将文档转为 Wiki 页面并填充 SQLite（FTS5 与 sqlite-vec）数据库，查询阶段支持关键词、向量及混合检索，并以内置护栏在模型前后检查答案。面向想在本地使用 Karpathy LLM Wiki 想法或在自建 RAG 前做原型验证的用户，支持任意 OpenAI 兼容模型端点及可选 MCP 服务器接入。",
+   "highlights": [
+    "支持关键词、向量与混合三种检索方式，向量检索默认关闭",
+    "内置输入/输出护栏：黑名单拦截、数字核查与逐句支持度标记，并附审计页面记录每次回答的检索片段与模型原始输出",
+    "通过 Ollama 或 LM Studio 等本地模型服务器可全程在本机运行；检索与回答部分可独立于本项目摄取流程使用"
+   ],
+   "use_cases": [
+    "在自有文档样本上试用不同模型、护栏与 token 成本，为构建 RAG 系统做原型验证",
+    "在本地机器上将个人文档转为可阅读、可提问、带引用的 Wiki 知识库",
+    "通过已使用 MCP 客户端（如 Claude Desktop）查询该 Wiki"
+   ]
+  },
+  "sha": "46df40f3e4f6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "165551ea2467": {
+  "identity": {
+   "one_liner": "基于 Rust 与 iced、以 aria2-next 侧车引擎驱动的原生桌面下载管理器。",
+   "review": "Remotrix 是一个由 AI 辅助开发、处于开发中的桌面下载管理器，采用 iced GUI 框架与 tokio 双事件循环架构，通过 WebSocket JSON-RPC 驱动 aria2-next 子进程，任务元数据存于本地 SQLite，支持 HTTP/FTP/BT 等多协议下载与浏览器扩展接管。作者将其定位为学习项目，README 明确提示部分功能未经完整回归测试，建议仅用于测试。项目采用 MIT 协议。",
+   "highlights": [
+    "支持 HTTP/HTTPS、BitTorrent、磁力链接、ED2K、Metalink 协议下载，可配置每服务器分段与全局/任务级限速",
+    "采用双事件循环架构：iced UI 主循环与 tokio 后台引擎监管者通过 mpsc 通道通信，进度来自 WebSocket 通知与 1 Hz 轮询",
+    "提供本地 Salvo HTTP 扩展 API（默认 127.0.0.1:29110，Bearer 鉴权），兼容 motrix-next-extension 实现浏览器下载接管，支持热重启"
+   ],
+   "use_cases": [
+    "需要在 Linux/Windows/macOS 桌面上进行多协议下载任务管理的测试场景",
+    "希望复用 motrix-next-extension 浏览器扩展接管浏览器下载的用户流程",
+    "Rust 与 iced GUI 框架的学习参考项目，可查看其双事件循环与侧车进程架构实现"
+   ]
+  },
+  "sha": "165551ea2467",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "927523cd2768": {
+  "identity": {
+   "one_liner": "自托管分布式 Durable Objects 运行时，celld 的社区延续版。",
+   "review": "MitosisJS（程序名 cellobjects）是 Deno 开源的 celld 的社区维护延续版，以守护进程形式在自有机器上运行 Cloudflare Workers 应用，支持 Durable Objects、KV、Queues、D1、R2、Cron 与静态资产。每个对象是一个附带 SQLite 数据库的 cell，长期状态存入 S3 兼容/GCS/Azure 存储桶，无需控制面或共识服务。当前为 beta，节点以 Go 编写，约 475 个已知未修复问题。",
+   "highlights": [
+    "运行 Workers 平台各绑定：Durable Objects（SQLite 存储、alarms、休眠 WebSocket）、KV、Queues、D1、R2、Cron Triggers、静态资产",
+    "每个对象是带独立 SQLite 数据库的 cell，状态通过 LTX 复制到 S3 兼容/GCS/Azure 存储桶，无需控制面或共识服务",
+    "每次代码变更经人工审读和测试；Apache 2.0 许可，禁止用于与其竞争的托管平台类产品"
+   ],
+   "use_cases": [
+    "在自有机器上部署已有的 wrangler.json Workers 应用，按用户、房间或代理命名创建 cell",
+    "自托管需要租约、复制与故障转移的有状态对象，如聊天室、计数器、代理（agent）场景",
+    "替代依赖 Cloudflare 网络的部署方式，用于不需要 GPU 或浏览器农场的 Workers/D1/KV/R2 工作负载"
+   ]
+  },
+  "sha": "927523cd2768",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

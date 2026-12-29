@@ -4697,5 +4697,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "afccdda49195": {
+  "identity": {
+   "one_liner": "源自ArcEmu的多版本MMORPG游戏服务器模拟器框架",
+   "review": "AscEmu是源自ArcEmu的开源C++游戏服务器框架，用于教育目的，明确声明不供运营服务器或编写自定义脚本使用。其特点是用单一代码库与世界数据库同时支持从Vanilla 1.12.1到Forever 1.60.1的多个客户端版本，覆盖认证、世界套接字、角色枚举到登录世界的流程。提供Linux/macOS/Windows安装指南，接受符合贡献规范的问题与代码提交。",
+   "highlights": [
+    "单一代码库支持从Vanilla 1.12.1到Forever 1.60.1的多个客户端版本",
+    "配套世界数据库与核心采用同一多版本机制",
+    "在Linux、macOS、Windows平台提供安装指南"
+   ],
+   "use_cases": [
+    "研究不同版本服务端代码差异的开发者",
+    "参与开源框架开发的贡献者",
+    "需要多版本游戏服务器实现的教学研究场景"
+   ]
+  },
+  "sha": "afccdda49195",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f7f02271fc7": {
+  "identity": {
+   "one_liner": "自托管家庭财务追踪器，单二进制+SQLite，集成Plaid/SimpleFIN/加密钱包",
+   "review": "Tallyo 是面向家庭规模的自托管财务追踪应用，提供交易、预算、现金流与净资产追踪，通过 Plaid、SimpleFIN 和 DeBank 加密钱包同步数据，支持 CSV 导入与手动账户。整体为 Rust 编写的单一二进制，内嵌 React PWA 前端，数据存于本地 SQLite，仅暴露一个 HTTP 端口（默认 8080），可通过 Docker 或独立二进制运行。目前仅支持 USD 计价，README 要求部署在反向代理、VPN 等之后，不建议直接暴露公网。",
+   "highlights": [
+    "单一二进制内嵌 Web 应用与 SQLite，通过一个 HTTP 端口提供 GraphQL API 和前端 SPA，无需外部数据库或消息队列",
+    "支持 Plaid、SimpleFIN 银行同步、DeBank EVM 地址代币余额追踪、CSV 导入导出及手动账户/房产记录",
+    "内置 OAuth 2.1 + PKCE 授权服务器，支持 Google 登录、邮箱 OTP、passkey 与基于角色的访问控制，可选 SQLCipher 数据库加密，并提供 MCP 插件接入 AI 助手"
+   ],
+   "use_cases": [
+    "家庭多成员共同追踪各人账户、预算与净资产，按成员过滤查看",
+    "在自有服务器上自托管聚合银行、投资组合与加密钱包数据，替代直接暴露公网的方案",
+    "通过 MCP 插件或 SimpleFIN 场景下的 AI 分类，让外部代理处理交易分类等任务"
+   ]
+  },
+  "sha": "2f7f02271fc7",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75e8ef0b1fa2": {
+  "identity": {
+   "one_liner": "Go 编写的自托管学习平台，围绕概念图谱组织帖子、笔记、问答与群组。",
+   "review": "learn3 是一个用 Go 实现的自托管学习平台，将帖子、笔记、博客、群组、聊天和问题围绕学习者阅读的文本（首个主题为数学，内容来自 Math 3.0）组织起来。用户写入的内容可指向概念、定理或练习，定理页面聚合相关笔记、提问与文章。项目处于早期阶段，默认使用 SQLite，可选 Postgres。",
+   "highlights": [
+    "单个 Go 模块，每个功能为独立包可直接导入，可整体编译为一个二进制运行，服务端输出 HTML，无需 Node 或前端构建",
+    "提供搜索框覆盖书籍、笔记、帖子、文章和问题，支持忽略重音和输入公式",
+    "支持群组、聊天、问答、通知与私信，每个功能可导出并删除个人数据"
+   ],
+   "use_cases": [
+    "自学者围绕教材内容做笔记、练习并向特定概念/定理处提问",
+    "组建学习小组，通过邀请加入并在频道内聊天、共享笔记与制定计划",
+    "个人本地使用（--single 模式），无需账号即可使用库、笔记和学习功能"
+   ]
+  },
+  "sha": "75e8ef0b1fa2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad9027c0421b": {
+  "identity": {
+   "one_liner": "本地 SQLite 向量库，聚合多 AI 编码工具记忆并经 MCP 供搜索",
+   "review": "该项目将 Claude Code、Codex CLI、Cursor、Gemini CLI、OpenCode 等工具的记忆文件收集到本地 SQLite（sqlite-vec）向量库，通过单一 MCP 工具 memory_search 提供跨工具搜索。写入前用 gitleaks 或内置正则做密钥扫描，嵌入依赖本地 Ollama 的 nomic-embed-text，搜索带时间衰减与修订取代机制。面向同时使用多个 AI 编码工具的开发者，读写密钥经环境变量传递。",
+   "highlights": [
+    "支持 Claude Code、Codex CLI、Cursor、Gemini CLI、OpenCode 及 ChatGPT 导出的记忆源收集，可通过 YAML 配置添加新工具",
+    "存储使用 SQLite 与 sqlite-vec，向量维度为 768（Ollama nomic-embed-text），并支持无 Ollama 的 hash 嵌入降级模式",
+    "内置密钥扫描（gitleaks 命中即拒绝整批）、批量拒绝原子化、文件锁防止并发重叠及大规模误删保护"
+   ],
+   "use_cases": [
+    "在多个 AI 编码工具间共享项目约定与上下文，避免重复说明",
+    "本地化存储 AI 工具记忆，数据不出本机、无需账号",
+    "将含敏感信息的记忆文件在入库前进行密钥筛查"
+   ]
+  },
+  "sha": "ad9027c0421b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "59e1b7c15f41": {
+  "identity": {
+   "one_liner": "双层语义缓存的 RAG 平台：Redis 精确匹配加 pgvector 向量相似度，Node.js 与 React 实现",
+   "review": "CacheIQ 是一个基于 Node.js/Express 后端与 React 前端的 RAG 平台，核心机制为两层缓存：先用 Redis SHA-256 精确匹配，未命中再经 pgvector HNSW 余弦相似度（阈值 ≥0.85）查询。文档通过 BullMQ 异步分块嵌入，嵌入模型 all-MiniLM-L6-v2 在进程内本地运行，不调用外部嵌入 API；认证使用 Clerk 并按用户隔离命名空间。LLM 使用 Gemini（需 API key），支持 Docker Compose 与 Render/Vercel 部署。",
+   "highlights": [
+    "两层缓存路径：Redis 精确匹配（README 基准 p50 约 2ms）与 pgvector HNSW 语义相似度（阈值 ≥0.85），命中后回填 Redis",
+    "BullMQ 异步处理 embed-document、invalidate-namespace、batch-embed、cache-wem 任务，带重试与 documentId 幂等检查；单飞机制用 Redis SET NX EX 加锁去重并发缓存未命中",
+    "文档上传、删除及管理接口会原子递增 kb_version 并清除 Redis 与 pgvector 中的过期缓存行；按用户 Clerk ID 隔离文档、缓存与任务"
+   ],
+   "use_cases": [
+    "为基于 Gemini 的 RAG 问答服务增加语义缓存层，减少重复查询对嵌入模型与 LLM 的调用",
+    "需要按用户隔离文档、缓存与任务的多租户 RAG 应用",
+    "自托管部署（Docker Compose 或 Render/Vercel），依赖 PostgreSQL、Redis 与 GEMINI_API_KEY"
+   ]
+  },
+  "sha": "59e1b7c15f41",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

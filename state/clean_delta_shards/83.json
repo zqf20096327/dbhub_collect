@@ -63018,5 +63018,599 @@
    ]
   ],
   "at": "2026-12-25"
+ },
+ "8b14cb3adf00+2": {
+  "fn": "livestorejs/livestore",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "LiveStore Logo"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    10,
+    1,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "- 🔄 Sync with a supported provider or roll your own."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    11,
+    14
+   ],
+   [
+    "replace",
+    14,
+    18,
+    14,
+    18,
+    [
+     "- React Web",
+     "- Expo",
+     "- Node",
+     "- Vue"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    23,
+    18,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "How LiveStore works"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    32,
+    24,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "If you’d like to learn more about how LiveStore works under the hood, feel free to check out our in-depth guides in the documentation and dive into topics like:"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    33,
+    34
+   ],
+   [
+    "replace",
+    34,
+    40,
+    34,
+    40,
+    [
+     "- Concepts",
+     "- Event Sourcing",
+     "- Design Decisions",
+     "- Performance",
+     "- Date Modeling",
+     "- Technology comparison"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    42,
+    40,
+    42
+   ],
+   [
+    "replace",
+    42,
+    45,
+    42,
+    43,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    43,
+    44
+   ],
+   [
+    "replace",
+    46,
+    48,
+    44,
+    45,
+    [
+     "Livestore is licensed under the Apache License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "7f7acbb92811+2": {
+  "fn": "gilnett/learned_index_lab",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    9,
+    [
+     "CI",
+     "Crates.io",
+     "Docs",
+     "Docs.rs",
+     "License: Apache-2.0",
+     "Buy Me a Coffee",
+     "GitHub Sponsors"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    17,
+    9,
+    17
+   ],
+   [
+    "delete",
+    17,
+    19,
+    17,
+    17
+   ],
+   [
+    "equal",
+    19,
+    21,
+    17,
+    19
+   ],
+   [
+    "replace",
+    21,
+    32,
+    19,
+    28,
+    [
+     "|Structure|Module|Primary Role|Mutability Model|",
+     "|:---|:---|:---|:---|",
+     "|`PgmIndex`|`pgm`|Single-level streaming PLA with bounded SIMD/branchless local search|Immutable / 2-way batch merge|",
+     "|`MultilevelPgmIndex`|`multilevel`|Recursive segment hierarchy with $O(h \\cdot \\log \\epsilon)$ descent|Immutable / 2-way batch merge|",
+     "|`EytzingerSearch`|`eytzinger`|1-based level-order binary search layout with branchless traversal|Immutable (rebuild required)|",
+     "|`MmapKeys` / `BorrowedPgmIndex`|`mmap`|Zero-copy OS memory-mapped SOSD binary loader and borrowed index|Read-only zero-copy|",
+     "|`AdaptivePgmIndex`|`adaptive`|Curvature-driven local epsilon tuning with optional memory budget|Immutable|",
+     "|`SstableBlockIndex` / `ColumnarBlockIndex`|`sstable`|Versioned CRC32 binary block index codec and columnar zone maps|Read-only zero-copy|",
+     "|`ConcurrentPgmIndex`|`concurrent`|MVCC immutable snapshots paired with a double-buffered LSM write buffer|Concurrent insert, delete, compact|"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    37,
+    28,
+    33
+   ],
+   [
+    "replace",
+    37,
+    46,
+    33,
+    40,
+    [
+     "|Structure|Layout|Lookup Complexity|Index Metadata Min (MiB)|Index Metadata Max (MiB)|Total Memory Min (MiB)|Total Memory Max (MiB)|",
+     "|:---|:---|:---|---:|---:|---:|---:|",
+     "|Flat Slice|Contiguous slice|$O(\\log N)$|0.000|0.000|7.629|7.629|",
+     "|Eytzinger|1-based array|$O(\\log N)$|7.629|7.629|15.259|15.259|",
+     "|PgmIndex|Linear segments|$O(\\log S + \\log \\epsilon)$|0.003|1.500|7.632|9.129|",
+     "|MultilevelPgmIndex|Recursive PGM tree|$O(h \\cdot \\log \\epsilon)$|0.002|1.320|7.631|8.949|",
+     "|BTreeMap|Heap nodes|$O(\\log N)$|45.776|45.776|45.776|45.776|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    51,
+    40,
+    45
+   ],
+   [
+    "replace",
+    51,
+    58,
+    45,
+    52,
+    [
+     "|Target|Build Time (ms)|Hit Latency (ns)|Miss Latency (ns)|Lower Bound (ns)|Index Metadata (MiB)|Mean Total Latency (ns)|Speed Ratio vs BTreeMap|Total Memory (MiB)|",
+     "|:---|---:|---:|---:|---:|---:|---:|---:|---:|",
+     "|BTreeMap|58.54|225.8|235.8|239.3|45.776|233.6|1.00x|45.776|",
+     "|Flat Slice|0.00|188.3|176.4|189.9|0.000|184.9|1.26x|7.629|",
+     "|Eytzinger|5.79|149.8|130.7|140.9|7.629|140.5|1.66x|15.259|",
+     "|PGM-Index|5.97|138.7|131.5|187.2|0.283|152.5|1.53x|7.912|",
+     "|Multilevel PGM|6.11|159.2|162.0|234.9|0.236|185.4|1.26x|7.865|"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    65,
+    52,
+    59
+   ],
+   [
+    "replace",
+    65,
+    68,
+    59,
+    60,
+    [
+     "Full per-distribution breakdowns, Zipfian workloads, batch ingestion (10-run averages), and memory-mapped SOSD loading results are documented in docs/benchmarks/statistical_benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    75,
+    60,
+    67
+   ],
+   [
+    "replace",
+    75,
+    91,
+    67,
+    68,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    68,
+    69
+   ],
+   [
+    "delete",
+    92,
+    94,
+    69,
+    69
+   ],
+   [
+    "equal",
+    94,
+    97,
+    69,
+    72
+   ],
+   [
+    "replace",
+    97,
+    98,
+    72,
+    73,
+    [
+     "> Read the interactive documentation portal on **Learned Index Lab mdBook** (MathJax and Mermaid enabled)."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    100,
+    73,
+    75
+   ],
+   [
+    "replace",
+    100,
+    111,
+    75,
+    86,
+    [
+     " - CDF Approximation in Learned Indexes: Empirical CDF regression formulation.",
+     " - Optimal Streaming PLA: Single-pass bounded slope corridor algorithm.",
+     " - Duplicate Keys & Plateaus: Error corridor absorption and segment splitting mechanics.",
+     " - Epsilon Tuning & Cache Hierarchy: 64-byte cache line alignment and Pareto sizing.",
+     " - Hierarchical Multilevel PGM: Recursive segment indexing ($O(h \\cdot \\log \\epsilon)$).",
+     " - SIMD Local Search & Adaptive Epsilon (v0.5.0): AVX2/NEON corridor scans, cache-aligned constructors, and PLEX curvature tuning.",
+     " - Batch Merge & Streaming Rebuild: Two-way sorted merge and $O(N + M)$ streaming PLA rebuild.",
+     " - Eytzinger Layout: Complete binary tree array with branchless traversal.",
+     " - Bounded Local Search: In-register ALU bounds and local verification.",
+     " - Learned Index Landscape & SOTA Comparison: Comparative analysis of PGM, RMI, ALEX, RadixSpline, FITing-Tree, and B+Tree.",
+     " - Theory Index & Full Papers: Overview with direct links to academic publications."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    86,
+    87
+   ],
+   [
+    "replace",
+    112,
+    113,
+    87,
+    88,
+    [
+     " - Statistical Benchmarks (10-Run Matrix): Per-suite 10-run results, Zipfian workloads, batch ingestion, and `mmap` measurements."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    88,
+    89
+   ],
+   [
+    "replace",
+    114,
+    121,
+    89,
+    96,
+    [
+     " - Integration Cookbook Overview: Architecture invariants and recipe directory.",
+     " - Point & Range Queries: Exact lookups (`find`), predecessor search (`lower_bound`), and zero-copy range scans (`range`).",
+     " - Concurrent Read Scaling: Multi-threaded read execution using `Arc<PgmIndex>`.",
+     " - LSM SSTable Double-Buffering: Background compaction and pointer swapping in LSM engines.",
+     " - Columnar Block Zone Maps: Sparse block indexing for Parquet / ClickHouse block pruning.",
+     " - Operational Tuning & Monitoring: Cache line sizing, `compression_ratio()`, `metadata_bytes()`, and checklist.",
+     " - v0.5.0 Production Modules: mmap, SSTable Codec & Concurrent Index: Recipes for `MmapKeys`, `BorrowedPgmIndex`, `SstableBlockIndex`, `ColumnarBlockIndex`, and `ConcurrentPgmIndex`."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    96,
+    97
+   ],
+   [
+    "replace",
+    122,
+    124,
+    97,
+    99,
+    [
+     " - Code Architecture & Memory Layout Guide: Internal Rust implementation, cache line alignment, and ALU arithmetic prediction.",
+     " - Production Architecture & Real-World Use Cases: OLAP columnar zone maps, LSM-Tree NVMe cache residency, and decision matrices."
+    ]
+   ],
+   [
+    "equal",
+    124,
+    125,
+    99,
+    100
+   ],
+   [
+    "replace",
+    125,
+    130,
+    100,
+    103,
+    [
+     " - v0.3.1 Documentation Archive",
+     " - v0.2.0 Documentation Archive",
+     " - v0.1.1 Documentation Archive"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    134,
+    103,
+    107
+   ],
+   [
+    "replace",
+    134,
+    136,
+    107,
+    109,
+    [
+     "- **Learned Index Lab mdBook**: Interactive web documentation portal.",
+     "- **Docs.rs API Reference**: Generated Rust API documentation."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    138,
+    109,
+    111
+   ],
+   [
+    "replace",
+    138,
+    140,
+    111,
+    113,
+    [
+     "- **Why We've Been Indexing Data Wrong for 50 Years: Replacing B-Trees with Math in Rust**",
+     "- **Learned Indexes in Rust v0.2: Answering Reddit, Adding Range Queries, and Beating B-Trees**"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    142,
+    113,
+    115
+   ],
+   [
+    "replace",
+    142,
+    148,
+    115,
+    121,
+    [
+     "- **Kraska et al. (2018)**: *\"The Case for Learned Index Structures\"* (ACM SIGMOD 2018) – arXiv:1712.01208 · PDF",
+     "- **Ferragina & Vinciguerra (2020)**: *\"The PGM-index: a fully-dynamic compressed learned index with provable worst-case bounds\"* (PVLDB 2020) – PVLDB PDF · arXiv:1910.06169",
+     "- **Khuong & Morin (2017)**: *\"Array Layouts for Comparison-Based Searching\"* (ACM JEA 2017) – arXiv:1509.05053 · PDF",
+     "- **Marcus, Kipf, van Renen, Stoian, Kemper & Kraska (2020)**: *\"SOSD: A Benchmark for Learned Indexes\"* (VLDB 2020) – arXiv:1908.07009 · GitHub learnedsystems/SOSD",
+     "- **Dai, Shen, Wang, Ding, Kraska & Mattis (2020)**: *\"From WiscKey to Bourbon: A Learned Index for Log-Structured Merge Trees\"* (USENIX OSDI 2020) – USENIX OSDI 2020",
+     "- **Stoian, Kipf, Marcus & Kraska (2021)**: *\"PLEX: Towards Practical Learned Indexing\"* – arXiv:2108.05117 · PDF"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    150,
+    121,
+    123
+   ],
+   [
+    "replace",
+    150,
+    154,
+    123,
+    125,
+    [
+     "- **gvinciguerra/PGM-index**: Official C++ reference implementation (pgm.di.unipi.it).",
+     "- **std::collections::BTreeMap** and **slice::binary_search**."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    156,
+    125,
+    127
+   ],
+   [
+    "replace",
+    156,
+    158,
+    127,
+    128,
+    [
+     "Licensed under the Apache License, Version 2.0 (LICENSE or http://www.apache.org/licenses/LICENSE-2.0)."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "392cd3dbd7a7+2": {
+  "fn": "dshankarbhavani/FastAPI-JWT-Authentication",
+  "clean_ver": "2",
+  "raw_lines": 61,
+  "ops": [
+   [
+    "equal",
+    0,
+    61,
+    0,
+    61
+   ],
+   [
+    "replace",
+    61,
+    68,
+    61,
+    62,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    132,
+    62,
+    126
+   ],
+   [
+    "replace",
+    132,
+    133,
+    126,
+    127,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    127,
+    128
+   ],
+   [
+    "replace",
+    134,
+    140,
+    128,
+    134,
+    [
+     "|POST|`/register`|Register a new user|",
+     "|POST|`/login`|Authenticate user and generate JWT|",
+     "|GET|`/users/me`|View own profile|",
+     "|PUT|`/users/me`|Update own username|",
+     "|DELETE|`/users/me`|Delete own account|",
+     "|GET|`/admin/users`|Admin-only user listing|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    182,
+    134,
+    176
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

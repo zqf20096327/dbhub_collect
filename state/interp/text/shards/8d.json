@@ -3918,5 +3918,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f28421ff2bcc": {
+  "identity": {
+   "one_liner": "纯 Dart 编写的键值型 NoSQL 数据库，基于 Bitcask 设计，支持 AES-256 加密与 Isolate。",
+   "review": "Hive CE 是 Hive v2 的社区延续版本，用纯 Dart 实现键值存储，设计灵感来自 Bitcask。要求 Dart 3.4+。相比 Hive v2 新增了 IsolatedHive 隔离支持、Flutter Web WASM、代码生成适配器、Set/Duration 内置类型等。提供 hive_ce、hive_ce_flutter、hive_ce_generator 三个包。写入立即可读，但进程被杀死时未完成的写入可能丢失，需调用 flush() 落盘。",
+   "highlights": [
+    "纯 Dart 实现，无原生依赖，跨移动、桌面、浏览器平台运行",
+    "内置 AES-256 加密，通过 IsolatedHive 提供 Isolate 支持，并支持 Flutter Web WASM",
+    "提供 GenerateAdapters 注解与 HiveRegistrar 扩展，可为本包外类生成 TypeAdapter，内置 Set、Duration 类型且保留微秒精度"
+   ],
+   "use_cases": [
+    "Flutter 或纯 Dart 应用的本地键值数据持久化",
+    "需要 AES-256 加密本地存储的场景",
+    "通过 DevTools 的 Hive CE Inspector 扩展浏览和搜索 box 内容进行调试"
+   ]
+  },
+  "sha": "f28421ff2bcc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "560809d4865d": {
+  "identity": {
+   "one_liner": "自包含 .NET 10 本地工作区 MCP 守护进程，以五道安全门与本地审批连接云端 AI。",
+   "review": "Haspra 是一个跨操作系统的本地工作区 MCP 守护进程，提供 haspra.exe CLI 与后台宿主，用于将 Gemini Web、CLI、Cursor 等云端 AI 客户端接入本机白名单仓库。它采用双端口架构（5100 公网 MCP/OAuth、5101 本地管理面板），通过五层安全门与本地差异审批控制写入操作。面向需要在云 AI 与本地仓库间建立受控访问的个人开发者。需注意源码构建要求 .NET 10 SDK 与 Node.js 22+。",
+   "highlights": [
+    "支持 --stdio 与 OAuth 2.1 Streamable HTTP 双连接模式，含静态 Bearer PAT 双认证",
+    "实现 5 道安全门：路径边界与符号链接防护、按工作区策略、本地审批队列（75 秒 fail-closed 倒计时与统一 diff 预览）、TOCTOU 原子写入与回滚",
+    "自带嵌入式管理面板、Cloudflare Tunnel 自动配置、SQLite 审计日志与令牌节省遥测；安装脚本经 SHA-256 校验且无需 .NET 运行时"
+   ],
+   "use_cases": [
+    "通过 Gemini Web Remote MCP + OAuth 2.1 访问本机白名单仓库",
+    "在本地管理面板审批 AI 提出的文件修改（统一 diff 预览）",
+    "经由 Cloudflare Tunnel、Caddy 或 Nginx 暴露 :5100 端口实现远程 MCP 接入"
+   ]
+  },
+  "sha": "560809d4865d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b230c6deed62": {
+  "identity": {
+   "one_liner": "Rust 编写的单二进制 MCP 服务器，用于多智能体协作编码编排",
+   "review": "MCP Studio 是用 Rust 实现的 MCP 服务器，单个二进制文件、内置 SQLite、仅支持 HTTP/streamable 与 HTTP+SSE 传输。它面向采用规范驱动、多智能体执行方式的软件工程师：通过意图驱动的任务看板、基于 tree-sitter 的 AST 感知虚拟编辑器、带作用域的 Git/GitHub 工作流来编排多个 agent 并行工作。使用前需具备完整的 PRD、分解好的计划以及明确的完成定义，非技术用户被明确排除在目标受众之外。",
+   "highlights": [
+    "内置 7 个 tree-sitter 语法（Rust/TypeScript/TSX/JavaScript/Python/Go/GDScript），支持 symbol.replace/insert/rename/delete 等符号级编辑与提交前语法预检",
+    "提供 plan.create → plan.validate → plan.promote 的多票计划流程、ticket.claim 原子锁定、依赖 DAG 与 CoW 虚拟编辑分支",
+    "内置 git.* 与 gh.* 工具，由 git:read/git:write/gh:read/gh:write 作用域控制并带审计日志；支持 OAuth 2.1/PKCE/DCR 与后台作业队列"
+   ],
+   "use_cases": [
+    "多个 agent 在同一仓库并行处理不同工单，通过文件/符号锁避免编辑冲突",
+    "规范驱动的代码交付：已有完整 PRD 与分解计划后进行受控的并行执行",
+    "需要带护栏的 Git/GitHub Actions 操作与审计日志的团队工作流"
+   ]
+  },
+  "sha": "b230c6deed62",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57876142a7cf": {
+  "identity": {
+   "one_liner": "OpenWrt 局域网按设备/域名选择性 HTTP/HTTPS 捕获套件，LuCI 管理",
+   "review": "这是一个面向 OpenWrt 路由器的抓包管理软件包，由 capture-manager 后端与 LuCI 前端组成。它通过 per-MAC nftables DNAT 与纯 Go 透明代理对管理员明确配置的设备与域名执行 HTTP/HTTPS 捕获，未选中的 TLS 连接原样转发以保持证书固定不被破坏。数据存入 SQLite 或 PostgreSQL，支持 Shadowrocket 风格 JS 脚本与 14 个工具的 MCP 接口，服务默认关闭且无任何设备。",
+   "highlights": [
+    "提供按 MAC 与按域名（精确或 *.example.com）的策略过滤，TLS 仅在 SNI 匹配时终止并生成本地 CA 签发的短时叶子证书，其余连接逐字节转发",
+    "支持内嵌 SQLite（modernc.org/sqlite）与外部 PostgreSQL 两种存储，可配置保留期（默认 100 天），策略与脚本可热更新而无需重启代理",
+    "包含原生 LuCI JS 管理界面（登录与 ACL 保护）及仅绑定回环、默认启用 Bearer 令牌认证的 MCP 端点，附完整简体中文翻译"
+   ],
+   "use_cases": [
+    "管理员需要在 OpenWrt 上对特定设备、特定域名的 LAN HTTP/HTTPS 流量进行选择性捕获与记录",
+    "使用 Shadowrocket 风格 JavaScript 脚本处理匹配流量的场景",
+    "通过 MCP 端点接入本地客户端以查询 flows 或编辑脚本的自动化场景"
+   ]
+  },
+  "sha": "57876142a7cf",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

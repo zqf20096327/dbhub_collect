@@ -3853,5 +3853,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8294c7b9f711": {
+  "identity": {
+   "one_liner": "面向 AI 代理的双时态知识图存储，支持本体校验与历史查询",
+   "review": "Quipu 是一个带治理机制的双时态知识图存储，用 Rust 编写、基于 SQLite 存储，供运行 AI 代理的开发者使用。事实以追加方式写入并记录时间与来源，支持 RDF/SPARQL 1.1、SHACL 写入校验、OWL 推理、命名图与签名共享合并。可通过 CLI、HTTP 服务器、MCP、Rust 库、Python 客户端或 WebAssembly 使用，可离线运行；语义搜索需另行配置嵌入模型。",
+   "highlights": [
+    "支持 RDF 数据与 SPARQL 1.1 查询，事实为追加式记录，可按事务查询任意历史时点的图状态",
+    "通过 `shacl` 特性在写入时执行 SHACL 形状校验，reject 规则阻断违规、advisory 规则报告违规",
+    "提供 SSE 或 WebSocket 变更流、ed25519 签名写入、导入隔离区与冲突检测合并（冲突时以退出码 2 结束并保留 ROOT 不变），并支持关键词与混合搜索"
+   ],
+   "use_cases": [
+    "为 Claude Code 等 MCP 客户端提供可查询的共享知识库，避免向每个代理重复粘贴上下文",
+    "需要追溯历史状态的场景：查询任一时点的事实、审计写入来源与决策记录",
+    "在代理间共享知识：导出、隔离区校验、人工确认后合并，冲突以决策形式返回"
+   ]
+  },
+  "sha": "8294c7b9f711",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72b8e592c120": {
+  "identity": {
+   "one_liner": "iOS 离线小程序与横屏游戏盒子，通过导入 zip 包添加应用无需重编译。",
+   "review": "DamengBox 是一个 iOS 端的离线工具与游戏盒子外壳：用户导入含 index.html 和 manifest.json 的 zip 包即可运行小程序，支持横竖屏切换、原生桥接 API、在线商店更新与本地备份。适用于想用免费 Apple ID 签名 sideload 安装的用户；更新覆盖安装需保持 Bundle ID 不变以保留数据。",
+   "highlights": [
+    "支持导入含 index.html 与 manifest.json 的 .zip 小程序包，manifest 中设置 orientation 为 landscape 可自动横屏全屏",
+    "提供 window.DamengBox 原生桥接，包含下载落盘、保存到相册、剪贴板读写、绕过 CORS 的 httpRequest、方向切换等 API",
+    "v1.5.0+ 支持填入 catalog.json 地址的在线商店，按 id 和版本号一键安装或更新，更新保留本地数据"
+   ],
+   "use_cases": [
+    "将 HTML 小程序或小游戏打包为 zip 导入 iOS 运行，无需重新编译外壳 App",
+    "需要在卸载或更换签名前备份小程序文件、原生 storage 与 localStorage 数据",
+    "自建网站托管 catalog.json 目录，实现小程序的在线分发与版本更新"
+   ]
+  },
+  "sha": "72b8e592c120",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

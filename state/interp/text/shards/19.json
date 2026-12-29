@@ -4380,5 +4380,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b6870955e06a": {
+  "identity": {
+   "one_liner": "PostgreSQL 声明式 schema 管理工具，采用 Terraform 式 plan/apply 流程",
+   "review": "pistachio 是一个用 Go 编写的 PostgreSQL 声明式 schema 管理工具。用户在 SQL 文件中写出期望的 schema，工具通过 pg_query_go（PostgreSQL 18 语法解析器）对比数据库与文件生成变更 DDL：plan 打印、apply 执行、dump 从现有库导出。无迁移历史表，每次运行计算差异；删除对象需 --allow-drop 指定类型才执行。CREATE EXTENSION、CREATE ROLE、GRANT 不在范围内。",
+   "highlights": [
+    "支持 plan/apply/dump/diff/parse/fmt 等命令；apply 支持 --with-tx 事务执行、--try-tx 自动处理 CONCURRENTLY 索引",
+    "plan --explain 可报告语句扫描或重写哪些表、阻塞情况及表大小；plan --out 生成计划文件，apply-from 在数据库未变化时执行",
+    "管理表、列、约束、索引、视图、enum、domain、复合类型、序列、触发器、策略和注释，routine 需 --manage-routine 开启"
+   ],
+   "use_cases": [
+    "以 SQL 文件为中心管理 PostgreSQL schema，希望不维护迁移历史、由工具计算差异生成 DDL 的团队",
+    "需要在应用变更前预览 DDL 影响表锁和表大小的场景（plan --explain）",
+    "从现有数据库导出 schema 文件或对分支 schema 文件做无数据库 diff 的开发流程"
+   ]
+  },
+  "sha": "b6870955e06a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64ee806415f2": {
+  "identity": {
+   "one_liner": "面向 PHP/MySQL 服务端渲染应用的开源 MVC 框架，含 ActiveRecord ORM 与编码代理插件。",
+   "review": "Pair 是一个面向中小型 PHP/MySQL 应用的服务端渲染 MVC 框架，提供显式控制器响应、ActiveRecord 风格 ORM、CRUD/OpenAPI 工具、表单验证与 ACL，无需前端构建步骤。通过 Composer 安装，经 Apache mod_rewrite 运行。当前稳定版为 Pair 4.5.1，Pair 5 为开发预览版；官方维护一个供 Claude Code、Codex 等编码代理使用的六技能插件。要求 PHP 8.4+、MySQL 8.0+。",
+   "highlights": [
+    "提供显式 MVC 响应、ActiveRecord 风格 ORM、CRUD 与 OpenAPI 合约工具、表单/CSRF/认证/ACL 等内置能力",
+    "提供 Claude Code、Codex 等编码代理插件，包含版本识别、模块开发、API 校验等六项技能",
+    "通过 Composer 生成器（make:module、make:api、make:crud）生成模块与 CRUD 代码，支持 passkey、PWA 与推送"
+   ],
+   "use_cases": [
+    "构建中小型 PHP/MySQL 服务端渲染 Web 应用",
+    "在编码代理（Claude Code、Codex 等）辅助下开发与审查 Pair 应用模块",
+    "需要 API 与 CRUD 脚手架及 OpenAPI 合约的项目初始化"
+   ]
+  },
+  "sha": "64ee806415f2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40d0fadce651": {
+  "identity": {
+   "one_liner": "Go 编写的 CLI 与库，抓取成人工作室站点的场景元数据与价格",
+   "review": "FSS 是一个 Go 语言实现的命令行工具与库，用于抓取成人内容工作室及剪辑商店站点的场景元数据（标题、日期、表演者、标签、时长、价格）。重复运行时仅抓取新增场景，支持 JSON/SQLite 存储与 CSV 导出，可将元数据写入 Stash、Cove 或生成 Kodi/Jellyfin 用的 NFO 文件。README 称支持 2096 个站点。GPL-3.0 许可。",
+   "highlights": [
+    "支持抓取整站目录并在后续运行中只抓取新场景，可跟踪价格随时间变化",
+    "支持 JSON/SQLite 存储与 CSV 导出，可向 Stash/Cove 写入元数据或生成 Kodi/Jellyfin 的 .nfo 文件",
+    "提供 brew、AUR、Docker、go install 及静态二进制等多种安装方式，另有 Windows/macOS/Linux 桌面应用"
+   ],
+   "use_cases": [
+    "批量抓取工作室或市场（ManyVids、Clips4Sale 等）的完整场景目录并增量更新",
+    "对同一创作者在多个商店的目录进行分组与价格比较",
+    "将本地视频文件与抓取的元数据匹配，导入 Stash/Cove 或生成 NFO sidecar"
+   ]
+  },
+  "sha": "40d0fadce651",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12e244c43d35": {
+  "identity": {
+   "one_liner": "基于 PHP 与 MySQL 的学生社团、活动和成员管理网站",
+   "review": "该系统是一个用 PHP 和 MySQL（兼容 MariaDB）构建的学生社团管理网站，面向两类用户：学生可注册账号、加入社团、报名活动并维护个人资料；管理员可增删社团与成员、创建活动并分配角色（如主席、秘书）。部署依赖 PHP 8.1+ 与 XAMPP 环境，通过 phpMyAdmin 导入 database.sql 建库，首个管理员需手动执行 SQL 更新角色。包含 HTTP 请求测试脚本并接入 GitHub Actions。",
+   "highlights": [
+    "支持学生注册登录、加入社团、报名活动与个人资料维护",
+    "管理员可管理社团、成员、活动并分配成员角色（如 President、Secretary）",
+    "提供基于真实 HTTP 请求的测试脚本，并通过 GitHub Actions 在每次推送时运行"
+   ],
+   "use_cases": [
+    "学校或院系对社团、活动与成员信息进行集中管理",
+    "需要学生自助报名活动并维护个人资料的社团网站场景",
+    "作为 PHP + MySQL 全栈入门教学或课程项目参考"
+   ]
+  },
+  "sha": "12e244c43d35",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3854e2b33349": {
+  "identity": {
+   "one_liner": "在 SQLite 存储上运行 T-SQL 的 Rust 数据库引擎，兼容 SQL Server 客户端协议",
+   "review": "PocketTSQL 用 Rust 实现了一个通过 TDS 协议（7.4/8.0）响应 SQL Server 客户端、以 SQLite B-tree 存储数据的数据库引擎，支持 T-SQL 语法（存储过程、触发器、表值参数、窗口函数等），可通过 sqlcmd、.NET/Node.js/Go 驱动连接，也支持进程内嵌入 Rust 应用。T-SQL 覆盖为部分，不支持 CLR 程序集和 Windows SSPI，README 标注为开发预览，建议用于本地开发与集成测试并与 SQL Server 做行为比对。",
+   "highlights": [
+    "通过 TDS 7.4/8.0 协议接受 SQL Server 客户端连接，仓库包含 .NET、Node.js、Go 客户端测试套件",
+    "支持 --memory 内存模式、--data-dir 本地持久化模式，以及作为 Rust 库进程内嵌入",
+    "提供 --sql-version 版本配置（2016–2025 及 azure）和数据库兼容级别设置"
+   ],
+   "use_cases": [
+    "为使用 Microsoft.Data.SqlClient、Dapper、EF Core 的应用提供本地开发数据库，无需安装 SQL Server 或 Docker",
+    "在集成测试中为每次运行启动独立的内存数据库",
+    "在 Rust 应用中嵌入引擎并执行 T-SQL 批处理"
+   ]
+  },
+  "sha": "3854e2b33349",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45e87a349796": {
+  "identity": {
+   "one_liner": "阿富汗开放数据目录与关系型数据库，含 SQLite/DuckDB 文件、REST API 与 Python SDK",
+   "review": "该项目是面向阿富汗（含 34 省）的研究型开放数据目录与规范化关系数据库，v5.0.0 快照包含 36 张用户表、6 个视图、191 条目录记录和 64,839 条类型化观测，覆盖地理、气候、经济、健康、教育、文化历史及达里语/普什图语资源。使用者可下载 SQLite/DuckDB 文件、调用免密钥静态 REST API 或自托管 FastAPI，也可通过 Python SDK（afgdata）查询。README 明确提示：目录记录并非全部可本地下载，第三方数据不适用仓库的 MIT 许可，需逐条核查来源与授权。",
+   "highlights": [
+    "提供 SQLite 与 DuckDB 2.0 数据库文件、CSV/JSON/GeoJSON 等数据格式（可用性因数据集而异）",
+    "提供免 API key 的静态 REST API、可自托管的 FastAPI 服务、Python SDK 以及英/达里/普什图三语文档与浏览器页面",
+    "包含达里语—伊朗波斯语词典资源（0.7.0 版含 441 条主词条目与 92 条 ASJP 候选转录，分 18 个主题分区）"
+   ],
+   "use_cases": [
+    "按省份、学科领域或验证状态检索阿富汗相关数据集，用于区域研究与可复现研究项目",
+    "通过 SQLite/DuckDB 或 SQL 查询直接分析省级地理、经济、气候、地震等观测数据",
+    "查阅达里语词汇与语义差异资源，服务达里/普什图语相关语言研究"
+   ]
+  },
+  "sha": "45e87a349796",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a510913dcf6": {
+  "identity": {
+   "one_liner": "Claude Code 的本地离线记忆工具：归档会话并经 MCP 提供历史检索",
+   "review": "Mozuk 是面向 Claude Code 用户的本地工具，将每个会话记录脱敏后以压缩、只追加方式存档，通过 MCP 工具 mozuk_history 提供关键词加本地嵌入的混合检索，并在新会话开始时自动输出上次任务、最新决策与下一步。当前为 Alpha 版（v0.1.0a5），仅在 Windows 上经完整测试；需 Python 3.11+，语义搜索依赖 Ollama 与 bge-m3（需约 3.8 GB 空闲内存）。",
+   "highlights": [
+    "通过 SessionStart 与 Stop 钩子自动归档转写文本，逐行清除 API 密钥、令牌、密码等机密模式，zstd 压缩、只追加存储；不存二进制文件",
+    "mozuk_history MCP 工具执行关键词与本地 bge-m3 嵌入的混合搜索，并对弱匹配结果标注 weak",
+    "提供 mozuk doctor 自检（输出对应修复命令）、基于 restic 的加密备份与完整性校验恢复"
+   ],
+   "use_cases": [
+    "在离线或隐私敏感环境下检索过往 Claude Code 会话中的决策与上下文",
+    "多仓库切换开发时在会话开始处恢复上次任务与下一步",
+    "备份并长期保留 Claude Code 会话转写，防止默认 30 天清理后丢失"
+   ]
+  },
+  "sha": "3a510913dcf6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

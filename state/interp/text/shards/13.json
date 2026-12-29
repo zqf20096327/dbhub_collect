@@ -4724,5 +4724,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a5080f96be5c": {
+  "identity": {
+   "one_liner": "本地优先的编码代理会话归档工具，聚合多代理日志为可检索库",
+   "review": "Decant 读取本机上 Claude Code、Codex、Gemini CLI、Cursor CLI、GitHub Copilot 等编码代理已写入的会话日志，连同导入的 ATIF 轨迹，写入一个带全文索引的 SQLite 归档，通过本地 Web UI 与 CLI 查看令牌、成本、文件热点等分析。归档为未加密 SQLite，含会话内容与凭据残留风险（写入前替换常见密钥格式）；二进制仅支持 macOS 与 Linux 的 x64/arm64。",
+   "highlights": [
+    "将九类代理日志与 ATIF 轨迹归入单一 SQLite 归档，支持对提示词、响应、工具名与工具输入的全文检索",
+    "提供按代理、模型、项目、仓库、结果和日期维度的令牌、估算成本、上下文窗口与代理时长分析，支持导出 Markdown、JSON、trajectory-v1 与 ATIF",
+    "运行时不发起出站网络请求（更新检查默认关闭），Web UI 与 CLI 通过本地 HTTP API（OpenAPI 3.1 契约）提供访问"
+   ],
+   "use_cases": [
+    "集中检索与回放多个编码代理的历史会话记录",
+    "统计令牌消耗与估算成本，定位文件热点与工具/MCP 使用情况",
+    "导出会话为 Markdown、JSON 或 ATIF 供分析或归档留存"
+   ]
+  },
+  "sha": "a5080f96be5c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27cb8e855a2f": {
+  "identity": {
+   "one_liner": "Rust 编写的终端 TUI 数据库客户端，支持 MCP 与编码代理集成。",
+   "review": "LazyDB 是用 Rust 编写的终端数据库工作台，支持 PostgreSQL、MySQL、Redis、MongoDB、Elasticsearch 等多种数据库的浏览与 SQL 编写。它面向终端用户与编码代理使用者，提供 Vim 风格编辑、补全、SSH 隧道、备份复制任务，以及通过 `lazydb mcp setup` 暴露数据库配置给 Claude Code 等代理（写操作默认拒绝）。项目处于 beta，功能随数据库类型而异。",
+   "highlights": [
+    "支持服务器 SQL、嵌入式 SQL、键值/文档、搜索引擎共 16 种数据库，含 Oracle、Snowflake、BigQuery 等各有专属认证与限制",
+    "提供本地 MCP 服务器与 JSON CLI，可让 Claude Code、Codex、OpenCode 访问项目数据库配置，MCP 写入默认拒绝",
+    "支持通过系统 OpenSSH 托管 SSH 隧道连接内网数据库，含代理跳板、密钥/配置认证与主机校验"
+   ],
+   "use_cases": [
+    "在终端中浏览多类数据库的表结构、键值与文档数据并执行 SQL",
+    "让编码代理通过 MCP 安全访问项目数据库配置进行查询",
+    "配合 Neovim 使用浮窗终端与 SQL/MyBatis 语言服务器补全"
+   ]
+  },
+  "sha": "27cb8e855a2f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d7877100195": {
+  "identity": {
+   "one_liner": "面向汽修店的预约与资源调度管理应用，集成排班、报价与运营报表",
+   "review": "ARSM（Appointment and Resource Scheduling Management）是一个面向汽修团队（机械师与管理员）的预约与运营管理应用，支持预约受理、认领/指派、零部件与工时目录、按车辆生成报价（草稿-发送-接受/拒绝状态流转，可输出 PDF 并邮件发送）以及按年月的公司业绩统计。后端为 .NET 10 + ASP.NET Core + EF Core，前端为 React 19 + TypeScript，数据层使用 PostgreSQL 与 S3 兼容对象存储，通过 .NET Aspire 编排本地启动。仓库声明仅用于演示和作品集展示，许可条款限制其用于学术作业。",
+   "highlights": [
+    "预约受理、月历/日视图、认领与指派流程，通过 SSE 提供实时更新",
+    "含客户与车辆维修历史、带 VAT 的净价/毛价零部件与工时目录，报价支持状态流转并可生成 PDF 与邮件发送",
+    "技术栈：.NET 10/ASP.NET Core/EF Core 后端，React 19/TypeScript/Vite 前端，PostgreSQL 数据库，.NET Aspire 本地编排，含 Playwright E2E、HTTP、SQL 与 xUnit 单元测试"
+   ],
+   "use_cases": [
+    "汽修店机械师与管理员管理日常维修排班、认领工单并跟踪进度",
+    "按车辆管理客户、维修历史与报价流程（含 PDF 报价单与邮件发送）",
+    "需要按年月查看公司业绩数据的小型汽车服务团队"
+   ]
+  },
+  "sha": "2d7877100195",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a532b6418166": {
+  "identity": {
+   "one_liner": "单二进制 OLTP 数据库引擎，统一支持 PostgreSQL 与 T-SQL 语法及双协议接入",
+   "review": "LionSQL 是用 Go 编写的单二进制 OLTP 数据库引擎，将 PostgreSQL 与 T-SQL 语法合并为统一超集，同时监听 PGWire（:5433）与 TDS（:1433）协议，并提供存储过程、触发器等过程化运行时。内置 Web 管理界面、REST API 与静态前端托管，兼容 MSSQL 2019 与 PG 15，采用 GPL v3 协议，支持 macOS、Linux 与 Windows 的 x86_64/arm64 架构。",
+   "highlights": [
+    "提供 PGWire 与 TDS 双线协议，同一引擎可执行 T-SQL 存储过程",
+    "支持内存 OCC 引擎与 WiredTiger MVCC 磁盘引擎两种存储后端",
+    "内置 Web 管理界面、自动生成的 REST CRUD API 与静态前端托管"
+   ],
+   "use_cases": [
+    "需要同时使用 PostgreSQL 与 SQL Server 客户端工具接入同一数据库的场景",
+    "需要运行 T-SQL 存储过程而无需部署 SQL Server 的应用迁移",
+    "希望以单二进制部署数据库、管理面板与前端静态资源的全栈场景"
+   ]
+  },
+  "sha": "a532b6418166",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

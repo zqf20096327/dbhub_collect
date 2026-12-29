@@ -4444,5 +4444,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3b3686e74696": {
+  "identity": {
+   "one_liner": "面向 AI 编程代理的 MCP 工具服务器，整合 46 个文件、调试与逆向工具",
+   "review": "agent-tool 是一个 MCP（Model Context Protocol）工具服务器，为 Claude Code、Cursor、Codex 等 AI 编程代理提供 46 个工具，覆盖编码感知的文件读写、SSH/SFTP、DAP 调试、静态二进制分析等。通过 profile（core/core-lite/coding/remote/analysis/full）按需暴露工具，大响应默认截断到 32K 字符并支持分页。适用于需要处理非 UTF-8 编码、遗留缩进或逆向工程任务的开发场景。",
+   "highlights": [
+    "提供编码感知的文件工具，支持 EUC-KR、Shift-JIS、GB18030 等编码读写，保留缩进与换行风格",
+    "包含静态二进制分析（反编译为 C、x86/x64/ARM 反汇编、xref）、DAP 调试器与进程内存工具",
+    "通过 profile 分组暴露工具，core-lite 仅含 6 个工具；文本响应默认 32K 截断并提供 next_offset/next_cursor 分页"
+   ],
+   "use_cases": [
+    "在处理 tab 缩进项目或非 UTF-8 编码遗留代码库时，为 AI 编程代理提供保留项目约定的文件编辑",
+    "需要 SSH 执行、SFTP 传输、MySQL/PostgreSQL/Redis 查询等远程与数据库操作的开发流程",
+    "对 PE/ELF/Mach-O 二进制进行静态分析或通过 DAP 调试 Go/Python/C++ 程序"
+   ]
+  },
+  "sha": "3b3686e74696",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0975a8cc6a16": {
+  "identity": {
+   "one_liner": "基于 SSH 的自托管 Docker 与 Kubernetes 管理面板，单容器加单 SQLite 文件运行",
+   "review": "Container Manager 是一个自托管面板，通过 SSH 连接现有 Docker 主机和 Kubernetes 集群（含 k3s），提供容器与 Compose 栈管理、镜像更新检查、Slack 告警与 webhook、备份、浏览器终端和审计日志。数据存于本地 SQLite，被管理主机上无需安装组件。README 说明其面向 homelab 或小团队，并提示项目尚年轻、公开暴露前需阅读安全模型说明。",
+   "highlights": [
+    "通过 SSH 发现并管理 Docker 容器、Compose 栈与 Kubernetes 工作负载，提供启动/停止/重启、Compose 编辑校验、镜像拉取更新与失败自动回滚等操作",
+    "提供备份中心（支持本地/SFTP/SMB/S3 目标、AES-256-GCM 加密、校验和验证、计划与保留策略）、Slack 与最多两个 webhook 告警，以及带 CSV 导出的审计日志",
+    "带作用域的 API 令牌（read/write、可选过期）、完整 HTTP API 与 OpenAPI 3.1 描述，浏览器内提供容器终端与主机 shell，均记录审计；检测自身容器并拒绝自操作（HTTP 409）"
+   ],
+   "use_cases": [
+    "集中管理多台 Docker 主机与 k3s 集群：容器状态、健康、端口、资源与 7 天历史监控，端口冲突检测与清理悬空资源",
+    "homelab 或小团队的镜像更新检查、定时自动化操作与备份计划（含每日数据库自动备份）",
+    "通过 API 令牌接入脚本与 CI 执行容器、栈操作，或用审计日志回溯操作记录"
+   ]
+  },
+  "sha": "0975a8cc6a16",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62bb198ead29": {
+  "identity": {
+   "one_liner": "PurpleAir传感器数据记录器，可将数据写入多种存储并导出指标",
+   "review": "PADL是一组查询PurpleAir传感器数据的记录器，数据可存入TimescaleDB PostgreSQL、SQLite3、CSV或Grafana Loki，也可导出为Prometheus指标或转换为Matter格式JSON。云端访问需向PurpleAir申请API密钥，本地网络访问使用传感器IPv4地址。核心为C++17遥测引擎，通过SWIG提供Python、Node.js、C#/.NET、Go四种语言绑定，并附CLI与桌面/浏览器GUI。",
+   "highlights": [
+    "支持将传感器数据写入TimescaleDB PostgreSQL、SQLite3、CSV文件和Grafana Loki",
+    "提供Prometheus指标导出和Matter 1.5.1格式JSON输出",
+    "通过SWIG提供Python、JavaScript/Node.js、C#/.NET和Go四语言绑定，并附带CLI及桌面与浏览器GUI"
+   ],
+   "use_cases": [
+    "持续记录PurpleAir传感器的实时与历史空气质量数据",
+    "将传感器数据接入Prometheus/Grafana监控体系",
+    "向家庭自动化系统输出Matter格式的空气质量数据"
+   ]
+  },
+  "sha": "62bb198ead29",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d86f42808f58": {
+  "identity": {
+   "one_liner": "嵌入编码代理的数据问答技能，以只读锁和已保存指标定义回答业务问题",
+   "review": "dataStack 是一组运行于 Claude Code 的技能，用于向 Supabase、Postgres、Databricks 数据库提出业务问题或审查查询变更，返回数值、所用定义及会改变结果的其他读法。每次查询默认需用户批准，代理被指示只读、拒绝读取 .env 等机密文件。Metric Lock 机制将批准的指标定义存为文本文件供后续会话引用；README 明确说明该机制依赖模型遵循指令、无法强制执行。安装方式为克隆仓库到 skills 目录并运行 setup。",
+   "highlights": [
+    "提供 /ds-investigate 与 /ds-review-change 技能，分别用于业务问题调查和合并前查询变更审查",
+    "提供 Metric Lock 机制，将指标定义保存为 .datastack/metrics/ 下的文本文件并在新会话中引用",
+    "通过连接检查与 hook 限制访问：默认每次查询请求批准，拒绝读取机密文件，修复建议仅以文本输出不执行"
+   ],
+   "use_cases": [
+    "在 Claude Code 中用自然语言向 Supabase、Postgres 或 Databricks 数据库提问业务指标",
+    "在 SQL 变更合并前对比新旧版本对指标数值的影响",
+    "需要固定指标定义、在多次会话中复用同一统计口径的团队"
+   ]
+  },
+  "sha": "d86f42808f58",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

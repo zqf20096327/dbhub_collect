@@ -4395,5 +4395,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "77c2518ea1f6": {
+  "identity": {
+   "one_liner": "面向 AI 助手的本地求职查询技能，覆盖中国校招、实习、社招与招聘日历。",
+   "review": "Job Radar 是一个通过 Skill 或本地 MCP 接入 AI 助手的求职数据查询工具，基于本地数据集检索中国校招、实习、社招岗位和招聘日历，返回岗位要求、来源链接与投递入口。查询需 Python 3.11+ 环境，支持 CLI 与 JSON 输出，不要求上传简历，也不代投；岗位可见性不保证当前可投，缺失条件标记为待核实。",
+   "highlights": [
+    "提供本地 CLI（jobradar search/show/sources/stats 等）和 stdio MCP 服务，共九个工具覆盖搜索、详情、变化、公司对比、趋势、日历和统计",
+    "数据集含 38 万余条岗位记录、5,593 条招聘日历，启用 2,202 个来源，每日采集，支持按城市、学历、类型、截止日等条件过滤排序",
+    "支持 zh/en/ja/ko/es/fr/de/ru 八种语言的输出摘要，MIT 授权"
+   ],
+   "use_cases": [
+    "在支持本地工具的 AI 助手中用自然语言查询校招、实习、社招岗位及截止日期",
+    "核对岗位学历、出勤等具体条款，区分必须、优先与未写明的条件",
+    "通过招聘日历和来源链接核对原文与投递入口"
+   ]
+  },
+  "sha": "77c2518ea1f6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60bc9addbaca": {
+  "identity": {
+   "one_liner": "Django 迁移静态分析工具，部署前检测锁表、重写等风险操作",
+   "review": "django-safe-migrations 是一个 Django 迁移静态分析器，提供 check_migrations 管理命令，用 40 余条规则检查迁移文件中的表锁、全表扫描、不可逆操作等风险，输出修复建议。通过 pip 安装并加入 INSTALLED_APPS 后即可运行。规则部分仅适用于 PostgreSQL，不感知实际表大小和运行时数据，适用于在 CI/CD 流程中对 Django 项目迁移做发布前检查的团队。",
+   "highlights": [
+    "内置 40 余条规则（SM001–SM056），其中 12 条针对 PostgreSQL 的并发索引、约束校验等场景，支持 --database-vendor 指定 postgresql/mysql/sqlite/mariadb",
+    "支持 console/json/github/gitlab/sarif 多种输出格式，提供 diff 模式、baseline 抑制、缓存、交互式检查与 watch 模式",
+    "集成方式包含 GitHub Actions、pre-commit hook、GitHub Code Scanning，并提供 MigrationAnalyzer 编程接口"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中于部署前检查新增或变更的迁移文件",
+    "对使用 PostgreSQL 的 Django 项目检测需 CONCURRENTLY 创建索引、NOT VALID 加约束等场景",
+    "用 diff 模式和 baseline 在存量项目中只拦截新引入的迁移问题"
+   ]
+  },
+  "sha": "60bc9addbaca",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98b1e1ff134f": {
+  "identity": {
+   "one_liner": "单二进制 Go 编写的自托管在线状态监控与状态页系统",
+   "review": "Asura 是一个用 Go 编写的自托管监控工具，提供在线状态检查、事件管理与公开状态页。检查由服务器定时任务和远程 agent 执行，结果存入 SQLite（默认）或 PostgreSQL（单独构建）。支持 19 种检查类型、13 种通知渠道、按动作/监控项/分组限定角色的访问控制和双因素登录，Web 界面可关闭、纯用 REST API 管理。采用 MIT 许可证，Docker 部署时需在 .env 中配置管理员密钥哈希与加密密钥。",
+   "highlights": [
+    "支持 19 种检查类型（HTTP、WebSocket、gRPC、ICMP、TCP、DNS、PostgreSQL、Redis、TLS 证书等）并可对响应设置断言",
+    "提供 13 种告警渠道，支持按监控项路由、提醒与升级策略；事件在连续失败达到设定次数后自动开启、恢复后关闭",
+    "REST API 与 Web 界面共享同一套基于角色、监控项和分组的范围化访问控制，可禁用界面仅用 API 管理"
+   ],
+   "use_cases": [
+    "自托管监控网站、服务器、数据库、Docker 容器或 cron 任务并向团队发送告警",
+    "对外发布带事件历史、订阅和可选密码保护的服务状态页",
+    "需要多位置分布式探测与团队分级权限的运维监控场景"
+   ]
+  },
+  "sha": "98b1e1ff134f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1788df289664": {
+  "identity": {
+   "one_liner": "Go 编写的单节点事件溯源数据库，内置哈希链与 GDPR 删除",
+   "review": "GenesisDB 是一个用 Go 编写的单节点事件溯源数据库，以单个静态二进制发布，无运行时依赖，面向构建事件驱动应用的开发者。每个事件存储为 CloudEvents 1.0 记录并挂载在层级主题树下；事件间以 SHA-256 链式连接，支持原子批量提交、SSE 实时订阅、GDBQL 查询语言，并内置个人数据引用擦除机制。可作为 1.x 闭源版的直接替代，也可通过 store.Open 嵌入 Go 程序。",
+   "highlights": [
+    "以 CloudEvents 1.0 记录存储事件，支持层级主题树（如 /customer/42/address）、原子批量提交（带 isSubjectNew/isSubjectExisting/isQueryResultTrue 前置条件）与 SSE 实时订阅",
+    "每条事件 SHA-256 链接前驱，GET /api/v2/admin/audit 可校验整个存储；支持可选 Ed25519 事件签名，可离线验证；个人数据以引用载荷存储，一次请求即可擦除且哈希链保持有效",
+    "单静态二进制、仅用标准库实现引擎，可通过 store.Open(dir) 嵌入 Go 程序；提供 GDBQL 查询语言（过滤/排序/分组/聚合/投影/子查询）、逻辑备份恢复、Prometheus/OpenTelemetry 指标及 /mcp 端点"
+   ],
+   "use_cases": [
+    "构建事件驱动应用，需要以 CloudEvents 格式保存事件流并按主题层级（如客户/地址）读取完整事件序列",
+    "需要在事件存储中实现个人数据擦除以符合 GDPR，同时保持哈希链审计有效",
+    "需要事件存储具备防篡改审计能力（哈希链校验、Ed25519 签名离线验证）的场景"
+   ]
+  },
+  "sha": "1788df289664",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61f9de03b842": {
+  "identity": {
+   "one_liner": "SQL Server 备份与日志传送编排器，容器运行，带 Web 界面",
+   "review": "Mostly-On 是一个以容器形式运行的 SQL Server 备份与日志传送编排器，面向没有 SQL Server Agent（如 Express 版）或不使用脚本/cron 的环境。它通过 Web 界面提供定时备份（FULL/DIFF/LOG）、日志传送、手动故障转移、测试还原、Pushover 告警、Webhook 和定时 T-SQL 任务。要求 SQL Server 2019+ 与共享备份文件夹（NFS/SMB）。README 注明项目处于早期 beta，非高可用方案，无自动故障转移，自身无高可用。",
+   "highlights": [
+    "支持 FULL、DIFF 和 LOG 备份，含系统数据库与 SIMPLE 恢复模式的数据库，写入共享备份文件夹",
+    "支持向一个或多个辅助服务器进行日志传送，并可从仪表板执行手动故障转移和定时测试还原",
+    "提供基于 Pushover 的告警、Webhook 回调，以及跟随主副本执行故障转移的定时 T-SQL 任务"
+   ],
+   "use_cases": [
+    "SQL Server Express 等没有 SQL Server Agent 的实例的定时备份",
+    "通过共享备份文件夹在多个 SQL Server 间实现日志传送和手动灾难恢复切换",
+    "定时将最新备份还原到另一台服务器以验证备份可用性"
+   ]
+  },
+  "sha": "61f9de03b842",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

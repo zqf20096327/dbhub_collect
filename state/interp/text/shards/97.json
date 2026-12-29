@@ -3987,5 +3987,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2a403a91f290": {
+  "identity": {
+   "one_liner": "单二进制 Rust 数据库，以 ATQL 语言查询与治理 AI Agent 轨迹数据",
+   "review": "TrajectDB 是用 Rust 编写的单二进制数据库，通过自带的 ATQL 查询语言在标准 PostgreSQL/ClickHouse SQL 之上扩展轨迹模式匹配、调用树检查、重放与混合检索等能力，面向构建 AI Agent 平台与多模态可观测系统的开发者。它以 S3/GCS/MinIO 为存储后端，通过 pg-mirror 逻辑复制与 PostgreSQL 保持 OLTP 数据同步；未配置认证时本地调用者拥有管理员权限，对外暴露端口前需启用认证。",
+   "highlights": [
+    "ATQL 在 SQL 基础上提供 TRAJECTORY 轨迹模式匹配、SHOW TREE/SHOW TIMELINE/DIFF/REPLAY 取证重放、ANALYZE CACHE 提示缓存诊断，以及 RRF(BM25+向量) 混合检索",
+    "兼容 PostgreSQL (:5432)、ClickHouse TCP (:9000)、OTLP gRPC 与 Arrow Flight SQL (:4317) 等线协议，支持零 ETL 直连 Parquet/Iceberg v2 表",
+    "提供嵌入式/浏览器 WASM（gzip 后 < 215 KiB）运行形态，含 Python/Go/Node 及 Swift/Kotlin/C++/ROS 2 SDK，支持 PQ TLS 1.3、KMS/HSM、TDE 与离线合规校验"
+   ],
+   "use_cases": [
+    "采集与查询多步 Agent 轨迹、调用树与多模态遥测数据",
+    "流式 Rollup 聚合与训练数据生产（RLVR MINE DPO PAIRS、Parquet/Iceberg 直接 JOIN）",
+    "基于 S3/GCS 的存算分离部署，含跨区域复制与地理驻留策略"
+   ]
+  },
+  "sha": "2a403a91f290",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "973df07e4080": {
+  "identity": {
+   "one_liner": "本地优先的小米运动健康数据中枢，集 MCP、REST API 与 Web 仪表盘于一体",
+   "review": "该工具用于从小米运动健康云同步个人健康数据（步数、睡眠、心率、运动、血氧、体重等）到本地 SQLite，并通过单端口 Web 仪表盘、REST API、命令行年度报告和 stdio MCP 服务端提供访问。适合使用小米手环/手表并想在本地管理数据、接入 Claude Desktop 等 AI 客户端的用户。支持扫码/密码登录，需要 Python 3.11+，区分只读（6 工具）与完整（26 工具）两种 MCP 运行模式，支持 cn/de/i2/ru/sg/us 区域。",
+   "highlights": [
+    "将 8 类健康数据与日内活动明细同步到本地 SQLite，支持断网浏览报告与图表、导出 CSV/JSON",
+    "MCP 服务端默认只读模式含 6 个工具，完整模式含 26 个工具与 5 个提示词，仅支持本机 stdio",
+    "Web 仪表盘与 REST API 运行在同一 FastAPI 进程的 8321 端口，内置本地 Chart.js，并提供 OpenAPI 文档"
+   ],
+   "use_cases": [
+    "在本机通过 Claude Desktop、Cursor、Codex 等 AI 客户端查询和分析个人健康数据",
+    "生成沉浸式年度健康报告（单文件 HTML）并导出海报 PNG 或打印 PDF",
+    "在 NAS/Linux 上通过 Docker Compose 自托管，进行数据备份与 REST API 访问"
+   ]
+  },
+  "sha": "973df07e4080",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "111e69793b0f": {
+  "identity": {
+   "one_liner": "面向零售店的 Excel 风格本地 ERP，基于 React 与 Express+SQLite，内置复式记账与尼泊尔税务功能。",
+   "review": "LedgerSheet 是一个针对零售店铺的 Excel 风格 ERP，提供可编辑的库存表、销售发票、采购单、费用记录及客户/供应商往来账，并包含公式栏与真实的 .xlsx 导入导出。数据以 SQLite 文件形式存储在本地，无需云账号或 Firebase。项目按阶段实现了尼泊尔合规（BS 历法、PAN/VAT、Tax Invoice v2）、复式记账（日记账、科目表、试算平衡、损益表）、VAT/TDS 税务、POS 收银、在线店面构建器及 SaaS 订阅锁等功能。适用于需要本地部署记账系统的尼泊尔零售商户，技术栈为 React 19/TypeScript/Vite 前端与 Express 4 + Node 内置 node:sqlite 后端，运行需 Node.js 22.5 及以上版本。",
+   "highlights": [
+    "提供复式记账能力：每店预置 34 个系统科目，销售、采购、费用等业务凭证与触发文档在同一数据库事务中过账，库存 GL 余额始终等于 stock_ledger 汇总值",
+    "实现尼泊尔合规特性：AD 日期存储并推导 BS（Bikram Sambat）日期，支持财政年自动编号（如 INV-2083-0001）、13% 默认 VAT 税率、VAT/TDS 登记簿及 A4 与 58/80mm 热敏 Tax Invoice v2 版式",
+    "本地化数据与备份机制：全部数据存于 data/ledgersheet.db（WAL 模式），支持每日自动数据库备份、产品照片缩略图与可打印二维码标签；API 冒烟测试含 1002 条断言，日期转换测试含 5156 条断言"
+   ],
+   "use_cases": [
+    "尼泊尔零售店铺需要本地部署的记账与库存管理，并按 VAT/TDS 规则开具含 PAN 与 BS 日期的税务发票",
+    "需要 POS 条码/摄像头扫码收银、批次库存预警、多角色（Owner/Manager/Cashier）权限以及应收应付账龄与逐日对账的商户",
+    "希望通过 /shop?shop=<slug> 公开商品目录与 COD 下单，或将店铺系统以 SaaS 试用/订阅方式运营的服务提供方"
+   ]
+  },
+  "sha": "111e69793b0f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f9fef89d5ce": {
+  "identity": {
+   "one_liner": "自托管的 Go 看板服务，单二进制加数据库部署，通过 MCP 和 CLI 供 AI 代理与脚本调用。",
+   "review": "Boardie 是一个自托管看板应用，提供看板、列表和卡片等基础功能，使用 Docker Compose 部署，支持 SQLite 或 PostgreSQL 存储。面向个人、共享成员及 AI 代理和脚本使用。它不接受外部 pull request，采用 AGPL 3.0 许可证。",
+   "highlights": [
+    "提供看板、列表、卡片管理，支持拖放、键盘快捷键、Markdown 描述、清单、评论、附件和卡片变更历史",
+    "支持多用户与分级权限（只读、读写、管理员），看板默认私有，可分享给他人",
+    "提供 MCP 服务器、命令行工具和 API，供 AI 代理和脚本读取与操作卡片，各成员的代理权限不超过本人"
+   ],
+   "use_cases": [
+    "个人或小团队在 homelab 或本地网络中自托管看板进行任务管理",
+    "通过 MCP 将 Claude Code、Codex、Gemini CLI 等 AI 代理接入看板，让代理创建、修改卡片并响应评论",
+    "用命令行工具或 API 编写脚本自动化管理看板，如 boardie watch 监听卡片变更"
+   ]
+  },
+  "sha": "3f9fef89d5ce",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

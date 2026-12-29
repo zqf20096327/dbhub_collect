@@ -4001,5 +4001,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "79450381dbe4": {
+  "identity": {
+   "one_liner": "面向编码代理的自托管上下文服务器，将记忆与代码符号链接并跟踪代码变更。",
+   "review": "ClickHouse Loom 是一个 Apache-2.0 开源、自托管的 MCP 服务器，为编码代理提供持久化记忆、代码索引、文档搜索、决策记录与运行历史。其核心机制是将记忆条目链接到代码符号，在后续索引提交中随重命名或文件移动更新链接，并按 changed/moved/missing 等状态标记陈旧记忆。它面向 Claude Code、Codex、Cursor 等 MCP 客户端，数据存储在 ClickHouse，可经 MCP、HTTP 或 Python/TypeScript SDK 访问。",
+   "highlights": [
+    "提供与代码符号链接的记忆，代码重命名或移动后链接可跟随并标记 moved/changed/missing 等状态",
+    "支持多种运行方式：无 Docker 的 Loom Lite（内嵌 chDB）、Docker 安装脚本及 Kubernetes Helm chart",
+    "支持多用户部署，含命名空间、角色与令牌；提供 Python 与 TypeScript SDK，文档搜索覆盖 PDF、.docx、.pptx"
+   ],
+   "use_cases": [
+    "为使用 Claude Code、Codex 或 Cursor 的开发者跨会话保留与代码链接的经验教训",
+    "团队自托管共享记忆服务，配合命名空间与令牌供多个代理协作",
+    "检索代码索引中的定义、调用方与变更影响，并搜索带引用的文档"
+   ]
+  },
+  "sha": "79450381dbe4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "043baff28ca8": {
+  "identity": {
+   "one_liner": "面向中东市场的阿拉伯语在线一对一教学平台，前后端分离+实时课堂。",
+   "review": "Taj Platform 是一个连接中东学生/家长与实名认证教师的线上辅导平台，由 Next.js 15.3 前端与 Laravel 12 REST API 组成，内置 Agora 实时音视频课堂、Netless 白板、Filament v3 管理后台，以及基于 Moyasar 的托管钱包与 escrow 分账（默认 80% 教师 / 20% 平台）。金额以整数哈拉拉存储，交易使用悲观行锁在原子事务内执行。需要 MySQL 8.0、Redis 7、Docker 及 Agora、Netless、Moyasar、OpenAI 等外部服务账号方可运行。",
+   "highlights": [
+    "基于 Agora RTC/RTM 与 Netless 白板的浏览器直连虚拟课堂，媒体流量不经后端服务器转发",
+    "MySQL 原子事务钱包账本：整数哈拉拉计账、追加式不可变交易记录、lockForUpdate 悲观行锁、可配置佣金比例",
+    "Redis 7 优先级队列与定时调度器：课堂房间/令牌预生成、废弃课堂每 5 分钟自动关闭、OpenAI 课后总结与测验生成任务"
+   ],
+   "use_cases": [
+    "一对一线上辅导的预约、支付、托管与结算全流程运营",
+    "需要 KYC 审核与后台治理面板的教师市场管理",
+    "面向阿拉伯语 RTL 用户的多角色（学生/教师/家长/管理员）教学门户"
+   ]
+  },
+  "sha": "043baff28ca8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e17ff38f69f": {
+  "identity": {
+   "one_liner": "基于纯 Java 与 Vanilla JS 的零依赖无头 CMS",
+   "review": "Janilla 是一个零依赖的无头 CMS，灵感来自 Payload，面向使用 Plain Java 和 Vanilla JS 开发富内容应用的开发者。它提供版本与草稿管理、基于块的布局构建器和可自定义的 Vanilla JS 管理界面；数据库为纯 Java 重写的 SQLite。要求 Java 25+ 与 Maven，通过克隆仓库、mvn install 并运行 tools/create-app 创建应用，应用运行于 localhost:8080。许可证为 GPLv2 及 Classpath 2.0 链接例外。",
+   "highlights": [
+    "提供版本与草稿管理及基于块的布局构建器",
+    "前端与后端均使用 Plain Java，管理界面为可自定义的 Vanilla JS",
+    "数据库采用纯 Java 重写的 SQLite，发布于 Maven Central"
+   ],
+   "use_cases": [
+    "用 Java 和 Vanilla JS 构建富内容 Web 应用",
+    "需要版本与草稿管理的内容管理场景",
+    "在无外部依赖条件下通过 Maven 构建并运行本地应用"
+   ]
+  },
+  "sha": "4e17ff38f69f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91c6915f0b0f": {
+  "identity": {
+   "one_liner": "面向编辑团队的测验生成Web应用：抓取Habr趋势话题并用LLM批量生成五种测验",
+   "review": "该项目为编辑部和内容工作室提供从Habr RSS获取24小时热门话题、采集文本图片素材、并通过LLM一次性生成五种格式测验的工作流，配套编辑工作室与带自适应难度的玩家端。技术栈为Fastify、Drizzle、BullMQ、React、PostgreSQL、Redis。每个问题保存来源引用与引文，编辑确认后标记is_verified且重生成时不被覆盖。",
+   "highlights": [
+    "一次操作生成五种格式的测验：事实问答、图片猜谜、真假判断、细节语境、人格测试，由BullMQ中五个独立后台任务分阶段执行",
+    "每个问题保存source_material引用、来源引文与Text Fragments深链，编辑修改或确认后标记is_verified并在重新生成时保留",
+    "玩家端支持自适应难度：连续两次答对提升一级难度，答错降一级；编辑端可通过adaptation_profiles配置难度、题长、语气等生成参数"
+   ],
+   "use_cases": [
+    "编辑部从Habr趋势话题快速产出系列互动测验内容",
+    "需要对LLM生成内容进行人工审核、事实核查与来源追溯的内容工作室",
+    "需要按玩家答题表现动态调整题目难度的在线答题场景"
+   ]
+  },
+  "sha": "91c6915f0b0f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4424ef2b712": {
+  "identity": {
+   "one_liner": "Minecraft Fabric 客户端 HUD mod，可自定义坐标、朝向、生物群系、时刻、FPS 等信息显示",
+   "review": "Tidbit HUD 是一个运行于 Fabric 的 Minecraft Java 版客户端 mod，用于在屏幕任意位置显示坐标、朝向、生物群系、游戏/现实时刻、亮度、FPS、指南针等 9 类信息部件。用户可在游戏内设置界面（按 J 键打开）调整部件位置、外观、字体与颜色，应用或保存预设。仅支持 Fabric，不支持 Forge/NeoForge；需 Minecraft 26.4.1、Fabric Loader 0.20.1+、Fabric API、Cloth Config API 与 Java 25+，将 jar 放入 mods 文件夹即可使用。",
+   "highlights": [
+    "支持 9 类信息部件（坐标、朝向、生物群系、日数与时刻、日出日落、现实时刻、亮度、FPS、指南针），可合并到同一框内显示",
+    "提供 8 种内置预设，自定义预设可保存、导出为 JSON 并通过 config/tidbithud-presets/ 目录导入",
+    "提供卡片、纯文字、单行三种外观样式，可调整大小、颜色、描边、底板浓度，并内置 PixelMplus 10、k8x12 等字体选项"
+   ],
+   "use_cases": [
+    "生存游玩时在屏幕指定位置查看坐标、方向、时刻与生物群系等信息",
+    "刷怪塔或洞穴探索时通过亮度部件提示可刷怪的光照条件",
+    "使用 Nether 坐标换算显示辅助主世界与下界之间的移动导航"
+   ]
+  },
+  "sha": "e4424ef2b712",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

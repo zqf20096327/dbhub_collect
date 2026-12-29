@@ -4321,5 +4321,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a617eb85f559": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源 BaaS，通过 TypeScript 声明表生成 REST API、鉴权与后台面板",
+   "review": "Corabase 是一个自托管的 Backend-as-a-Service，运行在用户自己的 PostgreSQL 之上：用 defineTable 在 TypeScript 中声明表（必须带 RLS 策略），后端据此自动生成 Drizzle schema、REST API 和类型化 SDK。提供 BaaS/CMS/Full 三种采用模式，可选加载 React 管理面板；未配置 DATABASE_URL 时默认以 PGlite 启动本地托管数据库。当前处于公开 beta，API 可在 minor 版本中变更。",
+   "highlights": [
+    "支持 REST API、认证（邮箱/OAuth/MFA/匿名等）、S3 兼容存储、realtime WebSocket、备份与还原",
+    "授权基于 Postgres 行级安全（RLS），未配置 RLS 的表不会被对外提供",
+    "可通过 @corabase/cli 的 init/generate-sdk/db backup 等命令进行脚手架、SDK 生成与数据库备份"
+   ],
+   "use_cases": [
+    "为自有 Postgres 数据库快速搭建自托管后端 API 与认证服务",
+    "为现有数据库生成 schema 驱动的管理后台或无头 CMS",
+    "需要离线优先客户端同步或 realtime 数据订阅的应用后端"
+   ]
+  },
+  "sha": "a617eb85f559",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8e52d8cc673": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的本地文档知识库插件，提供带引用编号的混合检索与核验。",
+   "review": "dsh-library 是 DeepSeek Harness 的社区插件，将本地 Markdown、纯文本、PDF 与 Word 文档经滑窗切片与嵌入后写入宿主 dsh_library 存储域（JSON/SQLite）。默认使用确定性哈希嵌入，零模型下载、零网络请求，可离线运行；也可切换 Ollama 或 OpenAI 兼容端点。需 Node >=24.9.0，宿主版本需在指定 peer 范围内。",
+   "highlights": [
+    "提供 library_add/remove/list、library_search、library_cite_check、library_diagnose 六个工具与 /library 命令，检索融合 BM25 与语义 RRF、MMR 重排、相关性过滤及中段丢失规避",
+    "检索结果带 [n] 来源标记，library_cite_check 对回答中的 [n] 引用逐条输出有效/无效判定；library_remove 用确定性签名探测删除残留",
+    "配置含 21 组键，可调切片大小、嵌入后端（hash/ollama/command/openai）、fusion 方式与注入开关；文档路径与嵌入向量不写入会话日志"
+   ],
+   "use_cases": [
+    "为本地 Markdown、文本、PDF 与 Word 资料构建离线可核验的文档检索库，供 agent 带引用编号作答",
+    "对 agent 回答中的 [n] 引用进行逐条校验，或对删除后的索引执行残留探针",
+    "通过 library_diagnose 检查切片分布、近似重复与中段惩罚等索引质量问题"
+   ]
+  },
+  "sha": "a8e52d8cc673",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bf2cb4eb5fd2": {
+  "identity": {
+   "one_liner": "开源便携式本地 Web 开发环境，单文件夹集成 Apache/Nginx、PHP、数据库与 Node.js",
+   "review": "Portly 是 Erdem Software 开发的 MIT 许可本地开发环境，覆盖 Windows、macOS 与 Linux，从单一文件夹运行 Apache 或 Nginx、PHP、MySQL/MariaDB、PostgreSQL、MongoDB、Redis、Node.js 等服务，无需安装器，默认不写入系统服务或注册表，可从 U 盘运行。面向需要在本地搭建 PHP/Node 站点的开发者，提供每站点独立 PHP 版本、二维码分享、从 Laragon/XAMPP 等迁移项目与数据库等机制。",
+   "highlights": [
+    "便携运行：单一文件夹包含全部服务，无安装器，默认不创建 Windows 服务、不写注册表，可从 U 盘运行，默认监听 127.0.0.1",
+    "每站点可配置独立 PHP 版本（各自 FastCGI 端口），支持一键安装 17 个 PECL 扩展、Xdebug，终端跟随项目的 .php-version / composer.json / .nvmrc",
+    "提供局域网二维码分享（https、可选密码）与经 Cloudflare 的互联网分享，无需注册账号；支持从 Laragon、XAMPP、WampServer 等九种环境迁移项目与数据库"
+   ],
+   "use_cases": [
+    "在 Windows/macOS/Linux 本地搭建 PHP、Laravel、WordPress 等 Web 项目，www 下每个文件夹自动对应 https://name.portly 地址",
+    "将本地项目通过二维码分享给同一 Wi-Fi 内的手机或平板预览，或经 Cloudflare 隧道临时对外演示",
+    "从 Laragon、XAMPP、WampServer 等旧环境迁移已有的项目文件夹与数据库"
+   ]
+  },
+  "sha": "bf2cb4eb5fd2",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db884eec1948": {
+  "identity": {
+   "one_liner": "Swift/AppKit 原生 macOS 数据库客户端，支持 10 类数据库引擎，Apache 2.0 开源",
+   "review": "BerryDB 是基于 Swift 6 与 AppKit 构建的 macOS 原生数据库客户端，面向开发者、数据工程师和 DBA。它不依赖 Electron，数据表格使用 NSTableView 实现，结果默认限 1000 行，凭据存于 macOS Keychain，内置基于 SwiftNIO SSH 的进程内 SSH 隧道。需要 macOS 15 及以上系统。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQL Server、SQLite、libSQL、Redis/Valkey、MongoDB、DynamoDB、Elasticsearch 和 Qdrant 共 10 类数据库引擎",
+    "提供流式数据表格（NSTableView）、批量加载行数据、查询运行中即返回结果",
+    "提供进程内 SSH 隧道、跳板机、证书与 SSH config 读取，凭据存于 macOS Keychain"
+   ],
+   "use_cases": [
+    "查询生产环境 PostgreSQL 或 MySQL 数据库",
+    "浏览 Redis/Valkey 键值缓存与 MongoDB 集合",
+    "本地打开 SQLite 文件或探索 Qdrant 向量集合"
+   ]
+  },
+  "sha": "db884eec1948",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc8d41ee952b": {
+  "identity": {
+   "one_liner": "基于 Node/Express/TypeScript 的多租户 API 模板，用 Supabase 认证与 Drizzle ORM 访问 PostgreSQL。",
+   "review": "这是一个面向多租户场景的后端 API 起始模板：一个应用服务多个独立工作区。认证、令牌刷新由 Supabase 承担，数据经 Drizzle ORM 存于 PostgreSQL，内置 admin/user 及 SuperAdmin 三级角色、邀请制加入工作区、审计日志与按客户端地址的限流。请求按限流、令牌校验、账号状态、权限、输入校验的固定顺序经过中间件，启动时会检查路由是否遗漏权限检查。测试需运行在真实 Postgres 上。部署描述了 DigitalOcean Docker 镜像方案，小型演示月成本约 5 美元（2026 年 12 月价目）。",
+   "highlights": [
+    "提供注册、登录、令牌刷新，以及工作区内 admin/user 与 SuperAdmin 三级角色权限",
+    "内置邀请制加入工作区、管理员/工作区/成员变更审计日志和按客户端地址的限流",
+    "提供 /docs 浏览器 OpenAPI 文档（生产环境不开放）；测试在真实 Postgres 上运行真实应用"
+   ],
+   "use_cases": [
+    "需要一个多工作区（多租户）SaaS 后端起点的团队",
+    "已使用或计划使用 Supabase 认证并配合 PostgreSQL/Drizzle ORM 的项目",
+    "需要角色权限、邀请流程与审计日志的内部管理系统后端"
+   ]
+  },
+  "sha": "fc8d41ee952b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38351a984925": {
+  "identity": {
+   "one_liner": "自托管 AI 推理网关，统一 OpenAI 兼容 API 并协调五个本地推理引擎的 GPU 占用。",
+   "review": "Kultura 是一个自托管推理网关，通过 OpenAI 兼容 API、Next.js 聊天界面和 GPU/VRAM 遥测，统一管理 Ollama、llama.cpp、KoboldCpp、LM Studio、Jan 五个本地推理引擎。其编排器用互斥锁序列化模型加载/卸载以避免 VRAM 冲突，会话、指标与能耗账本持久化到 PostgreSQL。部署依赖 Docker Compose 与可达的 Postgres，无 SQLite 回退；无 GPU 时可用 mock 引擎开发。",
+   "highlights": [
+    "协调五个本地推理引擎（Ollama、llama.cpp、KoboldCpp、LM Studio、Jan），通过互斥锁序列化模型加载/卸载以避免 VRAM 冲突",
+    "提供 /v1/chat/completions OpenAI 兼容端点和 Next.js 聊天界面，含多模态视觉与流式输出",
+    "可选 sidecar 支持 Whisper 语音转文字、Kokoro 语音合成、RAG 文档检索和 MCP 工具网关；joule_meter.py 以 10 Hz 采样 GPU 功耗并写入能耗/成本账本"
+   ],
+   "use_cases": [
+    "在单机 GPU 上轮换使用多个本地推理引擎，避免手动装卸模型导致 VRAM 冲突",
+    "为编码代理等工具提供统一的 OpenAI 兼容本地推理端点",
+    "无 GPU 环境下开发/测试网关编排逻辑、UI 与遥测功能"
+   ]
+  },
+  "sha": "38351a984925",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

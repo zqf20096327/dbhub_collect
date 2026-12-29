@@ -43959,5 +43959,3408 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "7f342268f2c4+2": {
+  "fn": "neondatabase/neonctl",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "> **The Neon CLI is now `neon`.** Install it with `npm i -g neon`. If you installed `neonctl` globally with npm, run `npm i -g neonctl@latest` to get both commands, or `npm uninstall -g neonctl` before you install `neon`. Development happens in the `neondatabase/neon-pkgs` monorepo, under `packages/cli`. Please open new issues and pull requests there."
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "The Neon CLI is a command-line interface that lets you manage Neon Serverless Postgres directly from the terminal. For the complete documentation, see Neon CLI."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    22,
+    3,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "Download a binary file here."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    52,
+    23,
+    52
+   ],
+   [
+    "replace",
+    52,
+    53,
+    52,
+    53,
+    [
+     "The `auth` command launches a browser window where you can authorize the Neon CLI to access your Neon account. Running a Neon CLI command without authenticating with neonctl auth automatically launches the browser authentication process."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    60,
+    53,
+    60
+   ],
+   [
+    "replace",
+    60,
+    61,
+    60,
+    61,
+    [
+     "For information about obtaining an Neon API key, see Authentication, in the _Neon API Reference_."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    66,
+    61,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     "`neonctl psql [branch]` opens a psql session against a branch. It builds the connection string for the branch and launches psql — a shortcut for `neonctl connection-string --psql`. See Neon CLI commands — psql for the full reference."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    82,
+    67,
+    82
+   ],
+   [
+    "replace",
+    82,
+    83,
+    82,
+    83,
+    [
+     "Options: `--project-id`, `--role-name`, `--database-name`, `--pooled`, `--endpoint-type` (`read_only` | `read_write`), `--ssl`, plus the global options."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    160,
+    83,
+    160
+   ],
+   [
+    "replace",
+    160,
+    161,
+    160,
+    161,
+    [
+     "The Neon CLI supports autocompletion, which you can configure in a few easy steps. See Neon CLI commands — completion for instructions."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    170,
+    161,
+    170
+   ],
+   [
+    "replace",
+    170,
+    171,
+    170,
+    171,
+    [
+     "- **branch** is left to an explicit `neonctl checkout <branch>` — `link` never silently pins a project's default branch (that would make later commands quietly target, say, production). It only records a branch when you pass `--branch`, when one is already pinned for the same project (preserved), when you pick one in the interactive picker, or for a freshly **created** project (whose single branch is unambiguous)."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    171,
+    172
+   ],
+   [
+    "replace",
+    172,
+    173,
+    172,
+    173,
+    [
+     "When a branch ends up pinned, `link` also runs `env pull` so the branch's Neon env vars (`DATABASE_URL`, …) land in a local `.env`. With no branch pinned there is nothing to pull, so `link` instead nudges you to run `neonctl checkout`. Pass `--no-env-pull` to skip the pull (for example when injecting env at runtime with `neon-env run` or `neonctl dev`)."
+    ]
+   ],
+   [
+    "equal",
+    173,
+    174,
+    173,
+    174
+   ],
+   [
+    "replace",
+    174,
+    175,
+    174,
+    175,
+    [
+     "> **Migrating from `set-context`?** `set-context` is **deprecated** in favor of `link` (see below). It still works exactly as before for now (a raw write), it just prints a deprecation warning. The `.neon` `branchId` field is also superseded by `branch` (which stores the branch **name** when known); old `branchId` files are still read and are upgraded to `branch` the next time `link`/`checkout` writes the context."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    184,
+    175,
+    184
+   ],
+   [
+    "replace",
+    184,
+    191,
+    184,
+    185,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    211,
+    185,
+    205
+   ],
+   [
+    "replace",
+    211,
+    231,
+    205,
+    206,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    241,
+    206,
+    216
+   ],
+   [
+    "replace",
+    241,
+    274,
+    216,
+    217,
+    [
+     "…（33 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    306,
+    217,
+    249
+   ],
+   [
+    "replace",
+    306,
+    313,
+    249,
+    256,
+    [
+     "|`set-context` (deprecated)|Recommended `link` equivalent|",
+     "|---------------------------------------|-----------------------------------------------------------------------------|",
+     "|`neonctl set-context --project-id <id>`|`neonctl link --project-id <id>` (infers org + verifies; branch via checkout)|",
+     "|`neonctl set-context --org-id <id>`|`neonctl link --org-id <id>`|",
+     "|`neonctl set-context --branch-id <id>`|`neonctl link --branch <name\\|id>`|",
+     "|`neonctl set-context` (clear)|`neonctl link --clear`|",
+     "|a raw local write (no network)|`neonctl link --no-checks --org-id <id> --project-id <id>`|"
+    ]
+   ],
+   [
+    "equal",
+    313,
+    341,
+    256,
+    284
+   ],
+   [
+    "replace",
+    341,
+    347,
+    284,
+    285,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    347,
+    349,
+    285,
+    287
+   ],
+   [
+    "replace",
+    349,
+    350,
+    287,
+    288,
+    [
+     "After pinning the branch, `checkout` also runs `env pull` by default, so the branch's Neon env vars are written to your local `.env` and you can start building right away — the branch-first loop is just `link` + `checkout`. Pass `--no-env-pull` to skip it (for example when env is injected at runtime via `neon-env run` / `neonctl dev`, or to keep secrets out of the working tree). A pull failure never undoes the checkout: the branch stays pinned and the failure is surfaced as a warning pointing you at `neonctl env pull` (or `neonctl deploy` if a `neon.ts`-declared service is missing)."
+    ]
+   ],
+   [
+    "equal",
+    350,
+    379,
+    288,
+    317
+   ],
+   [
+    "replace",
+    379,
+    390,
+    317,
+    318,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    390,
+    398,
+    318,
+    326
+   ],
+   [
+    "replace",
+    398,
+    406,
+    326,
+    327,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    406,
+    435,
+    327,
+    356
+   ],
+   [
+    "replace",
+    435,
+    436,
+    356,
+    357,
+    [
+     "`neonctl bootstrap` copies a Neon starter template into a new (or current) directory — conceptually like `degit`, but it only pulls from a small set of templates we maintain in the public `neondatabase/examples` repo. It requires no Neon login: it just downloads files from GitHub."
+    ]
+   ],
+   [
+    "equal",
+    436,
+    451,
+    357,
+    372
+   ],
+   [
+    "replace",
+    451,
+    473,
+    372,
+    394,
+    [
+     "|Command|Subcommands|Description|",
+     "|--------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|----------------------------------|",
+     "|auth||Authenticate|",
+     "|projects|`list`, `create`, `update`, `delete`, `get`|Manage projects|",
+     "|ip-allow|`list`, `add`, `remove`, `reset`|Manage IP Allow|",
+     "|me||Show current user|",
+     "|branches|`list`, `create`, `rename`, `add-compute`, `set-default`, `set-expiration`, `delete`, `get`|Manage branches|",
+     "|databases|`list`, `create`, `delete`|Manage databases|",
+     "|function|`deploy`, `list`, `get`, `delete`|Manage Neon Functions|",
+     "|roles|`list`, `create`, `delete`|Manage roles|",
+     "|operations|`list`|Manage operations|",
+     "|connection-string||Get connection string|",
+     "|psql||Connect to a database via psql|",
+     "|set-context||Deprecated; use `link`|",
+     "|env|`pull`|Manage a branch's env vars|",
+     "|checkout||Pin a branch in `.neon`|",
+     "|link||Link a directory to a project|",
+     "|config|`status`, `plan`, `apply`|Drive a branch from `neon.ts`|",
+     "|deploy||Alias for `config apply`|",
+     "|bootstrap||Scaffold a project from a template|",
+     "|bucket|`create`, `list`, `delete`, `object list`, `object get`, `object put`, `object delete` (incl. `--recursive`)|Manage buckets and their objects|",
+     "|completion||Generate a completion script|"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    478,
+    394,
+    399
+   ],
+   [
+    "replace",
+    478,
+    486,
+    399,
+    407,
+    [
+     "|Option|Description|Type|Default|",
+     "|:--------------------------|:----------------------------------------------------------|:------|:-----------------------------|",
+     "|-o, --output|Set the Neon CLI output format (`json`, `yaml`, or `table`)|string|table|",
+     "|--config-dir|Path to the Neon CLI configuration directory|string|`/home/<user>/.config/neonctl`|",
+     "|--api-key|Neon API key|string|\"\"|",
+     "|--analytics|Manage analytics|boolean|true|",
+     "|-v, --version|Show the Neon CLI version number|boolean|-|",
+     "|-h, --help|Show the Neon CLI help|boolean|-|"
+    ]
+   ],
+   [
+    "equal",
+    486,
+    487,
+    407,
+    408
+   ],
+   [
+    "replace",
+    487,
+    488,
+    408,
+    409,
+    [
+     "- `-o, --output`"
+    ]
+   ],
+   [
+    "equal",
+    488,
+    489,
+    409,
+    410
+   ],
+   [
+    "replace",
+    489,
+    490,
+    410,
+    411,
+    [
+     " Sets the output format. Supported options are `json`, `yaml`, and `table`. The default is `table`. Table output may be limited. The `json` and `yaml` output formats show all data."
+    ]
+   ],
+   [
+    "equal",
+    490,
+    495,
+    411,
+    416
+   ],
+   [
+    "replace",
+    495,
+    496,
+    416,
+    417,
+    [
+     "- `--config-dir`"
+    ]
+   ],
+   [
+    "equal",
+    496,
+    497,
+    417,
+    418
+   ],
+   [
+    "replace",
+    497,
+    498,
+    418,
+    419,
+    [
+     " Specifies the path to the `neonctl` configuration directory. To view the default configuration directory containing you `credentials.json` file, run `neonctl --help`. The credentials file is created when you authenticate using the `neonctl auth` command. This option is only necessary if you move your `neonctl` configuration file to a location other than the default."
+    ]
+   ],
+   [
+    "equal",
+    498,
+    503,
+    419,
+    424
+   ],
+   [
+    "replace",
+    503,
+    504,
+    424,
+    425,
+    [
+     "- `--api-key`"
+    ]
+   ],
+   [
+    "equal",
+    504,
+    505,
+    425,
+    426
+   ],
+   [
+    "replace",
+    505,
+    506,
+    426,
+    427,
+    [
+     " Specifies your Neon API key. You can authenticate using a Neon API key when running a Neon CLI command instead of using `neonctl auth`. For information about obtaining an Neon API key, see Authentication, in the _Neon API Reference_."
+    ]
+   ],
+   [
+    "equal",
+    506,
+    511,
+    427,
+    432
+   ],
+   [
+    "replace",
+    511,
+    512,
+    432,
+    433,
+    [
+     "- `--analytics`"
+    ]
+   ],
+   [
+    "equal",
+    512,
+    513,
+    433,
+    434
+   ],
+   [
+    "replace",
+    513,
+    514,
+    434,
+    435,
+    [
+     " Analytics are enabled by default to gather information about the CLI commands and options that are used by our customers. This data collection assists in offering support, and allows for a better understanding of typical usage patterns so that we can improve user experience. Neon does not collect user-defined data, such as project IDs or command payloads. To opt-out of analytics data collection, specify `--no-analytics` or `--analytics false`."
+    ]
+   ],
+   [
+    "equal",
+    514,
+    515,
+    435,
+    436
+   ],
+   [
+    "replace",
+    515,
+    516,
+    436,
+    437,
+    [
+     "- `-v, --version`"
+    ]
+   ],
+   [
+    "equal",
+    516,
+    517,
+    437,
+    438
+   ],
+   [
+    "replace",
+    517,
+    518,
+    438,
+    439,
+    [
+     " Shows the Neon CLI version number."
+    ]
+   ],
+   [
+    "equal",
+    518,
+    524,
+    439,
+    445
+   ],
+   [
+    "replace",
+    524,
+    525,
+    445,
+    446,
+    [
+     "- `-h, --help`"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    526,
+    446,
+    447
+   ],
+   [
+    "replace",
+    526,
+    527,
+    447,
+    448,
+    [
+     " Shows the `neonctl` command-line help. You can view help for `neonctl`, a `neonctl` command, or a `neonctl` subcommand, as shown in the following examples:"
+    ]
+   ],
+   [
+    "equal",
+    527,
+    538,
+    448,
+    459
+   ],
+   [
+    "replace",
+    538,
+    539,
+    459,
+    460,
+    [
+     "This repo uses pnpm. The required version is pinned in `.tool-versions` and `package.json`'s `packageManager` field. The simplest way to get the right version is mise: `mise install` reads `.tool-versions` and installs Node and pnpm. Alternatives: `npm install -g pnpm@9.15.9`, or Corepack (`corepack enable pnpm`)."
+    ]
+   ],
+   [
+    "equal",
+    539,
+    570,
+    460,
+    491
+   ],
+   [
+    "replace",
+    570,
+    571,
+    491,
+    492,
+    [
+     "Maintainers: see `RELEASING.md` for the two-stage publish flow."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "b3b060e9a109+2": {
+  "fn": "gelb2/LocationQuest",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "한국어 | English "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "안내 · PRD"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "게임 열기"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    17,
+    [
+     " Next.js 16",
+     " React 19",
+     " TypeScript 6",
+     " Three.js 0.187",
+     " PostgreSQL Neon",
+     " Cloudflare R2",
+     " Cloudflare Workers hosting"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    17,
+    18
+   ],
+   [
+    "replace",
+    12,
+    21,
+    18,
+    19,
+    [
+     "경안천 양쪽의 도로와 건물, 송정교와 청석공원이 보이는 광주시 3D 지도"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    19,
+    20
+   ],
+   [
+    "replace",
+    22,
+    23,
+    20,
+    21,
+    [
+     " 광주시 경안천과 송정교. 2026년 12월 16일 운영 화면 "
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    25,
+    22,
+    23,
+    [
+     "2026년 12월 2일에 시작했다. 공개 퀘스트 코스와 사진 미션은 12월 12일부터 중지 상태다. 서울 탐색에서 걷기 코스를 보고, AI 앱을 연결해 개인 코스를 만든다. 서비스 방향 · 서울 관광코스 · 개인 코스 만들기"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    23,
+    24
+   ],
+   [
+    "replace",
+    26,
+    31,
+    24,
+    25,
+    [
+     "소개 영상 · 첫 화면 · ARGOS 전투 · 게임 화면 · 운영 화면 · 서울 지도 · 웹 구조 · CMS · 원천자료 · 실행 · 남산 검사 결과 · 문서 · 개발 현황 · 개발자의 변 · 라이선스"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    25,
+    28
+   ],
+   [
+    "replace",
+    34,
+    35,
+    28,
+    29,
+    [
+     "ARGOS 소개 영상 미리보기. 전차가 기갑 종대와 헬기를 부수고 건물이 무너진다"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    29,
+    30
+   ],
+   [
+    "replace",
+    36,
+    37,
+    30,
+    31,
+    [
+     "영상 재생 · 서울 전투, 1분 6초, 1920×1080. 배경음악 EDLISE 〈Machinery Force〉."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    31,
+    34
+   ],
+   [
+    "replace",
+    40,
+    41,
+    34,
+    35,
+    [
+     "개발판은 첫 화면에서 서울이나 경기도 광주시를 고른다. `둘러보기`는 일반모드의 지도를, `아르고스 투입`은 고른 도시의 전투를 연다. 다른 모드를 하려면 `메인화면으로 나가기`를 누르고 첫 화면에서 다시 고른다. 둘러보기의 2D·3D 지도 오른쪽 위와 전투의 멈춤 화면에 이 단추가 있다. 주소와 방문 기록만으로 전투를 시작하지 않는다. 첫 화면과 모드 진입"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    35,
+    36
+   ],
+   [
+    "replace",
+    42,
+    43,
+    36,
+    37,
+    [
+     "2026년 12월 24일 운영판 첫 화면. 노을빛 서울시청과 덕수궁 위에 서울 탐색과 ARGOS 투입이 보인다"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    48,
+    37,
+    42
+   ],
+   [
+    "replace",
+    48,
+    50,
+    42,
+    44,
+    [
+     "을지로 도로를 달리며 포를 쏘는 전차와 왼쪽 전투 로그, 작은 지도, 건카메라",
+     " 을지로에서 주포를 쏘는 전차. 2026년 12월 24일 화면 "
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    44,
+    45
+   ],
+   [
+    "replace",
+    51,
+    57,
+    45,
+    47,
+    [
+     " 광화문 앞 전투 화면 광화문 ",
+     " 한강 위 전투 화면 한강 "
+    ]
+   ],
+   [
+    "equal",
+    57,
+    64,
+    47,
+    54
+   ],
+   [
+    "replace",
+    64,
+    65,
+    54,
+    55,
+    [
+     "개발판의 일반모드와 게임모드 모두 3D 지도에서 광고를 표시한다. 서울에는 전광판·광고판·버스·트럭·하늘 광고가 나오고, 경기 광주는 트럭과 하늘 광고를 쓴다. 지도 광고"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    70,
+    55,
+    60
+   ],
+   [
+    "replace",
+    70,
+    79,
+    60,
+    69,
+    [
+     "|할 일|키보드|휴대폰·태블릿|",
+     "|---|---|---|",
+     "|직접 몰기|방향키·WASD|왼쪽 조종 원판|",
+     "|주포 · 미사일|Space · Q|오른쪽 주포·미사일 단추. 누르지 않아도 전차가 스스로 쏜다|",
+     "|표적 전환|R|표적 단추|",
+     "|전략 타격|1 · 2 · 4|타격 단추|",
+     "|명령 메뉴|Tab|명령 단추|",
+     "|기록|H|기록 단추|",
+     "|멈춤|Esc|멈춤 단추|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    69,
+    72
+   ],
+   [
+    "replace",
+    82,
+    83,
+    72,
+    73,
+    [
+     "휴대폰 가로 화면의 전투. 조종 원판, 회중시계, 그림으로 된 전투 단추"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    88,
+    73,
+    78
+   ],
+   [
+    "replace",
+    88,
+    93,
+    78,
+    83,
+    [
+     "|타격|게이지|하는 일|",
+     "|---|---:|---|",
+     "|호위전차 투입|35%|무인 호위전차 HT-01 네 대가 내려와 부서질 때까지 함께 싸운다|",
+     "|피아식별 반전|50%|45초 동안 적 전투기가 적 지상군을 공격한다|",
+     "|신의 지팡이|100%|고른 지면에 백열 기둥이 떨어지고 버섯구름이 선다. 충격파가 닿는 건물이 무너진다|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    83,
+    84
+   ],
+   [
+    "replace",
+    94,
+    100,
+    84,
+    86,
+    [
+     " 전차 둘레에서 함께 싸우는 호위전차 HT-01 호위전차 투입 ",
+     " 신의 지팡이가 떨어진 자리의 화구와 구름 신의 지팡이 "
+    ]
+   ],
+   [
+    "equal",
+    100,
+    105,
+    86,
+    91
+   ],
+   [
+    "replace",
+    105,
+    106,
+    91,
+    92,
+    [
+     "시간, 거리, 격파 수를 보이는 결산 판"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    111,
+    92,
+    97
+   ],
+   [
+    "replace",
+    111,
+    112,
+    97,
+    98,
+    [
+     "무장고 화면. 왼쪽에 전차, 오른쪽에 장착 목록과 무기 값"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    115,
+    98,
+    101
+   ],
+   [
+    "replace",
+    115,
+    116,
+    101,
+    102,
+    [
+     "2026년 12월 6일 광주시 코스 시연. 초록색 사진은 시험 카메라의 영상이다. 시연 순서"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    102,
+    103
+   ],
+   [
+    "replace",
+    117,
+    125,
+    103,
+    107,
+    [
+     " 코스 고르기 코스 고르기 ",
+     " 미션과 남은 시간 미션과 남은 시간 ",
+     " 사진 찍고 제출 사진 찍고 제출 ",
+     " 성공과 점수 성공과 점수 "
+    ]
+   ],
+   [
+    "equal",
+    125,
+    128,
+    107,
+    110
+   ],
+   [
+    "replace",
+    128,
+    134,
+    110,
+    112,
+    [
+     " 대시보드: 오늘 할 일과 최근 7일 대시보드: 오늘 할 일과 최근 7일 ",
+     " 사진 심사: 승인 · 재촬영 · 실패 사진 심사: 승인 · 재촬영 · 실패 "
+    ]
+   ],
+   [
+    "equal",
+    134,
+    139,
+    112,
+    117
+   ],
+   [
+    "replace",
+    139,
+    151,
+    117,
+    119,
+    [
+     " 위에서 본 서울 종로·광화문 일대 3D 지도 서울 종로·광화문 ",
+     " 위에서 본 서울 잠실 일대 3D 지도 서울 잠실 "
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    119,
+    120
+   ],
+   [
+    "replace",
+    152,
+    153,
+    120,
+    124,
+    [
+     " 위에서 본 서울 영등포 일대 3D 지도 서울 영등포 ",
+     " 위에서 본 경기도 광주시 경안천 수변 3D 지도 경기도 광주시 경안천 ",
+     "",
+     "남산 정상의 N서울타워와 숲, 주변 시가지를 내려다본 서울시 3D 지도"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    156,
+    124,
+    127
+   ],
+   [
+    "replace",
+    156,
+    157,
+    127,
+    128,
+    [
+     "운영 지도에서 연 N서울타워와 남산 숲"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    128,
+    129
+   ],
+   [
+    "replace",
+    158,
+    159,
+    129,
+    130,
+    [
+     "N서울타워 전망대 외벽과 안테나 철골. 왼쪽이 수정 전, 오른쪽이 수정 후"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    178,
+    130,
+    149
+   ],
+   [
+    "replace",
+    178,
+    183,
+    149,
+    150,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    185,
+    150,
+    152
+   ],
+   [
+    "replace",
+    185,
+    193,
+    152,
+    160,
+    [
+     "|폴더|맡은 일|",
+     "|---|---|",
+     "|src/app|페이지와 API 진입점, 운영 화면 `/admin`, MCP|",
+     "|src/features|미션 시작, 사진 제출과 심사, 원천 자료, 코스 편집 등 행동별 화면과 서버 처리|",
+     "|src/entities|계정, 프로그램, 퀘스트, 증빙의 상태 규칙과 조회|",
+     "|src/shared|DB 연결, 인증 세션, 사진 저장소, 공통 화면|",
+     "|db/migrations|PostgreSQL 스키마 변경 SQL|",
+     "|game-map|2D·3D 지도와 원천자료 가공 코드|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    160,
+    161
+   ],
+   [
+    "replace",
+    194,
+    195,
+    161,
+    162,
+    [
+     "참조 방향은 `app → features → entities → shared`다. 쓰기 요청은 서버에서 출처, 세션, 역할을 확인한 뒤 트랜잭션으로 처리한다. 웹 구조 정본 · 인프라 정본"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    219,
+    162,
+    186
+   ],
+   [
+    "replace",
+    219,
+    226,
+    186,
+    193,
+    [
+     "|역할|하는 일|",
+     "|---|---|",
+     "|최고관리자|운영자 계정과 역할, 회원, 프로그램, 긴급 중지, 변경·접속 기록|",
+     "|장소 관리자|원천 자료, 장소 후보와 제보 검수|",
+     "|퀘스트 편집자|코스 초안 작성|",
+     "|퀘스트 게시자|미리보기, 게시, 새 발급 중지|",
+     "|사진 심사자|사진 판정과 재검사|"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    227,
+    193,
+    194
+   ],
+   [
+    "replace",
+    227,
+    228,
+    194,
+    195,
+    [
+     "공개 코스와 사진 제출을 확인하려면 전체 게임을 켠 시험 환경을 연다. 전체 게임 설정 · 파이프라인 정본 · 운영자 안내서 · 운영 보안 정본"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    233,
+    195,
+    200
+   ],
+   [
+    "replace",
+    233,
+    235,
+    200,
+    201,
+    [
+     " 받은 곳별 종류 수 "
+    ]
+   ],
+   [
+    "equal",
+    235,
+    236,
+    201,
+    202
+   ],
+   [
+    "replace",
+    236,
+    250,
+    202,
+    214,
+    [
+     "|받은 곳|종류 수|",
+     "|---|---|",
+     "|공공데이터포털|86|",
+     "|서울 열린데이터광장|63|",
+     "|브이월드 GIS건물통합정보(경기·서울)|1|",
+     "|국토지리정보원 연속수치지형도|1|",
+     "|OpenStreetMap|1|",
+     "|행정동 경계|1|",
+     "|Copernicus 위성 고도|1|",
+     "|ESA WorldCover 토지 피복|1|",
+     "|Overture Maps 건물·수면|1|",
+     "|**합계**|**156**|"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    253,
+    214,
+    217
+   ],
+   [
+    "replace",
+    253,
+    254,
+    217,
+    218,
+    [
+     "장소 원천자료 목록의 65는 이 가운데 장소를 고르는 데 쓴 자료의 파일 수다. OpenStreetMap 구역별 추출본 35개를 각각 센다. 자료별 제공처, 이용 조건, 판본은 지형 자료 목록과 서울 수집 기록에 있다."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    266,
+    218,
+    230
+   ],
+   [
+    "replace",
+    266,
+    267,
+    230,
+    231,
+    [
+     "로컬 첫 화면에서 도시와 모드를 고른다."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    231,
+    232
+   ],
+   [
+    "replace",
+    268,
+    269,
+    232,
+    233,
+    [
+     "개발용 치트 검증판은 `npm run check:cheat`로 실행한다. 별도 사본과 임시 DB에서 탐색, 광주 전투, 서울 아르고스, 유닛 32종, 지도, 퀘스트와 사진 접수를 검사한다. 실행 기록과 화면은 `.local-data/validation/`에 남는다. 광주와 서울을 실행한 결과"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    233,
+    234
+   ],
+   [
+    "replace",
+    270,
+    271,
+    234,
+    235,
+    [
+     "코스, 로그인과 운영 화면에는 PostgreSQL이 필요하다. 환경 구성 · 지도 제작 명령"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    276,
+    235,
+    240
+   ],
+   [
+    "replace",
+    276,
+    277,
+    240,
+    241,
+    [
+     "남산 장소 후보 523곳을 지도 자료에 등록했지만, 개별 건물의 모양과 높이, 실제 사진까지 대조하는 작업은 남아 있다. 건물별 검사 결과와 미완성 범위"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    280,
+    241,
+    244
+   ],
+   [
+    "replace",
+    280,
+    281,
+    244,
+    245,
+    [
+     "서울 지도 762조각을 ‘완료’라고 보고한 근거 · 제작 기록 재검사와 AI 평가 연구 7건"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    282,
+    245,
+    246
+   ],
+   [
+    "replace",
+    282,
+    297,
+    246,
+    261,
+    [
+     "|하려는 일|읽을 문서|",
+     "|---|---|",
+     "|지도 제작, 퀘스트, 심사 구현 보기|기술 구현 기록|",
+     "|요구와 범위 확인|PRD|",
+     "|규칙을 정한 정본 찾기|문서 관계도|",
+     "|고장의 원인과 고친 방법 찾기|트러블슈팅|",
+     "|홍대입구 다음 대흥동 경로와 원고 복구|경위서|",
+     "|에이전트가 하지 않은 업무지시와 거부한 곳 찾기|업무지시 거부|",
+     "|운영 화면 사용|운영자 안내서|",
+     "|AI 앱에서 개인 코스 만들기|참가자 AI 연결|",
+     "|원천자료의 제공처와 판본|지형 자료 목록 · 서울 수집 기록|",
+     "|조사와 시험 기록|안내와 기록 문서 · 후속 실행 기록|",
+     "|초기 요구와 시험 근거|SaaS 인계 자료|",
+     "|저장소에 기여하기|작업 진입 · 브랜치 관리 · 문서 변경 확인|",
+     "|다른 저장소에서 가져온 비교용 사본|자료 색인|"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    261,
+    262
+   ],
+   [
+    "replace",
+    298,
+    300,
+    262,
+    263,
+    [
+     " 저장소 시작 기록 "
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    263,
+    264
+   ],
+   [
+    "replace",
+    301,
+    304,
+    264,
+    265,
+    [
+     "2026-12-02 조사 시작 시 작업 파일은 0개였으며 `.git`만 있었다. 기존 초기 커밋은 `e16796aa`, 브랜치는 develop이었다. 자료 작업은 브랜치 `research/feasibility-inventory-20261202`에서 진행했다. 기존 GameDev 프로젝트와 연구 자료에서 지도 제작 근거를 비교했고, 2026-12-02에 받은 스크린샷과 영상으로 현실 장소 미션의 제작 방식을 검토했다. 제공 화면 검토"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    307,
+    265,
+    268
+   ],
+   [
+    "replace",
+    307,
+    308,
+    268,
+    269,
+    [
+     "v1.0.73에 오프닝, 음악 플레이어, 작전 무전과 말풍선, 전략 타격 단추를 넣었다. 개발 브랜치에서는 첫 화면과 전투 로딩에서 쓰는 셰이더와 그림자 작업을 줄이고 있다. v1.0.73 · 첫 로딩 수정"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    269,
+    270
+   ],
+   [
+    "replace",
+    309,
+    310,
+    270,
+    271,
+    [
+     "2026년 12월 28일 기록에서 아이폰 에어 앱의 120초 전투는 평균 26.2fps, 가장 느린 시점 18.3fps였다. 휴대폰·태블릿의 하한은 40fps, 맥·윈도우는 60fps다. 프레임 측정 기록 · 기기별 통과 조건"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    321,
+    271,
+    282
+   ],
+   [
+    "replace",
+    321,
+    322,
+    282,
+    283,
+    [
+     "나는 내 프로젝트가 어느 수준인지 잘 모르겠다. 10분이면 GTA6와 뉴욕시 전체를 60프레임 방어가 가능한 웹게임, 디오라마 페이지로 뽑아낼 수 있다고 하는 게 지금 시대니까. 그래서 난 판단을 하지 않겠다. 이 레포지토리를 공개로 풀고, 레딧에 공개했다. 이 레딧을 보고 판단을 맡기겠다."
+    ]
+   ],
+   [
+    "equal",
+    322,
+    323,
+    283,
+    284
+   ],
+   [
+    "replace",
+    323,
+    325,
+    284,
+    285,
+    [
+     " 레딧 댓글 (2026년 12월 16일) "
+    ]
+   ],
+   [
+    "equal",
+    325,
+    326,
+    285,
+    286
+   ],
+   [
+    "replace",
+    326,
+    327,
+    286,
+    287,
+    [
+     "who_bit_the_soap: 실패작이라기엔 강과 건물 밀도가 멋지다는 댓글과 답글"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    332,
+    287,
+    292
+   ],
+   [
+    "replace",
+    332,
+    333,
+    292,
+    293,
+    [
+     "lazd: 왜 실패했는지, 고가도로와 다리 때문인지 묻는 댓글과 답글"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    338,
+    293,
+    298
+   ],
+   [
+    "replace",
+    338,
+    339,
+    298,
+    299,
+    [
+     "lazd: 데이터 출처와 전 세계 확장 가능성을 묻는 댓글"
+    ]
+   ],
+   [
+    "equal",
+    339,
+    342,
+    299,
+    302
+   ],
+   [
+    "replace",
+    342,
+    343,
+    302,
+    303,
+    [
+     "_invalidusername: 건물 95%는 자동 생성하고 특이한 건물만 따로 만든다는 댓글"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    344,
+    303,
+    304
+   ],
+   [
+    "replace",
+    344,
+    345,
+    304,
+    305,
+    [
+     "> **_invalidusername:** 저도 제가 사는 도시로 비슷한 걸 하고 있어요. 모든 건물을 완벽하게 맞추려고 하지는 않고, 이렇게 해요. - 대부분의 건물은 자동으로 생성해요. 우리 도시 아파트는 일정한 스타일이 있어요. 95% 정도는 가진 정보(모양, 층수, 일부는 색)로 자동 생성해요. - 특이한 건물은 OSM 건물 윤곽과 참고 사진으로 전용 모델을 만들어요. 두 단계예요. 먼저 LOD 시스템에서 쓰는 단순한 버전을 만들어요. 그다음 Claude가 제 제작 코드와 참고 사진으로 세밀한 버전을 만들어요. 제작 코드는 건물끼리 많은 부품을 같이 써서, 비슷한 문을 백 번씩 만들지 않아요. 시간은 걸리지만 4개월쯤 걸려서 5km × 5km 구역을 약 300개의 전용 모델로 꽤 정확하게 만들었어요. 계속하세요!"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    346,
+    305,
+    306
+   ],
+   [
+    "replace",
+    346,
+    347,
+    306,
+    307,
+    [
+     "_invalidusername: 편집기와 자동 생성 부분을 먼저 만들라는 댓글과 앞선 답글"
+    ]
+   ],
+   [
+    "equal",
+    347,
+    350,
+    307,
+    310
+   ],
+   [
+    "replace",
+    350,
+    351,
+    310,
+    311,
+    [
+     "> **_invalidusername:** 100% 정확할 필요가 없으면 자동 생성 쪽에 집중하는 걸 추천해요. 건물을 하나씩 만들면 Claude가 도와줘도 몇 년은 걸려요. 저는 처음 몇 달을 편집기와 자동 생성 부분을 만드는 데 썼어요. 그래서 이제는 자동 생성한 특정 건물을 더 정확하게 하고 싶으면 편집기에서 설정만 조절해도 꽤 비슷하게 나와요. 외벽 종류(50개쯤), 장식, 창문과 문 스타일, 지붕 종류 같은 게 들어 있어요."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    352,
+    311,
+    312
+   ],
+   [
+    "replace",
+    352,
+    353,
+    312,
+    313,
+    [
+     "JohannesBonn: 독일 본을 운전 게임으로 만든 경험과 건물별 검증 대신 스타일을 정하라는 조언"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    313,
+    314
+   ],
+   [
+    "replace",
+    354,
+    355,
+    314,
+    315,
+    [
+     "> **JohannesBonn:** 저희도 독일 본으로 비슷한 걸 만들고 있어요. 게임이나 스크린샷을 보세요. OSM과 주 정부 공공데이터로 만든 오픈월드 운전 게임이에요. 건물이 약 6만 2천 동이고, 높이와 지붕 모양은 공식 3D 건물 모델에서 가져온 실제 값이에요. 트램과 버스가 노선대로 다니고, 라인강의 배, 경찰 추격전, 헬리콥터, 날씨, 낮과 밤이 있어요. 휴대폰에서도 돌아가도록 그래픽 파이프라인을 따로 뒀고요. 저희도 처음엔 사실적으로 만들려다 포기했어요. 데이터는 건물 윤곽, 높이, 지붕은 주지만 외벽이 실제로 어떻게 생겼는지는 절대 알려 주지 않아요. 건물을 하나씩 사진과 대조하는 건 규모가 커지면 감당이 안 돼요. 저희 같은 작은 프로젝트가 전부 실사처럼 만드는 건 불가능해요. 통했던 건 스타일을 하나 정해서 밀고 나간 거예요. 저희는 1986년의 본을 그 시절 콘솔 게임처럼, 신스웨이브풍 조명으로 만들었어요. 스타일이 있으면 아무도 모든 외벽이 똑같기를 기대하지 않고, 데이터의 빈틈도 문제가 안 돼요. 사람들이 실제로 알아보는 것(길 배치, 건물 높이, 지붕, 강, 명소)은 지키고, 나머지는 자동 생성하고, 유명한 건물만 손으로 만들어요. 위의 95% 자동 생성 댓글과 거의 같은 얘기예요. 어떤 렌더링 기술보다 중요했던 게 두 가지 더 있어요. 플레이어가 도시에서 할 일을 일찍 만들어 줄 것, 처음부터 실제 휴대폰으로 시험할 것. 타일 스트리밍과 강물 반사는 정말 좋아요. 다시 하신다면 저라면 지도는 살리고, 건물별 검증은 버리고, 실사를 약속하지 않는 스타일을 입히겠어요. 프로젝트에 행운을 빌어요. 저희 것도 이렇게 제약을 뒀는데 아직 만드는 중이에요."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    356,
+    315,
+    316
+   ],
+   [
+    "replace",
+    356,
+    359,
+    316,
+    317,
+    [
+     "댓글의 제안을 코드와 대조했다. 기술검토"
+    ]
+   ],
+   [
+    "equal",
+    359,
+    362,
+    317,
+    320
+   ],
+   [
+    "replace",
+    362,
+    363,
+    320,
+    321,
+    [
+     "레딧에 공개한 다음 날, fifteenmania(Magpie Labs)가 이 저장소의 서울 지도로 LQM 뷰어를 만들어 GitLab에 공개했다. 커밋 기록까지 옮긴 사본은 gelb2/lqm-viewer에 있다. 기록과 분석 계획 · 최적화 분석 · 게임 모드 계획"
+    ]
+   ],
+   [
+    "equal",
+    363,
+    366,
+    321,
+    324
+   ],
+   [
+    "replace",
+    366,
+    367,
+    324,
+    325,
+    [
+     "연락처 · sass.studio · contact@sass.studio · +82-10-6211-3163"
+    ]
+   ],
+   [
+    "equal",
+    367,
+    370,
+    325,
+    328
+   ],
+   [
+    "replace",
+    370,
+    371,
+    328,
+    329,
+    [
+     "직접 만든 코드와 문서는 Apache License 2.0이다. 가져다 쓰고, 고치고, 팔아도 된다. 다시 배포할 때는 NOTICE에 적힌 출처(gelb2, 이 저장소 주소)와 라이선스 전문을 함께 싣고, 고친 파일에는 고쳤다고 적는다. 2026년 12월 22일에 MIT에서 바꿨으며, 그 전에 공개한 판은 MIT 조건으로 계속 쓸 수 있다. 아래는 원래 조건을 따른다."
+    ]
+   ],
+   [
+    "equal",
+    371,
+    372,
+    329,
+    330
+   ],
+   [
+    "replace",
+    372,
+    380,
+    330,
+    338,
+    [
+     "|대상|조건|",
+     "|---|---|",
+     "|공공데이터와 그 자료로 만든 지도 파일|자료마다 다르다. 지형 자료 목록 · 장소 원천자료|",
+     "|OpenStreetMap에서 온 자료|ODbL 1.0|",
+     "|글꼴|SIL Open Font License|",
+     "|3D 지도의 타임랩스|fifteenmania(Magpie Labs)의 lqm-viewer를 본떴다. MIT 전문|",
+     "|three.js 스킬 문서|원저작자의 MIT|",
+     "|`references/`의 다른 저장소 사본|각 저장소의 조건|"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "8222fd316cb6+2": {
+  "fn": "square-story/blipko",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    1,
+    [
+     "Blipko Banner"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    11,
+    1,
+    8
+   ],
+   [
+    "insert",
+    11,
+    11,
+    8,
+    9,
+    [
+     "in telegram now: Telegram"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "Telegram Profile"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    26,
+    12,
+    18,
+    [
+     "Live",
+     "TypeScript",
+     "Next.js",
+     "PostgreSQL",
+     "Telegram",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    36,
+    18,
+    28
+   ],
+   [
+    "delete",
+    36,
+    38,
+    28,
+    28
+   ],
+   [
+    "equal",
+    38,
+    44,
+    28,
+    34
+   ],
+   [
+    "replace",
+    44,
+    64,
+    34,
+    35,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    35,
+    36
+   ],
+   [
+    "delete",
+    65,
+    67,
+    36,
+    36
+   ],
+   [
+    "equal",
+    67,
+    116,
+    36,
+    85
+   ],
+   [
+    "replace",
+    116,
+    117,
+    85,
+    86,
+    [
+     "|Dosage|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    86,
+    87
+   ],
+   [
+    "replace",
+    118,
+    122,
+    87,
+    91,
+    [
+     "|**Off**|Nothing (default)|",
+     "|**Gentle**|80% and over-budget warnings, once per cycle|",
+     "|**Aggressive**|+ a 50% heads-up and a daily check-in|",
+     "|**Relentless**|Daily check-in and repeated over-budget alerts|"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    128,
+    91,
+    97
+   ],
+   [
+    "replace",
+    128,
+    129,
+    97,
+    98,
+    [
+     "Sign in with Google at **blipko.lol** for the full picture: animated overview KPIs,"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    132,
+    98,
+    101
+   ],
+   [
+    "delete",
+    132,
+    134,
+    101,
+    101
+   ],
+   [
+    "equal",
+    134,
+    136,
+    101,
+    103
+   ],
+   [
+    "replace",
+    136,
+    137,
+    103,
+    104,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    104,
+    105
+   ],
+   [
+    "replace",
+    138,
+    149,
+    105,
+    114,
+    [
+     "|`/start`|Link this chat to your Blipko account|",
+     "|`/status`|Budget health this cycle + safe daily spend|",
+     "|`/report`|This cycle's summary and your biggest leaks|",
+     "|`/recurring`|Manage repeating income/expenses|",
+     "|`/boxes`|Savings boxes and progress toward their targets|",
+     "|`/settings`|Change your reminder intensity and income|",
+     "|`/help`|Full guide to everything the bot can do|",
+     "|`undo`|Remove your last entry|",
+     "|*(just ask)*|\"how much on groceries?\", \"can I afford X?\", \"biggest expense?\", \"what can you do?\"|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    152,
+    114,
+    117
+   ],
+   [
+    "replace",
+    152,
+    163,
+    117,
+    121,
+    [
+     "Category",
+     "Analytics",
+     "Overview",
+     "Telegram"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    166,
+    121,
+    124
+   ],
+   [
+    "replace",
+    166,
+    167,
+    124,
+    125,
+    [
+     "|Layer|Tech|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    125,
+    126
+   ],
+   [
+    "replace",
+    168,
+    179,
+    126,
+    135,
+    [
+     "|Backend|Node.js + Express, TypeScript (strict, Clean Architecture)|",
+     "|Database|PostgreSQL via Prisma (hosted on Railway)|",
+     "|AI parsing|OpenAI `gpt-6-luna` (primary) → Gemini 2.5 Flash (fallback), structured output|",
+     "|Assistant|OpenAI tool-calling assistant over pre-computed data tools|",
+     "|Voice|Sarvam Saaras v4 speech-to-text in English translation mode|",
+     "|Messaging|Telegram Bot API (webhook)|",
+     "|Scheduler|Railway bot timer with GitHub Actions backup|",
+     "|Web|Next.js 16 (App Router) + React 19, NextAuth v5 (Google), Server Actions|",
+     "|Tests|Vitest (unit) + Playwright (API/E2E)|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    189,
+    135,
+    145
+   ],
+   [
+    "replace",
+    189,
+    194,
+    145,
+    146,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    202,
+    146,
+    154
+   ],
+   [
+    "replace",
+    202,
+    207,
+    154,
+    155,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    220,
+    155,
+    168
+   ],
+   [
+    "delete",
+    220,
+    222,
+    168,
+    168
+   ],
+   [
+    "equal",
+    222,
+    227,
+    168,
+    173
+   ],
+   [
+    "replace",
+    227,
+    228,
+    173,
+    174,
+    [
+     "- Telegram bot token (from @BotFather)"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    273,
+    174,
+    219
+   ],
+   [
+    "delete",
+    273,
+    275,
+    219,
+    219
+   ],
+   [
+    "equal",
+    275,
+    285,
+    219,
+    229
+   ],
+   [
+    "delete",
+    285,
+    287,
+    229,
+    229
+   ],
+   [
+    "equal",
+    287,
+    291,
+    229,
+    233
+   ],
+   [
+    "replace",
+    291,
+    294,
+    233,
+    234,
+    [
+     "before generating its Prisma client. Live at **blipko.lol**."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    296,
+    234,
+    236
+   ],
+   [
+    "replace",
+    296,
+    302,
+    236,
+    237,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    302,
+    303,
+    237,
+    238
+   ],
+   [
+    "replace",
+    303,
+    306,
+    238,
+    239,
+    [
+     "MIT — see LICENSE. Built by **Mohammed Sadik**."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    341,
+    239,
+    274
+   ],
+   [
+    "replace",
+    341,
+    344,
+    274,
+    277,
+    [
+     " root. Regenerate both clients with `pnpm exec prisma generate` and",
+     " `pnpm --dir web postinstall`. Deploy the bot and web app against the same",
+     " migrated database."
+    ]
+   ],
+   [
+    "equal",
+    344,
+    345,
+    277,
+    278
+   ],
+   [
+    "replace",
+    345,
+    350,
+    278,
+    283,
+    [
+     " `user.id` at `/api/auth/session` while signed in. For a database lookup,",
+     " run `SELECT id FROM \"User\" WHERE email = 'your-email@example.com';`.",
+     " Set that exact ID as `ADMIN_USER_ID` on the **web** service, then restart it.",
+     " The profile menu will show **Admin**. Open `/admin` and verify a second",
+     " account sees a 404. Removing the variable and restarting disables access."
+    ]
+   ],
+   [
+    "equal",
+    350,
+    351,
+    283,
+    284
+   ],
+   [
+    "replace",
+    351,
+    353,
+    284,
+    286,
+    [
+     " backend origin for the live `/health` check. It checks HTTP availability.",
+     " The other health indicators use job runs, provider calls and queued replies."
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    286,
+    287
+   ],
+   [
+    "replace",
+    354,
+    358,
+    287,
+    291,
+    [
+     " linked account, and look up its `telegramId` in the database. Set",
+     " `ADMIN_TELEGRAM_CHAT_ID` on the **bot** service to this positive numeric",
+     " chat ID. Set `WEB_APP_URL` to the dashboard origin and restart the bot.",
+     " Configure the model and voice rates above for cost monitoring."
+    ]
+   ],
+   [
+    "equal",
+    358,
+    362,
+    291,
+    295
+   ],
+   [
+    "replace",
+    362,
+    365,
+    295,
+    298,
+    [
+     " dashboard, a processed Telegram interaction or a reserved AI credit. History",
+     " begins when tracking is deployed. Transaction counts use transaction dates,",
+     " including imports and recurring entries. Missing provider prices are excluded."
+    ]
+   ],
+   [
+    "equal",
+    365,
+    366,
+    298,
+    299
+   ],
+   [
+    "replace",
+    366,
+    370,
+    299,
+    303,
+    [
+     " 24-hour credit override. Suspension signs the user out and pauses their",
+     " Telegram and scheduled processing. Disconnect clears pending replies and link",
+     " tokens. Neither operation deletes financial records. Changes require a",
+     " reason and create an audit record. Omit customer details from the reason."
+    ]
+   ],
+   [
+    "equal",
+    370,
+    371,
+    303,
+    304
+   ],
+   [
+    "replace",
+    371,
+    374,
+    304,
+    307,
+    [
+     " configured default. Zero pauses AI even for accounts with a temporary override.",
+     " Pausing reminders covers budget nudges, cycle reports and savings alerts.",
+     " Recurring entries continue to run."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    375,
+    307,
+    308
+   ],
+   [
+    "replace",
+    375,
+    380,
+    308,
+    313,
+    [
+     " minutes, replies pending over 15 minutes, three or more failed provider calls",
+     " in an hour and the optional daily USD threshold. A missing cleanup triggers",
+     " one notification until another cleanup runs. Other alerts are limited to one",
+     " per type per hour. Alerts depend on the bot, database and Telegram",
+     " being available. Use external uptime monitoring for complete outages."
+    ]
+   ],
+   [
+    "equal",
+    380,
+    381,
+    313,
+    314
+   ],
+   [
+    "replace",
+    381,
+    384,
+    314,
+    317,
+    [
+     " for due jobs on startup and every minute. The bot and scheduled GitHub Actions",
+     " requests share a 20-minute database claim. A restart cannot replay the same",
+     " batch. The watchdog checks actual cleanup runs separately every 10 minutes."
+    ]
+   ],
+   [
+    "equal",
+    384,
+    385,
+    317,
+    318
+   ],
+   [
+    "replace",
+    385,
+    387,
+    318,
+    320,
+    [
+     " It respects time windows and existing deduplication. Per-user failures appear",
+     " in the job history even when the rest of a batch finishes."
+    ]
+   ],
+   [
+    "equal",
+    387,
+    388,
+    320,
+    321
+   ],
+   [
+    "replace",
+    388,
+    389,
+    321,
+    322,
+    [
+     " cascades to activity, controls, usage and associated admin changes."
+    ]
+   ],
+   [
+    "equal",
+    389,
+    394,
+    322,
+    327
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "6dbd8fa50bb6+2": {
+  "fn": "huangming774/rust-xboard",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    13,
+    4,
+    11,
+    [
+     "CI",
+     "Docker GHCR",
+     "Release",
+     "Rust",
+     "PostgreSQL",
+     "React",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    31,
+    12,
+    23,
+    [
+     " v0.4.0 功能与配置 •",
+     " 性能提升实测 •",
+     " 核心亮点 •",
+     " 系统架构 •",
+     " 协议矩阵 •",
+     " Xray v26.11.9 •",
+     " 快速部署 •",
+     " 性能与安全 •",
+     " 环境变量 •",
+     " 运维 CLI •",
+     " 本地开发"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    37,
+    23,
+    29
+   ],
+   [
+    "delete",
+    37,
+    39,
+    29,
+    29
+   ],
+   [
+    "equal",
+    39,
+    43,
+    29,
+    33
+   ],
+   [
+    "replace",
+    43,
+    49,
+    33,
+    39,
+    [
+     "|功能|入口与用法|",
+     "|---|---|",
+     "|自动化运维中心|`/operations` 每 30 秒刷新。点击 3D 拓扑中的节点、PostgreSQL 或 Redis 查看负载、带宽、连接池和探测延迟。后台每 5 分钟巡检节点，按配置发送异常与恢复通知。见监控与告警。|",
+     "|运营数据中心|`/insights` 查看收入、转化、续费、支付渠道和节点成本。系统保存日报和周报，管理员可选择启用 AI 解读。见报表口径。|",
+     "|智能客服与知识库|`/ai` 配置聊天模型，`/content` 发布教程。用户可在 AI 助手中查教程、获取设备引导或比较套餐。默认使用关键词检索，可选 pgvector 与 Embedding 混合检索。见智能客服配置。|",
+     "|工单回复台|`/tickets` 查看分类和建议回复。管理员可生成 AI 草稿，核对后手动发送。见工单处理。|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    39,
+    40
+   ],
+   [
+    "replace",
+    50,
+    53,
+    40,
+    41,
+    [
+     "已有部署升级时请先备份数据库和配置，按运维升级步骤更新后端与双端前端。旧库可继续使用关键词检索，启用向量检索前请检查旧数据库配置。"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    60,
+    41,
+    48
+   ],
+   [
+    "replace",
+    60,
+    72,
+    48,
+    60,
+    [
+     "|压测场景|并发|原版 PHP Xboard *(Octane 16w + Redis + MySQL 8.4)*|Xboard Rust *(单二进制 + PG 18，无 Redis)*|Rust 实测提升|",
+     "|:---|---:|:---|:---|:---|",
+     "|**轻量接口基线** *(PHP `guest/comm/config` vs Rust `/health`)*|64|`1,581.1 RPS` · p99 `68.8 ms`|**`7,831.3 RPS`** · p99 **`10.0 ms`**|**5.0× 吞吐** · p99 降 **6.9×**|",
+     "|**节点配置 `UniProxy/config 200`**（50 节点轮询）|64|`1,195.6 RPS` · p99 `89.8 ms`|**`9,118.0 RPS`** · p99 **`11.4 ms`**|**7.6× 吞吐** · p99 降 **7.9×**|",
+     "|**节点配置 `UniProxy/config 304`**（ETag 命中）|64|`1,151.4 RPS` · p99 `96.3 ms`|**`9,470.3 RPS`** · p99 **`9.1 ms`**|**8.2× 吞吐** · p99 降 **10.6×**|",
+     "|**1 万用户拉取 `UniProxy/user 200`**（~920 KB JSON）|32|`216.6 RPS` (`191.9 MB/s`) · p50 `142.3 ms`|**`1,965.4 RPS`** (**`1,816.2 MB/s` ≈ 1.77 GB/s**) · p50 **`15.0 ms`**|**9.1× 吞吐** · **9.5× 带宽**|",
+     "|**1 万用户轮询 `UniProxy/user 304`**（ETag 命中）|64|`319.5 RPS` · p50 `195.2 ms` · p99 `253.9 ms`|**`9,571.4 RPS`** · p50 **`6.6 ms`** · p99 **`10.1 ms`**|**30.0× 吞吐** · p50 降 **29.8×**|",
+     "|**Clash Meta 订阅渲染**（50 节点 / 1,000 轮询用户）|32|`54.5 RPS` (`1.32 MB/s`) · p50 `581.5 ms`|**`2,807.4 RPS`** (`61.28 MB/s`) · p50 **`11.3 ms`**|**51.5× 吞吐** · p50 降 **51.3×**|",
+     "|**管理端仪表盘 `/stat/getStats`**（冷查 / 64 并发）|64|冷查 `79.5 ms` · 并发 `185.3 RPS` · p99 `430.3 ms`|冷查 **`19.2 ms`** · 并发 **`7,732.0 RPS`** · p99 **`10.8 ms`**|**41.7× 吞吐** · p99 降 **40.0×**|",
+     "|**节点流量合并上报 `POST /v2/server/report`**（100 用户+状态）|16|HTTP 仅异步推 Redis `455.3 RPS` Horizon 真实落库 **~367 行/秒**（8s 积压 13,782 Job ≈ 需排空 20 分钟）|HTTP **同步全量落盘** **`706.6 RPS`** 净新真实落库 **`56,630 行/秒`**（0 积压，字节级零偏差）|HTTP **1.55×** **真实落库 ~154×**|",
+     "|**整套部署栈内存与组件**|—|5+ 组件常驻 · 空闲 **`1.64 GiB`** / 读压测 **`1.96 GiB`** / 上报积压 **`2.68 GiB`**|**单二进制（几十 MB）+ PG**（无 Redis / 无 Horizon）|运维与内存大幅收缩|",
+     "|**PG18 异步队列并发领取**（12 万混合队列，8 worker）|8|强依赖 Redis + Horizon（数据库无索引扫表优化前 `43.8 ms`）|**`7,262.4 TPS`**（avg **`1.102 ms`**），单次计划 **`0.039 ms`**|领取耗时降 **>1,100×**|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    60,
+    61
+   ],
+   [
+    "replace",
+    73,
+    76,
+    61,
+    62,
+    [
+     "> 完整对比方法、源码级差距归因、`EXPLAIN (ANALYZE, BUFFERS)` 计划、字节级入账核验与运营容量换算见 👉 **docs/BENCHMARK.md**。"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    62,
+    65
+   ],
+   [
+    "replace",
+    79,
+    91,
+    65,
+    75,
+    [
+     "|维度|能力说明|",
+     "|:---|:---|",
+     "|**🚀 单二进制全栈一体**|单一 `xboard-api` 二进制内嵌 HTTP API、原生 Axum WebSocket 节点中心、12 项业务定时任务与调度心跳、持久化异步任务池与双端 SPA 预压缩静态托管（`.zst`/`.br`/`.gz` 直出 + 64 MiB 内存缓存）。|",
+     "|**🐘 PostgreSQL 优先 + Redis 热切换**|验证码、一次性登录、分布式锁、设备心跳、异步任务队列与多实例 WS Outbox 均由 PostgreSQL 承接；可选开启 Redis L2 读缓存并支持 10s 跨副本状态同步与 15s 自动熔断回退。|",
+     "|**💰 零浮点精确账务与流量**|全链路禁用 `f32`/`f64` 计费：余额、订单、佣金统一使用 `i64`（分），流量统一使用 `i64`（字节），倍率与费率采用 `i128` 整数基点（`bps`），数据库聚合使用 `::numeric` 防 `BIGINT` 溢出。|",
+     "|**🌐 完整节点协议 & Xray v26.11.9**|全面兼容 UniProxy V1/V2 HTTP（含预序列化 SHA-1 ETag `304`）、Tidalab 兼容接口及原生多路复用 WebSocket；支持 VLESS Encryption（ML-KEM-768）、REALITY ML-DSA-65（`pqv`/`mldsa65Seed`）、XHTTP（`mode`/`extra`/`xmux`/`downloadSettings`）与 `finalmask`。|",
+     "|**📦 11 种纯函数订阅渲染引擎**|`crates/protocols` 零 IO 引擎覆盖 Clash、Mihomo、Sing-Box、Surge、QuantumultX、Shadowrocket、Loon、Stash、Surfboard、SIP008 与 General Base64；支持预解析模板 AST 缓存、`HEAD` 零正文快速响应头与大订阅 `spawn_blocking` 隔离渲染。|",
+     "|**💳 7 种支付网关 & Telegram Bot**|内置 EPay、AlipayF2F（强制 RSA2，禁 SHA-1）、Stripe、BTCPay、Coinbase Commerce、CoinPayments、MGate；支持 Telegram Webhook 账户绑定、流量查询、工单回复及节点离线/业务告警。|",
+     "|**🎨 现代化 React 19 双端前端**|基于 `openapi.json` 生成 100% 类型安全 SDK（`openapi-typescript` + `openapi-fetch`）；用户端内置 **8 种语言**（简/繁中、英、日、俄、法、西、阿拉伯语含自动 RTL 布局）与亮暗主题；后台支持动态 `secure_path` 挂载与无损节点表单编辑。|",
+     "|**🛡️ 生产级安全与多实例扩展**|`unsafe_code = \"forbid\"`、PostgreSQL 迁移/运行双角色最小权限隔离（`xboard_migrator` / `xboard_app`）、强熵 `JWT_SECRET` + 可吊销会话、双层 `governor` IP 限流、出站 SSRF 防护、限量套餐下单预留 + 开通复核、流量上报事务幂等去重与 `LISTEN/NOTIFY` 跨实例 WS 推送。|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    98,
+    75,
+    82
+   ],
+   [
+    "replace",
+    98,
+    131,
+    82,
+    83,
+    [
+     "…（33 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    83,
+    84
+   ],
+   [
+    "delete",
+    132,
+    134,
+    84,
+    84
+   ],
+   [
+    "equal",
+    134,
+    139,
+    84,
+    89
+   ],
+   [
+    "replace",
+    139,
+    149,
+    89,
+    99,
+    [
+     "|协议 (`type`)|传输 / 安全能力|亮点支持|",
+     "|:---|:---|:---|",
+     "|**VLESS**|TCP / WS / gRPC / HTTPUpgrade / **XHTTP** · TLS / **REALITY**|Xray v26.11.9 **VLESS Encryption（ML-KEM-768）**、**REALITY ML-DSA-65**、`finalmask`、入站 `-udp443` 自动规范化、ECH、uTLS、Multiplex|",
+     "|**Trojan**|TCP / WS / gRPC / **XHTTP** · TLS / **REALITY**|完整 `reality_settings`（含 `mldsa65Seed`）、`finalmask`、Shadowrocket/Mihomo/Loon 订阅映射|",
+     "|**Shadowsocks**|Plain / **SS2022** (`2022-blake3-*`) · obfs / v2ray-plugin|精确复刻 `derive_server_key` 与 `{serverKey}:{userKey}` 密钥派生|",
+     "|**VMess**|TCP / WS / gRPC / H2 / HTTPUpgrade · TLS|兼容 Legacy / AEAD、`tls_settings` 与 `multiplex`|",
+     "|**Hysteria / Hysteria2**|UDP · TLS / Salamander Obfs|端口跳跃（`20000-30000`）、上下行带宽声明、v1/v2 双版本兼容|",
+     "|**TUIC**|QUIC (v5) · TLS|拥塞控制（`bbr`/`cubic`）、`zero_rtt_handshake`、ALPN|",
+     "|**AnyTLS**|TLS · 动态填充方案|内置默认 `padding_scheme`、支持 ECH 与客户端版本过滤|",
+     "|**Socks / HTTP / Naive / Mieru**|TCP / UDP / TLS|完整 UniProxy 配置下发与按客户端能力自动筛选|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    152,
+    99,
+    102
+   ],
+   [
+    "replace",
+    152,
+    164,
+    102,
+    114,
+    [
+     "|客户端 / `flag`|Content-Type|核心特性与 Xray v26.11.9 适配|",
+     "|:---|:---|:---|",
+     "|**Clash Meta (Mihomo)** (`meta` / `mihomo`)|`text/yaml`|递归映射 `xhttp-opts`（`reuse-settings` / `download-settings`）、独立 `support-x25519mlkem768` 开关、`-udp443` 规范化、缓存 AST + `HashSet` 顺序去重|",
+     "|**Stash** (`stash`)|`text/yaml`|完整映射 `xhttp-opts` / `xmux` / `download-settings`（`sni`）与客户端版本过滤|",
+     "|**Clash Classic** (`clash`)|`text/yaml`|自动输出 `profile-web-page-url`、`content-disposition`、自定义模板覆写|",
+     "|**Sing-Box** (`sing-box` / `sfa` / `sfi`)|`application/json`|自动识别内核版本（1.11 / 1.12 / 1.13+ 语法适配）、预解析 JSON 模板缓存、静态正则匹配|",
+     "|**General / Xray** (`v2rayn` / `v2rayng` / `v2box`)|`text/plain` (Base64)|保留客户端 `flow=xtls-rprx-vision-udp443`、完整输出 `pqv`、`spx`、`encryption`、XHTTP `mode`/`extra` 及 `fm`（`finalmask`）|",
+     "|**Loon** (`loon`)|`text/plain`|官方 `xhttp-mode=` + `xhttp-xmux-*` + `xhttp-download-*` 映射；拆解 VLESS Encryption 为 `encryption-mode` / `encryption-rtt` / `encryption-public-keys`|",
+     "|**Shadowrocket** (`shadowrocket`)|`text/plain` (Base64)|放行 VLESS/Trojan XHTTP、状态信息行与流量到期虚拟节点|",
+     "|**Surge / Surfboard** (`surge` / `surfboard`)|`application/octet-stream` / `text/plain`|托管订阅头（`#!MANAGED-CONFIG`）、`$subs_link`/`$subs_domain` 注入与安全域过滤|",
+     "|**Quantumult X** (`quantumult%20x`)|`text/plain` (Base64)|自动规范化流控并过滤不支持的传输层|",
+     "|**Shadowsocks SIP008** (`shadowsocks`)|`application/json`|标准 SIP008 JSON 在线配置格式|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    173,
+    114,
+    123
+   ],
+   [
+    "delete",
+    173,
+    175,
+    123,
+    123
+   ],
+   [
+    "equal",
+    175,
+    180,
+    123,
+    128
+   ],
+   [
+    "replace",
+    180,
+    182,
+    128,
+    130,
+    [
+     "2. **后台无损编辑**：管理端 NodeFormDrawer.tsx 在切换 TLS/REALITY 模式时完整保留非活动配置与未知扩展字段；清空伪装域名（Host）时同步清理旧 `headers.Host` 且保留其他自定义 Header。",
+     "3. **现成节点端补丁**：由于上游现成 `Xboard-Node v1.13` 尚未透传顶层 `finalmask` 与 REALITY `mldsa65Seed`，仓库随附可直接应用的补丁文件 docs/patches/xboard-node-v1.13-xray-v26.patch："
+    ]
+   ],
+   [
+    "equal",
+    182,
+    187,
+    130,
+    135
+   ],
+   [
+    "delete",
+    187,
+    189,
+    135,
+    135
+   ],
+   [
+    "equal",
+    189,
+    200,
+    135,
+    146
+   ],
+   [
+    "replace",
+    200,
+    205,
+    146,
+    147,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    216,
+    147,
+    158
+   ],
+   [
+    "delete",
+    216,
+    218,
+    158,
+    158
+   ],
+   [
+    "equal",
+    218,
+    238,
+    158,
+    178
+   ],
+   [
+    "replace",
+    238,
+    239,
+    178,
+    179,
+    [
+     "> **最小权限数据库隔离**：首次初始化 PostgreSQL 时，deploy/postgres/01-init-roles.sh 会自动创建两个非超管角色："
+    ]
+   ],
+   [
+    "equal",
+    239,
+    251,
+    179,
+    191
+   ],
+   [
+    "replace",
+    251,
+    252,
+    191,
+    192,
+    [
+     " `AI_MAX_CONCURRENT_STREAMS` 默认值为 `4`，用于单独限制 AI 流式请求并发。缺少加密密钥不影响原面板启动，但无法保存或解密供应商 Key。"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    254,
+    192,
+    194
+   ],
+   [
+    "replace",
+    254,
+    255,
+    194,
+    195,
+    [
+     "4. 如需语义检索，在 **AI 助手配置 → 知识库混合检索** 选择支持 `/embeddings` 的供应商，填写向量模型 ID，点击「测试向量模型」。打开「启用混合检索」并保存，后台会为已发布的公开教程建立 pgvector 索引。详细步骤与旧库升级方式见知识库混合检索。"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    195,
+    196
+   ],
+   [
+    "replace",
+    256,
+    257,
+    196,
+    197,
+    [
+     "用户可使用公开教程问答、设备引导、在售套餐推荐和通用聊天。工单回复台提供分类、摘要和可编辑草稿，运营数据中心自动保存日报和周报。混合检索、自动工单草稿和自动解读运营摘要默认关闭。启用前请阅读智能客服配置与数据范围。更换 `AI_CONFIG_ENCRYPTION_KEY` 后旧 Key 将无法解密，需在后台重新填写。"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    314,
+    197,
+    254
+   ],
+   [
+    "replace",
+    314,
+    315,
+    254,
+    255,
+    [
+     "如需在后台关闭后继续接收节点告警，请配置 Telegram、邮件或 Webhook。渠道要求与排查步骤见运维配置。"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    325,
+    255,
+    265
+   ],
+   [
+    "replace",
+    325,
+    346,
+    265,
+    266,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    356,
+    266,
+    276
+   ],
+   [
+    "delete",
+    356,
+    358,
+    276,
+    276
+   ],
+   [
+    "equal",
+    358,
+    360,
+    276,
+    278
+   ],
+   [
+    "replace",
+    360,
+    362,
+    278,
+    279,
+    [
+     " 📊 点击展开：22 项高并发性能优化一览 "
+    ]
+   ],
+   [
+    "equal",
+    362,
+    372,
+    279,
+    289
+   ],
+   [
+    "replace",
+    372,
+    373,
+    289,
+    290,
+    [
+     "10. **SMTP 连接池、仪表盘共享单飞缓存与预压缩 SPA**：`lettre` 开启 `pool` 按配置复用连接；后台 `/stat/getStats` 与 `/stat/getOverride` 共享 20s 单飞短缓存且冷查询分批并发 `tokio::try_join!`；Dockerfile 构建期预压缩前端静态资源，spa.rs 优先直出 `.zst`/`.br`/`.gz` 并附带 `Vary: Accept-Encoding` 与 64 MiB 有界内存缓存。"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    374,
+    290,
+    291
+   ],
+   [
+    "replace",
+    374,
+    378,
+    291,
+    292,
+    [
+     " 🔒 点击展开：安全与数据一致性核心防线 "
+    ]
+   ],
+   [
+    "equal",
+    378,
+    384,
+    292,
+    298
+   ],
+   [
+    "delete",
+    384,
+    388,
+    298,
+    298
+   ],
+   [
+    "equal",
+    388,
+    390,
+    298,
+    300
+   ],
+   [
+    "replace",
+    390,
+    392,
+    300,
+    301,
+    [
+     " 点击展开完整 <code>.env</code> 配置项说明 "
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    301,
+    302
+   ],
+   [
+    "replace",
+    393,
+    422,
+    302,
+    327,
+    [
+     "|变量名|必填|默认值|说明|",
+     "|:---|:---:|:---|:---|",
+     "|`APP_HOST` / `APP_PORT`|否|`0.0.0.0` / `7001`|HTTP & WebSocket 监听地址与端口|",
+     "|`DATABASE_URL`|**是**|—|运行时 PostgreSQL 连接串（推荐最小权限 DML 角色 `xboard_app`）|",
+     "|`MIGRATION_DATABASE_URL`|推荐|空（复用 `DATABASE_URL`）|仅用于启动执行 SQLx 迁移的非超管 schema 拥有者连接串（`xboard_migrator`），迁移完立即关闭|",
+     "|`AI_CONFIG_ENCRYPTION_KEY`|配置 AI 供应商时必填|空|独立的 32 字节密钥，可用 `openssl rand -hex 32` 生成。多副本使用相同值，升级时保留原密钥。|",
+     "|`AI_MAX_CONCURRENT_STREAMS`|否|`4`|每个进程的 AI 流式请求并发上限，范围 `1..=64`。|",
+     "|`OPS_ALERT_EMAIL`|否|空|节点异常与恢复告警收件地址，需配置 SMTP|",
+     "|`OPS_ALERT_WEBHOOK_URL`|否|空|节点告警公网 HTTPS 接收端，载荷与重试规则|",
+     "|`RUN_MIGRATIONS`|否|`true`|是否在启动时自动运行 SQLx 迁移|",
+     "|`DATABASE_MAX_CONNECTIONS` / `DATABASE_MIN_CONNECTIONS`|否|`32` / `4`|PostgreSQL 连接池上下限|",
+     "|`REDIS_URL`|否|空|可选 Redis 读缓存地址；配合后台「启用 Redis 缓存」开关动态生效|",
+     "|`REDIS_NODES`|否|空|逗号分隔的原生 Redis Cluster 初始节点（仅 DB 0）；配合后台「使用 Redis Cluster」开关生效，未保存开关时非空即默认 Cluster|",
+     "|`REDIS_NAMESPACE`|否|空|缓存、队列、锁和鉴权频道的部署前缀；共享 Redis 时必须按面板区分|",
+     "|`JWT_SECRET`|**是**|—|`>= 32` 字节高熵随机签名密钥（启动强校验）|",
+     "|`JWT_TTL_SECONDS`|否|`604800`|JWT 有效期（秒，范围 `300..=2592000`）|",
+     "|`TRUSTED_PROXIES`|否|空|逗号分隔可信反代 CIDR（空则忽略 `X-Forwarded-For`）|",
+     "|`CORS_ALLOWED_ORIGINS`|否|空|逗号分隔额外允许的跨域前端源|",
+     "|`MAX_CONCURRENT_REQUESTS`|否|`1024`|进程级全局最大并发请求数（`GlobalConcurrencyLimitLayer`）|",
+     "|`NODE_REPORT_MAX_CONCURRENCY`|否|`16` (`pool/2`)|节点上报与拉取路由共享并发上限|",
+     "|`HEAVY_QUERY_MAX_CONCURRENCY`|否|`8` (`pool/4`)|后台与订阅重查询共享并发上限|",
+     "|`PASSWORD_HASH_MAX_CONCURRENCY`|否|CPU 核数 (`2..=16`)|Argon2id / Bcrypt `spawn_blocking` 并发信号量上限|",
+     "|`TRAFFIC_DEDUP_RETENTION_HOURS`|否|`24`|`v2_traffic_report_dedup` 幂等键保留小时数（`1..=168`）|",
+     "|`WEB_USER_DIST` / `WEB_ADMIN_DIST`|否|`./web-user/dist` 等|双端前端静态产物目录路径|",
+     "|`RUST_LOG`|否|`info,xboard_core=info,xboard_api=info`|结构化日志过滤级别|"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    425,
+    327,
+    330
+   ],
+   [
+    "replace",
+    425,
+    435,
+    330,
+    338,
+    [
+     "|命令|用途说明|",
+     "|:---|:---|",
+     "|`xboard-cli install --email <e> --password `|执行迁移、创建初始管理员、生成随机节点 `server_token` 与后台安全路径 `secure_path`|",
+     "|`xboard-cli reset-password --email <e> --password `|命令行应急重置指定管理员或用户密码并吊销旧会话|",
+     "|`xboard-cli reset-user`|批量轮换用户订阅 `token` 与 `uuid`|",
+     "|`xboard-cli clear-user`|安全清理长期无套餐、无流量、未登录的不活跃账号（自动跳过有余额/佣金、管理员/客服、有历史订单或佣金流水的账号）|",
+     "|`xboard-cli check-server`|手动触发一次节点离线巡检并发送 Telegram 告警|",
+     "|`xboard-cli migrate-from-v2b`|从旧版 V2Board / Xboard 导出数据包单事务清洗迁移至 PostgreSQL|"
+    ]
+   ],
+   [
+    "equal",
+    435,
+    442,
+    338,
+    345
+   ],
+   [
+    "replace",
+    442,
+    463,
+    345,
+    346,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    464,
+    346,
+    347
+   ],
+   [
+    "delete",
+    464,
+    466,
+    347,
+    347
+   ],
+   [
+    "equal",
+    466,
+    469,
+    347,
+    350
+   ],
+   [
+    "replace",
+    469,
+    474,
+    350,
+    355,
+    [
+     "|工作流|文件路径|触发方式|产出内容|",
+     "|:---|:---|:---|:---|",
+     "|**CI**|.github/workflows/ci.yml|Push / PR (`main`)、手动触发|Rust 静态检查与全工作区测试、PostgreSQL 与 pgvector 集成测试、双端类型检查、构建与单元测试、用户端浏览器测试|",
+     "|**Docker Package**|.github/workflows/docker.yml|Push (`main` / `v*` tag)、PR、手动触发|原生并行构建 `linux/amd64` + `linux/arm64` 多架构镜像并推送至 `ghcr.io/huangming774/rust-xboard`|",
+     "|**Release**|.github/workflows/release.yml|Push `v*` tag、手动触发|自动发布 GitHub Release，附带双架构预编译压缩包与 `SHA256SUMS.txt`|"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    480,
+    355,
+    361
+   ],
+   [
+    "delete",
+    480,
+    482,
+    361,
+    361
+   ],
+   [
+    "equal",
+    482,
+    498,
+    361,
+    377
+   ],
+   [
+    "replace",
+    498,
+    506,
+    377,
+    378,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    508,
+    378,
+    380
+   ],
+   [
+    "replace",
+    508,
+    509,
+    380,
+    381,
+    [
+     "运营报表、节点告警和智能客服的数据库集成测试需要隔离的 PostgreSQL 实例。环境要求和命令见运维回归与智能客服验证。"
+    ]
+   ],
+   [
+    "equal",
+    509,
+    516,
+    381,
+    388
+   ],
+   [
+    "replace",
+    516,
+    528,
+    388,
+    389,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    528,
+    529,
+    389,
+    390
+   ],
+   [
+    "delete",
+    529,
+    531,
+    390,
+    390
+   ],
+   [
+    "equal",
+    531,
+    534,
+    390,
+    393
+   ],
+   [
+    "replace",
+    534,
+    542,
+    393,
+    401,
+    [
+     "- **运营报表、告警渠道与监控口径** · 配置及升级指南",
+     "- **智能客服与知识库混合检索** · 模型配置、索引与费用",
+     "- **运维与检索调试** · 渠道测试、故障时间线与 RAG 排名 · 在另一台主机部署独立监控",
+     "- ⚡ **性能基准与 Rust 重写提升报告**：docs/BENCHMARK.md",
+     "- 📘 **架构设计规范**：docs/REWRITE_SPEC.md",
+     "- 📗 **迭代、安全审计与性能优化清单**：docs/PROGRESS.md",
+     "- 📙 **安全与性能审计报告**：AUDIT_REPORT.md",
+     "- 🧩 **Xboard-Node v1.13 → Xray v26.11.9 补丁**：docs/patches/xboard-node-v1.13-xray-v26.patch"
+    ]
+   ],
+   [
+    "equal",
+    542,
+    543,
+    401,
+    402
+   ],
+   [
+    "replace",
+    543,
+    548,
+    402,
+    403,
+    [
+     " Built with ❤️ in Rust, PostgreSQL & React 19 · Released under the MIT License"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "a64bb94839cf+2": {
+  "fn": "Vlyxir/TinyDB",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "See docs/architecture.md for engine architecture, USP.md for the competitive analysis, and CONTEXT.md for the Phase 1–9 engineering changelog."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    28,
+    5,
+    28
+   ],
+   [
+    "replace",
+    28,
+    39,
+    28,
+    29,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    59,
+    29,
+    49
+   ],
+   [
+    "replace",
+    59,
+    72,
+    49,
+    50,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    76,
+    50,
+    54
+   ],
+   [
+    "replace",
+    76,
+    88,
+    54,
+    66,
+    [
+     "|Command|Description|",
+     "|:---|:---|",
+     "|`.tables`|List all tables in the database|",
+     "|`.schema [table]`|Display `CREATE TABLE`, `VIEW`, and `INDEX` DDL|",
+     "|`.indexes [table]`|List B+ Tree and `FULLTEXT` indexes|",
+     "|`.checkpoint`|Flush dirty pages to disk and checkpoint the WAL|",
+     "|`.stats`|Display page count, WAL size, buffer pool hit ratio, evictions, and disk I/O|",
+     "|`/explain <sql>`|Show cost-based query plan (`[rows=..., cost=...]`, scans, joins)|",
+     "|`/wal`|Inspect WAL status and recovery state|",
+     "|`/create-user` / `/switch-user` / `/alter-user`|Manage embedded RBAC users (`__tdb_users`)|",
+     "|`.help`|Show full REPL command reference|",
+     "|`.exit` / `.quit`|Cleanly checkpoint, remove empty WAL, and exit|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    103,
+    66,
+    81
+   ],
+   [
+    "replace",
+    103,
+    129,
+    81,
+    82,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    133,
+    82,
+    86
+   ],
+   [
+    "replace",
+    133,
+    134,
+    86,
+    87,
+    [
+     "See examples/quickstart.cpp (`./build/release/tdb_quickstart`):"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    148,
+    87,
+    101
+   ],
+   [
+    "replace",
+    148,
+    158,
+    101,
+    111,
+    [
+     "|Workload|Ops|Throughput|p50 Latency|p99 Latency|",
+     "|:---|---:|---:|---:|---:|",
+     "|Sequential Inserts (10k rows, batched)|10,000|**340,184 ops/s**|2.0 µs|20.2 µs|",
+     "|Indexed Point Lookups (PK B+ Tree)|5,000|**359,077 ops/s**|2.6 µs|4.2 µs|",
+     "|Indexed Range Scans (25-row windows)|1,000|**80,559 ops/s**|11.8 µs|19.7 µs|",
+     "|Transactional Point Updates|2,000|**127,073 ops/s**|7.4 µs|25.6 µs|",
+     "|Prepared Inserts (10k rows, batched)|10,000|**225,943 ops/s**|3.5 µs|21.2 µs|",
+     "|Prepared Point Lookups (PK B+ Tree)|5,000|**232,398 ops/s**|4.1 µs|5.8 µs|",
+     "|Prepared Range Scans (25-row windows)|1,000|**72,606 ops/s**|13.4 µs|21.2 µs|",
+     "|Prepared Point Updates|2,000|**81,020 ops/s**|11.8 µs|34.7 µs|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    182,
+    111,
+    135
+   ],
+   [
+    "replace",
+    182,
+    187,
+    135,
+    136,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    195,
+    136,
+    144
+   ],
+   [
+    "replace",
+    195,
+    209,
+    144,
+    145,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    210,
+    145,
+    146
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

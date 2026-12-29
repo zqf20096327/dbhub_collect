@@ -4343,5 +4343,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ff195782ee22": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 原生本地任务看板插件，以 SQLite 存储任务数据",
+   "review": "DSH Taskboard 是 DeepSeek Harness 的插件，在 Harness 中提供原生任务看板页面，用于项目和任务管理。数据存储于本地 SQLite，包含任务、评论、附件、工作流与自动化；Agent 可将验证后的工作提交到 in_review，仅人类通过 UI 或 CLI 可标记为 done。要求 Node.js 22.19+/24，通过 dsh plugin 命令安装并重启 Harness 生效。",
+   "highlights": [
+    "提供七个任务状态（backlog/todo/in_progress/in_review/done/blocked/canceled）与稳定可读键（如 DSH-42）",
+    "提供进程内 Agent 工具 taskboard_*、无头 JSON CLI dsh-taskboard 和打包 Skill manage-taskboard",
+    "原生 overlay Web UI，非 iframe，支持项目、任务、评论、关系、附件与工作流"
+   ],
+   "use_cases": [
+    "在 DeepSeek Harness 环境中对项目和任务进行本地管理",
+    "需要 Agent 提交工作、由人工审核接受为 done 的协作流程",
+    "通过 CLI 或 Skill 以脚本方式操作任务数据"
+   ]
+  },
+  "sha": "ff195782ee22",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3417fd2bcb1b": {
+  "identity": {
+   "one_liner": "本地 MySQL 之上的 PlanetScale HTTP API 模拟代理",
+   "review": "ps-http-sim 是一个非官方工具，作为代理部署在普通 MySQL 数据库前，提供 PlanetScale HTTP API 兼容层，供使用 @planetscale/database（database-js）的应用连接本地数据库调试。项目处于早期开发阶段，README 明确要求不要用于生产环境。认证信息会原样透传给本地 MySQL；无密码数据库需加 -mysql-no-pass 标志但客户端仍须发送非空密码。支持 GitHub Releases 二进制、ghcr.io Docker 镜像和 Go 源码构建。",
+   "highlights": [
+    "在普通 MySQL 数据库前提供 PlanetScale HTTP API 兼容层",
+    "支持二进制下载、Docker 镜像（ghcr.io）及 go install 源码构建",
+    "认证配置原样透传给后端 MySQL，需与普通 MySQL 客户端凭据一致"
+   ],
+   "use_cases": [
+    "使用 @planetscale/database 的应用需要连接本地 MySQL 进行开发测试",
+    "本地模拟 PlanetScale HTTP API 进行联调",
+    "通过 docker-compose 同时启动 MySQL（3306）与模拟器（3900）的环境搭建"
+   ]
+  },
+  "sha": "3417fd2bcb1b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9effbc7e0505": {
+  "identity": {
+   "one_liner": "面向长篇小说的开源 AI 写作与阅读平台，含 Agent 创作、关系网与书城连载",
+   "review": "Chevoink 是一个将 AI 创作与读者阅读放在同一平台的开源项目：作者可用 Agent 生成大纲、细纲与正文，管理人物关系网并发布连载；读者可搜书、追更、听书和评论。技术栈为 React 18 + Vite 前端、Express 4 + Prisma 6 + PostgreSQL 后端，采用 AGPL-3.0 许可，SaaS 形式对外提供需开源服务端代码。支持接入自定义 OpenAI 兼容服务及 LM Studio/Ollama 本地模型。",
+   "highlights": [
+    "提供 Studio/Editor 双视图创作区，Agent 可生成细纲、续写章节、检查连续性并将结果写入作品",
+    "支持内置模型、自定义 OpenAI 兼容服务及 LM Studio/Ollama 本地连接器，可按任务配置模型分工与推理档位",
+    "读者端提供书城搜索、书架跨设备同步、Edge TTS 听书、段落评论与私信；平台覆盖 Web、Windows x64 与 Android 客户端"
+   ],
+   "use_cases": [
+    "长篇小说作者用 Agent 协助构思大纲、续写正文并核对前后文连续性",
+    "管理人物、物品等实体关系并通过星系式关系网梳理设定",
+    "独立部署写作连载社区，或接入本地模型进行离线创作"
+   ]
+  },
+  "sha": "9effbc7e0505",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a668b463463": {
+  "identity": {
+   "one_liner": "基于 SQLite FTS5 与 SQLCipher 的跨平台加密笔记应用",
+   "review": "KillerNotes 是一款运行于 Windows、Linux 与 Android 的笔记应用，以 SQLite 为存储，通过 FTS5 提供全文检索，可用 SQLCipher 对数据库加密，并支持 wikilinks、链接图谱、图片表格及 .knote 文件分享。开发者用 C#/.NET 编写，桌面端界面基于 Avalonia。提供 WinGet、apt/dnf/zypper、AppImage 及 APK 等安装方式。",
+   "highlights": [
+    "提供富文本与 Markdown 编辑，支持图片、表格、清单、代码高亮及 Markdown/HTML 预览",
+    "基于 SQLite FTS5 的即时搜索，支持 tag:/group:/after: 等过滤符、保存搜索与跨笔记查找替换",
+    "支持 SQLCipher 加密数据库、端到端加密同步、版本历史、定期备份与 .knote/.kndb 密码保护分享"
+   ],
+   "use_cases": [
+    "需要在 Windows、Linux 与 Android 间同步加密笔记的用户",
+    "使用 Obsidian 或 Markdown 文件夹并需要导入、全文搜索与导出的技术笔记用户",
+    "需要本地离线记录（录音、草图、语音听写）且数据存储于 SQLite 数据库的场景"
+   ]
+  },
+  "sha": "3a668b463463",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65458faae740": {
+  "identity": {
+   "one_liner": "CloudNativePG 项目官网仓库，基于 Hugo 与 Tailwind 构建并发布站点",
+   "review": "该仓库包含 cloudnative-pg.io 网站的源码，面向参与网站建设与博客写作的贡献者。站点使用 Hugo 框架和 Tailwind CSS 构建，需配合 Node.js 运行，支持本地开发、Docker 容器两种运行方式。注意：文档不在此仓库构建，文档源码位于 operator 仓库的 docs/src，由 cloudnative-pg/docs 仓库构建为 Docusaurus 站点并部署在同一域名下。发布需管理员将 main 分支以 fast-forward 方式合并到 production 分支。",
+   "highlights": [
+    "提供本地与 Docker（gohugoio/hugo 镜像）两种构建运行方式",
+    "通过 hugo new 命令生成作者与博客草稿内容",
+    "CSS 由 Hugo 与 npm run css（Tailwind）两部分共同构建"
+   ],
+   "use_cases": [
+    "为 CloudNativePG 官网撰写和提交博客文章",
+    "修改网站页面与样式并在本地预览",
+    "管理员通过 production 分支发布站点更新"
+   ]
+  },
+  "sha": "65458faae740",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35fe40e16506": {
+  "identity": {
+   "one_liner": "本地文档库与编码会话历史搜索，Rust 单二进制，离线运行",
+   "review": "agent-whisker 是一个本地文档库与编码会话历史的搜索工具，通过 CLI 和只读 MCP 服务器提供检索。它支持中英文及混合查询，内嵌 DuckDB 并完全离线运行，检索结果附带定位符以便回溯原文。适用于需要在本地管理文档并从终端或 MCP 客户端查询个人文档与会话记录的开发者。限制包括：PDF 文本依赖 pdftotext，Office/EPUB/HTML 转换依赖本地 pandoc，扫描版 PDF 需已有文本层。",
+   "highlights": [
+    "提供 CLI 与只读 MCP 服务器两种访问方式，工具调用仅见一致性快照且不能执行任意 SQL",
+    "支持中文、英文及混合查询，含词干还原、标识符拆分（如 parseHTTPResponse 对应 parse_http_response）、简繁变体匹配",
+    "ingest 支持 UTF-8 文本/Markdown，可配合 pdftotext、pandoc、tesseract 读取 PDF、Office、EPUB、HTML 及英文图片 OCR"
+   ],
+   "use_cases": [
+    "在终端或 MCP 客户端中检索本地文档（runbook、项目资料、PDF、Markdown 等）并按定位符阅读原文",
+    "同步并搜索 Claude Code、Codex、pi、DeepSeek Harness 等工具的历史会话记录，含按程序/日期/角色的统计",
+    "为 pi 等编码代理配置只读检索工具，在对话中引用文档与历史会话的原文摘录"
+   ]
+  },
+  "sha": "35fe40e16506",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

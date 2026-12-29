@@ -4287,5 +4287,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a9d5c8300a0d": {
+  "identity": {
+   "one_liner": "开源 Windows 每应用带宽控制工具，通过 WinDivert 实施限速与阻断",
+   "review": "OpenNetLimit 是运行于本地、基于 WinDivert 驱动的 Windows 10/11 带宽控制工具，用 C#/.NET 编写，MIT 许可。它按进程显示实时上下行速率，支持在应用列表中直接输入限速值或一键阻断，流量历史存于本地 SQLite。需管理员权限运行服务，采用自包含 x64 构建（不支持 Arm），安装包未签名，可能被部分杀毒软件标记。",
+   "highlights": [
+    "按应用/进程显示实时上下行速率、打开的连接和滚动图表，限速规则在应用重启后继续生效",
+    "提供整机共享上限、Ask 模式、配额与阈值提醒、按小时/日的历史图表（本地 SQLite 存储）",
+    "支持计划、应用组、按计费连接或指定网络生效的规则、规则导入导出、CLI 客户端及回环 REST API 本地自动化"
+   ],
+   "use_cases": [
+    "限制占用带宽的后台应用或下载，为通话保留网速",
+    "监控热点/计费连接的流量用量并设置配额与提醒",
+    "通过 CLI 或 REST API 将限速规则纳入本地自动化流程"
+   ]
+  },
+  "sha": "a9d5c8300a0d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81ca75088628": {
+  "identity": {
+   "one_liner": "基于 librespot 的开源 Spotify 播放器，含社交收听与本地分析",
+   "review": "bside 是一个在自有电脑上运行的开源 Spotify 播放器，围绕好友收听活动组织音乐库，提供 Listen along 同步收听、Jam 共听、桌面端独立播放（最高无损）、10 段 EQ、基于节奏与调性的播放列表重排、歌词动效及本地 SQLite 收听统计。需要 Spotify Premium；通过 Spotify 内部接口（librespot）工作，非官方且接口可能变化。支持 macOS、Windows、Linux、Docker 与 PWA。",
+   "highlights": [
+    "桌面端可独立播放，最高无损，使用 Soloist（librespot）播放器",
+    "提供 10 段 EQ、BPM/调性 Mix 重排、桌面 AI DJ、歌词动效",
+    "记录好友与本人的全部播放数据，支持导出为 Spotify 链接、M3U8、CSV、JSON"
+   ],
+   "use_cases": [
+    "与好友同步收听、发起多人共听 Jam 或派对点歌场景",
+    "本地记录与统计个人及好友的收听历史并导出",
+    "在桌面端脱离 Spotify 官方应用播放，或部署在家庭服务器 Docker 上"
+   ]
+  },
+  "sha": "81ca75088628",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6166390607be": {
+  "identity": {
+   "one_liner": "自托管健康数据仪表盘，以单个 SQLite 文件存储 Google Health 数据",
+   "review": "Hælan 是一个自托管的家庭健康数据仪表盘，读取 Google Health API 或通过 Android 配套应用读取 Health Connect 数据，将全部历史存入单个 SQLite 文件。每个实例服务一个家庭，各成员有独立账户，无遥测。README 说明代码全部由 AI 编码代理编写，未经安全审计。通过 Docker Compose 安装，默认端口 4235；Google 接入需手动创建 OAuth 客户端。",
+   "highlights": [
+    "提供十个页面展示睡眠、活动、恢复、体重、营养等数据，每项读数对照使用者自身历史基线给出描述",
+    "所有抓取数据按原样存入一个 SQLite 文件，新实例可回取最近一年分钟级数据和最多五年日级数据",
+    "提供 21 个只读 MCP 工具供 AI 代理查询数据，通过有期限（30/90/365 天）的令牌连接"
+   ],
+   "use_cases": [
+    "家庭多个成员在同一实例上各自查看和管理自己的健康数据历史",
+    "通过 Android 应用读取 Health Connect 数据，无需 Google Cloud 项目",
+    "需要保留历史数据且不依赖 Google 长期提供原始数据的自托管场景"
+   ]
+  },
+  "sha": "6166390607be",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8dec2996cdc9": {
+  "identity": {
+   "one_liner": "用 Rattle 语言做形式化验证、读写 SQLite 文件的嵌入式 SQL 数据库引擎",
+   "review": "RattleSQL 是用 Rattle 语言编写、以数学证明验证关键规则的 SQLite 替代引擎，针对嵌入式数据库使用者。它可读取 SQLite 文件副本并应答查询，提交顺序的崩溃回滚性质在 Linux 磁盘模型上得到证明。项目处于开发阶段：写入、崩溃恢复与文件共享仅为触及一次性文件的原型；运行要求 Linux x86-64 且支持 AVX2。",
+   "highlights": [
+    "可读取 SQLite 文件副本并应答查询，最新版本支持无其他进程打开的文件",
+    "写入顺序保证留下旧数据、新数据或撤销所需信息，该性质在 Linux 磁盘模型上经证明",
+    "通过 pip 安装提供 Python 接口，另提供面向命令行、C 和 Node.js 的 SDK"
+   ],
+   "use_cases": [
+    "在 Linux x86-64（AVX2）环境中以 Python 读取并查询既有 SQLite 数据库副本",
+    "需要引擎核心规则经形式化证明的嵌入式数据库实验场景",
+    "对 SQLite 查询结果存疑时进行交叉验证（项目设有反馈渠道）"
+   ]
+  },
+  "sha": "8dec2996cdc9",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe3994c5742a": {
+  "identity": {
+   "one_liner": "基于单 SQLite 文件的 AI 代理长期记忆，存取零 LLM 调用、零依赖",
+   "review": "agent-longterm-context（ALC）将代理对话历史以追加方式存入本地 SQLite 文件，做词汇检索，其上维护一个由 ADD/UPDATE/CONFIRM 等原子操作更新的“当前理解状态”，并区分用户确认项与代理推断项。以 stdio MCP 服务器或 CLI 运行，依赖 Node 22 内置 node:sqlite，无需 npm 安装。README 给出的基准分数为作者自测结果。",
+   "highlights": [
+    "存储消息时不调用 LLM、不生成嵌入，消息直接写入 SQLite 行与全文索引",
+    "以 MCP 服务器（stdio）、CLI 和 UserPromptSubmit 钩子三种方式运行，零 npm 依赖、无需 API key",
+    "raw history 仅追加、状态变更带版本记录，可重建任意历史状态，确认与推断条目分开保存"
+   ],
+   "use_cases": [
+    "为 Claude Code 等编码代理提供跨会话记忆（含自动召回钩子）",
+    "需要长期记住用户指令和偏好、且不希望在存储阶段产生 LLM/嵌入调用的代理应用",
+    "通过 Docker 运行以在容器环境中接入 MCP 客户端"
+   ]
+  },
+  "sha": "fe3994c5742a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

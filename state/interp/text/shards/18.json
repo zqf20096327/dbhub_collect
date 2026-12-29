@@ -3942,5 +3942,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2c196c6fb954": {
+  "identity": {
+   "one_liner": "让多个编码 Agent 通过本地 SQLite 文件互发消息的 Bash 工具",
+   "review": "agmsg 用一个共享的 WAL 模式 SQLite 文件作为消息存储，让 Claude Code、Codex、Gemini、Copilot 等 Agent 通过各自的 hook 或 Monitor 读取收件箱、用 send.sh 追加消息行，实现跨工具的会话协作。实现仅依赖 bash 与 sqlite3，无需常驻进程；消息历史持久化，可用 history.sh 回放。Windows 上需经 Git Bash 运行脚本。",
+   "highlights": [
+    "基于共享 WAL 模式 SQLite 文件传递消息，基础功能无需守护进程、socket 或网络",
+    "支持 Claude Code、Codex、Gemini、Copilot 等多种 Agent，按各自支持的投递方式送达",
+    "消息历史持久化在数据库中，可通过 history.sh 将旧房间回放给新 Agent"
+   ],
+   "use_cases": [
+    "让不同工具的 Agent 会话互相协作，如一个 Agent 请求另一个做代码评审",
+    "同一工具的多个会话组成团队，实时接力交换状态",
+    "会话结束后回放历史消息，供新 Agent 接续上下文"
+   ]
+  },
+  "sha": "2c196c6fb954",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "725ab5445bb4": {
+  "identity": {
+   "one_liner": "进程内 C++23 JIT 分析型 SQL 引擎，基于 FTLC/warpcc 编译查询",
+   "review": "WarpDB 是嵌入进程运行的 OLAP SQL 引擎，将 SQL 查询与内联 C++23 UDF/UDAF 编译为本地代码执行，编译可走 warpcc/FTLC，缺失时自动回退到 clang++ 或 g++。读取 Parquet、CSV、JSON/NDJSON、Delta Lake、Iceberg 及 s3:// 远程源，提供 Python、CLI、ADBC、Rust、Node.js 接口与 pgwire v3 服务端。许可为 MITNC-1.0（source-available），安装需从源码 make 构建。",
+   "highlights": [
+    "提供零磁盘进程内 JIT 编译（libwarpcc W^X 加载），并支持 ftlc/warpcc/clang++/g++ 多级回退",
+    "支持内联 C++23 UDF/UDAF 编译进扫描循环，checked 策略下通过 AST 门与预检查拒绝 system、文件/套接字 I/O、内联 asm 等 45 类模式",
+    "可经 warpdb compile 生成约 100 KB 的独立原生可执行文件，并支持 --emit-cpp 输出生成的 C++23 源码"
+   ],
+   "use_cases": [
+    "对 Parquet/CSV/Delta/Iceberg 等数据源执行 SQL 分析查询（含 22 条 TPC-H 查询的验证场景）",
+    "在 SQL 中内联 C++23 自定义标量/聚合函数而无需 FFI 边界",
+    "带过滤条件的 SIMD 向量 Top-K 检索（vec_cosine/vec_l2/vec_dot）"
+   ]
+  },
+  "sha": "725ab5445bb4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d797b61c87a8": {
+  "identity": {
+   "one_liner": "自托管积木库存管理应用，纯 Python 标准库 + SQLite (WAL) 实现本地化仓储",
+   "review": "Brickin 是一个品牌中立的自托管积木与套装库存管理应用，适用于个人或小型团队管理多品牌零件、套装、缺失件、借出与估值。后端仅依赖 Python 3.10+ 标准库，数据存于单文件 SQLite（WAL 模式），前端为零构建的原生 ES 模块。支持 LDraw/Studio 模型文件的 BOM 检查与 WebGL 3D 预览、QR/条码标签打印、可选对接 BrickLink/Rebrickable/Brickset 等外部目录 API，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "零第三方运行时依赖：后端纯 Python 3.10+ 标准库，前端为原生浏览器 ES 模块",
+    "支持导入 LDraw（.ldr/.mpd/.dat）与 BrickLink Studio（.io）文件，提供 BOM 检查与 WebGL 3D 模型预览",
+    "单文件 SQLite（WAL 模式）存储，支持在线备份/恢复，并可切换单用户与多用户仓库级 RBAC 模式"
+   ],
+   "use_cases": [
+    "管理多品牌积木零件、套装、缺失件与借出的本地库存",
+    "导入 LDraw/Studio MOC 文件并用现有零件清单核对搭建可行性",
+    "生成并打印带 QR/条码的收纳盒标签，或通过 Docker 部署多仓库多用户环境"
+   ]
+  },
+  "sha": "d797b61c87a8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54ca1886ed92": {
+  "identity": {
+   "one_liner": "面向开发者的实时聊天应用，用 Socket.io 实现主题房间、在线状态与消息同步",
+   "review": "DevChat 是一个全栈实时聊天项目，前端用 React 19 + Vite，后端用 Node.js/Express 配合 Socket.io 处理消息、在线状态和输入提示，数据存于自动创建的 SQLite 数据库。支持 JWT 认证、消息引用回复、emoji 反应、语音消息和 Web Push 通知。适合学习 Socket.io 实时通信的开发者，也欢迎社区以 good first issue 方式参与贡献。",
+   "highlights": [
+    "REST 处理登录、房间列表与历史记录，Socket.io 处理实时消息、进出房间与输入状态，SQLite 数据库在启动时自动创建并预置主题房间",
+    "后端在内存中按房间统计每用户的连接数维护在线状态，多标签页场景下关闭单个标签不掉线；Socket.io 握手校验 JWT，无有效令牌的连接被拒绝",
+    "后端集成测试用 Node 原生 node:test 运行器与 socket.io-client，覆盖注册登录、双客户端同房收发消息、在线状态、无令牌连接拒绝等流程"
+   ],
+   "use_cases": [
+    "学习 Socket.io 实时通信机制（房间、在线状态、客户端间状态同步）的实践参考",
+    "部署给开发者社区使用，支持主题房间聊天、历史记录、语音消息与离线推送通知",
+    "作为 open source 项目的首个 PR 入门，仓库维护 good first issue 标签的任务列表"
+   ]
+  },
+  "sha": "54ca1886ed92",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a755e00b3a1": {
+  "identity": {
+   "one_liner": "单二进制 Rust 自托管 CI/CD 服务器，出站连接的 runner 与 React Web UI",
+   "review": "Flowgrid 是一个用 Rust 编写的自托管 CI/CD 服务器与 runner，处于预发布阶段。服务器与 runner 是同一二进制的子命令，数据存于单个 SQLite 文件，步骤在 Docker 容器中运行，runner 通过出站 https 从服务器获取任务。支持 GitHub App、Bitbucket Cloud、OIDC 登录、按步加密 secrets、哈希链审计日志及 Jenkins 迁移助手。项目注明尚未在真实 GitHub App 等环境验证过。",
+   "highlights": [
+    "单一静态 Rust 二进制同时提供 server 与 runner 子命令，服务器镜像为 distroless、非 root 并内置 Web UI",
+    "runner 仅发起出站 https 连接，步骤在独立 Docker 容器运行；webhook 需签名且服务器自行拉取 refs，fork PR 记录为跳过不执行",
+    "提供哈希链审计日志、按步写入加密 secrets、OpenID Connect SSO、Prometheus /metrics、OpenSearch 日志转发和只读的 Jenkins 迁移分析"
+   ],
+   "use_cases": [
+    "需要在自有主机上运行 CI/CD，并希望 runner 位于内网、仅出站连接服务器的团队",
+    "需将 Jenkins 任务迁移到新流水线的团队，可先用迁移助手生成 .flowgrid.yml 草稿",
+    "需要审计日志、SSO 和按项目角色（viewer/operator/maintainer）访问控制的组织"
+   ]
+  },
+  "sha": "4a755e00b3a1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34a0dc99aada": {
+  "identity": {
+   "one_liner": "基于 MapLibre 3D 地球与 ECharts 的地理空间指挥中心全栈模板",
+   "review": "这是一个全栈地理数据可视化模板，前端用 React 19 + MapLibre GL 6 渲染 3D 地球与分层下钻地图，后端为 Express 5 加 Node 内置 node:sqlite 的便携式数据库，首次启动自动建库并填充示例数据。模板预置印尼 38 省及 514 县坐标查询，适合需要快速搭建此类指挥中心界面的开发者克隆后替换自有数据使用。",
+   "highlights": [
+    "支持 MapLibre GL 6 的 3D 地球视图、三种底图切换、省级 GeoJSON 分级热力图及自定义 WebGL2 3D 流向弧线图层",
+    "提供国家→省→县→野外站点四级下钻与 ECharts 同比柱状图、可搜索目录等指挥 HUD 组件",
+    "后端基于 Express 5 与 node:sqlite 免编译免外部数据库，内置限流、CORS、输入校验及可选 HMAC 网关认证"
+   ],
+   "use_cases": [
+    "需要 3D 地图与数据看板结合的地理空间监控界面原型",
+    "以克隆-替换数据方式快速搭建地区级项目/资金分布展示",
+    "作为 pnpm monorepo 下 React+Express+SQLite 全栈项目的基础脚手架"
+   ]
+  },
+  "sha": "34a0dc99aada",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

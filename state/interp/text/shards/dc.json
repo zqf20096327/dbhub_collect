@@ -3925,5 +3925,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "afcb9298e040": {
+  "identity": {
+   "one_liner": "单二进制 Rust 本地搜索引擎兼 MCP 服务器，支持 BM25、向量与混合检索",
+   "review": "XERJ 是一个本地优先的 AI 搜索引擎与 MCP 服务器，将代码、文档、日志、JSONL/CSV、PDF 索引为全文与向量检索，提供 Elasticsearch 兼容 API、/_memory 代理记忆及可选的 Query-1.5 事实问答模型（仅发布二进制含，源码不含），面向 Claude Code、Cursor 等 MCP 客户端。Apache-2.0 许可，无需云端注册或外部 API 密钥。",
+   "highlights": [
+    "单个 Rust 静态二进制，支持 Linux/macOS/Windows，无 Docker 与 JVM 依赖，冷启动 54–71 ms",
+    "支持 BM25 全文、HNSW 向量与混合检索，内置离线嵌入模型 all-MiniLM-L6-v2，autoindex 覆盖 36 种代码语言及 Markdown、SQL、PDF 等格式",
+    "提供 Elasticsearch 兼容 API 与 /_memory、/_facts 端点；Query-1/1.5 模型仅在发布二进制中提供，训练与评估数据未公开"
+   ],
+   "use_cases": [
+    "为编码代理提供本地 MCP 搜索与代理记忆，配合 Claude Code、Cursor 等 MCP 客户端使用",
+    "作为 Elasticsearch 兼容的本地检索后端，用于代码搜索、日志分析与本地 RAG",
+    "基于本地存储事实的离线问答，通过 /_facts API 或 xerj_facts_ask MCP 工具调用"
+   ]
+  },
+  "sha": "afcb9298e040",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d062fd44a85c": {
+  "identity": {
+   "one_liner": "通过 HTTPS 将云端 AI 网页客户端桥接到本地仓库的远程 MCP 网关",
+   "review": "GemBridge 是一个运行于本地 Python 3.11+ 的 MCP 网关，通过 HTTPS 的 /mcp 端点（经 Tailscale Funnel、cloudflared 或自建反向代理）向 Gemini Web、Claude Web 等云端客户端提供本地工作区访问，并以 stdio 桥接 Antigravity、Cursor 等 IDE。采用 OAuth 2.1 加两分钟一次性配对码认证，提供 power/standard/readonly 三种权限档位、变更前快照与回滚、32 模式密钥脱敏。核心依赖为 starlette 与 uvicorn，可用 uvx gembridge up 启动，控制台 /ui 仅监听本地回环地址。",
+   "highlights": [
+    "提供原生远程 MCP 端点（/mcp 与只读 /mcp/ro），支持 OAuth 2.1、PKCE S256 与两分钟一次性配对码认证",
+    "内置 power/standard/readonly 三档权限配置（分别含 24/22/15 个工具），支持变更前快照、一键 diff 回滚与 32 模式密钥脱敏",
+    "提供统一 MCP Hub，可聚合本地 stdio 服务器与远程 HTTP MCP，并含 5 工具的本地 IDE stdio 桥接与回环地址 /ui 控制台"
+   ],
+   "use_cases": [
+    "让 Gemini Web、Claude Web 等云端网页客户端通过自定义连接器读取并操作本地代码仓库",
+    "为 Cursor、Claude Code、Codex CLI 等 IDE 与 CLI 工具提供本地 stdio MCP 桥接",
+    "在多台设备间通过 Tailscale 或局域网聚合 MCP 服务器，或以 --hub-only 模式运行纯路由器"
+   ]
+  },
+  "sha": "d062fd44a85c",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d20bc178ab17": {
+  "identity": {
+   "one_liner": "基于 Sequelize 直连 Magento 2 数据库的 Node.js ORM 与微服务数据访问层",
+   "review": "NodeJento 是一个 Node.js 服务，通过 Sequelize ORM 直接读取 Magento 2 的 MySQL/MariaDB/Postgres 数据库，无需调用 Magento 的 PHP 框架即可获取产品、分类等数据，并提供额外的 API 接口。安装仅需在 Magento 根目录执行 npm install 即可，也支持结合 Express/Fastify 构建微服务或部署到 AWS Lambda。适合需要绕过 PHP 栈、用 JavaScript 直接访问 Magento 数据的开发者。",
+   "highlights": [
+    "通过 Sequelize ORM 直连 Magento 2 数据库，支持 MySQL、MariaDB 和 Postgres，无需编写 SQL 即可查询",
+    "提供产品、分类等数据的 API 访问层，支持 eager loading（include 关联加载）和 separate 查询拆分优化",
+    "支持与 Knex.js 配合执行原生 SQL，并可结合 Express/Fastify 构建微服务或部署到 AWS Lambda"
+   ],
+   "use_cases": [
+    "为 Magento 2/Adobe Commerce 商店构建 Node.js 微服务，直接从数据库读取产品与分类数据",
+    "在 AWS Lambda 或 ELB/API Gateway 场景下以 Serverless 方式处理来自 Magento 数据库的请求",
+    "需要在 Node.js 环境中绕过 PHP 框架、用 ORM 模型或 Knex 查询访问 Magento 数据表的集成开发"
+   ]
+  },
+  "sha": "d20bc178ab17",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba3a4d2ff808": {
+  "identity": {
+   "one_liner": "以 AI Harness 为基座的企业级 TypeScript 全栈模板",
+   "review": "Verluma 是一个基于 React 19 与 Fastify 5 的全栈 monorepo 模板，面向需要在现有权限、审计体系下接入 AI 辅助开发与 AI 助手的团队。它通过 context/verify 工具链、Oxlint 架构规则和跨模块回归测试约束 AI 生成的代码，并按业务领域分层组织；提供免 Docker 轻量模式与 Docker 完整环境两种启动方式，MIT 协议。",
+   "highlights": [
+    "提供 context、verify、agent:eval 工具链，为编码助手关联源码上下文、约束依赖方向并确定回归测试范围",
+    "内置 Better Auth 认证、Cedar 策略授权、审计日志、S3 文件直传与 SSE 通知，业务功能可经 oRPC 或 REST 接入 AI 助手",
+    "支持 verluma.lock 基线管理，派生工程可逐项比对并采纳上游修复；pnpm dev:lite 可免 Docker 启动"
+   ],
+   "use_cases": [
+    "基于现有权限和审计体系为业务系统接入经用户确认的 AI 助手",
+    "搭建带管理台、认证授权和可选模块（审批、导入导出、PDF 打印）的企业业务系统",
+    "需要架构约束与回归验证降低 AI 辅助开发引入回归风险的团队项目"
+   ]
+  },
+  "sha": "ba3a4d2ff808",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86e993de33ea": {
+  "identity": {
+   "one_liner": "零依赖、编译器验证的反编译匹配知识库，含 MCP 服务与气隙验证农场",
+   "review": "odl 是一个面向游戏/二进制反编译社区的 Python 标准库知识库与工具集：内置 313 条经真实工具链编译验证的 A/B 探针、26 个编译器矩阵、PDB 结构布局比对与 C++ 头生成、中间件符号配对，以及 REST API 和 MCP 服务。其架构保证目标汇编不离开本机，符号库为只读 SQLite。依赖 Python 3.10+，从 PyPI 安装。",
+   "highlights": [
+    "纯 Python 标准库（3.10+）+ SQLite WAL 实现，无外部运行时依赖",
+    "提供 26 个在线编译器、313 条清洁室编译验证探针，支持 odl fingerprint/bisect/prove 等 CLI 与 Streamable HTTP MCP 服务",
+    "4 容器气隙验证农场（web/API/MCP、relay、两个无网络编译器沙箱），目标二进制字节与零售反汇编不上传"
+   ],
+   "use_cases": [
+    "为游戏反编译项目匹配编译器版本与优化标志",
+    "跨 PC/主机项目比对 PDB 结构布局并生成 C++ 头文件",
+    "匹配 Gamebryo、Havok、libultra 等跨项目中间件符号"
+   ]
+  },
+  "sha": "86e993de33ea",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

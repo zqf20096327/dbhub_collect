@@ -4533,5 +4533,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c31b833df075": {
+  "identity": {
+   "one_liner": "PostgreSQL 查询性能监控扩展，基于 pg_stat_statements 机制按时间桶聚合统计",
+   "review": "pg_stat_monitor 是 Percona 开发的 PostgreSQL 查询性能监控扩展，基于 pg_stat_statements 开发。它将统计数据存入可配置的时间桶，支持多维度分组、记录实际查询参数和执行计划，并提供直方图函数。需通过 shared_preload_libraries 预加载并重启实例，占用额外共享内存；支持 PostgreSQL 14 及以上版本。",
+   "highlights": [
+    "按可配置时间桶聚合统计，支持时间间隔和多维度分组查询",
+    "可捕获查询的实际参数值及其执行计划",
+    "提供直方图函数，可在 psql 中查看时间/调用数据直方图"
+   ],
+   "use_cases": [
+    "按时间窗口分析查询性能以定位性能问题",
+    "需要查看查询实际参数和执行计划进行调试调优",
+    "识别访问特定表的所有查询"
+   ]
+  },
+  "sha": "c31b833df075",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b1a5a2b1929": {
+  "identity": {
+   "one_liner": "基于MyBatis的ORM框架，提供链式DSL与跨数据库兼容能力。",
+   "review": "Xbatis是在MyBatis之上封装的ORM框架，面向Java开发者，强调少写SQL、链式DSL与跨数据库兼容。它提供QueryChain/InsertChain等链式API、单一BasicMapper模式、注解套件（逻辑删除、多租户、乐观锁）及动态数据源路由，支持Spring Boot与Solon集成，通过starter依赖引入。",
+   "highlights": [
+    "提供QueryChain、InsertChain、UpdateChain、DeleteChain等链式API用于构建查询、批量操作及RETURNING子句",
+    "内置@LogicDelete、@TenantId、@Version等注解，支持逻辑删除、多租户字段填充与乐观锁",
+    "支持单一BasicMapper模式、数据库函数库、动态数据源路由及按数据库定制的分页处理器"
+   ],
+   "use_cases": [
+    "Spring Boot或Solon项目中需要基于MyBatis进行实体映射与CRUD操作的Java应用",
+    "需要逻辑删除、多租户、乐观锁等常见企业特性的数据访问层",
+    "需要运行时切换数据源或适配多种数据库方言的场景"
+   ]
+  },
+  "sha": "2b1a5a2b1929",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f18e23d4275f": {
+  "identity": {
+   "one_liner": "用 Blood 编写的 HTTP/1.1 压测与基准工具，支持 GPU 仪表盘和 SQLite 历史",
+   "review": "Bloodforge 是一个用 Blood 语言（0.0.23）编写的 HTTP/1.1 负载测试工具，用于测量吞吐、延迟与错误率。它支持闭环/开环/分段开环三种负载模型，运行结果写入本地 SQLite 历史并可 diff、导出，支持设置 p95/p99/错误率阈值以获取退出码。仅支持纯 HTTP（含重定向目标，HTTPS 重定向被阻止），实验状态，编译器为 pre-alpha，测试平台为 Windows x64。",
+   "highlights": [
+    "提供闭环、开环与分段开环三种负载模型，速率上限 1,000,000 请求/秒，时长上限 24 小时",
+    "提供 --dry-run 确定性模拟模式，使用 mock 传输与虚拟时钟，可指定种子复现结果",
+    "运行记录存入本地 SQLite，支持 history/diff/export（json|md|csv|html），桌面渲染使用 Direct3D 12"
+   ],
+   "use_cases": [
+    "对本地测试夹具或获得明确授权的服务进行吞吐、延迟与错误率测量",
+    "在 CI 中以延迟/错误率阈值退出码作为流水线门禁",
+    "用分段 JSON 配置模拟爬升、峰值、恢复、空闲等负载曲线并离线回放（虚拟时间）"
+   ]
+  },
+  "sha": "f18e23d4275f",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "25ec41d9cb24": {
+  "identity": {
+   "one_liner": "Rust 多数据库 SQL 查询构建器，链式调用编译为带绑定参数的 SQL",
+   "review": "Kiseri 是一个面向 Rust 的 SQL 查询构建库，支持 SQLite、Postgres、MySQL、MariaDB、SQL Server、ClickHouse 等 9 种数据库。开发者通过链式方法构建查询，库将其编译为确切 SQL 与绑定参数后执行。项目处于早期开发阶段（v0.10.0），1.0 前不保证向后兼容，更新前需阅读发布说明。",
+   "highlights": [
+    "同一 API 链式调用可编译为 SQLite、Postgres、MySQL、MariaDB、DuckDB、SQL Server、ClickHouse 等数据库的 SQL，值始终绑定、标识符始终加引号",
+    "核心与 SQLite、Turso、DuckDB 驱动不依赖异步运行时；Postgres 驱动支持 tokio 或 smol；libSQL、MySQL、SQL Server、ClickHouse 驱动基于 tokio",
+    "包含 schema 构建器、基于 SQL 或 Rust 的迁移工具，以及终端 CLI 命令"
+   ],
+   "use_cases": [
+    "需要在同一 Rust 代码库中操作多种数据库的查询构建",
+    "希望构建时看到确切 SQL 与参数、显式控制原始 SQL 的项目",
+    "需要 schema 构建与迁移管理（含回滚批次、编译期嵌入迁移）的数据库应用"
+   ]
+  },
+  "sha": "25ec41d9cb24",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c29993353267": {
+  "identity": {
+   "one_liner": "在 Tidbyt/Tronbyt 屏上显示 Eight Sleep Pod 温度设定的 Node.js 守护程序",
+   "review": "该项目是一个 Node.js 守护程序，读取 Eight Sleep Pod 云端接口（沿用 pyEight 的非官方端点），将各侧目标温控等级（−10 到 +10）和卧室室温渲染成 64×32 像素画面，通过 Tidbyt/Tronbyt API 发布；两侧关闭时自动删除安装以恢复时钟轮播。需要 Eight Sleep 账号登录和显示器 API 凭证，支持可选的 HomePod mini 室温来源与 systemd 部署，MIT 许可。",
+   "highlights": [
+    "默认每 60 秒轮询 Eight Sleep 云端数据，按两侧等级渲染共享/分离画面，室温以华氏整数显示在页眉",
+    "支持离线预览（mock 场景 PNG）、无损 WebP 帧、单次推送与常驻守护，双区关闭时自动删除安装",
+    "可通过 Tailscale + Apple 捷径接收 HomePod mini 室温样本，20 分钟内优先使用；含 systemd 加固单元"
+   ],
+   "use_cases": [
+    "拥有 Eight Sleep Pod 与 Tidbyt/Tronbyt 显示器的家庭，想在卧室时钟上查看温控设定与室温",
+    "需要守候式定时发布并在 Pod 停用后自动还原本地时钟轮播的场景",
+    "想以 HomePod mini 作为更近的室温来源，并通过 Apple 家庭自动化与 Tailscale 推送数据的用户"
+   ]
+  },
+  "sha": "c29993353267",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

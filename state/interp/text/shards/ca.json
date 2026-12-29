@@ -4344,5 +4344,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "12342ddb6c34": {
+  "identity": {
+   "one_liner": "将 Ubuntu、Apache、MySQL、PHP 集成于单一容器的 Docker LAMP 镜像",
+   "review": "这是一个打包 Apache、MySQL、PHP 于一个 Docker 容器的镜像，供本地运行 PHP 应用的开发者使用。应用代码通过 bind mount 挂载到容器 /app，数据库存放在 Docker 管理的卷中。镜像基于 Ubuntu 22.04–26.10，提供 PHP 8.3–8.6 版本与 MySQL 9.7.4 LTS，内置 Composer 与 Adminer，容器以 UID 1000 非 root 账户运行。PHP 8.6 镜像暂不含 Xdebug。",
+   "highlights": [
+    "提供 PHP 8.3 至 8.6 多版本标签，全部包含 MySQL 9.7.4 LTS，支持 amd64 与 arm64 架构",
+    "内置 Composer 2.11.4 与 Adminer 6.3.4（数据库管理页面位于 /adminer/），包含 gd、intl、bcmath、exif、soap、sodium、zip 等 PHP 扩展",
+    "容器以 1000:1000 的普通用户运行，支持健康检查（docker ps 显示 healthy）、Docker Compose 示例与 Dockerfile 打包方式"
+   ],
+   "use_cases": [
+    "本地开发与运行 PHP 网站或应用，代码目录挂载实时生效",
+    "运行 WordPress、Concrete CMS 等需要特定 PHP 扩展的常见应用",
+    "通过 Dockerfile 将 PHP 代码打包进镜像以部署应用"
+   ]
+  },
+  "sha": "12342ddb6c34",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5db60f3e0123": {
+  "identity": {
+   "one_liner": "基于 Baileys 的 WhatsApp 群聊机器人，内置个性化 AI 对话、游戏与 UruCoins 经济系统",
+   "review": "ClaudIA 是为乌拉圭一个 WhatsApp 朋友群定制的聊天机器人，由 JavaScript/Node.js 实现，基于 SawBot-MD（其又源自 GataBot-MD）。它支持 rioplatense 风格的 AI 对话（Gemini 多模型级联，Groq、OpenRouter、NVIDIA、Cerebras 备援）、语音消息、群记忆、游戏、赌场与 UruCoins 经济系统（职业、企业、银行、选举）。搜索功能需 Gemini 付费计划。",
+   "highlights": [
+    "AI 对话使用多个 Gemini 模型级联，并以 Groq、OpenRouter、NVIDIA、Cerebras 作为备援；请求通过 JSON 输出处理",
+    "内置游戏（问答、 hangman、 tic-tac-toe、四子棋等）与 UruCoins 赌场（轮盘、老虎机、二十一点、德州扑克等）",
+    "经济系统包含职业、企业、中央银行（含定期存款、贷款）、市长选举及群迁移命令（.importstats、.importartodo 等）"
+   ],
+   "use_cases": [
+    "需要个性化 AI 对话、语音回复和 Google 搜索验证的 WhatsApp 群组",
+    "希望为成员提供游戏、赌场、经济系统等娱乐互动的社群",
+    "面向乌拉圭/rioplatense 西班牙语使用者，按群组定制命令与开关的社区机器人"
+   ]
+  },
+  "sha": "5db60f3e0123",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a9390cd1663": {
+  "identity": {
+   "one_liner": "TiDB 分区表历史分区清理与预创建的 Go 单体管理平台，直连 TiDB 元数据生成并执行分区 DDL。",
+   "review": "这是一个面向 TiDB 运维人员的分区管理平台，用 Go 编写并内嵌原生 JS SPA 前端。它将分区删除与预创建拆分为两个功能：删除基于保留策略读取 TiDB 元数据生成 DROP PARTITION 计划，预创建扫描 RANGE/RANGE COLUMNS 时间分区表并补齐缺失分区。两者均需人工确认，执行前比对快照哈希并获取集群锁，提供执行与审计日志。支持 RBAC 三种角色与每日定时任务。",
+   "highlights": [
+    "基于 TiDB 元数据解析分区边界生成 DROP/ADD/REORGANIZE PARTITION SQL，前端不提交任意 SQL，DDL 由后端校验标识符后生成",
+    "执行前重新读取元数据并对比 snapshot_hash，分区变化时计划置为 expired；通过 TiDB 租约锁 cluster_lock 防止并发重复执行",
+    "支持 admin/operator/viewer 三角色 RBAC、dry_run/approve/auto 三种定时模式、双人复核开关（PRECREATE_REQUIRE_SECOND_REVIEW）"
+   ],
+   "use_cases": [
+    "按保留策略定时清理 RANGE / RANGE COLUMNS 时间分区表的过期历史分区（日/周/月粒度，整型 epoch 亦支持）",
+    "为时间分区表按目标日期批量补齐缺失分区，无 MAXVALUE 时用 ADD PARTITION，空 MAXVALUE 时用 REORGANIZE PARTITION（TiDB v7.0+）",
+    "需要对分区 DDL 操作留存执行日志与审计日志、并分权限管控生成/确认流程的团队环境"
+   ]
+  },
+  "sha": "0a9390cd1663",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

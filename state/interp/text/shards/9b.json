@@ -4006,5 +4006,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "be21a723d2c8": {
+  "identity": {
+   "one_liner": "本机索引桌面聊天客户端 4.x 记录并通过 MCP 提供检索的开源工具",
+   "review": "ChatVault MCP 是一个非官方开源工具（GPL-3.0），用本机密钥读取桌面聊天客户端 4.x 的本地 SQLCipher 4 数据库，同步为可读副本后在本机完成索引与搜索，通过 MCP、REST 或命令行供 Claude、Codex、Cursor 等 Agent 查询聊天记录、图片、语音与收藏等。主要支持 macOS，Windows/Linux 处于测试阶段；默认只读、不注入客户端，发送消息需单独开启。",
+   "highlights": [
+    "本机读取 SQLCipher 4 数据库并建立索引，无遥测，默认只读，不修改客户端与原始数据",
+    "提供 50 个 MCP 工具（--core-only 为 40 个），支持全局搜索、语义搜索、上下文查看、导出及 REST API",
+    "包含防提示词注入、隐藏名单、脱敏、多账号隔离等隐私相关功能，支持 stdio/HTTP/SSE 接入"
+   ],
+   "use_cases": [
+    "让接入 MCP 的 AI Agent 搜索聊天原话、汇总未读、整理群聊结论和待办",
+    "对本地缓存的图片、语音、PDF 等媒体做文字识别、转写与导出",
+    "生成 HTML 日报/人物画像报告，或导出为 Obsidian、CSV、JSONL 用于归档"
+   ]
+  },
+  "sha": "be21a723d2c8",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4599ee5bfd5": {
+  "identity": {
+   "one_liner": "纯 C 零依赖嵌入式列式分析引擎，列分析与图遍历共享同一执行 DAG。",
+   "review": "Rayforce 是用纯 C 编写的嵌入式分析引擎，列式查询与图遍历在同一个操作 DAG 中构建，经多轮优化后编译为 morsel 驱动的字节码执行。提供 Rayfall Lisp 式查询语言与 C API，可通过 make 编译为静态库或动态库嵌入宿主程序，无 malloc，自带 buddy 分配器。Linux x86-64 预编译包要求 glibc 2.38+，旧系统需从源码构建。",
+   "highlights": [
+    "提供惰性操作 DAG、多轮优化器和执行期编译为字节码的 morsel 并行执行；支持 BFS、Dijkstra、A*、PageRank、Louvain 等图算法及多度量 HNSW 向量检索",
+    "零外部依赖，仅需 libc/libm/pthreads，可通过 make lib/shared 构建为静态或共享库嵌入使用，并支持 Rayfall REPL 与 CSV/mmap 列式存储",
+    "内存全部由内置 buddy 分配器与线程本地 arena 管理，值采用 COW 引用计数，不用系统分配器"
+   ],
+   "use_cases": [
+    "需要将分析查询能力嵌入 C/C++ 应用、经 C API 构建并执行查询计划的场景",
+    "金融行情等时序与市场数据的列式分析处理",
+    "需要图遍历（最短路径、PageRank、社区发现）或向量相似度检索与查询过滤结合的分析任务"
+   ]
+  },
+  "sha": "e4599ee5bfd5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7fb1b45b9350": {
+  "identity": {
+   "one_liner": "Windows 本地快速启动器，Rust + CPUI 软件渲染 + SQLite 存储",
+   "review": "Raptim 是运行于 Windows 的本地应用启动器，用于集中管理程序、文件、文件夹、网页、Steam 链接和 42 项系统功能。使用 Rust、vendored CPUI 0.4.0 纯 CPU 软件渲染与内嵌 SQLite（WAL 模式）原生构建，不依赖 WebView 或外部运行库；数据保存在本地 raptim.db，支持贴边停靠、拼音检索、双语界面与便携运行。",
+   "highlights": [
+    "支持名称、别名、备注搜索及中文全拼、首字母匹配，可通过全局热键、鼠标中键、贴边悬停等方式呼出",
+    "提供一级分组与二级分类、拖拽排序、关联本地文件夹只读镜像，以及从 Rolan 1.x / Maye / Maye Lite 导入数据",
+    "数据以 SQLite WAL 单文件保存在本地（raptim.db 或 --data-dir 指定），支持在线备份、恢复与原地更新"
+   ],
+   "use_cases": [
+    "Windows 桌面上集中管理常用程序、文件、网页和 Steam 游戏快捷方式",
+    "需要中文拼音检索和全键盘操作来打开目标项目的场景",
+    "希望程序以单文件便携方式运行、配置数据保存在本地目录的使用环境"
+   ]
+  },
+  "sha": "7fb1b45b9350",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c370022e76bc": {
+  "identity": {
+   "one_liner": "等待 PostgreSQL 可接受连接的 Go 命令行工具",
+   "review": "wait-for-pg 是一个用 Go 编写的小型 CLI，用于在脚本、CI、Docker Compose 或 Kubernetes init 容器中等待数据库真正可登录——通过真实凭据连接并 ping，而非仅探测端口。参数可回退到标准 PG* 环境变量，凭据无需出现在命令行。注意默认 sslmode 为 require，单次连接超时 1 秒。",
+   "highlights": [
+    "使用真实凭据登录并 ping 数据库，而非仅检查端口开放；以退出码 0/1 表示就绪/未就绪",
+    "未提供的 flag 回退到 PGHOST、PGPORT、PGUSER、PGPASSWORD、PGDATABASE 标准环境变量",
+    "Docker 镜像基于 distroless（无 shell、非 root UID 65532），可安装二进制、go install 或容器运行"
+   ],
+   "use_cases": [
+    "在依赖 PostgreSQL 的服务启动前用脚本或 CI 流水线等待数据库就绪",
+    "作为 Kubernetes init container，配合 Secret 存放凭据，数据库就绪后再启动应用容器",
+    "在 Docker Compose 中延迟依赖服务启动直至数据库可连接"
+   ]
+  },
+  "sha": "c370022e76bc",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "128528ec5a18": {
+  "identity": {
+   "one_liner": "Rust 数据库代理，在应用与 PostgreSQL/MySQL 间实时掩码 PII 数据",
+   "review": "IronVeil 是一个基于 Rust（Tokio/Axum）的数据库代理，拦截 PostgreSQL 与 MySQL 协议查询，按 proxy.yaml 中表/列级规则对结果集中的邮箱、信用卡、SSN 等 PII 进行掩码，支持正则启发式检测、JSON/数组递归掩码与确定性掩码。面向需在不改动应用代码的前提下对查询结果做脱敏的数据库使用者。提供 TLS、Prometheus 指标、管理 API（API Key/JWT 认证）与 Web 仪表盘；PII 扫描功能当前仅支持 PostgreSQL。",
+   "highlights": [
+    "支持 PostgreSQL 与 MySQL 线协议，通过表/列级规则对结果集实时掩码，无需修改应用代码",
+    "自动检测邮箱、信用卡、SSN、电话、IP、出生日期、护照号等 PII，并支持 JSON 与数组类型的递归掩码",
+    "提供 TLS 加密、连接限制与超时、热重载配置、Prometheus 指标、OpenTelemetry 追踪及管理 API 与 Web 仪表盘"
+   ],
+   "use_cases": [
+    "需要在查询返回结果中对敏感字段（邮箱、证件号、信用卡号等）进行掩码的数据库访问场景",
+    "为开发/测试环境提供确定性假数据输出，保持同一输入产生一致掩码结果",
+    "通过 PII 扫描接口（当前限 PostgreSQL）识别数据库中的敏感列并据此生成掩码规则"
+   ]
+  },
+  "sha": "128528ec5a18",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "987b5c9b12af": {
+  "identity": {
+   "one_liner": "Claude Code 本地治理层，用 SQLite 记录并约束会话行为",
+   "review": "CAST 是 Claude Code 之上的治理层，基于 hooks、subagents、skills、MCP 等原生原语构建，将每次调度、审查与成本写入本机 SQLite 数据库（~/.claude/cast.db，46 张类型化表），再读回用于预测开销、召回历史事件与拦截提交。面向使用 Claude Code 多代理工作流的开发者。依赖 Claude Code 2.1.295+；跳过 hook 发现的会话不受防护。",
+   "highlights": [
+    "提供 record → query → inject → enforce 流程：PreToolUse 钩子拦截 git commit/push 及危险命令，历史记录经 UserPromptSubmit 注入下一轮",
+    "提供 cast predict（基于历史会话的成本预估）、cast ask（FTS5 全文检索，可选 Ollama 本地语义检索）、cast cost、cast doctor 等命令",
+    "包含 27 个子代理（Haiku 16/Sonnet 10/Opus 1 分层）、17 个带 ack_events 记录的 git 逃生口，记录经 Litestream 复制到 ~/.claude 之外路径"
+   ],
+   "use_cases": [
+    "需要将多代理会话记录为本地可查询数据库并按任务归因成本的 Claude Code 用户",
+    "希望在提交/推送前强制执行审查门控与来源追溯的团队工作流",
+    "需要本地全文/语义检索历史事件、记忆与运行记录且数据不出本机的环境"
+   ]
+  },
+  "sha": "987b5c9b12af",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "148fa3ede835": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的 AI 编码代理持久记忆，会话启动注入上下文",
+   "review": "mneme 为 Claude Code、Codex、Cursor 等编码代理提供持久记忆：通过 hook 捕获用户提示与代理间指令（不含代理回复），写入本地 SQLite，写入前遮蔽已知密钥模式；新会话开始时注入包含偏好与摘要的 Core 块。支持历史导入、按项目摘要压缩、MCP 检索旧记录。需 Python 3.11+ 与 uv；首次会话可能触发一次消耗较大 token 的历史压缩，可用环境变量关闭采集或导入。",
+   "highlights": [
+    "捕获用户提示与代理间指令存入本地 SQLite，写入前遮蔽已知密钥模式，无服务器、零依赖",
+    "会话启动注入 Core 上下文块，超过 400,000 未压缩 token 时分批摘要并保留原始记录",
+    "提供 CLI（status/search/timeline/forget/rebuild 等）与 MCP 工具，支持 Claude Code 与 Codex 共用同一存储"
+   ],
+   "use_cases": [
+    "在 Claude Code、Codex 等多个代理间切换，希望复用同一项目上下文",
+    "希望新会话自动获得工作偏好、项目历史与近期提示摘要",
+    "需要按会话或日期检索、隐藏（可撤销）历史提示记录，并保持数据本地存储"
+   ]
+  },
+  "sha": "148fa3ede835",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a24a51ac98ec": {
+  "identity": {
+   "one_liner": "自托管德语区个人理财应用，内置 FinTS/HBCI 客户端直连银行，数据存于单个 SQLite 文件。",
+   "review": "该应用面向德国银行账户用户，用 Elixir/Phoenix LiveView 构建，通过自带的 FinTS/HBCI 客户端直接访问银行，支持余额查询、交易、SEPA 转账、证券账户及 CSV/QIF/OFX 等导入。数据存于单个 SQLite 文件，可选 SQLCipher 加密，提供 Docker 镜像和 macOS 独立应用。连接 FinTS 需自行向德国银行业登记免费的产品 ID，登记需两到三周；界面为德语。",
+   "highlights": [
+    "内置独立 FinTS 3.0 客户端库（apps/fints，MIT 许可，可独立使用），支持 PIN/TAN（含解耦应用确认）、SEPA 转账、定期指令和 PDF 对账单",
+    "支持 CSV、QIF、OFX/QFX、MT940、camt 及 MoneyMoney 数据库导入；可选通过 Enable Banking 使用 PSD2",
+    "会话自动锁定（无活动 15 分钟或窗口失焦 30 秒后），锁定后需密码解锁，15 分钟内 10 次错误密码将暂停解锁"
+   ],
+   "use_cases": [
+    "在自有服务器或 Mac 上管理德国银行账户余额、交易与 SEPA 支付，数据存于本地",
+    "导入 CSV/MT940 等多格式账单文件进行分类、预算、订阅识别和现金流分析",
+    "管理 comdirect 与 Trade Republic 证券账户，查看资产构成与资本利得税估算"
+   ]
+  },
+  "sha": "a24a51ac98ec",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

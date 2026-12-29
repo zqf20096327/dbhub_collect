@@ -4401,5 +4401,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "969af13cc69d": {
+  "identity": {
+   "one_liner": "团队共享工作区中的 AI Agent 运行框架，围绕表格记录与审批流构建",
+   "review": "TulipFarm 是一个开源的 Agent 运行框架（harness），用于在团队共享工作区中以表格、文件和任务为载体运行 AI Agent，业务记录变更需经人工审批后生效。支持本地（Docker）、npm、源码运行与自托管（MIT），技术栈为 TypeScript monorepo、PostgreSQL/pgvector、Temporal。自托管无官方支持，暂无业务行版本历史与付费套餐。",
+   "highlights": [
+    "提供 Tables、Tasks、Agents、Skills、Workflows 等概念，任务运行状态流转于 queued/working/waiting for a person/done/failed",
+    "内置 Slack、Google Workspace、GitHub、Atlassian 连接，并包含 351 个带官方 MCP 服务器的应用目录，可运行 Claude Code、Codex、Copilot CLI 等编码 Agent",
+    "采用字段规则校验格式、审批机制校验业务判断的双层检查；Soul 提供 Git 备份的表与 Agent 定义历史"
+   ],
+   "use_cases": [
+    "让 Agent 基于共享业务记录和知识库执行运营任务，并对关键变更设置人工审批",
+    "销售跟进、线索资格审查等流程的批准-应用循环，可固化为带触发器的 Workflow",
+    "在 GitHub 仓库上运行编码 Agent，或通过 Slack 向 Agent 发起请求"
+   ]
+  },
+  "sha": "969af13cc69d",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "794c3ae3dfe1": {
+  "identity": {
+   "one_liner": "基于 Lean 4 证明的 SQL 重写健全性检查工具，拦截 NULL 三值逻辑下的不安全改写",
+   "review": "该项目收录 10 条常见 SQL 重写规则，每条均在 Lean 4 中给出证明，其中多数在列为可空时不成立并附构造性反例。工具读取 SQLite/PostgreSQL/MySQL 的 schema（DDL），用无依赖的 Python 包、pre-commit 钩子和 GitHub Action 在合并前拦截不安全查询。注意其静态分析基于 schema 声明，暂不读取查询内的 IS NOT NULL 过滤，不可验证的派生表达式按失败处理。",
+   "highlights": [
+    "10 条重写规则在 Lean 4（4.36.0，0 sorry）中证明，不安全项附构造性反例",
+    "提供零运行时依赖的 Python 包 sql-rewrite-gate，支持 PostgreSQL、MySQL 和 SQLite schema 读取，可输出 SARIF 供 GitHub Code Scanning 使用",
+    "以随机查询对 5 个 SQL 引擎做差分测试，在 Polars、sqlglot 和 DataFusion 中发现返回错误行的查询"
+   ],
+   "use_cases": [
+    "在 CI 或 pre-commit 中拦截针对可空列或外连接 null 扩展列的 NOT IN、COUNT(col) 等改写",
+    "检查 Text-to-SQL/LLM 生成的查询在 NOT IN 含 NULL 或 LEFT JOIN 加 WHERE 过滤时是否丢行",
+    "将列从 NOT NULL 改为可空后，重新扫描现有 .sql 查询目录以发现结果偏移"
+   ]
+  },
+  "sha": "794c3ae3dfe1",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

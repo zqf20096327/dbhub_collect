@@ -58369,5 +58369,1872 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "8294c7b9f711+2": {
+  "fn": "intigraph/quipu",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Quipu logo: knotted strings forming a knowledge graph"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    19,
+    2,
+    15,
+    [
+     " Quipu ",
+     " Governed knowledge your agents can read, reuse and share ",
+     "",
+     " License: Apache-2.0",
+     " CI",
+     " crates.io: quipu-ai",
+     " Docs: the Quipu book",
+     " DOI: 10.5281/zenodo.21878428",
+     " arXiv: 2608.16813",
+     " arXiv: 2611.34870 (shape-aware merge)",
+     " Part of the Tambo stack",
+     "",
+     " Read the book → "
+    ]
+   ],
+   [
+    "equal",
+    19,
+    25,
+    15,
+    21
+   ],
+   [
+    "replace",
+    25,
+    27,
+    21,
+    23,
+    [
+     "It is also the **central graph and base for many tools**: see the stack.",
+     "The full case is in Why Quipu."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    23,
+    26
+   ],
+   [
+    "replace",
+    30,
+    31,
+    26,
+    27,
+    [
+     "|Capability|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    27,
+    28
+   ],
+   [
+    "replace",
+    32,
+    44,
+    28,
+    40,
+    [
+     "|**A history of every fact**|Facts are appended, never overwritten. Each one carries when it was true and when it was recorded, so you can query the graph as it stood at any transaction. The temporal model|",
+     "|**Standard graph data and queries**|RDF data, SPARQL 1.1 queries, stored queries and typed query builders. SPARQL from zero, conformance results|",
+     "|**Governed writes**|With the `shacl` feature, stored shapes apply by default (`[quipu.shacl]` setting `validate_on_write = true`). Episode ingestion runs full validation on incoming data. Other writes check supported constraints on affected nodes, such as cardinality. Reject rules block violations while advisory rules report them. SHACL validation A scoped machine credential can conditionally replace or clear one ROOT predicate. Governance|",
+     "|**Signed writes and access control**|A server can require a credential for writes and accept writes signed with an agent's own ed25519 key. Both are opt-in: a new server listens on loopback only, with reads and writes open. To limit what an agent can read, give it a store that holds only what it needs. Security and access model|",
+     "|**Provenance on ingestion**|Episodes record a batch of entities and relationships together with their source, and entity resolution matches new mentions to the nodes you already have. Episode ingestion|",
+     "|**Named graphs with trust labels**|Separate bodies of knowledge, composed into overlays and datasets, labelled by trust and frozen when they must not change. Named graphs|",
+     "|**Reasoning**|An OWL layer and a rule engine that says when an answer is unknown instead of guessing. The reasoner|",
+     "|**Search**|Fresh stores support keyword search without a model. Existing unindexed stores need `keyword = true` under `[quipu.search]` and a keyword backfill. Semantic matches need a query embedding and stored vectors. Hybrid search can also return keyword matches for facts without vectors. Embeddings and search|",
+     "|**Verified sharing**|Verify a share on import, then explicitly promote it from quarantine. If `quipu merge` detects conflicts, it exits with code 2 and leaves ROOT unchanged. Resolve and apply the decisions to finish the merge. Sharing and federation|",
+     "|**A change stream**|Committed changes are published in order, over SSE or one WebSocket, so other tools react to the graph without polling. A subscriber can narrow it by graph, predicate, subject or one membership condition (for example, items assigned to one person). Committed feed streams|",
+     "|**Files from the graph**|Render graph data into files such as agent instructions and configuration. Render|",
+     "|**Runs where you are**|One store behind a CLI, an HTTP server with a graph explorer, an MCP server, a Rust library, a Python client and WebAssembly. It works offline.|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    48,
+    40,
+    44
+   ],
+   [
+    "replace",
+    48,
+    49,
+    44,
+    45,
+    [
+     "Intigraph roadmap."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    45,
+    46
+   ],
+   [
+    "replace",
+    50,
+    51,
+    46,
+    47,
+    [
+     "|When|Planned|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    47,
+    48
+   ],
+   [
+    "replace",
+    52,
+    61,
+    48,
+    57,
+    [
+     "|**Now** (December 2026)|**Faster reads:** the slow tail of board-shaped queries, anti-joins and aggregates under one second.|",
+     "||**A store per graph:** each named graph gets its own store file and writer, composed into one read view. Design|",
+     "||**Fluents:** frequently changing values kept as append-only observations with a derived current value, so they merge without conflict. The native writer, the `POST /fluent/observations` and `GET /fluent/current` routes and the `quipu fluent` CLI and fluent-value subscriptions over `GET /feed/ws` are in the source; served valid-time reads, retention and activation are still open. Contract, adapter|",
+     "|**Next** (January and February 2027)|**Read standby:** a follower of the change stream that takes reads if the primary stops.|",
+     "||**Local sync:** a scoped copy that stays fresh from the stream, works offline and reports how stale it is. Design|",
+     "||**Search v2:** further keyword and semantic ranking work. The configurable balance already ships as an option; see Before you start.|",
+     "||**Pendants that write files:** a pendant, the cut of the graph handed to one job, declares the files an agent needs, and the client writes them with a receipt.|",
+     "|**Later** (March to May 2027)|**Merge-back:** a signed changeset from a local copy, merged three-way, with a conflict returned as a decision for a person.|",
+     "||**A data map:** Quipu as the catalog of where data lives, with a read-only tool that joins those locations and keeps provenance.|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    57,
+    58
+   ],
+   [
+    "replace",
+    62,
+    65,
+    58,
+    59,
+    [
+     " Animated: one Quipu store connects the CLI, MCP clients, HTTP server, Rust library, offline use and WebAssembly"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    74,
+    59,
+    68
+   ],
+   [
+    "replace",
+    74,
+    76,
+    68,
+    70,
+    [
+     "Then run `quipu --version`. Install, upgrade or remove Quipu.",
+     "For the whole stack, use Tambo's guided onboarding."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    96,
+    70,
+    90
+   ],
+   [
+    "replace",
+    96,
+    97,
+    90,
+    91,
+    [
+     "Animated terminal: two plain facts are inserted and queried, then the earlier version is read back"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    91,
+    92
+   ],
+   [
+    "replace",
+    98,
+    105,
+    92,
+    93,
+    [
+     " After the first fact After the second fact "
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    93,
+    94
+   ],
+   [
+    "replace",
+    106,
+    107,
+    94,
+    98,
+    [
+     " Graph before: Ada studies Engine ",
+     " Graph after: Ada studies Engine, and Babbage designed Engine ",
+     "",
+     "Transcript, tool version and reproducible capture."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    112,
+    98,
+    103
+   ],
+   [
+    "replace",
+    112,
+    113,
+    103,
+    104,
+    [
+     "|You want to|Start here|"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    104,
+    105
+   ],
+   [
+    "replace",
+    114,
+    118,
+    105,
+    109,
+    [
+     "|Load facts and apply your vocabulary|Quick Start|",
+     "|Ask about current or historical knowledge|SPARQL and time|",
+     "|Share a governed knowledge bundle|Verified sharing|",
+     "|Prepare domain knowledge and shapes|Camayoc|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    109,
+    110
+   ],
+   [
+    "replace",
+    119,
+    122,
+    110,
+    111,
+    [
+     " Animated: export a share, verify it in quarantine, then explicitly promote admitted knowledge; conflicts are not silently merged"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    125,
+    111,
+    114
+   ],
+   [
+    "replace",
+    125,
+    126,
+    114,
+    115,
+    [
+     "On the release page, look for"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    130,
+    115,
+    119
+   ],
+   [
+    "replace",
+    130,
+    131,
+    119,
+    120,
+    [
+     "Follow the verified import workflow."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    141,
+    120,
+    130
+   ],
+   [
+    "replace",
+    141,
+    144,
+    130,
+    133,
+    [
+     "Other clients, HTTP MCP and credential configuration: Agent Setup.",
+     "For VS Code and GitHub Copilot agent mode, copy `examples/vscode/mcp.json` to `.vscode/mcp.json` (setup).",
+     "Use Tambo to configure and verify the tools together."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    147,
+    133,
+    136
+   ],
+   [
+    "replace",
+    147,
+    148,
+    136,
+    137,
+    [
+     "- The CLI runs locally; `quipu-server` supplies the network API and explorer. Eligible transaction-pinned pages build a per-reader index on first use."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    150,
+    137,
+    139
+   ],
+   [
+    "replace",
+    150,
+    152,
+    139,
+    141,
+    [
+     "- On Unix, export existing local counters with `quipu-search-metrics /absolute/private/directory 300`. See snapshot freshness and coverage.",
+     "- Configuration covers storage and server settings."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    155,
+    141,
+    144
+   ],
+   [
+    "replace",
+    155,
+    160,
+    144,
+    149,
+    [
+     "- The Quipu book: tutorials, concepts and references.",
+     "- Quick Start: governed local examples.",
+     "- Domain shapes: producer-owned vocabulary.",
+     "- Intigraph roadmap: what is planned across the stack.",
+     "- Stack README format."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    166,
+    149,
+    155
+   ],
+   [
+    "delete",
+    166,
+    168,
+    155,
+    155
+   ],
+   [
+    "equal",
+    168,
+    173,
+    155,
+    160
+   ],
+   [
+    "replace",
+    173,
+    174,
+    160,
+    161,
+    [
+     "|tool|what it gives your agents|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    161,
+    162
+   ],
+   [
+    "replace",
+    175,
+    189,
+    162,
+    174,
+    [
+     "|tambo|🧰 Agent Platform Toolkit - installs and configures the quipu stack|",
+     "|quipu|stores shared facts with provenance and history; can check writes against your rules|",
+     "|camayoc|prepares knowledge and vocabulary for Quipu, with checks before it is admitted|",
+     "|quechua|shared vocabulary and shapes for interoperable knowledge|",
+     "|chaski|reacts to graph changes and delivers governed notifications|",
+     "|bobbin|indexes your codebase and injects context from that index and Quipu knowledge|",
+     "|yupana|shows code impact and can read policies from Quipu to govern agent actions|",
+     "|desire-path|turns agent mistakes into feature requests; works on its own without Quipu|",
+     "|seeds|a work item tracker backed by the Quipu knowledge base|",
+     "|shantytown|runs crews of AI agents on work items, triggered by hand, on a schedule or by events; can share work and memory through Quipu|",
+     "|rikuy|live brief: status, graphs, watches and signed decisions over Quipu|",
+     "|shuttle|runs signed agent workflows and keeps their records in Quipu|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    191,
+    174,
+    176
+   ],
+   [
+    "replace",
+    191,
+    199,
+    176,
+    177,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    201,
+    177,
+    179
+   ],
+   [
+    "replace",
+    201,
+    202,
+    179,
+    180,
+    [
+     "Apache-2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "3061542b7919+2": {
+  "fn": "trustygenius/leanetrm",
+  "clean_ver": "2",
+  "raw_lines": 13,
+  "ops": [
+   [
+    "equal",
+    0,
+    13,
+    0,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "> trading. See status and limits."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    27,
+    14,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     " address; `localhost` is refused."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     " **Trader** and select **Switch demo user**."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     " trades."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    35,
+    32,
+    35
+   ],
+   [
+    "replace",
+    35,
+    37,
+    35,
+    37,
+    [
+     "To run it without Docker, see the Quickstart. For a longer example, the",
+     "PPA tester guide books and prices a power purchase"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    45,
+    37,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     " market price. It owns its schedule and its valuation."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    46,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     " exchange-traded options have no Sides."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    48,
+    51
+   ],
+   [
+    "replace",
+    51,
+    52,
+    51,
+    52,
+    [
+     "See the instrument contract."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    52,
+    55
+   ],
+   [
+    "replace",
+    55,
+    56,
+    55,
+    56,
+    [
+     "In a synthetic benchmark, 50,000 holdings of one instrument"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    62,
+    56,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "historical context."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    67,
+    63,
+    67
+   ],
+   [
+    "replace",
+    67,
+    69,
+    67,
+    69,
+    [
+     "risk engine and",
+     "connected curves."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    72,
+    69,
+    72
+   ],
+   [
+    "replace",
+    72,
+    73,
+    72,
+    73,
+    [
+     "assistant operations."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    73,
+    74
+   ],
+   [
+    "replace",
+    74,
+    75,
+    74,
+    75,
+    [
+     "The architecture describes these contracts in full."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    91,
+    75,
+    91
+   ],
+   [
+    "replace",
+    91,
+    92,
+    91,
+    92,
+    [
+     " tank accounting for crude and LNG."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    96,
+    92,
+    96
+   ],
+   [
+    "replace",
+    96,
+    98,
+    96,
+    98,
+    [
+     "coverage map compares what works with what remains",
+     "for each desk and commodity, and the verified release"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    103,
+    98,
+    103
+   ],
+   [
+    "replace",
+    103,
+    104,
+    103,
+    104,
+    [
+     "owner. AGENTS.md holds the rules the AI works under. New behavior starts"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    104,
+    105
+   ],
+   [
+    "replace",
+    105,
+    106,
+    105,
+    106,
+    [
+     "being tested. Local verification and CI lists the checks."
+    ]
+   ],
+   [
+    "equal",
+    106,
+    114,
+    106,
+    114
+   ],
+   [
+    "replace",
+    114,
+    115,
+    114,
+    115,
+    [
+     "LeanETRM front-to-back capability and roadmap heatmap"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    115,
+    116
+   ],
+   [
+    "replace",
+    116,
+    123,
+    116,
+    123,
+    [
+     "- **GitHub zoomable breakdown (static):** Graphical capability & roadmap map",
+     " (generated from docs/roadmap-data.json by `tools/render_roadmap.py`),",
+     " with expandable tables by practitioner role and by asset class, and",
+     " Known/Unknown Unknowns scoping gates.",
+     "- **Interactive pivot explorer:** leanetrm.com/roadmap",
+     " (paired site update; pivots by asset class, lifecycle stage, delivery horizon,",
+     " Known/Unknown Unknowns and a live Desk Fit Evaluator)."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    127,
+    123,
+    127
+   ],
+   [
+    "replace",
+    127,
+    145,
+    127,
+    145,
+    [
+     " financial gas and power swaps, factor swaps, PPAs, ISO FTR/CRR/TCR/TCC",
+     " obligations (D561), capability-gated ISO",
+     " FTR/CRR options and LSE Auction Revenue Rights (ARRs)",
+     " (D567), daily operating-day ISO Virtuals &",
+     " Convergence Bids (`INC`, `DEC`, PJM `UTC`, ERCOT `DAM PTP`;",
+     " D574, merged in PR #560), and bookable FX Forwards and",
+     " FX Swaps (D565) with exact party references and",
+     " retained history. **New trade** groups",
+     " instruments by product family. From a supported",
+     " position in the Blotter, review an amendment or run trade risk; futures and",
+     " financial swaps also support close-out and quantity-adjustment drafts.",
+     " General termination and novation remain open; PPA termination has its own",
+     " supported contract. See the Blotter workbench",
+     " and FX curves and reporting-currency P&L.",
+     " Close-out creates an offsetting trade; it does not terminate the original.",
+     " The supported futures, option, swap and PPA booking paths admit up to 100,000",
+     " trades per workspace; the futures Blotter pivot admits up to 100,000 position",
+     " rows (D534). Performance above 256 trades or positions remains unqualified."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    145,
+    146
+   ],
+   [
+    "replace",
+    146,
+    151,
+    146,
+    151,
+    [
+     " counterparties, executed agreements with retained PDF evidence, product-specific",
+     " credit clearance, and matched/disputed confirmations against the exact trade",
+     " revision. Booking and economic amendments check the applicable agreement and",
+     " clearance. Book/memo-only changes retain the earlier commercial confirmation.",
+     " See the commercial desk workflow."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    151,
+    152
+   ],
+   [
+    "replace",
+    152,
+    155,
+    152,
+    155,
+    [
+     " execution price provenance, long/short lots and execution P&L. Native variation",
+     " margin, final settlement and qualified physical-delivery handoffs have explicit",
+     " lifecycle policies. See [exchange futures](docs/e"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "fe78c1f7d1fe+2": {
+  "fn": "TencentCloud/tencentcloud-agentobs-sdk-dsh",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Tencent Cloud CLS observability for DeepSeek Harness"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "English | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    18,
+    5,
+    16
+   ],
+   [
+    "replace",
+    18,
+    29,
+    16,
+    17,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    78,
+    17,
+    66
+   ],
+   [
+    "delete",
+    78,
+    79,
+    66,
+    66
+   ],
+   [
+    "equal",
+    79,
+    97,
+    66,
+    84
+   ],
+   [
+    "replace",
+    97,
+    108,
+    84,
+    85,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    120,
+    85,
+    97
+   ],
+   [
+    "replace",
+    120,
+    133,
+    97,
+    98,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    150,
+    98,
+    115
+   ],
+   [
+    "replace",
+    150,
+    168,
+    115,
+    133,
+    [
+     "|设置|默认值|说明|",
+     "|---|---|---|",
+     "|`enabled`|`true`|禁用采集但不卸载插件|",
+     "|`endpoint`|`AGENTOBS_ENDPOINT`（旧名 `CLS_ENDPOINT`）|CLS API 接入点|",
+     "|`topicId`|`AGENTOBS_TOPIC_ID`（旧名 `CLS_TOPIC_ID`）|CLS 日志主题 ID|",
+     "|`apiKey`|`AGENTOBS_API_KEY`（旧名 `CLS_API_KEY`）|CLS API Key。配置后优先使用，忽略 SecretId/SecretKey 与 `uin`|",
+     "|`secretId`|`AGENTOBS_SECRET_ID`（旧名 `CLS_SECRET_ID`）|腾讯云 SecretId（强鉴权，未配置 API Key 时生效）|",
+     "|`secretKey`|`AGENTOBS_SECRET_KEY`（旧名 `CLS_SECRET_KEY`）|腾讯云 SecretKey（强鉴权，未配置 API Key 时生效）|",
+     "|`uin`|`AGENTOBS_UIN`（旧名 `CLS_UIN`）|免鉴权（弱鉴权）上报的腾讯云 UIN（纯数字，仅在未配置 API Key 与 SecretId/SecretKey 时生效）|",
+     "|`serviceName`|`deepseek-harness`|服务名；也读环境变量 `AGENTOBS_SERVICE_NAME`（旧名 `CLS_SERVICE_NAME`）、`OTEL_SERVICE_NAME`|",
+     "|`captureContent`|`true`|捕获 prompts/responses/tool 内容（设为 `false` 关闭）|",
+     "|`contentMaxChars`|`128000`|单个内容属性最大字符数|",
+     "|`batchMaxSize`|`32`|每批上报最大 span 数|",
+     "|`maxBatchBytes`|`10485760`|每批上报最大字节数（10MB）。必须小于 SDK 的 19MB 硬限制，否则整批会在本地被拒|",
+     "|`maxQueueSize`|`2048`|队列上限，超限丢弃最旧 span|",
+     "|`flushIntervalMs`|`5000`|定时刷新间隔（毫秒）|",
+     "|`retryTimes`|`3`|上报重试次数|",
+     "|`debug`|`false`|启用调试日志|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    175,
+    133,
+    140
+   ],
+   [
+    "replace",
+    175,
+    179,
+    140,
+    144,
+    [
+     "|组件|支持范围|",
+     "|---|---|",
+     "|DeepSeek Harness|`>=0.1.0-rc.6 <0.2.0`|",
+     "|Node.js|`>=18.0.0`|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    191,
+    144,
+    156
+   ],
+   [
+    "replace",
+    191,
+    192,
+    156,
+    157,
+    [
+     "见 CHANGELOG.md。"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    194,
+    157,
+    159
+   ],
+   [
+    "replace",
+    194,
+    196,
+    159,
+    160,
+    [
+     "Apache-2.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "45d6be305923+2": {
+  "fn": "rmnaderdev/Whitelist-Sync-2",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "delete",
+    3,
+    4,
+    3,
+    3
+   ],
+   [
+    "equal",
+    4,
+    5,
+    3,
+    4
+   ],
+   [
+    "replace",
+    5,
+    7,
+    4,
+    5,
+    [
+     "### A mod that allows you to sync the whitelists, ops list, banned players, and banned IPs from multiple Minecraft servers together using one MySQL db, PostgreSQL db, SQLite db, or the NEW Whitelist Sync Web service!"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    5,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    9,
+    [
+     "Whitelist Sync Web is a new service that allows you to sync your whitelist, ops, banned players, and banned IPs across all of your servers in real-time. This service is a paid service, but it does have a free tier for you to try out. This service is the easiest way to sync your servers and requires no setup on your end other than installing the mod and setting the API key. Interested in learning more? Click here."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    13,
+    9,
+    11
+   ],
+   [
+    "replace",
+    13,
+    14,
+    11,
+    12,
+    [
+     "If you like this project and want to support it, consider donating using this link. Any amount is appreciated!"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    16,
+    12,
+    14
+   ],
+   [
+    "replace",
+    16,
+    17,
+    14,
+    15,
+    [
+     "All releases can be found on the Modrinth page, on CurseForge, or on the GitHub releases page (every jar for every loader + MC version). The Bukkit/Paper plugin jars are not published on CurseForge."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    19,
+    15,
+    17
+   ],
+   [
+    "replace",
+    19,
+    20,
+    17,
+    18,
+    [
+     "For issues with the mod please open an issue on GitHub. For other support requests, feature requests, or other general discussion. Please join the Discord Server."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    72,
+    18,
+    70
+   ],
+   [
+    "replace",
+    72,
+    74,
+    70,
+    72,
+    [
+     " Paper, Purpur & every other Bukkit fork, MC **1.7.10 through the latest",
+     " release** (verified end-to-end on Paper 1.7.10 through 26.4.1)."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    72,
+    73
+   ],
+   [
+    "replace",
+    75,
+    77,
+    73,
+    75,
+    [
+     " 1.21+**: same plugin built on the modern Paper API (profile bans store",
+     " uuid + name)."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    88,
+    75,
+    86
+   ],
+   [
+    "replace",
+    88,
+    89,
+    86,
+    87,
+    [
+     "- See the Whitelist Sync Web setup on the dedicated page"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    114,
+    87,
+    112
+   ],
+   [
+    "replace",
+    114,
+    115,
+    112,
+    113,
+    [
+     "|List|MySQL / PostgreSQL / SQLite|Web|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    113,
+    114
+   ],
+   [
+    "replace",
+    116,
+    119,
+    114,
+    117,
+    [
+     "|Ops|`syncOpList` in `[general]`|`syncOpList` in `[general]`|",
+     "|Banned players|`syncBannedPlayers` in `[general]`|`webSyncBannedPlayers` in `[web]`|",
+     "|Banned IPs|`syncBannedIps` in `[general]`|`webSyncBannedIps` in `[web]`|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    145,
+    117,
+    143
+   ],
+   [
+    "replace",
+    145,
+    146,
+    143,
+    144,
+    [
+     "Please post your bugs to GitHub or better yet make a pull request!"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "c15c574c9083+2": {
+  "fn": "Kamel21211/runout",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "Minutes, plays, streaks, top artists, songs and albums, and every single play on a timeline. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    9,
+    5,
+    7
+   ],
+   [
+    "replace",
+    9,
+    10,
+    7,
+    8,
+    [
+     "**⬇ Download the latest version** · Website · Tutorial · ♥ Donate"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    8,
+    9
+   ],
+   [
+    "replace",
+    11,
+    12,
+    9,
+    10,
+    [
+     "Runout showing a paused song above 183,500 lifetime minutes"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    16,
+    11,
+    12,
+    [
+     " A real history in Runout. The screenshots further down use sample data. "
+    ]
+   ],
+   [
+    "equal",
+    16,
+    28,
+    12,
+    24
+   ],
+   [
+    "replace",
+    28,
+    29,
+    24,
+    25,
+    [
+     "|Page|What is on it|"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    25,
+    26
+   ],
+   [
+    "replace",
+    30,
+    36,
+    26,
+    32,
+    [
+     "|**Now**|Current song with cover and position, lifetime minutes, songs, artists, albums, today, streaks, skips, biggest day|",
+     "|**Timeline**|Every play placed at the hour it happened: 2 weeks, 2 months or a year|",
+     "|**Most played**|Top artists, songs and albums for 7 days, 28 days, a year or all time|",
+     "|**Long run**|Minutes month by month, and a table by year|",
+     "|**Ledger**|Every play, searchable by song, artist or album|",
+     "|**Sources**|Spotify and CSV file import, ListenBrainz and Last.fm sync, start with Windows|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    32,
+    33
+   ],
+   [
+    "replace",
+    37,
+    41,
+    33,
+    37,
+    [
+     "Every play on a day by hour timeline",
+     "Top artists sized by how much you played them",
+     "Minutes month by month and by year",
+     "Searchable list of every play"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    37,
+    40
+   ],
+   [
+    "replace",
+    44,
+    45,
+    40,
+    41,
+    [
+     "|System|File on the latest release|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    41,
+    42
+   ],
+   [
+    "replace",
+    46,
+    51,
+    42,
+    47,
+    [
+     "|Windows 10 and 11, Intel or AMD|`Runout-windows-x64-setup.exe`, or `…-portable.zip`|",
+     "|Windows 11 on ARM|`Runout-windows-arm64-setup.exe`, or `…-portable.zip`|",
+     "|macOS, Apple silicon and Intel|`Runout-macos-universal.dmg`|",
+     "|Linux x64|`Runout-linux-x64.AppImage`, `.deb` or `.rpm`|",
+     "|Linux ARM64|`Runout-linux-arm64.AppImage`, `.deb` or `.rpm`|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    47,
+    48
+   ],
+   [
+    "replace",
+    52,
+    53,
+    48,
+    49,
+    [
+     "The Windows version is the one used and checked by hand. The macOS and Linux versions are built and unit-tested automatically but have not yet been tried on real machines, so reports are very welcome. There is no phone app; phone plays arrive through ListenBrainz or Last.fm."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    60,
+    49,
+    56
+   ],
+   [
+    "replace",
+    60,
+    61,
+    56,
+    57,
+    [
+     "Nothing is code-signed. Windows: **More info → Run anyway**. macOS: right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**, and let it control Spotify when asked. Or build it yourself."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    57,
+    58
+   ],
+   [
+    "replace",
+    62,
+    63,
+    58,
+    59,
+    [
+     "To bring in your past and your phone, follow the tutorial."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    59,
+    62
+   ],
+   [
+    "replace",
+    66,
+    67,
+    62,
+    63,
+    [
+     "|Source|Covers|Minutes|Setup|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    63,
+    64
+   ],
+   [
+    "replace",
+    68,
+    73,
+    64,
+    69,
+    [
+     "|Windows media controls, Linux MPRIS or macOS AppleScript|Plays on this computer while Runout runs|Measured|None|",
+     "|Spotify data download|Everything up to the day Spotify made the files|Measured by Spotify|Request the files, up to 30 days' wait|",
+     "|ListenBrainz|Plays from any device after you connect it|Estimated from song length|Free account and token|",
+     "|Last.fm (optional)|Your whole scrobble history, from any device|Estimated from song length|**Last.fm Pro**, username and API key|",
+     "|CSV file (Last.fm export or your own)|Whatever the file holds|Estimated from song length|Columns for time, artist and track|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    80,
+    69,
+    76
+   ],
+   [
+    "replace",
+    80,
+    81,
+    76,
+    77,
+    [
+     "**Which players work live?** Windows and Linux: Spotify, spotifast, Rustify and ncspot, as far as they announce themselves to the system. macOS: the Spotify app. The browser web player is not picked up live. Live counting has been confirmed by hand on Windows, with the official app and third-party players; please report how it behaves on macOS and Linux."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    90,
+    77,
+    86
+   ],
+   [
+    "replace",
+    90,
+    91,
+    86,
+    87,
+    [
+     "Needs Rust. On Linux also install the Tauri system libraries."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    99,
+    87,
+    95
+   ],
+   [
+    "replace",
+    99,
+    100,
+    95,
+    96,
+    [
+     "Built with Rust, Tauri 2, SQLite and plain HTML, CSS and JavaScript. See CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    102,
+    96,
+    98
+   ],
+   [
+    "replace",
+    102,
+    105,
+    98,
+    99,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    99,
+    100
+   ],
+   [
+    "replace",
+    106,
+    108,
+    100,
+    101,
+    [
+     "MIT. Runout is an independent project, not affiliated with or endorsed by Spotify. Spotify is a trademark of Spotify AB."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "1eeda18eb29f+2": {
+  "fn": "noxlys/mint-novel",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "- 许可：MIT（原创代码）；H5 第三方素材说明见文末"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    27,
+    8,
+    27
+   ],
+   [
+    "replace",
+    27,
+    52,
+    27,
+    28,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    56,
+    28,
+    32
+   ],
+   [
+    "replace",
+    56,
+    57,
+    32,
+    33,
+    [
+     "原版 H5 保留在原路径，入口文件是 moon-reading.html。配套的旧 WebView 加载逻辑可在 原版 ReaderActivity.java 中查看。"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    78,
+    33,
+    54
+   ],
+   [
+    "replace",
+    78,
+    82,
+    54,
+    55,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    84,
+    55,
+    57
+   ],
+   [
+    "replace",
+    84,
+    85,
+    57,
+    58,
+    [
+     "访问 `GET /health` 可查看 `data_mode`、书库规模和 `dictionary.total`。完整库应为 `corpus`。从已有 SQLite、语料 ZIP 或单独的 ECDICT CSV 导入，见 书库与词典导入。"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    150,
+    58,
+    123
+   ],
+   [
+    "replace",
+    150,
+    151,
+    123,
+    124,
+    [
+     "独立运行单测会跳过需要临时后端的用例。CI 另用隔离的 PostgreSQL 测试库运行 服务端与两个真实客户端的 HTTP 回归，并检查答题、阅读时长和两个结局是否实际保存。"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    124,
+    125
+   ],
+   [
+    "replace",
+    152,
+    153,
+    125,
+    126,
+    [
+     "发布签名配置保存在未跟踪的 `keystore.properties` 或环境变量中。GitHub Actions 发布流程使用仓库 Secrets。完整 CI/CD 流程、密钥轮换与服务器手动更新方式见 docs/ci-cd.md。"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    172,
+    126,
+    145
+   ],
+   [
+    "replace",
+    172,
+    173,
+    145,
+    146,
+    [
+     "见 server/README.md。未实现的接口统一返回 `{code:1,data:null}`，前端按空态处理。"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    176,
+    146,
+    149
+   ],
+   [
+    "replace",
+    176,
+    178,
+    149,
+    151,
+    [
+     "- 本项目**原创代码**（Android 容器、Node.js 后端、示例数据、脚本与文档）采用 MIT License。",
+     "- `app/src/main/assets/web-v2/` 是 `ui/` 的构建产物，与原创代码同样采用 MIT License。"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    151,
+    152
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "58e1239fe878+2": {
+  "fn": "muhammadrizoahmedov35-pixel/KM-Pulse",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }

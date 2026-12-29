@@ -4524,5 +4524,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8222fd316cb6": {
+  "identity": {
+   "one_liner": "基于 Telegram 的对话式个人预算跟踪机器人，用 AI 解析自然语言记账",
+   "review": "Blipko 是一个运行在 Telegram 上的个人预算跟踪机器人，用户以文本或语音输入非正式消费描述（支持英语、印地语等混合语言），系统解析金额并归入 50/30/20 预算桶。面向有记账需求的个人用户，附带 Next.js 网页面板。AI 负责解析意图但金额计算在代码中完成，修改操作需用户确认，每账户每日 AI 消息有默认 50 条限额。本地部署需 Node.js 20+、pnpm、PostgreSQL 及 OpenAI、Gemini 和 Telegram 的 API 密钥。",
+   "highlights": [
+    "支持文本与语音输入，解析英语/印地语/马来语等混合语言的非正式消费描述并自动分类",
+    "提供 50/30/20 预算桶、按发薪日周期计算、分类月度限额与具名储蓄目标（Boxes）",
+    "AI 助手基于预计算的数据工具回答自由提问，写操作需内联按钮确认；每账户每日 AI 消息默认限额 50 条"
+   ],
+   "use_cases": [
+    "通过 Telegram 聊天记录日常开支并查看预算余量",
+    "设置周期性收入/支出规则（房租、订阅、工资）自动入账",
+    "在网页面板查看收支趋势、分类明细并导出 CSV 交易列表"
+   ]
+  },
+  "sha": "8222fd316cb6",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6426ab3209ae": {
+  "identity": {
+   "one_liner": "自托管求职助手：抓取职位、按简历评分并生成定制简历与求职信",
+   "review": "JobHunt 是一个基于 Node.js 的自托管求职助手，从多个公开招聘渠道抓取职位，按用户主简历评分、过滤与排序，并调用账户自配的 AI 服务生成定制简历 PDF 和求职信。数据存于自有 PostgreSQL 或 SQLite。适合愿意自建服务、自行配置 AI 密钥的个人求职者；AI 生成依赖服务器上的 opencode，PDF 导出依赖 Chrome。",
+   "highlights": [
+    "从 Working Nomads、Remotive、HN Who is hiring?、LinkedIn 公开搜索等来源抓取职位并按申请链接去重，支持状态跟踪、星标与备注",
+    "抓取时按简历与位置评分过滤，内置对金融、酒类、博彩等行业角色的筛选规则，排序公式为 (60% 匹配 + 25% 薪资 + 15% 远程) × 新鲜度",
+    "每个账户配置 OpenAI 或 Anthropic 兼容的 AI 密钥（加密存储），生成定制简历 PDF（无头 Chrome 导出）及 250–350 词求职信"
+   ],
+   "use_cases": [
+    "个人自托管使用：本地单用户模式运行，无需外部账户实例",
+    "多人共享部署：通过 Zeal Account（OIDC）登录，按账户隔离数据",
+    "基于粘贴的职位描述生成匹配简历与求职信，并跟踪各职位的申请进展状态"
+   ]
+  },
+  "sha": "6426ab3209ae",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7c8d1599109": {
+  "identity": {
+   "one_liner": "嵌入式乐观多写者 SQL 数据库，用 Blood 语言实现，面向单服务器应用。",
+   "review": "Sqlite++ 是用 Blood 语言编写的嵌入式 SQL 数据库，定位为单服务器本地应用，目标是多个进程并发写入同一本地数据库。它采用快照事务加页级乐观冲突验证，并提供 C ABI、Python DB-API 2.0、Node（N-API）和 Go（cgo）驱动。README 明确其范围不含分布式系统，也不保证与 SQLite 字节格式兼容。",
+   "highlights": [
+    "支持快照事务与乐观页级冲突验证，多进程可并发写入同一本地数据库",
+    "提供嵌入式驱动：有状态 C ABI、Python DB-API 2.0、Node（N-API）、Go（cgo）",
+    "实现在线增量 checkpoint、WAL 压缩与共享内存提交环等机制"
+   ],
+   "use_cases": [
+    "单服务器应用中多进程并发写入同一本地数据库的场景",
+    "需要从 C、Python、Node 或 Go 直接嵌入使用的本地存储",
+    "针对 SQLite WAL 单写者锁和 SQLITE_BUSY 重试问题的本地替代评估"
+   ]
+  },
+  "sha": "a7c8d1599109",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

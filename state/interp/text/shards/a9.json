@@ -4719,5 +4719,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a2aa6668cfc4": {
+  "identity": {
+   "one_liner": "跨平台 C/C++ 网络通信库与服务器框架，含协程与多协议客户端",
+   "review": "Acl 是一个面向 C/C++ 开发者的跨平台网络通信库与服务器框架，支持 Linux、Windows、macOS、Android、iOS、HarmonyOS 等系统。项目包含网络通信、协程、HTTP、Redis/MQTT 客户端及服务器框架六大模块，其中服务器管理进程 acl_master 源自 Postfix 的 master 进程并经扩展，支持基于 cgroup v2 的资源控制。",
+   "highlights": [
+    "协程模块支持 select/poll/epoll/kqueue/iocp 等事件引擎，并自动钩取 Unix 与 Windows 的系统 IO 及 DNS API",
+    "内置 HTTP/1.1、SMTP、ICMP、MQTT 3.1.1 等协议实现，Redis 客户端支持单机、集群与 pipeline 模式并自动适应哈希槽变化",
+    "服务器框架由 acl_master 服务管理器与服务模板组成，支持进程监控、cgroup v2 资源限制与 Prometheus 指标导出"
+   ],
+   "use_cases": [
+    "在多平台上开发基于协程的后端网络服务",
+    "构建需要 Redis/Memcached/MQTT/MySQL 等客户端连接池的应用",
+    "使用 acl_master 管理多实例服务进程及资源配置与监控"
+   ]
+  },
+  "sha": "a2aa6668cfc4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30883c3fe1d4": {
+  "identity": {
+   "one_liner": "在 Postgres 内嵌 Kafka broker 的扩展，客户端可经 9092 端口直连。",
+   "review": "kafgres 是一个 PostgreSQL 扩展（基于 pgrx），在数据库进程内实现 Kafka broker 协议，Kafka 客户端可像连接普通 broker 一样连接。核心用途是让写表与发事件在同一事务内原子完成，免去 outbox 中转。还提供 SQL 级 CDC 映射、kafgres_read() 读取、SCRAM/mTLS 认证与 ACL。支持 PG 15–19，通过 Docker 镜像、Pigsty 包或 tarball 安装。",
+   "highlights": [
+    "提供 kafgres_produce()，消息随事务原子提交，支持 librdkafka、Java 客户端、Sarama、franz-go、kafka-python 等客户端",
+    "通过自带 output plugin 与后台 worker 实现 SQL 定义的 CDC 映射，可 join 其他表、按谓词过滤并构建 jsonb",
+    "提供 kafgres_read() 将 topic 记录作为行返回，支持偏移与时间范围界定，SCRAM-SHA-256/mTLS 认证与 SQL 管理的 ACL"
+   ],
+   "use_cases": [
+    "需要在一个事务内同时写表并发布事件、避免双写窗口的场景",
+    "不部署 Kafka Connect/Debezium 而用 SQL 映射发布表变更的 CDC 流程",
+    "用 SQL 过滤、join 消息记录，或运维希望复用现有 Postgres 实例承载事件流"
+   ]
+  },
+  "sha": "30883c3fe1d4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "526df0fe53f5": {
+  "identity": {
+   "one_liner": "在 .NET 应用内运行后台任务与持久化工作流的运行时，状态存储于既有关系数据库。",
+   "review": "Acta 是一个嵌入 .NET 应用的任务与工作流运行时：作业以 C# 方法编写，构建期由源生成器生成清单，每个步骤、等待与调度作为一行记录存入 PostgreSQL、SQL Server 或 SQLite，无需独立服务器或消息代理。它面向需要在自身进程中执行后台作业并保留执行历史的 .NET 开发者。限制方面，中断后已完成步骤不会重跑，但未记录的步骤可能重复执行，需用 IdempotencyKey 处理外部副作用。",
+   "highlights": [
+    "支持 PostgreSQL、SQL Server、SQLite 三种存储，Acta.Postgres 包另可在 CockroachDB 与 YugabyteDB 上运行",
+    "提供 RunStepAsync、WaitSignalAsync、SleepAsync、MapAsync 等步骤原语，以及 lane、并发限制、速率限制与重试退避配置",
+    "内置 /acta 仪表盘、acta_jobs_view / acta_events_view SQL 视图与 jobs CLI，并提供 Acta.AspNetCore 的 OpenAPI JSON 接口"
+   ],
+   "use_cases": [
+    "在同一 .NET 进程内排队执行后台作业，并支持与业务表同事务入队（含 EF Core 集成）",
+    "需要崩溃恢复的持久化工作流，如人工审批等待、定时触发、子作业扇出与汇总",
+    "跨作业的顺序控制与资源限流，如按客户 lane 排序、限制单作业并发或对接方配额"
+   ]
+  },
+  "sha": "526df0fe53f5",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53a2bdc6810a": {
+  "identity": {
+   "one_liner": "Go 编写的 CEL 表达式到多方言 SQL WHERE 子句的转换库",
+   "review": "cel2sql 是一个 Go 库，用于将 CEL（Common Expression Language）表达式转换为 PostgreSQL、MySQL、SQLite、DuckDB、BigQuery、Spark SQL 和 OpenSearch SQL 七种方言的查询语句，默认输出 PostgreSQL。它提供参数化转换、基于 schema 的 JSON 字段识别、字段名校验、递归深度与输出长度限制等配置选项，通过 go get 引入。适用于需要在 Go 服务中按方言生成带占位符过滤条件的场景。",
+   "highlights": [
+    "支持 7 种 SQL 方言，通过 WithDialect() 选项切换，默认 PostgreSQL",
+    "提供 ConvertParameterized 参数化转换及字段名转义、ReDoS 校验、递归深度（默认 100）与 SQL 输出长度（默认 50,000 字符）限制",
+    "支持 WithSchemas 提供 JSON/JSONB 字段检测、WithColumnAliases 列名映射、WithContext 超时取消等函数式选项"
+   ],
+   "use_cases": [
+    "在 Go 后端服务中让前端或策略层用 CEL 表达式描述过滤条件，转换为对应数据库的 SQL WHERE 子句",
+    "需要同一套过滤逻辑输出多种数据库方言查询的多数据库项目",
+    "基于表 schema 生成涉及 JSON/JSONB 字段、数组、正则、时间戳等类型的动态查询条件"
+   ]
+  },
+  "sha": "53a2bdc6810a",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "313dbde17fbe": {
+  "identity": {
+   "one_liner": "用 Zig 编写的区域制 Minecraft 基岩版世界键值存储引擎",
+   "review": "ZigriteDB 是一个面向 Minecraft 基岩版区块数据的区域制键值存储引擎，为 Quark 项目设计，支持无损导入导出 LevelDB 世界。提供 Zig 库、C ABI 库和 zigrite CLI，写入默认缓冲，原子性限于区域级。要求 Zig 0.17.0 和 Linux，README 附有与 LevelDB 的基准数据但为原生 C API 层测试。",
+   "highlights": [
+    "提供索引化区块查找与整块读取、批量追加写入和并发区域 I/O",
+    "记录含校验和，支持崩溃恢复与压缩；CLI 提供 import/export/compare 命令",
+    "C API 覆盖区块读写、原始键操作、持久化和导入导出验证等操作"
+   ],
+   "use_cases": [
+    "Minecraft 基岩版世界的存储迁移与导入导出",
+    "需要以库形式集成区块级读写的服务器软件开发",
+    "Bedrock LevelDB 世界的验证与数据对比"
+   ]
+  },
+  "sha": "313dbde17fbe",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9574a685b042": {
+  "identity": {
+   "one_liner": "基于XGBoost+SHAP与YAML规则推理的金融欺诈检测平台",
+   "review": "SENTINEL-X 是一个信用卡欺诈检测平台，面向欺诈分析人员。它结合 XGBoost 模型、SHAP 解释、YAML 规则引擎与混合风险评分（模型 60% + 规则 20% + 速度 20%），并提供 Streamlit 五页仪表盘与 SQLite SHA-256 哈希链审计日志。支持合成演示数据运行完整流程；风险权重未经验证，审计为应用级而非监管认证级。",
+   "highlights": [
+    "时间感知训练与防泄漏预处理，XGBoost 主模型加 Logistic Regression 基线，PR-AUC 优先评估与 Platt 概率校准",
+    "SHAP 局部/全局解释，YAML 规则引擎与确定性推理引擎（无 LLM、无付费 API）",
+    "五页 Streamlit 仪表盘（含 PSI 漂移监控），SQLite WAL + SHA-256 哈希链审计日志，支持 Docker 与 pytest/ruff"
+   ],
+   "use_cases": [
+    "信用卡欺诈交易的检测、解释与分析师调查流程",
+    "需要一个不依赖 LLM 或付费 API 的确定性风险推理流水线",
+    "在无真实数据集时用合成演示数据运行和演示完整流程"
+   ]
+  },
+  "sha": "9574a685b042",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

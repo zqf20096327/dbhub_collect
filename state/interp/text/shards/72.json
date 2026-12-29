@@ -4643,5 +4643,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "58eb3ceb6143": {
+  "identity": {
+   "one_liner": "为 NestJS 框架提供 Azure Cosmos DB 与 Table Storage 接入的官方模块",
+   "review": "该模块为 Nest 应用提供 Azure Cosmos DB（NoSQL）和 Azure Table Storage 的集成。通过装饰器定义实体（如 @CosmosPartitionKey），经 AzureCosmosDbModule 或 AzureTableStorageModule 注册后，用 @InjectModel/@InjectRepository 注入实例执行增删改查。使用前需在 Azure 创建账号并配置 .env 连接信息，且不得提交到版本库。",
+   "highlights": [
+    "支持 Azure Cosmos DB（NoSQL）与 Azure Table Storage 两种存储接入",
+    "提供 @CosmosPartitionKey、@CosmosDateTime 等装饰器定义实体，支持层次分区键",
+    "模块默认在启动时自动创建不存在的数据库、容器或表，可通过配置项关闭"
+   ],
+   "use_cases": [
+    "NestJS 应用连接 Azure Cosmos DB 执行 CRUD 与 SQL 查询",
+    "基于 Azure Table Storage 的键值型数据存储场景",
+    "使用只读密钥连接已存在的数据库和容器的部署环境"
+   ]
+  },
+  "sha": "58eb3ceb6143",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15b39c27d6df": {
+  "identity": {
+   "one_liner": "Rust 原生跨平台数据库工作台，桌面端、CLI 与 MCP 服务器共享同一本地基础。",
+   "review": "Navidog 是用 Rust 驱动与 Native Shell（nsh）构建的数据库工作台，支持 MySQL、MariaDB、PostgreSQL、SQLite 和 Redis，提供虚拟化数据表格、SQL 工作台、可视化表设计器和内置 AI 助手。适合需要图形化管理多种数据库并希望让 AI 代理通过 MCP 安全访问库的开发者。项目处于 0.1.0-alpha 阶段，桌面端不基于 Electron，Linux 构建需 GTK4 依赖。",
+   "highlights": [
+    "提供 Desktop 图形界面、独立 CLI 与内置 MCP 服务器三种形态，共享连接存储、加密 Secret Vault 与统一安全策略",
+    "连接级 readOnly 与 isProduction 标志作为硬性限制，CLI 默认只读，写入需 --allow-writes，破坏性 SQL 需 --allow-dangerous-sql",
+    "凭据与 API 密钥以 XChaCha20-Poly1305 加密存储于本地 vault，可用 OS keyring 或 Argon2id 主密码保护"
+   ],
+   "use_cases": [
+    "以图形界面浏览 schema、编辑数据、设计表结构并运行 SQL 的多引擎日常数据库操作",
+    "通过 MCP（stdio 或 Streamable HTTP）将 Claude Code、Cursor、Codex 等编码代理连接到数据库，进行受策略约束的 schema 探查与只读查询",
+    "在终端脚本中使用 navidog CLI 查询数据、检查 schema，Redis 场景下使用 Console、Pub/Sub 与 MONITOR 等诊断工具"
+   ]
+  },
+  "sha": "15b39c27d6df",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17fe7fd36eac": {
+  "identity": {
+   "one_liner": "面向摩托车的离线优先 Android 启动器与导航引擎，纯 FOSS 组件构建",
+   "review": "RYDNEX 将闲置 Android 手机改装为摩托车仪表盘启动器，以 MapLibre Native、Valhalla JNI、Ferrostar Core 与 SQLite FTS5/R-Tree 实现完全离线的路线规划、转弯导航和 POI 搜索，不依赖 Google Play Services 和账号。配套 RYDNEX LINK 应用通过加密 BLE 转发通知、通话与行程。地图包覆盖印尼 9 个区域，语音支持英语与印尼语，提供 root 与非 root 两种 APK。",
+   "highlights": [
+    "使用 MapLibre + Valhalla 3.9.3 + Ferrostar 0.58.0 实现离线矢量地图、摩托车路线规划（最多 2 条备选路线）与转弯导航，重路径由 35 米航向感知触发",
+    "SQLite FTS5/R-Tree 支持 100% 离线 POI 与地址搜索，提供印尼 9 区域 .zst 地图包下载（含 SHA-256 校验与断点续传）",
+    "RYDNEX LINK 通过加密 BLE 转发通知、来电横幅、GPX 行程与寻车功能，并经智能手表显示转弯提醒"
+   ],
+   "use_cases": [
+    "把手柄支架手机设为摩托车专用离线导航仪表盘",
+    "在网络不可用地区进行离线路线规划与 POI 搜索",
+    "通过主手机与智能手表接收转弯提醒与骑行通知"
+   ]
+  },
+  "sha": "17fe7fd36eac",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7525601f8e3b": {
+  "identity": {
+   "one_liner": "面向 WoW 公会的自托管团队副本排期工具，含 Discord 机器人与游戏内插件",
+   "review": "Raid Night 是为没有固定副本时间、成员兼顾工作与家庭的 WoW: Forever 社区设计的团队排期系统。玩家通过 Discord 登录并在私信中回复可用时间，Web 应用展示排班详情，Lua 编写的游戏内插件将计划带入游戏并回传当晚记录。部署仅需一个容器镜像加 PostgreSQL 17，Docker Compose 或 Kubernetes 皆可，外部服务为可选项。",
+   "highlights": [
+    "玩家用 Discord 登录，机器人通过私信收集可用时间并推送通知",
+    "自动决策（排期、替补推荐、分组）会记录理由，玩家可查询具体原因",
+    "游戏内插件可在游戏中展示计划、执行预留掷骰，并回传出勤、首领战与掉落数据"
+   ],
+   "use_cases": [
+    "成员时间不固定的休闲社区安排团本时间与排班",
+    "会长手动调整名单、按首领分配小组并管理装备预留",
+    "希望自托管（Docker Compose 或 Kubernetes）的社区部署整套服务"
+   ]
+  },
+  "sha": "7525601f8e3b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

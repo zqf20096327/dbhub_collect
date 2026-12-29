@@ -4885,5 +4885,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c375520fa540": {
+  "identity": {
+   "one_liner": "macOS 本地个人数据归档工具，以 SQLite 存储多来源数据供 AI 代理只读搜索",
+   "review": "OpenTrawl 是一款 macOS 应用，读取 iMessage、WhatsApp、Telegram、Apple Notes、日历、Gmail、X 等 11 类来源的数据，在本地生成 SQLite 归档，供 Claude Code、Codex 等代理通过 CLI 或内置 MCP 服务器搜索并链接回原始记录。仅支持只读操作，需 Full Disk Access 权限；当前仅运行于 macOS。",
+   "highlights": [
+    "内置 11 个数据来源，归档以 SQLite 文件存于本地 ~/.opentrawl",
+    "提供只读 MCP 服务器与 CLI 工具 trawl，含搜索、打开、上下文等五个工具",
+    "支持插件机制与本地主题搜索（Apple Silicon）"
+   ],
+   "use_cases": [
+    "让 AI 代理跨消息、邮件、笔记、日历等来源回答关于个人历史的问题",
+    "搜索并回链原始消息、邮件或交易记录",
+    "为多个代理配置按来源分组的权限并本地检索归档"
+   ]
+  },
+  "sha": "c375520fa540",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fed7a46b4bc4": {
+  "identity": {
+   "one_liner": "自托管的权限感知混合检索引擎，基于 Postgres+pgvector，经 MCP 提供搜索。",
+   "review": "Louvain Engine 是一个面向 AI 代理和 RAG 的自托管检索引擎，将文档以关键词（BM25）与向量两种方式索引到 Postgres/pgvector，并在每条查询的 WHERE 子句中加入权限围栏。它经 MCP 与 HTTP 提供三个工具（搜索、按标识符查找、整篇读取），通过 engine.config.ts 和插件函数配置，支持文件读取、脱敏、重排等扩展。运行需 Docker、Node 22 与 pnpm 10，可用 ./engine 命令完成启动、摄取与检索。",
+   "highlights": [
+    "每条查询先做权限检查，围栏写入 SQL WHERE 子句，隐藏文档不参与排序、计数、分页或返回",
+    "支持关键词与向量混合检索，可按行添加重排插件（本机 sidecar 或 Cohere API）",
+    "插件为普通函数，覆盖文件读取、来源、脱敏、检索、重排、应答与展示面七类"
+   ],
+   "use_cases": [
+    "为接入 MCP 的 AI 代理提供带权限检查的企业文档检索",
+    "自托管 RAG 场景：将文件夹、记录或 HTTP 来源摄取后供应用查询",
+    "需要区分读者可见范围（collection 级授权）的多用户检索服务"
+   ]
+  },
+  "sha": "fed7a46b4bc4",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12c059298b40": {
+  "identity": {
+   "one_liner": "越南语在线编程练习平台，采用微服务架构并集成自动判题与AI助教。",
+   "review": "CodeChallenging 是一个越南语 Web 平台，面向自学者与教学场景：学生编写、提交代码并获取反馈，教师按班级布置作业并公布成绩。平台采用微服务架构，后端包含 API 网关、服务发现等模块，判题支持 C、C++、Java、Python。README 载明 AI 仅提供解释、提示与点评，不改判分数、不访问隐藏测试；MVP 范围包含账号、练习、班级、AI 助教与进度统计五个部分，含详细 CI 与复现验证流程。",
+   "highlights": [
+    "支持 C、C++、Java、Python 的异步判题，AI 具备解释错误、三档提示、带来源问答与代码质量点评四项功能",
+    "后端采用微服务结构（API 网关、Discovery 等），前端使用 React，数据库为 PostgreSQL 16",
+    "CI 包含文档 lint、YAML 校验、Compose 验证、Flyway 迁移测试及两轮清洁构建对账流程"
+   ],
+   "use_cases": [
+    "学生进行编程练习与作业提交",
+    "教师按班级布置题目、设置帮助策略并导出成绩",
+    "团队进行带自动判题与 AI 辅助反馈的教学试点"
+   ]
+  },
+  "sha": "12c059298b40",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13c483fa175b": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的持久化任务队列与工作流服务器，用 Rust 实现。",
+   "review": "Lightkeel 是一个运行在 PostgreSQL 之上的 Rust 任务队列与工作流服务器，任务提交后写入 PostgreSQL 持久保存，工作进程故障时任务转移到其他节点，待机节点可在一秒内接管。它为 Rust、Python、Java、Go 提供 SDK，其他场景可用 HTTP API，适合需要后台任务与编排能力的开发者。README 注明 1.0 版本前 API 可能变动，且每库限一个活动服务器。",
+   "highlights": [
+    "支持顺序/并行步骤、扇出数千子任务、on_failure 清理、任意时区 Cron 调度与信号（signals）机制，重试从最后完成步骤恢复",
+    "队列支持并发上限、按键按到达顺序执行、面向外部 API 的速率限制，任务接收后写入 PostgreSQL 存活于崩溃",
+    "提供指标、追踪及每个工作流的时间线与日志页面；README 中给出的基准为单次笔记本运行，2 CPU/2GB 限制下批量提交峰值 89,689/s"
+   ],
+   "use_cases": [
+    "为服务添加持久化后台任务队列，通过 Rust/Python/Java/Go SDK 或 HTTP API 接入",
+    "编排多步骤工作流，包括并行分支、大规模扇出、Cron 定时与等待审批/事件的信号场景",
+    "自托管运行（docker compose 或单容器加自有 PostgreSQL），配合 Grafana 查看仪表盘"
+   ]
+  },
+  "sha": "13c483fa175b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

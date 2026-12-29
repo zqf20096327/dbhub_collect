@@ -4164,5 +4164,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0b906755f30b": {
+  "identity": {
+   "one_liner": "Postgres 实时同步服务，ElectricSQL 的独立分支，保持兼容替换",
+   "review": "PgVolt 是由 Beeldi 维护的 ElectricSQL 独立分支，实现基于 Shape 部分复制的 Postgres 读路径同步引擎，通过 `/v1/shape` HTTP API 对外提供数据。它兼容上游的 `ELECTRIC_*` 配置与客户端，并针对大量 shape、写入风暴、重启恢复等场景做了修改。适合使用 Electric 客户端且需要自行维护同步服务的团队；需注意其无功能路线图、维护为尽力而为。",
+   "highlights": [
+    "兼容上游 Electric 的 `ELECTRIC_*` 配置、`/v1/shape` HTTP API 与客户端，可替换其容器镜像",
+    "包含性能、崩溃安全存储、重启恢复等方面的修改，附 TLA+ 形式化验证与测试套件",
+    "提供 10 个默认关闭的高规模/故障转移开关和 7 个实验性 HTTP API 扩展，另含可选 Phoenix LiveDashboard 监控"
+   ],
+   "use_cases": [
+    "已使用 Electric 客户端（如 `useShape` React hook）并需要替换同步服务部署的场景",
+    "存在大量 shape（数万至数十万）或多租户并发写入的 Postgres 数据同步场景",
+    "需要通过 HTTP API 或 CDN 集成将 Postgres 数据同步到前端或本地应用的 local-first 应用"
+   ]
+  },
+  "sha": "0b906755f30b",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4664dc5f6939": {
+  "identity": {
+   "one_liner": "自托管 AI 机器人平台，以 Docker 隔离运行时与策略治理工具调用为核心",
+   "review": "OwnBot 是一个自托管的 AI 机器人平台，供部署者（单一 owner）邀请成员共同使用。每个机器人可配置指令与运行时，支持三种运行方式：隔离 Docker 计算机内的 provider CLI、外部 AG-UI 流式 agent、模型 API。对话、记忆、运行事件存储于 Postgres，所有工具调用经 govern() 策略与审计。项目当前为 Alpha 阶段，MIT 许可。",
+   "highlights": [
+    "支持三种机器人运行方式：18 个 provider CLI 在 Docker 沙箱内运行、外部 AG-UI agent 端点、OpenAI 兼容的模型 API",
+    "每次工具调用经过 govern() 策略检查与审计，支持审批、Always allow 规则、团队边界与效果台账去重",
+    "提供 Docker 计算机工作区（浏览器、shell、桌面）、egress 代理限制上网、屏幕接管与文件传输"
+   ],
+   "use_cases": [
+    "自托管部署中让团队成员与可审批、可审计的编码 agent 机器人对话协作",
+    "通过 MCP 服务器或 Composio 接入外部工具，并以策略控制工具调用",
+    "以 cron 表达式或 webhook、GitHub、Slack/Teams 触发器安排定时或事件驱动任务"
+   ]
+  },
+  "sha": "4664dc5f6939",
+  "source": "readme",
+  "generated_at": "2026-12-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

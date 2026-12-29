@@ -55085,5 +55085,1559 @@
    ]
   ],
   "at": "2026-12-27"
+ },
+ "9d0cbcfa6a65+2": {
+  "fn": "Ahmad-Alkaf/CornerTill",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "CornerTill"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " A simple point of sale (POS) web app for small shops: inventory, checkout with barcode, bills, and a sales dashboard. In English and Arabic (right to left)."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    13,
+    4,
+    7,
+    [
+     " Use it at cornertill.com (free during the beta)",
+     " &nbsp;·&nbsp;",
+     " Try it on your computer with Docker "
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    7,
+    8
+   ],
+   [
+    "replace",
+    14,
+    15,
+    8,
+    9,
+    [
+     "CornerTill checkout page: product grid with stock, barcode field, and the cart with taxes and total"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    18,
+    9,
+    12
+   ],
+   [
+    "delete",
+    18,
+    20,
+    12,
+    12
+   ],
+   [
+    "equal",
+    20,
+    21,
+    12,
+    13
+   ],
+   [
+    "delete",
+    21,
+    23,
+    13,
+    13
+   ],
+   [
+    "equal",
+    23,
+    39,
+    13,
+    29
+   ],
+   [
+    "replace",
+    39,
+    40,
+    29,
+    30,
+    [
+     "|Inventory|Dashboard|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    30,
+    31
+   ],
+   [
+    "replace",
+    41,
+    42,
+    31,
+    32,
+    [
+     "|Inventory page|Dashboard page|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    59,
+    32,
+    49
+   ],
+   [
+    "replace",
+    59,
+    60,
+    49,
+    50,
+    [
+     "- `docker-compose.yml` is for a trial on your computer only (fixed database passwords, no HTTPS). For a server, see Deploy on Coolify. For the license terms, read License."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    62,
+    50,
+    52
+   ],
+   [
+    "replace",
+    62,
+    65,
+    52,
+    53,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    133,
+    53,
+    121
+   ],
+   [
+    "replace",
+    133,
+    134,
+    121,
+    122,
+    [
+     "|Variable|Default|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    122,
+    123
+   ],
+   [
+    "replace",
+    135,
+    140,
+    123,
+    128,
+    [
+     "|`PAYMENTS_ENABLED`|`false`|`false`: free beta. Paddle plans, pricing, subscription routes, the Paddle webhook, and Paddle.js are off (routes return 404). The pages show \"Free during beta\". Every business uses the beta limits. `true`: the Paddle subscription flow works as before (see the warning below).|",
+     "|`BETA_MAX_ACCOUNTS`, `BETA_MAX_PRODUCTS`, `BETA_MAX_BILLS_PER_MONTH`|`2`, `500`, `15000`|Beta limits for each business (same as the Basic plan).|",
+     "|`SOCIAL_GOOGLE_ENABLED`|`true`|Google login button and `/auth/google/*` routes.|",
+     "|`SOCIAL_GITHUB_ENABLED`|`false`|GitHub login button and `/auth/github/*` routes.|",
+     "|`SOCIAL_X_ENABLED`|`false`|X login button and `/auth/x/*` routes.|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    166,
+    128,
+    154
+   ],
+   [
+    "replace",
+    166,
+    167,
+    154,
+    155,
+    [
+     "|Variable|Value|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    155,
+    156
+   ],
+   [
+    "replace",
+    168,
+    182,
+    156,
+    170,
+    [
+     "|`APP_KEY`|Output of `php artisan key:generate --show`. The container does not start without it.|",
+     "|`APP_URL`|`https://cornertill.com`|",
+     "|`APP_ENV`, `APP_DEBUG`|`production`, `false` (image defaults)|",
+     "|`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`|The dedicated MySQL database|",
+     "|`QUEUE_CONNECTION`|`database` (image default; the `jobs` table comes from the migrations)|",
+     "|`FILESYSTEM_DISK`|`local` (image default; uploads on the volume) or `s3`. Do not leave it empty: `config/filesystems.php` then selects the S3 disks.|",
+     "|`MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`|SMTP account|",
+     "|`MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`|`noreply@kaflabs.com`, `CornerTill`|",
+     "|`MAIL_REPLY_TO_ADDRESS`, `MAIL_REPLY_TO_NAME`|`support@kaflabs.com`, `CornerTill Support` (defaults). Every email gets this Reply-To header, because the sender address has no mailbox. Empty address: no header.|",
+     "|`ADMIN_REPORT_EMAIL`|Receiver of the daily database table counts email (scheduled task): businesses, users, products, and bills, the businesses registered in the last 7 days, and the businesses with a bill in the last 7 days. Empty: no email; the counts go only to the log (`Daily Schedule: Email Me Database Tables Counts`).|",
+     "|`SENTRY_LARAVEL_DSN`|DSN of the Sentry project for server error reports. Empty: Sentry is off. Set it as a runtime-only variable. `config/sentry.php` and `App\\Support\\SentryScrubber` keep the user, IP address, request body, cookies, and SQL values out of the reports. Test: `php artisan sentry:test` in the container.|",
+     "|`SENTRY_BROWSER_DSN`|DSN of a separate Sentry project for browser error reports. Empty: the browser SDK is not downloaded and nothing is sent. Set it as a runtime-only variable; the page gets it in a `<meta>` tag. `resources/js/sentry.ts` keeps the user, cookies, headers, bodies, query strings, and console text out of the reports. In the Sentry project, keep \"Prevent Storing of IP Addresses\" on.|",
+     "|`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`|OAuth apps, or turn the provider off with its `SOCIAL_*_ENABLED` switch|",
+     "|`PAYMENTS_ENABLED`|`false` for the free beta (read the warning in \"Launch switches\" before `true`)|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    195,
+    170,
+    183
+   ],
+   [
+    "replace",
+    195,
+    199,
+    183,
+    184,
+    [
+     "Copyright (C) KafLabs (https://kaflabs.com). CornerTill is open source under the GNU Affero General Public License v3.0 (`AGPL-3.0-only`). If you change it and run it as a network service, you must offer the changed source to its users. See the license for the conditions."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "90986c88908b+2": {
+  "fn": "eterdb/eterdb",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "replace",
+    0,
+    8,
+    0,
+    1,
+    [
+     "<a href=\"https://eterdb.com\">"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    1,
+    2
+   ],
+   [
+    "replace",
+    9,
+    10,
+    2,
+    3,
+    [
+     " EterDB"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    3,
+    4
+   ],
+   [
+    "replace",
+    11,
+    17,
+    4,
+    5,
+    [
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    5,
+    6
+   ],
+   [
+    "replace",
+    18,
+    23,
+    6,
+    7,
+    [
+     " EterDB "
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    7,
+    8
+   ],
+   [
+    "replace",
+    24,
+    32,
+    8,
+    12,
+    [
+     " Give your agents a database that can undo. ",
+     " PostgreSQL 18 with surgical, dependency-aware undo. An agent can reverse its own bad transaction,",
+     " or a whole incident's worth, down to the exact rows it touched, on a live database, with a clear",
+     " \"is this safe?\" answer every time."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    12,
+    13
+   ],
+   [
+    "replace",
+    33,
+    34,
+    13,
+    23,
+    [
+     " License: Apache 2.0",
+     " PostgreSQL 18",
+     " eterdb.com",
+     "",
+     " For AI agents ·",
+     " Quickstart ·",
+     " How it works ·",
+     " CLI ·",
+     " Deployment ·",
+     " Architecture"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    41,
+    23,
+    30
+   ],
+   [
+    "replace",
+    41,
+    47,
+    30,
+    36,
+    [
+     "||Backup or PITR restore|EterDB undo|",
+     "|---|---|---|",
+     "|Recovers|the whole database as of a past moment|the rows one transaction touched|",
+     "|Discards|every write after that moment|nothing else|",
+     "|The database|comes back from a copy|stays live throughout|",
+     "|Writes that read the bad value|indistinguishable from the rest|listed before you decide|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    65,
+    36,
+    54
+   ],
+   [
+    "replace",
+    65,
+    66,
+    54,
+    55,
+    [
+     " written until `--apply`."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    55,
+    56
+   ],
+   [
+    "replace",
+    67,
+    68,
+    56,
+    57,
+    [
+     " exits `4` and the preview names the dependents, so the agent knows when to stop and ask."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    57,
+    58
+   ],
+   [
+    "replace",
+    69,
+    70,
+    58,
+    59,
+    [
+     " carries the outcome, so an agent branches on it without parsing prose."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    59,
+    60
+   ],
+   [
+    "replace",
+    71,
+    75,
+    60,
+    64,
+    [
+     " `eter preview <txid>`, apply with `eter undo <txid> --apply`.",
+     "- **The website is agent-legible.** eterdb.com/llms.txt is a",
+     " curated Markdown map (llms.txt convention) of the product and",
+     " architecture, for ingesting without scraping HTML."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    88,
+    64,
+    77
+   ],
+   [
+    "replace",
+    88,
+    89,
+    77,
+    78,
+    [
+     "To point EterDB at your own data instead, see Deployment."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    101,
+    78,
+    90
+   ],
+   [
+    "replace",
+    101,
+    102,
+    90,
+    91,
+    [
+     "concurrent writes alone (end-to-end in `test/e2e.sh`). If something has, the"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    148,
+    91,
+    137
+   ],
+   [
+    "replace",
+    148,
+    149,
+    137,
+    138,
+    [
+     "EterDB runs as the **two-container stack** in `docker-compose.yml`:"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    151,
+    138,
+    140
+   ],
+   [
+    "replace",
+    151,
+    152,
+    140,
+    141,
+    [
+     " archiving on. Your application connects here, on `localhost:5433`."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    141,
+    142
+   ],
+   [
+    "replace",
+    153,
+    155,
+    142,
+    144,
+    [
+     " bad day) plus the capture sidecar and the **orchestrator**, the one HTTP entry point (`/v1`,",
+     " `localhost:4400`)."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    160,
+    144,
+    149
+   ],
+   [
+    "replace",
+    160,
+    164,
+    149,
+    150,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    184,
+    150,
+    170
+   ],
+   [
+    "replace",
+    184,
+    185,
+    170,
+    171,
+    [
+     "See `sidecars/storage/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    192,
+    171,
+    178
+   ],
+   [
+    "replace",
+    192,
+    201,
+    178,
+    179,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    206,
+    179,
+    184
+   ],
+   [
+    "replace",
+    206,
+    208,
+    184,
+    186,
+    [
+     "correctness suites in `test/` run from this repository, so every claim above is",
+     "reproducible. If one does not hold up, open an issue."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    210,
+    186,
+    188
+   ],
+   [
+    "replace",
+    210,
+    215,
+    188,
+    189,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    189,
+    190
+   ],
+   [
+    "replace",
+    216,
+    220,
+    190,
+    191,
+    [
+     "Apache License 2.0: see LICENSE and NOTICE. The observe-mode patch under"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "e17876083ba3+2": {
+  "fn": "rizzonicola/Scripta",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Scripta — Your notes. Your device."
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " Scripta "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     " A calmer place for your notes. "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    8,
+    [
+     " Local-first Markdown writing for Android, iOS, Linux, Windows and macOS. ",
+     " No account · No telemetry · Works offline · Optional self-hosted sync "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    8,
+    9
+   ],
+   [
+    "replace",
+    8,
+    21,
+    9,
+    11,
+    [
+     " Get it on F-Droid",
+     " Get it on GitHub"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    26,
+    11,
+    16
+   ],
+   [
+    "replace",
+    26,
+    27,
+    16,
+    17,
+    [
+     "|🔒 **Local-first**|🖋️ **Markdown**|🎨 **8 themes**|📱 **5 platforms**|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    17,
+    18
+   ],
+   [
+    "replace",
+    28,
+    31,
+    18,
+    19,
+    [
+     "|SQLite on your device, fully offline|Editor + typeset reading view|Dark, light and Warm Paper|Android, iOS and desktop|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    19,
+    22
+   ],
+   [
+    "replace",
+    34,
+    37,
+    22,
+    23,
+    [
+     " Desktop reading view with folders, note list, formatted Markdown and outline"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    23,
+    24
+   ],
+   [
+    "replace",
+    38,
+    39,
+    24,
+    25,
+    [
+     " Desktop: folders, note list and the formatted reading view. "
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    25,
+    26
+   ],
+   [
+    "replace",
+    40,
+    46,
+    26,
+    30,
+    [
+     " Your notes. Your device.",
+     " A beautiful reading view",
+     " Eight color themes",
+     " Warm Paper, easy on the eyes"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    30,
+    31
+   ],
+   [
+    "replace",
+    47,
+    50,
+    31,
+    32,
+    [
+     " Android: local-first notes, the reading view and eight color themes. See all screenshots · Unframed originals "
+    ]
+   ],
+   [
+    "equal",
+    50,
+    72,
+    32,
+    54
+   ],
+   [
+    "replace",
+    72,
+    73,
+    54,
+    55,
+    [
+     "- Backend source and Docker setup: github.com/rizzonicola/Scripta-backend"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    77,
+    55,
+    59
+   ],
+   [
+    "delete",
+    77,
+    79,
+    59,
+    59
+   ],
+   [
+    "equal",
+    79,
+    81,
+    59,
+    61
+   ],
+   [
+    "replace",
+    81,
+    85,
+    61,
+    63,
+    [
+     " Get it on F-Droid",
+     " Get it on GitHub"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    63,
+    64
+   ],
+   [
+    "replace",
+    86,
+    88,
+    64,
+    66,
+    [
+     " Android: install from F-Droid, or grab the APK from GitHub Releases. ",
+     " Linux, Windows, macOS and iOS: download the latest build from the Releases page. "
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    66,
+    67
+   ],
+   [
+    "replace",
+    89,
+    95,
+    67,
+    71,
+    [
+     " Download for Linux",
+     " Download for Windows",
+     " Download for macOS",
+     " Download for iOS"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    71,
+    72
+   ],
+   [
+    "replace",
+    96,
+    97,
+    72,
+    73,
+    [
+     "> **Android / F-Droid:** Scripta is available on F-Droid, or download the APK directly from Releases. Note that the F-Droid build is signed by F-Droid, so it cannot update a GitHub-signed APK in place (and vice versa): export your notes first if you switch."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    101,
+    73,
+    77
+   ],
+   [
+    "replace",
+    101,
+    103,
+    77,
+    78,
+    [
+     " Flatpak permission note — read this before installing the Flatpak bundle "
+    ]
+   ],
+   [
+    "equal",
+    103,
+    105,
+    78,
+    80
+   ],
+   [
+    "delete",
+    105,
+    107,
+    80,
+    80
+   ],
+   [
+    "equal",
+    107,
+    114,
+    80,
+    87
+   ],
+   [
+    "replace",
+    114,
+    116,
+    87,
+    88,
+    [
+     " Toolchain note — Flutter/Dart versions and the NixOS caveat "
+    ]
+   ],
+   [
+    "equal",
+    116,
+    118,
+    88,
+    90
+   ],
+   [
+    "delete",
+    118,
+    120,
+    90,
+    90
+   ],
+   [
+    "equal",
+    120,
+    138,
+    90,
+    108
+   ],
+   [
+    "delete",
+    138,
+    140,
+    108,
+    108
+   ],
+   [
+    "equal",
+    140,
+    142,
+    108,
+    110
+   ],
+   [
+    "replace",
+    142,
+    144,
+    110,
+    111,
+    [
+     " Full shortcut list (Linux, Windows and macOS — on macOS use <code>Cmd</code> instead of <code>Ctrl</code>) "
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    111,
+    112
+   ],
+   [
+    "replace",
+    145,
+    147,
+    112,
+    113,
+    [
+     "|Action|Shortcut|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    113,
+    114
+   ],
+   [
+    "replace",
+    148,
+    158,
+    114,
+    124,
+    [
+     "|New note / new folder|`Ctrl+N` / `Ctrl+Shift+N`|",
+     "|Save and sync now|`Ctrl+S`|",
+     "|Search notes / find in note|`Ctrl+Shift+F` / `Ctrl+F`|",
+     "|Toggle Edit ↔ Read-only|`Ctrl+E`|",
+     "|Focus mode / exit|`Ctrl+Shift+Enter` / `Esc`|",
+     "|Pin / move / duplicate / export / delete note|`Ctrl+Shift+P` / `M` / `D` / `E` / `Del`|",
+     "|Next / previous note|`Ctrl+PageDown` / `Ctrl+PageUp`|",
+     "|Bold / italic / link / heading 1–3|`Ctrl+B` / `I` / `K` / `1`–`3`|",
+     "|Settings / shortcut list|`Ctrl+,` / `F1`|",
+     "|System fullscreen|`F11`|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    161,
+    124,
+    127
+   ],
+   [
+    "delete",
+    161,
+    165,
+    127,
+    127
+   ],
+   [
+    "equal",
+    165,
+    167,
+    127,
+    129
+   ],
+   [
+    "replace",
+    167,
+    170,
+    129,
+    130,
+    [
+     "Flutter and Riverpod, SQLite (WAL mode), flutter_md and flutter_math_fork for Markdown and LaTeX, Inter and JetBrains Mono (SIL Open Font License)."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    175,
+    130,
+    135
+   ],
+   [
+    "replace",
+    175,
+    177,
+    135,
+    137,
+    [
+     "- Open an issue",
+     "- Browse the source"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    137,
+    138
+   ],
+   [
+    "delete",
+    178,
+    180,
+    138,
+    138
+   ],
+   [
+    "equal",
+    180,
+    185,
+    138,
+    143
+   ],
+   [
+    "replace",
+    185,
+    186,
+    143,
+    144,
+    [
+     "yourself. Details are in the Privacy Policy. For privacy"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    144,
+    145
+   ],
+   [
+    "replace",
+    187,
+    188,
+    145,
+    146,
+    [
+     "info@poppi.cc."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    193,
+    146,
+    151
+   ],
+   [
+    "replace",
+    193,
+    194,
+    151,
+    152,
+    [
+     "Scripta is free and open-source software released under the GNU General Public License v3.0."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    152,
+    153
+   ],
+   [
+    "replace",
+    195,
+    196,
+    153,
+    154,
+    [
+     " Scripta"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    154,
+    155
+   ],
+   [
+    "replace",
+    197,
+    203,
+    155,
+    157,
+    [
+     " Scripta — your notes, your device. ",
+     " Back to top · F-Droid · Releases · Privacy"
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
+ },
+ "b61e88fed309+2": {
+  "fn": "colliery-io/cloacina",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "License",
+     "Crates.io"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "insert",
+    5,
+    5,
+    5,
+    6,
+    [
+     " Cloacina Logo"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    6,
+    7
+   ],
+   [
+    "replace",
+    6,
+    11,
+    7,
+    8,
+    [
+     "Cloacina is a **workflow orchestration engine for Rust and Python**, built by Colliery Software. Its only hard dependency is a database — PostgreSQL or SQLite. No broker, no queue, no coordinator."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    28,
+    8,
+    25
+   ],
+   [
+    "replace",
+    28,
+    29,
+    25,
+    26,
+    [
+     "New here? Start with Is Cloacina for you?, then the Features Overview."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    83,
+    26,
+    80
+   ],
+   [
+    "replace",
+    83,
+    84,
+    80,
+    81,
+    [
+     "The wheel bundles both database backends; the one you use is chosen at runtime by connection URL, same as Rust. See the embedded quick start for usage."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    93,
+    81,
+    90
+   ],
+   [
+    "replace",
+    93,
+    94,
+    90,
+    91,
+    [
+     "See Installing cloacinactl for prerequisites (libpq), version pinning, system-wide installs, and supported platforms."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    103,
+    91,
+    100
+   ],
+   [
+    "replace",
+    103,
+    135,
+    100,
+    101,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    143,
+    101,
+    109
+   ],
+   [
+    "replace",
+    143,
+    155,
+    109,
+    110,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    157,
+    110,
+    112
+   ],
+   [
+    "replace",
+    157,
+    158,
+    112,
+    113,
+    [
+     "For service-mode usage (running `cloacina-server`, uploading packaged workflows, executing over the HTTP API), see Run the Service."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    171,
+    113,
+    126
+   ],
+   [
+    "replace",
+    171,
+    185,
+    126,
+    127,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    200,
+    127,
+    142
+   ],
+   [
+    "replace",
+    200,
+    201,
+    142,
+    143,
+    [
+     "See Configure a Multi-Tenant Deployment for the operational surface and Decommission a Tenant for the teardown recipe."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    224,
+    143,
+    166
+   ],
+   [
+    "replace",
+    224,
+    249,
+    166,
+    167,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    253,
+    167,
+    171
+   ],
+   [
+    "replace",
+    253,
+    254,
+    171,
+    172,
+    [
+     "**Complete Documentation & User Guide**"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    257,
+    172,
+    175
+   ],
+   [
+    "replace",
+    257,
+    263,
+    175,
+    181,
+    [
+     "- Start Here — what Cloacina is, whether it fits, and which door to pick.",
+     "- Installing cloacinactl — CLI one-liner + Docker + Helm.",
+     "- Embed the Library — quick start and tutorials for Rust and Python, in-process.",
+     "- Run the Service — deploy and operate `cloacina-server`.",
+     "- Engine & Primitives — workflows, computation graphs, and the objects they're built from.",
+     "- Reference — APIs, CLI, HTTP/WebSocket, configuration."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    265,
+    181,
+    183
+   ],
+   [
+    "replace",
+    265,
+    269,
+    183,
+    187,
+    [
+     "- API Reference (Rust docs).",
+     "- Tutorial sources.",
+     "- Feature examples — including `filtered-reactor`, `multi-tenant`, `packaged-graph`.",
+     "- Glossary — Every term in one place."
+    ]
+   ],
+   [
+    "equal",
+    269,
+    271,
+    187,
+    189
+   ],
+   [
+    "replace",
+    271,
+    274,
+    189,
+    190,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    275,
+    190,
+    191
+   ],
+   [
+    "replace",
+    275,
+    277,
+    191,
+    192,
+    [
+     "This project is licensed under the Apache License 2.0 - see the LICENSE file for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-29"
  }
 }
